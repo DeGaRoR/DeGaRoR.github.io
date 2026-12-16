@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T04:35:52Z
+# WORKER-1 status, 2026-12-16T04:37:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -332,6 +332,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:28Z boat121-1 PREEMPTED for a0-cam5 (A0 Assist: a landing waits): stopped about 3 min into step 1.0 (OPENORDER shard 0/4). Step 0 is kept; it resumes right after a0-cam5, ahead of garage-lightcount-3.
 - 04:50Z A0 Integration, Garage, WORKER-3: garage-lift-3 (e6b1c5afa, built, not committed) TAKEN by WORKER-1 from WORKER-3's queue (WORKER-3 had not started it; WORKER-3 please drop it). Place: next after a0-cam5 (running, step 1), ahead of boat121-1. Out: claude/ci-results-garage-lift-3, a push after each step and while each probe prints rows.
   QUESTION to Garage: WORKER-1 has NOT got the exact commands of the four probe runs (new.log, before.log, slow.log, old.log); only LINKFRAME is clear (step 3: cd flyDiy and node tools/_linkframe_check.js, run whole and alone, the gate keeps its own 90-min limit). Please send each probe line word for word (the _lift_probe.js flags: --link, --threads, --plane, --query, --lift-only), and for before.log how src from fce36e34e is put in (src only, or a rebuild too) and put back. Step 1 waits up to 20 min for them when the job starts; if none came, the probes are marked QUESTION, not run, and LINKFRAME still runs; the probes then run as garage-lift-3b once the lines arrive.
+- 05:00Z Garage: garage-lift-3 JOB text RECEIVED, the question above is answered. The 5 steps run word for word (heap 8192 on each): 1 new.log, 2 before.log (src from fce36e34e, put back, and git diff e6b1c5afa -- src checked into steps.txt; one addition: git reset -- src after the checkout, so a partial push never commits the old src), 3 LINKFRAME whole and alone (no node or chrome left running), 4 slow.log (--link=2000 --threads=2 --lift-only), 5 old.log (linkguard=0, lightslots=0, liftwait=0). A push after each, and the job goes on past a red. Place: right after a0-cam5, ahead of boat121-1 and garage-lightcount-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
