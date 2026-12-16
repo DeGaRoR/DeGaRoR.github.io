@@ -159,7 +159,7 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     verdict(strip.filter(q => F.waterDrawY(...q) !== null).length >= 4 && strip.every(q => !F.overWaterDraw(...q)), `The Pass: ${strip.filter(q => F.waterDrawY(...q) !== null).length} of 5 spots along the strip in a lake's box (its water ${(Wd.terrainH(...p) - F.waterDrawY(...p)).toFixed(0)} m below), none over water`);
     let lake = 0, kept = 0, dry = 0, boxes = 0; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue; boxes++; const o = F.overWaterDraw(x, z); if (sd(x, z) > 0) { lake++; if (o) kept++; } else if (!o) dry++; }
     verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`); }
-  verdict(/over: wOver/.test(ap) && /const MIR_OVER = !\/\[\?&\]mirover=0/.test(ap), 'the page hands the answer over (?mirover=0: the box, as before)'); }
+  verdict(/over: wOver/.test(ap) && /mirover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.mirror\.overBox = true/.test(ap) && W.mirror.overBox === false, 'the page hands the answer over (?mirover=0: the box, as before)'); }
 performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
