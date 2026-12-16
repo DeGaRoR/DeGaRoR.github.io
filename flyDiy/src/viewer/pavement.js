@@ -569,6 +569,48 @@ const PAVEMENT = (() => {
     return g;
   }
 
+  // ---- A ROAD'S BORDER OVER THE DRAWN GROUND (WS-336, 16 Dec 2026) ----------------
+  // The border (the shoulder and the fade, outside the edge) followed the TRUE ground at its vertices, but the ground that
+  // is SEEN is the premises' patch: flat triangles on a 2 m lattice (render_premises PL.res[0], the diagonal (i + 1, j) -
+  // (i, j + 1)). Where a flat verge meets a steep bank, a triangle spans the hollow corner and stands over the border: on
+  // Jolene's hill roads the ground cut through the road's uphill side in steps, to 26 cm. So the border is raised onto
+  // that lattice: never under it at a vertex, then at the samples between (the chord over a crest), the second by SIDE.cap at
+  // most. The edge and the paved width do not move, and neither do the wheels' ground and the triangles' count. The lattice is
+  // read at the true ground, over the patch's own (it is tucked and dropped from it): on the safe side, and no patch is
+  // needed here, so the page and the house worker build the same bytes. Only over a premises' patch (o.sinkD0), and not
+  // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk)
+  const SIDE = { grid: 2, over: 0.01, cap: 0.15 };
+  function sideOver(pos, V, nU, halfW, o) {
+    const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
+    const h = (i, j) => { const k = i * 1048576 + j; let y = M.get(k); if (y === undefined) { y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };
+    const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
+      return u + w <= 1 ? h(i, j) * (1 - u - w) + h(i + 1, j) * u + h(i, j + 1) * w : h(i + 1, j + 1) * (u + w - 1) + h(i + 1, j) * (1 - w) + h(i, j + 1) * (1 - u); };
+    const free = new Uint8Array(nU * nV);
+    for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
+      if (!out[j]) continue;
+      const x = pos[k * 3], z = pos[k * 3 + 2];
+      if (o.liftAt && o.liftAt(x, z) < 1) continue;
+      free[k] = 1; pos[k * 3 + 1] = Math.max(pos[k * 3 + 1], at(x, z) + SIDE.over);
+    }
+    // between the vertices: each border triangle at its edges' quarters and its inside
+    const up = new Float32Array(nU * nV), tri = (a, b, c) => {
+      const fa = free[a], fb = free[b], fc = free[c]; if (!fa && !fb && !fc) return;
+      for (const W of SIDE_AT) {
+        const x = W[0] * pos[a * 3] + W[1] * pos[b * 3] + W[2] * pos[c * 3], z = W[0] * pos[a * 3 + 2] + W[1] * pos[b * 3 + 2] + W[2] * pos[c * 3 + 2];
+        const f = W[0] * fa + W[1] * fb + W[2] * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
+        const d = at(x, z) + SIDE.over - (W[0] * pos[a * 3 + 1] + W[1] * pos[b * 3 + 1] + W[2] * pos[c * 3 + 1]); if (d <= 0) continue;
+        const r = Math.min(SIDE.cap, d / f);
+        if (fa && r > up[a]) up[a] = r; if (fb && r > up[b]) up[b] = r; if (fc && r > up[c]) up[c] = r;
+      }
+    };
+    for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
+      if (!out[j] && !out[j + 1]) continue;
+      const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
+    }
+    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += up[k];
+  }
+  const SIDE_AT = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.75, 0.25, 0], [0.25, 0.75, 0], [0, 0.75, 0.25], [0, 0.25, 0.75], [0.75, 0, 0.25], [0.25, 0, 0.75], [0.34, 0.33, 0.33]];
+
   // ---- the attributes: road --------------------------------------------------
   // A ribbon along a polyRoad (27_premises.js: arclength s, at(t) -> { p, tg, n }), u = arclength,
   // v across on n (the right-hand side), dEdge = w/2 - |v| (exact on the straights; a mitred corner
@@ -610,6 +652,7 @@ const PAVEMENT = (() => {
         uv[k * 2] = S[i]; uv[k * 2 + 1] = v;
       }
     }
+    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, V, nU, halfW, o);   // WS-336: the border over the drawn ground
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)((nU - 1) * (nV - 1) * 6);
     let q = 0;
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
@@ -3038,7 +3081,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
