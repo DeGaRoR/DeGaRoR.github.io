@@ -1,4 +1,4 @@
-job cabinfar-13 @ f6d43eee62d0b85c6a4f5910dc6d692d1681079f — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job cabinfar-13 @ f6d43eee62d0b85c6a4f5910dc6d692d1681079f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -26,6 +26,10 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== D_look_cessna172r_2026-11-08: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_lookprobe.js builds/cessna172r_2026-11-08.json; echo "lookprobe exit $? (124 = a 40 min limit)" | start 2026-12-16T11:48:51Z | end 2026-12-16T11:54:58Z rc=0
+the gates' own lines:
+      NONE
+
 C's change (git diff in tree c13 after the sed; numstat: 1	1	flyDiy/src/viewer/cabin_far.js):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
 index e245160ada..13dc058eaf 100644
@@ -41,11 +45,23 @@ index e245160ada..13dc058eaf 100644
      for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
        if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
 
+== D_look_cessna172r_2026-11-08: its last 4 lines (the whole log is D_look_cessna172r_2026-11-08.log):
+   cabin box [ '-3.14', '-0.30', '-0.51' ] [ '-0.68', '0.65', '0.49' ]
+   cabin objects outside the skin: 1
+   {"id":374,"key":"c9a7b4efplyIKU1","fin":"ply","color":"9a7b4e","outsideMm":3,"pts":"2/56","sizeCm":[224.5,15.8,96.8],"at":[-1.98,-0.22,0],"halfDiagCm":122.5}
+   lookprobe exit 0 (124 = a 40 min limit)
+
 == D_look_cub_2026-09-20_corrected: its last 4 lines (the whole log is D_look_cub_2026-09-20_corrected.log):
    {"id":30,"key":"c363b42fplasticIKU1","fin":"plastic","color":"363b42","outsideMm":2,"pts":"14/36","sizeCm":[1.2,1.3,1],"at":[-1.95,0.03,0.36],"halfDiagCm":1}
    {"id":31,"key":"c363b42fplasticIKU1","fin":"plastic","color":"363b42","outsideMm":2,"pts":"9/36","sizeCm":[1.2,1.3,1],"at":[-1.96,0.02,0.36],"halfDiagCm":1}
    {"id":34,"key":"c8e949afbareAluIKU1","fin":"bareAlu","color":"8e949a","outsideMm":2,"pts":"5/72","sizeCm":[13,20.7,0.8],"at":[-1.88,-0.03,0.36],"halfDiagCm":12.2}
    lookprobe exit 0 (124 = a 40 min limit)
+
+==== A_cabinfar ====
+(still running)
+
+==== D_look_cessna172r_2026-11-08 ====
+(no gate sections: probe output, see the log)
 
 ==== D_look_cub_2026-09-20_corrected ====
 (no gate sections: probe output, see the log)

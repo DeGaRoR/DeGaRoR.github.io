@@ -1,0 +1,7 @@
+== builds/cessna172r_2026-11-08.json camera near 1
+seats: full tris 25952 simple tris 4968 outline differs by at most 1.3 cm, median 0.0 cm
+full seat points to the simple seat: median 0.9 95 % 2.8 worst 4.2 cm
+cabin box [ '-3.14', '-0.30', '-0.51' ] [ '-0.68', '0.65', '0.49' ]
+cabin objects outside the skin: 1
+{"id":374,"key":"c9a7b4efplyIKU1","fin":"ply","color":"9a7b4e","outsideMm":3,"pts":"2/56","sizeCm":[224.5,15.8,96.8],"at":[-1.98,-0.22,0],"halfDiagCm":122.5}
+lookprobe exit 0 (124 = a 40 min limit)

@@ -1,7 +1,16 @@
 job: cabinfar-13
 sha: f6d43eee62d0b85c6a4f5910dc6d692d1681079f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+
+[A_cabinfar]
+start 2026-12-16T11:51:39Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js
+
+[D_look_cessna172r_2026-11-08]
+start 2026-12-16T11:48:51Z
+cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_lookprobe.js builds/cessna172r_2026-11-08.json; echo "lookprobe exit $? (124 = a 40 min limit)"
+end 2026-12-16T11:54:58Z rc=0
 
 [D_look_cub_2026-09-20_corrected]
 start 2026-12-16T11:44:14Z

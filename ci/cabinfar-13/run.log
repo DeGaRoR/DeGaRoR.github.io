@@ -1,3 +1,23 @@
+################ A_cabinfar ################
+start 2026-12-16T11:51:39Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js
+
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+
+################ D_look_cessna172r_2026-11-08 ################
+start 2026-12-16T11:48:51Z
+cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_lookprobe.js builds/cessna172r_2026-11-08.json; echo "lookprobe exit $? (124 = a 40 min limit)"
+end 2026-12-16T11:54:58Z rc=0
+
+== builds/cessna172r_2026-11-08.json camera near 1
+seats: full tris 25952 simple tris 4968 outline differs by at most 1.3 cm, median 0.0 cm
+full seat points to the simple seat: median 0.9 95 % 2.8 worst 4.2 cm
+cabin box [ '-3.14', '-0.30', '-0.51' ] [ '-0.68', '0.65', '0.49' ]
+cabin objects outside the skin: 1
+{"id":374,"key":"c9a7b4efplyIKU1","fin":"ply","color":"9a7b4e","outsideMm":3,"pts":"2/56","sizeCm":[224.5,15.8,96.8],"at":[-1.98,-0.22,0],"halfDiagCm":122.5}
+lookprobe exit 0 (124 = a 40 min limit)
+
 ################ D_look_cub_2026-09-20_corrected ################
 start 2026-12-16T11:44:14Z
 cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_lookprobe.js builds/cub_2026-09-20_corrected.json; echo "lookprobe exit $? (124 = a 40 min limit)"
