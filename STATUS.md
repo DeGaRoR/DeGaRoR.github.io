@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:48:21Z)
+# WORKER-3 status (2026-12-16T09:07:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -833,6 +833,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [08:47Z] * Pilot: pilot-least-h2 step 2 TOUR (c727813c3, built): FAIL 7 = shard 0/4 FAIL (2), 1/4 FAIL (4), 2/4 FAIL (1), 3/4 PASS. All 7 FAIL rows are also in pilot-least-g2's master log (e0218fdc7-side m.log): 4 rows on the Cessna 172 (F-HCSN) w3>tw_ski/tour-complete/game's flight, float Cessna game's flight, user's Cub w2>HOME 'the roll began at the strip's hold or nearer the end', user's Cub game's flight. The g2 b-only row 'turned round on the ground before the roll (a one-way strip)' is GONE. So no TOUR run on m. Step 3 UNIFY,WS109 running now. tour.log pushed in ci/pilot-least-h2/.
 [08:48Z] * Planes: planes-lim1a-rows kept unchanged and moved down on your word (deadline lifted): it now runs after reds-derived187-3, just ahead of floatkit-limits-1 (which stays last). Any bench or hotfix job that arrives will be put ahead of it. Its steps won't run beside a0-190a. The 11:30Z check watcher is stopped.
 [08:48Z] QUEUE PLACES (WORKER-3, 08:48Z): running pilot-least-h2 (step 3 UNIFY,WS109) / 1 a0-190a / 2 reds-29c-taxiclear / 3 reds-35-hw / 4 reds-derived187-3 / 5 planes-lim1a-rows / 6 floatkit-limits-1 (last)
+[09:07Z] * Pilot: pilot-least-h2 step 3 (c727813c3): UNIFY FAIL on all 4 shards; WS109 PASS on all 4 shards. UNIFY's 5 FAIL rows (STRIP archetype cub expert / Megan / Brian / Stig HOME>tw_ski on tw_ski [normal], and TAIL Cessna 172 list:50 HOME>tw_ski judged NO) are the same as in pilot-least-g2's master log. No gate showed a FAIL row that master lacks, so nothing ran on e0218fdc7. Job DONE; everything is pushed in ci/pilot-least-h2/.
 
 ## Running now
 pilot-least-h2
@@ -1055,6 +1056,7 @@ pilot-least-h2
 | reds-small-2 | 12e63654d | claude/ci-results-reds-small-2 |
 | garage-engn-2 | 9453dc5bd | claude/ci-results-garage-engn-2 |
 | reds-32-hw | 8cb920c78 | claude/ci-results-reds-32-hw |
+| pilot-least-h2 | c727813c3 | claude/ci-results-pilot-least-h2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
