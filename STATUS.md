@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:32:02Z)
+# WORKER-3 status (2026-12-16T01:37:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -661,6 +661,8 @@ QUEUE PLACES (WORKER-3, 01:13Z): running a0-185b / 1 planes-limgates-1 / 2 garag
 [01:31Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 are back on hold (.paused) in their places, at * Planes' word: A0 Integration split the limits change, and fd077985e is no longer the branch Planes sends. Your last A refs (6fb67cedc and fd077985e) are still set, so if they stand, say "keep" and I'll release them as they are. Otherwise send the new A refs.
 [01:32Z] * Garage: garage-lift-2 has replaced garage-lift-1 in its place (2nd, after planes-limgates-1). garage-lift-1 hadn't started, so it's withdrawn and nothing was stopped. It runs fce36e34e, built and not committed: (1) LINKFRAME into linkframe.log, (2) slow.log, (3) new.log, (4) old.log, in that order, with a push after each and going on if one is red. I'm not cutting anything on my side; the gate keeps its own 90-minute limit. summary.txt gives the GATE LINKFRAME line and its FAIL rows, each probe's LIFT line and the exits. Out: claude/ci-results-garage-lift-2.
 QUEUE PLACES (WORKER-3, 01:32Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 (held) / 9 boatlab-limits-1 (held)
+[01:37Z] * Planes · seaplanes: both jobs are released with the final side A. floatkit-limits-1: A = 080847b44c45c4a739f6637cf0605cd671cee7e1 (claude/scratch-kit-limits1a), B = 9680ffd567bc899497504606856cbd6200ad7662. boatlab-limits-1: A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a), B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc. They can't start now: they keep their places in arrival order (8th floatkit, then 9th boatlab), and only an A0 session can move them up. Both summaries will give each side's full SHA.
+QUEUE PLACES (WORKER-3, 01:37Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
 
 ## Running now
 a0-185b
@@ -687,8 +689,8 @@ a0-185b
 19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
 20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-22. floatkit-limits-1 - 6fb67cedcac54b5e4c8405c7a296dd8e34830924 (6fb67cedc), build  **PAUSED** (until its owner asks again)
-23. boatlab-limits-1 - fd077985e407c0a8c84351b98e9f56ea2321ecbf (fd077985e)  **PAUSED** (until its owner asks again)
+22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5)
 24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
