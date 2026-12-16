@@ -1,6 +1,6 @@
-2026-12-16T01:04:12Z
-RUNNING: RUNNING: engunits-e0-3 since 01:01Z (step 1 page run.sh) + pilot-t42f-td shard 1 since 00:29Z (light, node)
-QUEUE PLACES: QUEUE PLACES: 1 engunits-e0-3 s2+s3 / 2 engunits-ab-1 p1 / 3 gaugecull-b5 b2+counts / 4 gaugecull-m5 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5 / 15 pilot-ls4-tow2
+2026-12-16T01:08:53Z
+RUNNING: RUNNING: engunits-e0-3 step 2 since 01:08Z (restarted after the 01:06Z container restart; step 1 pushed) + pilot-t42f-td shard 1 since 01:08Z (light, node, restarted)
+QUEUE PLACES: QUEUE PLACES: 1 engunits-e0-3 s3 (master reds) / 2 engunits-ab-1 p1 / 3 gaugecull-b5 b2+counts / 4 gaugecull-m5 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5 / 15 pilot-ls4-tow2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,6 +16,7 @@ Finished jobs:
 - Pilot: pilot-ls4-a2 DROPPED (flown on the box; never started here). pilot-ls4-tow2: last, only if nothing better.
 - ~00:20Z 16 Dec: THE CONTAINER RESTARTED; every running process ended (no kill of mine). Cut: a0-185a step 4 (BETA on m, 6 min in) and pilot-t42f-td shard 1 (it had run 22:51-00:00Z). Both run again from the start: a0-185a step 4 first (alone), then a0-gr185; t42f shard 1 restarts from the beginning in the light lane once BETA is done. The cut logs are kept as *_cut_by_restart.*.
 - 00:5xZ A0 (relayed by fleet fixes): cabinfar-5 right after a0-gr185, ahead of any new a0 job. That conflicts with A0 23:55 (relayed by Pilot: t42f shard 1 ahead of cabinfar-5). Both kept: cabinfar-5 started at once and pilot-t42f-td shard 1 KEEPS RUNNING beside it (not paused this time), with the memory guard (t42f stops below 3 GiB available). A0 can say which one should wait.
+- ~01:06Z 16 Dec: SECOND CONTAINER RESTART; every process ended. Cut: engunits-e0-3 step 2 (30 s in; step 1 had ended rc 0 and is pushed) and pilot-t42f-td shard 1 (00:29-01:06Z). Both restarted at once from the start; cut logs kept as *_cut_by_restart*.
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
