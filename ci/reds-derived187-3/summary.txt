@@ -14,6 +14,8 @@ verdict: (running)
     list:25 PA-18 on floats: ok
     list:17 ugly bi: ok
     list:102 Beaver: ok
+    list:50 Cessna 172: ok
+    list:47 Carbon Cub SS: ok
 
 == every FAIL line:
     FAIL list:106 Spitfire (WIP)
