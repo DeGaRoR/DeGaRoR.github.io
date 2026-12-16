@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T05:24:19Z)
+# WORKER-3 status (2026-12-16T05:24:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -773,9 +773,10 @@ QUEUE PLACES (WORKER-3, 05:06Z): running boatlab-limits-1 / 1 pilot-least-g2 / 2
   - pushAft: CAPSIZED at settle on both
   The gross masses are within 5 kg, and the verdicts are the same on every boat.
 QUEUE PLACES (WORKER-3, 05:24Z): running pilot-least-g2 / 1 pl-mirover-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 floatkit-limits-1
+[05:24Z] * Pilot: pilot-least-g2 STARTED at 05:24:22Z on 37972fc95 (build.js first, then run_gates --only=UNIFY,TOUR,WS109). A push follows each gate or shard result.
 
 ## Running now
-boatlab-limits-1
+pilot-least-g2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -792,15 +793,14 @@ boatlab-limits-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-least-g2 - 37972fc95b41772f64416248bcedbd83b89070e5 (37972fc95), build
-16. pl-mirover-1 - a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f (a96a7ae8d)
-17. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-20. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-21. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-mirover-1 - a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f (a96a7ae8d)
+16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
