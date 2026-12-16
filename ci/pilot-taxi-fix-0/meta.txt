@@ -6,3 +6,4 @@ node: v22.23.5
 build: node flyDiy/tools/build.js first (the fix ref carries its change in sources only; built output not committed)
 cmd (from the repo root, capped at 9000 s = 9000 s or 22:00Z, whichever first): node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 0/4
 note: commit 1224c2d14 on this branch, "(done)" at 16:19:49, is NOT a finished run: it is the first start being stopped at 16:19 (EXIT 143, 0 taxis) to restart with 10-min PARTIAL pushes and the 22:00Z stop at Pilot's word. This run began 16:19:53.
+end: 2026-12-16T16:48:18Z (stopped at Pilot's word)
