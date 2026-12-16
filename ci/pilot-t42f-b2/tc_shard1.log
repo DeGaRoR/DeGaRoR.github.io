@@ -1,0 +1,8 @@
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   346 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  FAIL 11c the user's Cub from the altiport apron after the slope roll-on: airborne  (t 150 s, TAXI>STOP>HOLD>LINEUP)
+  11c the user's Cub   from the altiport apron after the slope roll-on: NOT airborne at 150 s, the wing 13.83 m off (prop tw_s_summit/pilothut#bin_metal2 at (338.4, -7852.4) in TAXI, t 18 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 166 s
+GATE TAXICLEAR: FAIL (2)
+SHARD 1/4: 3 of 10 heavy jobs
