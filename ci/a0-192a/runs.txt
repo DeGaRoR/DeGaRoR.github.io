@@ -3,3 +3,4 @@ build|===== build exit 0
 2 FRAMECOST|exit 1|node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
 3 ROUNDTRIP|exit 1|node tools/_roundtrip_check.js --only trips:cub
 4 SHEDSHADOW|exit 1|node tools/run_gates.js --no-build --jobs=1 --verbose --only=SHEDSHADOW
+DONE
