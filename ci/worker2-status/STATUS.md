@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 12:12Z
+# WORKER-2 status, 2026-12-16 12:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **planes-genfuel-a**, started 11:03Z
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-set**, started 11:26Z: pilot-set (* Pilot): step 2: planes; 1244ffb74 = 1244ffb74db146a62cc8869ce15a74d84c1f6b40 (fix 2 on 191), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed: steps 1 (trace) and 2 (planes); 8a1e055f1 = 8a1e055f112916a1332dc87b85d0d7289ea4e66a (live 190), built in /
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -445,6 +444,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - DROPPED ground-refine-1 and cess-history-1: * World · map reds withdrew them (neither had started; they run on the box now).
 - DROPPED pl-hullover-1: * Perf Lead moved it to WORKER-1 (it had not started). After pilot-set comes the planes-genfuel-a rerun.
 - 12:00 QUEUED cabinfar-16 (* Planes · fleet fixes; A0 lands it at 16:30Z). It runs ALONE right after pilot-set (about 12:15Z), ahead of the genfuel-a rerun. A first push says so (b6ea5f37f).
+- pilot-set DONE 12:15. No flight was killed. Step 1 trace (1244ffb74): 4 STOPPED, 1 BROKEN (jodel w11 8/250). Step 2 planes: 8 STOPPED, 1 BROKEN (beaver w17). Step 3 live (8a1e055f1): no flight completed; 11 BROKEN and 3 "time t 1200" (chinook w17, cub w17, rufus w17), all with "no circle".
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -464,6 +464,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pilot-set | 12:14 | end | pilot-set (* Pilot): done; 1244ffb74 = 1244ffb74db146a62cc8869ce15a74d84c1f6b40 (fix 2 on 191), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed: steps 1 (trace) and 2 (planes); 8a1e055f1 = 8a1e055f112916a1332dc87b85d0d7289ea4e66a (live 190), built in /workspace/wt-freight (exit 0), never committed: step 3 (live); each: from flyDiy/, bash tools/_p_set.sh <what> (three flights at a time by itself; one log a flight in pset_<what>/, and its ALL.txt); the steps one after the other; no gate: a BROKEN line is a result, not a failure. A flight running over 25 min  |
 | pilot-plans | 10:49 | end | pilot-plans (* Pilot); A = 448e3adaedcb73c2179a67a1907998f0c41142f9 (448e3adae, "every plan, 10 % only"), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed; B = 368dfc2d8a319e887ac1bf8e63387b94b8df8a58 (368dfc2d8, "every plan, 12 % where needed"), built in /workspace/wt-freight (exit 0), never committed; each from flyDiy/: node --max-old-space-size=4096 tools/_p_plans.js > plans_X.log   (A: exit 1, 129 s; B: exit 1, 142 s; stderr in plans_X.err, 0 and 0 line(s)); then: diff <(grep '^PLAN' plans_a.log) <(grep '^PLAN' plans_b.log) > plans.diff   (diff exit 0); |
 | pilot-bowl-g1 | 10:58 | end | pilot-bowl-g1 (* Pilot): done; ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked; the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3), all on c727813c3424f54ce4b9fddcb19b20e003317c57; rows compared word for word, a gate at a time; verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT; ## step 1 gates: FINALCLEAR ONEWAYLAND PILOT STORY; ## step 1: 434 s, ===== EXIT 1 2026-12-16T10:17:13Z; ## step 2 gates: DESTTO; ## step 2: 1662 |
 | pilot-bowl9 | 10:17 | end | pilot-bowl9 (* Pilot): step 3; stopped there; ref a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), built in /workspace/wt (node tools/build.js from flyDiy/: exit 0 (syntax OK, see build.log)), never committed; step 3 only: 55b96b5420492c85bc7ec3d7b2daeaa0ae1387c7 (55b96b542, the old flare), its own checkout in /workspace/wtfix, built there (exit 0 (syntax OK, see build_old.log)), never committed; every step from flyDiy/ with node --max-old-space-size=4096, one at a time, cap 3600 s; --shard=4/6 and 5/6 as written; the full logs are stepN.log; verdicts from GATE lines only; a missing GATE  |
