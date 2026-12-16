@@ -1,0 +1,26 @@
+pilot-bvcut — WORKER-4
+ref 727c9d881c89975146c3fd9ce7ca2cfcf5f81c68 (checked with git rev-parse); build: node flyDiy/tools/build.js exit 0 (not committed)
+(flyDiy/) bash tools/_p_bv.sh -> p_bv_stdout.log; _p_bv.sh exit 0 . Its five logs (tools/_p_bv_out/*.log) are copied beside this file, each pushed as it finished.
+No log holds an error line. Lines below are copied from the logs (TAKE-OFF and LANDING of each; full logs beside).
+
+official_cut.log (9 lines):
+   official-cut | TAKE-OFF: 151 m, off at 28.8 m/s, 15 m up after 339 m; peaks so far: tail 0.87 C (366), fus 0.12 C (140), wire 0.10 T (351), wing 0.06 C (210), gear 0.02 C (446)
+   official-cut | LANDING: on the strip, 567 m in, sink 1.07 m/s, 1480 m left (STOPPED at 293 s, HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); peaks of the whole flight: tail 0.87 C (366), fus 0.19 C (460), wire 0.10 T (351), wing 0.08 C (158), gear 0.04 C (443)
+
+official_cut_max.log (9 lines):
+   official-cut-max | TAKE-OFF: 349 m, off at 33.3 m/s, 15 m up after 716 m; peaks so far: tail 0.82 C (352), fus 0.16 C (140), wire 0.14 T (350), wing 0.11 C (158), gear 0.03 C (443)
+   official-cut-max | LANDING: on the strip, 583 m in, sink 1.19 m/s, 1259 m left (STOPPED at 330 s, HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); peaks of the whole flight: tail 1.49 C (282), wire 0.42 T (281), fus 0.24 C (460), wing 0.17 C (158), gear 0.05 C (443)
+
+tile.log (9 lines):
+   tile | TAKE-OFF: 215 m, off at 29.6 m/s, 15 m up after 556 m; peaks so far: fus 0.24 C (375), tail 0.17 C (286), wing 0.07 C (141), wire 0.06 T (284), gear 0.03 C (358)
+   tile | LANDING: on the strip, 624 m in, sink 1.22 m/s, 1027 m left (STOPPED at 329 s, HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); peaks of the whole flight: fus 0.24 C (375), tail 0.23 C (241), wing 0.13 C (171), wire 0.07 T (239), gear 0.04 C (361)
+
+official_full.log (9 lines):
+   official-full | TAKE-OFF: 157 m, off at 29.0 m/s, 15 m up after 349 m; peaks so far: tail 0.92 C (366), wire 0.15 T (351), fus 0.11 C (462), wing 0.07 C (158), gear 0.02 C (443)
+   official-full | LANDING: on the strip, 570 m in, sink 1.01 m/s, 1471 m left (STOPPED at 291 s, HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); peaks of the whole flight: tail 0.92 C (366), fus 0.17 C (460), wire 0.15 T (351), wing 0.08 C (158), gear 0.04 C (443)
+
+official_full_max.log (9 lines):
+   official-full-max | TAKE-OFF: 350 m, off at 32.6 m/s, 15 m up after 762 m; peaks so far: tail 2.34 C (366), wire 0.35 T (351), fus 0.29 C (462), wing 0.13 C (158), gear 0.03 C (443)
+   official-full-max | LANDING: on the strip, 584 m in, sink 1.41 m/s, 1245 m left (STOPPED at 337 s, HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); peaks of the whole flight: tail 2.34 C (366), wire 0.35 T (351), fus 0.32 C (462), wing 0.19 C (189), gear 0.06 C (443)
+
+No gate run in this job, so no GATE lines.
