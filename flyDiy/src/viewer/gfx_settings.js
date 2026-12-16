@@ -526,9 +526,10 @@
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   // DEFAULTS-2: WHAT GOES WITH THE GROUND besides its program - the far rocks' map (render_world) and how deep the mud is drawn (pavement
-  // mudTier) follow the ground row: 'plain', 'lean' or 'full'. The textured ground is worn by two presets: each keeps what it had (current
-  // lean's, gamer full's); a custom mix by the preset it was built on
-  const groundTier = () => S.ground === 'plain' ? 'plain' : S.ground === 'lean' || (S.ground === 'v2c' && S.build !== 'gamer' && S.build !== 'ultra') ? 'lean' : 'full';
+  // mudTier) follow the ground row: 'plain', 'lean' or 'full'. The quick grounds (v2, v2b, v2c) take lean's on every preset but gamer and ultra, which
+  // keep full's: current and gamer as they were; retro lean's (A0, 16 Dec: plain had neither, and quick+ had brought full's unseen); a
+  // custom mix by the preset it was built on
+  const groundTier = () => S.ground === 'plain' ? 'plain' : S.ground === 'lean' || (/^v2/.test(S.ground) && S.build !== 'gamer' && S.build !== 'ultra') ? 'lean' : 'full';
   const PRESET_WHY = {
     laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
     potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
@@ -815,7 +816,7 @@
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
-        const plain0 = !!(sp.plain && sp.plain());
+        const plain0 = !!(sp.plain && sp.plain()), quick0 = !!(sp.v2 && sp.v2() >= 0);
         if (sp.plain) sp.plain(S.ground === 'plain');
         // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
         // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
@@ -823,7 +824,8 @@
           const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
           if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
         // PLAIN-TUFTS: the grass wears the ground as drawn (render_world groundMeanAt) - planted again when the plain ground comes or goes
-        if (sp.plain && !!sp.plain() !== plain0 && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
+        // (and when the quick grounds come or go: the bog's pools are drawn or not, render_world poolAt)
+        if ((sp.plain && !!sp.plain() !== plain0 || sp.v2 && (sp.v2() >= 0) !== quick0) && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();

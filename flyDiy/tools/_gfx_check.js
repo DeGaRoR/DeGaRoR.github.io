@@ -514,7 +514,7 @@ console.log('GATE GFX');
     ['(frame rate)', 30,        30,         30,         30,         30,         'auto',     'G1295'],
     ['(road and runway detail)', 'min', 'min', 'min',   'min',      'min',      'full',     'the user 16 Dec: minimal up to gamer, full on ultra'],
     ['(strip bump detail)', 'x4', 'x4',     'x4',       'x2',       'x1',       'x1',       'WS-298'],
-    ['(far rocks and mud)', 'plain', 'plain', 'full',   'lean',     'full',     'full',     'current and gamer as before 16 Dec; retro as live since 16 Dec'],
+    ['(far rocks and mud)', 'plain', 'plain', 'lean',   'lean',     'full',     'full',     'current and gamer as before 16 Dec; retro: A0 16 Dec, the user still to confirm it on the pictures'],
   ], TIERS = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];
   // the rows no preset sets: one default for everyone
   const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
