@@ -1,0 +1,8 @@
+GATE LIGHTSETUPS
+   -- session: 14 scene/setup pairs, 1312 s
+  FAIL 1 session: every light setup made is on the list (12 of 14)
+         NOT ON THE LIST: world 0.1.10.1.0.1.0.0.0.0.0.0.0, first at "in flight, shadows off", 80 programs; the lights standing: 1 x Hemisphere (no name), 1 x Directional (no name), 1 x Point premises:lamp0, 1 x Point premises:lamp1, 1 x Point premises:lamp2, 1 x Point premises:lamp3, 1 x Point premises:lamp4, 1 x Point premises:lamp5, 1 x Point premises:lamp6, 1 x Point premises:lamp7, 1 x Spot craft, 2 x Point craft
+         NOT ON THE LIST: shadow pass 0.1.10.1.0.1.0.0.0.0.0.0.0, first at "in flight, shadows on again", 12 programs; the lights standing: none named
+  ok   2 session: every listed setup was made
+  ok   3 the control: a stray light in the shed is caught by name (0.1.4.6.0.0.0.0.1.0.5.0.0)
+GATE LIGHTSETUPS: FAIL
