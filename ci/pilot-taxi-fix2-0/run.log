@@ -74,3 +74,21 @@ PHASE HOLD t 397 along 110.5 across -0.0 speed 0.28 hdg-off 1 pitch 1.6 thr 0.00
 PHASE ROLL t 399 along 110.5 across -0.0 speed 0.00 hdg-off 1 pitch 1.7 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
 PHASE LIFTOFF t 410 along 250.5 across 0.1 speed 22.57 hdg-off -1 pitch 2.8 thr 1.00 dr -0.07 br [0,null,null] de 0.24
 RESULT ../builds/player/chinook_modified_2026-12-04.json HOME > w11 8/70: LIFTED OFF t 410 prop strike false lowest pitch -1.7 across 0.1 broken 0
+=== 10 Tiger Moth-alike 8/70
+PHASE TAXI t 0 along 1535.6 across 202.4 speed 0.00 hdg-off -96 pitch 8.8 thr 0.00 dr 0.00 br [0,null,null] de 0.02
+PHASE STOP t 224 along 111.5 across -0.0 speed 1.75 hdg-off -0 pitch 9.0 thr 0.00 dr 0.00 br [0.29,null,null] de 0.32
+PHASE HOLD t 225 along 111.0 across -0.0 speed 0.18 hdg-off -0 pitch 8.9 thr 0.00 dr 0.00 br [0.7,null,null] de 0.72
+PHASE LINEUP t 227 along 111.0 across -0.0 speed 0.00 hdg-off -0 pitch 9.0 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 237 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 273 along 153.7 across -1.6 speed 4.39 hdg-off -0 pitch 8.5 thr 0.09 dr 0.02 br [0,null,null] de 0.30
+PHASE HOLD t 275 along 158.4 across -1.1 speed 0.24 hdg-off 161 pitch 8.4 thr 0.00 dr -0.61 br [0.7,null,null] de 0.72
+PHASE LINEUP t 277 along 158.4 across -1.1 speed 0.00 hdg-off 161 pitch 8.5 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 281 along 163.7 across 0.1 speed 3.30 hdg-off -4 pitch 8.5 thr 0.48 dr 0.26 br [0,null,null] de 0.30
+PHASE HOLD t 282 along 166.3 across 0.3 speed 0.19 hdg-off 172 pitch 8.4 thr 0.00 dr -0.57 br [0.7,null,null] de 0.70
+PHASE ROLL t 284 along 166.3 across 0.3 speed 0.01 hdg-off 172 pitch 8.5 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 297 along 321.5 across -1.1 speed 22.93 hdg-off 2 pitch 7.4 thr 1.00 dr -0.29 br [0,null,null] de 0.15
+RESULT ../builds/candidates/tigermoth_2026-10.json HOME > w11 8/70: LIFTED OFF t 297 prop strike false lowest pitch 7.2 across -1.1 broken 0
+=== 12 DC-3-alike 8/70
+PHASE STOPPED t 0 along 1538.0 across 205.8 speed 0.00 hdg-off -96 pitch 9.1 thr 0.00 dr 0.00 br [0.25,null,null] de 0.02
+SAID t 0 strip-too-short: Cabin Lake Meadow has 235 m of strip for a 418 m landing run (and a 358 m take-off) - not going there
+RESULT ../builds/candidates/dc3_2026-10.json HOME > w11 8/70: GAVE UP t 60 prop strike false lowest pitch 9.1 across 205.8 broken 0
