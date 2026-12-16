@@ -1,6 +1,6 @@
-2026-12-16T06:31:04Z
-RUNNING: a0-189a step 3 (FRAMECOST --jobs=1 on b) since 06:30:23Z
-QUEUE PLACES: 1 a0-189a (running) / 2 cabinfar-7 steps 3-4 / 3 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 4 cabindraws-6 / 5 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
+2026-12-16T06:46:29Z
+RUNNING: cabinfar-7 step 3 (b 6b7dcb18e, one gate per call, each pushed as it ends) since 06:39:25Z
+QUEUE PLACES: 1 cabinfar-7 steps 3-4 (running; 1 of 15 gates ended) / 2 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 3 cabindraws-6 / 4 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 engunits-ab-1 part 2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -51,3 +51,4 @@ Finished jobs:
 - cabindraws-5 CLOSED 05:47Z: parts 1+2 pushed; part 3 dropped by fleet fixes -> cabindraws-6
 - tree-sheets-1 step 1 (N c82decb93) 06:09Z, pushed: NO VERDICT (the tool's own 2400 s cap, no GATE line); rows T1-T5 ok, P1 FAIL, P2-P3 ok
 - tree-sheets-1 CLOSED 06:30Z: step 1 only (NO VERDICT, own cap); steps 2-4 dropped by the owner -> tree-sheets-2
+- a0-189a (b 259a9552f / m 3edb8d736) DONE 06:47Z: b UISMOKE FAIL (stops at app.js:22217), PARTS FAIL (2), ENGUNITS PASS 49/49, FRAMECOST FAIL (16); m PARTS same 2 rows, UISMOKE PASS
