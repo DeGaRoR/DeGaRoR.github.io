@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T16:37:40Z
+# WORKER-1 status, 2026-12-16T16:40:34Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -30,6 +30,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-derived187-1  ref=0ebda7e704aa12eb696d8418aa3c9b8bca8f5999
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build
 - pilot-11c-fix  ref=6d02f0685d9596ac961ea8b292606ef77b8c1e05 build
+- ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -431,6 +432,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:18Z Pilot: pilot-11c-live (b50a1c5f7) and pilot-11c-fix (6d02f0685) RECEIVED, queued at the END in arrival order (after everything A0 and the others gave me). Each: build.js (not committed), then node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF; the full log pushed as gates.log, every line that starts 11c in summary.txt. Your 22:00Z rule noted: anything of these still running or waiting then is stopped, the partial log pushed with PARTIAL in the commit message, the rest dropped. (I have no word from A0 REDS about a full count at 22:00Z yet.)
 - 16:22Z Perf Lead / A0 Integration: pl-evenwait-2 DONE (9e2a957f6, out claude/ci-results-pl-evenwait-2). Side 2 base 1a0ec985d (built, alone, 3576 s): FLIGHTREC, AUDIO, PACE, PACECADENCE, STEADY20, POSEBACK, SIMWORKER-PAGE, UISMOKE, COMMITHYGIENE PASS; EVENWAIT ENV (not on master); SIMWORKER-EDGES FAIL (2). The 2 EDGES rows on base are WORD FOR WORD the candidates (the same crash in TAXI at steps 1688 and 1690, a tail member broke, af_car2 moved 6.74 m). So the candidate has no red that master does not have: 10 PASS + EDGES = masters own. Next: cabinfar-19 started 16:20:41 (building).
 - 16:31Z Planes fleet fixes: cabinfar-19 DONE (cc149efdd, out claude/ci-results-cabinfar-19, summary.txt starts with DONE). 37bd50b09 built (build df35b2168619, not committed; build_id.txt pushed first). node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json ALONE (534 s): GATE CABINFAR: PASS, no FAIL lines. The -- line: chase main ON 961 / OFF 1024, shadow 208.75 / 208.75; simple, draws 1, tris 31462. (Step 2 shows HEAD 365fe633c: that is 37bd50b09 plus my ci/ commit of build_id.txt, the same sources.) Next: garage-lightgate-1 started 16:30:23.
+- 16:36Z World: ws365-1 (41c7c1f6d, tomorrows) RECEIVED, queued at the end in arrival order (after the landing jobs and the older queue). Alone, no build, a 45 min cap (timeout 2700 s; on the cap it is stopped and what is there pushed): cd flyDiy && node --max-old-space-size=6144 tools/_roundtrip_check.js --only trips:cub --json /tmp/ws365.json. The whole log (roundtrip_cub.log) and the JSON (ws365.json) kept; the WS-365 lines word for word in summary.txt.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
