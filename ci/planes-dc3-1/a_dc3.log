@@ -1,0 +1,8 @@
+12 {"wind":0,"outcome":"completed","sink":0.96,"run":580,"V":33.2,"nzPeak":1.56}
+12 {"wind":1,"outcome":"completed","sink":0.46,"run":526,"V":33.1,"nzPeak":1.33}
+12 {"wind":2,"outcome":"completed","sink":0.2,"run":477,"V":33.1,"nzPeak":1.23}
+12 {"wind":3,"outcome":"completed","sink":0.55,"run":426,"V":33,"nzPeak":1.27}
+12 {"wind":4,"outcome":"completed","sink":0.42,"run":382,"V":33,"nzPeak":1.22}
+12 {"wind":5,"outcome":"completed","sink":0.57,"run":341,"V":33,"nzPeak":1.28}
+12 DC-3-alike limit sink 2.869
+WHY DONE

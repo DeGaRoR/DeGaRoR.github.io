@@ -1,0 +1,5 @@
+job: planes-dc3-1 (* Planes); a 5c93fd87c in /workspace/wt-b2 (node tools/build.js, never committed), m fc58d4cca in /workspace/wt-m133
+each side's flyDiy: node tools/_scratch_why.js <out>/<side>_dc3.json 12 > <out>/<side>_dc3.log
+node v22.23.5
+LIGHT LANE: beside pilot-least-g1 (running since 06:16:41, over an hour), in /workspace/wt-b2 + /workspace/wt-m133, at A0 Integration's word
+a build exit 0
