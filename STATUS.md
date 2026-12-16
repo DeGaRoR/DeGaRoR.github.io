@@ -1,50 +1,23 @@
-2026-12-16T01:03:56Z
+2026-12-16T01:04:12Z
 RUNNING: RUNNING: engunits-e0-3 since 01:01Z (step 1 page run.sh) + pilot-t42f-td shard 1 since 00:29Z (light, node)
 QUEUE PLACES: QUEUE PLACES: 1 engunits-e0-3 s2+s3 / 2 engunits-ab-1 p1 / 3 gaugecull-b5 b2+counts / 4 gaugecull-m5 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5 / 15 pilot-ls4-tow2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-Note 15:35Z: the disk allowance ran out with full checkouts (3.8 GB each); worktrees are now sparse (flyDiy/ only, + ci/ for engunits) and made just before each job. No job lost.
-Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 is 11 other gates on 77df17245, so b6 does not replace it: b5 batch 2 runs right beside b6 (owner's word).
-Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 17:37Z) from page-in-node light jobs beside page gates. Rule from now: a light job that loads the game page (draw_why, cabin_draws, probes with pages) only runs beside a heavy job when the box has > 7 GiB free and the heavy job is not a page gate; both killed runs are re-run (NOCONES alone as townppl1 batch 4b; draw-who-1 before draw-why-2).
 - 18:5xZ A0 Integration: deform-ws189-card (a7d44154d) then deform-ws189-master (c1d0e0def) taken over from WORKER-1, right after engunits-e0-2, back to back; the full 7 calls + step 8 copied from WORKER-1's STATUS.md (67 gates, no build). Placed AHEAD of engunits-ab-1, which * Livery relayed as 'A0: right after e0-2': A0 can swap them.
 - * World · piers: new refs before start (same commands, places, out branches): draw-who-1 -> e07f03282 (no other page beside it, 45 min stop); progsort-p1 -> f51c8d720 (exact SHA as sent; the branch tip is its (built) commit 4c174a65e, the job builds anyway).
-- 19:2xZ A0 Integration: new order (below), replacing its 18:5xZ order. pilot-t42f-td is paused (SIGSTOP) while a batch with a page-opening gate runs (first: engunits-e0-2 step 3).
 - A0 Assist, a0-182cb and a0-182d: NOT DONE: steps "commit the built files" and "push the NEW branch claude/a0-cand-182c / -182d". My standing orders from my user: push ONLY to claude/ci-results-<id>, and a build is never committed. A peer cannot widen that. What I do instead: build in the tree (uncommitted), give the build id and sha256 of every built file, run the asked gates on that uncommitted built tree, push results to claude/ci-results-a0-182cb / -182d. The candidate commit must be made by a session allowed to push it.
-- cabinfar-5: its run on fd76874b0 was STOPPED at 20:29:49Z (about 30 s in) for the urgent a0 jobs; that ref is replaced by 5f8ed6f53 (fleet fixes, build first), which runs in cabinfar-5's place. Nothing pushed from the stopped run.
 - fleet fixes: gaugecull-b5 batch 2 + two cabin_draws counting runs (5f8ed6f53's tool) after it; cabindraws-5 part 3 cabin tree -> 5f8ed6f53 (build first).
 - * Livery relays A0 (21:30): engunits-e0-3 takes engunits-ab-1's place; ab-1 part 1 right after.
 - ORDER (A0 21:40 relayed by * World · piers): tree-sheets-1 after every a0- job and engunits-e0-3, before draw-who-1 and progsort-p1. So e0-3 moves up ahead of draw-who-1 too. Order: a0-182d, cabinfar-5, gaugecull-b5 b2, gaugecull-m5, engunits-e0-3, tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card, -master, engunits-ab-1 p1, floatkit-2, beta-boatlab-1, cabindraws-5 p3, ab-1 stills, ws332 b5, m5.
 - Pilot: pilot-ls4-a and -tow REPLACED before start by pilot-ls4-a2 / -tow2 (f0ee5571d).
 - ORDER (A0 22:50 relayed by * Livery): a0- jobs, cabinfar-5, engunits-e0-3, engunits-ab-1 part 1, gaugecull-b5 batch 2, gaugecull-m5, then the rest as they stood (tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card/-master, floatkit-2, ...). Push e0-3 step 1 before its gates.
-- pilot-t42f-td shard 1: ALIVE, NOT dead: frozen with SIGSTOP since 19:16:45Z under A0's rule (light job paused beside any page-opening gate; every job since has opened the page). It had 2.5 min of CPU before that; shard 0 needed 61 min. It resumes (SIGCONT, no rerun) at the first heavy job that opens no page: engunits-ab-1 part 1 in A0's order. If A0 wants it sooner (hotfix 185 waits on it, says Pilot), A0 says so.
 - Pilot: pilot-ls4-a2 DROPPED (flown on the box; never started here). pilot-ls4-tow2: last, only if nothing better.
-- A0 23:55 (relayed by Pilot): pilot-t42f-td shard 1 resumes as soon as a0-184e ended, ahead of cabinfar-5. RESUMED (SIGCONT, same process) at 22:51:23Z, beside a0-184d step 3; memory guard pauses it below 3 GiB available.
 - ~00:20Z 16 Dec: THE CONTAINER RESTARTED; every running process ended (no kill of mine). Cut: a0-185a step 4 (BETA on m, 6 min in) and pilot-t42f-td shard 1 (it had run 22:51-00:00Z). Both run again from the start: a0-185a step 4 first (alone), then a0-gr185; t42f shard 1 restarts from the beginning in the light lane once BETA is done. The cut logs are kept as *_cut_by_restart.*.
 - 00:5xZ A0 (relayed by fleet fixes): cabinfar-5 right after a0-gr185, ahead of any new a0 job. That conflicts with A0 23:55 (relayed by Pilot: t42f shard 1 ahead of cabinfar-5). Both kept: cabinfar-5 started at once and pilot-t42f-td shard 1 KEEPS RUNNING beside it (not paused this time), with the memory guard (t42f stops below 3 GiB available). A0 can say which one should wait.
 
-- gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
-- a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
-- fwide3: dropped unrun, replaced by fwide4 (owner's word)
-- pilot-w11: exit 0, the OLD side (tools_old) threw STALE CORE in both passes, NEW side printed. Pushed.
-- a0-drive2: VEHICLE, DRIVE-TRIP, CARS PASS; TOW FAIL (ALTIPORT, same row as master a0-181m). Pushed.
-- pilot-w2why: exit 0, 16 lines, pushed.
-- boatlab-gates-1: b BOATLAB NO VERDICT (prints 'GATE BOATLAB PASS' without colon, 78 ok 0 failed), PARTS FAIL, BUILT PASS, COMMITHYGIENE PASS; m PARTS FAIL; PARTS FAIL rows identical (1672 vs 1695 both). Pushed.
-- engunits-e1-2 smoke part: smoke exit 0, GATE ENGUNITS: PASS (--no-ab). Pushed as partial; full run queued.
-- ring-census (9a82c2cff): DONE, 7 viewpoints x 3 tolerances, 13 s. Pushed.
-- pilot-t42-ws333: GATE TDLINE: PASS (row E). Pushed.
-- boatlab-gates-2 (291d348ac): BOATLAB, BUILT, COMMITHYGIENE all PASS. Pushed.
-- pilot-w11b: exit 0, OLD all + SOLIDS printed, no throw. Pushed.
-- planes-ws347-tow, planes-matshare-1: dropped unrun at the owner's word (WORKER-4 runs them)
-- a0-181v: ARCHETYPES FAIL on master, the same 4 rows as a0-181b (all four fail on master too). Pushed.
-- draw-why-1: DRAW_WHY_OK, 22 min, box peak 11.2 GiB. Pushed. draw-why-2 released.
-- engunits-e1-2: smoke exit 0, GATE ENGUNITS: PASS (--no-ab); stills: ui exit 0, 6 still runs exit 6 (15 views 'cut off at the edge', *_FAIL.png pushed). Pushed.
-- floatkit-3: STARTER PASS, FLOATKIT FAIL (threw: unresolved engPreset continental O-200); flights_1 DONE (3 rows). Pushed. (fk3 tree kept for floatkit-2 b side)
-- pilot-land1way: exit 0, 160-line table. Pushed.
-- pilot-ts2: exit 0, 106 lines. Pushed.
-- cabindraws-5 parts 1+2: 4 runs exit 0, 4 JSON pushed; part 3 queued.
-- draw-who-1 (d1c94183b): NO VERDICT, killed by the memory limit at 17:37Z (my scheduling); re-run queued.
+- (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
 - fwide4: part1 9 PASS + COVERBLOCKS FAIL; FRAMECOST branch FAIL (16), master FAIL (18): 16 same, 2 master-only (taxi/tris.main cub+cessna). Pushed, fwide4 DONE.
 - progsort-u1: PROGSORT PASS, PROGSORT-SELFTEST PASS. Pushed.
