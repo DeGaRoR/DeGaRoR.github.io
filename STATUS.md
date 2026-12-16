@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T16:40:34Z
+# WORKER-1 status, 2026-12-16T16:44:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -433,6 +433,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:22Z Perf Lead / A0 Integration: pl-evenwait-2 DONE (9e2a957f6, out claude/ci-results-pl-evenwait-2). Side 2 base 1a0ec985d (built, alone, 3576 s): FLIGHTREC, AUDIO, PACE, PACECADENCE, STEADY20, POSEBACK, SIMWORKER-PAGE, UISMOKE, COMMITHYGIENE PASS; EVENWAIT ENV (not on master); SIMWORKER-EDGES FAIL (2). The 2 EDGES rows on base are WORD FOR WORD the candidates (the same crash in TAXI at steps 1688 and 1690, a tail member broke, af_car2 moved 6.74 m). So the candidate has no red that master does not have: 10 PASS + EDGES = masters own. Next: cabinfar-19 started 16:20:41 (building).
 - 16:31Z Planes fleet fixes: cabinfar-19 DONE (cc149efdd, out claude/ci-results-cabinfar-19, summary.txt starts with DONE). 37bd50b09 built (build df35b2168619, not committed; build_id.txt pushed first). node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json ALONE (534 s): GATE CABINFAR: PASS, no FAIL lines. The -- line: chase main ON 961 / OFF 1024, shadow 208.75 / 208.75; simple, draws 1, tris 31462. (Step 2 shows HEAD 365fe633c: that is 37bd50b09 plus my ci/ commit of build_id.txt, the same sources.) Next: garage-lightgate-1 started 16:30:23.
 - 16:36Z World: ws365-1 (41c7c1f6d, tomorrows) RECEIVED, queued at the end in arrival order (after the landing jobs and the older queue). Alone, no build, a 45 min cap (timeout 2700 s; on the cap it is stopped and what is there pushed): cd flyDiy && node --max-old-space-size=6144 tools/_roundtrip_check.js --only trips:cub --json /tmp/ws365.json. The whole log (roundtrip_cub.log) and the JSON (ws365.json) kept; the WS-365 lines word for word in summary.txt.
+- 16:44Z (the line above marked 16:36Z was really 16:40Z.) Garage: garage-lightgate-1 (ff1997257) running since 16:30Z. RUN 1 --page=story (259 s): GATE LIGHTSETUPS: FAIL, 2 lines word for word: FAIL story: the opening film: it was not prepared or not played: this page proves nothing / FAIL 1 story: every light setup made is on the list (3 of 6). RUN 2 --page=potato (255 s): GATE LIGHTSETUPS: FAIL, 1 line: FAIL 1 potato: every light setup made is on the list (3 of 6) (ok 2 potato: every listed setup was made). RUN 3 --page=session running, about 16:44Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
