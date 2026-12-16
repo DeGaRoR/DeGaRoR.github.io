@@ -1871,7 +1871,7 @@ function makePilot(sim, def, world, opts) {
   // start, flown down as a spiral (BOWL_G of slope) whose last turn clears the ground and the trees all round - the side, the distance
   // and the radius (from the one this aeroplane turns at its slow approach speed, 1.25 x) that clear by the most. It arrives over the rim, circles
   // down inside and rolls out on the short final (flyBowl, below). Null: the final is clear, or nothing fits (flown as before)
-  const BOWL_G = 0.10, BOWL_G2 = 0.14;   // the last turn's slope; the turns' above it
+  const BOWL_G = 0.10, BOWL_G2 = 0.10;   // the last turn's slope; the turns' above it (0.14 was more than the Cub holds at idle: 29 m/s and 100 m wide of the circle)
   // ...SLOW AND BANKED (A0 16 Dec: 8 m over the ground at w11 on the Cessna's 250 m circle is none in wind): the circle is flown at the approach
   // speed itself with the landing flap coming out, at 26 deg of bank (the stall 5 % up, the approach speed still 1.2 x it), on the radius that
   // speed turns WITH THE DAY'S WIND behind it. BOWL_CL is the room asked of a circle: one with less is taken only when none has it
@@ -3899,7 +3899,7 @@ function makePilot(sim, def, world, opts) {
       B.left = left;
       const lead = 4 * Math.max(Vg, 8) / B.R;
       const hT = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
-      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -(A.descHoldVs ?? 6), ias: B.n == null ? VTurnLeg() : vD, bank: BOWL_BANK });
+      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -Math.max(1.5, 1.4 * BOWL_G * Math.max(V, 10)), ias: B.n == null ? VTurnLeg() : vD, bank: BOWL_BANK });
       const phA = a + B.sg * 2 * Math.max(Vg, 8) / B.R, ux = CORE_MATH.cos(phA), uz = CORE_MATH.sin(phA), kR = clamp(3 * (rr - B.R) / B.R, -1, 1);
       SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux);
       flapTgt = B.n != null && FS && V < 1.3 * vD ? (B.n > 1 ? (FS.to ?? 0) : Math.max(FS.to ?? 0, 0.6 * (FS.ldg ?? 1))) : 0;
