@@ -1,0 +1,9 @@
+job: edges-hand-2
+sha: 79dcde03374b9819429d55db0b0af8bbb8d175ff (ref B; ref A 4fb94fe2fd875a2290ccdb6d39a4769bac247691 differs only by tools/_wip/cars_study.js)
+start: 2026-12-16T07:57:02Z
+end: 2026-12-16T08:39:23Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+build: (flyDiy/) node tools/build.js (not committed)
+steps (flyDiy/): 1 node tools/_simworker_edges_check.js --builds=cessna ; 2 node tools/_wip/cars_study.js . study.json (study.json copied beside step2.log) ; 3 node tools/_simworker_edges_check.js --builds=cub ; each 2>&1
+step 2 ran with no other job of the owner beside it; WORKER-4's light lane (another owner's single node process) may have run beside it
