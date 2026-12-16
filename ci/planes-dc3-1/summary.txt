@@ -1,4 +1,4 @@
-planes-dc3-1: side a 5c93fd87c (built here), side m fc58d4cca. side a
+planes-dc3-1: side a 5c93fd87c (built here), side m fc58d4cca. done
 
 == a_dc3.log (exit 0), every line:
   12 {"wind":0,"outcome":"completed","sink":0.96,"run":580,"V":33.2,"nzPeak":1.56}
@@ -9,3 +9,15 @@ planes-dc3-1: side a 5c93fd87c (built here), side m fc58d4cca. side a
   12 {"wind":5,"outcome":"completed","sink":0.57,"run":341,"V":33,"nzPeak":1.28}
   12 DC-3-alike limit sink 2.869
   WHY DONE
+
+== m_dc3.log (exit 0), every line:
+  12 {"wind":0,"outcome":"completed","sink":0.44,"run":577,"V":33,"nzPeak":1.33}
+  12 {"wind":1,"outcome":"completed","sink":0.34,"run":521,"V":32.9,"nzPeak":1.23}
+  12 {"wind":2,"outcome":"completed","sink":0.49,"run":471,"V":32.9,"nzPeak":1.25}
+  12 {"wind":3,"outcome":"completed","sink":0.69,"run":423,"V":32.9,"nzPeak":1.34}
+  12 {"wind":4,"outcome":"completed","sink":0.77,"run":378,"V":32.9,"nzPeak":1.38}
+  12 {"wind":5,"outcome":"completed","sink":0.8,"run":337,"V":32.9,"nzPeak":1.4}
+  12 DC-3-alike limit sink 2.864
+  WHY DONE
+
+DONE

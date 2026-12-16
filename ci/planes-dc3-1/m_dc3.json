@@ -1,0 +1,56 @@
+{
+ "12": {
+  "name": "DC-3-alike",
+  "limitSink": 2.864,
+  "rows": [
+   {
+    "wind": 0,
+    "outcome": "completed",
+    "sink": 0.44,
+    "run": 577,
+    "V": 33,
+    "nzPeak": 1.33
+   },
+   {
+    "wind": 1,
+    "outcome": "completed",
+    "sink": 0.34,
+    "run": 521,
+    "V": 32.9,
+    "nzPeak": 1.23
+   },
+   {
+    "wind": 2,
+    "outcome": "completed",
+    "sink": 0.49,
+    "run": 471,
+    "V": 32.9,
+    "nzPeak": 1.25
+   },
+   {
+    "wind": 3,
+    "outcome": "completed",
+    "sink": 0.69,
+    "run": 423,
+    "V": 32.9,
+    "nzPeak": 1.34
+   },
+   {
+    "wind": 4,
+    "outcome": "completed",
+    "sink": 0.77,
+    "run": 378,
+    "V": 32.9,
+    "nzPeak": 1.38
+   },
+   {
+    "wind": 5,
+    "outcome": "completed",
+    "sink": 0.8,
+    "run": 337,
+    "V": 32.9,
+    "nzPeak": 1.4
+   }
+  ]
+ }
+}
