@@ -1,0 +1,10 @@
+job: engunits-ab-1
+sha: f3c8796cc90b9e33fb74bb1329d463da819deebf (checked with git rev-parse: f3c8796cc90b9e33fb74bb1329d463da819deebf)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: part 1 done: SELF PASS, AB 49/49 identical, COOL PASS x2, ENGUNITS PASS; part 2 queued
+
+[part1]
+start 2026-12-16T01:27:13Z
+cmd: bash ci/engunits-ab/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-ab-1 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3
+end 2026-12-16T01:46:32Z rc=0
+

@@ -1,0 +1,15 @@
+job engunits-ab-1 @ f3c8796cc90b9e33fb74bb1329d463da819deebf — PARTIAL: part 1 done: SELF PASS, AB 49/49 identical, COOL PASS x2, ENGUNITS PASS; part 2 queued
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+engunits-ab-1 PARTIAL: part 1 DONE (all exit 0); part 2 (stills, low priority, not beside page gates) queued.
+Ref f3c8796cc90b9e33fb74bb1329d463da819deebf (claude/ci/engunits-ab-1), no build; base master 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3.
+Part 1: bash ci/engunits-ab/run.sh <out> 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 from the repo root, 01:27:13Z-01:46:32Z, exit 0, beside pilot-t42f-td shard 1 (node only). Outputs in out/ (ab.log, self.log, cool_base.log, cool_head.log, engunits.log, parts.txt, base_tree.txt).
+self.log: "SELF: PASS, the same plane twice is identical and 1 mm shows" (its one DIFF row is the CONTROL that must differ: "DIFF  CONTROL Cub stabiliser span +1 mm (must DIFFER) ...").
+ab.log: "AB: 49 of 49 identical (36 official planes + 13 engine layouts)"; no DIFF or BROKE row.
+cool_base.log: GATE COOL: PASS. cool_head.log: GATE COOL: PASS. engunits.log: GATE ENGUNITS: PASS.
+parts.txt: self, ab, cool_head, cool_base, engunits all "exit 0". base_tree.txt: dev.html, index.html, sw.js, version.json "not linked (differs)"; base 2d66eb3ff head f3c8796cc.
+
+==== part1 ====
+(no gate sections: probe output, see the log)
+

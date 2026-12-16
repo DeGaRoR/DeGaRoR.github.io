@@ -1,0 +1,6 @@
+same  Cub twice  436 meshes, 356943 triangles, 97 nodes
+same  Cessna floats twice  536 meshes, 491209 triangles, 134 nodes
+same  Super Petrel twice  568 meshes, 465161 triangles, 184 nodes
+DIFF  CONTROL Cub stabiliser span +1 mm (must DIFFER)  spec def geom  meshes: edStabSkinR 3->3, edSurf_elevR 3->3, edHinge_elevR_metal 1->1, edStabSkinL 3->3, edSurf_elevL 3->3, edHinge_elevL_metal 1->1, edHinge_edStabSkinR_metal 1->1, edHinge_edStabSkinL_metal 1->1
+
+SELF: PASS, the same plane twice is identical and 1 mm shows

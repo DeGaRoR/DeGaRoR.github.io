@@ -1,0 +1,51 @@
+same  #1 Piper Cub  436 meshes, 356943 triangles, 97 nodes
+same  #2 Jodel D112  439 meshes, 342231 triangles, 115 nodes
+same  #8 Chinook  191 meshes, 351333 triangles, 99 nodes
+same  #9 Stearman-alike  420 meshes, 429825 triangles, 157 nodes
+same  #10 Tiger Moth-alike  326 meshes, 436593 triangles, 151 nodes
+same  #12 DC-3-alike  692 meshes, 796071 triangles, 140 nodes
+same  #25 PA-18 on floats  443 meshes, 338271 triangles, 122 nodes
+same  #41 Super Petrel LS  612 meshes, 470215 triangles, 184 nodes
+same  #47 Carbon Cub SS  442 meshes, 381078 triangles, 95 nodes
+same  #50 Cessna 172  563 meshes, 489748 triangles, 117 nodes
+same  #53 Ruckus Solo 103  291 meshes, 279525 triangles, 93 nodes
+same  #54 Ruckus Back-Country  314 meshes, 280931 triangles, 93 nodes
+same  #61 Electric trainer  290 meshes, 331687 triangles, 115 nodes
+same  #85 Archaeopteryx-alike  185 meshes, 208313 triangles, 137 nodes
+same  #97 LS4-alike  287 meshes, 207931 triangles, 110 nodes
+same  #6 Twin busher floats 4b  422 meshes, 446201 triangles, 158 nodes
+same  #13 STOL Cub  353 meshes, 335181 triangles, 97 nodes
+same  #17 ugly bi  466 meshes, 393605 triangles, 161 nodes
+same  #18 mosquito  421 meshes, 350845 triangles, 111 nodes
+same  #21 pusherLight  404 meshes, 301971 triangles, 93 nodes
+same  #22 twinBoomFail  327 meshes, 292443 triangles, 141 nodes
+same  #23 B-ITES  457 meshes, 335983 triangles, 107 nodes
+same  #27 Ultralight twin on floats  428 meshes, 332709 triangles, 123 nodes
+same  #26 Client Cub  436 meshes, 356943 triangles, 97 nodes
+same  #57 PC-6 Turbo Porter  537 meshes, 370267 triangles, 124 nodes
+same  #58 PC-6 on Wiplines  552 meshes, 402277 triangles, 152 nodes
+same  #102 Beaver  509 meshes, 410247 triangles, 111 nodes
+same  #104 Lazair  189 meshes, 233831 triangles, 97 nodes
+same  #103 Christen Eagle  427 meshes, 358670 triangles, 143 nodes
+same  #105 Mini-Max  191 meshes, 255115 triangles, 89 nodes
+same  #106 Spitfire (WIP)  474 meshes, 367757 triangles, 113 nodes
+same  #107 Chinook STOL  182 meshes, 269789 triangles, 102 nodes
+same  #108 Garage Touring Prototype  518 meshes, 352027 triangles, 107 nodes
+same  #109 PA-28 Cherokee  526 meshes, 368003 triangles, 115 nodes
+same  #110 Pipistrel Starter  333 meshes, 285401 triangles, 113 nodes
+same  #111 Risen  477 meshes, 319489 triangles, 82 nodes
+same  layout back  533 meshes, 487457 triangles, 130 nodes
+same  layout double pylon on the wing  515 meshes, 477725 triangles, 130 nodes
+same  layout pylon on the wing  515 meshes, 477713 triangles, 134 nodes
+same  layout pylon on the fuselage  515 meshes, 477725 triangles, 130 nodes
+same  layout wing pair  572 meshes, 556931 triangles, 133 nodes
+same  layout wing pair on its skin, lifted  576 meshes, 569627 triangles, 133 nodes
+same  layout rear fuselage stubs  574 meshes, 569723 triangles, 131 nodes
+same  layout push-pull  572 meshes, 565875 triangles, 133 nodes
+same  layout three  608 meshes, 631525 triangles, 140 nodes
+same  layout tandem  523 meshes, 537697 triangles, 133 nodes
+same  layout four  644 meshes, 697247 triangles, 139 nodes
+same  layout fin  536 meshes, 491997 triangles, 129 nodes
+same  layout fin, nacelle  536 meshes, 491997 triangles, 129 nodes
+
+AB: 49 of 49 identical (36 official planes + 13 engine layouts)
