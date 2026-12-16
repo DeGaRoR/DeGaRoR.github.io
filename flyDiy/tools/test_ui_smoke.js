@@ -257,6 +257,13 @@ const THREE = {
   Scene: class { constructor(){ this.children=[]; } add(){} remove(){} },
   Color: class { constructor(){} setHex(){return this;} lerp(){return this;} get r(){return 0;} get g(){return 0;} get b(){return 0;} },
   Vector2: class { constructor(x = 0, y = 0) { this.x = x; this.y = y; } },
+  // WS-299: the gauge cull keeps one at module scope (app.js gcS) and measures each gauge's parts with it. The real
+  // arithmetic, for a matrix that has elements; the stub's own matrices have none, and leave it where it is.
+  Sphere: class { constructor(c, r = -1) { this.center = c || vec(); this.radius = r; this.center.length = function () { return Math.hypot(this.x, this.y, this.z); }; }
+    copy(q) { this.center.copy(q.center); this.radius = q.radius; return this; }
+    applyMatrix4(m) { const e = m && m.elements; if (!e) return this; const { x, y, z } = this.center;
+      this.center.set(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]);
+      this.radius *= Math.sqrt(Math.max(e[0] ** 2 + e[1] ** 2 + e[2] ** 2, e[4] ** 2 + e[5] ** 2 + e[6] ** 2, e[8] ** 2 + e[9] ** 2 + e[10] ** 2)); return this; } },
   // G79: the editor's click-to-select throws a ray into the build. Here there
   // is no build and no camera worth the name, so the ray hits nothing — which
   // is the honest stub: it proves the wiring is constructed and reached, and

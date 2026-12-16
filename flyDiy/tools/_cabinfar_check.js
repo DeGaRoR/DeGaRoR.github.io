@@ -7,7 +7,8 @@
 // their records are compared. Every draw three makes is caught at WebGLRenderer.renderBufferDirect. The script: roll out, the
 // chase settled, 4 frames counted; an impact mark on the glazing while the cabin is simple; the COCKPIT entered and its FIRST
 // frame caught draw by draw; 5 frames on; the chase again; the option to full and back; the damage rule.
-//   C1 IT SAVES: at the chase ON draws at least 60 fewer main draws than OFF; the simple cabin is ONE draw; the
+//   C1 IT SAVES: at the chase ON draws at least 60 fewer main draws than the whole cabin with every gauge, and fewer than OFF,
+//      where the gauge cull already hides most of them (C16); the simple cabin is ONE draw; the
 //      shadow pass is the same count.
 //   C2 NO NEW PROGRAM: after the whole script the renderer holds no program key ON that OFF does not.
 //   C3 THE COCKPIT IS MASTER'S: its first frame draws, draw for draw (owner, material, sizes, in order), what OFF draws; no
@@ -27,6 +28,9 @@
 //      piece bring the full one; it holds when the bend eases under the threshold, and lets go on a clean state only.
 //   C11 A FIRM LANDING (2.7 m/s onto the wheels, flown by the solver) breaks nothing and never switches the cabin.
 //   C12 A CRASH (a trunk at 30 m/s) hurts the cabin: simple to full ONCE, full to the end; the next flight is simple again.
+//   C16 THE GAUGE CULL STAYS (app.js gaugeCull, live since hotfix 188): whenever the whole cabin is the one drawn outside - the
+//      option off, a hurt cabin - it hides the gauges it hid before; OFF (?cabinfar=0) is that game, so every saving here is
+//      measured against it, and the rows that compare draws add back the gauges OFF has culled.
 // Usage: node tools/_cabinfar_check.js [--build builds/x.json[,...]]   (one final `GATE CABINFAR: PASS|FAIL`)
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -56,8 +60,10 @@ async function page(build, mode, out) {
   const count = async (n, keys) => { log = { main: 0, shadow: 0, cast: {}, keys: keys ? [] : null }; await P.frames(n); const L = log; log = null; return { main: L.main / n, shadow: L.shadow / n, cast: L.cast, keys: L.keys }; };
   const pose = () => m.gauges.map(g => { const o = g.obj; return [o.position.x, o.position.y, o.position.z, o.quaternion.x, o.quaternion.y, o.quaternion.z, o.quaternion.w].join(','); }).join(';');
   const farShown = () => { let n = 0; m.grp.traverse(o => { if (o.userData && o.userData.cabinFar && o.visible) n++; }); return n; };
+  // the meshes the gauge cull (app.js gaugeCull, GATE GAUGECULL) hides now: it works only where the whole cabin is drawn
+  const culled = () => (m.gauges || []).reduce((a, g) => { if (g.gcHid) for (const c of g.obj.children) c.traverse(o => { if ((o.isMesh || o.isLine) && o.visible !== false && !(o.userData && o.userData.pickPad)) a++; }); return a; }, 0);
   // the chase
-  rec.chase = await count(4); cam = [...camN.entries()].sort((x, y) => y[1] - x[1]).map(x => x[0])[0] || null;
+  rec.chase = await count(4); rec.chase.culled = culled(); cam = [...camN.entries()].sort((x, y) => y[1] - x[1]).map(x => x[0])[0] || null;
   rec.info = W.CABIN_FAR ? W.CABIN_FAR.stats(m) : null; rec.farChase = farShown();
   // 90 frames on, a glass mark put on with the gauges hidden
   await P.frames(30); rec.mark = W.FLYDIY_GLASS_TEST ? W.FLYDIY_GLASS_TEST(1) : 'no hook'; await P.frames(60);
@@ -72,7 +78,7 @@ async function page(build, mode, out) {
   rec.crack = U ? ['uCrackN', 'uCrackP', 'uCrackQ'].map(k => { const v = U[k] && U[k].value; return k + '=' + (v == null ? '-' : Array.isArray(v) ? v.map(x => x && x.toArray ? x.toArray().join(',') : x).join(';') : v.toArray ? v.toArray().join(',') : String(v)); }).join(' ') : 'no block';
   // back to the chase
   FP.camMode('chase');
-  rec.back1 = await count(1);
+  rec.back1 = await count(1); rec.back1.culled = culled(); rec.farBack = farShown();
   // the option, on one HELD world: simple, full, simple, full, 48 frames each (the shadow maps are redrawn in turn); OFF counts
   // the same frames, so every figure has its own moment's twin
   const hold = async on => { if (!!W.FLYDIY_HELD !== on) W.document.getElementById('bPause').click(); await P.frames(6); return !!W.FLYDIY_HELD === on; };
@@ -82,10 +88,10 @@ async function page(build, mode, out) {
   // judged by its reasons (shadow_near CACHE.stat.whys, printed): none may be the aeroplane's own that OFF does not have
   FP.camSettle(); await P.frames(60); const CA = W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE, SR = W.SHADOW_RATE;
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {};
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled();
     if (CA) for (const k in CA.stat.whys) if (CA.stat.whys[k] !== (w0[k] || 0)) why[k] = CA.stat.whys[k] - (w0[k] || 0);
     const every = SR && SR.every; if (SR) SR.every = 1; if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every;
-    rec.held.push({ f, main: c.main, shadow: one.shadow, cast: one.cast, why, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
+    rec.held.push({ f, main: c.main, culled: cut, shadow: one.shadow, cast: one.cast, why, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
   if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
   rec.heldOk = (await hold(false)) && rec.heldOk;
   // the doors' handles this card has as controls (the Cessna's have none: its doors are not the player's)
@@ -93,12 +99,12 @@ async function page(build, mode, out) {
   rec.programs = (R.info.programs || []).map(p => p.cacheKey).sort();
   rec.gauges = m.gauges.length; rec.errors = (P.errors || []).slice(0, 5).map(String);
   R.renderBufferDirect = orig;
-  if (mode === 'on') try { await damage(P, W, FP, m, rec, farShown); } catch (e) { rec.dmgError = String(e && e.stack || e).slice(0, 500); }
+  if (mode === 'on') try { await damage(P, W, FP, m, rec, farShown, culled); } catch (e) { rec.dmgError = String(e && e.stack || e).slice(0, 500); }
   fs.writeFileSync(out, JSON.stringify(rec)); process.exit(0);
 }
 
 // ---- C10-C12, on the ON page once its frames are recorded: the rule on made-up states, then two real flights
-async function damage(P, W, FP, m, rec, farShown) {
+async function damage(P, W, FP, m, rec, farShown, culled) {
   const CF = W.CABIN_FAR, X = m.cabinFar, sim = FP.sim(), world = FP.world(); let args = null;
   const fr = CF.frame; CF.frame = function (...a) { args = a; return fr.apply(this, a); }; await P.frames(1); CF.frame = fr;
   const def = args[5], toDef = args[6], nb = def.beams.length, nn = def.nodes.length;
@@ -128,7 +134,7 @@ async function damage(P, W, FP, m, rec, farShown) {
   { const [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, c = sim.cgPos(), g = world.terrainH(c[0], c[2]);
     await place({ at: [c[0], g + 4 + c[1] - low(), c[2]], zeroV: true, dv: [30 * fx, 0, 30 * fz] });
     const c2 = sim.cgPos(), tx = c2[0] + fx * 40, tz = c2[2] + fz * 40, gt = world.terrainH(tx, tz); world.treeHits.set('fill:cabinfar', [tx, tz, gt, 0.3, gt + 10]);
-    rec.crash = await watch(5); if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar'); }
+    rec.crash = await watch(5); rec.crash.culled = culled(); if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar'); }
   if (!FP.over()) FP.endFlight('crashed'); await P.frames(5);
   { const b = W.document.getElementById('bGo'); if (b) b.click(); let n = 0; for (; n < 600; n++) { await P.frames(1); const D = DS(); if (!FP.over() && !(D && D.br.length) && farShown() > 0) break; } const D = DS(); rec.again = { frames: n, over: FP.over(), br: D ? D.br.length : null, simple: farShown() > 0 }; }
 }
@@ -156,7 +162,8 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     const castDiff = (x, y) => [...new Set([...Object.keys(x.cast), ...Object.keys(y.cast)])].filter(k => (x.cast[k] || 0) !== (y.cast[k] || 0)).map(k => k + ' ' + (x.cast[k] || 0) + '/' + (y.cast[k] || 0)).slice(0, 12).join(', ');
     if (a.chase.shadow !== o.chase.shadow) console.log('   chase casters ON/OFF: ' + castDiff(a.chase, o.chase));
     (a.held || []).forEach((h, i) => { if (o.held && o.held[i] && h.shadow !== o.held[i].shadow) console.log('   held ' + i + ' ' + h.f + ' casters ON/OFF: ' + castDiff(h, o.held[i])); });
-    check('C1 ' + tag, o.chase.main - a.chase.main >= 60 && a.farChase === 1 && o.farChase === 0 && a.chase.shadow === o.chase.shadow, 'the chase saves 60 draws or more, the simple cabin is one draw, the shadow pass unchanged', 'OFF - ON ' + (o.chase.main - a.chase.main) + ', simple cabin ' + a.farChase + ' draws, shadow ' + a.chase.shadow + ' / ' + o.chase.shadow);
+    const save = o.chase.main + o.chase.culled - a.chase.main;   // against the whole cabin with every gauge drawn
+    check('C1 ' + tag, save >= 60 && o.chase.main - a.chase.main > 0 && a.farChase === 1 && o.farChase === 0 && a.chase.shadow === o.chase.shadow, 'the chase saves 60 draws or more (the gauge cull\'s counted in), the simple cabin is one draw, the shadow pass unchanged', save + ', of them the gauge cull\'s already ' + o.chase.culled + ', so OFF - ON ' + (o.chase.main - a.chase.main) + '; simple cabin ' + a.farChase + ' draws, shadow ' + a.chase.shadow + ' / ' + o.chase.shadow);
     const offP = new Set(o.programs), extra = a.programs.filter(k => !offP.has(k));
     check('C2 ' + tag, a.programs.length > 0 && extra.length === 0, 'no program ON that OFF does not hold', a.programs.length + ' / ' + o.programs.length + (extra.length ? ', extra: ' + extra.map(k => k.slice(0, 90)).join(' || ') : ''));
     const same = a.cockpit1.keys.length === o.cockpit1.keys.length && a.cockpit1.keys.every((k, i) => k === o.cockpit1.keys[i]);
@@ -165,9 +172,11 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C4 ' + tag, a.poseChase === o.poseChase && a.poseCockpit === o.poseCockpit && a.poseChase.length > 0, 'every gauge\'s pose is OFF\'s to the bit after the simple frames and in the cockpit');
     const placed = r => !!(r.mark && Number.isInteger(r.mark.at)) && /uCrackN=1 /.test(r.crack);   // (the hook returns the mark it placed, null with no glazing)
     check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
-    check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
-    { const H = a.held || [], G = o.held || [], save = o.chase.main - a.chase.main;
-      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && G[i].main - h.main === save));
+    check('C6 ' + tag, o.back1.main + o.back1.culled - a.back1.main === save && a.farBack === 1, 'the first chase frame after the cockpit is simple again', 'OFF + its culled gauges - ON ' + (o.back1.main + o.back1.culled - a.back1.main) + ' (was ' + save + '), culled in OFF ' + o.back1.culled + ' (was ' + o.chase.culled + ')');
+    { const H = a.held || [], G = o.held || [];
+      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && G[i].main + G[i].culled - h.main === save));
+      const fu = H.filter(h => h.f === 'full'), gu = G.filter(h => h.f === 'full');
+      check('C16 ' + tag, fu.length === 2 && gu.length === 2 && fu.every((h, i) => h.culled > 0 && h.culled === gu[i].culled && h.main === gu[i].main) && !!a.crash && !!a.crash.hurt && a.crash.culled > 0, 'the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin', a.dmgError || 'option off: culled ' + fu.map((h, i) => h.culled + ' / ' + (gu[i] ? gu[i].culled : '-') + ', draws ' + h.main.toFixed(2) + ' / ' + (gu[i] ? gu[i].main.toFixed(2) : '-')).join('; ') + '; after the crash (' + (a.crash && a.crash.hurt) + ') culled ' + (a.crash && a.crash.culled));
       check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, over 48 frames each, twice; a frame with every sun map drawn has OFF\'s shadow draws, and the aeroplane asks for no redraw OFF does not', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-') + ' redraws ' + JSON.stringify(h.why) + ' / ' + JSON.stringify(G[i] ? G[i].why : null) + (h.asked ? '' : ' NOT DRAWN')).join(', ')); }
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && /pedal/.test(I.controls) && /throttle/.test(I.controls) && /stick|yoke|wheel/i.test(I.controls), 'a dash picture, the low seats, the pedals, the throttle and the stick or yoke', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, controls ' + (I.controls || []).join(' ') + ' (' + I.ctlVerts + ' vertices), made in ' + I.ms + ' ms');
     doorCards += (a.doors || []).length ? 1 : 0;

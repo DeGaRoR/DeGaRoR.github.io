@@ -246,7 +246,10 @@ const DOORS = {
     '_garagetaps_check', '_precise_check',
     // (CABIN-FAR, WS-299: GATE CABINFAR and its counter boot the page under node (_page_node.js) with the file as its autosave
     // (flydiy.wip) - the page's own load chain)
-    '_cabinfar_check', 'cabin_draws'],
+    '_cabinfar_check', 'cabin_draws',
+    // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
+    // the page's own load chain)
+    '_gaugecull_check'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
   // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's
