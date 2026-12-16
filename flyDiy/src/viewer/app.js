@@ -5330,11 +5330,14 @@
     // (why the wreck was posed again, bits counted over the frames brkCage did not take its rest return: 1 nodes moved / a
     // control, 2 not posed yet, 4 a new break event or events left, 8 records still to make, 16 a binding pending, 32 a tear
     // sample in flight, 64 the wall binding not done or its key stale, 128 a switch flipped)
-    whyN: new Uint32Array(8), wcur: 0, restN: 0 };
+    whyN: new Uint32Array(8), wcur: 0, restN: 0,
+    // (frames with a tear sample in flight: all; those a pose would only look on - brkTearWait - and how many of them rested;
+    // those the wreck stood still on with something due)
+    pendN: 0, pendIdle: 0, pendRest: 0, pendStill: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_DMG_PROF = reset => {
     const o = { frames: DPROF.n, keys: DPROF.keys, sumMs: Array.from(DPROF.sum, v => +v.toFixed(1)), maxMs: Array.from(DPROF.max, v => +v.toFixed(1)), ring: DPROF.ring.slice(),
-      why: { moved: DPROF.whyN[0], unposed: DPROF.whyN[1], event: DPROF.whyN[2], recs: DPROF.whyN[3], bind: DPROF.whyN[4], tear: DPROF.whyN[5], wall: DPROF.whyN[6], flip: DPROF.whyN[7] }, rested: DPROF.restN };
-    if (reset) { DPROF.n = 0; DPROF.sum.fill(0); DPROF.max.fill(0); DPROF.ring.length = 0; DPROF.whyN.fill(0); DPROF.restN = 0; }
+      why: { moved: DPROF.whyN[0], unposed: DPROF.whyN[1], event: DPROF.whyN[2], recs: DPROF.whyN[3], bind: DPROF.whyN[4], tear: DPROF.whyN[5], wall: DPROF.whyN[6], flip: DPROF.whyN[7] }, rested: DPROF.restN, pend: { all: DPROF.pendN, idle: DPROF.pendIdle, rested: DPROF.pendRest, stillDue: DPROF.pendStill } };
+    if (reset) { DPROF.pendN = DPROF.pendIdle = DPROF.pendRest = DPROF.pendStill = 0; DPROF.n = 0; DPROF.sum.fill(0); DPROF.max.fill(0); DPROF.ring.length = 0; DPROF.whyN.fill(0); DPROF.restN = 0; }
     return o; };
   function dprofEnd() {
     const c = DPROF.cur; let tot = 0; for (let i = 0; i < 6; i++) tot += (i === 3 || i === 4) ? 0 : c[i];   // (cut / members are inside cage)
@@ -5612,6 +5615,7 @@
         stillN = sN; }
       still = same;
       if (still) for (let i = 0; i < n3; i++) if (Math.abs(nb[i] - P.nb[i]) > tolS) { still = false; break; }
+      BRK.stillN = stillN; BRK.stillP = still; BRK.tearIdle = still && brkTearWait();
       still = still && !brkCageOn();   // G1851: a wreck is re-posed every frame (its pieces move, its skin is redrawn over them)
       if (!still) model._poseNG = { nb, cur: P && P.nb.length === n3 ? P.nb : new Float64Array(n3), gain, rows, wr, link: Object.assign({}, link) }; }
     // G1818 (DMG-SKINGPU): A GROUP THE WRECK RIDES WHOLE is not posed here - its record (rideAll: every vertex on its
@@ -6539,7 +6543,38 @@
       out.recs++; }
     return out;
   };
-  const brkCageOn = () => { const D = model && !model.gen ? dmgNow() : null; if (!(D && D.br.length)) return BRK.recs.length > 0; return !BRK.posed || BRK.vB !== D.vB || BRK.recPending || brkWallStale(D) || BRK.gpuOn !== (window.FLYDIY_SKINGPU !== false) || !!BRK.reachCopies !== (window.FLYDIY_SKIN_REACHCOPIES === true) || BRK.recs.some(R => R.tearAsk != null); };   // (G1818: a flip of the GPU switch re-poses: the A/B on one frame)
+  // (DMGPAGEW, 16 Dec - PERF-LEAD's reading on the box: 69 frames in 4 s while the crash still played, 30 a second once it lay;
+  // 26 ms of brkCage on every re-posed frame, a tear's sample in flight on 34 of the 54 re-posed) A SAMPLE IN FLIGHT IS ASKED AFTER, NOT
+  // RE-POSED FOR: the whole snapshot was posed again each frame to find out whether the read had landed. brkTearWait: samples
+  // are in flight and a pose of this frame would do nothing but look - the wreck not moved (stillN: no new sample starts on
+  // such a frame either), no read landed (its fence not passed, none held), none past BRK_TEAR_WAIT (the CPU tears then), no
+  // confetti due, no record the CPU tears due. The motion clock runs on such a frame as on a posed one (brkMotion), so the
+  // next samples fall due when they did. A tear lands on the frame its read does, as before
+  // (window.FLYDIY_REST_TEARPOLL = false: posed every frame a sample is in flight, as before - the A/B)
+  const brkTearWait = () => {
+    if (!BRK.stillN || !BRK.gpu) return false;
+    const now = performance.now(), G = window.SKIN_GPU && SKIN_GPU.G, gl = G && G.gl; let n = 0, P0 = null;
+    if (!gl) return false;
+    for (const R of BRK.recs) {
+      if (R.tornNew && !(sim.t - (R.islT || -1) < 0.25)) return false;
+      const e = BRK.gpu.ents.get(R), Dr = e && !e.cpu ? e.D : null;
+      if (R.tearAsk == null) { if (!Dr && R.active && !(brkFast() && sim.t - (R.tearT == null ? -1 : R.tearT) < TEAR_EVERY)) return false; continue; }
+      const P = Dr && (Dr.pend || G.pendAll);   // (one read in flight at a time: a sample asked meanwhile waits for that one's fence, its pass goes on the frame it lands)
+      if (!P || P.read || !R.active || R.tearAsk > sim.t || now - (R.tearAskMs || 0) > BRK_TEAR_WAIT || (Dr.wSeq && Dr.wSeq !== e.wUsed && Dr.wTag >= R.tearAsk)) return false;
+      if (P !== P0 && gl.getSyncParameter(P.sync, gl.SYNC_STATUS) === gl.SIGNALED) return false;
+      P0 = P; n++;
+    }
+    return n > 0;
+  };
+  const brkTearOn = () => BRK.recs.some(R => R.tearAsk != null) && !(BRK.tearIdle && window.FLYDIY_REST_TEARPOLL !== false);
+  // G3022 v2's motion clock (brkCage says what it is for)
+  const brkMotion = () => { const p = sim.p, q = BRK.motP; let d = 0;
+    if (q && q.length === p.length) {
+      for (let i = 0; i < p.length; i += 3) { const dx = p[i] - q[i], dy = p[i + 1] - q[i + 1], dz = p[i + 2] - q[i + 2], e = dx * dx + dy * dy + dz * dz; if (e > d) d = e; }
+      q.set(p);
+    } else BRK.motP = Float64Array.from(p);
+    d = Math.sqrt(d); if (d > TEAR_JITTER) BRK.motion = (BRK.motion || 0) + d; };
+  const brkCageOn = () => { const D = model && !model.gen ? dmgNow() : null; if (!(D && D.br.length)) return BRK.recs.length > 0; return !BRK.posed || BRK.vB !== D.vB || BRK.recPending || brkWallStale(D) || BRK.gpuOn !== (window.FLYDIY_SKINGPU !== false) || !!BRK.reachCopies !== (window.FLYDIY_SKIN_REACHCOPIES === true) || brkTearOn(); };   // (G1818: a flip of the GPU switch re-poses: the A/B on one frame)
   // G1818: THE RECORDS AT THE BREAK FIRST. While records are still to be made (REC_BUDGET a frame), the groups whose bounds
   // (the geometry's sphere, taken to the frame's rest through the rest basis) hold an end of a broken member come first -
   // the skin where the wreck is torn rides first; the rest keep the cage's own pose a few frames more (intact there)
@@ -6850,11 +6885,12 @@
     // the inheritance's own unfinished work is brkWallStale's (inhSt not done))
     // (window.FLYDIY_REST_PENDWORK = true: pending counted under the inherited binding too, as before - GATE DMGPAGEW's selftest)
     const pendWork = !brkInhWant() || window.FLYDIY_REST_PENDWORK === true;
-    if (still && BRK.posed && BRK.vB === D.vB && !BRK.recPending && !BRK.recs.some(R => (pendWork && R.pending) || R.tearAsk != null) && !brkWallStale(D)) { DPROF.restN++; return; }
+    if (still && BRK.posed && BRK.vB === D.vB && !BRK.recPending && !BRK.recs.some(R => pendWork && R.pending) && !brkTearOn() && !brkWallStale(D)) { DPROF.restN++; if (BRK.tearIdle) { DPROF.pendN++; DPROF.pendIdle++; DPROF.pendRest++; brkMotion(); } return; }
     { const fl = BRK.gpuOn !== (window.FLYDIY_SKINGPU !== false) || !!BRK.reachCopies !== (window.FLYDIY_SKIN_REACHCOPIES === true);
       const w = (!BRK.posed ? 2 : 0) | (BRK.vB !== D.vB ? 4 : 0) | (BRK.recPending ? 8 : 0) | (BRK.recs.some(R => pendWork && R.pending) ? 16 : 0) |
-                (BRK.recs.some(R => R.tearAsk != null) ? 32 : 0) | (brkWallStale(D) ? 64 : 0) | (fl ? 128 : 0);
+                (brkTearOn() ? 32 : 0) | (brkWallStale(D) ? 64 : 0) | (fl ? 128 : 0);
       const wa = w | (!still && !w ? 1 : 0);   // (still is false on any of the others too - brkCageOn - so 1 only when none holds)
+      if (BRK.recs.some(R => R.tearAsk != null)) { DPROF.pendN++; if (BRK.tearIdle && !(w & ~32)) DPROF.pendIdle++; else if (BRK.stillP && BRK.stillN) DPROF.pendStill++; }
       DPROF.wcur = wa; for (let i = 0; i < 8; i++) if (wa & (1 << i)) DPROF.whyN[i]++; }
     const K = model.brk, SB = SKIN_BREAK, N = def.nodes, n = N.length;
     // the 3x3 inverse of the pose's oblique basis (columns xA, yU, xA x yU), as nodeVis takes it; and the basis itself
@@ -6972,12 +7008,7 @@
     // jitter - not counted). A record whose clock has not run TEAR_MOVE since its last tear sample has no edge more than that
     // nearer its bound than at the sample: it is not sampled. Each sample stalls its frame ~14 ms on the box (the 14 Oct A/B:
     // the read waits on the GPU however small), and the wreck at rest was sampled every 3 frames
-    { const p = sim.p, q = BRK.motP; let d = 0;
-      if (q && q.length === p.length) {
-        for (let i = 0; i < p.length; i += 3) { const dx = p[i] - q[i], dy = p[i + 1] - q[i + 1], dz = p[i + 2] - q[i + 2], e = dx * dx + dy * dy + dz * dz; if (e > d) d = e; }
-        q.set(p);
-      } else BRK.motP = Float64Array.from(p);
-      d = Math.sqrt(d); if (d > TEAR_JITTER) BRK.motion = (BRK.motion || 0) + d; }
+    brkMotion();
     for (const [own, , pa, , off] of groups) {
       const R = own.brkR; if (!R || !R.active) { if (R && R.cutDraw && R.cutDraw.geo) brkCutFree(R); continue; }   // (G4102: a heal takes the cut copies)
       const ge = GP ? GP.of(R, pa, off, o) : null, onGpu = !!ge && !ge.cpu;

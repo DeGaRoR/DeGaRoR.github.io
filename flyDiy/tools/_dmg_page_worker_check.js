@@ -27,7 +27,8 @@
 //     R.pending - the bug).
 // NEGATIVE-VERIFIED (--selftest): the mirror's dmgState removed from the page's sim once the flight is live (the bug as it
 // was): 2 and 3 must go red. --selftest also flies window.FLYDIY_REST_PENDWORK = true (the rest test as it was: a pending
-// binding holds it under the inherited binding too): 6 must go red.
+// binding holds it under the inherited binding too): 6 must go red; and window.FLYDIY_REST_TEARPOLL = false (the wreck posed
+// again on every frame a tear sample is in flight): 6 must go red.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const { spawnSync } = require('child_process');
@@ -67,6 +68,7 @@ async function child() {
   R.mirrored = typeof sim.dmgState === 'function';
   // the bug as it was (selftest): the page's sim without the mirror's damage state
   if (fault === 'pendwork') W.FLYDIY_REST_PENDWORK = true;
+  if (fault === 'tearpoll') W.FLYDIY_REST_TEARPOLL = false;
   if (fault === 'nodmg') Object.defineProperty(sim, 'dmgState', { configurable: true, enumerable: true, writable: true, value: undefined });
   // the crash (tools/dmg_skingpu_box.js pageFlown's): 4 m up, 30 m/s along the heading, placed through the worker
   const [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, V = 30, D = 40;
@@ -185,7 +187,11 @@ function parent() {
     const f2 = judge(R2, say);
     const red2 = f2.some(m => /RE-POSED FOR A PENDING BINDING|NOT DRAWN AS IT STANDS/.test(m));
     say('  ' + (red2 ? 'ok  ' : 'FAIL') + '  the fault turned row 6 red' + (f2.length ? ': ' + f2.join(' | ') : ''));
-    const red = red1 && red2;
+    say('DMGPAGEW selftest 3: the wreck posed on every frame a tear sample is in flight, as it was (FLYDIY_REST_TEARPOLL = false), must turn row 6 red');
+    const f3 = judge(runChild({ fault: 'tearpoll', secs, rest }), say);
+    const red3 = f3.some(m => /NOT DRAWN AS IT STANDS/.test(m));
+    say('  ' + (red3 ? 'ok  ' : 'FAIL') + '  the fault turned row 6 red' + (f3.length ? ': ' + f3.join(' | ') : ''));
+    const red = red1 && red2 && red3;
     console.log('GATE DMGPAGEW-SELFTEST: ' + (red ? 'PASS' : 'FAIL'));
     process.exit(red ? 0 : 1);
   }
