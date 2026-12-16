@@ -1,6 +1,6 @@
-2026-12-16T11:17:55Z
-RUNNING: cabinfar-12 idle probe since 11:14:34Z (LIGHT; tree-sheets-2 waits for it)
-QUEUE PLACES: 1 tree-sheets-2 (rest of steps 2-5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1 / HELD for a gap: cabinfar-12 crash probe + run 3
+2026-12-16T11:21:06Z
+RUNNING: tree-sheets-2 dump on N2 since 11:20:14Z
+QUEUE PLACES: 1 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 2 cabinfar-12 crash probe + run 3 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -19,6 +19,7 @@ Finished jobs:
 - cabinfar-12 (fleet fixes ~10:30Z, by 12:00Z; + A0's PC-6 glass probes): LIGHT job beside TOUR (a node gate, opens no page), from 10:34Z. Probes start only while TOUR runs; tree-sheets-2 waits for the probe running when TOUR ends; probes left then are held.
 - mirfar-1 (* World): WITHDRAWN ~10:46Z before it started; taken out of the queue.
 - TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
+- cabinfar-12 held parts (crash probe, run 3): right after tree-sheets-2, before draw-who-1 (job_c12c.sh, wait_draw-who-1). They are short (<= 25 min + ~15 min) and part of a job already under way, asked by A0.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
