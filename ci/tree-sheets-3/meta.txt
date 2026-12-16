@@ -1,0 +1,12 @@
+job: tree-sheets-3
+sha: adc57d510fff59be5843d8f987cc475cf125c1f1 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build_n]
+start 2026-12-16T13:02:34Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T13:02:37Z rc=0
+
+[build]
+N build: build e5e5e378bce6 (start 2026-12-16T13:02:34Z, end 2026-12-16T13:02:37Z rc=0); not committed. M built as is (committed); M's tools/_treesheets_check.js replaced by N's: 

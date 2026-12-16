@@ -1,0 +1,17 @@
+job tree-sheets-3 @ adc57d510fff59be5843d8f987cc475cf125c1f1 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+tree-sheets-3 PARTIAL (pushed after each step; DONE goes on this line at the end). From * World · piers, ~12:45Z 16 Dec. It replaces what was left of tree-sheets-2 (its compare, NOCONES, gates and step 5, dropped: hotfix 191 made its refs out of date), in the same place: after cabinfar-14, before draw-who-1 and progsort-p1.
+Refs: N = claude/world-tree-sheets adc57d510fff59be5843d8f987cc475cf125c1f1 + node flyDiy/tools/build.js (NOT committed; id below). M = master 1a0ec985d5374b345de71df1367afdece2877035 (hotfix 192), built as it is, with N's flyDiy/tools/_treesheets_check.js copied into its tools.
+1. N: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log  2. M then N, one at a time: --dump <dir>/ts_m, --dump <dir>/ts_n, --cap 3600  3. N: --compare <dir>/ts_m <dir>/ts_n > compare.log (compare.log, both dump.json and the 8 PNGs in out/)  4. N, one gate per call: node tools/run_gates.js --no-build --verbose --jobs=1 --only=IMPSHARE, then NOCONES, then WORLDRENDER (--jobs=1 as the job says: a gate is cut at 1800 s).
+Every batch log holds the tool's whole output (cat of the file it writes); the files themselves are in out/.
+N build: build e5e5e378bce6 (start 2026-12-16T13:02:34Z, end 2026-12-16T13:02:37Z rc=0); not committed. M built as is (committed); M's tools/_treesheets_check.js replaced by N's: 
+
+== s0_build_n: node flyDiy/tools/build.js | start 2026-12-16T13:02:34Z | end 2026-12-16T13:02:37Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build_n ====
+(no gate sections: probe output, see the log)
+
