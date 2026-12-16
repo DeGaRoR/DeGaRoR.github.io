@@ -1,6 +1,6 @@
-2026-12-16T02:25:49Z
-RUNNING: RUNNING: engunits-e0-4 since 02:17Z (step 1 ENGUNITS PASS pushed; step 2 run.sh); light lane free
-QUEUE PLACES: QUEUE PLACES: 1 gaugecull-b5 b2+counts / 2 gaugecull-m5 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 pilot-ls4-tow2
+2026-12-16T02:28:18Z
+RUNNING: RUNNING: engunits-e0-4 since 02:17Z (step 2 run.sh) + pilot-bvlim since 02:28Z (light, node)
+QUEUE PLACES: QUEUE PLACES: 1 gaugecull-b5 b2+counts / 2 gaugecull-m5 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -15,6 +15,7 @@ Finished jobs:
 - ~00:20Z 16 Dec: THE CONTAINER RESTARTED; every running process ended (no kill of mine). Cut: a0-185a step 4 (BETA on m, 6 min in) and pilot-t42f-td shard 1 (it had run 22:51-00:00Z). Both run again from the start: a0-185a step 4 first (alone), then a0-gr185; t42f shard 1 restarts from the beginning in the light lane once BETA is done. The cut logs are kept as *_cut_by_restart.*.
 - ~01:06Z 16 Dec: SECOND CONTAINER RESTART; every process ended. Cut: engunits-e0-3 step 2 (30 s in; step 1 had ended rc 0 and is pushed) and pilot-t42f-td shard 1 (00:29-01:06Z). Both restarted at once from the start; cut logs kept as *_cut_by_restart*.
 - * Livery: engunits-e0-4 (75081a8a1, build 1c8ff35aa7c9; master 9fe29d77f build d267b2482c6b) ran after defaults-g1 and defaults-g2 (A0 orders came first).
+- * Pilot: pilot-ls4-tow2 WITHDRAWN (never started). pilot-bvlim (a3de79a66, build d1493ca7ad63) runs in the light lane at once.
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
