@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: e86d65e88b2b9c10
+// body-sha256: d3c8be6e36af497d
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -7711,7 +7711,7 @@ function siteRunwayModel(aero, world, opts) {
 // 2.5 m/s costs 30 per m/s beyond), a downhill landing
 // or an uphill take-off costs (60 per unit grade — 1 m/s of wind per 5 %),
 // an approach steeper than the aeroplane's own slope costs the FRACTION of
-// its margin to gsMax it uses (100 at the limit; steeper is refused), a
+// its margin to gsMax it uses (100 at the limit; past it 2000 and more, graded), a
 // go-around / climb-out gradient past half the climb costs the fraction of
 // the other half it uses (100 at the limit; more is refused) — the two
 // margins are spent in the same coin — and a preference (the direction it is arriving on,
@@ -7739,14 +7739,24 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     if (land && lim.LDGrun && model.R.len < 1.15 * lim.LDGrun) why.push('strip ' + Math.round(model.R.len) + ' m for a ' + Math.round(lim.LDGrun) + ' m run');
     if (!land && lim.TORun && model.R.len < 1.15 * lim.TORun) why.push('strip ' + Math.round(model.R.len) + ' m for a ' + Math.round(lim.TORun) + ' m take-off');
     if (!land && D.grade > 0) { sc -= (D.grade > 0.01 ? 1500 : 60) * D.grade; why.push('uphill ' + (D.grade * 100).toFixed(1) + '%'); }   // UPHILL: and left downhill, the same weight
-    if (land && reqGs > gsMax) { sc -= 1000; why.push('approach needs ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg'); }
+    // APPROACH-LEAST (A0 16 Dec, the w11 hill): ...AND AN APPROACH PAST THE AEROPLANE'S COSTS TWICE A GO-AROUND IT CANNOT CLIMB, AND IS GRADED
+    // as the take-off's way out is (PILOT-UNIFY, below): the final is flown every time, the go-around only sometimes. At the same flat -1000
+    // the wind or a 1500-a-unit grade chose: at Hiking Strip (w8) the clear way was left for one 55 m under the ground, and at Barely A
+    // Strip (w17) the Cub took the way that asks 30.8 deg over the one that asks 12.5. 400 more per limit's worth past the limit
+    if (land && reqGs > gsMax) { sc -= 2000 + 400 * Math.min(50, (reqGs - gsMax) / Math.max(1e-3, gsMax)); why.push('approach needs ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg'); }
     else if (land && reqGs > gsNom) { sc -= 100 * (reqGs - gsNom) / Math.max(1e-3, gsMax - gsNom); why.push('steeper approach ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg'); }
     // PILOT-UNIFY (the user, 13 Nov: the Jodel must take off from Jumbo Mine): A CLIMB-OUT PAST THE AEROPLANE'S IS GRADED. Both of
     // Jumbo Mine's ways out failed the Jodel's 8 % - the valley's by 9.3 %, the mountain's by 207 % - and at a flat -1000 each the
     // one-way's -500 sent it at the mountain (capsized 300 m past the end; the Cub, whose climb makes 9.3, took the valley). Past
     // the limit a take-off's way costs 100 more per climb's worth over it: of two ways out the aeroplane cannot climb, the
     // one that asks least. A landing's go-around, and every way within the limit, as before
-    if (D.reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (D.reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
+    // ONE-WAY-LAND (15 Dec, the user's rule of 14 Dec: "only over end 0 ... we approach over end 0"): THE ONE WAY IN IS NOT REFUSED FOR ITS
+    // GO-AROUND. A one-way strip is one because a hill stands past it; the cone's -1000 there outweighed the one-way's -500 and the
+    // aeroplane landed the closed way: the C172 and the Jodel at Jolene AFB, the Cub at w4 DOWN 21 %, four at Jumbo Mine (14 of 160
+    // cases, GATE ONEWAYLAND). It lands the named way and says what the go-around lacks; a strip with two ways is scored as before
+    const inWay = land && oneWay && pref && D.u[0] * pref[0] + D.u[1] * pref[1] > 0;
+    if (inWay) { if (D.reqClimb > climb) why.push('the one way in, its go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
+    else if (D.reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (D.reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
     else if (D.reqClimb > 0.5 * climb) { sc -= 100 * (D.reqClimb - 0.5 * climb) / climb; why.push('climb-out ' + (D.reqClimb * 100).toFixed(1) + '%' + (D.climbTurn ? (D.climbTurn > 0 ? ' turning right' : ' turning left') : '')); }
     if (pref) { const pl = Math.hypot(pref[0], pref[1]) || 1, p = (D.u[0] * pref[0] + D.u[1] * pref[1]) / pl; sc += 0.5 * p; if (oneWay && p < 0) { sc -= 500; why.push('one-way'); } }
     out.push({ k: D.k, score: Math.round(sc * 100) / 100, why });
@@ -73357,6 +73367,9 @@ function storyFinalPose(a, o) {
 // as dirAt scores them (25_airfield siteScoreDirections; its default limits - the sheet's only move a steep or short
 // strip's score), the wind at 30 m over the field at the pilot's t; +1 along a.hdg, -1 against it; no model: +1
 function storyFinalWay(a, world, t) {
+  // ONE-WAY-LAND (15 Dec): a one-way strip's final is on its one way in (landHdg), as the pilot lands it - scored on the strip's own heading and
+  // the default limits it was posed on the closed way at w2, w4, w5, w23 and the two short strips (GATE ONEWAYLAND 3)
+  if (a && typeof a.landHdg === 'number') return CORE_MATH.cos(a.landHdg) * CORE_MATH.cos(a.hdg) + CORE_MATH.sin(a.landHdg) * CORE_MATH.sin(a.hdg) >= 0 ? 1 : -1;
   if (!a || !world || typeof siteRunwayModel !== 'function' || typeof siteScoreDirections !== 'function') return 1;
   try {
     const M = siteRunwayModel(a, world);
