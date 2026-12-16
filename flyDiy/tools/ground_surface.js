@@ -74,6 +74,10 @@ function meshAt(M, x, z) {
 }
 {
   const rec = O.rec;
+  // THE PAGE'S OWN ROWS (16 Dec 2026): within 150 m of a runway the page refines a road's and a paved polygon's rows where
+  // the ground curves (render_premises.js nearRunway, REFINE_NEAR, roadSpec / polySpec): the same rule here, or this rig
+  // measures a coarser ribbon than the one drawn. GS_REFINE=0: as before
+  const nearRunway = pts => process.env.GS_REFINE !== '0' && !!(pts && pts.length && (O.runways || []).some(r => !(PG.runwayIsWater && PG.runwayIsWater(r)) && pts.some(q => PG.sdPoly(PG.runwayBox(r, 0), q[0], q[1]) < 150)));
   // the premises' roads (render_premises.js buildRoads, o.game)
   for (const rd of O.roads) {
     if (rd.ribbon === false) continue;
@@ -81,7 +85,7 @@ function meshAt(M, x, z) {
     const RS = PAV.resolve(rd, rec, L);
     const pr = PG.polyRoad(rd.pts, rd.w);
     const g = PAV.roadGeometry(THREE, { road: pr, w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: 1,
-      toWorld: (x, z) => O.frame.toWorld(x, z), heightAt: hAt, lift: LK * 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
+      toWorld: (x, z) => O.frame.toWorld(x, z), heightAt: hAt, lift: LK * 0.07, step: 3, resV: Math.max(0.5, rd.w / 6), refine: nearRunway(rd.pts),
       sinkD0: PAV.opaqueDepth(RS.cls, rd.w / 2, RS.recipe) });
     indexMesh('road:' + rd.id, 'road', 3, g, PAV.opaqueDepth(RS.cls, rd.w / 2, RS.recipe));
   }
@@ -91,7 +95,7 @@ function meshAt(M, x, z) {
     const RS = PAV.resolve(pp, rec, L);
     const poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
     const g = PAV.polyGeometry(THREE, { poly, cls: RS.cls, seed: 1, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), heightAt: hAt, lift: LK * 0.08, res: 2,
-      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe) });
+      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe), refine: RS.cls !== 'grass' && nearRunway(pp.poly) });
     indexMesh('pave:' + pp.id, 'apron', 2 + (pp.z || 0) * 0.01, g, PAV.opaqueDepth(RS.cls, 1e3, RS.recipe));
   }
   // the game's strips (render_world.js standStrip), on the patch
