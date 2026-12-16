@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 05:01Z
+# WORKER-2 status, 2026-12-16 05:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -328,7 +328,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - the build;
   - step 1: the list, --jobs=2;
   - step 2: FRAMECOST alone;
-  - step 3: on master 008d91cf1 with no build, FRAMECOST for stones186 and DMGSCAR for crash186. crash186's summary also carries stones186's master FRAMECOST.
+  - step 3 (stones186 only): FRAMECOST on master 008d91cf1 with no build. crash186 dropped DMGSCAR (step 1) and its master step 3; its list is LAWN,COVER,GFX,COMMITHYGIENE, and its summary still carries stones186's master FRAMECOST.
   - Each step is pushed as it ends, and the summary lists every FAIL row and ends with "<id> DONE".
 
 ## The queue, in order (one job at a time in /workspace/wt)
