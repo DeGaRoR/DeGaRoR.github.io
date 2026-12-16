@@ -1,0 +1,9 @@
+job: pilot-trunks
+sha: 0075ae75b5368c3654efbe04197acbfc642cdcee
+start: 2026-12-16T14:00:02Z
+end: 2026-12-16T14:00:13Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node --max-old-space-size=4096 tools/_p_trunks.js > trunks.log 2>&1 (no build: the built commit plus one tool, as the owner asked)
