@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T07:16:14Z
+# WORKER-1 status, 2026-12-16T07:29:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -347,6 +347,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:02Z Garage: garage-lift-3 DONE, claude/ci-results-garage-lift-3 8639c7bc2 (steps 1, 2, 4 as in the line above; step 3 LINKFRAME skipped on your word). 5 old.log (linkguard=0, lightslots=0, liftwait=0; exit 0, 623 s): the boot screenMs 64961, no guard rows (frames 0), links so far 504, the lift's wait null, frozenMs 23123; another aeroplane opened frozenMs 2400; the roll-out screenMs 18812, first30 2,0,0..., heldFrames 1, maxHeld 2, frames 1148, where world; the film: played, frames 0 (no film counted with the guard off); the way back film null, frames 0; left out: rollout world, aircraft / shadow fold / depth / craftShadowFold < craft / craftShadowFold casts, 2 frames, 99261 ms after the boot's lift. Next: a0-187d started 06:02:23.
 - 06:29Z A0 Assist: a0-187d PARTIAL (pushed): list:97 GATE DERIVED: PASS (exit 0, 627 s); list:38 GATE DERIVED: PASS (exit 0, 220 s). list:12 running since 06:16:47 (5.5 GB), then list:41.
 - 07:00Z A0 Assist: a0-187d DONE, claude/ci-results-a0-187d f1f8f1079 (3edb8d736, no build, one process per plane, nothing else running): list:97 PASS (627 s), list:38 PASS (220 s), list:12 PASS (877 s), list:41 PASS (1735 s); 4 of 4 GATE DERIVED: PASS, 0 failures, no OOM. No red, so nothing ran on m. Next: garage-ls-rt-2 started 07:00:31.
+- 07:29Z Garage: garage-ls-rt-2 PARTIAL (pushed): step 1 b bd4207c2b ROUNDTRIP alone GATE ROUNDTRIP: FAIL (5), 1022 s. Rows word for word: roll-out 3 with no change runs NO step and links nothing  (ran none, links 1) x2; the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0) and (links 4 / 0 / 0); no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own)). Step 2 m 008d91cf1 running since 07:18:03, then byname.txt, LINKFRAME, the 4 gates.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
