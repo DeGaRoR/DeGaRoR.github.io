@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:21:03Z)
+# WORKER-3 status (2026-12-16T03:38:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -695,6 +695,8 @@ QUEUE PLACES (WORKER-3, 03:12Z): running planes-limgates-1 / 1 pl-impshare-1 / 2
   (5) On the fix 726288ccb (built, not committed): node tools/run_gates.js --jobs=1 --verbose --only=SPECFIX, then node tools/_specfix_check.js --selftest.
   (6) DERIVED alone on both sides: b 7cdaea7e5 (rebuilt in a fresh worktree, since the job's own is removed at its end) and m 9fe29d77f. Each runs NODE_OPTIONS=--max-old-space-size=4096 node tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED, with the whole process tree's RSS sampled every second. Peak tree RSS and peak single process go in the summary. The machine has about 15 GB, and nothing else will run beside it.
   Batch (4) still runs DERIVED alone on m once as it was sent (--jobs=2, no 4096). That run stays in, and (6) is the measured one. Results land in ci/planes-limgates-1/ (x5_*, x6_*) on claude/ci-results-planes-limgates-1, with a push after (5) and after each side of (6). The summary gets an "additions" section.
+[03:38Z] * Perf Lead: pl-impshare-1 is dropped (it hadn't started), and pl-impshare-2 (74d54b067) takes its place: next after planes-limgates-1 and its short additions. It runs the same command as sent, with --verbose added so IMPSHARE and NOCONES come whole, and the same results layout. Out: claude/ci-results-pl-impshare-2.
+QUEUE PLACES (WORKER-3, 03:38Z): running planes-limgates-1 (batch 3; then (4) on m; then the (5)/(6) additions as planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti
 
 ## Running now
 planes-limgates-1
@@ -715,7 +717,7 @@ planes-limgates-1
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
-16. pl-impshare-1 - a88ee267d7dc741bb409ba333f7dd28058dfb278 (a88ee267d)
+16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
 17. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
 18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
