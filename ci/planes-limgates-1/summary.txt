@@ -1,16 +1,16 @@
 planes-limgates-1 (* Planes). b = 7cdaea7e5 (claude/planes-limits-1a; run_gates built it, nothing committed), m = 9fe29d77f (master, hotfix 184b). Verdicts from GATE lines only; a cut or no GATE line is NO VERDICT.
 
 GATE         | b 7cdaea7e5                        | m 9fe29d77f (only red / no verdict on b)
-SPECFIX      | NO VERDICT (no GATE line)          | PASS
-GEN          | PASS                               | -
+SPECFIX      | NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm')) | PASS
+GEN          | PASS (4 shards)                    | -
 JOIN         | PASS                               | -
 JOINPARITY   | 3 FAIL                             | 3 FAIL
 BUILD        | PASS                               | -
 DEFAULT      | PASS                               | -
 DRAG         | PASS                               | -
 WEIGHT       | FAIL (1)                           | PASS
-DERIVED      | 42 aeroplanes, the derived reads' own rows | 42 aeroplanes, the derived reads' own rows
-ROUNDTRIP    | FAIL (14)                          | -
+DERIVED      | NO VERDICT (killed: exit code null) | NO VERDICT (killed: exit code null)
+ROUNDTRIP    | FAIL (14)                          | (not run yet)
 REALBAND     | FAIL                               | -
 CARDS        | PASS                               | -
 CANDIDATES   | PASS                               | -
@@ -25,7 +25,7 @@ FLOATS       | PASS                               | -
 TAKEOFF      | FAIL                               | -
 LINEUP       | FAIL (6)                           | -
 CONTACT      | FAIL                               | -
-ARCHETYPES   | PASS                               | -
+ARCHETYPES   | FAIL (shard 2/4 FAIL (3); shard 3/4 FAIL (1)) | -
 
 cuts and exits:
   b1.log:1118:(exit code null)
@@ -39,32 +39,27 @@ cuts and exits:
   m_WEIGHT.log:80:##### (4) m, WEIGHT alone exit 0 (04:06:35)
 
 == FAIL rows only on the branch side (b's rows, word for word, whose name is not among m's rows of the same gate):
---- SPECFIX
-       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
-  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
-  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
-  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
-  WEIGHT    FAIL    26.3 s
-  ROUNDTRIP FAIL   856.2 s
-  DERIVED   FAIL   485.1 s
-  SPECFIX   FAIL     9.0 s
-  JOINPARITY FAIL   158.2 s
-  BATTERY: FAIL — never deliver red.
+--- SPECFIX (PASS on m; b's red has no FAIL-word row, see its section below)
 --- WEIGHT
     FAIL   beaver: the gear is 2-9 % of the design gross — 2.0 %
+--- ROUNDTRIP
+    FAIL cub: the page booted and made its five trips  (exit null: )
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+    FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":6848.2856060000195,"readyWaitFrames":2})
+    FAIL every graphics option that does not reload is on the setup screen  (steady 20, anti-aliasing, render scale, forest density, forest detail, shadows, forest floor, sun glare, wind sway, draw distance, ground blend, terrain detail, mist, rain, bloom, look, lens, sun rays, auto exposure, mown grass, far strips and roads, ground cover, grass, bushes & ferns, sticks & logs, rock amount, flowers, grass tufts, clumps per card, far grass, rock style, fallen wood, cover distance, town detail, guardrails, power lines, controls strip, water, reflections, compositing, tone curve, exposure)
+    FAIL the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)  (present none; missing from the rail forest mist, strip bump detail, rock texture, aircraft detail, far trees, towns, colour management)
+    FAIL a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged false)
+    FAIL G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":false,"boot":"loading","fly":false,"pulse":false}, 60 frames on {"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+    FAIL LIVE: a pick on the setup screen shows in the rail  ({"row":"anti-aliasing","gfx":"msaa"})
+    FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+    FAIL a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran ; gl.calls 28958, draws.total 2780, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 25287)
+    FAIL after the lift, nothing links (30 frames)  (links 132, gl.calls 237185, draws.total 25110, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80850; new programs:  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, | pavement physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  25,26,highp,srgb-linear,false,,false,false,false,false,false |  27,28,highp,srgb-linear,false,,false,false,false,false,false |  11,12,highp,srgb-linear,false,,false,false,false,false,false |  17,29,highp,srgb-linear,false,,false,false,false,false,false | water physical,STANDARD,,PHYSICAL,,W_HULL,,highp,srgb-linear,306,1 | water physical,STANDARD,,PHYSICAL,,W_HULL,,highp,srgb-linear,306,1 |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false | M_Branch.009 physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false | M_Bark.009 physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  points,highp,srgb-linear,false,,false,false,false,false,fals |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa | matlib:arr physical,STANDARD,,USE_UV,,highp,srgb-linear,306,1024,false,)
 
 == FAIL rows word for word, b:
---- SPECFIX: NO VERDICT (no GATE line)
-       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
-  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
-  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
-  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
-  WEIGHT    FAIL    26.3 s
-  ROUNDTRIP FAIL   856.2 s
-  DERIVED   FAIL   485.1 s
-  SPECFIX   FAIL     9.0 s
-  JOINPARITY FAIL   158.2 s
-  BATTERY: FAIL — never deliver red.
+--- SPECFIX: NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm'))
 --- JOINPARITY: 3 FAIL
        (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
@@ -72,7 +67,7 @@ cuts and exits:
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 --- WEIGHT: FAIL (1)
     FAIL   beaver: the gear is 2-9 % of the design gross — 2.0 %
---- DERIVED: 42 aeroplanes, the derived reads' own rows
+--- DERIVED: NO VERDICT (killed: exit code null)
 --- ROUNDTRIP: FAIL (14)
     FAIL cub: the page booted and made its five trips  (exit null: )
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
@@ -115,6 +110,11 @@ cuts and exits:
     FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162295 <= 1977)
     FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
     FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- ARCHETYPES: FAIL (shard 2/4 FAIL (3); shard 3/4 FAIL (1))
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
 
 == FAIL rows word for word, m:
 --- JOINPARITY: 3 FAIL
@@ -122,9 +122,47 @@ cuts and exits:
   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
---- DERIVED: 42 aeroplanes, the derived reads' own rows
+--- DERIVED: NO VERDICT (killed: exit code null)
 
 == each red section whole, b (some gates print rows without the word FAIL):
+--- SPECFIX
+  | === SPECFIX ===
+  | -- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+  | -- the five validated builds --
+  | -- the corpus (offsets, the envelope, the nulls) --
+  | -- every offset lands exactly once --
+  | -- B8 / B9 / B13 --
+  | [stderr]
+  | /workspace/wt-planes-limgates-1/flyDiy/tools/_specfix_check.js:274
+  |     ok(near(K.fuse.tailArm, 7.2265) && near(K.cab.h, 1.638) && near(K2.fuse.tailArm, 7.2265) && near(K2.cab.h, 1.638),
+  |                    ^
+  | 
+  | TypeError: Cannot read properties of undefined (reading 'tailArm')
+  |     at Object.<anonymous> (/workspace/wt-planes-limgates-1/flyDiy/tools/_specfix_check.js:274:20)
+  |     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+  |     at Object..js (node:internal/modules/cjs/loader:1913:10)
+  |     at Module.load (node:internal/modules/cjs/loader:1505:32)
+  |     at Function._load (node:internal/modules/cjs/loader:1309:12)
+  |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+  |     at node:internal/main/run_main_module:36:49
+  | 
+  | Node.js v22.23.5
+  | (exit code 1)
 --- DERIVED
   | === DERIVED ===
   | GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  |   == list:1 Piper Cub  (boot)  derived reads on: none
+  |      neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (219 s)
+  |   list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
+  | (exit code null)
+
+== step (4) was STOPPED at * Planes' word (A0 Integration's order to keep only what decides for 16:00): ROUNDTRIP, HITBOX, STOL, TAKEOFF, LINEUP and CONTACT on m are dropped, and so are the full ARCHETYPES on m and DERIVED (killed twice, both by memory: 8.7 GB on b beside ROUNDTRIP, 13.6 GB on m alone after list:10 of 42). What m ran before the stop stands above. Any m_<gate>.log cut by the stop is NOT a verdict.
+
+== planes-limgates-1x, as * Planes redefined it (files xa_*, xb_*, a_cards.*, m_cards.*, cards_moved.txt):
+(a) on d0c3b262462eea47db0dfc597d6766ffcf49ead2 (the branch's tip; built, not committed), run_gates --jobs=1 --verbose:
+    SPECFIX: (not run yet)
+    REALBAND: (not run yet)
+    COMMITHYGIENE: (not run yet)
+(a) node tools/_specfix_check.js --selftest: 
+(b) which cards move: side a 92d5ca01301ab2858fd8fecc23a84a33dac9fda8 (build.js, not committed), side m bcd951c0c98fc1bc89f12db918c310a491dc80db (as built)
