@@ -270,6 +270,22 @@ async function childTrips() {
   out.shed.push(Object.assign({ at: 'the shed, untouched' }, await shedStretch(ctx, 40)));
   out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 3'); said('roll-out 3');
   out.programs = W.FLYDIY_RENDERER.info.programs.length;
+  // WS-365 (A0, 16 Dec): A GROUND PICKED IN FLIGHT. The ground's programs are the heaviest links of the world (7 - 15 s each on
+  // the 3080's box): picked with GFX.set alone they link on the next drawn frame, a frozen picture. The menu's way
+  // (gfx_settings applyNow: the rows, then FLYDIY_SETTLE, in one task) holds the flight and links them under the settings
+  // screen. Held here: the screen is up before a frame can be drawn, the new ground links under it, and nothing links once it
+  // is gone. The last pick is the bare set, so the counter is known to see a link. The player's ground is put back after
+  if (!process.env.ROUNDTRIP_BUILD && W.GFX && W.GFX.get && typeof W.FLYDIY_SETTLE === 'function') {
+    const G = W.GFX, was = G.get().ground, PG = out.pickGround = { was, picks: [], bare: null };
+    const links = async n => { const a = ctx.snap(); await P.frames(n); return pick(FC.diff(a, ctx.snap())).links || 0; };
+    for (const to of ['lean', 'v2c', 'lean', was].filter((g, i, L) => g !== (i ? L[i - 1] : was))) {
+      const a = ctx.snap(); G.set('ground', to); W.FLYDIY_SETTLE('ground');
+      const up = W.BOOT.state !== 'gone', done = await P.until(() => W.BOOT.state === 'gone', 900000);
+      PG.picks.push({ to, up, done, under: pick(FC.diff(a, ctx.snap())).links || 0, after: await links(30) });
+    }
+    G.set('ground', was === 'far1' ? 'full' : 'far1'); PG.bare = await links(30);
+    G.set('ground', was); PG.back = await links(30); PG.now = G.get().ground;
+  }
   // G820 (C1c): the physics worker's word on the three flights (null: the page flew inline - ?simw=0 or no worker)
   const SWs = W.FLYDIY_SIMW && !W.FLYDIY_SIMW.dead() ? W.FLYDIY_SIMW.state() : null;
   out.simw = SWs ? { flights: SWs.flights, inline: SWs.inline, reason: SWs.reason, phase: SWs.phase, placeOk: SWs.placeOk, wvBad: SWs.wvBad, strays: SWs.strays,
@@ -476,6 +492,11 @@ async function main() {
       // (roll-out 2's are its new aeroplane's own buffers, first drawn outside: the aircraft's cost)
       const up = (R.reveal || []).map(r => Math.round((r.cost['bytes.bufferData'] || 0) / 1e6));
       ok(up.length === 3 && up[0] < 16 && up[2] < 16, 'no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers', 'MB ' + up.join(' / ') + ' (roll-out 2: the new aeroplane\'s own)');
+      if (R.pickGround) { const g = R.pickGround, say = JSON.stringify(g);
+        ok(g.picks.length >= 2 && g.picks.every(p => p.up && p.done), 'WS-365: a ground picked in flight the menu\'s way puts up the settings screen at once, and it lifts', say);
+        ok(g.picks.some(p => p.under > 0) && g.picks.every(p => p.after === 0), '...its programs link under that screen: none in the 30 frames after it', g.picks.map(p => p.to + ' ' + p.under + ' under, ' + p.after + ' after').join('; '));
+        ok(g.bare > 0 && g.now === g.was, '...and the counter can see one: a bare GFX.set links in the open (the freeze), the player\'s ground put back', 'bare ' + g.bare + ', ground ' + g.now); }
+      else if (bn === 'cub') ok(false, 'WS-365: the ground was picked in flight', 'no pick made');
       ok(R.settle && R.settle.rest, 'the one loading let the world come to rest at the stand (the stream\'s near queue empty, the fill idle)', JSON.stringify(R.settle));
       ok(R.flight && R.flight.worldUpdate > 0, 'the counters can see: in flight the world ticks', R.flight && ('worldUpdate ' + R.flight.worldUpdate + ', world updateMatrixWorld ' + R.flight.worldUmw + ' over ' + R.flight.frames + ' frames'));
       ok(!R.errors.length, 'trips: no script, timer or frame of the page threw', R.errors.join(' | ') || undefined);
