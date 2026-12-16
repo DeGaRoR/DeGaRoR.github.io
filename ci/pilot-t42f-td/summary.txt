@@ -1,15 +1,29 @@
-job pilot-t42f-td @ cf58b78d9 — PARTIAL: shard 0 PASS
+job pilot-t42f-td @ cf58b78d9 — DONE: shard 0 TDLINE PASS; shard 1 TDLINE FAIL (2)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pilot-t42f-td PARTIAL: shard 0 of 2 done (cf58b78d9, built, not committed); shard 1 running.
-shard 0: cd flyDiy && node tools/_tdline_check.js --shard=0/2, 18:12:42Z-19:13:36Z, exit 0, no timer.
-  Its own lines: "GATE TDLINE: PASS" (printed twice in the log), last line "SHARD 0/2: 20 of 40 heavy jobs".
-  Note: frozen with SIGSTOP 18:31:51Z-18:38:41Z (6 min 50 s) so fwrow7 could run alone; it ran beside planes-arch2 and engunits-e0-2 (heavy) otherwise.
+pilot-t42f-td DONE: shard 0 GATE TDLINE: PASS; shard 1 GATE TDLINE: FAIL (2) (both rows beaverF, quoted below).
+Ref cf58b78d9 + node flyDiy/tools/build.js, NOT committed: build id 46b3f99efe1a (build.txt). No timer.
+shard 0: cd flyDiy && node tools/_tdline_check.js --shard=0/2, 18:12:42Z-19:13:36Z (15 Dec), exit 0. Its lines: "GATE TDLINE: PASS", "SHARD 0/2: 20 of 40 heavy jobs". Frozen with SIGSTOP 18:31:51Z-18:38:41Z so fwrow7 could run alone.
+shard 1: cd flyDiy && node tools/_tdline_check.js --shard=1/2, 01:07:03Z-02:23:57Z (16 Dec), exit 1 (the batch wrapper's rc).
+  It is the THIRD start of shard 1: two container restarts (no kill of mine) cut the earlier runs (22:51-00:20Z, and 00:29-01:06Z); their logs are kept as shard1_cut_by_restart.log and shard1_cut_by_restart2.log and held the same two FAIL rows when cut.
+  Frozen with SIGSTOP while FRAMECOST ran alone: 01:54:04Z-02:03:06Z (defaults-g1) and 02:08:01Z-02:17:07Z (defaults-g2). Otherwise it ran beside engunits-e0-3, engunits-ab-1, defaults-g1/-g2 and engunits-e0-4 (heavy jobs).
+  Its lines, word for word:
+  FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.7 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
+  GATE TDLINE: FAIL (2)
+  SHARD 1/2: 20 of 40 heavy jobs
+The check prints only FAIL rows, the GATE line and the SHARD line in these logs; no ok rows to list.
 
 ==== shard0 ====
 (no gate sections: probe output, see the log)
 
 ==== shard1 ====
+(no gate sections: probe output, see the log)
+
+==== shard1_cut_by_restart ====
+(still running)
+
+==== shard1_cut_by_restart2 ====
 (still running)
 

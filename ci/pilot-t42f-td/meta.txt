@@ -1,7 +1,7 @@
 job: pilot-t42f-td
 sha: cf58b78d9 (checked with git rev-parse: cf58b78d92fdf78161dbe1ec973a925055105130)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: shard 0 PASS
+state: DONE: shard 0 TDLINE PASS; shard 1 TDLINE FAIL (2)
 
 [shard0]
 start 2026-12-15T18:12:42Z
@@ -9,7 +9,17 @@ cmd: cd flyDiy && node tools/_tdline_check.js --shard=0/2
 end 2026-12-15T19:13:36Z rc=0
 
 [shard1]
+start 2026-12-16T01:07:03Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+end 2026-12-16T02:23:57Z rc=1
+
+[shard1_cut_by_restart]
 start 2026-12-15T19:13:36Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+end ~00:20Z CUT: the container restarted; shard 1 runs again from the start
+
+[shard1_cut_by_restart2]
+start 2026-12-16T00:29:04Z
 cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
 
 [build]

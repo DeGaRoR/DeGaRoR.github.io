@@ -7,7 +7,27 @@ GATE TDLINE: PASS
 SHARD 0/2: 20 of 40 heavy jobs
 
 ################ shard1 ################
+start 2026-12-16T01:07:03Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+end 2026-12-16T02:23:57Z rc=1
+
+  FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.7 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
+GATE TDLINE: FAIL (2)
+SHARD 1/2: 20 of 40 heavy jobs
+
+################ shard1_cut_by_restart ################
 start 2026-12-15T19:13:36Z
 cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+end ~00:20Z CUT: the container restarted; shard 1 runs again from the start
 
+  FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.7 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
+
+################ shard1_cut_by_restart2 ################
+start 2026-12-16T00:29:04Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+
+  FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.7 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
 
