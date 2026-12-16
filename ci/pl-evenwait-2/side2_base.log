@@ -1,0 +1,261 @@
+tools/flight_core.js (5200.7 KB), index.html (20973.4 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 14bdc0be0669 (493 named inputs), 2963 ms
+tools/flight_core.js (5200.7 KB), index.html (20973.4 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 14bdc0be0669 (493 named inputs), 3092 ms
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 90 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 120 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 390 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 420 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 450 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 480 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 510 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 540 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 571 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 601 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 631 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 661 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 691 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 721 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1561 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1592 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1622 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1652 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1682 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1712 s
+[run_gates] 0/10 jobs done · running SIMWORKER-EDGES 1742 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 13 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 43 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 73 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 103 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 133 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 163 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 193 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 223 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 253 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 283 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 313 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 343 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 373 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 403 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 433 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 463 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 493 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 523 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 553 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 583 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 613 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 643 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 673 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 704 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 734 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 764 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 794 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 824 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 854 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 884 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 914 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 944 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 974 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1004 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1034 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1064 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1094 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1124 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1154 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1184 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1214 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1244 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1274 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1304 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1334 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1364 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1394 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1424 s
+[run_gates] 1/10 jobs done · running SIMWORKER-PAGE 1454 s
+[run_gates] 2/10 jobs done · running UISMOKE 11 s, AUDIO 11 s
+[run_gates] 2/10 jobs done · running UISMOKE 42 s, AUDIO 42 s
+[run_gates] 2/10 jobs done · running UISMOKE 72 s, AUDIO 72 s
+[run_gates] 2/10 jobs done · running UISMOKE 102 s, AUDIO 102 s
+[run_gates] 2/10 jobs done · running UISMOKE 132 s, AUDIO 132 s
+[run_gates] 2/10 jobs done · running UISMOKE 162 s, AUDIO 162 s
+[run_gates] 2/10 jobs done · running UISMOKE 192 s, AUDIO 192 s
+[run_gates] 2/10 jobs done · running UISMOKE 222 s, AUDIO 222 s
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS gpu memory: texture upload allocates
+PASS gpu memory: re-upload replaces a level
+PASS gpu memory: mipmaps count each level once
+PASS gpu memory: framebuffer texture moves to the target column
+PASS gpu memory: texture deletion frees target storage
+PASS gpu memory: compressed upload uses its specified byte count
+PASS gpu memory: buffer upload counts the element range
+PASS gpu memory: buffer deletion frees storage
+PASS gpu memory: MSAA allocates per sample and updates the peak and unowned bytes
+PASS gpu memory: renderbuffer deletion preserves the peak
+PASS the module publishes window.FLIGHT_REC
+PASS 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+PASS   the split sums to the work (10.150 = 10.150 ms)
+PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+PASS   draws 9 and triangles 2500 (renderer.info after each render, summed)
+PASS   the probe: agl 100, speed 41, phase CLIMB, camera chase, flags 66
+PASS   G3322 the flight's columns: hdg 271.5, pitch 11.25, bank -3.5, beta 1.5, ias 22.5, ail 0.25 elev -0.125 rud -0.375 thr 1 brake 0 brd 0.5 flap 0.25, pilot club, wind 4.5 m/s from 250; 52 columns
+PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+PASS 3 the GL wrappers return what the GL returns (link-ret, log-of-7, true, other-35), the link made once
+PASS   render() and the shadow map's render() pass their arguments and return their values (5 renders, 5 shadow passes)
+PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+PASS   another module's timer mid-frame, unasked: theirs ok, ours yielded (frame flagged, no GPU time, rogue 1) and stays off (0 of ours in the next 30 frames)
+PASS   a timer that asks: it timed 8 of 32 frames (refused 24), the recorder 30 of 30 it asked for, nested 0, rogue still 1
+PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+PASS   a 3 s gap with the page hidden: flagged away (80), not a freeze (still 1)
+PASS   ...and the meter leaves it out (max 16.7 ms)
+PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+PASS   a held frame (the loading screen's) is a row flagged noRender
+PASS 4 3000 frames through a 1024 ring: chunks 0,1,2,3,4,5,6,7,8,9,10 handed on as they fill, chunk 5 holds frames 1280-1535 (x 1280..1535)
+PASS   the log's JSON parses: the ring's last 1024 frames (x 1976..2999), the header's 52 columns
+PASS   G3322 the header: format v2, the flight's 15 columns with their units, the pilot's codes, 0 flights
+PASS 5 a clean session: the phases boot 60, stand 60, taxi 56, take-off 60, climb 40, cruise 33 fps; the reveal found
+PASS   every ROLLOUT target PASS on it: frame100 PASS, slow3s PASS, stand50 PASS, taxi50 PASS, task1s PASS
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+PASS   the longest stretch below 30 fps: 4.00 s in the climb
+PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+PASS   under the hand (the autopilot's phase ignored): boot 239, stand 120, taxi 120, take-off 120, climb 120, cruise 120, descent 120
+PASS   two reveals (a screen lifted by its timeout, then for good): scored from the first (2 reveals, 299 frames scored)
+PASS   the report prints (95 lines)
+PASS 5b G3322 one 'flight' event at the flight's start (asked 1x): HOME > w3, club, damage true; the header's flight is it
+PASS   the take-off: from HOLD, the reference heading 90.24 (the nose), the roll's rudder -0.30..0.30 with 2 reversals, its heading most off 5.7 deg
+PASS   the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg, then CLIMB
+PASS   the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
+PASS   the report prints the flight and the take-off (131 lines)
+PASS   the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
+PASS 6 the recorder's own time: 3.12 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.89 us
+PASS   its allocation: 0.86 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+PASS 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
+PASS   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+PASS   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+PASS   flight_recorder: header() makes no GL call (the GPU named once in wrapGL, rec.gpuInfo) - GARAGE-LINK
+PASS   the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+PASS   rollout_perf: BOOT.state from the first frame; a frame overlapping a screen leaves over100, a task the worst task (the 1 s count keeps every task), for gates.screen; the JSON carries the spans (GATE-SCREEN)
+PASS   app.js: a world setting changed in the shed starts the world's link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out's worldCompile finds it linked (REVEAL)
+PASS   app.js: in the shed the settings screen waits for the shed's own programs (programsReadyIn over the shed scene's materials, every key) - not the world's links REVEAL started behind it (the 24 s screen, 14 Dec)
+PASS   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+PASS   app.js: the six laps in the loop
+PASS   render_world.js: the premises step, the cover ring and the fill pushed; a build is an event
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+PASS CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+PASS CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+PASS CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+GATE FLIGHTREC: PASS

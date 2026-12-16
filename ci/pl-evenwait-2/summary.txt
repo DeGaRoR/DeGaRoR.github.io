@@ -12,6 +12,7 @@ GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady,
 GATE POSEBACK: PASS
 GATE SIMWORKER-PAGE: PASS
 GATE SIMWORKER-EDGES: FAIL (2)
+=== CMD 2026-12-16T15:20:16Z: W=$PWD; O=$W/ci/pl-evenwait-2; T=/workspace/wt-job-plew2-base; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 1a0ec985d5374b345de71df1367afdece2877035 || { echo "ENV: 1a0ec985d missing"; exit 2; }; echo "SIDE 2 base: ENV: EVENWAIT is not on 1a0ec985d's gate list (as Perf Lead said), so it is left out of the --only list there"; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; sleep 20; echo "20 s quiet: no node/chrome $(date -u +%T)"; echo "SIDE 2 base $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=FLIGHTREC,AUDIO,PACE,PACECADENCE,STEADY20,POSEBACK,SIMWORKER-PAGE,SIMWORKER-EDGES,UISMOKE,COMMITHYGIENE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh pl-evenwait-2 "grep -c '^GATE [A-Z0-9_-]*: ' $O/side2_base.log" ) & PW=$!; (cd $T/flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=FLIGHTREC,AUDIO,PACE,PACECADENCE,STEADY20,POSEBACK,SIMWORKER-PAGE,SIMWORKER-EDGES,UISMOKE,COMMITHYGIENE) > $O/side2_base.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "SIDE 2 exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/side2_base.log; git worktree remove --force $T 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-evenwait-2 >/dev/null 2>&1; exit $e
 
 # parsed table (ID STATUS | first failing line)
 PACECADENCE PASS (direct)
@@ -26,3 +27,4 @@ POSEBACK FAIL (direct) the drawn pose through a take-off at 2 / 5 / 10 / 30 fps 
 POSEBACK PASS (direct)
 SIMWORKER-PAGE PASS (direct)
 SIMWORKER-EDGES FAIL (direct) (2)
+=== CMD exit=1 2026-12-16T15:20:16Z
