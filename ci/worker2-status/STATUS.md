@@ -356,24 +356,26 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - Timing for 16:00, estimated: a0-188b about 2 h (ends about 07:30), pilot-least-g1 about 1 h, pl-fcbis-6 about 1 h (7 FRAMECOST runs). planes-dc3-1 and rodhold-1 would then run from about 09:30 to 11:30, well before 14:30, so the order stays. If anything slips past 11:00, they move up straight after the job then running, and STATUS will say so.
 - edges-hand-1: DROPPED, both steps, at its sender's word (WORKER-4 runs it). It had not started.
 - a0-188b: a fault in my job script, now fixed. Its summary loop overwrote the running step's log name, so ROUNDTRIP's output on b (step 3) was written into m_FRAMECOST.log. ROUNDTRIP then looked cut and was started directly. Both logs are restored from this branch's own pushes: b_step3.log from 555a1ad4e and m_FRAMECOST.log from 6fa900a56. ROUNDTRIP was NOT cut: GATE ROUNDTRIP: FAIL (7) on b. I stopped the false direct run. Step 4 continues from 06:09 in a fixed script: UISMOKE, JOINPARITY and ROUNDTRIP, each alone on m. pilot-least-g1's script had the same fault and is fixed before it starts.
+- a0-188b: JOINPARITY is red on b too (GATE JOINPARITY: 4 FAIL), but the red check missed it. It runs alone on m in a follow-up straight after, before pilot-least-g1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-188b-c |  |
-| 2 | pilot-least-g1 |  |
-| 3 | pl-fcbis-6 |  |
-| 4 | planes-dc3-1 |  |
-| 5 | rodhold-1 |  |
-| 6 | planes-genfuel-a | e4c594cb2 |
-| 7 | planes-genfuel-m | 6d7c163e4 |
-| 8 | planes-skid-spec | 405838147 |
-| 9 | planes-sheets-1 |  |
-| 10 | deform-ws189-browser | a7d44154d |
+| 2 | a0-188b-j |  |
+| 3 | pilot-least-g1 |  |
+| 4 | pl-fcbis-6 |  |
+| 5 | planes-dc3-1 |  |
+| 6 | rodhold-1 |  |
+| 7 | planes-genfuel-a | e4c594cb2 |
+| 8 | planes-genfuel-m | 6d7c163e4 |
+| 9 | planes-skid-spec | 405838147 |
+| 10 | planes-sheets-1 |  |
 | 11 | deform-ws189-browser | a7d44154d |
-| 12 | deform-ws189-browser-master | c1d0e0def |
+| 12 | deform-ws189-browser | a7d44154d |
 | 13 | deform-ws189-browser-master | c1d0e0def |
-| 14 | runout-1 |  |
+| 14 | deform-ws189-browser-master | c1d0e0def |
+| 15 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
