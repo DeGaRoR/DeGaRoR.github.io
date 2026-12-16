@@ -1,0 +1,5 @@
+job: pc6-water-1 (* Planes · seaplanes); probe: flyDiy/tools/_scratch_water_leg.js from bb99bf209 (claude/scratch-water-leg), copied to the scratchpad
+0 trial on B: --max 60 -> trial.json | 1 A then B: the game's day -> <side>_day.json, then --calm -> <side>_calm.json (no cut, the probe's own 1800 s limit)
+node v22.23.5; nproc 4
+buildA.log: 2 s, ===== EXIT 0 2026-12-16T02:57:20Z
+trial.log: 114 s, ===== EXIT 0 2026-12-16T02:59:14Z

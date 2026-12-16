@@ -1,0 +1,7 @@
+pc6-water-1: IN PROGRESS (trial)
+A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a, built here, never committed): grep -c clampAuto tools/flight_core.js = 6
+B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto tools/flight_core.js = 0
+
+== trial.log (===== EXIT 0 2026-12-16T02:59:14Z):
+HEAD {"build":"pc6_floats_2026-11-13.json","order":"SEA,SEA","day":"game","mass":2101,"fuelL":492,"Vs":26.46,"VsFlap":26.46,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":true}
+LEG {"build":"pc6_floats_2026-11-13.json","order":"SEA,SEA","day":"game","mass":2101,"fuelL":492,"Vs":26.46,"VsFlap":26.46,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":true,"end":"timeout","t":60,"lift":{"t":25.3,"ias":28.44,"flap":0.25},"phases":["ROLL@0","LIFTOFF@25.3","CLIMB@32.1","CROSSWIND@55.7"],"appr":{"technique":"normal","Vref":33.4,"Vbase":33.4,"gust":0,"aimIn":308,"flap":0,"len":1500,"surface":4,"runNeed":330,"gs":0.059,"reqGs":0.046,"gsWhy":"type","obst":{"d":475,"h":21.9}},"stab":null,"final":null,"touch":null,"stop":null,"skips":0,"afterTouch":null,"atEnd":{"pitch":9.7,"bank":-20.9,"agl":212.71},"landing":null,"outcome":null,"verdicts":[]}
