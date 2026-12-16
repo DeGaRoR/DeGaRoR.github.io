@@ -66,3 +66,8 @@ OOM kills (dmesg, all tonight):
   [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
   [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
   [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
+
+== WORKER-3 CORRECTION (12:10Z): ALTIPORT's single NEW/GONE pair above is NOT a change. The metal Cessna detail line 'FAIL HOME > tw_ski 1138 s | ...' is the same on both sides, word for word, except its trailing run time, '(701 s)' here vs '(920 s)' in pilot-least-h1. My name-compare kept that time in the key. So ALTIPORT has no new FAIL row and no gone row: the same 7 FAIL rows, shard 0/4 FAIL (2), shard 1/4 FAIL (1), shard 2/4 FAIL (4), shard 3/4 PASS.
+The two new jobs are ok (altiport.log):
+  6 the user's Cub HOME > w17: ok   HOME > w17            1111 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 341.7 m / 405.4 m, clear 44 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 25.9 L (470 s)
+  6 the user's Cub HOME > w11: ok   HOME > w11            1142 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.6 m / 362.7 m, clear 9.4 m (ground) | td sink 0.62 m/s, 14.5 m/s, run 46 m, off -0.2 m | fuel 25.8 L (496 s)
