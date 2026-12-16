@@ -1,0 +1,24 @@
+##### (4) m, ROUNDTRIP alone (9fe29d77f): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=ROUNDTRIP (04:31:37)
+tools/flight_core.js (5197.1 KB), index.html (20903.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d267b2482c6b (491 named inputs), 2514 ms
+[run_gates] 0/1 jobs done · running ROUNDTRIP 30 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 60 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 90 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 120 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 150 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 180 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 210 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 240 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 270 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 300 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 330 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 360 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 390 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 420 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 450 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 480 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 510 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 540 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 570 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 600 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 630 s
+[run_gates] 0/1 jobs done · running ROUNDTRIP 661 s

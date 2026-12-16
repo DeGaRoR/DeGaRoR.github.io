@@ -161,8 +161,19 @@ cuts and exits:
 
 == planes-limgates-1x, as * Planes redefined it (files xa_*, xb_*, a_cards.*, m_cards.*, cards_moved.txt):
 (a) on d0c3b262462eea47db0dfc597d6766ffcf49ead2 (the branch's tip; built, not committed), run_gates --jobs=1 --verbose:
-    SPECFIX: (not run yet)
-    REALBAND: (not run yet)
-    COMMITHYGIENE: (not run yet)
-(a) node tools/_specfix_check.js --selftest: 
+    SPECFIX: PASS
+    REALBAND: FAIL
+    COMMITHYGIENE: PASS
+    ##### (a) SPECFIX,REALBAND,COMMITHYGIENE on d0c3b2624 exit 1 (04:48:42)
+(a) node tools/_specfix_check.js --selftest: (a) SPECFIX selftest on d0c3b2624 exit 0 (04:49:52)
+    | -- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+    |   (joins: 61.0 s)
+    | 
+    | GATE SPECFIX: PASS
+  FAIL rows word for word, (a):
+      FAIL dc3r moved, build and core unchanged: Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676
+      FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+      FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+    REALBAND  FAIL   222.3 s
+    BATTERY: FAIL — never deliver red.
 (b) which cards move: side a 92d5ca01301ab2858fd8fecc23a84a33dac9fda8 (build.js, not committed), side m bcd951c0c98fc1bc89f12db918c310a491dc80db (as built)

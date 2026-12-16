@@ -1,0 +1,11 @@
+##### (a) SPECFIX selftest on d0c3b2624 (d0c3b2624): cd flyDiy && node tools/_specfix_check.js --selftest (04:48:42)
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 61.0 s)
+
+GATE SPECFIX: PASS
+##### (a) SPECFIX selftest on d0c3b2624 exit 0 (04:49:52)
