@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:47:02Z)
+# WORKER-3 status (2026-12-16T08:48:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -831,6 +831,8 @@ QUEUE PLACES (WORKER-3, 08:19Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [08:22Z] * A0 REDS: reds-35-hw (6b1008783, no build) is queued 5th: after reds-29c-taxiclear and before reds-derived187-3, as asked, and behind the A0-ordered pilot-least-h2, a0-190a and planes-lim1a-rows. It uses the same runner as reds-32-hw, one call at a time, alone. Call 1: cd flyDiy && node --max-old-space-size=6144 tools/_houseworker_check.js. Call 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=SHEDSHADOW. A push follows each call, and summary.txt has every ok / FAIL line of both. Out: claude/ci-results-reds-35-hw.
 QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-lim1a-rows / 3 reds-29c-taxiclear / 4 reds-35-hw / 5 reds-derived187-3 / 6 floatkit-limits-1
 [08:47Z] * Pilot: pilot-least-h2 step 2 TOUR (c727813c3, built): FAIL 7 = shard 0/4 FAIL (2), 1/4 FAIL (4), 2/4 FAIL (1), 3/4 PASS. All 7 FAIL rows are also in pilot-least-g2's master log (e0218fdc7-side m.log): 4 rows on the Cessna 172 (F-HCSN) w3>tw_ski/tour-complete/game's flight, float Cessna game's flight, user's Cub w2>HOME 'the roll began at the strip's hold or nearer the end', user's Cub game's flight. The g2 b-only row 'turned round on the ground before the roll (a one-way strip)' is GONE. So no TOUR run on m. Step 3 UNIFY,WS109 running now. tour.log pushed in ci/pilot-least-h2/.
+[08:48Z] * Planes: planes-lim1a-rows kept unchanged and moved down on your word (deadline lifted): it now runs after reds-derived187-3, just ahead of floatkit-limits-1 (which stays last). Any bench or hotfix job that arrives will be put ahead of it. Its steps won't run beside a0-190a. The 11:30Z check watcher is stopped.
+[08:48Z] QUEUE PLACES (WORKER-3, 08:48Z): running pilot-least-h2 (step 3 UNIFY,WS109) / 1 a0-190a / 2 reds-29c-taxiclear / 3 reds-35-hw / 4 reds-derived187-3 / 5 planes-lim1a-rows / 6 floatkit-limits-1 (last)
 
 ## Running now
 pilot-least-h2
@@ -851,10 +853,10 @@ pilot-least-h2
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. a0-190a - 34f466ffe6f8eb3406cb5a4137e3ff4122e40767 (34f466ffe), build
-16. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-17. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-18. reds-35-hw - 6b1008783e6eabffb4bd67290cd33a347f368983 (6b1008783)
-19. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+16. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+17. reds-35-hw - 6b1008783e6eabffb4bd67290cd33a347f368983 (6b1008783)
+18. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+19. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
 20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
