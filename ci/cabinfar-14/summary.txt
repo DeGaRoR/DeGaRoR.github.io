@@ -1,4 +1,4 @@
-job cabinfar-14 @ 895684b4106820a44327b4b21747babc76e64501 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -6,14 +6,26 @@ cabinfar-14 PARTIAL (pushed as each run ends; DONE goes on this line at the end)
 Ref claude/planes-cabinfar-probe4 = 895684b4106820a44327b4b21747babc76e64501, two copies, each with node tools/build.js (NOT committed; ids below): e14 as is (E, G, H, I), f14 with F's sed (two lines). All from flyDiy/ with node --max-old-space-size=6144.
 E: tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json. F: the same in f14 after sed -i 's/ || Z\.tied\.has(bi)//; s/if (D\.br \&\& D\.br\.length \&\& F\.live) {/if (false) {/' src/viewer/cabin_far.js (expected red: C10, C18, C19). G: --build builds/cub_2026-09-20_corrected.json. H: tools/_hurtprobe.js "$PWD" builds/<card>, C172 then Cub, each under timeout 2400 (a limit of mine; 124 = cut). I: --build with builds/candidates/pc6_drafting_2026-11-11.json, builds/jodel_2026-09-20_corrected.json, builds/player/beaver_2026-12-04.json.
 Two lanes side by side (each CABINFAR run opens two pages; 4 CPUs): lane 1 = E, G, I pc6, I jodel; lane 2 = F, H C172, H Cub, I beaver.
+SHA CHANGE (~12:08Z, the owner): E, G, I on claude/planes-cabinfar-probe5 = 16a265a6863868ce7d7a3f51063399ff90f6ae77 (only tools/_cage_join.js differs), copy n14 with its own build (id below); H too, as it had not started. E had started on 895684b41 at 12:03:29Z: STOPPED by me at 12:09:01Z (rc 143, NO VERDICT), its log kept as E_c172_895684b41_STOPPED.log; E runs again on 16a265a68. F goes on as it is, on 895684b41 (copy f14, build c880ffd50b9a).
+SHA by result: F_c172_morningrule = 895684b41 (f14). E_c172, G_cub, H_hurt_*, I_pc6, I_jodel, I_beaver = 16a265a68 (n14). E_c172_895684b41_STOPPED = 895684b41 (e14, stopped).
+Lanes now: lane 1 = E, G, I pc6, I jodel (n14); lane 2 = F (f14, running), then H C172, H Cub, I beaver (n14).
 tree e14 (895684b4106820a44327b4b21747babc76e64501): build 57ce5d0ac82d (start 2026-12-16T12:03:19Z, end 2026-12-16T12:03:23Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
 tree f14 (895684b4106820a44327b4b21747babc76e64501): build c880ffd50b9a (start 2026-12-16T12:03:23Z, end 2026-12-16T12:03:26Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 
+tree n14 (16a265a6863868ce7d7a3f51063399ff90f6ae77): build f6011333c9a7 (start 2026-12-16T12:09:32Z, end 2026-12-16T12:09:36Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
 
 == s0_build_e14: cd flyDiy && node tools/build.js | start 2026-12-16T12:03:19Z | end 2026-12-16T12:03:23Z rc=0
 the gates' own lines:
       NONE
 
 == s0_build_f14: cd flyDiy && node tools/build.js | start 2026-12-16T12:03:23Z | end 2026-12-16T12:03:26Z rc=0
+the gates' own lines:
+      NONE
+
+== E_c172_895684b41_STOPPED: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json | start 2026-12-16T12:03:29Z | end 2026-12-16T12:09:01Z rc=143
+the gates' own lines:
+      NONE
+
+== s0_build_n14: cd flyDiy && node tools/build.js | start 2026-12-16T12:09:32Z | end 2026-12-16T12:09:36Z rc=0
 the gates' own lines:
       NONE
 
@@ -37,9 +49,21 @@ index 7f3c61f1b9..698db8763c 100644
      for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
        if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
 
+== E_c172_895684b41_STOPPED: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+   (none)
+
+==== E_c172_895684b41_STOPPED ====
+(no gate sections: probe output, see the log)
+
+==== F_c172_morningrule ====
+(still running)
+
 ==== s0_build_e14 ====
 (no gate sections: probe output, see the log)
 
 ==== s0_build_f14 ====
+(no gate sections: probe output, see the log)
+
+==== s0_build_n14 ====
 (no gate sections: probe output, see the log)
 

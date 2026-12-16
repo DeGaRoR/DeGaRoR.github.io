@@ -1,3 +1,18 @@
+################ E_c172_895684b41_STOPPED ################
+start 2026-12-16T12:03:29Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
+end 2026-12-16T12:09:01Z rc=143
+
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+
+################ F_c172_morningrule ################
+start 2026-12-16T12:03:29Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
+
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+
 ################ s0_build_e14 ################
 start 2026-12-16T12:03:19Z
 cmd: cd flyDiy && node tools/build.js
@@ -11,4 +26,11 @@ cmd: cd flyDiy && node tools/build.js
 end 2026-12-16T12:03:26Z rc=0
 
 tools/flight_core.js (5200.7 KB), index.html (21013.9 KB), dev.html (151.4 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c880ffd50b9a (494 named inputs), 3213 ms
+
+################ s0_build_n14 ################
+start 2026-12-16T12:09:32Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T12:09:36Z rc=0
+
+tools/flight_core.js (5200.7 KB), index.html (21013.9 KB), dev.html (151.4 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f6011333c9a7 (494 named inputs), 3184 ms
 
