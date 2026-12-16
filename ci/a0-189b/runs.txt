@@ -1,0 +1,3 @@
+lane|-|-|side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB
+build b|0|91a01202d|node tools/build.js (in flyDiy)
+b step1|running|91a01202d|node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,MIRROWN,WATER,REFLOCK,LAKEBED,ASSETS,PROGRAMS,MATLIB,WORLDRENDER,FLIGHTREC
