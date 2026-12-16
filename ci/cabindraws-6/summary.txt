@@ -21,3 +21,4 @@ Replaces cabindraws-5 part 3 (dropped). Ran 07:15:37Z-07:40:44Z, after cabinfar-
 ==== counts ====
 (no gate sections: probe output, see the log)
 
+cabindraws-6 DONE
