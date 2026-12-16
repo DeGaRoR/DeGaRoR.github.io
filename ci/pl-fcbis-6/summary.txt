@@ -98,3 +98,4 @@ c628c9d99 (c628c9d9961a5a0240880803a5404d6490df6848): GATE FRAMECOST: FAIL (2)  
   cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
   cessna  boot/garage:landing/links                NO SUCH ROW
 
+DONE pl-fcbis-6 (all seven refs in; end 2026-12-16T11:03:39Z)
