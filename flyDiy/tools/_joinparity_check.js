@@ -243,7 +243,10 @@ const DOORS = {
     // (* Garage, 9 Dec, for REDS: GATE GARAGETAPS (WS-239) and GATE PRECISE (EDITOR-WINS 1b) give plane_shot.js only the
     // Cub's PATH; plane_shot boots the real garage and brings the file in through the fleet's Import button (#gFile ->
     // garage.js readFile -> loadSpec), the player's own door - no GARAGE_SPEC.set, no storage seeding, nothing built in node)
-    '_garagetaps_check', '_precise_check'],
+    '_garagetaps_check', '_precise_check',
+    // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
+    // the page's own load chain)
+    '_gaugecull_check'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
   // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's

@@ -22175,6 +22175,70 @@
     return FL_REVEAL_K;
   }
   const flUp = new THREE.Vector3();
+  // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
+  // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
+  // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
+  // of a 1080-line screen. Each gauge's group is shown only when its bounding sphere would cover T px or more at the
+  // ACTUAL drawing buffer's height, from a CONSERVATIVE distance: the eye to the panel's centre less the panel's own
+  // radius, so no gauge is ever nearer than the distance it is judged from (a gauge hidden is truly under T px).
+  // Nothing else changes: no material, no program, the needles still posed every frame (CK.pose above: a hidden hand
+  // is where its reading is when it comes back), a glass mark is the aeroplane-wide uniform block's (DMG-GLASS). A
+  // group carrying a LAMP (a warning light: it glows, bloom can spread it past its size) is never hidden. The COCKPIT
+  // view shows every gauge on the frame it is entered (this runs after the eye is placed, before the render), and so does
+  // the shed (a model kept there shows its whole panel).
+  // Dials: ?gaugecull=0 off, ?gaugecull=<px> the threshold; window.GAUGE_CULL { T, on, stats() } at run time.
+  const GAUGE_CULL = (() => {
+    const q = /[?&]gaugecull=([^&]*)/.exec((typeof location !== 'undefined' && location.search) || '');
+    const v = q ? +q[1] : 4;
+    return { T: Number.isFinite(v) && v > 0 ? v : 4, on: !(q && (q[1] === '0' || q[1] === 'off')), n: 0, last: null, model: null,
+      stats() { const g = (model && model.gauges) || []; return { gauges: g.length, hidden: g.filter(x => x.gcHid).length, kept: g.filter(x => x.gcKeep).length, T: this.T, on: this.on, d: this.last && this.last.d }; } };
+  })();
+  if (typeof window !== 'undefined') window.GAUGE_CULL = GAUGE_CULL;
+  const gcV = new THREE.Vector3(), gcW = new THREE.Vector3(), gcB = new THREE.Vector2(), gcS = new THREE.Sphere();
+  function gaugeCullPrep(m) {
+    // per gauge: its bounding sphere in its own group's frame (about the pivot it turns on: any pose stays inside), and
+    // the panel's centre and radius in the model's frame, from the gauges' rest positions
+    const lampMesh = new Set((m.lamps || []).map(l => l.mesh));
+    let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const g of m.gauges) {
+      // (the only other code that hides a gauge's group is cockpit.js's 'skiLamp' law, the ski box's lit caps, every frame: a
+      // lamp, so kept - the cull never writes its visible. The wreck hides engines, props and legs, never a gauge)
+      const o = g.obj; let r = 0, keep = !!(g.c && g.c.law === 'skiLamp');
+      if (o && o.children) for (const ch of o.children) {
+        if (lampMesh.has(ch)) keep = true;
+        const geo = ch.geometry; if (!geo || !geo.attributes || !geo.attributes.position) continue;
+        if (!geo.boundingSphere) geo.computeBoundingSphere();
+        gcS.copy(geo.boundingSphere).applyMatrix4(ch.matrix);
+        r = Math.max(r, gcS.center.length() + gcS.radius);
+      }
+      g.gcR = r; g.gcKeep = keep || !(r > 0);
+      const p = o && o.position;
+      if (p) for (let k = 0; k < 3; k++) { const x = k === 0 ? p.x : k === 1 ? p.y : p.z; lo[k] = Math.min(lo[k], x - r); hi[k] = Math.max(hi[k], x + r); }
+    }
+    const ok = lo.every(Number.isFinite);
+    m.gcC = ok ? [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2] : [0, 0, 0];
+    m.gcRad = ok ? Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 : Infinity;
+    GAUGE_CULL.model = m; GAUGE_CULL.last = null;
+  }
+  function gaugeShowAll(m) { for (const g of m.gauges) if (g.gcHid) { g.obj.visible = true; g.gcHid = false; } GAUGE_CULL.last = null; }
+  function gaugeCull() {
+    const m = model; if (!m || !m.gauges || !m.gauges.length || !m.grp) return;
+    if (GAUGE_CULL.model !== m) gaugeCullPrep(m);
+    if (!GAUGE_CULL.on || inGarage || cam.mode === 'cockpit' || !camera.isPerspectiveCamera) { if (GAUGE_CULL.last !== 'all') { gaugeShowAll(m); GAUGE_CULL.last = 'all'; } return; }
+    m.grp.updateWorldMatrix(true, false);
+    gcW.set(m.gcC[0], m.gcC[1], m.gcC[2]).applyMatrix4(m.grp.matrixWorld);
+    camera.getWorldPosition(gcV);
+    const s = m.grp.matrixWorld.getMaxScaleOnAxis(), d = Math.max(1e-3, gcV.distanceTo(gcW) - m.gcRad * s);
+    renderer.getDrawingBufferSize(gcB);
+    // pixels a metre at distance 1, on the drawing buffer as it is now
+    const k = gcB.y * (camera.zoom || 1) / (2 * Math.tan(camera.fov * Math.PI / 360)), L = GAUGE_CULL.last;
+    if (L && L !== 'all' && L.k === k && L.T === GAUGE_CULL.T && Math.abs(L.d - d) < 0.005 * L.d) return;   // nothing moved enough to flip one
+    for (const g of m.gauges) {
+      const hide = !g.gcKeep && 2 * g.gcR * s * k / d < GAUGE_CULL.T;
+      if (hide !== !!g.gcHid) { g.obj.visible = !hide; g.gcHid = hide; }
+    }
+    GAUGE_CULL.last = { d, k, T: GAUGE_CULL.T }; GAUGE_CULL.n++;
+  }
   function flCamera() {
     if (!FL.ready) return;
     if (inGarage) {                       // the shed has the editor's camera
@@ -24121,6 +24185,7 @@
     placeCamera();
     if (typeof ROLLANIM !== 'undefined') ROLLANIM.camera();   // B10: the shot's eye over the orbit's
     if (CAREER_DEV && introAt) storyIntroPlace();             // G3380: the opening's eye over the orbit's
+    gaugeCull();                                              // WS-299 GAUGECULL: the eye is placed, the render is next
     // (The part callout used to be re-projected here every other frame. It is
     // gone — it sat on the one thing it was naming — and the frame loop got
     // its projection back.)
