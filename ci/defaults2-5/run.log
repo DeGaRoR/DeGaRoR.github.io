@@ -26,3 +26,7 @@ STEPS 3 and 4 side by side (World: not timing runs; counts and verdicts) start 1
 STEP 3 FRAMECOST exit 1, 402 s | GATE FRAMECOST: FAIL (9)
 STEP 4 ROUNDTRIP exit 1, 1119 s | GATE ROUNDTRIP: FAIL (5)
 STEPS 3-4 done 11:48:23, free MB now 15275
+=== CMD exit=0 2026-12-16T11:48:25Z
+=== CMD 2026-12-16T11:48:25Z: W=$PWD; O=$W/ci/defaults2-5; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 3 AGAIN, ALONE (side by side, its cessna page was killed: exit null), start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/s3b_framecost_alone.log 2>&1; e=$?; echo "STEP 3 AGAIN exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/s3b_framecost_alone.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1; exit $e
+STEP 3 AGAIN, ALONE (side by side, its cessna page was killed: exit null), start 11:48:25: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+STEP 3 AGAIN exit 1, 343 s | GATE FRAMECOST: FAIL (16)
