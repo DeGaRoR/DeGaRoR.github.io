@@ -567,3 +567,31 @@ wall            1065.2 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 
+################ s3_b_JOIN ################
+start 2026-12-16T06:39:25Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=JOIN
+end 2026-12-16T06:45:16Z rc=0
+
+[run_gates] 0/1 jobs done · running JOIN 30 s
+[run_gates] 0/1 jobs done · running JOIN 60 s
+[run_gates] 0/1 jobs done · running JOIN 90 s
+[run_gates] 0/1 jobs done · running JOIN 120 s
+[run_gates] 0/1 jobs done · running JOIN 150 s
+[run_gates] 0/1 jobs done · running JOIN 180 s
+[run_gates] 0/1 jobs done · running JOIN 210 s
+[run_gates] 0/1 jobs done · running JOIN 240 s
+[run_gates] 0/1 jobs done · running JOIN 270 s
+[run_gates] 0/1 jobs done · running JOIN 300 s
+[run_gates] 0/1 jobs done · running JOIN 330 s
+=== JOIN ===
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+
+──────── summary ────────
+JOIN      PASS   351.4 s
+total            351.4 s
+wall             351.4 s  (jobs 2)
+
+BATTERY: PASS
+
