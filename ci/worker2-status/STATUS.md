@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 11:26Z
+# WORKER-2 status, 2026-12-16 11:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -442,6 +442,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:26 STARTED pilot-set (* Pilot; the ready waits on it, by 14:00Z). Steps 1 and 2 run on 1244ffb74 (trace, then planes) and step 3 on 8a1e055f1 (live). _p_set.sh runs three flights at a time by itself, so the steps go one after the other on 4 cores. A flight running over 25 min is killed alone and named.
 - 11:26 STOPPED planes-genfuel-a after 23 min (4 of 36 gate jobs done; it was going slowly, about 2 to 3 h in all), so that pilot-set can meet 14:00Z. NO VERDICT (stopped); the partial log is pushed (15e1e5952). It reruns WHOLE after pl-hullover-1.
 - The queue now: pilot-set, then pl-hullover-1 (* Perf Lead, a landing today), then planes-genfuel-a, genfuel-m, skid-spec, sheets-1, the deform pair, runout-1, reds-derived187-2, ground-refine-1, cess-history-1, then onelimit-1 with rodshake-1 inside it (last).
+- DROPPED ground-refine-1 and cess-history-1: * World · map reds withdrew them (neither had started; they run on the box now).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -455,10 +456,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 7 | deform-ws189-browser-master | c1d0e0def |
 | 8 | deform-ws189-browser-master | c1d0e0def |
 | 9 | onelimit-1 |  |
-| 10 | cess-history-1 |  |
-| 11 | ground-refine-1 |  |
-| 12 | runout-1 |  |
-| 13 | reds-derived187-2 |  |
+| 10 | runout-1 |  |
+| 11 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
