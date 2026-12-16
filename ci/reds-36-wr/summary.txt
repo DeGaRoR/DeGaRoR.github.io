@@ -2,6 +2,8 @@ reds-36-wr (* A0 REDS). ref = 6686740f56aa23abe9fce32574c16175dfa661fd (claude/r
 
 ##### (1) proof (6686740f5): cd flyDiy && bash tools/_wr_proof.sh (14:01:05)
 ##### (1) proof exit 0 (14:04:24)
+##### (2) bfb8b897c (6686740f5): git checkout -q --detach bfb8b897cb20490c60152b13c599a31261d242de && cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=BUILT,COMMITHYGIENE,WORLDRENDER (14:04:26)
+##### (2) bfb8b897c exit 0 (14:04:41)
 
 == (1) _wr_proof.sh, whole output:
   ## old gate
@@ -30,5 +32,8 @@ reds-36-wr (* A0 REDS). ref = 6686740f56aa23abe9fce32574c16175dfa661fd (claude/r
   PROOF DONE
 
 == (2) bfb8b897c (the ref's parent): GATE lines
+  GATE WORLDRENDER: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE BUILT: PASS
 
 == (3) 71167ea58 (tip of claude/reds-29): GATE lines

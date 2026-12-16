@@ -1,0 +1,22 @@
+##### (2) bfb8b897c (6686740f5): git checkout -q --detach bfb8b897cb20490c60152b13c599a31261d242de && cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=BUILT,COMMITHYGIENE,WORLDRENDER (14:04:26)
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base 4b0972afc)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD bfb8b897cb's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+WORLDRENDER PASS    10.0 s
+COMMITHYGIENE PASS     1.6 s
+BUILT     PASS     2.9 s
+total             14.5 s
+
+BATTERY: PASS
+##### (2) bfb8b897c exit 0 (14:04:41)
