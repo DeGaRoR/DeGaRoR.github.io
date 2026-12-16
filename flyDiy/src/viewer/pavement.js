@@ -613,33 +613,47 @@ const PAVEMENT = (() => {
   // most. The edge and the paved width do not move, and neither do the wheels' ground and the triangles' count. The lattice is
   // read at the true ground, over the patch's own (it is tucked and dropped from it): on the safe side, and no patch is
   // needed here, so the page and the house worker build the same bytes. Only over a premises' patch (o.sinkD0), and not
-  // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk)
-  const SIDE = { grid: 2, over: 0.01, cap: 0.15 };
-  function sideOver(pos, V, nU, halfW, o) {
+  // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk). Where the border's own vertices show an
+  // even slope (SIDE.flat: no bend over 3 cm, along or across, here or a station either way) the lattice cannot pass the lift: no
+  // ground is read there, which is most of a road
+  const SIDE = { grid: 2, over: 0.01, cap: 0.5, flat: 0.03 };
+  function sideOver(pos, U, V, nU, halfW, o) {
     const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
     const h = (i, j) => { const k = i * 1048576 + j; let y = M.get(k); if (y === undefined) { y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };
     const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
       return u + w <= 1 ? h(i, j) * (1 - u - w) + h(i + 1, j) * u + h(i, j + 1) * w : h(i + 1, j + 1) * (u + w - 1) + h(i + 1, j) * (1 - w) + h(i, j + 1) * (1 - u); };
-    const free = new Uint8Array(nU * nV);
+    const Y = (i, j) => pos[(i * nV + j) * 3 + 1], S = i => i * nV * 4, e0 = out.indexOf(false), e1 = nV - 1 - e0;   // the edge rows: 0..e0 and e1..nV-1 are the border's
+    const bent = new Uint8Array(nU * 2), bend = new Uint8Array(nU * 2);
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) {
+      const j0 = side ? e1 : 0, j1 = side ? nV - 1 : e0; let m = 0;   // (not the paved side's rows: the lift falls there)
+      for (let j = j0; j <= j1 && m <= SIDE.flat; j++) {
+        if (j > j0 && j < j1) { const t = (V[j] - V[j - 1]) / (V[j + 1] - V[j - 1]); m = Math.max(m, Math.abs(Y(i, j) - Y(i, j - 1) * (1 - t) - Y(i, j + 1) * t)); }
+        if (i > 0 && i < nU - 1) { const a = U[S(i - 1)], b = U[S(i + 1)], t = (U[S(i)] - a) / (b - a || 1); m = Math.max(m, Math.abs(Y(i, j) - Y(i - 1, j) * (1 - t) - Y(i + 1, j) * t)); }
+      }
+      if (m > SIDE.flat) bend[i * 2 + side] = 1;
+    }
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) bent[i * 2 + side] = bend[i * 2 + side] || (i > 0 && bend[i * 2 - 2 + side]) || (i < nU - 1 && bend[i * 2 + 2 + side]) ? 1 : 0;
+    const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
     for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
-      if (!out[j]) continue;
-      const x = pos[k * 3], z = pos[k * 3 + 2];
-      if (o.liftAt && o.liftAt(x, z) < 1) continue;
-      free[k] = 1; pos[k * 3 + 1] = Math.max(pos[k * 3 + 1], at(x, z) + SIDE.over);
+      if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
+      const y = at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over;
+      if (y > pos[k * 3 + 1] && free(k)) pos[k * 3 + 1] = y;
     }
     // between the vertices: each border triangle at its edges' quarters and its inside
     const up = new Float32Array(nU * nV), tri = (a, b, c) => {
-      const fa = free[a], fb = free[b], fc = free[c]; if (!fa && !fb && !fc) return;
+      const ja = out[a % nV], jb = out[b % nV], jc = out[c % nV]; let fa = ja ? 1 : 0, fb = jb ? 1 : 0, fc = jc ? 1 : 0, asked = false;
       for (const W of SIDE_AT) {
         const x = W[0] * pos[a * 3] + W[1] * pos[b * 3] + W[2] * pos[c * 3], z = W[0] * pos[a * 3 + 2] + W[1] * pos[b * 3 + 2] + W[2] * pos[c * 3 + 2];
-        const f = W[0] * fa + W[1] * fb + W[2] * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
+        let f = W[0] * fa + W[1] * fb + W[2] * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
         const d = at(x, z) + SIDE.over - (W[0] * pos[a * 3 + 1] + W[1] * pos[b * 3 + 1] + W[2] * pos[c * 3 + 1]); if (d <= 0) continue;
+        if (!asked) { asked = true; fa = fa && free(a); fb = fb && free(b); fc = fc && free(c); f = W[0] * fa + W[1] * fb + W[2] * fc; if (f < 0.2) continue; }
         const r = Math.min(SIDE.cap, d / f);
         if (fa && r > up[a]) up[a] = r; if (fb && r > up[b]) up[b] = r; if (fc && r > up[c]) up[c] = r;
       }
     };
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
       if (!out[j] && !out[j + 1]) continue;
+      { const sd = j >= e1 ? 1 : 0; if (!bent[i * 2 + sd] && !bent[i * 2 + 2 + sd]) continue; }
       const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
     }
     for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += up[k];
@@ -687,7 +701,7 @@ const PAVEMENT = (() => {
         uv[k * 2] = S[i]; uv[k * 2 + 1] = v;
       }
     }
-    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, V, nU, halfW, o);   // WS-336: the border over the drawn ground
+    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, pav, V, nU, halfW, o);   // WS-336: the border over the drawn ground
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)((nU - 1) * (nV - 1) * 6);
     let q = 0;
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
