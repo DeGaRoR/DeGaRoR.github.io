@@ -862,3 +862,10 @@ wall             185.5 s  (jobs 2)
 
 BATTERY: PASS
 
+################ s2b_c172_b ################
+start 2026-12-16T09:33:12Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json; echo "exit $?"
+
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+

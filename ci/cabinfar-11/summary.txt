@@ -2,9 +2,10 @@ job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 17 batch
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-cabinfar-11 PARTIAL (auto-pushed as each run and gate ends; DONE goes on this line once all three steps have ended)
+cabinfar-11 PARTIAL: steps 1-2 ENDED 09:33:09Z (pushed as each ended). Step 1: jodel PASS, default (C172) FAIL (1) [C8], pc6 FAIL (1) [C5], beaver PASS. Step 2: GAUGECULL, JOIN, PROGRAMS, DASH, PANEL, GFX, UISMOKE, BOOT, COOL, DMGINST PASS; FRAMECOST FAIL (16); JOINPARITY "4 FAIL". From each gate's own line. Now: the _b run(s) (15dcb180a's check: C172; PC-6 not again: its red is C5, not C8), then step 3 (counts). DONE goes on this line when all have ended.
 Ref 442f28fc57e280fb3f31febda74e99023e1932b0 (claude/planes-cabinfar-188) + cd flyDiy && node tools/build.js (08:27:16Z-08:27:19Z rc 0), NOT committed: BUILD ID c94b673d14c5 (committed files were 497b2478f8d9; the build changed dev.html, index.html, sw.js, version.json).
 Step 1: the four _cabinfar_check.js runs (jodel, default, pc6, beaver), one after the other; step 2: the 12 gates, each in its own run_gates call (--no-build --jobs=2) so each is pushed as it ends; step 3: the five counts as in cabindraws-6. No master side (as asked).
+READING NOTE: JOINPARITY prints its verdict as 'GATE JOINPARITY: 4 FAIL' (not in run_gates' 'FAIL (n)' form), so this runner's per-batch table below labels it 'NO VERDICT ((exit code 1))'. The gate's own line is the verdict: 4 FAIL, every row quoted in these notes.
 
 == s0_build: cd flyDiy && node tools/build.js | start 2026-12-16T08:27:16Z | end 2026-12-16T08:27:19Z rc=0
 the gates' own lines:
@@ -119,6 +120,27 @@ ok   C17 beaver_2026-12-04 the dash is there: a ray from the pilot's side at eac
 ok   C16 beaver_2026-12-04 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 56 / 56, draws 895.00 / 895.00; 56 / 56, draws 895.00 / 895.00; after the crash (member 53 broken) culled 56
 ok   C8 beaver_2026-12-04 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 826.67 / 894.67 shadow 421.00 / 421.00 redraws {"craft":2} / {"craft":2}, full 895.00 / 895.00 shadow 377.00 / 377.00 redraws {"craft":1} / {"craft":1}, simple 827.00 / 895.00 shadow 377.00 / 377.00 redraws {"craft":2} / {"craft":2}, full 895.00 / 895.00 shadow 377.00 / 377.00 redraws {} / {}
 
+The _b runs use tools/_cabinfar_check.js from 15dcb180a4271ba31dcc48867968357f54479f8a (the only file it changes from 442f28fc5; build c94b673d14c5 kept), put back to 442f28fc5's after them. The change, as git diff shows it in the worktree:
+ flyDiy/dev.html                 |  13 +-
+ flyDiy/index.html               | 466 +++++++++++++++++++++++++++++++++++++++-
+ flyDiy/sw.js                    |   2 +-
+ flyDiy/tools/_cabinfar_check.js |   2 +-
+ flyDiy/version.json             |   2 +-
+ 5 files changed, 471 insertions(+), 14 deletions(-)
+diff --git a/flyDiy/tools/_cabinfar_check.js b/flyDiy/tools/_cabinfar_check.js
+index ac06b0b4bd..868d518c28 100644
+--- a/flyDiy/tools/_cabinfar_check.js
++++ b/flyDiy/tools/_cabinfar_check.js
+@@ -191,7 +191,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
+     check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
+     check('C6 ' + tag, o.back1.main + o.back1.culled - a.back1.main === save && a.farBack === 1, 'the first chase frame after the cockpit is simple again', 'OFF + its culled gauges - ON ' + (o.back1.main + o.back1.culled - a.back1.main) + ' (was ' + save + '), culled in OFF ' + o.back1.culled + ' (was ' + o.chase.culled + ')');
+     { const H = a.held || [], G = o.held || [];
+-      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && G[i].main + G[i].culled - h.main === save));
++      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && Math.abs(G[i].main + G[i].culled - h.main - save) < 1e-6));   // (means over 48 frames: one draw in one frame is 0.02, a rounding of the sum 1e-13)
+       const fu = H.filter(h => h.f === 'full'), gu = G.filter(h => h.f === 'full');
+       check('C16 ' + tag, fu.length === 2 && gu.length === 2 && fu.every((h, i) => h.culled > 0 && h.culled === gu[i].culled && h.main === gu[i].main) && !!a.crash && !!a.crash.hurt && a.crash.culled > 0, 'the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin', a.dmgError || 'option off: culled ' + fu.map((h, i) => h.culled + ' / ' + (gu[i] ? gu[i].culled : '-') + ', draws ' + h.main.toFixed(2) + ' / ' + (gu[i] ? gu[i].main.toFixed(2) : '-')).join('; ') + '; after the crash (' + (a.crash && a.crash.hurt) + ') culled ' + (a.crash && a.crash.culled));
+       check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, over 48 frames each, twice; a frame with every sun map drawn has OFF\'s shadow draws, and the aeroplane asks for no redraw OFF does not', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-') + ' redraws ' + JSON.stringify(h.why) + ' / ' + JSON.stringify(G[i] ? G[i].why : null) + (h.asked ? '' : ' NOT DRAWN')).join(', ')); }
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
@@ -220,4 +242,7 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 UISMOKE        PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== s2b_c172_b ====
+(still running)
 

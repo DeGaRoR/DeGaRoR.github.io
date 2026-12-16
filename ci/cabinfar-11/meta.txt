@@ -88,3 +88,7 @@ start 2026-12-16T09:24:15Z
 cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=UISMOKE
 end 2026-12-16T09:27:21Z rc=0
 
+[s2b_c172_b]
+start 2026-12-16T09:33:12Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json; echo "exit $?"
+
