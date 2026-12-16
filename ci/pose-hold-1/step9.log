@@ -1,0 +1,46 @@
+===== 2026-12-16T04:01:20Z 59445c61daad6bda289bf12c532f7fbf0e7bb513 (flyDiy/) node tools/_simdiverge_check.js --show
+  ok   C: jsonFinite passes a finite record byte-identical
+  ok   C: jsonFinite refuses a NaN deep in a record
+  ok   C: jsonFinite refuses an Infinity
+  ok   C: jsonReadFinite sets aside a corrupt text
+  ok   C: jsonReadFinite sets aside a non-finite number
+  ok   C: jsonReadFinite reads a good record
+  [A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  ok   A: the page ran
+    A before {"eye":[-144.6680283936431,33.17881509822528,629.5883284895872],"cT":0.03214414371323816,"hemiI":2.678221576716498,"sunI":8.841156670397206,"setHemiI":2.678221576716498,"setSunI":8.841156670397206,"camWind":[-0.3966782131569325,-0.15769706081226945,3.0820594476811403],"over":false,"outcome":null,"cg":[-151.5867160905939,31.728929123924786,615.3387950422994]}
+    A diverged {"eye":[-136.69937918104776,33.437365170731844,513.7377899125327],"cT":1.4769549522809335e-9,"hemiI":3.0084378502796882,"sunI":8.829615108119807,"setHemiI":3.0084378502796882,"setSunI":8.829615108119807,"camWind":[-0.39301410295651296,-0.15624041562749888,0.23044089085524616],"over":true,"outcome":"sim-diverged","cg":[null,null,null]}
+    A again {"eye":[-144.20145227344943,33.139481699563326,628.1925069388246],"cT":8.168092255848275e-13,"hemiI":3.0201195670942194,"sunI":8.829211552116982,"setHemiI":3.0201195670942194,"setSunI":8.829211552116982,"camWind":[-0.39458339200087716,-0.1568642771395584,1.7587617126102857],"over":false,"outcome":null,"cg":[-150.92780102788802,31.725781999227813,614.0447464591256]}
+  ok   A: the flight before the divergence is lit and finite
+  ok   DIVERGED: the flight ended sim-diverged  (sim-diverged)
+  ok   DIVERGED: the forced divergence is real (the sim CG is not finite)  ([null,null,null])
+  ok   DIVERGED: the eye, the light ease and the eye wind finite and lit
+  ok   AGAIN: the card's Fly - finite, lit, flying  ([-150.92780102788802,31.725781999227813,614.0447464591256])
+  ok   DRAWN before: no number in the drawn scene that is not finite  (0)
+  ok   DRAWN diverged: no number in the drawn scene that is not finite  (0)
+  FAIL DRAWN again: no number in the drawn scene that is not finite  (1: matrix @ Group < Group x13)
+  ok   DRAWN: no geometry measured on a position that is not finite  ()
+  ok   HELD: the aeroplane stood well off its start when it broke down (the rows below can tell)  (116.33 m)
+  ok   HELD: the last sound pose, whole: the place and every part within 5 cm, as many meshes shown  ({"sound":false,"d":0,"parts":{"max":0,"name":null,"n":459,"lost":0},"shown":[260,260],"after":2})
+  ok   FRESH: from the first frame after Fly the drawn aeroplane is on the solver's place (5 cm), none at the wreck's  ({"frames":120,"unsound":0,"wreck":0,"offMax":0.0038,"offAt":7,"parts":{"frame":0,"max":"NaN","name":"Group < Group","n":206,"lost":0},"first":{"at":[-152.33,31.52,620.02],"start":3.23,"wreck":119.56,"off":0.001199333422319278,"parts":{"max":"NaN","name":"Group < Group","n":206,"lost":0}},"shown":260})
+  FAIL FRESH: every part, the pilot's arms with them, where a sound flight has it, as many meshes shown  ({"parts":{"frame":0,"max":"NaN","name":"Group < Group","n":206,"lost":0},"shown":[260,260]})
+  FAIL INSTRUMENTS: after Fly every reading in the cockpit is a number  (21 readings: ias NaN, alt NaN, nz NaN)
+  FAIL INSTRUMENTS: ...and the altimeter reads the stand again (2 m)  (0.037 -> NaN)
+  FAIL RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once  (1 {"t":4.516666666666638,"step":271,"lastT":4.499999999999996,"lastV":null,"name":"Piper Cub","reg":"F-BCUB","key":"gen","fault":null,"firstNaN":{"field":"p","i":0,"node":0,"axis":0,"tag":"S0BL"},"simw":true,"from":"HOME","spawn":null})
+  ok   SAVED: every flydiy.* record reads through jsonReadFinite  (15 / 15)
+  ok   SAVED: no record holds NaN or Infinity as text  ()
+  ok   SAVED: the logbook holds the diverged flight with a finite time  ({"from":"HOME","to":"CIRCUIT","outcome":"sim-diverged","t":5,"on":"2026-09-27","day":"2026-06-21 17:00:15 AKDT","occ":1,"payloadKg":122.4,"fp":"f35af7b1"})
+  [B] garage up
+  [B] rolled out
+  ok   B: the next load ran
+    B next {"eye":[-143.76938341042555,33.140503816582644,628.1042546875198],"cT":0.000017778645711260084,"hemiI":3.0085541764556254,"sunI":8.829554125381375,"setHemiI":3.0085541764556254,"setSunI":8.829554125381375,"camWind":[-0.39460167627042175,-0.1568715459420049,4.611631757083885],"over":false,"outcome":null,"cg":[-150.49573216486414,31.726804116247127,613.9564942078207]}
+  ok   NEXT BOOT: the world lit, the eye finite, the flight live
+  FAIL DRAWN again: no number in the drawn scene that is not finite - 1: matrix @ Group < Group x13
+  FAIL FRESH: every part, the pilot's arms with them, where a sound flight has it, as many meshes shown - {"parts":{"frame":0,"max":"NaN","name":"Group < Group","n":206,"lost":0},"shown":[260,260]}
+  FAIL INSTRUMENTS: after Fly every reading in the cockpit is a number - 21 readings: ias NaN, alt NaN, nz NaN
+  FAIL INSTRUMENTS: ...and the altimeter reads the stand again (2 m) - 0.037 -> NaN
+  FAIL RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once - 1 {"t":4.516666666666638,"step":271,"lastT":4.499999999999996,"lastV":null,"name":"Piper Cub","reg":"F-BCUB","key":"gen","fault":null,"firstNaN":{"field":"p","i":0,"node":0,"axis":0,"tag":"S0BL"},"simw":true,"from":"HOME","spawn":null}
+GATE SIMDIVERGE: FAIL (5)
+===== 2026-12-16T04:12:28Z EXIT 1
