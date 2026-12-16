@@ -5,6 +5,8 @@
 //   A  OFFICIAL    static: every official plane's file (builds/lists/official_planes.json) that names litres carries its tanks
 //   B  GENERATED   one design per litres the generator writes, found by a fixed seed walk, opened through the game's own door
 //                  (_load_build.js gameSpecFull, the birth flag): the litres, the bays and the fuel's weight are the design's
+//   C  HEAVY      the PC-6 on skis (a test copy) asked for 1257 L with no tank list, as its file read until 16 Dec: it carries them
+//                  in its wing, up to the 1000 L one tank takes (60_gen_spec), not in the default nose tank
 // The procedural cards are not opened here: they leave the game (the user, 15 Dec).
 // node tools/_genfuel_check.js [--shard=i/n] [--only=<litres>] [--selftest]
 'use strict';
@@ -25,6 +27,8 @@ function judge(m) {
   return bad;
 }
 const fileOk = s => !(s.fuel && +s.fuel.litres > 0) || (s.energy || {}).kind === 'battery' || live(s).length > 0;
+const HEAVY = { file: 'tools/fixtures/test_copies/pc6_skis.json', litres: 1257, oneTank: 1000 };
+const heavyOk = o => !!o && o.bays.join() === 'wingRoot' && Math.abs(o.litres - HEAVY.oneTank) <= 0.5 && o.fuelKg > 0.65 * HEAVY.oneTank;
 function tanks(spec) {
   const def = C.buildGen(cl(spec)), S = def.spec, sim = C.makeSim(def, C.makeWorld()); sim.reset(0);
   return { litres: (S.fuel && S.fuel.litres) || 0, bays: [...new Set(live(S).map(v => v.bay))].sort(), fuelKg: sim.fuel ? +sim.fuel.kg || 0 : 0, kg: def.nodes.reduce((a, n) => a + n.m, 0) };
@@ -36,7 +40,9 @@ if (process.argv.includes('--selftest')) {
   const F = (s, want, what) => { const ok = fileOk(s) === want; console.log((ok ? '  ok   ' : '  FAIL ') + what); return ok; };
   const ok = [V({}, ''), V({ litres: 45, fuelKg: 32 }, 'FUEL,MASS'), V({ bays: ['wingRoot'] }, 'TANK'), V({ litres: 0, bays: [], fuelKg: 0 }, 'FUEL,MASS,TANK'),
     F({ fuel: { litres: 45 } }, false, 'a file naming litres with no tank is caught'), F({ fuel: { litres: 45 }, energy: { vessels: [{ bay: 'nose', capacity: 45 }] } }, true, 'a file with its tank passes'),
-    F({ fuel: { litres: 0 } }, true, 'a sailplane\'s file passes')].every(Boolean);
+    F({ fuel: { litres: 0 } }, true, 'a sailplane\'s file passes'),
+    ...[[{ litres: 1000, bays: ['wingRoot'], fuelKg: 720 }, true, 'the heavy load in the wing passes'], [{ litres: 144, bays: ['nose'], fuelKg: 104 }, false, 'the heavy load cut to a nose tank is caught']]
+      .map(([o, want, what]) => { const ok = heavyOk(o) === want; console.log((ok ? '  ok   ' : '  FAIL ') + what); return ok; })].every(Boolean);
   console.log('GATE GENFUEL selftest: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1);
 }
 const SHD = require('./_shard.js');
@@ -63,5 +69,11 @@ for (const [L, { seed, s }] of [...found].sort((a, b) => a[0] - b[0])) {
   const bad = judge(m), o = m.open;
   say(!bad.length, 'B a generated design with ' + L + ' L (seed ' + seed + ')' + (o ? ': ' + f(o.litres) + ' L in ' + (o.bays.join('+') || 'no tank') + ', ' + f(o.fuelKg) + ' kg of fuel, ' + f(m.asked.kg) + ' -> ' + f(o.kg) + ' kg' : ''));
   for (const b of bad) console.log('         ' + b[0] + '  ' + b[1]);
+}
+if (!arg('only') && SHD.take()) {
+  const j = JSON.parse(fs.readFileSync(path.join(ROOT, HEAVY.file), 'utf8')), s = cl(j.spec || j); let o = null, threw = '';
+  s.fuel = Object.assign({}, s.fuel, { litres: HEAVY.litres }); delete s.energy;
+  try { o = tanks(LB.gameSpec(s)); } catch (e) { threw = String((e && e.message) || e).slice(0, 200); }
+  say(heavyOk(o), 'C the PC-6 on skis asked for ' + HEAVY.litres + ' L with no tank: ' + (o ? f(o.litres) + ' L in ' + (o.bays.join('+') || 'no tank') + ', ' + f(o.fuelKg) + ' kg of fuel, ' + f(o.kg) + ' kg' : threw));
 }
 console.log('GATE GENFUEL: ' + (red ? 'FAIL (' + red + ')' : 'PASS')); process.exit(red ? 1 : 0);
