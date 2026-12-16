@@ -117,6 +117,60 @@ console.log('3. the discrepancy against the baked meshes');
   yes(badKeys.length === 0, 'no prop off the rule' + (badKeys.length ? ': ' + badKeys.slice(0, 6).join(' ') : ''));
 }
 
+console.log('3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)');
+{
+  // Every vehicle model (cars, lorries, buses, machines, tractors) at the cell THE PAGE stands it at (OBSTACLES.propCell; a
+  // build without it stands everything at 0.5 m). THE CAR is its own triangles read in 2 cm columns, each solid from its
+  // lowest surface to its highest (the ground under a floor is the floor's, the room under a roof the cab's). Every occupied
+  // cell's corners and centre, at its bottom, its top and every 5 cm between - where a node would be pushed - against the
+  // nearest of those columns.
+  const dir = path.join(__dirname, '..', 'src', 'pier'), vm = require('vm'), REG = { props: {}, order: [] };
+  const sb = { registerPropPack: p => { for (const k of p.order || Object.keys(p.props)) { REG.props[k] = p.props[k]; REG.order.push(k); } }, console };
+  vm.createContext(sb);
+  for (const f of JSON.parse(fs.readFileSync(path.join(dir, 'pier_packs.json'), 'utf8'))) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), sb, { filename: f });
+  const keys = REG.order.filter(k => !REG.props[k].lodOf && REG.props[k].bin && /^(auto|car|truck|machine|tractor)_/.test(k)), cellOf = OB.propCell || (() => 0.5);
+  const f2 = 0.02, off = [], ms = [], kb = [], miss = []; let pdBad = 0, pdN = 0;
+  for (const k of keys) {
+    const dec = C.decodeProp(REG.props[k], readGeo(REG.props[k].bin)), pos = [], idx = []; let vo = 0;
+    for (const pt of dec.parts) { for (const v of pt.pos) pos.push(v); for (const i of pt.idx) idx.push(i + vo); vo += pt.nv; }
+    const t0 = process.hrtime.bigint(), S = OB.rasterise(pos, idx, cellOf(k)); ms.push(Number(process.hrtime.bigint() - t0) / 1e6); kb.push(S.nx * S.nz * 12 / 1024);
+    const F = OB.rasterise(pos, idx, f2), R = 35;   // the car's columns; looked for out to 0.7 m
+    const D = []; for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) D.push([a, b, Math.hypot(Math.max(0, Math.abs(a) - 1), Math.max(0, Math.abs(b) - 1)) * f2]); D.sort((p, q) => p[2] - q[2]);
+    let worst = 0;
+    for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) {
+      const c = j * S.nx + i; if (!(S.hi[c] >= S.lo[c])) continue;
+      for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]]) {
+        const fi = Math.floor((S.ox + (i + u) * S.cell - F.ox) / f2), fj = Math.floor((S.oz + (j + v) * S.cell - F.oz) / f2);
+        for (let y = S.lo[c]; ; y = Math.min(S.hi[c], y + 0.05)) {
+          let m = Infinity;
+          for (const q of D) { if (q[2] >= m) break; const a = fi + q[0], b = fj + q[1]; if (a < 0 || b < 0 || a >= F.nx || b >= F.nz) continue; const n = b * F.nx + a; if (!(F.hi[n] >= F.lo[n])) continue; const d = Math.hypot(q[2], Math.max(0, y - F.hi[n], F.lo[n] - y)); if (d < m) m = d; }
+          if (m > worst) worst = Math.min(m, 9);
+          if (y >= S.hi[c]) break;
+        }
+      }
+    }
+    off.push([worst, k]);
+    // nothing of the car is left out: every one of its 2 cm columns lies over an occupied cell (no hole in a long panel)
+    let out = 0; for (let j = 0; j < F.nz; j += 2) for (let i = 0; i < F.nx; i += 2) { const n = j * F.nx + i; if (!(F.hi[n] >= F.lo[n])) continue; const a = Math.floor((F.ox + (i + 0.5) * f2 - S.ox) / S.cell), b = Math.floor((F.oz + (j + 0.5) * f2 - S.oz) / S.cell), c = b * S.nx + a; if (!(S.hi[c] >= S.lo[c]) && OB.planDist({ x: 0, z: 0, c: 1, s: 0, shape: S }, F.ox + (i + 0.5) * f2, F.oz + (j + 0.5) * f2) > f2) out++; }
+    if (out) miss.push(k + ':' + out);
+    // the planner's distance (43_pilot) is the nearest occupied cell's, whatever list it walks
+    for (let q = 0; q < 40; q++) {
+      const a = q * 2.399, r = 0.2 + q * 0.35, x = Math.cos(a) * r, z = Math.sin(a) * r, got = OB.planDist({ x: 0, z: 0, c: 1, s: 0, shape: S }, x, z); let m = Infinity;
+      for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) { const c = j * S.nx + i; if (!(S.hi[c] >= S.lo[c])) continue; const ax = S.ox + i * S.cell, az = S.oz + j * S.cell; m = Math.min(m, Math.hypot(Math.max(ax - x, x - ax - S.cell, 0), Math.max(az - z, z - az - S.cell, 0))); }
+      pdN++; if (Math.abs(got - m) > 1e-9) pdBad++;
+    }
+  }
+  off.sort((a, b) => b[0] - a[0]); const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  yes(keys.length >= 50, keys.length + ' vehicle models, cell ' + [...new Set(keys.map(cellOf))].join(' / ') + ' m');
+  yes(off[0][0] <= 0.1, 'no contact further than 0.1 m from any of them: worst ' + off.slice(0, 4).map(o => o[1] + ' ' + o[0].toFixed(3)).join(', ') + ' m; median ' + med(off.map(o => o[0])).toFixed(3) + '; ' + off.filter(o => o[0] > 0.1).length + ' models over');
+  yes(!miss.length, 'no hole: every 2 cm of every model lies in its shape' + (miss.length ? ': ' + miss.slice(0, 5).join(' ') : ''));
+  yes(pdBad === 0, 'the planner\'s plan distance is the nearest cell\'s, on ' + pdN + ' points (' + pdBad + ' differ)');
+  console.log('  the cost: the raster ' + med(ms).toFixed(1) + ' ms a model at the median, ' + Math.max(...ms).toFixed(0) + ' at most; ' + med(kb).toFixed(0) + ' KB at the median, ' + Math.max(...kb).toFixed(0) + ' at most');
+  // the page: every place that stands a vehicle asks propCell (a car by the house, the lot's, the editor's props and their parts, the traffic)
+  const RP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
+  yes((RP.match(/hitAdd\([^\n]*OBSTACLES\.propCell\(/g) || []).length === 4, 'the page stands its vehicles at that cell: 4 places ask OBSTACLES.propCell');
+}
+
 console.log('4. the solver stops at a wall');
 {
   const W0 = C.makeWorld(0, {});
