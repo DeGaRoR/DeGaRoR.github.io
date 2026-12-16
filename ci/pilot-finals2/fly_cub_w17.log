@@ -1,0 +1,62 @@
+fly cub HOME > w17
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 396 agl 308
+SAID t 548 {"t":547.7,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 710 m (planned 709)"}
+PHASE DOWNWIND t 871 agl 512
+ t 875 DOWNWIND along -166 across 568 over strip 549 agl 474 V 24.3 vs -2.8
+ t 880 DOWNWIND along -56 across 529 over strip 534 agl 406 V 24.3 vs -2.8
+ t 885 DOWNWIND along 60 across 558 over strip 521 agl 331 V 23.8 vs -2.4
+ t 890 DOWNWIND along 177 across 564 over strip 509 agl 276 V 23.7 vs -2.6
+ t 895 DOWNWIND along 293 across 563 over strip 498 agl 263 V 22.4 vs -2.1
+ t 900 DOWNWIND along 405 across 563 over strip 487 agl 230 V 22.5 vs -1.9
+ t 905 DOWNWIND along 517 across 563 over strip 478 agl 195 V 22.8 vs -1.8
+ t 910 DOWNWIND along 631 across 563 over strip 469 agl 180 V 23.0 vs -1.8
+ t 915 DOWNWIND along 746 across 563 over strip 461 agl 149 V 23.1 vs -1.7
+ t 920 DOWNWIND along 862 across 563 over strip 452 agl 124 V 23.2 vs -1.7
+ t 925 DOWNWIND along 978 across 563 over strip 444 agl 100 V 23.3 vs -1.7
+ t 930 DOWNWIND along 1094 across 563 over strip 436 agl 94 V 23.3 vs -1.6
+ t 935 DOWNWIND along 1210 across 563 over strip 427 agl 102 V 23.3 vs -1.6
+ t 940 DOWNWIND along 1326 across 563 over strip 419 agl 118 V 23.3 vs -1.6
+ t 945 DOWNWIND along 1443 across 563 over strip 411 agl 135 V 23.3 vs -1.6
+ t 950 DOWNWIND along 1559 across 563 over strip 403 agl 147 V 23.3 vs -1.6
+ t 955 DOWNWIND along 1675 across 563 over strip 395 agl 161 V 23.2 vs -1.6
+ t 960 DOWNWIND along 1791 across 563 over strip 387 agl 201 V 23.2 vs -1.6
+ t 965 DOWNWIND along 1906 across 563 over strip 379 agl 219 V 23.2 vs -1.6
+ t 970 DOWNWIND along 2022 across 563 over strip 371 agl 175 V 23.2 vs -1.6
+ t 975 DOWNWIND along 2138 across 563 over strip 363 agl 141 V 23.2 vs -1.6
+ t 980 DOWNWIND along 2253 across 563 over strip 355 agl 134 V 23.1 vs -1.6
+ t 985 DOWNWIND along 2368 across 563 over strip 347 agl 156 V 23.1 vs -1.6
+ t 990 DOWNWIND along 2484 across 563 over strip 339 agl 195 V 23.1 vs -1.6
+ t 995 DOWNWIND along 2599 across 563 over strip 331 agl 227 V 23.1 vs -1.6
+PHASE BASE t 997 agl 224
+SAID t 998 {"t":998.3,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on BASE - climbing to 512 m"}
+ t 1000 BASE along 2712 across 554 over strip 320 agl 203 V 22.5 vs -2.1
+ t 1005 BASE along 2782 across 480 over strip 330 agl 205 V 19.9 vs 3.0
+ t 1010 BASE along 2792 across 384 over strip 340 agl 195 V 20.0 vs 1.5
+ t 1015 BASE along 2791 across 282 over strip 344 agl 217 V 20.8 vs 0.3
+ t 1020 BASE along 2791 across 178 over strip 345 agl 226 V 20.9 vs 0.0
+PHASE FINAL t 1023 agl 226
+PLAN {"sAim":-493.654,"sFaf":-3081.272,"sIaf":-3081.272,"hC":647.14,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":13,"flap":0.7,"len":216.6,"surface":21,"runNeed":111,"gs":0.105,"reqGs":0.596,"gsWhy":"obstacle","obst":{"d":50,"h":29.8}},"pat":{"L":700,"R":1007,"strip":205,"hC":647}}
+SAID t 1023 {"t":1023,"code":"slip","note":"high on energy on the short final (+58.4 m at idle) — slipping it down"}
+ t 1025 FINAL along 2787 across 74 over strip 341 agl 222 V 20.6 vs -3.7
+ t 1030 FINAL along 2725 across -1 over strip 326 agl 207 V 20.4 vs -2.5
+ t 1035 FINAL along 2629 across -7 over strip 311 agl 189 V 19.9 vs -3.9
+ t 1040 FINAL along 2531 across 2 over strip 293 agl 164 V 19.7 vs -3.1
+ t 1045 FINAL along 2433 across 6 over strip 276 agl 150 V 19.7 vs -3.1
+ t 1050 FINAL along 2336 across 2 over strip 259 agl 139 V 19.7 vs -3.3
+ t 1055 FINAL along 2239 across -1 over strip 242 agl 81 V 19.7 vs -3.4
+SAID t 1060 {"t":1059.8,"code":"flare-guard","note":"not flaring 206 m over the aim of Barely A Strip (25 m at most) - the final flies on"}
+ t 1060 FINAL along 2143 across -1 over strip 225 agl 5 V 19.3 vs -3.1
+END cub HOME > w17 BROKEN t 1060 s, 2027 m from w17; outcome null landing null
