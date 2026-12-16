@@ -1,0 +1,46 @@
+[run_gates] 2/4 jobs done · running FINALCLEAR 30 s, ONEWAYLAND 30 s
+[run_gates] 2/4 jobs done · running FINALCLEAR 60 s, ONEWAYLAND 60 s
+[run_gates] 2/4 jobs done · running FINALCLEAR 90 s, ONEWAYLAND 90 s
+=== ONEWAYLAND ===
+4000 of 4000 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead
+  160 of 160 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+[run_gates] 3/4 jobs done · running FINALCLEAR 120 s
+=== FINALCLEAR ===
+FAIL A w11 Cabin Lake Meadow cub: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 2588 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+  FAIL A w17 Barely A Strip cub: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 2063 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  FAIL A w11 Cabin Lake Meadow jodel: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3085 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+  FAIL A w17 Barely A Strip jodel: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1922 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  FAIL A w11 Cabin Lake Meadow stol: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3462 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+  FAIL A w17 Barely A Strip stol: the planned final 2 m over the ground and the trees  (lowest -31 m, 650 m out of a 1162 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 191 m run, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  FAIL A w11 Cabin Lake Meadow chinook: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 2844 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+  FAIL A w17 Barely A Strip chinook: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1964 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  FAIL A w11 Cabin Lake Meadow beaver: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3659 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 235 m for a 212 m run, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+  FAIL A w17 Barely A Strip beaver: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1189 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 212 m run, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  FAIL A w11 Cabin Lake Meadow rufus: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 2217 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -5.0%, approach needs 20.5 deg, climb-out 13.9% turning right | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+  FAIL A w17 Barely A Strip rufus: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1974 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  finals into the ground: w11 Cabin Lake Meadow (cub jodel stol chinook beaver rufus; known, fix 2); w17 Barely A Strip (cub jodel stol chinook beaver rufus; known, fix 2) | 6760 plans, 112 s
+GATE FINALCLEAR: FAIL (12)
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 56 commit(s) since origin/master (merge-base 008d91cf1)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build a1bbb76aafc8 (492 named inputs) in /tmp/flydiy-built-OiqXYg
+  the working tree's outputs = the fresh build (7 files)
+  HEAD b77882efe7's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+ONEWAYLAND PASS   114.5 s
+FINALCLEAR FAIL   122.5 s
+COMMITHYGIENE PASS     3.5 s
+BUILT     PASS     4.6 s
+total            245.1 s
+wall             122.5 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1
