@@ -1,6 +1,6 @@
-2026-12-16T06:46:29Z
-RUNNING: cabinfar-7 step 3 (b 6b7dcb18e, one gate per call, each pushed as it ends) since 06:39:25Z
-QUEUE PLACES: 1 cabinfar-7 steps 3-4 (running; 1 of 15 gates ended) / 2 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 3 cabindraws-6 / 4 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 engunits-ab-1 part 2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
+2026-12-16T07:12:37Z
+RUNNING: pavmem-2 run 2 (gamer) since 07:11:56Z
+QUEUE PLACES: 1 pavmem-2 (running; run 1 pushed) / 2 cabindraws-6 / 3 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -23,7 +23,7 @@ Finished jobs:
 - * World ~04:32Z: rockdraw-4 replaced rockdraw-3 (stopped 8 min in); rockdraw-4 DONE 04:42Z, pushed.
 - cabinfar-8 (fleet fixes, acbfbfba6, committed build 1daf36caa737): alone right after cabinfar-7 step 2, before pavmem-1 runs 2-3 (a box turn waits). cabinfar-7 steps 3-4 stay at the end of the queue.
 - pl-base186-1 (* Perf Lead, ~05:05Z): runs right after cabinfar-7 step 2, ahead of cabinfar-8 (user's rule: a0- > pl-/perf- > others). Its cmd's '&&' before FRAMECOST becomes ';' as the job asks (FRAMECOST even if the first set is red).
-- 05:29Z: pavmem-2's ref 9926fb3b2 still not on origin (branch claude/pavmem-w2 absent); rather than hold the box idle, tree-sheets-1 runs now and pavmem-2 runs at the first job boundary once its ref is there (checked before tree-sheets-1, draw-who-1, progsort-p1).
+- pavmem-2: its ref reached origin before 07:09Z; it ran right after cabinfar-7 steps 3-4 (A0 Integration's order).
 - a0-189a (* A0 Assist, ~05:35Z; a landing waits): right after tree-sheets-1 step 1 (its steps 2-4 held by wait_tree-sheets-1 until a0-189a ends).
 - A0 Integration ~05:40Z: after tree-sheets-1 step 1 and a0-189a: cabinfar-7 steps 3-4 (one gate per run_gates call, pushed as each ends), pavmem-2 if its ref is there, then tree-sheets-1 steps 2-4, then the rest.
 - cabindraws-6 (fleet fixes ~05:45Z, replaces cabindraws-5 part 3): after cabinfar-7 steps 3-4 and pavmem-2 (A0's explicit #2, if its ref is there), before tree-sheets-1 steps 2-4. A0 can move it.
@@ -52,3 +52,5 @@ Finished jobs:
 - tree-sheets-1 step 1 (N c82decb93) 06:09Z, pushed: NO VERDICT (the tool's own 2400 s cap, no GATE line); rows T1-T5 ok, P1 FAIL, P2-P3 ok
 - tree-sheets-1 CLOSED 06:30Z: step 1 only (NO VERDICT, own cap); steps 2-4 dropped by the owner -> tree-sheets-2
 - a0-189a (b 259a9552f / m 3edb8d736) DONE 06:47Z: b UISMOKE FAIL (stops at app.js:22217), PARTS FAIL (2), ENGUNITS PASS 49/49, FRAMECOST FAIL (16); m PARTS same 2 rows, UISMOKE PASS
+- gaugecull-smoke-1 (a8b24362d) 07:10Z: exit 0, GATE UISMOKE: PASS; cancelled by the owner after it ran; pushed as is
+- cabinfar-7 (b 6b7dcb18e / g 07128c0f7 / m e723d4d08) DONE 07:12Z: steps 3-4 b and m the same verdicts and FAIL rows (JOINPARITY 4 both; FRAMECOST 16 = master's 16, same numbers)
