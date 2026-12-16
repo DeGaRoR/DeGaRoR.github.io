@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-16T07:40:06Z
+2026-12-16T07:42:58Z
 RUNNING: pl-foldwarm-4 since 07:26Z (2 cand gates since 07:40Z, alone)
-QUEUE PLACES: 1 pl-foldwarm-4 (Perf Lead: hotfix 186 cand/base, alone; A0 Integration ~07:25Z: first, wanted for a landing) / 2 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 3 planes-pilot-sheet-1 / 4 deform-bfin-master / 5 rev40-m2 (end)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
+QUEUE PLACES: 1 pl-foldwarm-4 (Perf Lead: hotfix 186 cand/base, alone; A0 Integration ~07:25Z: first, wanted for a landing) / 2 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 3 planes-pilot-sheet-1 / 4 deform-bfin-master / 5 rev40-m2 / 6 reds-derived187-4 (A0 REDS; end of queue, before any reds-full)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: LIGHT LANE IDLE (closed by the heavy job pl-foldwarm-4, alone) | next when it opens (A0 Integration ~07:25Z): pilot-bowl5 / least-new cub w17 / pilot-w8-live / least-new onewayland / least-old finalclear / pilot-w11-old / pilot-bvcut / ft-new2, ft-old2 / boatlab-pics-2 | NOTE: pilot-w8-probe's 'away' flight ENDED ~06:10Z (exit 0, pushed); the earlier status line was stale | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
