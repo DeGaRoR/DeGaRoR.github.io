@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T13:09:59Z)
+# WORKER-3 status (2026-12-16T13:26:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -886,9 +886,11 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [12:47Z] QUEUE PLACES (WORKER-3, 12:47Z): running pl-evenwait-1 (cand side; base side next) / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 [13:05Z] * Perf Lead: pl-evenwait-1 side 1, cand 3ecaed0b6 (built, alone; flight_core sha256 4ed2ad72ea2bdf18...): 12/14 PASS (EVENWAIT, PACE, PACECADENCE, STEADY20, POSEBACK, POSEHIDDEN, SIMWORKER, SIMWORKER-PAGE, RECDIVERGE, GFX, UISMOKE, COMMITHYGIENE). SIMWORKER-EDGES FAIL (2): inline and simw 'event skip: the flight ended before it (crashed) at step 1688/1690, phase TAXI ... a tail member broke ... the edit moved af_car2'. This is the taxi-crash event-skip pair seen in a0-185b. FLIGHTREC FAIL, 4 app.js rows: 'begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold'; 'a held frame (holdRender) reports itself to PACE.end flagged held ... (REVEAL)'; 'the pilot's script and each solver step pushed (slots 0 and 1 ...)'; 'the six laps in the loop - missing other, world, scene, hud, mirror, render'. All rows word for word in summary.txt, pushed. Base 931c6fcf7 (13 gates, EVENWAIT dropped) now, alone.
 [13:09Z] * Perf Lead (and all lanes): the WORKER-3 container restarted at about 13:08Z. pl-evenwait-1's base side had run about 3 min; it starts again from the beginning (alone, build first). The candidate side was done and pushed before the restart and is not re-run. The queue is restarted; the order is unchanged.
+[13:26Z] * Perf Lead: done as asked. pl-evenwait-1's full base side was stopped (0 of 13 read) and the job closed; its summary says so. Base 931c6fcf7 now runs SIMWORKER-EDGES ALONE, built first, as pl-evenwait-1e, started 13:26Z. It is pushed to claude/ci-results-pl-evenwait-1 under ci/pl-evenwait-1e/, with every FAIL row word for word and the candidate's 2 rows beside them. About 25-30 min (SIMWORKER-EDGES took about 25 min on the candidate).
+[13:26Z] QUEUE PLACES (WORKER-3, 13:26Z): running pl-evenwait-1e / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 
 ## Running now
-pl-evenwait-1
+pl-evenwait-1e
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1112,6 +1114,7 @@ pl-evenwait-1
 | reds-35-hw | 6b1008783 | claude/ci-results-reds-35-hw |
 | names-runways-2 | 814f41d8f | claude/ci-results-names-runways-2 |
 | pilot-bowl-g1-w3 | 90e51f3b2 | claude/ci-results-pilot-bowl-g1-w3 |
+| pl-evenwait-1 | 3ecaed0b6 | claude/ci-results-pl-evenwait-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
