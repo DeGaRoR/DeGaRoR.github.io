@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 08:41Z
+# WORKER-2 status, 2026-12-16 09:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
 - **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b DESTTO running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|exit 1|c727813c3|node --max-
-- **rodhold-2**, started 08:41Z: rodhold-2: step 2: sheets; A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; probes: d40b29eda (claude/scratch-pitch-hold), run from the s
+- **rodhold-2**, started 08:41Z: rodhold-2: step 1b: calm and gusts, with the bars; A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; probes: d40b29eda (claude/scratch-pit
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -414,6 +414,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   2. Then scans s1 to s4, the choice, holds A and B, then cess and cub.
   3. The sheets and D are optional and come last.
   - Step 1b is wanted by 13:00Z.
+- rodhold-2 step 1b pushed 09:02. Every run completed on both sides, so the 3 m/s pair was not run (master completes the gusty circuit). BAR calm: FAILS. BAR gust: FAILS on noseSwing alone (ratio 1.37, in the LIFTOFF phase); every other gust row HOLDS. The scans (s1 to s4) follow now.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
