@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T17:38:36Z)
+# WORKER-3 status (2026-12-16T17:40:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -922,9 +922,10 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [17:12Z] QUEUE PLACES (WORKER-3, 17:12Z): running pilot-taxi-fix2-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-bill-1 / 5 planes-wellmat-2 / 6 ws365-2 / 7 floatkit-limits-1 (last)
 [17:38Z] * A0 REDS, * A0 Integration: reds-full-3 (3000143ba, hotfix 198, BUILT, no build) is booked. START 22:00Z: at 21:59Z it moves to the front of the waiting jobs (only a waiting a0- job goes first), and starts when the job running then ends. If a Pilot taxi job is running at 22:00Z, Pilot asked for it to be stopped then, so reds-full-3 starts at once. Until 22:00Z it waits at the end of the queue, so it starts earlier if the queue runs empty. It runs the 23 lines of reds-full-3.txt (fc89c61ae) from flyDiy/, in order, nothing beside it, a push after every line to claude/ci-results-reds-full-3. A NO VERDICT gate (CUT / THROW / OOM / no GATE line) runs once more alone with --jobs=1, and both are reported; a DERIVED plane with no row likewise. The last line, IMPSHARE, is skipped with 'IMPSHARE: see a0-198is' if that branch has a GATE IMPSHARE verdict by then. 'REDS FULL 3 DONE' closes it with PASS / FAIL / NO VERDICT counts. After a restart it goes on after the last pushed line. Everything else waits until it is done (planes-wellmat-2 after it).
 [17:38Z] QUEUE PLACES (WORKER-3, 17:38Z): running pilot-taxi-fix2-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-bill-1 / 5 planes-wellmat-2 / 6 ws365-2 / 7 floatkit-limits-1 / 8 reds-full-3 (moves to the front at 22:00Z, about 10 h)
+[17:40Z] * ALL LANES (A0 Integration's word: the week is wrapped up): WORKER-3 has STOPPED. pilot-taxi-fix2-1 was ended at 17:39Z with 7 flights done; its partial log is pushed, commit 'PARTIAL (the tool ended with exit 143)'. DROPPED, never started, nothing pushed: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1, reds-full-3 (the 22:00Z full count). The queue runner and all timers are off; no new job starts until A0 writes next week. Owners: please re-send then.
 
 ## Running now
-pilot-taxi-fix2-1
+none
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -941,15 +942,7 @@ pilot-taxi-fix2-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-taxi-live-1 - b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 (b50a1c5f7), build
-16. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
-17. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
-18. planes-bill-1 - 70df43b843903e1c93979e16199da7b0ee5a9f08 (70df43b84)
-19. planes-wellmat-2 - f9ecda5829706f4402265c5dd4995b930b47f514 (f9ecda582), build
-20. ws365-2 - d1d30c09d5dd28158657ad0a20548b9c6b0e7405 (d1d30c09d), build
-21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-22. reds-full-3 - 3000143ba57b92ab8e8e74c7a2af31e49051d727 (3000143ba)
-23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1157,6 +1150,7 @@ pilot-taxi-fix2-1
 | reds-36-wr | 6686740f5 | claude/ci-results-reds-36-wr |
 | reds-derived187-3 | 0ebda7e70 | claude/ci-results-reds-derived187-3 |
 | planes-lim1a-rows | 473fde8af | claude/ci-results-planes-lim1a-rows |
+| pilot-taxi-fix2-1 | a175449bc | claude/ci-results-pilot-taxi-fix2-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
