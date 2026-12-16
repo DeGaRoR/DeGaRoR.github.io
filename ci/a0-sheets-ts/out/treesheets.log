@@ -21,3 +21,6 @@ GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, a
   .    Go pressed (2 of 8), the cover up 110 s so far
   .    fly check after press 2: sim t 0.18333333333333598 -> 0.2500000000000064, body fl2 mode-fly
   .    flying; the aircraft (cgPos) at [-152.14,31.73,618.12]; in the chase frame true {"x":0,"y":0,"z":0.0268,"front":true,"dist":18.66}
+  ok   P1  flying: 32 sheets made of 32 held at 512 px, 32 wanted; planted trees without one: [] [841 s]
+  ok   P1b  without sheets: maple - this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts
+  ok   P2  227821 far cards in 114 meshes: full 219936, stand 0, dead 7885; on a layer never made: none
