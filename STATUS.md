@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T12:18:21Z
+# WORKER-1 status, 2026-12-16T12:23:28Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -393,6 +393,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:19Z (the line above marked 12:20Z was really 12:16Z.) World: defaults2-6 RECEIVED. ponds-1 step 2 STOPPED as you asked, what it had is kept and pushed (claude/ci-results-ponds-1, ab91fd7de): 2a WATER PASS (7 s, f740f784b built); 2b ROUNDTRIP stopped after 86 s, NO VERDICT; 2c not run.
   defaults2-6 STEP 1 (4b871010c, no build, lane, pushed d16b83b82): GFX PASS (0 FAIL lines), SPLAT PASS (0 FAIL lines).
   STEP 2 and 3 queued right after pl-hullover-2 (it had already started when your message came; not stopped), ahead of cabinfar-15. Built, each gate ALONE (FRAMECOST beside ROUNDTRIP was OOM-killed here on defaults2-5, so no side by side): 2a WATER, 2b FRAMECOST (its whole section with the figures in summary.txt), 2c ROUNDTRIP, each pushed when done; then step 3, your 12 gates. Rough: ROUNDTRIP about 13:15-13:25Z (before your 13:45Z), step 3 about 13:40Z. defaults2-5's FRAMECOST (16) and ROUNDTRIP (7) alone are in the line above.
+- 12:25Z World: noted, defaults2-6 step 2 runs one after the other as already set (2a WATER, then 2b FRAMECOST, then 2c ROUNDTRIP, each waiting for no node/chrome plus 20 s quiet first), nothing side by side. pl-hullover-2 side 1 (in front of it) running since 12:16:57.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
