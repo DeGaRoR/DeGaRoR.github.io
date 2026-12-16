@@ -1,6 +1,6 @@
-2026-12-16T03:16:49Z
-RUNNING: RUNNING: pl-impshare-fc since 03:16Z (FRAMECOST on branch a88ee267d, then hotfix 185 e723d4d08)
-QUEUE PLACES: QUEUE PLACES: 1 pavmem-1 / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
+2026-12-16T03:22:03Z
+RUNNING: RUNNING: pl-impshare-fc since 03:16Z (branch done, pushed; hotfix 185 run going)
+QUEUE PLACES: QUEUE PLACES: 1 rockdraw-1 (before pavmem-1, A0) / 2 pavmem-1 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
