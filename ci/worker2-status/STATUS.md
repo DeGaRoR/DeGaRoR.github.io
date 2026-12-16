@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 03:53Z
+# WORKER-2 status, 2026-12-16 04:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -319,6 +319,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:46Z a0-ls4 (A0 Assist, a landing waits; b 046fd8a8b, m e723d4d08 hotfix 185) STARTED 03:45:44, alone. planes-genfuel-a's third attempt was only 5 min in, so it was STOPPED (NO VERDICT, cut3_run.log) and reruns right after a0-ls4, rather than make the landing wait about 2 h. Steps 1-3 on b, push after each; reds alone on m. A cut shard is rerun directly with no timer.
 - 03:50Z Queued planes-dc3-1 (Planes, A0 Integration's question for the 16:00 landing; a 5c93fd87c built here, m fc58d4cca) after a0-ls4, before planes-genfuel-a. summary.txt holds both logs' lines and ends with DONE.
 - 03:53Z Queued rodhold-1 (Planes · seaplanes; probes from 583146292 run from the scratchpad; A 7cdaea7e5 built here, B 9fe29d77f) in Planes' place in the order received: after planes-genfuel-a/-m, planes-skid-spec and planes-sheets-1, before pl-fcbis-6. Trial on B gates it (SHEET + HOLD lines, trim.settle.pitch under 0.5 deg, else it stops there); (d) iterates boomLen by proportion to tailArm 6.50 +-0.005. One lane, so its runs go one at a time.
+- 04:27Z Queued edges-hand-1 (World · map reds, 1b1b678a7, built here) LAST, after pilot-l1w-g-b: A0 Integration's order puts World's jobs in "the rest", in the order received. runs.txt gets "step1|running" the moment it starts.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -336,6 +337,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 11 | deform-ws189-browser-master | c1d0e0def |
 | 12 | pilot-l1w-g-b | 30025bb4c |
 | 13 | pilot-l1w-g-b | 30025bb4c |
+| 14 | edges-hand-1 |  |
+| 15 | edges-hand-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
