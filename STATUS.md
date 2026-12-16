@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:07:11Z)
+# WORKER-3 status (2026-12-16T09:07:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -834,9 +834,10 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [08:48Z] * Planes: planes-lim1a-rows kept unchanged and moved down on your word (deadline lifted): it now runs after reds-derived187-3, just ahead of floatkit-limits-1 (which stays last). Any bench or hotfix job that arrives will be put ahead of it. Its steps won't run beside a0-190a. The 11:30Z check watcher is stopped.
 [08:48Z] QUEUE PLACES (WORKER-3, 08:48Z): running pilot-least-h2 (step 3 UNIFY,WS109) / 1 a0-190a / 2 reds-29c-taxiclear / 3 reds-35-hw / 4 reds-derived187-3 / 5 planes-lim1a-rows / 6 floatkit-limits-1 (last)
 [09:07Z] * Pilot: pilot-least-h2 step 3 (c727813c3): UNIFY FAIL on all 4 shards; WS109 PASS on all 4 shards. UNIFY's 5 FAIL rows (STRIP archetype cub expert / Megan / Brian / Stig HOME>tw_ski on tw_ski [normal], and TAIL Cessna 172 list:50 HOME>tw_ski judged NO) are the same as in pilot-least-g2's master log. No gate showed a FAIL row that master lacks, so nothing ran on e0218fdc7. Job DONE; everything is pushed in ci/pilot-least-h2/.
+[09:07Z] QUEUE PLACES (WORKER-3, 09:07Z): running a0-190a / 1 reds-29c-taxiclear / 2 reds-35-hw / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 
 ## Running now
-pilot-least-h2
+a0-190a
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -853,13 +854,12 @@ pilot-least-h2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-190a - 34f466ffe6f8eb3406cb5a4137e3ff4122e40767 (34f466ffe), build
-16. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-17. reds-35-hw - 6b1008783e6eabffb4bd67290cd33a347f368983 (6b1008783)
-18. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-19. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+16. reds-35-hw - 6b1008783e6eabffb4bd67290cd33a347f368983 (6b1008783)
+17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
