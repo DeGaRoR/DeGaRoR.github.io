@@ -3,6 +3,8 @@ build: build bc0e99a7a2fe; sha256 flyDiy/tools/flight_core.js (built, uncommitte
 
 ##### (1) b (34f466ffe): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,BC7,TARR,PACKINPUTS,KITHOST,CITYHOST,METKIT,FLIGHTREC,GLLOSS,WORLDRENDER,PAVEMENT,PAVEXACT,MICRO,PROGRAMS,MATLIB,ASSETS,COVER,IMPHOLD,TREES,JOINPARITY (09:07:26)
 ##### (1) b exit 1 (09:16:44)
+##### (2) m, PAVEMENT alone (4b0972afc): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT (09:17:02)
+##### (2) m, PAVEMENT alone exit 0 (09:17:21)
 
 GATE         | b 34f466ffe                              | m 4b0972afc (only b's reds)
 UISMOKE      | PASS                                     | -
@@ -17,7 +19,7 @@ METKIT       | PASS                                     | -
 FLIGHTREC    | PASS                                     | -
 GLLOSS       | PASS                                     | -
 WORLDRENDER  | PASS                                     | -
-PAVEMENT     | FAIL                                     | -
+PAVEMENT     | FAIL                                     | PASS
 PAVEXACT     | PASS                                     | -
 MICRO        | PASS                                     | -
 PROGRAMS     | PASS                                     | -
@@ -29,6 +31,8 @@ TREES        | PASS                                     | -
 JOINPARITY   | 3 FAIL                                   | -
 
 == FAIL rows by name: < b only / > m only (gates run on both):
+--- PAVEMENT
+  < FAIL the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (5 of 6 lines - LOST: float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)); both keys a strip's pav
 
 == FAIL rows word for word, b:
 --- PAVEMENT: FAIL
