@@ -36,3 +36,17 @@ RangeError: Maximum call stack size exceeded
     at uval (src/viewer/render_premises.js:2629:252)
     at src/viewer/render_premises.js:2629:271
   FAIL warm: the child failed (2)
+RangeError: Maximum call stack size exceeded
+    at src/viewer/render_premises.js:2629:256
+    at Array.map (<anonymous>)
+    at uval (src/viewer/render_premises.js:2629:252)
+    at src/viewer/render_premises.js:2629:271
+    at Array.map (<anonymous>)
+    at uval (src/viewer/render_premises.js:2629:252)
+    at src/viewer/render_premises.js:2629:271
+    at Array.map (<anonymous>)
+    at uval (src/viewer/render_premises.js:2629:252)
+    at src/viewer/render_premises.js:2629:271
+  FAIL partial: the child failed (2)
+GATE HOUSEWORKER: FAIL (4)
+##### call 1 exit 1 (08:10:57)
