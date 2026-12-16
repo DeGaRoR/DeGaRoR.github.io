@@ -28,3 +28,17 @@ built commit: 065eb4a71b8d8b9605f41af503248f68cd8b7524
    flyDiy/version.json         |   2 +-
    5 files changed, 235 insertions(+), 25 deletions(-)
 push to claude/pilot-bowl-built: ok
+
+gates on 065eb4a71b8d8b9605f41af503248f68cd8b7524 (run_gates --no-build --verbose --only=BUILT,COMMITHYGIENE,ONEWAYLAND,FINALCLEAR,PILOT): ===== EXIT 1
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE ONEWAYLAND: PASS
+  GATE FINALCLEAR: FAIL (1)
+  GATE COMMITHYGIENE: PASS
+  GATE BUILT: PASS
+
+FAIL rows, word for word:
+FAIL D w11 stol: the circle down inside the hills clears them by 30 m  (lowest 29 m, 684 m of turn before the final; 192 m round onto a 581 m final)
+
+DONE pilot-bowl-build
