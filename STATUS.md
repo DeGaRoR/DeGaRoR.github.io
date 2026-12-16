@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T11:17:11Z
+# WORKER-1 status, 2026-12-16T11:17:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - defaults2-5 since 11:17:06Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -372,6 +374,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:50Z Garage: garage-ls-lf-4 WITHDRAWN as you asked; it had not started, so nothing was stopped and nothing was pushed. garage-ls-lf-5 goes in its place (next after defaults2-1, ahead of boat121-1, per A0 Integration's order for the LINKFRAME landing) when it comes.
 - 11:12Z World: defaults2-4 DONE at once as a short lane, claude/ci-results-defaults2-4 f3e27939a: STEP 1 0e9b72529 (A + 191) GATE GFX: PASS, 0 FAIL lines; STEP 2 fb9d9f43e (B + 191) GATE GFX: PASS, 0 FAIL lines.
   defaults2-1: step 5 (FRAMECOST alone on A, built) FAIL (16), pushed. STEP 6: MY SLIP. It had started at 10:53 but ran on the OLD B 5841eaeb4, not on d8628084e as you asked at 10:03 (step 2's B worktree was still there and reused; I had changed only the line that makes a new one). As it was neither the B you asked for then nor now, I STOPPED it at 11:10 during its ROUNDTRIP (its FRAMECOST on 5841eaeb4: FAIL (18), kept and marked old B). STEP 6b, your form of now, started 11:11:21: B = fb9d9f43e built, FRAMECOST,GFXLOOK,WATER (no ROUNDTRIP), a push as each GATE line lands. Then garage-ls-lf-5 (when it comes) or boat121-1.
+- 11:18Z World: defaults2-1 ENDED, claude/ci-results-defaults2-1 832dff06f. Your stop came as step 6b ended, so it was NOT cut (summary.txt's first line says STOPPED; that is wrong, it finished): step 5 A f112d672a FRAMECOST FAIL (16); step 6b B fb9d9f43e built: FRAMECOST FAIL (18), GFXLOOK PASS, WATER PASS. FRAMECOST B against A by name: 16 on both (14 the same text and numbers; gl.calls cub 65263 vs A 65259, cessna 73969 vs A 73965); B ONLY 2: cub: graphics gamer, shadows full  ({'preset':'custom','shadows':'full'}) and cessna: the same.
+  defaults2-5 (0f57469e9) RECEIVED and STARTED next at 11:17:06, ahead of boat121-1: 1 _gfx_check.js no build (push); 2 built, the 14 gates --jobs=1 --verbose (push as each lands); 3 FRAMECOST and 4 ROUNDTRIP side by side as you allowed (push). Rough end about 13:00Z, before 14:15Z. Out: claude/ci-results-defaults2-5.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
