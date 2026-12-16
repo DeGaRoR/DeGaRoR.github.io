@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-16T02:37:08Z
-RUNNING: pose-hold-1 since 02:36Z (step 1 since 02:36Z)
+2026-12-16T02:46:12Z
+RUNNING: pose-hold-1 since 02:36Z (step 2 since 02:46Z)
 QUEUE PLACES: 1 pose-hold-1 (all 7 steps on acdee2bdd) / 2 pl-foldwarm-3 / 3 planes-ws347-tow4 / 4 planes-pilot-sheet-1 / 5 deform-bfin-master / 6 rev40-m2 (end)  (WITHDRAWN, none started here: planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING pilot-ft-new2: poses c172 w11 since 02:32Z | queue after it: pilot-ft-old2 / pilot-w11-old / pilot-bvcut / boatlab-pics-2 | done: boatlab-pics-1; garage-engn NO VERDICT | REPLACED (Pilot 02:22Z): pilot-ft-new full re-run and pilot-ft-old -> pilot-ft-new2 / pilot-ft-old2; jodel flight of pilot-w11-new dropped | WITHDRAWN: garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
