@@ -207,6 +207,16 @@ check(/bakeHangarEnv\(\)/.test(setLightBody(app)),
   check(/environmentIntensity\s*=\s*muted\.env\s*\?\s*0\s*:\s*(?:m\.env|Math\.max\(\s*m\.env\s*,[^;]*?\))\s*\/\s*0\.55/.test(sm),
         'hangar.js setMood no longer writes the scene\'s environmentIntensity (mood factor, 0 under the mute)');
 }
+// 4e2. THE FLOOR'S LIFT (FLOOR-LIFT, 16 Dec) REACHES THE FLOOR: its number counts only while the slab carries the room's CURRENT probe.
+// So: one number on both slabs; every place that writes the garage scene's environment hands it over; the probe is shot without it
+// (else the lift lights the room, and itself, again at every bake); the mute zeroes it (setMood's list, applyMutes' loop).
+{
+  const app = read('app.js'), writes = app.split('\n').filter(l => /^[^/]*hangarScene\.environment\s*=[^=]/.test(l));
+  check((shed.match(/envMapIntensity: FLOOR_ENV/g) || []).length === 2 && /const FLOOR_ENV = [1-6](?:\.\d+)?;/.test(shed), 'hangar.js: the floor slab lost its own light number (FLOOR_ENV on both slabs, 1 to 6)');
+  check(writes.length > 0 && writes.every(l => /floorEnv\(/.test(l)), 'app.js writes hangarScene.environment without handing it to the floor (hangar.floorEnv): the floor keeps a disposed probe');
+  check(/floorWas = hangar\.floorEnv \? hangar\.floorEnv\(null\)[\s\S]{0,1600}?finally \{[^}]*hangar\.floorEnv\(floorWas\)/.test(app), 'app.js shoots the room\'s probe with the floor\'s lift on: the lift would light the room');
+  check(/M\.floor\.envMapIntensity = FLOOR_ENV \* Math\.max\(m\.env,/.test(shed), 'hangar.js setMood no longer scales the floor with the hour');
+}
 // 4f. NO CALL THAT CANNOT REACH A SCENE-LIT MATERIAL. aeroSetEnv, propSetEnv
 // and CAGE_ENERGY.setEnv scale materials without an envMap of their own,
 // which r186 ignores: a call to them from the shed's mood is a false fact.

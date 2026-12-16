@@ -1547,6 +1547,7 @@
         gWas.push([m, m.color.clone()]);
         m.color.multiplyScalar(gb);
       }
+      const floorWas = hangar.floorEnv ? hangar.floorEnv(null) : null;   // FLOOR-LIFT: the probe sees the floor at the room's own level
       const unplain = cubePlainSwap(hangarScene);   // (after the ground bounce scaled the colours: the stand-ins copy them)
       try { if (part === 'face') {
         // G2662: ONE FACE - the CubeCamera's own update (its targets, its faces' order, the mip rule on the last), the other
@@ -1554,7 +1555,7 @@
         const rr = renderer.render, want = cam.children[o.face];
         renderer.render = function (sc, c) { if (c === want) return rr.apply(this, arguments); };
         try { cam.update(renderer, hangarScene); } finally { renderer.render = rr; }
-      } else cam.update(renderer, hangarScene); } finally { unplain(); unpad(); }
+      } else cam.update(renderer, hangarScene); } finally { unplain(); unpad(); if (hangar.floorEnv) hangar.floorEnv(floorWas); }
       for (const [m, c0] of gWas) m.color.copy(c0);
       hangar.shafts.visible = shWas;
       subjects.forEach((o, i) => { if (o) o.visible = subWas[i]; });
@@ -1564,7 +1565,7 @@
       rt = pm.fromCubemap(envRT.texture);
     }
     if (rt) {
-      hangarScene.environment = rt.texture;
+      hangarScene.environment = rt.texture; if (hangar.floorEnv) hangar.floorEnv(rt.texture);
       if (envPM && envPM !== rt) envPM.dispose();
       envPM = rt;
     }
@@ -1831,7 +1832,7 @@
     hviewAttach();
     hangarScene.background = r.background; hangarScene.fog = r.fog;
     if (typeof ATMO !== 'undefined' && ATMO.MIST) ATMO.MIST.room = r.air;
-    if (r.envPM) { if (envPM && envPM !== r.envPM) envPM.dispose(); envPM = r.envPM; hangarScene.environment = r.env; }
+    if (r.envPM) { if (envPM && envPM !== r.envPM) envPM.dispose(); envPM = r.envPM; hangarScene.environment = r.env; if (hangar.floorEnv) hangar.floorEnv(r.env); }
     try { hangar.setMood(hangarMood); } catch (e) {}
     // (ROOMS 5, PERF-LEAD: the room's own bake re-used when it is whole and the mood has not moved while it was parked - the
     //  sun's move is the clock's to ask for (shedDayTick: this room's applyDay compares with ITS last bake); else re-baked
@@ -25182,7 +25183,7 @@
   function shedEnvKey() {
     if (!hangarScene.environment && THREE.PMREMGenerator && ensureEnvRT()) {
       try { const rt = envGen('room').fromCubemap(envRT.texture);
-            hangarScene.environment = rt.texture; if (envPM && envPM !== rt) envPM.dispose(); envPM = rt; } catch (e) {}
+            hangarScene.environment = rt.texture; if (hangar && hangar.floorEnv) hangar.floorEnv(rt.texture); if (envPM && envPM !== rt) envPM.dispose(); envPM = rt; } catch (e) {}
     }
   }
   // G1085 (LOAD-COMPILE): ...AND THE SHED'S, STARTED UNDER THE COMMIT. The shed's compile step and first light's

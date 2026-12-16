@@ -820,16 +820,20 @@ const floorTex = (img, srgb) => {
   return t;
 };
 
+// THE FLOOR'S SHARE OF THE ROOM'S LIGHT (FLOOR-LIFT, 16 Dec): with its shadows back (shed_shadow.js) the slab read 27 of 255 in the
+// afternoon where the player had known 75 without them. Four times the room's own level on the floor ALONE gives it 46: the shadows
+// stay, the walls and the aeroplane keep their look. It counts because the floor carries the room's probe itself (floorEnv, below)
+const FLOOR_ENV = 4;
 const M = {
   floor: FLOOR_IMG
     ? new THREE.MeshStandardMaterial({ userData: { progOwner: 'garage / shed / floor slab' }, map: floorTex(FLOOR_IMG.diff, true),
         roughnessMap: floorTex(FLOOR_IMG.rough),
         normalMap: floorTex(FLOOR_IMG.nor),
         normalScale: new THREE.Vector2(1, 1),
-        roughness: 1, metalness: 0.06, envMapIntensity: 1.7 })
+        roughness: 1, metalness: 0.06, envMapIntensity: FLOOR_ENV })
     : new THREE.MeshStandardMaterial({ userData: { progOwner: 'garage / shed / floor slab' }, map: floorAlb, roughnessMap: floorRgh,
         normalMap: slabNrm, normalScale: new THREE.Vector2(0.35, 0.35),
-        roughness: 1, metalness: 0.12, envMapIntensity: 1.7 }),
+        roughness: 1, metalness: 0.12, envMapIntensity: FLOOR_ENV }),
   wall: new THREE.MeshStandardMaterial({ userData: { progOwner: 'garage / shed / corrugated wall' }, map: wallAlb, normalMap: corrNrm,
     normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: wallRgh,
     roughness: 0.70, metalness: 0.14, side: THREE.DoubleSide }),
@@ -4278,6 +4282,8 @@ const setMood = i => {
   // material in the room - the walls, the floor, the props, the aeroplane, the
   // tanks - takes the SCENE'S number, written at the foot of this function.
   for (const [mat, e0] of ENV0) mat.envMapIntensity = e0 * (m.env / 0.55);
+  // (the floor is the room's: a layout that holds the room's ambient up at night holds the floor's with it)
+  M.floor.envMapIntensity = FLOOR_ENV * Math.max(m.env, (LAYIT && LAYIT.envFloor) || 0) / 0.55;
   BG.setHex(m.bg); FOG.color.setHex(m.bg);
   M.daylight.color.setHex(m.card);
   M.skyPanel.emissiveIntensity = m.panel * panelK;   // (the day's light: applyDay's panelK)
@@ -4745,6 +4751,9 @@ return {
 
   onSkyReady: fn => { skyOnReady = fn; },
   applyDay, moodFor, SHED_FRAME_YAW,             // ONE SKY (S5)
+  // FLOOR-LIFT: the room's probe handed to the floor, so that its own number (FLOOR_ENV) is read; app.js calls it at every bake and at a
+  // kept room's return (the old picture is disposed), with null while the probe is shot (the lift never lights the room). -> what it had
+  floorEnv: t => { const was = M.floor.envMap; M.floor.envMap = t || null; return was; },
   setSkyFrame, frameYaw: () => frameYaw,          // HANGAR-VIEW C: the room's sky at the real shed's yaw and place
   dayDir: () => dayDirShed,
   get skyPhys() { return skyPhys; },
