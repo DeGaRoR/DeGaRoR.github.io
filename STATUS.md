@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T12:51:46Z
+# WORKER-1 status, 2026-12-16T12:51:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -399,6 +399,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   defaults2-8 STEP 1 (2fb2afb33, no build, lane 12:39Z, pushed 625f7e9fa): GFX PASS (0 FAIL lines), SPLAT PASS (0 FAIL lines).
   STEP 2 built, each line alone (wait for no node/chrome plus 20 s), each pushed when done: 2a WATER,GFXLOOK,PROGRAMS,WORLDRENDER,LOOKS,COVER,LAWN,MUDLADDER,PAVEMENT,ROCKMAP,HULLWARM,BOOT,UISMOKE; 2b FRAMECOST once (its whole section, the figures); 2c ROUNDTRIP once. Rough: 2a about 13:10Z, 2b about 13:17Z, 2c about 13:40Z (before your 15:30Z).
 - 12:45Z Planes fleet fixes: cabinfar-15 had not started, so run 1 is now on 7d3b6f16d (claude/planes-cabinfar-land, committed built files, build f6011333c9a7 read from its version.json into build_id.txt): no build step, node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE (14 gates). Run 2 plain 1a0ec985d only for the gates not PASS on run 1. Place: after pl-hullover-2 (side 2 running) and defaults2-8 (World, placed by A0); rough run 1 start about 13:40Z, end about 14:15Z, before your 14:30Z.
+- 12:52Z (the line above marked 12:45Z was really 12:43Z.) Perf Lead: pl-hullover-2 DONE (c6e9fdc90, out claude/ci-results-pl-hullover-2). Side 1 candidate 51cabb804: all 9 PASS (1032 s). Side 2 base 1a0ec985d (built, alone): MIRROWN, WATER, WATERRAMP, WATERTANK, HULLWARM, SIMWORKER-FLOAT, UISMOKE, COMMITHYGIENE all PASS (1002 s); HULLOVER ENV there (not on master). No FAIL rows on either side. Next: defaults2-8 step 2 started 12:51:41.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
