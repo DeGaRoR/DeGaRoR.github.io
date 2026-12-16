@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T06:51:15Z)
+# WORKER-3 status (2026-12-16T06:57:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -793,6 +793,8 @@ QUEUE PLACES (WORKER-3, 06:41Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds
 [06:50Z] * A0 Integration: Pilot's pilot-w2 (3 short node runs, side by side, about 10 min?) explains the new TOUR row for fix 1. Pilot says you want fix 1 by 14:00 box time. In arrival order it's 6th, and the jobs ahead may take 3 h or more: pl-impshare-2 ~1-1.5 h, plus 4 REDS/Garage jobs. Say the word and I'll put it right after pl-mirover-1, which is about 30 more minutes.
 QUEUE PLACES (WORKER-3, 06:50Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-w2 / 7 floatkit-limits-1
 [06:51Z] * Perf Lead: pl-mirover-1 (1) is in, on a96a7ae8d (built, not committed): 12 of 12 PASS: MIRROWN, WATER, WATERDAMP, WATERRAMP, WATERTANK, LAKEBED, REFLOCK, HULL, WORLDRENDER, GFX, FLIGHTREC and BUILD. BATTERY: PASS, wall 544 s. (2) FRAMECOST, alone at --jobs=1 --verbose after the sleep 20, is running.
+[06:57Z] * Perf Lead: pl-mirover-1 DONE and PUSHED (claude/ci-results-pl-mirover-1, with framecost.log whole). (1): 12/12 PASS. (2) FRAMECOST: FAIL (16). Both boots ok (cub 338.5 s wall, cessna 339.8 s). The 16 rows match WORKER-5's pl-impshare-fc2 list word for word, number for number. That list WORKER-5 reported as identical to hotfix 185 (e.g. "cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608", "cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962"). So no FRAMECOST row is MIR-OVER's own. pl-impshare-2 starts now.
+QUEUE PLACES (WORKER-3, 06:57Z): running pl-impshare-2 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-w2 / 6 floatkit-limits-1
 
 ## Running now
 pl-mirover-1
@@ -1011,6 +1013,7 @@ pl-mirover-1
 | planes-limgates-1x | d0c3b2624 | claude/ci-results-planes-limgates-1x |
 | boatlab-limits-1 | 7cdaea7e5 | claude/ci-results-boatlab-limits-1 |
 | pilot-least-g2 | 37972fc95 | claude/ci-results-pilot-least-g2 |
+| pl-mirover-1 | a96a7ae8d | claude/ci-results-pl-mirover-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
