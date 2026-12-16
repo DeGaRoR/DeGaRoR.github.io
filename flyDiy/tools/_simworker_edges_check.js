@@ -134,6 +134,9 @@ async function child() {
   const RT = mode === 'rt';
   const P = await openPage({ quiet: true, storage, hooks, query: mode === 'simw' ? 'simw=1' : RT ? 'simw=1&pace=1' : 'simw=0', workers: /sim_host\.js/, onWorkerMessage: tap });
   W = P.win;
+  // TRIAGE (--touch): each small solid object keeps the triangles it was cut from
+  const TOUCH = process.argv.includes('--touch');
+  if (TOUCH) W.setTimeout("(function(){try{const r0=OBSTACLES.rasterise;OBSTACLES.rasterise=function(pos,idx,cell,o){const S=r0.apply(this,arguments);if(S&&cell===0.5&&S.xr<6)S.soup=[Float64Array.from(pos),Uint32Array.from(idx)];return S;};window.__OBTAP=1;}catch(e){window.__OBTAP=String(e);}})()", 0);
   const doc = W.document, $ = id => doc.getElementById(id);
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   R.t.garage = Date.now() - t0;
@@ -181,9 +184,26 @@ async function child() {
       lastShown = k;
       const sim = FP.sim(), ap = FP.ap();
       if (touchOn) { const t = touch(); if (t && (t.err || t.hit.length)) { R.touch.push(t); if (R.touch.length >= 3) touchOn = false; } }   // (the first three frames with a node in an object)
+      if (TOUCH && k >= 880 && (R.T || (R.T = [])).length < 400) R.T.push(real(k));
       cur.frames.push([k, hx(sim.cgPos()), hx([].concat(...sim.axes())), hx(sim.bodyOrigin()), ap.phase]);
     }
   });
+  // a point's distance to a triangle (Ericson, Real-Time Collision Detection 5.1.5)
+  const ptTri = (p, a, b, c) => { const s = (u, v) => [u[0]-v[0],u[1]-v[1],u[2]-v[2]], d = (u, v) => u[0]*v[0]+u[1]*v[1]+u[2]*v[2], L = (u, v, k) => [u[0]+v[0]*k,u[1]+v[1]*k,u[2]+v[2]*k], len = q => Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+    const ab = s(b,a), ac = s(c,a), ap = s(p,a), d1 = d(ab,ap), d2 = d(ac,ap); if (d1<=0&&d2<=0) return len(a); const bp = s(p,b), d3 = d(ab,bp), d4 = d(ac,bp); if (d3>=0&&d4<=d3) return len(b);
+    const vc = d1*d4-d3*d2; if (vc<=0&&d1>=0&&d3<=0) return len(L(a,ab,d1/(d1-d3))); const cp = s(p,c), d5 = d(ab,cp), d6 = d(ac,cp); if (d6>=0&&d5<=d6) return len(c);
+    const vb = d5*d2-d1*d6; if (vb<=0&&d2>=0&&d6<=0) return len(L(a,ac,d2/(d2-d6))); const va = d3*d6-d5*d4; if (va<=0&&(d4-d3)>=0&&(d5-d6)>=0) return len(L(b,s(c,b),(d4-d3)/((d4-d3)+(d5-d6))));
+    const dn = 1/(va+vb+vc); return len(L(L(a,ab,vb*dn),ac,vc*dn)); };
+  const real = k => { try { const w = FP.world(), sim = FP.sim(), OB = w.obstacles, O = require('./flight_core.js').OBSTACLES, def = FP.def(), cg = sim.cgPos(), D = FP.damage && FP.damage(), v = sim.cgVel();
+    const o = { k, t: +sim.t.toFixed(3), tap: W.__OBTAP, ph: FP.ap().phase, man: FP.manual(), cg: [+cg[0].toFixed(3), +cg[1].toFixed(3), +cg[2].toFixed(3)], v: +Math.hypot(v[0], v[1], v[2]).toFixed(3), ax: sim.axes()[0].map(x => +x.toFixed(3)), dmg: D ? { r: D.reason, at: D.at, c: D.crashed, b: D.breaks, p: D.propStrike } : null, near: [] };
+    for (const id of OB.near(cg[0], cg[2], [])) { const r = OB.get(id); if (!r || Math.hypot(r.x - cg[0], r.z - cg[2]) > r.shape.xr + 9) continue;
+      const S = r.shape, N = [];
+      for (let i = 0; i < def.nodes.length; i++) { const x = sim.p[i*3], y = sim.p[i*3+1], z = sim.p[i*3+2], q = O.planDist(r, x, z); if (q > 0.7) continue;
+        const dx = x - r.x, dz = z - r.z, l = [dx*r.c - dz*r.s, y - r.y0, dx*r.s + dz*r.c]; let td = null;
+        if (S.soup && y - r.y0 < S.top + 0.8) { td = 1e9; const [P3, I] = S.soup, g = j => [P3[j*3], P3[j*3+1], P3[j*3+2]]; for (let q2 = 0; q2 < I.length; q2 += 3) { const e = ptTri(l, g(I[q2]), g(I[q2+1]), g(I[q2+2])); if (e < td) td = e; } }
+        N.push({ tag: def.nodes[i].tag || i, i, plan: +q.toFixed(3), y: +(y - r.y0).toFixed(3), real: td == null ? null : +td.toFixed(3), inside: !!O.penetration(r, x, y, z, [0, 0, 0]), l: l.map(u => +u.toFixed(3)) }); }
+      if (N.length) o.near.push({ ob: r.tag + ' ' + r.x.toFixed(2) + ',' + r.z.toFixed(2), top: +S.top.toFixed(2), tris: S.soup ? S.soup[1].length / 3 : 0, ext: S.soup ? [0, 1, 2].map(a => { let m = 1e9, M = -1e9; for (let j = a; j < S.soup[0].length; j += 3) { if (S.soup[0][j] < m) m = S.soup[0][j]; if (S.soup[0][j] > M) M = S.soup[0][j]; } return [+m.toFixed(2), +M.toFixed(2)]; }) : null, N }); }
+    return o; } catch (e) { return { k, err: e.message }; } };
   const until = async (cond, maxFrames) => { for (let i = 0; i < maxFrames && !cond(); i++) await P.frames(1); return cond(); };
   const ev = (name, extra) => { const e = Object.assign({ name, at: sess(), flight: R.flights.length - 1, phase: FP.ap().phase, over: FP.over() }, extra || {}); R.events.push(e); return e; };
   const cmdCount = () => { let n = 0; for (const w of P.workers()) n += w.posted || 0; return n; };
