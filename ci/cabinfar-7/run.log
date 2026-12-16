@@ -567,6 +567,24 @@ wall            1065.2 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 
+################ s3_b_DASH ################
+start 2026-12-16T06:53:23Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DASH
+end 2026-12-16T06:54:16Z rc=0
+
+[run_gates] 0/1 jobs done · running DASH 30 s
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+
+──────── summary ────────
+DASH      PASS    53.2 s
+total             53.2 s
+wall              53.2 s  (jobs 2)
+
+BATTERY: PASS
+
 ################ s3_b_FRAMECOST ################
 start 2026-12-16T06:47:51Z
 cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST
