@@ -201,6 +201,16 @@
    "moved": [
     "chinookm"
    ]
+  },
+  {
+   "date": "2026-12-16",
+   "reason": "LIMITS-UP 1a (16 Dec, the user: \"The Beaver needed extension and the physics should follow. These are arbitrary limits.\"): a drawn tail arm, cabin height and body top line are flown as drawn - the PC-6s' arm 6.50 -> 7.11 m and cabin 1.45 -> 1.51 m, the DC-3's body top 1.60 -> 2.26 m. The DC-3's fin area and height are NOT re-pinned: they were red on master 9fe29d77f before this, cause not found; the Archaeopteryx and the C172 left as they are",
+   "core": "0bca9472bddfc877",
+   "moved": [
+    "pc6",
+    "pc6f",
+    "dc3r"
+   ]
   }
  ],
  "planes": {
@@ -266,10 +276,10 @@
    "stamp": {
     "file": "builds/candidates/pc6_drafting_2026-11-11.json",
     "blob": "c5557d3fd061e36cbeefb6bc86421f18ec7a71f1",
-    "core": "3fce445188586285"
+    "core": "0bca9472bddfc877"
    },
    "facts": {
-    "empty": 1178.39,
+    "empty": 1190.34,
     "fuelKg": 393.6
    },
    "dims": {
@@ -279,44 +289,44 @@
     "cRoot": 1.91,
     "cTip": 1.91,
     "hSpan": 5.14269,
-    "height": 3.66367,
+    "height": 3.6232,
     "length": 10.83,
     "span": 15.94,
     "track": 3
    },
    "cases": {
     "min": {
-     "mass": 1346.79,
-     "Vs": 73.3613,
-     "V75": 262.259,
-     "Vmax": 290.922,
-     "roc": 16.6648,
-     "LD": 11.8185,
-     "TOgrass": 52,
-     "cgMAC": 35.9274,
-     "sm": 13.5807
+     "mass": 1358.74,
+     "Vs": 73.7177,
+     "V75": 261.421,
+     "Vmax": 290.009,
+     "roc": 16.4762,
+     "LD": 11.7775,
+     "TOgrass": 53,
+     "cgMAC": 37.4249,
+     "sm": 12.2225
     },
     "typ": {
-     "mass": 1455.19,
-     "Vs": 76.2565,
-     "V75": 261.837,
-     "Vmax": 290.63,
-     "roc": 15.2785,
-     "LD": 11.8185,
-     "TOgrass": 59,
-     "cgMAC": 35.577,
-     "sm": 14.1579
+     "mass": 1467.14,
+     "Vs": 76.6018,
+     "V75": 260.999,
+     "Vmax": 289.718,
+     "roc": 15.117,
+     "LD": 11.7775,
+     "TOgrass": 62,
+     "cgMAC": 36.9667,
+     "sm": 12.905
     },
     "mtow": {
      "mass": 2800,
-     "Vs": 105.778,
-     "V75": 252.69,
-     "Vmax": 284.415,
-     "roc": 6.56527,
-     "LD": 11.8185,
-     "TOgrass": 267,
-     "cgMAC": 34.9463,
-     "sm": 20.3488
+     "Vs": 105.823,
+     "V75": 251.954,
+     "Vmax": 283.592,
+     "roc": 6.55244,
+     "LD": 11.7775,
+     "TOgrass": 275,
+     "cgMAC": 35.8518,
+     "sm": 19.465
     }
    }
   },
@@ -440,10 +450,10 @@
    "stamp": {
     "file": "builds/candidates/pc6_floats_2026-11-13.json",
     "blob": "8a3952d24f1ba9bf58f978a01c0b4f206af88534",
-    "core": "3fce445188586285"
+    "core": "0bca9472bddfc877"
    },
    "facts": {
-    "empty": 1587.37,
+    "empty": 1603.06,
     "fuelKg": 393.6
    },
    "dims": {
@@ -453,44 +463,44 @@
     "cRoot": 1.91,
     "cTip": 1.91,
     "hSpan": 5.14269,
-    "height": 4.33537,
-    "length": 11.33,
+    "height": 4.32986,
+    "length": 11.28,
     "span": 15.94,
     "track": null
    },
    "cases": {
     "min": {
-     "mass": 1755.77,
-     "Vs": 83.9897,
-     "V75": 238.247,
-     "Vmax": 265.513,
-     "roc": 11.6177,
-     "LD": 10.4583,
-     "TOgrass": 95,
-     "cgMAC": 23.5782,
-     "sm": 27.2147
+     "mass": 1771.46,
+     "Vs": 84.375,
+     "V75": 237.843,
+     "Vmax": 265.094,
+     "roc": 11.4839,
+     "LD": 10.4431,
+     "TOgrass": 97,
+     "cgMAC": 26.3956,
+     "sm": 24.5753
     },
     "typ": {
-     "mass": 1864.17,
-     "Vs": 86.5436,
-     "V75": 237.634,
-     "Vmax": 265.09,
-     "roc": 10.7888,
-     "LD": 10.4583,
-     "TOgrass": 102,
-     "cgMAC": 24.0227,
-     "sm": 27.0042
+     "mass": 1879.86,
+     "Vs": 86.9182,
+     "V75": 237.225,
+     "Vmax": 264.671,
+     "roc": 10.6691,
+     "LD": 10.4431,
+     "TOgrass": 103,
+     "cgMAC": 26.674,
+     "sm": 24.5301
     },
     "mtow": {
      "mass": 2800,
-     "Vs": 106.065,
-     "V75": 230.031,
-     "Vmax": 260.021,
-     "roc": 6.07233,
-     "LD": 10.4583,
-     "TOgrass": 187,
-     "cgMAC": 33.3173,
-     "sm": 21.0299
+     "Vs": 106.078,
+     "V75": 229.752,
+     "Vmax": 259.696,
+     "roc": 6.0666,
+     "LD": 10.4431,
+     "TOgrass": 190,
+     "cgMAC": 35.2652,
+     "sm": 19.1977
     }
    }
   },
@@ -730,10 +740,10 @@
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
     "blob": "4d2aa98203f3a264574246e7323672e2a0e3fa29",
-    "core": "3fce445188586285"
+    "core": "0bca9472bddfc877"
    },
    "facts": {
-    "empty": 7418.53,
+    "empty": 7489.68,
     "fuelKg": 2239.2
    },
    "dims": {
@@ -750,37 +760,37 @@
    },
    "cases": {
     "min": {
-     "mass": 8048.33,
-     "Vs": 104.888,
-     "V75": 315.187,
-     "Vmax": 350.167,
-     "roc": 11.9019,
-     "LD": 14.4836,
-     "TOgrass": 173,
-     "cgMAC": 52.5202,
-     "sm": 15.0439
+     "mass": 8119.48,
+     "Vs": 105.187,
+     "V75": 313.937,
+     "Vmax": 348.862,
+     "roc": 11.744,
+     "LD": 14.3748,
+     "TOgrass": 176,
+     "cgMAC": 53.8849,
+     "sm": 13.8953
     },
     "typ": {
-     "mass": 8618.13,
-     "Vs": 108.537,
-     "V75": 314.438,
-     "Vmax": 349.676,
-     "roc": 10.9453,
-     "LD": 14.4836,
-     "TOgrass": 187,
-     "cgMAC": 51.856,
-     "sm": 14.7649
+     "mass": 8689.28,
+     "Vs": 108.815,
+     "V75": 313.168,
+     "Vmax": 348.362,
+     "roc": 10.8031,
+     "LD": 14.3748,
+     "TOgrass": 190,
+     "cgMAC": 53.1367,
+     "sm": 13.7263
     },
     "mtow": {
      "mass": 11431,
-     "Vs": 125.001,
-     "V75": 309.477,
-     "Vmax": 346.435,
-     "roc": 7.49491,
-     "LD": 14.4836,
-     "TOgrass": 359,
-     "cgMAC": 51.519,
-     "sm": 14.5441
+     "Vs": 124.807,
+     "V75": 308.257,
+     "Vmax": 345.148,
+     "roc": 7.4661,
+     "LD": 14.3748,
+     "TOgrass": 358,
+     "cgMAC": 52.0218,
+     "sm": 14.1636
     }
    }
   },
