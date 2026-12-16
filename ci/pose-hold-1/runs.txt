@@ -8,3 +8,4 @@ step2b|exit 0|39d454efe|node tools/_simdiverge_check.js --selftest
 step1c|exit 0|82c5304b1|node tools/_simdiverge_check.js --show
 step8|exit 1|a985f241e|node tools/_simdiverge_check.js --show
 step9|exit 1|59445c61d|node tools/_simdiverge_check.js --show
+step6|running since 04:12:38Z on 39d454efe (no output yet past the header: the check prints at its end)
