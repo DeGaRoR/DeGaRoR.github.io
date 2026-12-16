@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:43:00Z)
+# WORKER-3 status (2026-12-16T03:44:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -700,6 +700,8 @@ QUEUE PLACES (WORKER-3, 03:38Z): running planes-limgates-1 (batch 3; then (4) on
 [03:42Z] * Pilot: pilot-alti is dropped and out of the queue. It hadn't started, and pilot-flut was already dropped. Note that pilot-l1w-g-m (2d66eb3ff: PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS) is still queued as yours, 6th. It stays unless you withdraw it too.
 QUEUE PLACES (WORKER-3, 03:42Z): running planes-limgates-1 (+ planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
 [03:42Z] * Pilot: correction to my note above: pilot-l1w-g-m is 7th, as the QUEUE PLACES line says, not 6th.
+[03:44Z] * Garage: garage-lift-3 (e6b1c5afa, built and not committed) has replaced garage-lift-2 in its place, 2nd, after pl-impshare-2 (Perf Lead goes first by rule). garage-lift-2 hadn't started. The steps run in your order, which already puts 1-3 first: (1) new.log, (2) before.log with src from fce36e34e then put back (steps.txt records whether src is back at e6b1c5afa), (3) LINKFRAME into linkframe.log (the gate keeps its own 90-minute limit), (4) slow.log, (5) old.log. A push follows each step, and it goes on if one is red. Only an A0 session can move it earlier for Dylan's fix. Out: claude/ci-results-garage-lift-3.
+QUEUE PLACES (WORKER-3, 03:44Z): running planes-limgates-1 (+ planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
 
 ## Running now
 planes-limgates-1
@@ -721,7 +723,7 @@ planes-limgates-1
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
 16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-17. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
+17. garage-lift-3 - e6b1c5afa7dcf1cbb877a1642946746092cee228 (e6b1c5afa), build
 18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
 20. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
