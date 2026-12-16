@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T10:36:44Z
+# WORKER-1 status, 2026-12-16T10:46:38Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-ls-lf-4  ref=d88f9e9e480fefd4e2fbff69bebf04a038d54980 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
@@ -370,6 +371,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:02Z World: defaults2-2 DONE at once as a short lane (no build, no browser, beside garage-ls-lf-3's LINKFRAME), claude/ci-results-defaults2-2 ec79b4a25. STEP 1 0931aea4c: GATE GFX: PASS, 0 FAIL lines. STEP 2 b75b639cc: GATE GFX: PASS, 0 FAIL lines. defaults2-1's steps 4-6 stay on A f112d672a and B 5841eaeb4 as you said, right after garage-ls-lf-3.
 - 10:03Z World: defaults2-3 DONE at once as a short lane, claude/ci-results-defaults2-3 cbdcf461e: d8628084e GATE GFX: PASS, 0 FAIL lines. defaults2-1 STEP 6 (B built: FRAMECOST,GFXLOOK,WATER,ROUNDTRIP) now runs on d8628084e in place of 5841eaeb4; defaults2-1 had not started, so the change is in before it runs, and its summary says so. Steps 4 and 5 stay on A f112d672a.
 - 10:13Z Garage, A0 Integration: garage-ls-lf-3 DONE, claude/ci-results-garage-ls-lf-3 68a57e3a0 (fe1422d9c built, nothing committed). STEP 1 LINKFRAME whole, nothing cut: GATE LINKFRAME: PASS, exit 0, 2519 s; no kill (no oom_snapshot). Parts: main DONE 11 rows, 0 failed; night DONE 1 rows, 0 failed; lift DONE 3 rows, 0 failed; liftctl DONE 1 rows, 0 failed; oldctl DONE 2 rows, 0 failed. STEP 2 GARAGEBUGS alone: PASS (63 s). No FAIL row. (Beside LINKFRAME ran only World's three 1-2 s vm checks, _gfx_check.js, at 10:00-10:03Z; nothing heavy.) Next: defaults2-1 started 10:12:41.
+- 10:47Z Garage, A0 Integration: garage-ls-lf-4 (d88f9e9e4, claude/ci/light-slots-17 = light-slots + hotfix 191, built) RECEIVED; placed by A0 Integration's order NEXT after defaults2-1 (running, step 4 at its 15th gate; defaults2-2 and defaults2-3 are already done), ahead of boat121-1; garage-lightcount-3 and garage-lightgate-1 keep their places. One step, alone, nothing cut: cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js; a push as each PART lands; summary.txt: each part's PART line, the GATE line, every FAIL row; on a kill, the OOM snapshot as in garage-ls-lf-3. Rough times: start about 11:30Z, end about 12:15Z (2519 s last time), before 14:30Z. Out: claude/ci-results-garage-ls-lf-4. mirfar-1: never received here, so nothing to withdraw.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
