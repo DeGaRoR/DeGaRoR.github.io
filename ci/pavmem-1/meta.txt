@@ -1,0 +1,25 @@
+job: pavmem-1
+sha: a079723a97c084e952faa39a30087ef0c239df96 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: run 1 retro PAVMEM DONE (errors 63); runs 2-3 re-queued
+
+[r1_retro]
+start 2026-12-16T04:08:50Z
+cmd: cd flyDiy && node --max-old-space-size=8192 tools/_pavmem.js retro > retro.txt 2>&1
+end 2026-12-16T04:12:13Z rc=0
+
+[build]
+build: node flyDiy/tools/build.js at 2026-12-16T03:11:37Z on a079723a97c084e952faa39a30087ef0c239df96, NOT committed
+tools/flight_core.js (5198.0 KB), index.html (20925.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7d0461798fce (492 named inputs
+rc=0
+{"build":"7d0461798fce","date":"2026-12-16T03:11:40.149Z"}
+
+d96614d686909ab73fa6d44c849e6ed7642e6d6ccf62fc87f09effdae3d7eb19  flyDiy/index.html
+435379518b7fb0b82ed5314c16982ff132cc04e1dadb9cfccaac0162f609edd1  flyDiy/dev.html
+22e69b96f1b99d73759505d9aab07c5e6c46daaaa67ba5c98a334e7fd5794c83  flyDiy/sw.js
+19c8d3c0add597bd117f67f6bf5aaa0d4bbd92bae62d32a6cbab26d82699fd43  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json

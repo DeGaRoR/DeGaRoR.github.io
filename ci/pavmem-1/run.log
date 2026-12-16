@@ -1,0 +1,6 @@
+################ r1_retro ################
+start 2026-12-16T04:08:50Z
+cmd: cd flyDiy && node --max-old-space-size=8192 tools/_pavmem.js retro > retro.txt 2>&1
+end 2026-12-16T04:12:13Z rc=0
+
+
