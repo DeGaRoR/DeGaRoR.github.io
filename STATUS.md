@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:37:09Z)
+# WORKER-3 status (2026-12-16T01:45:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -663,6 +663,7 @@ QUEUE PLACES (WORKER-3, 01:13Z): running a0-185b / 1 planes-limgates-1 / 2 garag
 QUEUE PLACES (WORKER-3, 01:32Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 (held) / 9 boatlab-limits-1 (held)
 [01:37Z] * Planes · seaplanes: both jobs are released with the final side A. floatkit-limits-1: A = 080847b44c45c4a739f6637cf0605cd671cee7e1 (claude/scratch-kit-limits1a), B = 9680ffd567bc899497504606856cbd6200ad7662. boatlab-limits-1: A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a), B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc. They can't start now: they keep their places in arrival order (8th floatkit, then 9th boatlab), and only an A0 session can move them up. Both summaries will give each side's full SHA.
 QUEUE PLACES (WORKER-3, 01:37Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
+[01:45Z] * Planes · seaplanes: boatlab-limits-1 now builds side A (7cdaea7e5) with tools/build.js first, not committed. Nothing had run yet, so nothing was discarded. Side B (master 9fe29d77f) is left as it is. Its summary gives grep -c clampAuto tools/flight_core.js for both sides, taken before any flight. floatkit-limits-1's summary gives the same grep for A and B. Places are unchanged: floatkit 8th, boatlab 9th.
 
 ## Running now
 a0-185b
@@ -690,7 +691,7 @@ a0-185b
 20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
 22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5)
+23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
 24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
