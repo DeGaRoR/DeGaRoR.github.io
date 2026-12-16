@@ -55,3 +55,22 @@ PHASE HOLD t 268 along 129.1 across -1.4 speed 0.21 hdg-off -166 pitch 6.7 thr 0
 PHASE ROLL t 270 along 129.1 across -1.4 speed 0.01 hdg-off -165 pitch 7.0 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
 PHASE LIFTOFF t 282 along 227.6 across -1.8 speed 16.68 hdg-off 6 pitch 4.2 thr 1.00 dr -0.32 br [0,null,null] de 0.20
 RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70: LIFTED OFF t 282 prop strike false lowest pitch 2.8 across -1.8 broken 0
+=== 8 Chinook 8/70
+PHASE TAXI t 0 along 1536.1 across 203.1 speed 0.00 hdg-off -96 pitch 2.0 thr 0.00 dr 0.00 br [0,null,null] de 0.02
+PHASE STOP t 223 along 111.4 across -0.0 speed 1.80 hdg-off -0 pitch 2.1 thr 0.00 dr 0.01 br [0.15,null,null] de 0.41
+PHASE HOLD t 224 along 110.4 across -0.0 speed 0.21 hdg-off -0 pitch 2.2 thr 0.00 dr 0.00 br [0.7,null,null] de 0.69
+PHASE LINEUP t 226 along 110.5 across -0.0 speed 0.00 hdg-off -0 pitch 2.2 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 257 along 160.7 across -2.6 speed 4.52 hdg-off -1 pitch 1.7 thr 0.07 dr 0.05 br [0,null,null] de 0.30
+PHASE HOLD t 261 along 169.6 across 2.9 speed 0.28 hdg-off 107 pitch 1.6 thr 0.00 dr -0.19 br [0.15,null,null] de 0.80
+PHASE LINEUP t 263 along 169.6 across 2.9 speed 0.00 hdg-off 107 pitch 1.8 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 277 along 215.4 across 2.4 speed 4.43 hdg-off 1 pitch 1.7 thr 0.06 dr -0.09 br [0,null,null] de 0.30
+PHASE HOLD t 280 along 223.4 across -1.4 speed 0.19 hdg-off -119 pitch 1.9 thr 0.00 dr 0.32 br [0.7,null,null] de 0.69
+PHASE DEPART t 282 along 223.4 across -1.4 speed 0.00 hdg-off -120 pitch 1.9 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 282 replan: not lined up with a run ahead (2102 m, 1.4 m off) — planning the departure again
+PHASE TAXI t 282 along 223.4 across -1.4 speed 0.00 hdg-off -120 pitch 1.9 thr 0.00 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 296 pivot: a turn of 96 deg that the wheels (8.1 m) cannot steer on the route - turning on the spot
+PHASE STOP t 386 along 108.5 across 0.0 speed 1.88 hdg-off 1 pitch 1.6 thr 0.00 dr -0.05 br [0.15,null,null] de 0.57
+PHASE HOLD t 388 along 110.5 across -0.0 speed 0.28 hdg-off 1 pitch 1.6 thr 0.00 dr 0.00 br [0.15,null,null] de 0.80
+PHASE ROLL t 390 along 110.5 across -0.0 speed 0.00 hdg-off 1 pitch 1.7 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 401 along 250.5 across 0.1 speed 22.57 hdg-off -1 pitch 2.8 thr 1.00 dr -0.07 br [0,null,null] de 0.24
+RESULT ../builds/player/chinook_modified_2026-12-04.json HOME > w11 8/70: LIFTED OFF t 401 prop strike false lowest pitch -1.7 across 0.1 broken 0
