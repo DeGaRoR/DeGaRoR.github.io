@@ -1,0 +1,23 @@
+job engunits-e0-3 @ 905b51a3dd6d64961ed0b85e19eb268708f6ad67 — PARTIAL: step 1 done (exit 0), step 2 running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+engunits-e0-3 PARTIAL: step 1 done (pushed before the gates, as asked); step 2 (13 gates) RUNNING, then step 3 (the reds on master a0c0713c1).
+Ref 905b51a3dd6d64961ed0b85e19eb268708f6ad67 (claude/ci/engunits-e0-3), no build, sparse flyDiy + ci.
+
+Step 1: bash ci/engunits-e0/run.sh <out>, 01:01:47Z-01:06:08Z, exit 0 (the batch wrapper's rc). Output in out/: e0_pushpull.json, e0_trimotor.json, e0_four.json, ui.log, ui/e0_pushpull_s.png, ui/e0_trimotor_s.png, ui/e0_four_s.png.
+ui.log ends "ui exit 0"; PLANE_SHOT "ok":true, "errors":[], "fails":[]; on SwiftShader (no GPU here); garage up 90.8 s.
+From ui.log: e0_pushpull 984/985 cage rows equal; e0_trimotor 951/988; e0_four 968/988 (17 of each file's cage rows are retired by this game, left out of the share). The PROBE lines (what the engine panel shows as loaded and after a click) are in ui.log word for word; this runner judges nothing there.
+Step 1 has no GATE line: no PASS/FAIL is claimed for it.
+
+Step 2 was first started at 01:06:08Z and cut about 30 s in by a container restart (no kill of mine): its stub log is s2_cut_by_restart.log. It was started again from the start at about 01:08Z; s2.log here is that run, still in progress when this was pushed.
+
+==== s1_runsh ====
+(no gate sections: probe output, see the log)
+
+==== s2 ====
+(still running)
+
+==== s2_cut_by_restart ====
+(still running)
+
