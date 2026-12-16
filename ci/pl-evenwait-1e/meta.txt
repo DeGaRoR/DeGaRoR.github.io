@@ -1,0 +1,10 @@
+job: pl-evenwait-1e
+ref: 931c6fcf7f55d3e4f253a46564fea0f2c744e492
+sha: 931c6fcf7f55d3e4f253a46564fea0f2c744e492
+start: 2026-12-16T13:28:25Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plewedges.sh
+out: claude/ci-results-pl-evenwait-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
