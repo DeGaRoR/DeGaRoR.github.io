@@ -1,3 +1,23 @@
 ##### b (37972fc95): node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109 (05:24:34)
 tools/flight_core.js (5199.8 KB), index.html (20926.9 KB), dev.html (151.2 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 81bd48b0a109 (492 named inputs), 2791 ms
 [run_gates] 0/12 jobs done · running TOUR/0 30 s, TOUR/1 30 s, TOUR/2 30 s, TOUR/3 30 s
+[run_gates] 0/12 jobs done · running TOUR/0 60 s, TOUR/1 60 s, TOUR/2 60 s, TOUR/3 60 s
+[run_gates] 0/12 jobs done · running TOUR/0 90 s, TOUR/1 90 s, TOUR/2 90 s, TOUR/3 90 s
+[run_gates] 0/12 jobs done · running TOUR/0 120 s, TOUR/1 120 s, TOUR/2 120 s, TOUR/3 120 s
+[run_gates] 0/12 jobs done · running TOUR/0 150 s, TOUR/1 150 s, TOUR/2 150 s, TOUR/3 150 s
+[run_gates] 0/12 jobs done · running TOUR/0 180 s, TOUR/1 180 s, TOUR/2 180 s, TOUR/3 180 s
+[run_gates] 0/12 jobs done · running TOUR/0 210 s, TOUR/1 210 s, TOUR/2 210 s, TOUR/3 210 s
+[run_gates] 0/12 jobs done · running TOUR/0 240 s, TOUR/1 240 s, TOUR/2 240 s, TOUR/3 240 s
+[run_gates] 0/12 jobs done · running TOUR/0 270 s, TOUR/1 270 s, TOUR/2 270 s, TOUR/3 270 s
+[run_gates] 0/12 jobs done · running TOUR/0 300 s, TOUR/1 300 s, TOUR/2 300 s, TOUR/3 300 s
+[run_gates] 0/12 jobs done · running TOUR/0 330 s, TOUR/1 330 s, TOUR/2 330 s, TOUR/3 330 s
+[run_gates] 0/12 jobs done · running TOUR/0 360 s, TOUR/1 360 s, TOUR/2 360 s, TOUR/3 360 s
+[run_gates] 0/12 jobs done · running TOUR/0 390 s, TOUR/1 390 s, TOUR/2 390 s, TOUR/3 390 s
+[run_gates] 0/12 jobs done · running TOUR/0 420 s, TOUR/1 420 s, TOUR/2 420 s, TOUR/3 420 s
+[run_gates] 0/12 jobs done · running TOUR/0 450 s, TOUR/1 450 s, TOUR/2 450 s, TOUR/3 450 s
+[run_gates] 0/12 jobs done · running TOUR/0 480 s, TOUR/1 480 s, TOUR/2 480 s, TOUR/3 480 s
+[run_gates] 0/12 jobs done · running TOUR/0 510 s, TOUR/1 510 s, TOUR/2 510 s, TOUR/3 510 s
+[run_gates] 0/12 jobs done · running TOUR/0 540 s, TOUR/1 540 s, TOUR/2 540 s, TOUR/3 540 s
+[run_gates] 0/12 jobs done · running TOUR/0 570 s, TOUR/1 570 s, TOUR/2 570 s, TOUR/3 570 s
+[run_gates] 0/12 jobs done · running TOUR/0 600 s, TOUR/1 600 s, TOUR/2 600 s, TOUR/3 600 s
+[run_gates] 1/12 jobs done · running TOUR/0 630 s, TOUR/1 630 s, TOUR/2 630 s, UNIFY/0 5 s
