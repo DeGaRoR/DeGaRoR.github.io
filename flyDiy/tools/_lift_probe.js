@@ -7,32 +7,37 @@
 // one of --threads threads, COMPLETION_STATUS answers false until then, and any other use of an unfinished program WAITS for
 // it, as a real driver does (inside a render that wait is the frame freezing). So the times are the MODEL's - the same for
 // both sides of a comparison, no measure of any card: --link=400 stands for an empty shader store, --link=5 for a filled one.
-//   node tools/_lift_probe.js [--link=400] [--threads=4] [--plane=172|cub] [--query=...] [--lift-only]
+// --stuck: the first SHADOW program the garage's guard asks for NEVER finishes (a driver that fails): its status stays false, and a
+//   frame that uses it all the same waits 3 s, once (a driver giving up). --nolimit: the lift's own limit taken away (the control)
+//   node tools/_lift_probe.js [--link=400] [--threads=4] [--plane=172|cub] [--query=...] [--lift-only] [--preset=gamer]
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const DONE = 0x91B1;   // KHR_parallel_shader_compile COMPLETION_STATUS_KHR
 async function lift(o) {
-  o = Object.assign({ link: 400, threads: 4, plane: '172', query: '', liftOnly: false }, o);
+  o = Object.assign({ link: 400, threads: 4, plane: '172', query: '', liftOnly: false, stuck: false, nolimit: false, preset: 'gamer' }, o);
   const { openPage } = require('./_page_node.js'), LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
   const CUB = LIST.find(p => p.n === 1), C172 = LIST.find(p => p.n === 50);
   const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, o.plane === 'cub' ? CUB.file : 'builds/cessna172r_2026-11-08.json'), 'utf8') };
   let page = null; const clk = () => page ? page.clock : { t: 0 };
-  const free = new Array(o.threads).fill(0), at = new WeakMap(), waits = []; let inR = 0, links = 0;
-  const wait = p => { const r = at.get(p), c = clk(); if (r > c.t) { const ms = r - c.t; c.t = r; waits.push({ t: r, ms, inR: inR > 0 }); } };
+  const free = new Array(o.threads).fill(0), at = new WeakMap(), waits = [], src = new WeakMap(), depthP = new WeakSet(); let inR = 0, links = 0, inFlush = false, stuckP = null, stuckUsed = 0;
+  const wait = p => { const c = clk(); if (p && p === stuckP && !stuckUsed) { stuckUsed = c.t; at.set(p, c.t + 3000); }
+    const r = at.get(p); if (r > c.t) { const ms = r - c.t; c.t = r; waits.push({ t: r, ms, inR: inR > 0 }); } };
   const glWrap = gl => { const W1 = (name, i) => { const f = gl[name]; return function () { wait(arguments[i || 0]); return f.apply(gl, arguments); }; };
-    const own = { linkProgram: p => { const i = free.indexOf(Math.min(...free)), t = Math.max(free[i], clk().t) + o.link; free[i] = t; at.set(p, t); links++; return gl.linkProgram(p); },
+    const own = { shaderSource: (s, t) => { src.set(s, /SHADER_NAME MeshDepthMaterial/.test(t)); return gl.shaderSource(s, t); }, attachShader: (p, s) => { if (src.get(s)) depthP.add(p); return gl.attachShader(p, s); },
+      linkProgram: p => { const i = free.indexOf(Math.min(...free)), t = Math.max(free[i], clk().t) + o.link; free[i] = t; if (o.stuck && !stuckP && inFlush && depthP.has(p)) { stuckP = p; free[i] = t - o.link; at.set(p, Infinity); } else at.set(p, t); links++; return gl.linkProgram(p); },
       getProgramParameter: (p, q) => { if (q === DONE) return !(at.get(p) > clk().t); wait(p); return gl.getProgramParameter(p, q); },
       useProgram: p => { if (p) wait(p); return gl.useProgram(p); } };
     for (const n of ['getProgramInfoLog', 'getUniformLocation', 'getAttribLocation', 'getActiveUniform', 'getActiveAttrib']) own[n] = W1(n);
     return new Proxy(gl, { get: (t, k) => Object.prototype.hasOwnProperty.call(own, k) ? own[k] : t[k], set: (t, k, v) => { t[k] = v; return true; } }); };
-  const hooks = { afterScript(name, P) { if (P && P.clock) page = P; if (/gfx_settings\.js$/.test(name) && P.win.GFX) P.win.GFX.set('preset', 'gamer'); } };
-  const P = await openPage({ quiet: true, storage, hooks, glWrap, query: 'gfx=gamer&town=0&fleet=0' + (o.query ? '&' + o.query : '') }), W = P.win; page = P;
+  const hooks = { afterScript(name, P) { if (P && P.clock) page = P; if (/gfx_settings\.js$/.test(name) && P.win.GFX) P.win.GFX.set('preset', o.preset); } };
+  const P = await openPage({ quiet: true, storage, hooks, glWrap, query: 'gfx=' + o.preset + '&town=0&fleet=0' + (o.query ? '&' + o.query : '') }), W = P.win; page = P;
   // a row per drawn frame: the guard's held draws as its flush finds them
   const rows = [], who = new Map(); let tag = 'boot';
   // a held draw by name: its owner, its object and where it hangs, its material, and the pass (no scene = the shadow pass; an override = a bake)
   const nameOf = e => { const up = []; for (let q = e.o; q && up.length < 5; q = q.parent) if (q.name) up.push(q.name); const u = e.m.userData && e.m.userData.progOwner; return (u ? [].concat(u)[0] + ' / ' : '') + (up.join(' < ') || e.o.type) + ' / ' + (e.m.name || e.m.type) + (e.scene ? '' : ' (its shadow)') + (e.o.castShadow ? ' casts' : ''); };
-  const tap = (G, where) => { if (!G || G.__tap) return; G.__tap = true; const f = G.flush; G.flush = function () { rows.push({ where, tag, t: P.clock.t, held: G.heldNow, linking: [...G.pend.values()].filter(e => !e.done).length, up: W.BOOT.state !== 'gone' }); if (G.heldNow && W.BOOT.state === 'gone') for (const e of G.pend.values()) if (e.now) { const n = nameOf(e), k = tag + ' ' + where + ' | ' + n, q = who.get(k) || { frames: 0, t0: P.clock.t }; q.frames++; q.t1 = P.clock.t; who.set(k, q); } return f.apply(this, arguments); }; };
-  await P.until(() => { const L = W.FLYDIY_LINKFRAME; if (L && L.guard) tap(L.guard, 'shed'); if (W.FLYDIY_GUARD) tap(W.FLYDIY_GUARD, 'world'); return !!W.FLYDIY_GUARD; }, 900000);
+  const tap = (G, where) => { if (!G || G.__tap) return; G.__tap = true; const f = G.flush; G.flush = function () { rows.push({ where, tag, t: P.clock.t, held: G.heldNow, linking: [...G.pend.values()].filter(e => !e.done).length, up: W.BOOT.state !== 'gone' }); if (G.heldNow && W.BOOT.state === 'gone') for (const e of G.pend.values()) if (e.now) { const n = nameOf(e), k = tag + ' ' + where + ' | ' + n, q = who.get(k) || { frames: 0, t0: P.clock.t }; q.frames++; q.t1 = P.clock.t; who.set(k, q); }
+    inFlush = where === 'shed'; try { return f.apply(this, arguments); } finally { inFlush = false; } }; };
+  await P.until(() => { const L = W.FLYDIY_LINKFRAME; if (L && L.guard) tap(L.guard, 'shed'); if (o.nolimit && W.FLYDIY_LIFT) W.FLYDIY_LIFT.quiet = W.FLYDIY_LIFT.max = W.FLYDIY_LIFT.idleMax = Infinity; if (W.FLYDIY_GUARD) tap(W.FLYDIY_GUARD, 'world'); return !!W.FLYDIY_GUARD; }, 900000);
   await P.until(() => !!(W.FLIGHT_PROBE && W.FLIGHT_PROBE.renderer), 900000);
   { const R = W.FLIGHT_PROBE.renderer(), r0 = R.render; R.render = function () { inR++; try { return r0.apply(this, arguments); } finally { inR--; } }; }
   // the roll-out's film, frame by frame (body.rollShot): the draws left out of it, all and the shadow pass's
@@ -43,7 +48,7 @@ async function lift(o) {
     console.log('   ' + JSON.stringify(R)); return R; };
   const out = { o, steps: [] };
   const okB = await P.until(() => W.BOOT && W.BOOT.state === 'gone', 1800000), tL = P.clock.t;
-  await P.until(() => false, 20000); out.boot = read('the boot', 0, tL, true); out.boot.ok = okB; out.steps.push(out.boot); out.lift = W.FLYDIY_LIFT ? W.FLYDIY_LIFT.last : null; out.links = links;
+  await P.until(() => false, 20000); out.boot = read('the boot', 0, tL, true); out.boot.ok = okB; out.steps.push(out.boot); out.lift = W.FLYDIY_LIFT ? W.FLYDIY_LIFT.last : null; out.stuck = o.stuck ? { planted: !!stuckP, usedAfterLiftMs: stuckUsed ? Math.round(stuckUsed - tL) : null } : null; out.links = links;
   console.log('   links so far ' + links + ', the lift\'s wait ' + JSON.stringify(out.lift));
   if (!o.liftOnly) {
     await P.until(() => !!W.GARAGE_SPEC, 60000);
@@ -61,6 +66,6 @@ async function lift(o) {
 module.exports = { lift };
 if (require.main === module) {
   const a = (k, d) => { const x = process.argv.find(v => v.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
-  lift({ link: +a('link', 400), threads: +a('threads', 4), plane: a('plane', '172'), query: a('query', ''), liftOnly: process.argv.includes('--lift-only') })
+  lift({ link: +a('link', 400), threads: +a('threads', 4), plane: a('plane', '172'), query: a('query', ''), liftOnly: process.argv.includes('--lift-only'), stuck: process.argv.includes('--stuck'), nolimit: process.argv.includes('--nolimit'), preset: a('preset', 'gamer') })
     .then(r => { console.log('LIFT ' + JSON.stringify(r)); process.exit(0); }, e => { console.log('LIFT thrown ' + (e && e.stack || e)); process.exit(1); });
 }

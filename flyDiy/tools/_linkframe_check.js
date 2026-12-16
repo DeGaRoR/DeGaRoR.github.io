@@ -31,6 +31,8 @@
 //   11 NOTHING IS MISSING WHEN THE GARAGE'S SCREEN LIFTS (A0 + Assist 16 Dec: the landing row's draws fell to 28 %): with a
 //      driver that takes 400 ms a link (tools/_lift_probe.js), no draw is held in the three frames before the boot's lift nor in
 //      the 30 after it, and the lift came before its limit; CONTROL ?liftwait=0: draws are held at the lift
+//  14  A SHADOW PROGRAM THAT NEVER FINISHES (a driver that fails, planted in _lift_probe.js; on retro, whose garage still links its shadow programs when the screen waits): the screen lifts all the same, by its own
+//      limit (15 s with no program finished); 14b CONTROL, that limit taken away: it waits longer, and no limit is reported
 //   9  CONTROL ?linkguard=0&lightslots=0 (the old garage): A links inside frames, and the second roll-out links the world's
 //      materials again - the gate sees both faults it guards
 //
@@ -38,15 +40,15 @@
 //   node tools/_linkframe_check.js --one      -> the fixed page only (no control: a quick look)
 //   EACH PAGE IN A PROCESS OF ITS OWN (PARTS below; 16 Dec: five whole pages in one process were killed for memory, exit 137, before the
 //   controls): the plain run starts them one after the other, and a part that dies or leaves out its last line FAILS the gate.
-//   node tools/_linkframe_check.js --part=main|night|lift|liftctl|oldctl  -> that part alone
+//   node tools/_linkframe_check.js --part=main|night|lift|liftctl|stuck|oldctl  -> that part alone
 //   node tools/_linkframe_check.js --night    -> row 8's page alone;  --query=lightslots=0  -> the fixed page with one more switch
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const ONE = process.argv.includes('--one');
 const XQ = (process.argv.find(a => a.startsWith('--query=')) || '').slice(8);   // (a look at one more switch, e.g. --query=lightslots=0)
-const PARTS = ['main', 'night', 'lift', 'liftctl', 'oldctl'], PART = (process.argv.find(a => a.startsWith('--part=')) || '').slice(7);
-const on = n => PART ? PART === n : !(ONE && /ctl$/.test(n));
+const PARTS = ['main', 'night', 'lift', 'liftctl', 'stuck', 'oldctl'], PART = (process.argv.find(a => a.startsWith('--part=')) || '').slice(7);
+const on = n => PART ? PART === n : !(ONE && /ctl$|^stuck$/.test(n));
 let fails = 0;
 let rows = 0;
 const ok = (c, msg, extra) => { rows++; console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
@@ -219,6 +221,10 @@ async function nightRun() {
     ok(step('the roll-out').anim === 'played' && fm.length > 100 && lost === 0, '13 the roll-out\'s film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)', step('the roll-out').anim + ', frames ' + fm.length + ', left out ' + lost);
     }
     if (on('liftctl')) { const C = await T('liftwait=0', true), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
+  if (on('stuck')) { const { lift } = require('./_lift_probe.js'), T = async more => { try { return await lift(Object.assign({ liftOnly: true, stuck: true, preset: 'retro' }, more)); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
+    const A = await T({}), a = A.lift || {}, C = await T({ nolimit: true }), c = C.lift || {}, say = X => JSON.stringify({ lift: X.lift, stuck: X.stuck, up: X.boot && { ok: X.boot.ok, why: X.boot.why, screenMs: X.boot.screenMs } });
+    ok(A.boot.ok && A.stuck && A.stuck.planted && a.over === 1 && a.ms < 40000, '14 a shadow program that never finishes: the garage\'s screen lifts all the same, by its own limit', say(A));
+    ok(C.stuck && C.stuck.planted && c.over !== 1 && !(c.ms < a.ms), '14b CONTROL, that limit taken away: no limit is reported and the wait is longer', say(C)); }
   if (on('oldctl')) {
     const C = await run('linkguard=0&lightslots=0');
     ok(C.A > 0, '9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)', C.A + ' in frames; lights ' + C.lights);

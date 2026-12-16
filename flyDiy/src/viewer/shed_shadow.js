@@ -35,7 +35,7 @@ var SHED_SHADOW = (function () {
   const S = { on: true, K: 8, backoffMax: 5 };
   try { if (typeof location !== 'undefined' && /[?&]shedshadow=0\b/.test(location.search || '')) S.on = false; } catch (e) {}
   const ST = { frames: 0, bakes: 0, lightBakes: 0, why: '', whys: {}, baked: 0, live: 0, lights: 0, off: '', ms: 0, msMax: 0 };
-  let R = null, SC = null, CAM = null, frame = 0, lastBake = -1e9, bakedCount = 0, mwau = true, inFrame = false, shFrame = false, owe = '', armed = null;
+  let R = null, SC = null, CAM = null, frame = 0, lastBake = -1e9, bakedAt = -1, bakedCount = 0, mwau = true, inFrame = false, shFrame = false, owe = '', armed = null;
   const recs = new Map();          // caster -> its record (the pose and what its depth depends on, stillness, baked)
   // Keep the tiny copy shaders across garage trips; depth targets still release.
   // Disposing the last copy material also frees its shader-stage/program cache:
@@ -298,13 +298,16 @@ var SHED_SHADOW = (function () {
       E.key = lightKey(L); E.map = map;
     }
     ST.why = why; ST.whys[why] = (ST.whys[why] || 0) + 1;
-    if (newSet) { ST.bakes++; lastBake = frame; } else ST.lightBakes++;
+    bakedAt = frame; if (newSet) { ST.bakes++; lastBake = frame; } else ST.lightBakes++;
   }
   // the live pass: the baked casters out, each light's copy in (every light needs its static depth, else none leaves)
   function setLive() {
     let n = 0;
     for (const L of lights) { const E = LT.get(L); if (!E || !E.valid || E.map !== L.shadow.map) { ST.baked = 0; ST.live = casters.length; return; } }
-    for (const o of casters) { const r = recs.get(o); if (r.baked) { o.castShadow = false; restore.push(o); n++; } }
+    // (a copy whose program is not there yet - its first frame, the draw guard holds it - stores nothing in the map: the casters stay in
+    //  beside it until it is, else every stored shadow is missing for as long as the link takes)
+    let there = true; for (const L of lights) { const p = R.properties.get(LT.get(L).quad.customDepthMaterial).currentProgram; if (!p || (typeof p.isReady === 'function' && !p.isReady())) there = false; }
+    if (there) for (const o of casters) { const r = recs.get(o); if (r.baked) { o.castShadow = false; restore.push(o); n++; } }
     // (the copies are in the scene for the render only: outside it the scene's graph is the app's)
     for (const L of lights) { const E = LT.get(L); if (E.quad.parent !== SC) SC.add(E.quad); E.quad.castShadow = true; quadsOn.push(E.quad); }
     ST.baked = n; ST.live = casters.length - n;
@@ -395,7 +398,8 @@ var SHED_SHADOW = (function () {
   // baked and never drawn live: its shadow stayed missing until the next bake. So the still set is owed again, until a frame
   // whose shadow pass was whole
   const again = why => { if (held()) owe = owe || why || 'left out'; };
-  const api = { S, G, pre, post, release, again, held, stat, liveList, glassStat: () => Object.assign({}, GST) };
+  const bakedNow = () => bakedAt === frame;   // did the frame just drawn store a depth (a draw left out of any other frame comes back by itself)
+  const api = { S, G, pre, post, release, again, bakedNow, held, stat, liveList, glassStat: () => Object.assign({}, GST) };
   if (typeof window !== 'undefined') window.SHED_SHADOW = api;
   return api;
 })();

@@ -24311,7 +24311,7 @@
     // linked (S3): a frame between the world step and the compile step drew
     // the fresh scene and compiled everything synchronously - 12 s in one
     // task. The `frames` step lifts the hold and waits for two real frames.
-    if (holdRender || uiHold || (window.NEW_PLANE && window.NEW_PLANE.isOpen()) || (window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen())) { if (FR) FR.end(false, cg); POSE_LERP.back(); PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran, true); BOOT.frame(); return; }   // (REVEAL: the held frame told, not counted)   // (G1100: the newest step back)
+    if (holdRender || uiHold || (inGarage && liftSkips()) || (window.NEW_PLANE && window.NEW_PLANE.isOpen()) || (window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen())) { if (FR) FR.end(false, cg); POSE_LERP.back(); PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran, true); BOOT.frame(); return; }   // (REVEAL: the held frame told, not counted)   // (G1100: the newest step back)
     if (window.WORLD_RIG && WORLD_RIG.interior) WORLD_RIG.interior(!inGarage && HEADCAM_ACTIVE);   // A6: the cabin's probe while the eye is in the cockpit
     // THE WATER'S MIRROR (G460.11): the decor captured from the eye mirrored about the water when the eye is low
     // over it (the plane: the water under the eye, else under the CG - a shore eye looking at a lake); the sky
@@ -24411,7 +24411,11 @@
     if (FR) FR.lap(FR.S.render);       // G620: the submit (the shadow passes and the shader links pushed apart)
     if (drawGuard && !inShed) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame
     if (garageGuard && inShed) { garageGuard.flush(camera);   // LINK-FRAME: the shed's held draws, compiled after the frame
-      if (garageGuard.shadowLast && window.SHED_SHADOW) SHED_SHADOW.again('held'); }   // (a shadow left out is not left baked out: shed_shadow.js again())
+      // (a shadow left out is not left baked out: shed_shadow.js again(). ONE more bake, when the shadow passes' programs are all there -
+      //  or every second while they keep landing - never one a frame: each bake draws every caster into every lamp's map, and a frame
+      //  that waits for a link was paying it over and over, GATE FRAMECOST's garage:landing 12 933 -> 44 899 draws)
+      if (garageGuard.shadowLast && !SHOWE.on && window.SHED_SHADOW && SHED_SHADOW.bakedNow()) { SHOWE.on = true; SHOWE.t = perfNow(); SHOWE.ready = garageGuard.stats.ready; }
+      if (SHOWE.on && (!garageGuard.linkingShadow() || (garageGuard.stats.ready !== SHOWE.ready && perfNow() - SHOWE.t > 1000))) { SHOWE.on = false; if (window.SHED_SHADOW) SHED_SHADOW.again('held'); } }
     // F1: the contract comes OFF here, after the main render and the mirror capture it covers
     if (!inShed && WF && WF.vis) WF.vis.release();
     // THE SUN'S GLARE (SKY S7): additive quads over the resolved frame, gated on occlusion rays
@@ -24737,6 +24741,7 @@
   // (!raBusy: not in the roll-out's film. Its programs are linked under the loading screen before it; holding its first frames only left
   //  parts out of the picture - the real card, 16 Dec: 1 590 and 666 draws in its first two frames, 0.7 s)
   const LKF_SC = [hangarScene];
+  const SHOWE = { on: false, t: 0, ready: 0 };   // the stored shadows owe a bake: a shadow draw was left out (the frame's end, above)
   // LIFT-WHOLE (A0 + Assist 16 Dec, on GATE FRAMECOST's landing row, 12 304 -> 3 446 draws): THE GARAGE'S SCREEN LIFTS ON A WHOLE
   // GARAGE. The guard above leaves a draw out until its program is linked, and the loading screen only counted three quiet
   // frames: it could lift on a room with pieces still missing, which then popped in one by one - on a card that links slowly, for
@@ -24745,21 +24750,30 @@
   // that never comes cannot keep the screen up: 15 s with no program finished, 90 s in all, or 30 frames that hold draws
   // with nothing linking (a material made anew every frame); then it lifts as it did before, the missing pieces appear when
   // their programs land, and the log says so ('liftheld', over: 1). ?liftwait=0 = off (GATE LINKFRAME 11's control)
-  const LIFT = { on: !(typeof location !== 'undefined' && /[?&]liftwait=0(&|$)/.test(location.search || '')), t0: 0, at: 0, ready: 0, n: 0, idle: 0, fl: -1, over: false, last: null };
+  const LIFT = { on: !(typeof location !== 'undefined' && /[?&]liftwait=0(&|$)/.test(location.search || '')), t0: 0, at: 0, ready: 0, n: 0, idle: 0, fl: -1, over: false, last: null,
+    quiet: 15000, max: 90000, idleMax: 30, drawn: 0 };   // (the limit's three numbers: GATE LINKFRAME 14's control takes them away)
   const liftEnd = (held, t) => { LIFT.last = { ms: Math.round(t - LIFT.t0), links: LIFT.n, held, over: LIFT.over ? 1 : 0 };
     if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('liftheld', LIFT.last.ms, { links: LIFT.n, held, over: LIFT.last.over }); };
   function shedHeld() {
-    const G = garageGuard, held = LIFT.on && G && inGarage && !holdRender ? G.heldLast | 0 : 0, t = perfNow();
+    const G = garageGuard, held = LIFT.on && G && inGarage && !holdRender ? (G.heldLast | 0) || (SHOWE.on ? 1 : 0) : 0, t = perfNow();   // (a shadow still owed is a missing piece too)
     if (!held) { if (LIFT.t0 && !LIFT.over) liftEnd(0, t); LIFT.t0 = 0; LIFT.over = false; return false; }
     if (LIFT.over) return false;
     const linking = G.linking();
-    if (!LIFT.t0) { LIFT.t0 = LIFT.at = t; LIFT.ready = G.stats.ready; LIFT.n = linking; LIFT.idle = 0; LIFT.fl = G.flushes; }
+    if (!LIFT.t0) { LIFT.t0 = LIFT.at = LIFT.drawn = t; LIFT.ready = G.stats.ready; LIFT.n = linking; LIFT.idle = 0; LIFT.fl = G.flushes; }
     if (G.stats.ready !== LIFT.ready && linking) { LIFT.ready = G.stats.ready; LIFT.at = t; }
     if (linking) { LIFT.idle = 0; LIFT.n = Math.max(LIFT.n, linking); if (BOOT.shaders) BOOT.shaders(LIFT.n - linking, LIFT.n); }   // (the screen's shader block counts them; it re-arms the watchdog)
     else LIFT.idle += G.flushes - LIFT.fl;
     LIFT.fl = G.flushes;
-    if (t - LIFT.at > 15000 || t - LIFT.t0 > 90000 || LIFT.idle > 30) { LIFT.over = true; liftEnd(held, t); console.warn('flyDiy: the garage opens with ' + held + ' draw(s) still waiting for ' + linking + ' program(s)'); return false; }
+    if (t - LIFT.at > LIFT.quiet || t - LIFT.t0 > LIFT.max || LIFT.idle > LIFT.idleMax) { LIFT.over = true; liftEnd(held, t); console.warn('flyDiy: the garage opens with ' + held + ' draw(s) still waiting for ' + linking + ' program(s)'); return false; }
     return true;
+  }
+  // ...AND DRAWS NOTHING MEANWHILE: a frame behind the screen costs the whole shadow pass (9 300 draws, the still casters not stored
+  // yet) and shows nobody anything. One frame asks for the programs, one a second while they link, the next when all are there
+  function liftSkips() {
+    if (!LIFT.t0 || LIFT.over || BOOT.state !== 'landing' || !garageGuard || raBusy) return false;
+    garageGuard.pump(camera);
+    const t = perfNow(); if (garageGuard.linking() && t - LIFT.drawn < 1000) return true;
+    LIFT.drawn = t; return false;
   }
   if (typeof window !== 'undefined') window.FLYDIY_LIFT = LIFT;
   function linkFrameLayer(o) {

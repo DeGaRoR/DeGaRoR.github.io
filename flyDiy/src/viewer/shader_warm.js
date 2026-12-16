@@ -231,12 +231,12 @@ var PROG_WARM = (() => {
         const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
         const e = pend.get(key);
         if (e) {
-          if (!e.done) { G.stats.held++; G.heldNow++; if (!scene) G.heldShadow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
+          if (!e.done) { G.stats.held++; G.heldNow++; if (!scene && !(object.userData && object.userData.shedShadowCopy)) G.heldShadow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
           pend.delete(key);
         } else if (dkey ? newKind(material, dkey) : props.get(material).programs === undefined) {
           const n = { o: object, m: material, scene, fs: scene ? null : frameScene, ds: dkey ? dsSnap(material) : null, cam: camera, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
           if (G.stats.what.length < 40) G.stats.what.push(n.w = [(object.name || object.type) + '/' + (material.name || material.type), 0, 0]);
-          pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (!scene) G.heldShadow++; if (n.g) G.heldGround++;
+          pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (!scene && !(object.userData && object.userData.shedShadowCopy)) G.heldShadow++; if (n.g) G.heldGround++;
           if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ((material.userData && material.userData.progOwner) ? ' <' + [].concat(material.userData.progOwner)[0] + '>' : ''));
           return;
         }
@@ -292,6 +292,7 @@ var PROG_WARM = (() => {
     };
     G.hitNow = 0; G.waitNow = 0; G.waitGround = 0; G.heldLast = 0; G.flushes = 0;
     G.linking = () => { let n = 0; for (const e of pend.values()) if (!e.done) n++; return n; };   // (the held draws' programs the driver has not finished)
+    G.linkingShadow = () => { let n = 0; for (const e of pend.values()) if (!e.done && !e.scene) n++; return n; };   // (...the shadow passes' own)
     G.settle = camera => {
       G.waitNow = 0; G.waitGround = 0;
       if (!G.heldNow) return G;
@@ -299,9 +300,12 @@ var PROG_WARM = (() => {
       for (const e of pend.values()) if (!e.done && e.now) { G.waitNow += e.now; if (e.g) G.waitGround += e.now; }
       return G;
     };
+    const late = now => { for (const e of pend.values()) if (!e.done && e.t && now - e.t > 20000) { e.done = true; G.stats.timedOut++; } };
+    // between two drawn frames (a loading screen that waits for links and draws nothing meanwhile): the paced queue goes on, the counts stay
+    G.pump = camera => { const now = (typeof performance !== 'undefined' ? performance.now() : Date.now()); late(now); return start(camera, now); };
     G.flush = camera => {
       const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-      for (const e of pend.values()) { if (!e.done && e.t && now - e.t > 20000) { e.done = true; G.stats.timedOut++; } e.now = 0; }   // a link that never reports: drawn (and waited for) rather than gone
+      late(now); for (const e of pend.values()) e.now = 0;   // a link that never reports: drawn (and waited for) rather than gone
       // PERF-TRACE 7 (the user's row 14, the blue frame): a frame in which the guard kept draws OUT says so in the log -
       // how many, and which materials were held for the first time (many at once in the world's scene = a frame of sky)
       // (PERF-LEAD, the merge of 23 Nov: + ground, the ground family's share of them - what ?holdframe=ground still holds a frame for)
