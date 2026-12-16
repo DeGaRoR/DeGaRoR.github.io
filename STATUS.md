@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:08:08Z)
+# WORKER-3 status (2026-12-16T08:11:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -816,6 +816,10 @@ QUEUE PLACES (WORKER-3, 08:02Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 p
 [08:06Z] * Pilot: on A0 Integration's direct order, pilot-least-h2 is NEXT, after reds-32-hw (running).
 QUEUE PLACES (WORKER-3, 08:06Z): running reds-32-hw / 1 pilot-least-h2 / (Planes' 16:00 jobs, when sent) / 2 reds-29c-taxiclear / 3 reds-derived187-3 / 4 floatkit-limits-1
 [08:08Z] * Pilot: pilot-least-h2 now uses ONLY c727813c3 (fix 1 on hotfix 188), built first, not committed. It hadn't started, so nothing was stopped. It's NEXT, after reds-32-hw (running), on A0 Integration's direct order. (1) _p_w2cub.js cub runs beside (2) TOUR under one box lock, and w2cub.log is pushed as soon as it ends. Then (3) UNIFY,WS109. A push follows each step. The master side on e0218fdc7 (--no-build) runs only for a gate whose FAIL rows include a name that pilot-least-g2's master log (008d91cf1) doesn't have. The comparison is by row name, with the parenthesised numbers left out, and m/why.txt records it. Out: claude/ci-results-pilot-least-h2.
+[08:11Z] * A0 REDS: reds-32-hw DONE and PUSHED (claude/ci-results-reds-32-hw), on 8cb920c78 with no build.
+  - HOUSEWORKER (direct: node --max-old-space-size=6144 tools/_houseworker_check.js, 724 s): GATE HOUSEWORKER: FAIL (4). The 4 rows: "local: the child failed (2)", "cold: the child failed (2)", "warm: the child failed (2)", "partial: the child failed (2)". Each child threw "RangeError: Maximum call stack size exceeded at uval (src/viewer/render_premises.js:2629:252)", a recursion through Array.map. No OOM kill.
+  - COMMITHYGIENE PASS, BUILT PASS.
+QUEUE PLACES (WORKER-3, 08:11Z): running pilot-least-h2 / 1 reds-29c-taxiclear / 2 reds-derived187-3 / 3 floatkit-limits-1
 
 ## Running now
 reds-32-hw
@@ -1035,6 +1039,7 @@ reds-32-hw
 | pl-impshare-2 | 74d54b067 | claude/ci-results-pl-impshare-2 |
 | reds-small-2 | 12e63654d | claude/ci-results-reds-small-2 |
 | garage-engn-2 | 9453dc5bd | claude/ci-results-garage-engn-2 |
+| reds-32-hw | 8cb920c78 | claude/ci-results-reds-32-hw |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
