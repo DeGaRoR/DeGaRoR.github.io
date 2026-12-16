@@ -1,0 +1,32 @@
+pilot-least-build: ref ac659feff60590e0c6b4394274797a00f9900163, in a worktree of its own (/workspace/wtfix), start 2026-12-16T09:40:44Z
+node v22.23.5
+clean checkout: git status --short before the build: 0 line(s)
+build: exit 0 (log in build.log)
+
+git status --short after the adds:
+  R  flyDiy/career_core.5ff457aa.js -> flyDiy/career_core.dfd16bb5.js
+  M  flyDiy/dev.html
+  M  flyDiy/index.html
+  M  flyDiy/sw.js
+  M  flyDiy/tools/flight_core.js
+  M  flyDiy/version.json
+
+built commit: b77882efe7b0f3802d71c22a9e60dcd7b64333cf
+
+  commit b77882efe7b0f3802d71c22a9e60dcd7b64333cf
+  Author: Claude <noreply@anthropic.com>
+  Date:   Wed Dec 16 09:40:48 2026 +0000
+  
+      PILOT-LANDING-WAY: rebuild (built)
+      
+      Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+      Claude-Session: https://claude.ai/code/session_01RorUqEtpXnhcRa5RrNeLNQ
+  
+   ...er_core.5ff457aa.js => career_core.dfd16bb5.js} |  3 +++
+   flyDiy/dev.html                                    |  8 +++----
+   flyDiy/index.html                                  | 25 ++++++++++++++++------
+   flyDiy/sw.js                                       |  4 ++--
+   flyDiy/tools/flight_core.js                        | 24 +++++++++++++++++----
+   flyDiy/version.json                                |  2 +-
+   6 files changed, 49 insertions(+), 17 deletions(-)
+push to claude/pilot-least-built: ok
