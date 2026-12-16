@@ -1,0 +1,28 @@
+r30 PATCHBOUNDS,COMMITHYGIENE exit 0
+PATCHBOUNDS PASS     0.6 s
+COMMITHYGIENE PASS     0.7 s
+mutants made exit 0
+MUTANT radius exit 1 (want 1): AssertionError [ERR_ASSERTION]: bitwise bounds case 10
+MUTANT box exit 1 (want 1): AssertionError [ERR_ASSERTION]: bitwise bounds case 1
+MUTANT cap exit 1 (want 1):   throw new AssertionError(obj);
+r28 GFX,COMMITHYGIENE exit 0
+GFX       PASS     0.5 s
+COMMITHYGIENE PASS     1.0 s
+r29 COMMITHYGIENE exit 0
+COMMITHYGIENE PASS     0.9 s
+DONE
+run.sh exit 0
+r30 PATCHBOUNDS,COMMITHYGIENE exit 0
+PATCHBOUNDS PASS     0.6 s
+COMMITHYGIENE PASS     0.7 s
+mutants made exit 0
+MUTANT radius exit 1 (want 1): AssertionError [ERR_ASSERTION]: bitwise bounds case 10
+MUTANT box exit 1 (want 1): AssertionError [ERR_ASSERTION]: bitwise bounds case 1
+MUTANT cap exit 1 (want 1):   throw new AssertionError(obj);
+r28 GFX,COMMITHYGIENE exit 0
+GFX       PASS     0.5 s
+COMMITHYGIENE PASS     0.7 s
+r29 COMMITHYGIENE exit 0
+COMMITHYGIENE PASS     0.9 s
+DONE
+run.sh exit 0
