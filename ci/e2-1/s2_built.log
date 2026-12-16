@@ -1,0 +1,14 @@
+=== BUILT ===
+fresh build 685ef3be89cd (493 named inputs) in /tmp/flydiy-built-jEOdjP
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 8113bafffa's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 9461bfe8e "hotfix 192: rebuild for foldwarm (built)"
+  build inputs moved since 9461bfe8e: 5 committed (flyDiy/src/viewer/gfx_settings.js, flyDiy/src/viewer/ground_v2.js, flyDiy/src/viewer/pavement.js, flyDiy/src/viewer/render_world.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     3.6 s
+total              3.6 s
+
+BATTERY: PASS
