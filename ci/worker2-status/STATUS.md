@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-16 09:22Z
+# WORKER-2 status, 2026-12-16 09:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b PILOT running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|exit 1|c727813c3|node --max-o
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -417,30 +416,31 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:15 QUEUED onelimit-1 (* Planes · seaplanes), LAST, behind everything (Seaplanes: "nothing of mine is urgent any more"; A0: 1a waits for after the bench). Probes from fdeb064d5, both pass node --check. The order: part A (push after the controls, and at its end), then part B, then bars.
 - rodhold-2: the pitch test (scans, choice, holds A/B, cess, cub) keeps running now, as Seaplanes asked ("finish it first if it is already running"). After step 5 the optional sheets and D are cut, and they move behind onelimit-1.
 - rodhold-2 DONE 09:21. None of the scans s1 to s4 passes on both sides: the last window fails every time (A pitch 0.98 to 1.04; B pitch 0.40 to 0.51, elevator 0.099 to 0.22). So the holds, cess, cub, the sheets and D were not run, as the job says. Part 3 is dropped from the queue.
+- pilot-least-h1 DONE 09:27. On b and m alike, store:cub fails on the same row and MISSIONFEAS fails (2) with identical rows. Step 3 on b: DESTTO FAIL (only the store:cub row), ALTIPORT FAIL (the same 7 rows as g1), PILOT PASS, STORY PASS, ONEWAYLAND PASS. pl-fcbis-6 is next.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | q_179_pl-fcbis-4.sh_a183.sh_h2.sh |  |
-| 2 | pl-fcbis-6 |  |
-| 3 | planes-genfuel-a | e4c594cb2 |
-| 4 | planes-genfuel-m | 6d7c163e4 |
-| 5 | planes-skid-spec | 405838147 |
-| 6 | planes-sheets-1 |  |
+| 1 | pl-fcbis-6 |  |
+| 2 | planes-genfuel-a | e4c594cb2 |
+| 3 | planes-genfuel-m | 6d7c163e4 |
+| 4 | planes-skid-spec | 405838147 |
+| 5 | planes-sheets-1 |  |
+| 6 | deform-ws189-browser | a7d44154d |
 | 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser | a7d44154d |
+| 8 | deform-ws189-browser-master | c1d0e0def |
 | 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | onelimit-1 |  |
-| 12 | cess-history-1 |  |
-| 13 | ground-refine-1 |  |
-| 14 | runout-1 |  |
-| 15 | reds-derived187-2 |  |
+| 10 | onelimit-1 |  |
+| 11 | cess-history-1 |  |
+| 12 | ground-refine-1 |  |
+| 13 | runout-1 |  |
+| 14 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | rodhold-2 | 09:21 | end | rodhold-2: step 4: no scan passes: hold not run (sheets/D optional, not run); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; probes: d40b29eda (claude/scratch-pitch-hold), run from the scratchpad; ROD = each side's own <side>/flyDiy/builds/boatlab/rodBoat.json (full path); probe _scratch_pitch_hold.js: unchanged; probe _scratch_water_leg.js: unchanged; probe _scratch_gust_leg.js: unchanged; probe _scratch_gust_bar.js: unchanged; NO |
+| pilot-least-h1 | 09:27 | end | pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. done; build b/0/c727813c3/node tools/build.js (in flyDiy); b store:cub/exit 1/c727813c3/node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub; m store:cub/exit 1/e0218fdc7/node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub; b MISSIONFEAS/exit 1/c727813c3/node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS; m MISSIONFEAS/exit 1/e0218fdc7/node flyDiy/t |
 | rodhold-1 | 08:09 | end | rodhold-1: IN PROGRESS (STOPPED: trim does not settle); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; NOTE: trial: trim.settle.pitch = 0.52 deg; NOTE: trial: the trim does NOT settle (pitch 0.52 deg, not under 0.5): STOPPED there as asked; its pulses are not reported; SHEET {"build":"rodBoat.json","mass":754.1,"Vs":22.18,"VsFlap":19.04,"ldg":0.7,"tailArm":6.5,"set":null,"hX":6.355,"cabinH":1.45,"margin":0.0086,"cgX":1.2321,"cBar":1.68,"k |
 | a0-189b | 08:03 | end | a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. done; lane/-/-/side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB; build b/0/91a01202d/node tools/build.js (in flyDiy); b step1/0/91a01202d/node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,MIRROWN,WATER,REFLOCK,LAKEBED,ASSETS,PROGRAMS,MATLIB,WORLDRENDER,FLIGHTREC; b step2/1/91a01202d/node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST; FRAMEC |
 | planes-dc3-1 | 07:52 | end | planes-dc3-1: side a 5c93fd87c (built here), side m fc58d4cca. done; DONE |
