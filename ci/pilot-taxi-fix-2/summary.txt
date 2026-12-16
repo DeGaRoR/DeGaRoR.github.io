@@ -4,3 +4,4 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 pilot-taxi-fix-2 DONE: DROPPED by its owner (* Pilot, ~16:55Z 16 Dec) before it started; replaced by pilot-taxi-fix2-2 (a175449bc). Nothing was run, so there is no verdict. (Queued spec: ref 6d02f0685d9596ac961ea8b292606ef77b8c1e05, build, node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 2/4.)
 
+pilot-taxi-fix-2 DONE
