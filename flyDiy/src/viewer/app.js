@@ -24297,7 +24297,8 @@
     if (shedSh) SHED_SHADOW.post();
     if (FR) FR.lap(FR.S.render);       // G620: the submit (the shadow passes and the shader links pushed apart)
     if (drawGuard && !inShed) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame
-    if (garageGuard && inShed) garageGuard.flush(camera);   // LINK-FRAME: the shed's held draws, compiled after the frame
+    if (garageGuard && inShed) { garageGuard.flush(camera);   // LINK-FRAME: the shed's held draws, compiled after the frame
+      if (garageGuard.shadowLast && window.SHED_SHADOW) SHED_SHADOW.again('held'); }   // (a shadow left out is not left baked out: shed_shadow.js again())
     // F1: the contract comes OFF here, after the main render and the mirror capture it covers
     if (!inShed && WF && WF.vis) WF.vis.release();
     // THE SUN'S GLARE (SKY S7): additive quads over the resolved frame, gated on occlusion rays
@@ -24615,11 +24616,13 @@
   //      so nothing lit re-keys (plans/LIGHT-SLOTS-STUDY.md).
   // ?linkguard=0 = (1) and (2) off; ?lightslots=0 = (3) off (GATE LINKFRAME's control: the gate must see the fault it guards).
   garageGuard = (LKF.on && typeof PROG_WARM !== 'undefined' && PROG_WARM.guard && typeof renderer.compileAsync === 'function')
-    ? PROG_WARM.guard(THREE, renderer, { on: () => inGarage && !holdRender, scenes: () => LKF_SC, shadow: () => true, shadowScene: () => hangarScene, kinds: true, pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
+    ? PROG_WARM.guard(THREE, renderer, { on: () => inGarage && !holdRender && !raBusy, scenes: () => LKF_SC, shadow: () => true, shadowScene: () => hangarScene, kinds: true, pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
   if (typeof window !== 'undefined') window.FLYDIY_LINKFRAME = { guard: garageGuard,
     state: () => ({ on: !!garageGuard, compiles: LKF.compiles, roots: LKF.roots, last: LKF.last, share: LIGHT_SLOTS ? CRAFT_MAX.join(',') : null, over: LSI.over | 0,
                     drawnShed: craftDrawn(garageScene()).join(','), drawnWorld: craftDrawn(scene).join(','),
                     held: garageGuard ? garageGuard.stats.held : 0, ready: garageGuard ? garageGuard.stats.ready : 0 }) };
+  // (!raBusy: not in the roll-out's film. Its programs are linked under the loading screen before it; holding its first frames only left
+  //  parts out of the picture - the real card, 16 Dec: 1 590 and 666 draws in its first two frames, 0.7 s)
   const LKF_SC = [hangarScene];
   // LIFT-WHOLE (A0 + Assist 16 Dec, on GATE FRAMECOST's landing row, 12 304 -> 3 446 draws): THE GARAGE'S SCREEN LIFTS ON A WHOLE
   // GARAGE. The guard above leaves a draw out until its program is linked, and the loading screen only counted three quiet

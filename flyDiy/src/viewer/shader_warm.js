@@ -168,7 +168,7 @@ var PROG_WARM = (() => {
     const props = renderer.properties, orig = renderer.renderBufferDirect;
     const pend = new Map(), queue = [];
     const newNow = [];   // PERF-TRACE 7: the materials first held in this frame (the 'guardhold' event)
-    const G = { stats: { held: 0, compiles: 0, ready: 0, timedOut: 0, what: [] }, pend, heldNow: 0, heldGround: 0 };   // what: [object/material, frames held, ms] (the first 40)
+    const G = { stats: { held: 0, compiles: 0, ready: 0, timedOut: 0, what: [] }, pend, heldNow: 0, heldGround: 0, heldShadow: 0, shadowLast: 0 };   // what: [object/material, frames held, ms] (the first 40)
     if (!props || typeof orig !== 'function' || typeof renderer.compileAsync !== 'function') { G.flush = () => 0; return G; }
     // LINK-FRAME (A0 14 Dec, app.js's garage guard): opt.shadow() - the shadow pass's draws (scene null) guarded too; opt.kinds -
     // a DEPTH material (MeshDepth / MeshDistance: three's own, shared by every caster) met with an object KIND it was never
@@ -231,16 +231,18 @@ var PROG_WARM = (() => {
         const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
         const e = pend.get(key);
         if (e) {
-          if (!e.done) { G.stats.held++; G.heldNow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
+          if (!e.done) { G.stats.held++; G.heldNow++; if (!scene) G.heldShadow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
           pend.delete(key);
         } else if (dkey ? newKind(material, dkey) : props.get(material).programs === undefined) {
           const n = { o: object, m: material, scene, fs: scene ? null : frameScene, ds: dkey ? dsSnap(material) : null, cam: camera, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
           if (G.stats.what.length < 40) G.stats.what.push(n.w = [(object.name || object.type) + '/' + (material.name || material.type), 0, 0]);
-          pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (n.g) G.heldGround++;
+          pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (!scene) G.heldShadow++; if (n.g) G.heldGround++;
           if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ((material.userData && material.userData.progOwner) ? ' <' + [].concat(material.userData.progOwner)[0] + '>' : ''));
           return;
         }
-      }
+      } else if (opt.kinds && material && !opt.on() && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) && opt.scenes().indexOf(scene || frameScene) >= 0) newKind(material, kindKey(material, object, scene));
+      // (above: A KIND DRAWN WHILE THE GUARD IS OFF IS KNOWN - 16 Dec, the real card: the shed's still casters had only been drawn
+      //  behind the loading screen, so the first full shadow pass after it held them all, 1 590 draws, with their programs there)
       return orig.apply(this, arguments);
     };
     // opt.firstUse (?firstuse=1, PERF-LEAD 22 Nov): the held material's linked programs pay three's FIRST USE here
@@ -305,7 +307,7 @@ var PROG_WARM = (() => {
       // (PERF-LEAD, the merge of 23 Nov: + ground, the ground family's share of them - what ?holdframe=ground still holds a frame for)
       if (G.heldNow > 0) { const FRg = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (FRg && FRg.event) FRg.event('guardhold', null, { held: G.heldNow, ground: G.heldGround, hit: G.hitNow, new: newNow.slice() }); }   // (hit: the held draws whose program existed - settle())
       newNow.length = 0;
-      G.heldLast = G.heldNow; G.flushes = (G.flushes || 0) + 1;   // LIFT-WHOLE: how many draws the frame just drawn went without (the garage's screen lifts on 0)
+      G.heldLast = G.heldNow; G.shadowLast = G.heldShadow; G.heldShadow = 0; G.flushes = (G.flushes || 0) + 1;   // LIFT-WHOLE: how many draws the frame just drawn went without (the garage's screen lifts on 0)
       G.heldNow = 0; G.heldGround = 0; G.hitNow = 0;   // (heldGround: the ground family's held draws - ?holdframe=ground)
       return start(camera, now);   // (what settle() did not start: no hold callback set, or the pace's queue)
     };

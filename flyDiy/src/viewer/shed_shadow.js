@@ -391,7 +391,11 @@ var SHED_SHADOW = (function () {
     if (g !== r.g) d.push('geo'); if (posVer(g) !== r.pv) d.push('pos'); if ((g && g.index ? g.index.version : -1) !== r.iv) d.push('idx');
     if (g && (g.drawRange.start !== r.ds || g.drawRange.count !== r.dc)) d.push('range'); if (matSig(o.material) !== r.ms) d.push('mat ' + r.ms + ' -> ' + matSig(o.material));
     return { name: o.name || (o.parent && o.parent.name) || o.type, still: r.still, moves: r.moves, live: r.live, need: need(r), diff: d.join(' ') }; });
-  const api = { S, G, pre, post, release, held, stat, liveList, glassStat: () => Object.assign({}, GST) };
+  // LINK-FRAME (16 Dec): the draw guard left shadow draws out of the frame just drawn. A still caster left out of a BAKE is marked
+  // baked and never drawn live: its shadow stayed missing until the next bake. So the still set is owed again, until a frame
+  // whose shadow pass was whole
+  const again = why => { if (held()) owe = owe || why || 'left out'; };
+  const api = { S, G, pre, post, release, again, held, stat, liveList, glassStat: () => Object.assign({}, GST) };
   if (typeof window !== 'undefined') window.SHED_SHADOW = api;
   return api;
 })();

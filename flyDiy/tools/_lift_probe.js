@@ -35,6 +35,8 @@ async function lift(o) {
   await P.until(() => { const L = W.FLYDIY_LINKFRAME; if (L && L.guard) tap(L.guard, 'shed'); if (W.FLYDIY_GUARD) tap(W.FLYDIY_GUARD, 'world'); return !!W.FLYDIY_GUARD; }, 900000);
   await P.until(() => !!(W.FLIGHT_PROBE && W.FLIGHT_PROBE.renderer), 900000);
   { const R = W.FLIGHT_PROBE.renderer(), r0 = R.render; R.render = function () { inR++; try { return r0.apply(this, arguments); } finally { inR--; } }; }
+  // the roll-out's film, frame by frame (body.rollShot): the draws left out of it, all and the shadow pass's
+  const film = []; { const G = W.FLYDIY_LINKFRAME && W.FLYDIY_LINKFRAME.guard; if (G) { const f = G.flush; G.flush = function () { if (W.document.body.classList.contains('rollShot')) film.push({ held: G.heldNow, sh: G.heldShadow | 0 }); return f.apply(this, arguments); }; } }
   const read = (name, t0, tLift, ups) => { const A = rows.filter(r => r.t >= tLift), B = rows.filter(r => r.t < tLift && r.t >= t0), bad = A.filter(r => r.held > 0), w = waits.filter(x => x.t >= t0 && x.inR);
     const R = { name, screenMs: ups ? Math.round(tLift - t0) : null, last3: B.slice(-3).map(r => r.held), first30: A.slice(0, 30).map(r => r.held), heldFrames: bad.length, wholeAfterMs: bad.length ? Math.round((A.find(r => r.t > bad[bad.length - 1].t) || bad[bad.length - 1]).t - tLift) : 0,
       maxHeld: Math.max(0, ...A.map(r => r.held)), frozenMs: Math.round(w.reduce((a, x) => a + x.ms, 0)), frozenAfterMs: Math.round(w.filter(x => x.t > tLift).reduce((a, x) => a + x.ms, 0)), frames: A.length, where: A.length ? A[0].where : '-' };
@@ -48,7 +50,7 @@ async function lift(o) {
     { const t = P.clock.t; tag = 'open'; W.GARAGE_SPEC.openListed(o.plane === 'cub' ? C172 : CUB); await P.until(() => false, 60000); out.steps.push(read('another aeroplane opened', t, t, false)); }
     const trip = async (btn, kind, name) => { const t = P.clock.t, n = (W.FLYDIY_TRIPS || []).length; tag = kind; W.document.getElementById(btn).click();
       const ok = await P.until(() => { const T = W.FLYDIY_TRIPS || [], x = T[T.length - 1]; return T.length > n && x.kind === kind && x.done && W.BOOT.state === 'gone'; }, 1800000), tl = P.clock.t;
-      await P.until(() => false, 20000); const r = read(name, t, tl, true); r.ok = ok; out.steps.push(r); };
+      await P.until(() => false, 20000); const r = read(name, t, tl, true); r.ok = ok; { const T = W.FLYDIY_TRIPS || [], x = T[T.length - 1] || {}; r.anim = x.anim; r.film = film.splice(0); console.log('   the film: ' + r.anim + ', frames ' + r.film.length + ', most draws left out of one ' + Math.max(0, ...r.film.map(q => q.held)) + ', the first ten ' + r.film.slice(0, 10).map(q => q.held + '/' + q.sh).join(' ')); } out.steps.push(r); };
     await trip('bGo', 'rollout', 'the roll-out'); await trip('bHangar2', 'rollin', 'the way back');
   }
   out.who = [...who].map(([k, q]) => k + ' | ' + q.frames + ' frames, ' + Math.round(q.t0 - tL) + ' to ' + Math.round(q.t1 - tL) + ' ms after the boot\'s lift'); for (const l of out.who.slice(0, 60)) console.log('   left out: ' + l);
