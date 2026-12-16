@@ -1,5 +1,5 @@
-2026-12-16T12:13:45Z
-RUNNING: cabinfar-14 E on 16a265a68 since 12:09:38Z (one at a time now: then G, I pc6, I jodel, I beaver, H x2; F moved to WORKER-2)
+2026-12-16T12:43:09Z
+RUNNING: cabinfar-14 I Jodel since 12:35:11Z (then: Jodel again only if C19 red with br 0, Beaver, PC-6 again, with 7d3b6f16d's check file; H left out)
 QUEUE PLACES: 1 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 planes-ws332-r1-b5 / 8 planes-ws332-r1-m5 / 9 presetnote-1 / 10 engunits-ab-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
