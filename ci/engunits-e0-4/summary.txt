@@ -1,8 +1,8 @@
-job engunits-e0-4 @ 75081a8a143fd2e6681093265d9276fb34d6b835 — PARTIAL: step 1 ENGUNITS PASS; step 2 running
+job engunits-e0-4 @ 75081a8a143fd2e6681093265d9276fb34d6b835 — PARTIAL: step 1 ENGUNITS PASS; step 2 done (out/ pushed); step 3 running
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-engunits-e0-4 PARTIAL: step 1 done: GATE ENGUNITS: PASS; step 2 (run.sh, two planes on SwiftShader) running, then step 3 gates, then step 3's reds on master 9fe29d77f.
+engunits-e0-4 PARTIAL: step 1 GATE ENGUNITS: PASS; step 2 done (exit 0, two stills, out/ pushed); step 3 gates running, then its reds on master 9fe29d77f.
 Ref 75081a8a143fd2e6681093265d9276fb34d6b835 (claude/ci/engunits-e0-4) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id 1c8ff35aa7c9. Master side 9fe29d77f (hotfix 184b) built the same way: build id d267b2482c6b (its committed built files; git status clean after the build). sha256s in build.txt.
 Commit c1d0e0def is in the clone (full history), for check 5's A/B.
 
@@ -12,9 +12,15 @@ PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base
 PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
 PASS 5 no card's spec carries a cage engUnits
 
+Step 2: bash ci/engunits-e0/run.sh <out>, 02:25:23Z-02:29:10Z, exit 0 (the batch wrapper's rc), on SwiftShader (no GPU here). Output in out/: e0_pushpull.json, e0_trimotor.json, ui.log, ui/e0_pushpull_s.png, ui/e0_trimotor_s.png.
+ui.log ends "ui exit 0"; PLANE_SHOT "ok":true, "errors":[],"fails":[]. From ui.log: e0_pushpull 984/985 cage rows equal; e0_trimotor 951/988 (the same counts as engunits-e0-3). The PROBE lines are in ui.log word for word; this runner judges nothing there. Step 2 has no GATE line: no PASS/FAIL is claimed for it.
+
 ==== s1_engunits ====
 (no gate sections: probe output, see the log)
 
 ==== s2_runsh ====
+(no gate sections: probe output, see the log)
+
+==== s3 ====
 (still running)
 

@@ -92,5 +92,14 @@ GATE ENGUNITS: PASS
 ################ s2_runsh ################
 start 2026-12-16T02:25:23Z
 cmd: bash ci/engunits-e0/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e0-4
+end 2026-12-16T02:29:10Z rc=0
 
+
+################ s3 ################
+start 2026-12-16T02:29:10Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=COWL,ENGID,ENGDRAWN,DESIGN,PARTS,JOIN,EDBUGS,GARAGEBUGS,HISTORY,SAVE
+
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
 
