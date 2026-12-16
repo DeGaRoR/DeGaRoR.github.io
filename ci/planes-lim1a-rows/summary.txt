@@ -11,7 +11,7 @@ grep -c clampAuto tools/flight_core.js: a 6  m 0
   s3_m_arch: s3_m_arch exit 1 (15:47:21) | GATE ARCHETYPES: FAIL (2)
   s4_a_hitbox: s4_a_hitbox exit 0 (15:54:37) | GATE HITBOX: PASS
   s4_m_hitbox: s4_m_hitbox exit 0 (16:01:30) | GATE HITBOX: PASS
-  s5_m_takeoff: (not run yet)
+  s5_m_takeoff: s5_m_takeoff exit 1 (16:12:05) | GATE TAKEOFF: FAIL
   s6_a_samebits: (not run yet)
 
 == every FAIL row word for word:
@@ -21,6 +21,8 @@ grep -c clampAuto tools/flight_core.js: a 6  m 0
 --- s3_m_arch
     FAIL   Caravan-alike: the circuit completes — null
     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+--- s5_m_takeoff
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
 == step 1 JSON pairs:
 --- dc3_a.json
