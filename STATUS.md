@@ -1,6 +1,6 @@
-2026-12-16T05:50:28Z
+2026-12-16T05:59:26Z
 RUNNING: tree-sheets-1 step 1 (_treesheets_check.js on N c82decb93) since 05:29:27Z
-QUEUE PLACES: 1 tree-sheets-1 step 1 (running) / 2 a0-189a / 3 cabinfar-7 steps 3-4 / 4 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 5 tree-sheets-1 steps 2-4 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
+QUEUE PLACES: 1 tree-sheets-1 step 1 (running) / 2 a0-189a / 3 cabinfar-7 steps 3-4 / 4 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 5 cabindraws-6 / 6 tree-sheets-1 steps 2-4 / 7 draw-who-1 / 8 progsort-p1 / 9 deform-ws189-card / 10 deform-ws189-master / 11 floatkit-2 / 12 engunits-ab-1 part 2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -26,6 +26,7 @@ Finished jobs:
 - 05:29Z: pavmem-2's ref 9926fb3b2 still not on origin (branch claude/pavmem-w2 absent); rather than hold the box idle, tree-sheets-1 runs now and pavmem-2 runs at the first job boundary once its ref is there (checked before tree-sheets-1, draw-who-1, progsort-p1).
 - a0-189a (* A0 Assist, ~05:35Z; a landing waits): right after tree-sheets-1 step 1 (its steps 2-4 held by wait_tree-sheets-1 until a0-189a ends).
 - A0 Integration ~05:40Z: after tree-sheets-1 step 1 and a0-189a: cabinfar-7 steps 3-4 (one gate per run_gates call, pushed as each ends), pavmem-2 if its ref is there, then tree-sheets-1 steps 2-4, then the rest.
+- cabindraws-6 (fleet fixes ~05:45Z, replaces cabindraws-5 part 3): after cabinfar-7 steps 3-4 and pavmem-2 (A0's explicit #2, if its ref is there), before tree-sheets-1 steps 2-4. A0 can move it.
 
 - engunits-ab-1 part 1 (f3c8796cc vs 2d66eb3ff): SELF PASS, AB 49/49 identical, COOL PASS (base+head), ENGUNITS PASS (part 2 queued)
 - defaults-g1 (39af55462, build bd965d91d252): 8 gates PASS; FRAMECOST b FAIL 17 / m 9fe29d77f FAIL 16; branch only: cub stand/draws.main 1045 (m 1044)
@@ -46,3 +47,4 @@ Finished jobs:
 - pavmem-1 (a079723a9) CLOSED 05:12Z: run 1 only (PAVMEM DONE meshes 44 errors 63); runs 2-3 dropped by the owner -> pavmem-2
 - pl-base186-1 (hotfix 186 008d91cf1) DONE 05:15Z: first set 12/12 PASS; FRAMECOST FAIL (16)
 - cabinfar-8 (acbfbfba6) DONE 05:28Z: GATE CABINFAR: PASS (29 ok), pushed whole
+- cabindraws-5 CLOSED 05:47Z: parts 1+2 pushed; part 3 dropped by fleet fixes -> cabindraws-6
