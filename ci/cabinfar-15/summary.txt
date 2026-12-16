@@ -1,6 +1,105 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T13:38:32Z: W=$PWD; O=$W/ci/cabinfar-15; mkdir -p $O; echo "build id: $(grep -oE '"build":"[0-9a-f]+"' flyDiy/version.json) (committed in 7d3b6f16d itself: no build step, --no-build reads what would land)" > $O/build_id.txt; cat $O/build_id.txt; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "RUN 1 cabin $(git rev-parse --short=9 HEAD) committed built files, no build, start $(date -u +%T): node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh cabinfar-15 "grep -c '^GATE [A-Z0-9_-]*: ' $O/run1_cabin.log" ) & PW=$!; node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE > $O/run1_cabin.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "RUN 1 exit $e, $(( $(date +%s) - st )) s"; grep -E '^[A-Z0-9_-]+ +(PASS|FAIL|CUT)' $O/run1_cabin.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh cabinfar-15 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T14:05:24Z: W=$PWD; O=$W/ci/cabinfar-15; R=""; for G in GAUGECULL JOIN JOINPARITY FRAMECOST PROGRAMS DASH PANEL GFX UISMOKE BOOT COOL DMGINST BUILT COMMITHYGIENE; do grep -qE "^$G +PASS" $O/run1_cabin.log || R="$R,$G"; done; R=${R#,}; echo "RUN 2 by A0 Integration's order (12:10Z): plain master only for the gates not PASS on run 1: ${R:-none}"; [ -n "$R" ] || exit 0; T=/workspace/wt-job-cabinfar15-m; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 1a0ec985d5374b345de71df1367afdece2877035 || { echo "ENV: 1a0ec985d missing"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "RUN 2 master $(git -C $T rev-parse --short=9 HEAD) (committed built files, no build), start $(date -u +%T): node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=$R"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh cabinfar-15 "grep -c '^GATE [A-Z0-9_-]*: ' $O/run2_master.log" ) & PW=$!; (cd $T && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=$R) > $O/run2_master.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "RUN 2 exit $e, $(( $(date +%s) - st )) s"; grep -E '^[A-Z0-9_-]+ +(PASS|FAIL|CUT)' $O/run2_master.log; git worktree remove --force $T 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh cabinfar-15 >/dev/null 2>&1; exit $e
+DONE
+cabinfar-15 (Planes fleet fixes): run 1 cabin 7d3b6f16d (claude/planes-cabinfar-land: d04a3f672 with one check corrected and the built files committed, build f6011333c9a7; replaced d04a3f672 before the job began), no build; run 2 plain master 1a0ec985d in its own worktree, its committed built files, no build, ONLY for the gates not PASS on run 1 (A0 Integration's order, 12:10Z; a gate not run there shows NONE). Each: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE, one after the other (alone, not side by side: one page here reaches 5-7 GB of the box's 16). No verdict line = NO VERDICT.
+build id: "build":"f6011333c9a7" (committed in 7d3b6f16d itself: no build step, --no-build reads what would land)
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=1 2026-12-16T14:05:24Z
+RUN 1 cabin 7d3b6f16d committed built files, no build, start 13:38:32: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE
+RUN 1 exit 1, 1609 s
+RUN 2 by A0 Integration's order (12:10Z): plain master only for the gates not PASS on run 1: JOINPARITY,FRAMECOST
+RUN 2 master 1a0ec985d (committed built files, no build), start 14:05:36: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=JOINPARITY,FRAMECOST
+RUN 2 exit 1, 474 s
+
+# each gate, run 1 cabin | run 2 master
+  GAUGECULL   cabin PASS   PASS         | master NONE   
+  JOIN        cabin PASS   PASS         | master NONE   
+  JOINPARITY  cabin FAIL                | master FAIL   
+  FRAMECOST   cabin FAIL   FAIL (16)    | master FAIL   FAIL (16)
+  PROGRAMS    cabin PASS   PASS         | master NONE   
+  DASH        cabin PASS   PASS         | master NONE   
+  PANEL       cabin PASS   PASS         | master NONE   
+  GFX         cabin PASS   PASS         | master NONE   
+  UISMOKE     cabin PASS   PASS         | master NONE   
+  BOOT        cabin PASS   PASS         | master NONE   
+  COOL        cabin PASS   PASS         | master NONE   
+  DMGINST     cabin PASS   PASS         | master NONE   
+  BUILT       cabin PASS   PASS         | master NONE   
+  COMMITHYGIENE cabin PASS   PASS         | master NONE   
+
+# run1_cabin: every FAIL row, word for word
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+# run2_master: every FAIL row, word for word
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+======== JOINPARITY by check name (cabin = b, master = m)
+-- JOINPARITY FAIL rows by name (numbers blanked to match; # = a number): b 3 rows, m 3 rows
+-- on BOTH (1 names)
+  metal Cessna: the engine nodes as written at x # m, in the game at # (the join's engines[#].x = #)   (the same text and numbers)
+-- b ONLY (2 names)
+  metal Cessna     node = page: n #/# nb #/# mass #/# kg, worst #e# - FIRST: node # (S#BL).m # vs #  (x1)
+      b: metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  twin floatplane  node = page: n #/# nb #/# mass #/# kg, worst #e# - FIRST: node # (S#BL).m # vs #  (x1)
+      b: twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+-- m ONLY (2 names)
+  metal Cessna     node = page: n #/# nb #/# mass #/# kg, worst #e# - FIRST: node # (S#BL).m # vs #  [chain computed]  (x1)
+      m: metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+  twin floatplane  node = page: n #/# nb #/# mass #/# kg, worst #e# - FIRST: node # (S#BL).m # vs #  [chain computed]  (x1)
+      m: twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+
+======== FRAMECOST by check name (cabin = b, master = m)
+-- FRAMECOST FAIL rows by name (numbers blanked to match; # = a number): b 16 rows, m 16 rows
+-- on BOTH (16 names)
+  cub boot/garage:firstFrame/bytes.uniforms rose # -> #   (the same text and numbers)
+  cub boot/garage:firstFrame/draws.total rose # -> #   (the same text and numbers)
+  cub boot/garage:firstFrame/three.frustumTests rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/bytes.bufferData rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/bytes.uniforms rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/draws.total rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/gl.calls rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/three.frustumTests rose # -> #   (the same text and numbers)
+  cessna boot/garage:firstFrame/draws.total rose # -> #   (the same text and numbers)
+  cessna boot/garage:firstFrame/three.frustumTests rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/bytes.bufferData rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/bytes.uniforms rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/draws.total rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/gl.calls rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/three.frustumTests rose # -> #   (the same text and numbers)
+  cessna boot/garage:restore/three.updateMatrixWorld rose # -> #   (the same text and numbers)
+-- b ONLY (0 names)
+-- m ONLY (0 names)
+

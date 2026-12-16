@@ -23,3 +23,4 @@ RUN 2 master 1a0ec985d (committed built files, no build), start 14:05:36: node f
 RUN 2 exit 1, 474 s
 FRAMECOST FAIL   314.4 s
 JOINPARITY FAIL   159.3 s
+=== CMD exit=1 2026-12-16T14:13:37Z
