@@ -13,16 +13,19 @@
 //     T4 the sheets the island's species need, counted: the living ones' two (full, dead) and the dead ones' ONE
 //     T5 wired: render_world.js deals and makes by these rules, counts before it reserves (one exact grow), a series without a
 //        set of its own takes the rungs' sheet and material, a tree without a sheet is counted and said
+//     T6 the species a mix names and this map plants none of, BY NAME with its reason (NOT_HERE): no planting of the record names it, and no
+//        mix but the one its reason gives - one planted somewhere is a fault, not a species to leave out
 //   THE PAGE (page_rig: the served index.html, flying; SKIP without Chrome)
 //     P1 no planted tree asked for a sheet that was not made; the sheets made ARE the ones this map's trees can ask for, by name (its
 //        catalogue narrowed by trees.js treeReachOf: T4 counts every mix's species, Metlakatla's maple among them), none held beyond them
+//     P1b the species left without sheets are NOT_HERE's, those alone, and the live map (its premises stamped) reaches none of them
 //     P2 every far card planted (the scene's merged meshes) names a layer whose sheet is made, of its own species
 //     P3 the slider to 0.5: the stand sheets are made, trees take them, and still none is missing; back to 1
 //     P4 no page exception
 //
 //   node tools/_treesheets_check.js               -> GATE TREESHEETS: PASS|FAIL
 //   node tools/_treesheets_check.js --no-browser  -> the rules alone
-//   node tools/_treesheets_check.js --selftest    -> four broken rules must each turn their row red
+//   node tools/_treesheets_check.js --selftest    -> five broken rules must each turn their row red
 //   node tools/_treesheets_check.js --dump <dir> [--q gfx=potato]   no verdict: the sheets' hashes by species and series, the
 //        planted trees' hash round the aeroplane and two pictures (the hold, 120 m over the wood) - run on two builds and compare
 //        (--compare <dirA> <dirB>)
@@ -35,6 +38,8 @@ const load = src => { const M = { exports: {} }; new Function('module', 'window'
 const HOLD = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'imp_hold.js'), 'utf8');
 const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8');
 
+// the species of the pack's mixes this map plants none of, and why: the mixes that name it, all on ground this map has not got
+const NOT_HERE = { maple: { mixes: ['borders'], why: "this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts" } };
 // the species the island plants: { collection: { living, subjects }, dead shares it can be dealt with }
 function island() {
   const W = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'trees_pack.js'), 'utf8') + '\n;if (typeof TREE_PACK !== "undefined") window.TREE_PACK = TREE_PACK;')(W);
@@ -46,7 +51,9 @@ function island() {
   for (const [n, sp] of mixes) for (const k in sp) if (T.has(k) && sp[k].proportion !== 0) { used.add(k); const c = T.get(k); deals.push([n, c, sp[k].dead !== undefined ? +sp[k].dead : (c.place && c.place.dead) || 0]); }
   // and the whole pool, where no mix names the ground, or with ?mixdead=0: the collection's own share
   for (const k of used) deals.push(['the pool', T.get(k), (T.get(k).place && T.get(k).place.dead) || 0]);
-  return { deals, mixes: mixes.length, cols: [...used].map(k => T.get(k)) };
+  const named = {}; for (const [n, sp] of mixes) for (const k in sp) if (sp[k].proportion !== 0) (named[k] = named[k] || new Set()).add(n);
+  (function walk(o, p) { if (!o || typeof o !== 'object') return; for (const k in o) { const v = o[k], at = p + '.' + k; if (typeof v === 'string' && T.has(v.split('|')[0]) && !/\.name$/.test(at)) (named[v.split('|')[0]] = named[v.split('|')[0]] || new Set()).add('record ' + at); walk(v, at); } })(rec.layers, '');
+  return { named, deals, mixes: mixes.length, cols: [...used].map(k => T.get(k)) };
 }
 const R = []; for (let i = 0; i < 4000; i++) R.push(i / 4000); R.push(1 - 2 ** -32, 1 - 2 ** -53);
 function rules(H, I) {
@@ -60,6 +67,8 @@ function rules(H, I) {
   const parts = new Set(); for (const c of I.cols) for (const s of c.subjects) for (const q of SER) if (H.made(q, 1)) parts.add(c.name + '|' + s.name + '|' + (q !== 'rungs' && s[q] && s[q].length ? q : 'rungs'));
   const liv = I.cols.filter(c => c.kind !== 'dead').reduce((n, c) => n + c.subjects.length, 0), dd = I.cols.filter(c => c.kind === 'dead').reduce((n, c) => n + c.subjects.length, 0);
   row('T4', parts.size === 2 * liv + dd && parts.size >= 30, liv + ' living models and ' + dd + ' dead ones: ' + parts.size + ' sheets at the most, every mix reached (' + Math.round(parts.size * 32 / 3) + ' MB at 1024, the pair)');
+  const out = Object.keys(NOT_HERE).map(k => [k, [...(I.named[k] || [])].filter(n => !NOT_HERE[k].mixes.includes(n.replace(/^mix /, '')))]), planted = out.filter(o => o[1].length);
+  row('T6', !planted.length && out.every(([k]) => I.named[k]), planted.length ? 'PLANTED, yet left without sheets: ' + planted.map(o => o[0] + ' by ' + o[1].slice(0, 3).join(', ')).join('; ') : out.map(([k]) => k + ' - ' + NOT_HERE[k].why).join('; '));
   return parts.size;
 }
 function wired() {
@@ -85,7 +94,7 @@ async function start(name, size) { const P = require('./page_rig.js');
   return P.start({ needGpu: false, soft: true, q: opt('q', 'gfx=potato'), cap: +opt('cap', 2400), boot: 900, size: opt('size', size || '960x540'), name, log: t => console.log('  .    ' + String(t).slice(0, 200)) }); }
 async function settle(rig) {   // the sheets judged, the near cells planted: the same count of trees five times running
   let last = -1, same = 0; for (let i = 0; i < 300 && same < 5; i++) { await rig.frames(3); const c = await rig.J(CARDS), st = await rig.J("(() => { const a = WORLD.treeAtlases().filter(a => a && a.layer >= 0); return a.length && a.every(x => x.check); })()"); if (c.trees === last && c.trees > 0 && st) same++; else same = 0; last = c.trees; } }
-async function page(most) {
+async function page(most, I) {
   const t0 = Date.now(), at = () => ' [' + Math.round((Date.now() - t0) / 1000) + ' s]';
   let rig; try { rig = await start('treesheets', '480x270'); } catch (e) { if (/no Chrome found/.test(String(e && e.message))) { console.log('  SKIP the page: ' + e.message); return; } row('P0', false, 'the boot: ' + String(e && e.message || e).slice(0, 300)); return; }
   try {
@@ -94,6 +103,9 @@ async function page(most) {
       said: s.used + ' sheets made of ' + s.held + ' held at ' + s.px + ' px, ' + want.length + ' wanted' + (lack.length ? '; NOT made: ' + lack.join(', ') : '') + (over.length ? '; made for nothing: ' + over.join(', ') : '') }; };
     const a = await look(1);
     row('P1', a.s && !a.s.missing.length && a.same && a.s.used <= most && !a.s.stand, 'flying: ' + a.said + '; planted trees without one: ' + (JSON.stringify(a.s.missing) || '?') + at());
+    const lv = await rig.J(`(() => { const r = treeReachOf(FLIGHT_PROBE.world()), l = new Set(treeList().map(e => e.col.name)); return { reach: r && r.filter(n => ${JSON.stringify(I.cols.map(c => c.name))}.includes(n)), list: [...l] }; })()`);
+    const out = I.cols.map(c => c.name).filter(n => !lv.list.includes(n)).sort(), bad = out.filter(n => !NOT_HERE[n]).concat(Object.keys(NOT_HERE).filter(n => !out.includes(n)).map(n => n + ' (here after all)')), hit = (lv.reach || out).filter(n => out.includes(n));
+    row('P1b', !bad.length && !hit.length, 'without sheets: ' + (out.map(n => n + ' - ' + (NOT_HERE[n] ? NOT_HERE[n].why : 'NO REASON GIVEN')).join('; ') || 'none') + (bad.length ? '; NOT as said: ' + bad.join(', ') : '') + (hit.length ? '; PLANTED on the live map: ' + hit.join(', ') : ''));
     row('P2', a.c.trees > 5000 && !a.off.length && !a.by[1] && a.by[2] > 0, a.c.trees + ' far cards in ' + a.c.meshes + ' meshes: full ' + a.by[0] + ', stand ' + a.by[1] + ', dead ' + a.by[2] + '; on a layer never made: ' + (a.off.map(l => l + ' x' + a.c.by[l]).join(', ') || 'none'));
     await rig.ev("(() => { TREE_MIX.furnished = 0.5; TREE_MIX.apply(); return 1; })()"); await settle(rig);
     const b = await look(0.5);
@@ -130,10 +142,12 @@ function compare(a, b) {
   const I = island();
   if (argv.includes('--selftest')) {
     const F = { 'the dead sheets not made': [/ser !== 'stand' \|\| furnished < 1/, "ser === 'rungs'", 'T1'], 'stands made always': [/ser !== 'stand' \|\| furnished < 1/, 'true', 'T2'], 'stands never made': [/ser !== 'stand' \|\| furnished < 1/, "ser !== 'stand'", 'T2'], 'a list without stands deals them': [/\(!st \|\| /, '(', 'T3'] };
-    let ok = true; for (const f in F) { const s = HOLD.replace(F[f][0], F[f][1]); rows.length = 0; quiet = true; if (s !== HOLD) rules(load(s), I); quiet = false; const red = rows.filter(r => !r[1]).map(r => r[0]), hit = red.includes(F[f][2]); if (!hit) ok = false; console.log('  ' + (hit ? 'ok   ' : 'FAIL ') + f + ': red ' + (red.join(' ') || 'nothing') + ' (wanted ' + F[f][2] + ')'); }
+    // and a species left out that the record plants (pine_lampi, two woods of the AFB) must turn T6 red
+    const mp = NOT_HERE.maple; NOT_HERE['pine_lampi.glb'] = mp; quiet = true; rules(load(HOLD), I); quiet = false; delete NOT_HERE['pine_lampi.glb']; const t6 = rows.some(r => r[0] === 'T6' && !r[1]); rows.length = 0; console.log('  ' + (t6 ? 'ok   ' : 'FAIL ') + 'a planted species left without sheets: ' + (t6 ? 'red T6' : 'nothing red'));
+    let ok = t6; for (const f in F) { const s = HOLD.replace(F[f][0], F[f][1]); rows.length = 0; quiet = true; if (s !== HOLD) rules(load(s), I); quiet = false; const red = rows.filter(r => !r[1]).map(r => r[0]), hit = red.includes(F[f][2]); if (!hit) ok = false; console.log('  ' + (hit ? 'ok   ' : 'FAIL ') + f + ': red ' + (red.join(' ') || 'nothing') + ' (wanted ' + F[f][2] + ')'); }
     console.log('GATE TREESHEETS-SELFTEST: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1);
   }
   console.log('GATE TREESHEETS - the far trees\' sheets: every one a tree can be planted with, and no other');
-  const want = rules(load(HOLD), I); wired(); if (!argv.includes('--no-browser')) await page(want);
+  const want = rules(load(HOLD), I); wired(); if (!argv.includes('--no-browser')) await page(want, I);
   const bad = rows.filter(r => !r[1]); console.log('GATE TREESHEETS: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();
