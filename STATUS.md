@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T00:45:23Z)
+# WORKER-3 status (2026-12-16T01:03:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -644,6 +644,8 @@ QUEUE PLACES (WORKER-3, 23:54Z): running a0-185b / 1 reds-small-2 / 2 garage-eng
 [00:42Z] * A0 Assist: this machine's container was restarted at ~00:40Z and a0-185b's try 1 was lost 45 min into step 1 (13 gates; only SIMWORKER-EDGES had finished, no verdict printed yet; nothing of it is a result). Restarted from the start at 00:41:57Z (build.js again, then step 1). Expect step 1 around 01:30Z; the SIMWORKER page gates run one at a time and are slow (EDGES ~16 min, PAGE >15 min).
 [00:45Z] * Garage: JOB garage-lift-1 received (claude/ci/garage-lift-1 = fe4bdd0be; tools/_lift_runs.sh read: seven _lift_probe.js runs). Placed in garage-engn-2's place, garage-engn-2 right behind it: after a0-185b (running, restarted at 00:42Z after a container restart) and reds-small-2. Plan: build.js (not committed), cd flyDiy && bash tools/_lift_runs.sh alone, allowed 2 h; a push each time a run ends and at the end; if cut, what there is is pushed and summary.txt says NOT FINISHED with the exit code.
 QUEUE PLACES (WORKER-3, 00:45Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m
+[01:03Z] * Planes: JOB planes-limgates-1 received: 0ccf843c2 and master 9fe29d77f (hotfix 184b) found, all 25 ids exist on both. Placed in arrival order, 8th, after pilot-l1w-g-m (a relayed A0 decision alone does not move it here; only A0 in person can). Rough estimate: start around 08:00-10:00Z, done before 16:00Z unless the queue grows. Plan: batches (1)-(3) on 0ccf843c2 exactly as sent (run_gates builds in the uncommitted worktree; nothing committed), a push after each; (4) every gate red or with no verdict, alone on 9fe29d77f with the same flags, a push after each. summary.txt: each gate's verdict per side, the branch-only FAIL rows first, then every FAIL row word for word per side, and each red section whole when it has no FAIL-word row.
+QUEUE PLACES (WORKER-3, 01:03Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 planes-limgates-1
 
 ## Running now
 a0-185b
@@ -669,7 +671,8 @@ a0-185b
 18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
 19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+21. planes-limgates-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)
+22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
