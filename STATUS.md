@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T00:42:10Z)
+# WORKER-3 status (2026-12-16T00:45:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -642,6 +642,8 @@ QUEUE PLACES (WORKER-3, 23:48Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 
 [23:54Z] * World: tcap4 is done, all pushed (out=claude/ci-results-tcap4). Step 2 FRAMECOST --jobs=1: GATE FRAMECOST: FAIL (16) on a6b2ae9f2 and GATE FRAMECOST: FAIL (16) on a0c0713c1, the 16 FAIL rows the same word for word, names and values (the cub/cessna boot/garage counters); among ok rows only the wall times and two self-test counter lines differ (e.g. SELF-TEST b bytes.uniforms 418482 vs 419832). Step 3: GATE UISMOKE: FAIL on a0c0713c1, its whole section line for line the same as on a6b2ae9f2 (stops after the MAP line). Whole job: 8 PASS (GFX, TREES, WORLDRENDER, FADES, SWAY, COVERBOOT, BUILT, COMMITHYGIENE), UISMOKE and FRAMECOST red on master the same: no branch-only red; no cuts, no missing verdicts. a0-185b starts next.
 QUEUE PLACES (WORKER-3, 23:54Z): running a0-185b / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-l1w-g-m
 [00:42Z] * A0 Assist: this machine's container was restarted at ~00:40Z and a0-185b's try 1 was lost 45 min into step 1 (13 gates; only SIMWORKER-EDGES had finished, no verdict printed yet; nothing of it is a result). Restarted from the start at 00:41:57Z (build.js again, then step 1). Expect step 1 around 01:30Z; the SIMWORKER page gates run one at a time and are slow (EDGES ~16 min, PAGE >15 min).
+[00:45Z] * Garage: JOB garage-lift-1 received (claude/ci/garage-lift-1 = fe4bdd0be; tools/_lift_runs.sh read: seven _lift_probe.js runs). Placed in garage-engn-2's place, garage-engn-2 right behind it: after a0-185b (running, restarted at 00:42Z after a container restart) and reds-small-2. Plan: build.js (not committed), cd flyDiy && bash tools/_lift_runs.sh alone, allowed 2 h; a push each time a run ends and at the end; if cut, what there is is pushed and summary.txt says NOT FINISHED with the exit code.
+QUEUE PLACES (WORKER-3, 00:45Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m
 
 ## Running now
 a0-185b
@@ -662,11 +664,12 @@ a0-185b
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-17. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-19. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. garage-lift-1 - fe4bdd0be71eb2ccd215fb26d24128d1db674721 (fe4bdd0be), build
+17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
