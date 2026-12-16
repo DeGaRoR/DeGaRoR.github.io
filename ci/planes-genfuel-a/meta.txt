@@ -1,0 +1,9 @@
+job: planes-genfuel-a
+ref: e4c594cb23408e7ab5a228a765f208b635dd7049
+sha: e4c594cb23408e7ab5a228a765f208b635dd7049
+start: 2026-12-16T00:05:53Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=GENFUEL,NEWPLANE,NEWPLANE-BUILDS,DESIGNCHECK,JOINPARITY,SPECFIX,TANKMOUNT,WATERTANK,WEIGHT,DRAG,COOL,LIGHTWING,DEFAULT,MONOWHEEL,SAILPLANE,ENGINELESS,ULTRALIGHT,NACLAG,RETRACT,RODROW,GLIDE,TOW,UNIFY,SLOPE,TRAILER,BUILT,COMMITHYGIENE

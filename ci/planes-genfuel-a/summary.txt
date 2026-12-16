@@ -1,0 +1,5 @@
+planes-genfuel-a, first attempt: NO VERDICT (cut). The container was restarted at about 00:40-00:44Z with run_gates at 10/36 jobs (UNIFY running); every process died. Not a result. The job reruns from the start; this log is kept as cut_run.log.
+
+[run_gates] 11/36 jobs done · running UNIFY/0 499 s, UNIFY/2 4 s
+[run_gates] 11/36 jobs done · running UNIFY/0 530 s, UNIFY/2 34 s
+GATE lines in it: 0
