@@ -1,6 +1,6 @@
-2026-12-16T12:54:02Z
-RUNNING: cabinfar-14 PC-6 again (I_pc6_b, new check file) since 12:53Z
-QUEUE PLACES: 1 tree-sheets-3 (replaces tree-sheets-2's rest) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 planes-ws332-r1-b5 / 8 planes-ws332-r1-m5 / 9 presetnote-1 / 10 engunits-ab-2
+2026-12-16T13:03:14Z
+RUNNING: tree-sheets-3 since 13:0xZ (build N, then treesheets on N)
+QUEUE PLACES: 1 draw-who-1 / 2 progsort-p1 / 3 deform-ws189-card / 4 deform-ws189-master / 5 floatkit-2 / 6 planes-ws332-r1-b5 / 7 planes-ws332-r1-m5 / 8 presetnote-1 / 9 engunits-ab-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -44,3 +44,4 @@ cabinfar-12 (d713b5bb4 build c94b673d14c5; probes b6bb20f0c): CABINFAR PASS x2 (
 cabinfar-13 (f6d43eee6): lookprobes x2 exit 0; A and Cub hurtprobe stopped (owner), C skipped; DONE 12:0xZ
 engunits-ab-1 (f3c8796cc): part 1 SELF PASS, AB 49/49, COOL PASS x2, ENGUNITS PASS; part 2 dropped (engunits-ab-2 replaces it); DONE 12:1xZ
 tree-sheets-2 (7977e0699; fed1e4f75/4b0972afc): step 1 TREESHEETS PASS; dumps M2 54 sheets, N2 32 sheets (same trees 43f8fdca); rest dropped (tree-sheets-3); DONE 12:4xZ
+cabinfar-14 (16a265a68 build f6011333c9a7): E C172 PASS, G Cub PASS, PC-6 FAIL C19 (check), Jodel PASS; new check file: Beaver PASS, PC-6 PASS; F no verdict (OOM, moved); DONE 13:0xZ
