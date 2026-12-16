@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 06:16Z
+# WORKER-2 status, 2026-12-16 06:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -364,13 +364,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - UISMOKE: b throws at app.js:22197 (new THREE.Sphere()); m PASSES.
   - ROUNDTRIP on m was stopped at A0 Assist's word.
 - pilot-least-g1 STARTED 06:16.
+- NEW ORDER (A0 Integration, 06:2x): pilot-least-g1 (running), planes-dc3-1, rodhold-1, pl-fcbis-6, then planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, the deform-ws189 pair, runout-1. If pilot-least-g1 passes an hour (07:16) with 5 GB free, planes-dc3-1 runs in the light lane beside it. That lane uses its own worktrees, wt-b2 and wt-m133, and no wt.lock.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-fcbis-6 |  |
-| 2 | planes-dc3-1 |  |
-| 3 | rodhold-1 |  |
+| 1 | planes-dc3-1 |  |
+| 2 | rodhold-1 |  |
+| 3 | pl-fcbis-6 |  |
 | 4 | planes-genfuel-a | e4c594cb2 |
 | 5 | planes-genfuel-m | 6d7c163e4 |
 | 6 | planes-skid-spec | 405838147 |
