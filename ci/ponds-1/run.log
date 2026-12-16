@@ -17,3 +17,7 @@ GATE WATER: PASS
 STEP 2b ROUNDTRIP alone start 12:14:47: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
 Terminated
 STEP 2b exit 143, 86 s | 
+=== CMD exit=143 2026-12-16T12:16:16Z
+=== CMD 2026-12-16T12:16:16Z: echo "STEP 2 WITHDRAWN by World 12:22Z (replaced by defaults2-6): ROUNDTRIP stopped, 2c not run"; exit 0
+STEP 2 WITHDRAWN by World 12:22Z (replaced by defaults2-6): ROUNDTRIP stopped, 2c not run
+=== CMD exit=0 2026-12-16T12:16:16Z
