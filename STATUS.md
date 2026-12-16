@@ -1,6 +1,6 @@
-2026-12-16T13:03:14Z
-RUNNING: tree-sheets-3 since 13:0xZ (build N, then treesheets on N)
-QUEUE PLACES: 1 draw-who-1 / 2 progsort-p1 / 3 deform-ws189-card / 4 deform-ws189-master / 5 floatkit-2 / 6 planes-ws332-r1-b5 / 7 planes-ws332-r1-m5 / 8 presetnote-1 / 9 engunits-ab-2
+2026-12-16T14:26:11Z
+RUNNING: tree-sheets-3 compare since 14:23:4xZ (then IMPSHARE, NOCONES, WORLDRENDER)
+QUEUE PLACES: 1 draw-who-1 / 2 progsort-p1 / 3 deform-ws189-card / 4 deform-ws189-master / 5 floatkit-2 / 6 planes-ws332-r1-b5 / 7 planes-ws332-r1-m5 / 8 presetnote-1 / 9 engunits-ab-2 / 10 pilot-tips-b (arrival order; A0 can move it)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -21,6 +21,7 @@ Finished jobs:
 - engunits-ab-2 (* Livery ~12:10Z): replaces engunits-ab-1 part 2 (dropped, never ran); normal order, after presetnote-1.
 - RULE (12:1xZ, after 3 OOM kills): memory limit 13.35 GiB (cgroup); a page process takes 2.5-5.4 GB; a CABINFAR run opens two. Nothing beside a CABINFAR run; page jobs one at a time.
 - tree-sheets-3 (* World · piers ~12:45Z) replaces tree-sheets-2's rest (dropped); after cabinfar-14, before draw-who-1.
+- pilot-tips-b (* Pilot ~14:25Z, 'tonight'): arrival order, last (after engunits-ab-2), alone; no a0-/pl-/perf- id or A0 order to move it. A0 can move it.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
