@@ -1,2 +1,3 @@
 fly_c172_w8|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w8
 fly_c172_w8_away|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w8 away
+DONE
