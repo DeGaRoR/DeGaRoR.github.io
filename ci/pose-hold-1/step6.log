@@ -1,2 +1,20 @@
 ===== 2026-12-16T04:12:38Z 39d454efeb46b7112cdabbe3f5f74435852c595b (flyDiy/) node tools/_simworker_edges_check.js --builds=cub
 == cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 8555 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  wall: inline 517 s, simw 478 s; rss 5807 / 7618 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+GATE SIMWORKER-EDGES: PASS
+===== 2026-12-16T04:29:13Z EXIT 0
