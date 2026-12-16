@@ -190,6 +190,10 @@
   } : null;
   const rockCliff = col => { const u = ROCK_CLIFF && col.kind === 'rock' && ROCK_CLIFF[col.name];
     return u ? ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + u : null; };
+  // THE WIDE GRASS CARD'S PICTURE (GRASS-TRIO, 15 Dec 2026; the user: "having another clump duplicated next to the original one in a single image,
+  // not stretching them"): the reed's own five clumps side by side at their natural proportions, 3 a strip, or 7 (four more behind them).
+  // tools/grass_wide.py composes it and prints these names; cover_ring.js wideTufts cuts its cards from the four strips
+  const GRASS_WIDE = { 3: 'grass_patches_grass1_wide3.895a1051.png', 7: 'grass_patches_grass1_wide7.c9189c2a.png' };
   const L1_OFF_T = typeof location !== 'undefined' && /[?&]l1tree=0/.test(location.search);   // LOOK-1 step 3's A/B
   function coverageMips(THREE, tex, img, cut255) {
     const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
@@ -776,6 +780,11 @@
     swayMark: SWAY_MARK,
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
+    wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
+      const m = MATLIB.shared(THREE, 'cut', { map: texture(THREE, url, true, Math.round(255 * U.uCut.value)), side: THREE.DoubleSide, alphaTest: 0.01, alphaToCoverage: true, transparent: false, roughness: 1, metalness: 0 },
+        'tree:grass_wide' + n, 'forest / tree library / leaves and bark');
+      if (!m.userData.uLeaf) { hookLeaf(m, true, U.tint, U.uCut.value, U.kind); m.name = 'grass_wide' + n; }
+      return m; },   // GRASS-TRIO: the reed's material on the wide picture
     fadeHook: fadeHook, upHook: upHook, hookLeaf: hookLeaf,   // hookLeaf: GATE COVER builds a leaf the way the loader does
     // what the loader holds (bytes): the decoded rungs and the coverage mip chains
     memory: () => { let geo = 0, mip = 0, n = 0; for (const b of BUILT.values()) for (const q of b.parts) { n++; for (const k in q.geo.attributes) geo += q.geo.attributes[k].array.byteLength; if (q.geo.index) geo += q.geo.index.array.byteLength; }
