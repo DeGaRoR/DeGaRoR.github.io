@@ -1,6 +1,6 @@
-2026-12-16T04:33:59Z
-RUNNING: RUNNING: rockdraw-4 since 04:34Z (replaces rockdraw-3, stopped; classic then new, 40-min stop per arm)
-QUEUE PLACES: QUEUE PLACES: 1 cabinfar-7 step 2 (g, A0 Dylan) / 2 cabinfar-8 / 3 pavmem-1 runs 2-3 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
+2026-12-16T04:45:30Z
+RUNNING: cabinfar-7 step 2 (FRAMECOST, JOINPARITY, GAUGECULL on g 07128c0f7) since 04:42:52Z
+QUEUE PLACES: 1 cabinfar-7 step 2 (running) / 2 cabinfar-8 / 3 pavmem-1 runs 2-3 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 part 3 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -20,7 +20,7 @@ Finished jobs:
 - cabinfar-6 step 1 done (CABINFAR FAIL (2), pushed); its steps 2-4 DROPPED: replaced by cabinfar-7 (b 6b7dcb18e build 1daf36caa737, g 07128c0f7 build a2b9cab57454, m e723d4d08). cabinfar-7 steps 1-2 after pavmem-1; steps 3-4 in arrival order (end of the queue). A0 can reorder.
 - pl-impshare-fc2 (* Perf Lead) runs before rockdraw-2: the standing rule puts pl- ids ahead of other orders (a0- first, then pl-/perf-). rockdraw-2 right after it, then pavmem-1.
 - pavmem-1: run 1 done (PAVMEM DONE meshes 44 errors 63), pushed. My script wrongly skipped runs 2-3 (it wanted the exact line 'PAVMEM DONE'); re-queued right after cabinfar-7 steps 1-2.
-- A0 directly (~04:20Z): rockdraw-3 next, before cabinfar-7 step 2. Step 1 had less than 15 min left (started 04:12Z; cabinfar-6's step 1 took 11.6 min), so rockdraw-3 runs right after it, not beside.
+- * World ~04:32Z: rockdraw-4 replaced rockdraw-3 (stopped 8 min in); rockdraw-4 DONE 04:42Z, pushed.
 - cabinfar-8 (fleet fixes, acbfbfba6, committed build 1daf36caa737): alone right after cabinfar-7 step 2, before pavmem-1 runs 2-3 (a box turn waits). cabinfar-7 steps 3-4 stay at the end of the queue.
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
@@ -49,3 +49,4 @@ cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (1
 - pl-impshare-fc2 (74d54b067): FRAMECOST FAIL (16) = hotfix 185's rows; IMPSHARE PASS
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
+- rockdraw-4 (a866be199) DONE 04:42Z: both counts exit 0, 4 files pushed; first look: main 1044/1045, only cover:rock 5->6 (brackets stripped)
