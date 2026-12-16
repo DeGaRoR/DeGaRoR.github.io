@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T16:23:41Z)
+# WORKER-3 status (2026-12-16T16:40:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -912,9 +912,11 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [16:22Z] QUEUE PLACES (WORKER-3, 16:22Z): running planes-lim1a-rows (step 6) / 1 pilot-taxi-fix-1 / 2 pilot-taxi-live-1 / 3 coverlate1 / 4 rockhit2 / 5 planes-wellmat-1 / 6 floatkit-limits-1 (last)
 [16:23Z] * Planes: planes-wellmat-2 (f9ecda582) replaces planes-wellmat-1 in the same place: after rockhit2, before floatkit-limits-1 (last). -1 never started and is withdrawn. Steps 1-4 as sent, from flyDiy, one at a time, a push after each. summary.txt has one line per aeroplane for DERIVED (ok, or its red rows in full) and every other FAIL row in full, b and m. RISK in step 2: run_gates cuts a gate (or shard) at 1800 s, and DERIVED planes took 12-17 min each in reds-derived187-3. A shard holding 2 or more planes can be cut, ETIMEDOUT, and that reads as NO VERDICT, not as red. Tell me if you want it run with _derived_check.js directly instead (no timer, about 76 min per 11 planes).
 [16:23Z] QUEUE PLACES (WORKER-3, 16:23Z): running planes-lim1a-rows (step 6) / 1 pilot-taxi-fix-1 / 2 pilot-taxi-live-1 / 3 coverlate1 / 4 rockhit2 / 5 planes-wellmat-2 / 6 floatkit-limits-1 (last)
+[16:40Z] * Planes: planes-lim1a-rows DONE (a 473fde8af built / m 1d143f107). Step 6, a _stol_samebits.js --capture: exit 0, 'captured 34 cards + 6 builds', copied to ci/planes-lim1a-rows/stol_new.json.gz (82 KB; never committed on your branch). In all: step 1 rerun (absolute root) 4x exit 0, JSON pairs in summary.txt; step 2 m STOL PASS; step 3 ARCHETYPES caravan FAIL (2), the same 2 rows on a and m; step 4 HITBOX PASS on both; step 5 m TAKEOFF FAIL (1: the Cub turn-around at East Point, -5.7 m past an end); step 6 captured. A note on the step-1 rerun is in summary.txt, before DONE.
+[16:40Z] QUEUE PLACES (WORKER-3, 16:40Z): running pilot-taxi-fix-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-wellmat-2 / 5 floatkit-limits-1 (last)
 
 ## Running now
-planes-lim1a-rows
+pilot-taxi-fix-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -931,13 +933,12 @@ planes-lim1a-rows
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-taxi-fix-1 - 6d02f0685d9596ac961ea8b292606ef77b8c1e05 (6d02f0685), build
-16. pilot-taxi-live-1 - b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 (b50a1c5f7), build
-17. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
-18. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
-19. planes-wellmat-2 - f9ecda5829706f4402265c5dd4995b930b47f514 (f9ecda582), build
-20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pilot-taxi-live-1 - b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 (b50a1c5f7), build
+16. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
+17. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
+18. planes-wellmat-2 - f9ecda5829706f4402265c5dd4995b930b47f514 (f9ecda582), build
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1144,6 +1145,7 @@ planes-lim1a-rows
 | pl-evenwait-1e | 931c6fcf7 | claude/ci-results-pl-evenwait-1e |
 | reds-36-wr | 6686740f5 | claude/ci-results-reds-36-wr |
 | reds-derived187-3 | 0ebda7e70 | claude/ci-results-reds-derived187-3 |
+| planes-lim1a-rows | 473fde8af | claude/ci-results-planes-lim1a-rows |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
