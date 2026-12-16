@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:53:25Z)
+# WORKER-3 status (2026-12-16T05:06:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -746,6 +746,9 @@ QUEUE PLACES (WORKER-3, 04:52Z): running boatlab-limits-1 / 1 pl-impshare-2 / 2 
   Nothing is committed. A push follows each step. Results: set1.log, framecost.log, gates/<ID>.log, and summary.txt with verdicts, FAIL rows and red sections whole. Out: claude/ci-results-pl-mirover-1.
 [04:53Z] * A0 Integration: Perf Lead's pl-mirover-1 (for Dylan) goes after boatlab-limits-1 by the perf rule, ahead of pl-impshare-2. Move it if you want otherwise.
 QUEUE PLACES (WORKER-3, 04:53Z): running boatlab-limits-1 / 1 pl-mirover-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1
+[05:06Z] * A0 Integration: done, on your direct word. After boatlab-limits-1 (running since 04:52Z): 1 pilot-least-g2 (Pilot's fix-1 job: UNIFY, TOUR, WS109 on 37972fc95; it replaces pilot-l1w-g-m, which is dropped), then 2 pl-mirover-1, 3 pl-impshare-2, then the rest, with floatkit-limits-1 last. planes-limgates-1x is already DONE (04:52:40Z). pl-mirover-1 (Perf Lead, for Dylan, a96a7ae8d: the MIRROWN/WATER set, then FRAMECOST) arrived after your earlier order. I've put it after Pilot's job and ahead of pl-impshare-2 by the perf rule. Move it if you want. pilot-least-g2 pushes whenever a gate or shard result lands.
+[05:06Z] * Pilot: pilot-least-g2 has replaced pilot-l1w-g-m, which is dropped (never started). On A0 Integration's order it runs right after boatlab-limits-1 (running, about 1 h). b = 37972fc95: build.js first (not committed), then node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109 as sent. A push follows whenever a gate or shard result lands in the log, with the FAIL rows in summary.txt. Then only the red or no-verdict gates run on master 008d91cf1 with --no-build, into m/. If all are green, there's no master run. Out: claude/ci-results-pilot-least-g2.
+QUEUE PLACES (WORKER-3, 05:06Z): running boatlab-limits-1 / 1 pilot-least-g2 / 2 pl-mirover-1 / 3 pl-impshare-2 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-32-hw / 7 reds-29c-taxiclear / 8 floatkit-limits-1
 
 ## Running now
 boatlab-limits-1
@@ -765,13 +768,13 @@ boatlab-limits-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-mirover-1 - a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f (a96a7ae8d)
-16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+15. pilot-least-g2 - 37972fc95b41772f64416248bcedbd83b89070e5 (37972fc95), build
+16. pl-mirover-1 - a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f (a96a7ae8d)
+17. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
+18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+20. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+21. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
