@@ -7,4 +7,7 @@ b step3|1|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only
 note|-|-|b step3's output was written into m_FRAMECOST.log by a fault in the job script (its summary loop overwrote the log name); restored: b_step3.log from push 555a1ad4e, m_FRAMECOST.log from push 6fa900a56; ROUNDTRIP was NOT cut (GATE ROUNDTRIP: FAIL (7)); the direct run started by the false cut was stopped
 red on b (FRAMECOST already run on m): UISMOKE ROUNDTRIP
 m/UISMOKE|0|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE
-m/ROUNDTRIP|running|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+m/ROUNDTRIP|STOPPED at A0 Assist's word (not needed: b's 7 rows match WORKER-1's hotfix 185 run)|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+note|-|-|UISMOKE on b: no FAIL row; the gate threw after 11.2 s at app.js:22197 'const gcV = new THREE.Vector3(), gcW = new THREE.Vector3(), gcB = new THREE.Vector2(), gcS = new THREE.Sphere();' (caret under 'new THREE.Sphere()', no message printed); on m UISMOKE PASSES
+note|-|-|JOINPARITY is red on b too (GATE JOINPARITY: 4 FAIL): the red check above missed it (it looked for ': FAIL'); run on m now
+m/JOINPARITY|running|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY
