@@ -1,0 +1,66 @@
+===== 2026-12-16T04:45:42Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4
+PICK way -1 | wind 0.0, approach needs 7.0 deg, the one way in, its go-around needs 18.7% climb
+fly cub HOME > w4
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 358 agl 186
+PHASE DOWNWIND t 959 agl 625
+ t 960 DOWNWIND along -286 across -603 over strip 308 agl 623 V 25.4 vs -0.4
+ t 965 DOWNWIND along -170 across -557 over strip 307 agl 610 V 25.3 vs -0.2
+ t 970 DOWNWIND along -44 across -555 over strip 301 agl 619 V 25.3 vs -1.6
+ t 975 DOWNWIND along 83 across -557 over strip 293 agl 643 V 25.3 vs -1.7
+ t 980 DOWNWIND along 208 across -557 over strip 285 agl 670 V 24.7 vs -0.6
+ t 985 DOWNWIND along 330 across -557 over strip 279 agl 696 V 24.4 vs -1.9
+ t 990 DOWNWIND along 453 across -557 over strip 269 agl 709 V 24.8 vs -1.9
+ t 995 DOWNWIND along 577 across -557 over strip 260 agl 717 V 25.0 vs -1.9
+ t 1000 DOWNWIND along 701 across -557 over strip 251 agl 714 V 25.1 vs -1.8
+ t 1005 DOWNWIND along 827 across -557 over strip 242 agl 713 V 25.2 vs -1.8
+ t 1010 DOWNWIND along 952 across -557 over strip 233 agl 705 V 25.2 vs -1.8
+ t 1015 DOWNWIND along 1078 across -557 over strip 224 agl 696 V 25.2 vs -1.8
+ t 1020 DOWNWIND along 1204 across -557 over strip 215 agl 679 V 25.2 vs -1.8
+ t 1025 DOWNWIND along 1330 across -557 over strip 207 agl 639 V 25.2 vs -1.7
+ t 1030 DOWNWIND along 1455 across -557 over strip 198 agl 576 V 25.2 vs -1.7
+PHASE BASE t 1033 agl 527
+ t 1035 BASE along 1580 across -554 over strip 188 agl 497 V 24.6 vs -3.6
+ t 1040 BASE along 1679 across -494 over strip 174 agl 447 V 23.3 vs -1.6
+ t 1045 BASE along 1701 across -385 over strip 169 agl 480 V 22.3 vs -1.1
+ t 1050 BASE along 1698 across -274 over strip 162 agl 507 V 22.3 vs -1.6
+ t 1055 BASE along 1697 across -163 over strip 154 agl 518 V 22.3 vs -1.6
+PHASE FINAL t 1056 agl 518
+PLAN {"sAim":-446.6,"sFaf":-1987.619,"sIaf":-1987.619,"hC":305,"gs":0.105,"appr":{"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":216.4,"surface":6,"runNeed":111,"up":{"V0":18.7,"H":32.7,"L":155,"vT":15.8,"aim":-446.6,"gMax":0.336,"short":false},"gs":0.105,"reqGs":0.123,"gsWhy":"obstacle","obst":{"d":25,"h":3.1}},"pat":{"L":567,"R":280,"strip":548,"hC":305}}
+ t 1060 FINAL along 1682 across -55 over strip 153 agl 532 V 20.5 vs 0.6
+ t 1065 FINAL along 1604 across 3 over strip 144 agl 555 V 20.6 vs -2.3
+ t 1070 FINAL along 1508 across 6 over strip 138 agl 585 V 18.6 vs -1.8
+ t 1075 FINAL along 1415 across 0 over strip 129 agl 598 V 18.9 vs -2.0
+ t 1080 FINAL along 1321 across -3 over strip 118 agl 590 V 19.0 vs -2.0
+ t 1085 FINAL along 1226 across -1 over strip 108 agl 580 V 19.0 vs -2.0
+ t 1090 FINAL along 1132 across 1 over strip 98 agl 570 V 19.1 vs -2.0
+ t 1095 FINAL along 1037 across 1 over strip 88 agl 533 V 19.1 vs -2.0
+ t 1100 FINAL along 942 across -0 over strip 78 agl 503 V 19.1 vs -2.0
+ t 1105 FINAL along 846 across -0 over strip 68 agl 482 V 19.1 vs -2.0
+ t 1110 FINAL along 751 across -0 over strip 58 agl 464 V 19.2 vs -2.0
+ t 1115 FINAL along 656 across 0 over strip 49 agl 413 V 19.2 vs -2.0
+ t 1120 FINAL along 561 across 0 over strip 39 agl 329 V 19.2 vs -2.0
+ t 1125 FINAL along 465 across -0 over strip 29 agl 228 V 19.2 vs -2.0
+ t 1130 FINAL along 370 across -0 over strip 19 agl 124 V 19.2 vs -2.0
+ t 1135 FINAL along 275 across -0 over strip 9 agl 37 V 19.2 vs -2.0
+PHASE FLARE t 1138 agl 21
+ t 1140 FLARE along 179 across 0 over strip -1 agl 10 V 18.5 vs -0.3
+SAID t 1144 {"t":1143.8,"code":"wings-level","note":"the rudder eased off: the aileron on its stop against 8 deg of bank (4 deg of sideslip)"}
+PHASE ROLLOUT t 1144 agl 1
+SAID t 1144 {"t":1144.5,"code":"slope","note":"rolling up a 29.4 % grade - power on to the top, 114 m"}
+PHASE STOPPED t 1145 agl 1
+SAID t 1145 {"t":1144.6,"code":"slope-parked","note":"the nose swung off the roll - stopped on the brakes 112 m short of the top"}
+END cub HOME > w4 STOPPED t 1145 s, 9 m from w4; outcome "completed" landing {"run":0,"sink":0.93,"V":10.9,"offCentre":-0.8,"pastAim":38,"k":0,"three":true,"onStrip":true,"tdIn":98,"stopLeft":119}
+===== 2026-12-16T04:55:36Z EXIT 0
