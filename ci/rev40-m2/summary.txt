@@ -1,0 +1,25 @@
+rev40-m2 — WORKER-4 — STOPPED, PARTIAL
+ref c1d0e0def9b15d6478be9ded99686492009dfd5b (master, hotfix 180), no build
+Stopped at 2026-12-16T17:40:17Z on A0 Integration's ask (the user is wrapping up the week): batch a was cut mid-run, 16:58Z to 17:40Z; batch b (TAXICLEAR, DESTTO, RWYTREES), the two cub flights and ground_surface --sep were dropped, never started.
+
+batch a: (flyDiy/) node tools/run_gates.js --only=PREMRASTER,PREMCOOK,SCENERYED,TOW,LINEUP,TAKEOFF,CONTACT,TERRAINMATCH --no-build --verbose --jobs=1 -> batch_a.log (partial)
+## batch a (partial) (batch_a.log)
+GATE lines:
+  GATE TAKEOFF: FAIL
+  GATE LINEUP: FAIL (6)
+FAIL rows and cut/crash lines, word for word:
+  [TAKEOFF]   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  [LINEUP] FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  [LINEUP]   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  [LINEUP]   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  [LINEUP]   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  [LINEUP]   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  [LINEUP]   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+
+Gates with no GATE line in batch_a.log (stopped before their verdict or never reached): NO VERDICT, in those words:
+  PREMRASTER: NO VERDICT (job stopped)
+  PREMCOOK: NO VERDICT (job stopped)
+  SCENERYED: NO VERDICT (job stopped)
+  TOW: NO VERDICT (job stopped)
+  CONTACT: NO VERDICT (job stopped)
+  TERRAINMATCH: NO VERDICT (job stopped)

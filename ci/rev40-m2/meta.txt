@@ -1,0 +1,9 @@
+job: rev40-m2
+sha: c1d0e0def9b15d6478be9ded99686492009dfd5b (master, hotfix 180)
+node: v22.23.5
+cpus: 4
+mem: 15 GiB, no swap
+clone: full
+start: 2026-12-16T16:58:23Z
+no cooks, no build
+stopped: 2026-12-16T17:40:17Z on A0 Integration's ask; batch a cut mid-run (in TOW); batches b, step 3 flights and ground_sep not run
