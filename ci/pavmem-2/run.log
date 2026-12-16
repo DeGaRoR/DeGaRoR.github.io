@@ -8,5 +8,7 @@ retro exit 0
 ################ r2_gamer ################
 start 2026-12-16T07:11:56Z
 cmd: cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_pavmem.js gamer > gamer.txt 2> gamer.err; echo "gamer exit $?"
+end 2026-12-16T07:15:37Z rc=0
 
+gamer exit 0
 

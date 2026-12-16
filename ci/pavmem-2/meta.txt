@@ -1,7 +1,7 @@
 job: pavmem-2
 sha: 9926fb3b28eb75b6badca8077a4477a0f14f3260 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: run 1 retro exit 0, rung x4, PAVMEM DONE; run 2 gamer running
+state: DONE: retro x4 and gamer x1, both exit 0, PAVMEM DONE
 
 [r1_retro]
 start 2026-12-16T07:09:17Z
@@ -11,4 +11,5 @@ end 2026-12-16T07:11:56Z rc=0
 [r2_gamer]
 start 2026-12-16T07:11:56Z
 cmd: cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_pavmem.js gamer > gamer.txt 2> gamer.err; echo "gamer exit $?"
+end 2026-12-16T07:15:37Z rc=0
 

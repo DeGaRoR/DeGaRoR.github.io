@@ -1,17 +1,22 @@
-job pavmem-2 @ 9926fb3b28eb75b6badca8077a4477a0f14f3260 — PARTIAL: run 1 retro exit 0, rung x4, PAVMEM DONE; run 2 gamer running
+job pavmem-2 @ 9926fb3b28eb75b6badca8077a4477a0f14f3260 — DONE: retro x4 and gamer x1, both exit 0, PAVMEM DONE
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pavmem-2 PARTIAL: run 1 (retro) done: exit 0; first line says bumps rung x4 (as asked); last line "PAVMEM DONE meshes 44 errors 63". retro.txt (56 lines) and retro.err (empty, 0 bytes) are in out/, whole. Run 2 (gamer) running.
+pavmem-2 DONE: run 1 (retro) exit 0, first line bumps rung x4; run 2 (gamer) exit 0, first line bumps rung x1 (both as asked). Both last lines "PAVMEM DONE meshes 44 errors 63". The four files are in out/, whole: retro.txt, gamer.txt (56 lines each), retro.err, gamer.err (both empty, 0 bytes).
 Ref 9926fb3b28eb75b6badca8077a4477a0f14f3260 (claude/pavmem-w2), no build (none named): the committed built files, build 7d0461798fce; a throwaway build of the same ref in another worktree gives 7d0461798fce too and changes no file, so the committed files are this ref's own build.
 The ref reached origin between 05:29Z (not found) and 07:09Z. pavmem-2 replaces pavmem-1's runs 2-3 (dropped).
 Run 1: cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_pavmem.js retro > retro.txt 2> retro.err, 07:09:17Z-07:11:56Z, exit 0. Beside it until 07:10:30Z: gaugecull-smoke-1 (test_ui_smoke.js, node only, no page); otherwise alone.
 First line of retro.txt, word for word:
 build 7d0461798fce preset retro pavlod auto bumps {"rung":"x4","k":4,"of":{"ultra":"x1","gamer":"x1","current":"x2","retro":"x4","potato":"x4","laptop":"x4"}} stand -152,31,618
 
+Run 2: cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_pavmem.js gamer > gamer.txt 2> gamer.err, 07:11:56Z-07:15:37Z, exit 0, alone.
+First line of gamer.txt, word for word:
+build 7d0461798fce preset gamer pavlod auto bumps {"rung":"x1","k":1,"of":{"ultra":"x1","gamer":"x1","current":"x2","retro":"x4","potato":"x4","laptop":"x4"}} stand -152,31,618
+Last line of gamer.txt: PAVMEM DONE meshes 44 errors 63
+
 ==== r1_retro ====
 (no gate sections: probe output, see the log)
 
 ==== r2_gamer ====
-(still running)
+(no gate sections: probe output, see the log)
 
