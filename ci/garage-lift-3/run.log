@@ -3,3 +3,4 @@ tools/flight_core.js (5197.1 KB), index.html (20924.4 KB), dev.html (151.2 KB), 
 === build exit=0
 === CMD 2026-12-16T05:24:29Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 1 new 20
 STEP 1 new e6b1c5afa start 05:24:29: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js
+STEP 1 new exit 0, 652 s |    the film: played, frames 660, most draws left out of one 0, the first ten 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0    the film: null, frames 0, most draws left out of one 0, the first ten  LIFT {"o":{"link":400,"threads":4,"plane":"172","query":"","liftOnly":false},"steps":[{"name":"the boot","screenMs":55211,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":8483,"maxHeld":2,"frozenMs":17601,"frozenAfterMs":0,"frames 
