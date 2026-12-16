@@ -1,6 +1,6 @@
-2026-12-16T10:10:05Z
-RUNNING: tree-sheets-2 step 2 (dump on M2 4b0972afc, --cap 3600) since 10:05:05Z
-QUEUE PLACES: 1 tree-sheets-2 step 2 dump M2 (running) / 2 pilot-bowl-g1-w5 (TOUR on 90e51f3b2) / 3 tree-sheets-2 rest of steps 2-5 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
+2026-12-16T10:26:16Z
+RUNNING: pilot-bowl-g1-w5 (TOUR on 90e51f3b2, build acedfc6abb97) since 10:25:46Z
+QUEUE PLACES: 1 pilot-bowl-g1-w5 (running) / 2 tree-sheets-2 rest of steps 2-5 (dump M2 pushed) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
