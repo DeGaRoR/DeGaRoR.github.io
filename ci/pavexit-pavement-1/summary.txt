@@ -1,0 +1,4 @@
+pavexit-pavement-1 — WORKER-4 — DONE (A0 Integration). sha 5c3501d37047670f58b9ae4ba968bf82b96a8ec7 (head of claude/pave-exit-2-w).
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PAVEMENT  -> exit 0
+GATE PAVEMENT: PASS
+no FAIL row. Full output: run.log.
