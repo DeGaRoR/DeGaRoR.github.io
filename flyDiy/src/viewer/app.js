@@ -8145,7 +8145,7 @@
     if (SCARS.st === D && SCARS.vS === D.vS) return;
     SCARS.st = D; SCARS.vS = D.vS; SCARS.on = true;
     const t0 = performance.now(), st = GROUND_SCAR.build(THREE, scarMesh, D.scar, world);
-    const ring = window.TREE_FILL && TREE_FILL.cover ? TREE_FILL.cover() : null, cut = ring && ring.scar ? ring.scar(D.scar) : null;
+    const cut = window.TREE_FILL && TREE_FILL.scar ? TREE_FILL.scar(D.scar) : null;   // (CRASH-GRASS: every ring of plants, the near grass too)
     SCARS.last = { prims: D.scar.length, tris: st.tris, decalBytes: st.bytes, decalMs: +st.ms.toFixed(2), cut: cut ? cut.cut : null, cells: cut ? cut.cells : null,
                    cullMs: cut ? +cut.ms.toFixed(2) : null, ms: +(performance.now() - t0).toFixed(2) };
     window.FLYDIY_SCAR = SCARS.last;   // the coordinator's read (the box stills)
@@ -8267,8 +8267,7 @@
   function scarsClear() {
     GROUND_SCAR.clear(scarMesh);
     if (scarLiveMesh) GROUND_SCAR.liveClear(scarLiveMesh);   // SCAR-LIVE
-    const ring = window.TREE_FILL && TREE_FILL.cover ? TREE_FILL.cover() : null;
-    if (ring && ring.scar) ring.scar(null);
+    if (window.TREE_FILL && TREE_FILL.scar) TREE_FILL.scar(null);
     SCARS.st = null; SCARS.vS = -1; SCARS.on = false; window.FLYDIY_SCAR = null;
   }
   function applySkinVis() {
@@ -16600,6 +16599,31 @@
   // play with it"). A preference, not a spec value; the flight keeps its own
   // (cam.fov), and each screen applies its number on entry.
   let garageFov = Math.max(25, Math.min(80, +prefGet('flydiy.garageFov', 46) || 46));
+  // GARAGE-CAM: the opening eye INSIDE the room, on the axes placeCamera orbits on. F { az, el, dist } round (tx, tz), the
+  // room's half sizes d (HD along x, HW along z) about (gx, gz): an eye 1.2 m or more off every wall is left as it is; else the
+  // same bearing, drawn in to 2.5 m off them (1.2 m where that asks for less than 8 m); no such place - the nearest bearing with one; a room too small
+  // for 8 m on any bearing - the farthest the room gives. (GATE GARAGEBUGS pulls
+  // this function out by its name and holds it over the sheds' whole range)
+  function garageEyeFit(F, tx, tz, d, gx, gz) {
+    const reach = (az, m) => {   // the farthest dist on this bearing with the eye m off the walls
+      const c = Math.cos(F.el) * Math.cos(az), s = Math.cos(F.el) * Math.sin(az);
+      const X = Math.max(0, d.HD - m), Z = Math.max(0, d.HW - m);
+      const rx = c > 1e-6 ? (gx + X - tx) / c : c < -1e-6 ? (gx - X - tx) / c : Infinity;
+      const rz = s > 1e-6 ? (gz + Z - tz) / s : s < -1e-6 ? (gz - Z - tz) / s : Infinity;
+      return Math.min(rx, rz);
+    };
+    if (reach(F.az, 1.2) >= F.dist) return F;
+    const min = Math.min(8, F.dist);
+    let far = null;
+    for (const m of [2.5, 1.2]) { const r = reach(F.az, m); if (r >= min) { F.dist = Math.min(F.dist, r); return F; } }
+    for (let k = 1; k <= 31; k++) for (const g of [1, -1]) {
+      const az = F.az + g * k * 0.1, r = reach(az, 1.2);
+      if (r >= min) { F.az = az; F.dist = Math.min(F.dist, r); return F; }
+      if (!far || r > far.r) far = { az: az, r: r };
+    }
+    if (far && far.r > 0) { F.az = far.az; F.dist = far.r; }
+    return F;
+  }
   // the garage's own framing: the boot's (the rail's 'r') - also the roll-out shot's fixed eye (G1115.1, rollanim o.front)
   function garageFraming() {
     const F = { az: -2.5, el: 0.22, dist: 14 };
@@ -16619,15 +16643,12 @@
       F.el = Math.max(0.03, Math.min(0.22, Math.asin(Math.max(-1, Math.min(1, (eyeY - tY) / F.dist)))));
     }
     // G2319.1: A ROOM MOVED UNDER THE STAND (the career's club + 1: the stand 4.3 m toward the door) put the default eye
-    // in the doorway - the door end's wall and leaf filled the frame's right edge (the 8 Oct 23:25 stills). The same angle,
-    // the eye drawn in until it stands 2.5 m inside every wall (never nearer than 8 m); a room that never moved is as ever
-    if (hangar && hangar.dims && hangar.group && (hangar.group.position.x || hangar.group.position.z)) {
-      const gp = hangar.group.position, d = hangar.dims, M = 2.5;
+    // in the doorway - the door end's wall and leaf filled the frame's right edge (the 8 Oct 23:25 stills): the eye drawn
+    // in. GARAGE-CAM (the user 15 Dec: the garage opened on a corrugated wall): the test read sin for cos against
+    // placeCamera's x = cos(az), z = sin(az), and ran in a moved room only; now placeCamera's axes, in every room
+    if (hangar && hangar.dims && hangar.group) {
       const tg = (edSit && edSit.visible && edTarget) ? edTarget : null, c = (sim && sim.cgPos) ? sim.cgPos() : [0, 0, 0];
-      const tx = tg ? tg.x : c[0], tz = tg ? tg.z : c[2];
-      const inside = ds => { const r = ds * Math.cos(F.el), ex = tx + r * Math.sin(F.az) - gp.x, ez = tz + r * Math.cos(F.az) - gp.z;
-        return Math.abs(ex) <= d.HD - M && Math.abs(ez) <= d.HW - M; };
-      while (F.dist > 8 && !inside(F.dist)) F.dist -= 0.5;
+      garageEyeFit(F, tg ? tg.x : c[0], tg ? tg.z : c[2], hangar.dims, hangar.group.position.x, hangar.group.position.z);
     }
     return F;
   }
@@ -24606,7 +24627,7 @@
       if (far.children.length) jobs.push(pass(far, (WF.far && WF.far.rt) || (WF.cover && WF.cover.rt) || PLAIN_RT()).catch(e => console.warn('far compile:', e && e.message)));
       // B9: the rock map's sprites (rock_map.js warm: its own scene and target; they first draw in flight)
       const RM = WF.ground && WF.ground.rockMap ? WF.ground.rockMap() : null;
-      if (RM && RM.warm) { try { const w = RM.warm(); jobs.push(pass(w.scene, w.target).catch(e => console.warn('rock map compile:', e && e.message))); } catch (e) {} }
+      if (RM && RM.warm) { try { const w = RM.warm(); if (w) jobs.push(pass(w.scene, w.target).catch(e => console.warn('rock map compile:', e && e.message))); } catch (e) {} }
     }
     // G584: THE PASSES OUTSIDE THE SCENE - the resolve's blit, the post chain, the clouds' bake / march / shadow:
     // full-screen quads in scenes of their own that compileAsync(scene) never meets; each module lists its own

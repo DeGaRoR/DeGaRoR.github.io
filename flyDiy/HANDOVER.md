@@ -322219,3 +322219,89 @@ Hotfix 185. The user via A0, 15 Dec: "Trust you on the tree look, roll it in".
   - WORKER-4 on d59bd52bf (day-air changes the air the physics flies in, so a whole circuit was asked): PILOT PASS, its three shards; CLIMATE PASS. TAKEOFF FAIL 1, 'turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end', the same row and numbers on master (WORKER-1).
 - TAXICLEAR, ARCHETYPES, WINGFLEX, MISSIONFEAS, FRAMES and RETRACT were not run again on the joint tree: ws333 passed them on 288999f43 with master's rows only, and nothing else here touches gear, routes or the structure.
 - After the gates only the built files and HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## DEFAULTS-1 (World, 16 Dec 2026): THE PRESETS SELECT WHAT THE USER DECIDED (claude/defaults-1; holds PAVE-MIN, ecd702019)
+
+USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultra, full on Ultra, the option kept; Retro = quick+; the new rock style is the default.
+- gfx_settings.js, 'road and runway detail' (pavdetail, a new row, RELOADS the page): auto / full / low / min, auto the default. auto = min on Phone, Laptop, Retro, Current and Gamer, full on Ultra (PAVD_OF); a custom mix follows the preset it was made from; a preset's change takes it at the next load, like the bumps.
+- What min leaves out: five functions of the loose surfaces' drawn relief (the pressed tyre tread, the 1-8 m bumps' shading, the wide ruts, the holes, the cart and foot tracks). In the pictures dirt and gravel lose ruts, tyre prints and puddles; grass strips and HOME's paving are the same. VISUAL ONLY: the wheels feel the ground as before. full is the shader's text as it was, byte for byte (GATE MICRO). ?pavdetail=full|low|min is the A/B.
+- Measured, RTX 3080, 5120x1440, Gamer, new Chrome profiles, full / min / min / full: Fly pressed to flying 161 / 138 / 127 / 154 s; the pavement's program 87.6 / 38.9 / 33.6 / 78.3 s (other runs on the PC). In flight, GPU ms at w7 (dirt) 32.2 / 30.3 / 30.3 / 32.5. Other cards are not measured.
+- Retro's ground: plain -> quick+ ('v2b'). Phone and Laptop stay plain (USER 4 Dec). Retro now loads the ground's picture sets, which the plain ground never did. Frame time on the old cards: ONE reading on the GTX 1660 Ti (the user's log of 10-12 Dec, quick+ picked live in a Retro session loaded on plain, in the air): plain 33 ms, quick+ 32-37 ms - so up to ~4 ms WORSE, on the preset whose goal is 30 fps (33 ms). The GTX 1060, the ground on a strip, and a session LOADED on quick+ (its load time, its memory) are NOT measured. The sets are at most 14.7 MB on the card (22 sets, BC7, counted from the code).
+- No far-rocks map with the ground cover off (A0, 16 Dec): rock_map.js sleeps while the cover row is 'off' - nothing planned, baked, drawn or read, its two targets never on the card (about 31 MB at 2048). Without this, quick+ would have built it on Retro, where no rock stands near the eye; the plain ground never did. The cover row turned on in the menu wakes it live. GATE ROCKMAP 7a / 7b.
+- Rock style: new for everyone. Fallen wood stays classic (no decision on record).
+- Saved settings, once (pv 16; 15 is AA-AUTO's, hotfix 185): a named preset takes its rows as they are now; a stored 'classic' rock style becomes new (every save wrote that row, it was not a pick). A custom mix keeps its ground. What is picked afterwards stays.
+- GATE GFX: the road row by preset, a custom mix, a pick, the ?pavdetail= rig; DEFAULTS-1 for a new player, every preset saved at pv 12, 14 and 15, a custom mix and later picks. Re-pinned with the user's decision as the reason: retro's ground row.
+
+## HOTFIX 186 (16 Dec 2026, A0 · Assist): DEFAULTS-1 ALONE (claude/ready/defaults-1-1 = acd3d20d4, on hotfix 185; build 7d0461798fce)
+
+- Holds World's DEFAULTS-1 (its entry above) and one FRAMECOST exception. Nothing else.
+- Cloud, WORKER-1, on d9c692fc7 (the same sources and built files): FLIGHTREC, UISMOKE, BOOT, WORLDRENDER, GFX, PROGRAMS, COVER, GREENGRASS, SPLAT, BUILD, JOIN, ROCKS, MICRO PASS.
+- FRAMECOST: 17 red rows against 16 on hotfix 185, the 16 the same by name. The 17th, cub stand/draws.main 1045 (185: 1044, the limit 1044), is admitted by the new exception, capped at 1045 (A0's go). FRAMECOST was not run again with the exception in: its rule was read against the logged numbers.
+- What the extra draw is: the trace (rockdraw-2) names it 'coverRing | grass_wide3', which is the PREVIOUS object's name: the call is a BatchedMesh's multi-draw, and cover_ring.js batches only rocks, debris and shrubs, never the grass tufts. Only the rock style differed between the two runs: one more batch of stones in view.
+- ROCKMAP's timing row 5 (mt_strip, limit 1.5 ms) failed once in the series at 1.59 ms. Alone, three runs a side on WORKER-1: 1.32 / 1.18 / 1.19 with the change, 1.16 / 1.47 / 1.60 on 185 (its last one red). It is that machine's clock.
+- Browser, RTX 3080 (World): 22 checks and two flights, no page errors. Not measured: Retro's quick+ ground on the GTX 1060.
+
+## PLANES-NOSTRIKE (16 Dec 2026): A SAILPLANE'S MISSING PROPELLER STRIKES NOTHING (Planes, claude/ready/planes-nostrike-1, on master e723d4d08)
+
+- The fault: an aeroplane built with no engine keeps its first engine entry, flagged `none`, and the entry keeps its old 1.91 m propeller. Standing on the ground that disc reached into it, so the LS4 was recorded as damaged from its first step ("the propeller struck the ground"), its engine as seized, and no landing of its counted as a clean arrival.
+- 30_solver.js: `def.spec.prop.none` means no propeller. Such an aeroplane records no strike and no nose contact from a disc, and its engine is off and cannot be started. An aeroplane with an engine is untouched: the propeller rows and the drivetrain read the same numbers.
+- No card and no saved file changed. On the official file (builds/candidates/ls4_2026-11.json), standing 5 s: no strike, not damaged, engine off; the Beaver beside it still runs its engine.
+- Gates: ENGINELESS has two new rows (C2: 2 s on the ground, no strike, nothing seized, not damaged; the engine cannot be started, and with an engine it runs), PASS. GLIDE has a new row (ARRIVES: the LS4 lands undamaged).
+- Cloud, both sides (planes-nostrike-a 9013d98c5 / -m 54568cfb1, the same 30_solver.js and GLIDE as here): GLIDE PASS with the fix, and without it red on ARRIVES alone; SAILPLANE, WINCH, DMGDRIVE and BUILT PASS. TOW is red on both sides on its ALTIPORT row and DMGDETERMINISM on both sides on the same rows: neither moves with this change.
+
+## GARAGE-CAM (EDITOR-WINS, 16 Dec 2026): THE GARAGE'S AND THE ROLL-OUT'S CAMERA STAY IN THE SHED
+
+- The user, 15 Dec, with a picture: a dark corrugated wall filled the view. Cause for the roll-out film: kit in the fixed eye's way sent it farther out, past the door and behind the parked door leaves (the test took an eye in front of the door as legal: the tracking shot ends there).
+- app.js garageEyeFit: the garage's opening eye is tested on the axes placeCamera orbits on (the old test had sin and cos swapped) and in every room, not only a moved one. An eye 1.2 m or more inside the walls is left as it is; else it is drawn in, else the nearest bearing with room, else the farthest the room gives.
+- rollanim.js: the fixed eye must stand inside the door plane. Out in front of the door now scores twice as bad as another bad place; nearer distances are tried where none of the usual ones is inside; where every eye stands in the roll's way, the eye goes round, the least turn first. The wing may pass close to the eye, never through it.
+- Seen on the real card (RTX 3080, 1600x900, dev page, the default shed): hotfix 183 (a0c0713c1, the live page that evening; its rollanim.js is byte for byte the one in hotfix 185) films the whole Cessna roll-out from behind the dark panel, the aeroplane only in a strip at the right; with the change the whole film is clear. The Cub is clear on both. Those films were taken with the change on hotfix 183 (its rollanim.js is byte for byte this one); the change as merged here with hotfix 185 was not filmed again. The smaller sheds were checked by the gates only, not by eye.
+- Gates, WORKER-1 on 933ddaba1 (185 merged in, built): ROLLANIM PASS (32 archetypes in the club; the eye planned in the works and field sheds), GARAGEBUGS PASS (new rows: the opening eye over the sheds' range, with a control that the old test leaves the room; the film's eye in the club with its kit; the nearest wing tip 0.80 m), COMMITHYGIENE PASS. BOOT, UISMOKE, ROUNDTRIP and the others: the landing's own run.
+
+## HOTFIX 187 (16 Dec 2026, A0 · Assist): PLANES-NOSTRIKE AND GARAGE-CAM (on hotfix 186; build e1f139c5bed2)
+
+- Holds claude/ready/planes-nostrike-1 (046fd8a8b) and claude/ready/garage-cam-2 (796ea50d4), their entries above. Nothing else.
+- The LS4 fix, cloud, WORKER-2, on 046fd8a8b (its flight_core.js is byte for byte this build's): ENGINELESS, GLIDE (4 shards), PILOT (3 shards), SAILPLANE, WINCH, DMGDRIVE, SIMWORKER, SIMWORKER-START, BOOT, UISMOKE PASS. DERIVED over its whole roster never ends on a 16 GB worker (killed by memory at list:11, on hotfix 183 too). The change is inert unless the engine is flagged none, and of the listed cards only the LS4 (list:97) is; so it was run on list:97, 38, 12 and 41, a process each, on 3edb8d736: PASS, all four. TOW FAIL on its ALTIPORT row alone, the same row with the same figures on hotfix 185 (324 m in, -132 m left).
+- The garage camera, cloud, WORKER-1, on 933ddaba1 (the same sources, on 185): ROLLANIM, GARAGEBUGS, BOOT, UISMOKE, GARAGEFIRST, HULLWARM, BUILD, JOIN PASS. ROUNDTRIP FAIL 7, the same 7 rows with the same figures on hotfix 185.
+- Both together, on the built tree 3edb8d736: cloud, WORKER-1: BOOT, UISMOKE, GFX, GARAGEBUGS, ROLLANIM, ENGINELESS PASS.
+- Limits: the roll-out film was seen on the card on hotfix 183 with the change, not on 185 or later; the smaller sheds were checked by the gates only. FRAMECOST was not run (the flight model's change draws nothing; the camera only moves).
+
+## GAUGE CULL (16 Dec 2026, Planes, WS-299, claude/ready/planes-gaugecull-2 c0ba54969): THE PANEL'S SMALL MOVING PARTS ARE NOT DRAWN FROM OUTSIDE
+
+- From outside the cockpit, the panel's moving parts under 4 px are not drawn (Cub 20 draws fewer, C172 30). All of them return on the cockpit's first frame and in the shed; a part with a warning light is never hidden (nor the ski box's two lamps); ?gaugecull=0 turns it off. GATE GAUGECULL. The simplified cabin (planes-cabinfar, after the user's look) replaces it.
+
+## CRASH GRASS: A CRASH CLEARS THE GRASS FROM THE GROUND IT TORE (16 Dec 2026, World, rocks & ground, claude/ready/crash-grass-1 4e5830dd7)
+
+- For the player: after a crash on grass, the torn ground shows. Until now only bushes, flowers and debris were cleared; the near grass and the mown lawn stood on in the marks and hid most of them. Fly again puts every plant back. The user asked on 7 Oct for the grass to go at an impact; the near grass became its own ring the day after the marks were made, and nothing had cut it since.
+- cover_ring.js: COVER_RING.scarAll runs the cut over the cover, the near grass and the lawn, by the same footprint test (the swept band keeps its grass). Nothing is replanted at the crash. Grass planted later leaves the torn ground bare. A further event of the same crash cuts only its new marks. app.js lays and clears the marks through TREE_FILL.scar.
+- Cost, once, on the frame the marks are laid (RTX 3080, marks laid by hand, no wreck, one crash each): Gamer 0.9 ms (239 plants), Ultra's mown lawn 2.2 ms (4,710 plants). Both frames were no longer than the median. The old cut on the same spot at Gamer: 1.2 ms (7 plants).
+- The green tint on the torn rim is unchanged: at half strength it made no visible difference on grass or on a dirt strip.
+- GATE LAWN, new rows 11a-11e: cut inside the marks and not one plant outside; a second event replants nothing; later planting leaves it bare; the reset gives back the same grass; the page cuts and gives back all three rings. Without the fix 11a, 11b, 11c and 11e are red. LAWN and COVER PASS on a738e4a8c (the same change on 184b).
+- DMGSCAR there: 2 of 111 red, both "a drop onto the wheels", and not this change's: REDS traced them to the 172's tail post touching after a flat drop, since L40U; owner Deform.
+- Not measured: a real crash with its wreck, a slower card, Retro.
+
+## STRIP STONES: ONE MATERIAL FOR THE STRIPS' LOOSE STONES (16 Dec 2026, World, rocks & ground, claude/ready/strip-stones-1 cb2c1bf90)
+
+- For the player: nothing to see; the stones should look the same. Fewer draw calls on and near the strips.
+- render_world.js: the strips' stones had a material a picture, so a batch a picture. One material now binds the seven rock pictures, in at most two batches a 400 m square (with and without shadow). ?rockmaps=N caps the pictures a material: 1 is the old way, 4 makes two groups.
+- Draws, stones only, RTX 3080, Retro, old -> new: w3 rolling 34 -> 7, w3 looking east 19 -> 5, w5 looking east 18 -> 5. Pictures old against new: within what a page load changes by itself.
+- Texture slots, the risk of one material: 14 of 16 at Retro, Gamer and Ultra. Gamer loaded clean in a fresh browser (with hotfix 186 and the crash grass), Ultra in a tab that had already flown. In an earlier trial the new stones hung in a reused tab; my measuring code had run in that page. Since then Gamer to Ultra in one tab ran clean three times, and Gamer, garage, Gamer, F5, Gamer once; the early hang's cause was never found.
+- FRAMECOST's count, all draws at Gamer, 184b -> stones: Cub parked 1084 -> 1064, taxi 1158 -> 1131; Cessna parked 1108 -> 1088, taxi 1183 -> 1178.
+- GATE MATLIB checks the grouping, with a self-test. Cloud, stones2 on 9d1297407 (on 184b): MATLIB PROGRAMS PAVEMENT STRIPINC STRIPWORKER FADES WORLDRENDER COMMITHYGIENE PASS; FRAMECOST FAIL 16, the same rows and figures as 184b.
+- Not measured: any time saved in a frame, on any card. The draws are the claim.
+
+## ROUNDTRIP FLIES A START AT A CHOSEN STRIP, AND SAYS WHY A DRAW HAD TO LINK A PROGRAM (15 Dec 2026, REDS, claude/reds-33, gate only)
+- After roll-out 3 the trips go back and roll out at w6 (the Old Community Runway), chosen as the start chooser does. New row: the
+  aeroplane stands there, the worker flies it (one flight, none refused). The three trips all start at HOME, so hotfix 181's fault
+  (the worker seated without the roll) went a day unseen. Its costs are not held, only its flight.
+  Box, the Cub: ok on 5714c1ee1 (182c); RED on a0c0713c1 (183), "the worker placed another aeroplane: p[0] -4067.812 vs -4067.788".
+- A program a draw had to link prints its whole key, the closest one alive field by field (names read off vendor/three.min.js), and
+  whether the same key was linked before and RELEASED. It showed Perf Lead the shadow fold's light counts, Garage the CG labels'.
+- ROUNDTRIP stays red as a whole: Garage's and Perf Lead's rows (reds-31's entry).
+
+## HOTFIX 188 (16 Dec 2026, A0 · Assist): GAUGE CULL, STRIP STONES, CRASH GRASS (on hotfix 187; build 497b2478f8d9)
+
+- Holds planes-gaugecull-3, strip-stones-1 and crash-grass-1 (their entries above), and reds-33-1 (GATE ROUNDTRIP says why a program was linked, and flies a 4th trip from a chosen strip; gate only).
+- Cloud, WORKER-2, on 5de31b73c (the same game sources): BOOT, GFX, PROGRAMS, MATLIB, WORLDRENDER, LAWN, COVER, FADES, PAVEMENT, GAUGECULL, DMGINST, COOL, PANEL PASS. UISMOKE was red there: the gate's stand-in for three.js had no Sphere; with planes-gaugecull-3 (the stand-in only) it passes: UISMOKE and GAUGECULL PASS on ba0691937.
+- Red on both sides, the same rows: FRAMECOST 16 and JOINPARITY 4 against hotfix 187, ROUNDTRIP 7 against hotfix 185 (its new rows pass).
+- The stones on the card (RTX 3080, build 497b2478f8d9, no measuring code in the page): three browser sessions (one Gamer, garage, Gamer, F5, Gamer; two Gamer, live switch to Ultra, F5, Ultra), no hang, no errors. Longest freezes, all while loading: 2.4 s at Gamer, 2.8 s after F5, 2.7 and 4.0 s after F5 into Ultra. There is no run with the old stones to compare them with.
+- Not measured: frame time of any of the three; the gauge cull's picture pair at 2560x1440 is still to come.
