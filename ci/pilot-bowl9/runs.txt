@@ -1,3 +1,4 @@
 step 1 (tools/_altiport_check.js --show --shard=4/6): 448 s, ===== EXIT 0 2026-12-16T10:02:53Z
 step 2 (tools/_altiport_check.js --show --shard=5/6): STOPPED at 10:09:56 at * Pilot's word, NO VERDICT (stopped); partial log step2.log
 step 3 (tools/_altiport_check.js --show --shard=4/6): 477 s, ===== EXIT 1 2026-12-16T10:17:53Z
+STOPPED after step 3 at * Pilot's word (10:05Z: fix 2's SHA 90e51f3b2 is out; steps 2 and 4 to 9 are flown elsewhere on the new SHA). Step 2 was stopped while it ran: its partial log is step2.log (NO VERDICT (stopped)).

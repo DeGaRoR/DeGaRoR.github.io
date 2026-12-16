@@ -1,4 +1,4 @@
-pilot-bowl9 (* Pilot): step 3
+pilot-bowl9 (* Pilot): step 3; stopped there
 ref a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), built in /workspace/wt (node tools/build.js from flyDiy/: exit 0 (syntax OK, see build.log)), never committed
 step 3 only: 55b96b5420492c85bc7ec3d7b2daeaa0ae1387c7 (55b96b542, the old flare), its own checkout in /workspace/wtfix, built there (exit 0 (syntax OK, see build_old.log)), never committed
 every step from flyDiy/ with node --max-old-space-size=4096, one at a time, cap 3600 s; --shard=4/6 and 5/6 as written; the full logs are stepN.log
@@ -7,6 +7,7 @@ verdicts from GATE lines only; a missing GATE line on an _altiport_check step = 
 step 1 (tools/_altiport_check.js --show --shard=4/6): 448 s, ===== EXIT 0 2026-12-16T10:02:53Z
 step 2 (tools/_altiport_check.js --show --shard=5/6): STOPPED at 10:09:56 at * Pilot's word, NO VERDICT (stopped); partial log step2.log
 step 3 (tools/_altiport_check.js --show --shard=4/6): 477 s, ===== EXIT 1 2026-12-16T10:17:53Z
+STOPPED after step 3 at * Pilot's word (10:05Z: fix 2's SHA 90e51f3b2 is out; steps 2 and 4 to 9 are flown elsewhere on the new SHA). Step 2 was stopped while it ran: its partial log is step2.log (NO VERDICT (stopped)).
 
 == step 1: ===== 2026-12-16T09:55:25Z in /workspace/wt/flyDiy (a9a7b46a5): node --max-old-space-size=4096 tools/_altiport_check.js --show --shard=4/6 -> ===== EXIT 0 2026-12-16T10:02:53Z
   GATE ALTIPORT: PASS
@@ -25,3 +26,5 @@ step 3 (tools/_altiport_check.js --show --shard=4/6): 477 s, ===== EXIT 1 2026-1
       ok   6 the user's Cub HOME > w17a: landed and stopped on it  (on w17, FINAL>FLARE>ROLLOUT>STOPPED)
       FAIL 6 the user's Cub HOME > w17a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (prop-strike: the propeller struck (ground, t 1109.2))
       FAIL 6 the user's Cub HOME > w17b: the sink across the slope at the touch at most 2.5 m/s  (3.9 m/s on 11 %)
+
+DONE pilot-bowl9
