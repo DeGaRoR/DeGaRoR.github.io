@@ -1050,6 +1050,33 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }) });
     }
     out.bury = bury; out.footed = footed;
+    // ONE DRAW FOR THE SEVEN PICTURES (STRIP-STONES, A0 / Perf Lead 15 Dec: 30 draws a frame for w3's stones on the 1660). A batch was one
+    // material, so one picture: seven a cell, twice with the casters'. Now one material binds the pack's pictures (the same textures, no
+    // copy) and each part's geometry carries the number of its own (aRockM): the fragment reads that ONE, behind branches and with the
+    // gradients taken before them (an implicit-gradient read under a branch makes the compiler read all seven). ?rockmaps=N: at most N
+    // pictures a material (2 groups at 4; 1 = a batch a picture, as before: the A/B)
+    const maps = []; for (const P of out) for (const q of P.parts) if (!maps.includes(q.mat.map)) maps.push(q.mat.map);
+    let per = 8; try { const m = /[?&]rockmaps=(\d+)/.exec(location.search || ''); if (m) per = Math.max(1, Math.min(8, +m[1])); } catch (e) {}
+    if (per > 1 && maps.length > 1 && maps.every(Boolean)) {
+      const mats = [], NL = String.fromCharCode(10);
+      for (let g = 0; g * per < maps.length; g++) {
+        const own = maps.slice(g * per, (g + 1) * per), m = MATLIB.make(THREE, 'std', { map: own[0], roughness: 1, metalness: 0 }, 'terrain / strip stones / stones');
+        const read = i => 'sampledDiffuseColor = textureGrad(' + (i ? 'rockMap' + i : 'map') + ', vMapUv, rgx, rgy);';
+        const hook = function (sh) {
+          foot(sh);
+          own.forEach((t, i) => { if (i) sh.uniforms['rockMap' + i] = { value: t }; });
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + NL + 'attribute float aRockM;' + NL + 'flat varying float vRockM;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>' + NL + 'vRockM = aRockM;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + NL + 'flat varying float vRockM;' + NL + own.map((t, i) => i ? 'uniform sampler2D rockMap' + i + ';' : '').join(''))
+            .replace('#include <map_fragment>', 'vec2 rgx = dFdx(vMapUv), rgy = dFdy(vMapUv);' + NL + 'vec4 sampledDiffuseColor;' + NL +
+              own.map((t, i) => (i ? 'else ' : '') + (i < own.length - 1 ? 'if (vRockM < ' + i + '.5) ' : '') + '{ ' + read(i) + ' }').join(NL) + NL + 'diffuseColor *= sampledDiffuseColor;');
+        };
+        hook.toString = () => foot.toString() + '.maps' + own.length;
+        m.onBeforeCompile = hook; m.userData.rockMaps = own; mats.push(m);
+      }
+      for (const P of out) for (const q of P.parts) { const i = maps.indexOf(q.mat.map);
+        q.geo.setAttribute('aRockM', new THREE.Float32BufferAttribute(new Array(q.geo.attributes.position.count).fill(i % per), 1)); q.one = mats[Math.floor(i / per)]; }
+    }
     // THE RING ON THE GROUND (the user, 9 Nov 21:50: "a little dark edge on the ground where the stones lie ... retrofit that
     // for the ones on the border of the runway"): a disc draped on the ground under each stone, black, opaque to its foot and
     // gone at 1.6 x its half-width - the ground's own share of the occlusion (the foot on the stone is the stone's share)
@@ -1108,8 +1135,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // cells, each part of each cell its own mesh at the cell's centre with an honest sphere
     // (frustum-culled in every pass), and a cell is a LOD whose second level is nothing: gone where
     // its largest stone is under ~1.5 px at 1080p (730 x its size, past the cell's own reach).
-    // A CELL'S STONES ARE BATCHES (AS4a M3, G923; G585's pattern): one THREE.BatchedMesh per (map, casts or not)
-    // in a cell, holding every part that wears the map, where each part x size class was an InstancedMesh of its
+    // A CELL'S STONES ARE BATCHES (AS4a M3, G923; G585's pattern): one THREE.BatchedMesh per (material, casts or not)
+    // in a cell (one material for the pack's seven pictures since STRIP-STONES, rockPartsOf), holding every part that wears it, where each part x size class was an InstancedMesh of its
     // own - 148 main draws at the taxi. three culls each stone against each camera and shadow camera (the cell's
     // honest sphere was the instanced mesh's whole test); the same geometry, material values and matrices, in the
     // same cells, gone at the same distance. `?rockbatch=0` stands them the instanced way (the A/B).
@@ -1145,13 +1172,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // of either map, and every stone was a caster in both - the ones of 0.5 m and more (the 5 % drawn 2.5x,
       // about 2 % of them) keep theirs, in a mesh of their own
       if (ROCK_BATCH) {
-        const bat = new Map();   // (material, casts) -> { mat, cast, geos: Set, list: [[geo, matrix]] }
+        const bat = new Map();   // (material, casts) -> { mat, one: it binds the pack's pictures, cast, geos: Set, list: [[geo, matrix]] }
         cellRows.forEach((r, ri) => {
           const P = parts[r[4]], h0 = Math.max(0.05, P.bb[4] - P.bb[1]), sc = r[3] / h0, cast = r[3] >= 0.5;
           q.setFromAxisAngle(up, r[2]); p.set(r[0] - cx, ys[ri] - cy, r[1] - cz); svOf(P, r, sc); mtx.compose(p, q, sv);
           for (const part of P.parts) {
-            const k = part.mat.uuid + (cast ? '|c' : '|n');
-            let B = bat.get(k); if (!B) bat.set(k, B = { mat: part.mat, cast, geos: [], list: [] });
+            const mat = part.one || part.mat, k = mat.uuid + (cast ? '|c' : '|n');
+            let B = bat.get(k); if (!B) bat.set(k, B = { mat, one: !!part.one, cast, geos: [], list: [] });
             if (!B.geos.includes(part.geo)) B.geos.push(part.geo);
             B.list.push([part.geo, mtx.clone()]);
           }
@@ -1159,7 +1186,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const made = [];
         for (const B of bat.values()) {
           let nv = 0, ni = 0; for (const g of B.geos) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
-          const bm = new THREE.BatchedMesh(B.list.length, nv, ni, parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
+          const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
           const ids = new Map(B.geos.map(g => [g, bm.addGeometry(g)]));
           for (const [g, m4] of B.list) bm.setMatrixAt(bm.addInstance(ids.get(g)), m4);
           bm.perObjectFrustumCulled = true; bm.sortObjects = false;   // three's per-stone culling, each camera; opaque, no sort

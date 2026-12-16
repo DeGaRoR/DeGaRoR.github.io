@@ -227,8 +227,8 @@ async function treesSide(share) {
 
 // ---- 3. the strip stones -----------------------------------------------------------------------------------------
 function lift(src, start, end) { const i = src.indexOf(start); const j = src.indexOf(end, i); return i >= 0 && j > i ? src.slice(i, j + end.length) : null; }
-async function stonesSide(batch) {
-  const E = env({ share: batch, query: batch ? '' : '?rockbatch=0' }); const { THREE, ctx } = E;
+async function stonesSide(batch, query, perturb) {
+  const E = env({ share: batch, query: query || (batch ? '' : '?rockbatch=0') }); const { THREE, ctx } = E;
   E.load('src/viewer/trees_pack.js'); E.load('src/viewer/trees.js');
   await ctx.treeWarm();
   const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8');
@@ -242,26 +242,33 @@ async function stonesSide(batch) {
   const L = mk(THREE, world, scene, ctx.treeList, ctx.treeBuild, ctx.MATLIB, () => null, ctx.location);
   const wid = 30, len = 1300;
   const field = { at: (x, z) => ({ dEdge: wid / 2 - Math.abs(z) }) };
-  const stood = [];
+  const stood = []; if (perturb) perturb(L.rockPartsOf());
   L.standRocks(field, { id: 'T', seed: 12345, len, wid, band: 4, toWorld: (u, v) => [u, v] }, o => { stood.push(o); return o; });
   scene.updateMatrixWorld(true);
   // every stone: its geometry (by the pack's part), its world matrix, its material's values, its caster flag
   const parts = L.rockPartsOf(), geoLab = new Map();
   parts.forEach((P, i) => P.parts.forEach((q, j) => geoLab.set(q.geo, P.key + '#' + j)));
   const maps = []; for (const P of parts) for (const q of P.parts) if (q.mat.map && !maps.includes(q.mat.map)) maps.push(q.mat.map);   // the pack's maps, in the pack's order
-  const matVal = m => [m.type, m.map ? 'map' + maps.indexOf(m.map) : '-', m.roughness, m.metalness, m.color.getHexString(), m.side, m.transparent].join('/');
+  // STRIP-STONES (15 Dec 2026): one material binds the pack's pictures (userData.rockMaps) and a stone's is the one its geometry's aRockM
+  // numbers - on every vertex the same (agreed by A0, 15 Dec: the stricter reading - the material alone no longer says which rock's picture a
+  // stone wears, and a stone pointing at another rock's picture must still go red: SELF-TEST 3); so a stone's picture is read there, and a draw holds the states of all the pictures it binds
+  const picOf = (m, geo) => { const R = m.userData && m.userData.rockMaps; if (!R) return m.map; const a = geo.attributes.aRockM; if (!a) return null;
+    const k = a.getX(0); for (let i = 1; i < a.count; i++) if (a.getX(i) !== k) return null; return R[k] || null; };
+  const matVal = (m, map) => [m.type, map ? 'map' + maps.indexOf(map) : '-', m.roughness, m.metalness, m.color.getHexString(), m.side, m.transparent].join('/');
   const stones = [], M4 = new THREE.Matrix4(), W = new THREE.Matrix4();
   let meshes = 0; const mats = new Set();
   scene.traverse(o => {
-    if (o.isInstancedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); stones.push([geoLab.get(o.geometry), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material), o.castShadow ? 1 : 0].join('|')); } }
-    else if (o.isBatchedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.instanceCount; i++) { if (!o.getVisibleAt(i)) continue; o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); stones.push([geoLab.get(o.userData.geos[o.getGeometryIdAt(i)]), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material), o.castShadow ? 1 : 0].join('|')); } }
+    if (o.isInstancedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); stones.push([geoLab.get(o.geometry), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, o.material.map), o.castShadow ? 1 : 0].join('|')); } }
+    else if (o.isBatchedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.instanceCount; i++) { if (!o.getVisibleAt(i)) continue; o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); const G = o.userData.geos[o.getGeometryIdAt(i)]; stones.push([geoLab.get(G), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, picOf(o.material, G)), o.castShadow ? 1 : 0].join('|')); } }
   });
   // a frame from above each cell of the strip (the cells' LODs pick their level from the eye): the draws, their states
   let draws = [];
   for (let x = 200; x < len; x += 400) { const c = new THREE.PerspectiveCamera(110, 1, 0.1, 1e5); c.position.set(x, 80, 0); c.lookAt(x, 0, 0.01); c.updateMatrixWorld(); draws = draws.concat(E.frame(scene, c)); }
   // a sampler's UNIT moves (the batch's own textures take the first ones): the map is compared on the material
-  const states = new Set(draws.map(d => { const u = Object.assign({}, d.u); for (const k of Object.keys(u)) if (/batching|modelMatrix|modelViewMatrix|normalMatrix|@tex$/.test(k) || (k + '@tex') in d.u) delete u[k]; return JSON.stringify([u, matVal(d.mat)]); }));
-  return { stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx };
+  const states = new Set([].concat(...draws.map(d => { const u = Object.assign({}, d.u); for (const k of Object.keys(u)) if (/batching|modelMatrix|modelViewMatrix|normalMatrix|@tex$|^rockMap\d$/.test(k) || (k + '@tex') in d.u) delete u[k]; return (d.mat.userData.rockMaps || [d.mat.map]).map(t => JSON.stringify([u, matVal(d.mat, t)])); })));
+  let perCell = 0; for (const o of stood) perCell = Math.max(perCell, (o.userData.rockBatches || []).length);
+  let frag = ''; for (const m of mats) if (m.userData.rockMaps) { const sh = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader }; (m._atmoHook || m.onBeforeCompile).call(m, sh); frag = sh.fragmentShader; }
+  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx };
 }
 
 // ---- 4. the program keys -----------------------------------------------------------------------------------------
@@ -434,7 +441,8 @@ function editCheck() {
   ok(!C2.diff, '2 every tree part drawn with the same uniforms (tint, cutoff, leaf), map and program key', C2.diff || C2.n + ' parts');
   ok(TB.mats < TA.mats, '2 fewer tree materials', TA.mats + ' -> ' + TB.mats);
   // 3
-  const SA = await stonesSide(false), SB = await stonesSide(true);
+  const SA = await stonesSide(false), SB = await stonesSide(true), SP = await stonesSide(true, '?rockmaps=1'), S4 = await stonesSide(true, '?rockmaps=4'),
+    SW = await stonesSide(true, '', parts => { for (const P of parts) for (const q of P.parts) { const a = q.geo.attributes.aRockM; if (a && a.getX(0) === 2) { for (let i = 0; i < a.count; i++) a.setX(i, 1); return; } } });
   if (!ok(!SA.err && !SB.err, '3 the strip stones lift out of render_world.js', SA.err || SB.err)) {}
   else {
     const same = SA.stones.length === SB.stones.length && SA.stones.every((s, i) => s === SB.stones[i]);
@@ -443,6 +451,12 @@ function editCheck() {
     const miss = [...SA.states].filter(s => !SB.states.has(s)).length + [...SB.states].filter(s => !SA.states.has(s)).length;
     ok(miss === 0, '3 the stones\' draws hold the same uniforms (bar the batching\'s own)', SA.states.size + ' distinct states instanced, ' + SB.states.size + ' batched');
     ok(SB.mats < SA.mats && SB.meshes < SA.meshes && SB.draws < SA.draws, '3 fewer materials, meshes and draws', 'materials ' + SA.mats + ' -> ' + SB.mats + ', meshes ' + SA.meshes + ' -> ' + SB.meshes + ', draws ' + SA.draws + ' -> ' + SB.draws);
+    // STRIP-STONES: one material for the pack's seven pictures - a cell draws at most twice (its casters apart) and its rings
+    ok(SB.mats === 1 && SB.perCell <= 2, '3 the stones wear one material, a cell at most two batches (the casters apart)', SB.mats + ' material(s), the most in a cell ' + SB.perCell + ' (a batch a picture: ' + (SP.perCell || '-') + ')');
+    ok(SP.mats === 7 && SP.stones.length === SB.stones.length && SP.stones.every((s, i) => s === SB.stones[i]), '3 ?rockmaps=1 stands the same stones a batch a picture', SP.mats + ' materials');
+    ok(S4.mats === 2 && S4.stones.length === SB.stones.length && S4.stones.every((s, i) => s === SB.stones[i]), '3 ?rockmaps=4 stands them in two groups of pictures', S4.mats + ' materials');
+    ok(SW.stones.some((s, i) => s !== SB.stones[i]), 'SELF-TEST 3 one part pointed at its neighbour\'s picture turns the stones\' check red');
+    { const b = SB.frag, n = (b.match(/textureGrad\(/g) || []).length; ok(n === 7 && !/texture2D\(\s*(map|rockMap)/.test(b) && b.indexOf('dFdx(vMapUv)') < b.indexOf('if (vRockM'), '3 the shader reads one picture behind a branch, its gradients taken before', n + ' reads'); }
     const CL = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'cliffs.js'), 'utf8');
     ok(/MATLIB\.shared\(THREE, 'std', \{ map: q\.mat\.map \|\| null, roughness: 1, metalness: 0 \}(?:, null, '[^']*')?\)/.test(CL), '3 the cliffs ask the stones\' record (one material per map)');
   }
