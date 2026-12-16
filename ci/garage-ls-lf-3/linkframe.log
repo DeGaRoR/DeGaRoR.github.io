@@ -30,3 +30,8 @@ PART night DONE 1 rows, 0 failed
   ok   12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late  (boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial x26; open shed | editor / design aids / indicator lines / craft / LineBasicMaterial x3; open shed | ui / garage labels / sprite / craft / SpriteMaterial x34; rollout world | aircraft / shadow fold / depth / craftShadowFold < craft / craftShadowFold casts x2)
   ok   13 the roll-out's film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)  (played, frames 660, left out 0)
 PART lift DONE 3 rows, 0 failed
+   {"name":"the boot","screenMs":54044,"last3":[900,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":9450,"maxHeld":2,"frozenMs":16022,"frozenAfterMs":0,"frames":1201,"where":"shed"}
+   links so far 436, the lift's wait null
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 26 frames, 9017 to 9433 ms after the boot's lift
+  ok   11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)  ({"name":"the boot","screenMs":54044,"last3":[900,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":9450,"maxHeld":2,"frozenMs":16022,"frozenAfterMs":0,"frames":1201,"where":"shed","ok":true})
+PART liftctl DONE 1 rows, 0 failed
