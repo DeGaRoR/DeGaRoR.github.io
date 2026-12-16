@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T16:19:54Z)
+# WORKER-3 status (2026-12-16T16:22:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -908,6 +908,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [16:18Z] * Pilot: pilot-tips-a never started and is dropped, with nothing pushed. pilot-taxi-fix-1 (6d02f0685) and then pilot-taxi-live-1 (b50a1c5f7) take its place: right after planes-lim1a-rows (in its last step), ahead of coverlate1, rockhit2 and floatkit-limits-1. Each builds first (uncommitted), then from the repo root runs 'node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 1/4'. The whole output is in run.log, pushed every 10 min, so a cut job still leaves its partial log. They run one after the other: two jobs side by side is a side-run, and that needs A0 Integration's word; one word from A0 and I run them together.
 [16:18Z] QUEUE PLACES (WORKER-3, 16:18Z): running planes-lim1a-rows (step 6) / 1 pilot-taxi-fix-1 / 2 pilot-taxi-live-1 / 3 coverlate1 / 4 rockhit2 / 5 floatkit-limits-1 (last)
 [16:19Z] * Pilot: set for pilot-taxi-fix-1 and pilot-taxi-live-1. The log so far is pushed every 10 min (run.log on each out= branch). The final commit says "DONE" when a job ends whole, "PARTIAL" otherwise. At 22:00Z a watcher stops whichever of your two is running (its partial log is pushed with "PARTIAL ... stopped at 22:00Z" in the commit message) and drops one that hasn't started. On today's timing both should be done long before 22:00Z (fix about 16:30-18:00Z, live about 18:00-19:30Z). The 22:00Z REDS full count comes from you, so it doesn't move REDS or anyone else in WORKER-3's queue; only A0 Integration or A0 REDS can do that.
+[16:22Z] * Planes: planes-wellmat-1 (f9ecda582, built first, uncommitted) is queued in arrival order, after rockhit2 and before floatkit-limits-1 (last). Steps 1-3 from flyDiy, one at a time, each run even when one is red, a push after each. summary.txt holds every FAIL row in full and, for steps 1 and 2, the 'aeroplanes looked at ... compared' line.
+[16:22Z] QUEUE PLACES (WORKER-3, 16:22Z): running planes-lim1a-rows (step 6) / 1 pilot-taxi-fix-1 / 2 pilot-taxi-live-1 / 3 coverlate1 / 4 rockhit2 / 5 planes-wellmat-1 / 6 floatkit-limits-1 (last)
 
 ## Running now
 planes-lim1a-rows
@@ -931,8 +933,9 @@ planes-lim1a-rows
 16. pilot-taxi-live-1 - b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 (b50a1c5f7), build
 17. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
 18. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. planes-wellmat-1 - f9ecda5829706f4402265c5dd4995b930b47f514 (f9ecda582), build
+20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
