@@ -2,3 +2,6 @@
 ## step 1: 434 s, ===== EXIT 1 2026-12-16T10:17:13Z
 ## step 2 gates: DESTTO
 ## step 2: 1662 s, ===== EXIT 1 2026-12-16T10:44:58Z
+(continuation: step 3 after pilot-plans, at * Pilot's word; the tree as steps 1-2 left it)
+## step 3 gates: MISSIONFEAS
+## step 3: 514 s, ===== EXIT 1 2026-12-16T10:58:18Z
