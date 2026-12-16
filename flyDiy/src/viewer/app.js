@@ -8152,7 +8152,7 @@
     if (SCARS.st === D && SCARS.vS === D.vS) return;
     SCARS.st = D; SCARS.vS = D.vS; SCARS.on = true;
     const t0 = performance.now(), st = GROUND_SCAR.build(THREE, scarMesh, D.scar, world);
-    const ring = window.TREE_FILL && TREE_FILL.cover ? TREE_FILL.cover() : null, cut = ring && ring.scar ? ring.scar(D.scar) : null;
+    const cut = window.TREE_FILL && TREE_FILL.scar ? TREE_FILL.scar(D.scar) : null;   // (CRASH-GRASS: every ring of plants, the near grass too)
     SCARS.last = { prims: D.scar.length, tris: st.tris, decalBytes: st.bytes, decalMs: +st.ms.toFixed(2), cut: cut ? cut.cut : null, cells: cut ? cut.cells : null,
                    cullMs: cut ? +cut.ms.toFixed(2) : null, ms: +(performance.now() - t0).toFixed(2) };
     window.FLYDIY_SCAR = SCARS.last;   // the coordinator's read (the box stills)
@@ -8274,8 +8274,7 @@
   function scarsClear() {
     GROUND_SCAR.clear(scarMesh);
     if (scarLiveMesh) GROUND_SCAR.liveClear(scarLiveMesh);   // SCAR-LIVE
-    const ring = window.TREE_FILL && TREE_FILL.cover ? TREE_FILL.cover() : null;
-    if (ring && ring.scar) ring.scar(null);
+    if (window.TREE_FILL && TREE_FILL.scar) TREE_FILL.scar(null);
     SCARS.st = null; SCARS.vS = -1; SCARS.on = false; window.FLYDIY_SCAR = null;
   }
   function applySkinVis() {
@@ -16606,6 +16605,31 @@
   // play with it"). A preference, not a spec value; the flight keeps its own
   // (cam.fov), and each screen applies its number on entry.
   let garageFov = Math.max(25, Math.min(80, +prefGet('flydiy.garageFov', 46) || 46));
+  // GARAGE-CAM: the opening eye INSIDE the room, on the axes placeCamera orbits on. F { az, el, dist } round (tx, tz), the
+  // room's half sizes d (HD along x, HW along z) about (gx, gz): an eye 1.2 m or more off every wall is left as it is; else the
+  // same bearing, drawn in to 2.5 m off them (1.2 m where that asks for less than 8 m); no such place - the nearest bearing with one; a room too small
+  // for 8 m on any bearing - the farthest the room gives. (GATE GARAGEBUGS pulls
+  // this function out by its name and holds it over the sheds' whole range)
+  function garageEyeFit(F, tx, tz, d, gx, gz) {
+    const reach = (az, m) => {   // the farthest dist on this bearing with the eye m off the walls
+      const c = Math.cos(F.el) * Math.cos(az), s = Math.cos(F.el) * Math.sin(az);
+      const X = Math.max(0, d.HD - m), Z = Math.max(0, d.HW - m);
+      const rx = c > 1e-6 ? (gx + X - tx) / c : c < -1e-6 ? (gx - X - tx) / c : Infinity;
+      const rz = s > 1e-6 ? (gz + Z - tz) / s : s < -1e-6 ? (gz - Z - tz) / s : Infinity;
+      return Math.min(rx, rz);
+    };
+    if (reach(F.az, 1.2) >= F.dist) return F;
+    const min = Math.min(8, F.dist);
+    let far = null;
+    for (const m of [2.5, 1.2]) { const r = reach(F.az, m); if (r >= min) { F.dist = Math.min(F.dist, r); return F; } }
+    for (let k = 1; k <= 31; k++) for (const g of [1, -1]) {
+      const az = F.az + g * k * 0.1, r = reach(az, 1.2);
+      if (r >= min) { F.az = az; F.dist = Math.min(F.dist, r); return F; }
+      if (!far || r > far.r) far = { az: az, r: r };
+    }
+    if (far && far.r > 0) { F.az = far.az; F.dist = far.r; }
+    return F;
+  }
   // the garage's own framing: the boot's (the rail's 'r') - also the roll-out shot's fixed eye (G1115.1, rollanim o.front)
   function garageFraming() {
     const F = { az: -2.5, el: 0.22, dist: 14 };
@@ -16625,15 +16649,12 @@
       F.el = Math.max(0.03, Math.min(0.22, Math.asin(Math.max(-1, Math.min(1, (eyeY - tY) / F.dist)))));
     }
     // G2319.1: A ROOM MOVED UNDER THE STAND (the career's club + 1: the stand 4.3 m toward the door) put the default eye
-    // in the doorway - the door end's wall and leaf filled the frame's right edge (the 8 Oct 23:25 stills). The same angle,
-    // the eye drawn in until it stands 2.5 m inside every wall (never nearer than 8 m); a room that never moved is as ever
-    if (hangar && hangar.dims && hangar.group && (hangar.group.position.x || hangar.group.position.z)) {
-      const gp = hangar.group.position, d = hangar.dims, M = 2.5;
+    // in the doorway - the door end's wall and leaf filled the frame's right edge (the 8 Oct 23:25 stills): the eye drawn
+    // in. GARAGE-CAM (the user 15 Dec: the garage opened on a corrugated wall): the test read sin for cos against
+    // placeCamera's x = cos(az), z = sin(az), and ran in a moved room only; now placeCamera's axes, in every room
+    if (hangar && hangar.dims && hangar.group) {
       const tg = (edSit && edSit.visible && edTarget) ? edTarget : null, c = (sim && sim.cgPos) ? sim.cgPos() : [0, 0, 0];
-      const tx = tg ? tg.x : c[0], tz = tg ? tg.z : c[2];
-      const inside = ds => { const r = ds * Math.cos(F.el), ex = tx + r * Math.sin(F.az) - gp.x, ez = tz + r * Math.cos(F.az) - gp.z;
-        return Math.abs(ex) <= d.HD - M && Math.abs(ez) <= d.HW - M; };
-      while (F.dist > 8 && !inside(F.dist)) F.dist -= 0.5;
+      garageEyeFit(F, tg ? tg.x : c[0], tg ? tg.z : c[2], hangar.dims, hangar.group.position.x, hangar.group.position.z);
     }
     return F;
   }
@@ -22202,6 +22223,70 @@
     return FL_REVEAL_K;
   }
   const flUp = new THREE.Vector3();
+  // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
+  // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
+  // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
+  // of a 1080-line screen. Each gauge's group is shown only when its bounding sphere would cover T px or more at the
+  // ACTUAL drawing buffer's height, from a CONSERVATIVE distance: the eye to the panel's centre less the panel's own
+  // radius, so no gauge is ever nearer than the distance it is judged from (a gauge hidden is truly under T px).
+  // Nothing else changes: no material, no program, the needles still posed every frame (CK.pose above: a hidden hand
+  // is where its reading is when it comes back), a glass mark is the aeroplane-wide uniform block's (DMG-GLASS). A
+  // group carrying a LAMP (a warning light: it glows, bloom can spread it past its size) is never hidden. The COCKPIT
+  // view shows every gauge on the frame it is entered (this runs after the eye is placed, before the render), and so does
+  // the shed (a model kept there shows its whole panel).
+  // Dials: ?gaugecull=0 off, ?gaugecull=<px> the threshold; window.GAUGE_CULL { T, on, stats() } at run time.
+  const GAUGE_CULL = (() => {
+    const q = /[?&]gaugecull=([^&]*)/.exec((typeof location !== 'undefined' && location.search) || '');
+    const v = q ? +q[1] : 4;
+    return { T: Number.isFinite(v) && v > 0 ? v : 4, on: !(q && (q[1] === '0' || q[1] === 'off')), n: 0, last: null, model: null,
+      stats() { const g = (model && model.gauges) || []; return { gauges: g.length, hidden: g.filter(x => x.gcHid).length, kept: g.filter(x => x.gcKeep).length, T: this.T, on: this.on, d: this.last && this.last.d }; } };
+  })();
+  if (typeof window !== 'undefined') window.GAUGE_CULL = GAUGE_CULL;
+  const gcV = new THREE.Vector3(), gcW = new THREE.Vector3(), gcB = new THREE.Vector2(), gcS = new THREE.Sphere();
+  function gaugeCullPrep(m) {
+    // per gauge: its bounding sphere in its own group's frame (about the pivot it turns on: any pose stays inside), and
+    // the panel's centre and radius in the model's frame, from the gauges' rest positions
+    const lampMesh = new Set((m.lamps || []).map(l => l.mesh));
+    let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const g of m.gauges) {
+      // (the only other code that hides a gauge's group is cockpit.js's 'skiLamp' law, the ski box's lit caps, every frame: a
+      // lamp, so kept - the cull never writes its visible. The wreck hides engines, props and legs, never a gauge)
+      const o = g.obj; let r = 0, keep = !!(g.c && g.c.law === 'skiLamp');
+      if (o && o.children) for (const ch of o.children) {
+        if (lampMesh.has(ch)) keep = true;
+        const geo = ch.geometry; if (!geo || !geo.attributes || !geo.attributes.position) continue;
+        if (!geo.boundingSphere) geo.computeBoundingSphere();
+        gcS.copy(geo.boundingSphere).applyMatrix4(ch.matrix);
+        r = Math.max(r, gcS.center.length() + gcS.radius);
+      }
+      g.gcR = r; g.gcKeep = keep || !(r > 0);
+      const p = o && o.position;
+      if (p) for (let k = 0; k < 3; k++) { const x = k === 0 ? p.x : k === 1 ? p.y : p.z; lo[k] = Math.min(lo[k], x - r); hi[k] = Math.max(hi[k], x + r); }
+    }
+    const ok = lo.every(Number.isFinite);
+    m.gcC = ok ? [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2] : [0, 0, 0];
+    m.gcRad = ok ? Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 : Infinity;
+    GAUGE_CULL.model = m; GAUGE_CULL.last = null;
+  }
+  function gaugeShowAll(m) { for (const g of m.gauges) if (g.gcHid) { g.obj.visible = true; g.gcHid = false; } GAUGE_CULL.last = null; }
+  function gaugeCull() {
+    const m = model; if (!m || !m.gauges || !m.gauges.length || !m.grp) return;
+    if (GAUGE_CULL.model !== m) gaugeCullPrep(m);
+    if (!GAUGE_CULL.on || inGarage || cam.mode === 'cockpit' || !camera.isPerspectiveCamera) { if (GAUGE_CULL.last !== 'all') { gaugeShowAll(m); GAUGE_CULL.last = 'all'; } return; }
+    m.grp.updateWorldMatrix(true, false);
+    gcW.set(m.gcC[0], m.gcC[1], m.gcC[2]).applyMatrix4(m.grp.matrixWorld);
+    camera.getWorldPosition(gcV);
+    const s = m.grp.matrixWorld.getMaxScaleOnAxis(), d = Math.max(1e-3, gcV.distanceTo(gcW) - m.gcRad * s);
+    renderer.getDrawingBufferSize(gcB);
+    // pixels a metre at distance 1, on the drawing buffer as it is now
+    const k = gcB.y * (camera.zoom || 1) / (2 * Math.tan(camera.fov * Math.PI / 360)), L = GAUGE_CULL.last;
+    if (L && L !== 'all' && L.k === k && L.T === GAUGE_CULL.T && Math.abs(L.d - d) < 0.005 * L.d) return;   // nothing moved enough to flip one
+    for (const g of m.gauges) {
+      const hide = !g.gcKeep && 2 * g.gcR * s * k / d < GAUGE_CULL.T;
+      if (hide !== !!g.gcHid) { g.obj.visible = !hide; g.gcHid = hide; }
+    }
+    GAUGE_CULL.last = { d, k, T: GAUGE_CULL.T }; GAUGE_CULL.n++;
+  }
   function flCamera() {
     if (!FL.ready) return;
     if (inGarage) {                       // the shed has the editor's camera
@@ -24148,6 +24233,7 @@
     placeCamera();
     if (typeof ROLLANIM !== 'undefined') ROLLANIM.camera();   // B10: the shot's eye over the orbit's
     if (CAREER_DEV && introAt) storyIntroPlace();             // G3380: the opening's eye over the orbit's
+    gaugeCull();                                              // WS-299 GAUGECULL: the eye is placed, the render is next
     // (The part callout used to be re-projected here every other frame. It is
     // gone — it sat on the one thing it was naming — and the frame loop got
     // its projection back.)
