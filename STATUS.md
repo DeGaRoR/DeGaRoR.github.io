@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T02:22:57Z
+2026-12-16T02:31:44Z
 RUNNING: a0-185d since 02:19Z (side b @ d59bd52bf: TAKEOFF,PILOT,CLIMATE since 02:19Z)
 QUEUE PLACES: 1 a0-185d (side b running again from 02:2xZ: the machine restarted ~00:49Z and killed the first run after 60 s; side m moved to WORKER-1/3) / 2 pose-hold-1 (all 7 steps on acdee2bdd) / 3 pl-foldwarm-3 / 4 planes-ws347-tow4 / 5 planes-pilot-sheet-1 / 6 deform-bfin-master / 7 rev40-m2 (end)  (WITHDRAWN, none started here: planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-w11-new since 02:22Z (build + _p_w11.js cub w11) | queue after it: pilot-ft-new2 / pilot-ft-old2 / pilot-w11-old / pilot-bvcut / boatlab-pics-2 | done: boatlab-pics-1; garage-engn NO VERDICT | REPLACED (Pilot 02:22Z): pilot-ft-new full re-run and pilot-ft-old -> pilot-ft-new2 / pilot-ft-old2; jodel flight of pilot-w11-new dropped | WITHDRAWN: garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-ft-new2 (setup + build) since 02:31Z | queue after it: pilot-ft-old2 / pilot-w11-old / pilot-bvcut / boatlab-pics-2 | done: boatlab-pics-1; garage-engn NO VERDICT | REPLACED (Pilot 02:22Z): pilot-ft-new full re-run and pilot-ft-old -> pilot-ft-new2 / pilot-ft-old2; jodel flight of pilot-w11-new dropped | WITHDRAWN: garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -14,3 +14,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - eastpoint-1 DONE 22:0xZ: CONTACT FAIL, TERRAINMATCH FAIL (both red on master a0c0713c1 too; by name 21 on both, 0 only branch, 2 only master); PAVEMENT PAVEXACT PATCHWORKER PASS -> claude/ci-results-eastpoint-1
 - boatlab-pics-1 (light) done: thumbs 0, heroes 0, look 1 -> claude/ci-results-boatlab-pics-1
 - day-air-1 DONE 23:54Z: SIMWORKER-EDGES FAIL (4), 3b SIMDIVERGE FAIL (3); the other 11 gates PASS; step 6 drift exit 0 -> claude/ci-results-day-air-1
+- pilot-w11-new (light) done: cub exit 0 -> claude/ci-results-pilot-w11-new
