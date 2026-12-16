@@ -1,0 +1,8 @@
+job: pl-foldwarm-3
+cand sha: e8c2d8bf0bcdda9c61400997b6c91ae2e1602811
+base sha: 5714c1ee1e6f3133d46c15c690925af4e31b8947
+start: 2026-12-16T06:10:18Z
+end: 2026-12-16T06:24:20Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+each run alone, 20 s quiet first

@@ -1,0 +1,29 @@
+===== 2026-12-16T06:24:12Z (flyDiy/) node tools/run_gates.js --jobs=2 --only=PROGRAMS,SHADOWSKY,HWCOV,BOOT
+tools/flight_core.js (5197.1 KB), index.html (20872.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build efd84cb695d5 (491 named inputs), 3483 ms
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== HWCOV ===
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== PROGRAMS ===
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== SHADOWSKY ===
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+
+──────── summary ────────
+BOOT      PASS     0.0 s
+HWCOV     PASS     0.1 s
+PROGRAMS  PASS     4.6 s
+SHADOWSKY PASS     0.2 s
+total              4.9 s
+wall               4.6 s  (jobs 2)
+
+BATTERY: PASS
+===== 2026-12-16T06:24:20Z exit 0
