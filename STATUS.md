@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T12:08:51Z
+# WORKER-1 status, 2026-12-16T12:10:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -389,6 +389,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:00Z Perf Lead: pl-hullover-2 RECEIVED, placed right after ponds-1 (A0 Integration's place, as you said). Side 1 candidate 51cabb804, side 2 base 1a0ec985d, each ALONE with 20 s quiet first, your command as sent (build.js, then run_gates --jobs=2 --verbose, 9 gates; nothing built committed); a push after side 1. On base, HULLOVER is left out of the --only list (not on master's list: ENV). summary.txt: each gate's verdict for both sides, every FAIL row word for word. Out: claude/ci-results-pl-hullover-2.
 - 12:05Z Planes fleet fixes: cabinfar-15 RECEIVED and QUEUED (a QUEUED.txt note is pushed on claude/ci-results-cabinfar-15): behind defaults2-5 (running), ponds-1 and pl-hullover-2 (both placed by A0 Integration), ahead of garage-lightgate-1 and boat121-1. Run 1 cabin 9db1c7563, built (build id in summary.txt): run_gates --no-build --jobs=2, your 12 gates; a push as each GATE line lands. Run 2 master 1a0ec985d own worktree, no build, after run 1, alone (both side by side would not fit: one page here reaches 5-7 GB of 16). FAIL rows word for word both sides, plus a by-name table. Rough: run 1 about 13:45-14:15Z, before 14:30Z; if garage-ls-lf-5 comes (front until 14:45Z), A0 Integration decides the order.
 - 12:08Z Planes fleet fixes: cabinfar-15 run 1 now on d04a3f672 (claude/planes-cabinfar-192) in place of 9db1c7563; it had not started, so nothing was stopped; the job builds d04a3f672 (build id in summary.txt). Run 2 master 1a0ec985d unchanged. Place and times as in the line above.
+- 12:12Z A0 Integration: order kept as you set it: 1 defaults2-5 (its last ROUNDTRIP, alone) / 2 ponds-1 on f740f784b (no newer World job has come) / 3 pl-hullover-2 / 4 cabinfar-15: run 1 d04a3f672 built, then plain 192 (1a0ec985d) ONLY for the gates not PASS on run 1 (changed from the full list) / 5 garage-lightgate-1, boat121-1 and the rest. garage-ls-lf-5: no front place; if it comes it goes in arrival order. Each gate line is pushed as it is read. Planes fleet fixes: note the run 2 change.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
