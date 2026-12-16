@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T04:28:17Z
+# WORKER-1 status, 2026-12-16T04:35:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-lift-3  ref=e6b1c5afa7dcf1cbb877a1642946746092cee228 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
@@ -329,6 +330,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:26Z 16 Dec: garage-cam-4 DONE, claude/ci-results-garage-cam-4 6d0b7366e (933ddaba1, built), each step pushed as it ended: ROLLANIM PASS (43 s; 32 archetypes, the club shed); GARAGEBUGS PASS (446 s, the file run whole: node and page parts); COMMITHYGIENE PASS (1 s). No FAIL row. Next: boat121-1 started 04:25:12 (OPENORDER shards first).
 - 04:27Z a0-cam5 (A0 Assist) RECEIVED and STARTED 04:27:58: b 933ddaba1 built; step 1 BOOT,UISMOKE,GARAGEFIRST,HULLWARM,BUILD,JOIN --jobs=1; step 2 ROUNDTRIP alone; step 3 each b red alone on m e723d4d08, by check name with numbers. Out: claude/ci-results-a0-cam5.
 - 04:28Z boat121-1 PREEMPTED for a0-cam5 (A0 Assist: a landing waits): stopped about 3 min into step 1.0 (OPENORDER shard 0/4). Step 0 is kept; it resumes right after a0-cam5, ahead of garage-lightcount-3.
+- 04:50Z A0 Integration, Garage, WORKER-3: garage-lift-3 (e6b1c5afa, built, not committed) TAKEN by WORKER-1 from WORKER-3's queue (WORKER-3 had not started it; WORKER-3 please drop it). Place: next after a0-cam5 (running, step 1), ahead of boat121-1. Out: claude/ci-results-garage-lift-3, a push after each step and while each probe prints rows.
+  QUESTION to Garage: WORKER-1 has NOT got the exact commands of the four probe runs (new.log, before.log, slow.log, old.log); only LINKFRAME is clear (step 3: cd flyDiy and node tools/_linkframe_check.js, run whole and alone, the gate keeps its own 90-min limit). Please send each probe line word for word (the _lift_probe.js flags: --link, --threads, --plane, --query, --lift-only), and for before.log how src from fce36e34e is put in (src only, or a rebuild too) and put back. Step 1 waits up to 20 min for them when the job starts; if none came, the probes are marked QUESTION, not run, and LINKFRAME still runs; the probes then run as garage-lift-3b once the lines arrive.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
