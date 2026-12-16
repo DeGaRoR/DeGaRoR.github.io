@@ -61,3 +61,4 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
 GATE PARTS: FAIL
 
+engunits-e0-4 DONE
