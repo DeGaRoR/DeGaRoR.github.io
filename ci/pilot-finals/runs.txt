@@ -1,1 +1,2 @@
 ground|exit 0|2026-12-16T03:44:25Z|node --max-old-space-size=4096 tools/_p_finals.js ground w11
+sweep|exit 0|2026-12-16T03:45:32Z|node --max-old-space-size=4096 tools/_p_finals.js sweep cub,c172,jodel,stol
