@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T04:07:21Z
+2026-12-16T04:07:52Z
 RUNNING: pose-hold-1 since 02:36Z (step 9 on 59445c61d since 04:01Z)
 QUEUE PLACES: 1 pose-hold-1 (steps 1-5 on acdee2bdd, then 1b, 2b on the new ref 39d454efe, 1c on 82c5304b1, 8 on a985f241e, 9 on 59445c61d (both expected red), 6, 7 on 39d454efe, owner's ask ~02:55Z; step7_master on e723d4d08 if 7 is red) / 2 pl-foldwarm-3 / 3 pl-housebc-2 (Perf Lead; gates --jobs=2, then FRAMECOST alone; replaces pl-housebc-1, dropped) / 4 planes-ws347-tow4 / 5 planes-pilot-sheet-1 / 6 deform-bfin-master / 7 rev40-m2 (end)  (WITHDRAWN, none started here: pl-housebc-1 (replaced by pl-housebc-2), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-bowl since 04:07Z | queue after it: pilot-alti2 (after sweep) / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-finals2: fly cub HOME w17 since 04:07Z | queue after it: pilot-alti2 (after sweep) / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -18,3 +18,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - a0-185d: side b done 02:36Z, side m moved to WORKER-1/3 (summary being written) -> claude/ci-results-a0-185d
 - a0-185d DONE 02:36Z (side b only; side m moved to WORKER-1/3): CLIMATE PASS, PILOT PASS (3 shards), TAKEOFF FAIL (1: turn-around cub East Point) -> claude/ci-results-a0-185d
 - pilot-alti2 (light) done: exit 0 -> claude/ci-results-pilot-alti2
+- pilot-bowl (light) done: exit 0 -> claude/ci-results-pilot-bowl
