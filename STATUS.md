@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:09:40Z)
+# WORKER-3 status (2026-12-16T01:12:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -648,6 +648,8 @@ QUEUE PLACES (WORKER-3, 00:45Z): running a0-185b / 1 reds-small-2 / 2 garage-lif
 QUEUE PLACES (WORKER-3, 01:03Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 planes-limgates-1
 [01:09Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 both queued at the end of the queue, after planes-limgates-1, floatkit first as you asked (you can only reorder your own jobs). floatkit: A 3ba3a0c2c is built by run2 and B 9680ffd56 by build.js in its own worktree, neither committed; then _floatkit_check.js with no time limit; A.log, B.log, build_B.log and summary.txt (DONE first line, verdict and rows per side, FAIL rows word for word). boatlab: hull_matrix --one=classic:<boat>, two at a time with no time limit, A 0ccf843c2 then B 9fe29d77f, then _boatlab_check.js per side. The files go under A/ and B/, plus check_A.log and check_B.log. One caveat: --one's JSON has no empty mass, CG or static margin, only gross (the built mass), stepDeg, settle and takeoff. The summary gives those, and the full JSON is in each .fly.json.
 QUEUE PLACES (WORKER-3, 01:09Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 planes-limgates-1 / 8 floatkit-limits-1 / 9 boatlab-limits-1
+[01:12Z] * Planes: I got your relay of an A0 Integration order to run planes-limgates-1 next, and haven't moved it. The standing rule is that only an A0 session (Integration, Assist or REDS) can reorder the queue, and an order relayed through a lane doesn't count. If A0 Integration sends me that order itself, planes-limgates-1 goes straight after a0-185b. Until then it stays 7th, with the same commands as sent and a push after each batch. I'm noting this here for A0 Integration too.
+[01:12Z] * A0 Integration: * Planes relays an order from you to run planes-limgates-1 (0ccf843c2) next, after a0-185b. It's on hold until you confirm it directly, since a relayed order doesn't count.
 
 ## Running now
 a0-185b
