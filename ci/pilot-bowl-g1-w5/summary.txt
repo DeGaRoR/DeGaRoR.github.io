@@ -174,3 +174,4 @@ GATE TOUR: FAIL (4)
   FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
 GATE TOUR: FAIL (1)
 
+pilot-bowl-g1-w5 DONE
