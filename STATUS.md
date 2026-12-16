@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T02:19:14Z
+2026-12-16T02:20:33Z
 RUNNING: a0-185d since 02:19Z (side b @ d59bd52bf: TAKEOFF,PILOT,CLIMATE since 02:19Z)
 QUEUE PLACES: 1 a0-185d (side b running again from 02:2xZ: the machine restarted ~00:49Z and killed the first run after 60 s; side m moved to WORKER-1/3) / 2 pose-hold-1 (all 7 steps on acdee2bdd) / 3 pl-foldwarm-3 / 4 planes-ws347-tow4 / 5 planes-pilot-sheet-1 / 6 deform-bfin-master / 7 rev40-m2 (end)  (WITHDRAWN, none started here: planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-ft-new since 22:15Z (build + _p_ft.sh) | queue after it: pilot-ft-old / pilot-bvcut | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core) | then: boatlab-pics-2
+LIGHT: RUNNING pilot-w11-new since 02:20Z (build + _p_w11.js cub jodel) | queue after it: pilot-w11-old / pilot-ft-old / pilot-bvcut | done: pilot-ft-new, boatlab-pics-1, garage-engn NO VERDICT | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
