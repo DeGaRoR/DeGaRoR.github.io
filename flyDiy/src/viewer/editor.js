@@ -679,17 +679,18 @@ function editorInit(api) {
         if (v !== null) vl.textContent = v;
         else {
           // ENGUNITS E1: ITS OWN COWL, OR ENGINE 1'S. "Its own" starts from the cowl it wears now (PT.unitOwn), then every
-          // cowl row below is this engine's; back to the same drops them. With no cowl on Engine 1 there is none to own yet
+          // cowl row below is this engine's; back to the same drops them. Engine 1 bare: the same is none, its own starts with
+          // the cowl on (the rows Engine 1's would have)
           const own = PT.unitOwns(P, p.unit), off = !+P.cowlOn;
           const pick = document.createElement('select'); pick.id = 'edUnitOwn'; pick.style.width = '100%';
-          [['0', 'the same cowl as ' + one], ['1', 'its own cowl']].forEach(([val, t]) => {
+          [['0', off ? 'no cowl, as ' + one : 'the same cowl as ' + one], ['1', 'its own cowl']].forEach(([val, t]) => {
             const o = document.createElement('option'); o.value = val; o.textContent = t; pick.appendChild(o); });
           pick.value = own ? '1' : '0';
-          pick.disabled = off;
-          if (off) pick.title = 'switch the cowl of ' + one + ' on first';
-          pick.onchange = () => { touched = true; PT.unitOwn(P, p.unit, pick.value === '1'); CU.syncSliders(); CU.build(); render(); };
+          pick.onchange = () => { touched = true; PT.unitOwn(P, p.unit, pick.value === '1');
+            if (off && pick.value === '1') P[PT.unitKey(p.unit, 'cowlOn')] = 1;
+            CU.syncSliders(); CU.build(); render(); };
           vl.appendChild(pick);
-          if (own && !off) {
+          if (own) {
             // ...and what it is: the nacelle's kinds, presets over the cowl rows below (PT.wearKind / wearWrites)
             const Q = PT.unitP(P, p.unit), wear = document.createElement('select'); wear.id = 'edUnitWear'; wear.style.cssText = 'width:100%;margin-top:.3em';
             PT.WEAR_KINDS.forEach(([val, t]) => { if (val !== 'none' && val !== 'cowl' && !PT.unitOffBody(u)) return;
@@ -3346,6 +3347,13 @@ function editorInit(api) {
   // G2760: a part marked `layerHome` answers first, assembly or not (the
   // Wings assembly carries the wing's own rows since 'Wing panels' merged
   // into it; without this an unnamed wing mesh would land on the struts)
+  // ENGUNITS E1: a further engine's own meshes answer to ITS part: 'edEng#k' is the k-th drawn engine (CAGE_ENG.units[k].list,
+  // the unit it is), 'edCowlU<i>' the cowl unit i has for itself. null = Engine 1's, or the aeroplane's shared ones
+  const unitPartOf = name => {
+    const m = /^ed(?:Eng#|(CowlU))(\d+)$/.exec(name || ''), E = window.CAGE_ENG;
+    const i = !m ? 0 : m[1] ? +m[2] : ((E && E.units && E.units[+m[2]]) || {}).list || 0;
+    return i > 0 && PT.partByKey['engine#' + (i + 1)] ? 'engine#' + (i + 1) : null;
+  };
   const layerDefault = key => {
     for (const p of PT.CAGE_PARTS)
       if (p.layer === key && p.layerHome) return p.key;
@@ -3398,6 +3406,8 @@ function editorInit(api) {
       if (z && PT.partByKey[z] && exists(PT.partByKey[z])) return z;
     }
     if (hit.section) return PT.sectionOwner[hit.section] || 'fuselage';
+    const up = unitPartOf(hit.name);
+    if (up) return up;
     for (const [re, key] of HIT_NAME)
       if (hit.name && re.test(hit.name) && PT.partByKey[key]) return key;
     return layerDefault(hit.layer);
@@ -4371,6 +4381,7 @@ function editorInit(api) {
       for (const s of (p.sections || [])) want.add(s);
       if (p.zone) zones.add(p.zone);
       if (p.layer && p.layer !== 'cage') layers.add(p.layer);
+      if (p.unit) layers.add('cowl');        // (ENGUNITS E1: the cowl it may have for itself)
       keys.add(p.key);
     }
     if (!zones.size) zones = null;
@@ -4386,6 +4397,8 @@ function editorInit(api) {
       for (let p = o; p && p !== layerRoot; p = p.parent) {
         const n = p.name || '';
         if (!n) continue;
+        const up = unitPartOf(n);
+        if (up) return up;
         for (const [re, key] of HIT_NAME) if (re.test(n)) return key;
       }
       return def;

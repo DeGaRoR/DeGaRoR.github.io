@@ -43,7 +43,11 @@ if (!EM || !EP || !CW || !EP.GROUPS) {
 }
 // CABIN-CRAFT, the FIREWALL RULE (_cage_cowl.js engineFaces): a cowled pusher - or a push-pull, whose aft unit is
 // one - stands on the pod's face whatever the block rows say
-const cowledPusherRow = P => (P.cowlOn == null || +P.cowlOn) && [1, 4].includes(Math.round(+P.engMount || 0));
+// (ENGUNITS E1: the push-pull's aft unit in its own look is cowled by its own rows)
+const cowledPusherRow = P => {
+  const m = Math.round(+P.engMount || 0), PT = window.CAGE_PARTS, Q = m === 4 && PT && PT.unitOwns(P, 1) ? PT.unitP(P, 1) : P;
+  return (Q.cowlOn == null || +Q.cowlOn) && [1, 4].includes(m);
+};
 
 // ---- ENGINE-DIALS B (9 Nov, A0's brief: "prop pitch has no control of its own: the Chinook flies the 'auto' pitch,
 // which the editor can't set; the seaplane pitch comes only through the Wipline float kit") ----------------------------
@@ -2009,7 +2013,7 @@ function engPlace(ctx, prev) {
     // tilt (ug.rotation), in the same frame - the aids draw the disc square to it
     let propAxis = null;
     if (pg) { const av = new THREE.Vector3(0, 0, 1).applyQuaternion(ug.quaternion); propAxis = [av.x, av.y, av.z]; }
-    unitOut.push({ kind: u.kind, aft: !!u.aft, exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
+    unitOut.push({ kind: u.kind, aft: !!u.aft, list: u.unit || 0, exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
                    at: [ug.position.x, ug.position.y, ug.position.z],
                    prop: pg ? { hub: propHub, R: 0.5 * Math.max(0.2, +CW.P.propD || 1.5), group: pg } : null,
                    propFit: null });

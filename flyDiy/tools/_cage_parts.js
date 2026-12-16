@@ -1611,6 +1611,8 @@ function unitP(P, i, over) {
   for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
   return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
 }
+// a further unit in a cowl of its own (its own look, its cowl on: Engine 1's when it does not say)
+const ownCowl = P => { for (let i = 1; i < ENG_UNITS_MAX; i++) if (unitOwns(P, i) && +unitP(P, i).cowlOn) return true; return false; };
 // "its own" starts from what is drawn now: every look row at Engine 1's value (null for one Engine 1 does not state); "same as Engine 1" drops the unit's keys
 function unitOwn(P, i, on) {
   if (!(i > 0)) return P;
@@ -1674,7 +1676,7 @@ const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
               engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts,
-              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, UNIT_KEY_RE,
+              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, UNIT_KEY_RE,
               WEAR_KINDS, wearKind, wearWrites, unitOffBody };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
