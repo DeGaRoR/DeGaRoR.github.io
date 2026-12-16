@@ -1,8 +1,24 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T09:59:44Z: W=$PWD; O=$W/ci/defaults2-1; mkdir -p $O; echo "STEP 1 A $(git rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s1_A_gfx.log 2>&1; e=$?; echo "STEP 1 A exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s1_A_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s1_A_gfx.log)"; exit $e
-=== CMD 2026-12-16T09:59:45Z: W=$PWD; O=$W/ci/defaults2-1; T=/workspace/wt-job-dflt2-b13; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 5841eaeb4c03895403b03f42834611076cd61d4d || { echo "ENV: 5841eaeb4 missing"; exit 2; }; echo "STEP 2 B $(git -C $T rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd $T/flyDiy && node tools/_gfx_check.js) > $O/s2_B_gfx.log 2>&1; e=$?; echo "STEP 2 B exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s2_B_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s2_B_gfx.log)"; git worktree remove --force $T 2>/dev/null; exit $e
-=== CMD 2026-12-16T10:00:01Z: W=$PWD; O=$W/ci/defaults2-1; echo "STEP 3 A with 4b0972afc's src/viewer/gfx_settings.js (FAIL expected), start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js; then git checkout -- src/viewer/gfx_settings.js"; git show 4b0972afc:flyDiy/src/viewer/gfx_settings.js > flyDiy/src/viewer/gfx_settings.js || { echo "ENV: 4b0972afc gfx_settings.js"; exit 2; }; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s3_A_live_gfx.log 2>&1; e=$?; (cd flyDiy && git checkout -- src/viewer/gfx_settings.js); d=$(git diff HEAD -- flyDiy/src | wc -l); echo "STEP 3 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s3_A_live_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s3_A_live_gfx.log) | gfx_settings.js put back: git diff HEAD -- src = $d lines"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit 0
+defaults2-1 final form (World): A = f112d672a (claude/preset-defaults-w), B = 5841eaeb4 (claude/preset-defaults-b-w, A + two preset rows), B in its own worktree. 1 A _gfx_check.js, no build; 2 B the same; 3 A with 4b0972afc's src/viewer/gfx_settings.js, then put back (FAIL expected); 4 A built (node flyDiy/tools/build.js, not committed), the 15 gates --jobs=1 --verbose; 5 A FRAMECOST alone; 6 B built, FRAMECOST,GFXLOOK,WATER,ROUNDTRIP. Counts and verdicts; no GATE line = NO VERDICT.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=0 2026-12-16T09:59:45Z
-=== CMD exit=1 2026-12-16T10:00:01Z
+STEP 1 A f112d672a no build, start 09:59:44: cd flyDiy && node tools/_gfx_check.js
+STEP 1 A exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+STEP 2 B 5841eaeb4 no build, start 09:59:58: cd flyDiy && node tools/_gfx_check.js
+STEP 2 B exit 1, 1 s | GATE GFX: FAIL | FAIL lines 1
+STEP 3 A with 4b0972afc's src/viewer/gfx_settings.js (FAIL expected), start 10:00:01: cd flyDiy && node tools/_gfx_check.js; then git checkout -- src/viewer/gfx_settings.js
+STEP 3 exit 1, 2 s | GATE GFX: FAIL | FAIL lines 4 | gfx_settings.js put back: git diff HEAD -- src = 0 lines
+
+======== s1_A_gfx.log: GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+
+======== s2_B_gfx.log: GATE GFX: FAIL
+# every FAIL line, word for word
+  FAIL USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+
+======== s3_A_live_gfx.log: GATE GFX: FAIL
+# every FAIL line, word for word
+  FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 17 rows of the player’s own) BUT current ground is "lean", the table says "v2c" | gamer ground is "far1", the table says "v2c" | laptop (far rocks and mud) is "none", the table says "plain" | potato (far rocks and mud) is "none", the table says "plain" | retro (far rocks and mud) is "none", the table says "lean" | current (far rocks and mud) is "none", the table says "lean" | gamer (far rocks and mud) is "none", the table says "full" | ultra (far rocks and mud) is "none", the table says "full"
+  FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT a new player: gamer far1 new classic auto, not gamer v2c new classic auto | a new pick of current: current lean, not current v2c | current saved at pv 12: current lean new classic auto, not current v2c new classic auto | current saved at pv 14: current lean new classic auto, not current v2c new classic auto | current saved at pv 15: current lean new classic auto, not current v2c new classic auto | a new pick of gamer: gamer far1, not gamer v2c | gamer saved at pv 12: gamer far1 new classic auto, not gamer v2c new classic auto | gamer saved at pv 14: gamer far1 new classic auto, not gamer v2c new classic auto | gamer saved at pv 15: gamer far1 new classic auto, not gamer v2c new classic auto | new fallen wood and full roads picked: gamer far1 new new full, not gamer v2c new new full | current saved at pv 16: current lean new classic auto, not current v2c new classic auto | current's old ground picked since: current lean new classic auto, not custom lean new classic auto | gamer saved at pv 16: gamer far1 new classic auto, not gamer v2c new classic auto | gamer's old ground picked since: gamer far1 new classic auto, not custom far1 new classic auto | every row of a gamer saved at pv 16: groundgamer, not gamer | current's words match its rows: false, not true | gamer's words match its rows: false, not true | far1 is the default again | lean far picked in the menu, next load: gamer far1 16, not custom far1 17
+  FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+
