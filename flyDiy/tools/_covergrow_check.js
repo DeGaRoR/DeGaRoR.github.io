@@ -18,11 +18,11 @@ const RING = argv.includes('--ring') ? argv[argv.indexOf('--ring') + 1] : null; 
 function stage(ringFile, game) {   // game: the game's own ground plants (trees_pack.js: every species, its densities and sizes, as boxes) and mixes - grassland, borders and forest by the strip
   const B = boot(), { THREE, ctx } = B, real = () => Number(process.hrtime.bigint()) / 1e6;
   // the clock: a frame's start plus the real time spent since (the budgets are real ms, the eye's speed is the gate's)
-  const CK = { base: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
+  const CK = { base: 1000, ft: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
     // (ledger: the rings share the frame's planting ms, as in the page; off, none)
-  ctx.performance = { now: () => CK.base + (real() - CK.at) * CK.slow };
-  ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.base : null; } };
-  const frame = dt => { CK.base += dt || DT; CK.at = real(); };
+  ctx.performance = { now: () => CK.still ? CK.base : CK.tick ? (CK.base += CK.tick) : CK.base + (real() - CK.at) * CK.slow };
+  ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.ft : null; } };
+  const frame = dt => { CK.base += dt || DT; CK.ft = CK.base; CK.at = real(); };   // (ft: the page's clock stands still within a frame, as the browser's)
   B.load(path.join('src', 'viewer', 'trees.js'));
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const mat = () => new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: THREE.DoubleSide });
@@ -125,7 +125,7 @@ function pops(T, o) {
   const cellOf = (n, k) => { const C = W.R[n].get().cell, x = Math.round(k / 1e7) / 1000, z = (k - Math.round(k / 1e7) * 1e7) / 1000; return Math.floor(x / C) + ',' + Math.floor(z / C); };
   for (const n of NM) res[n] = { prev: look(n), seen: new Set(), came: 0, late: 0, pop: 0, fell: 0, added: 0, frames: 0, worst: 0, d: [], age: [], jump: [] };
   for (const n of NM) for (const k of res[n].prev.keys()) res[n].seen.add(cellOf(n, k));
-  T.CK.slow = o.slow || 1; const slot = []; res.mb = 0; for (const n of NM) { res[n].miss = 0; res[n].tot = 0; res[n].plant = 0; res[n].block = 0; res[n].n = 0; }
+  T.CK.slow = o.slow || 1; T.CK.tick = o.tick || 0; const slot = []; res.mb = 0; for (const n of NM) { res[n].miss = 0; res[n].tot = 0; res[n].plant = 0; res[n].block = 0; res[n].n = 0; }
   for (let f = 1; f <= N; f++) { T.frame(o.dt); T.CK.ledger = true; W.eye(...at(f)); const t0 = process.hrtime.bigint(); W.update(); slot.push(Number(process.hrtime.bigint() - t0) / 1e6); T.CK.ledger = false;
     for (const n of NM) { const s = W.R[n].stat(); res[n].plant += s.plantMs || 0; res[n].block += s.blockMs || 0; res[n].n = Math.max(res[n].n, s.instances || 0); }
     for (const n of NM) { const r = res[n], now = look(n); let p = 0; const fresh = new Set();
@@ -135,8 +135,8 @@ function pops(T, o) {
       for (const k of fresh) r.seen.add(cellOf(n, k)); r.pop += p; if (p > 50) r.frames++; if (p > r.worst) r.worst = p; r.prev = now; }
     mark();
     // (after the look: the truth's rings share the grow's clock, and their planting moves it on by seconds)
-    if (f % Math.round(1000 / o.dt) === 0) { res.mb = Math.max(res.mb, mem(W).MB); T.CK.slow = 1; TR.eye(...at(f)); for (const n of NM) TR.R[n].replant(); TR.update(); TR.update(); for (const n of NM) { const q = against(drawn(T, W, n), drawn(T, TR, n)); res[n].miss += q.miss; res[n].tot += q.tot; } T.CK.slow = o.slow || 1; } }
-  T.CK.slow = 1; res.N = N; res.slot = slot; return res;
+    if (f % Math.round(1000 / o.dt) === 0) { res.mb = Math.max(res.mb, mem(W).MB); T.CK.slow = 1; T.CK.still = !!o.tick; TR.eye(...at(f)); for (const n of NM) TR.R[n].replant(); TR.update(); TR.update(); for (const n of NM) { const q = against(drawn(T, W, n), drawn(T, TR, n)); res[n].miss += q.miss; res[n].tot += q.tot; } T.CK.slow = o.slow || 1; T.CK.still = false; } }
+  T.CK.slow = 1; T.CK.tick = 0; res.N = N; res.slot = slot; return res;
 }
 const md = (a, p) => { if (!a.length) return '-'; const s = Float64Array.from(a).sort(); return s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1); };
 if (argv.includes('--pops')) {   // --pops [<ring.js> ...]: the table, at the game's budgets, gamer (no lawn), 30 and 18 frames a second (no verdict)
@@ -149,11 +149,17 @@ if (argv.includes('--pops')) {   // --pops [<ring.js> ...]: the table, at the ga
 }
 console.log('GATE COVERGROW');
 {
-  // late plants grow (the user at take-off speed, 10 Dec): 25 m/s at 18 frames a second on a machine half as fast, where the planting runs
-  // late (late: the fade already showed the plant's place over POP when it came; a run with none proves nothing)
-  const r = pops(stage(), { v: 25, dt: 55, slow: 2, secs: 8 });
-  ok(r.grass.late > 100, '25 m/s: the field\'s planting does run late here', r.grass.late + ' plants');
-  for (const n of ['cover', 'grass']) { const q = r[n]; ok(q.n > 1000 && q.pop <= 20, '25 m/s, late: no plant of the ' + n + ' appears whole', q.pop + ' popped, the most in a frame ' + q.worst); ok(q.fell <= 20, '...and a rebuilt block starts no grow again (' + n + ')', q.fell + ' shrank'); }
+  // late plants grow (the user at take-off speed, 10 Dec): 25 m/s at 18 frames a second, where the planting runs late (late: the fade
+  // already showed the plant's place over POP when it came; a run with none proves nothing). THE GATE MAKES IT LATE ITSELF (A0 REDS, 15 Dec): on
+  // real milliseconds, at half speed, the same tree came out red or green by the machine it ran on (0 to 20632 late plants on one tree). Now every look at
+  // the clock costs a fixed TICK ms, so the same cells wait in the same frames on every machine. The sweep, late plants in 8 s: the field 0 at
+  // 0.25 ms, 67068 at 0.35, 120714 at 0.5, 13089 at 0.75, 0 from 1 on (nothing is planted in time to be seen); the cover 0 up to 0.75, 90 at 1
+  // and 1.5, 86 at 2.5. So each ring has its own run and cost, and the cover twice the time, for its line to stay over 100 as the field's.
+  // A ring that comes to look at its clock more or less often moves these: the first row of each says so, and the sweep is read again
+  for (const [n, tick, secs] of [['cover', 1.5, 16], ['grass', 0.5, 8]]) {
+    const q = pops(stage(), { v: 25, dt: 55, tick, secs })[n];
+    ok(q.late > 100, '25 m/s: the ' + (n === 'grass' ? 'field\'s' : 'cover\'s') + ' planting does run late here', q.late + ' plants; bare against a fresh planting ' + pc(q.miss, q.tot));
+    ok(q.n > 1000 && q.pop <= 20, '25 m/s, late: no plant of the ' + n + ' appears whole', q.pop + ' popped, the most in a frame ' + q.worst); ok(q.fell <= 20, '...and a rebuilt block starts no grow again (' + n + ')', q.fell + ' shrank'); }
 }
 console.log('GATE COVERGROW: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
