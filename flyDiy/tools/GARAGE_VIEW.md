@@ -146,6 +146,11 @@ frame at that size (it grows with the pixels); a scene is 10-13 MB to download, 
   `playerAcquire` writes it, WITHOUT the price book (the career's `econShellPrice` is not in the sandbox page).
 - NEVER EDIT A SLOT SCRIPT WHILE IT RUNS (bash reads it as it goes), and a waiter started before a queue script changed
   keeps the old one: kill it by its own PID tree and start it again.
+- NO LAYER OF THE SCENE MAY LIE UNDER THE ROOM'S FLOOR AND COUNT ON THE FLOOR TO HIDE IT. A see-through layer with a
+  polygonOffset wins over a floor a few mm or 1 cm above it, at a floor's angle: the hangar's outdoor shadow and the apron's
+  near picture were both painted over the floor INDOORS (the user, 16 Dec 2026: "the ground looks really dark here"). Cut it
+  along the room's floor when the scene is built (garage_view.js `roomFloor`, `shadowShape`, `cutFloor`); GATE GARAGEVIEW
+  4d and 4e measure both. Judge it in the sun and 60 s after opening: the scene stands only once it has loaded.
 
 ## 4. When the world changes
 

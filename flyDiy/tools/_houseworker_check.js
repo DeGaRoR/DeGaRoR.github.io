@@ -38,6 +38,10 @@ const argv = process.argv.slice(2);
 const arg = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
 
 // the finish's uniform sets (the ones a build or a finish writes: premises_build.js uniGroups' top level)
+// (the gate's own tag on a finish's materials is a SYMBOL: the finish holds its materials, so under a plain key userData was a
+// circle, and the premises' tick, which signs each material by its userData's keys to merge the near town (render_premises
+// matSig), walked it for ever - REDS 16 Dec. Object.assign still copies it; Object.keys and JSON do not see it)
+const HWF = Symbol('houseworker finish');
 const finGroups = F => { const out = []; for (const k of ['SHADE_U', 'GLASS_U', 'SMOKE_U', 'GROUND_U']) { if (F[k]) out.push([k, F[k]]); if (F.HF && F.HF[k]) out.push(['HF.' + k, F.HF[k]]); } return out; };
 // ---- the digest of what an entry stands in the scene ----------------------------------------------------------------
 function digestEntry(W, h, detail) {
@@ -51,7 +55,7 @@ function digestEntry(W, h, detail) {
     H.update('m:' + m.type + '|' + (m.name || '') + '|' + [m.side, m.transparent, m.opacity, m.alphaTest, m.depthWrite, m.roughness, m.metalness, m.vertexColors, m.polygonOffset].map(num).join(','));
     if (m.color) H.update('c' + m.color.getHexString());
     for (const k of Object.keys(m.userData || {}).sort()) { const g = m.userData[k]; if (g && typeof g === 'object') for (const n of Object.keys(g).sort()) { const u = g[n]; if (u && typeof u === 'object' && 'value' in u) { const v = u.value; H.update(k + '.' + n + '=' + (typeof v === 'number' ? num(v) : v && v.toArray ? v.toArray().map(num).join(',') : typeof v)); } } }
-    const F = m.userData && m.userData.__hwF;
+    const F = m.userData && m.userData[HWF];
     if (F && !seenF.has(F)) { seenF.add(F); for (const [g, U] of finGroups(F)) for (const n of Object.keys(U).sort()) { const u = U[n]; if (u && typeof u === 'object' && 'value' in u) { const v = u.value; H.update('F' + g + '.' + n + '=' + (typeof v === 'number' || typeof v === 'boolean' ? num(v) : v && v.toArray ? v.toArray().map(num).join(',') : typeof v)); } } }
   };
   const obj = o => {
@@ -104,7 +108,7 @@ async function child(mode, idbDir, outFile) {
   // a call made while the page builds an entry itself (a HANGAR_GEN barrier, a miss: render_premises FLYDIY_HW_HERE) is kept apart
   const count = k => { if (WIN && WIN.FLYDIY_HW_HERE) k += '@here'; const s = calls[step] || (calls[step] = {}); s[k] = (s[k] || 0) + 1; };
   const wrap = (o, k, name) => { if (!o || typeof o[k] !== 'function' || o[k].__hw) return; const f = o[k]; o[k] = function () { count(name); return f.apply(this, arguments); }; o[k].__hw = true; };
-  const tagF = (G, W) => { if (!G || typeof G.makeFinish !== 'function' || G.makeFinish.__hwF) return; const mk = G.makeFinish; G.makeFinish = function () { const F = mk.apply(this, arguments); if (F && F.MAT) for (const k of Object.keys(F.MAT)) { const m = F.MAT[k]; if (m && m.userData) m.userData.__hwF = F; } return F; }; G.makeFinish.__hwF = true; };
+  const tagF = (G, W) => { if (!G || typeof G.makeFinish !== 'function' || G.makeFinish.__hwF) return; const mk = G.makeFinish; G.makeFinish = function () { const F = mk.apply(this, arguments); if (F && F.MAT) for (const k of Object.keys(F.MAT)) { const m = F.MAT[k]; if (m && m.userData) m.userData[HWF] = F; } return F; }; G.makeFinish.__hwF = true; };
   const t0 = Date.now();
   const hooks = {
     afterScript(name, P) {
@@ -134,7 +138,11 @@ async function child(mode, idbDir, outFile) {
   // snapshot waits for every holder's (120 virtual s at most; the entries still pending are named)
   const airPending = () => [...R.houses].filter(([, h]) => h.isObject && h.plot && h.plot.rec && h.plot.rec.kind === 'aircraft' && h.grp && h.grp.parent && !(h.grp.userData.obst || []).length).map(([id]) => id);
   const airT0 = W.performance.now();
-  await P.until(() => !airPending().length, 120000);
+  // ...and it is the PREMISES' TICK that registers them (tickPost: hitPendingStep, one a tick), which the page leaves alone in
+  // the shed, where the loading ends: NOTHING TICKS THE WORLD IN THE SHED (GATE ROUNDTRIP holds it). Waiting alone therefore
+  // waited for nothing (120 virtual s, four or five of them still pending in every child; af_park1 in or out by the clock
+  // of its load, so cold / warm / partial differed from local there). So the gate gives the ticks a flight's first frames would
+  await P.until(() => { if (airPending().length) R.tick(0); return !airPending().length; }, 120000);
   out.airWait = { pending: airPending(), ms: Math.round(W.performance.now() - airT0) };
   const DET = !!process.env.HOUSEWORKER_DETAIL;
   for (const [id, h] of R.houses) out.entries[id] = { d: DET ? digestEntry(W, h, true).d : digestEntry(W, h), parts: DET ? digestEntry(W, h, true).parts : undefined, kind: h.plot && h.plot.isItem ? 'item' : h.plot && h.plot.isFence ? 'fence' : h.plot && h.plot.isObject ? 'object' : h.plot && h.plot.isPark ? 'park' : 'house', failed: !!h.failed };
@@ -217,6 +225,7 @@ function verdict(res, ok) {
     if (L && L.obst && C.obst) {
       const ids = Object.keys(L.obst).sort(), bad = ids.filter(id => C.obst[id] !== L.obst[id]);
       ok(!bad.length, m + ': G844 every entry has the obstacles of the page own build (' + (ids.length - bad.length) + ' / ' + ids.length + '; ' + JSON.stringify(C.hit) + ' vs local ' + JSON.stringify(L.hit) + (bad.length ? '; differ: ' + bad.slice(0, 6).join(', ') : '') + '; parked aeroplanes waited ' + (C.airWait ? C.airWait.ms : '?') + ' / local ' + (L.airWait ? L.airWait.ms : '?') + ' ms' + ((C.airWait && C.airWait.pending.length) || (L.airWait && L.airWait.pending.length) ? ', STILL PENDING ' + JSON.stringify([(C.airWait || {}).pending, (L.airWait || {}).pending]) : '') + ')');
+      if (m === 'cold') ok(!(L.airWait && L.airWait.pending.length) && !['cold', 'warm', 'partial'].some(k => res[k] && res[k].airWait && res[k].airWait.pending.length), 'every parked aeroplane registered its obstacle once the premises ticked (still pending: ' + JSON.stringify(['local', 'cold', 'warm', 'partial'].filter(k => res[k]).map(k => k + ' ' + ((res[k].airWait && res[k].airWait.pending) || []).join(' '))) + ')');
       if (m === 'cold') ok(C.hit && C.hit.base > 0, 'cold: G844 the worker rasterised the bags, the page only its props (' + (C.hit ? C.hit.base : 0) + ' over the worker raster, ' + (C.hit ? C.hit.walk : 0) + ' whole walks)');
     }
     const town = sumCalls(C.calls, /:town$/), all = sumCalls(C.calls);
