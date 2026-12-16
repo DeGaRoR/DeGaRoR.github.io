@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T06:07:30Z)
+# WORKER-3 status (2026-12-16T06:41:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -783,9 +783,15 @@ QUEUE PLACES (WORKER-3, 05:24Z): running pilot-least-g2 / 1 pl-mirover-1 / 2 pl-
   - "the game's flight" rows for the Cub, the C172 and the float Cessna.
   Also 118 INFO rows "(not on this tree: ISLAND-TOUR) would FAIL ...". All rows word for word are in summary.txt. WS109 is running (3 of its 4 shards). Then UNIFY and TOUR rerun on master 008d91cf1 into m/, plus WS109 if it's red.
 [06:07Z] * Pilot: pilot-least-g2 b is done (pushed): WS109 PASS (4 shards), UNIFY FAIL (4/4 shards), TOUR FAIL (shards 0-2; 3 PASS). The master run started at 06:07Z on 008d91cf1: run_gates --no-build --only=UNIFY,TOUR, into m/, with a push after each result. TOUR took about 33 min on b.
+[06:41Z] * Pilot: pilot-least-g2 DONE and PUSHED (06:41:38Z; summary.txt starts with DONE; master's log in m/).
+  Master 008d91cf1 (no build) against b 37972fc95:
+  - UNIFY FAIL on all 4 shards on BOTH sides, with the same 5 rows word for word (the STRIP rows for the Cub / archetype cub HOME>tw_ski, and TAIL for the C172 list:50). So none of UNIFY's rows comes from the branch.
+  - TOUR FAIL on both sides: m shards 0 FAIL (2), 1 FAIL (4), 2 FAIL (1), 3 PASS; b's shard 0 had FAIL (3). The one row ONLY on b is "the user's Cub w2 > HOME: turned round on the ground before the roll (a one-way strip) (0 deg)". The other rows are on both sides: the roll began at the hold or nearer the end (b 494.7 m, m 513.7 m; the hold 110 m in), the C172 w3 > tw_ski crash (a fus member broke; 2 of 4 legs), and the three "the game's flight" rows.
+  - WS109 PASS on b, so no master run.
+QUEUE PLACES (WORKER-3, 06:41Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 floatkit-limits-1
 
 ## Running now
-pilot-least-g2
+pl-mirover-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -802,14 +808,13 @@ pilot-least-g2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-mirover-1 - a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f (a96a7ae8d)
-16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
+16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1000,6 +1005,7 @@ pilot-least-g2
 | planes-limgates-1 | 7cdaea7e5 | claude/ci-results-planes-limgates-1 |
 | planes-limgates-1x | d0c3b2624 | claude/ci-results-planes-limgates-1x |
 | boatlab-limits-1 | 7cdaea7e5 | claude/ci-results-boatlab-limits-1 |
+| pilot-least-g2 | 37972fc95 | claude/ci-results-pilot-least-g2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
