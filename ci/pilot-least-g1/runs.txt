@@ -4,3 +4,4 @@ ALTIPORT|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
 DESTTO|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
 STORY|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=STORY
 MISSIONFEAS|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
+ONEWAYLAND|running|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=ONEWAYLAND
