@@ -138,7 +138,7 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
   const few = dots([4160, 1271], 4e-5), o = run([4160, 1271], few, { n: 600, over: () => true }); verdict(caps(o, 40) === 560, `over the water the switch does nothing: ${caps(o, 40)} captures of 560 frames`);
   const sh = run([4160, 1271], few, { n: 900, over: i => i < 600 && i % 40 < 20 }); verdict(caps(sh, 40) >= 560 && flips(sh.slice(0, 660)) === 0 && flips(sh) === 1 && caps(sh, 720) === 0, `along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (${flips(sh.slice(0, 660))} changes), then goes once (captures from 4 s after the last crossing: ${caps(sh, 720)})`);
   // 8: the box says water under the eye (the plane), the caller says it is dry land; then over the lake itself from frame 400 on
-  const bx = run([4160, 1271], few, { n: 600, over: () => true, real: () => false }), bo = run([4160, 1271], few, { n: 900, over: () => true, real: i => i >= 400 });
+  const bx = run([4160, 1271], few, { n: 600, over: () => true, real: i => i < 1 }), bo = run([4160, 1271], few, { n: 900, over: () => true, real: i => i >= 400 });
   const nb = run([4160, 1271], few, { n: 600 }), same = bx.every((v, i) => v[0] === nb[i][0] && Math.abs(v[1] - nb[i][1]) < 1e-9);
   verdict(same && caps(bx, 160) < 60, `in a lake's box but on dry land, a few dots in view: frame for frame as with no box at all (${caps(bx, 40)} captures of 560, ${caps(bx, 160)} past the first 5 s; ${caps(o, 40)} when the box counted as water)`);
   verdict(caps(bo, 410) === 490 && bo.slice(420).every(v => v[1] >= 0.999), `from there over the lake itself: whole within 20 frames and captured every frame (${caps(bo, 410)} of 490)`);
