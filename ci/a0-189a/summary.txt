@@ -1,0 +1,66 @@
+job a0-189a @ 259a9552f1052ef4f922eac35e5402a97d9febe1 — PARTIAL: step 1 11 PASS, 2 FAIL (UISMOKE, PARTS); step 2 running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-189a PARTIAL: step 1 done on b: 11 PASS, 2 FAIL (UISMOKE, PARTS), from each gate's own GATE line. Step 2 (ENGUNITS whole, direct, no timer) running since 06:24:34Z; then step 3 (FRAMECOST --jobs=1), step 4 (UISMOKE and PARTS, and any other red, alone on m).
+b = 259a9552f1052ef4f922eac35e5402a97d9febe1 + node flyDiy/tools/build.js (06:09:30Z-06:09:33Z rc 0), NOT committed, never pushed: build d2c515114aff (committed files were e1f139c5bed2; the build changed dev.html, index.html, sw.js, version.json). m = 3edb8d736f5531ae4022bf75644fdcc86191d565, no build: committed build e1f139c5bed2, git status clean.
+Step 1 (b): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SIMDIVERGE,FLIGHTREC,EDBUGS,PARTS,HISTORY,SAVE,JOIN,COWL,ENGID,ENGDRAWN,UISMOKE,BOOT,GARAGEFIRST, 06:09:34Z-06:24:34Z, rc 1, alone. Full log: s1_gates_b.log.
+The gates' own lines, word for word:
+GATE FLIGHTREC: PASS
+GATE UISMOKE: FAIL
+GATE BOOT: PASS
+GATE GARAGEFIRST: PASS
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+GATE HISTORY: PASS
+GATE COWL: PASS
+GATE JOIN: PASS
+GATE ENGID: PASS
+GATE SAVE: PASS
+GATE SIMDIVERGE: PASS
+GATE PARTS: FAIL
+GATE ENGDRAWN: PASS
+Every FAIL row, word for word:
+ PARTS:
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+ UISMOKE: no FAIL row. Its section ends, word for word, with these lines (no error message is printed; the caret stands under 'new THREE.Sphere()'):
+    app.js:22217
+      const gcV = new THREE.Vector3(), gcW = new THREE.Vector3(), gcB = new THREE.Vector2(), gcS = new THREE.Sphere();
+                                                                                                   ^
+    
+    GATE UISMOKE: FAIL
+    (exit code 1)
+ (UISMOKE's whole section is in s1_gates_b.log.)
+
+==== s0_build_b ====
+(no gate sections: probe output, see the log)
+
+==== s1_gates_b ====
+FLIGHTREC      PASS
+UISMOKE        FAIL   ((exit code 1))
+BOOT           PASS
+GARAGEFIRST    PASS
+EDBUGS         PASS
+HISTORY        PASS
+COWL           PASS
+JOIN           PASS
+ENGID          PASS
+SAVE           PASS
+SIMDIVERGE     PASS
+PARTS          FAIL   ((exit code 1))
+ENGDRAWN       PASS
+
+counts: PASS 11, FAIL 2, NO VERDICT 0, SKIP 0, total 13
+
+---- UISMOKE (FAIL): every line with FAIL, word for word ----
+GATE UISMOKE: FAIL
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+==== s2_engunits_b ====
+(still running)
+
