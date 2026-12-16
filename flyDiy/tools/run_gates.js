@@ -225,6 +225,10 @@ const GATES = [
   // reveal): every land start in applyRoute is seated (seatOnGround); the cub and the c172 at w6 (no stand), w3 (sloped)
   // and w15 stand 0-2 cm over their ground, on the strip's heading, and do not move in the first second (~30 s)
   { id: 'SPAWNSEAT', file: '_spawnseat_check.js', tier: 'core', wall: 90 },
+  // 182c (15 Dec, the user's 1660 logs): the page and the physics worker put the aeroplane in the same place to the bit - every
+  // land strip x (spawn, stand, parking, line-up) x (cub, c172, ls4, etrainer), the amphibian on the water; else the flight
+  // drops to the main thread (181 did, at every start at another strip). The page's, the link's and the host's own text
+  { id: 'SIMWORKER-START', file: '_simworker_start_check.js', tier: 'core', wall: 45 },
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
@@ -767,6 +771,10 @@ const GATES = [
   // cutter's (raster-compared), every row absent at default, the official builds unchanged and saved back byte for
   // byte, the placement and the sides, the draw on a recording canvas, the lazy file; --selftest
   { id: 'LIVERYSTICKERS', file: '_liverystickers_check.js', tier: 'core', wall: 60 },
+  // THE STROKE (LIVERY-STROKE, 14 Dec): the kit's line that narrows, turns a corner (sharp outside, rounded inside) and
+  // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
+  // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 64
+  { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
   // THE WEATHERING (G345): the module's GLSL rules, its tables, its load order
   { id: 'WEATHER', file: '_weather_check.js', tier: 'core' },
   // THE SURFACE FIELD (G66): the coordinate AEROSKIN tiles and structures on

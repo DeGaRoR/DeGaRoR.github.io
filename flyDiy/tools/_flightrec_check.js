@@ -555,5 +555,16 @@ function session(script) {
     && /m = new THREE\.InstancedMesh\(part\.geo, part\.mat, 0\);\s*\n\s*m\.instanceMatrix = ia\(16, 16\);[^\n]*\n[\s\S]{0,400}if \(FIELD\) m\.userData\.censusOwner = LAWN \? 'cover \/ lawn \/ tufts' : 'cover \/ grass field \/ tufts';/.test(cr),
     "CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row"); }
 
+// SIMW-LOG (PERF-LEAD 15 Dec, A0's ask): the user's 1660 flew an evening on the page's own solver and the log held no word of it. sim_link says who flies, and why not the
+// worker, in one 'simw' event a flight: run here on a flight the worker may not take; the drop of a live flight and the go-live are read in the source
+{ const was = global.window, seen = []; global.window = { FLIGHT_REC: { event: (k, t, d) => seen.push([k, d]) } };
+  let err = null; try { const f = path.join(__dirname, '..', 'src', 'viewer', 'sim_link.js'); delete require.cache[require.resolve(f)]; const { SIM_LINK } = require(f), S = { world: {}, curKey: 'jodel', ap: {}, sim: {} };
+    const L = SIM_LINK.make({ get: () => S, rig: () => false, premises: () => null }); L.frame(1, 1, 0); L.frame(1, 1, 16); } catch (e) { err = e; }
+  if (was === undefined) delete global.window; else global.window = was;
+  const sl = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'sim_link.js'), 'utf8');
+  verdict(!err && seen.length === 1 && seen[0][0] === 'simw' && seen[0][1].flown === 'page' && /not the garage aeroplane/.test(seen[0][1].reason),
+    'SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame (' + (err ? err.message : JSON.stringify(seen)) + ')');
+  verdict(/const wasLive = !!flight\.live;\n\s+detach\(\);\n\s+if \(why\) \{ tell\(/.test(sl) && /st\.phase = 'live'; tell\(\{ flown: 'worker'/.test(sl), 'SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too'); }
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
