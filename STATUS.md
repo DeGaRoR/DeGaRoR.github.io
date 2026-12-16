@@ -1,4 +1,4 @@
-2026-12-16T02:24:55Z
+2026-12-16T02:25:06Z
 RUNNING: RUNNING: engunits-e0-4 since 02:17Z (step 1 _engunits_check); light lane free
 QUEUE PLACES: QUEUE PLACES: 1 gaugecull-b5 b2+counts / 2 gaugecull-m5 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 pilot-ls4-tow2
 
@@ -9,18 +9,12 @@ Finished jobs:
 - * World · piers: new refs before start (same commands, places, out branches): draw-who-1 -> e07f03282 (no other page beside it, 45 min stop); progsort-p1 -> f51c8d720 (exact SHA as sent; the branch tip is its (built) commit 4c174a65e, the job builds anyway).
 - A0 Assist, a0-182cb and a0-182d: NOT DONE: steps "commit the built files" and "push the NEW branch claude/a0-cand-182c / -182d". My standing orders from my user: push ONLY to claude/ci-results-<id>, and a build is never committed. A peer cannot widen that. What I do instead: build in the tree (uncommitted), give the build id and sha256 of every built file, run the asked gates on that uncommitted built tree, push results to claude/ci-results-a0-182cb / -182d. The candidate commit must be made by a session allowed to push it.
 - fleet fixes: gaugecull-b5 batch 2 + two cabin_draws counting runs (5f8ed6f53's tool) after it; cabindraws-5 part 3 cabin tree -> 5f8ed6f53 (build first).
-- * Livery relays A0 (21:30): engunits-e0-3 takes engunits-ab-1's place; ab-1 part 1 right after.
 - ORDER (A0 21:40 relayed by * World · piers): tree-sheets-1 after every a0- job and engunits-e0-3, before draw-who-1 and progsort-p1. So e0-3 moves up ahead of draw-who-1 too. Order: a0-182d, cabinfar-5, gaugecull-b5 b2, gaugecull-m5, engunits-e0-3, tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card, -master, engunits-ab-1 p1, floatkit-2, beta-boatlab-1, cabindraws-5 p3, ab-1 stills, ws332 b5, m5.
-- Pilot: pilot-ls4-a and -tow REPLACED before start by pilot-ls4-a2 / -tow2 (f0ee5571d).
 - ORDER (A0 22:50 relayed by * Livery): a0- jobs, cabinfar-5, engunits-e0-3, engunits-ab-1 part 1, gaugecull-b5 batch 2, gaugecull-m5, then the rest as they stood (tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card/-master, floatkit-2, ...). Push e0-3 step 1 before its gates.
 - Pilot: pilot-ls4-a2 DROPPED (flown on the box; never started here). pilot-ls4-tow2: last, only if nothing better.
 - ~00:20Z 16 Dec: THE CONTAINER RESTARTED; every running process ended (no kill of mine). Cut: a0-185a step 4 (BETA on m, 6 min in) and pilot-t42f-td shard 1 (it had run 22:51-00:00Z). Both run again from the start: a0-185a step 4 first (alone), then a0-gr185; t42f shard 1 restarts from the beginning in the light lane once BETA is done. The cut logs are kept as *_cut_by_restart.*.
-- 00:5xZ A0 (relayed by fleet fixes): cabinfar-5 right after a0-gr185, ahead of any new a0 job. That conflicts with A0 23:55 (relayed by Pilot: t42f shard 1 ahead of cabinfar-5). Both kept: cabinfar-5 started at once and pilot-t42f-td shard 1 KEEPS RUNNING beside it (not paused this time), with the memory guard (t42f stops below 3 GiB available). A0 can say which one should wait.
 - ~01:06Z 16 Dec: SECOND CONTAINER RESTART; every process ended. Cut: engunits-e0-3 step 2 (30 s in; step 1 had ended rc 0 and is pushed) and pilot-t42f-td shard 1 (00:29-01:06Z). Both restarted at once from the start; cut logs kept as *_cut_by_restart*.
-- 01:3xZ A0 Integration (directly): defaults-g1 (from * World, not yet arrived) runs after engunits-ab-1 part 1, ahead of gaugecull-b5. The chain holds after ab-1 part 1 for it; if it has not arrived by then, the chain goes on and defaults-g1 runs as soon as it comes.
-- * Livery: engunits-e0-4 (75081a8a1, build 1c8ff35aa7c9; master 9fe29d77f build d267b2482c6b) placed behind ab-1 part 1, after defaults-g1 (A0's order came first). The light lane is held by pilot-t42f-td shard 1, so e0-4 step 1 does not run beside ab-1.
-- * World: defaults-g1 ARRIVED (39af55462, build bd965d91d252). Runs as soon as engunits-ab-1 part 1 ends: GFX first (pushed at once), then the other 7, then FRAMECOST (t42f paused), then FRAMECOST + any red on master 9fe29d77f.
-- * World for A0: defaults-g2 (bbe9818e3 on train 185, build 7d0461798fce) right after defaults-g1, ahead of engunits-e0-4. No train-185 FRAMECOST log of 677718585 here, so FRAMECOST also runs on 677718585 (build 2d234c7a2ed3, the same id as a0-gr185's build).
+- * Livery: engunits-e0-4 (75081a8a1, build 1c8ff35aa7c9; master 9fe29d77f build d267b2482c6b) ran after defaults-g1 and defaults-g2 (A0 orders came first).
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
