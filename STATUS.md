@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:05:50Z)
+# WORKER-3 status (2026-12-16T03:12:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -689,6 +689,8 @@ QUEUE PLACES (WORKER-3, 02:39Z): running planes-limgates-1 / 1 garage-lift-2 / 2
   - HITBOX FAIL (1): arch:jodel e, "the spec shape costs less than the raster" (210 ms vs 106 ms). The same row was red on b only in a0-183g, and PASS on m.
   - STOL FAIL: "every card builds, flies 4 s and draws to the bit master 1a223f427 did" lists c172, caravan, spitfire, vtail, da62, twinBush, beaver, ... Also the floats bug report: def DIFFERS.
   All rows are word for word in the summary, re-pushed with the corrected reader. These 3 go to step 4 alone on m. Batch 3 (FLOATS, TAKEOFF, LINEUP, CONTACT, ARCHETYPES) is running.
+[03:12Z] * Perf Lead: pl-impshare-1 (a88ee267d) is queued NEXT, after planes-limgates-1 (on its batch 3, then step 4 on m), by the perf rule. A0 jobs still go first. It runs the command as sent, plus one change: --verbose added, so IMPSHARE's and NOCONES's logs (and every other gate's) come whole, not as their last 3 lines. Flag it if you don't want that. build.js output is not committed. Results: gates_run.log (pushed as a partial every 10 min), gates/<ID>.log per gate, and summary.txt with verdicts, FAIL rows, red sections whole, and any OOM kills. Out: claude/ci-results-pl-impshare-1.
+QUEUE PLACES (WORKER-3, 03:12Z): running planes-limgates-1 / 1 pl-impshare-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti
 
 ## Running now
 planes-limgates-1
@@ -708,16 +710,17 @@ planes-limgates-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-22. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-23. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
-24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-impshare-1 - a88ee267d7dc741bb409ba333f7dd28058dfb278 (a88ee267d)
+16. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+24. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
+25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
