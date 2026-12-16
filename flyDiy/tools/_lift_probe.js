@@ -25,7 +25,7 @@ async function lift(o) {
   const wait = p => { const c = clk(); if (p && p === stuckP && !stuckUsed) { stuckUsed = c.t; at.set(p, c.t + 3000); }
     const r = at.get(p); if (r > c.t) { const ms = r - c.t; c.t = r; waits.push({ t: r, ms, inR: inR > 0 }); } };
   const glWrap = gl => { const W1 = (name, i) => { const f = gl[name]; return function () { wait(arguments[i || 0]); return f.apply(gl, arguments); }; };
-    const own = { shaderSource: (s, t) => { src.set(s, /SHADER_NAME MeshDepthMaterial/.test(t)); return gl.shaderSource(s, t); }, attachShader: (p, s) => { if (src.get(s)) depthP.add(p); return gl.attachShader(p, s); },
+    const own = { shaderSource: (s, t) => { src.set(s, /SHADER_TYPE MeshDepthMaterial/.test(t)); return gl.shaderSource(s, t); }, attachShader: (p, s) => { if (src.get(s)) depthP.add(p); return gl.attachShader(p, s); },
       linkProgram: p => { const i = free.indexOf(Math.min(...free)), t = Math.max(free[i], clk().t) + o.link; free[i] = t; if (o.stuck && !stuckP && inFlush && depthP.has(p)) { stuckP = p; free[i] = t - o.link; at.set(p, Infinity); } else at.set(p, t); links++; return gl.linkProgram(p); },
       getProgramParameter: (p, q) => { if (q === DONE) return !(at.get(p) > clk().t); wait(p); return gl.getProgramParameter(p, q); },
       useProgram: p => { if (p) wait(p); return gl.useProgram(p); } };

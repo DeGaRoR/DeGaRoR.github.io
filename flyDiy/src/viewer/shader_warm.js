@@ -231,6 +231,9 @@ var PROG_WARM = (() => {
         const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
         const e = pend.get(key);
         if (e) {
+          // (the driver may be done before compileAsync's poll, every 10 ms, says so: ask the program itself. The shadow store takes its casters
+          //  out as soon as the copy's program is ready: the copy held one more frame was a frame with no stored shadow)
+          if (!e.done && opt.kinds && !dkey) { const p = props.get(material).currentProgram; if (p && typeof p.isReady === 'function' && p.isReady()) { e.done = true; G.stats.ready++; } }
           if (!e.done) { G.stats.held++; G.heldNow++; if (!scene && !(object.userData && object.userData.shedShadowCopy)) G.heldShadow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
           pend.delete(key);
         } else if (dkey ? newKind(material, dkey) : props.get(material).programs === undefined) {
