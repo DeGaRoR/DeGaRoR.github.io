@@ -1,0 +1,14 @@
+a89b2a59f, node flyDiy/tools/build.js run in the worktree; these files are NOT put in the branch (WORKER-1's standing rule from A0: never commit built files you regenerate). Check a local build against these:
+flyDiy/index.html 21452709 bytes sha256 7d59fa57f5b2bdc37f09eb0aeef23ce7f64bc0bda28cb652f2501750d8c68615
+flyDiy/dev.html 155019 bytes sha256 1fd0592eb7a347824d8437ecff28665d3e7bfe0063fcbc8192363283f7608d91
+flyDiy/sw.js 40321 bytes sha256 52ac22415427432132415e36f6ab6e1bc764388cfa1cf5601b2fdf78f8da9464
+flyDiy/version.json 59 bytes sha256 9a017fd5ecb80b48ff6272e56d0650cfc441c93b68cefd49525ca4f7c3e3ddbd
+flyDiy/tools/flight_core.js 5327095 bytes sha256 378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e
+
+git status of the build:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
+{"build":"5f73a3b4b711","date":"2026-12-16T08:14:51.223Z"}

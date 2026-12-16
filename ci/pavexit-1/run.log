@@ -1,0 +1,11 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5198.0 KB), index.html (20932.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 5f73a3b4b711 (492 named inputs), 2781 ms
+=== build exit=0
+=== CMD 2026-12-16T08:14:51Z: W=$PWD; O=$W/ci/pavexit-1; mkdir -p $O; echo "STEP 1 built files (NOT committed, standing rule): sizes and sha256 in built_files.txt $(date -u +%T)"; { echo "a89b2a59f, node flyDiy/tools/build.js run in the worktree; these files are NOT put in the branch (WORKER-1's standing rule from A0: never commit built files you regenerate). Check a local build against these:"; for f in index.html dev.html sw.js version.json tools/flight_core.js; do [ -f flyDiy/$f ] && echo "flyDiy/$f $(stat -c %s flyDiy/$f) bytes sha256 $(sha256sum flyDiy/$f | cut -c1-64)"; done; echo; echo "git status of the build:"; git status --porcelain | grep -v '^?? ci/'; echo; cat flyDiy/version.json; } > $O/built_files.txt; cat $O/built_files.txt | head -6; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pavexit-1 >/dev/null 2>&1; exit 0
+STEP 1 built files (NOT committed, standing rule): sizes and sha256 in built_files.txt 08:14:51
+a89b2a59f, node flyDiy/tools/build.js run in the worktree; these files are NOT put in the branch (WORKER-1's standing rule from A0: never commit built files you regenerate). Check a local build against these:
+flyDiy/index.html 21452709 bytes sha256 7d59fa57f5b2bdc37f09eb0aeef23ce7f64bc0bda28cb652f2501750d8c68615
+flyDiy/dev.html 155019 bytes sha256 1fd0592eb7a347824d8437ecff28665d3e7bfe0063fcbc8192363283f7608d91
+flyDiy/sw.js 40321 bytes sha256 52ac22415427432132415e36f6ab6e1bc764388cfa1cf5601b2fdf78f8da9464
+flyDiy/version.json 59 bytes sha256 9a017fd5ecb80b48ff6272e56d0650cfc441c93b68cefd49525ca4f7c3e3ddbd
+flyDiy/tools/flight_core.js 5327095 bytes sha256 378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e

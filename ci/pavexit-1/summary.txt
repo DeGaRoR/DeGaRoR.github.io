@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-16T08:14:51Z: W=$PWD; O=$W/ci/pavexit-1; mkdir -p $O; echo "STEP 1 built files (NOT committed, standing rule): sizes and sha256 in built_files.txt $(date -u +%T)"; { echo "a89b2a59f, node flyDiy/tools/build.js run in the worktree; these files are NOT put in the branch (WORKER-1's standing rule from A0: never commit built files you regenerate). Check a local build against these:"; for f in index.html dev.html sw.js version.json tools/flight_core.js; do [ -f flyDiy/$f ] && echo "flyDiy/$f $(stat -c %s flyDiy/$f) bytes sha256 $(sha256sum flyDiy/$f | cut -c1-64)"; done; echo; echo "git status of the build:"; git status --porcelain | grep -v '^?? ci/'; echo; cat flyDiy/version.json; } > $O/built_files.txt; cat $O/built_files.txt | head -6; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pavexit-1 >/dev/null 2>&1; exit 0
+
+# parsed table (ID STATUS | first failing line)
