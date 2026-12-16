@@ -1,5 +1,5 @@
-2026-12-16T12:10:23Z
-RUNNING: cabinfar-14 since 12:03Z (lane 1: E on 16a265a68 since 12:09Z, then G, I pc6, I jodel; lane 2: F on 895684b41, then H x2, I beaver)
+2026-12-16T12:13:45Z
+RUNNING: cabinfar-14 E on 16a265a68 since 12:09:38Z (one at a time now: then G, I pc6, I jodel, I beaver, H x2; F moved to WORKER-2)
 QUEUE PLACES: 1 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 planes-ws332-r1-b5 / 8 planes-ws332-r1-m5 / 9 presetnote-1 / 10 engunits-ab-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
@@ -21,6 +21,7 @@ Finished jobs:
 - TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
 - A0 ~11:25Z: the simple-cabin bench (cabinfar-12 crash probe, then cabinfar-13, now cabinfar-14 which replaces 13) at tree-sheets-2's step boundary after its dump on N2; tree-sheets-2's remaining steps wait for it. cabinfar-14 runs in two lanes.
 - engunits-ab-2 (* Livery ~12:10Z): replaces engunits-ab-1 part 2 (dropped, never ran); normal order, after presetnote-1.
+- RULE (12:1xZ, after 3 OOM kills): memory limit 13.35 GiB (cgroup); a page process takes 2.5-5.4 GB; a CABINFAR run opens two. Nothing beside a CABINFAR run; page jobs one at a time.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
