@@ -1,11 +1,12 @@
-# WORKER-2 status, 2026-12-16 10:18Z
+# WORKER-2 status, 2026-12-16 10:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-bowl-g1**, started 10:09Z: pilot-bowl-g1 (* Pilot): step 1: FINALCLEAR,ONEWAYLAND,PILOT,STORY; ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked; the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3
+- **pilot-bowl-g1**, started 10:09Z: pilot-bowl-g1 (* Pilot): step 2: DESTTO; ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked; the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3), all on c727813c3424f54ce
+- **pilot-plans**, started 10:45Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -428,6 +429,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:10 pilot-bowl-g1 STARTED on 90e51f3b2 (fix 2 on hotfix 190; needed by 15:00Z), first in the lane: 1 FINALCLEAR,ONEWAYLAND,PILOT,STORY; 2 DESTTO; 3 MISSIONFEAS. Each FAIL row is marked NEW or GONE against pilot-least-h1's b logs (FINALCLEAR against h3). pl-fcbis-6 pauses between its refs until both jobs are done.
 - pilot-bowl9 DONE 10:18. Step 3 (the old flare 55b96b542, shard 4/6) is ALTIPORT FAIL (2), the expected red: w17a's propeller strike (t 1109.2) and w17b's sink of 3.9 m/s on 11 %. On a9a7b46a5, step 1 PASSED those same rows.
 - pilot-bowl-g1 step 1 (90e51f3b2): PILOT, ONEWAYLAND and STORY PASS; FINALCLEAR FAIL (1). All 12 old rows are GONE; one is NEW: "D w11 stol: the circle down inside the hills clears them by 30 m (lowest 29 m)". DESTTO is running.
+- 10:45 timing check (my own reminder, for A0 Assist's 16:00 question): nothing to move. planes-dc3-1 is DONE, and rodhold-1 was replaced by rodhold-2, which is DONE (09:21).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
