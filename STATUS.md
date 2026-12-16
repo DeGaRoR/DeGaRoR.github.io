@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T12:24:35Z
+2026-12-16T12:31:46Z
 RUNNING: deform-bfin-master since 08:52Z (call 4 of 7 since 11:33Z)
 QUEUE PLACES: 1 deform-bfin-master (call 4 of 7) / 2 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 3 rev40-m2 / 4 reds-derived187-4 (A0 REDS; before any reds-full) / 5 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 6 planes-pilot-sheet-2 (* Planes; no hurry)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
-LIGHT: RUNNING pilot-w11-old since 12:20Z (build + _p_w11.js cub w11) | queue after it (Pilot ~12:28Z): pilot-roll70 w11 / pilot-bowl-final-page (065eb4a71, BOOT, UISMOKE, SIMWORKER, SIMWORKER-START, no build) / pilot-roll70 w17 / pilot-bvcut / ft-new2, ft-old2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-roll70 (setup + build) since 12:31Z | queue after it: pilot-roll70 second flight / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -52,3 +52,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-least-new (light) done: fly_cub_w4|exit 0 fly_cub_mn|exit 0 fly_c172_w8|exit 0 finalclear|exit 1 fly_cub_w17|exit 0 onewayland|exit 0  -> claude/ci-results-pilot-least-new
 - pilot-least-old (light) done: finalclear|exit 1  -> claude/ci-results-pilot-least-old
 - pilot-finals (light) done: ground|exit 0 sweep|exit 0 fly_cub|exit 0 (fly c172, fly stol dropped) -> claude/ci-results-pilot-finals
+- pilot-w11-old (light) done: cub|exit 0  -> claude/ci-results-pilot-w11-old
