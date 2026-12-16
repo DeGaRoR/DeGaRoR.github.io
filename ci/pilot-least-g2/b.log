@@ -284,3 +284,35 @@ SHARD 3/4: 2 of 10 heavy jobs
 [run_gates] 9/12 jobs done · running WS109/1 717 s, WS109/2 686 s, WS109/3 401 s
 [run_gates] 10/12 jobs done · running WS109/1 747 s, WS109/3 431 s
 [run_gates] 11/12 jobs done · running WS109/1 777 s
+[run_gates] 11/12 jobs done · running WS109/1 807 s
+[run_gates] 11/12 jobs done · running WS109/1 837 s
+[run_gates] 11/12 jobs done · running WS109/1 867 s
+[run_gates] 11/12 jobs done · running WS109/1 897 s
+[run_gates] 11/12 jobs done · running WS109/1 927 s
+[run_gates] 11/12 jobs done · running WS109/1 957 s
+=== WS109 ===
+--- shard 0/4 (329.2 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (958.6 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (706.0 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (457.8 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+
+──────── summary ────────
+TOUR      FAIL  1973.1 s  [4 shards]
+UNIFY     FAIL   939.7 s  [4 shards]
+WS109     PASS   958.6 s  [4 shards]
+total           3871.4 s
+wall            2523.4 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.

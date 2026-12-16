@@ -3,12 +3,11 @@ m = 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (master, no build: --no-build), onl
 
 ##### b (37972fc95): node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109 (05:24:34)
 
-[run_gates] 11/12 jobs done · running WS109/1 777 s
 
 GATE     | b 37972fc95                              | m 008d91cf1
 UNIFY    | FAIL (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL) | -
 TOUR     | FAIL (shard 0/4 FAIL (3); shard 1/4 FAIL (4); shard 2/4 FAIL (1)) | -
-WS109    | (running)                                | -
+WS109    | PASS (4 shards)                          | -
 
 == FAIL rows word for word, b:
 --- UNIFY
@@ -146,3 +145,11 @@ WS109    | (running)                                | -
     FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
 
 == the runners' tables:
+──────── summary ────────
+TOUR      FAIL  1973.1 s  [4 shards]
+UNIFY     FAIL   939.7 s  [4 shards]
+WS109     PASS   958.6 s  [4 shards]
+total           3871.4 s
+wall            2523.4 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
