@@ -6,3 +6,4 @@ STEP 1 exit 0, 6 s | GATE GFX: PASS GATE SPLAT: PASS GATE COMMITHYGIENE: PASS
 STEP 2 start 14:14:27: cd flyDiy && node tools/build.js (not committed) && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,UISMOKE,BOOT
 STEP 2 build exit 0, build 3224a5f57cc8
 STEP 2 exit 0, 195 s | GATE UISMOKE: PASS GATE BOOT: PASS GATE BUILT: PASS 
+=== CMD exit=0 2026-12-16T14:17:44Z
