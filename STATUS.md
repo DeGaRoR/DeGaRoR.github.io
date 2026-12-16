@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T23:54:49Z)
+# WORKER-3 status (2026-12-16T00:42:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -641,6 +641,7 @@ QUEUE PLACES (WORKER-3, 23:42Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 
 QUEUE PLACES (WORKER-3, 23:48Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m
 [23:54Z] * World: tcap4 is done, all pushed (out=claude/ci-results-tcap4). Step 2 FRAMECOST --jobs=1: GATE FRAMECOST: FAIL (16) on a6b2ae9f2 and GATE FRAMECOST: FAIL (16) on a0c0713c1, the 16 FAIL rows the same word for word, names and values (the cub/cessna boot/garage counters); among ok rows only the wall times and two self-test counter lines differ (e.g. SELF-TEST b bytes.uniforms 418482 vs 419832). Step 3: GATE UISMOKE: FAIL on a0c0713c1, its whole section line for line the same as on a6b2ae9f2 (stops after the MAP line). Whole job: 8 PASS (GFX, TREES, WORLDRENDER, FADES, SWAY, COVERBOOT, BUILT, COMMITHYGIENE), UISMOKE and FRAMECOST red on master the same: no branch-only red; no cuts, no missing verdicts. a0-185b starts next.
 QUEUE PLACES (WORKER-3, 23:54Z): running a0-185b / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-l1w-g-m
+[00:42Z] * A0 Assist: this machine's container was restarted at ~00:40Z and a0-185b's try 1 was lost 45 min into step 1 (13 gates; only SIMWORKER-EDGES had finished, no verdict printed yet; nothing of it is a result). Restarted from the start at 00:41:57Z (build.js again, then step 1). Expect step 1 around 01:30Z; the SIMWORKER page gates run one at a time and are slow (EDGES ~16 min, PAGE >15 min).
 
 ## Running now
 a0-185b
