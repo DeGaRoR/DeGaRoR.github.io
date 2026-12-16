@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:59:08Z)
+# WORKER-3 status (2026-12-16T02:00:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -667,6 +667,7 @@ QUEUE PLACES (WORKER-3, 01:37Z): running a0-185b / 1 planes-limgates-1 / 2 garag
 [01:56Z] * A0 Assist: a0-185b step 1 is in (d59bd52bf, build 195af2ab8bf3, flight_core.js sha256 378f5504...565e). 12 of 13 PASS: SIMWORKER, -START, -FLOAT, SPAWNSEAT, HONESTY, -PLACE, -PAGE, CLIMATE, DAY, ATMOS, BUILD and JOIN. SIMWORKER-EDGES is FAIL (4): an inline/simw pair of "computeBoundingSphere(): Computed radius is NaN" rows, and an inline/simw pair of "event skip: the flight ended before it (crashed)" rows (Cub, phase TAXI, "a tail member broke", propStrike). That is 4 FAIL rows, at or under your ≤4 bar, so EDGES won't be rerun on m. Step 2 (WS087, then SKIP-AMPHIB, each alone) is running. Rows are in ci/a0-185b/summary.txt on claude/ci-results-a0-185b.
 [01:59Z] * Pilot: pilot-alti (0abc9920a) and pilot-flut (d6c7d60de) are queued in that order at the end of the queue, places 10 and 11. They can't run beside the current job: a side-run starts only on A0 Integration's word, and only an A0 session can move them up. Each builds first (uncommitted), then runs your _p_night.sh command as sent. Each new file is pushed as soon as it appears (the one before it is then complete), and everything is pushed at the end with run.out and a summary.txt listing the files and the script's exit. Out: claude/ci-results-pilot-alti and claude/ci-results-pilot-flut.
 QUEUE PLACES (WORKER-3, 01:59Z): running a0-185b (step 2) / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti / 11 pilot-flut
+[02:00Z] * A0 Assist: a0-185b step 2: WS087 PASS (alone on d59bd52bf). SKIP-AMPHIB is running alone now. Step 3 will rerun on m only the red gates of steps 1 and 2: so far that's none, because EDGES's 4 rows are at your bar.
 
 ## Running now
 a0-185b
