@@ -1,1 +1,52 @@
 Terminated
+DONE pl-evenwait-1 (* Perf Lead). Each side ALONE (20 s with no node process first): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=<14 gates>. cand = 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9 (claude/perf-evenwait-1); base = 931c6fcf7f55d3e4f253a46564fea0f2c744e492 (master, hotfix 191), EVENWAIT dropped there (ENV: not on that tree). Built files are left uncommitted and never pushed. Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT.
+sha256 tools/flight_core.js (built, uncommitted): cand 4ed2ad72ea2bdf18  base 
+
+##### (1) cand (3ecaed0b6): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=EVENWAIT,PACE,PACECADENCE,STEADY20,POSEBACK,POSEHIDDEN,SIMWORKER,SIMWORKER-PAGE,SIMWORKER-EDGES,FLIGHTREC,RECDIVERGE,GFX,UISMOKE,COMMITHYGIENE (12:07:33)
+##### (1) cand exit 1 (13:05:03)
+##### (2) base (931c6fcf7): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=PACE,PACECADENCE,STEADY20,POSEBACK,POSEHIDDEN,SIMWORKER,SIMWORKER-PAGE,SIMWORKER-EDGES,FLIGHTREC,RECDIVERGE,GFX,UISMOKE,COMMITHYGIENE (13:11:51)
+##### (2) base exit 143 (13:25:40)
+
+GATE             | cand 3ecaed0b6                               | base 931c6fcf7
+EVENWAIT         | PASS                                         | ENV (not on this tree; dropped)
+PACE             | PASS                                         | NO VERDICT (no section)
+PACECADENCE      | PASS                                         | NO VERDICT (no section)
+STEADY20         | PASS                                         | NO VERDICT (no section)
+POSEBACK         | PASS                                         | NO VERDICT (no section)
+POSEHIDDEN       | PASS                                         | NO VERDICT (no section)
+SIMWORKER        | PASS                                         | NO VERDICT (no section)
+SIMWORKER-PAGE   | PASS                                         | NO VERDICT (no section)
+SIMWORKER-EDGES  | FAIL (2)                                     | NO VERDICT (no section)
+FLIGHTREC        | FAIL                                         | NO VERDICT (no section)
+RECDIVERGE       | PASS                                         | NO VERDICT (no section)
+GFX              | PASS                                         | NO VERDICT (no section)
+UISMOKE          | PASS                                         | NO VERDICT (no section)
+COMMITHYGIENE    | PASS                                         | NO VERDICT (no section)
+
+== FAIL rows word for word, cand:
+--- SIMWORKER-EDGES: FAIL (2)
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+--- FLIGHTREC: FAIL
+  PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+  FAIL   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+  FAIL   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+  FAIL   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+  FAIL   app.js: the six laps in the loop - missing other, world, scene, hud, mirror, render
+
+== FAIL rows word for word, base:
+--- PACE: NO VERDICT (no section)
+--- PACECADENCE: NO VERDICT (no section)
+--- STEADY20: NO VERDICT (no section)
+--- POSEBACK: NO VERDICT (no section)
+--- POSEHIDDEN: NO VERDICT (no section)
+--- SIMWORKER: NO VERDICT (no section)
+--- SIMWORKER-PAGE: NO VERDICT (no section)
+--- SIMWORKER-EDGES: NO VERDICT (no section)
+--- FLIGHTREC: NO VERDICT (no section)
+--- RECDIVERGE: NO VERDICT (no section)
+--- GFX: NO VERDICT (no section)
+--- UISMOKE: NO VERDICT (no section)
+--- COMMITHYGIENE: NO VERDICT (no section)
+
+OOM kills (dmesg, all tonight):
