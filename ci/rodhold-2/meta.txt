@@ -19,3 +19,11 @@ A_gust.log: 1012 s, ===== EXIT 0 2026-12-16T09:01:35Z
 B_gust.log: 1049 s, ===== EXIT 0 2026-12-16T09:02:12Z
 bar_calm.log: 0 s, ===== EXIT 0 2026-12-16T09:02:12Z
 bar_gust.log: 0 s, ===== EXIT 0 2026-12-16T09:02:12Z
+scan_s1_A.log: 249 s, ===== EXIT 0 2026-12-16T09:06:25Z
+scan_s1_B.log: 275 s, ===== EXIT 0 2026-12-16T09:06:51Z
+scan_s2_A.log: 269 s, ===== EXIT 0 2026-12-16T09:11:20Z
+scan_s2_B.log: 300 s, ===== EXIT 0 2026-12-16T09:11:51Z
+scan_s3_A.log: 273 s, ===== EXIT 0 2026-12-16T09:16:24Z
+scan_s3_B.log: 280 s, ===== EXIT 0 2026-12-16T09:16:31Z
+scan_s4_A.log: 267 s, ===== EXIT 0 2026-12-16T09:20:58Z
+scan_s4_B.log: 305 s, ===== EXIT 0 2026-12-16T09:21:36Z
