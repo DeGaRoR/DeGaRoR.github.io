@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-16T16:58:36Z
+2026-12-16T16:58:48Z
 RUNNING: rev40-m2 since 16:58Z (batch a since 16:58Z)
 QUEUE PLACES: 1 rev40-m2 / 2 reds-derived187-4 (A0 REDS; before any reds-full) / 3 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 4 planes-pilot-sheet-2 (* Planes; no hurry) [all Pilot jobs stop at 22:00Z on the owner's ask, partials pushed]  (WITHDRAWN, none started here: pilot-drift1, pilot-drift2 (Pilot ~16:55Z: the box flies them), pilot-taxi-fix-3 (Pilot ~16:55Z: replaced by pilot-taxi-fix2-3), pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
 LIGHT: NONE RUNNING (light lane closed by pl-fcbis-7, rev40-m2, reds-derived187-4: alone) | queue after it: pilot-taxi-fix2-3 / pilot-taxi-live-3 / pilot-ft-new2 rest / pilot-ft-old2 / poses c172 w11 x2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
@@ -7,21 +7,7 @@ LIGHT: NONE RUNNING (light lane closed by pl-fcbis-7, rev40-m2, reds-derived187-
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- rev40-b DONE 21:00Z: RED PREMRASTER PREMCOOK SCENERYED TOW LINEUP TAKEOFF TAXICLEAR DESTTO RWYTREES CONTACT TERRAINMATCH (cut shards re-run directly, all got verdicts); 29 PASS -> claude/ci-results-rev40-b
-- garage-engn (light) 16:31Z: NO VERDICT, crash: STALE CORE (ref's tools/flight_core.js not built from its src/core; no build asked). Resend with build for a verdict. -> claude/ci-results-garage-engn
-- garage-linkprobe (light): WITHDRAWN by * Garage 16:4xZ; one run stopped by me at 16:36Z beside rev40-b, no verdict -> claude/ci-results-garage-linkprobe (note only)
-- pl-foldwarm-2 DONE: ROUNDTRIP FAIL (5) on both cand 522521dd4 and base 2d66eb3ff, same rows; first-40-frames links cand 1/0/0, base 3/0/0 -> claude/ci-results-pl-foldwarm-2
-- eastpoint-1 DONE 22:0xZ: CONTACT FAIL, TERRAINMATCH FAIL (both red on master a0c0713c1 too; by name 21 on both, 0 only branch, 2 only master); PAVEMENT PAVEXACT PATCHWORKER PASS -> claude/ci-results-eastpoint-1
-- boatlab-pics-1 (light) done: thumbs 0, heroes 0, look 1 -> claude/ci-results-boatlab-pics-1
-- day-air-1 DONE 23:54Z: SIMWORKER-EDGES FAIL (4), 3b SIMDIVERGE FAIL (3); the other 11 gates PASS; step 6 drift exit 0 -> claude/ci-results-day-air-1
-- pilot-w11-new (light) done: cub exit 0 -> claude/ci-results-pilot-w11-new
-- a0-185d: side b done 02:36Z, side m moved to WORKER-1/3 (summary being written) -> claude/ci-results-a0-185d
-- a0-185d DONE 02:36Z (side b only; side m moved to WORKER-1/3): CLIMATE PASS, PILOT PASS (3 shards), TAKEOFF FAIL (1: turn-around cub East Point) -> claude/ci-results-a0-185d
-- pilot-alti2 (light) done: exit 0 -> claude/ci-results-pilot-alti2
-- pilot-bowl (light) done: exit 0 -> claude/ci-results-pilot-bowl
-- pilot-alti3 (light) done: exit 0 -> claude/ci-results-pilot-alti3
-- pilot-alti4 (light) done: exit 0 -> claude/ci-results-pilot-alti4
-- pilot-finals2 (light) done: fly_cub_w4|exit 0 fly_cub_w17|exit 0 fly_cub_mn_strip|exit 0  -> claude/ci-results-pilot-finals2
+- (older finished jobs: see their claude/ci-results-<id> branches)
 - pilot-bowl1 (light) done: fly_cub_w11|exit 0  -> claude/ci-results-pilot-bowl1
 - pilot-bowl3 (light) done: fly_cub_w11|exit 0  -> claude/ci-results-pilot-bowl3
 - pilot-since: partial run (stopped, then dropped by the owner) -> claude/ci-results-pilot-since
