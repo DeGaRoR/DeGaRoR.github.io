@@ -1,6 +1,6 @@
-2026-12-16T08:26:27Z
-RUNNING: cabinfar-9 (Jodel check only, acbfbfba6) since 08:20:25Z
-QUEUE PLACES: 1 cabinfar-9 Jodel (running) / 2 cabinfar-11 (442f28fc5) / 3 tree-sheets-2 steps 2-5 (N fed1e4f75, M 4b0972afc) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
+2026-12-16T08:28:17Z
+RUNNING: cabinfar-11 step 1 (442f28fc5, build c94b673d14c5) since 08:27:19Z
+QUEUE PLACES: 1 cabinfar-11 (running) / 2 tree-sheets-2 steps 2-5 (N fed1e4f75, M 4b0972afc) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -30,3 +30,4 @@ Finished jobs:
 - cabinfar-7 (b 6b7dcb18e / g 07128c0f7 / m e723d4d08) DONE 07:12Z: steps 3-4 b and m the same verdicts and FAIL rows (JOINPARITY 4 both; FRAMECOST 16 = master's 16, same numbers)
 - pavmem-2 (9926fb3b2) DONE 07:15Z: retro x4, gamer x1, both exit 0, PAVMEM DONE meshes 44 errors 63
 - cabindraws-6 (acbfbfba6) DONE 07:40Z: five counts (cub, c172, jodel, pc6, beaver) all exit 0, none threw
+- cabinfar-9 (acbfbfba6, Jodel only) DONE 08:27Z: GATE CABINFAR: PASS
