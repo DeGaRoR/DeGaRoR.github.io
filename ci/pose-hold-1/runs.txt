@@ -10,3 +10,4 @@ step8|exit 1|a985f241e|node tools/_simdiverge_check.js --show
 step9|exit 1|59445c61d|node tools/_simdiverge_check.js --show
 step6|running since 04:12:38Z on 39d454efe (no output yet past the header: the check prints at its end)
 step6|exit 0|39d454efe|node tools/_simworker_edges_check.js --builds=cub
+step7|running since 2026-12-16T04:29:16Z on 39d454efe
