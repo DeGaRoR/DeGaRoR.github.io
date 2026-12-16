@@ -1,0 +1,17 @@
+defaults2-4 (World): no build, no browser. 1 ref 0e9b72529 (A + hotfix 191), 2 ref fb9d9f43e (B + hotfix 191, own worktree): cd flyDiy && node tools/_gfx_check.js. Run as a short lane beside garage-ls-lf-3's LINKFRAME. No GATE line = NO VERDICT.
+
+STEP 1 0e9b72529 no build, start 11:10:01: cd flyDiy && node tools/_gfx_check.js
+STEP 1 exit 0, 0 s | GATE GFX: PASS | FAIL lines 0
+STEP 2 fb9d9f43e no build, start 11:10:14: cd flyDiy && node tools/_gfx_check.js
+STEP 2 exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+
+======== s1_gfx.log
+GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+
+======== s2_gfx.log
+GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+

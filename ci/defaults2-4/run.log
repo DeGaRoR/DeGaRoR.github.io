@@ -1,0 +1,8 @@
+=== CMD 2026-12-16T11:10:01Z: W=$PWD; O=$W/ci/defaults2-4; mkdir -p $O; echo "STEP 1 $(git rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s1_gfx.log 2>&1; e=$?; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s1_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s1_gfx.log)"; exit $e
+STEP 1 0e9b72529 no build, start 11:10:01: cd flyDiy && node tools/_gfx_check.js
+STEP 1 exit 0, 0 s | GATE GFX: PASS | FAIL lines 0
+=== CMD exit=0 2026-12-16T11:10:01Z
+=== CMD 2026-12-16T11:10:01Z: W=$PWD; O=$W/ci/defaults2-4; T=/workspace/wt-job-dflt24-2; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T fb9d9f43ee5e5fdb15c4da7a72c51f42b1d9080a || { echo "ENV: fb9d9f43e missing"; exit 2; }; echo "STEP 2 $(git -C $T rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd $T/flyDiy && node tools/_gfx_check.js) > $O/s2_gfx.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s2_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s2_gfx.log)"; git worktree remove --force $T 2>/dev/null; exit $e
+STEP 2 fb9d9f43e no build, start 11:10:14: cd flyDiy && node tools/_gfx_check.js
+STEP 2 exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+=== CMD exit=0 2026-12-16T11:10:20Z
