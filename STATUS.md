@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T03:35:44Z
+# WORKER-1 status, 2026-12-16T03:36:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -322,6 +322,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:38Z 16 Dec: RECEIVED garage-lightgate-1 (Garage; a new gate's first run, red expected): ff1997257 (claude/ci/light-gate-1), build first (not committed), then _lightsetups_check.js --page=story, potato, session, one at a time (each one child at 8192 MB), each log pushed as it ends, going on when one is red. QUEUED after garage-lightcount-3 as asked, but after boat121-1 and garage-cam-3 (A0 Integration's order), so right after garage-cam-3. Garage guesses about 50 min in all.
 - 03:14Z 16 Dec: RECEIVED a0-def1 (A0 Assist; a landing waits): b d9c692fc7 (claude/a0-cand-defaults1, built, no build), m e723d4d08 (master, hotfix 185, built). So as not to wait for garage-lightcount-2 (a count with no timing; runs 3 and 4 left), STEP 1 (b, 14 gates --jobs=1 --verbose) STARTED NOW as a lane (03:12:46), pushed when it ends. Steps 2 and 3 are the NEXT queue job, right after garage-lightcount-2 and ahead of garage-lightcount-3: FRAMECOST --jobs=1 alone on b, then alone on m; then each step-1 red alone on m; all compared by name (numbers blanked to match, each side's numbers shown). All 15 gate ids exist on both refs.
 - 03:33Z 16 Dec: a0-def1 STEP 1 pushed (5ee480133; b d9c692fc7, --jobs=1, 1167 s, as a lane): PASS UISMOKE, MICRO, SPLAT, COVER, GREENGRASS, ROCKS, GFX, PROGRAMS, BOOT, WORLDRENDER, FLIGHTREC, BUILD, JOIN; FAIL ROCKMAP: 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.59 ms (max 10.0), total 2573 ms, instances 42349]; Steps 2 (FRAMECOST alone on b, then on m) and 3 (ROCKMAP alone on m) start when garage-lightcount-2's last run (town, since 03:15) ends.
+- 03:40Z 16 Dec: a0-def1 STEP 3 CHANGED (A0 Assist): after FRAMECOST (b alone, then m alone), ROCKMAP alone, --jobs=1, six runs b m b m b m; for each run its verdict and every 5 THE COST line with its mean, PASS or FAIL; a push after each run. Not started yet: it waits for garage-lightcount-2's last run.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
