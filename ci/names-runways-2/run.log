@@ -1,0 +1,128 @@
+DONE names-runways-2 (* World · piers). ref = 814f41d8f94f022b194ddd42e8897f786faa48f2 (claude/names-runways). Step 1 build.js (uncommitted, never pushed); every step runs even when an earlier one is red. Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT.
+(1) build.js build exit: 0: build f402037325ff; build.log in this folder; sha256 flyDiy/tools/flight_core.js (built, uncommitted): 29c518d073231739284d38ee23ac95f05b50dccba1da65591f7cf42f9c7bf8f0
+
+##### (2) ref selftest (814f41d8f): node flyDiy/tools/_names_check.js --selftest (09:59:07)
+##### (2) ref selftest exit 1 (09:59:45)
+##### (3) live 4b0972afc + ref's _names_check.js (4b0972afc): node flyDiy/tools/_names_check.js (10:00:01)
+##### (3) live 4b0972afc + ref's _names_check.js exit 1 (10:00:03)
+##### (4) ref node gates (814f41d8f): node flyDiy/tools/run_gates.js --jobs=2 --only=NAMES,AUDIO,REALREFS,GAMEPREM,ACCEPT,CONTRACTS,MISSIONS,MISSIONFEAS,MISSIONLIVE,STORY,STORYPACK,ROUTES,ECON,PROCURE,PILOTS,DESTTO,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,APHONEST,FLIGHTQ,STARTCHOOSER,SIMWORKER,STRIPWORKER,HISTORY,COMMITHYGIENE,BUILT (10:00:08)
+##### (4) ref node gates exit 1 (11:17:52)
+##### (5) ref page (814f41d8f): node flyDiy/tools/run_gates.js --jobs=1 --only=UISMOKE,UISMOKE-PHONE,BOOT (11:17:55)
+##### (5) ref page exit 0 (11:20:59)
+
+== (2) _names_check.js --selftest on the ref (expected GREEN):
+  GATE NAMES - 19 real names held out of 301 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save, 32 runways named, 80 texts read for ids, 351 radio takes
+  SELFTEST (each break must go red; the kept case must stay green)
+    selftest: 26 of 27 as they must be
+  GATE NAMES: FAIL
+  ##### (2) ref selftest exit 1 (09:59:45)
+    FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")
+
+== (3) live master 4b0972afc with the ref's _names_check.js copied over (expected RED, rows 'FAIL 7' and 'FAIL 8'):
+  GATE NAMES - 19 real names held out of 301 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save, 32 runways named, 89 texts read for ids, 352 radio takes
+  GATE NAMES: FAIL
+    FAIL 7 flightToRecord (a destination this world lacks) prints the id "w3": "no aerodrome w3 here"
+    FAIL 7 playerAcquire (no such plot) prints the id "w3": "nothing to hold at w3 / w3.9"
+    FAIL 7 playerAcquire (a shell the plot does not take) prints the id "w3": "a works does not stand on w3"
+    FAIL 7 playerRelease (not empty) prints the id "HOME.2": "HOME.2 is not empty: In2"
+    FAIL 7 playerUpgrade (a shell the plot does not take) prints the id "w3": "a works does not stand on w3"
+    FAIL 7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet"
+    FAIL 7 playerOffers (no world): the names prints the id "w1": "w1 | HOME | HOME | w3 | tw_ski | mn_strip | SEA | mk_sea | cb_sea"
+    FAIL 7 storyGrantCabin (no plot there) prints the id "w2": "no shed to hold at w2 (BASE_OFFERS has no plot there)"
+    FAIL 7 contractVars (a field out of CONTRACT_FIELDS) prints the id "w3": "w3 to mn_strip"
+    FAIL 7 contractCritWords (a field out of CONTRACT_FIELDS) prints the id "w3": "lands at w3"
+    FAIL 7 CONTRACT_TEXT.ct.field.01.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "Show us the old field still flies: over to Ridgeback and back."
+    FAIL 7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate of hand tools waits at Ridgeback. Bring it home."
+    FAIL 7 CONTRACT_TEXT.ct.field.05.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The tower's new lamp is at Ridgeback, and it is heavy."
+    FAIL 7 CONTRACT_TEXT.ct.minedock.03.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "Take the pump up to the mine, then bring the first samples down to Ridgeback, for the boat."
+    FAIL 7 CONTRACT_TEXT.ct.resort.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The kitchen's first order came in on the boat: from Ridgeback to the altiport."
+    FAIL 7 CONTRACT_TEXT.ct.survey.05.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The mast's sections, from the field to Ridgeback, and the old instruments back to the office."
+    FAIL 7 CONTRACT_TEXT.ct.field.n1.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The boat's mail sacks wait at Ridgeback. Into the field between midnight and one: the runway lights and the VASI are on."
+    FAIL 7 CONTRACT_TEXT.ct.clients.n2.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "This one cannot sit: a stretcher and the doctor, from Ridgeback to the ambulance at the field, before dawn."
+    FAIL 7 BASE_OFFERS.w3.words sends you to land at the hill, not its strip ("Fishing Village Strip"): "Ridgeback · a strip above the trees"
+    FAIL 7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3")
+    FAIL 7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)")
+    FAIL 7 src/core/72_accept.js: the acceptance row prints ids ("a landing and stop at w3")
+    FAIL 7 src/core/76_pilots.js: the pilot's boat home refusal prints the id ("already at HOME")
+    FAIL 7 src/vehicle/vehicle_drive.js: the car's line prints the place id ("at HOME")
+    FAIL 7 src/viewer/drive_mode.js: the car's place falls back to the id
+    FAIL 7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11")
+    FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")
+    FAIL 7 src/core/79_story.js:470 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at HOME."
+    FAIL 7 src/core/79_story.js:576 writes the id "HOME" in its text: "no hangar at HOME"
+    FAIL 7 src/core/79_story.js:596 writes the id "HOME" in its text: "The client’s Cub is parked outside the hangar at HOME."
+    FAIL 7 src/core/79_story.js:596 writes the id "HOME" in its text: "The client’s Cub is in the hangar at HOME."
+    FAIL 7 src/core/73_contracts.js:477: a field without a row is shown by its id (F[c.v].name : c.v)
+    FAIL 7 src/core/73_contracts.js:1091: a field without a row is shown by its id (F[id].name : id)
+    FAIL 7 src/core/73_contracts.js:1190: a field without a row is shown by its id (F[id].name : id)
+    FAIL 7 src/core/73c_mission_run.js:519: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id)
+    FAIL 7 src/core/75_career_wire.js:343: a field without a row is shown by its id (CONTRACT_FIELDS[W.aero].name : W.aero)
+    FAIL 7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id)
+    FAIL 7 src/core/76_procure.js:753: a field without a row is shown by its id (CONTRACT_FIELDS[L.aero].name : L.aero)
+    FAIL 7 src/core/78b_routes.js:232: a field without a row is shown by its id (.name) || id)
+    FAIL 7 src/core/79_story.js:496: a field without a row is shown by its id (.name) || id)
+    FAIL 7 src/viewer/app.js:11943: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id)
+    FAIL 7 src/viewer/app.js:13518: a field without a row is shown by its id (.name) || id)
+    FAIL 7 src/viewer/app.js:20218: a field without a row is shown by its id (CONTRACT_FIELDS[at].name : at)
+    FAIL 7 src/viewer/drive_mode.js:82: a field without a row is shown by its id (.name) || id)
+    FAIL 8 the radio speaks an old name (wx.softStrip.1: Tamgas): "After this rain, Tamgas Hill strip will be soft, so land uphill and take off downhill."
+
+== (4) node gates on the ref:
+  NAMES          | FAIL
+  AUDIO          | PASS
+  REALREFS       | PASS
+  GAMEPREM       | PASS
+  ACCEPT         | PASS
+  CONTRACTS      | PASS
+  MISSIONS       | PASS
+  MISSIONFEAS    | FAIL (2)
+  MISSIONLIVE    | PASS
+  STORY          | PASS
+  STORYPACK      | FAIL
+  ROUTES         | PASS
+  ECON           | PASS
+  PROCURE        | PASS
+  PILOTS         | PASS
+  DESTTO         | FAIL/NO VERDICT (shard 1/3 FAIL)
+  ROUTE          | FAIL/NO VERDICT (shard 1/3 FAIL; shard 2/3 FAIL)
+  VEHICLE        | PASS
+  DRIVE-TRIP     | PASS
+  TOW            | FAIL/NO VERDICT (shard 0/3 FAIL)
+  TRAILER        | PASS
+  APHONEST       | PASS
+  FLIGHTQ        | FAIL (1)
+  STARTCHOOSER   | PASS
+  SIMWORKER      | PASS
+  STRIPWORKER    | PASS
+  HISTORY        | PASS
+  COMMITHYGIENE  | PASS
+  BUILT          | PASS
+
+== (5) page on the ref:
+  UISMOKE        | PASS
+  UISMOKE-PHONE  | PASS
+  BOOT           | PASS
+
+== FAIL rows word for word (4, 5):
+--- NAMES: FAIL
+    FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")
+--- MISSIONFEAS: FAIL (2)
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (913.6 m)
+--- STORYPACK: FAIL
+    FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23)
+--- DESTTO: FAIL/NO VERDICT (shard 1/3 FAIL)
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+--- ROUTE: FAIL/NO VERDICT (shard 1/3 FAIL; shard 2/3 FAIL)
+    FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+--- TOW: FAIL/NO VERDICT (shard 0/3 FAIL)
+  FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+--- FLIGHTQ: FAIL (1)
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+
+OOM kills (dmesg, all tonight):
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
