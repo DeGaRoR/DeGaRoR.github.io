@@ -1,0 +1,24 @@
+##### s1_m_dc3 (1d143f107): cd flyDiy && node tools/_scratch_dc3why.js . /workspace/wt-planes-lim1a-rows/ci/planes-lim1a-rows/dc3_m.json (15:22:03)
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module 'tools/flight_core.js'
+Require stack:
+- /workspace/wt-plrows-m/flyDiy/tools/_scratch_dc3why.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/workspace/wt-plrows-m/flyDiy/tools/_scratch_dc3why.js:4:9)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/workspace/wt-plrows-m/flyDiy/tools/_scratch_dc3why.js' ]
+}
+
+Node.js v22.23.5
+##### s1_m_dc3 exit 1 (15:22:03)

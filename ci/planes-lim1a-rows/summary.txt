@@ -1,0 +1,27 @@
+planes-lim1a-rows (* Planes). a = 473fde8af3d7aedd0243ac370e26a591b62b014a (build.js first, not committed), m = 1d143f107cad0caab79d64fc634f3428f5069f21 (as it is). Each line from that side's flyDiy/, one process at a time. Verdicts from GATE lines only.
+grep -c clampAuto tools/flight_core.js: a 6  m 0
+
+== exit codes and GATE lines, one log per line:
+  s1_a_dc3: s1_a_dc3 exit 1 (15:22:03) | 
+  s1_a_fig: s1_a_fig exit 1 (15:22:03) | 
+  s1_m_dc3: s1_m_dc3 exit 1 (15:22:03) | 
+  s1_m_fig: s1_m_fig exit 1 (15:22:03) | 
+  s2_m_stol: (not run yet)
+  s3_a_arch: (not run yet)
+  s3_m_arch: (not run yet)
+  s4_a_hitbox: (not run yet)
+  s4_m_hitbox: (not run yet)
+  s5_m_takeoff: (not run yet)
+  s6_a_samebits: (not run yet)
+
+== every FAIL row word for word:
+
+== step 1 JSON pairs:
+--- dc3_a.json
+  (not written yet)
+--- dc3_m.json
+  (not written yet)
+--- fig_a.json
+  (not written yet)
+--- fig_m.json
+  (not written yet)

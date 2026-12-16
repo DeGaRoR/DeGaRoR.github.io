@@ -1,0 +1,10 @@
+job: planes-lim1a-rows
+ref: 473fde8af3d7aedd0243ac370e26a591b62b014a
+sha: 473fde8af3d7aedd0243ac370e26a591b62b014a
+start: 2026-12-16T15:21:45Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plim1arows.sh
+out: claude/ci-results-planes-lim1a-rows (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
