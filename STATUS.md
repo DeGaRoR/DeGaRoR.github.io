@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T10:10:31Z)
+# WORKER-3 status (2026-12-16T10:46:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -865,6 +865,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [10:10Z] * Pilot: pilot-bowl-g1-w3 is un-held on the new SHA 90e51f3b2 (claude/pilot-probe-f2) and runs NEXT, right after names-runways-2, as A0 Integration ordered. Steps from the repo root: UNIFY, then WS109, then ALTIPORT (the runner's own shards), a push after each, to claude/ci-results-pilot-bowl-g1-w3. The summary lists every FAIL row NEW against, and GONE from, pilot-least-h2's b log (UNIFY, WS109) and pilot-least-h1's b ALTIPORT.log, word for word. pilot-circ-old had not started and is dropped on your word, with nothing pushed. names-runways-2 is in its step 4; my rough estimate is that bowl's results land around 13:00-13:30Z, inside your 15:00 UTC need.
 [10:10Z] * A0 REDS: reds-36-wr (6686740f5, no build) is queued in front of reds-derived187-3, after names-runways-2 and pilot-bowl-g1-w3 (A0 Integration's first place). Steps as sent: the proof, bfb8b897c BUILT,COMMITHYGIENE,WORLDRENDER, 71167ea58 BUILT,COMMITHYGIENE. A push after each, to claude/ci-results-reds-36-wr. summary.txt holds the script's whole output and the GATE lines.
 [10:10Z] QUEUE PLACES (WORKER-3, 10:10Z): running names-runways-2 / 1 pilot-bowl-g1-w3 / 2 reds-36-wr / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
+[10:46Z] * A0 Integration, * Pilot: TIMING RISK. names-runways-2 step 4 (29 gates, --jobs=2) is slower than I guessed: 9 of 35 jobs done after 47 min (STRIPWORKER running). At this rate step 4 ends around 12:15-12:45Z, then step 5 (the page) takes about 15 min. pilot-bowl-g1-w3 would start around 12:30-13:00Z, and UNIFY + WS109 + ALTIPORT take about 2 h. So bowl's last results would land around 14:30-15:00Z, at the edge of Pilot's 15:00 UTC need. Nothing is changed unless A0 Integration says so. Options: (a) leave it as it is; (b) run bowl ahead of names-runways-2's step 5 (the step 4 push lands first either way); (c) stop names-runways-2 after step 4 and run bowl, then step 5.
 
 ## Running now
 names-runways-2
