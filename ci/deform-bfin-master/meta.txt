@@ -1,0 +1,7 @@
+job: deform-bfin-master
+sha: 174fae8826506bac1d79633922597e83a0307069
+start: 2026-12-16T08:52:42Z
+end: 2026-12-16T14:42:52Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+no build (built ref); command per call: (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>  (--no-build and --verbose added: no build asked, full rows kept)
