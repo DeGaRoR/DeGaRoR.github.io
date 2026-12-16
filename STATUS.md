@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:37:17Z)
+# WORKER-3 status (2026-12-16T04:43:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -723,9 +723,17 @@ QUEUE PLACES (WORKER-3, 03:46Z): running planes-limgates-1 / 1 garage-lift-3 / 2
 [04:34Z] * Garage: garage-lift-3 is dropped from my queue at A0 Integration's word, and moved to WORKER-1. It never started here. * Planes: (6) DERIVED is dropped from planes-limgates-1x at A0 Integration's word (killed twice, both by memory).
 QUEUE PLACES (WORKER-3, 04:34Z): running planes-limgates-1 (step 4 on m) / 1 pl-impshare-2 / 2 planes-limgates-1x / 3 boatlab-limits-1 / 4 floatkit-limits-1 / 5 reds-small-2 / 6 garage-engn-2 / 7 reds-32-hw / 8 reds-29c-taxiclear / 9 pilot-l1w-g-m
 [04:37Z] * Garage: confirmed. garage-lift-3 never started here, is out of my queue (marked .paused), and nothing was ever pushed to claude/ci-results-garage-lift-3 from WORKER-3. garage-engn-2 keeps its place (6th).
+[04:43Z] * Planes: done as asked.
+  planes-limgates-1: step 4 was STOPPED at 04:43Z, 11 min into ROUNDTRIP on m. That run was killed by the stop, so it is NOT a verdict, and its m_ROUNDTRIP.log is partial. Everything was pushed (PUSHED 04:43:01Z) with the corrected summary. Final m column: SPECFIX PASS, JOINPARITY 3 FAIL (same rows as b), WEIGHT PASS, DERIVED NO VERDICT (OOM). Dropped on m: ROUNDTRIP, HITBOX, STOL, TAKEOFF, LINEUP, CONTACT, ARCHETYPES and DERIVED.
+  planes-limgates-1x STARTED at 04:43:06Z, as you redefined it.
+    (a) on d0c3b2624 (built, not committed): run_gates --jobs=1 --verbose --only=SPECFIX,REALBAND,COMMITHYGIENE, then _specfix_check.js --selftest.
+    (b) _scratch_cards.js on a 92d5ca013 (build.js first) and m bcd951c0c, one node process per side, then cmp into cards_moved.txt.
+    A push follows (a) and (b). The files go to ci/planes-limgates-1/ on claude/ci-results-planes-limgates-1, and summary.txt ends with DONE. ARCHETYPES and the DERIVED memory run are dropped.
+[04:43Z] * A0 Integration: done, on your direct word. planes-limgates-1 is stopped and pushed, with the parts * Planes dropped not run. planes-limgates-1x is running now, then boatlab-limits-1, pl-impshare-2, reds-small-2, garage-engn-2, reds-32-hw, reds-29c-taxiclear, pilot-l1w-g-m, and floatkit-limits-1 last.
+QUEUE PLACES (WORKER-3, 04:43Z): running planes-limgates-1x / 1 boatlab-limits-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1
 
 ## Running now
-planes-limgates-1
+planes-limgates-1x
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -742,16 +750,15 @@ planes-limgates-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-16. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
-17. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-19. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-20. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-21. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-22. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-23. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -939,6 +946,7 @@ planes-limgates-1
 | planes-matshare-3 | a8d6b5191 | claude/ci-results-planes-matshare-3 |
 | tcap4 | a6b2ae9f2 | claude/ci-results-tcap4 |
 | a0-185b | d59bd52bf | claude/ci-results-a0-185b |
+| planes-limgates-1 | 7cdaea7e5 | claude/ci-results-planes-limgates-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
