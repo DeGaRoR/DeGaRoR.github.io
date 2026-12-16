@@ -1129,7 +1129,7 @@
           if (window.FLYDIY_WORLD_BUDGET && typeof renderer.initTexture === 'function') worldPreUpload(scene).then(fin, fin); else fin();
           return;
         }
-        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + String(lab).replace(/^strip ([\w.]+)/, (m, id) => placeWord(id, world)) : ''), Math.min(0.95, n / WORLD_YIELDS));
+        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + String(lab).replace(/^strip ([\w.]+).*$/, (m, id) => placeWord(id, world)) : ''), Math.min(0.95, n / WORLD_YIELDS));
         const wt = window.FLYDIY_WORLD_WAIT; window.FLYDIY_WORLD_WAIT = null;
         if (wt && typeof wt.then === 'function') Promise.race([wt, new Promise(r2 => setTimeout(r2, 250))]).then(() => setTimeout(tick, 0));
         else setTimeout(tick, 0);
