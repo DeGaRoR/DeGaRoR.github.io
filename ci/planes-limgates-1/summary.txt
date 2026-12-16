@@ -1,7 +1,7 @@
 planes-limgates-1 (* Planes). b = 7cdaea7e5 (claude/planes-limits-1a; run_gates built it, nothing committed), m = 9fe29d77f (master, hotfix 184b). Verdicts from GATE lines only; a cut or no GATE line is NO VERDICT.
 
 GATE         | b 7cdaea7e5                        | m 9fe29d77f (only red / no verdict on b)
-SPECFIX      | NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm')) | -
+SPECFIX      | NO VERDICT (no GATE line)          | -
 GEN          | PASS                               | -
 JOIN         | PASS                               | -
 JOINPARITY   | 3 FAIL                             | -
@@ -9,18 +9,18 @@ BUILD        | PASS                               | -
 DEFAULT      | PASS                               | -
 DRAG         | PASS                               | -
 WEIGHT       | FAIL (1)                           | -
-DERIVED      | NO VERDICT (killed: exit code null) | -
+DERIVED      | 42 aeroplanes, the derived reads' own rows | -
 ROUNDTRIP    | FAIL (14)                          | -
-REALBAND     | (not run yet)                      | -
-CARDS        | (not run yet)                      | -
-CANDIDATES   | (not run yet)                      | -
-PLANELISTS   | (not run yet)                      | -
-BENCH        | (not run yet)                      | -
-TANKMOUNT    | (not run yet)                      | -
-TANKBAYS     | (not run yet)                      | -
-HITBOX       | (not run yet)                      | -
-PARKED       | (not run yet)                      | -
-STOL         | (not run yet)                      | -
+REALBAND     | FAIL                               | -
+CARDS        | PASS                               | -
+CANDIDATES   | PASS                               | -
+PLANELISTS   | PASS                               | -
+BENCH        | PASS                               | -
+TANKMOUNT    | PASS                               | -
+TANKBAYS     | PASS                               | -
+HITBOX       | FAIL                               | -
+PARKED       | PASS                               | -
+STOL         | FAIL                               | -
 FLOATS       | (not run yet)                      | -
 TAKEOFF      | (not run yet)                      | -
 LINEUP       | (not run yet)                      | -
@@ -30,11 +30,22 @@ ARCHETYPES   | (not run yet)                      | -
 cuts and exits:
   b1.log:1118:(exit code null)
   b1.log:1476:##### (1) b exit 1 (02:45:57)
+  b2.log:787:##### (2) b exit 1 (03:05:31)
 
 == FAIL rows only on the branch side (b's rows, word for word, whose name is not among m's rows of the same gate):
 
 == FAIL rows word for word, b:
---- SPECFIX: NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm'))
+--- SPECFIX: NO VERDICT (no GATE line)
+       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  WEIGHT    FAIL    26.3 s
+  ROUNDTRIP FAIL   856.2 s
+  DERIVED   FAIL   485.1 s
+  SPECFIX   FAIL     9.0 s
+  JOINPARITY FAIL   158.2 s
+  BATTERY: FAIL — never deliver red.
 --- JOINPARITY: 3 FAIL
        (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
@@ -42,7 +53,7 @@ cuts and exits:
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 --- WEIGHT: FAIL (1)
     FAIL   beaver: the gear is 2-9 % of the design gross — 2.0 %
---- DERIVED: NO VERDICT (killed: exit code null)
+--- DERIVED: 42 aeroplanes, the derived reads' own rows
 --- ROUNDTRIP: FAIL (14)
     FAIL cub: the page booted and made its five trips  (exit null: )
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
@@ -58,38 +69,21 @@ cuts and exits:
     FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
     FAIL a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran ; gl.calls 28958, draws.total 2780, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 25287)
     FAIL after the lift, nothing links (30 frames)  (links 132, gl.calls 237185, draws.total 25110, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80850; new programs:  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, | pavement physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  25,26,highp,srgb-linear,false,,false,false,false,false,false |  27,28,highp,srgb-linear,false,,false,false,false,false,false |  11,12,highp,srgb-linear,false,,false,false,false,false,false |  17,29,highp,srgb-linear,false,,false,false,false,false,false | water physical,STANDARD,,PHYSICAL,,W_HULL,,highp,srgb-linear,306,1 | water physical,STANDARD,,PHYSICAL,,W_HULL,,highp,srgb-linear,306,1 |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false | M_Branch.009 physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false | M_Bark.009 physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  points,highp,srgb-linear,false,,false,false,false,false,fals |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa | matlib:arr physical,STANDARD,,USE_UV,,highp,srgb-linear,306,1024,false,)
+--- REALBAND: FAIL
+    FAIL pc6 moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 1178.39 -> 1190.34; height 3.66367 -> 3.6232; min mass 1346.79 -> 1358.74; min cgMAC 35.9274 -> 37.4249; min sm 13.5807 -> 12.2225; typ mass 1455.19 -> 1467.14; typ cgMAC 35.577 -> 36.9667; typ sm 14.1579 -> 12.905; mtow cgMAC 34.9463 -> 35.8518; mtow sm 20.3488 -> 19.465
+    FAIL pc6f moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 1587.37 -> 1603.06; min mass 1755.77 -> 1771.46; min cgMAC 23.5782 -> 26.3956; min sm 27.2147 -> 24.5753; typ mass 1864.17 -> 1879.86; typ cgMAC 24.0227 -> 26.674; typ sm 27.0042 -> 24.5301; mtow cgMAC 33.3173 -> 35.2652; mtow sm 21.0299 -> 19.1977
+    FAIL dc3r moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 7418.53 -> 7489.68; Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676; min mass 8048.33 -> 8119.48; min cgMAC 52.5202 -> 53.8849; min sm 15.0439 -> 13.8953; typ mass 8618.13 -> 8689.28; typ cgMAC 51.856 -> 53.1367; typ sm 14.7649 -> 13.7263; mtow cgMAC 51.519 -> 52.0218
+    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+--- HITBOX: FAIL
+    FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (210 ms against 106 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+--- STOL: FAIL
+    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 def fly draw, caravan def fly draw, spitfire def fly draw, vtail def fly draw, da62 def fly draw, twinBush def fly draw, beaver def fly draw
+    FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (pass Vref 114.04 km/h, Vs0 87.72, TO 210 m)
 
 == FAIL rows word for word, m:
 
 == each red section whole, b (some gates print rows without the word FAIL):
---- SPECFIX
-  | === SPECFIX ===
-  | -- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
-  | -- the five validated builds --
-  | -- the corpus (offsets, the envelope, the nulls) --
-  | -- every offset lands exactly once --
-  | -- B8 / B9 / B13 --
-  | [stderr]
-  | /workspace/wt-planes-limgates-1/flyDiy/tools/_specfix_check.js:274
-  |     ok(near(K.fuse.tailArm, 7.2265) && near(K.cab.h, 1.638) && near(K2.fuse.tailArm, 7.2265) && near(K2.cab.h, 1.638),
-  |                    ^
-  | 
-  | TypeError: Cannot read properties of undefined (reading 'tailArm')
-  |     at Object.<anonymous> (/workspace/wt-planes-limgates-1/flyDiy/tools/_specfix_check.js:274:20)
-  |     at Module._compile (node:internal/modules/cjs/loader:1781:14)
-  |     at Object..js (node:internal/modules/cjs/loader:1913:10)
-  |     at Module.load (node:internal/modules/cjs/loader:1505:32)
-  |     at Function._load (node:internal/modules/cjs/loader:1309:12)
-  |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-  |     at node:internal/main/run_main_module:36:49
-  | 
-  | Node.js v22.23.5
-  | (exit code 1)
 --- DERIVED
   | === DERIVED ===
   | GATE DERIVED: 42 aeroplanes, the derived reads' own rows
-  |   == list:1 Piper Cub  (boot)  derived reads on: none
-  |      neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (219 s)
-  |   list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
-  | (exit code null)
