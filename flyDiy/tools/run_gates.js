@@ -840,7 +840,7 @@ const GATES = [
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
   // aeroplane and derived row, three walks from the same aeroplane (ON, OFF, OFF: the two OFF name the noise), the scene's
   // fingerprint and the resolved spec; core: the DC-3-alike and the Super Petrel, full: every aeroplane a player can open
-  { id: 'DERIVED', file: '_derived_check.js', tier: 'core', wall: 2400 },
+  { id: 'DERIVED', file: '_derived_check.js', tier: 'core', shards: 18, wall: 2400 },   // REDS 16 Dec: an aeroplane a process, 18 shards (the gate's header) - one process for the list was killed by memory on 16 GB and overran 1800 s
   // PERF-SLIDERS: the dash's gear selector placed by the cheap search (_panel_gen.js placeGear: the plate's outline asked
   // once a column) stands where the plain search put it - 2 000 random dashes, the old function kept in the check
   { id: 'PANELGEAR', file: '_panel_gear_check.js', tier: 'core', wall: 120 },
@@ -1238,6 +1238,7 @@ const GATES = [
   // generator's real hooks, the classify by hook identity, the merge (world, the sag baked, one slot a finish), the
   // host's wiring (~2 s)
   { id: 'TARR', file: '_tarr_check.js', tier: 'core' },
+  { id: 'BC7', file: '_bc7_check.js', tier: 'core' },   // HOUSE-BC7 (Perf Lead 16 Dec): the houses' colours compressed in the pack worker - the blocks read back by a reader of the gate's own, flat paints within a level, the normals untouched
   // THE TOWN KIT (G850, QUEUE-C C3a): the archetypes tools/town_kit.js clusters out of Jolene's sown zones - each
   // through GATE HOUSE's own battery, its roles and its stance stretch, the quantized pack round-tripping, and a
   // fitting archetype on every plot of Metlakatla and the village from the 32 B records alone (~25 s)
@@ -1351,6 +1352,7 @@ const GATES = [
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
+  { id: 'IMPSHARE', file: '_impshare_check.js', tier: 'core', wall: 1200 },   // IMP-SHARE (Perf Lead 16 Dec, the 3 GB card): the dead trees' stand and snag draw the rungs' flat picture - each baked afresh equals it byte for byte - no empty layer held, every row its own cut and size
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },

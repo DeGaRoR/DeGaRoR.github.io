@@ -322379,3 +322379,51 @@ GATES (b = these sources on hotfix 188, the tree is on 189, which changes nothin
 - DESTTO b RED on store:cub only; m (188) the same row. MISSIONFEAS b RED, 3d's 2 rows (taxis in, stops on the stand, 913.6 m); m (188) the same 2.
 - ALTIPORT b RED, 7 rows (2 the Cub's game day and the final's height at tw_ski, 1 the doctored arrival, 4 the metal Cessna); m (186) the same 7, word for word.
 - PILOT PASS. STORY PASS. BUILT + COMMITHYGIENE are run on the final SHA, the result in the message to Assist.
+
+## IMP-SHARE AND HOUSE-BC7: LESS GRAPHICS MEMORY (16 Dec 2026, Perf Lead, claude/ready/impshare-1 7ae89efa5 and claude/ready/housebc-1 23e508bdc)
+
+- perf-lead-impshare-1 7ae89efa5 (Perf Lead, IMP-SHARE): the far trees' flat pictures are stored once. The four dead species share one geometry for their rungs, stand and snag series and were baked three times over; a table row now points at the sheet already baked (row 2 .z), the arrays are sized once for the distinct sheets, and the cones' sheets are not baked where no cone is drawn. For the player: 179 MB less graphics memory on Retro, 1920 x 1080 (727 to 548 MB, 65 to 49 layers, measured on the 3080); about a quarter of that on a 3 GB card, whose sheets are 512 px (calculated). No difference seen in the before/after forest picture. ON; ?impshare=0 = as before. New GATE IMPSHARE bakes every shared series afresh and compares both maps byte for byte. NOT MEASURED: frame time, and a real 3 GB card.
+- perf-lead-housebc-1 23e508bdc (Perf Lead, HOUSE-BC7): the colours of the houses' shared wall and roof textures are kept compressed (BC7) on cards that read it (EXT_texture_compression_bptc). For the player: 44 MB less graphics memory (60 to 16 MB, Retro, 1920 x 1080); no visible difference in the before/after picture. The pack worker compresses each layer once and keeps it between the 4 or 5 packs of a load, dropped two minutes after the last. Bumps and roughness stay raw. ON; ?housebc=0 = as before. New GATE BC7. Load, 3080, Retro, one run on 186: the last pack ends 45 s before the world shows, as without it. NOT MEASURED: other cards, frame time, and the wait after Go alone on the box (one pair on 185: 114.9 s with it, 115.2 without).
+
+## PAVE-EXIT (World, 16 Dec 2026): THE PAVEMENT'S SHADER STOPS DOING WORK THAT SHOWS NOWHERE (on hotfix 189)
+Asked for by A0 and Perf Lead: at w15 (a 42 m grass strip) the pavement costs 10-11 ms of a Gamer frame for 7 % of the screen. Two cuts in
+src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on every preset; no menu row.
+- lean: work whose result is thrown away is not done (a soft strip's passes that cannot reach the pixel, the torn edge's noise where the surface is whole).
+- exit: a grass strip draws only its worn trail; a pixel whose alpha is known to be 0 leaves before the chain, the lighting and the blend. Whole 2 x 2
+  quads leave or none (the bound + 1.5 x its own fwidth): the first form let one pixel leave beside one that stayed, which then read a garbage
+  texture level - 6-7 pixels of 3.7 M at w15, off by up to 0.05.
+- Measured (Perf Lead, this exit, RTX 3080, 5120 x 1440, Retro, road detail min, parked, from behind, ?pavcuts=live, GPU ms, medians against the
+  bases beside them; 3 windows for exit, 2 for lean, 2 for both, so read the sizes as rough): w15 base 19.2-19.35: exit -1.5, lean -1.4, both -2.7 (14 %). w3 base 16.2-16.4: exit nothing (+0.02 to +0.12, the bases
+  moved by 0.25), lean -0.6, both -0.7. One view of two strips, one card; the live switch is a uniform, the landed form constants.
+- What shows, on min (the same frame drawn again, float pixels): 8 standing views of w15, w3, tw_ski and HOME, no pixel over 1/255. Rolling, 72
+  frames at w15 and w3: 13 odd pixels with both cuts, 10 when the same frame is drawn twice, the same largest difference. On full: the same at w15;
+  w3 from 30 m up not read there.
+- Rigs: ?pavexit=0|1 and ?pavlean=0|1 for a load; ?pavcuts=live makes both a uniform (window.PAV_CUTS, PAVEMENT.cuts()), to flip them in flight.
+- GATE MICRO 9c: both on by default, each taken out alone with nothing else of the text moved, five program keys, no uniform but under ?pavcuts=live,
+  the quad law, no texture read before the early leave.
+- GATE PAVEMENT 14 re-pinned: the old pass line's start point is now named cb (the early skip reads it before the wander); the gate holds it, the wander's
+  sum, its clamp and the turn added last.
+- Cloud, WORKER-1, on a89b2a59f (186 + this): STRIPSURF, UISMOKE, BOOT, WORLDRENDER, GFX, PROGRAMS, PAVEXACT, ROADLOD, PATCHWORKER, LOOKS, SPLAT,
+  MUDLADDER, MICRO PASS. FRAMECOST FAIL 16, the same 16 rows with the same figures as 186 alone. TERRAINMATCH FAIL, every row of it red on 185 too.
+
+## DERIVED GIVES A VERDICT AGAIN, AN AEROPLANE A PROCESS; WALKSKIP IS A LISTED DOOR (16 Dec 2026, REDS, claude/reds-34, gates only)
+- DERIVED walked the whole list in one process and was killed by memory at the eleventh aeroplane on a 16 GB worker: no verdict on
+  hotfixes 183 to 187 (found by A0 · Assist). It now starts itself once per aeroplane. One whose process ends without its own verdict is a
+  FAIL that names it. The rows, the comparisons and the tolerances are unchanged; each aeroplane already had a fresh boot since LOAD-WAIT.
+- 18 shards in run_gates (tools/_shard.js): the whole list is about 3 h on a cloud worker, the longest shard ~1430 s by the cloud times of
+  8 Dec, under the 1800 s cut. The Super Petrel alone is 1319 s. With --jobs=1 the runner does not shard: use --planes list:N then.
+- JOINPARITY: _walkskip_check.js is on the page-door list. It boots the page itself with the Cub's file as its autosave, so the aeroplane
+  comes in through the page's own load chain. The other three rows (the metal Cessna twice, the twin floatplane) stay red.
+- Box: DERIVED on list:7, 24 and 12 PASS (12: 902 s, peak 5.2 GB); a child starved of memory = FAIL, NO VERDICT; a shard with no aeroplane
+  passes. JOINPARITY FAIL 3 (was 4). The whole list on hotfix 187 (d3951ddab): jobs reds-derived187-1 to -4, results in lanes/REDS.md.
+
+## HOTFIX 191 (16 Dec 2026, A0 · Assist): LESS GRAPHICS MEMORY, PAVE-EXIT (on hotfix 190; build e5edaff76c18)
+
+- Holds impshare-1 (7ae89efa5), housebc-1 (23e508bdc), pave-exit-2 (bcb78291c) and reds-34-1 (a0876a4dc, gates only); their entries above.
+- Cloud, WORKER-3, on 34f466ffe (the same game sources as this build): UISMOKE, BOOT, GFX, BC7, TARR, PACKINPUTS, KITHOST, CITYHOST, METKIT, FLIGHTREC, GLLOSS, WORLDRENDER, PAVEXACT, MICRO, PROGRAMS, MATLIB, ASSETS, COVER, IMPHOLD, TREES PASS. JOINPARITY 3 known rows (4 before reds-34). PAVEMENT was red there on a text pin of a renamed line; corrected in 5c3501d37 (the same formula, three more steps held), it passes (WORKER-4, pavexit-pavement-1).
+- WORKER-1, each alone: IMPSHARE PASS; FRAMECOST red with the same 16 rows as hotfix 187, by name and number. RWYTREES: shards 1-3 PASS on impshare alone (74d54b067), shard 0 on the joint tree PASS (run directly, no timer).
+- World's own run of PAVE-EXIT (pavexit-1): TERRAINMATCH red, every row also red on master.
+- Correction to hotfix 189's entry, the measured gain of mirover-1 (Perf Lead): at w15, parked, RTX 3080, 5120 x 1440, Gamer, GPU ms, old rule against new in one page, two windows each against its neighbours: the old rule costs +5.1 and +5.5 ms at the median (37.3 against about 32) and about 10 ms at the p95 (48.4 against about 38). It replaces "about 1.9 ms a frame on average", an estimate from an older log. Base: hotfix 186 + mirover + World's exit and lean, build 4d958e83a1d8.
+- Not measured: frame time of impshare and housebc; a real 3 GB card.
+- Hotfix 190 was pilot-landing-way-1 alone (b77882efe, build a1bbb76aafc8), landed at the SHA Pilot gated: A0 · Assist read the diff and ran BOOT, UISMOKE, SIMWORKER, SIMWORKER-START, BUILT, COMMITHYGIENE and ONEWAYLAND on it, all PASS (WORKER-4, a0-191p). FINALCLEAR is red by design at w11 and w17 until Pilot's fix 2.
+- This build on top of 190: BUILT, COMMITHYGIENE and ONEWAYLAND on the final tree; the viewer gates above were read without Pilot's change, which is in src/core only.
