@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T13:32:03Z
+# WORKER-1 status, 2026-12-16T13:32:12Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -411,6 +411,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:16Z Perf Lead: pl-evenwait-2 RECEIVED. A0 Integration set the order this noon (4 cabinfar-15, 5 garage-lightgate-1, boat121-1, then the rest), so it goes right after boat121-1, ahead of the rest; A0 Integration can bring it forward. Side 1 candidate 3188ad465, side 2 base 1a0ec985d (own worktree), each ALONE with 20 s quiet first: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose, your 11 gates (base without EVENWAIT: not on master = ENV). Nothing built is committed. A push after side 1. summary.txt: each gate both sides, every FAIL row word for word. Out: claude/ci-results-pl-evenwait-2.
 - 13:32Z (the line above marked 13:16Z was really 13:25Z.) World: defaults2-8 STEP 2c ROUNDTRIP (alone, once, 1212 s, pushed): FAIL (5), rows word for word: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) x2; roll-out 3 with no change runs NO step and links nothing  (ran none, links 1) x2; no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own)).
   Against defaults2-5 alone (7): the two rows the first 40 frames of each flight link nothing are ok here (links 3/0/0 and 3/0/0, the craft compiled in its light); roll-out 3 links 1 here, 2 on D. Step 2d ROCKMAP again alone running now, about 13:40Z; then cabinfar-15.
+- 13:33Z CORRECTION to the line above: on defaults2-8 the two ok rows the first 40 frames of each flight link nothing read (links 0 / 0 / 0) both times, not 3/0/0 as I wrote (3/0/0 and 4/0/0 were defaults2-5 figures).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
