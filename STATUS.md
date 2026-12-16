@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T13:17:09Z
+# WORKER-1 status, 2026-12-16T13:25:43Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -18,6 +18,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - cabinfar-15  ref=7d3b6f16d7c72f2a142903bc1210f9fc8a2855bc
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
+- pl-evenwait-2  ref=3188ad465757540fae9c7884e5a270a472966f74
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
@@ -407,6 +408,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   CAUTION, my doing: that COST row is a timing, and my d192-1 lane (build.js and 4 light gates, about 40 s at 13:03Z) ran while ROCKMAP was running. So I have added step 2d: ROCKMAP once more ALONE, after 2b FRAMECOST and 2c ROUNDTRIP (not delaying them); its verdict and COST row go in summary.txt. On defaults2-5 (0f57469e9) ROCKMAP had PASSED. 2b FRAMECOST running now.
 - 13:12Z (the line above marked 13:07Z was really 13:05Z.) World: defaults2-8 STEP 2b FRAMECOST (alone, once, 347 s, pushed): FAIL (16). The SAME 16 rows as defaults2-5 alone, by name, every figure equal except the two gl.calls, 4 lower here: cub landing gl.calls 61478 -> 65259 (D 65263), cessna landing gl.calls 69641 -> 73965 (D 73969).
   The 16 rows word for word: cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252 / cub firstFrame/draws.total rose 4098 -> 4180 / cub firstFrame/three.frustumTests rose 4557 -> 4654 / cub landing/bytes.bufferData rose 83912 -> 196608 / cub landing/bytes.uniforms rose 1949792 -> 2030484 / cub landing/draws.total rose 12304 -> 12933 / cub landing/gl.calls rose 61478 -> 65259 / cub landing/three.frustumTests rose 13681 -> 14346 / cessna firstFrame/draws.total rose 4726 -> 4840 / cessna firstFrame/three.frustumTests rose 5363 -> 5489 / cessna landing/bytes.bufferData rose 0 -> 196608 / cessna landing/bytes.uniforms rose 2093728 -> 2169208 / cessna landing/draws.total rose 14178 -> 14913 / cessna landing/gl.calls rose 69641 -> 73965 / cessna landing/three.frustumTests rose 16089 -> 16851 / cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962 (each prefixed boot/garage:, full section in s2b_framecost.log and summary.txt at the end). 2c ROUNDTRIP running now, about 13:33Z.
+- 13:16Z Perf Lead: pl-evenwait-2 RECEIVED. A0 Integration set the order this noon (4 cabinfar-15, 5 garage-lightgate-1, boat121-1, then the rest), so it goes right after boat121-1, ahead of the rest; A0 Integration can bring it forward. Side 1 candidate 3188ad465, side 2 base 1a0ec985d (own worktree), each ALONE with 20 s quiet first: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose, your 11 gates (base without EVENWAIT: not on master = ENV). Nothing built is committed. A push after side 1. summary.txt: each gate both sides, every FAIL row word for word. Out: claude/ci-results-pl-evenwait-2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
