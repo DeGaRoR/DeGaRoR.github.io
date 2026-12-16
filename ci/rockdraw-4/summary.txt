@@ -1,0 +1,23 @@
+job rockdraw-4 @ a866be199409865f2d3ee1f3600b463ec790fa35 — DONE: both counts exit 0; four files pushed whole
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rockdraw-4 DONE: both counts exit 0 ("classic exit 0", "new exit 0" in census.log). The four files are in out/, whole: classic.json (25197 B), new.json (25263 B), classic.err (1031566 B), new.err (1034506 B).
+Ref a866be199409865f2d3ee1f3600b463ec790fa35 (claude/rockdraw-w2), no build: the committed built files (build 7d0461798fce); git status before the run clean (after it, only the four untracked output files).
+Commands, word for word, from a script file (rockdraw4_cmd.sh), from flyDiy/, one after the other, each under `timeout 2400` (40 min per arm):
+  FRAMECOST_ROWS=1 FRAMECOST_GFX='{"rockLook":"classic"}' timeout 2400 node --max-old-space-size=6144 tools/_framecost_check.js --census cub > classic.json 2> classic.err
+  FRAMECOST_ROWS=1 FRAMECOST_GFX='{"rockLook":"new"}' timeout 2400 node --max-old-space-size=6144 tools/_framecost_check.js --census cub > new.json 2> new.err
+04:33:35Z-04:42:52Z, alone (no other job beside it). rockdraw-3, which it replaces, was stopped 8 min into its first arm (see claude/ci-results-rockdraw-3).
+
+A first look by this runner, NOT a verdict (the answer is * World's to read from the .err files):
+Each .err has 7 lines starting "ROWS stand". In this ref the draw names carry a bracket of detail ([texture, casts, shown N, drawn M]), so a plain by-name diff counts every bracket whose numbers moved:
+ - rows_diff.txt: the diff by full name (with brackets), 36 frame pairs (n-th line and frame of classic against the same of new): 33 full names differ in all 36 pairs, all of them B:coverRing/cover:rock, cover:shrub or cover:debris brackets.
+ - rows_diff_namesonly.txt: the same diff with the " [...]" bracket taken out of each name and counts summed by the shortened name: in all 36 pairs main is 1044 (classic) / 1045 (new), and exactly ONE shortened name differs:
+     B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 (classic) -> 6 (new), in 36 of 36 pairs
+   "gh" differs too (classic 2-4, new 0-1).
+ - The cover:rock brackets in new.err: 8 distinct (6 in all 36 frames, 2 in 12); in classic.err: 8 distinct (5 in all 36, 3 in 12) - counted with grep, listed in neither file.
+The diff tool: standdiff.js (this runner's own, not in the repo; NORM=1 strips the brackets).
+
+==== census ====
+(no gate sections: probe output, see the log)
+

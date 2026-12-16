@@ -1,0 +1,77 @@
+ROWS stand lines: classic 7, new 7
+line 1 frame 0: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 3: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 4: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 5: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 6: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 7: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 8: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 9: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 10: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 1 frame 11: main 1044 / 1045, gh 4 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 2 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 2 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 2 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 2 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 3 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 3 frame 1: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 3 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 3 frame 3: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 4 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 4 frame 1: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 4 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 4 frame 3: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 5 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 5 frame 1: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 5 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 5 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 6 frame 0: main 1044 / 1045, gh 4 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 6 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 6 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 6 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 7 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 7 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 7 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+line 7 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL: 5 -> 6
+
+frame pairs compared: 36
+names that differ, in how many pairs:
+   36  B:coverRing/cover:rock | MeshStandardMaterial | multiDrawElementsWEBGL

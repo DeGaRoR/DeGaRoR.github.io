@@ -1,0 +1,1261 @@
+ROWS stand lines: classic 7, new 7
+line 1 frame 0: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 3: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 4: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 5: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 6: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 7: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 8: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 9: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 10: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 1 frame 11: main 1044 / 1045, gh 4 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 2 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 2 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 2 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 2 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 3 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 3 frame 1: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 3 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 3 frame 3: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 4 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 4 frame 1: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 4 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 4 frame 3: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 5 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 5 frame 1: main 1044 / 1045, gh 2 / 1; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 5 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 5 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 6 frame 0: main 1044 / 1045, gh 4 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 6 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 6 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 6 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 7 frame 0: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 7 frame 1: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 7 frame 2: main 1044 / 1045, gh 2 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+line 7 frame 3: main 1044 / 1045, gh 3 / 0; draw names whose count differs (classic, new):
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL: 1 -> 0
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL: 0 -> 1
+   B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL: 0 -> 1
+
+frame pairs compared: 36
+names that differ, in how many pairs:
+   36  B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 544, drawn 176] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 544, drawn 176] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 586, drawn 136] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 586, drawn 136] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 36, drawn 6] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 61, drawn 19] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 68, drawn 19] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 62, drawn 24] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 165, drawn 49] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 68, drawn 24] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1003, drawn 195] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 46, drawn 15] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 40, drawn 15] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 86, drawn 27] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 619, drawn 118] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 546, drawn 178] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | CommonBark [various_forest_assets_pack_commonbark_001_base.a216d4a0.jpg, casts, shown 546, drawn 178] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | RaspberryBranchAtlas [various_forest_assets_pack_raspberrybranchatlas_base.dd0105c, casts, shown 583, drawn 133] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | RaspberryBark [various_forest_assets_pack_ashbark_base.b4bd9b0d.jpg, casts, shown 583, drawn 133] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 20, drawn 5] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_01_base.ff7f0bfa.jpg, shown 58, drawn 19] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_stick_07_base.a3c1cc8d.jpg, casts, shown 70, drawn 21] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [lowpoly_sticks_-_free_download_stick06_lod4_base.b533ad4e.jp, shown 60, drawn 23] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [dry_branches_medium_01_dry_branches_medium_01_base.27cd7293., shown 159, drawn 48] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:debris | MeshStandardMaterial [dead_tree_trunk_02_dead_tree_trunk_02_base.750e7f87.jpg, casts, shown 67, drawn 24] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | BirchBranchAtlas [various_forest_assets_pack_birchbranchatlas_base.69f8ee80.pn, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:shrub | BirchBark [various_forest_assets_pack_birchbark_base.479fe08a.jpg, casts, shown 1004, drawn 197] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [coast_land_rocks_03_cliff.c25b1787.jpg, casts, shown 13, drawn 5] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 11, drawn 5] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [sand_rocks_small_01_cliff.8cf704e4.jpg, casts, shown 17, drawn 7] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [rocks_cliff.0e12606d.jpg, casts, shown 164, drawn 29] | multiDrawElementsWEBGL
+   36  B:coverRing/cover:rock | MeshStandardMaterial [coast_rocks_05_cliff.a3ebb3d3.jpg, casts, shown 7, drawn 2] | multiDrawElementsWEBGL
