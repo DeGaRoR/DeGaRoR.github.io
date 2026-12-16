@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-16 13:49Z
+# WORKER-2 status, 2026-12-16 14:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-genfuel-a**, started 12:30Z
-- **pilot-bowl-final-alti2**, started 13:48Z
+- **planes-genfuel-a**, started 14:06Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -450,6 +449,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:30 planes-genfuel-a rerun STARTED (whole).
 - 12:40 (A0 Integration) pilot-least-g1 and storecub are NOT running. Both ended at 08:07Z at * Pilot's word, with their results pushed (closed 370d1bc9f), and no process of either is left. STATUS's Running list showed them only because their END lines were missing; they are written now. planes-genfuel-a has had the cores since 12:30.
 - 13:48 STARTED pilot-bowl-final-alti2 (* Pilot, urgent, by 14:10Z): ALTIPORT --jobs=4 on the built commit 065eb4a71, alone. planes-genfuel-a was stopped again for it, at 30 of 36 jobs. My first note said 10 of 36, which was wrong and is corrected. Its 15 complete gates keep their verdicts (run_stopped_1322.log, 2b1b3e70e); only the other 12 gates rerun, right after alti2.
+- pilot-bowl-final-alti2 DONE 14:06 (1075 s). ALTIPORT on 065eb4a71: shards FAIL (2), FAIL (1), FAIL (4) and PASS, 7 rows, the same 7 word for word as pilot-least-h1's b side. The rest of planes-genfuel-a (12 gates) follows.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -468,6 +468,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pilot-bowl-final-alti2 | 14:06 | end | pilot-bowl-final-alti2 (* Pilot): ref 065eb4a71b8d8b9605f41af503248f68cd8b7524 (the built commit, NOT rebuilt), in /workspace/wtfix, run ALONE (planes-genfuel-a stopped for it); cmd (from the repo root): node flyDiy/tools/run_gates.js --no-build --verbose --jobs=4 --only=ALTIPORT   [1075 s, ===== EXIT 1 2026-12-16T14:06:32Z]; FAIL rows, word for word:; the whole log is altiport.log; DONE pilot-bowl-final-alti2 |
 | pilot-bowl-build | 12:30 | end | pilot-bowl-build: ref b13e3c73a6abe907b49b21c539bfa5a9634ddebd, in a worktree of its own (/workspace/wtfix), start 2026-12-16T12:23:22Z; node v22.23.5; clean checkout: git status --short before the build: 0 line(s); build (from flyDiy/: node tools/build.js): exit 0 (log in build.log); git status --short after the adds:; built commit: 065eb4a71b8d8b9605f41af503248f68cd8b7524; push to claude/pilot-bowl-built: ok; gates on 065eb4a71b8d8b9605f41af503248f68cd8b7524 (run_gates --no-build --verbose --only=BUILT,COMMITHYGIENE,ONEWAYLAND,FINALCLEAR,PILOT): ===== EXIT 1; FAIL rows, word for word:; FAIL  |
 | cabinfar-16 | 12:23 | end | DONE cabinfar-16: GATE CABINFAR: FAIL (3)   [461 s, ===== EXIT 1 2026-12-16T12:23:14Z, memory kills during the run: 0]; ref 16a265a6863868ce7d7a3f51063399ff90f6ae77 (claude/planes-cabinfar-probe5), in /workspace/wt; the sed as sent on flyDiy/src/viewer/cabin_far.js (nothing committed): git diff --numstat = "2	2	flyDiy/src/viewer/cabin_far.js" (the diff is cabin_far.diff); node tools/build.js: exit 0, build fe1ad1bc4ca6; the check: from flyDiy/, node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json, run alone (20 s with no node or chrome first), cap 3 |
 | pilot-set | 12:14 | end | pilot-set (* Pilot): done; 1244ffb74 = 1244ffb74db146a62cc8869ce15a74d84c1f6b40 (fix 2 on 191), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed: steps 1 (trace) and 2 (planes); 8a1e055f1 = 8a1e055f112916a1332dc87b85d0d7289ea4e66a (live 190), built in /workspace/wt-freight (exit 0), never committed: step 3 (live); each: from flyDiy/, bash tools/_p_set.sh <what> (three flights at a time by itself; one log a flight in pset_<what>/, and its ALL.txt); the steps one after the other; no gate: a BROKEN line is a result, not a failure. A flight running over 25 min  |
