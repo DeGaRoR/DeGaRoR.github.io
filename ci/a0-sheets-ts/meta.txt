@@ -1,7 +1,7 @@
 job: a0-sheets-ts
 sha: 450540ad22bd9d82ab652107869da952cfa908ca (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-16T16:08:43Z
@@ -11,6 +11,7 @@ end 2026-12-16T16:08:47Z rc=0
 [s1_treesheets]
 start 2026-12-16T16:08:50Z
 cmd: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?"; cat treesheets.log
+end 2026-12-16T16:46:34Z rc=0
 
 [build]
 build: build c5f3015efafa (start 2026-12-16T16:08:43Z, end 2026-12-16T16:08:47Z rc=0); not committed. Run directly, not through run_gates, alone, --cap 3600.

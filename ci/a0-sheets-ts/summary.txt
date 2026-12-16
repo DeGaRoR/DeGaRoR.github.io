@@ -1,17 +1,21 @@
-job a0-sheets-ts @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-sheets-ts @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-sheets-ts RUNNING (treesheets.log is the partial log, copied every 10 min)
+a0-sheets-ts ENDED, runner's reading to follow
 build: build c5f3015efafa (start 2026-12-16T16:08:43Z, end 2026-12-16T16:08:47Z rc=0); not committed. Run directly, not through run_gates, alone, --cap 3600.
 
 == s0_build: node flyDiy/tools/build.js 2>&1 | tail -5 | start 2026-12-16T16:08:43Z | end 2026-12-16T16:08:47Z rc=0
 the gates' own lines:
       NONE
 
+== s1_treesheets: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?"; cat treesheets.log | start 2026-12-16T16:08:50Z | end 2026-12-16T16:46:34Z rc=0
+the gates' own lines:
+   GATE TREESHEETS: PASS
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
 ==== s1_treesheets ====
-(still running)
+(no gate sections: probe output, see the log)
 
