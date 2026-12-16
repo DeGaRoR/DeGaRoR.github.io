@@ -7296,6 +7296,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // THE BIOMES' HANDLE (G454.12): the code -> mix map, the mixes, the export F8 offers
           biomes: () => BIO,
           cover: () => coverRing,
+          scar: prims => COVER_RING.scarAll([coverRing, grassField, lawnField], prims),   // CRASH-GRASS: a crash's marks, or null to take them back
           // G2563: the grass field (cover_ring.js, layer 'grass'). field(on) switches it: off gives the reed back to the cover ring
           // (today's patches - the A/B), and both replant
           grass: () => grassField,
