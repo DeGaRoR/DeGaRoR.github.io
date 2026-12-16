@@ -4,3 +4,4 @@ step3|exit 0|node tools/_recdiverge_check.js
 step4|exit 1|node tools/_simworker_edges_check.js --builds=cessna
 step5|exit 1|node tools/_simworker_edges_check.js --builds=cessna --only=pause,manual,manualOff,flyon,skip
 step1b|exit 1|39d454efe|node tools/_simdiverge_check.js --show
+step2b|exit 0|39d454efe|node tools/_simdiverge_check.js --selftest

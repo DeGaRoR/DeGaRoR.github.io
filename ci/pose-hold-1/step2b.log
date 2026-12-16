@@ -1,0 +1,7 @@
+===== 2026-12-16T03:35:13Z 39d454efeb46b7112cdabbe3f5f74435852c595b (flyDiy/) node tools/_simdiverge_check.js --selftest
+  [A off] garage up
+  [A off] rolled out
+  [A off] forcing the divergence
+  [A off] 12 s after
+GATE SIMDIVERGE selftest: CAUGHT (the old page after the divergence: eye [null,null,null], cT null, eye wind [null,null,null])
+===== 2026-12-16T03:40:27Z EXIT 0
