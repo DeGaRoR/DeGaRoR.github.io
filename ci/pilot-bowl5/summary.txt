@@ -1,0 +1,13 @@
+pilot-bowl5 — WORKER-4 — DONE, closed early (Pilot). sha 8d51d9eeba8b99cafff83c45c8c9da0c3821bdc0; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane, one node process at a time.
+
+fly_c172_w11: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w11  -> exit 0
+  last line: END c172 HOME > w11 STOPPED t 60 s, 16556 m from w11; outcome "declined" landing null
+fly_cub_w11_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 day  -> exit 0
+  last line: END cub HOME > w11 STOPPED t 1142 s, 60 m from w11; outcome "completed" landing {"run":40,"sink":1.25,"V":15.3,"offCentre":-2.9,"pastAim":4,"k":1,"three":false,"onStrip":false,"tdIn":18,"stopLeft":177}
+  (fly_c172_w11, at t 0: SAID t 0 {"t":0,"code":"strip-too-short","note":"Cabin Lake Meadow has 235 m of strip for a 242 m landing run (and a 407 m take-off) - not going there"})
+
+NOT RUN:
+  fly_c172_w11_day: DROPPED by the owner (Pilot ~08:05Z: the Cessna declines w11 by itself, the strip is too short)
+  fly_cub_w17, finalclear: REPLACED by pilot-bowl6 (Pilot ~08:15Z), not run here
+
+Full logs: build.log, fly_c172_w11.log, fly_cub_w11_day.log; DROPPED.txt; meta.txt; runs.txt.
