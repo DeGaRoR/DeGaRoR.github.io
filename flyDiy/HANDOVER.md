@@ -322539,3 +322539,9 @@ current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer 
   freeze when another ground is picked for the first time in a session (WS-365).
 - GATES (2fb2afb33, cloud): GFX SPLAT WATER GFXLOOK PROGRAMS WORLDRENDER LOOKS COVER LAWN MUDLADDER PAVEMENT HULLWARM BOOT UISMOKE PASS; ROCKMAP PASS alone (its cost row failed beside another
   job). FRAMECOST FAIL (16), the rows of PAVE-EXIT's own run before 191, two of them 4 calls lower; ROUNDTRIP FAIL (5), all among the 7 rows on 188, the two link rows of the first 40 frames pass.
+
+## HOTFIX 195 (16 Dec 2026, A0 · Assist): THE PRESET DEFAULTS (on hotfix 194; build 3224a5f57cc8)
+
+- Holds DEFAULTS-2, its entry above: proposal E2 (1b6a883c2): gamer and current TEXTURED WITH THE BOG'S PONDS; retro keeps quick+ with the smaller far-rock map and the simpler mud. The choice: A0, 16 Dec 16:00, under the user's "updated defaults for our preset configs".
+- On hotfix 194, cloud (WORKER-1): GFX, SPLAT, UISMOKE, BOOT, COMMITHYGIENE, BUILT PASS (e2m-1).
+- over the bog near 13/31 (3080, World, 16 Dec 15:10+): lean 30.2 ms, textured with ponds 22.2.
