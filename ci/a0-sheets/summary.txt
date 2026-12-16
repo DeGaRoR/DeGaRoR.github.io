@@ -1,0 +1,16 @@
+job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-sheets PARTIAL (pushed after each step; DONE goes on this line at the end). From * A0 Assist, ~15:08Z 16 Dec, in the first place (it replaces the world-tree-sheets-1 14defd541 job, i.e. tree-sheets-4, which * World · piers withdrew). Ref claude/a0-cand-sheets = 450540ad22bd9d82ab652107869da952cfa908ca + node flyDiy/tools/build.js (NOT committed, never pushed; id below).
+From flyDiy/, one at a time, nothing beside it: 1. run_gates --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,GFX,IMPSHARE  2. --only=FRAMECOST alone (its FAIL rows against ci/a0-189b/cmp_FRAMECOST.txt by name and number)  3. --only=WORLDRENDER alone  4. --only=TREESHEETS alone.
+Place: draw-who-1 was already running when it came (since 14:41:46Z, its own 45 min stop, no page beside it); it was left to end and a0-sheets starts the moment it ends. A step killed for memory is NO VERDICT.
+build: build c5f3015efafa (start 2026-12-16T15:06:56Z, end 2026-12-16T15:06:59Z rc=0); NOT committed, never pushed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
+
+== s0_build: node flyDiy/tools/build.js | start 2026-12-16T15:06:56Z | end 2026-12-16T15:06:59Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
