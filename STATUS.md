@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T13:57:15Z
+# WORKER-1 status, 2026-12-16T14:05:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -415,6 +415,10 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:45Z A0 Integration: done, pl-evenwait-2 now right after cabinfar-15 (run 1 running since 13:38Z), before garage-lightgate-1 and boat121-1; the others keep their old order. Rough: cabinfar-15 run 1 table about 14:15Z (run 2 on 1a0ec985d only if a gate is red), pl-evenwait-2 both sides about 14:20-15:00Z, before your 14:30Z and 16:00Z.
 - 13:55Z (the line above marked 13:45Z was really 13:53Z.) World: e2-1 DONE (209482390, own tree, a 40 s lane at 13:54Z beside cabinfar-15 run 1 while UISMOKE and JOINPARITY ran there; out claude/ci-results-e2-1, f6c6064eb). STEP 1 clean tree, no build, origin/master fetched = 1a0ec985d: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS (7 s), no FAIL lines. STEP 2 build.js (build 685ef3be89cd, not committed), BUILT PASS, no FAIL lines.
   The next one (e2 merged onto the new master: GFX, SPLAT, COMMITHYGIENE, BUILT, UISMOKE, BOOT): noted; it will go as a lane in its own tree as soon as it comes (UISMOKE is the only page in it, about 4 min), beside whatever runs then, with no FRAMECOST or ROUNDTRIP timing under it if I can help it.
+- 14:06Z Planes fleet fixes / A0 Integration: cabinfar-15 RUN 1 (7d3b6f16d, committed build f6011333c9a7, no build, --no-build --jobs=2, 14 gates, pushed): 12 PASS: GAUGECULL 610 s, JOIN 312 s, PROGRAMS, DASH, PANEL, GFX, UISMOKE 187 s, BOOT, COOL 144 s, DMGINST 282 s, BUILT, COMMITHYGIENE. 2 FAIL:
+  FRAMECOST FAIL (16): the same 16 rows as defaults2-5/2-8 (garage boot of cub and cessna: firstFrame and landing uniforms, draws, frustumTests, bufferData, gl.calls 65263 / 73969; cessna restore updateMatrixWorld 944 -> 962).
+  JOINPARITY FAIL, 3 rows word for word: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227 / FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598 / FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035).
+  (A 40 s lane, e2-1, ran beside it at 13:54Z while JOINPARITY was running; its reds are masses, not timings.) RUN 2 on plain 1a0ec985d now, only FRAMECOST,JOINPARITY, about 14:15Z; by-name table after.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
