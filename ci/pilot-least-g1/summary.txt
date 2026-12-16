@@ -1,10 +1,11 @@
-pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. STORY
+pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. MISSIONFEAS running
 
 build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy)
 PILOT|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=PILOT
 ALTIPORT|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
 DESTTO|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
 STORY|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=STORY
+MISSIONFEAS|running|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
 
 == PILOT (b):
   GATE PILOT: PASS GATE PILOT: PASS GATE PILOT: PASS 
