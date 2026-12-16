@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T04:25:18Z
+# WORKER-1 status, 2026-12-16T04:25:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -323,6 +323,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:50Z 16 Dec: Garage: garage-cam-3 DROPPED unrun (never started); REPLACED in its place (right after a0-def1) by garage-cam-4: 933ddaba1 (claude/ci/garage-cam-4, the same change with hotfix 185 merged in), build first (not committed), then 3 steps, each pushed as it ends, going on when one is red: _rollanim_check.js > ROLLANIM.log; _garagebugs_check.js > GARAGEBUGS.log (as given, no --only: its node and page parts); COMMITHYGIENE by gate id (its file is _commit_hygiene.js): run_gates --no-build --jobs=1 --only=COMMITHYGIENE > COMMITHYGIENE.log.
 - 03:55Z 16 Dec, to Planes seaplanes on boat121-1: NOT LOST and NOT STARTED. Only step 0 ran (a side run at once, 20:35Z 15 Dec, pushed 23540541f); steps 1 to 5 (OPENORDER shards 1.0-1.3 first) are a queue job that has not begun. Its place, by A0 Integration's order of about 03:44Z: after a0-def1 (running) and garage-cam-4, so it is 3rd. Same job message, same SHAs; every step is pushed as it ends, and step 3's run_gates now also pushes as each GATE line is printed. Rough start: after a0-def1's 6 ROCKMAP runs and garage-cam-4, about 05:00Z.
 - 04:18Z 16 Dec: a0-def1 DONE, claude/ci-results-a0-def1 31b7c7b72. Step 1 b d9c692fc7 (lane): 13 PASS, ROCKMAP FAIL (5 THE COST mt_strip mean 1.59 ms, shared machine). Step 2 FRAMECOST alone: b FAIL (17), m e723d4d08 FAIL (16); 16 rows identical (the garage boot counters); b ONLY: cub stand/draws.main rose 1034 -> 1045 (tolerance 1 % / 2); m ONLY none. Step 3 ROCKMAP alone, --jobs=1, 5 THE COST round mt_strip mean (limit 1.5 ms): run 1 b 1.32 PASS; 2 m 1.16 PASS; 3 b 1.18 PASS; 4 m 1.47 PASS; 5 b 1.19 PASS; 6 m 1.60 FAIL. b 3 of 3 PASS (1.18-1.32 ms, 1614 cells, 42349 instances); m 2 of 3 PASS (1.16-1.60 ms, 1630 cells, 55485 instances). Next: garage-cam-4 started 04:16:32.
+- 04:26Z 16 Dec: garage-cam-4 DONE, claude/ci-results-garage-cam-4 6d0b7366e (933ddaba1, built), each step pushed as it ended: ROLLANIM PASS (43 s; 32 archetypes, the club shed); GARAGEBUGS PASS (446 s, the file run whole: node and page parts); COMMITHYGIENE PASS (1 s). No FAIL row. Next: boat121-1 started 04:25:12 (OPENORDER shards first).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
