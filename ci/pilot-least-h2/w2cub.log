@@ -1,0 +1,14 @@
+w2 hdg 1.9908 takeoffHdg 5.132392653589793 landHdg 1.9908 len 1757.8
+  ok   nv_strip > w2          615 s | dep: turned 112.9 deg, roll 17.9 m in, lift-off 118.2 m | final 743.4 m / 154 m, clear 59 m (ground) | td sink 0.93 m/s, 16.2 m/s, run 116 m, off -0.1 m | fuel 42.9 L
+  ok   w2 > HOME              408 s | dep: turned 172.2 deg (U-turn), roll 514.3 m in, lift-off 96 m | final 848.8 m / 135.5 m, clear 52.2 m (forest) | td sink 1.09 m/s, 15.5 m/s, run 103 m, off 0 m | fuel 41.7 L
+LEG nv_strip > w2 
+  dep {"turned":112.9,"uturn":false,"latMax":17.1,"rollS":17.9,"rollFromEnd":17.9,"toDist":118.2,"taxiT":12.5} 
+  arr {"final":{"d":743.4,"h":154},"apprClear":{"c":59,"d":40.5,"what":"ground"},"td":{"s":-481.3,"c":-0.1},"landing":{"run":116,"sink":0.93,"V":16.2,"offCentre":-0.1,"pastAim":25,"k":1,"three":false,"onStrip":true,"tdIn":397,"stopLeft":1244},"stopS":-365.5} 
+  verdicts ["committed-takeoff: past the point of stopping at V=12.1 with 82 m left — Vr in 43 m, continuing","vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear","terrain-react: the ground ahead stands within 40 m of the plan on INBOUND - climbing to 689 m (planned 320)","terrain-react: the ground ahead stands within 40 m of the plan on INBOUND - climbing to 445 m (planned 444)"] 
+  warnings []
+LEG w2 > HOME 
+  dep {"turned":172.2,"uturn":true,"latMax":1.6,"rollS":514.3,"rollFromEnd":514.3,"toDist":96,"taxiT":19.2} 
+  arr {"final":{"d":848.8,"h":135.5},"apprClear":{"c":52.2,"d":114,"what":"forest"},"td":{"s":-626.5,"c":0},"landing":{"run":103,"sink":1.09,"V":15.5,"offCentre":0,"pastAim":22,"k":1,"three":false,"onStrip":true,"tdIn":536,"stopLeft":1686},"stopS":-523.6} 
+  verdicts ["pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot","vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear"] 
+  warnings []
+END done true
