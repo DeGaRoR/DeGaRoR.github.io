@@ -18,3 +18,5 @@ STEP 3 m CONTACT alone on 5bd83b5d7 start 01:04:29: cd flyDiy && node tools/run_
 STEP 3 m CONTACT exit 1, 289 s
 STEP 3 m TERRAINMATCH alone on 5bd83b5d7 start 01:09:21: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
 STEP 3 m TERRAINMATCH exit 1, 412 s
+STEP 3 m TREEHIT alone on 5bd83b5d7 start 01:16:15: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREEHIT
+STEP 3 m TREEHIT exit 1, 313 s
