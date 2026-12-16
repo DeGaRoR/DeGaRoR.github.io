@@ -1,0 +1,16 @@
+pilot-bowl7 — WORKER-4 — DONE (Pilot). sha 3d8f6561045f12416758103bf5ae6f464e343dc8; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane, one node process at a time (A0 rule; not two side by side).
+
+fly_cub_w11_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 day  -> exit 0
+  last line: END cub HOME > w11 STOPPED t 1160 s, 111 m from w11; outcome "completed" landing {"run":46,"sink":1.24,"V":15.3,"offCentre":-0.5,"pastAim":4,"k":1,"three":false,"onStrip":true,"tdIn":18,"stopLeft":172}
+fly_cub_w17: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17  -> exit 0
+  last line: END cub HOME > w17 STOPPED t 1075 s, 102 m from w17; outcome "completed" landing {"run":0,"sink":1.61,"V":18,"offCentre":-0.8,"pastAim":-3,"k":1,"three":false,"onStrip":true,"tdIn":57,"stopLeft":159}
+fly_beaver_w11: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly player/beaver_2026-12-04.json HOME w11  -> exit 0
+  last line: END player/beaver_2026-12-04.json HOME > w11 BROKEN t 8 s, 16554 m from w11; outcome null landing null
+  (fly_beaver_w11: SAID t 1 {"t":1.4,"code":"pivot","note":"a turn of 92 deg that the wheels (13.7 m) cannot steer on the route - turning on the spot"}; DAMAGE: crashed true, reason "a tail member broke", at 18.07 s, breaks 16, yields 378, gPeak 1.66)
+
+finalclear: (flyDiy/) node --max-old-space-size=4096 tools/_finalclear_check.js --show  -> exit 1
+  GATE FINALCLEAR: FAIL (1)
+  FAIL row, word for word:
+    FAIL D w11 stol: the circle down inside the hills clears them by 30 m  (lowest 29 m, 684 m of turn before the final; 192 m round onto a 581 m final)
+
+Full logs: build.log, fly_cub_w11_day.log, fly_cub_w17.log, fly_beaver_w11.log, finalclear.log; meta.txt; runs.txt.
