@@ -36,14 +36,20 @@
 //
 //   node tools/_linkframe_check.js            -> "GATE LINKFRAME: PASS|FAIL", exit 1 on FAIL
 //   node tools/_linkframe_check.js --one      -> the fixed page only (no control: a quick look)
+//   EACH PAGE IN A PROCESS OF ITS OWN (PARTS below; 16 Dec: five whole pages in one process were killed for memory, exit 137, before the
+//   controls): the plain run starts them one after the other, and a part that dies or leaves out its last line FAILS the gate.
+//   node tools/_linkframe_check.js --part=main|night|lift|liftctl|oldctl  -> that part alone
 //   node tools/_linkframe_check.js --night    -> row 8's page alone;  --query=lightslots=0  -> the fixed page with one more switch
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const ONE = process.argv.includes('--one');
 const XQ = (process.argv.find(a => a.startsWith('--query=')) || '').slice(8);   // (a look at one more switch, e.g. --query=lightslots=0)
+const PARTS = ['main', 'night', 'lift', 'liftctl', 'oldctl'], PART = (process.argv.find(a => a.startsWith('--part=')) || '').slice(7);
+const on = n => PART ? PART === n : !(ONE && /ctl$/.test(n));
 let fails = 0;
-const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
+let rows = 0;
+const ok = (c, msg, extra) => { rows++; console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const CUB = LIST.find(p => p.n === 1);
 // row 10's aeroplane: the Cessna with no landing, taxi, flood or pedal lamp (the list row's own `over`)
@@ -166,7 +172,15 @@ async function nightRun() {
 
 (async () => {
   if (process.argv.includes('--night')) { const N = await nightRun(); process.exit(N && N.pool ? 0 : 1); }   // (row 8's page alone: a quick look)
-  console.log('GATE LINKFRAME');
+  if (PART && !PARTS.includes(PART)) throw new Error('no part ' + PART);
+  if (!PART && !XQ) { const { spawnSync } = require('child_process'); console.log('GATE LINKFRAME');   // the driver: one process a page
+    for (const n of PARTS.filter(on)) { const r = spawnSync(process.execPath, [...process.execArgv, __filename, '--part=' + n], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'inherit'] });
+      const out = String(r.stdout || ''), end = out.match(/^PART (\w+) DONE (\d+) rows, (\d+) failed$/m); process.stdout.write(out);
+      if (!end || end[1] !== n || !+end[2] || +end[3] || r.status !== 0) ok(false, 'part ' + n + ' ran to its end without a failed row', 'exit ' + r.status + (r.signal ? ' ' + r.signal : '') + (r.error ? ' ' + r.error.message : '') + (end ? ', ' + end[3] + ' failed' : ', it died before its end')); }
+    console.log('GATE LINKFRAME: ' + (fails ? 'FAIL' : 'PASS')); process.exit(fails ? 1 : 0); }
+  if (!PART) console.log('GATE LINKFRAME');
+  const brief = S => S.ok ? 'again ' + S.again + ', pavement ' + S.pav2 + ' new (' + S.pav1 + ' drawn in the first), other variants ' + S.other + '; links ' + S.links1 + ' then ' + S.links2 + ' (' + S.inF2 + ' in frames); the aeroplane has ' + S.own1 + ' then ' + S.own2 + '; world lights ' + S.world1 + ' then ' + S.world2 : 'no second flight: ' + (S.why || '');
+  if (on('main')) {
   const F = await run(XQ);
   ok(/cub/i.test(F.plane || ''), 'the Cub was opened from the garage list', F.plane);
   ok(F.A === 0, '1 A: no program linked inside a frame while the Cub is built and shown', F.A + ' in frames, ' + F.outA + ' between');
@@ -185,13 +199,15 @@ async function nightRun() {
     for (const n of fs.readdirSync(path.join(ROOT, 'tools')).filter(n => /^_cage_.*\.js$/.test(n) && n !== '_cage_light.js')) { const t = src('tools/' + n); if (cnt(t, 'Point') + cnt(t, 'Spot')) bad.push(n + ' makes a light'); }
     for (const n of ['aeroskin.js', 'cockpit_panel.js', 'crew.js']) { try { const t = src('src/viewer/' + n); if (cnt(t, 'Point') + cnt(t, 'Spot')) bad.push(n + ' makes a light'); } catch (e) {} }
     ok(!bad.length, '7b no card can make more than 2 point + 1 spot: the aeroplane\'s lights are cockpit.js setupLights\' and the cage\'s (2,1 each), no other aeroplane builder makes one (a new light = a new share: plans/LIGHT-SLOTS-STUDY.md)', bad.join('; ') || 'cockpit.js 2,1, _cage_light.js 2,1'); }
-  { const N = XQ ? F.night : await nightRun(); const two = N && N.pool ? N.day.split(' share ')[1] === '2,1' && N.night.split(' share ')[1] === '2,1' && (+N.night.split(',')[0] - +N.day.split(',')[0]) === N.pool : null;
-    ok(XQ || two === true, '8 the world at night: the lamp pool armed or not, the craft\'s share stays 2,1 and the counts are two-valued (day / day + the pool)', N ? JSON.stringify(N) : 'no world scene'); }
-  const S2 = F.second || {}, brief = S => S.ok ? 'again ' + S.again + ', pavement ' + S.pav2 + ' new (' + S.pav1 + ' drawn in the first), other variants ' + S.other + '; links ' + S.links1 + ' then ' + S.links2 + ' (' + S.inF2 + ' in frames); the aeroplane has ' + S.own1 + ' then ' + S.own2 + '; world lights ' + S.world1 + ' then ' + S.world2 : 'no second flight: ' + (S.why || '');
+  const S2 = F.second || {};
   ok(S2.ok && S2.mats1 > 20 && S2.pav1 > 0 && S2.own2 !== '2,1' && S2.own2 !== '0,0', '10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)', S2.ok ? S2.mats1 + ' and ' + S2.mats2 + ' materials, pavement ' + S2.pav1 + ', point,spot ' + S2.own1 + ' then ' + S2.own2 : S2.why);
   ok(S2.ok && S2.again === 0 && S2.pav2 === 0, '10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had', brief(S2) + (S2.again ? '; ' + S2.who.slice(0, 8).join('; ') : ''));
-  { const { lift } = require('./_lift_probe.js'), T = async (q, only) => { try { return await lift({ query: q, liftOnly: !!only }); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
-    const A = await T(XQ), b = A.boot, sum = a => (a || []).reduce((x, y) => x + y, 0);
+  }
+  if (!XQ && on('night')) { const N = await nightRun(); const two = N && N.pool ? N.day.split(' share ')[1] === '2,1' && N.night.split(' share ')[1] === '2,1' && (+N.night.split(',')[0] - +N.day.split(',')[0]) === N.pool : null;
+    ok(two === true, '8 the world at night: the lamp pool armed or not, the craft\'s share stays 2,1 and the counts are two-valued (day / day + the pool)', N ? JSON.stringify(N) : 'no world scene'); }
+  if (on('lift') || on('liftctl')) { const { lift } = require('./_lift_probe.js'), T = async (q, only) => { try { return await lift({ query: q, liftOnly: !!only }); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
+    const sum = a => (a || []).reduce((x, y) => x + y, 0);
+    if (on('lift')) { const A = await T(XQ), b = A.boot;
     ok(b.ok && b.last3.length === 3 && b.first30.length === 30 && sum(b.last3) + sum(b.first30) === 0 && !(A.lift && A.lift.over), '11 nothing is missing when the garage\'s screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met', JSON.stringify(b) + ', the wait ' + JSON.stringify(A.lift));
     // 12: what may still appear late after a lift, by name and with its count of draws (A0, 16 Dec: the list is in the HANDOVER; anything
     //     else fails). None is the aeroplane, the floor or the door. Counted 26, 3, 34 and 2 in the model (400 ms a link, 4 threads)
@@ -201,13 +217,14 @@ async function nightRun() {
     ok(step('another aeroplane opened').frames > 30 && step('the roll-out').ok && step('the way back').ok && A.left && !off.length, '12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late', off.length ? off.map(q => q.k + ' x' + q.draws).join('; ') : (A.left || []).map(q => q.k + ' x' + q.draws).join('; ') || 'nothing late');
     const fm = step('the roll-out').film || [], lost = fm.reduce((a, q) => a + q.held, 0);
     ok(step('the roll-out').anim === 'played' && fm.length > 100 && lost === 0, '13 the roll-out\'s film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)', step('the roll-out').anim + ', frames ' + fm.length + ', left out ' + lost);
-    if (!ONE) { const C = await T('liftwait=0', true), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
-  if (!ONE) {
+    }
+    if (on('liftctl')) { const C = await T('liftwait=0', true), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
+  if (on('oldctl')) {
     const C = await run('linkguard=0&lightslots=0');
     ok(C.A > 0, '9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)', C.A + ' in frames; lights ' + C.lights);
     const C2 = C.second || {};
     ok(C2.ok && C2.again > 0 && C2.pav2 > 0, '9b CONTROL, the same switches: the second roll-out links the world again, the pavement with it (row 10 sees the fault)', brief(C2));
   }
-  console.log('GATE LINKFRAME: ' + (fails ? 'FAIL' : 'PASS'));
+  console.log(PART ? 'PART ' + PART + ' DONE ' + rows + ' rows, ' + fails + ' failed' : 'GATE LINKFRAME: ' + (fails ? 'FAIL' : 'PASS'));
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('  FAIL thrown: ' + (e && e.stack || e)); console.log('GATE LINKFRAME: FAIL'); process.exit(1); });
