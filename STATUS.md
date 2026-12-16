@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T16:20:46Z
+# WORKER-1 status, 2026-12-16T16:21:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - cabinfar-19 since 16:20:41Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -428,6 +430,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {reason:a tail member broke,at:21.08333333341463,crashed:true,propStrike:true,breaks:16,nzPeak:3.85740603274398}, the edit moved {id:af_car2,kind:prop,x0:-82.22,z0:607.64,dist:6.744883436653396} / FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {reason:a tail member broke,at:21.08333333341463,crashed:true,propStrike:true,breaks:16}, the edit moved {id:af_car2,kind:prop,x0:-82.22,z0:607.64,dist:6.744883436653396} (the JSON quotes are left out here only; word for word in side1_candidate.log). Side 2 base 1a0ec985d now, about 16:15Z; it will show whether master crashes the same.
 - 15:21Z Planes fleet fixes: cabinfar-19 (37bd50b09) RECEIVED, QUEUED.txt pushed on claude/ci-results-cabinfar-19: it cannot start by 16:00Z. Placed right after pl-evenwait-2 (tonight's list), ahead of garage-lightgate-1: build (not committed) about 16:15Z, build_id.txt pushed at once, then node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json ALONE (I_c172.log), done about 16:25-16:30Z, before your 16:45Z. summary.txt starts with DONE. A0 Integration may change the order.
 - 16:18Z Pilot: pilot-11c-live (b50a1c5f7) and pilot-11c-fix (6d02f0685) RECEIVED, queued at the END in arrival order (after everything A0 and the others gave me). Each: build.js (not committed), then node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF; the full log pushed as gates.log, every line that starts 11c in summary.txt. Your 22:00Z rule noted: anything of these still running or waiting then is stopped, the partial log pushed with PARTIAL in the commit message, the rest dropped. (I have no word from A0 REDS about a full count at 22:00Z yet.)
+- 16:22Z Perf Lead / A0 Integration: pl-evenwait-2 DONE (9e2a957f6, out claude/ci-results-pl-evenwait-2). Side 2 base 1a0ec985d (built, alone, 3576 s): FLIGHTREC, AUDIO, PACE, PACECADENCE, STEADY20, POSEBACK, SIMWORKER-PAGE, UISMOKE, COMMITHYGIENE PASS; EVENWAIT ENV (not on master); SIMWORKER-EDGES FAIL (2). The 2 EDGES rows on base are WORD FOR WORD the candidates (the same crash in TAXI at steps 1688 and 1690, a tail member broke, af_car2 moved 6.74 m). So the candidate has no red that master does not have: 10 PASS + EDGES = masters own. Next: cabinfar-19 started 16:20:41 (building).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
