@@ -20,8 +20,10 @@ const PYL = { wgPos: 0, cowlOn: 0, engPylonH: 1.0 }, BL = { engPylonForm: 1, eng
 // (the frame's lines run in the members' middles and the legs end on the skin over them: the tolerance is the depth between)
 // SPAR: a wing engine's fittings are bolted to a spar's FACE, 0.62 of its half depth above and below its middle, so the height is
 // the spar's own and the fault to catch is fore and aft (the drawn spar 54 mm ahead of the frame's, 16 Dec): measured against
-// the spar nodes' own lines alone, at most 20 mm fore or aft and 100 mm up or down
-const SPAR = { x: 0.02, y: 0.10 };
+// the spar nodes' own lines alone, at most 20 mm fore or aft and 100 mm up or down. (One 60 mm distance for both, the first cut of
+// this check, 15 Dec: it refused a bolt on the spar for standing 85 mm over its middle, where the fitting belongs.) WAS: that 54 mm,
+// put back on every fitting of the case, must be refused each time
+const SPAR = { x: 0.02, y: 0.10 }, WAS = 0.054;
 const CASES = [
   ['the Lazair on its spar', LAZ, { engSparMount: 1 }, 8, SPAR],
   ['a wing pair on the spar', FLOATS, { engMount: 3, cowlOn: 0, engSparMount: 1 }, 8, SPAR],
@@ -66,15 +68,19 @@ for (const [name, file, rows, legs, tol] of CASES) {
     for (let hop = 0; hop < 2; hop++) { const next = new Set();                  // (a foot under the spar is one hop, its own anchors the next)
       for (const [a, b] of mem) for (const [x, y] of [[a, b], [b, a]]) if (ring.has(x) && !mine.includes(y)) { anc.add(y); if (/MNT|PYB/.test(def.nodes[y].tag || def.nodes[y].name || '')) next.add(y); }
       ring = next; }
-    let L = [...anc], best = { d: Infinity, v: [0, 0, 0] };
+    let L = [...anc];
     if (tol.x) L = L.filter(n => (def.nodes[n].tag || def.nodes[n].name || '').startsWith(tol.rear ? 'WR' : 'WF'));   // (the one spar it is bolted to)
-    for (let i = 0; i < L.length; i++) for (let k = i; k < L.length; k++) { const s = segD(p, N[L[i]], N[L[k]]); if (s.d < best.d) best = s; }
-    out.push({ role: m.role, d: best.d, v: best.v, p });
+    const near = p => { let best = { d: Infinity, v: [Infinity, Infinity, Infinity] };
+      for (let i = 0; i < L.length; i++) for (let k = i; k < L.length; k++) { const s = segD(p, N[L[i]], N[L[k]]); if (s.d < best.d) best = s; }
+      return best; };
+    const best = near(p);
+    out.push({ role: m.role, d: best.d, v: best.v, p, was: tol.x ? [-WAS, WAS].map(o => near([p[0] + o, p[1], p[2]])) : null });
   }
   const worst = out.reduce((s, o) => Math.max(s, o.d), 0), far = i => out.reduce((s, o) => Math.max(s, Math.abs(o.v[i])), 0), mm = v => (1000 * v).toFixed(0);
   if (VERB) for (const o of out) console.log('     ' + o.role + ' ' + o.p.map(v => v.toFixed(3)).join(', ') + '  ' + mm(o.d) + ' mm (' + o.v.map(mm).join(', ') + ')');
   if (tol.x) { check(drawn.length === legs && isFinite(worst) && far(0) <= tol.x && far(1) <= tol.y && far(2) <= 0.005, name + ': ' + drawn.length + ' legs drawn on the ' + (tol.rear ? 'rear' : 'front') + ' spar, at most '
-      + mm(far(0)) + ' mm fore or aft of it (' + mm(tol.x) + ' allowed) and ' + mm(far(1)) + ' mm above or below its middle (' + mm(tol.y) + ' allowed)', drawn.length !== legs ? legs + ' legs expected' : 'far along ' + mm(far(2)) + ' mm'); continue; }
+      + mm(far(0)) + ' mm fore or aft of it (' + mm(tol.x) + ' allowed) and ' + mm(far(1)) + ' mm above or below its middle (' + mm(tol.y) + ' allowed)', drawn.length !== legs ? legs + ' legs expected' : 'far along ' + mm(far(2)) + ' mm');
+    check(out.length && out.every(o => o.was.every(w => isFinite(w.d) && Math.abs(w.v[0]) > tol.x)), name + ': the same fittings ' + mm(WAS) + ' mm ahead of the spar, or behind it, are refused', 'a shifted fitting passes'); continue; }
   check(drawn.length === legs && worst <= tol, name + ': ' + drawn.length + ' legs drawn, the farthest end ' + (1000 * worst).toFixed(0) + ' mm from the structure that holds the engine (at most ' + 1000 * tol + ')',
     drawn.length !== legs ? legs + ' legs expected' : '');
 }
