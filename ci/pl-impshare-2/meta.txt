@@ -1,0 +1,8 @@
+job: pl-impshare-2
+ref: 74d54b06755d19f628c096ab77fed6b03ef32d6c
+sha: 74d54b06755d19f628c096ab77fed6b03ef32d6c
+start: 2026-12-16T06:57:43Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plimp2.sh
+out: claude/ci-results-pl-impshare-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
