@@ -1,3 +1,10 @@
+################ E_c172 ################
+start 2026-12-16T12:09:38Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
+
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+
 ################ E_c172_895684b41_STOPPED ################
 start 2026-12-16T12:03:29Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
@@ -9,9 +16,12 @@ ok   C14 the cabin is made under the roll-out's screen, before the trip closes (
 ################ F_c172_morningrule ################
 start 2026-12-16T12:03:29Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
+end 2026-12-16T12:10:58Z rc=1
 
 ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
 ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
+GATE CABINFAR: FAIL (1)
 
 ################ s0_build_e14 ################
 start 2026-12-16T12:03:19Z

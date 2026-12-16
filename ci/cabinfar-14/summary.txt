@@ -1,4 +1,4 @@
-job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -29,6 +29,11 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== F_c172_morningrule: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json | start 2026-12-16T12:03:29Z | end 2026-12-16T12:10:58Z rc=1
+the gates' own lines:
+   GATE CABINFAR: FAIL (1)
+   FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
+
 F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
 index 7f3c61f1b9..698db8763c 100644
@@ -49,14 +54,20 @@ index 7f3c61f1b9..698db8763c 100644
      for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
        if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
 
+== F_c172_morningrule: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+   (none)
+
 == E_c172_895684b41_STOPPED: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
+
+==== E_c172 ====
+(still running)
 
 ==== E_c172_895684b41_STOPPED ====
 (no gate sections: probe output, see the log)
 
 ==== F_c172_morningrule ====
-(still running)
+(no gate sections: probe output, see the log)
 
 ==== s0_build_e14 ====
 (no gate sections: probe output, see the log)
