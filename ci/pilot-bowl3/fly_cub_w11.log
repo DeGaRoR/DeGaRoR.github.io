@@ -1,0 +1,61 @@
+===== 2026-12-16T05:04:55Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11
+PICK way 1 | wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb
+fly cub HOME > w11
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 358 agl 186
+SAID t 358 {"t":357.9,"code":"bowl","note":"hills stand across the final to Cabin Lake Meadow - crossing them at 285 m, circling down inside (120 m round) to a 625 m final"}
+SAID t 880 {"t":879.8,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 552 m (planned 226)"}
+SAID t 920 {"t":920,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 325 m (planned 324)"}
+PHASE FINAL t 952 agl 374
+PLAN {"sAim":-497.188,"sFaf":-1122.188,"sIaf":-1122.188,"hC":284.635,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":14,"flap":0.7,"len":235.2,"surface":0,"runNeed":111,"gs":0.105,"reqGs":0.295,"gsWhy":"obstacle","obst":{"d":1200,"h":353.9},"bowl":{"d":625,"R":120,"clear":43,"top":285}},"pat":{"L":570,"R":787,"strip":152,"hC":787}}
+ t 955 FINAL along -313 across -89 over strip 360 agl 368 V 21.8 vs -0.3
+ t 960 FINAL along -411 across -128 over strip 361 agl 369 V 20.8 vs 0.2
+ t 965 FINAL along -504 across -170 over strip 359 agl 363 V 20.2 vs -3.2
+ t 970 FINAL along -591 across -232 over strip 339 agl 331 V 23.2 vs -4.2
+ t 975 FINAL along -704 across -224 over strip 319 agl 323 V 24.5 vs -3.6
+ t 980 FINAL along -760 across -122 over strip 301 agl 282 V 24.5 vs -3.4
+ t 985 FINAL along -705 across -19 over strip 284 agl 259 V 24.6 vs -3.4
+ t 990 FINAL along -589 across 5 over strip 269 agl 267 V 24.4 vs -3.6
+ t 995 FINAL along -487 across -66 over strip 242 agl 250 V 28.3 vs -5.6
+ t 1000 FINAL along -474 across -205 over strip 217 agl 206 V 29.8 vs -4.5
+ t 1005 FINAL along -569 across -314 over strip 197 agl 161 V 29.5 vs -3.3
+ t 1010 FINAL along -708 across -317 over strip 182 agl 170 V 28.0 vs -2.7
+ t 1015 FINAL along -795 across -219 over strip 169 agl 164 V 26.3 vs -2.4
+ t 1020 FINAL along -771 across -100 over strip 158 agl 128 V 24.4 vs -2.0
+ t 1025 FINAL along -680 across -27 over strip 149 agl 132 V 23.0 vs -2.4
+ t 1030 FINAL along -572 across -1 over strip 135 agl 138 V 23.1 vs -2.9
+ t 1035 FINAL along -491 across -73 over strip 124 agl 131 V 21.8 vs -1.4
+ t 1040 FINAL along -495 across -170 over strip 115 agl 118 V 19.2 vs -2.5
+ t 1045 FINAL along -561 across -233 over strip 103 agl 93 V 18.3 vs -2.4
+ t 1050 FINAL along -649 across -236 over strip 94 agl 94 V 17.7 vs -1.5
+ t 1055 FINAL along -716 across -183 over strip 86 agl 85 V 17.6 vs -1.7
+ t 1060 FINAL along -731 across -99 over strip 77 agl 61 V 17.6 vs -1.7
+ t 1065 FINAL along -687 across -25 over strip 69 agl 49 V 17.6 vs -1.7
+SAID t 1067 {"t":1067.3,"code":"bowl-final","note":"667 m out, 65 m over Cabin Lake Meadow - the short final, committed"}
+ t 1070 FINAL along -606 across -0 over strip 60 agl 56 V 17.4 vs -2.2
+ t 1075 FINAL along -523 across -15 over strip 52 agl 60 V 16.6 vs -1.3
+ t 1080 FINAL along -441 across -10 over strip 44 agl 52 V 16.8 vs -2.0
+ t 1085 FINAL along -358 across -2 over strip 35 agl 42 V 17.0 vs -1.8
+ t 1090 FINAL along -273 across -0 over strip 25 agl 33 V 17.1 vs -1.8
+ t 1095 FINAL along -187 across -1 over strip 16 agl 24 V 17.2 vs -1.8
+ t 1100 FINAL along -102 across -1 over strip 7 agl 15 V 17.3 vs -1.8
+PHASE FLARE t 1104 agl 8
+ t 1105 FLARE along -16 across -1 over strip -2 agl 5 V 16.9 vs -1.8
+PHASE ROLLOUT t 1108 agl 1
+SAID t 1113 {"t":1113.4,"code":"slope","note":"rolling up a 7.4 % grade - power on to the top, 140 m"}
+PHASE STOPPED t 1130 agl 1
+SAID t 1130 {"t":1130.3,"code":"slope-top","note":"at the top of the strip"}
+END cub HOME > w11 STOPPED t 1130 s, 111 m from w11; outcome "completed" landing {"run":57,"sink":0.88,"V":15.3,"offCentre":-0.4,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":34,"stopLeft":145}
+===== 2026-12-16T05:13:57Z EXIT 0
