@@ -5,6 +5,10 @@
 // level throughout. 3. a pulse of +/-0.10 and +/-0.05 of elevator for 0.5 s, then 40 s hands off: the pulsed run minus the
 // unpulsed one. 4. the trim elevator at 1.2 / 1.3 / 1.5 / 1.8 Vs: the stick's speed gradient (none = it does not tell speed).
 // 5. the same level flight HELD by a pilot loop through the pulse: the elevator it takes.
+// v3 (16 Dec): the first four scans settle to the last digit, with a steady SHAKE left in (pitch range 0.51 deg on master, 1.04 on
+// limits 1a, the same at every loop gain). So the trim is judged on its 10 s MEANS (the last two windows within 0.05 deg and 0.003 of
+// elevator), the shake is measured on its own (range, period, with the loops on and with every control fixed), and a pulse's
+// effect is read on a 1 s running mean; the raw one is kept beside it.
 'use strict';
 const path = require('path'), fs = require('fs');
 const [ROOT, BUILD, OUT] = process.argv.slice(2), argv = process.argv.slice(5), QUICK = argv.includes('--quick');
@@ -43,20 +47,24 @@ function fly(kv, free, pulse, mode) {
   const Vs = def.params.gen.Vs, Vt = kv * Vs, H0 = 1000, s0 = state(sim, m), ax = sim.axes()[0], fh = [-ax[0], -ax[2]], fl = Math.hypot(...fh);
   for (let i = 0; i < sim.n; i++) { sim.p[i*3+1] += H0 - s0.h; sim.v[i*3] = Vt*fh[0]/fl; sim.v[i*3+1] = 0; sim.v[i*3+2] = Vt*fh[1]/fl; }
   const ctl = sim.ctl; Object.assign(ctl, { thr: 0.7, de: 0, da: 0, dr: 0, flap: 0, gear: 0 });
-  let iV = 0, iH = 0, iB = 0, acc = [0,0,0], rng = { th: [9,-9], vy: [99,-99], de: [9,-9] }; const TRIM = TRIMS, AVG = 10, win = [], w0 = () => ({ th: [9,-9], vy: [99,-99], de: [9,-9] }); let wr = w0(); const dt = 1/60, out = [], de = [];
+  let iV = 0, iH = 0, iB = 0, acc = [0,0,0], rng = { th: [9,-9], vy: [99,-99], de: [9,-9] }; const TRIM = TRIMS, AVG = 10, win = [], mean = [], shk = [], w0 = () => ({ th: [9,-9], vy: [99,-99], de: [9,-9] }); let wr = w0(), ws = [0, 0, 0]; const dt = 1/60, out = [], de = [];
   const lat = s => { iB += s.beta*dt; ctl.da = cl(-1.2*s.phi - 0.25*s.p, 1); ctl.dr = cl(-1.5*s.beta - 0.6*iB - 0.3*s.r, 1); };
   const lon = s => { const eV = Vt - s.V; iV = cl(iV + eV*dt, 60); ctl.thr = Math.max(0, cl(0.7 + 0.08*eV + 0.02*iV, 1)); const eH = cl(0.25*(H0 - s.h), 3) - s.vy; iH += eH*dt; return cl(0.03*eH + 0.015*KI*iH - 0.4*KQ*s.q, 1); };
   for (let f = 0; f < TRIM*60; f++) { const s = state(sim, m); if (!isFinite(s.V)) return { nan: f/60 }; ctl.de = lon(s); lat(s);
     for (const [k, x] of [['th', s.th], ['vy', s.vy], ['de', ctl.de]]) wr[k] = [Math.min(wr[k][0], x), Math.max(wr[k][1], x)];
-    if ((f + 1) % 600 === 0) { win.push([(f + 1)/60, r((wr.th[1]-wr.th[0])*D, 2), r(wr.de[1]-wr.de[0], 4), r(wr.vy[1]-wr.vy[0], 2), r(s.V, 2), r(ctl.thr, 2)]); wr = w0(); }
+    ws[0] += s.th * D; ws[1] += ctl.de; ws[2]++; if (f >= (TRIM - 10)*60) shk.push(s);
+    if ((f + 1) % 600 === 0) { mean.push([ws[0]/ws[2], ws[1]/ws[2]]); ws = [0, 0, 0]; win.push([(f + 1)/60, r((wr.th[1]-wr.th[0])*D, 2), r(wr.de[1]-wr.de[0], 4), r(wr.vy[1]-wr.vy[0], 2), r(s.V, 2), r(ctl.thr, 2)]); wr = w0(); }
     if (f >= (TRIM-AVG)*60) { acc[0] += ctl.thr; acc[1] += ctl.de; acc[2]++; for (const k of ['th','vy']) rng[k] = [Math.min(rng[k][0], s[k]), Math.max(rng[k][1], s[k])]; rng.de = [Math.min(rng.de[0], ctl.de), Math.max(rng.de[1], ctl.de)]; }
     sim.step(dt); }
   const tr = { thr: acc[0]/acc[2], de: acc[1]/acc[2] }, s1 = state(sim, m);
-  for (let f = 0; f < free*60; f++) { const s = state(sim, m); if (!isFinite(s.V)) return { nan: TRIM + f/60 }; lat(s);
+  for (let f = 0; f < free*60; f++) { const s = state(sim, m); if (!isFinite(s.V)) return { nan: TRIM + f/60 }; if (mode !== 'dead') lat(s);
     if (mode === 'held') ctl.de = lon(s); else { ctl.thr = tr.thr; ctl.de = tr.de; }
     de.push(ctl.de); ctl.de = cl(ctl.de + (f < 30 ? pulse : 0), 1); out.push(s); sim.step(dt); }
-  return { Vs, Vt, tr, win, at: { V: s1.V, th: s1.th*D, vy: s1.vy }, settle: { pitch: (rng.th[1]-rng.th[0])*D, vy: rng.vy[1]-rng.vy[0], de: rng.de[1]-rng.de[0] }, out, de };
+  return { Vs, Vt, tr, win, mean, shk, at: { V: s1.V, th: s1.th*D, vy: s1.vy }, settle: { pitch: (rng.th[1]-rng.th[0])*D, vy: rng.vy[1]-rng.vy[0], de: rng.de[1]-rng.de[0] }, out, de };
 }
+// a shake: the range and the period of one signal about its own 1 s mean
+const smooth = (x, w = 60) => { const o = [], h = w >> 1; let a = 0; const c = [0]; for (const v of x) c.push(a += v); for (let i = 0; i < x.length; i++) { const l = Math.max(0, i - h), r2 = Math.min(x.length, i + h); o.push((c[r2] - c[l]) / (r2 - l)); } return o; };
+const shake = (o, k, g) => { const x = o.map(s => s[k] * g), e = smooth(x), y = x.map((v, i) => v - e[i]).slice(60, -60); let z = 0; for (let i = 1; i < y.length; i++) if (y[i] >= 0 && y[i - 1] < 0) z++; return { range: r(Math.max(...y) - Math.min(...y), 3), perSecond: r(z / (y.length / 60), 2) }; };
 const G = def0.params.gen || {}, sh = C.genShakedown(mk(), { corners: false });
 const S = def0.spec, R = { build: path.basename(BUILD), mass: r(def0.nodes.reduce((a, n) => a + n.m, 0), 1), Vs: r(G.Vs, 2), VsFlap: r(G.VsFlap, 2), ldg: def0.params.flaps && def0.params.flaps.ldg,
   tailArm: S.fuselage && S.fuselage.tailArm, set: SET || null, hX: r(S.tail && S.tail.hX), cabinH: r(S.cabin && S.cabin.h), margin: r(sh && sh.staticMargin, 4), cgX: r(sh && sh.cgX, 4), cBar: r(sh && sh.cBar), k: KV };
@@ -68,13 +76,17 @@ const FREE = QUICK ? 10 : 40, ref = fly(KV, FREE, 0, 'fixed');
 if (ref.nan != null) { R.nan = ref.nan; console.log('HOLD ' + JSON.stringify(R)); fs.writeFileSync(OUT, JSON.stringify(R)); process.exit(0); }
 R.trim = { V: r(ref.Vt, 2), thr: r(ref.tr.thr), de: r(ref.tr.de, 4), at: { V: r(ref.at.V, 2), pitch: r(ref.at.th, 2), vy: r(ref.at.vy, 2) }, settle: { pitch: r(ref.settle.pitch, 2), vy: r(ref.settle.vy, 2), de: r(ref.settle.de, 4) } };
 const sw = (o, a, b, k, g) => { const x = o.slice(a*60, b*60).map(s => s[k]*g); return [r(Math.min(...x), 2), r(Math.max(...x), 2)]; };
+{ const M2 = ref.mean.slice(-2), dead = fly(KV, 10, 0, 'dead'); R.trim.means = M2.map(x => [r(x[0], 3), r(x[1], 4)]);
+  R.trim.settled = M2.length === 2 && Math.abs(M2[1][0] - M2[0][0]) < 0.05 && Math.abs(M2[1][1] - M2[0][1]) < 0.003;
+  R.shake = { loopsOn: { pitch: shake(ref.shk, 'th', D), rate: shake(ref.shk, 'q', D), roll: shake(ref.shk, 'phi', D), yawRate: shake(ref.shk, 'r', D) }, allFixed: dead.nan != null ? { nan: dead.nan } : { pitch: shake(dead.out, 'th', D), rate: shake(dead.out, 'q', D), roll: shake(dead.out, 'phi', D) } };
+  if (argv.includes('--shake') || !R.trim.settled) { console.log('SHAKE ' + (R.trim.settled ? '' : 'NOT SETTLED ') + JSON.stringify(R)); fs.writeFileSync(OUT, JSON.stringify(R)); process.exit(0); } }
 R.alone = { what: 'stick fixed, no pulse', pitch20: sw(ref.out, 0, 20, 'th', D), pitch40: sw(ref.out, 0, FREE, 'th', D), V40: sw(ref.out, 0, FREE, 'V', 1) };
 R.pulse = {};
 for (const p of QUICK ? [0.1] : [0.1, -0.1, 0.05]) {
   const o = fly(KV, FREE, p, 'fixed'); if (o.nan != null) { R.pulse[p] = { nan: o.nan }; continue; }
-  const d = o.out.map((s, i) => (s.th - ref.out[i].th)*D), v = o.out.map((s, i) => s.V - ref.out[i].V), pk = (a, b) => { const x = d.slice(a*60, b*60); return x.length ? r(Math.max(...x.map(Math.abs)), 2) : null; };
+  const raw = o.out.map((s, i) => (s.th - ref.out[i].th)*D), d = smooth(raw), v = o.out.map((s, i) => s.V - ref.out[i].V), pk = (a, b) => { const x = d.slice(a*60, b*60); return x.length ? r(Math.max(...x.map(Math.abs)), 2) : null; };
   const qd = o.out.map((s, i) => Math.abs(s.q - ref.out[i].q)*D), qp = Math.max(...qd); let last = 0; qd.forEach((x, i) => { if (x > 0.1*qp) last = i; });
-  R.pulse[p] = { peak: pk(0, FREE), by5s: [0,5,10,15,20,25,30,35].filter(a => a < FREE).map(a => pk(a, a + 5)), at: [1,2,3,5,8,10,15,20,30,39.9].filter(t => t < FREE).map(t => [t, r(d[Math.floor(t*60)], 2), r(v[Math.floor(t*60)], 2)]), qPeak: r(qp, 2), qUnder10pct: r(last/60, 1),
+  R.pulse[p] = { rawPeak: r(Math.max(...raw.map(Math.abs)), 2), peak: pk(0, FREE), by5s: [0,5,10,15,20,25,30,35].filter(a => a < FREE).map(a => pk(a, a + 5)), at: [1,2,3,5,8,10,15,20,30,39.9].filter(t => t < FREE).map(t => [t, r(d[Math.floor(t*60)], 2), r(v[Math.floor(t*60)], 2)]), qPeak: r(qp, 2), qUnder10pct: r(last/60, 1),
     total20: sw(o.out, 0, Math.min(20, FREE), 'th', D), V20: sw(o.out, 0, Math.min(20, FREE), 'V', 1) };
 }
 if (!QUICK) {
