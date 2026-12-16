@@ -1,0 +1,30 @@
+pilot-bowl-build: ref b13e3c73a6abe907b49b21c539bfa5a9634ddebd, in a worktree of its own (/workspace/wtfix), start 2026-12-16T12:23:22Z
+node v22.23.5
+clean checkout: git status --short before the build: 0 line(s)
+build (from flyDiy/: node tools/build.js): exit 0 (log in build.log)
+
+git status --short after the adds:
+  M  flyDiy/dev.html
+  M  flyDiy/index.html
+  M  flyDiy/sw.js
+  M  flyDiy/tools/flight_core.js
+  M  flyDiy/version.json
+
+built commit: 065eb4a71b8d8b9605f41af503248f68cd8b7524
+
+  commit 065eb4a71b8d8b9605f41af503248f68cd8b7524
+  Author: Claude <noreply@anthropic.com>
+  Date:   Wed Dec 16 12:23:26 2026 +0000
+  
+      PILOT-BOWL-LAND: rebuild (built)
+      
+      Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+      Claude-Session: https://claude.ai/code/session_01RorUqEtpXnhcRa5RrNeLNQ
+  
+   flyDiy/dev.html             |   8 +--
+   flyDiy/index.html           | 125 ++++++++++++++++++++++++++++++++++++++++----
+   flyDiy/sw.js                |   2 +-
+   flyDiy/tools/flight_core.js | 123 +++++++++++++++++++++++++++++++++++++++----
+   flyDiy/version.json         |   2 +-
+   5 files changed, 235 insertions(+), 25 deletions(-)
+push to claude/pilot-bowl-built: ok
