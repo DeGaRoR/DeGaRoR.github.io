@@ -1,4 +1,4 @@
-job draw-who-1 @ e07f03282647e9159b64ca0c80576168b213c74f — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job draw-who-1 @ e07f03282647e9159b64ca0c80576168b213c74f — DONE (rerun2.log = the re-run on e07f03282, exit 0, DRAW_WHY_OK; run.log = the earlier killed run on d1c94183b)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
