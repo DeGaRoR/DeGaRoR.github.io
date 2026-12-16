@@ -322248,11 +322248,12 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - exit: a grass strip draws only its worn trail; a pixel whose alpha is known to be 0 leaves before the chain, the lighting and the blend. Whole 2 x 2
   quads leave or none (the bound + 1.5 x its own fwidth): the first form let one pixel leave beside one that stayed, which then read a garbage
   texture level - 6-7 pixels of 3.7 M at w15, off by up to 0.05.
-- Measured on f1194d316 (the first form, Perf Lead, RTX 3080, 5120 x 1440, w15, full detail, paired windows, base 46.5-49.1 ms): exit -1.4 ms, lean
-  -1.0 ms, both -2.9 ms. The present exit leaves fewer pixels (calculated for that view: 10 % of the strip's pixels, 16 % before), so it gains
-  less. On min (the default up to Gamer): NOT yet measured.
-- What shows: lean, no pixel over 1/255 at w15, w3, tw_ski, HOME and w7, dry and in rain; the first exit the same but for those 6-7 pixels. The present
-  exit's pixels and the picture in motion wait for the next GPU turn.
+- Measured (Perf Lead, this exit, RTX 3080, 5120 x 1440, Retro, road detail min, parked, from behind, ?pavcuts=live, GPU ms, medians against the
+  bases beside them): w15 base 19.2-19.35: exit -1.5, lean -1.4, both -2.7 (14 %). w3 base 16.2-16.4: exit nothing (+0.02 to +0.12, the bases
+  moved by 0.25), lean -0.6, both -0.7. One view of two strips, one card; the live switch is a uniform, the landed form constants.
+- What shows, on min (the same frame drawn again, float pixels): 8 standing views of w15, w3, tw_ski and HOME, no pixel over 1/255. Rolling, 72
+  frames at w15 and w3: 13 odd pixels with both cuts, 10 when the same frame is drawn twice, the same largest difference. On full: the same at w15;
+  w3 from 30 m up not read there.
 - Rigs: ?pavexit=0|1 and ?pavlean=0|1 for a load; ?pavcuts=live makes both a uniform (window.PAV_CUTS, PAVEMENT.cuts()), to flip them in flight.
 - GATE MICRO 9c: both on by default, each taken out alone with nothing else of the text moved, five program keys, no uniform but under ?pavcuts=live,
   the quad law, no texture read before the early leave.
