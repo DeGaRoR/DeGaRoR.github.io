@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T08:14:38Z
+# WORKER-1 status, 2026-12-16T08:15:02Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pavexit-1 since 08:14:32Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -348,6 +350,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 07:29Z Garage: garage-ls-rt-2 PARTIAL (pushed): step 1 b bd4207c2b ROUNDTRIP alone GATE ROUNDTRIP: FAIL (5), 1022 s. Rows word for word: roll-out 3 with no change runs NO step and links nothing  (ran none, links 1) x2; the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0) and (links 4 / 0 / 0); no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own)). Step 2 m 008d91cf1 running since 07:18:03, then byname.txt, LINKFRAME, the 4 gates.
 - 07:35Z A0 REDS: reds-derived187-1 RECEIVED and QUEUED at the END of the queue (no reds-full job is queued here; a0- jobs still go first). 0ebda7e70, no build; run alone, not through run_gates, no timer: cd flyDiy && node --max-old-space-size=6144 tools/_derived_check.js --planes list:41,list:2,list:11,list:22,list:4,list:85,list:23,list:6,list:13,list:26; full log derived.log; summary.txt holds the list:N name: ok lines, every FAIL line and the GATE DERIVED line; a push each time a plane ends. Ahead of it: garage-ls-rt-2 (running), pavexit-1, boat121-1, garage-lightcount-3, garage-lightgate-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, garage-planeload-2, pl-hullwalk-1, coverlate1, r39fix-m, pilot-needk-10c, garage-cg-label-1. Tonight is likely but not sure; A0 Integration can move it up.
 - 08:00Z Garage: garage-ls-rt-2 steps 2-3 pushed. m 008d91cf1 ROUNDTRIP alone FAIL (7), 1097 s. byname.txt (b bd4207c2b 5 rows, m 7): b ONLY none. m ONLY: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) x2 (fixed on b). On BOTH: roll-out 3 with no change runs NO step and links nothing x2, b (ran none, links 1), m (ran none, links 2); the first 40 frames of each flight link nothing, the same text and numbers (links 3 / 0 / 0 and 4 / 0 / 0); no background loading in flight ... under 16 MB of buffers, b (MB 22 / 40 / 0), m (MB 23 / 40 / 0). (byname.txt's header names b light-slots-12 by my slip: b is bd4207c2b = light-slots-13.) Step 4 LINKFRAME alone running since 07:36:30.
+- 08:15Z Garage: garage-ls-rt-2 DONE, claude/ci-results-garage-ls-rt-2 941723bfe. Step 4 LINKFRAME on b bd4207c2b: NO VERDICT. It ran alone (nothing else ran) and was OOM-KILLED after 2262 s, exit 137: dmesg, Memory cgroup out of memory, node anon-rss 13807780 kB (about 13.8 GB; the box's limit is about 15 GB, heap flag 8192, so most of it is outside the JS heap). Every row it printed is ok: the Cub opened, 1, 2, 3, 4, 5, 6, 7a, 7b, 8, 10a, 10b, 11, 12 (only the known parts come late: boot shed door view shadow x26, open shed indicator lines x3, garage labels sprite x34, rollout craftShadowFold x2) and 13 (the roll-out's film leaves no draw out: played, frames 660, left out 0). NOT reached: 11b CONTROL ?liftwait=0 and 9 CONTROL ?linkguard=0&lightslots=0 (the two control boots, which come after row 13), and no GATE line.
+  Step 5 b: GARAGEFIRST, HULLWARM, PROGRAMS, COMMITHYGIENE all PASS (7 s). Steps 1-3 as in the line above. Rerunning LINKFRAME alone would very likely end the same way (one process growing to about 14 GB). If you want it, send how (for example LINKFRAME with ONE set, or the two controls as their own processes), and it goes after pavexit-1 (started 08:14:32).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
