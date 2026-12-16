@@ -322544,4 +322544,7 @@ any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio 
 - WORLDRENDER, red in about 2 runs of 5 ("impostor instances 49697 != canopy instances 48690"): it counted the meshes as they are
   made and stopped after 60 frames, at times inside a chunk, whose impostor mesh is made first (render_world.js buildGen). Nothing
   of a chunk joins the scene before its last slice, so the player misses no tree. The gate now streams to the planting's end, no
-  tolerance, and holds on every frame that a chunk's impostor mesh enters the scene with all its trees.
+  tolerance, and holds on every frame that a chunk's impostor mesh enters the scene with all its trees. Cloud: the old gate FAIL 1
+  of 10 (always with a chunk under way), the new PASS 8 of 8; two planted faults (a species without room in the impostor mesh, one
+  tree in 50 never written) FAIL.
+- DERIVED (hotfix 191, an aeroplane a process) takes `shardAlone: true` too: 18 shards at --jobs=1, each with its own timer.
