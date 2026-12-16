@@ -1,7 +1,7 @@
 planes-limgates-1 (* Planes). b = 7cdaea7e5 (claude/planes-limits-1a; run_gates built it, nothing committed), m = 9fe29d77f (master, hotfix 184b). Verdicts from GATE lines only; a cut or no GATE line is NO VERDICT.
 
 GATE         | b 7cdaea7e5                        | m 9fe29d77f (only red / no verdict on b)
-SPECFIX      | NO VERDICT (no GATE line)          | -
+SPECFIX      | NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm')) | -
 GEN          | PASS                               | -
 JOIN         | PASS                               | -
 JOINPARITY   | 3 FAIL                             | -
@@ -9,7 +9,7 @@ BUILD        | PASS                               | -
 DEFAULT      | PASS                               | -
 DRAG         | PASS                               | -
 WEIGHT       | FAIL (1)                           | -
-DERIVED      | 42 aeroplanes, the derived reads' own rows | -
+DERIVED      | NO VERDICT (killed: exit code null) | -
 ROUNDTRIP    | FAIL (14)                          | -
 REALBAND     | FAIL                               | -
 CARDS        | PASS                               | -
@@ -35,17 +35,7 @@ cuts and exits:
 == FAIL rows only on the branch side (b's rows, word for word, whose name is not among m's rows of the same gate):
 
 == FAIL rows word for word, b:
---- SPECFIX: NO VERDICT (no GATE line)
-       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
-  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
-  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
-  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
-  WEIGHT    FAIL    26.3 s
-  ROUNDTRIP FAIL   856.2 s
-  DERIVED   FAIL   485.1 s
-  SPECFIX   FAIL     9.0 s
-  JOINPARITY FAIL   158.2 s
-  BATTERY: FAIL — never deliver red.
+--- SPECFIX: NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm'))
 --- JOINPARITY: 3 FAIL
        (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
@@ -53,7 +43,7 @@ cuts and exits:
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 --- WEIGHT: FAIL (1)
     FAIL   beaver: the gear is 2-9 % of the design gross — 2.0 %
---- DERIVED: 42 aeroplanes, the derived reads' own rows
+--- DERIVED: NO VERDICT (killed: exit code null)
 --- ROUNDTRIP: FAIL (14)
     FAIL cub: the page booted and made its five trips  (exit null: )
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
@@ -84,6 +74,34 @@ cuts and exits:
 == FAIL rows word for word, m:
 
 == each red section whole, b (some gates print rows without the word FAIL):
+--- SPECFIX
+  | === SPECFIX ===
+  | -- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+  | -- the five validated builds --
+  | -- the corpus (offsets, the envelope, the nulls) --
+  | -- every offset lands exactly once --
+  | -- B8 / B9 / B13 --
+  | [stderr]
+  | /workspace/wt-planes-limgates-1/flyDiy/tools/_specfix_check.js:274
+  |     ok(near(K.fuse.tailArm, 7.2265) && near(K.cab.h, 1.638) && near(K2.fuse.tailArm, 7.2265) && near(K2.cab.h, 1.638),
+  |                    ^
+  | 
+  | TypeError: Cannot read properties of undefined (reading 'tailArm')
+  |     at Object.<anonymous> (/workspace/wt-planes-limgates-1/flyDiy/tools/_specfix_check.js:274:20)
+  |     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+  |     at Object..js (node:internal/modules/cjs/loader:1913:10)
+  |     at Module.load (node:internal/modules/cjs/loader:1505:32)
+  |     at Function._load (node:internal/modules/cjs/loader:1309:12)
+  |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+  |     at node:internal/main/run_main_module:36:49
+  | 
+  | Node.js v22.23.5
+  | (exit code 1)
 --- DERIVED
   | === DERIVED ===
   | GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  |   == list:1 Piper Cub  (boot)  derived reads on: none
+  |      neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (219 s)
+  |   list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
+  | (exit code null)
