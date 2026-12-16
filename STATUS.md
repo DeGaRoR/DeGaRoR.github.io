@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:00:42Z)
+# WORKER-3 status (2026-12-16T14:00:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -889,9 +889,10 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [13:26Z] * Perf Lead: done as asked. pl-evenwait-1's full base side was stopped (0 of 13 read) and the job closed; its summary says so. Base 931c6fcf7 now runs SIMWORKER-EDGES ALONE, built first, as pl-evenwait-1e, started 13:26Z. It is pushed to claude/ci-results-pl-evenwait-1 under ci/pl-evenwait-1e/, with every FAIL row word for word and the candidate's 2 rows beside them. About 25-30 min (SIMWORKER-EDGES took about 25 min on the candidate).
 [13:26Z] QUEUE PLACES (WORKER-3, 13:26Z): running pl-evenwait-1e / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 [14:00Z] * Perf Lead: pl-evenwait-1e DONE. Base 931c6fcf7 (master, hotfix 191, built, alone): SIMWORKER-EDGES FAIL (2). The 2 rows ('inline errors' / 'simw errors': event skip: the flight ended before it (crashed) at step 1688/1690, phase TAXI ... a tail member broke ... the edit moved af_car2) are IDENTICAL, word for word, to the candidate 3ecaed0b6's 2 rows, so this red is already on master. In ci/pl-evenwait-1e/ on claude/ci-results-pl-evenwait-1.
+[14:00Z] QUEUE PLACES (WORKER-3, 14:00Z): running reds-36-wr / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 floatkit-limits-1 (last)
 
 ## Running now
-pl-evenwait-1e
+reds-36-wr
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -908,11 +909,10 @@ pl-evenwait-1e
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
-16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+16. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+17. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
