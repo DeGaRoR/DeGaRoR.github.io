@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 02:49Z
+# WORKER-2 status, 2026-12-16 03:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-lim-1a**, started 01:32Z: planes-lim-1a: side a f2c8d9586, side m ca99d64c0. progress, run still going; progress.txt:; moved.txt:
+- **pc6-water-1**, started 02:57Z: pc6-water-1: IN PROGRESS (B_day); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a, built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto tools/flight_core.js = 0; HEAD {"build":"
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -315,11 +315,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:32Z Planes (A0 Integration split the change): planes-lim-1 STOPPED 01:32 during its side-a flights and pushed as it was (static table + the flights it had); planes-lim-2 DROPPED unstarted; planes-lim-1a (a f2c8d9586, m ca99d64c0, 50 planes static then the moved ones flown) STARTED 01:32:18, alone, ahead of planes-genfuel-a. Pushes at STATIC DONE, every 20 min, at the end; stops and pushes if every side-a plane threw.
 - 01:46Z Queued pc6-water-1 (Planes · seaplanes, a flight A0 asked for; A 7cdaea7e5 built here, B master 9fe29d77f) after the running planes-lim-1a, ahead of planes-genfuel-a, alone (one lane). Trial on B first (--max 60); if it prints no HEAD and LEG line the job pauses for a probe fix (copy only), then A and B, day and calm, uncut.
 - 02:49Z pl-linkearly-1 WITHDRAWN unrun by Perf Lead (the switch won't become a ready). pl-fcbis-6 stays.
+- 03:23Z Queued planes-band-1 (Planes; b 726288ccb, m 9fe29d77f, both built here) after pc6-water-1, before planes-genfuel-a. The --write baseline stays in the worktree and is copied out as b_realband_baseline.json; nothing committed.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pc6-water-1 |  |
+| 1 | planes-band-1 |  |
 | 2 | planes-genfuel-a | e4c594cb2 |
 | 3 | planes-genfuel-m | 6d7c163e4 |
 | 4 | planes-skid-spec | 405838147 |
@@ -336,6 +337,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | job | ended | how | summary |
 |---|---|---|---|
 | pl-linkearly-1 | 02:49 | dropped |  |
+| planes-lim-1a | 02:57 | end | planes-lim-1a: side a f2c8d9586, side m ca99d64c0. done; progress.txt:; moved.txt: |
 | planes-lim-2 | 01:32 | dropped |  |
 | planes-lim-1 | 01:32 | end | planes-lim-1: side a 9642fc0de, side m 25a898def. done; progress.txt:; moved.txt: |
 | stones1 | 01:02 | dropped |  |
