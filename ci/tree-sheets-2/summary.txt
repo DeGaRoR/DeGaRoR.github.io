@@ -2,7 +2,7 @@ job tree-sheets-2 @ fed1e4f75f5bff8bb80239016115b457308e37d2 — PARTIAL: 5 batc
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-tree-sheets-2 PARTIAL: step 1 (N 7977e0699) GATE TREESHEETS: PASS, exit 0. Step 2 on the newer refs: the dump on M2 (4b0972afc) done (exit 0); the dump on N2 (fed1e4f75, build 1c25df1c6252) done 11:20:14Z-11:44:13Z, exit 0: "DUMP .../ts3dump/ts_n: 32 sheets, 52599 trees 43f8fdca, 2 views x 2" (M2: 54 sheets, the same 52599 trees 43f8fdca). dump.json and the 4 pngs of each are in out/ts_m and out/ts_n. Then, by A0 (~11:25Z), cabinfar-12's crash probe and cabinfar-13 run at this step boundary; the compare and steps 3-5 follow them.
+tree-sheets-2 DONE: step 1 (N 7977e0699) GATE TREESHEETS: PASS, exit 0. Step 2 on the newer refs: the dump on M2 (4b0972afc) done (exit 0); the dump on N2 (fed1e4f75, build 1c25df1c6252) done 11:20:14Z-11:44:13Z, exit 0: "DUMP .../ts3dump/ts_n: 32 sheets, 52599 trees 43f8fdca, 2 views x 2" (M2: 54 sheets, the same 52599 trees 43f8fdca). dump.json and the 4 pngs of each are in out/ts_m and out/ts_n. The rest (the compare, step 3 NOCONES, step 4 gates on N2 + FRAMECOST on M2, step 5) DROPPED before it ran, on * World · piers' word (~12:45Z): hotfix 191 made its two refs out of date; tree-sheets-3 replaces it.
 Step 1 (N): cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1, 07:40:55Z-08:20:21Z (39.4 min), exit 0, alone. treesheets.log (28 lines) is in out/, whole.
 Every row, word for word:
   ok   T1  1380690 trees dealt over 27 mixes and plantings (115 species in them): every one has its sheet
