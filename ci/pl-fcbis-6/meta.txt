@@ -2,3 +2,4 @@ job: pl-fcbis-6 (Perf Lead, the FRAMECOST garage bisect, step 3; replaces pl-fcb
 CMD (each): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=FRAMECOST as sent, plus --verbose (it only prints the full table when the gate passes; it measures nothing else); cap 2400 s (a cut = NO VERDICT (cut))
 node v22.23.5; nproc 4
 65bfca70b in /workspace/wt-b2: hotfix 122-125 (built), start 2026-12-16T09:27:29Z
+2b422062d in /workspace/wt-m5: hotfix 122-125, 128, 133, 134, 138, 139, 143 (built), start 2026-12-16T09:32:23Z

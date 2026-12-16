@@ -14,3 +14,17 @@ pl-fcbis-6: per ref, the GATE line, then MEASURED (baseline) for cub and cessna.
   cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
   cessna  boot/garage:landing/links                NO SUCH ROW
 
+2b422062d (2b422062de8905c4f1a8ec1ef4bbf39fa20fd979): GATE FRAMECOST: FAIL (21)   [303 s, ===== EXIT 1, memory kills 0]
+  cub     boot/garage:firstFrame/draws.total       4180 (4098)  RED
+  cub     boot/garage:firstFrame/bytes.bufferData  13135484 (12962792)  ALLOW
+  cub     boot/garage:firstFrame/links             NO SUCH ROW
+  cub     boot/garage:landing/draws.total          12933 (12304)  RED
+  cub     boot/garage:landing/bytes.bufferData     196608 (83912)  RED
+  cub     boot/garage:landing/links                0 (1)
+  cessna  boot/garage:firstFrame/draws.total       4840 (4726)  RED
+  cessna  boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cessna  boot/garage:firstFrame/links             NO SUCH ROW
+  cessna  boot/garage:landing/draws.total          14913 (14178)  RED
+  cessna  boot/garage:landing/bytes.bufferData     196608 (0)  RED
+  cessna  boot/garage:landing/links                NO SUCH ROW
+
