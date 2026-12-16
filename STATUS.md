@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 15:24Z
+# WORKER-2 status, 2026-12-16 15:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-genfuel-m**, started 14:31Z
+- **cabinfar-18**, started 15:53Z: QUEUED cabinfar-18 at 15:20Z, now on 37bd50b09 (replaces 1f62f4f99 at your word; nothing had run, so every gate runs on the new SHA). WORKER-2 is running planes-genfuel-m (11 of 36 at 15:20Z); cabinfar-18 comes right after it, ahead of everything else. Expected start about 16:10Z, end about 16:35Z, 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -454,25 +454,26 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:20 QUEUED cabinfar-18 (* Planes · fleet fixes; wanted by 17:00Z, asked to start by 16:00Z) right after planes-genfuel-m, ahead of skid-spec. It can NOT start by 16:00Z: genfuel-m was at 10 of 36 jobs at 15:18Z, so cabinfar-18 should start at about 16:30Z and end at about 16:55Z. Only stopping genfuel-m (A0's call) would free the lane sooner. A first push on its branch says so.
 - 15:21 cabinfar-18 is now on 37bd50b09 (the sender replaced 1f62f4f99). Nothing had run, so every gate runs on the new SHA. It is still right after genfuel-m: expected start about 16:10Z, end about 16:35Z, inside the new deadline of 16:45Z.
 - 15:25 QUEUED points36-1 (* World, not urgent; 9ba738f07 built): 4 steps, each alone, a push after each. It is in arrival order: after reds-derived187-2 and before onelimit-1, which is last.
+- planes-genfuel-m DONE 15:54 (89dbde8f2): 21 PASS, 6 FAIL. cabinfar-18 STARTED 15:54 on 37bd50b09, well inside its 16:45Z deadline.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | cabinfar-18 |  |
-| 2 | planes-skid-spec | 405838147 |
-| 3 | planes-sheets-1 |  |
+| 1 | planes-skid-spec | 405838147 |
+| 2 | planes-sheets-1 |  |
+| 3 | deform-ws189-browser | a7d44154d |
 | 4 | deform-ws189-browser | a7d44154d |
-| 5 | deform-ws189-browser | a7d44154d |
+| 5 | deform-ws189-browser-master | c1d0e0def |
 | 6 | deform-ws189-browser-master | c1d0e0def |
-| 7 | deform-ws189-browser-master | c1d0e0def |
-| 8 | points36-1 |  |
-| 9 | onelimit-1 |  |
-| 10 | runout-1 |  |
-| 11 | reds-derived187-2 |  |
+| 7 | points36-1 |  |
+| 8 | onelimit-1 |  |
+| 9 | runout-1 |  |
+| 10 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-genfuel-m | 15:53 | end | BUILT PASS; COMMITHYGIENE PASS; COOL PASS; DEFAULT PASS; DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x); DRAG PASS; ENGINELESS PASS; GENFUEL FAIL  FAIL B a generated design with 20 L (seed 63352): 12 L in nose, 9 kg of fuel, 408 -> 383 kg; GLIDE PASS; JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227; LIGHTWING PASS; MONOWHEEL PASS; NACLAG PASS; NEWPLANE PASS |
 | pilot-bowl-final-alti2 | 14:06 | end | pilot-bowl-final-alti2 (* Pilot): ref 065eb4a71b8d8b9605f41af503248f68cd8b7524 (the built commit, NOT rebuilt), in /workspace/wtfix, run ALONE (planes-genfuel-a stopped for it); cmd (from the repo root): node flyDiy/tools/run_gates.js --no-build --verbose --jobs=4 --only=ALTIPORT   [1075 s, ===== EXIT 1 2026-12-16T14:06:32Z]; FAIL rows, word for word:; the whole log is altiport.log; DONE pilot-bowl-final-alti2 |
 | pilot-bowl-build | 12:30 | end | pilot-bowl-build: ref b13e3c73a6abe907b49b21c539bfa5a9634ddebd, in a worktree of its own (/workspace/wtfix), start 2026-12-16T12:23:22Z; node v22.23.5; clean checkout: git status --short before the build: 0 line(s); build (from flyDiy/: node tools/build.js): exit 0 (log in build.log); git status --short after the adds:; built commit: 065eb4a71b8d8b9605f41af503248f68cd8b7524; push to claude/pilot-bowl-built: ok; gates on 065eb4a71b8d8b9605f41af503248f68cd8b7524 (run_gates --no-build --verbose --only=BUILT,COMMITHYGIENE,ONEWAYLAND,FINALCLEAR,PILOT): ===== EXIT 1; FAIL rows, word for word:; FAIL  |
 | cabinfar-16 | 12:23 | end | DONE cabinfar-16: GATE CABINFAR: FAIL (3)   [461 s, ===== EXIT 1 2026-12-16T12:23:14Z, memory kills during the run: 0]; ref 16a265a6863868ce7d7a3f51063399ff90f6ae77 (claude/planes-cabinfar-probe5), in /workspace/wt; the sed as sent on flyDiy/src/viewer/cabin_far.js (nothing committed): git diff --numstat = "2	2	flyDiy/src/viewer/cabin_far.js" (the diff is cabin_far.diff); node tools/build.js: exit 0, build fe1ad1bc4ca6; the check: from flyDiy/, node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json, run alone (20 s with no node or chrome first), cap 3 |
@@ -500,7 +501,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | planes-lim-2 | 01:32 | dropped |  |
 | planes-lim-1 | 01:32 | end | planes-lim-1: side a 9642fc0de, side m 25a898def. done; progress.txt:; moved.txt: |
 | stones1 | 01:02 | dropped |  |
-| planes-genfuel-a | 14:31 | end | BUILT PASS; COMMITHYGIENE PASS; COOL PASS; DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x); GENFUEL PASS; JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227; NACLAG PASS; NEWPLANE PASS; NEWPLANE-BUILDS PASS; RETRACT PASS; SPECFIX PASS; TANKMOUNT PASS |
+| planes-genfuel-a | 14:31 | end |  |
 | planes-limits | 00:05 | end |  |
 | a0-184d | 22:01 | dropped |  |
 | simw-drift-1 | 21:45 | dropped |  |
