@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T05:24:28Z)
+# WORKER-3 status (2026-12-16T05:58:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -774,6 +774,14 @@ QUEUE PLACES (WORKER-3, 05:06Z): running boatlab-limits-1 / 1 pilot-least-g2 / 2
   The gross masses are within 5 kg, and the verdicts are the same on every boat.
 QUEUE PLACES (WORKER-3, 05:24Z): running pilot-least-g2 / 1 pl-mirover-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 floatkit-limits-1
 [05:24Z] * Pilot: pilot-least-g2 STARTED at 05:24:22Z on 37972fc95 (build.js first, then run_gates --only=UNIFY,TOUR,WS109). A push follows each gate or shard result.
+[05:58Z] * Pilot: pilot-least-g2, the first two gates on b 37972fc95 (pushed).
+  UNIFY FAIL, on all 4 shards. Rows: STRIP, the user's Cub, the expert (Stig) "HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)". TAIL, the Cessna 172 (list:50) HOME>tw_ski "judged NO". STRIP, the archetype cub, the expert, HOME>tw_ski [normal] (asked: short). STRIP, the user's Cub, Megan and Brian, HOME>tw_ski [normal] (asked: short).
+  TOUR FAIL: shard 0 FAIL (3), 1 FAIL (4), 2 FAIL (1), 3 PASS. Rows include:
+  - "the user's Cub w2 > HOME: turned round on the ground before the roll (a one-way strip) (0 deg)"
+  - "...the roll began at the strip's hold or nearer the end (494.7 m (the hold 110 m in))"
+  - "the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault (crash: ... a fus member broke ...)", "landed on its To (judged on null)", "the tour is complete (2 of 4 legs)"
+  - "the game's flight" rows for the Cub, the C172 and the float Cessna.
+  Also 118 INFO rows "(not on this tree: ISLAND-TOUR) would FAIL ...". All rows word for word are in summary.txt. WS109 is running (3 of its 4 shards). Then UNIFY and TOUR rerun on master 008d91cf1 into m/, plus WS109 if it's red.
 
 ## Running now
 pilot-least-g2
