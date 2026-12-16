@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T02:39:21Z)
+# WORKER-3 status (2026-12-16T02:47:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -677,6 +677,13 @@ QUEUE PLACES (WORKER-3, 02:17Z): running planes-limgates-1 / 1 a0-185dm2 / 2 gar
 QUEUE PLACES (WORKER-3, 02:35Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti / 10 pilot-flut
 [02:39Z] * Pilot: pilot-flut is dropped and taken out of the queue. It hadn't started. pilot-alti (0abc9920a) stays queued, now 9th, behind planes-limgates-1 and the 8 jobs before it. Only an A0 session can move it up for taxi4-2.
 QUEUE PLACES (WORKER-3, 02:39Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti
+[02:47Z] * Planes: planes-limgates-1 batch 1 is in, on 7cdaea7e5 (run_gates built it, nothing committed). 5 PASS: GEN, JOIN, BUILD, DEFAULT and DRAG.
+  - WEIGHT FAIL (1): "metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)".
+  - JOINPARITY 3 FAIL: metal Cessna node = page (mass 1069.480/1061.801 kg) and twin floatplane node = page (474.593/474.525). The gate notes that the load chain's files changed since the 2026-12-08 capture.
+  - SPECFIX NO VERDICT: it THREW at _specfix_check.js:274, "TypeError: Cannot read properties of undefined (reading 'tailArm')" on K.fuse.tailArm. That looks like the branch's own change.
+  - DERIVED NO VERDICT: it was OOM-killed (exit code null, dmesg anon-rss 8.7 GB) while it ran beside ROUNDTRIP.
+  - ROUNDTRIP FAIL (14), but its first row is "cub: the page booted and made its five trips (exit null)". Its page was OOM-killed too (dmesg, 7.2 GB), so its 14 rows follow from that kill, not from the code.
+  Fixed: my first summary misread SPECFIX and DERIVED, and I've re-pushed it corrected. Step 4 will run each of these 5 alone on m. Also offered: DERIVED and ROUNDTRIP alone on b at --jobs=1, to get real verdicts there. Say if you want it, and I'll add it after step 4. Batch 2 is running.
 
 ## Running now
 planes-limgates-1
