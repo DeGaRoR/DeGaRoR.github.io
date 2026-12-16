@@ -5831,6 +5831,7 @@ function buildDecPanel() {
                            Math.round(+DEC[key] || 0)))];
     const hexOf = v => '#' + ((v == null ? 0 : v) >>> 0).toString(16)
                               .padStart(6, '0');
+    const kkey = j => A.aeroKitKey ? A.aeroKitKey(j) : 'PQRS'[j];
     for (let li = 1; li <= A.AERO_KIT_LAYERS; li++) {
       const q = 'm' + li;
       const det = document.createElement('details');
@@ -5863,6 +5864,9 @@ function buildDecPanel() {
           // shared value can honestly mean here.
           DEC[q + 'P'] = null; DEC[q + 'Q'] = null;
           DEC[q + 'R'] = null; DEC[q + 'S'] = null;
+          // LIVERY-STROKE: and the knobs past the fourth, and the formula (a stroke's own)
+          for (let j = 4; j < (A.AERO_KIT_KNOBS || 4); j++) DEC[q + 'K' + j] = null;
+          if ((q + 'Fx') in DEC) DEC[q + 'Fx'] = '';
           // G2870: a fade or a sunburst is meant edge to edge of a SURFACE,
           // so it arrives fitted to the one it goes on (untick FIT to place
           // it by hand). The stripes keep whatever placement they had.
@@ -5923,8 +5927,12 @@ function buildDecPanel() {
       // counts squares is a control that lies, and this panel has no room for
       // one: aeroKitKnob is the same clamp the drawing uses, so what the row
       // shows is what the page gets.
+      // LIVERY-STROKE: a knob may declare when(values) - shown only where it means something (a stroke's steepness
+      // for the exponential curve, its corner knobs once it turns) - so a knob moved re-asks every knob row
+      const knobShows = [];
+      const kvals = pat => (pat.k || []).map((_, jj) => A.aeroKitKnob(pat, jj, DEC[q + kkey(jj)]));
       const knob = j => {
-        const key = q + 'PQRS'[j];       // G2870: up to four knobs
+        const key = q + kkey(j);         // G2870: up to four knobs; LIVERY-STROKE: P Q R S, then K4 .. (aeroKitKey)
         const d = row('', '', det);
         const kk = d.querySelector('span.k');
         const i = document.createElement('input');
@@ -5932,7 +5940,7 @@ function buildDecPanel() {
         const v = document.createElement('span'); v.className = 'v';
         const show = () => {
           const pat = patOf(q + 'Pat'), kd = pat.k && pat.k[j];
-          if (!kd) { d.style.display = 'none'; return; }
+          if (!kd || (kd.when && !kd.when(kvals(pat)))) { d.style.display = 'none'; return; }
           d.style.display = '';
           if (kk) { kk.textContent = kd.n; kk.title = kd.n + ' — ' + pat.name; }
           i.min = kd.lo; i.max = kd.hi; i.step = kd.st;
@@ -5942,12 +5950,36 @@ function buildDecPanel() {
           v.textContent = kd.o && kd.o[Math.round(cur)] != null ? kd.o[Math.round(cur)]
                         : kd.st >= 1 ? String(Math.round(cur)) : cur.toFixed(2);
         };
-        i.oninput = () => { DEC[key] = +i.value; show();
+        i.oninput = () => { DEC[key] = +i.value; for (const f of knobShows) f();
           decSavePrefs(); applyDecals(); draw(); };
         d.appendChild(i); d.appendChild(v);
-        refresh.push(show);
+        refresh.push(show); knobShows.push(show);
       };
-      knob(0); knob(1); knob(2); knob(3);
+      for (let j = 0; j < (A.AERO_KIT_KNOBS || 4); j++) knob(j);
+      // LIVERY-STROKE: the width formula, typed - shown for a pattern that reads one (fx) with its curve on 'formula'.
+      // aeroFxParse is the draw's own parser (a whitelist, never eval): the row says what it did not understand,
+      // and a refused formula draws the linear curve
+      {
+        const d = row('width formula', 'a formula of t (0 at the start, 1 at the end): numbers, t, pi, e, + - * / ^, ' +
+          '( ), sqrt exp sin cos log abs pow min max - e.g. t^3, sqrt(t), sin(pi*t). The width is start + (end - ' +
+          'start) x f(t)', det);
+        const i = document.createElement('input');
+        i.type = 'text'; i.maxLength = 64; i.style.flex = '1'; i.spellcheck = false; i.placeholder = 't^2';
+        const v = document.createElement('span'); v.className = 'v';
+        const show = () => {
+          const pat = patOf(q + 'Pat'), kv = kvals(pat), fi = (pat.k || []).findIndex(kd => kd.o === A.AERO_STROKE_CURVES);
+          const on = !!pat.fx && fi >= 0 && kv[fi] != null && pat.k[fi].o[Math.round(kv[fi])] === 'formula';
+          d.style.display = on ? '' : 'none';
+          if (document.activeElement !== i) i.value = DEC[q + 'Fx'] || '';
+          const r = A.aeroFxParse ? A.aeroFxParse(DEC[q + 'Fx'] || '') : { ok: false, err: '' };
+          v.textContent = r.ok ? 'ok' : (r.err === 'empty' ? 'linear' : '?');
+          v.title = r.ok ? 'understood' : (r.err === 'empty' ? 'no formula: the linear curve' : r.err + ' - drawn linear');
+          i.style.outline = r.ok || r.err === 'empty' ? '' : '1px solid #c84';
+        };
+        i.oninput = () => { DEC[q + 'Fx'] = i.value.slice(0, 64); show(); decSavePrefs(); applyDecals(); draw(); };
+        d.appendChild(i); d.appendChild(v);
+        refresh.push(show); knobShows.push(show);
+      }
 
       num('opacity', q + 'Alp', 0, 1, 0.02,
           'a transparent layer lets what is under it through — which is how ' +
@@ -5972,9 +6004,10 @@ function buildDecPanel() {
           'metres AFT of the firewall', 'len', det);
       num('height on side', q + 'C', -1.2, 1.2, 0.02,
           'metres around the section from the waist rail, + upward', 'up', det);
-      num('length', q + 'W', 0.10, 6.0, 0.05,
+      // (LIVERY-STROKE, the user 14 Dec: a bigger pattern - 6 -> 12 m, 3 -> 4 m; fit to surface already went past)
+      num('length', q + 'W', 0.10, 12.0, 0.05,
           'metres the pattern is stretched over, nose to tail', 'len', det);
-      num('depth', q + 'H', 0.05, 3.0, 0.02,
+      num('depth', q + 'H', 0.05, 4.0, 0.02,
           'metres the pattern is stretched over, top to bottom', 'up', det);
       num('turn', q + 'Rot', -0.6, 0.6, 0.01, 'radians', null, det);
       pick('goes on', q + 'Tgt',

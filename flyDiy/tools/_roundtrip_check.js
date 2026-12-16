@@ -25,9 +25,12 @@
 // CHILD `setup` (a second first boot, the loading screen TOUCHED) - on the OLD layout, ?flui=old (G3649: the flight layout fl2,
 // the default since L28a, has no rail and so no setup panel; the `trips` children assert the default boot is fl2):
 //   - ONE REGISTRY: every section the setup screen mounts is the rail's (FLYDIY_RAIL), every row and pill of it is
-//     reached through the rail's own census of that item, every graphics option that does not reload is on it, and
-//     the options that reload (towns, colour management, the map, the storage's refresh) are not;
-//   - LIVE BOTH WAYS: a pick on the setup screen shows in the rail's flyout, a pick in the flyout shows on the screen;
+//     reached through the rail's own census of that item. Since WS-297 (hotfix 165) GRAPHICS is the door to the one
+//     graphics screen on both: every option sits on a page of that screen, none on the panel, and opened from the setup
+//     it locks every choice that reloads the page (towns, colour management, ...); the map and the storage's refresh
+//     are not on the setup either;
+//   - LIVE BOTH WAYS: a switch flipped on the setup screen shows in the rail's flyout, one flipped in the flyout shows on
+//     the screen; a graphics pick made through the door waits for Apply, then holds;
 //   - THE AUTO-START: untouched (the `trips` child) the screen lifts by itself; touched, the load finishes and the screen
 //     WAITS (BOOT 'waiting', Fly lit) for frames on end; a graphics row picked while it waits is compiled BEFORE the
 //     lift (the settle chain: the world's, the aeroplane's and the shed's programs), and after the lift nothing links.
@@ -108,6 +111,23 @@ async function openCounted(extraHooks, query) {
 const inShed = W => !!(W.document.body && W.document.body.classList && W.document.body.classList.contains('mode-ws'));
 const lastTrip = W => { const L = W.FLYDIY_TRIPS || []; return L[L.length - 1]; };
 
+// who asks for a new program over a stretch: the stack at its creation (the page's own files), program by program
+function watchLinks(W) {
+  const R = W.FLYDIY_RENDERER, PA = R.info.programs, push0 = PA.push, made = [];
+  // ...AND WHAT WAS BEING DRAWN (for Perf Lead): renderBufferDirect's own arguments - the object, its kind, its nearest named
+  // parent, its own material and the one the pass draws it with (a shadow pass's depth material), their sides. Read only
+  let cur = null;
+  const rbd0 = R.renderBufferDirect, mat = m => m ? (m.name || 'no name') + ' ' + m.type + ' side ' + m.side : 'none';
+  const drawn = () => { if (!cur) return ''; const [material, o] = cur; let n = o.parent, up = 0; while (n && !n.name) { n = n.parent; up++; }
+    const own = Array.isArray(o.material) ? o.material[0] : o.material;
+    return ' [drawing ' + (o.name || 'no name') + ' ' + o.type + (o.isSkinnedMesh ? ' skinned' : o.isInstancedMesh ? ' instanced' : o.isBatchedMesh ? ' batched' : ' plain') +
+      ', under ' + (n ? n.name + ' (' + (up + 1) + ' up)' : 'no named parent') + ', material ' + mat(own) + (own !== material ? ', drawn with ' + mat(material) : '') + ']'; };
+  const rbd = function (camera, scene, geometry, material, object) { const p = cur; cur = [material, object]; try { return rbd0.apply(this, arguments); } finally { cur = p; } };
+  R.renderBufferDirect = rbd;
+  try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
+  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l) && !/^R\.renderBufferDirect|^rbd /.test(l)).slice(0, 4).join(' < ') + drawn()); return push0.apply(this, arguments); };
+  return { made, stop: () => { PA.push = push0; if (R.renderBufferDirect === rbd) R.renderBufferDirect = rbd0; } };
+}
 // one trip: the press, until the page's log says the trip is done and no screen is up; its steps and its costs
 async function trip(ctx, kind, press) {
   const { P, W, snap } = ctx;
@@ -116,12 +136,13 @@ async function trip(ctx, kind, press) {
   let exportDiff = null;
   if (kind === 'rollout' && W.CAGE_JOIN && W.FLYDIY_TRIP_KEYS) { try { exportDiff = firstDiff(W.FLYDIY_TRIP_KEYS.snapshot, canon(W.CAGE_JOIN.export())); } catch (e) { exportDiff = 'export threw: ' + e.message; } }
   const n0 = (W.FLYDIY_TRIPS || []).length, a = snap(), f0 = P.frameNo;
+  const LW = watchLinks(W);
   press();
   const ok = await P.until(() => { const L = W.FLYDIY_TRIPS || []; const t = L[L.length - 1]; return L.length > n0 && t.kind === kind && t.done && W.BOOT.state === 'gone'; }, 900000);
-  FC.bootMark.close();
+  LW.stop(); FC.bootMark.close();
   const t = lastTrip(W), total = FC.diff(a, snap());
   const rows = {}; for (const [k, v] of Object.entries(FC.bootMark.rows)) rows[k] = pick(v);
-  return { kind, ok, frames: P.frameNo - f0, ms: t && t.ms, anim: t && t.anim, total: pick(total), exportDiff,
+  return { kind, ok, frames: P.frameNo - f0, ms: t && t.ms, anim: t && t.anim, total: pick(total), exportDiff, made: LW.made.slice(0, 12),
     ran: t ? t.steps.filter(s => s.ran).map(s => s.id) : [], skipped: t ? t.steps.filter(s => !s.ran).map(s => s.id) : [],
     why: t ? t.steps.filter(s => s.ran).map(s => s.id + ':' + s.why) : [], rows,
     keys: t ? t.steps.filter(s => s.ran && s.why === 'key').map(s => ({ id: s.id, diff: firstDiff(s.was, s.key) })) : [] };
@@ -162,7 +183,14 @@ async function childTrips() {
   const ctx = await openCounted(WHO ? { afterScript(name, P) { const G = P.win.GARAGE_SPEC; if (G && G.update && !G.__who) { G.__who = 1; const u = G.update;
     G.update = function (j) { const B = P.win.BOOT; try { const had = G.get(); for (const k of Object.keys(j || {})) { const d = firstDiff(canon(had[k]), canon(j[k])); if (d) WHO.push('   ' + k + ' ' + d.slice(0, 400)); } } catch (e) {} WHO.push((B ? B.state + ':' + (B.current ? B.current.id : '-') : '?') + ' f' + P.frameNo + ' ' + (new Error().stack || '').split('\n').slice(2, 7).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).join(' < ')); return u.apply(this, arguments); }; } } } : null);
   const { P, W } = ctx;
-  const out = { errors: [], trips: [], shed: [], flight: null };
+  const out = { errors: [], trips: [], shed: [], flight: null, simwBy: [] };
+  // which flight flew inline, and why, caught at the call that decides it (the link clears its reason at the next flight)
+  const LK = W.FLYDIY_SIMW; let saidAt = 'the boot';
+  // (a flight the worker's own answer refuses is dropped between two calls: read at the next one, before it clears the reason)
+  let inl = LK ? LK.state().inline : 0;
+  const caught = at => { const w = LK.state(); if (w.inline > inl) out.simwBy.push(saidAt + ': flight ' + w.flights + ' inline, ' + at + ', screen ' + W.BOOT.state + ' - ' + w.reason); inl = w.inline; };
+  if (LK) for (const door of ['frame', 'warm', 'leg', 'shed', 'idle']) { const f0 = LK[door]; LK[door] = function () { caught('seen before ' + door + '()'); const r = f0.apply(LK, arguments); caught('from ' + door + '()'); return r; }; }
+  else out.simwBy.push('no link when the child opened');
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   FC.bootMark.close();
   ctx.wrapWorld();
@@ -177,11 +205,8 @@ async function childTrips() {
   // the first 40 frames of each flight: the world ticks (the counters can see), and what they link (the reveal)
   out.reveal = [];
   const fly = async label => { const T = ctx.T, a = ctx.snap(), p0 = new Set(W.FLYDIY_RENDERER.info.programs);
-    // who asks for a new program in these frames (the pass outside the world scene): the stack at its creation
-    const PA = W.FLYDIY_RENDERER.info.programs, push0 = PA.push, made = [];
-    try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
-    PA.push = function () { made.push((new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l)).slice(0, 4).join(' < ')); return push0.apply(this, arguments); };
-    T.watch = true; T.wu = 0; T.worldUmw = 0; try { await P.frames(40); } finally { PA.push = push0; } T.watch = false;
+    const LW = watchLinks(W);   // who asks for a new program in these frames (the pass outside the world scene)
+    T.watch = true; T.wu = 0; T.worldUmw = 0; try { await P.frames(40); } finally { LW.stop(); } T.watch = false;
     out.flight = out.flight || { frames: 40, worldUpdate: T.wu, worldUmw: T.worldUmw, at: label };
     const fresh = new Set(W.FLYDIY_RENDERER.info.programs.filter(p => !p0.has(p))), who = {}, keyDiffs = [];
     // who wears them: the objects of the world scene (and the craft) whose material holds a new program
@@ -190,17 +215,19 @@ async function childTrips() {
       if (ps.some(x => fresh.has(x)) && keyDiffs.length < 4 && pr.programs && pr.programs.size > 1) { const ks = [...pr.programs.keys()], ov = [...pr.programs.values()];
         const iN = ov.findIndex(x => fresh.has(x)), iO = ov.findIndex(x => !fresh.has(x)); if (iN >= 0 && iO >= 0) keyDiffs.push((m.name || m.type) + ': ' + firstDiff(ks[iO], ks[iN]).slice(0, 360)); }
       if (ps.some(x => fresh.has(x))) { let n = o, path = []; while (n && path.length < 3) { if (n.name) path.push(n.name); n = n.parent; } const k = tag + (path.reverse().join('/') || o.type) + ' | ' + (m.name || m.type) + (o.userData && o.userData.craft ? ' [craft]' : ''); who[k] = (who[k] || 0) + 1; } } }); }
-    out.reveal.push({ at: label, cost: pick(FC.diff(a, ctx.snap())), keyDiffs, made: made.slice(0, 12), who: Object.entries(who).sort((x, y) => y[1] - x[1]).slice(0, 25).map(([k, v]) => v + ' ' + k),
+    out.reveal.push({ at: label, cost: pick(FC.diff(a, ctx.snap())), keyDiffs, made: LW.made.slice(0, 12), who: Object.entries(who).sort((x, y) => y[1] - x[1]).slice(0, 25).map(([k, v]) => v + ' ' + k),
       progs: [...fresh].map(p => p.name + ' ' + String(p.cacheKey).slice(0, 50)).slice(0, 20) }); };
-  out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 1');
+  const said = at => { const w = W.FLYDIY_SIMW && W.FLYDIY_SIMW.state(); saidAt = 'after ' + at; if (w) out.simwBy.push(at + ': flights ' + w.flights + ', inline ' + w.inline); };
+  said('the boot');
+  out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 1'); said('roll-out 1');
   out.trips.push(await trip(ctx, 'rollin', back));
   let slid = null;
   out.shed.push(Object.assign({ at: 'the shed, the slider moved in it' }, await shedStretch(ctx, 40, async () => { slid = moveSlider(W); await P.frames(20); })));
   out.slider = slid;
-  out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 2');
+  out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 2'); said('roll-out 2');
   out.trips.push(await trip(ctx, 'rollin', back));
   out.shed.push(Object.assign({ at: 'the shed, untouched' }, await shedStretch(ctx, 40)));
-  out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 3');
+  out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 3'); said('roll-out 3');
   out.programs = W.FLYDIY_RENDERER.info.programs.length;
   // G820 (C1c): the physics worker's word on the three flights (null: the page flew inline - ?simw=0 or no worker)
   const SWs = W.FLYDIY_SIMW && !W.FLYDIY_SIMW.dead() ? W.FLYDIY_SIMW.state() : null;
@@ -242,31 +269,58 @@ async function childSetup() {
   for (const it of R.items()) { if (it.dev) continue; const c = R.census(it.k); for (const x of c.rows) railRows.add(x); for (const x of c.pills) railPills.add(x); for (const x of c.sections) railSecs.add(x); }
   out.missingInRail = { sections: sc.sections.filter(x => !railSecs.has(x)), rows: [...new Set(sc.rows)].filter(x => !railRows.has(x)), pills: [...new Set(sc.pills)].filter(x => !railPills.has(x)) };
   const noReload = G.OPTIONS.filter(o => !o.reload).map(o => o.label), reload = G.OPTIONS.filter(o => o.reload).map(o => o.label);
-  out.gfxMissing = noReload.filter(l => sc.rows.indexOf(l) < 0);
-  out.reloadPresent = reload.concat(['world', 'storage']).filter(l => sc.rows.indexOf(l) >= 0);
-  out.reloadRail = reload.filter(l => !railRows.has(l));   // (the rail keeps them)
+  // ONE GRAPHICS SCREEN (WS-297, c99a4d442, the user's ruling, hotfix 165; rows rewritten by REDS 15 Dec, A0's ask): the rail's
+  // and the setup's GRAPHICS mount no option rows any more, only the door ('graphics screen' > 'Open graphics settings').
+  // So: the door is on the setup screen; every option, a reloading one too, sits on a page of GFX.screen.pages()
+  // ('water' stands for the water and its mirror, as GATE GFX reads it); no option row and no reloading row (world,
+  // storage) is on the setup panel itself; opened from the setup, no choice that reloads the page can be picked (below)
+  const DOOR = 'graphics screen', DOORP = 'Open graphics settings';
+  out.door = { row: sc.rows.indexOf(DOOR) >= 0, pill: sc.pills.indexOf(DOORP) >= 0 };
+  const onPage = new Set([].concat(...G.screen.pages().map(c => c.rows)).map(k => k === 'waterDetail' ? 'water' : k));
+  out.gfxMissing = G.OPTIONS.filter(o => !onPage.has(o.k)).map(o => o.label);
+  // Two names on the panel are an option's name and not its row: SCREEN's live 'frame rate' figure (flLive) and the
+  // clock's 'clouds' heading over the door to the CLOUDS section. Those two may stand, outside the GRAPHICS item only
+  const gfxItem = R.census('graphics').rows, NAMESAKES = ['frame rate', 'clouds'];
+  out.door.item = gfxItem.indexOf(DOOR) >= 0;
+  out.optOnPanel = noReload.concat(reload).filter(l => gfxItem.indexOf(l) >= 0 || (sc.rows.indexOf(l) >= 0 && NAMESAKES.indexOf(l) < 0));
+  out.reloadPresent = ['world', 'storage'].filter(l => sc.rows.indexOf(l) >= 0);
   out.items = S.items();
-  // LIVE BOTH WAYS. (a) a pick on the screen -> the rail: the anti-aliasing row's first pill that is not on (the
-  // performance group, the one GRAPHICS fold open by default)
+  // THE TOUCH is the door's own click; then the pick, on the screen it opens: the first anti-aliasing choice that is not
+  // on, and Apply (nothing changes before it). Opened from the setup (noReload) no choice that reloads is live
   const host = doc.getElementById('bootSetupBody');
-  const ROW = 'anti-aliasing';
-  const bloomSet = pillsOf(host, ROW), was = onOf(bloomSet);
-  const tgt = bloomSet.find(b => !b.classList.contains('on') && !b.disabled);
   out.touchBefore = S.state();
   const logN = W.BOOT.log.length;
-  if (tgt) tgt.click();
+  const door = pillsOf(host, DOOR).find(b => b.textContent === DOORP);
+  if (door) door.click();
   out.touched = S.touched(); out.holdLogged = W.BOOT.log.slice(logN).some(e => e.k === 'hold');
   out.touchAfter = S.state();   // G1065: Fly pulses once touched
-  R.open('graphics');
-  const fly = doc.getElementById('flFlyBody');
-  out.aToRail = { row: ROW, picked: tgt && tgt.textContent, was, setupNow: onOf(pillsOf(host, ROW)), railNow: onOf(pillsOf(fly, ROW)), gfx: G.get().aa };
-  // (b) a pick in the rail -> the screen: the level-horizon switch of VIEW > camera, then the camera's framing pill
+  const gs = () => doc.getElementById('gfxScreen');
+  const gsButtons = k => { const o = G.OPTIONS.find(x => x.k === k), c = G.screen.pages().find(p => p.rows.indexOf(k) >= 0); if (!o || !c || !gs()) return null;
+    const nav = [...gs().querySelectorAll('.gsNav button')].find(b => b.textContent.indexOf(c.label) === 0); if (nav) nav.click();
+    const r = [...gs().querySelectorAll('.gsRow')][c.rows.filter(x => x === 'water' || x === 'waterDetail' || G.OPTIONS.some(y => y.k === x)).indexOf(k)];
+    const bs = r ? [...r.querySelectorAll('.gsSeg button')] : []; return bs.length === o.steps.length ? bs.map((b, i) => ({ b, v: o.steps[i].v, label: o.steps[i].label })) : null; };
+  out.screenOpen = !!(gs() && G.screen.isOpen());
+  // what reloads, as gfx_settings' needsRestart says it: fog in the woods only turned on, the towns only to or from 'all', the rest any change
+  out.reloadLive = []; out.reloadSeen = 0;
+  for (const o of G.OPTIONS.filter(x => x.reload || G.screen.restartOf(x.k))) { const bs = gsButtons(o.k), cur = G.get()[o.k];
+    if (!bs) { out.reloadLive.push(o.label + ': no row on the screen'); continue; }
+    for (const x of bs) { const reloads = x.v !== cur && (o.k === 'fmist' ? x.v === 'on' : o.k === 'town' ? (x.v === 'all') !== (cur === 'all') : true);
+      if (reloads) { out.reloadSeen++; if (!x.b.disabled) out.reloadLive.push(o.label + ' > ' + x.label); } } }
+  const was = G.get().aa, aaB = gsButtons('aa'), tgt = aaB && aaB.find(x => x.v !== was && !x.b.disabled);
+  if (tgt) tgt.b.click();
+  out.pick = { row: 'anti-aliasing', was, picked: tgt && tgt.v, pending: G.get().aa };
+  const ap = gs() && gs().querySelector('.gsBtn.pri'); if (ap && !ap.disabled) ap.click();
+  out.pick.gfx = G.get().aa; out.pick.closed = !gs();
+  // LIVE BOTH WAYS, on the level-horizon switch of VIEW > camera: (a) flipped on the setup screen -> the rail, (b) flipped
+  // in the rail -> the setup screen (which also puts it back)
   R.open('view');
-  const lv = (() => { for (const r of fly.querySelectorAll('.fr')) { const k = r.querySelector('span.k'); if (k && k.textContent === 'level horizon') return r.querySelector('input'); } return null; })();
-  const lvHost = () => { for (const r of host.querySelectorAll('.fr')) { const k = r.querySelector('span.k'); if (k && k.textContent === 'level horizon') return r.querySelector('input'); } return null; };
-  const before = lvHost() && lvHost().checked;
-  if (lv) { lv.checked = !lv.checked; lv.onchange({ target: lv }); }
-  out.bToSetup = { railNow: lv && lv.checked, setupBefore: before, setupNow: lvHost() && lvHost().checked };
+  const fly = doc.getElementById('flFlyBody');
+  const lvIn = h => { for (const r of h.querySelectorAll('.fr')) { const k = r.querySelector('span.k'); if (k && k.textContent === 'level horizon') return r.querySelector('input'); } return null; };
+  const flip = h => { const i = lvIn(h); if (i) { i.checked = !i.checked; i.onchange({ target: i }); } };
+  const both = () => ({ setup: lvIn(host) && lvIn(host).checked, rail: lvIn(fly) && lvIn(fly).checked });
+  const l0 = both(); flip(host); const l1 = both(); flip(fly); const l2 = both();
+  out.aToRail = { before: l0, after: l1 };
+  out.bToSetup = { before: l1, after: l2 };
   R.open(null);
   // THE HOLD: the load finishes, the screen waits for Fly
   await P.until(() => W.BOOT.state === 'waiting' || W.BOOT.state === 'gone', 900000);
@@ -336,6 +390,7 @@ async function main() {
         if (t.exportDiff && t.ran.includes('snapshot')) console.log('      the export against the build last committed: ' + t.exportDiff);
         for (const k of (t.keys || [])) if (k.id !== 'snapshot' && k.id !== 'spec') console.log('      ' + k.id + ' re-keyed: ' + k.diff);
         for (const [k, v] of Object.entries(t.rows)) console.log('      ' + k.padEnd(22) + fmt(v));
+        for (const d of (t.made || [])) console.log('      linked by: ' + d);
         ok(t.ok, n + ': done');
       }
       ok(t1.ran.length === 0 && !((t1.total.links || 0) > ALLOW.links1.max), 'roll-out 1 after the boot runs NO step and links nothing', 'ran ' + (t1.ran.join(' ') || 'none') + ', links ' + (t1.total.links || 0) +
@@ -370,7 +425,7 @@ async function main() {
       ok(R.flight && R.flight.worldUpdate > 0, 'the counters can see: in flight the world ticks', R.flight && ('worldUpdate ' + R.flight.worldUpdate + ', world updateMatrixWorld ' + R.flight.worldUmw + ' over ' + R.flight.frames + ' frames'));
       ok(!R.errors.length, 'trips: no script, timer or frame of the page threw', R.errors.join(' | ') || undefined);
       if (R.simw) ok(R.simw.inline === 0 && R.simw.phase === 'live' && R.simw.placeOk === true && !R.simw.wvBad && !R.simw.strays && !(R.simw.errors || []).length,
-        'the physics worker (the default candidate) flew every flight: placed, live, the world version held', JSON.stringify(R.simw));
+        'the physics worker (the default candidate) flew every flight: placed, live, the world version held', JSON.stringify(R.simw) + ' - ' + (R.simwBy || []).join('; '));
       else console.log('  (the flights flew inline: ?simw=0, or no worker for the page)');
     }
   }
@@ -380,14 +435,15 @@ async function main() {
     if (!S.failed) {
       ok(S.setup.sections.length > 0 && !S.setup.errors.length, 'the setup screen mounts the rail\'s sections', S.setup.sections.join(' ') + '; ' + S.setup.rows + ' rows, ' + S.setup.pills + ' pills' + (S.setup.errors.length ? '; errors ' + S.setup.errors.join(' | ') : ''));
       ok(!S.missingInRail.sections.length && !S.missingInRail.rows.length && !S.missingInRail.pills.length, 'ONE REGISTRY: every section, row and pill of the setup screen is the rail\'s', JSON.stringify(S.missingInRail));
-      ok(!S.gfxMissing.length, 'every graphics option that does not reload is on the setup screen', S.gfxMissing.join(', ') || 'all');
-      ok(!S.reloadPresent.length && !S.reloadRail.length, 'the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)', 'present ' + (S.reloadPresent.join(', ') || 'none') + '; missing from the rail ' + (S.reloadRail.join(', ') || 'none'));
+      ok(S.door.row && S.door.pill && S.door.item && !S.gfxMissing.length && !S.optOnPanel.length, 'GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)', 'door ' + JSON.stringify(S.door) + '; on no page ' + (S.gfxMissing.join(', ') || 'none') + '; still on the panel ' + (S.optOnPanel.join(', ') || 'none'));
+      ok(!S.reloadPresent.length && S.screenOpen && S.reloadSeen > 0 && !S.reloadLive.length, 'nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)', 'on the panel ' + (S.reloadPresent.join(', ') || 'none') + '; the screen open ' + S.screenOpen + '; ' + S.reloadSeen + ' reloading choices, live ' + (S.reloadLive.join(', ') || 'none'));
       const want = { fly: ['route', 'drawn', 'start', 'engines', 'controls'], view: ['camera', 'instruments', 'map', 'trace', 'screen'], sky: ['night', 'weather'], graphics: ['graphics'], audio: ['sound'] };   // train 30: SOUND's rail section
       ok(JSON.stringify(S.items) === JSON.stringify(Object.entries(want).map(([k, secs]) => ({ k, secs }))), 'the setup screen\'s sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS', JSON.stringify(S.items));
       ok(!S.touchBefore.touched && S.touched && S.holdLogged, 'a touch on the setup screen holds the auto-start', 'before ' + JSON.stringify(S.touchBefore) + ', hold logged ' + S.holdLogged);
       ok(!S.touchBefore.pulse && S.touchAfter && S.touchAfter.pulse && S.after60.pulse, 'G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)', 'before ' + JSON.stringify(S.touchBefore) + ', after ' + JSON.stringify(S.touchAfter) + ', 60 frames on ' + JSON.stringify(S.after60));
-      ok(S.aToRail.picked && S.aToRail.setupNow === S.aToRail.picked && S.aToRail.railNow === S.aToRail.picked, 'LIVE: a pick on the setup screen shows in the rail', JSON.stringify(S.aToRail));
-      ok(S.bToSetup.railNow !== undefined && S.bToSetup.setupNow === S.bToSetup.railNow && S.bToSetup.setupBefore !== S.bToSetup.setupNow, 'LIVE: a switch flipped in the rail shows on the setup screen', JSON.stringify(S.bToSetup));
+      ok(S.pick.picked != null && S.pick.pending === S.pick.was && S.pick.gfx === S.pick.picked && S.pick.closed, 'a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)', JSON.stringify(S.pick));
+      ok(typeof S.aToRail.before.rail === 'boolean' && S.aToRail.after.setup !== S.aToRail.before.setup && S.aToRail.after.rail === S.aToRail.after.setup, 'LIVE: a switch flipped on the setup screen shows in the rail', JSON.stringify(S.aToRail));
+      ok(typeof S.bToSetup.before.setup === 'boolean' && S.bToSetup.after.rail !== S.bToSetup.before.rail && S.bToSetup.after.setup === S.bToSetup.after.rail, 'LIVE: a switch flipped in the rail shows on the setup screen', JSON.stringify(S.bToSetup));
       ok(S.stateAtEnd === 'waiting' && S.after60.state === 'waiting' && S.after60.fly, 'touched: the load finishes and the screen WAITS, Fly lit (60 frames on)', JSON.stringify(S.after60));
       ok(S.settle.ran.includes('worldCompile') && S.settle.ran.includes('craft'), 'a graphics row picked while it waited is compiled BEFORE the lift', 'shadows ' + S.shadows.was + ' -> ' + S.shadows.now + '; the settle ran ' + S.settle.ran.join(' ') + '; ' + fmt(S.settle.cost));
       ok(!(S.afterLift.links > 0), 'after the lift, nothing links (30 frames)', fmt(S.afterLift) + (S.afterLiftProgs && S.afterLiftProgs.length ? '; new programs: ' + S.afterLiftProgs.join(' | ') : ''));

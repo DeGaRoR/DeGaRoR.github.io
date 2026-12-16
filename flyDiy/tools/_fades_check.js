@@ -114,7 +114,9 @@ for (const N of [2, 3]) {
   ok(!!fv, '3 FADE_VS found in trees.js');
   ok(T.indexOf('aRand > _fk') < 0, '3 no instance switches on its threshold any more');
   if (fv) {
-    const iG = fv.indexOf('float _fg = clamp((_fk * (1.0 + uFadeBand) - aRand) / max(1e-3, uFadeBand), 0.0, 1.0);'), iB = fv.indexOf('_fg *= clamp((uFadeNow - aBorn) / max(1e-3, uFadeGrow), 0.0, 1.0);'), iT = fv.indexOf('transformed *= _fg;');
+    // (15 Dec, FIELD-WIDE: the draw is read over the share kept, aRand / _fw - it was aRand alone; _fw is exactly 1.0 for every set but a thinned
+    //  grass field, so the line is the old one everywhere else, and still pinned to the letter)
+    const iG = fv.indexOf('float _fg = clamp((_fk * (1.0 + uFadeBand) - aRand / _fw) / max(1e-3, uFadeBand), 0.0, 1.0);'), iB = fv.indexOf('_fg *= clamp((uFadeNow - aBorn) / max(1e-3, uFadeGrow), 0.0, 1.0);'), iT = fv.indexOf('transformed *= _fg;');
     ok(iG > 0 && iB > iG && iT > iB, '3 the band, then the birth, then the shrink of `transformed`', [iG, iB, iT].join(' '));
   }
   ok(T.indexOf(".replace('#include <project_vertex>', FADE_VS + '\\n#include <project_vertex>\\n' + FADE_CUT_VS)") > 0, '3 the shrink BEFORE <project_vertex>, the throw-away after it');

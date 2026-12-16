@@ -3783,8 +3783,12 @@ const ARCHETYPES = [
            finArch: 'broad', empennage: 'conv', scheme: 'sweep', base: 0xf2c437, trim: 0x2c4a31 },
     // PERF STUDY chantier 0: the DHC-2's wing is 14.6 x 1.59 m (23.2 m2);
     // the card had 28.5 m2 and stalled 24 % slow at its real mass
+    // WS-333 (* Deform for A0, 13 Dec): THE LEG FOR THE 2B20. The PERF STUDY's 2.59 m disc stood on the cage's default
+    // leg, 11-15 cm INTO the ground three-point: a braked taxi circle tipped it 4 cm more, the drive struck, a blade went
+    // and its imbalance shook the mount off (Pilot's taxi-4, The Ridge). s1Drop 0.60 stands the disc 0.245 m clear
+    // three-point (the DHC-2's ~25 cm), pitch 6.9 deg (5.6 on the default leg) - GATE PROPCLEAR
     over: { cage: Object.assign({}, PLAN_RECT, { wgSpan: 14.6, wgChord: 1.59,
-                                                  wgChordTip: 1.59, cw_propD: 2.59 }),
+                                                  wgChordTip: 1.59, cw_propD: 2.59, s1Drop: 0.60 }),
             spec: { fuel: { litres: 360 }, prop: { D: 2.59, blades: 2 },   // 95 US gal in the belly tanks
                     finish: { decals: { m1On: 1, m1Pat: 1, m1A: 0x3d5c40,
                                         m1B: 0xefe6cf, m1D: 0x3d5c40 } } } } },
