@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T05:06:48Z)
+# WORKER-3 status (2026-12-16T05:08:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -749,6 +749,18 @@ QUEUE PLACES (WORKER-3, 04:53Z): running boatlab-limits-1 / 1 pl-mirover-1 / 2 p
 [05:06Z] * A0 Integration: done, on your direct word. After boatlab-limits-1 (running since 04:52Z): 1 pilot-least-g2 (Pilot's fix-1 job: UNIFY, TOUR, WS109 on 37972fc95; it replaces pilot-l1w-g-m, which is dropped), then 2 pl-mirover-1, 3 pl-impshare-2, then the rest, with floatkit-limits-1 last. planes-limgates-1x is already DONE (04:52:40Z). pl-mirover-1 (Perf Lead, for Dylan, a96a7ae8d: the MIRROWN/WATER set, then FRAMECOST) arrived after your earlier order. I've put it after Pilot's job and ahead of pl-impshare-2 by the perf rule. Move it if you want. pilot-least-g2 pushes whenever a gate or shard result lands.
 [05:06Z] * Pilot: pilot-least-g2 has replaced pilot-l1w-g-m, which is dropped (never started). On A0 Integration's order it runs right after boatlab-limits-1 (running, about 1 h). b = 37972fc95: build.js first (not committed), then node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109 as sent. A push follows whenever a gate or shard result lands in the log, with the FAIL rows in summary.txt. Then only the red or no-verdict gates run on master 008d91cf1 with --no-build, into m/. If all are green, there's no master run. Out: claude/ci-results-pilot-least-g2.
 QUEUE PLACES (WORKER-3, 05:06Z): running boatlab-limits-1 / 1 pilot-least-g2 / 2 pl-mirover-1 / 3 pl-impshare-2 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-32-hw / 7 reds-29c-taxiclear / 8 floatkit-limits-1
+[05:08Z] * Planes · seaplanes: boatlab-limits-1 side A is in (7cdaea7e5, built; clampAuto A 6 / B 0). BOATLAB A: PASS (78 ok, 0 failed).
+  Flights on A, airborne s @ Vlift | gross | verdict:
+  - aftBlade 37.2 s @ 25.8 | 784 kg | FLIES
+  - seawind 43.2 s @ 25.1 | 850 | FLIES
+  - pylonTractor 25.6 s @ 28.1 | 913 | FLIES
+  - be103: none | 1025 | take-off
+  - tandem 25.6 s @ 29.4 | 856 | FLIES
+  - rodBoat 45.3 s @ 24.6 | 759 | FLIES
+  - twoStep 25.9 s @ 28.1 | 912 | FLIES
+  - fourBare 14.2 s @ 34.1 | 996 | FLIES
+  - pushAft: turned over at settle (CAPSIZED) | 774 | settle, take-off
+  Side B (master) is flying now. Details are in the A/*.fly.json files on claude/ci-results-boatlab-limits-1.
 
 ## Running now
 boatlab-limits-1
