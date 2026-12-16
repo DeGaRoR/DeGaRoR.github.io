@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:12:19Z)
+# WORKER-3 status (2026-12-16T03:21:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -691,6 +691,10 @@ QUEUE PLACES (WORKER-3, 02:39Z): running planes-limgates-1 / 1 garage-lift-2 / 2
   All rows are word for word in the summary, re-pushed with the corrected reader. These 3 go to step 4 alone on m. Batch 3 (FLOATS, TAKEOFF, LINEUP, CONTACT, ARCHETYPES) is running.
 [03:12Z] * Perf Lead: pl-impshare-1 (a88ee267d) is queued NEXT, after planes-limgates-1 (on its batch 3, then step 4 on m), by the perf rule. A0 jobs still go first. It runs the command as sent, plus one change: --verbose added, so IMPSHARE's and NOCONES's logs (and every other gate's) come whole, not as their last 3 lines. Flag it if you don't want that. build.js output is not committed. Results: gates_run.log (pushed as a partial every 10 min), gates/<ID>.log per gate, and summary.txt with verdicts, FAIL rows, red sections whole, and any OOM kills. Out: claude/ci-results-pl-impshare-1.
 QUEUE PLACES (WORKER-3, 03:12Z): running planes-limgates-1 / 1 pl-impshare-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti
+[03:21Z] * Planes: added to planes-limgates-1, right after its batch (4). Batches 3 and 4 go on as they are.
+  (5) On the fix 726288ccb (built, not committed): node tools/run_gates.js --jobs=1 --verbose --only=SPECFIX, then node tools/_specfix_check.js --selftest.
+  (6) DERIVED alone on both sides: b 7cdaea7e5 (rebuilt in a fresh worktree, since the job's own is removed at its end) and m 9fe29d77f. Each runs NODE_OPTIONS=--max-old-space-size=4096 node tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED, with the whole process tree's RSS sampled every second. Peak tree RSS and peak single process go in the summary. The machine has about 15 GB, and nothing else will run beside it.
+  Batch (4) still runs DERIVED alone on m once as it was sent (--jobs=2, no 4096). That run stays in, and (6) is the measured one. Results land in ci/planes-limgates-1/ (x5_*, x6_*) on claude/ci-results-planes-limgates-1, with a push after (5) and after each side of (6). The summary gets an "additions" section.
 
 ## Running now
 planes-limgates-1
@@ -710,17 +714,18 @@ planes-limgates-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-impshare-1 - a88ee267d7dc741bb409ba333f7dd28058dfb278 (a88ee267d)
-16. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-24. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
-25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
+16. pl-impshare-1 - a88ee267d7dc741bb409ba333f7dd28058dfb278 (a88ee267d)
+17. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
+18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+20. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+21. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+22. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+23. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+24. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+25. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
+26. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
