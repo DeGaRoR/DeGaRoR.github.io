@@ -9,6 +9,9 @@
 const path = require('path'), fs = require('fs');
 const [ROOT, BUILD, OUT] = process.argv.slice(2), argv = process.argv.slice(5), QUICK = argv.includes('--quick');
 const KV = +((argv.find(a => a.startsWith('--k=')) || '--k=1.3').slice(4));
+// --trim=<s> the trim time, --ki=<x> --kq=<x> the height loop's integral and pitch-rate gains, times the first ones (60 s, 1, 1 hunted:
+// 16 Dec trial on master, pitch range 0.52 deg, elevator range 0.10). --scan: the trim alone, one line of ranges per 10 s window.
+const opt = (k, d) => +((argv.find(a => a.startsWith('--' + k + '=')) || '--' + k + '=' + d).slice(k.length + 3)), TRIMS = opt('trim', 60), KI = opt('ki', 1), KQ = opt('kq', 1);
 process.chdir(ROOT); const T = path.join(ROOT, 'tools'), q = f => require(path.join(T, f));
 const PT = q('pilot_trace.js'); PT.loadPanel();
 const C = q('flight_core.js'), TR = q('_tour_lib.js');
@@ -40,23 +43,27 @@ function fly(kv, free, pulse, mode) {
   const Vs = def.params.gen.Vs, Vt = kv * Vs, H0 = 1000, s0 = state(sim, m), ax = sim.axes()[0], fh = [-ax[0], -ax[2]], fl = Math.hypot(...fh);
   for (let i = 0; i < sim.n; i++) { sim.p[i*3+1] += H0 - s0.h; sim.v[i*3] = Vt*fh[0]/fl; sim.v[i*3+1] = 0; sim.v[i*3+2] = Vt*fh[1]/fl; }
   const ctl = sim.ctl; Object.assign(ctl, { thr: 0.7, de: 0, da: 0, dr: 0, flap: 0, gear: 0 });
-  let iV = 0, iH = 0, iB = 0, acc = [0,0,0], rng = { th: [9,-9], vy: [99,-99], de: [9,-9] }; const TRIM = 60, AVG = 10, dt = 1/60, out = [], de = [];
+  let iV = 0, iH = 0, iB = 0, acc = [0,0,0], rng = { th: [9,-9], vy: [99,-99], de: [9,-9] }; const TRIM = TRIMS, AVG = 10, win = [], w0 = () => ({ th: [9,-9], vy: [99,-99], de: [9,-9] }); let wr = w0(); const dt = 1/60, out = [], de = [];
   const lat = s => { iB += s.beta*dt; ctl.da = cl(-1.2*s.phi - 0.25*s.p, 1); ctl.dr = cl(-1.5*s.beta - 0.6*iB - 0.3*s.r, 1); };
-  const lon = s => { const eV = Vt - s.V; iV = cl(iV + eV*dt, 60); ctl.thr = Math.max(0, cl(0.7 + 0.08*eV + 0.02*iV, 1)); const eH = cl(0.25*(H0 - s.h), 3) - s.vy; iH += eH*dt; return cl(0.03*eH + 0.015*iH - 0.4*s.q, 1); };
+  const lon = s => { const eV = Vt - s.V; iV = cl(iV + eV*dt, 60); ctl.thr = Math.max(0, cl(0.7 + 0.08*eV + 0.02*iV, 1)); const eH = cl(0.25*(H0 - s.h), 3) - s.vy; iH += eH*dt; return cl(0.03*eH + 0.015*KI*iH - 0.4*KQ*s.q, 1); };
   for (let f = 0; f < TRIM*60; f++) { const s = state(sim, m); if (!isFinite(s.V)) return { nan: f/60 }; ctl.de = lon(s); lat(s);
+    for (const [k, x] of [['th', s.th], ['vy', s.vy], ['de', ctl.de]]) wr[k] = [Math.min(wr[k][0], x), Math.max(wr[k][1], x)];
+    if ((f + 1) % 600 === 0) { win.push([(f + 1)/60, r((wr.th[1]-wr.th[0])*D, 2), r(wr.de[1]-wr.de[0], 4), r(wr.vy[1]-wr.vy[0], 2), r(s.V, 2), r(ctl.thr, 2)]); wr = w0(); }
     if (f >= (TRIM-AVG)*60) { acc[0] += ctl.thr; acc[1] += ctl.de; acc[2]++; for (const k of ['th','vy']) rng[k] = [Math.min(rng[k][0], s[k]), Math.max(rng[k][1], s[k])]; rng.de = [Math.min(rng.de[0], ctl.de), Math.max(rng.de[1], ctl.de)]; }
     sim.step(dt); }
   const tr = { thr: acc[0]/acc[2], de: acc[1]/acc[2] }, s1 = state(sim, m);
   for (let f = 0; f < free*60; f++) { const s = state(sim, m); if (!isFinite(s.V)) return { nan: TRIM + f/60 }; lat(s);
     if (mode === 'held') ctl.de = lon(s); else { ctl.thr = tr.thr; ctl.de = tr.de; }
     de.push(ctl.de); ctl.de = cl(ctl.de + (f < 30 ? pulse : 0), 1); out.push(s); sim.step(dt); }
-  return { Vs, Vt, tr, at: { V: s1.V, th: s1.th*D, vy: s1.vy }, settle: { pitch: (rng.th[1]-rng.th[0])*D, vy: rng.vy[1]-rng.vy[0], de: rng.de[1]-rng.de[0] }, out, de };
+  return { Vs, Vt, tr, win, at: { V: s1.V, th: s1.th*D, vy: s1.vy }, settle: { pitch: (rng.th[1]-rng.th[0])*D, vy: rng.vy[1]-rng.vy[0], de: rng.de[1]-rng.de[0] }, out, de };
 }
 const G = def0.params.gen || {}, sh = C.genShakedown(mk(), { corners: false });
 const S = def0.spec, R = { build: path.basename(BUILD), mass: r(def0.nodes.reduce((a, n) => a + n.m, 0), 1), Vs: r(G.Vs, 2), VsFlap: r(G.VsFlap, 2), ldg: def0.params.flaps && def0.params.flaps.ldg,
   tailArm: S.fuselage && S.fuselage.tailArm, set: SET || null, hX: r(S.tail && S.tail.hX), cabinH: r(S.cabin && S.cabin.h), margin: r(sh && sh.staticMargin, 4), cgX: r(sh && sh.cgX, 4), cBar: r(sh && sh.cBar), k: KV };
 console.log('SHEET ' + JSON.stringify(R));
 if (argv.includes('--sheet')) { fs.writeFileSync(OUT, JSON.stringify(R)); process.exit(0); }
+if (argv.includes('--scan')) { const o = fly(KV, 0, 0, 'fixed'); R.scan = { ki: KI, kq: KQ, trim: TRIMS, cols: 't, pitch range deg, elevator range, vy range, V, throttle (last 10 s)', win: o.win || null, nan: o.nan == null ? null : o.nan }; console.log('SCAN ' + JSON.stringify(R)); fs.writeFileSync(OUT, JSON.stringify(R)); process.exit(0); }
+R.loop = { ki: KI, kq: KQ, trim: TRIMS };
 const FREE = QUICK ? 10 : 40, ref = fly(KV, FREE, 0, 'fixed');
 if (ref.nan != null) { R.nan = ref.nan; console.log('HOLD ' + JSON.stringify(R)); fs.writeFileSync(OUT, JSON.stringify(R)); process.exit(0); }
 R.trim = { V: r(ref.Vt, 2), thr: r(ref.tr.thr), de: r(ref.tr.de, 4), at: { V: r(ref.at.V, 2), pitch: r(ref.at.th, 2), vy: r(ref.at.vy, 2) }, settle: { pitch: r(ref.settle.pitch, 2), vy: r(ref.settle.vy, 2), de: r(ref.settle.de, 4) } };
