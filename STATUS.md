@@ -1,5 +1,5 @@
-2026-12-16T10:45:36Z
-RUNNING: pilot-bowl-g1-w5 (TOUR) since 10:25:46Z; beside it the LIGHT job cabinfar-12 since 10:34:53Z (run 1 pushed)
+2026-12-16T10:57:53Z
+RUNNING: pilot-bowl-g1-w5 (TOUR) since 10:25:46Z; beside it the LIGHT job cabinfar-12 since 10:34:53Z (run 1 pushed; run 2, then 4 probes, then run 3 on f94415171)
 QUEUE PLACES: 1 tree-sheets-2 (rest of steps 2-5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
