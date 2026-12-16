@@ -1,0 +1,6 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5197.1 KB), index.html (20923.1 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 07827abc650b (491 named inputs), 4005 ms
+=== build exit=0
+=== CMD 2026-12-16T16:30:40Z: W=$PWD; O=$W/ci/garage-lightgate-1; mkdir -p $O; echo "RUN 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/_lightsetups_check.js --page=story > ../ci/garage-lightgate-1/story.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_lightsetups_check.js --page=story > ../ci/garage-lightgate-1/story.log 2>&1); e=$?; echo "RUN 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/story.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightgate-1 >/dev/null 2>&1; exit $e
+RUN 1 ff1997257 start 16:30:40: cd flyDiy && node tools/_lightsetups_check.js --page=story > ../ci/garage-lightgate-1/story.log 2>&1
+RUN 1 exit 1, 259 s | GATE LIGHTSETUPS: FAIL

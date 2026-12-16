@@ -1,0 +1,10 @@
+job garage-lightgate-1
+ref ff199725793649304fbbee5af396e7ed2250ef80 -> ff199725793649304fbbee5af396e7ed2250ef80
+start 2026-12-16T16:30:36Z
+nproc 4
+build 1
+cwd /workspace/wt-job-garage-lightgate-1
+cmd:
+W=$PWD; O=$W/ci/garage-lightgate-1; mkdir -p $O; echo "RUN 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/_lightsetups_check.js --page=story > ../ci/garage-lightgate-1/story.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_lightsetups_check.js --page=story > ../ci/garage-lightgate-1/story.log 2>&1); e=$?; echo "RUN 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/story.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightgate-1 >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/garage-lightgate-1; mkdir -p $O; echo "RUN 2 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/_lightsetups_check.js --page=potato > ../ci/garage-lightgate-1/potato.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_lightsetups_check.js --page=potato > ../ci/garage-lightgate-1/potato.log 2>&1); e=$?; echo "RUN 2 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/potato.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightgate-1 >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/garage-lightgate-1; mkdir -p $O; echo "RUN 3 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/_lightsetups_check.js --page=session > ../ci/garage-lightgate-1/session.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_lightsetups_check.js --page=session > ../ci/garage-lightgate-1/session.log 2>&1); e=$?; echo "RUN 3 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/session.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightgate-1 >/dev/null 2>&1; exit $e

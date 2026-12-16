@@ -1,0 +1,9 @@
+GATE LIGHTSETUPS
+   -- story: 6 scene/setup pairs, 259 s
+  FAIL story: the opening film: it was not prepared or not played: this page proves nothing
+  FAIL 1 story: every light setup made is on the list (3 of 6)
+         NOT ON THE LIST: shed 0.1.3.6.0.0.0.0.1.0.5.0.0, first at "the boot", 125 programs; the lights standing: 1 x Point (no name), 5 x Spot* (no name), 1 x Directional* (no name), 1 x Point cageLayer:light, 1 x Point craftLightStandIns, 1 x Spot craftLightStandIns
+         NOT ON THE LIST: world 0.2.2.1.0.1.0.0.2.0.0.0.0, first at "the boot", 186 programs; the lights standing: 1 x Hemisphere (no name), 1 x Directional* (no name), 1 x Directional* sunNear, 2 x Point craftLightStandIns, 1 x Spot craftLightStandIns
+         NOT ON THE LIST: shed 0.1.1.5.0.0.0.0.1.0.5.0.0, first at "the boot", 83 programs; the lights standing: 1 x Point (no name), 5 x Spot* (no name), 1 x Directional* (no name)
+  ok   2 story: every listed setup was made
+GATE LIGHTSETUPS: FAIL
