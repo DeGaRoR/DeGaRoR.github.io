@@ -1,0 +1,3 @@
+job: planes-lim-1a (* Planes, replaces planes-lim-1 and planes-lim-2); a f2c8d9586 in /workspace/wt (built here by the script, never committed); m ca99d64c0 in /workspace/wt-m133 (committed, built)
+cmd: cd /workspace/wt/flyDiy && OUT=/tmp/claude-0/s/227682572163/scratchpad/out-planes-lim-1a bash tools/_scratch_lim.sh /workspace/wt-m133/flyDiy  (OUT = this job's ci folder); run alone, one lane, ahead of planes-genfuel-a; push at STATIC DONE, every 20 min, at the end; stopped and pushed if every a_static line threw
+start: 2026-12-16T01:32:18Z; node v22.23.5; nproc 4
