@@ -1,0 +1,12 @@
+job: pilot-taxi-fix-1
+ref: 6d02f0685d9596ac961ea8b292606ef77b8c1e05
+sha: 6d02f0685d9596ac961ea8b292606ef77b8c1e05
+start: 2026-12-16T16:40:56Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pilotaxi.sh pilot-taxi-fix-1
+exit: 143
+end: 2026-12-16T16:48:14Z
+out: claude/ci-results-pilot-taxi-fix-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
