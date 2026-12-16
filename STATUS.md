@@ -1,5 +1,5 @@
-2026-12-16T05:05:22Z
-RUNNING: pl-base186-1 (hotfix 186 008d91cf1, first set of 12 gates) since 05:00:45Z
+2026-12-16T05:10:16Z
+RUNNING: pl-base186-1 FRAMECOST (--jobs=1) since 05:09:40Z (first set 12/12 PASS, pushed)
 QUEUE PLACES: 1 pl-base186-1 (running) / 2 cabinfar-8 / 3 pavmem-2 (replaces pavmem-1 runs 2-3; ref not on origin yet) / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 part 3 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
