@@ -1,4 +1,4 @@
-planes-genfuel-land: m SNOWFLY in (1 PASS)
+planes-genfuel-land: m SKISARDENT in (1 FAIL (2))
 planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT)
 each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log
 verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
@@ -6,7 +6,7 @@ verdicts from GATE lines only (a sharded gate by all its shards); no GATE line =
 gate          ref f298d4465                master 61fe2c4d3
 SKIS          1 PASS                       1 PASS
 SNOWFLY       1 PASS                       1 PASS
-SKISARDENT    1 FAIL (4)                   -
+SKISARDENT    1 FAIL (4)                   1 FAIL (2)
 GENFUEL       -                            (not asked)
 BUILT         -                            (not asked)
 COMMITHYGIENE -                            (not asked)
@@ -47,4 +47,11 @@ UISMOKE       -                            (not asked)
         FAIL ...the skis in powder: a 0 cm rut (the fresh top's decimetres, not the layer's bottom)
         FAIL POWDER, TAKE-OFF downhill: off in 19 m (161 m of the strip left), 15 m over the lift-off point at null m, no damage
         FAIL PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run null m, 9364 m PAST THE END (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  ok rows naming the PC-6, word for word:
+
+== m_SKISARDENT.log: ===== 2026-12-16T16:34:51Z in /workspace/wt-m133 (61fe2c4d3): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKISARDENT -> ===== EXIT 1 2026-12-16T16:55:01Z
+  FAIL rows, word for word:
+    === SKISARDENT ===
+        FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+        FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
   ok rows naming the PC-6, word for word:
