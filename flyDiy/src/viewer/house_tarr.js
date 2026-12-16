@@ -7,7 +7,7 @@
 // dirt, its age, the house's own dirt line / punch / noise and the weather clouds. A cell of the town is then a
 // handful of draws: the plain bags on one material, the glass (and the lit windows) on another.
 //
-//   HOUSE_TARR.make(THREE, opts) -> T                      opts: { px (the layer size, 512), onReady() }
+//   HOUSE_TARR.make(THREE, opts) -> T                      opts: { px (the layer size, 512), onReady(), bc7() (HOUSE-BC7: can the card sample it) }
 //     T.classify(mesh)   -> null | { kind: 'plain' | 'glass', key }   (can this bag ride the arrays - and on what)
 //     T.begin()          the slot registry and the layer wish list start over (a rebake)
 //     T.merge(list, kind, side) -> BufferGeometry                      world space, the sag baked, aSlot per vertex
@@ -88,13 +88,28 @@ const HOUSE_TARR = (() => {
   }
   // the worker's source: the two functions' own text and one message - a map as its file's bytes (a Blob, decoded HERE),
   // a bitmap, or drawn already - the stacks back transferred, the bitmaps closed
-  const PACK_WORKER_SRC = () => 'const packDrawer = ' + packDrawer.toString() + ';\nconst packStack = ' + packStack.toString() + ';\n' + PACK_WORKER;
+  // HOUSE-BC7 (Perf Lead 16 Dec, the 3 GB card): with m.bc7 the COLOUR stack goes back as BC7 blocks with their mips, a quarter
+  // of the raw bytes on the card (bc7_enc.js, its text pasted in as well); the same maps, no new file. The normals stay raw:
+  // compressed they came back 2-5 degrees off
+  const bc7Src = () => { const B = (typeof window !== 'undefined' && window.BC7) || (typeof BC7 !== 'undefined' ? BC7 : null); return B ? B.bc7Encode.toString() + '\n' + B.bc7Chain.toString() + '\n' : ''; };
+  // the layers' chains as the array texture wants them: one buffer a mip, the layers one after the other
+  function packBc7(px, d, n, chain) {
+    const S = px * px * 4, out = [];
+    for (let i = 0; i < n; i++) chain(d.subarray(i * S, (i + 1) * S), px, px).levels.forEach((L, l) => {
+      if (!out[l]) out[l] = { data: new Uint8Array(L.data.length * n), width: L.width, height: L.height };
+      out[l].data.set(L.data, i * L.data.length); });
+    return out;
+  }
+  const PACK_WORKER_SRC = () => 'const packDrawer = ' + packDrawer.toString() + ';\nconst packStack = ' + packStack.toString() + ';\nconst packBc7 = ' + packBc7.toString() + ';\n' + bc7Src() + PACK_WORKER;
   const PACK_WORKER = `onmessage = async e => {
   const m = e.data, doc = { createElement: () => new OffscreenCanvas(1, 1) }, made = [];
   const own = x => (typeof Blob !== 'undefined' && x instanceof Blob) ? createImageBitmap(x).then(b => (made.push(b), b)) : x;
   try {
     const A = await Promise.all(m.A.map(own)), N = await Promise.all(m.N.map(p => Promise.all(p.map(own))));
-    const r = packStack(m.px, doc, A, N); postMessage({ dA: r.dA, dN: r.dN }, [r.dA.buffer, r.dN.buffer]);
+    const r = packStack(m.px, doc, A, N);
+    if (m.bc7) { const t0 = performance.now(), cA = packBc7(m.px, r.dA, Math.max(1, A.length), bc7Chain);
+      postMessage({ dA: { mips: cA }, dN: r.dN, bc7Ms: Math.round(performance.now() - t0) }, cA.map(l => l.data.buffer).concat(r.dN.buffer)); }
+    else postMessage({ dA: r.dA, dN: r.dN }, [r.dA.buffer, r.dN.buffer]);
   } catch (err) { postMessage({ err: String(err && err.message || err) }); }
   for (const b of made.concat(m.A, ...m.N)) if (b && typeof b.close === 'function') b.close();
 };`;
@@ -358,18 +373,18 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         okN.forEach(([k, [n, r]], i) => { mN.set(k, i); src.set(k, [n, r]); });
         // G845: the pass in a WORKER when the page can (OffscreenCanvas on ImageBitmaps: the same packStack, the same
         // texels, off the main thread); else - or on any failure - here, in a task of its own, as before
-        return packOff(px, okA, okN.map(([, p]) => p)).then(D => finish(D, okA, okN, mA, mN, src));
+        return packOff(px, okA, okN.map(([, p]) => p), !!(o.bc7 && o.bc7() && bc7Src())).then(D => finish(D, okA, okN, mA, mN, src));
       });
       const finish = ({ dA, dN }, okA, okN, mA, mN, src) => {
-        const mk = (d, n) => { const t = new THREE.DataArrayTexture(d, px, px, Math.max(1, n));
-          t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-          t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8;
-          t.onUpdate = () => { t.image.data = null; };   // uploaded once: the bytes are the GPU's now (~1 MB a layer)
+        const mk = (d, n) => { const z = d && d.mips, t = z ? new THREE.CompressedArrayTexture(z, px, px, Math.max(1, n), THREE.RGBA_BPTC_Format, THREE.UnsignedByteType) : new THREE.DataArrayTexture(d, px, px, Math.max(1, n));
+          if (!z) { t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; } t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = !z; t.anisotropy = 8;
+          t.onUpdate = () => { if (z) for (const l of t.mipmaps) l.data = null; else t.image.data = null; };   // uploaded once: the bytes are the GPU's now (~1 MB a layer)
           t.needsUpdate = true; return t; };
         if (U.tAlb.value) U.tAlb.value.dispose(); if (U.tNR.value) U.tNR.value.dispose();
         U.tAlb.value = mk(dA, okA.length); U.tNR.value = mk(dN, okN.length);
         ALB = mA; NR = mN; NRsrc = src;
-        stats.layers = okA.length; stats.nrLayers = okN.length; stats.mb = +((okA.length + okN.length) * S * 4 / 3 / 1048576).toFixed(1);
+        stats.layers = okA.length; stats.nrLayers = okN.length; stats.bc7 = !!(dA && dA.mips); stats.mb = +((okA.length / (stats.bc7 ? 4 : 1) + okN.length) * S * 4 / 3 / 1048576).toFixed(1);
         building = false;
         if (o.onReady) o.onReady();
       };
@@ -382,7 +397,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     // no task of 50 ms (the pass was one task of ~0.26 s). ?tarrw=0 (or no Worker / OffscreenCanvas /
     // createImageBitmap, or any failure): packStack on this thread, as before. ?tarrcheck=1: the worker's stacks are
     // compared with this thread's, byte for byte (stats.check, the differing layers listed).
-    function packOff(px, A, N) {
+    function packOff(px, A, N, bc7) {   // bc7: the colour stack back as BC7 (HOUSE-BC7; the worker only)
       const local = () => { const t = now(); const D = packStack(px, document, A, N); stats.where = 'page'; stats.packMs = Math.round(now() - t); return D; };
       const W = typeof window !== 'undefined' ? window : {};
       const off = /[?&]tarrw=0/.test((W.location && W.location.search) || '') || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' ||
@@ -411,10 +426,10 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         const url = URL.createObjectURL(new Blob([PACK_WORKER_SRC()], { type: 'text/javascript' }));
         const w = new Worker(url, { name: 'town / houses / texture array pack' });
         const done = () => { try { w.terminate(); } catch (e) {} URL.revokeObjectURL(url); };
-        w.onmessage = e => { mk.recv = Math.round(now() - t0); done(); if (e.data && e.data.dA) res(e.data); else rej(new Error(e.data && e.data.err || 'no stacks')); };
+        w.onmessage = e => { mk.recv = Math.round(now() - t0); done(); if (e.data && e.data.bc7Ms != null) mk.bc7Ms = e.data.bc7Ms; if (e.data && e.data.dA) res(e.data); else rej(new Error(e.data && e.data.err || 'no stacks')); };
         w.onerror = e => { done(); rej(new Error(e && e.message || 'worker error')); };
         const tr = [...new Set([...BA, ...BN.flat()].filter(b => b && (typeof b.close === 'function' || ArrayBuffer.isView(b))).map(b => ArrayBuffer.isView(b) ? b.buffer : b))];
-        w.postMessage({ px, A: BA, N: BN }, tr);
+        w.postMessage({ px, A: BA, N: BN, bc7: !!bc7 && !CHECK }, tr);   // ?tarrcheck=1 compares the raw stacks
         mk.posted = Math.round(now() - t0);
       })).then(D => {
         stats.where = 'worker'; stats.packMs = Math.round(now() - t0);   // (the wall: the worker's draws, not the page's time)
@@ -493,7 +508,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     return { classify, classifyMat, slot, hook, begin, merge, end, material, lit: U.tLit, U, stats, pack: (A, N) => packOff(o.px, A, N), get ready() { return !!U.tAlb.value && !building; } };
   }
 
-  const api = { make, editPlain, editGlass, rawHook, packDrawer, packStack, PACK_WORKER, NS, TW };
+  const api = { make, editPlain, editGlass, rawHook, packDrawer, packStack, PACK_WORKER, PACK_WORKER_SRC, NS, TW };
   if (typeof window !== 'undefined') window.HOUSE_TARR = api;
   return api;
 })();

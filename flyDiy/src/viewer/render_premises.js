@@ -2683,9 +2683,12 @@ function make(THREE, scene, world, rec0, opts) {
   // the stack (G574): made on first use. Its ready signal (a layer the bake asked for is in the stack now) marks the
   // cells that baked without it (cl.tarrShort) for a rebake - one cell a frame, like every bake (G593: it cleared the
   // signature and the WHOLE town rebaked twice in a row at the end of the queue). TARR is declared by LAMPS.
+  // HOUSE-BC7 (Perf Lead 16 Dec): the walls' and roofs' colours as BC7 where the card samples it; ?housebc=0: the raw bytes as before
+  const houseBc7 = () => { const R = o.renderer && o.renderer();
+    return !/[?&]housebc=0(?:&|$)/.test(location.search || '') && !!(R && R.extensions && R.extensions.has && R.extensions.has('EXT_texture_compression_bptc')) && !!THREE.CompressedArrayTexture; };
   function tarr() {
     if (TARR || typeof window === 'undefined' || !window.HOUSE_TARR || !THREE.DataArrayTexture) return TARR;
-    TARR = window.HOUSE_TARR.make(THREE, { px: HLOD.px || 512, onReady: () => { for (const cl of HLOD.cellMap.values()) if (cl.tarrShort) cl.sig = ''; hlodHouses = -1; if (KIT.host) KIT.host.relook(); if (KT.host) KT.host.relook(); },
+    TARR = window.HOUSE_TARR.make(THREE, { px: HLOD.px || 512, bc7: houseBc7, onReady: () => { for (const cl of HLOD.cellMap.values()) if (cl.tarrShort) cl.sig = ''; hlodHouses = -1; if (KIT.host) KIT.host.relook(); if (KT.host) KT.host.relook(); },
                                            lod: { U: LOD_U, decl: LOD_DECL, glsl: lodDither(['out:A']), vdecl: LOD_VDECL, vert: LOD_VNEAR,   // G801: the near rung leaves at near
                                                   far: { glsl: lodDither(['in:A', 'out:B']), vdecl: LOD_VDECL_FAR, vert: LOD_VMID } } });   // G1395: the far town arrives there
     TARR.lit.value = LAMPS.kLit === undefined ? 1 : LAMPS.kLit;
