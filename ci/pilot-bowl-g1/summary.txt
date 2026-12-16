@@ -1,0 +1,32 @@
+pilot-bowl-g1 (* Pilot): step 1: FINALCLEAR,ONEWAYLAND,PILOT,STORY
+ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked
+the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3), all on c727813c3424f54ce4b9fddcb19b20e003317c57; rows compared word for word, a gate at a time
+verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
+
+## step 1 gates: FINALCLEAR ONEWAYLAND PILOT STORY
+## step 1: 434 s, ===== EXIT 1 2026-12-16T10:17:13Z
+
+== step 1: ===== 2026-12-16T10:09:59Z (flyDiy/..) node flyDiy/tools/run_gates.js --no-build --verbose --only=FINALCLEAR,ONEWAYLAND,PILOT,STORY -> ===== EXIT 1 2026-12-16T10:17:13Z
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE ONEWAYLAND: PASS
+  GATE FINALCLEAR: FAIL (1)
+  GATE STORY: PASS
+  FINALCLEAR: 1 FAIL row(s) now, 12 in the reference; the same word for word: 0; NEW 1; GONE 12   [reference: pilot-least-h3 (finalclear.log, the same c727813c3: FINALCLEAR is not in pilot-least-h1)]
+    NEW  FAIL D w11 stol: the circle down inside the hills clears them by 30 m  (lowest 29 m, 684 m of turn before the final; 192 m round onto a 581 m final)
+    GONE FAIL A w11 Cabin Lake Meadow cub: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 2588 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+    GONE FAIL A w17 Barely A Strip cub: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 2063 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+    GONE FAIL A w11 Cabin Lake Meadow jodel: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3085 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+    GONE FAIL A w17 Barely A Strip jodel: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1922 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+    GONE FAIL A w11 Cabin Lake Meadow stol: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3462 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+    GONE FAIL A w17 Barely A Strip stol: the planned final 2 m over the ground and the trees  (lowest -31 m, 650 m out of a 1162 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 191 m run, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+    GONE FAIL A w11 Cabin Lake Meadow chinook: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 2844 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+    GONE FAIL A w17 Barely A Strip chinook: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1964 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+    GONE FAIL A w11 Cabin Lake Meadow beaver: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3659 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 235 m for a 212 m run, approach needs 16.4 deg, go-around needs 19.9% climb | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+    GONE FAIL A w17 Barely A Strip beaver: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1189 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 212 m run, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+    GONE FAIL A w11 Cabin Lake Meadow rufus: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 2217 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -5.0%, approach needs 20.5 deg, climb-out 13.9% turning right | in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final))
+    GONE FAIL A w17 Barely A Strip rufus: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1974 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb | in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land))
+  ONEWAYLAND: 0 FAIL row(s) now, 0 in the reference; the same word for word: 0; NEW 0; GONE 0   [reference: pilot-least-h1 b (ONEWAYLAND.log)]
+  PILOT: 0 FAIL row(s) now, 0 in the reference; the same word for word: 0; NEW 0; GONE 0   [reference: pilot-least-h1 b (PILOT.log)]
+  STORY: 0 FAIL row(s) now, 0 in the reference; the same word for word: 0; NEW 0; GONE 0   [reference: pilot-least-h1 b (STORY.log)]
