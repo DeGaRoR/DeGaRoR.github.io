@@ -115,6 +115,11 @@ const STATE = ['side', 'transparent', 'depthWrite', 'depthTest', 'depthFunc', 'b
       const was = HL.on; if (was) HL.set(false); const raw = R.renderBufferDirect; R.renderBufferDirect = function (a, sc, g, m, o) { if (sc === null) t.shadow++; else if (HL.loose(o, m)) { t.loose++; t.tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } else t.rest++; return raw.apply(this, arguments); }; if (was) HL.set(true);
       await P.frames(4); if (was) HL.set(false); R.renderBufferDirect = raw; if (was) HL.set(true); void base; void own; return t; };
     const a = await tally(); HL.set(true); const b = await tally(); HL.set(false); const c = await tally(), say = t => 'loose ' + t.loose / 4 + ', others ' + t.rest / 4 + ', shadow ' + t.shadow / 4;
+    // the shadow passes frame by frame (Perf Lead 16 Dec: 23.5 a frame once, in the air, hidden): a whole redraw now and then, or every frame?
+    const each = async (on, n) => { HL.set(false); const raw = R.renderBufferDirect; let s = 0; R.renderBufferDirect = function (x, sc) { if (sc === null) s++; return raw.apply(this, arguments); }; if (on) HL.set(true);
+      const hit = []; for (let i = 0; i < n; i++) { s = 0; await P.frames(1); if (s) hit.push(i + ':' + s); } HL.set(false); R.renderBufferDirect = raw; return hit.length + ' of ' + n + ' frames' + (hit.length ? ' (frame:draws ' + hit.slice(0, 24).join(' ') + (hit.length > 24 ? ' ..' : '') + ')' : ''); };
+    const sh = [await each(false, 120), await each(true, 120), await each(false, 120), await each(true, 120)];
+    console.log('\n  SHADOW DRAWS BY FRAME - ' + PRESET + ' ' + name + ', from the switch on: off ' + sh[0] + ' | on ' + sh[1] + ' | off ' + sh[2] + ' | on ' + sh[3]);
     console.log('\n  THE SWITCH - ' + PRESET + ' ' + name + ', draws a frame: off ' + say(a) + ' (' + Math.round(a.tris / 4) + ' tris) | on ' + say(b) + ' | off again ' + say(c) + ' | ' + (a.loose > 0 && b.loose === 0 && c.loose === a.loose ? 'the loose draws go and come back' : 'NOT AS MEANT')); };
   const view = async name => {
     if (+opt('who', 0)) return who(name);
