@@ -125,6 +125,17 @@ function seatOnGround(sim, groundH, refs, opt) {
   return dy;
 }
 
+// 182c (15 Dec): A START ON LAND, THE ONE WAY - on `stand` (the aerodrome's, the walked one, a spot) or, without one, on the
+// strip's spawn identity; then the wheels on the ground under them, pitched AND rolled (G700, SPAWN-SEAT). The page
+// (app.js applyRoute) and the physics worker (sim_host.js place) both call this: the worker's flight goes live only when
+// its aeroplane stands where the page's does to the bit (sim_link placeCheck), and while each had its own copy of these
+// lines, hotfix 181 changed the page's alone and every start at another strip flew on the main thread. GATE SIMWORKER-START.
+// `groundH` null: not seated (the gates' datum). Call after sim.reset and stance, like placeAtStand.
+function placeStart(sim, a, stand, groundH, refs) {
+  if (stand) placeAtStand(sim, a, stand); else placeAtAerodrome(sim, a);   // HOME's spawn is a bit-exact no-op
+  if (groundH) seatOnGround(sim, groundH, refs, { roll: true });
+}
+
 // G771: THE LINE-UP, WITHOUT THE TAXI (the user: "button to skip the taxi phase and straight to starting
 // line"). The pose is the hold the pilot's own taxi would have ended on (43_pilot ap.lineupPose), and the
 // aeroplane goes onto it the way it goes onto the stand - the one transform - then onto the strip's TRUE

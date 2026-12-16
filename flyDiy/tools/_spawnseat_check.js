@@ -9,9 +9,9 @@
 // identity with placeAtAerodrome - the record's ONE height (spawnElev, else elev) - and never seated it; the stand
 // (G700) and line-up (G771) starts did. The branch now seats it too (39c_placement seatOnGround on world.terrainH, the mains rolled level across the slope: w6's spawn is a 9.5 %
 // cross-fall, one main stood 18 cm up when only pitched).
-//   1 THE PAGE: every land start in applyRoute (the stand, the spawn identity) is followed by seatOnGround, before the
-//     pilot is handed the route
-//   2 THE START, the page's own steps (reset, stance, placeAtAerodrome, seatOnGround on W.terrainH), for a tailwheel (cub)
+//   1 THE PAGE: every land start in applyRoute (the stand, the spawn identity) goes through placeStart (39c_placement: placed, then
+//     seated; the physics worker calls the same, GATE SIMWORKER-START), before the pilot is handed the route
+//   2 THE START, the page's own steps (reset, stance, placeStart on W.terrainH), for a tailwheel (cub)
 //     and a tricycle (c172), at w6 (no stand; its ground runs -1.69 m to +1.71 m about its datum), w3 (the sloped one:
 //     14.5 m over its length) and w15:
 //     a every wheel's contact (node minus radius) is 0-2 cm over the ground under it, and no node is in the ground
@@ -39,10 +39,11 @@ const ok = (cond, label, info) => { lines.push((cond ? '  ok   ' : '  FAIL ') + 
 const A = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'app.js'), 'utf8');
 const fnBody = (src, name) => { const i = src.indexOf('function ' + name + '('); if (i < 0) return ''; const j = src.indexOf('\n  }\n', i); return src.slice(i, j < 0 ? i + 12000 : j); };
 const AR = fnBody(A, 'applyRoute');
-const seatedAfter = (body, call) => { const i = body.indexOf(call); if (i < 0) return null; const k = body.indexOf('ap.setRoute(', i); const s = body.indexOf('seatOnGround(', i); return s > i && (k < 0 || s < k); };
+// (182c: both branches call 39c_placement placeStart, the worker's too; row 2 runs that same function)
+const before = (body, call) => { const i = body.indexOf(call); return i >= 0 && /^[^\n]*\n\s*ap\.setRoute\(/.test(body.slice(i)); };
 ok(AR.length > 1000, '1 the page: applyRoute found');
-ok(seatedAfter(AR, 'placeAtStand(sim, from, stand)') === true && /seatOnGround\(sim, stGround, def\.refs, \{ roll: true \}\)/.test(AR), '1 the page: the stand start is seated before the route');
-ok(seatedAfter(AR, 'placeAtAerodrome(sim, from);') === true, '1 the page: the spawn-identity start (no stand) is seated before the route');
+ok(before(AR, 'placeStart(sim, from, stand, stGround, def.refs)'), '1 the page: the stand start is seated before the route');
+ok(before(AR, 'placeStart(sim, from, null, stGround, def.refs)') && AR.indexOf('placeAtAerodrome(sim, from)') < 0, '1 the page: the spawn-identity start (no stand) is seated before the route');
 
 // 2 THE STARTS
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
@@ -53,8 +54,7 @@ const D2R = Math.PI / 180;
 function start(def, a, seat) {
   const sim = C.makeSim(def, W); sim.reset(0);
   if (typeof sim.stance === 'function') sim.stance();
-  C.placeAtAerodrome(sim, a);
-  if (seat) C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs, { roll: true });
+  C.placeStart(sim, a, null, seat ? (x, z) => W.terrainH(x, z) : null, def.refs);
   const clr = i => sim.p[i * 3 + 1] - (sim.r[i] || 0) - W.terrainH(sim.p[i * 3], sim.p[i * 3 + 2]);
   const R = def.refs || {}, wheels = (R.mains || []).concat(R.tw != null && R.tw >= 0 ? [R.tw] : []);
   const wc = wheels.map(clr);
@@ -96,5 +96,6 @@ for (const key of ['cub', 'c172']) {
 }
 
 if (SHOW || F.length) for (const l of lines) console.log(l);
-console.log('GATE SPAWNSEAT: ' + (F.length ? 'FAIL (' + F.length + ': ' + F.slice(0, 4).join('; ') + ')' : 'PASS') + ' - ' + lines.length + ' checks');
+console.log(lines.length + ' checks, ' + F.length + ' failed');
+console.log('GATE SPAWNSEAT: ' + (F.length ? 'FAIL (' + F.length + ': ' + F.slice(0, 4).join('; ') + ')' : 'PASS'));   // (run_gates takes a line that ends here, nothing after PASS)
 process.exit(F.length ? 1 : 0);
