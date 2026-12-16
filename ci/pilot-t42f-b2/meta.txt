@@ -1,0 +1,8 @@
+job pilot-t42f-b2
+ref cf58b78d92fdf78161dbe1ec973a925055105130 -> cf58b78d92fdf78161dbe1ec973a925055105130
+start 2026-12-16T01:21:57Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-t42f-b2
+cmd:
+W=$PWD; O=$W/ci/pilot-t42f-b2; mkdir -p $O; echo "TAXICLEAR direct $(git rev-parse --short=9 HEAD), built: lane A shard 0, lane B shards 1, 2, 3; 8192 MB; no timer; $(date -u +%T)"; /tmp/claude-0/s/347597138356/scratchpad/q/tc4_lane.sh pilot-t42f-b2 $W 0 > $O/lane_A.txt 2>&1 & A=$!; /tmp/claude-0/s/347597138356/scratchpad/q/tc4_lane.sh pilot-t42f-b2 $W 1 2 3 > $O/lane_B.txt 2>&1 & B=$!; wait $A; wait $B; cat $O/lane_A.txt $O/lane_B.txt; grep -qE 'exit [1-9]' $O/lane_A.txt $O/lane_B.txt && exit 1; exit 0
