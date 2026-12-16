@@ -177,3 +177,20 @@ cuts and exits:
     REALBAND  FAIL   222.3 s
     BATTERY: FAIL — never deliver red.
 (b) which cards move: side a 92d5ca01301ab2858fd8fecc23a84a33dac9fda8 (build.js, not committed), side m bcd951c0c98fc1bc89f12db918c310a491dc80db (as built)
+    (b) side a build exit 0 (04:49:59)
+    (b) side a cards exit 0 (04:51:12)
+    (b) side m cards exit 0 (04:52:23)
+    (b) cmp exit 0 (04:52:23)
+    a_cards.log: CARDS DONE 34
+    m_cards.log: CARDS DONE 34
+  cards_moved.txt, whole:
+    | MOVED card:c172 {"h":"0690fa64013aa974","gear":42.76,"W0":1167.8,"arm":5.751,"cabH":1.45} -> {"h":"e3732389af8b123b","gear":42.9,"W0":1169,"arm":5.751,"cabH":1.51}
+    | MOVED card:caravan {"h":"aec42df1f8f2acb0","gear":64.54,"W0":2780.2,"arm":6.5,"cabH":1.306} -> {"h":"6e936d9b6ec9f305","gear":64.72,"W0":2794.5,"arm":7.699,"cabH":1.306}
+    | MOVED card:spitfire {"h":"a7cc7f51bc5a1db3","gear":32.81,"W0":1877.4,"arm":5.714,"cabH":1.45} -> {"h":"830114f36f68a68d","gear":32.99,"W0":1878.7,"arm":5.714,"cabH":1.523}
+    | MOVED card:vtail {"h":"04a5f94c2e414792","gear":41.51,"W0":1426.6,"arm":6.5,"cabH":1.3} -> {"h":"f6ceebd3667e6a8b","gear":41.59,"W0":1432.6,"arm":6.917,"cabH":1.3}
+    | MOVED card:da62 {"h":"b9fdb5ddabec0323","gear":32.92,"W0":1747.1,"arm":6.5,"cabH":1.316} -> {"h":"8054fbf42f27ab55","gear":32.95,"W0":1750.7,"arm":6.917,"cabH":1.316}
+    | MOVED card:twinBush {"h":"c4c8904d72d04e26","gear":50.78,"W0":2390.5,"arm":6.5,"cabH":1.293} -> {"h":"6b1816ea32f308ee","gear":50.98,"W0":2406.5,"arm":7.699,"cabH":1.293}
+    | MOVED card:beaver {"h":"074cd3cdb2626237","gear":42.63,"W0":2054.6,"arm":6.5,"cabH":1.306} -> {"h":"4cceec0f6e16a616","gear":40.54,"W0":2059.2,"arm":6.917,"cabH":1.306}
+    | CARDS 34 built, 27 the same
+
+DONE
