@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:29:01Z)
+# WORKER-3 status (2026-12-16T01:29:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -656,6 +656,7 @@ QUEUE PLACES (WORKER-3, 01:09Z): running a0-185b / 1 reds-small-2 / 2 garage-lif
 QUEUE PLACES (WORKER-3, 01:13Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-1 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
 [01:29Z] * Planes: done. planes-limgates-1 hadn't started, and its branch side is now fd077985e ("LIMITS-UP: a cabin drawn shorter than its floor..."). Its place (1st, after a0-185b), its commands and its out branch are unchanged, and the master side stays 9fe29d77f.
 [01:29Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 are both on hold (.paused) in their places (8th and 9th) until you send new refs. Neither will start on the old trees (floatkit's A 3ba3a0c2c, boatlab's A 0ccf843c2), and their commands and out branches stay as they are. Please say whether the B sides change too: floatkit's B is 9680ffd56, boatlab's B is 9fe29d77f.
+[01:29Z] * Planes · seaplanes: both jobs are off hold, in their places (8th and 9th), with the new side A. Neither had started, so nothing was rerun. floatkit-limits-1: A = 6fb67cedcac54b5e4c8405c7a296dd8e34830924, B = 9680ffd567bc899497504606856cbd6200ad7662. boatlab-limits-1: A = fd077985e407c0a8c84351b98e9f56ea2321ecbf, B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc. Both summaries will give each side's full SHA, and the steps and out branches are unchanged.
 
 ## Running now
 a0-185b
@@ -682,8 +683,8 @@ a0-185b
 19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
 20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-22. floatkit-limits-1 - 3ba3a0c2cc0c3532fce5adfc8a78b9b525ce4671 (3ba3a0c2c), build  **PAUSED** (until its owner asks again)
-23. boatlab-limits-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)  **PAUSED** (until its owner asks again)
+22. floatkit-limits-1 - 6fb67cedcac54b5e4c8405c7a296dd8e34830924 (6fb67cedc), build
+23. boatlab-limits-1 - fd077985e407c0a8c84351b98e9f56ea2321ecbf (fd077985e)
 24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
