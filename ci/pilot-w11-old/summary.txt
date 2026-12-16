@@ -1,0 +1,5 @@
+pilot-w11-old — WORKER-4 — DONE (Pilot). sha 0b613cfaff34bc67284963e3c838b93d79974360; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane.
+cmd (flyDiy/): node --max-old-space-size=4096 tools/_p_w11.js tools cub w11 > cub.log 2>&1  -> exit 0
+last line: END cub w11 BROKEN {"over":false,"crashed":true,"firstBreak":{"beam":42,"cls":"fus","t":1158.3762221617537,"seam":null,"grp":-1,"how":"kink"},"firstYield":{"beam":172,"cls":"wing","t":1158.2626666062138},"n":1,"hit":null} at 1148.4 s; outcome null landing null
+
+Full logs: build.log, cub.log; meta.txt; runs.txt.
