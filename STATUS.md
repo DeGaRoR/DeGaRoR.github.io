@@ -1,6 +1,6 @@
-2026-12-16T11:36:05Z
-RUNNING: tree-sheets-2 dump on N2 since 11:20:14Z
-QUEUE PLACES: 1 cabinfar-12 crash probe + cabinfar-13 (two lanes side by side; A0: at tree-sheets-2's next step boundary) / 2 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
+2026-12-16T11:44:56Z
+RUNNING: cabinfar-12 crash probe + cabinfar-13 (two lanes side by side) since 11:44:3xZ
+QUEUE PLACES: 1 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5; dumps M2 and N2 pushed) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
