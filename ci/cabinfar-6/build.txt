@@ -1,0 +1,34 @@
+build in cf6: node flyDiy/tools/build.js at 2026-12-16T03:28:13Z on 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e, NOT committed
+build 1daf36caa737
+rc=0
+f69dfae532d7fd0a66b270db9e2d9b12d4666af184bef56b928b2cfd38e82ef8  flyDiy/index.html
+e21f99140db07f60eacac3448f3fa1e0bb136b5651f6276c4c30f57dbb506e50  flyDiy/dev.html
+b0842413cb235976c32b414760633db7156300053e067ae0902af51a78cd780b  flyDiy/sw.js
+8d28c59cac0717620ed30e784de145f80276eff8d2398de29648217282412dae  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+git status after the build:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
+build in gcl: node flyDiy/tools/build.js at 2026-12-16T03:28:25Z on 559adc81b9145a7cbb069af02152dbe9936aeec5, NOT committed
+build ff023873a02e
+rc=0
+fca4593cba3d2293de26b4e906f20277f6a436c1e32acd698a6b3bab42dd6a96  flyDiy/index.html
+5dbe66910f3df03ca1c7e70d6f81a102cc79c1b6c2d7b1a93d1d6f28764ea5f4  flyDiy/dev.html
+599167cf136ca8f496bdeea0907f5671bb83199357edd5dafa43dc3286c8def5  flyDiy/sw.js
+3505ed4bf69732803fcf7f40bc6acd97bd6bf3cd62032eedb99df59aba03a9ed  flyDiy/version.json
+27cfc413133b419a968ef7fad270b1ad64744eb3ae987e7421fb2b2572593a51  flyDiy/tools/flight_core.js
+git status after the build:
+
+build in m185: node flyDiy/tools/build.js at 2026-12-16T03:28:35Z on e723d4d08f6add68e4b7cdf29ae53dd3f74fea77, NOT committed
+build 2d234c7a2ed3
+rc=0
+2e387de5d12814129dedda0f9256d693d906b56fc0ce6ab5f6f2ec1e1d3de2f6  flyDiy/index.html
+cced0c13ee0e0407cf93d49196bef83fbbb1dcfa826e7d026b43a526bdb035b0  flyDiy/dev.html
+2bccf3c251ad70227ba720562883cb6c825684ee97b22608dbaac42abcbbc32a  flyDiy/sw.js
+70746bcb8095c493d8fff805ffc3ea95f2d4aecfb6966f4194d7659e255e0584  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+git status after the build:
+
