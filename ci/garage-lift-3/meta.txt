@@ -1,0 +1,11 @@
+job garage-lift-3
+ref e6b1c5afa7dcf1cbb877a1642946746092cee228 -> e6b1c5afa7dcf1cbb877a1642946746092cee228
+start 2026-12-16T05:24:25Z
+nproc 4
+build 1
+cwd /workspace/wt-job-garage-lift-3
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 1 new 20
+bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 2 before 0
+bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 4 slow 0
+bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 5 old 0

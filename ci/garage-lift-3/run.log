@@ -1,0 +1,5 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5197.1 KB), index.html (20924.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b353939aee9c (491 named inputs), 3893 ms
+=== build exit=0
+=== CMD 2026-12-16T05:24:29Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 1 new 20
+STEP 1 new e6b1c5afa start 05:24:29: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js
