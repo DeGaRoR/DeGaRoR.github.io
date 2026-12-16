@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T04:28:04Z
+# WORKER-1 status, 2026-12-16T04:28:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-cam5 since 04:27:58Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -325,6 +327,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:55Z 16 Dec, to Planes seaplanes on boat121-1: NOT LOST and NOT STARTED. Only step 0 ran (a side run at once, 20:35Z 15 Dec, pushed 23540541f); steps 1 to 5 (OPENORDER shards 1.0-1.3 first) are a queue job that has not begun. Its place, by A0 Integration's order of about 03:44Z: after a0-def1 (running) and garage-cam-4, so it is 3rd. Same job message, same SHAs; every step is pushed as it ends, and step 3's run_gates now also pushes as each GATE line is printed. Rough start: after a0-def1's 6 ROCKMAP runs and garage-cam-4, about 05:00Z.
 - 04:18Z 16 Dec: a0-def1 DONE, claude/ci-results-a0-def1 31b7c7b72. Step 1 b d9c692fc7 (lane): 13 PASS, ROCKMAP FAIL (5 THE COST mt_strip mean 1.59 ms, shared machine). Step 2 FRAMECOST alone: b FAIL (17), m e723d4d08 FAIL (16); 16 rows identical (the garage boot counters); b ONLY: cub stand/draws.main rose 1034 -> 1045 (tolerance 1 % / 2); m ONLY none. Step 3 ROCKMAP alone, --jobs=1, 5 THE COST round mt_strip mean (limit 1.5 ms): run 1 b 1.32 PASS; 2 m 1.16 PASS; 3 b 1.18 PASS; 4 m 1.47 PASS; 5 b 1.19 PASS; 6 m 1.60 FAIL. b 3 of 3 PASS (1.18-1.32 ms, 1614 cells, 42349 instances); m 2 of 3 PASS (1.16-1.60 ms, 1630 cells, 55485 instances). Next: garage-cam-4 started 04:16:32.
 - 04:26Z 16 Dec: garage-cam-4 DONE, claude/ci-results-garage-cam-4 6d0b7366e (933ddaba1, built), each step pushed as it ended: ROLLANIM PASS (43 s; 32 archetypes, the club shed); GARAGEBUGS PASS (446 s, the file run whole: node and page parts); COMMITHYGIENE PASS (1 s). No FAIL row. Next: boat121-1 started 04:25:12 (OPENORDER shards first).
+- 04:27Z a0-cam5 (A0 Assist) RECEIVED and STARTED 04:27:58: b 933ddaba1 built; step 1 BOOT,UISMOKE,GARAGEFIRST,HULLWARM,BUILD,JOIN --jobs=1; step 2 ROUNDTRIP alone; step 3 each b red alone on m e723d4d08, by check name with numbers. Out: claude/ci-results-a0-cam5.
+- 04:28Z boat121-1 PREEMPTED for a0-cam5 (A0 Assist: a landing waits): stopped about 3 min into step 1.0 (OPENORDER shard 0/4). Step 0 is kept; it resumes right after a0-cam5, ahead of garage-lightcount-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
