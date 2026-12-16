@@ -322590,3 +322590,16 @@ current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer 
   of 10 (always with a chunk under way), the new PASS 8 of 8; two planted faults (a species without room in the impostor mesh, one
   tree in 50 never written) FAIL.
 - DERIVED (hotfix 191, an aeroplane a process) takes `shardAlone: true` too: 18 shards at --jobs=1, each with its own timer.
+
+## THE LOADING LINE SHOWS THE NAME ALONE (16 Dec 2026, World · piers, claude/ready/names-loading-1)
+
+LOADING LINE (World · piers; Assist saw it on 194). "laying out the world: Cove Land (coarse)": the builder's word behind a strip's
+name ("(coarse)", ": its geometry") is no longer shown, only the name. app.js, shown text alone: the step's own label, which the
+logs and gates key on, is the same. GATE NAMES row 7 runs the page's own rule on the three labels a strip's step can give.
+
+## HOTFIX 196 (16 Dec 2026, A0 · Assist): EVEN-WAIT (OFF BY DEFAULT), THE LOADING LINE, REDS-35 (on hotfix 195; build 365c29e08fa5)
+
+- Holds evenwait-1 (d089fa630), names-loading-1 (6cbbbd51f) and reds-35-1 (4832cffaf), their entries above. Without ?evenwait=1 the loop runs as before: waitMs answers -1 and no timer is set (read in the diff).
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+- Cloud, evenwait on hotfix 192 with the same code (pl-evenwait-2): SIMWORKER-EDGES FAIL (2), the two rows Perf Lead read word for word on plain 191. TAXICLEAR stays red on three rows of master (1, 11b, 11c).
+- Not measured: what evenwait does in the running game.
