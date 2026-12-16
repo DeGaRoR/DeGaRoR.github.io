@@ -15,6 +15,7 @@ const { worldPack } = require('./island_node.js');
 
 const CELL = 32;
 const MIN_EXPOSED = 0.30;
+const LOOK_NEW = process.argv.includes('--new');   // the rocks' new look (every preset's default since DEFAULTS-1, 16 Dec); without it the classic one
 const RADII = [100, 150, 200, 400];
 const HOME = { name: 'HOME 13/31 parking stand', x: -152.07, z: 617.56 };
 const RING_FILE = 'src/viewer/cover_ring.js';
@@ -106,14 +107,14 @@ async function boot() {
     assert.equal(world.island && world.island.id, 'jolene');
     assert(world.premises && world.premises.overlay, 'Shipped premises were not composed');
     const rings = [w.TREE_FILL.cover(), w.TREE_FILL.rockLayer()];
-    const defaults = w.COVER_RING.KINDS('full', { rocks: 1, rockNew: false });
+    const defaults = w.COVER_RING.KINDS('full', { rocks: 1, rockNew: LOOK_NEW });
     rings[1].set({ ...defaults.rocks, on: true });
     rings[0].set({ ...defaults.ring, rockSplit: rings[1].get().rockSplit });
     assert.equal(rings[1].get().rockSplit, 0.6);
     for (const ring of rings) {
       const settings = ring.get();
       assert.equal(settings.cell, CELL);
-      assert(settings.on && !ring.alp && settings.rocksK === 1 && !settings.rockNew);
+      assert(settings.on && !ring.alp && settings.rocksK === 1 && !!settings.rockNew === LOOK_NEW);
     }
     const pack = require('../src/core/trees_pack.json');
     const rockSpecies = pack.collections.filter(c => c.kind === 'rock');
@@ -283,9 +284,10 @@ function strips(rings, w) {
 
 async function main() {
   const { page, rings, biomes } = await boot();
+  console.log('LOOK ' + (LOOK_NEW ? 'new' : 'classic'));
   if (process.argv.includes('--strips')) { try { strips(rings, page.win); } finally { page.close(); } return; }
   try {
-    console.log('Classic, amount x1, both 32 m rings, exposed height >= 0.30 m.');
+    console.log((LOOK_NEW ? 'New look' : 'Classic') + ', amount x1, both 32 m rings, exposed height >= 0.30 m.');
     console.log('Timing includes both cold cell-grid replays and cylinder generation with rock assets already loaded.');
     console.log('Circle totals use rock centres. Cylinders use the existing TREE_HITS.lying shape.');
     for (const place of [HOME, ...findPeaks(rings, biomes)]) census(rings, place);
