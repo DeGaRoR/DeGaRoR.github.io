@@ -46,7 +46,13 @@ const BUILDS = ['cub', 'jodel', 'metal', 'floats', 'twinFloats'];
 // last bits of a sine, by design (GATE DMGDETERMINISM). The 172 runs it: set 4 m up at 30 m/s it meets the GROUND on its
 // nose leg before the trunk (GATE DMGWRECK's trunk-0, 8 Dec); the Cub meets the trunk in the air and its rows stand.
 // Was: metal-t25 on/off d6723680defb/aea50092b484, metal-t0 390b95d024b3/97c68a72f870.
-const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'afc6683be9f2', 'metal-t25-off': '57c94f341794', 'metal-t0-on': '5a88b36e2779', 'metal-t0-off': '16863cc26460' };
+// RE-PINNED, the METAL's 4 only (12 Dec 2026, * Deform; WS-292 the twist fix, the user's yes 10 Dec ~17:05, A0's resume
+// list 6b): 30_solver's twistGive hands the twist hold's leftover angular impulse back through the whole cluster (the
+// torque from nowhere removed, GATE DMGDAMP). The twist clusters run with the damage layer OFF too (the shell's rings),
+// so the metal's flown physics moves by design in both runs; the Cub's four rows stand to the bit.
+// Taken on claude/twist-cert-2 (= twist-cert-1 + master 37dd63efe), the same values as A0's night run on 46388ff18.
+// Was: metal-t25 on/off afc6683be9f2/57c94f341794, metal-t0 5a88b36e2779/16863cc26460.
+const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': '9f5855be8cc4', 'metal-t25-off': '59a31202ffaf', 'metal-t0-on': '48e1a4fab25c', 'metal-t0-off': '18a33ee59d58' };
 const CRASH = [['cub', 'trunk25'], ['cub', 'trunk0'], ['jodel', 'trunk25'], ['metal', 'trunk0']];
 const KIND = { cub: 'fabric', jodel: 'fabric', metal: 'sheet', floats: 'sheet', twinFloats: 'fabric' };
 
