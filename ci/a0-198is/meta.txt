@@ -1,7 +1,7 @@
 job: a0-198is
 sha: 3000143ba57b92ab8e8e74c7a2af31e49051d727 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [s1_impshare]
 start 2026-12-16T17:40:05Z
