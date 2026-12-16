@@ -322437,3 +322437,23 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Holds foldwarm-2 (33649566d), its entry above; app.js only.
 - Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
 - Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
+
+## DEFAULTS-2 (World, 16 Dec 2026): THE PRESETS' GROUND, AND ONE TABLE THAT HOLDS EVERY DEFAULT (on hotfix 192)
+The user via A0: "Ensure that Dylan ships with updated defaults for our preset configs (current, gamer, etc.)". Proposal D: gamer's ground goes from lean far (far1) to
+LEAN, its full shadows stay; current stays on lean; retro keeps quick+ and gets the smaller far-rock map and the simpler mud.
+- Why lean on gamer: 3080, 5120 x 1440, no limiter, Plateau Wild Strip's approach at 60 m, the card's median of 3 s, 4 turns each: far1 36.3-38.3 ms, lean 30.1-31.7 ms (one run).
+- The presets' descriptions are made of their own rows (GROUND_WORDS, SHADOW_WORDS), so they can't say what a preset no longer does.
+- pv 17: a player ON current or gamer takes that preset's rows as they are now, once. A custom mix keeps its own: whether its ground was picked or came with the preset
+  can't be told from what is saved. Somebody on the preset who clicked the same ground by hand moves too.
+- GFX.groundTier(): the far rocks' map (render_world) and how deep the mud is drawn (pavement mudTier) read the ground row as well, so a new ground on a preset moved them
+  unseen. GAMER AND ULTRA KEEP THE FULL ROCK MAP (2048) AND THE FULL MUD on any ground but plain; current keeps the smaller ones it had; retro takes current's (A0, 16 Dec):
+  quick+ (hotfix 186) had brought it the full ones without a decision. Three pairs of retro: 0.01 to 0.08 % of the pixels moved. The mud on a wet strip was not looked at.
+- THE QUICK GROUNDS DRAW NO BOG POND (quick, quick+, textured): whole ponds beside HOME are dry meadow there, on live as well; the menu's words say so now. The plants had
+  followed the ponds all the same: render_world poolAt answers 0 under those grounds, so no log floats on dry land and the grass covers the place; a live change of ground
+  plants the grass again (the trees, put down at the load, stay).
+- GATE GFX: ONE TABLE, six presets by 34 rows, plus the rows no preset sets, with who decided each; a default that moves without it fails by name. Its check of gamer's
+  shadows at boot follows the table and looks at the world's own shadows too: stricter than the hand-written value it replaces.
+- NOT IN THIS LANDING: textured WITH the ponds on gamer and current (proposal E2, claude/preset-defaults-e2-w; WS-364), the ponds on quick+ and plain (WS-364), the 7 to 15 s
+  freeze when another ground is picked for the first time in a session (WS-365).
+- GATES, the same changes on hotfix 191 (0f57469e9, cloud): GFX GFXLOOK WATER MUDLADDER SPLAT ROCKMAP PROGRAMS PAVEMENT WORLDRENDER LOOKS COVER LAWN HULLWARM BOOT UISMOKE PASS.
+  FRAMECOST FAIL (16), the same rows and figures as PAVE-EXIT's own run before 191; ROUNDTRIP FAIL (7), the same rows and figures as on 188.
