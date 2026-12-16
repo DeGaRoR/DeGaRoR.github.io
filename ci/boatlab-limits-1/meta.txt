@@ -1,0 +1,10 @@
+job: boatlab-limits-1
+ref: 7cdaea7e5de5436d026df920882087fe7c1beecb
+sha: 7cdaea7e5de5436d026df920882087fe7c1beecb
+start: 2026-12-16T04:52:57Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/boatlab1.sh
+out: claude/ci-results-boatlab-limits-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
