@@ -1,0 +1,17 @@
+job: tree-sheets-2
+sha: 7977e0699c692e54307f67876ec5194951f68f2f (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: step 1 TREESHEETS PASS; steps 2-4 queued
+
+[s0_build]
+start 2026-12-16T07:40:52Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T07:40:55Z rc=0
+
+[s1_treesheets]
+start 2026-12-16T07:40:55Z
+cmd: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?"
+end 2026-12-16T08:20:21Z rc=0
+
+[build]
+N = 7977e0699c692e54307f67876ec5194951f68f2f + node flyDiy/tools/build.js (07:40:52Z-07:40:55Z rc 0), NOT committed: build 483d5c9b1e66 (committed files were 7d0461798fce; build changed:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json ). M = master 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (hotfix 186), committed build 7d0461798fce, no build, git status clean. Dump folders under this runner's scratchpad (/tmp/claude-0/s/667929134728/scratchpad/ts2dump/ts_m, ts_n) instead of /tmp.
