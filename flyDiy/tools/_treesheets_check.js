@@ -91,7 +91,7 @@ const CARDS = `(() => { let top = FLIGHT_PROBE.craft(); while (top.parent) top =
   top.traverse(o => { const A = o.isInstancedMesh && o.geometry && o.geometry.attributes.aLayer; if (!A) return; meshes++; for (let i = 0; i < o.count; i++) { const l = A.array[i]; by[l] = (by[l] || 0) + 1; trees++; } });
   return { meshes, trees, by, made: TREE_FILL.sheets().map(s => [s.layer, s.key, s.series]) }; })()`;
 async function start(name, size) { const P = require('./page_rig.js');
-  return P.start({ needGpu: false, soft: true, q: opt('q', 'gfx=potato'), cap: +opt('cap', 2400), boot: 900, size: opt('size', size || '960x540'), name, log: t => console.log('  .    ' + String(t).slice(0, 200)) }); }
+  return P.start({ needGpu: false, soft: true, q: opt('q', 'gfx=potato'), cap: +opt('cap', 3500), boot: 900, size: opt('size', size || '960x540'), name, log: t => console.log('  .    ' + String(t).slice(0, 200)) }); }
 async function settle(rig) {   // the sheets judged, the near cells planted: the same count of trees five times running
   let last = -1, same = 0; for (let i = 0; i < 300 && same < 5; i++) { await rig.frames(3); const c = await rig.J(CARDS), st = await rig.J("(() => { const a = WORLD.treeAtlases().filter(a => a && a.layer >= 0); return a.length && a.every(x => x.check); })()"); if (c.trees === last && c.trees > 0 && st) same++; else same = 0; last = c.trees; } }
 async function page(most, I) {
