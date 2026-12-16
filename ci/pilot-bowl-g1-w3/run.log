@@ -1,0 +1,68 @@
+DONE pilot-bowl-g1-w3 (* Pilot). ref = 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (claude/pilot-probe-f2, fix 2 on hotfix 190), build.js first (uncommitted, never pushed); from the repo root: node flyDiy/tools/run_gates.js --no-build --verbose --only=UNIFY, then WS109, then ALTIPORT (the runner's own shards). Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT. FAIL rows compared by name (text before '  (') with: UNIFY, WS109 = pilot-least-h2's b log (c727813c3, unify_ws109.log); ALTIPORT = pilot-least-h1's b ALTIPORT.log (claude/ci-results-pilot-least-h1). INFO rows left out.
+build: build exit: 0, build acedfc6abb97; sha256 flyDiy/tools/flight_core.js (built, uncommitted): dc6d8c4c13b4ac47a889e408a78c1511c045b85a2940759ce31e2a7e54df8eeb
+
+##### 1 UNIFY (90e51f3b2): node flyDiy/tools/run_gates.js --no-build --verbose --only=UNIFY (11:21:34)
+##### 1 UNIFY exit 1 (11:37:47)
+##### 2 WS109 (90e51f3b2): node flyDiy/tools/run_gates.js --no-build --verbose --only=WS109 (11:37:49)
+##### 2 WS109 exit 0 (11:53:30)
+##### 3 ALTIPORT (90e51f3b2): node flyDiy/tools/run_gates.js --no-build --verbose --only=ALTIPORT (11:53:32)
+##### 3 ALTIPORT exit 1 (12:07:10)
+
+== UNIFY: FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL)   (reference: FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL))
+  --- shard 0/4 (973.0 s) ---
+  GATE UNIFY: FAIL
+  --- shard 1/4 (498.4 s) ---
+  GATE UNIFY: FAIL
+  --- shard 2/4 (265.3 s) ---
+  GATE UNIFY: FAIL
+  --- shard 3/4 (300.8 s) ---
+  GATE UNIFY: FAIL
+  all FAIL rows here:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  NEW (not in the reference), word for word:
+  GONE (in the reference, not here), word for word:
+
+== WS109: PASS (4 shards)   (reference: PASS (4 shards))
+  --- shard 0/4 (324.2 s) ---
+  GATE WS109: PASS
+  --- shard 1/4 (940.6 s) ---
+  GATE WS109: PASS
+  --- shard 2/4 (692.8 s) ---
+  GATE WS109: PASS
+  --- shard 3/4 (458.4 s) ---
+  GATE WS109: PASS
+  all FAIL rows here:
+  NEW (not in the reference), word for word:
+  GONE (in the reference, not here), word for word:
+
+== ALTIPORT: FAIL/NO VERDICT (shard 0/4 FAIL (2); shard 1/4 FAIL (1); shard 2/4 FAIL (4))   (reference: FAIL/NO VERDICT (shard 0/4 FAIL (2); shard 1/4 FAIL (1); shard 2/4 FAIL (4)))
+  --- shard 0/4 (788.6 s) ---
+  GATE ALTIPORT: FAIL (2)
+  --- shard 1/4 (817.9 s) ---
+  GATE ALTIPORT: FAIL (1)
+  --- shard 2/4 (701.5 s) ---
+  GATE ALTIPORT: FAIL (4)
+  --- shard 3/4 (111.9 s) ---
+  GATE ALTIPORT: PASS
+  all FAIL rows here:
+      FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+      FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+    the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (701 s)
+      FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+      FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+  NEW (not in the reference), word for word:
+    the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (701 s)
+  GONE (in the reference, not here), word for word:
+    the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (920 s)
+
+OOM kills (dmesg, all tonight):
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
