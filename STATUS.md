@@ -1,5 +1,5 @@
-2026-12-16T06:26:14Z
-RUNNING: a0-189a step 2 (ENGUNITS whole on b, direct, no timer) since 06:24:34Z
+2026-12-16T06:31:04Z
+RUNNING: a0-189a step 3 (FRAMECOST --jobs=1 on b) since 06:30:23Z
 QUEUE PLACES: 1 a0-189a (running) / 2 cabinfar-7 steps 3-4 / 3 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 4 cabindraws-6 / 5 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
