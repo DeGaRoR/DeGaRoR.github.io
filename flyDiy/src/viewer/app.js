@@ -273,6 +273,8 @@
   // dots of water (water.js); ?mirdots=0 turns both off, ?mirown=0 own (and so dots). The node page keeps them off (its gates' numbers unchanged)
   if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !/[?&]mirdots=0(?:&|$)/.test(location.search || '')) {
     const own0 = /[?&]mirown=0(?:&|$)/.test(location.search || ''); window.WATER.mirror.own = !own0; window.WATER.mirror.dots = !own0; }
+  // HULL-OVER (16 Dec): the aeroplane's own reflection only where the drawn water can show it (water.js hullWet); ?hullover=0 as before
+  if (typeof window !== 'undefined' && window.WATER && window.WATER.hull && /[?&]hullover=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')) window.WATER.hull.overBox = true;
   // MIR-OVER (16 Dec): 'a few dots' asks whether the eye or the aeroplane is over the lake itself, not inside its bounding box; ?mirover=0 the box, as before
   if (typeof window !== 'undefined' && window.WATER && window.WATER.mirror && /[?&]mirover=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')) window.WATER.mirror.overBox = true;
   const GF_DEFAULT = REAL_PAGE && !!renderer && typeof renderer.compileAsync === 'function' && !LABQ('boot=loadfirst');
@@ -1127,7 +1129,7 @@
           if (window.FLYDIY_WORLD_BUDGET && typeof renderer.initTexture === 'function') worldPreUpload(scene).then(fin, fin); else fin();
           return;
         }
-        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + lab : ''), Math.min(0.95, n / WORLD_YIELDS));
+        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + String(lab).replace(/^strip ([\w.]+)/, (m, id) => placeWord(id, world)) : ''), Math.min(0.95, n / WORLD_YIELDS));
         const wt = window.FLYDIY_WORLD_WAIT; window.FLYDIY_WORLD_WAIT = null;
         if (wt && typeof wt.then === 'function') Promise.race([wt, new Promise(r2 => setTimeout(r2, 250))]).then(() => setTimeout(tick, 0));
         else setTimeout(tick, 0);
@@ -11961,7 +11963,7 @@
     let t = 'nothing tracked: open the MAP';
     if (rec) {
       const L = C.live[C.tracked] || { stage: 0, subs: [] }, st = rec.stages[L.stage] || { subs: [] };
-      const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : id);
+      const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : placeWord(id, world));
       const next = st.subs.map((u, j) => L.subs[j] ? null : (u.do + (u.from ? ' ' + nm(u.from) + ' →' : '') + (u.to || u.at ? ' ' + nm(u.to || u.at) : ''))).filter(Boolean).join(' · ');
       t = '★ ' + contractText(rec.title, contractVars(rec)) + (rec.stages.length > 1 ? ' · stage ' + (L.stage + 1) + '/' + rec.stages.length : '') + (next ? ' · ' + next : '');
     }
@@ -13525,7 +13527,7 @@
     if (window.NEW_PLANE.isOpen()) return true;
     const d = playerLoad(), g = garagesList().find(x => x.id === d.here);
     return window.NEW_PLANE.open({ offer: {
-      title: 'The stand is empty - ' + (g ? g.name : String(d.here)),
+      title: 'The stand is empty - ' + (g ? g.name : playerHangarWord(d, d.here, world)),
       line: 'choose what stands here: one of yours, or a new one',
       rows: standEmptyRows(d), bring: standEmptyBring,
       buy: $('mapEntry') ? () => gmMap('market') : null,
@@ -13534,13 +13536,13 @@
   // your aeroplanes, where they stand in words (F6: no raw ids); the story's client's plane is offered - T2 works on it -
   // said as the client's, and last
   function standEmptyRows(d) {
-    const G = garagesList(), A = (world && world.aerodromes) || [], s = stLive();
+    const G = garagesList(), s = stLive();
     const client = s && s.planes && !s.planes.gift ? s.planes.client : null;
-    const aero = id => { const a = A.find(x => x.id === id); return (a && a.name) || id; };
+    const aero = id => placeWord(id, world);
     return Object.keys(d.fleet || {}).sort((a, b) => (a === client) - (b === client) || a.localeCompare(b)).map(name => {
       let P = null; try { P = playerPlace(d, name, world); } catch (e) { P = null; }
       const shed = P && G.find(x => x.id === P.hangar);
-      const w = !P ? '' : P.kind === 'in' ? 'in ' + (shed ? shed.name : P.hangar) : P.kind === 'out' ? 'out at ' + aero(P.aero) : P.kind === 'away' ? 'away at ' + aero(P.aero) : P.text || '';
+      const w = !P ? '' : P.kind === 'in' ? 'in ' + (shed ? shed.name : playerHangarWord(d, P.hangar, world)) : P.kind === 'out' ? 'out at ' + aero(P.aero) : P.kind === 'away' ? 'away at ' + aero(P.aero) : P.text || '';
       return { name, where: (name === client ? 'the client’s, ' : '') + w };
     });
   }
@@ -13569,7 +13571,7 @@
     const d = playerLoad(), g = garagesList().find(x => x.id === d.here);
     c.textContent = '';
     c.appendChild(mk('span', 'geTag', 'The stand is empty'));
-    c.appendChild(mk('b', 'geName', g ? g.name : String(d.here)));
+    c.appendChild(mk('b', 'geName', g ? g.name : playerHangarWord(d, d.here, world)));
     c.appendChild(mk('p', 'geLine', 'Nothing of yours stands in here yet. Fill the stand:'));
     const act = mk('div', 'geActs');
     const btn = (words, ge, title) => { const b = mk('button', ge === 'new' ? 'pri' : '', words); b.type = 'button'; b.dataset.ge = ge; if (title) b.title = title; return b; };
@@ -20249,7 +20251,7 @@
       if (!rec) return null;
       const L = C.live[C.tracked] || { stage: 0, subs: [] }, st = rec.stages[L.stage] || { subs: [] };
       const u = st.subs.find((s, i) => !L.subs[i] && (s.to || s.at)), at = u && (u.to || u.at);
-      return at ? { title: contractText(rec.title, contractVars(rec)), to: at, name: CONTRACT_FIELDS[at] ? CONTRACT_FIELDS[at].name : at } : null;
+      return at ? { title: contractText(rec.title, contractVars(rec)), to: at, name: CONTRACT_FIELDS[at] ? CONTRACT_FIELDS[at].name : placeWord(at, world) } : null;
     },
     setTo: id => (window.FLYDIY_ROUTE ? window.FLYDIY_ROUTE.to(id) : null),
     // the drawing wants the map shown and large; closing it puts the map back as it was
@@ -24366,7 +24368,7 @@
       if (WATER.proto && WATER.proto.hull && WATER.hullRender) {
         let hy = WF.waterDrawY ? WF.waterDrawY(cgM[0], cgM[2]) : null;
         if (hy == null && WF.waterDrawY) hy = WF.waterDrawY(camera.position.x, camera.position.z);
-        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { hideMaterials: wDrops, model: model && model.grp });
+        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { overAt: WF.overWaterDraw || null, hideMaterials: wDrops, model: model && model.grp });
       }
     }
     if (FR) FR.lap(FR.S.mirror);

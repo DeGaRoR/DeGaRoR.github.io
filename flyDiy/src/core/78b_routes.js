@@ -87,8 +87,8 @@ function routeOffer(doc, a, b, plane, o) {
   if (o.gear) {
     const wet = id => !!(F[id] && F[id].surf === 'water');
     for (const id of [a, b]) {
-      if (wet(id) && (o.gear === 'wheels' || o.gear === 'skis')) return rtNo(doc, (F[id].name || id) + ' is water: ' + plane + ' is on ' + o.gear);
-      if (!wet(id) && o.gear === 'floats') return rtNo(doc, (F[id].name || id) + ' is a land strip: ' + plane + ' is on floats');
+      if (wet(id) && (o.gear === 'wheels' || o.gear === 'skis')) return rtNo(doc, (F[id].name || fieldName(id)) + ' is water: ' + plane + ' is on ' + o.gear);
+      if (!wet(id) && o.gear === 'floats') return rtNo(doc, (F[id].name || fieldName(id)) + ' is a land strip: ' + plane + ' is on floats');
     }
   }
   const D = routeDesignOf(doc, plane, o);
@@ -229,7 +229,7 @@ function routePos(r, now) {
 }
 // an aerodrome's name in words (its runway's numbers off, as the map's): the world's aerodromes, else CONTRACT_FIELDS
 const routeAeroName = (id, aeros) => { const a = (aeros || []).find(x => x && x.id === id);
-  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || id;
+  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || fieldName(id);
   return String(n).replace(/\s+\d{2}[LRC]?\/\d{2}[LRC]?$/, ''); };
 const routeWords = (r, aeros) => routeAeroName(r.a, aeros) + ' – ' + routeAeroName(r.b, aeros);
 const routeMoney = n => Math.round(n).toLocaleString('en-GB').replace(/,/g, ' ');

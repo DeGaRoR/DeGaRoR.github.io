@@ -881,7 +881,7 @@ const BREAKS = [
   ['storing ignores the room', { src71: sub("  const F = playerFits(doc, hangarId, playerResidents(doc, hangarId).concat([name]), foots, opts);\n  if (!F.ok) return pbNo(doc, F.why);", "  const F = { ok: true };") }],
   ['arriving ignores the room', { src71: sub('if (playerFits(d, id, playerResidents(d, id).filter(n => n !== name).concat([name]), opts.foots, opts).ok) {', 'if (true) {') }],
   ['coming home forgets its own hangar', { src71: sub("if (W.aero === aero && W.kind === 'in') return", "if (false) return") }],
-  ['a full hangar can be released', { src71: sub("if (inside.length) return pbNo(doc, hangarId + ' is not empty: '", "if (false) return pbNo(doc, hangarId + ' is not empty: '") }],
+  ['a full hangar can be released', { src71: sub("if (inside.length) return pbNo(doc, playerHangarWord(doc, hangarId) + ' is not empty: '", "if (false) return pbNo(doc, playerHangarWord(doc, hangarId) + ' is not empty: '") }],
   ['an upgrade evicts', { src71: sub('if (R.unplaced.length) return pbNo(', 'if (false) return pbNo(') }],
   ['the sandbox pays', { src71: sub('if (!free) doc.wallet -= amt;', 'doc.wallet -= amt;') }],
   ['a refusal leaves a mark', { src71: sub('const pbNo = (doc, why) => ({ ok: false, doc, why });',
