@@ -467,7 +467,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - planes-skid-spec DONE 17:05 (b3618e359): motorglider and archaeopteryx specs, errors 0. planes-pc6skis-492 STARTED 17:09 ahead of planes-sheets-1 (Planes' order): sheets-1 was stopped 3 min into its first picture (nothing pushed) and reruns whole after. deform-ws189-browser slipped in for 30 s and was put back behind them (nothing pushed).
 - planes-pc6skis-492 DONE 17:34 (325d897f0): SKISARDENT FAIL(5) (one more than f298d4465: PACKED TAKE-OFF), SKIS PASS, SNOWFLY PASS. Per-gate commit labels all read (SNOWFLY) by a script slip; see note.txt there. planes-sheets-1 RESTARTED 17:34.
 - reds-derived187-2 WITHDRAWN 17:38 (A0 REDS: reds-full-2 replaces it; never started).
-- reds-full-2 (A0 REDS, the full count on 3000143ba, 25 lines: 111 gates + DERIVED 11 of 42) ARMED: STARTS 22:00Z right after the main lane's running job, alone (one lane), ahead of every other waiting job; everything else waits till it is done (about 10 h). Pilot's taxi jobs stop at 22:00Z by Pilot's word.
+- reds-full-2 (A0 REDS, the full count on 3000143ba, 25 lines: 122 gate runs by --only, plus DERIVED for 11 of its 42 aeroplanes) ARMED: STARTS 22:00Z right after the main lane's running job, alone (one lane), ahead of every other waiting job; everything else waits till it is done (about 10 h). Pilot's taxi jobs stop at 22:00Z by Pilot's word.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
