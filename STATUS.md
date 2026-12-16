@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T12:40:10Z
+# WORKER-1 status, 2026-12-16T12:43:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,7 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - defaults2-8  ref=2fb2afb33a77dddb1461f783a96162498aaac8c3 build
-- cabinfar-15  ref=d04a3f672cc0c2632dde8a2b4ddb0d13ed37f58a build
+- cabinfar-15  ref=7d3b6f16d7c72f2a142903bc1210f9fc8a2855bc
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
@@ -401,6 +401,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:41Z World: defaults2-8 RECEIVED. defaults2-7 steps 2 and 3 WITHDRAWN before they started (only its step 1 ran: GFX PASS, SPLAT PASS, on claude/ci-results-defaults2-7); nothing was running to stop. defaults2-8 takes its place, right after pl-hullover-2 (side 2 running, about 12:52Z), ahead of cabinfar-15.
   defaults2-8 STEP 1 (2fb2afb33, no build, lane 12:39Z, pushed 625f7e9fa): GFX PASS (0 FAIL lines), SPLAT PASS (0 FAIL lines).
   STEP 2 built, each line alone (wait for no node/chrome plus 20 s), each pushed when done: 2a WATER,GFXLOOK,PROGRAMS,WORLDRENDER,LOOKS,COVER,LAWN,MUDLADDER,PAVEMENT,ROCKMAP,HULLWARM,BOOT,UISMOKE; 2b FRAMECOST once (its whole section, the figures); 2c ROUNDTRIP once. Rough: 2a about 13:10Z, 2b about 13:17Z, 2c about 13:40Z (before your 15:30Z).
+- 12:45Z Planes fleet fixes: cabinfar-15 had not started, so run 1 is now on 7d3b6f16d (claude/planes-cabinfar-land, committed built files, build f6011333c9a7 read from its version.json into build_id.txt): no build step, node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE (14 gates). Run 2 plain 1a0ec985d only for the gates not PASS on run 1. Place: after pl-hullover-2 (side 2 running) and defaults2-8 (World, placed by A0); rough run 1 start about 13:40Z, end about 14:15Z, before your 14:30Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
