@@ -1,4 +1,4 @@
-a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step2 (summary rebuilt by the side pusher: the file list fixed)
+a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m FRAMECOST running (summary rebuilt by the side pusher: the file list fixed)
 
 build b|0|5de31b73c|node tools/build.js (in flyDiy)
 b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY
@@ -72,5 +72,6 @@ m FRAMECOST|running|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verb
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  m (m_FRAMECOST.log): NO VERDICT: no GATE line
 
 == ROUNDTRIP
