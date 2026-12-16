@@ -1,3 +1,74 @@
+################ p_crash ################
+start 2026-12-16T11:44:14Z
+cmd: cd flyDiy && timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js crash; echo "probe crash exit $? (124 = the 25 min limit)"
+end 2026-12-16T11:51:37Z rc=0
+
+== crash builds/candidates/pc6_drafting_2026-11-11.json
+frame 0 t 0.00 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 0:0
+frame 144 t 2.40 cracks drawn 4 (the game's own 4), 4 broken, yields:dents 526:0
+first crack at frame 144; 600 frames more
+frame 145 t 2.42 cracks drawn 4 (the game's own 4), 32 broken, yields:dents 2880:0
+frame 146 t 2.43 cracks drawn 4 (the game's own 4), 32 broken, yields:dents 4688:0
+frame 147 t 2.45 cracks drawn 4 (the game's own 4), 32 broken, yields:dents 5808:0
+frame 148 t 2.47 cracks drawn 4 (the game's own 4), 32 broken, yields:dents 6496:0
+frame 149 t 2.48 cracks drawn 4 (the game's own 4), 32 broken, yields:dents 7744:0
+frame 150 t 2.50 cracks drawn 4 (the game's own 4), 32 broken, yields:dents 8188:0
+frame 151 t 2.52 cracks drawn 4 (the game's own 4), 36 broken, yields:dents 8891:112
+frame 152 t 2.53 cracks drawn 4 (the game's own 4), 37 broken, yields:dents 9847:660
+frame 153 t 2.55 cracks drawn 4 (the game's own 4), 41 broken, yields:dents 11366:1653
+frame 154 t 2.57 cracks drawn 4 (the game's own 4), 46 broken, yields:dents 12766:2861
+frame 155 t 2.58 cracks drawn 4 (the game's own 4), 48 broken, yields:dents 14525:4172
+frame 156 t 2.60 cracks drawn 4 (the game's own 4), 55 broken, yields:dents 16116:5429
+frame 157 t 2.62 cracks drawn 4 (the game's own 4), 57 broken, yields:dents 17081:6149
+frame 158 t 2.63 cracks drawn 4 (the game's own 4), 58 broken, yields:dents 17882:6629
+frame 159 t 2.65 cracks drawn 4 (the game's own 4), 59 broken, yields:dents 18363:6989
+frame 160 t 2.67 cracks drawn 4 (the game's own 4), 62 broken, yields:dents 19144:7770
+frame 161 t 2.68 cracks drawn 4 (the game's own 4), 66 broken, yields:dents 20233:8859
+frame 162 t 2.70 cracks drawn 4 (the game's own 4), 70 broken, yields:dents 21538:9944
+frame 163 t 2.72 cracks drawn 4 (the game's own 4), 77 broken, yields:dents 22823:11021
+frame 164 t 2.73 cracks drawn 4 (the game's own 4), 83 broken, yields:dents 24878:11923
+frame 165 t 2.75 cracks drawn 4 (the game's own 4), 86 broken, yields:dents 25868:12304
+frame 166 t 2.77 cracks drawn 4 (the game's own 4), 89 broken, yields:dents 26468:12573
+frame 167 t 2.78 cracks drawn 4 (the game's own 4), 92 broken, yields:dents 27121:12910
+frame 168 t 2.80 cracks drawn 4 (the game's own 4), 93 broken, yields:dents 27908:13300
+frame 169 t 2.82 cracks drawn 4 (the game's own 4), 100 broken, yields:dents 29207:14130
+frame 170 t 2.83 cracks drawn 4 (the game's own 4), 103 broken, yields:dents 30352:14669
+frame 171 t 2.85 cracks drawn 4 (the game's own 4), 127 broken, yields:dents 31849:15354
+frame 172 t 2.87 cracks drawn 4 (the game's own 4), 127 broken, yields:dents 31860:15358
+frame 173 t 2.88 cracks drawn 4 (the game's own 4), 127 broken, yields:dents 31865:15358
+frame 174 t 2.90 cracks drawn 4 (the game's own 4), 127 broken, yields:dents 31910:15403
+frame 175 t 2.92 cracks drawn 4 (the game's own 4), 127 broken, yields:dents 31967:15460
+frame 176 t 2.93 cracks drawn 4 (the game's own 4), 127 broken, yields:dents 32104:15569
+frame 177 t 2.95 cracks drawn 4 (the game's own 4), 128 broken, yields:dents 32276:15741
+frame 178 t 2.97 cracks drawn 4 (the game's own 4), 128 broken, yields:dents 32442:15907
+frame 179 t 2.98 cracks drawn 4 (the game's own 4), 129 broken, yields:dents 32788:16220
+frame 180 t 3.00 cracks drawn 4 (the game's own 4), 129 broken, yields:dents 33166:16486
+frame 181 t 3.02 cracks drawn 4 (the game's own 4), 131 broken, yields:dents 33820:16991
+frame 182 t 3.03 cracks drawn 4 (the game's own 4), 132 broken, yields:dents 34683:17606
+frame 183 t 3.05 cracks drawn 4 (the game's own 4), 133 broken, yields:dents 36283:18163
+frame 184 t 3.07 cracks drawn 4 (the game's own 4), 134 broken, yields:dents 38510:18528
+frame 185 t 3.08 cracks drawn 4 (the game's own 4), 135 broken, yields:dents 40735:19001
+frame 186 t 3.10 cracks drawn 4 (the game's own 4), 135 broken, yields:dents 42511:19474
+frame 187 t 3.12 cracks drawn 4 (the game's own 4), 135 broken, yields:dents 44146:19956
+frame 188 t 3.13 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 45214:20316
+frame 189 t 3.15 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 46095:20626
+frame 190 t 3.17 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 47270:20936
+frame 191 t 3.18 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 47961:20938
+frame 192 t 3.20 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 48204:20939
+frame 193 t 3.22 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 48520:20967
+frame 194 t 3.23 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 48860:20968
+frame 195 t 3.25 cracks drawn 4 (the game's own 4), 141 broken, yields:dents 49207:20970
+frame 196 t 3.27 cracks drawn 4 (the game's own 4), 143 broken, yields:dents 49731:21185
+frame 197 t 3.28 cracks drawn 4 (the game's own 4), 143 broken, yields:dents 50133:21296
+frame 198 t 3.30 cracks drawn 4 (the game's own 4), 143 broken, yields:dents 50687:21501
+frame 199 t 3.32 cracks drawn 4 (the game's own 4), 144 broken, yields:dents 51227:21691
+frame 200 t 3.33 cracks drawn 4 (the game's own 4), 144 broken, yields:dents 51587:21931
+frame 201 t 3.35 cracks drawn 4 (the game's own 4), 146 broken, yields:dents 51914:22071
+frame 202 t 3.37 cracks drawn 4 (the game's own 4), 146 broken, yields:dents 52028:22071
+flight over: false; page errors other than bakes: 0
+PROBE crash: most cracks 4, at the end 4, none vanished
+probe crash exit 0 (124 = the 25 min limit)
+
 ################ p_drop4 ################
 start 2026-12-16T10:59:51Z
 cmd: cd flyDiy && timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js drop4; echo "probe drop4 exit $? (124 = the 25 min limit)"

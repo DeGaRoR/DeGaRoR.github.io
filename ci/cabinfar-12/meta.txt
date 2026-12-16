@@ -1,7 +1,12 @@
 job: cabinfar-12
 sha: d713b5bb4fb7a36932e2ff61df5f89013f21dadc (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+
+[p_crash]
+start 2026-12-16T11:44:14Z
+cmd: cd flyDiy && timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js crash; echo "probe crash exit $? (124 = the 25 min limit)"
+end 2026-12-16T11:51:37Z rc=0
 
 [p_drop4]
 start 2026-12-16T10:59:51Z
