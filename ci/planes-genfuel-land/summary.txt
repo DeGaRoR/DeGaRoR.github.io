@@ -1,4 +1,4 @@
-planes-genfuel-land: r UISMOKE in (1 PASS)
+DONE planes-genfuel-land
 planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT)
 each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log
 verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
