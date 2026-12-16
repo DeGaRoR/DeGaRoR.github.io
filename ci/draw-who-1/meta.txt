@@ -1,7 +1,12 @@
 job: draw-who-1
-sha: d1c94183b2c73568786abfb47260272ab6a2d2f8 (checked with git rev-parse: d1c94183b2c73568786abfb47260272ab6a2d2f8)
+sha: e07f03282647e9159b64ca0c80576168b213c74f (checked with git rev-parse: d1c94183b2c73568786abfb47260272ab6a2d2f8)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: NO VERDICT: killed by the memory limit; re-run queued
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[rerun2]
+start 2026-12-16T14:41:46Z
+cmd: mkdir -p out && timeout 2700 node --max-old-space-size=6144 flyDiy/tools/perf/draw_why.js --preset retro --who 1 2>&1 | tee out/draw_who.log; echo "draw_why exit ${PIPESTATUS[0]}"
+end 2026-12-16T15:13:44Z rc=0
 
 [run]
 start 2026-12-15T17:28:14Z

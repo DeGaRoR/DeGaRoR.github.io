@@ -1,0 +1,96 @@
+14:45:43 garage after 237 s
+14:46:52 rolled out after 306 s, preset [object Object]
+14:47:38 settled after 352 s
+14:47:38 taxi pin
+  THE RIG AT REST? before: owed {"hlod":0,"hit":0,"life":0}, queued 537 | now: owed {"hlod":0,"hit":0,"life":0}, queued 537 | stats {"houses":432,"bakeDraws":34,"bakeMerged":38,"bakeMats":66,"hlodCells":14,"lod1Houses":51,"tarrDraws":34,"tarrMerged":464,"tarrSlots":408,"tarrLayers":"42+36","tarrMB":104}
+  CELLS 14, baked 14, short of the stack 0, buildings in cells 53
+
+  BY CASE - retro taxi (draws exact; ms a frame only as good as the machine was free)
+      64 draws   1.89 ms    9 groups  1 in no cell: not thrift
+      30 draws   0.31 ms    1 groups  0 a merged mesh (roads:batches) [premises:roads]
+      15 draws   0.26 ms    1 groups  0 a merged mesh (houses:hlod)
+       2 draws   0.01 ms    1 groups  1 in no cell: not thrift + not frozen [premises]
+       2 draws   0.15 ms    1 groups  0 a merged mesh (premises:town) [premises]
+
+  WHO - retro taxi: 113 house draws in 13 top groups
+     30 draws  "roads:batches" under premises:roads at 0,0 790 m lod1 0 meshes 47 | batch=true frozen=true
+          x15 (246 tris) [0 a merged mesh (roads:batches) [premises:roads]] finish slots mat "" mesh "roads:batch" parent "roads:batches": not houseShaded
+          x15 (4182 tris) [0 a merged mesh (roads:batches) [premises:roads]] finish slots mat "" mesh "roads:batch" parent "roads:batches": mergeable
+     15 draws  "houses:hlod" under premises:houses at 0,0 790 m lod1 0 meshes 10 | batch=true frozen=true
+          x15 (41802 tris) [0 a merged mesh (houses:hlod)] texture-array walls mat "" mesh "houses:far" parent "houses:far": own program key, not houseShaded
+      8 draws  "" under premises:houses at 1001,-2670 3489 m R 4.86 keep 3 lod1 8 meshes 8 | frozen=true
+          x7 (378 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+          x1 (2 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": glass
+      8 draws  "" under premises:houses at 874,-2822 3615 m R 6.99 keep 3 lod1 8 meshes 8 | frozen=true
+          x7 (378 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+          x1 (2 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": glass
+      7 draws  "" under premises:houses at 942,-2577 3386 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (314 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 961,-2588 3401 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (350 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 960,-2650 3462 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (338 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 1108,-2646 3490 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (350 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 960,-2730 3540 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (350 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 940,-2750 3555 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (338 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      6 draws  "" under premises:houses at 1047,-2681 3510 m R 2.58 keep 3 lod1 6 meshes 6 | frozen=true
+          x6 (302 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      2 draws  "premises:tram" under premises at 0,0 790 m lod1 0 meshes 0 | 
+          x1 (294 tris) [1 in no cell: not thrift + not frozen [premises]] finish slots mat "" mesh "" parent "cabin:admiralty": not houseShaded
+          x1 (294 tris) [1 in no cell: not thrift + not frozen [premises]] finish slots mat "" mesh "" parent "cabin:chatham": not houseShaded
+      2 draws  "premises:town" under premises at 0,0 790 m lod1 0 meshes 171 | batch=true
+          x1 (661284 tris) [0 a merged mesh (premises:town) [premises]] kit walls mat "" mesh "townkit:plain" parent "town:kit": own program key, not houseShaded
+          x1 (2948 tris) [0 a merged mesh (premises:town) [premises]] kit walls mat "" mesh "townkit:glass" parent "town:kit": own program key, not houseShaded
+
+  THE SWITCH - retro taxi, draws a frame: off loose 64, others 1058, shadow 0 (3102 tris) | on loose 0, others 1058, shadow 0 | off again loose 64, others 1058, shadow 0 | the loose draws go and come back
+15:01:02 air
+  THE RIG AT REST? before: owed {"hlod":0,"hit":0,"life":0}, queued 537 | now: owed {"hlod":0,"hit":0,"life":0}, queued 537 | stats {"houses":432,"bakeDraws":34,"bakeMerged":38,"bakeMats":66,"hlodCells":14,"lod1Houses":51,"tarrDraws":34,"tarrMerged":464,"tarrSlots":408,"tarrLayers":"42+36","tarrMB":104}
+  CELLS 14, baked 14, short of the stack 0, buildings in cells 53
+
+  BY CASE - retro air (draws exact; ms a frame only as good as the machine was free)
+      64 draws   1.40 ms    9 groups  1 in no cell: not thrift
+      30 draws   0.21 ms    1 groups  0 a merged mesh (roads:batches) [premises:roads]
+      15 draws   0.19 ms    1 groups  0 a merged mesh (houses:hlod)
+       2 draws   0.01 ms    1 groups  1 in no cell: not thrift + not frozen [premises]
+       2 draws   0.11 ms    1 groups  0 a merged mesh (premises:town) [premises]
+
+  WHO - retro air: 113 house draws in 13 top groups
+     30 draws  "roads:batches" under premises:roads at 0,0 804 m lod1 0 meshes 47 | batch=true frozen=true
+          x15 (246 tris) [0 a merged mesh (roads:batches) [premises:roads]] finish slots mat "" mesh "roads:batch" parent "roads:batches": not houseShaded
+          x15 (4182 tris) [0 a merged mesh (roads:batches) [premises:roads]] finish slots mat "" mesh "roads:batch" parent "roads:batches": mergeable
+     15 draws  "houses:hlod" under premises:houses at 0,0 804 m lod1 0 meshes 10 | batch=true frozen=true
+          x15 (41802 tris) [0 a merged mesh (houses:hlod)] texture-array walls mat "" mesh "houses:far" parent "houses:far": own program key, not houseShaded
+      8 draws  "" under premises:houses at 1001,-2670 3493 m R 4.86 keep 3 lod1 8 meshes 8 | frozen=true
+          x7 (378 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+          x1 (2 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": glass
+      8 draws  "" under premises:houses at 874,-2822 3618 m R 6.99 keep 3 lod1 8 meshes 8 | frozen=true
+          x7 (378 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+          x1 (2 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": glass
+      7 draws  "" under premises:houses at 942,-2577 3389 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (314 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 961,-2588 3404 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (350 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 960,-2650 3465 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (338 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 1108,-2646 3493 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (350 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 960,-2730 3543 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (350 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      7 draws  "" under premises:houses at 940,-2750 3558 m R 2.58 keep 3 lod1 7 meshes 7 | frozen=true
+          x7 (338 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      6 draws  "" under premises:houses at 1047,-2681 3513 m R 2.58 keep 3 lod1 6 meshes 6 | frozen=true
+          x6 (302 tris) [1 in no cell: not thrift] finish slots mat "" mesh "" parent "": mergeable
+      2 draws  "premises:tram" under premises at 0,0 804 m lod1 0 meshes 0 | 
+          x1 (294 tris) [1 in no cell: not thrift + not frozen [premises]] finish slots mat "" mesh "" parent "cabin:admiralty": not houseShaded
+          x1 (294 tris) [1 in no cell: not thrift + not frozen [premises]] finish slots mat "" mesh "" parent "cabin:chatham": not houseShaded
+      2 draws  "premises:town" under premises at 0,0 804 m lod1 0 meshes 171 | batch=true
+          x1 (661284 tris) [0 a merged mesh (premises:town) [premises]] kit walls mat "" mesh "townkit:plain" parent "town:kit": own program key, not houseShaded
+          x1 (2948 tris) [0 a merged mesh (premises:town) [premises]] kit walls mat "" mesh "townkit:glass" parent "town:kit": own program key, not houseShaded
+
+  THE SWITCH - retro air, draws a frame: off loose 64, others 1001, shadow 0 (3102 tris) | on loose 0, others 1001, shadow 23.5 | off again loose 64, others 1001, shadow 0 | the loose draws go and come back
+15:13:44 page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+15:13:44 DRAW_WHY_OK
+draw_why exit 0
