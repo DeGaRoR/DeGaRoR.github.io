@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T05:58:06Z)
+# WORKER-3 status (2026-12-16T06:07:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -782,6 +782,7 @@ QUEUE PLACES (WORKER-3, 05:24Z): running pilot-least-g2 / 1 pl-mirover-1 / 2 pl-
   - "the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault (crash: ... a fus member broke ...)", "landed on its To (judged on null)", "the tour is complete (2 of 4 legs)"
   - "the game's flight" rows for the Cub, the C172 and the float Cessna.
   Also 118 INFO rows "(not on this tree: ISLAND-TOUR) would FAIL ...". All rows word for word are in summary.txt. WS109 is running (3 of its 4 shards). Then UNIFY and TOUR rerun on master 008d91cf1 into m/, plus WS109 if it's red.
+[06:07Z] * Pilot: pilot-least-g2 b is done (pushed): WS109 PASS (4 shards), UNIFY FAIL (4/4 shards), TOUR FAIL (shards 0-2; 3 PASS). The master run started at 06:07Z on 008d91cf1: run_gates --no-build --only=UNIFY,TOUR, into m/, with a push after each result. TOUR took about 33 min on b.
 
 ## Running now
 pilot-least-g2
