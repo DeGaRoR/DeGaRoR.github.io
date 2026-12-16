@@ -12,7 +12,8 @@ grep -c clampAuto tools/flight_core.js: a 6  m 0
   s4_a_hitbox: s4_a_hitbox exit 0 (15:54:37) | GATE HITBOX: PASS
   s4_m_hitbox: s4_m_hitbox exit 0 (16:01:30) | GATE HITBOX: PASS
   s5_m_takeoff: s5_m_takeoff exit 1 (16:12:05) | GATE TAKEOFF: FAIL
-  s6_a_samebits: (not run yet)
+  s6_a_samebits: s6_a_samebits exit 0 (16:40:22) | 
+  stol_new.json.gz: copied from a's tools/fixtures/stol_baseline.json.gz after the capture (82383 bytes, sha256 040447a216055aa9); never committed
 
 == every FAIL row word for word:
 --- s3_a_arch
