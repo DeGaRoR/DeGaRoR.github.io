@@ -272,6 +272,7 @@ function judge(R, say) {
       + '; after the shed and the roll-out (live ' + R.live1 + ') - ' + (R.after.checked || 0) + ' checked, ' + st(R.after).length + ' STALE (' + ((R.after.owed || []).length) + ' owed by their fold, paid at its next shown walk: ' + JSON.stringify((R.after.owed || []).slice(0, 2)) + '); uploads ' + JSON.stringify(R.gl) + '; drawn meshes by class ' + JSON.stringify(R.after.classes || {}) + '; the flown bake ' + JSON.stringify(R.bake || null));
   for (const s of st(R.after).slice(0, 12)) say('      stale: ' + JSON.stringify(s));
   say('  ' + R.key + ' THE ROLL-OUT SHOT: fresh - ' + JSON.stringify(R.shot0) + '; after the crash - ' + JSON.stringify(R.shot1) + ' (the shot’s wreck resets ' + R.rollResets + ')');
+  if (R.damage !== false && !(R.shot1 && R.shot1.shot)) say('  --    no frame of the roll-out shot was seen after the crash: its row is NOT TESTED in this run');
   if (R.damage !== false && R.shot1 && R.shot1.shot && R.shot1.worst > 0.3) bad('THE ROLL-OUT SHOT POSED THE WRECK after the crash: its nodes ' + R.shot1.worst + ' m off the aeroplane as built (fresh ' + (R.shot0 && R.shot0.worst) + ' m)');
   if (R.damage !== false && !(R.shot1 && R.shot1.shot)) say('  ' + R.key + ' (note: no roll-out shot frames seen after the crash - the shot row tests nothing)');
   if (st(R.fresh).length) bad('a fresh roll-out already holds stale buffers: ' + JSON.stringify(st(R.fresh).slice(0, 4)));

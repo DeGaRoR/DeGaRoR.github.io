@@ -121,6 +121,10 @@ function judge(R, say, rows) {
   if (!(R.crash && R.crash.br > 0 && R.crash.deadTris > 0)) bad('crash', 'the crash tore nothing - the gate tests nothing');
   if (!(R.fresh && R.fresh.live && !R.fresh.over && !R.fresh.br)) bad('fresh', 'no fresh flight after Fly again: ' + JSON.stringify(R.fresh));
   say('  path B (crash -> the shed -> roll out): ' + JSON.stringify(R.pathB || null));
+  // (15 Dec: path B measured nothing when its own crash broke nothing or the roll-out after it never went live)
+  if (!(R.crashB && R.crashB.br > 0 && R.crashB.deadTris > 0)) bad('crash', 'the second crash (path B) tore nothing - path B tests nothing: ' + JSON.stringify(R.crashB || null));
+  if (!(R.pathB && R.pathB.live)) bad('fresh', 'path B: the roll-out after the shed never went live: ' + JSON.stringify(R.pathB || null));
+  if (R.pathB && !R.pathB.sameModel) say('  --    path B: the model was rebuilt, its old records are not on it: the same-model row is not tested');
   if (R.pathB && R.pathB.sameModel && (R.pathB.deadTris > 0 || R.pathB.oldRecsStale > 0)) bad('heal', 'THE GAME PATH (crash -> the shed -> roll out) KEEPS THE LAST CRASH TEARS on the same flown model: ' + R.pathB.deadTris + ' torn held, ' + R.pathB.oldRecsStale + ' in its records');
   if (R.fresh && (R.fresh.deadTris > 0 || R.fresh.cutIdx > 0)) bad('heal', 'THE LAST CRASH\'S TEARS ON THE FRESH FLIGHT: ' + R.fresh.deadTris + ' torn in ' + R.fresh.deadRecs + ' records, ' + R.fresh.cutIdx + ' triangles cut from the drawn index');
   if ((R.errors || []).length || (R.workerErrors || []).length) bad('errors', 'errors: page ' + JSON.stringify(R.errors).slice(0, 300) + ', worker ' + JSON.stringify(R.workerErrors).slice(0, 200));

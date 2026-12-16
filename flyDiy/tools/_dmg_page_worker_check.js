@@ -161,6 +161,9 @@ function judge(R, say) {
   say('  the wreck lying, the last ' + (R.rest ? R.rest.win : '-') + ' s of ' + (R.rest ? R.rest.secs : '-') + ' s more: ' + JSON.stringify(R.rest));
   if (!R.rest) bad('the break path\'s clock (FLYDIY_DMG_PROF) is not on the page');
   else {
+    // (15 Dec: no frame measured is no measure - the game ends a crashed flight itself and stops the solver, so a longer
+    // --rest never reached the window: 0 of 0 frames read as 'half or more' and the gate passed on nothing)
+    if (!(R.rest.frames > 0)) bad('THE WRECK AT REST WAS NOT MEASURED: 0 frames in the window (the flight ended before it)');
     if (R.rest.why && R.rest.why.bind > 0) bad('THE WRECK AT REST RE-POSED FOR A PENDING BINDING: why.bind ' + R.rest.why.bind + ' of ' + R.rest.frames + ' frames (nothing under the inherited binding empties R.pending)');
     if (!(R.rest.rested >= 0.5 * R.rest.frames)) bad('THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage\'s rest return ' + R.rest.rested + ' of ' + R.rest.frames + ' frames (wants half or more); why ' + JSON.stringify(R.rest.why));
   }

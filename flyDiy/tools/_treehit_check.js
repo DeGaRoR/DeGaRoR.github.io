@@ -251,6 +251,8 @@ if (FULL) {
     console.log('       kind       drawn   collidable now   before');
     for (const k of ['fill', 'wood', 'prem']) console.log('       ' + k.padEnd(8) + String(pg.K[k][0]).padStart(8) + String(pg.K[k][1]).padStart(17) + String(pg.K[k][2]).padStart(9));
     yes(pg.K.fill[0] > 1000 && pg.K.fill[1] === pg.K.fill[0], 'every fill tree drawn is collidable (' + pg.K.fill[1] + ' of ' + pg.K.fill[0] + '; before: ' + pg.K.fill[2] + ')');
+    // (15 Dec: 0 of 0 is not a pass - said as what it is)
+    for (const k of ['wood', 'prem']) if (!pg.K[k][0]) console.log('  --    no ' + (k === 'wood' ? 'woodland' : 'premises') + ' tree drawn here: the row under it is NOT TESTED in this run');
     yes(pg.K.wood[1] === pg.K.wood[0], 'every woodland tree drawn - its neighbours and the placed ones too - is collidable (' + pg.K.wood[1] + ' of ' + pg.K.wood[0] + '; before: ' + pg.K.wood[2] + ')');
     yes(pg.K.prem[1] === pg.K.prem[0], 'every premises tree drawn is collidable (' + pg.K.prem[1] + ' of ' + pg.K.prem[0] + '; before: ' + pg.K.prem[2] + ')');
     yes(pg.fillSets > 0 && (pg.wood || !pg.K.wood[0]), 'the world holds ' + pg.count + ' trunks in ' + pg.sets + ' sets (' + pg.fillSets + ' fill chunk parts round the aeroplane' + (pg.wood ? ', the woodland' : '') + (pg.prem ? ', the premises' : '') + ')');
