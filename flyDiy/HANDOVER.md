@@ -322231,3 +322231,19 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - Rock style: new for everyone. Fallen wood stays classic (no decision on record).
 - Saved settings, once (pv 16; 15 is AA-AUTO's, hotfix 185): a named preset takes its rows as they are now; a stored 'classic' rock style becomes new (every save wrote that row, it was not a pick). A custom mix keeps its ground. What is picked afterwards stays.
 - GATE GFX: the road row by preset, a custom mix, a pick, the ?pavdetail= rig; DEFAULTS-1 for a new player, every preset saved at pv 12, 14 and 15, a custom mix and later picks. Re-pinned with the user's decision as the reason: retro's ground row.
+
+## PAVE-EXIT (World, 16 Dec 2026): THE PAVEMENT'S SHADER STOPS DOING WORK THAT SHOWS NOWHERE (on DEFAULTS-1)
+Asked for by A0 and Perf Lead: at w15 (a 42 m grass strip) the pavement costs 10-11 ms of a Gamer frame for 7 % of the screen. Two cuts in
+src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on every preset; no menu row.
+- lean: work whose result is thrown away is not done (a soft strip's passes that cannot reach the pixel, the torn edge's noise where the surface is whole).
+- exit: a grass strip draws only its worn trail; a pixel whose alpha is known to be 0 leaves before the chain, the lighting and the blend. Whole 2 x 2
+  quads leave or none (the bound + 1.5 x its own fwidth): the first form let one pixel leave beside one that stayed, which then read a garbage
+  texture level - 6-7 pixels of 3.7 M at w15, off by up to 0.05.
+- Measured on f1194d316 (the first form, Perf Lead, RTX 3080, 5120 x 1440, w15, full detail, paired windows, base 46.5-49.1 ms): exit -1.4 ms, lean
+  -1.0 ms, both -2.9 ms. The present exit leaves fewer pixels (calculated for that view: 10 % of the strip's pixels, 16 % before), so it gains
+  less. On min (the default up to Gamer): NOT yet measured.
+- What shows: lean, no pixel over 1/255 at w15, w3, tw_ski, HOME and w7, dry and in rain; the first exit the same but for those 6-7 pixels. The present
+  exit's pixels and the picture in motion wait for the next GPU turn.
+- Rigs: ?pavexit=0|1 and ?pavlean=0|1 for a load; ?pavcuts=live makes both a uniform (window.PAV_CUTS, PAVEMENT.cuts()), to flip them in flight.
+- GATE MICRO 9c: both on by default, each taken out alone with nothing else of the text moved, five program keys, no uniform but under ?pavcuts=live,
+  the quad law, no texture read before the early leave.
