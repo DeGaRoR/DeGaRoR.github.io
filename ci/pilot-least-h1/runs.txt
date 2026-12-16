@@ -3,4 +3,4 @@ b store:cub|exit 1|c727813c3|node --max-old-space-size=4096 flyDiy/tools/_destto
 m store:cub|exit 1|e0218fdc7|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
 b MISSIONFEAS|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
 m MISSIONFEAS|exit 1|e0218fdc7|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
-b DESTTO|running|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
+b DESTTO|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
