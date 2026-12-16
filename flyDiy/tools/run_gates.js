@@ -266,6 +266,9 @@ const GATES = [
   // the enroute leg re-plans from here inside the turn law and arrives (Cub, metal Cessna); the base, the picker's
   // surface rule and the pref's migration (no flight). Seven real flights, dealt over three shards
   { id: 'DESTTO', file: '_destto_check.js', tier: 'core', shards: 3, wall: 1500 },
+  // APPROACH-LEAST: THE FINAL THE PILOT PLANS STANDS OVER THE GROUND, every land strip x eight cards x five winds x eight bearings
+  // (ap.finalFrom, no flight); never the way into the ground while the other is clear
+  { id: 'FINALCLEAR', file: '_finalclear_check.js', tier: 'core', wall: 900 },
   // G2120 ROUTE-DRAW: THE DRAWN ROUTE IS THE ONE FLOWN - the record and its profile (the hill red, the steep point
   // flagged, the climb-out no conflict; no flight), then the user's Cub, the Jodel and the metal Cessna lined up at
   // Jolene HOME fly one 5-point route with its altitude changes: every point inside its capture radius and +-15 m of
