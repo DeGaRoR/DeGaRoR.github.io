@@ -1,0 +1,62 @@
+===== 2026-12-16T04:29:02Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11
+PICK way 1 | wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb
+fly cub HOME > w11
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 358 agl 186
+SAID t 358 {"t":357.9,"code":"bowl","note":"hills stand across the final to Cabin Lake Meadow - crossing them at 155 m, circling down inside (120 m round) to a 600 m final"}
+SAID t 2143 {"t":2143.3,"code":"gave-up","note":"still in ENROUTE at t=2143 s — out of patience, not out of sky"}
+PHASE FINAL t 2209 agl 787
+PLAN {"sAim":-497.188,"sFaf":-1097.188,"sIaf":-1097.188,"hC":787.199,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":14,"flap":0.7,"len":235.2,"surface":0,"runNeed":111,"gs":0.105,"reqGs":0.295,"gsWhy":"obstacle","obst":{"d":1200,"h":353.9},"bowl":{"d":600,"R":120,"clear":46,"top":155}},"pat":{"L":570,"R":787,"strip":152,"hC":787}}
+SAID t 2209 {"t":2208.9,"code":"leg-timeout","note":"ENROUTE took 1851 s — moving to FINAL"}
+ t 2210 FINAL along -43 across -59 over strip 786 agl 785 V 21.0 vs -0.1
+ t 2215 FINAL along -78 across -156 over strip 784 agl 778 V 21.0 vs 0.2
+ t 2220 FINAL along -165 across -212 over strip 784 agl 772 V 20.9 vs 0.2
+ t 2225 FINAL along -266 across -239 over strip 785 agl 761 V 20.9 vs 0.1
+ t 2230 FINAL along -370 across -239 over strip 785 agl 765 V 20.9 vs 0.0
+ t 2235 FINAL along -473 across -219 over strip 785 agl 771 V 20.9 vs 0.0
+ t 2240 FINAL along -575 across -215 over strip 770 agl 768 V 22.8 vs -4.3
+ t 2245 FINAL along -689 across -204 over strip 750 agl 753 V 24.3 vs -3.5
+ t 2250 FINAL along -757 across -108 over strip 733 agl 710 V 24.7 vs -3.5
+ t 2255 FINAL along -729 across 7 over strip 716 agl 673 V 24.6 vs -3.3
+ t 2260 FINAL along -623 across 60 over strip 699 agl 673 V 24.8 vs -3.5
+ t 2265 FINAL along -512 across 14 over strip 681 agl 689 V 25.1 vs -3.6
+ t 2270 FINAL along -464 across -98 over strip 665 agl 673 V 24.8 vs -2.9
+ t 2275 FINAL along -494 across -214 over strip 647 agl 635 V 25.2 vs -3.9
+ t 2280 FINAL along -603 across -272 over strip 627 agl 611 V 26.7 vs -5.3
+ t 2285 FINAL along -735 across -235 over strip 599 agl 602 V 29.8 vs -4.3
+ t 2290 FINAL along -810 across -114 over strip 582 agl 541 V 28.7 vs -2.8
+ t 2295 FINAL along -785 across 19 over strip 570 agl 494 V 26.9 vs -2.3
+ t 2300 FINAL along -681 across 89 over strip 559 agl 500 V 24.6 vs -1.3
+ t 2305 FINAL along -575 across 58 over strip 552 agl 538 V 21.5 vs -2.0
+ t 2310 FINAL along -515 across -25 over strip 541 agl 549 V 20.1 vs -2.2
+ t 2315 FINAL along -468 across -113 over strip 529 agl 536 V 20.3 vs -2.9
+ t 2320 FINAL along -494 across -207 over strip 515 agl 503 V 20.3 vs -2.6
+ t 2325 FINAL along -583 across -245 over strip 502 agl 491 V 20.0 vs -2.6
+ t 2330 FINAL along -673 across -209 over strip 489 agl 490 V 19.9 vs -2.6
+ t 2335 FINAL along -711 across -121 over strip 476 agl 468 V 20.0 vs -2.6
+ t 2340 FINAL along -674 across -31 over strip 463 agl 451 V 20.0 vs -2.6
+ t 2345 FINAL along -584 across 5 over strip 450 agl 449 V 20.0 vs -2.6
+ t 2350 FINAL along -496 across -34 over strip 436 agl 444 V 20.0 vs -2.6
+ t 2355 FINAL along -461 across -124 over strip 423 agl 431 V 20.0 vs -2.6
+ t 2360 FINAL along -501 across -212 over strip 410 agl 399 V 20.0 vs -2.6
+ t 2365 FINAL along -592 across -245 over strip 397 agl 386 V 20.1 vs -2.6
+ t 2370 FINAL along -680 across -202 over strip 384 agl 385 V 20.1 vs -2.6
+ t 2375 FINAL along -710 across -111 over strip 370 agl 362 V 20.1 vs -2.6
+ t 2380 FINAL along -666 across -24 over strip 357 agl 346 V 20.1 vs -2.6
+ t 2385 FINAL along -573 across 4 over strip 344 agl 346 V 20.1 vs -2.6
+ t 2390 FINAL along -488 across -42 over strip 331 agl 338 V 20.2 vs -2.6
+ t 2395 FINAL along -462 across -136 over strip 318 agl 325 V 20.2 vs -2.6
+END cub HOME > w11 time t 2400 s, 666 m from w11; outcome "gave-up" landing null
+===== 2026-12-16T04:45:11Z EXIT 0
