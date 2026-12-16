@@ -1,0 +1,176 @@
+===== 2026-12-16T12:32:13Z (flyDiy/) WDIR=70 node --max-old-space-size=4096 tools/_p_roll.js fly cub HOME w11 day (stdout and stderr)
+WIND 8 kt / 70
+PICK way 1 | wind -2.5, tailwind, approach needs 16.4 deg, go-around needs 19.9% climb, not weighed
+fly cub HOME > w11
+SOLID 3 within 25 m of the edge of w11 (235.2 x 7 m)
+SOLID ? s79/i1 along 229 across 31.4 r 5.8 -> 22.1 m from the edge
+SOLID ? s79/i1#bin_metal2 along 227 across 26.6 r 0.5 -> 22.6 m from the edge
+SOLID ? s79/i1#person_koky0 along 228 across 28.1 r 0.3 -> 24.3 m from the edge
+FOREST side -1: 11 m from the edge, along 46
+FOREST side 1: none within 40 m
+BESIDE the strip, the steepest cross slope by metres past the edge: 0:10% 0:8% -2:29% 2:21% -4:41% 4:30% -6:49% 6:32% -8:49% 8:29% -10:41% 10:25% -12:62% 12:23%
+PHASE TAXI t 0 agl 1
+PHASE STOP t 225 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":237.1,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 287 agl 1
+SAID t 287 {"t":287,"code":"lineup-timeout","note":"could not line up in 60 s — stopping to replan"}
+PHASE HOLD t 288 agl 1
+PHASE LINEUP t 290 agl 1
+PHASE STOP t 295 agl 1
+PHASE HOLD t 296 agl 1
+PHASE ROLL t 298 agl 1
+PHASE LIFTOFF t 309 agl 1
+PHASE CLIMB t 318 agl 15
+PHASE ENROUTE t 375 agl 186
+SAID t 375 {"t":375.1,"code":"bowl","note":"hills stand across the final to Cabin Lake Meadow - crossing them at 291 m, circling down inside (122 m round) to a 625 m final"}
+SAID t 988 {"t":988.3,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 550 m (planned 224)"}
+SAID t 1038 {"t":1038,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 323 m (planned 321)"}
+PHASE FINAL t 1080 agl 369
+PLAN {"sAim":-497.188,"sFaf":-1122.188,"sIaf":-1122.188,"hC":291.048,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":14,"flap":0.7,"len":235.2,"surface":0,"runNeed":111,"gs":0.105,"reqGs":0.295,"gsWhy":"obstacle","obst":{"d":1200,"h":353.9},"bowl":{"d":625,"R":122,"clear":43,"top":291}},"pat":{"L":526,"R":755,"strip":152,"hC":755}}
+ t 1080 FINAL along -250 across -77 over strip 361 agl 369 V 16.8 vs -4.2
+ t 1085 FINAL along -327 across -102 over strip 354 agl 362 V 15.1 vs 0.2
+ t 1090 FINAL along -392 across -139 over strip 355 agl 363 V 14.8 vs 0.1
+ t 1095 FINAL along -459 across -170 over strip 356 agl 356 V 15.1 vs 0.1
+ t 1100 FINAL along -524 across -201 over strip 347 agl 339 V 14.3 vs -2.7
+ t 1105 FINAL along -582 across -239 over strip 336 agl 325 V 14.2 vs -2.2
+ t 1110 FINAL along -657 across -240 over strip 325 agl 325 V 17.0 vs -1.7
+ t 1115 FINAL along -727 across -178 over strip 316 agl 314 V 21.4 vs -2.2
+ t 1120 FINAL along -738 across -63 over strip 303 agl 276 V 26.3 vs -2.8
+ t 1125 FINAL along -644 across 17 over strip 290 agl 273 V 24.2 vs -2.3
+ t 1130 FINAL along -550 across -12 over strip 282 agl 290 V 17.0 vs -0.1
+ t 1135 FINAL along -507 across -77 over strip 278 agl 285 V 14.9 vs -1.7
+ t 1140 FINAL along -501 across -146 over strip 270 agl 278 V 13.3 vs -1.3
+ t 1145 FINAL along -528 across -204 over strip 264 agl 256 V 13.1 vs -1.3
+ t 1150 FINAL along -584 across -239 over strip 257 agl 247 V 14.2 vs -1.4
+ t 1155 FINAL along -660 across -234 over strip 249 agl 250 V 17.1 vs -1.8
+ t 1160 FINAL along -731 across -173 over strip 239 agl 236 V 21.9 vs -2.3
+ t 1165 FINAL along -733 across -56 over strip 225 agl 199 V 26.2 vs -2.7
+ t 1170 FINAL along -634 across 14 over strip 213 agl 199 V 23.5 vs -2.3
+ t 1175 FINAL along -547 across -19 over strip 206 agl 213 V 15.5 vs -0.2
+ t 1180 FINAL along -508 across -78 over strip 201 agl 209 V 13.5 vs -1.5
+ t 1185 FINAL along -501 across -140 over strip 194 agl 202 V 11.9 vs -1.1
+ t 1190 FINAL along -522 across -194 over strip 188 agl 182 V 11.6 vs -1.3
+ t 1195 FINAL along -566 across -231 over strip 182 agl 172 V 12.3 vs -1.3
+ t 1200 FINAL along -631 across -240 over strip 175 agl 172 V 14.4 vs -1.6
+ t 1205 FINAL along -702 across -207 over strip 167 agl 170 V 17.9 vs -1.9
+ t 1210 FINAL along -742 across -117 over strip 156 agl 141 V 22.9 vs -2.6
+ t 1215 FINAL along -688 across -18 over strip 142 agl 121 V 23.5 vs -2.2
+ t 1220 FINAL along -585 across -4 over strip 134 agl 134 V 19.1 vs -1.7
+ t 1225 FINAL along -519 across -51 over strip 127 agl 135 V 14.5 vs -1.0
+ t 1230 FINAL along -496 across -113 over strip 121 agl 128 V 12.7 vs -1.3
+ t 1235 FINAL along -506 across -172 over strip 115 agl 119 V 11.9 vs -1.1
+ t 1240 FINAL along -543 across -218 over strip 109 agl 99 V 12.2 vs -1.3
+ t 1245 FINAL along -602 across -240 over strip 102 agl 94 V 13.7 vs -1.5
+ t 1250 FINAL along -674 across -225 over strip 94 agl 96 V 16.4 vs -1.7
+ t 1255 FINAL along -733 across -158 over strip 84 agl 80 V 20.7 vs -2.3
+ t 1260 FINAL along -721 across -51 over strip 71 agl 47 V 23.5 vs -2.6
+SAID t 1263 {"t":1263,"code":"bowl-final","note":"682 m out, 65 m over Cabin Lake Meadow - the short final, committed"}
+trim wound -
+END-CIRCLE R 122 lowest 38 m over the ground and the trees (t 1259, turns left 0), widest 24 m off the circle, fastest 26.3 m/s
+  roll-out +1 s bank -10 hdg-track vel -2.0,20.8 da 0.09 wind -4.0,3.3
+ t 1265 FINAL along -627 across 0 over strip 62 agl 53 V 20.2 vs -1.5
+  roll-out +2 s bank -7 hdg-track vel -0.5,20.2 da 0.02 wind -4.0,3.3
+  roll-out +3 s bank -6 hdg-track vel 0.4,19.6 da -0.00 wind -4.0,3.3
+  roll-out +4 s bank -6 hdg-track vel 1.3,19.2 da 0.01 wind -4.1,3.3
+  roll-out +5 s bank -5 hdg-track vel 2.0,18.9 da 0.02 wind -4.1,3.4
+  roll-out +6 s bank -5 hdg-track vel 2.8,18.6 da 0.03 wind -4.1,3.4
+ t 1270 FINAL along -531 across 5 over strip 53 agl 61 V 18.7 vs -1.9
+  roll-out +7 s bank -3 hdg-track vel 3.4,18.3 da 0.03 wind -4.1,3.4
+  roll-out +8 s bank -2 hdg-track vel 3.8,18.1 da 0.02 wind -4.1,3.4
+  roll-out +9 s bank -1 hdg-track vel 4.0,18.0 da 0.01 wind -4.1,3.4
+  roll-out +10 s bank 0 hdg-track vel 4.1,18.0 da 0.01 wind -4.1,3.3
+  roll-out +11 s bank 1 hdg-track vel 4.0,18.1 da 0.01 wind -4.1,3.3
+ t 1275 FINAL along -439 across -3 over strip 44 agl 51 V 18.8 vs -2.0
+  roll-out +12 s bank 1 hdg-track vel 3.8,18.3 da 0.00 wind -4.0,3.3
+  roll-out +13 s bank 2 hdg-track vel 3.5,18.5 da -0.00 wind -4.0,3.3
+  roll-out +14 s bank 2 hdg-track vel 3.2,18.6 da -0.00 wind -4.0,3.3
+  roll-out +15 s bank 2 hdg-track vel 2.9,18.8 da -0.01 wind -4.0,3.3
+  roll-out +16 s bank 2 hdg-track vel 2.6,19.0 da -0.01 wind -3.9,3.2
+ t 1280 FINAL along -344 across -5 over strip 33 agl 41 V 19.4 vs -2.1
+  roll-out +17 s bank 1 hdg-track vel 2.3,19.1 da -0.01 wind -3.9,3.2
+  roll-out +18 s bank 1 hdg-track vel 2.1,19.2 da -0.01 wind -3.9,3.2
+  roll-out +19 s bank 1 hdg-track vel 1.9,19.3 da -0.01 wind -3.9,3.2
+  roll-out +20 s bank 0 hdg-track vel 1.8,19.4 da -0.01 wind -3.8,3.1
+  roll-out +21 s bank -0 hdg-track vel 1.8,19.4 da -0.00 wind -3.8,3.1
+ t 1285 FINAL along -247 across -2 over strip 22 agl 30 V 19.6 vs -2.1
+  roll-out +22 s bank -1 hdg-track vel 1.8,19.4 da -0.00 wind -3.8,3.1
+  roll-out +23 s bank -1 hdg-track vel 1.8,19.4 da -0.00 wind -3.7,3.1
+  roll-out +24 s bank -1 hdg-track vel 1.9,19.3 da 0.00 wind -3.7,3.0
+  roll-out +25 s bank -1 hdg-track vel 2.1,19.3 da 0.00 wind -3.7,3.0
+ t 1290 FINAL along -150 across 1 over strip 12 agl 20 V 19.4 vs -2.0
+ t 1295 FINAL along -54 across 1 over strip 2 agl 10 V 19.2 vs -2.0
+PHASE FLARE t 1296 agl 8
+  flare t 1296.25 cg-agl 7.26 ias 17.3 vs -2.12 alpha 4.7 thr 0.00 de 0.16 flap 0.70
+  flare t 1296.50 cg-agl 6.71 ias 17.3 vs -2.28 alpha 4.9 thr 0.05 de 0.40 flap 0.70
+  flare t 1296.75 cg-agl 6.12 ias 17.2 vs -2.37 alpha 5.6 thr 0.17 de 0.58 flap 0.70
+  flare t 1297.00 cg-agl 5.47 ias 17.2 vs -2.26 alpha 6.9 thr 0.30 de 0.45 flap 0.70
+  flare t 1297.25 cg-agl 4.38 ias 17.2 vs -1.92 alpha 8.3 thr 0.30 de 0.33 flap 0.70
+  flare t 1297.50 cg-agl 3.30 ias 17.1 vs -1.43 alpha 9.3 thr 0.30 de 0.23 flap 0.70
+  flare t 1297.75 cg-agl 2.78 ias 16.9 vs -0.88 alpha 9.3 thr 0.25 de 0.23 flap 0.70
+  flare t 1298.00 cg-agl 2.55 ias 16.7 vs -0.48 alpha 8.8 thr 0.24 de 0.19 flap 0.70
+  flare t 1298.25 cg-agl 2.41 ias 16.4 vs -0.21 alpha 7.6 thr 0.34 de 0.10 flap 0.70
+  flare t 1298.50 cg-agl 2.32 ias 16.2 vs -0.15 alpha 6.4 thr 0.40 de 0.17 flap 0.70
+  flare t 1298.75 cg-agl 2.26 ias 16.1 vs -0.21 alpha 6.3 thr 0.40 de 0.14 flap 0.70
+  flare t 1299.00 cg-agl 2.16 ias 16.0 vs -0.28 alpha 6.5 thr 0.40 de 0.12 flap 0.70
+  flare t 1299.25 cg-agl 2.05 ias 15.8 vs -0.34 alpha 6.6 thr 0.40 de 0.13 flap 0.70
+  flare t 1299.50 cg-agl 1.89 ias 15.7 vs -0.42 alpha 6.7 thr 0.40 de 0.14 flap 0.70
+  flare t 1299.75 cg-agl 1.68 ias 15.7 vs -0.51 alpha 6.8 thr 0.40 de 0.16 flap 0.70
+ t 1300 FLARE along 37 across -0 over strip -4 agl 1 V 17.1 vs -0.6
+  flare t 1300.00 cg-agl 1.45 ias 15.6 vs -0.61 alpha 6.8 thr 0.40 de 0.18 flap 0.70
+PHASE ROLLOUT t 1300 agl 1
+  flare t 1300.25 cg-agl 1.20 ias 15.5 vs -0.50 alpha 5.9 thr 0.00 de 0.25 flap 0.69
+  flare t 1300.50 cg-agl 1.18 ias 15.1 vs 1.04 alpha 2.1 thr 0.00 de 0.35 flap 0.66
+ROLL t 1300.5 along 45.5 across -0.2 ground speed 16.4 cross -0.76 dr -0.46 thr 0.00 | nearest solid 180.8 m from the centre (? s79/i1)
+  flare t 1300.75 cg-agl 1.20 ias 14.7 vs 0.30 alpha 8.1 thr 0.00 de 0.35 flap 0.62
+  flare t 1301.00 cg-agl 1.17 ias 14.3 vs 0.88 alpha 8.4 thr 0.00 de 0.35 flap 0.59
+ROLL t 1301.0 along 53.5 across -0.6 ground speed 15.5 cross -1.00 dr -0.70 thr 0.00 | nearest solid 173.0 m from the centre (? s79/i1)
+  flare t 1301.25 cg-agl 1.22 ias 13.9 vs 0.71 alpha 11.2 thr 0.00 de 0.35 flap 0.55
+  flare t 1301.50 cg-agl 1.20 ias 13.4 vs 0.73 alpha 9.5 thr 0.00 de 0.35 flap 0.52
+ROLL t 1301.5 along 61.0 across -1.1 ground speed 14.6 cross -1.15 dr -0.63 thr 0.00 | nearest solid 165.7 m from the centre (? s79/i1)
+ROLL t 1302.0 along 68.1 across -1.7 ground speed 13.7 cross -1.19 dr -0.70 thr 0.00 | nearest solid 158.9 m from the centre (? s79/i1)
+ROLL t 1302.5 along 74.7 across -2.2 ground speed 12.8 cross -0.43 dr -0.26 thr 0.00 | nearest solid 152.5 m from the centre (? s79/i1)
+ROLL t 1303.0 along 80.9 across -2.2 ground speed 11.9 cross 0.53 dr 0.03 thr 0.00 | nearest solid 146.5 m from the centre (? s79/i1)
+ROLL t 1303.5 along 86.5 across -1.7 ground speed 10.9 cross 1.09 dr 0.09 thr 0.00 | nearest solid 140.9 m from the centre (? s79/i1)
+ROLL t 1304.0 along 91.7 across -1.3 ground speed 9.8 cross 0.78 dr -0.04 thr 0.00 | nearest solid 135.7 m from the centre (? s79/i1)
+ROLL t 1304.5 along 96.2 across -0.9 ground speed 8.3 cross 0.46 dr -0.04 thr 0.00 | nearest solid 131.3 m from the centre (? s79/i1)
+ROLL t 1305.0 along 99.9 across -0.8 ground speed 6.6 cross 0.22 dr -0.08 thr 0.00 | nearest solid 127.6 m from the centre (? s79/i1)
+SAID t 1305 {"t":1305.4,"code":"slope","note":"rolling up a 7.9 % grade - power on to the top, 128 m"}
+ROLL t 1305.5 along 102.8 across -0.7 ground speed 5.0 cross 0.11 dr -0.11 thr 1.00 | nearest solid 124.9 m from the centre (? s79/i1)
+ROLL t 1306.0 along 105.4 across -0.7 ground speed 5.4 cross -0.05 dr -0.27 thr 1.00 | nearest solid 122.3 m from the centre (? s79/i1)
+ROLL t 1306.5 along 108.2 across -0.7 ground speed 5.9 cross -0.14 dr -0.27 thr 1.00 | nearest solid 119.6 m from the centre (? s79/i1)
+ROLL t 1307.0 along 111.2 across -0.8 ground speed 6.3 cross -0.06 dr -0.20 thr 1.00 | nearest solid 116.7 m from the centre (? s79/i1)
+ROLL t 1307.5 along 114.5 across -0.8 ground speed 6.8 cross 0.06 dr -0.14 thr 1.00 | nearest solid 113.5 m from the centre (? s79/i1)
+ROLL t 1308.0 along 118.0 across -0.7 ground speed 7.2 cross 0.15 dr -0.12 thr 1.00 | nearest solid 110.1 m from the centre (? s79/i1)
+ROLL t 1308.5 along 121.7 across -0.6 ground speed 7.7 cross 0.18 dr -0.13 thr 1.00 | nearest solid 106.5 m from the centre (? s79/i1)
+ROLL t 1309.0 along 125.7 across -0.5 ground speed 8.2 cross 0.22 dr -0.15 thr 1.00 | nearest solid 102.7 m from the centre (? s79/i1)
+ROLL t 1309.5 along 129.9 across -0.5 ground speed 8.7 cross 0.04 dr -0.29 thr 1.00 | nearest solid 98.7 m from the centre (? s79/i1)
+ROLL t 1310.0 along 134.4 across -0.5 ground speed 9.1 cross -0.08 dr -0.21 thr 1.00 | nearest solid 94.5 m from the centre (? s79/i1)
+ROLL t 1310.5 along 139.0 across -0.5 ground speed 9.6 cross 0.00 dr -0.19 thr 1.00 | nearest solid 90.1 m from the centre (? s79/i1)
+ROLL t 1311.0 along 143.9 across -0.5 ground speed 10.0 cross 0.02 dr -0.20 thr 1.00 | nearest solid 85.5 m from the centre (? s79/i1)
+ROLL t 1311.5 along 149.1 across -0.5 ground speed 10.5 cross 0.10 dr -0.22 thr 1.00 | nearest solid 80.6 m from the centre (? s79/i1)
+ROLL t 1312.0 along 154.4 across -0.4 ground speed 11.0 cross 0.11 dr -0.19 thr 1.00 | nearest solid 75.6 m from the centre (? s79/i1)
+ROLL t 1312.5 along 160.1 across -0.4 ground speed 11.5 cross 0.19 dr -0.15 thr 1.00 | nearest solid 70.5 m from the centre (? s79/i1)
+ROLL t 1313.0 along 165.9 across -0.3 ground speed 12.0 cross 0.22 dr -0.17 thr 1.00 | nearest solid 65.2 m from the centre (? s79/i1)
+ROLL t 1313.5 along 171.9 across -0.2 ground speed 11.8 cross 0.16 dr -0.09 thr 0.00 | nearest solid 59.8 m from the centre (? s79/i1)
+ROLL t 1314.0 along 177.7 across -0.1 ground speed 11.3 cross 0.17 dr -0.02 thr 0.00 | nearest solid 54.7 m from the centre (? s79/i1)
+ROLL t 1314.5 along 183.2 across 0.0 ground speed 10.6 cross 0.22 dr -0.06 thr 0.00 | nearest solid 50.0 m from the centre (? s79/i1)
+ROLL t 1315.0 along 188.4 across 0.2 ground speed 10.2 cross 0.18 dr -0.10 thr 0.42 | nearest solid 45.7 m from the centre (? s79/i1)
+ROLL t 1315.5 along 193.4 across 0.2 ground speed 9.6 cross -0.14 dr -0.11 thr 0.12 | nearest solid 41.9 m from the centre (? s79/i1)
+ROLL t 1316.0 along 198.1 across 0.1 ground speed 9.1 cross -0.10 dr -0.07 thr 0.00 | nearest solid 38.5 m from the centre (? s79/i1)
+ROLL t 1316.5 along 202.4 across 0.1 ground speed 8.1 cross -0.02 dr -0.01 thr 0.00 | nearest solid 35.6 m from the centre (? s79/i1)
+ROLL t 1317.0 along 206.3 across 0.1 ground speed 7.4 cross 0.00 dr -0.01 thr 0.00 | nearest solid 33.2 m from the centre (? s79/i1)
+ROLL t 1317.5 along 209.9 across 0.1 ground speed 7.0 cross 0.01 dr -0.01 thr 0.00 | nearest solid 31.1 m from the centre (? s79/i1)
+ROLL t 1318.0 along 213.2 across 0.0 ground speed 6.4 cross -0.07 dr -0.02 thr 0.00 | nearest solid 29.5 m from the centre (? s79/i1)
+ROLL t 1318.5 along 216.4 across 0.0 ground speed 6.0 cross -0.05 dr -0.02 thr 0.00 | nearest solid 28.2 m from the centre (? s79/i1)
+ROLL t 1319.0 along 219.2 across -0.0 ground speed 5.4 cross -0.08 dr -0.03 thr 0.00 | nearest solid 27.2 m from the centre (? s79/i1)
+ROLL t 1319.5 along 221.8 across -0.0 ground speed 4.8 cross -0.04 dr -0.02 thr 0.00 | nearest solid 26.6 m from the centre (? s79/i1)
+ROLL t 1320.0 along 224.0 across -0.1 ground speed 4.3 cross -0.09 dr -0.03 thr 0.00 | nearest solid 26.1 m from the centre (? s79/i1)
+ROLL t 1320.5 along 226.0 across -0.1 ground speed 3.6 cross -0.05 dr -0.03 thr 0.00 | nearest solid 25.9 m from the centre (? s79/i1)
+ROLL t 1321.0 along 227.6 across -0.1 ground speed 2.7 cross -0.00 dr -0.03 thr 0.00 | nearest solid 25.8 m from the centre (? s79/i1)
+PHASE STOPPED t 1321 agl 1
+SAID t 1321 {"t":1321.3,"code":"slope-top","note":"at the top of the strip"}
+DAMAGE {"yields":0,"breaks":0,"work":0,"broken":[],"firstBreak":null,"firstYield":null,"crashed":false,"reason":null,"at":null,"dented":false,"propStrike":false,"propAt":null,"rest":null,"restFrom":null,"fall":false,"sinking":false,"sunk":null,"wreckAt":null,"deep":null,"deepCg":null,"deepAt":null,"gPeak":1.4810108850706039,"setMax":0,"orphans":[],"members":0,"dents":0,"primary":0,"firstPrimary":null,"ho
+END cub HOME > w11 STOPPED t 1321 s, 111 m from w11; outcome "completed" landing {"run":62,"sink":0.69,"V":15.5,"offCentre":0,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":40,"stopLeft":133}
+===== 2026-12-16T12:44:21Z EXIT 0
