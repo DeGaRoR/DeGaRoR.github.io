@@ -1,0 +1,17 @@
+===== 2026-12-16T09:25:33Z in /workspace/wtfix: node flyDiy/tools/run_gates.js --verbose --only=ONEWAYLAND
+tools/flight_core.js (5200.7 KB), index.html (20941.5 KB), dev.html (151.2 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d5db2a926369 (492 named inputs), 1858 ms
+[run_gates] 0/1 jobs done · running ONEWAYLAND 30 s
+[run_gates] 0/1 jobs done · running ONEWAYLAND 60 s
+=== ONEWAYLAND ===
+4000 of 4000 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead
+  160 of 160 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+
+──────── summary ────────
+ONEWAYLAND PASS    79.9 s
+total             79.9 s
+wall              79.9 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-16T09:26:55Z
