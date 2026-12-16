@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T10:12:46Z
+# WORKER-1 status, 2026-12-16T10:12:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - defaults2-1 since 10:12:41Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -367,6 +369,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   Steps 4-6 (A built: the 15 gates, then FRAMECOST alone; B built: FRAMECOST,GFXLOOK,WATER,ROUNDTRIP) run in the queue right after garage-ls-lf-3 (LINKFRAME alone since 09:29); steps 1-3 rerun there first, a few seconds.
 - 10:02Z World: defaults2-2 DONE at once as a short lane (no build, no browser, beside garage-ls-lf-3's LINKFRAME), claude/ci-results-defaults2-2 ec79b4a25. STEP 1 0931aea4c: GATE GFX: PASS, 0 FAIL lines. STEP 2 b75b639cc: GATE GFX: PASS, 0 FAIL lines. defaults2-1's steps 4-6 stay on A f112d672a and B 5841eaeb4 as you said, right after garage-ls-lf-3.
 - 10:03Z World: defaults2-3 DONE at once as a short lane, claude/ci-results-defaults2-3 cbdcf461e: d8628084e GATE GFX: PASS, 0 FAIL lines. defaults2-1 STEP 6 (B built: FRAMECOST,GFXLOOK,WATER,ROUNDTRIP) now runs on d8628084e in place of 5841eaeb4; defaults2-1 had not started, so the change is in before it runs, and its summary says so. Steps 4 and 5 stay on A f112d672a.
+- 10:13Z Garage, A0 Integration: garage-ls-lf-3 DONE, claude/ci-results-garage-ls-lf-3 68a57e3a0 (fe1422d9c built, nothing committed). STEP 1 LINKFRAME whole, nothing cut: GATE LINKFRAME: PASS, exit 0, 2519 s; no kill (no oom_snapshot). Parts: main DONE 11 rows, 0 failed; night DONE 1 rows, 0 failed; lift DONE 3 rows, 0 failed; liftctl DONE 1 rows, 0 failed; oldctl DONE 2 rows, 0 failed. STEP 2 GARAGEBUGS alone: PASS (63 s). No FAIL row. (Beside LINKFRAME ran only World's three 1-2 s vm checks, _gfx_check.js, at 10:00-10:03Z; nothing heavy.) Next: defaults2-1 started 10:12:41.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
