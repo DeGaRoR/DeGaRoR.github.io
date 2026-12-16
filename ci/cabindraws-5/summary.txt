@@ -14,3 +14,6 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 (no gate sections: probe output, see the log)
 
 Part 1 on fd76874b0 (built commit, no build): cub_cabin.json, c172_cabin.json; both exit 0, no THREW. Part 2 on 9bbee7c80 (built here, cabin_draws.js copied from fd76874b0, uncommitted): cub_gauges.json, c172_gauges.json; both exit 0 (5.5 and 6.4 min), no THREW. All four JSON under out/, each run's full printed log beside (p1_*, p2_*). Ran as a light job (single node process) beside townppl1's gates. Part 3 (8 render runs) stays in the heavy queue.
+
+cabindraws-5 CLOSED ~05:47Z 16 Dec: part 3 (render_js.js, 8 runs) DROPPED by its owner (* Planes · fleet fixes), never run: replaced by cabindraws-6 (acbfbfba6, out claude/ci-results-cabindraws-6). Parts 1+2 above stay as pushed.
+cabindraws-5 DONE
