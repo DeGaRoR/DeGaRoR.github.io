@@ -1,0 +1,18 @@
+job cabinfar-7 @ 6b7dcb18e6722e64e0dd73ab132775a34332bf82 — PARTIAL: step 1 CABINFAR FAIL (2), C8 x2; step 2 after rockdraw-3
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabinfar-7 PARTIAL: step 1 done: GATE CABINFAR: FAIL (2) (C8 for cub and for cessna172r). Next: rockdraw-3 (A0's order), then step 2 on g; steps 3-4 at the end of the queue.
+b = 6b7dcb18e6722e64e0dd73ab132775a34332bf82 + node flyDiy/tools/build.js, UNCOMMITTED: build id 1daf36caa737 (as expected). g = 07128c0f70aab1424f5f6be7fc528a1805e8bd25 + build, uncommitted: a2b9cab57454. m = e723d4d08 (build reproduces its committed files). See build.txt.
+Step 1: cd flyDiy && node tools/_cabinfar_check.js on b, 04:12:16Z-04:25:15Z, exit 1, alone. Full log: s1_cabinfar.log.
+Every FAIL row, word for word:
+FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, the shadow pass the same, over 48 frames each, twice | simple 905.00 / 1009.00 shadow 92.25 / 92.25, full 1009.00 / 1009.00 shadow 92.25 / 92.25, simple 905.00 / 1009.00 shadow 92.25 / 92.25, full 1009.00 / 1009.00 shadow 92.25 / 89.21
+FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, the shadow pass the same, over 48 frames each, twice | simple 996.00 / 1118.00 shadow 91.50 / 91.50, full 1118.00 / 1118.00 shadow 88.50 / 88.50, simple 996.00 / 1118.00 shadow 91.50 / 94.50, full 1118.00 / 1118.00 shadow 91.50 / 91.50
+GATE CABINFAR: FAIL (2)
+Every line with 'casters', word for word:
+   held 3 full casters ON/OFF: Mesh/960 20/18, Mesh/864 20/18, Mesh/4 878/875, Mesh/168 20/18, Mesh/171 20/18, Mesh/576 20/18, Mesh/72 24/20, Mesh/1504 20/18, Mesh/352 20/18, Mesh/216 20/18, Mesh/1176 20/18, Mesh/84 40/36
+   held 2 simple casters ON/OFF: Mesh/960 20/22, Mesh/864 20/22, Mesh/4 878/881, Mesh/168 20/22, Mesh/171 20/22, Mesh/576 20/22, Mesh/72 20/28, Mesh/99 20/22, Mesh/1504 20/22, Mesh/24 74/79, Mesh/352 20/22, Mesh/216 20/22
+
+==== s1_cabinfar ====
+(no gate sections: probe output, see the log)
+

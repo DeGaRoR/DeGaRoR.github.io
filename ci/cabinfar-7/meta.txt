@@ -1,0 +1,40 @@
+job: cabinfar-7
+sha: 6b7dcb18e6722e64e0dd73ab132775a34332bf82 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: step 1 CABINFAR FAIL (2), C8 x2; step 2 after rockdraw-3
+
+[s1_cabinfar]
+start 2026-12-16T04:12:16Z
+cmd: cd flyDiy && node tools/_cabinfar_check.js
+end 2026-12-16T04:25:15Z rc=1
+
+[build]
+build in cf7: node flyDiy/tools/build.js at 2026-12-16T03:55:38Z on 6b7dcb18e6722e64e0dd73ab132775a34332bf82, NOT committed
+build 1daf36caa737
+rc=0
+86f0f63947f66679e36afa3365c73bd6eed412d73a59f84733d919ff27f4a5e9  flyDiy/index.html
+9474b824ce30665e66999d04adc1f4a8ac3ade1f6787dc42ebbfabdb96ca0679  flyDiy/dev.html
+b0842413cb235976c32b414760633db7156300053e067ae0902af51a78cd780b  flyDiy/sw.js
+3234168c4be816017c34be34ee84c7373822e1398babf92cbc5ec5710cade5b5  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+git status after the build:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
+build in gc7: node flyDiy/tools/build.js at 2026-12-16T03:55:49Z on 07128c0f70aab1424f5f6be7fc528a1805e8bd25, NOT committed
+build a2b9cab57454
+rc=0
+88069917cf330d18df7f226b1d55b42e3a1ca34f27bccaccde263e53cf738c24  flyDiy/index.html
+0c0962531cbe5078433772f553b1bfa691c5c1fed6e014fbae015be4763e875c  flyDiy/dev.html
+328ad8346155a88d6df4c912acacecebbbcedde0e97c35680c9351f6a4150e06  flyDiy/sw.js
+4d5b48572b69d383954e305ff3f22468e5f25ff17529d1022869eab864bc689a  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+git status after the build:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
+m185 e723d4d08: build 2d234c7a2ed3 reproduces its committed built files (see cabinfar-6)
