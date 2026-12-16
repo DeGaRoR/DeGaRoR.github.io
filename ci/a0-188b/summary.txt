@@ -1,4 +1,4 @@
-a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m/UISMOKE running
+a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m/UISMOKE
 
 build b|0|5de31b73c|node tools/build.js (in flyDiy)
 b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY
@@ -8,13 +8,14 @@ build b again (after m FRAMECOST)|0|5de31b73c|node tools/build.js (in flyDiy)
 b step3|1|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
 note|-|-|b step3's output was written into m_FRAMECOST.log by a fault in the job script (its summary loop overwrote the log name); restored: b_step3.log from push 555a1ad4e, m_FRAMECOST.log from push 6fa900a56; ROUNDTRIP was NOT cut (GATE ROUNDTRIP: FAIL (7)); the direct run started by the false cut was stopped
 red on b (FRAMECOST already run on m): UISMOKE ROUNDTRIP
-m/UISMOKE|running|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE
+m/UISMOKE|0|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE
 
 == BOOT
   b (b_step1.log): GATE BOOT: PASS
 
 == UISMOKE
   b (b_step1.log): GATE UISMOKE: FAIL
+  m (m_UISMOKE.log): GATE UISMOKE: PASS
 
 == GFX
   b (b_step1.log): GATE GFX: PASS
