@@ -1,0 +1,33 @@
+tools/flight_core.js (5200.7 KB), index.html (20973.4 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 14bdc0be0669 (493 named inputs), 3398 ms
+tools/flight_core.js (5200.7 KB), index.html (20973.4 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 14bdc0be0669 (493 named inputs), 3360 ms
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 30 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 60 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 90 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 120 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 150 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 180 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 210 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 240 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 270 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 300 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 330 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 360 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 390 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 420 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 450 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 480 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 510 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 540 s
+[run_gates] 0/8 jobs done · running SIMWORKER-FLOAT 570 s
+[run_gates] 1/8 jobs done · running WATERTANK 9 s, UISMOKE 9 s
+[run_gates] 1/8 jobs done · running WATERTANK 39 s, UISMOKE 39 s
+[run_gates] 1/8 jobs done · running WATERTANK 69 s, UISMOKE 69 s
+[run_gates] 1/8 jobs done · running WATERTANK 99 s, UISMOKE 99 s
+[run_gates] 1/8 jobs done · running WATERTANK 129 s, UISMOKE 129 s
+[run_gates] 1/8 jobs done · running WATERTANK 159 s, UISMOKE 159 s
+[run_gates] 1/8 jobs done · running WATERTANK 189 s, UISMOKE 189 s
+[run_gates] 2/8 jobs done · running WATERTANK 219 s, WATERRAMP 9 s
+[run_gates] 2/8 jobs done · running WATERTANK 249 s, WATERRAMP 40 s
+[run_gates] 2/8 jobs done · running WATERTANK 279 s, WATERRAMP 70 s
+=== HULLWARM ===
+GATE HULLWARM: PASS
