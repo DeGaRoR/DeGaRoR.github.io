@@ -46,3 +46,4 @@ GATE CABINFAR: PASS
 ==== s1_cabinfar ====
 (no gate sections: probe output, see the log)
 
+cabinfar-8 DONE
