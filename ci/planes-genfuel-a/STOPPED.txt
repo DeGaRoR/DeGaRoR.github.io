@@ -1,1 +1,2 @@
 planes-genfuel-a: STOPPED at 11:26:39Z after 23 min (4 of 36 gate jobs done) so that pilot-set (* Pilot; the ready waits on it, by 14:00Z) could run; NO VERDICT (stopped). The partial log is run_stopped_1126.log. It reruns WHOLE after pl-hullover-1.
+planes-genfuel-a: STOPPED AGAIN at 13:48:38Z after 52 min (10 of 36 gate jobs done) for pilot-bowl-final-alti2 (* Pilot, urgent: fix 2 waits on it, by 14:10Z; 4 shards side by side need the 4 cores); NO VERDICT (stopped); partial log run_stopped_1322.log; it reruns WHOLE after it.
