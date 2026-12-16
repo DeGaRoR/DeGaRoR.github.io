@@ -1,8 +1,8 @@
-job cabinfar-6 @ 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e — PARTIAL: step 1 CABINFAR FAIL (2), C8 x2; steps 2-4 queued
+job cabinfar-6 @ 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e — DONE: step 1 CABINFAR FAIL (2); steps 2-4 dropped (replaced by cabinfar-7)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-cabinfar-6 PARTIAL: step 1 done: GATE CABINFAR: FAIL (2) (C8 for cub and for cessna172r). Steps 2-4 queued (after pl-impshare-fc2, rockdraw-2, pavmem-1).
+cabinfar-6 DONE (step 1 only): GATE CABINFAR: FAIL (2) (C8 for cub and for cessna172r). Steps 2-4 were DROPPED by the job owner (* Planes · fleet fixes): replaced by cabinfar-7.
 b = 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id 1daf36caa737. g = 559adc81b (build ff023873a02e) and m = e723d4d08 hotfix 185 (build 2d234c7a2ed3): a build there reproduced their committed built files (git status clean). See build.txt.
 Step 1: cd flyDiy && node tools/_cabinfar_check.js on b, 03:33:49Z-03:45:27Z, exit 1, alone. Full log: s1_cabinfar.log (37 lines).
 Every FAIL row, word for word:

@@ -1,7 +1,7 @@
 job: cabinfar-6
 sha: 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: step 1 CABINFAR FAIL (2), C8 x2; steps 2-4 queued
+state: DONE: step 1 CABINFAR FAIL (2); steps 2-4 dropped (replaced by cabinfar-7)
 
 [s1_cabinfar]
 start 2026-12-16T03:33:49Z
