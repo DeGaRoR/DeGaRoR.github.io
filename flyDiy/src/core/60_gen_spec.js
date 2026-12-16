@@ -6100,7 +6100,11 @@ const GEN_FIELDS = {
   // (61_gen_frame G3504), so the wing and the mains never sit inside one long bay
   // (DC3-EDITABLE: the ~40 m class's - 3.6 m wide, 3.6 m deep, 14 m long; the tail post to 26 m, the surfaces to 27 m)
   'cabin.halfW':   { def: null, clamp: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
-  'cabin.h':       { def: null, clamp: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
+  // LIMITS-UP (the user, 16 Dec: "The Beaver needed extension and the physics should follow. These are arbitrary limits."):
+  // a measure the drawing STATES reaches the big aeroplane's own upper bound at any span - the Beaver's 7.23 m tail arm and
+  // 1.64 m cabin flew 6.50 and 1.45. `clampAuto` is the DERIVED value's bound, as it was: a derived arm must not run away
+  // (B8's 8.99 m), and an aeroplane that states nothing flies the same numbers as before
+  'cabin.h':       { def: null, clamp: [0.75, 3.60], clampAuto: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
   'cabin.len':     { def: null, clamp: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },
   'cabin.canopy.reach':   { def: null, clamp: [0, 1], rule: 'derive', auto: 'cabin.canopy.reach' },
   'cabin.canopy.x1':      { def: null, clamp: [0, 9], rule: 'derive', auto: 'cabin.canopy.x1' },
@@ -6109,9 +6113,9 @@ const GEN_FIELDS = {
   'wings[].xLE':          { def: null, clamp: GEN_WING_ENVELOPE.xLE, clampBig: GEN_WING_ENVELOPE.big.xLE, rule: 'derive', auto: 'wing.xLE' },
   'wings[].dihedralOut':  { def: null, clamp: [0, 20], rule: 'derive', auto: 'wing.dihedralOut' },
   // G3503 (DC3-BUILD): a big aeroplane's tail post to 20 m (the DC-3's ~17.8 m from the windscreen base)
-  'fuselage.tailArm':     { def: null, clamp: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
-  'tail.hX':       { def: null, clamp: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
-  'tail.vX':       { def: null, clamp: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
+  'fuselage.tailArm':     { def: null, clamp: [2.00, 26.0], clampAuto: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
+  'tail.hX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
+  'tail.vX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
   // B9: the AREAS had no clamp at all - a 0 or a negative from a hand spec
   // or the console reached the lattice as a NaN chord. The bounds are a
   // non-degenerate tail, not a taste: the envelope's own spans x chords
@@ -6173,17 +6177,18 @@ const GEN_FIELD_BY_AUTO = (() => {
 })();
 // a value cut to its registry clamp; null (= derive) and an unclamped field
 // pass through. `S` (the spec being clamped) is read for a seating floor.
-function genFieldClamp(path, v, S) {
+function genFieldClamp(path, v, S, derived) {
   const F = GEN_FIELDS[path];
   if (!F || !F.clamp || v == null) return v;
-  const C = (F.clampBig && genBig(S)) ? F.clampBig : F.clamp;    // G3503: a big aeroplane's bounds (genBig)
+  // G3503: a big aeroplane's bounds (genBig); LIMITS-UP: a derived value's own
+  const C = (F.clampBig && genBig(S)) ? F.clampBig : (derived && F.clampAuto) || F.clamp;
   let lo = C[0];
   if (F.seatFloor && S && S.cabin && GEN_SEATING[S.cabin.seating])
     lo = Math.min(lo, GEN_SEATING[S.cabin.seating][F.seatFloor]);
   return genClamp(v, lo, C[1]);
 }
 const genFieldClampAuto = (autoKey, v, S) =>
-  genFieldClamp(GEN_FIELD_BY_AUTO[String(autoKey).replace(/\d+$/, '')], v, S);
+  genFieldClamp(GEN_FIELD_BY_AUTO[String(autoKey).replace(/\d+$/, '')], v, S, true);
 
 // B13: AN EXPLICIT NULL ON A FIELD THAT IS NEVER DERIVED IS THE DEFAULT. The
 // header's rule is "null = derive it"; on a field with nothing to derive from
@@ -7246,7 +7251,7 @@ function clampSpec(spec) {
       if (t <= tPrev + 1e-6) continue;
       const yb = genClamp(r.yb, -0.40, 1.20);
       P2.push({ t, w: genClamp(r.w, 0.05, 0.90),
-                yb, yt: genClamp(r.yt, yb + 0.06, 1.60) });
+                yb, yt: genClamp(r.yt, yb + 0.06, 3.60) });   // (LIMITS-UP: the cabin's height bound; 1.60 cut the DC-3's 2.26)
       tPrev = t;
       if (P2.length >= 16) break;
     }
