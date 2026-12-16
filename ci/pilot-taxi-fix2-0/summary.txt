@@ -1,3 +1,7 @@
-PARTIAL pilot-taxi-fix2-0 16:58:24
-pilot-taxi-fix2-0: 0 taxis begun-and-logged, 0 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0
+PARTIAL pilot-taxi-fix2-0 17:08:27
+pilot-taxi-fix2-0: 2 taxis begun-and-logged, 2 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0
 
+=== 1 Piper Cub 8/70
+RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70: LIFTED OFF t 284 prop strike false lowest pitch 2.8 across -2.1 broken 0
+=== 8 Chinook 8/70
+RESULT ../builds/player/chinook_modified_2026-12-04.json HOME > w11 8/70: LIFTED OFF t 410 prop strike false lowest pitch -1.7 across 0.1 broken 0
