@@ -16,3 +16,12 @@ GATE HULLOVER: PASS
 SIDE 2 base: ENV: HULLOVER is not on 1a0ec985d's gate list (as Perf Lead said), so it is left out of the --only list there
 20 s quiet: no node/chrome 12:34:44
 SIDE 2 base 1a0ec985d start 12:34:44: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE
+SIDE 2 exit 0, 1002 s
+GATE HULLWARM: PASS
+GATE WATERTANK: PASS
+GATE UISMOKE: PASS
+GATE COMMITHYGIENE: PASS
+GATE SIMWORKER-FLOAT: PASS
+GATE WATERRAMP: PASS
+GATE WATER: PASS
+GATE MIRROWN: PASS
