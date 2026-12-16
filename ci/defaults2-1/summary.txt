@@ -1,16 +1,54 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T10:12:53Z: W=$PWD; O=$W/ci/defaults2-1; mkdir -p $O; echo "STEP 1 A $(git rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s1_A_gfx.log 2>&1; e=$?; echo "STEP 1 A exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s1_A_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s1_A_gfx.log)"; exit $e
-=== CMD 2026-12-16T10:12:54Z: W=$PWD; O=$W/ci/defaults2-1; T=/workspace/wt-job-dflt2-b; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 5841eaeb4c03895403b03f42834611076cd61d4d || { echo "ENV: 5841eaeb4 missing"; exit 2; }; echo "STEP 2 B $(git -C $T rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd $T/flyDiy && node tools/_gfx_check.js) > $O/s2_B_gfx.log 2>&1; e=$?; echo "STEP 2 B exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s2_B_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s2_B_gfx.log)"; exit $e
-=== CMD 2026-12-16T10:13:08Z: W=$PWD; O=$W/ci/defaults2-1; echo "STEP 3 A with 4b0972afc's src/viewer/gfx_settings.js (FAIL expected), start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js; then git checkout -- src/viewer/gfx_settings.js"; git show 4b0972afc:flyDiy/src/viewer/gfx_settings.js > flyDiy/src/viewer/gfx_settings.js || { echo "ENV: 4b0972afc gfx_settings.js"; exit 2; }; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s3_A_live_gfx.log 2>&1; e=$?; (cd flyDiy && git checkout -- src/viewer/gfx_settings.js); d=$(git diff HEAD -- flyDiy/src | wc -l); echo "STEP 3 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s3_A_live_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s3_A_live_gfx.log) | gfx_settings.js put back: git diff HEAD -- src = $d lines"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit 0
-=== CMD 2026-12-16T10:13:12Z: W=$PWD; O=$W/ci/defaults2-1; d=$(git diff HEAD -- flyDiy/src | wc -l); [ "$d" = 0 ] || { echo "ENV: A's src not back at the ref ($d diff lines); steps 4-5 not run"; exit 2; }; echo "STEP 4 A build start $(date -u +%T): node flyDiy/tools/build.js (not committed)"; node flyDiy/tools/build.js > $O/s4_A_build.log 2>&1 || { echo "STEP 4 A build FAILED (s4_A_build.log)"; exit 2; }; echo "STEP 4 A $(git rev-parse --short=9 HEAD) built, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFXLOOK,ROUNDTRIP,WATER,MUDLADDER,SPLAT,ROCKMAP,PROGRAMS,PAVEMENT,WORLDRENDER,LOOKS,COVER,LAWN,HULLWARM,BOOT,UISMOKE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh defaults2-1 "grep -c '^GATE [A-Z0-9_-]*: ' $O/s4_A_gates.log" ) & PW=$!; (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFXLOOK,ROUNDTRIP,WATER,MUDLADDER,SPLAT,ROCKMAP,PROGRAMS,PAVEMENT,WORLDRENDER,LOOKS,COVER,LAWN,HULLWARM,BOOT,UISMOKE) > $O/s4_A_gates.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "STEP 4 A exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/s4_A_gates.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit $e
+STOPPED on World's word at 11:16Z (A0 changed the proposal; steps 5 and 6 no longer needed; defaults2-5 runs in its place). Step 6b was cut where it stood.
+defaults2-1 final form (World): A = f112d672a (claude/preset-defaults-w), B = 5841eaeb4 (claude/preset-defaults-b-w, A + two preset rows), B in its own worktree. 1 A _gfx_check.js, no build; 2 B the same; 3 A with 4b0972afc's src/viewer/gfx_settings.js, then put back (FAIL expected); 4 A built (node flyDiy/tools/build.js, not committed), the 15 gates --jobs=1 --verbose; 5 A FRAMECOST alone; 6 B built: SEE 6b. (6 was meant for d8628084e, but by WORKER-1's slip ran on the old B 5841eaeb4 and was stopped at ROUNDTRIP; 6b = World's 11:0xZ form: fb9d9f43e, FRAMECOST,GFXLOOK,WATER.) Earlier plan: FRAMECOST,GFXLOOK,WATER,ROUNDTRIP on d8628084e (claude/preset-defaults-b-w, World's change of 10:03Z, made before the job began), not 5841eaeb4; steps 2 (B, gfx check) stayed on 5841eaeb4. Counts and verdicts; no GATE line = NO VERDICT.
+
+STEP 1 A f112d672a no build, start 10:12:53: cd flyDiy && node tools/_gfx_check.js
+STEP 1 A exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+STEP 2 B 5841eaeb4 no build, start 10:13:07: cd flyDiy && node tools/_gfx_check.js
+STEP 2 B exit 1, 1 s | GATE GFX: FAIL | FAIL lines 1
+STEP 3 A with 4b0972afc's src/viewer/gfx_settings.js (FAIL expected), start 10:13:08: cd flyDiy && node tools/_gfx_check.js; then git checkout -- src/viewer/gfx_settings.js
+STEP 3 exit 1, 1 s | GATE GFX: FAIL | FAIL lines 4 | gfx_settings.js put back: git diff HEAD -- src = 0 lines
+STEP 4 A build start 10:13:12: node flyDiy/tools/build.js (not committed)
+STEP 4 A 5e63ff830 built, start 10:13:16: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFXLOOK,ROUNDTRIP,WATER,MUDLADDER,SPLAT,ROCKMAP,PROGRAMS,PAVEMENT,WORLDRENDER,LOOKS,COVER,LAWN,HULLWARM,BOOT,UISMOKE
+STEP 4 A exit 1, 2035 s
+STEP 5 A built, FRAMECOST alone, start 10:47:13: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+STEP 5 A exit 1, 342 s | GATE FRAMECOST: FAIL (16)
+STEP 6 B(d8628084e) build start 10:52:58: node flyDiy/tools/build.js in B's worktree (not committed)
+STEP 6 B 5841eaeb4 built, start 10:53:02: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER,ROUNDTRIP
+STEP 6 B exit 143, 1076 s
+STEP 6 (above) STOPPED by WORKER-1 at its ROUNDTRIP: my slip, it ran on the old B 5841eaeb4 (step 2's worktree was reused), not on d8628084e; World's 11:0xZ word drops ROUNDTRIP and moves B to fb9d9f43e. Its FRAMECOST on 5841eaeb4 is kept in s6_B_gates.log, marked old B.
+STEP 6b B fb9d9f43e build start 11:11:17: node flyDiy/tools/build.js in B's worktree (not committed)
+STEP 6b B fb9d9f43e built, start 11:11:21: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER
+STEP 6b B exit 1, 330 s
+
+======== s1_A_gfx.log: GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+
+======== s2_B_gfx.log: GATE GFX: FAIL
+# every FAIL line, word for word
+  FAIL USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+
+======== s3_A_live_gfx.log: GATE GFX: FAIL
+# every FAIL line, word for word
+  FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 17 rows of the player’s own) BUT current ground is "lean", the table says "v2c" | gamer ground is "far1", the table says "v2c" | laptop (far rocks and mud) is "none", the table says "plain" | potato (far rocks and mud) is "none", the table says "plain" | retro (far rocks and mud) is "none", the table says "lean" | current (far rocks and mud) is "none", the table says "lean" | gamer (far rocks and mud) is "none", the table says "full" | ultra (far rocks and mud) is "none", the table says "full"
+  FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT a new player: gamer far1 new classic auto, not gamer v2c new classic auto | a new pick of current: current lean, not current v2c | current saved at pv 12: current lean new classic auto, not current v2c new classic auto | current saved at pv 14: current lean new classic auto, not current v2c new classic auto | current saved at pv 15: current lean new classic auto, not current v2c new classic auto | a new pick of gamer: gamer far1, not gamer v2c | gamer saved at pv 12: gamer far1 new classic auto, not gamer v2c new classic auto | gamer saved at pv 14: gamer far1 new classic auto, not gamer v2c new classic auto | gamer saved at pv 15: gamer far1 new classic auto, not gamer v2c new classic auto | new fallen wood and full roads picked: gamer far1 new new full, not gamer v2c new new full | current saved at pv 16: current lean new classic auto, not current v2c new classic auto | current's old ground picked since: current lean new classic auto, not custom lean new classic auto | gamer saved at pv 16: gamer far1 new classic auto, not gamer v2c new classic auto | gamer's old ground picked since: gamer far1 new classic auto, not custom far1 new classic auto | every row of a gamer saved at pv 16: groundgamer, not gamer | current's words match its rows: false, not true | gamer's words match its rows: false, not true | far1 is the default again | lean far picked in the menu, next load: gamer far1 16, not custom far1 17
+  FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+
+-- step 4 A: s4_A_gates.log
 GATE HULLWARM: PASS
 GATE UISMOKE: PASS
 GATE BOOT: PASS
 GATE WORLDRENDER: PASS
+GATE PROGRAMS
 GATE PROGRAMS: PASS
+GATE COVER
 GATE COVER: PASS
+GATE LAWN
 GATE LAWN: PASS
+GATE ROUNDTRIP
 GATE ROUNDTRIP: FAIL (7)
+GATE LOOKS
 GATE LOOKS: PASS
 GATE SPLAT: PASS
 GATE WATER: PASS
@@ -18,37 +56,148 @@ GATE GFXLOOK: PASS
 GATE MUDLADDER: PASS
 GATE PAVEMENT: PASS
 GATE ROCKMAP: PASS
-=== CMD 2026-12-16T10:47:13Z: W=$PWD; O=$W/ci/defaults2-1; [ -f flyDiy/version.json ] || true; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 5 A built, FRAMECOST alone, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/s5_A_framecost.log 2>&1; e=$?; echo "STEP 5 A exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/s5_A_framecost.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T10:52:58Z: W=$PWD; O=$W/ci/defaults2-1; T=/workspace/wt-job-dflt2-b; [ -d $T ] || { git worktree add -q --detach $T d8628084eddadf43ca29b5de073e57115f1856f4 || { echo "ENV: 5841eaeb4 missing"; exit 2; }; }; echo "STEP 6 B(d8628084e) build start $(date -u +%T): node flyDiy/tools/build.js in B's worktree (not committed)"; (cd $T && node flyDiy/tools/build.js) > $O/s6_B_build.log 2>&1 || { echo "STEP 6 B build FAILED (s6_B_build.log)"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 6 B $(git -C $T rev-parse --short=9 HEAD) built, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER,ROUNDTRIP"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh defaults2-1 "grep -c '^GATE [A-Z0-9_-]*: ' $O/s6_B_gates.log" ) & PW=$!; (cd $T/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER,ROUNDTRIP) > $O/s6_B_gates.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "STEP 6 B exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/s6_B_gates.log; git worktree remove --force $T 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit $e
+HULLWARM  PASS     0.1 s
+UISMOKE   PASS   213.3 s
+BOOT      PASS     0.0 s
+WORLDRENDER PASS     9.6 s
+PROGRAMS  PASS     5.4 s
+COVER     PASS    56.3 s
+LAWN      PASS    42.3 s
+ROUNDTRIP FAIL  1227.9 s
+LOOKS     PASS     8.0 s
+SPLAT     PASS     4.8 s
+WATER     PASS     7.9 s
+GFXLOOK   PASS     0.0 s
+MUDLADDER PASS    62.9 s
+PAVEMENT  PASS    21.6 s
+ROCKMAP   PASS   374.5 s
+BATTERY: FAIL — never deliver red.
+   ROUNDTRIP:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   ROUNDTRIP:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+   ROUNDTRIP:   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+   ROUNDTRIP:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   ROUNDTRIP:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+   ROUNDTRIP:   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+   ROUNDTRIP:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+# step 4 A ROUNDTRIP FAIL rows, word for word
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+======== step 5 A FRAMECOST: GATE FRAMECOST: FAIL (16)
+# every FAIL row with its figures
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65259
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73965
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+-- step 6 OLD B 5841eaeb4 (stopped at ROUNDTRIP, my slip: not the B you asked for): s6_B_gates.log
+GATE FRAMECOST
 GATE FRAMECOST: FAIL (18)
-=== CMD 2026-12-16T11:11:06Z: W=$PWD; O=$W/ci/defaults2-1; echo "STEP 6 (above) STOPPED by WORKER-1 at its ROUNDTRIP: my slip, it ran on the old B 5841eaeb4 (step 2's worktree was reused), not on d8628084e; World's 11:0xZ word drops ROUNDTRIP and moves B to fb9d9f43e. Its FRAMECOST on 5841eaeb4 is kept in s6_B_gates.log, marked old B."; T=/workspace/wt-job-dflt2-c; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T fb9d9f43ee5e5fdb15c4da7a72c51f42b1d9080a || { echo "ENV: fb9d9f43e missing"; exit 2; }; echo "STEP 6b B $(git -C $T rev-parse --short=9 HEAD) build start $(date -u +%T): node flyDiy/tools/build.js in B's worktree (not committed)"; (cd $T && node flyDiy/tools/build.js) > $O/s6b_B_build.log 2>&1 || { echo "STEP 6b B build FAILED (s6b_B_build.log)"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 6b B fb9d9f43e built, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh defaults2-1 "grep -c '^GATE [A-Z0-9_-]*: ' $O/s6b_B_gates.log" ) & PW=$!; (cd $T/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER) > $O/s6b_B_gates.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "STEP 6b B exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/s6b_B_gates.log; git worktree remove --force $T 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit $e
+   GFXLOOK: NO VERDICT (no table row nor GATE line: cut or not printed)
+   WATER: NO VERDICT (no table row nor GATE line: cut or not printed)
+   ROUNDTRIP: NO VERDICT (no table row nor GATE line: cut or not printed)
+   FRAMECOST:   FAIL cub: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+   FRAMECOST:   FAIL cessna: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   FRAMECOST:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   FRAMECOST:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+   FRAMECOST:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+   FRAMECOST:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+   FRAMECOST:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+   FRAMECOST:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   FRAMECOST:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   FRAMECOST:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   FRAMECOST:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+   FRAMECOST:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+   FRAMECOST:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+   FRAMECOST:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+   FRAMECOST:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+# step 6 OLD B 5841eaeb4 FRAMECOST FAIL rows, word for word
+  FAIL cub: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+  FAIL cessna: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+-- step 6b B fb9d9f43e (B + hotfix 191), built: s6b_B_gates.log
+GATE FRAMECOST
 GATE FRAMECOST: FAIL (18)
 GATE WATER: PASS
 GATE GFXLOOK: PASS
+FRAMECOST FAIL   322.5 s
+WATER     PASS     7.9 s
+GFXLOOK   PASS     0.0 s
+BATTERY: FAIL — never deliver red.
+   FRAMECOST:   FAIL cub: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+   FRAMECOST:   FAIL cessna: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   FRAMECOST:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   FRAMECOST:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+   FRAMECOST:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+   FRAMECOST:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+   FRAMECOST:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+   FRAMECOST:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   FRAMECOST:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   FRAMECOST:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   FRAMECOST:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+   FRAMECOST:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+   FRAMECOST:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+   FRAMECOST:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+   FRAMECOST:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-# parsed table (ID STATUS | first failing line)
-HULLWARM PASS (direct)
-UISMOKE PASS (direct)
-BOOT PASS (direct)
-WORLDRENDER PASS (direct)
-PROGRAMS PASS (direct)
-COVER PASS (direct)
-LAWN PASS (direct)
-ROUNDTRIP FAIL (direct) (7)
-LOOKS PASS (direct)
-SPLAT PASS (direct)
-WATER PASS (direct)
-GFXLOOK PASS (direct)
-MUDLADDER PASS (direct)
-PAVEMENT PASS (direct)
-ROCKMAP PASS (direct)
-FRAMECOST FAIL (direct) (18)
-FRAMECOST FAIL (direct) (18)
-WATER PASS (direct)
-GFXLOOK PASS (direct)
-=== CMD exit=0 2026-12-16T10:12:54Z
-=== CMD exit=1 2026-12-16T10:13:08Z
-=== CMD exit=0 2026-12-16T10:13:12Z
-=== CMD exit=1 2026-12-16T10:47:13Z
-=== CMD exit=1 2026-12-16T10:52:58Z
-=== CMD exit=143 2026-12-16T11:11:06Z
+# step 6b B fb9d9f43e FRAMECOST FAIL rows, word for word
+  FAIL cub: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+  FAIL cessna: graphics gamer, shadows full  ({"preset":"custom","shadows":"full"})
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
