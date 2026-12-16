@@ -1,0 +1,31 @@
+pl-foldwarm-5 — WORKER-4 — DONE (Perf Lead). sha 33649566dcd9a79a1914ed7d56f75fcb2561d85f = the head of claude/perf-foldwarm-2 (fa926689a + 5be25d791, the matlib material fix); the same head when the run started.
+Light lane closed for the whole job; 20 s quiet before step 1; build exit 0 (not committed).
+1) (flyDiy/) node tools/build.js && node tools/_roundtrip_check.js --only trips:cub  -> exit 1
+2) (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=ASSETS,PROGRAMS,MATLIB,BOOT,SHADOWSKY,HWCOV  -> exit 0
+
+LINKS (as asked, first):
+  first 40 frames:  fw5 links 0 / 0 / 0   (pl-foldwarm-4 CAND fa926689a: 0 / 0 / 0)
+    fw5:      ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+    fw4 CAND: ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  "made by" lines (the first 40 frames): none, as fw4 CAND. "linked by" lines under the roll-outs and the way back: 26, as fw4 CAND (26).
+
+GATE ROUNDTRIP: FAIL (2)   (pl-foldwarm-4 CAND: GATE ROUNDTRIP: FAIL (2))
+FAIL rows by row name, next to pl-foldwarm-4 CAND (word for word):
+* roll-out 1 after the boot runs NO step and links nothing
+    fw5:      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    fw4 CAND: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+* roll-out 3 with no change runs NO step and links nothing
+    fw5:      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    fw4 CAND: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+By row name over every ok/FAIL row of the roundtrip: 0 row(s) with a different verdict; rows only in fw5: 0; only in fw4 CAND: 0.
+
+GATES (gates.log), every GATE line:
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE PROGRAMS: PASS
+  GATE SHADOWSKY: PASS
+  GATE ASSETS: PASS
+  GATE MATLIB: PASS
+  no FAIL row. (pl-foldwarm-4 CAND ran PROGRAMS, SHADOWSKY, HWCOV, BOOT PASS there too; ASSETS and MATLIB were not in its list; its SHEDSHADOW is not in this one.)
+
+Full logs: roundtrip.log, gates.log; meta.txt; runs.txt.
