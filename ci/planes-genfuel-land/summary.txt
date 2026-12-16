@@ -1,4 +1,4 @@
-planes-genfuel-land: r BUILT in (1 PASS)
+planes-genfuel-land: r COMMITHYGIENE in (1 PASS)
 planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT)
 each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log
 verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
@@ -9,7 +9,7 @@ SNOWFLY       1 PASS                       1 PASS
 SKISARDENT    1 FAIL (4)                   1 FAIL (2)
 GENFUEL       2 PASS                       (not asked)
 BUILT         1 PASS                       (not asked)
-COMMITHYGIENE -                            (not asked)
+COMMITHYGIENE 1 PASS                       (not asked)
 PLANELISTS    -                            (not asked)
 CARDS         -                            (not asked)
 JOINPARITY    -                            (not asked)
@@ -60,4 +60,7 @@ UISMOKE       -                            (not asked)
   FAIL rows, word for word:
 
 == r_BUILT.log: ===== 2026-12-16T16:57:04Z in /workspace/wt (f298d4465): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT -> ===== EXIT 0 2026-12-16T16:57:07Z
+  FAIL rows, word for word:
+
+== r_COMMITHYGIENE.log: ===== 2026-12-16T16:57:10Z in /workspace/wt (f298d4465): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=COMMITHYGIENE -> ===== EXIT 0 2026-12-16T16:57:11Z
   FAIL rows, word for word:
