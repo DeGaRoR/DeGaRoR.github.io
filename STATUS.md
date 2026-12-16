@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 04:58Z
+# WORKER-2 status, 2026-12-16 05:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -323,6 +323,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:33Z a0-ls4 step 1 (b 046fd8a8b): 8 PASS (SIMWORKER-START, ENGINELESS, SAILPLANE, WINCH, UISMOKE, BOOT, DMGDRIVE, SIMWORKER). DERIVED: NO VERDICT, killed by memory (OOM kill 04:14, "exit code null") at list:11 of 42 after 1690 s; lists 1, 2, 8, 9, 10 had no FAIL row. This is the SAME place DERIVED died on 15 Dec (a0-183d, also at list:11, also by memory, that time running alone), so a direct rerun would very likely die there again: NOT rerun unless A0 Assist asks (it is a memory kill, not a timer cut). Steps 2 (GLIDE, TOW) and 3 (PILOT) go on.
 - 04:49Z Planes gave up its own four waiting places to rodhold-1 (Planes · seaplanes; it answers A0 Integration's question for the 16:00 landing). Order now, after a0-ls4: planes-dc3-1, rodhold-1, planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, then pl-fcbis-6, the deform pair, pilot-l1w-g-b, edges-hand-1. Nobody else's place changed, so no word from A0 was needed.
 - a0-ls4 DERIVED (A0 Assist, 16 Dec): the run_gates timer did NOT cut it. The kernel's memory killer did: dmesg shows pid 24923 `_derived_check.js` killed with anon-rss 13.85 GB, against a box limit of about 13.4 GB, at list:11 of 42 after 1690 s. That is the same place as a0-183d. The gate has wall 2400 and the default 1800 s timeout, which it never reached. It cannot run beside PILOT, so it runs alone straight after a0-ls4's steps 3 and 4. The command is `node _derived_check.js` in flyDiy/tools on 046fd8a8b, with no arguments, which is what run_gates gives it, and no timer. Log: ci/a0-ls4/derived_b.log. If it is red, m e723d4d08 runs the same way (derived_m.log). Expect it to be killed by memory again at list:11; if so it is NO VERDICT, marked in meta.txt. planes-dc3-1 waits for it.
+- stones186 and crash186 (* World · rocks & ground, 16 Dec) are queued. A0 Integration's standing order puts "the rest, in the order received" last, so they go after edges-hand-1 and not straight after a0-ls4. Only A0 can move them up. Each runs in this order:
+  - step 0: COMMITHYGIENE before the build, in case the uncommitted build reads as stale;
+  - the build;
+  - step 1: the list, --jobs=2;
+  - step 2: FRAMECOST alone;
+  - step 3: on master 008d91cf1 with no build, FRAMECOST for stones186 and DMGSCAR for crash186. crash186's summary also carries stones186's master FRAMECOST.
+  - Each step is pushed as it ends, and the summary lists every FAIL row and ends with "<id> DONE".
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -343,6 +350,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 14 | pilot-l1w-g-b | 30025bb4c |
 | 15 | edges-hand-1 |  |
 | 16 | edges-hand-1 |  |
+| 17 | crash186 |  |
+| 18 | stones186 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
