@@ -171,7 +171,7 @@ async function child() {
     return sessionBase + lastPosted;
   };
   const shown = () => (mode !== 'inline' ? SW.state().lastStep : (cur ? cur.n : 0));
-  let lastShown = -1, inShed = false;
+  let lastShown = -1, inShed = false, touchOn = false; R.touch = [];
   P.onFrame(ph => {
     if (ph !== 'end' || !rec) return;
     sess();
@@ -180,6 +180,7 @@ async function child() {
     if (k > 0 && k !== lastShown && cur && (mode === 'inline' || SW.live())) {   // (simw: the flight's frames - not the shed's after it)
       lastShown = k;
       const sim = FP.sim(), ap = FP.ap();
+      if (touchOn) { const t = touch(); if (t && (t.err || t.hit.length)) { R.touch.push(t); if (R.touch.length >= 3) touchOn = false; } }   // (the first three frames with a node in an object)
       cur.frames.push([k, hx(sim.cgPos()), hx([].concat(...sim.axes())), hx(sim.bodyOrigin()), ap.phase]);
     }
   });
@@ -190,6 +191,15 @@ async function child() {
   const why = () => { try { const D = FP.damage && FP.damage(), cg = FP.sim().cgPos(), E = R.events.filter(e => e.object).pop();
     return ' at step ' + sess() + ', phase ' + FP.ap().phase + ', CG ' + Array.from(cg).map(x => x.toFixed(1)).join(',') + ', damage ' + JSON.stringify(D ? { reason: D.reason, at: D.at, crashed: D.crashed, propStrike: D.propStrike, breaks: D.breaks, nzPeak: D.gPeak } : null)
       + (E ? ', the edit moved ' + JSON.stringify(E.object) : ''); } catch (e) { return ' (no reason: ' + e.message + ')'; } };
+  // WHAT TOUCHES THE AEROPLANE (16 Dec: the Cessna's tail broke standing beside the user's parked cars, 3 s after the edit
+  // moved one 4 m): its nodes inside the solid objects' shapes as the solver asks it (OBSTACLES.penetration), and the
+  // nearest object's plan distance to its nearest node. Read at the edit (before, after) and each frame from then on
+  const touch = () => { try { const w = FP.world(), sim = FP.sim(), OB = w.obstacles, O = require('./flight_core.js').OBSTACLES, def = FP.def(), cg = sim.cgPos(); if (!OB || !O) return null;
+    const hit = [], gap = []; for (const id of OB.near(cg[0], cg[2], [])) { const r = OB.get(id); if (!r || Math.hypot(r.x - cg[0], r.z - cg[2]) > r.shape.xr + 15) continue;
+      let d = 1e9, dn = -1; const N = []; for (let i = 0; i < def.nodes.length; i++) { const x = sim.p[i*3], y = sim.p[i*3+1], z = sim.p[i*3+2], q = O.planDist(r, x, z); if (q < d) { d = q; dn = i; }
+        if (O.penetration(r, x, y, z, [0, 0, 0])) N.push((def.nodes[i].tag || i) + '@' + (y - r.y0).toFixed(2)); }
+      const at = r.tag + ' ' + r.x.toFixed(2) + ',' + r.z.toFixed(2); if (N.length) hit.push(at + ': ' + N.slice(0, 6).join(' ') + (N.length > 6 ? ' +' + (N.length - 6) : '')); gap.push([+d.toFixed(2), at, def.nodes[dn] && def.nodes[dn].tag || dn, 'cell ' + (r.shape.cell || 'pieces') + ' top ' + r.shape.top.toFixed(2)]); }
+    gap.sort((a, b) => a[0] - b[0]); return { step: sess(), cg: [+cg[0].toFixed(2), +cg[2].toFixed(2)], v: +Math.hypot(...sim.cgVel()).toFixed(2), axis: sim.axes()[0].map(x => +x.toFixed(2)), hit, near: gap.slice(0, 3) }; } catch (e) { return { err: e.message }; } };
   // ...AND WHICH GEOMETRY TOOK A NaN (three's error names neither the mesh nor the caller)
   { const G = W.THREE && W.THREE.BufferGeometry && W.THREE.BufferGeometry.prototype, c0 = G && G.computeBoundingSphere; R.nan = [];
     if (c0) G.computeBoundingSphere = function () { const r = c0.apply(this, arguments);
@@ -232,10 +242,12 @@ async function child() {
         if (!o) e.skipped = 'no object in the record';
         else {
           const [x0, z0] = wOf(o);
+          e.before = touch();
           o.x += 4;
           e.object = { id: o.id || null, kind: o.kind || o.gen || null, x0, z0, dist: Math.hypot(x0 - cg[0], z0 - cg[2]) };
           PR.setRecord(rec0); PR.rebuild(null);
           await P.frames(3);
+          e.after = touch(); touchOn = true;
           if (SW) {
             // the two worlds after the edit: the ground over the island, the surface, the obstacles near the object
             const pts = [[x0, 0, z0], [x0 + 4, 0, z0], [x0 + 2, 0, z0 + 3], [cg[0], cg[1], cg[2]], [cg[0] + 10, 0, cg[2] - 10]];
@@ -404,6 +416,8 @@ function compare(A, B, say) {
   else if (B.events.some(e => e.name === 'edit' && !e.skipped)) bad('no world probe after the edit');
   for (const X of [A, B]) {
     if (X.errors.length) bad(X.mode + ' errors: ' + X.errors.slice(0, 3).join(' | '));
+    for (const e of X.events || []) if (e.object) { say('  ' + X.mode + ' at the edit, before: ' + JSON.stringify(e.before)); say('  ' + X.mode + ' at the edit, after:  ' + JSON.stringify(e.after)); }
+    for (const t of X.touch || []) say('  ' + X.mode + ' touched: ' + JSON.stringify(t));
     for (const w of X.nan || []) console.log('  ' + X.mode + ' NaN radius: ' + w);
     for (const w of X.workers || []) if (w.errors && w.errors.length) bad(X.mode + ' worker errors: ' + w.errors.slice(0, 3).join(' | '));
   }

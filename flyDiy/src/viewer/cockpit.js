@@ -403,6 +403,9 @@ function make(THREE) {
     const RK = CK.rawKeys || Object.keys(raw);      // (G2801: the key list made once, at bind - not every frame)
     for (let ri = 0; ri < RK.length; ri++) {
       const k = RK[ri];
+      // POSE-HOLD (16 Dec, map reds): a broken solver's number never enters a lag - a filter that took one NaN kept it, and
+      // the airspeed, the altitude and the g stayed dead after the card's Fly, until a reload. The needle holds where it was
+      if (!Number.isFinite(raw[k])) continue;
       const tau = !gyroOk && (k === 'roll' || k === 'pitch') ? LAG_HANG : LAG[k];
       if (k === 'hdg') {
         // the shortest way round for a heading
