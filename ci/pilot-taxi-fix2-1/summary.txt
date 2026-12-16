@@ -91,3 +91,24 @@ RESULT ../builds/candidates/tigermoth_2026-10.json HOME > w11 8/250: LIFTED OFF 
 PHASE STOPPED t 0 along 1538.0 across 205.8 speed 0.00 hdg-off -96 pitch 9.1 thr 0.00 dr 0.00 br [0.25,null,null] de 0.02
 SAID t 0 strip-too-short: Cabin Lake Meadow has 235 m of strip for a 418 m landing run (and a 358 m take-off) - not going there
 RESULT ../builds/candidates/dc3_2026-10.json HOME > w11 8/250: GAVE UP t 60 prop strike false lowest pitch 9.1 across 205.8 broken 0
+=== 54 Ruckus Back-Country 8/250
+PHASE TAXI t 0 along 1535.5 across 202.2 speed 0.00 hdg-off -96 pitch 13.8 thr 0.00 dr 0.00 br [0,null,null] de 0.02
+SAID t 0 pivot: the way out leaves 87 deg off the nose - turning on the spot first (the inside brake: the tailwheel swivels)
+SAID t 42 pivot: a turn of 87 deg that the wheels (9.0 m) cannot steer on the route - turning on the spot
+RESULT ../builds/candidates/ruckus_2026-11-09.json HOME > w11 8/250: 600 s t 600 prop strike false lowest pitch 9.4 across 102.7 broken 0
+=== 7 Rufus 8/250
+PHASE TAXI t 0 along 1535.6 across 202.3 speed 0.00 hdg-off -96 pitch 8.3 thr 0.00 dr 0.00 br [0,null,null] de 0.03
+SAID t 2 pivot: a turn of 99 deg that the wheels (9.6 m) cannot steer on the route - turning on the spot
+PHASE STOP t 176 along 2216.5 across 0.0 speed 1.73 hdg-off -1 pitch 8.6 thr 0.00 dr 0.05 br [0.29,null,null] de 0.33
+PHASE HOLD t 176 along 2216.0 across 0.0 speed 0.19 hdg-off -1 pitch 7.4 thr 0.00 dr 0.00 br [0.7,null,null] de 0.68
+PHASE ROLL t 178 along 2216.1 across 0.0 speed 0.01 hdg-off -1 pitch 8.5 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 185 along 2159.0 across 0.5 speed 17.04 hdg-off 3 pitch 6.2 thr 1.00 dr -0.22 br [0,null,null] de 0.06
+RESULT ../builds/rufus_2026-10-18_certified.json HOME > w11 8/250: LIFTED OFF t 185 prop strike false lowest pitch 5.1 across 0.5 broken 0
+=== 13 STOL Cub 8/250
+PHASE TAXI t 0 along 1535.6 across 202.4 speed 0.00 hdg-off -96 pitch 9.9 thr 0.00 dr 0.00 br [0,null,null] de 0.03
+SAID t 2 pivot: a turn of 104 deg that the wheels (11.4 m) cannot steer on the route - turning on the spot
+PHASE STOP t 178 along 2216.5 across 0.2 speed 1.73 hdg-off 1 pitch 10.1 thr 0.00 dr -0.05 br [0.29,null,null] de 0.33
+PHASE HOLD t 179 along 2216.0 across 0.2 speed 0.19 hdg-off -1 pitch 10.0 thr 0.00 dr 0.00 br [0.7,null,null] de 0.70
+PHASE ROLL t 181 along 2216.0 across 0.2 speed 0.00 hdg-off -1 pitch 10.1 thr 0.01 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 216 along 2117.3 across 2.0 speed 13.25 hdg-off 6 pitch 6.2 thr 1.00 dr -0.23 br [0,null,null] de 0.13
+RESULT ../builds/candidates/stol_cub_showcase.json HOME > w11 8/250: LIFTED OFF t 216 prop strike false lowest pitch 5.7 across 2.0 broken 0
