@@ -3904,7 +3904,10 @@ function makePilot(sim, def, world, opts) {
       const hT = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
       engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -Math.max(1.5, 1.4 * BOWL_G * Math.max(V, 10)), ias: B.n == null ? VTurnLeg() : vD, bank: BOWL_BANK });
       const phA = a + B.sg * 2 * Math.max(Vg, 8) / B.R, ux = CORE_MATH.cos(phA), uz = CORE_MATH.sin(phA), kR = clamp(3 * (rr - B.R) / B.R, -1, 1);
-      SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux);
+      // ...THE NOSE INTO THE WIND by the drift it has (the track less the nose): the circle is the TRACK's. Held by the nose alone, the 8 kt at
+      // w11 carried the Cub 44 m wide of a circle the plan had only read 18 m wide
+      const dr = Math.atan2(vcg[2], vcg[0]) - Math.atan2(nose[1], nose[0]), drift = V > 8 ? clamp(Math.atan2(Math.sin(dr), Math.cos(dr)), -0.6, 0.6) : 0;
+      SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux) - drift;
       flapTgt = B.n != null && FS && V < 1.3 * vD ? (B.n > 1 ? (FS.to ?? 0) : Math.max(FS.to ?? 0, 0.6 * (FS.ldg ?? 1))) : 0;
       ap.budget = Math.max(ap.budget, ap.t + 300);
       pubH = hT; pubN = 'BOWL'; pubX = B.ix; pubZ = B.iz;
