@@ -1,9 +1,17 @@
-##### (2) base (931c6fcf7): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=PACE,PACECADENCE,STEADY20,POSEBACK,POSEHIDDEN,SIMWORKER,SIMWORKER-PAGE,SIMWORKER-EDGES,FLIGHTREC,RECDIVERGE,GFX,UISMOKE,COMMITHYGIENE (13:05:16)
-[box] alone from 13:05:36
-tools/flight_core.js (5200.7 KB), index.html (20970.3 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e5edaff76c18 (493 named inputs), 1809 ms
-tools/flight_core.js (5200.7 KB), index.html (20970.3 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e5edaff76c18 (493 named inputs), 1796 ms
+##### (2) base (931c6fcf7): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=PACE,PACECADENCE,STEADY20,POSEBACK,POSEHIDDEN,SIMWORKER,SIMWORKER-PAGE,SIMWORKER-EDGES,FLIGHTREC,RECDIVERGE,GFX,UISMOKE,COMMITHYGIENE (13:11:51)
+[box] alone from 13:12:11
+tools/flight_core.js (5200.7 KB), index.html (20970.3 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e5edaff76c18 (493 named inputs), 12848 ms
+tools/flight_core.js (5200.7 KB), index.html (20970.3 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e5edaff76c18 (493 named inputs), 2720 ms
 [run_gates] 0/13 jobs done · running SIMWORKER-EDGES 30 s
 [run_gates] 0/13 jobs done · running SIMWORKER-EDGES 60 s
 [run_gates] 0/13 jobs done · running SIMWORKER-EDGES 90 s
 [run_gates] 0/13 jobs done · running SIMWORKER-EDGES 120 s
 [run_gates] 0/13 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/13 jobs done · running SIMWORKER-EDGES 390 s
