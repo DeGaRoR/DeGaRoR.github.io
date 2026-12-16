@@ -155,6 +155,17 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check([1, 2, 8, 0].every(m => one.load(on({ engMount: m })) === '-'), '3b a single engine, any mount: the panel it always had');
     PT.refreshUnitParts(on({ engMount: 0 }));
   }
+  // what a selection shows is remembered by the editor: the memory goes with the list (e0-3's trimotor, loaded after a
+  // push-pull, headed its section "Engine 2 · back · pusher")
+  const a = ED.indexOf('  const shownCache = new Map()'), b = ED.indexOf('  const crumbFor = key =>', a);
+  if (check(a > 0 && b > a, '3b the editor has the memory of what a selection shows')) {
+    const shows = new Function('PT', 'partHidden', ED.slice(a, b) + '\n  return k => partsShown(k).map(p => p.name).join(" + ");')(PT, () => false);
+    const see = (m, k) => { PT.refreshUnitParts({ engOn: 1, engMount: m }); return shows(k); };
+    const pp = see(4, 'engine#2'), pw = see(4, 'power'), tri = see(5, 'engine#2'), tw = see(5, 'power'), one = see(0, 'power');
+    check(/^Engine 2 · back/.test(pp) && /^Engines 2-3 · wing/.test(tri), '3b another plane\'s second unit heads its own section', pp + ' / ' + tri);
+    check(/Engine 2 · back/.test(pw) && /Engines 2-3 · wing/.test(tw) && !/Engine 2 · back/.test(tw) && !/Engines? 2/.test(one),
+      '3b ...and the whole powerplant shows this plane\'s engines', [pw, tw, one].join(' / '));
+  }
 }
 
 // ---- 4 never written ----------------------------------------------------------------------------------------------

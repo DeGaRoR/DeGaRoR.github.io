@@ -45,14 +45,17 @@ for (const [name, file, rows, legs, tol] of CASES) {
   } catch (e) { check(false, name, e.message.slice(0, 300)); continue; }
   const R = B.probe, def = C.buildGen(B.spec), N = def.nodes.map(n => n.p);
   if (!R || !R.mounts) { check(false, name, 'the engine layer drew nothing: ' + JSON.stringify(R)); continue; }
-  const EN = def.refs.engine, EO = def.refs.engineOf || EN.map(() => 0), engs = B.spec.engines;
+  const EN = def.refs.engine, engs = B.spec.engines;
   const mem = (def.members || def.beams).map(m => m.a != null ? [m.a, m.b] : [m[0], m[1]]);
   const drawn = R.mounts.filter(m => m.role === 'leg'), out = [];
   for (const m of R.mounts) {
     if (m.role === 'rail') continue;
     const at = R.units[m.unit].at, e = engs[Math.min(m.unit, engs.length - 1)];
     const p = [e.x + at[2] - m.b[2], e.y - at[1] + m.b[1], m.b[0]];             // the layer's metres into the frame's
-    const mine = EN.filter((n, i) => (EO[i] || 0) === m.unit || R.units.length === 1 || EN.length === R.units.length && i === m.unit);
+    // the unit's own nodes BY PLACE, as the game binds a propeller to its engine (app.js engNodesFor): the frame lists a pair's
+    // port node first, the garage its +x unit, so the two indices name opposite sides
+    const zd = n => Math.abs(N[n][2] - at[0]), zn = Math.min(...EN.map(zd));
+    const mine = R.units.length === 1 ? EN : EN.filter(n => zd(n) < zn + 0.02);
     const anc = new Set();
     let ring = new Set(mine);
     for (let hop = 0; hop < 2; hop++) { const next = new Set();                  // (a foot under the spar is one hop, its own anchors the next)

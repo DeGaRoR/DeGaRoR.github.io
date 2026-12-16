@@ -1649,6 +1649,7 @@ function refreshUnitParts(P) {
   const sig = units.map((u, i) => unitName(units, i)).join('|');
   if (sig === unitSig) return sig;
   unitSig = sig;
+  CAGE_PARTS.rev = (CAGE_PARTS.rev || 0) + 1;                               // (editor.js partsShown remembers by it)
   for (let i = CAGE_PARTS.length - 1; i >= 0; i--)
     if (CAGE_PARTS[i].generated) { delete partByKey[CAGE_PARTS[i].key]; CAGE_PARTS.splice(i, 1); }
   const E = partByKey.engine;

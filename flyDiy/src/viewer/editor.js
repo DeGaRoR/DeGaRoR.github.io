@@ -619,12 +619,14 @@ function editorInit(api) {
   // and the reason the tree narrows the panel rather than being the only way
   // to reach a row: "we should still have a top layer where everything is
   // visible".
-  // memoised: the answer is the table's SHAPE, which never changes at runtime
-  // (what changes is which of those parts exists, and that is `exists`). Every
-  // tree line asks for it on every build, and a build happens on every pixel of
-  // a slider drag.
-  const shownCache = new Map();
+  // memoised: the answer is the table's SHAPE, which changes only with the
+  // engines (ENGUNITS E0: the units' parts are spliced in, CAGE_PARTS.rev
+  // counts it - a remembered Engine 2 headed the next plane's section).
+  // Every tree line asks for it on every build, and a build happens on every
+  // pixel of a slider drag.
+  const shownCache = new Map(); let shownRev;
   const partsShown = key => {
+    if (PT.CAGE_PARTS.rev !== shownRev) { shownCache.clear(); shownRev = PT.CAGE_PARTS.rev; }
     if (shownCache.has(key)) return shownCache.get(key);
     const p = PT.partByKey[key];
     let out = [];
