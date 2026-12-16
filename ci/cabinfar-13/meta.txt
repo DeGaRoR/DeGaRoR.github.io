@@ -1,7 +1,12 @@
 job: cabinfar-13
 sha: f6d43eee62d0b85c6a4f5910dc6d692d1681079f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+
+[D_look_cub_2026-09-20_corrected]
+start 2026-12-16T11:44:14Z
+cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_lookprobe.js builds/cub_2026-09-20_corrected.json; echo "lookprobe exit $? (124 = a 40 min limit)"
+end 2026-12-16T11:48:48Z rc=0
 
 [s0_build_a13]
 start 2026-12-16T11:35:29Z
