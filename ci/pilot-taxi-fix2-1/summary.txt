@@ -73,3 +73,17 @@ PHASE HOLD t 383 along 110.6 across -0.0 speed 0.27 hdg-off 1 pitch 1.5 thr 0.00
 PHASE ROLL t 385 along 110.5 across -0.0 speed 0.00 hdg-off 1 pitch 1.7 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
 PHASE LIFTOFF t 396 along 261.2 across 0.1 speed 23.54 hdg-off -1 pitch 2.7 thr 1.00 dr 0.16 br [0,null,null] de 0.24
 RESULT ../builds/player/chinook_modified_2026-12-04.json HOME > w11 8/250: LIFTED OFF t 396 prop strike false lowest pitch -1.5 across 0.1 broken 0
+=== 10 Tiger Moth-alike 8/250
+PHASE TAXI t 0 along 1535.6 across 202.4 speed 0.00 hdg-off -96 pitch 8.8 thr 0.00 dr 0.00 br [0,null,null] de 0.02
+PHASE STOP t 224 along 111.4 across -0.0 speed 1.75 hdg-off 0 pitch 9.0 thr 0.00 dr -0.00 br [0.29,null,null] de 0.32
+PHASE HOLD t 224 along 111.0 across -0.0 speed 0.19 hdg-off 0 pitch 8.9 thr 0.00 dr 0.00 br [0.7,null,null] de 0.72
+PHASE LINEUP t 226 along 111.0 across -0.0 speed 0.00 hdg-off 0 pitch 9.0 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 236 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 263 along 126.6 across 1.5 speed 4.54 hdg-off 1 pitch 8.5 thr 0.03 dr -0.03 br [0,null,null] de 0.30
+PHASE HOLD t 265 along 131.6 across 0.9 speed 0.18 hdg-off -160 pitch 8.4 thr 0.00 dr 0.59 br [0.7,null,null] de 0.70
+PHASE LINEUP t 267 along 131.6 across 0.9 speed 0.00 hdg-off -160 pitch 8.5 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 271 along 138.2 across -0.7 speed 3.69 hdg-off 5 pitch 8.5 thr 0.45 dr -0.31 br [0,null,null] de 0.30
+PHASE HOLD t 272 along 141.5 across -0.8 speed 0.19 hdg-off -171 pitch 8.4 thr 0.00 dr 0.58 br [0.7,null,null] de 0.70
+PHASE ROLL t 274 along 141.5 across -0.8 speed 0.00 hdg-off -171 pitch 8.5 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 287 along 310.3 across -0.1 speed 23.90 hdg-off -1 pitch 7.4 thr 1.00 dr -0.09 br [0,null,null] de 0.15
+RESULT ../builds/candidates/tigermoth_2026-10.json HOME > w11 8/250: LIFTED OFF t 287 prop strike false lowest pitch 6.9 across -0.1 broken 0
