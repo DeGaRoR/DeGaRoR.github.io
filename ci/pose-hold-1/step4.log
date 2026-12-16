@@ -1,0 +1,17 @@
+===== 2026-12-16T02:55:54Z (flyDiy/) node tools/_simworker_edges_check.js --builds=cessna
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1688 steps; simw 1690
+    flight 0 (roll-out / worker init): 844 steps, 844 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART
+  main-thread solver steps in the flights: inline 1688, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 1 flights asked (0 inline), legs 1, premises edits 1, world version sent 884 seen 884, wvBad 0, strays 0, the world made in the shed in 8223 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[0,"prop -82.22,607.64","HTL","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  inline at the edit, after:  {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[1.13,"prop -78.22,607.64","WR","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  simw at the edit, before: {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[0,"prop -82.22,607.64","HTL","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  simw at the edit, after:  {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[1.13,"prop -78.22,607.64","WR","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  wall: inline 496 s, simw 481 s; rss 5975 / 7678 MB
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+GATE SIMWORKER-EDGES: FAIL (2)
+===== 2026-12-16T03:12:12Z EXIT 1
