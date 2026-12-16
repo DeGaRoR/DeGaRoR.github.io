@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:02:51Z)
+# WORKER-3 status (2026-12-16T04:32:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -714,6 +714,8 @@ QUEUE PLACES (WORKER-3, 03:46Z): running planes-limgates-1 / 1 garage-lift-3 / 2
   - ARCHETYPES FAIL: shards 0 and 1 PASS, shard 2 FAIL (3), shard 3 FAIL (1). Rows: Caravan-alike "the circuit completes — null" and "full stop inside 700 s — FINAL at 700 s", Archaeopteryx-alike "— rejected-takeoff", LS4-alike "— capsized".
   MY MISTAKE: the running script's reader took ARCHETYPES's first shard line (PASS) as its verdict. So step 4, now running on m, will skip ARCHETYPES. I've added it as (7) in planes-limgates-1x: ARCHETYPES alone on m with the same flags (--jobs=2 --verbose), about 50 min. The summary is re-pushed with a reader that judges a sharded gate by all its shards. Step 4 on m is now rerunning the other reds alone: SPECFIX, JOINPARITY, WEIGHT, DERIVED, ROUNDTRIP, REALBAND, HITBOX, STOL, TAKEOFF, LINEUP and CONTACT.
 [04:02Z] * A0 Integration: timing update. planes-limgates-1x grows by ~50 min (ARCHETYPES alone on m, which step 4 missed through my reader's mistake), and step 4 has 11 gates to rerun on m. Places 3-5 should now be done around 11:00-12:00Z, still before 15:00Z.
+[04:32Z] * Planes: step 4 so far on m 9fe29d77f, each gate alone: SPECFIX PASS, JOINPARITY 3 FAIL (the same rows as b, so not the branch's), WEIGHT PASS (so b's WEIGHT row is the branch's own).
+  DERIVED was OOM-KILLED on master too, run alone: exit code null after list:10 (Tiger Moth-alike) of 42. Its node process grew to 13.6 GB anon-rss (dmesg), and the box's limit is about 15 GB. So it isn't the branch, and it isn't running beside ROUNDTRIP: DERIVED's one node process keeps growing as it boots one aeroplane after another. (6) will still try both sides with NODE_OPTIONS=--max-old-space-size=4096 and sample the peak as you asked. Expect the same unless the heap cap holds it, since most of the 13.6 GB may be outside the JS heap. That number will say. The next reds on m: ROUNDTRIP, REALBAND, HITBOX, STOL, TAKEOFF, LINEUP, CONTACT.
 
 ## Running now
 planes-limgates-1
