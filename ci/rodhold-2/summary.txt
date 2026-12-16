@@ -1,11 +1,15 @@
-rodhold-2: step 2: sheets
+rodhold-2: 1b trial
 A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6
 B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0
 probes: d40b29eda (claude/scratch-pitch-hold), run from the scratchpad; ROD = each side's own <side>/flyDiy/builds/boatlab/rodBoat.json (full path)
 probe _scratch_pitch_hold.js: unchanged
 probe _scratch_water_leg.js: unchanged
+probe _scratch_gust_leg.js: unchanged
+probe _scratch_gust_bar.js: unchanged
 
 NOTE: sheet (d): boomLen 3.82507 gives tailArm 6.499939325 after 1 step(s) (within 6.50 +-0.005)
+NOTE: A0's bar (flydiy-notes/plans/FLOWN-LIMITS-2026-12-16.md, fixed by A0 before any number was in). ALL must hold, calm AND gusts, both sides in: 1. the same outcome on both sides; 2. the largest nose movement and the largest elevator use on 1a at most 1.25 times master, and not growing along the flight; 3. no stall and no water contact that master does not have. One fails, or only one side is in: 1a waits for after the bench.
+NOTE: 1b trial: HEAD wind at100m max - min = 5.08 m/s
 
 == A_calm.log (===== EXIT 0 2026-12-16T08:39:23Z):
 HEAD {"build":"rodBoat.json","order":"SEA,SEA","day":"calm","mass":758.6,"fuelL":25,"Vs":22.25,"VsFlap":19.25,"Vref":null,"margin":null,"tailArm":6.742012175,"cabinH":1.4912373785899447,"flaps":{"to":0.25,"ldg":0.65,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":false}
@@ -23,14 +27,6 @@ LEG {"build":"rodBoat.json","order":"SEA,SEA","day":"calm","mass":754.1,"fuelL":
 HEAD {"build":"rodBoat.json","order":"SEA,SEA","day":"game","mass":754.1,"fuelL":25,"Vs":22.18,"VsFlap":19.04,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0.7,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":false}
 LEG {"build":"rodBoat.json","order":"SEA,SEA","day":"game","mass":754.1,"fuelL":25,"Vs":22.18,"VsFlap":19.04,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0.7,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":false,"byPhase":{"LIFTOFF":{"s":1.1,"elev":[0.194,0.288],"elevPerS":0.755,"pitch":[10.5,11.3]},"CLIMB":{"s":55.9,"elev":[0.125,0.305],"elevPerS":0.999,"pitch":[5.7,10.9]},"CROSSWIND":{"s":38.2,"elev":[0.068,0.258],"elevPerS":1,"pitch":[7.6,10.4]},"DOWNWIND":{"s":13.4,"elev":[-0.239,0.139],"elevPerS":0.411,"pitch":[-3.9,10.2]},"BASE":{"s":47.2,"elev":[-0.053,0.041],"elevPerS":0.104,"pitch":[-4.2,-0.4]},"FINAL":{"s":68.8,"elev":[-0.022,0.18],"elevPerS":0.014,"pitch":[-0.4,8.1]},"FLARE":{"s":5.4,"elev":[-0.02,0.135],"elevPerS":0.108,"pitch":[-0.2,2.3]},"ROLLOUT":{"s":2.2,"elev":[-0.3,0.102],"elevPerS":0.562,"pitch":[3.1,9.6]}},"end":"STOPPED","t":323.5,"lift":{"t":48.8,"ias":25.13,"flap":0.25},"phases":["ROLL@0","LIFTOFF@48.8","CLIMB@57.2","CROSSWIND@113","DOWNWIND@151.3","BASE@164.7","FINAL@211.9","FLARE@280.7","ROLLOUT@286.1","STOPPED@323.5"],"appr":{"technique":"normal","Vref":24.8,"Vbase":24.8,"gust":0,"aimIn":308,"flap":0.7,"len":1500,"surface":4,"runNeed":187,"gs":0.074,"reqGs":0.061,"gsWhy":"type","obst":{"d":600,"h":36.4}},"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.09,"vHi":0.01,"dev":0.08,"sink":0.67,"xt":0.17}},"final":{"n":4128,"ias":24.97,"vs":-1.7,"flap":[0.35,0.7],"ias50":24.78,"flap50":0.7,"s":68.8},"touch":{"t":286.1,"ph":"ROLLOUT","ias":25.25,"vg":25.14,"vs":-1.03,"pitch":1.3,"bank":-0.4,"flap":0.7,"gear":null,"x":73.56836952121084,"z":-3937.9559044453135},"stop":{"t":308.2,"run":208.9},"skips":2,"afterTouch":{"pitchMax":21.4,"pitchMin":0,"bankMax":3.1},"atEnd":{"pitch":2.5,"bank":-1.5,"agl":-0.4},"landing":{"run":219,"sink":1.1,"V":25.3,"offCentre":0.1,"pastAim":43,"k":0,"three":true,"onStrip":true,"tdIn":351,"stopLeft":930},"outcome":"completed","verdicts":["57 vx-climb: ground ahead above the aeroplane — climbing at Vx 26.6 m/s until clear"]}
 
-== sheet_a.log (===== EXIT 0 2026-12-16T08:39:55Z):
-SHEET {"build":"rodBoat.json","mass":758.6,"Vs":22.25,"VsFlap":19.25,"ldg":0.65,"tailArm":6.742012175,"set":null,"hX":6.355,"cabinH":1.491,"margin":0.0012,"cgX":1.2447,"cBar":1.68,"k":1.3}
-
-== sheet_b.log (===== EXIT 0 2026-12-16T08:40:16Z):
-SHEET {"build":"rodBoat.json","mass":758.6,"Vs":22.25,"VsFlap":19.25,"ldg":0.65,"tailArm":6.742012175,"set":"fuselage.tailArm=6.5","hX":6.355,"cabinH":1.491,"margin":0.0012,"cgX":1.2447,"cBar":1.68,"k":1.3}
-
-== sheet_c.log (===== EXIT 0 2026-12-16T08:40:34Z):
-SHEET {"build":"rodBoat.json","mass":756.9,"Vs":22.22,"VsFlap":19.07,"ldg":0.7,"tailArm":6.4998871750000005,"set":"cage.boomLen=3.825","hX":6.113,"cabinH":1.491,"margin":-0.0027,"cgX":1.2306,"cBar":1.68,"k":1.3}
-
-== sheet_d1.log (===== EXIT 0 2026-12-16T08:40:51Z):
-SHEET {"build":"rodBoat.json","mass":756.9,"Vs":22.22,"VsFlap":19.07,"ldg":0.7,"tailArm":6.499939325,"set":"cage.boomLen=3.82507","hX":6.113,"cabinH":1.491,"margin":-0.0027,"cgX":1.2306,"cBar":1.68,"k":1.3}
+== trial_gust.log (===== EXIT 0 2026-12-16T08:44:40Z):
+HEAD {"build":"rodBoat.json","order":"SEA,SEA","wind":{"asked":"6,1.8,30","base":[1.6538,0,5.7676],"gust":1.8,"at100m":{"mean":8.464,"min":6.08,"max":11.16,"upDown":[-0.907,0.891]}},"mass":754.1,"Vs":22.18,"VsFlap":19.04,"tailArm":6.5}
+GUST {"build":"rodBoat.json","order":"SEA,SEA","wind":{"asked":"6,1.8,30","base":[1.6538,0,5.7676],"gust":1.8,"at100m":{"mean":8.464,"min":6.08,"max":11.16,"upDown":[-0.907,0.891]}},"mass":754.1,"Vs":22.18,"VsFlap":19.04,"tailArm":6.5,"end":"timeout","outcome":null,"t":90,"lift":{"t":25.2,"ias":24.01},"touch":null,"stop":null,"phases":["ROLL@0","LIFTOFF@24.3","CLIMB@35","CROSSWIND@90"],"byPhase":{"LIFTOFF":{"s":9.3,"noseRange":11.5,"noseSwing":10.09,"elevRange":0.807,"elevSwing":0.742,"elevMost":0.638,"overStall":1.112},"CLIMB":{"s":55,"noseRange":5.73,"noseSwing":2.78,"elevRange":0.274,"elevSwing":0.147,"elevMost":0.299,"overStall":1.395},"CROSSWIND":{"s":0,"noseRange":0,"noseSwing":0,"elevRange":0,"elevSwing":0,"elevMost":0.078,"overStall":1.642}},"cruise":{"leg":null,"s":0,"short":true},"wetAfterLift":[[25.2,"LIFTOFF","dry"],[26,"LIFTOFF","wet"],[26.5,"LIFTOFF","dry"]],"quality":[["fq.leg",0,"warn"],["fq.att","2 / 12 / 6","pass"],["fq.speed",1.42,"pass"],["fq.stops","0 % / 0 s","pass"]],"landing":null,"verdicts":["40 vx-climb"]}

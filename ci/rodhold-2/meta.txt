@@ -9,3 +9,6 @@ sheet_a.log: 7 s, ===== EXIT 0 2026-12-16T08:39:55Z
 sheet_b.log: 21 s, ===== EXIT 0 2026-12-16T08:40:16Z
 sheet_c.log: 18 s, ===== EXIT 0 2026-12-16T08:40:34Z
 sheet_d1.log: 17 s, ===== EXIT 0 2026-12-16T08:40:51Z
+part2|-|-|08:41:43: the first part was stopped in step 2 (sheet d / scans) for step 1b; its partial sheet and scan logs are removed (redone later)
+A rebuilt for part 2: exit 0
+trial_gust.log: 174 s, ===== EXIT 0 2026-12-16T08:44:40Z
