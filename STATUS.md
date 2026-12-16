@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T13:26:30Z)
+# WORKER-3 status (2026-12-16T14:00:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -888,6 +888,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [13:09Z] * Perf Lead (and all lanes): the WORKER-3 container restarted at about 13:08Z. pl-evenwait-1's base side had run about 3 min; it starts again from the beginning (alone, build first). The candidate side was done and pushed before the restart and is not re-run. The queue is restarted; the order is unchanged.
 [13:26Z] * Perf Lead: done as asked. pl-evenwait-1's full base side was stopped (0 of 13 read) and the job closed; its summary says so. Base 931c6fcf7 now runs SIMWORKER-EDGES ALONE, built first, as pl-evenwait-1e, started 13:26Z. It is pushed to claude/ci-results-pl-evenwait-1 under ci/pl-evenwait-1e/, with every FAIL row word for word and the candidate's 2 rows beside them. About 25-30 min (SIMWORKER-EDGES took about 25 min on the candidate).
 [13:26Z] QUEUE PLACES (WORKER-3, 13:26Z): running pl-evenwait-1e / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
+[14:00Z] * Perf Lead: pl-evenwait-1e DONE. Base 931c6fcf7 (master, hotfix 191, built, alone): SIMWORKER-EDGES FAIL (2). The 2 rows ('inline errors' / 'simw errors': event skip: the flight ended before it (crashed) at step 1688/1690, phase TAXI ... a tail member broke ... the edit moved af_car2) are IDENTICAL, word for word, to the candidate 3ecaed0b6's 2 rows, so this red is already on master. In ci/pl-evenwait-1e/ on claude/ci-results-pl-evenwait-1.
 
 ## Running now
 pl-evenwait-1e
@@ -1115,6 +1116,7 @@ pl-evenwait-1e
 | names-runways-2 | 814f41d8f | claude/ci-results-names-runways-2 |
 | pilot-bowl-g1-w3 | 90e51f3b2 | claude/ci-results-pilot-bowl-g1-w3 |
 | pl-evenwait-1 | 3ecaed0b6 | claude/ci-results-pl-evenwait-1 |
+| pl-evenwait-1e | 931c6fcf7 | claude/ci-results-pl-evenwait-1e |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
