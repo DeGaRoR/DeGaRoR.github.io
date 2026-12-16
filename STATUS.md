@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 08:33Z
+# WORKER-2 status, 2026-12-16 08:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -407,6 +407,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     5. holds A, B and D, then cess and cub on B.
   - Each step is pushed as it ends. Expected done well before 13:00 UTC (14:00 Paris). pl-fcbis-6 waits for it.
 - pilot-least-h1 steps 1 and 2 DONE. store:cub: the same FAIL row on b (c727813c3) and on m (e0218fdc7). MISSIONFEAS: the same 2 FAIL rows (3d) on b and on m, word for word. So the fix adds no red in either. Step 3 started 08:33 on b: DESTTO, ALTIPORT, PILOT, STORY, ONEWAYLAND.
+- ground-refine-1 (* World · map reds) is QUEUED last: R 39c7b9cf5, then M 4b0972afc with R's tool, 4 counts. The ground_surface.js diff was read first. Order at the end: pl-fcbis-6, planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, the deform-ws189 pair, runout-1, reds-derived187-2, ground-refine-1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -421,8 +422,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 8 | deform-ws189-browser | a7d44154d |
 | 9 | deform-ws189-browser-master | c1d0e0def |
 | 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | runout-1 |  |
-| 12 | reds-derived187-2 |  |
+| 11 | ground-refine-1 |  |
+| 12 | runout-1 |  |
+| 13 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
