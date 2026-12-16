@@ -169,7 +169,7 @@ ${patch ? `#define V2_PATCH
 ${pools ? `#define V2_POOLS
   uniform vec4 uSPud, uSPud2;
   uniform vec2 uSNrm;
-  float gV2pool = 0.0;   // the open water's share here: the hook's roughness reads it (glslRough)
+  float gV2pool = 0.0, gV2poolR = 0.05;   // the open water's share here and its roughness: the hook reads them (glslRough)
 ` : ''}  // (the splat's outputs the hook's normal / roughness splices would read: a v2 program has none of those splices)
   // THE FOUR SLOTS of the 2 x 2 kernel (code, weight), in registers: no array written at a computed index
   int gV2k0 = -1, gV2k1 = -1, gV2k2 = -1, gV2k3 = -1;
@@ -330,6 +330,8 @@ ${pools ? `#define V2_POOLS
         float deep = rim > 0.001 ? smoothstep(rim, 1.0, pm) : 1.0;
         col = mix(col, mix(col * uSPud2.z, vec3(0.022, 0.030, 0.034), deep), pm * wp);
         rel = mix(rel, 1.0, pm * deep * wp); gV2pool = pm * deep * wp;
+        // its gloss dulls with the pixel's footprint and is gone in the far tier, as the splat's (its gSRough line): without it a far pond shone sky-blue
+        gV2poolR = mix(clamp(max(0.03, min(1.0, uSFilt.y * sqrt(pixM))), 0.05, 1.0), 1.0, uSDist2.x * smoothstep(uSDist.z, uSDist.w, d));
       } }
 #endif
     // THE MACRO (the splat's: the imagery's colour and brightness wearing the grain, less on a face and on the bank's rock),
@@ -346,9 +348,9 @@ ${pools ? `#define V2_POOLS
   { vec3 gNs = inverseTransformDirection(normalize(vNormal), viewMatrix); gNs *= gNs.y < 0.0 ? -1.0 : 1.0;
     t = v2Ground(t, gNs, gN, can, (gA.b * 255.0 - 128.0) * 4.0, lsd); }
 `;
-  // after roughnessmap_fragment (a Standard ring): the open water's gloss, the splat's 0.03 under its 'sheen' lever (uSNrm.y); '' for a stage without
+  // after roughnessmap_fragment (a Standard ring): the open water's gloss, the splat's 0.03 and its dulling with distance (gV2poolR), under its 'sheen' lever (uSNrm.y); '' for a stage without
   const glslRough = stage => POOLS.includes(stage) ? `
-  if (gV2pool > 0.0) roughnessFactor = mix(roughnessFactor, 1.0 - 0.97 * uSNrm.y, gV2pool);
+  if (gV2pool > 0.0) roughnessFactor = mix(roughnessFactor, 1.0 - (1.0 - gV2poolR) * uSNrm.y, gV2pool);
 ` : '';
   const stageOf = search => { const m = /[?&]ground=v2s(\d+)(?:&|$)/.exec(search || ''); const n = m ? +m[1] : -1; return STAGES.includes(n) ? n : -1; };
   return { NCODE, STAGES, POOLS, uniforms, fill, glslCommon, glslMap, glslRough, stageOf };
