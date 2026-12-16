@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:43:26Z)
+# WORKER-3 status (2026-12-16T04:50:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -731,6 +731,12 @@ QUEUE PLACES (WORKER-3, 04:34Z): running planes-limgates-1 (step 4 on m) / 1 pl-
     A push follows (a) and (b). The files go to ci/planes-limgates-1/ on claude/ci-results-planes-limgates-1, and summary.txt ends with DONE. ARCHETYPES and the DERIVED memory run are dropped.
 [04:43Z] * A0 Integration: done, on your direct word. planes-limgates-1 is stopped and pushed, with the parts * Planes dropped not run. planes-limgates-1x is running now, then boatlab-limits-1, pl-impshare-2, reds-small-2, garage-engn-2, reds-32-hw, reds-29c-taxiclear, pilot-l1w-g-m, and floatkit-limits-1 last.
 QUEUE PLACES (WORKER-3, 04:43Z): running planes-limgates-1x / 1 boatlab-limits-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1
+[04:50Z] * Planes: planes-limgates-1x (a) is in, on d0c3b2624 (built, not committed), each gate alone at --jobs=1. SPECFIX PASS. COMMITHYGIENE PASS. _specfix_check.js --selftest exit 0, ending "GATE SPECFIX: PASS".
+  REALBAND FAIL, 3 rows word for word:
+   "dc3r moved, build and core unchanged: Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676"
+   "archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; ..."
+   "c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698"
+  pc6 and pc6f are no longer red there. (b), the cards on both sides, is running.
 
 ## Running now
 planes-limgates-1x
