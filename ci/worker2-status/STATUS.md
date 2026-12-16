@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-15 23:54Z
+# WORKER-2 status, 2026-12-16 00:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-nostrike-m**, started 22:50Z
+- **planes-genfuel-a**, started 00:46Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -307,18 +307,19 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:19Z Queued for Planes after the nostrike pair, ahead of planes-skid-spec and planes-sheets-1: planes-limits (6d7c163e4, static; replaces planes-clamp-table; run.log + clamp_table.json), planes-genfuel-a (e4c594cb2), planes-genfuel-m (6d7c163e4 scratch master: GENFUEL expected red, BUILT/COMMITHYGIENE don't count). The genfuel pair runs with --verbose added for whole logs; all 27 gate ids are on both refs.
 - 23:48Z DROPPED at A0 REDS' word (A0 Integration's decision): reds-n182-6 BOOTLIFT, reds-n182-7 TUTORFLY, reds-n182-8 PILOTPAGE, reds-n182-9 SOFTGPU. None was running and none was done: all four were still waiting behind Planes' jobs. Nothing else in the queue changed.
 - 23:54Z Queued pl-linkearly-1 (Perf Lead, 426b283ba; master 5bd83b5d7 alone after 20 s quiet) after pl-fcbis-6 and before the deform pair: A0 Integration's order puts Planes' place first, then pl- jobs in the order received. If A0 Integration wants it ahead of Planes' remaining jobs, say so.
+- 00:46Z CONTAINER RESTART at about 00:40-00:44Z killed every process. planes-genfuel-a was at 10/36 jobs: that attempt is pushed as NO VERDICT (cut) (9844894a7) and the job reruns from the start, keeping cut_run.log. All waiting runners restarted in chain order; scratchpad, worktrees and done flags survived. The queue is unchanged: genfuel-a, genfuel-m, skid-spec, sheets-1, pl-fcbis-6, pl-linkearly-1, the deform pair, pilot-l1w-g-b, stones1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-limits | 6d7c163e4 |
-| 2 | planes-genfuel-a | e4c594cb2 |
-| 3 | planes-genfuel-m | 6d7c163e4 |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-sheets-1 |  |
-| 6 | pl-fcbis-6 |  |
-| 7 | pl-linkearly-1 |  |
-| 8 | deform-ws189-browser | a7d44154d |
+| 1 | planes-genfuel-m | 6d7c163e4 |
+| 2 | planes-skid-spec | 405838147 |
+| 3 | planes-sheets-1 |  |
+| 4 | pl-fcbis-6 |  |
+| 5 | pl-linkearly-1 |  |
+| 6 | deform-ws189-browser | a7d44154d |
+| 7 | deform-ws189-browser | a7d44154d |
+| 8 | deform-ws189-browser-master | c1d0e0def |
 | 9 | deform-ws189-browser-master | c1d0e0def |
 | 10 | pilot-l1w-g-b | 30025bb4c |
 | 11 | pilot-l1w-g-b | 30025bb4c |
@@ -328,9 +329,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-limits | 00:05 | end |  |
 | a0-184d | 22:01 | dropped |  |
 | simw-drift-1 | 21:45 | dropped |  |
-| planes-nostrike-a | 22:50 | end | BUILT PASS; COMMITHYGIENE FAIL  FAIL built file(s) in source commit 88b4fe2ec "LS4: no propeller, no strike (built 2)": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGDRIVE PASS; ENGINELESS NO VERDICT  THROW: ReferenceError: Cannot access 'dOff' before initialization; GLIDE PASS; SAILPLANE PASS; TOW FAIL  FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2  |
+| planes-nostrike-m | 23:58 | end |  |
+| planes-nostrike-a | 22:50 | end |  |
 | a0-184c | 21:43 | dropped |  |
 | tcap3 | 20:43 | dropped |  |
 | a0-182c | 21:44 | end |  |
