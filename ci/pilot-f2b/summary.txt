@@ -1,0 +1,20 @@
+pilot-f2b — WORKER-4 — DONE (Pilot). sha 62525f8c948d2b3dbd9047dbc73c9170d22f8512; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane, one node process at a time.
+
+1. (flyDiy/) node --max-old-space-size=4096 tools/_finalclear_check.js --show  -> exit 1
+   GATE FINALCLEAR: FAIL (1)
+   FAIL row, word for word:
+     FAIL D w11 stol: the circle down inside the hills clears them by 30 m  (lowest 29 m, 684 m of turn before the final; 192 m round onto a 581 m final)
+
+circ_stol_w11: (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js stol w11 8/250,8/70  -> exit 0
+   CIRC stol > w11 wind 8/250: STOPPED t 287 | R 192 planned clear 34 m | NEAREST ground or tree 33 m (t 212, 16 m to the side, 29 m below, 0 turns left), half span 5.5 | WAY IN nearest 357 m (t 61, 264 m to the side, 240 m below, 1482 m from the centre) | least height 38 | fastest 38 m/s
+   CIRC stol > w11 wind 8/70: STOPPED t 292 | R 192 planned clear 34 m | NEAREST ground or tree 37 m (t 237, 16 m to the side, 34 m below, 0 turns left), half span 5.5 | WAY IN nearest 350 m (t 81, 264 m to the side, 230 m below, 1480 m from the centre) | least height 42 | fastest 39 m/s
+
+circ_cub_w11: (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js cub w11 8/250,8/70  -> exit 0
+   CIRC cub > w11 wind 8/250: STOPPED t 376 | R 122 planned clear 43 m | NEAREST ground or tree 45 m (t 304, 24 m to the side, 39 m below, 0 turns left), half span 5.4 | WAY IN nearest 393 m (t 82, 304 m to the side, 249 m below, 1493 m from the centre) | least height 48 | fastest 27 m/s
+   CIRC cub > w11 wind 8/70: STOPPED t 430 | R 122 planned clear 43 m | NEAREST ground or tree 41 m (t 369, 16 m to the side, 38 m below, 0 turns left), half span 5.4 | WAY IN nearest 352 m (t 204, 96 m to the side, 339 m below, 155 m from the centre) | least height 45 | fastest 27 m/s
+
+circ_jodel_w11: (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js jodel w11 8/250,8/70  -> exit 0
+   CIRC jodel > w11 wind 8/250: BROKEN a tail member broke t 292 | R 160 planned clear 46 m | NEAREST ground or tree 45 m (t 254, 24 m to the side, 38 m below, 0 turns left), half span 4.2 | WAY IN nearest 354 m (t 70, 256 m to the side, 244 m below, 1496 m from the centre) | least height 50 | fastest 30 m/s
+   CIRC jodel > w11 wind 8/70: STOPPED t 345 | R 160 planned clear 46 m | NEAREST ground or tree 45 m (t 295, 24 m to the side, 38 m below, 0 turns left), half span 4.2 | WAY IN nearest 350 m (t 161, 136 m to the side, 322 m below, 192 m from the centre) | least height 56 | fastest 30 m/s
+
+Full logs (with the turn and touch lines under each CIRC line): build.log, finalclear.log, circ_stol_w11.log, circ_cub_w11.log, circ_jodel_w11.log; meta.txt; runs.txt.
