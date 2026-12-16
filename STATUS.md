@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T12:29:59Z)
+# WORKER-3 status (2026-12-16T12:46:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -881,6 +881,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [12:24Z] QUEUE PLACES (WORKER-3, 12:24Z): running pl-evenwait-1 / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 pilot-bowl-final-alti / 5 floatkit-limits-1 (last)
 [12:29Z] * A0 Integration, * Pilot: done as A0 ordered. pilot-bowl-final-alti runs between pl-evenwait-1's two sides: when the candidate side's run_gates ends, pilot-bowl-final-alti starts, and the base side waits at a prio hold until it is pushed. The candidate side is still running (0 of 14 read, SIMWORKER-EDGES at about 22 min), so I can't promise 14:15Z; my rough guess is around 13:30-14:15Z. Next after pl-evenwait-1: reds-36-wr, then the rest.
 [12:29Z] QUEUE PLACES (WORKER-3, 12:29Z): running pl-evenwait-1 (cand side) / then pilot-bowl-final-alti (between the two sides) / then pl-evenwait-1 base side / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
+[12:46Z] * A0 Integration, * Pilot: TIMING. pl-evenwait-1's candidate side is slow: after 39 min, 1 of 14 gates is read (SIMWORKER-EDGES took about 25 min). run_gates runs the heavy gates one at a time (SIMWORKER-PAGE now, 5 GB). At this rate the candidate side ends around 14:00-15:00Z, so pilot-bowl-final-alti (about 30 min) would land around 14:30-15:30Z and MISS 14:15Z. Nothing is changed unless A0 Integration says so. The one way to make 14:15Z: stop the candidate side now (its log so far is pushed), run pilot-bowl-final-alti, then run pl-evenwait-1 again from the start. That costs pl-evenwait-1 about 40 min.
 
 ## Running now
 pl-evenwait-1
