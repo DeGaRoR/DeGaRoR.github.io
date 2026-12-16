@@ -191,7 +191,8 @@ function checkSpec(label, s, opts) {
       for (const v of vals) {
         if (v == null) continue;
         const hi = ENV_EXCEPT[p] ? ENV_EXCEPT[p](R1) : f.clamp[1];
-        const inside = near(C.genFieldClamp(p, v, R1), v) || (ENV_EXCEPT[p] && v <= hi + 1e-9 && v >= f.clamp[0]);
+        // (LIMITS-UP: a derived value is held to its own bound, `clampAuto`, where a stated one may reach further)
+        const inside = near(C.genFieldClamp(p, v, R1, !!(f.clampAuto && R1.auto && R1.auto[f.auto])), v) || (ENV_EXCEPT[p] && v <= hi + 1e-9 && v >= f.clamp[0]);
         if (!inside) bad.push(p + '=' + v);
       }
     }
@@ -267,6 +268,12 @@ console.log('-- B8 / B9 / B13 --');
   const R = CR['B8 18 m x 2.1 m, xLE 3.0'].R1, E = C.GEN_TAIL_ENVELOPE;
   ok(R.tail.hSpan <= E.hSpan[1] + 1e-9 && R.fuse.tailArm <= ENV_EXCEPT['fuselage.tailArm'](R) + 1e-9 && R.tail.hX <= 9 + 1e-9,
      `B8: the derived tail stays in its envelope (hSpan ${R.tail.hSpan.toFixed(3)}, tailArm ${R.fuse.tailArm.toFixed(3)}, hX ${R.tail.hX.toFixed(3)}; was 4.66 / 8.99)`);
+  // LIMITS-UP (the user, 16 Dec): what the drawing states is flown - the Beaver's arm, cabin and set-back, on a 14.6 m span
+  { const s = D0(); s.wings[0].span = 14.6; Object.assign(s.fuselage, { tailArm: 7.2265 }); Object.assign(s.cabin, { h: 1.638, noseGap: 1.82 });
+    const K = C.resolveSpec(C.clampSpec(s)), K2 = C.resolveSpec(C.clampSpec(JSON.parse(JSON.stringify(K))));
+    ok(near(K.fuse.tailArm, 7.2265) && near(K.cab.h, 1.638) && near(K.cab.noseGap, 1.82) && near(K2.fuse.tailArm, 7.2265) && near(K2.cab.h, 1.638),
+       `LIMITS-UP: a drawn tail arm 7.227 / cabin 1.638 high / set back 1.82 flies as drawn (${K.fuse.tailArm.toFixed(3)} / ${K.cab.h.toFixed(3)} / ${K.cab.noseGap.toFixed(3)}), resolved twice the same`);
+    const F = C.GEN_FIELDS; ok(['cabin.h', 'fuselage.tailArm', 'tail.hX', 'tail.vX'].every(p => F[p].clampAuto && F[p].clampAuto[1] < F[p].clamp[1] && F[p].clamp[1] === F[p].clampBig[1]), 'LIMITS-UP: a derived value keeps its own, nearer bound'); }
   // B9: zero and negative areas
   for (const [k, v, f] of [['Sh', 0], ['Sh', -1], ['Sv', 0], ['Svt', 0, s => { s.tail.type = 'v'; s.tail.hSpan = 2.4; s.tail.hChord = 0.7; }]]) {
     const s = mk(x => { x.tail[k] = v; if (f) f(x); });
