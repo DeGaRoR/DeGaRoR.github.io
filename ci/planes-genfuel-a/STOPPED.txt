@@ -1,0 +1,1 @@
+planes-genfuel-a: STOPPED at 11:26:39Z after 23 min (4 of 36 gate jobs done) so that pilot-set (* Pilot; the ready waits on it, by 14:00Z) could run; NO VERDICT (stopped). The partial log is run_stopped_1126.log. It reruns WHOLE after pl-hullover-1.

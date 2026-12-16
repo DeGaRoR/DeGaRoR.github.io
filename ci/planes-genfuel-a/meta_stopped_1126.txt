@@ -1,7 +1,7 @@
 job: planes-genfuel-a
 ref: e4c594cb23408e7ab5a228a765f208b635dd7049
 sha: e4c594cb23408e7ab5a228a765f208b635dd7049
-start: 2026-12-16T00:05:53Z
+start: 2026-12-16T11:03:41Z
 nproc: 4
 node: v22.23.5
 build: 0 (built output not committed)
