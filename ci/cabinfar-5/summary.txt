@@ -87,3 +87,4 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
 FAIL no tool flies a validated build raw: _cabinfar_check.js, cabin_draws.js
 GATE JOINPARITY: 4 FAIL
 
+cabinfar-5 DONE
