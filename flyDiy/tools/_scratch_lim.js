@@ -10,7 +10,7 @@ if(mode==='cmp'){const m=JSON.parse(fs.readFileSync(out)),a=JSON.parse(fs.readFi
 const C=require('./flight_core.js'),LB=require('./_load_build.js');for(const k of Object.keys(C))if(!(k in global))global[k]=C[k];
 const P=JSON.parse(fs.readFileSync(path.join(R,'builds/lists/plane_lists.json'))).planes,O=JSON.parse(fs.readFileSync(path.join(R,'builds/lists/official_planes.json'))).rows,only=arg?arg.split(',').map(Number):null,res={};
 const r=(v,n)=>typeof v==='number'&&isFinite(v)?+v.toFixed(n):v==null?null:String(v),save=()=>fs.writeFileSync(out,JSON.stringify(res,null,1));
-for(const n of O){if(only&&!only.includes(n))continue;const p=P.find(q=>q.n===n);if(!p||!p.file)continue;const t0=Date.now();
+for(const n of (only||O)){const p=P.find(q=>q.n===n);if(!p||!p.file)continue;const t0=Date.now();
  try{const spec=C.genMigrateSpec(LB.loadBuild(p.file).spec),def=C.buildGen(JSON.parse(JSON.stringify(spec)));
   if(mode==='static'){const s=C.genShakedown(def),S=def.spec;res[n]={name:p.name,mass:r(s.mass,2),cgX:r(s.cgX,4),margin:r(100*s.staticMargin,2),cBar:r(s.cBar,3),Vs:r(s.Vs,3),VsFlap:r(s.VsFlap,3),climb:r(s.climbRate,3),TORun:r(s.TORun,1),LD:r(s.LDbest||s.LD,2),VAppr:r(def.params.ap.VAppr,2),tailArm:r(S.fuse.tailArm,4),cabH:r(S.cab.h,4),noseGap:r(S.cab.noseGap,4),hX:r(S.tail.hX,4),nodes:def.nodes.length,substeps:def.params.substeps,noseOver:String(s.noseOver),onWheels:String(s.onWheels)}}
   else{const W=C.makeWorld(),sim=C.makeSim(def,W);sim.reset(0);for(let i=0;i<600;i++)sim.step(1/60);const ap=C.makePilot(sim,def,W),T=900;let t=0,bad=false,up=0,ph=[],last=null;
