@@ -1,0 +1,46 @@
+pl-foldwarm-3 — WORKER-4 — DONE (Perf Lead). Each side alone, light lane closed, 20 s quiet first; both builds exit 0 (not committed).
+CAND = e8c2d8bf0bcdda9c61400997b6c91ae2e1602811   BASE = 5714c1ee1e6f3133d46c15c690925af4e31b8947 (master hotfix 182c)
+Command on each: (flyDiy/) node tools/build.js && node tools/_roundtrip_check.js --only trips:cub ; then CAND only: node tools/run_gates.js --jobs=2 --only=PROGRAMS,SHADOWSKY,HWCOV,BOOT
+
+LINKS (as asked, first):
+  first 40 frames:  CAND links 0 / 0 / 0   BASE links 3 / 0 / 0
+    CAND: ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+    BASE: FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  roll-out 3 (no change):  CAND links 1   BASE links 2
+    CAND: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    BASE: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+
+CAND: GATE ROUNDTRIP: FAIL (4)
+BASE: GATE ROUNDTRIP: FAIL (5)
+
+ROWS WITH DIFFERENT VERDICTS (name before the numbers; CAND | BASE), each side's full row:
+* the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)
+    CAND ok | BASE FAIL
+    CAND: ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+    BASE: FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+rows only in CAND: 0; rows only in BASE: 0
+
+RED ON BOTH (word for word, CAND then BASE):
+* roll-out 1 after the boot runs NO step and links nothing
+    CAND: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    BASE: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+* roll-out 3 with no change runs NO step and links nothing
+    CAND: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    BASE: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+* no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers
+    CAND: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 19 / 30 / 0 (roll-out 2: the new aeroplane's own))
+    BASE: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 19 / 30 / 0 (roll-out 2: the new aeroplane's own))
+* the physics worker (the default candidate) flew every flight: placed, live, the world version held
+    CAND: FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7810.751802999992,"readyWaitFrames":2})
+    BASE: FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7421.664276000025,"readyWaitFrames":2})
+
+CAND's "made by" / "linked by" lines, whole: none (CAND's first 40 frames print no new programs; BASE prints 3 "made by" lines, under its 'first 40 frames after roll-out 1' row:)
+  BASE: made by: renderer.renderBufferDirect (flight_recorder.js:927:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < SM.render (shadow_near.js:350:71) < sm.render (flight_recorder.js:864:125)
+  BASE: made by: renderer.compile (program_id.js:194:93) < start (shader_warm.js:219:22) < G.settle (shader_warm.js:232:7) < Object.hold (app.js:24548:115)
+  BASE: made by: renderer.compile (program_id.js:194:93) < start (shader_warm.js:219:22) < G.settle (shader_warm.js:232:7) < Object.hold (app.js:24548:115)
+
+OTHER GATES (CAND, cand_gates.log, exit 0):
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE PROGRAMS: PASS
+  GATE SHADOWSKY: PASS
