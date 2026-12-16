@@ -300,6 +300,12 @@ var PROG_WARM = (() => {
       for (const e of pend.values()) if (!e.done && e.now) { G.waitNow += e.now; if (e.g) G.waitGround += e.now; }
       return G;
     };
+    // THE FRAME, AND ONLY THE FRAME (16 Dec): begin() .. flush() is the picture on the screen - a draw left out of it is there in the next
+    //  one. A BAKE between two frames (the room's reflection cube, the floor's contact print, a warm-up) is drawn once and kept: the
+    //  guard left 903 casters out of every face of the boot's cube - a reflection with no shadows - and all 234 out of the floor's
+    //  print. A caller that says begin() has its guard stand down outside it (opt.on reads G.inFrame); a bake links as it always did
+    G.inFrame = false;
+    G.begin = () => { G.inFrame = true; G.heldNow = 0; G.heldGround = 0; G.heldShadow = 0; G.hitNow = 0; };
     const late = now => { for (const e of pend.values()) if (!e.done && e.t && now - e.t > 20000) { e.done = true; G.stats.timedOut++; } };
     // between two drawn frames (a loading screen that waits for links and draws nothing meanwhile): the paced queue goes on, the counts stay
     G.pump = camera => { const now = (typeof performance !== 'undefined' ? performance.now() : Date.now()); late(now); return start(camera, now); };
@@ -312,7 +318,7 @@ var PROG_WARM = (() => {
       if (G.heldNow > 0) { const FRg = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (FRg && FRg.event) FRg.event('guardhold', null, { held: G.heldNow, ground: G.heldGround, hit: G.hitNow, new: newNow.slice() }); }   // (hit: the held draws whose program existed - settle())
       newNow.length = 0;
       G.heldLast = G.heldNow; G.shadowLast = G.heldShadow; G.heldShadow = 0; G.flushes = (G.flushes || 0) + 1;   // LIFT-WHOLE: how many draws the frame just drawn went without (the garage's screen lifts on 0)
-      G.heldNow = 0; G.heldGround = 0; G.hitNow = 0;   // (heldGround: the ground family's held draws - ?holdframe=ground)
+      G.heldNow = 0; G.heldGround = 0; G.hitNow = 0; G.inFrame = false;   // (heldGround: the ground family's held draws - ?holdframe=ground)
       return start(camera, now);   // (what settle() did not start: no hold callback set, or the pace's queue)
     };
     return G;

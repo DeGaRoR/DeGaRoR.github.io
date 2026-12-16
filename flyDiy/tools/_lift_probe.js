@@ -7,8 +7,9 @@
 // one of --threads threads, COMPLETION_STATUS answers false until then, and any other use of an unfinished program WAITS for
 // it, as a real driver does (inside a render that wait is the frame freezing). So the times are the MODEL's - the same for
 // both sides of a comparison, no measure of any card: --link=400 stands for an empty shader store, --link=5 for a filled one.
-// --stuck: the first SHADOW program the garage's guard asks for NEVER finishes (a driver that fails): its status stays false, and a
-//   frame that uses it all the same waits 3 s, once (a driver giving up). --nolimit: the lift's own limit taken away (the control)
+// --stuck: A SHADOW PROGRAM THAT NEVER FINISHES (a driver that fails), planted: a caster is put in the shed as its screen lands whose depth
+//   program no other caster has (a displacement map, which three copies onto the depth material); that program's status stays false, and a frame that uses it all the same
+//   waits 3 s, once (a driver giving up). --nolimit: the lift's own limit taken away (the control)
 //   node tools/_lift_probe.js [--link=400] [--threads=4] [--plane=172|cub] [--query=...] [--lift-only] [--preset=gamer]
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
@@ -36,7 +37,9 @@ async function lift(o) {
   // a held draw by name: its owner, its object and where it hangs, its material, and the pass (no scene = the shadow pass; an override = a bake)
   const nameOf = e => { const up = []; for (let q = e.o; q && up.length < 5; q = q.parent) if (q.name) up.push(q.name); const u = e.m.userData && e.m.userData.progOwner; return (u ? [].concat(u)[0] + ' / ' : '') + (up.join(' < ') || e.o.type) + ' / ' + (e.m.name || e.m.type) + (e.scene ? '' : ' (its shadow)') + (e.o.castShadow ? ' casts' : ''); };
   const tap = (G, where) => { if (!G || G.__tap) return; G.__tap = true; const f = G.flush; G.flush = function () { rows.push({ where, tag, t: P.clock.t, held: G.heldNow, linking: [...G.pend.values()].filter(e => !e.done).length, up: W.BOOT.state !== 'gone' }); if (G.heldNow && W.BOOT.state === 'gone') for (const e of G.pend.values()) if (e.now) { const n = nameOf(e), k = tag + ' ' + where + ' | ' + n, q = who.get(k) || { frames: 0, t0: P.clock.t }; q.frames++; q.t1 = P.clock.t; who.set(k, q); }
-    inFlush = where === 'shed'; try { return f.apply(this, arguments); } finally { inFlush = false; } }; };
+    inFlush = where === 'shed'; try { return f.apply(this, arguments); } finally { inFlush = false; } };
+    // (a loading screen that waits asks for the rest of its programs through pump, not flush)
+    const p0 = G.pump; if (p0) G.pump = function () { inFlush = where === 'shed'; try { return p0.apply(this, arguments); } finally { inFlush = false; } }; };
   await P.until(() => { const L = W.FLYDIY_LINKFRAME; if (L && L.guard) tap(L.guard, 'shed'); if (o.nolimit && W.FLYDIY_LIFT) W.FLYDIY_LIFT.quiet = W.FLYDIY_LIFT.max = W.FLYDIY_LIFT.idleMax = Infinity; if (W.FLYDIY_GUARD) tap(W.FLYDIY_GUARD, 'world'); return !!W.FLYDIY_GUARD; }, 900000);
   await P.until(() => !!(W.FLIGHT_PROBE && W.FLIGHT_PROBE.renderer), 900000);
   { const R = W.FLIGHT_PROBE.renderer(), r0 = R.render; R.render = function () { inR++; try { return r0.apply(this, arguments); } finally { inR--; } }; }
@@ -47,7 +50,10 @@ async function lift(o) {
       maxHeld: Math.max(0, ...A.map(r => r.held)), frozenMs: Math.round(w.reduce((a, x) => a + x.ms, 0)), frozenAfterMs: Math.round(w.filter(x => x.t > tLift).reduce((a, x) => a + x.ms, 0)), frames: A.length, where: A.length ? A[0].where : '-' };
     console.log('   ' + JSON.stringify(R)); return R; };
   const out = { o, steps: [] };
-  const okB = await P.until(() => W.BOOT && W.BOOT.state === 'gone', 1800000), tL = P.clock.t;
+  let put = false; const plant = () => { if (!o.stuck || put || W.BOOT.state !== 'landing') return; const T = W.THREE, S = W.FLIGHT_PROBE.hangarScene(); if (!T || !S) return; put = true;
+    const t = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); t.needsUpdate = true; const m = new T.Mesh(new T.BoxGeometry(0.2, 0.2, 0.2), new T.MeshStandardMaterial({ displacementMap: t, displacementScale: 0.01 }));
+    m.name = 'planted caster'; m.castShadow = true; m.position.set(0, 1, 0); S.add(m); };
+  const okB = await P.until(() => { plant(); return W.BOOT && W.BOOT.state === 'gone'; }, 1800000), tL = P.clock.t;
   await P.until(() => false, 20000); out.boot = read('the boot', 0, tL, true); out.boot.ok = okB; out.steps.push(out.boot); out.lift = W.FLYDIY_LIFT ? W.FLYDIY_LIFT.last : null; out.stuck = o.stuck ? { planted: !!stuckP, usedAfterLiftMs: stuckUsed ? Math.round(stuckUsed - tL) : null } : null; out.links = links;
   console.log('   links so far ' + links + ', the lift\'s wait ' + JSON.stringify(out.lift));
   if (!o.liftOnly) {

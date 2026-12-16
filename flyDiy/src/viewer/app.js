@@ -24413,6 +24413,7 @@
     // out of the shed its static depths are let go
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
+    if (garageGuard && inShed) garageGuard.begin();   // from here to its flush the garage's guard is on: this frame's draws, never a bake's (shader_warm.js)
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
     syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
@@ -24768,7 +24769,7 @@
   //      so nothing lit re-keys (plans/LIGHT-SLOTS-STUDY.md).
   // ?linkguard=0 = (1) and (2) off; ?lightslots=0 = (3) off (GATE LINKFRAME's control: the gate must see the fault it guards).
   garageGuard = (LKF.on && typeof PROG_WARM !== 'undefined' && PROG_WARM.guard && typeof renderer.compileAsync === 'function')
-    ? PROG_WARM.guard(THREE, renderer, { on: () => inGarage && !holdRender && !raBusy, scenes: () => LKF_SC, shadow: () => true, shadowScene: () => hangarScene, kinds: true, pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
+    ? PROG_WARM.guard(THREE, renderer, { on: () => inGarage && !holdRender && !raBusy && !!garageGuard && garageGuard.inFrame, scenes: () => LKF_SC, shadow: () => true, shadowScene: () => hangarScene, kinds: true, pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
   if (typeof window !== 'undefined') window.FLYDIY_LINKFRAME = { guard: garageGuard,
     state: () => ({ on: !!garageGuard, compiles: LKF.compiles, roots: LKF.roots, last: LKF.last, share: LIGHT_SLOTS ? CRAFT_MAX.join(',') : null, over: LSI.over | 0,
                     drawnShed: craftDrawn(garageScene()).join(','), drawnWorld: craftDrawn(scene).join(','),
