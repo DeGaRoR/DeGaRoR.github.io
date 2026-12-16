@@ -46,9 +46,9 @@
           // ...and only where the hit lies INSIDE that pavement's edge (its aPav dE > 0, by the face's barycentrics): its
           // side and its shoulder are the ground's colour at alpha 0-0.35, cut over every other strip (a turnaround's
           // shoulder lies 25 m over 13/31's end - the first cut of this probe read its 8 cm lift as "the surface")
-          const inside = q => { const A = q.object.geometry.attributes.aPav, P = q.object.geometry.attributes.position, f = q.face; if (!A || !f) return true;
+          const inside = q => { const gg = q.object.geometry, P = gg.attributes.position, f = q.face; if (!gg.attributes.aPav || !gg.attributes.aPavT || !f) return true; const A = PAVEMENT.point(gg);
             const a = new THREE.Vector3().fromBufferAttribute(P, f.a), b = new THREE.Vector3().fromBufferAttribute(P, f.b), c = new THREE.Vector3().fromBufferAttribute(P, f.c), w = new THREE.Vector3();
-            THREE.Triangle.getBarycoord(q.point, a, b, c, w); return w.x * A.getZ(f.a) + w.y * A.getZ(f.b) + w.z * A.getZ(f.c) > 0; };
+            THREE.Triangle.getBarycoord(q.point, a, b, c, w); return w.x * A.d(f.a) + w.y * A.d(f.b) + w.z * A.d(f.c) > 0; };
           const hits = rc.intersectObjects(cand, true), pav = hits.filter(q => /^(pavement:|road:|pave:)/.test(q.object.name || '') && inside(q));
           // (G926: in a MERGED pavement mesh the parts are in draw order, so of two hits in one mesh the later triangle is on top)
           const hit = pav.length ? pav.reduce((a, q) => (q.object.renderOrder > a.object.renderOrder || (q.object === a.object && q.faceIndex > a.faceIndex) ? q : a)) : hits[0];
@@ -71,8 +71,8 @@
   // every pavement mesh's lift over terrainH deep inside it (dE > 3 m): 0 when it was built on the sunk patch
   // (sinkD0), its builder's constant lift (5-8 cm) when not
   const lifts = {};
-  sc.traverse(o => { if (!o.isMesh || !/^(pavement:|road:|pave:)/.test(o.name || '')) return; const g = o.geometry, P = g.attributes.position, A = g.attributes.aPav; if (!P || !A) return;
-    const v = []; for (let i = 0; i < P.count; i += 3) if (A.getZ(i) > 3) v.push(P.getY(i) - world.terrainH(P.getX(i), P.getZ(i)));
+  sc.traverse(o => { if (!o.isMesh || !/^(pavement:|road:|pave:)/.test(o.name || '')) return; const g = o.geometry, P = g.attributes.position; if (!P || !g.attributes.aPav || !g.attributes.aPavT) return; const A = PAVEMENT.point(g);
+    const v = []; for (let i = 0; i < P.count; i += 3) if (A.d(i) > 3) v.push(P.getY(i) - world.terrainH(P.getX(i), P.getZ(i)));
     if (v.length) { v.sort((a, b) => a - b); lifts[o.name] = +(1000 * v[v.length >> 1]).toFixed(1); } });
   // the contact shadows (G1002): drawn? how many, how strong
   let contact = null;
