@@ -1,0 +1,33 @@
+== idle builds/candidates/pc6_drafting_2026-11-11.json
+frame 0 t 0.00 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 0:0
+the test crack goes on at frame 70: {"at":1973,"p":[2.8424165825951045e-14,-2.5111889839172363,0.6143986582756042],"n":[3.1797076316463413e-16,-0.3770604963645445,0.9261886320190521],"panes":3,"points":4680,"sheet":"acrylic","sheetIn":true}
+frame 70 t 1.17 cracks drawn 1 (the game's own 0), 0 broken, yields:dents 0:0
+frame 87 t 1.45 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 59:0
+frame 88 t 1.47 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 179:0
+frame 89 t 1.48 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 299:0
+frame 90 t 1.50 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 419:0
+frame 91 t 1.52 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 539:0
+frame 92 t 1.53 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 646:0
+frame 94 t 1.57 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 754:0
+frame 95 t 1.58 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 874:0
+frame 96 t 1.60 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 994:0
+frame 97 t 1.62 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1114:0
+frame 98 t 1.63 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1234:0
+frame 99 t 1.65 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1354:0
+frame 100 t 1.67 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1474:0
+frame 101 t 1.68 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1594:0
+frame 102 t 1.70 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1714:0
+frame 103 t 1.72 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1834:0
+frame 104 t 1.73 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 1954:0
+frame 105 t 1.75 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2074:0
+frame 106 t 1.77 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2194:0
+frame 107 t 1.78 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2314:0
+frame 108 t 1.80 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2434:0
+frame 109 t 1.82 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2554:0
+frame 110 t 1.83 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2594:0
+frame 176 t 2.93 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2626:0
+frame 180 t 3.00 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2652:0
+frame 181 t 3.02 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 2688:0
+flight over: false; page errors other than bakes: 0
+PROBE idle: most cracks 1, at the end 0, VANISHED 87: 1 -> 0 as the record went 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 59:0
+probe idle exit 0 (124 = the 25 min limit)
