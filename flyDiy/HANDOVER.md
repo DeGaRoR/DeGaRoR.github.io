@@ -322219,3 +322219,11 @@ Hotfix 185. The user via A0, 15 Dec: "Trust you on the tree look, roll it in".
   - WORKER-4 on d59bd52bf (day-air changes the air the physics flies in, so a whole circuit was asked): PILOT PASS, its three shards; CLIMATE PASS. TAKEOFF FAIL 1, 'turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end', the same row and numbers on master (WORKER-1).
 - TAXICLEAR, ARCHETYPES, WINGFLEX, MISSIONFEAS, FRAMES and RETRACT were not run again on the joint tree: ws333 passed them on 288999f43 with master's rows only, and nothing else here touches gear, routes or the structure.
 - After the gates only the built files and HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## PLANES-NOSTRIKE (16 Dec 2026): A SAILPLANE'S MISSING PROPELLER STRIKES NOTHING (Planes, claude/ready/planes-nostrike-1, on master e723d4d08)
+
+- The fault: an aeroplane built with no engine keeps its first engine entry, flagged `none`, and the entry keeps its old 1.91 m propeller. Standing on the ground that disc reached into it, so the LS4 was recorded as damaged from its first step ("the propeller struck the ground"), its engine as seized, and no landing of its counted as a clean arrival.
+- 30_solver.js: `def.spec.prop.none` means no propeller. Such an aeroplane records no strike and no nose contact from a disc, and its engine is off and cannot be started. An aeroplane with an engine is untouched: the propeller rows and the drivetrain read the same numbers.
+- No card and no saved file changed. On the official file (builds/candidates/ls4_2026-11.json), standing 5 s: no strike, not damaged, engine off; the Beaver beside it still runs its engine.
+- Gates: ENGINELESS has two new rows (C2: 2 s on the ground, no strike, nothing seized, not damaged; the engine cannot be started, and with an engine it runs), PASS. GLIDE has a new row (ARRIVES: the LS4 lands undamaged).
+- Cloud, both sides (planes-nostrike-a 9013d98c5 / -m 54568cfb1, the same 30_solver.js and GLIDE as here): GLIDE PASS with the fix, and without it red on ARRIVES alone; SAILPLANE, WINCH, DMGDRIVE and BUILT PASS. TOW is red on both sides on its ALTIPORT row and DMGDETERMINISM on both sides on the same rows: neither moves with this change.
