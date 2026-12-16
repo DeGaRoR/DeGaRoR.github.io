@@ -1,0 +1,17 @@
+job defaults-g1 @ 39af55462ef2de3c9b9548e92ff32d0518bf8126 — PARTIAL: GFX PASS; the rest running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+defaults-g1 PARTIAL: GFX done and pushed first, as asked: GATE GFX: PASS. The other 7 gates, then FRAMECOST, then master 9fe29d77f are running/queued.
+Ref 39af55462ef2de3c9b9548e92ff32d0518bf8126 (claude/defaults-1) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id bd965d91d252 (sha256 of the built files in build.txt). The job's command has no --no-build, so run_gates.js rebuilt before each batch; its build line in a_GFX.log names the same id bd965d91d252.
+Run as three batches from flyDiy/ (every named gate runs): a GFX; b MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,UISMOKE; c FRAMECOST (pilot-t42f-td, node only, paused while FRAMECOST runs). Then FRAMECOST + any red on master 9fe29d77f (built files as committed; a build there reproduced them byte for byte, git status clean).
+Batch a: node tools/run_gates.js --jobs=2 --verbose --only=GFX, 01:46:41Z-01:46:43Z, exit 0. GATE GFX: PASS. Full log: a_GFX.log (227 lines).
+
+==== a_GFX ====
+GFX            PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b_gates ====
+(still running)
+
