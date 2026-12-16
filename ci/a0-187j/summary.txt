@@ -1,4 +1,26 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T05:13:30Z: W=$PWD; O=$W/ci/a0-187j; mkdir -p $O; echo "RUN $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,GFX,GARAGEBUGS,ROLLANIM,ENGINELESS"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh a0-187j "grep -c '^GATE [A-Z0-9_-]*: ' $O/gates.log" ) & PW=$!; (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,GFX,GARAGEBUGS,ROLLANIM,ENGINELESS) > $O/gates.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "RUN exit $e, $(( $(date +%s) - st )) s"; exit $e
+a0-187j (A0 Assist): 3edb8d736 (claude/a0-cand-187, its committed built files), no build: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,GFX,GARAGEBUGS,ROLLANIM,ENGINELESS. Full log: gates.log. A gate with no GATE line = NO VERDICT.
 
-# parsed table (ID STATUS | first failing line)
+RUN 3edb8d736 start 05:13:30: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,GFX,GARAGEBUGS,ROLLANIM,ENGINELESS
+RUN exit 0, 634 s
+
+-- a0-187j: gates.log
+GATE ENGINELESS: PASS
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE GFX
+GATE GFX: PASS
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE GARAGEBUGS: PASS
+ENGINELESS PASS   336.5 s
+UISMOKE   PASS   187.6 s
+BOOT      PASS     0.0 s
+GFX       PASS     0.6 s
+ROLLANIM  PASS    43.8 s
+GARAGEBUGS PASS    65.3 s
+BATTERY: PASS
+
+FINISHED
+
+# every FAIL row, word for word
+(none)
