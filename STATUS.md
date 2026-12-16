@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T12:18:37Z
+2026-12-16T12:20:56Z
 RUNNING: deform-bfin-master since 08:52Z (call 4 of 7 since 11:33Z)
 QUEUE PLACES: 1 deform-bfin-master (call 4 of 7) / 2 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 3 rev40-m2 / 4 reds-derived187-4 (A0 REDS; before any reds-full) / 5 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 6 planes-pilot-sheet-2 (* Planes; no hurry)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
-LIGHT: RUNNING pilot-least-old: finalclear since 12:18Z | queue after it: least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-w11-old since 12:20Z (build + _p_w11.js cub w11) | queue after it: pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -49,3 +49,6 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-f2b (light) done: finalclear|exit 1 circ_stol_w11|exit 0 circ_cub_w11|exit 0 circ_jodel_w11|exit 0  -> claude/ci-results-pilot-f2b
 - pilot-f2-fly (light) done: fly_cub_w11_day|exit 0 fly_cub_mn_day|exit 0 fly_cub_w4_day|exit 0 fly_cub_w17_day|exit 0  -> claude/ci-results-pilot-f2-fly
 - pilot-f2-roll (light) done: roll_cub_w11|exit 0  -> claude/ci-results-pilot-f2-roll
+- pilot-least-new (light) done: fly_cub_w4|exit 0 fly_cub_mn|exit 0 fly_c172_w8|exit 0 finalclear|exit 1 fly_cub_w17|exit 0 onewayland|exit 0  -> claude/ci-results-pilot-least-new
+- pilot-least-old (light) done: finalclear|exit 1  -> claude/ci-results-pilot-least-old
+- pilot-finals (light) done: ground|exit 0 sweep|exit 0 fly_cub|exit 0 (fly c172, fly stol dropped) -> claude/ci-results-pilot-finals
