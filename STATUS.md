@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T02:35:36Z
+# WORKER-1 status, 2026-12-16T02:37:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
@@ -315,6 +316,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:16Z 16 Dec: stones2 DONE, claude/ci-results-stones2 c263dff8b (partial dd6078bd5). b 9d1297407 (built, 9 gates --jobs=1, 1426 s): PASS MATLIB, PROGRAMS, PAVEMENT, STRIPINC, STRIPWORKER, FADES, WORLDRENDER, COMMITHYGIENE; FAIL FRAMECOST (16). m 9fe29d77f (hotfix 184b): FRAMECOST FAIL (16). BY NAME: b ONLY none, m ONLY none: the same 16 rows with the same numbers (the garage boot counters, cub and cessna, as on gtrio4). MATLIB's 3 / SELF-TEST 3 lines all ok (strip stones: materials 19 -> 1, meshes 186 -> 17, draws 344 -> 26; 1820 stones batched; SELF-TEST 3 turns red). Next: garage-lightcount-2 started 02:13:47.
 - 02:20Z 16 Dec: RECEIVED a0-185dm1 (A0 Assist; a landing waits): side m only, 5bd83b5d7 (master, hotfix 184, built, no build): run_gates --no-build --jobs=2 --verbose --only=TAKEOFF. STARTED NOW as a lane beside garage-lightcount-2 (a 3-5 h count with no timing; 11 GB free), rather than waiting for it to end. FAIL rows word for word; cut or no GATE line = NO VERDICT.
 - 02:26Z 16 Dec: a0-185dm1 DONE (lane), claude/ci-results-a0-185dm1 722838e22: m 5bd83b5d7, TAKEOFF FAIL (1) in 528 s: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end (the same row and numbers as pilot-t42f-m1 on 2d66eb3ff). garage-lightcount-2 runs on.
+- 02:32Z 16 Dec: RECEIVED garage-lightcount-3 (Garage): dbef158d5 (claude/wip/lightcount-probe-3), build first (not committed), then 2 runs of _lightcount_probe.js --visit at 8192 MB, one after the other, no time limit, each pushed: --query=cubelean=1 -> lc_cubelean.log; --query=cubelean=1&probepad=1&cubepad=1 -> lc_cubepad.log. QUEUED right after garage-lightcount-2, as Garage asks: that puts it ahead of boat121-1 and garage-cam-3, which A0 Integration ordered right after lightcount-2; Garage expects under 20 min a run, so about 40 min. A0 Integration: say if boat121-1 should go first.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
