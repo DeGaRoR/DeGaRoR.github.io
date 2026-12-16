@@ -1,7 +1,7 @@
 job: cabinfar-11
 sha: 442f28fc57e280fb3f31febda74e99023e1932b0 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-16T08:27:16Z
@@ -37,4 +37,9 @@ end 2026-12-16T09:14:54Z rc=1
 start 2026-12-16T08:59:37Z
 cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL
 end 2026-12-16T09:09:33Z rc=0
+
+[s2_JOINPARITY]
+start 2026-12-16T09:14:57Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=JOINPARITY
+end 2026-12-16T09:17:50Z rc=1
 
