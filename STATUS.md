@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T09:59:08Z
+2026-12-16T09:59:32Z
 RUNNING: deform-bfin-master since 08:52Z (call 1 of 7 since 08:52Z)
 QUEUE PLACES: 1 deform-bfin-master / 2 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 3 rev40-m2 / 4 reds-derived187-4 (A0 REDS; before any reds-full) / 5 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 6 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build) / 7 planes-pilot-sheet-2 (* Planes; no hurry)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-circ-new (setup + build) since 09:59Z | queue after it: pilot-circ-new rest / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-circ-new: circ_cub_w11_a since 09:59Z | queue after it: pilot-circ-new rest / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
