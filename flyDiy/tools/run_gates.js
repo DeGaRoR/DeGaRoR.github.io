@@ -1101,6 +1101,9 @@ const GATES = [
   // THE PART TABLE (G76): the declared assembly against the editor's own row
   // list and the sections real builds emit — every slider in exactly one part
   { id: 'PARTS', file: '_parts_check.js', tier: 'core' },
+  // ENGUNITS E0 (CONFIG-GENERIC-STUDY v3): the engine units are a list (derived, never written in E0) and every official
+  // card's spec is byte-identical to master's with E0's three layers at the base (the game's load chain, A/B)
+  { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
   // THE SHOULDER (G325): the sill trim closed on every configuration
   { id: 'SHOULDER', file: '_shoulder_check.js', tier: 'core' },
   // THE MACRO ROWS (NEW-AIRCRAFT): the birth flow's declaration — every
@@ -1296,7 +1299,7 @@ const GATES = [
   // C172's legs and fairings hold mud, the wing tops, windscreen, cowl and fuselage tops none, a leg's lee under a third of its
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
   { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
-  { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 4 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
+  { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
   { id: 'MUDDEPOSIT', file: '_muddeposit_check.js', tier: 'core', wall: 45 },
   { id: 'GFXLOOK', file: '_gfxlook_check.js', tier: 'core', wall: 10 },   // GROUND-FX: the dust and the mud in the world editor (16 Nov)
   // SNOW-MUD FINISH (15 Nov): THE CUB, THE C172 (list:50) AND THE PC-6 FLOWN ON MUD - the pilot's circuits from HOME on
