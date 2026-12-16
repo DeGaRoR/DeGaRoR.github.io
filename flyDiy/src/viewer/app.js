@@ -273,6 +273,8 @@
   // dots of water (water.js); ?mirdots=0 turns both off, ?mirown=0 own (and so dots). The node page keeps them off (its gates' numbers unchanged)
   if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !/[?&]mirdots=0(?:&|$)/.test(location.search || '')) {
     const own0 = /[?&]mirown=0(?:&|$)/.test(location.search || ''); window.WATER.mirror.own = !own0; window.WATER.mirror.dots = !own0; }
+  // HULL-OVER (16 Dec): the aeroplane's own reflection only where the drawn water can show it (water.js hullWet); ?hullover=0 as before
+  if (typeof window !== 'undefined' && window.WATER && window.WATER.hull && /[?&]hullover=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')) window.WATER.hull.overBox = true;
   // MIR-OVER (16 Dec): 'a few dots' asks whether the eye or the aeroplane is over the lake itself, not inside its bounding box; ?mirover=0 the box, as before
   if (typeof window !== 'undefined' && window.WATER && window.WATER.mirror && /[?&]mirover=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')) window.WATER.mirror.overBox = true;
   const GF_DEFAULT = REAL_PAGE && !!renderer && typeof renderer.compileAsync === 'function' && !LABQ('boot=loadfirst');
@@ -23401,7 +23403,8 @@
       mode: 'auto', cap: 60, legacy: RIG && !FORCE,
       acc: 0, lastT: 0, due: 0, dt: 1 / 60, steps: 1, t0: 0,
       iv: [], work: [], hist: [], strikes: 0, goods: 0, trial: null, holdUp: 0, trials: 0, upT: -1e9, lastWork: 0,
-      stats: { down: 0, up: 0, trialsFailed: 0, guarded: 0, cut: 0, stalls: 0 },
+      stats: { down: 0, up: 0, trialsFailed: 0, guarded: 0, cut: 0, stalls: 0, even: 0 },
+      even: !!(W.location && /[?&]evenwait=1(&|$)/.test(W.location.search || '')), tick: 0, refT: 0,   // EVEN-WAIT (below)
       hiddenT: -1, frz: { n: 0, maxMs: 0, lastT: 0, away: 0 },   // G620: the freezes the readout keeps; the page's last hidden moment
       // the guard's readings (G612): a solver step (ms), the frame less its solver (ms), the last frame's solver;
       // the dilation's window (sim s and wall s, decaying over a second) and the sim time the guard let go
@@ -23470,7 +23473,8 @@
     function frame(ts) {
       if (P.legacy || typeof ts !== 'number') { P.dt = 1 / 60; P.steps = 1; return P; }
       const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), iv = cap ? 1000 / cap : 0;   // STEADY-20: the even 20 under the 30 (above)
-      if (iv && P.lastT && ts < P.due - 2) return null;
+      if (P.even && P.refT) { const g = ts - P.refT; P.refT = 0; if (g > 3 && g < 40) P.tick = P.tick ? P.tick + 0.1 * (g - P.tick) : g; }
+      if (iv && P.lastT && ts < P.due - 2) { P.refT = ts; return null; }
       const dms = P.lastT ? ts - P.lastT : 1000 / 60;
       if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
       const hadT = P.lastT > 0;
@@ -23517,6 +23521,18 @@
       }
       if (hadT) steadyTick(ts, dms);
       return P;
+    }
+    // EVEN-WAIT (perf lead, 16 Dec 2026; ?evenwait=1, off by default): THE LIMITER'S OWN LATE FRAMES. A frame whose work takes 17-31 ms
+    // has the browser's next refresh the moment it ends, off the screen's grid (+25 ms, say); frame() refuses it (33.3 not reached) and
+    // the one after comes a whole refresh later, at +42: late, with the page idle between (9 late gaps in 10 of the 16 Dec logs, Gamer
+    // low over the forest and from the seat; a short gap pays it back, so the mean says 30). After a refused refresh, the ms to wait by a
+    // timer instead, or -1: the next refresh is in time (a screen whose refreshes fit the cap is never touched), or the cap is 60. The
+    // refresh's length is learned from a refused one to the next (P.tick), where the page did nothing between
+    function waitMs(now) {
+      if (!P.even || P.legacy || !P.lastT) return -1;
+      const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), left = P.due - now;
+      if (!(cap && cap <= 30 && left > 0 && P.refT && P.tick && P.refT + P.tick - P.due > 5)) return -1;
+      P.refT = 0; return left;   // (a timed frame follows: the gap to the next refresh is its work, not the screen's)
     }
     // the sim is not running (the shed, a pause): nothing is owed across the gap
     function hold() { P.acc = 0; }
@@ -23573,7 +23589,7 @@
     // G820 (C1c): under the physics worker (app.js PACE.worker = SIMW.perf) the clock's readings are the WORKER'S: it
     // owns the sim's time, its step's cost and its dilation (ARCH §2.3) - the page's own are what its frames owed
     const wk = () => { const f = api.worker; const w = f ? f() : null; return w && w.live ? w : null; };
-    const api = { frame, hold, end, set, tellScale, worker: null,
+    const api = { frame, waitMs, evenWait: on => { if (on != null) { P.even = !!on; P.refT = 0; P.tick = 0; } return P.even; }, evened: () => { P.stats.even++; }, hold, end, set, tellScale, worker: null,
       steady: on => { ST.on = !!on; if (!ST.on) { ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; P.due = 0; } return ST.on; },   // STEADY-20: the menu's row
       recent: () => (P.legacy ? null : P.hist.slice()),   // the RENDERED frames' intervals (ms), for the menu's readout - freezes included (G620)
       freezes: () => ({ n: P.frz.n, maxMs: P.frz.maxMs, agoS: P.frz.n ? (performance.now() - P.frz.lastT) / 1000 : null, away: P.frz.away }),   // G620: the stalls of 250 ms or more, kept
@@ -23825,11 +23841,18 @@
       finally { startLoop(); }
     };
   }
-  function loop(ts) {
-    requestAnimationFrame(loop);
+  let evenT = 0;   // EVEN-WAIT: the timer a refused refresh left (PACE.waitMs)
+  function loop(ts, timed) {
+    if (timed !== true) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
     POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
     const pc = PACE.frame(ts);
-    if (!pc) return;                   // the cap: this refresh is not ours
+    if (!pc) {                         // the cap: this refresh is not ours
+      const left = evenT ? -1 : PACE.waitMs(perfNow());
+      if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) loop(perfNow(), true); }, Math.max(0, left - 1));
+      return;
+    }
+    if (evenT) { clearTimeout(evenT); evenT = 0; }   // (a refresh came in time after all)
+    if (timed === true) PACE.evened();
     if (FR) FR.begin(ts, pc);          // G620: the flight recorder's row for this frame
     const fdt = pc.dt, tLoop0 = perfNow();
     let physMs = 0, simDt = 0, ran = 0;
@@ -24214,7 +24237,7 @@
       if (WATER.proto && WATER.proto.hull && WATER.hullRender) {
         let hy = WF.waterDrawY ? WF.waterDrawY(cgM[0], cgM[2]) : null;
         if (hy == null && WF.waterDrawY) hy = WF.waterDrawY(camera.position.x, camera.position.z);
-        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { hideMaterials: wDrops, model: model && model.grp });
+        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { overAt: WF.overWaterDraw || null, hideMaterials: wDrops, model: model && model.grp });
       }
     }
     if (FR) FR.lap(FR.S.mirror);
