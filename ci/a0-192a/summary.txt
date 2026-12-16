@@ -1,0 +1,50 @@
+a0-192a — WORKER-4 — DONE (* A0 Assist). b = 4e2a8f71191b43da4703fbdb428a77e2fe292496 (claude/a0-cand-192src), built here: build exit 0 (not committed, not pushed).
+Run between deform-bfin-master's call 2 and call 3 (a0- jobs first). Step 1 beside the light lane; steps 2-4 alone (light lane closed), 20 s quiet before each.
+
+1. (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,ASSETS,PROGRAMS,MATLIB,SHADOWSKY,HWCOV,FLIGHTREC  -> exit 0
+   GATE FLIGHTREC: PASS
+   GATE UISMOKE: PASS
+   GATE BOOT: PASS
+   GATE HWCOV: PASS
+   GATE PROGRAMS: PASS
+   GATE SHADOWSKY: PASS
+   GATE ASSETS: PASS
+   GATE MATLIB: PASS
+   no FAIL row.
+
+2. FRAMECOST alone: node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST  -> exit 1
+   GATE FRAMECOST: FAIL (16)
+   compared with a0-189b's cmp_FRAMECOST.txt (16 rows) by name AND number: the same 16 rows, word for word; none only here, none only there.
+   The 16 rows:
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+3. ROUNDTRIP alone: node tools/_roundtrip_check.js --only trips:cub  -> exit 1
+   GATE ROUNDTRIP: FAIL (2)
+   links, first 40 frames: ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+   FAIL rows (the 2 known ones), word for word:
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+
+4. SHEDSHADOW alone: node tools/run_gates.js --no-build --jobs=1 --verbose --only=SHEDSHADOW  -> exit 1
+   GATE SHEDSHADOW: 2 FAIL
+   FAIL rows (the 2 known rows, both number 9), word for word:
+     FAIL 9 the glass pass: what no pane shows left out of the transmission target  [0 -> 0 draws (skipped 0, 0 panes, why "no glass")]
+     FAIL 9 the outdoors still drawn into the target (the sky, the field through the door)  [0 draws]
+
+No red beside the known ones: nothing run on m (b77882efe).
+Full logs: b_build.log, b_step1.log, b_FRAMECOST.log, b_ROUNDTRIP.log, b_SHEDSHADOW.log; meta.txt; runs.txt.
