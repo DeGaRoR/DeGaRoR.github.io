@@ -3,3 +3,4 @@ step1|exit 1|79dcde033|node tools/_simworker_edges_check.js --builds=cessna
 step2|running since 2026-12-16T08:18:54Z
 step2|exit 0|79dcde033|node tools/_wip/cars_study.js . study.json
 step3|running since 2026-12-16T08:21:06Z
+step3|exit 0|79dcde033|node tools/_simworker_edges_check.js --builds=cub
