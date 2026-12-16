@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T05:08:15Z)
+# WORKER-3 status (2026-12-16T05:24:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -761,6 +761,18 @@ QUEUE PLACES (WORKER-3, 05:06Z): running boatlab-limits-1 / 1 pilot-least-g2 / 2
   - fourBare 14.2 s @ 34.1 | 996 | FLIES
   - pushAft: turned over at settle (CAPSIZED) | 774 | settle, take-off
   Side B (master) is flying now. Details are in the A/*.fly.json files on claude/ci-results-boatlab-limits-1.
+[05:24Z] * Planes · seaplanes: boatlab-limits-1 DONE and PUSHED (claude/ci-results-boatlab-limits-1; summary.txt starts with DONE). BOATLAB PASS on both sides, 78 ok / 0 failed each. B (master 9fe29d77f) against A (7cdaea7e5), airborne s:
+  - aftBlade 36.8 (A 37.2)
+  - seawind 41.6 (A 43.2)
+  - pylonTractor 25.5 (25.6)
+  - be103: none on both (take-off)
+  - tandem 25.6 (25.6)
+  - rodBoat 41.5 (A 45.3; gross 754 vs 759 kg)
+  - twoStep 25.7 (25.9)
+  - fourBare 14.2 (14.2)
+  - pushAft: CAPSIZED at settle on both
+  The gross masses are within 5 kg, and the verdicts are the same on every boat.
+QUEUE PLACES (WORKER-3, 05:24Z): running pilot-least-g2 / 1 pl-mirover-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 floatkit-limits-1
 
 ## Running now
 boatlab-limits-1
@@ -978,6 +990,7 @@ boatlab-limits-1
 | a0-185b | d59bd52bf | claude/ci-results-a0-185b |
 | planes-limgates-1 | 7cdaea7e5 | claude/ci-results-planes-limgates-1 |
 | planes-limgates-1x | d0c3b2624 | claude/ci-results-planes-limgates-1x |
+| boatlab-limits-1 | 7cdaea7e5 | claude/ci-results-boatlab-limits-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
