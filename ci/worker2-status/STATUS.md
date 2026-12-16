@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 05:09Z
+# WORKER-2 status, 2026-12-16 05:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -342,28 +342,33 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - Every gate red on b then runs alone on m (3edb8d736, not built). b's FAIL rows are compared with m's by check name, with the numbers.
   - For ROUNDTRIP, the rows only b has are listed apart.
   - m has no GAUGECULL gate, so GAUGECULL is ENV on m if it is red on b.
+- a0-188b (* A0 Assist) REPLACES a0-188a, which is DROPPED and was never started. It sits in the same place: right after a0-ls4 and its DERIVED run, before pilot-least-g1. stones186 and crash186 are DROPPED: a0-188b covers them, and their owner agrees.
+  - b is 5de31b73c, built here.
+  - Step 1 runs 15 gates with --jobs=2: BOOT, UISMOKE, GFX, PROGRAMS, MATLIB, WORLDRENDER, LAWN, COVER, FADES, PAVEMENT, GAUGECULL, DMGINST, COOL, PANEL and JOINPARITY.
+  - Step 2 runs FRAMECOST alone on b, then alone on m (3edb8d736, not built). b is then rebuilt.
+  - Step 3 runs ROUNDTRIP alone.
+  - Step 4 runs every other gate red on b alone on m, compared by check name. m has no GAUGECULL, so it is ENV there.
+  - Order now: a0-ls4 (TOW on m, then DERIVED), a0-188b, pilot-least-g1, pl-fcbis-6, then the rest.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-ls4-derived |  |
-| 2 | a0-188a |  |
+| 2 | a0-188b |  |
 | 3 | pilot-least-g1 |  |
-| 4 | stones186 |  |
-| 5 | crash186 |  |
-| 6 | pl-fcbis-6 |  |
-| 7 | planes-dc3-1 |  |
-| 8 | rodhold-1 |  |
-| 9 | planes-genfuel-a | e4c594cb2 |
-| 10 | planes-genfuel-m | 6d7c163e4 |
-| 11 | planes-skid-spec | 405838147 |
-| 12 | planes-sheets-1 |  |
-| 13 | deform-ws189-browser | a7d44154d |
-| 14 | deform-ws189-browser | a7d44154d |
-| 15 | deform-ws189-browser-master | c1d0e0def |
-| 16 | deform-ws189-browser-master | c1d0e0def |
-| 17 | edges-hand-1 |  |
-| 18 | edges-hand-1 |  |
+| 4 | pl-fcbis-6 |  |
+| 5 | planes-dc3-1 |  |
+| 6 | rodhold-1 |  |
+| 7 | planes-genfuel-a | e4c594cb2 |
+| 8 | planes-genfuel-m | 6d7c163e4 |
+| 9 | planes-skid-spec | 405838147 |
+| 10 | planes-sheets-1 |  |
+| 11 | deform-ws189-browser | a7d44154d |
+| 12 | deform-ws189-browser | a7d44154d |
+| 13 | deform-ws189-browser-master | c1d0e0def |
+| 14 | deform-ws189-browser-master | c1d0e0def |
+| 15 | edges-hand-1 |  |
+| 16 | edges-hand-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
