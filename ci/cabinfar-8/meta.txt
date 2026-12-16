@@ -1,0 +1,10 @@
+job: cabinfar-8
+sha: acbfbfba6b4947433d9468c6c7525127ace9f9cc (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: GATE CABINFAR: PASS
+
+[s1_cabinfar]
+start 2026-12-16T05:15:18Z
+cmd: cd flyDiy && node tools/_cabinfar_check.js
+end 2026-12-16T05:28:19Z rc=0
+
