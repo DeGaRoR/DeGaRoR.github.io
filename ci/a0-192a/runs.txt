@@ -1,2 +1,3 @@
 build|===== build exit 0
 1 step1|exit 0|node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,ASSETS,PROGRAMS,MATLIB,SHADOWSKY,HWCOV,FLIGHTREC
+2 FRAMECOST|exit 1|node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
