@@ -584,7 +584,7 @@ const PAVEMENT = (() => {
   const SIDE = { grid: 2, over: 0.01, cap: 0.5, flat: 0.03 };
   function sideOver(pos, U, V, nU, halfW, o) {
     const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
-    const h = (i, j) => { const k = i * 1048576 + j; let y = M.get(k); if (y === undefined) { y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };
+    const h = (i, j) => { const k = i * 1048576 + j; let y = M.get(k); if (y === undefined) { if (o.latticeAt) y = o.latticeAt(i, j); if (y === undefined) y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };   // (latticeAt: the same heights, where the house worker has just read them for the patch)
     const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
       return u + w <= 1 ? h(i, j) * (1 - u - w) + h(i + 1, j) * u + h(i, j + 1) * w : h(i + 1, j + 1) * (u + w - 1) + h(i + 1, j) * (1 - w) + h(i, j + 1) * (1 - u); };
     const Y = (i, j) => pos[(i * nV + j) * 3 + 1], S = i => i * nV * 4, e0 = out.indexOf(false), e1 = nV - 1 - e0;   // the edge rows: 0..e0 and e1..nV-1 are the border's
