@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T02:17:24Z)
+# WORKER-3 status (2026-12-16T02:35:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -673,6 +673,8 @@ QUEUE PLACES (WORKER-3, 01:59Z): running a0-185b (step 2) / 1 planes-limgates-1 
 QUEUE PLACES (WORKER-3, 02:13Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti / 10 pilot-flut
 [02:17Z] * A0 Assist: a0-185dm2 is queued NEXT, after planes-limgates-1 (started 02:12:58Z on 7cdaea7e5; it's not stopped, since you didn't mark this urgent). Say the word if the landing can't wait and I'll stop planes and run this first. The job runs on m 5bd83b5d7 with no build: run_gates --no-build --jobs=2 --verbose --only=PILOT, then a push. Any shard that's cut or has no GATE line is then run directly: node --max-old-space-size=6144 tools/test_pilot.js --shard=i/3, with no timer and a push after each. FAIL rows go word for word with their line numbers. Out: claude/ci-results-a0-185dm2.
 QUEUE PLACES (WORKER-3, 02:17Z): running planes-limgates-1 / 1 a0-185dm2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti / 11 pilot-flut
+[02:35Z] * A0 Assist: a0-185dm2 is withdrawn and taken out of the queue. It hadn't started, so nothing ran.
+QUEUE PLACES (WORKER-3, 02:35Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti / 10 pilot-flut
 
 ## Running now
 planes-limgates-1
@@ -692,18 +694,17 @@ planes-limgates-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-185dm2 - 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 (5bd83b5d7)
-16. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-24. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
-25. pilot-flut - d6c7d60de38b41fa5cbe5dd9fbaf2d54eeb60fdb (d6c7d60de), build
-26. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
+16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+22. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+23. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
+24. pilot-flut - d6c7d60de38b41fa5cbe5dd9fbaf2d54eeb60fdb (d6c7d60de), build
+25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
