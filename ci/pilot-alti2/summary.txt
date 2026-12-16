@@ -1,0 +1,5 @@
+pilot-alti2 — WORKER-4 — DONE
+ref 8d16d2a76cfe2c0c1cac7f138e63d027012ccd02, no build
+cmd (repo root): node --max-old-space-size=4096 flyDiy/tools/_p_alti2.js flyDiy/tools D2 150 > run.log 2>&1   -> exit 0 (03:45Z-03:48:47Z)
+no GATE line (a run, not a gate). Last output line, word for word:
+D2 | END NOT airborne at 150 s
