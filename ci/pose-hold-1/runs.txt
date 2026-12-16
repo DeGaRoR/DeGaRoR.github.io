@@ -12,3 +12,4 @@ step6|running since 04:12:38Z on 39d454efe (no output yet past the header: the c
 step6|exit 0|39d454efe|node tools/_simworker_edges_check.js --builds=cub
 step7|running since 2026-12-16T04:29:16Z on 39d454efe
 step7|exit 1|39d454efe|node tools/run_gates.js --no-build --verbose --only=DMGWRECK,DMGSETTLE,DMGGLASS,DMGSKIN,DMGHEAL,DMGLOOK,POSEHIDDEN,POSEBACK,RECDIVERGE --jobs=1
+step7_master|done|e723d4d08
