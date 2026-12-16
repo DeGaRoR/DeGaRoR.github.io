@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-16T08:13:51Z
+2026-12-16T08:14:16Z
 RUNNING: edges-hand-2 since 07:57Z (step 1 since 07:57Z)
-QUEUE PLACES: 1 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 2 pl-shedsh-1 (Perf Lead: SHEDSHADOW on 008d91cf1 and d3951ddab) / 3 planes-pilot-sheet-1 / 4 deform-bfin-master / 5 rev40-m2 / 6 reds-derived187-4 (A0 REDS; end of queue, before any reds-full)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
+QUEUE PLACES: 1 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 2 pl-foldwarm-5 (Perf Lead: 33649566d, roundtrip + 6 gates; replaces pl-shedsh-1, DROPPED by the owner before it started) / 3 planes-pilot-sheet-1 / 4 deform-bfin-master / 5 rev40-m2 / 6 reds-derived187-4 (A0 REDS; end of queue, before any reds-full)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING pilot-w8-live: fly_c172_w8_away since 08:13Z | queue after it: pilot-w8-live / pilot-bowl6 (build, 5 steps) / least-new cub w17 / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
