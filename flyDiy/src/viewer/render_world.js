@@ -4684,6 +4684,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const IMP_SHARE = !(typeof location !== 'undefined' && /[?&]impshare=0(?:&|$)/.test(location.search || ''));
     IMPA.sheets = 0; IMPA.sheet = [];
     IMPA.sheetOf = l => (IMPA.sheet[l] === undefined ? l : IMPA.sheet[l]);
+    // IMP-SHARE: the cones' own sheets (four) are not baked where no cone is ever drawn (WS-171: the browser, GATE NOCONES) - a
+    // refused atlas, as one whose maps are out: its material draws nothing
+    const noConeSheet = () => (HOSTB && IMP_SHARE) ? { cy: 0, diam: 1, tex: null, nrm: null, layer: -1, refused: true } : null;
     // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
     // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
     // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
@@ -6225,9 +6228,6 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // 900 m — and a brown trunk cannot ride a per-species tint anyway.
     const impQuadW = impQuad(CHW);
     // one atlas per SERIES per side: the far band of a dead tree is a dead tree
-    // IMP-SHARE: the cones' own sheets (four) are not baked where no cone is ever drawn (WS-171: the browser, GATE NOCONES) - a
-    // refused atlas, as one whose maps are out: its material draws nothing
-    const noConeSheet = () => (HOSTB && IMP_SHARE) ? { cy: 0, diam: 1, tex: null, nrm: null, layer: -1, refused: true } : null;
     const impMatsFor = (P, fallbackGeo) => {
       const srcs = P ? P.series.map(S => S.parts) : [fallbackGeo];
       return srcs.map((src, si) => {
