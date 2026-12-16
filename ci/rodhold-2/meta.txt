@@ -1,0 +1,7 @@
+job: rodhold-2 (* Planes · seaplanes)
+node v22.23.5; nproc 4
+A build exit 0
+B_day.log: 638 s, ===== EXIT 0 2026-12-16T08:29:53Z
+A_day.log: 672 s, ===== EXIT 0 2026-12-16T08:30:27Z
+A_calm.log: 536 s, ===== EXIT 0 2026-12-16T08:39:23Z
+B_calm.log: 559 s, ===== EXIT 0 2026-12-16T08:39:46Z
