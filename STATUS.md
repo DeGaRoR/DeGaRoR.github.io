@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 05:03Z
+# WORKER-2 status, 2026-12-16 05:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -330,28 +330,33 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - step 2: FRAMECOST alone;
   - step 3 (stones186 only): FRAMECOST on master 008d91cf1 with no build. crash186 dropped DMGSCAR (step 1) and its master step 3; its list is LAWN,COVER,GFX,COMMITHYGIENE, and its summary still carries stones186's master FRAMECOST.
   - Each step is pushed as it ends, and the summary lists every FAIL row and ends with "<id> DONE".
+- NEW ORDER (A0 Integration, 16 Dec 05:07). a0-ls4 first: step 4 is TOW on m, then DERIVED run directly. After it:
+  1. pilot-least-g1: replaces pilot-l1w-g-b, which is DROPPED. 37972fc95 is built from sources, and each gate runs alone and is pushed as it ends: PILOT, ALTIPORT, DESTTO, STORY, MISSIONFEAS, ONEWAYLAND. The red gates then run on master 008d91cf1 in m/.
+  2. stones186.
+  3. crash186.
+  4. pl-fcbis-6.
+  5. Then, as they stand: planes-dc3-1, rodhold-1, planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, the deform-ws189 pair, edges-hand-1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-ls4-derived |  |
-| 2 | planes-dc3-1 |  |
-| 3 | rodhold-1 |  |
-| 4 | planes-genfuel-a | e4c594cb2 |
-| 5 | planes-genfuel-m | 6d7c163e4 |
-| 6 | planes-skid-spec | 405838147 |
-| 7 | planes-sheets-1 |  |
-| 8 | pl-fcbis-6 |  |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | pilot-l1w-g-b | 30025bb4c |
-| 14 | pilot-l1w-g-b | 30025bb4c |
-| 15 | edges-hand-1 |  |
+| 2 | pilot-least-g1 |  |
+| 3 | stones186 |  |
+| 4 | crash186 |  |
+| 5 | pl-fcbis-6 |  |
+| 6 | planes-dc3-1 |  |
+| 7 | rodhold-1 |  |
+| 8 | planes-genfuel-a | e4c594cb2 |
+| 9 | planes-genfuel-m | 6d7c163e4 |
+| 10 | planes-skid-spec | 405838147 |
+| 11 | planes-sheets-1 |  |
+| 12 | deform-ws189-browser | a7d44154d |
+| 13 | deform-ws189-browser | a7d44154d |
+| 14 | deform-ws189-browser-master | c1d0e0def |
+| 15 | deform-ws189-browser-master | c1d0e0def |
 | 16 | edges-hand-1 |  |
-| 17 | crash186 |  |
-| 18 | stones186 |  |
+| 17 | edges-hand-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
