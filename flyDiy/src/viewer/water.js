@@ -385,7 +385,7 @@ const WATER = (() => {
         transformed.y += wh;
         vWP = vec3(wp0.x, wp0.y + wh, wp0.z); vWP0 = wp0; vWBody = aWater;`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + GLSL_FRAG_PARS + STAR_PARS() + '\n#ifdef W_DOTS\nuniform vec4 uWDots;\n#endif\n')
+      .replace('#include <common>', '#include <common>\n' + GLSL_FRAG_PARS + STAR_PARS() + '\n#ifdef W_DOTS\nuniform vec4 uWDots;\n#endif\n#ifdef W_FARPACE\nuniform float uWFarD;\n#endif\n')
       // the body colour: the column's own colour rising with depth, times what the surface lets in
       .replace('#include <map_fragment>', `
         int wB = int(vWBody.x + 0.5);
@@ -399,6 +399,9 @@ const WATER = (() => {
         if (uWDryG.z > 0.5 && wDryIn(vWP)) discard;          // WS-181: no water inside a flying boat's hull
         #ifdef W_DOTS
         if (uWDots.z > 0.5 && ((int(gl_FragCoord.x) + int(gl_FragCoord.y) * int(uWDots.y)) % int(uWDots.z) != int(uWDots.x) || abs(vWP0.y - uWDots.w) > 3.0)) discard;
+        #endif
+        #ifdef W_FARPACE
+        if (uWFarD > 0.0 && (distance(vWP0, cameraPosition) > uWFarD || abs(vWP0.y - uWMirror4.w) > 3.0)) discard;
         #endif
         vec2 wF = wField(vWP.xz);
         float wD = wDepth(wF, wB);
@@ -1250,6 +1253,9 @@ const WATER = (() => {
     // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
+    // farPace (?mirfar=1, or ?mirfar=<K in %>; World, 16 Dec 2026; OFF by default, needs pace and dots): the pace's limit by the DISTANCE OF THE NEAREST
+    // WATER IN VIEW instead of the eye's height, where that is more - THE WATER IS FAR, below. farK: its share (0 = paceK)
+    farPace: false, farK: 0, keptFar: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
@@ -1262,6 +1268,8 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
+    const qf = /[?&]mirfar=([0-9.]+)(?:&|$)/.exec(S);
+    if (qf && +qf[1] > 0) { MIR.farPace = true; if (+qf[1] !== 1) MIR.farK = +qf[1] / 100; }
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
@@ -1306,6 +1314,7 @@ const WATER = (() => {
       if (seen.issued[f] > 0) break;
       seen.lastAnswered = f; seen.mask = seen.any[f] | 0; if (seen.any[f]) seen.lastTrue = f;
       if (MIR.dots && f > seen.base) dotsStep(!!(seen.mask & 16));
+      if (MIR.farPace) farStep(f, !!(seen.mask & 32), f > seen.base);
       delete seen.issued[f]; delete seen.any[f];
     }
   }
@@ -1378,6 +1387,46 @@ const WATER = (() => {
     gl.endQuery(gl.ANY_SAMPLES_PASSED); col.setMask(true); un.setValue(gl, 'uWDots', U.uWDots.value);
     return q;
   }
+  // THE WATER IS FAR (?mirfar=1; World for PERF-LEAD, 16 Dec 2026). 60 m over a forest at 50 m/s, one lake far off in 1 to 2 % of the picture: the
+  // scene was drawn again in 80 % of the frames, 6 to 7 ms of GPU each at 5K on a 3080. ?mirpace keeps a capture while the eye has moved less than
+  // 0.5 % of its HEIGHT, the distance of the nearest water there can be: 0.3 m there, and a frame moves it 1.7 m. What the rule bounds is an angle: a
+  // capture taken m metres away shows the reflection at a water pixel d metres off turned by m / d at most (the capture is read through its own
+  // view-projection, so the water itself stays in place). So the same limit holds with d the nearest water that is IN VIEW, however low the eye.
+  // That distance is asked, not guessed: the water is drawn once more with no colour, only where it is nearer than D and can read the capture
+  // (after its own draw, so the trees and the hills hide what they hide). No pixel = all of it is farther than D. D is what keeping 1, 2 or 3 frames needs
+  // at this speed, one a frame in turn. The share of the picture is NOT asked: the dots' grid answers yes from some 0.3 % up, 1 % and 50 % alike.
+  // As before: over the water (no question, no longer hold), near it (a pixel nearer than D), in a turn (the guard band's rule, untouched), after a
+  // cut, with no answer or an old one. The capture itself is the same: its size, what is in it, its weight. At most paceMax, as ?mirpace
+  const FAR = { ask: null, asked: {}, no: [null, null, null, null], prev: null, at: 0, step: 0, lv: 0 }, FAR_OLD = 8;
+  function farReset() { FAR.no = [null, null, null, null]; FAR.prev = null; FAR.step = 0; }
+  // farStep(f, hit, good): frame f's answer. A yes at D takes the longer distances' word back too
+  function farStep(f, hit, good) {
+    const A = FAR.asked[f]; delete FAR.asked[f]; if (!A || !good) return;
+    if (hit || A.bad || !A.n) { for (let l = A.lv; l < 4; l++) FAR.no[l] = null; } else FAR.no[A.lv] = A;
+  }
+  // farFrame(pos, eyeAgl, waterY): the question of the frame about to be drawn; returns the distance the nearest water in view is known to be past (0: not known)
+  function farFrame(pos, eyeAgl, waterY) {
+    const F = FAR, K = MIR.farK || MIR.paceK, P = F.at === seen.frame - 1 ? F.prev : null, top = Math.max(1, Math.min(3, MIR.paceMax - 1)); F.prev = [pos.x, pos.y, pos.z]; F.at = seen.frame; F.ask = null;   // (frames without a capture wanted do not come here: the step starts over)
+    if (!MIR.farPace || !DOTS_PROG || !MIR.dots || DOTS.over || MIR.waterD === 0 || !P) return 0;
+    const st = Math.hypot(pos.x - P[0], pos.y - P[1], pos.z - P[2]); F.step += (st - F.step) * 0.3;
+    let best = 0; for (let l = 1; l <= top; l++) { const n = F.no[l]; if (!n) continue;
+      if (seen.frame - n.f > FAR_OLD || Math.abs(n.plane - waterY) > 0.05) { F.no[l] = null; continue; }
+      best = Math.max(best, n.d - Math.hypot(pos.x - n.x, pos.y - n.y, pos.z - n.z)); }
+    F.lv = F.no[top] ? top : F.lv <= 1 ? top : F.lv - 1;
+    const d = 1.15 * F.lv * Math.max(st, F.step) / K;   // (and 15 % over: the frames the answer takes, a step longer than the last)
+    if (st > 0.02 && d > eyeAgl) { F.ask = { f: seen.frame, lv: F.lv, d, x: pos.x, y: pos.y, z: pos.z, plane: waterY, n: 0, bad: false }; F.asked[seen.frame] = F.ask; }
+    return best;
+  }
+  // farDraw(...): the question itself, as dotsGrid's draw
+  function farDraw(renderer, geometry, material, group) {
+    const gl = timer.gl, P = renderer.properties && renderer.properties.get(material).currentProgram, ix = geometry.index; if (!P || !ix) return null;
+    const dr = geometry.drawRange, a0 = Math.max(dr.start, group ? group.start : 0), a1 = Math.min(ix.count, dr.start + dr.count, group ? group.start + group.count : Infinity); if (!(a1 > a0)) return null;
+    const un = P.getUniforms(), q = gl.createQuery(), A = ix.array, col = renderer.state.buffers.color;
+    un.setValue(gl, 'uWFarD', FAR.ask.d); col.setMask(false); gl.beginQuery(gl.ANY_SAMPLES_PASSED, q);
+    gl.drawElements(gl.TRIANGLES, a1 - a0, A.BYTES_PER_ELEMENT === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, a0 * A.BYTES_PER_ELEMENT);
+    gl.endQuery(gl.ANY_SAMPLES_PASSED); col.setMask(true); un.setValue(gl, 'uWFarD', 0);
+    return q;
+  }
   // dotsFrame(): the dissolve's step; true = the capture is wanted
   function dotsFrame() {
     const D = DOTS, dt = Math.max(0, Math.min(0.1, MIR.t - D.t)); D.t = MIR.t; D.dt = dt;
@@ -1391,7 +1440,7 @@ const WATER = (() => {
     ownGroups(MIR.planeT === null ? waterY : MIR.planeT);
     const P = OWN.prev, cut = !P || Math.hypot(pos.x - P[0], pos.y - P[1], pos.z - P[2]) > MIR.jumpM || 2 * Math.acos(Math.min(1, Math.abs(q.x * P[3] + q.y * P[4] + q.z * P[5] + q.w * P[6]))) > MIR.jumpDeg * Math.PI / 180;
     OWN.prev = [pos.x, pos.y, pos.z, q.x, q.y, q.z, q.w];
-    if (cut) { seen.base = seen.frame; MIR.ownOff = false; OWN.back = -1e9; dotsReset(); }
+    if (cut) { seen.base = seen.frame; MIR.ownOff = false; OWN.back = -1e9; dotsReset(); farReset(); }
     const any = waterSeen();   // (the poll and the frame's count, as without the switch)
     if (!dotsFrame() && (MIR.last || MIR.ownOff)) { MIR.dotsSkip++; MIR.ownOff = true; return false; }
     if ((!MIR.last && !MIR.ownOff) || (any && (!seenOk() || seenDoubt() || ownNeed(seen.mask, waterY)))) {   // (no last one: a new exposure, the mirror just on - at once, as without the switch)
@@ -1536,12 +1585,12 @@ const WATER = (() => {
     const pos = camera.position, q = camera.quaternion;
     if (live && MIR.own) { if (!ownFrame(pos, q, waterY)) { if (MIR.ownOff) U.uWMirror4.value.x = 0; return false; } }   // (?mirown=1)
     else { MIR.ownK = 1; const vis = live ? waterSeen() : true; if (live && MIR.last && !vis) { MIR.skipped++; return false; } }
-    const wK = MIR.w * MIR.ownK;
+    const wK = MIR.w * MIR.ownK, farD = live && MIR.own && MIR.farPace ? farFrame(pos, eyeAgl, waterY) : 0;
     let due = live || !MIR.last;
     // (PERF-LEAD LAB, ?mirpace) the live capture KEPT while the eye has barely moved for its height: the weight still follows every frame
     if (live && MIR.pace && MIR.last && MIR.rt) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
-      if (++MIR.paceN < MIR.paceMax && moved <= eyeAgl * MIR.paceK && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { U.uWMirror4.value.x = wK; MIR.kept++; return false; }
+      if (++MIR.paceN < MIR.paceMax && (moved <= eyeAgl * MIR.paceK || moved <= farD * (MIR.farK || MIR.paceK)) && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { if (moved > eyeAgl * MIR.paceK) MIR.keptFar++; U.uWMirror4.value.x = wK; MIR.kept++; return false; }
     }
     if (!due && MIR.last) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
@@ -1846,9 +1895,11 @@ const WATER = (() => {
       // (PERF-1 P1: the timer on the frames the flight recorder gives the subsystems - FLIGHT_REC.gpuMay)
       if (!timer.on || !timer.ext || !(typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) return; q = timer.gl.createQuery(); timer.gl.beginQuery(timer.ext.TIME_ELAPSED_EXT, q); };
     mesh.onAfterRender = (r3, s3, c3, g3, m3, group) => {
-      const ask = oq && DOTS_PROG && MIR.dots && MIR.own && m3 === mat && !!(seen.mask & 15);
+      const wet = !!oq, ask = oq && DOTS_PROG && MIR.dots && MIR.own && m3 === mat && !!(seen.mask & 15);
       if (oq) { const gl = timer.gl; gl.endQuery(ot); seen.pending.push({ q: oq, f: seen.frame, k: ok }); seen.issued[seen.frame] = (seen.issued[seen.frame] || 0) + 1; oq = null; }
       if (ask) { const d = dotsGrid(r3, g3, m3, group); if (d) { seen.pending.push({ q: d, f: seen.frame, k: 16 }); seen.issued[seen.frame]++; } }
+      // (?mirfar) every water of the frame is asked, or the frame says nothing: a frame's 'no' must speak for all of them
+      const FA = FAR.ask; if (wet && FA && FA.f === seen.frame) { const d = m3 === mat ? farDraw(r3, g3, m3, group) : null; if (d) { FA.n++; seen.pending.push({ q: d, f: seen.frame, k: 32 }); seen.issued[seen.frame]++; } else FA.bad = true; }
       if (!q) return; timer.gl.endQuery(timer.ext.TIME_ELAPSED_EXT); timer.pending.push({ q, f: timer.frame }); timer.issued[timer.frame] = (timer.issued[timer.frame] || 0) + 1; q = null; };
     return mesh;
   }
@@ -1881,6 +1932,7 @@ const WATER = (() => {
     if (DOTS_PROG === null) DOTS_PROG = !!MIR.dots;
     if (DOTS_PROG) U.uWDots = { value: new THREE.Vector4() };   // (0 = the water's own draw)
     if (DOTS_PROG) mat.defines = Object.assign(mat.defines || {}, { W_DOTS: '' });   // (the grid's test under #ifdef W_DOTS: a define is in the program's cache key, nothing interpolated - GATE WATER)
+    if (DOTS_PROG && MIR.farPace) { U.uWFarD = { value: 0 }; mat.defines.W_FARPACE = ''; }   // (?mirfar: the distance's test, only on a page that asks for it: the live program is unchanged)
     if (PROTO.hull) mat.defines = Object.assign(mat.defines || {}, { W_HULL: '' });   // (G2839: the default - its sampler fits the program: it linked and drew under ?wrefl=ring in every round)   // (G2831 prototype b: the hull's sampler and block exist only under ?wrefl=b / bc - the program's sampler budget)
     if (THREE.DataTexture) U.uWDetail.value = makeTile(THREE);
     U.uWDetailK.value.w = tile ? tile.userData.bake.w : 1;
@@ -2276,7 +2328,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, farWater: FAR, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;

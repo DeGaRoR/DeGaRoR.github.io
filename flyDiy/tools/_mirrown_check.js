@@ -18,6 +18,8 @@
 //      flicker in between; over the water the switch does nothing; every change is a dissolve
 //   8. A LAKE'S BOX IS NOT THE LAKE (16 Dec; ?mirover=0 off) - The Pass's strip lies on dry land inside the box of a lake 175 m below: told so, a few
 //      dots let the mirror go there, over the lake itself nothing changes; and Jolene's own lakes say where that is
+//   9. THE WATER IS FAR (World, 16 Dec; ?mirfar=1, off) - the capture kept a few frames where the nearest water in view is far, by the angle ?mirpace
+//      already allows: never a wider one; near water, over it, in a turn and after a cut, frame for frame as without the switch
 //
 // node tools/_mirrown_check.js
 'use strict';
@@ -160,6 +162,48 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     let lake = 0, kept = 0, dry = 0, boxes = 0; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue; boxes++; const o = F.overWaterDraw(x, z); if (sd(x, z) > 0) { lake++; if (o) kept++; } else if (!o) dry++; }
     verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`); }
   verdict(/over: wOver/.test(ap) && /mirover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.mirror\.overBox = true/.test(ap) && W.mirror.overBox === false, 'the page hands the answer over (?mirover=0: the box, as before)'); }
+{ // 9: THE WATER IS FAR. The stub answers the question as the card would: is there a pixel of water, in view and within the plane's reach, nearer than D
+  const REACH3 = 3, mk = (src, q) => { const had = global.location; global.location = { search: q }; try { return load(src.replace(/require\('\.\//g, "require('../src/viewer/")); } finally { if (had === undefined) delete global.location; else global.location = had; } };
+  // fly(D, frames): frames = [{ eye, yaw, under, over, w: [{ d, y, s }] }]: the waters in view, d the distance of the nearest pixel, s the share of the picture
+  const run = (D, F, opt) => { opt = opt || {}; const M = D.mirror, U9 = { far: 0, z: 0 }; Object.assign(D.seen, { ok: null, frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, mask: 0 }); let caps = 0, now = [];
+    gl.TRIANGLES = 4; gl.UNSIGNED_INT = 5125; gl.UNSIGNED_SHORT = 5123; let asks = 0;
+    gl.drawElements = () => { const reach = now.filter(q => Math.abs(q.y - D.mirror.plane) < REACH3); if (U9.far > 0) { asks++; gl.q.r = reach.some(q => q.d < U9.far); } else gl.q.r = reach.some(q => q.s >= 0.002); };
+    const P = { getUniforms: () => ({ setValue: (g, n, v) => { if (n === 'uWFarD') U9.far = v; } }) };
+    const R = { capabilities: {}, shadowMap: { autoUpdate: true }, info: { render: { calls: 0 } }, autoClear: true, getContext: () => gl, getDrawingBufferSize: v => v.set(5120, 1440), getRenderTarget: () => null, setRenderTarget: () => {}, properties: { get: () => ({ currentProgram: P }) },
+      state: { buffers: { color: { setMask: v => { R.mask = v; } } } }, getClearColor: c => c, getClearAlpha: () => 1, setClearColor: () => {}, clear: () => {}, render: () => { if (M.capturing) caps++; } };
+    D.make(THREE); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 2, 1, 2, 3, 1]);
+    const lakes = new THREE.Mesh(g, D.material()); D.watch(lakes, R, 'lakes'); D.setLakeMesh(lakes, [{ x0: 0, x1: 50, z0: 0, z1: 50, y: 28.65 }]); const brook = new THREE.Object3D(); D.watch(brook, R);
+    M.own = M.dots = M.pace = true; D.set({ mirror: 'live' }); D.mirrorOff(); if (D.farWater) { D.farWater.asked = {}; D.farWater.no = [null, null, null, null]; D.farWater.prev = null; }
+    const cam = new THREE.PerspectiveCamera(46, 32 / 9, 0.5, 60000), S = new THREE.Scene(), o = []; let last = null;
+    for (const q of F) { now = q.w; clock += DT; cam.position.set(...q.eye); cam.rotation.set(0, q.yaw || 0, 0); cam.updateMatrixWorld(true); M.waterD = q.over ? 0 : 400; const c = caps; D.mirrorRender(THREE, R, S, cam, q.under, { over: !!q.over });
+      const cap = caps > c; if (cap) last = { eye: q.eye, yaw: q.yaw || 0 };
+      for (const h of (g.groups.length ? g.groups : [null])) { lakes.onBeforeRender(R, S, cam, g, D.material(), h); gl.q.r = now.length > 0; lakes.onAfterRender(R, S, cam, g, D.material(), h); gl.q = null; }
+      if (opt.brook) { const other = {}; brook.onBeforeRender(R, S, cam, g, other, null); gl.q.r = false; brook.onAfterRender(R, S, cam, g, other, null); gl.q = null; }
+      const near = Math.min(Infinity, ...now.filter(v => Math.abs(v.y - M.plane) < REACH3).map(v => v.d)), moved = last ? Math.hypot(...q.eye.map((v, i) => v - last.eye[i])) : 0;
+      o.push({ cap, w: D.uniforms.uWMirror4.value.x, near, moved, turned: last ? Math.abs((q.yaw || 0) - last.yaw) : 0, ang: cap ? 0 : moved / Math.max(near, 1e-9), agl: q.eye[1] - M.plane, margin: M.last ? M.last.margin : 0 }); }
+    o.asks = asks; o.clean = U9.far === 0 && (asks === 0 || R.mask === true); return o; };
+  const on = mk(SRC, '?mirdots=1&mirpace=1&mirfar=1'), off = mk(SRC, '?mirdots=1&mirpace=1'), V = 50 * DT / 1000, K = on.mirror.paceK, LEVEL = 28.65, H = LEVEL + 60;
+  verdict(W.mirror.farPace === false && off.mirror.farPace === false && on.mirror.farPace === true && on.mirror.paceK === off.mirror.paceK && on.mirror.paceMax === off.mirror.paceMax && on.mirror.res === off.mirror.res, 'mirfar is off unless the page asks for it, and changes neither the pace nor the capture\'s size');
+  // the straight flight past a lake of 1.5 % of the picture whose nearest pixel stays d metres off (the first 60 frames over it: the plane is adopted)
+  const past = (d, n, more) => Array.from({ length: n + 60 }, (_, i) => Object.assign({ eye: [i * V, H, 0], under: i < 60 ? LEVEL : null, over: i < 60, w: [{ d: i < 60 ? 60 : typeof d === 'function' ? d(i - 60) : d, y: LEVEL, s: 0.015 }] }, more ? more(i) : {}));
+  const n = o => o.slice(90).filter(v => v.cap).length, share = o => n(o) / (o.length - 90), same = (a, b) => a.every((v, i) => v.cap === b[i].cap && Math.abs(v.w - b[i].w) < 1e-9);
+  const D9 = [200, 300, 400, 800, 1200, 3000].map(d => [d, share(run(off, past(d, 600))), share(run(on, past(d, 600)))]);
+  verdict(D9.every(q => q[1] === 1) && D9[0][2] === 1 && D9[1][2] === 1 && Math.abs(D9[2][2] - 1 / 2) < 0.02 && Math.abs(D9[3][2] - 1 / 3) < 0.02 && Math.abs(D9[4][2] - 1 / 4) < 0.02 && Math.abs(D9[5][2] - 1 / 4) < 0.02,
+    `60 m up at 50 m/s, a lake in 1.5 % of the picture, [its nearest pixel in m, share of frames captured without, with the switch]: ${JSON.stringify(D9.map(q => [q[0], +q[1].toFixed(2), +q[2].toFixed(2)]))}`);
+  // the bound: random flights, the lake nearing and going, another coming into view: no kept frame past the angle (a water come into view counts from its 9th frame: the answers' way and the turn of the questions)
+  const law = D => { let seed = 11, worst = 0, kept = 0, late = 0; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let k = 0; k < 12; k++) { let d = 400 + rnd() * 2000, vd = 0, b = null, x = 0, v = V; const F = []; for (let i = 0; i < 1500; i++) { if (rnd() < 0.02) vd = (rnd() - 0.5) * 2 * V; if (rnd() < 0.01) v = V * (0.3 + rnd()); d = Math.max(60, d + Math.max(-v, Math.min(v, vd))); if (rnd() < 0.02) b = b ? null : { d: 80 + rnd() * 1500, y: LEVEL, s: 0.01, at: i };
+        x += v; F.push({ eye: [x, H, 0], under: i < 60 ? LEVEL : null, over: i < 60, b: b ? i - b.at : 99, w: [{ d, y: LEVEL, s: 0.015 }].concat(b ? [b] : []) }); }
+      run(D, F).forEach((q, i) => { if (i < 90 || q.cap || q.moved <= q.agl * K) return; kept++; if (F[i].b < 9) { if (q.ang > K) late++; } else worst = Math.max(worst, q.ang); }); } return { worst, kept, late }; };
+  const L9 = law(on); verdict(L9.kept > 5000 && L9.worst <= K, `the picture's angle: ${L9.kept} frames kept for the distance, the widest ${(100 * L9.worst).toFixed(3)} % of the distance to the nearest water, the limit ${100 * K} %; ${L9.late} past it in the first 8 frames of a water come into view`);
+  const deaf = mk(SRC.replace('if (hit || A.bad || !A.n)', 'if (A.bad || !A.n)'), '?mirdots=1&mirpace=1&mirfar=1'), C9 = law(deaf); verdict(C9.worst > 2 * K, `the control: deaf to the near water's yes, the widest is ${(100 * C9.worst).toFixed(1)} %`);
+  const near = past(i => 150 + 100 * Math.sin(i / 40), 900), over = past(3000, 600, () => ({ under: LEVEL, over: true })), so = [run(on, near), run(off, near), run(on, over), run(off, over)];
+  verdict(same(so[0], so[1]) && same(so[2], so[3]) && so[2].asks === 0, `near water (50 to 250 m) and over it: frame for frame as without the switch (${n(so[0])} and ${n(so[2])} captures; over the water nothing is asked: ${so[2].asks})`);
+  const cutF = past(3000, 600, i => i >= 400 ? { eye: [i * V + 900, H, 0], w: [{ d: 90, y: LEVEL, s: 0.2 }] } : {}), cu = run(on, cutF); verdict(cu.slice(400).every(v => v.cap), `a cut to a place beside the water: captured at once and every frame (${cu.slice(400).filter(v => v.cap).length} of ${cu.length - 400})`);
+  const turn = past(3000, 900, i => ({ yaw: i < 100 ? 0 : (i - 100) * 0.02 })), tu = run(on, turn), bad = tu.filter(v => !v.cap && v.turned > 0.8 * v.margin + 1e-9).length; verdict(bad === 0 && tu.slice(150).filter(v => !v.cap).length > 100, `a turn of 34 deg/s: ${bad} frames kept past 0.8 of the guard band (${tu.slice(150).filter(v => !v.cap).length} kept inside it)`);
+  const other = run(on, past(3000, 600), { brook: true }); verdict(share(other) === 1, 'a water the question cannot be put to is in the frame: captured every frame');
+  const defs = D => Object.keys(D.material().defines || {}).sort().join(); verdict(!/W_FARPACE/.test(defs(off)) && /W_FARPACE/.test(defs(on)) && /#ifdef W_FARPACE\n[^\n]*uWFarD > 0\.0[^\n]*discard;\n\s*#endif/.test(SRC) && so.every(v => v.clean), `the test is in the water's program only with the switch (defines ${defs(off)} | ${defs(on)}); colour mask and uniform put back`);
+}
 performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
