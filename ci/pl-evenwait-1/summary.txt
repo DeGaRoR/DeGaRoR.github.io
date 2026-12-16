@@ -49,3 +49,5 @@ COMMITHYGIENE    | PASS                                         | NO VERDICT (no
 --- COMMITHYGIENE: NO VERDICT (no section)
 
 OOM kills (dmesg, all tonight):
+
+== WORKER-3 NOTE (13:26Z): the base side above was STOPPED on Perf Lead's word at 13:25:40 (exit 143, 0 of 13 read), so its column is not a verdict. On Perf Lead's request, base 931c6fcf7 runs SIMWORKER-EDGES alone, in ci/pl-evenwait-1e/ on this branch.
