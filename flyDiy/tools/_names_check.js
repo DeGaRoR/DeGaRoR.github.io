@@ -22,6 +22,8 @@
 //   6 EVERY RUNWAY HAS A PROPER NAME (the user, 16 Dec: "Ensure all runways have proper names."): each runway of the island
 //     record is in the table, the contract fields and the map under one name, and no name is an id, the editor's
 //     "strip N" or another runway's.
+//   8 WHAT THE RADIO SPEAKS: no line a pool or the program can play carries an old name; a line held off the air
+//     (radio_talk.js HELD) is never chosen, and its row goes once it is recorded again.
 // A HOLD is a real name that cannot be fixed from text (a painted sign's picture, a recorded voice line): each is named
 // below with its owner, printed every run, and a hold that no longer matches anything FAILS (the list stays honest).
 // `--selftest`: doctored inputs (a brief, the table, the record, a card, the page, a stale hold, the override undone,
@@ -49,7 +51,7 @@ const HOLDS = [
   { file: /^src\/viewer\/sign_tex\.js$/, text: 'Tongass Marine Supply', owner: 'A0 / the user',
     why: 'a PAINTED sign (assets/billboards, the user\'s own picture; sign_tex.js is sign_prep.js\'s output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js' },
   { file: /^media\/audio\/voice\/radio_script\.[0-9a-f]{8}\.json$/, text: 'After this rain, Tamgas Hill strip will be soft', owner: 'A0',
-    why: 'a RECORDED voice line (wx.softStrip.1): the mp3 says the old name - re-voice it as "Ridgeback strip" (tools/audio/voice_render.py, local) or drop the line' },
+    why: 'a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)' },
 ];
 
 // ---- a JS source's string literals (comments skipped); a template's text parts; the regex literals read past --------
@@ -295,16 +297,40 @@ function check(F, opt) {
     shown++;
     for (const f of Object.keys(F)) if (/^src\/.*\.js$/.test(f)) F[f].split('\n').forEach((l, i) => { for (const r of RAW) { const m = r.exec(l); if (m) hits.push('7 ' + f + ':' + (i + 1) + ': a field without a row is shown by its id (' + m[0] + ')'); } });
   }
+  // 8: WHAT THE RADIO SPEAKS (the user: no real place's name is shown or spoken). Every take a pool or a segment names, less
+  // those held off the air; then the station itself over rainy breaks: a held take is never chosen
+  let spoken = 0;
+  {
+    const sf = Object.keys(F).find(f => /^media\/audio\/voice\/radio_script\.[0-9a-f]+\.json$/.test(f)), box8 = {};
+    vm.createContext(box8); vm.runInContext(F['src/viewer/audio/radio_talk.js'], box8, { filename: 'radio_talk.js' });
+    const RT = box8.RADIO_TALK, J = sf && JSON.parse(F[sf]), HELD = (RT && RT.HELD) || {};
+    if (!J || !J.items || !J.pools || !J.segments) hits.push('8 the broadcast\'s script is not there to read');
+    else {
+      const keys = new Set(jsonStrings(J.pools, '').map(x => x.s).concat(jsonStrings(J.segments, '').map(x => x.s)).filter(k => J.items[k]));
+      for (const k of keys) { if (HELD[k]) continue; spoken++; const w = realIn(J.items[k].text); if (w.length) hits.push('8 the radio speaks an old name (' + k + ': ' + w.join(', ') + '): "' + J.items[k].text + '"'); }
+      if (spoken < 50) hits.push('8 only ' + spoken + ' takes read: the script\'s shape has changed');
+      for (const k of Object.keys(HELD)) {
+        if (!J.items[k]) hits.push('8 the held line ' + k + ' is not in the script: take it off radio_talk.js HELD');
+        else if (!realIn(J.items[k].text).length) hits.push('8 the held line ' + k + ' names nothing old any more: take it off radio_talk.js HELD');
+        if (realIn(HELD[k]).length) hits.push('8 the line to record again carries an old name: "' + HELD[k] + '"');
+      }
+      const wx = { windKt: 5, windDirT: 200, gust: 0, visM: 16000, layers: [{ cover: 1, baseM: 900 }], oatC: 10, dewC: 9, rh: 0.95, utc: 43200, local: 43200, storm: { I: 1, phase: 'passage', inS: 0, kNow: 1, windK: 1, veerDeg: 0 }, declared: [] };
+      const c = { v: '', k: 0, n: 0, h: {} }, heard = new Set(); RT.setScript(J);
+      for (let i = 0; i < 24; i++) for (const s of RT.breakScript(c, wx, [], { tuneIn: i % 2 === 0 })) for (const k of s.items) heard.add(k);
+      for (const k of Object.keys(HELD)) if (heard.has(k)) hits.push('8 the station plays the held line ' + k);
+      if (![...heard].some(k => /^wx\.softStrip\./.test(k))) hits.push('8 no soft-strip advice in 24 rainy breaks: the pool is empty');
+    }
+  }
   // a hold that matches nothing is stale: take it off the list
   HOLDS.forEach((H, k) => { if (!held[k]) hits.push('a stale hold (nothing shows "' + H.text + '" any more): remove it from HOLDS'); });
-  return { hits, held, tables, saved, shown, runways, files: Object.keys(F).length };
+  return { hits, held, tables, saved, shown, runways, spoken, files: Object.keys(F).length };
 }
 
 // ---- RUN: the check, then (--selftest) the doctored inputs; ONE verdict line ------------------------------------------
 const t0 = Date.now();
 const F0 = inputs();
 const R = check(F0);
-console.log('GATE NAMES - ' + REAL.length + ' real names held out of ' + R.files + ' files (the source, the record, the built page), ' + R.tables + ' text tables + the cards + the map, ' + R.saved + ' fields read off an old save, ' + R.runways + ' runways named, ' + R.shown + ' texts read for ids');
+console.log('GATE NAMES - ' + REAL.length + ' real names held out of ' + R.files + ' files (the source, the record, the built page), ' + R.tables + ' text tables + the cards + the map, ' + R.saved + ' fields read off an old save, ' + R.runways + ' runways named, ' + R.shown + ' texts read for ids, ' + R.spoken + ' radio takes');
 HOLDS.forEach((H, k) => console.log('  HELD x' + R.held[k] + ' "' + H.text + '" (' + H.owner + '): ' + H.why));
 for (const h of R.hits) console.log('  FAIL ' + h);
 let bad = 0;
@@ -340,6 +366,9 @@ if (SELF) {
     ['7 the empty stand prints the hangar id', () => only(7, check(sub('src/viewer/app.js', "shed.name : playerHangarWord(d, P.hangar, world))", "shed.name : P.hangar)")))],
     ['7 a fallback to the raw id', () => only(7, check(sub('src/core/75_career_wire.js', "CONTRACT_FIELDS[id].name : fieldName(id)", "CONTRACT_FIELDS[id].name : id")))],
     ['7 a job lands at the hill', () => only(7, check(F0, { core: Object.assign({}, C, { CONTRACT_TEXT: Object.assign({}, C.CONTRACT_TEXT, { 'ct.field.02.brief': { t: 'A crate waits at ' + C.GAME_NAMES.hill + '.' } }) }) }))],
+    ['8 the old radio line back on the air', () => only(8, check(sub('src/viewer/audio/radio_talk.js', "|| HELD[k]) continue;", ") continue;")))],
+    ['8 another line of the radio names the old town', () => { const f = Object.keys(F0).find(x => /radio_script\./.test(x)); return only(8, check(sub(f, 'The gravel strips will be mushy', 'The Metlakatla strips will be mushy'))); }],
+    ['8 the line recorded again, its hold left', () => { const f = Object.keys(F0).find(x => /radio_script\./.test(x)); return only(8, check(sub(f, 'Tamgas Hill strip will be soft', 'Fishing Village Strip will be soft'))); }],
     ['7 a line of the story says HOME', () => only(7, check(sub('src/core/79_story.js', "the story starts at ' + fieldName('HOME') + '.'", "the story starts at HOME.'")))],
     ['7 the hangar refusal prints its id', () => only(7, check(F0, { core: Object.assign({}, C, { playerGoTo: (d, h) => ({ ok: false, why: h + ' is not yours yet' }) }) }))],
   );
