@@ -5,3 +5,5 @@ b_build.log: 3 s, ===== EXIT 0 2026-12-16T03:29:31Z
 m_build.log: 6 s, ===== EXIT 0 2026-12-16T03:29:37Z
 b_check.txt: 245 s, ===== EXIT 1 2026-12-16T03:33:42Z
 b_write.txt: 155 s, ===== EXIT 0 2026-12-16T03:36:20Z
+m_check.txt: 253 s, ===== EXIT 1 2026-12-16T03:40:36Z
+end: 2026-12-16T03:40:36Z
