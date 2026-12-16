@@ -1,0 +1,14 @@
+job deform-ws189-card @ a7d44154de0ef13a744cde412d9b5909d2ea8089 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+deform-ws189-card DONE: STOPPED at 2026-12-16T17:39:54Z on A0 Integration's order (the week wrapping up; run only a0-198is, drop the rest). NO VERDICT for every gate.
+Batch c1 (ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES) ran 16:46:54Z until the stop: run_gates had finished 6 of its 13 jobs but prints its GATE lines only at the end, so the log holds none (NO VERDICT). Batches c2-c7 never ran. No build commit.
+
+== c1: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES | start 2026-12-16T16:46:54Z | end 2026-12-16T17:39:54Z rc=KILLED (stopped by this runner on A0 Integration's order)
+the gates' own lines:
+      NONE
+
+==== c1 ====
+(no gate sections: probe output, see the log)
+

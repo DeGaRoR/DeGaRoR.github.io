@@ -1,0 +1,10 @@
+job: deform-ws189-card
+sha: a7d44154de0ef13a744cde412d9b5909d2ea8089 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[c1]
+start 2026-12-16T16:46:54Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES
+end 2026-12-16T17:39:54Z rc=KILLED (stopped by this runner on A0 Integration's order)
+
