@@ -227,13 +227,16 @@
     const RSTT = () => { const o = [['base']]; let k = 1;
       [['terrain off', ...hide(/^terrain \//)], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['ground plain', ...rowPair('ground', 'plain')], ['shadows off', ...rowPair('shadows', 'off')], ['town and props off', ...hide(/^(town|props) \//)],
         ['pavement off', ...hide(/^pavement \//)], ['aircraft off', ...hide(/^aircraft \//)], ['clouds off', ...noReload(rowPair('clouds', 'off'))], ['forest off 2', ...hide(/^forest \//)]].forEach((a, i) => { o.push(a); if (i % 2) o.push(['base ' + ++k]); }); return o; };
+    // &abset=ground (World for the user's Retro decision, 16 Dec): plain ground against quick+ ('v2b') in one paused view, three times each, each the neighbour of both;
+    // the recorder writes gpumem at every change. Picked live: what a visit STARTED on quick+ loads and holds is a load of its own
+    const GRDT = () => { const p = rowPair('ground', 'plain'), q = rowPair('ground', 'v2b'); return [['ground plain', ...p], ['ground quick+', ...q], ['ground quick+ 2', ...q], ['ground plain 2', ...p], ['ground plain 3', ...p], ['ground quick+ 3', ...q]]; };
     const HIDT = () => [['base'], ['pavement off', ...hide(/^pavement \//)], ['base 2'], ['pavement off 2', ...hide(/^pavement \//)], ['base 3']];
     if (SET === 'js' || SET === 'plane') ev('switches', all.join(' ') || 'none');
     if (SP || CUTS.length) ev('switches', 'split ' + (SP ? SP.linked + ' linked, lost ' + SP.miss.length : 'none') + ', cuts ' + (CUTS.map(c => c[0]).join(' ') || 'none'));
     if (SET === 'plane') { js(...all)[0](); await wait(3); js()[0](); await wait(3); }   // (both forms made and drawn once before the first window)
     const T = SET === 'js' || SET === 'plane'
       ? [['base', ...js()], ...all.map(n => [n, ...js(n)]), ['all', ...js(...all)], ['base 2', ...js()], ['all 2', ...js(...all)], ...all.slice().reverse().map(n => [n + ' 2', ...js(n)]), ['base 3', ...js()]]
-      : SET === 'pave' ? PAVT() : SET === 'relief' || SET === 'relief_lights' ? RELT() : SET === 'rest' ? RSTT() : SET === 'sread' ? SRT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
+      : SET === 'pave' ? PAVT() : SET === 'ground' ? GRDT() : SET === 'relief' || SET === 'relief_lights' ? RELT() : SET === 'rest' ? RSTT() : SET === 'sread' ? SRT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
       : SET === 'grass'
       ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
       : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],

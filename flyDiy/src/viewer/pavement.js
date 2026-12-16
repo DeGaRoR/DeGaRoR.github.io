@@ -2149,7 +2149,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   if (SPLIT_ON && typeof window !== 'undefined') window.PAV_SPLIT = SPLIT;
   function splitText(G) {
     const T = Object.assign({}, G), rep = (k, a, b) => { if (T[k].indexOf(a) < 0) { SPLIT.miss.push(a.slice(0, 60)); return; } T[k] = T[k].split(a).join(b); };
-    rep('common', 'float pvNoise(vec2 p) {', 'uniform int uPavCut;\n#define PCUT(b) ((uPavCut & b) != 0)\nfloat pvNoise(vec2 p) { if (PCUT(8)) return 0.5;');
+    rep('common', 'float pvNoise(vec2 p) {', 'uniform int uPavSplit;\n#define PCUT(b) ((uPavSplit & b) != 0)\nfloat pvNoise(vec2 p) { if (PCUT(8)) return 0.5;');
     rep('common', 'float pmNoise(vec2 p, int s) {', 'float pmNoise(vec2 p, int s) { if (PCUT(8)) return 0.0;');
     rep('common', 'if (uHex.y < 0.5 || gPlain > 0.999) return', 'if (PCUT(2) || uHex.y < 0.5 || gPlain > 0.999) return');
     rep('common', 'gSegHW = pvN.w;\n}', 'gSegHW = pvN.w; if (PCUT(16)) { uMarkN = 0; uSegN = 0; }\n}');
@@ -2173,7 +2173,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const hookT = sh => {
     if (typeof ATMO !== 'undefined') ATMO.inject(sh);
     Object.assign(sh.uniforms, sh._pavU);
-    const G = SPLIT_ON ? splitText(tableGLSL()) : tableGLSL(); if (SPLIT_ON) { sh.uniforms.uPavCut = SPLIT; SPLIT.linked++; }
+    const G = SPLIT_ON ? splitText(tableGLSL()) : tableGLSL(); if (SPLIT_ON) { sh.uniforms.uPavSplit = SPLIT; SPLIT.linked++; }
     sh.vertexShader = G.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + G.vertexBody);
     sh.fragmentShader = G.common + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + G.map)
