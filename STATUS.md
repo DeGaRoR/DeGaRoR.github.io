@@ -1,5 +1,5 @@
-2026-12-16T04:31:27Z
-RUNNING: RUNNING: rockdraw-3 since 04:25Z (classic then new, --warm 2400, 40-min stop per arm)
+2026-12-16T04:33:59Z
+RUNNING: RUNNING: rockdraw-4 since 04:34Z (replaces rockdraw-3, stopped; classic then new, 40-min stop per arm)
 QUEUE PLACES: QUEUE PLACES: 1 cabinfar-7 step 2 (g, A0 Dylan) / 2 cabinfar-8 / 3 pavmem-1 runs 2-3 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
@@ -48,3 +48,4 @@ cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (1
 - cabinfar-6 (9567db6b8): step 1 CABINFAR FAIL (2), C8 x2; steps 2-4 dropped (-> cabinfar-7)
 - pl-impshare-fc2 (74d54b067): FRAMECOST FAIL (16) = hotfix 185's rows; IMPSHARE PASS
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
+- rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
