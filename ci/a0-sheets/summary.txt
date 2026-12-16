@@ -1,4 +1,4 @@
-job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -18,6 +18,36 @@ the gates' own lines:
    GATE GFX: PASS
    GATE IMPSHARE: PASS
 
+== s2_FRAMECOST: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST | start 2026-12-16T15:26:17Z | end 2026-12-16T15:32:03Z rc=1
+the gates' own lines:
+   GATE FRAMECOST: FAIL (16)
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65259
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73965
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+== FRAMECOST: its FAIL rows against ci/a0-189b/cmp_FRAMECOST.txt (claude/ci-results-a0-189b, head f14dcfe30; its 'b FAIL' rows: 16), by name and number, word for word:
+   rows here: 16; the same row, name and number, in both: 14
+   ONLY HERE (a0-sheets):
+     cessna boot/garage:landing/gl.calls rose 69641 -> 73965
+     cub boot/garage:landing/gl.calls rose 61478 -> 65259
+   ONLY THERE (a0-189b):
+     cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+     cub boot/garage:landing/gl.calls rose 61478 -> 65263
+   (a row in both lists with the same name but another number is listed on each side)
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
@@ -28,4 +58,28 @@ GFX            PASS
 IMPSHARE       PASS
 
 counts: PASS 4, FAIL 0, NO VERDICT 0, SKIP 0, total 4
+
+==== s2_FRAMECOST ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65259
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73965
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 
