@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-16T08:49:39Z
+2026-12-16T08:50:05Z
 RUNNING: planes-pilot-sheet-1 since 08:49Z (plane_shot.js on SwiftShader)
-QUEUE PLACES: 1 pl-foldwarm-5 (Perf Lead: 33649566d, roundtrip + 6 gates; replaces pl-shedsh-1, DROPPED by the owner before it started) / 2 planes-pilot-sheet-1 / 3 deform-bfin-master / 4 rev40-m2 / 5 reds-derived187-4 (A0 REDS; before any reds-full) / 6 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 7 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
+QUEUE PLACES: 1 planes-pilot-sheet-1 / 2 deform-bfin-master / 3 rev40-m2 / 4 reds-derived187-4 (A0 REDS; before any reds-full) / 5 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 6 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING pilot-bowl7: fly_cub_w11_day since 08:49Z | queue after it: pilot-bowl7 rest / least-new cub w17 / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -38,3 +38,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - edges-hand-2 DONE 08:39Z: step1 cessna SIMWORKER-EDGES FAIL (2), step2 cars_study exit 0 (study.json), step3 cub SIMWORKER-EDGES PASS -> claude/ci-results-edges-hand-2
 - edges-hand-2 DONE 08:39Z: step1 cessna SIMWORKER-EDGES FAIL (2), step2 cars_study exit 0 (study.json), step3 cub SIMWORKER-EDGES PASS -> claude/ci-results-edges-hand-2
 - pilot-bowl6 (light) done: fly_cub_w11_day|exit 0  -> claude/ci-results-pilot-bowl6
+- pl-foldwarm-5 DONE 08:49Z: ROUNDTRIP FAIL (2), same 2 rows and numbers as fw4 CAND; first-40 links 0/0/0 ok; ASSETS, PROGRAMS, MATLIB, BOOT, SHADOWSKY, HWCOV PASS -> claude/ci-results-pl-foldwarm-5
