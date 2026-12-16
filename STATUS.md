@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 08:36Z
+# WORKER-2 status, 2026-12-16 08:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
 - **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b DESTTO running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|exit 1|c727813c3|node --max-
-- **rodhold-2**, started 08:19Z
+- **rodhold-2**, started 08:41Z: rodhold-2: step 2: sheets; A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; probes: d40b29eda (claude/scratch-pitch-hold), run from the s
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -409,6 +409,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilot-least-h1 steps 1 and 2 DONE. store:cub: the same FAIL row on b (c727813c3) and on m (e0218fdc7). MISSIONFEAS: the same 2 FAIL rows (3d) on b and on m, word for word. So the fix adds no red in either. Step 3 started 08:33 on b: DESTTO, ALTIPORT, PILOT, STORY, ONEWAYLAND.
 - ground-refine-1 (* World · map reds) is QUEUED last: R 39c7b9cf5, then M 4b0972afc with R's tool, 4 counts. The ground_surface.js diff was read first. Order at the end: pl-fcbis-6, planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, the deform-ws189 pair, runout-1, reds-derived187-2, ground-refine-1.
 - cess-history-1 (* World · map reds) is QUEUED after ground-refine-1. It runs the Cessna skip flight on 4 dates (c09ec476d, d2e7cc4c2, 0e58d5d67, 4b0972afc), one at a time, on each date's committed build. It builds only if no h.json comes out.
+- rodhold-2: step 1 (the circuits) is DONE: all 4 completed. At * Planes · seaplanes' word (agreed with A0), part 1 was STOPPED in sheet (d) at 08:41. Part 2 started at once in the same folder, with the probes from d225cd034.
+  1. Step 1b first: the gust trial on B, then A/B calm2 and A/B gust (6,1.8,30), side by side when memory allows; then the calm and gust bars, and the 3 m/s pair only if master does not complete the gusty circuit.
+  2. Then scans s1 to s4, the choice, holds A and B, then cess and cub.
+  3. The sheets and D are optional and come last.
+  - Step 1b is wanted by 13:00Z.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
