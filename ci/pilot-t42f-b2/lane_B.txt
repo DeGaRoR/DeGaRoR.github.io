@@ -1,1 +1,2 @@
 SHARD 1/4: exit 1, 190 s, mem 8192 | GATE TAXICLEAR: FAIL (2)
+SHARD 2/4: exit 0, 456 s, mem 8192 | GATE TAXICLEAR: PASS
