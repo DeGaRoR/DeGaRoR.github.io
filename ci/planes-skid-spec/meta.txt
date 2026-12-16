@@ -1,0 +1,11 @@
+job: planes-skid-spec
+ref: 40583814788bf752eef82e781a04f6b20ed30439
+sha: 40583814788bf752eef82e781a04f6b20ed30439
+start: 2026-12-16T17:04:44Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && KEYS=motorglider,archaeopteryx node --max-old-space-size=4096 tools/_scratch_specsha.js $PWD spec.json
+note: * Planes (moved from the jammed PC). spec.json (written by the script in flyDiy/) is copied into this folder.
+end: 2026-12-16T17:05:07Z

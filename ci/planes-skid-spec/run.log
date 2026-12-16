@@ -1,0 +1,4 @@
+===== CMD 1/1 2026-12-16T17:04:44Z: cd flyDiy && KEYS=motorglider,archaeopteryx node --max-old-space-size=4096 tools/_scratch_specsha.js $PWD spec.json
+motorglider spec c8e5279cc9906867 lattice acb6f0b3d61e1bc7 nodes 111 mains [106,107] errors 0
+archaeopteryx spec cd2ffb637010056d lattice 21c3f81d9fdb8c81 nodes 137 mains [130] errors 0
+===== EXIT 0 2026-12-16T17:05:07Z
