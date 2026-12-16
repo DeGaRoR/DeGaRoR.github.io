@@ -1,0 +1,9 @@
+job: pilot-finals2
+sha: 
+start: 2026-12-16T03:57:38Z
+end: 2026-12-16T04:28:34Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/ of the pilot-finals worktree: the same SHA 24de5d1e49dd122b54e2b3cd2ac9eaa33921295b, built there with node flyDiy/tools/build.js, not committed) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME <w> > fly_cub_<w>.log 2>&1 for w4, w17, mn_strip, one after the other (one light process at a time), each log pushed as it ended
