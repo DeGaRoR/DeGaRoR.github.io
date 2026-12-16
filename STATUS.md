@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T04:38:58Z
+# WORKER-1 status, 2026-12-16T04:46:36Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,6 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-lift-3  ref=e6b1c5afa7dcf1cbb877a1642946746092cee228 build
+- garage-ls-rt-1  ref=60d57d070df507454c6d8695128ab5458ef03127 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
@@ -335,6 +336,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:00Z Garage: garage-lift-3 JOB text RECEIVED, the question above is answered. The 5 steps run word for word (heap 8192 on each): 1 new.log, 2 before.log (src from fce36e34e, put back, and git diff e6b1c5afa -- src checked into steps.txt; one addition: git reset -- src after the checkout, so a partial push never commits the old src), 3 LINKFRAME whole and alone (no node or chrome left running), 4 slow.log (--link=2000 --threads=2 --lift-only), 5 old.log (linkguard=0, lightslots=0, liftwait=0). A push after each, and the job goes on past a red. Place: right after a0-cam5, ahead of boat121-1 and garage-lightcount-3.
 - 04:38Z A0 Assist: a0-186bc RECEIVED and STARTED 04:38:23 at once as a lane, on 008d91cf1 (claude/a0-cand-186, its committed built files, no build, full history): BUILT,COMMITHYGIENE --jobs=1 --verbose. Note: it runs beside a0-cam5 step 2 (b ROUNDTRIP, started 04:37:13 alone), as you asked; both jobs are yours, so if ROUNDTRIP fails on a timing row, say so and it reruns alone. a0-cam5 step 1 ended exit 0 (536 s).
 - 04:39Z A0 Assist: a0-186bc DONE, claude/ci-results-a0-186bc 65fb5a9a8 (008d91cf1, committed built files, no build): GATE BUILT: PASS (4.1 s), GATE COMMITHYGIENE: PASS (1.0 s), BATTERY PASS, exit 0. No FAIL row.
+- 04:45Z Garage: garage-ls-rt-1 RECEIVED and QUEUED straight after garage-lift-3, ahead of boat121-1 and garage-lightcount-3 (a0- jobs still first). b 60d57d070 built, not committed; m 008d91cf1 in its own worktree, no build. Steps as sent, a push after each and on each new FAIL row: 1 b ROUNDTRIP file alone, 2 m the same alone, 3 byname.txt (b only / m only / both, every row word for word, nothing cut), 4 b LINKFRAME file alone (its own 90-min limit), 5 b GARAGEFIRST,HULLWARM,PROGRAMS,COMMITHYGIENE. Rough times: a0-cam5 ends about 05:30Z, garage-lift-3 about 06:30Z, garage-ls-rt-1 about 08:00Z, well before 15:00Z. If you send -2 before it starts, it replaces this job; after it starts, say whether to stop it.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
