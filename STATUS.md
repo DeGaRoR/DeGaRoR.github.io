@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-16T08:46:50Z
-RUNNING: pl-foldwarm-5 since 08:40Z (1 roundtrip, alone)
+2026-12-16T08:48:20Z
+RUNNING: pl-foldwarm-5 since 08:40Z (2 gates since 08:48Z)
 QUEUE PLACES: 1 pl-foldwarm-5 (Perf Lead: 33649566d, roundtrip + 6 gates; replaces pl-shedsh-1, DROPPED by the owner before it started) / 2 planes-pilot-sheet-1 / 3 deform-bfin-master / 4 rev40-m2 / 5 reds-derived187-4 (A0 REDS; before any reds-full) / 6 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 7 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: LIGHT LANE WAITING (closed by the heavy job pl-foldwarm-5) | next (Pilot ~08:50Z): pilot-bowl7 (3d8f65610: build, cub w11 day, cub w17, beaver w11, finalclear; one at a time: A0 rule, one light process beside a heavy job) / least-new cub w17 / least checks / pilot-w11-old / pilot-bvcut / ft-new2, ft-old2 / boatlab-pics-2 | pilot-bowl6: closed, rest REPLACED by pilot-bowl7 | then: boatlab-pics-2
 
