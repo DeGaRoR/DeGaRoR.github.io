@@ -1,0 +1,3 @@
+start 2026-12-15T20:29:24Z
+cmd: cd flyDiy && node tools/_cabinfar_check.js
+end 2026-12-15T20:29:49Z KILLED by worker5 (stopped for urgent a0-182cb/a0-182d; this ref fd76874b0 is replaced by 5f8ed6f53 per fleet fixes)
