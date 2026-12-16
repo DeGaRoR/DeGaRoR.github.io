@@ -28,8 +28,10 @@ async function lift(o) {
   const hooks = { afterScript(name, P) { if (P && P.clock) page = P; if (/gfx_settings\.js$/.test(name) && P.win.GFX) P.win.GFX.set('preset', 'gamer'); } };
   const P = await openPage({ quiet: true, storage, hooks, glWrap, query: 'gfx=gamer&town=0&fleet=0' + (o.query ? '&' + o.query : '') }), W = P.win; page = P;
   // a row per drawn frame: the guard's held draws as its flush finds them
-  const rows = []; let tag = 'boot';
-  const tap = (G, where) => { if (!G || G.__tap) return; G.__tap = true; const f = G.flush; G.flush = function () { rows.push({ where, tag, t: P.clock.t, held: G.heldNow, linking: [...G.pend.values()].filter(e => !e.done).length, up: W.BOOT.state !== 'gone' }); return f.apply(this, arguments); }; };
+  const rows = [], who = new Map(); let tag = 'boot';
+  // a held draw by name: its owner, its object and where it hangs, its material, and the pass (no scene = the shadow pass; an override = a bake)
+  const nameOf = e => { const up = []; for (let q = e.o; q && up.length < 5; q = q.parent) if (q.name) up.push(q.name); const u = e.m.userData && e.m.userData.progOwner; return (u ? [].concat(u)[0] + ' / ' : '') + (up.join(' < ') || e.o.type) + ' / ' + (e.m.name || e.m.type) + (e.scene ? '' : ' (its shadow)') + (e.o.castShadow ? ' casts' : ''); };
+  const tap = (G, where) => { if (!G || G.__tap) return; G.__tap = true; const f = G.flush; G.flush = function () { rows.push({ where, tag, t: P.clock.t, held: G.heldNow, linking: [...G.pend.values()].filter(e => !e.done).length, up: W.BOOT.state !== 'gone' }); if (G.heldNow && W.BOOT.state === 'gone') for (const e of G.pend.values()) if (e.now) { const n = nameOf(e), k = tag + ' ' + where + ' | ' + n, q = who.get(k) || { frames: 0, t0: P.clock.t }; q.frames++; q.t1 = P.clock.t; who.set(k, q); } return f.apply(this, arguments); }; };
   await P.until(() => { const L = W.FLYDIY_LINKFRAME; if (L && L.guard) tap(L.guard, 'shed'); if (W.FLYDIY_GUARD) tap(W.FLYDIY_GUARD, 'world'); return !!W.FLYDIY_GUARD; }, 900000);
   await P.until(() => !!(W.FLIGHT_PROBE && W.FLIGHT_PROBE.renderer), 900000);
   { const R = W.FLIGHT_PROBE.renderer(), r0 = R.render; R.render = function () { inR++; try { return r0.apply(this, arguments); } finally { inR--; } }; }
@@ -49,6 +51,7 @@ async function lift(o) {
       await P.until(() => false, 20000); const r = read(name, t, tl, true); r.ok = ok; out.steps.push(r); };
     await trip('bGo', 'rollout', 'the roll-out'); await trip('bHangar2', 'rollin', 'the way back');
   }
+  out.who = [...who].map(([k, q]) => k + ' | ' + q.frames + ' frames, ' + Math.round(q.t0 - tL) + ' to ' + Math.round(q.t1 - tL) + ' ms after the boot\'s lift'); for (const l of out.who.slice(0, 60)) console.log('   left out: ' + l);
   try { P.close && P.close(); } catch (e) {}
   return out;
 }
