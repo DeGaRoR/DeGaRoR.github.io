@@ -45,3 +45,7 @@ GATE FRAMECOST: FAIL (18)
 STEP 6 (above) STOPPED by WORKER-1 at its ROUNDTRIP: my slip, it ran on the old B 5841eaeb4 (step 2's worktree was reused), not on d8628084e; World's 11:0xZ word drops ROUNDTRIP and moves B to fb9d9f43e. Its FRAMECOST on 5841eaeb4 is kept in s6_B_gates.log, marked old B.
 STEP 6b B fb9d9f43e build start 11:11:17: node flyDiy/tools/build.js in B's worktree (not committed)
 STEP 6b B fb9d9f43e built, start 11:11:21: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,GFXLOOK,WATER
+STEP 6b B exit 1, 330 s
+GATE FRAMECOST: FAIL (18)
+GATE WATER: PASS
+GATE GFXLOOK: PASS
