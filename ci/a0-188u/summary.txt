@@ -1,0 +1,12 @@
+a0-188u: ba0691937 in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built here from sources, never committed; run beside the queue's job (A0 Assist: at once). running
+
+build|0|ba0691937|node flyDiy/tools/build.js
+run|running|ba0691937|cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,GAUGECULL
+
+== UISMOKE
+  NO VERDICT: no GATE line
+
+== GAUGECULL
+  NO VERDICT: no GATE line
+
+== run_gates' own table:
