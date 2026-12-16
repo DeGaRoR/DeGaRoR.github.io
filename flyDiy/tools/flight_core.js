@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 3b17beb3b2042526
+// body-sha256: e86d65e88b2b9c10
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -2139,9 +2139,17 @@ var DAY = (function () {
         T += 0.5 * swing * CORE_MATH.cos(2 * Math.PI * (utc - peak) / 86400);
       }
       if (d.storm) T += d.storm.dTemp;
+      // A MOVING DAY'S AIR STEPS WITH ITS KEY (DAY-AIR, 15 Dec; GATEs SIMWORKER-EDGES / -PLACE / -PAGE red since 4 Dec, when
+      // the game's day got its 8 C swing). `airKey` below is ROUNDED and the world keeps the air it built at the first
+      // moment the key was met, from that moment's exact temperature: the page (its day ticked in the shed) and the physics
+      // worker (its day set at the roll-out) held one key and two airs, 2e-6 apart in density, and no flight out of the shed
+      // was the same to the bit. So the temperature, the pressure and the dew point take the key's own steps (0.001 C,
+      // 0.1 Pa, 09_climate's 0.01 C): the air is a function of the key, whoever builds it and when. A still day is untouched
+      const moves = swing > 0 || !!d.storm || !!d.plan, stepOf = (x, n) => (moves ? Math.round(x * n) / n : x);
+      T = stepOf(T, 1000);
       d.oatEff = T;
-      d.qnhEff = (e.qnhPa != null ? e.qnhPa : 101325) + (d.storm ? d.storm.dQnh : 0);
-      const Td = e.dewC != null ? e.dewC : dewFromRh(T, e.rh != null ? e.rh : DEFAULT.rh);
+      d.qnhEff = stepOf((e.qnhPa != null ? e.qnhPa : 101325) + (d.storm ? d.storm.dQnh : 0), 10);
+      const Td = stepOf(e.dewC != null ? e.dewC : dewFromRh(T, e.rh != null ? e.rh : DEFAULT.rh), 100);
       d.oatC = T; d.dewC = Td; d.rh = e.dewC != null ? rhFromDew(T, Td) : (e.rh != null ? e.rh : DEFAULT.rh);
       // THE BASE MOVES ONLY WHEN THE DAY MOVES IT, and then it is QUANTISED to
       // 20 m: the cloud renderer keys its weather-map fit on the deck's base
@@ -17534,10 +17542,6 @@ function makeSim(def, world) {
   // as before and no fleet number moves.
   const PR = P_.prop || PP.prop;
   const PROPA = Math.PI * (PR.D / 2) ** 2;
-  // NO PROPELLER, NO STRIKE (15 Dec): a sailplane keeps engines[0] flagged `none` and its powerplant resolved to a propeller
-  // of nothing (60_gen_spec GEN_NO_POWERPLANT), but the entry's old diameter stays in PR.D - the LS4's phantom 1.91 m disc
-  // 'struck the ground' on its first step: damaged for the whole flight, its engine 'seized', no arrival ever counted
-  const NO_PROP = !!(def.spec && def.spec.prop && def.spec.prop.none === true);
   // THE AIR THIS SIM IS IN. A sim built with no world flies the STANDARD day:
   // genShakedown makes one that way on purpose, and a wind-tunnel probe must
   // never be in weather — which now includes the weather's air, not just its
@@ -19473,7 +19477,6 @@ function makeSim(def, world) {
     }
   }
   function propStrike(k, what, bite, surf) {
-    if (NO_PROP) return;
     if (DRV) { driveStrike(k, what, bite, surf); return; }   // G1826 (DMG-DRIVE): graded on the bite and the tip speed
     const e = eng[k]; if (!e || e.seized) return;
     e.seized = true; e.running = false; e.crank = 0;
@@ -19660,7 +19663,7 @@ function makeSim(def, world) {
   // cranking timer. `setEngine` below is the ONE writer; the pilots write the
   // same thing the cockpit key writes.
   const eng = [];
-  for (let i = 0; i < nE0; i++) eng.push({ running: !NO_PROP, key: NO_PROP ? 'off' : 'both', crank: 0, seized: false, drown: false });   // seized: a prop strike (G1470); drown: the disc in the water (G2105)
+  for (let i = 0; i < nE0; i++) eng.push({ running: true, key: 'both', crank: 0, seized: false, drown: false });   // seized: a prop strike (G1470); drown: the disc in the water (G2105)
   // ---- G1826 (DMG-DRIVE, 33_drive.js): THE DRIVETRAIN'S STATE per engine, with the damage layer on (null off: nothing
   // of it runs - the thrust's factor below stays 1, and x 1 is exact). sim.damage().drive[k] (the fields: 33_drive.js
   // genDriveState; HANDOVER G1826 names them for D4b, D5 and the sound)
@@ -19941,7 +19944,7 @@ function makeSim(def, world) {
         if (gap < st.gapMin) st.gapMin = gap;        // the disc's least clearance over the surface (the turf's top not counted)
         // NOSE-STRIKE: the FIRST NOSE CONTACT (DMG.noseAt), recorded even inside the allowance (a tip in the grass's top):
         // Pilot's NODE-ACCEPT noseOver reads it, so the detector and the damage see the one event
-        if (gap < 0 && !NO_PROP && !DMG.noseAt) noseAt('prop', surf, -gap / dl, 0);
+        if (gap < 0 && !DMG.noseAt) noseAt('prop', surf, -gap / dl, 0);
         if (pen > 0) propStrike(k, surf === 'water' ? 'water' : 'ground', pen / dl, surf);   // (what it struck: the water is no ground - GATE WATERDAMP 4 reads it)
         // G2357 (DMG-SCAR): the slot a turning prop chops in the ground when the strike stops it or tears a blade off (the
         // grade DMG-DRIVE just gave it; a brush or a bent blade on an airframe that is otherwise whole leaves the turf to hide it)
@@ -20061,7 +20064,7 @@ function makeSim(def, world) {
   out.nz = 1; out.nzMax = 1; out.nzMin = 1; out.r = 0; out.beta = 0;
   out.pitch = 0; out.roll = 0; out.hdg = 0; out.rpm = []; out.rpmEng = [];
   function resetPanel() {
-    for (const e of eng) { e.running = !NO_PROP; e.key = NO_PROP ? 'off' : 'both'; e.crank = 0; e.seized = false; e.drown = false; }   // (a sailplane's entry is no engine: off)
+    for (const e of eng) { e.running = true; e.key = 'both'; e.crank = 0; e.seized = false; e.drown = false; }
     if (DRV) driveReset();          // G1826
     fuel.frac = 1; fuel.kg = fuel.kg0; fuel.litres = fuel.litres0; fuel.soc = 1;
     fuel.burnKgH = 0; fuel.drawKW = 0;
@@ -20078,7 +20081,7 @@ function makeSim(def, world) {
   // true` is a hand-prop; both need a live magneto position and fuel. A key
   // turned to 'off' stops the engine. Nothing here touches the throttle.
   function setEngine(i, patch) {
-    const e = eng[i]; if (!e || !patch || NO_PROP) return;
+    const e = eng[i]; if (!e || !patch) return;
     if (patch.key !== undefined) {
       e.key = ['off', 'l', 'r', 'both', 'start'].includes(patch.key) ? patch.key : 'both';
       if (e.key === 'off') { e.running = false; e.crank = 0; }
