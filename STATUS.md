@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T01:26:36Z
+# WORKER-1 status, 2026-12-16T01:29:47Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,10 +15,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- stones2  ref=9d1297407e67241fb6b85ac4acaf5a4b6405001e build
+- garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
-- garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
-- stones2  ref=9d1297407e67241fb6b85ac4acaf5a4b6405001e build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -312,6 +312,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:24Z 16 Dec: a0-185c DONE, claude/ci-results-a0-185c 199cf8288. b d59bd52bf (built): PASS FADES, PATCHWORKER, PAVEXACT, STRIPSURF, SWAY, TREE, TREES, WALKSKIP (alone, 315 s, re-run after the restart); FAIL CONTACT (6), TERRAINMATCH (15), TREEHIT (1). m 5bd83b5d7, each alone: CONTACT FAIL (6), TERRAINMATCH FAIL (17), TREEHIT FAIL (1). CONTACT: the same 6 rows, the same numbers. TREEHIT: the same row (the fill trunk: 481 beam contacts, 1.2 m/s lost). TERRAINMATCH: 11 rows identical; b ONLY none; m ONLY: nv_strip overrun end, gamer and potato (p95 15.7 mm <= 8, worst 51.3 <= 40, 39 points; b passes it); the w17 strip and w17 overrun start rows fail on both with other numbers (the summary lists them as b only / m only because their numbers sit in the row's name): w17 strip b p95 9.7 mm, worst -19.4, 252 points vs m 9.8, 25.0, 295; w17 overrun start b 115 points vs m 117 (p95 76.9, worst -187.0 on both). Next: pilot-t42f-b2 started 01:21:42.
 - 01:30Z 16 Dec: a0-185c: reds_by_name.txt pushed (3d6ee6cd2): the red gates matched with their numbers blanked. TERRAINMATCH: b ONLY none; m ONLY nv_strip overrun end (gamer, potato); all else on both, the w17 strip and w17 overrun start rows with the numbers above. CONTACT and TREEHIT: identical. From now on the by-name lists of every job match rows this way.
 - 01:27Z 16 Dec: pilot-t42f-b2 (TAXICLEAR direct on cf58b78d9, built, no timer, 8192 MB) running since 01:21:42: shard 1/4 FAIL (2) in 190 s, pushed (ee58065d4): 11c the user's Cub from the altiport apron after the slope roll-on: airborne (t 150 s, TAXI>STOP>HOLD>LINEUP); 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station (0 node contacts). Shards 0 and 2 running; shard 3 follows 2.
+- 01:30Z 16 Dec: NEW ORDER (A0 Integration, directly): after pilot-t42f-b2: stones2 (9d1297407), garage-lightcount-2, boat121-1, garage-cam-3, then the rest as it stands (pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, -2, pl-hullwalk-1, coverlate1, r39fix-m, pilot-needk-10c, garage-cg-label-1). pilot-t42f-b2 runs to its end: by the last runs of these shards (shard 0 about 1950 s, shard 2 about 700 s, shard 3 about 90 s) it ends about 01:55Z, under 45 minutes from now, so no shard is left out.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
