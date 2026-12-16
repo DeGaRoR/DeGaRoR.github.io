@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 01:32Z
+# WORKER-2 status, 2026-12-16 01:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -313,22 +313,24 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:08Z Queued planes-lim-2 (Planes; a ae76a9a8f, m a60abd2ae; static, 14 planes) right after planes-lim-1, before the planes-genfuel-a rerun. planes-lim-1 stays on its refs.
 - 01:29Z planes-lim-2 CHANGED before start (Planes' second text): side a 77c564ffe (m a60abd2ae unchanged), static on 24 planes, push, then 8 planes flown on side a, push. It stays right after planes-lim-1, not beside it: A0 Integration's order is one lane only, Planes jobs never side by side.
 - 01:32Z Planes (A0 Integration split the change): planes-lim-1 STOPPED 01:32 during its side-a flights and pushed as it was (static table + the flights it had); planes-lim-2 DROPPED unstarted; planes-lim-1a (a f2c8d9586, m ca99d64c0, 50 planes static then the moved ones flown) STARTED 01:32:18, alone, ahead of planes-genfuel-a. Pushes at STATIC DONE, every 20 min, at the end; stops and pushes if every side-a plane threw.
+- 01:46Z Queued pc6-water-1 (Planes · seaplanes, a flight A0 asked for; A 7cdaea7e5 built here, B master 9fe29d77f) after the running planes-lim-1a, ahead of planes-genfuel-a, alone (one lane). Trial on B first (--max 60); if it prints no HEAD and LEG line the job pauses for a probe fix (copy only), then A and B, day and calm, uncut.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-genfuel-a | e4c594cb2 |
-| 2 | planes-genfuel-m | 6d7c163e4 |
-| 3 | planes-skid-spec | 405838147 |
-| 4 | planes-sheets-1 |  |
-| 5 | pl-fcbis-6 |  |
-| 6 | pl-linkearly-1 |  |
-| 7 | deform-ws189-browser | a7d44154d |
+| 1 | pc6-water-1 |  |
+| 2 | planes-genfuel-a | e4c594cb2 |
+| 3 | planes-genfuel-m | 6d7c163e4 |
+| 4 | planes-skid-spec | 405838147 |
+| 5 | planes-sheets-1 |  |
+| 6 | pl-fcbis-6 |  |
+| 7 | pl-linkearly-1 |  |
 | 8 | deform-ws189-browser | a7d44154d |
-| 9 | deform-ws189-browser-master | c1d0e0def |
+| 9 | deform-ws189-browser | a7d44154d |
 | 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | pilot-l1w-g-b | 30025bb4c |
+| 11 | deform-ws189-browser-master | c1d0e0def |
 | 12 | pilot-l1w-g-b | 30025bb4c |
+| 13 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
