@@ -54,7 +54,7 @@ function boot(store) {
 // drifts from a decision again; a decision that moves one changes BOTH, with who decided it and when in the last column
 const TABLE = [
   //  row           0 phone     1 laptop    2 retro     3 current   4 gamer     5 ultra     decided
-  ['ground',      'plain',    'plain',    'v2b',      'v2c',     'v2c',     'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current and gamer textured)'],
+  ['ground',      'plain',    'plain',    'v2b',      'lean',    'lean',    'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current lean, gamer lean with near shadows)'],
   ['scale',       0.5,        1,          1,          1,          1,          1,          'the user 10 Dec: 50 % on the phone only'],
   ['cover',       'off',      'off',      'off',      'lean',     'full',     'full',     'the ladder, the user 9 Dec'],
   ['scenery',     'low',      'low',      'lean',     'full',     'full',     'full',     'the ladder, the user 9 Dec'],
@@ -63,7 +63,7 @@ const TABLE = [
   ['aa',          'off',      'msaa4',    'msaa4',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec'],
   ['density',     100,        100,        100,        128,        160,        200,        'the user 9 Dec: dense on gamer'],
   ['bands',       'near',     'near',     'mid',      'mid',      'mid',      'far',      'the ladder, the user 9 Dec'],
-  ['shadows',     'off',      'off',      'near',     'near',    'full',    'ultra',    'the ladder, the user 9 Dec'],
+  ['shadows',     'off',      'off',      'near',     'near',    'near',    'ultra',    'the ladder, the user 9 Dec; gamer near, via A0 16 Dec'],
   ['canopy',      'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
   ['rails',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
   ['poles',       'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
