@@ -1,6 +1,6 @@
-2026-12-16T16:09:45Z
+2026-12-16T16:13:32Z
 RUNNING: a0-sheets-ts since 16:08:47Z (TREESHEETS direct, --cap 3600, alone; asked by World·piers ahead of progsort-p1)
-QUEUE PLACES: 1 deform-ws189-card / 2 deform-ws189-master / 3 floatkit-2 / 4 planes-ws332-r1-b5 / 5 planes-ws332-r1-m5 / 6 presetnote-1 / 7 engunits-ab-2 / 8 pilot-tips-b / 9 draw-out-1
+QUEUE PLACES: 1 deform-ws189-card / 2 deform-ws189-master / 3 floatkit-2 / 4 planes-ws332-r1-b5 / 5 planes-ws332-r1-m5 / 6 presetnote-1 / 7 engunits-ab-2 / 8 pilot-tips-b / 9 draw-out-1 / 10 progsort-pics-1 / 11 treesheets-shards-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
