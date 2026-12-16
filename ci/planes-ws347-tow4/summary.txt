@@ -1,0 +1,42 @@
+planes-ws347-tow4 — WORKER-4 — DONE. Each run ALONE on the machine (light lane closed), order M B B M M B B M.
+M = c1d0e0def9b15d6478be9ded99686492009dfd5b   B = 7d24ec203ad58f9a1042ed4dbb4e9a26e45da885 (claude/planes-archaeo-skid)
+command each run: (flyDiy/) node tools/_tow_check.js --shard=0/3   (no build asked)
+
+PERF row and GATE TOW line of every run, in run order (word for word):
+M1 (c1d0e0def, exit 1, 409s)
+  ok   PERF     the glider's frame 6.063 ms without the line, 7.693 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+B1 (7d24ec203, exit 1, 410s)
+  ok   PERF     the glider's frame 6.084 ms without the line, 7.843 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+B2 (7d24ec203, exit 1, 440s)
+  ok   PERF     the glider's frame 7.023 ms without the line, 9.146 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+M2 (c1d0e0def, exit 1, 443s)
+  ok   PERF     the glider's frame 7.120 ms without the line, 8.905 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+M3 (c1d0e0def, exit 1, 441s)
+  ok   PERF     the glider's frame 7.206 ms without the line, 9.165 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+B3 (7d24ec203, exit 1, 450s)
+  ok   PERF     the glider's frame 7.339 ms without the line, 9.215 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+B4 (7d24ec203, exit 1, 486s)
+  ok   PERF     the glider's frame 8.587 ms without the line, 11.397 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+M4 (c1d0e0def, exit 1, 519s)
+  ok   PERF     the glider's frame 7.804 ms without the line, 10.310 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+
+PERF numbers, ms without / with the line:
+  M1 frame 6.063 ms without the line, 7.693 ms with it
+  B1 frame 6.084 ms without the line, 7.843 ms with it
+  B2 frame 7.023 ms without the line, 9.146 ms with it
+  M2 frame 7.120 ms without the line, 8.905 ms with it
+  M3 frame 7.206 ms without the line, 9.165 ms with it
+  B3 frame 7.339 ms without the line, 9.215 ms with it
+  B4 frame 8.587 ms without the line, 11.397 ms with it
+  M4 frame 7.804 ms without the line, 10.310 ms with it
+
+The one FAIL row (the same text in all 8 runs, word for word):
+  FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
