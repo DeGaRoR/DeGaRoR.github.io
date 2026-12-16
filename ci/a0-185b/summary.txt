@@ -17,12 +17,12 @@ ATMOS           | 1    | PASS                             | -
 BUILD           | 1    | PASS                             | -
 JOIN            | 1    | PASS                             | -
 WS087           | 2    | PASS                             | -
-SKIP-AMPHIB     | 2    | (not run yet)                    | -
+SKIP-AMPHIB     | 2    | PASS                             | -
 
 cuts, missing verdicts and exits:
   step1.log:1195:##### step 1, b exit 1 (01:55:59)
+  step2_SKIP-AMPHIB.log:21:##### step 2, b, SKIP-AMPHIB alone exit 0 (02:12:26)
   step2_WS087.log:17:##### step 2, b, WS087 alone exit 0 (02:00:11)
-  SKIP-AMPHIB: no section in step 2's log (NOT RUN)
 
 == FAIL rows in full, side b:
 --- SIMWORKER-EDGES (step 1)
