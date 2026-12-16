@@ -6,3 +6,4 @@ STEP 1a exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
 STEP 1b no build, start 11:22:03: cd flyDiy && node tools/_splat_check.js
 STEP 1b exit 1, 5 s | GATE SPLAT: FAIL | FAIL lines 2
 === CMD exit=1 2026-12-16T11:22:08Z
+=== CMD exit=0 2026-12-16T11:23:48Z

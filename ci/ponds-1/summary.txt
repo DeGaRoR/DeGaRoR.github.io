@@ -1,18 +1,30 @@
-ponds-1 (World): 0f4fdfcd7 (claude/v2-ponds-w). STEP 1, no build, as a short lane beside defaults2-5: 1a cd flyDiy && node tools/_gfx_check.js (s1a_gfx.log); 1b node tools/_splat_check.js (s1b_splat.log). Step 2 (built: WATER,PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK, then ROUNDTRIP) comes later in the queue. No GATE line = NO VERDICT.
+ponds-1 (World). STEP 1 on 0f4fdfcd7 (11:22Z): s1a_gfx.log, s1b_splat.log. STEP 1b AGAIN on f740f784b (only tools/_splat_check.js changed), no build, a short lane: cd flyDiy && node tools/_splat_check.js (s1b2_splat.log). Step 2 comes later in the queue on f740f784b. No GATE line = NO VERDICT.
 
 STEP 1a 0f4fdfcd7 no build, start 11:22:02: cd flyDiy && node tools/_gfx_check.js
 STEP 1a exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
 STEP 1b no build, start 11:22:03: cd flyDiy && node tools/_splat_check.js
 STEP 1b exit 1, 5 s | GATE SPLAT: FAIL | FAIL lines 2
 
-======== s1a_gfx.log
+======== s1a_gfx.log (0f4fdfcd7)
 GATE GFX: PASS
-# every FAIL line, word for word
-(none)
 
-======== s1b_splat.log
+======== s1b_splat.log (0f4fdfcd7)
 GATE SPLAT: FAIL
-# every FAIL line, word for word
 FAIL v2 stage 0: no pond drawn, and api.pools says so
 FAIL v2 stage 1: no pond drawn, and api.pools says so
 
+======== s1b2_splat.log (f740f784b)
+GATE SPLAT: PASS
+# every FAIL line, word for word
+(none)
+# every line containing pond
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS the pond block measures its own distance (far, 0 at the eye and 1 by 500 m)
+PASS 7 ponds per km2 of muskeg (4-20: it was 105 when the user called it noise)
+PASS the median pond is 336 m2 = 21 m across (>= 200 m2: it was 112)
+PASS v2 stage 0: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS v2 stage 1: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS v2 stage 2: the bog's ponds by the splat's own law (mask, edge, level place, margin, water, gloss)
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
