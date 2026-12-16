@@ -909,7 +909,10 @@ function make(THREE, host) {
     const R = host.obstacles && host.obstacles(); if (!R || typeof OBSTACLES === 'undefined') return;
     try {
       for (const m of MASTS) lastObst.push(R.add({ x: m.x, z: m.z, yaw: 0, y0: m.y, shape: OBSTACLES.box(2.6, 2.6, m.h + 2, 0.5), tag: 'mast' }));
-      for (const c of CARS) lastObst.push(R.add({ x: c.x, z: c.z, yaw: c.yaw, y0: host.heightAt(c.x, c.z), shape: OBSTACLES.box(c.L, c.W, c.H, 0.5), tag: 'car' }));
+      // (CAR-SHAPE, 16 Dec 2026: a car's own cell, 7 cm - at 0.5 m its box stood up to half a metre off it - and one shape a size:
+      //  the registry only reads it)
+      const BOX = new Map(), boxOf = c => { const k = c.L + '|' + c.W + '|' + c.H; let b = BOX.get(k); if (!b) BOX.set(k, b = OBSTACLES.box(c.L, c.W, c.H, OBSTACLES.VEHICLE_CELL)); return b; };
+      for (const c of CARS) lastObst.push(R.add({ x: c.x, z: c.z, yaw: c.yaw, y0: host.heightAt(c.x, c.z), shape: boxOf(c), tag: 'car' }));
     } catch (e) { console.warn('life: obstacles', e && e.message); }
   }
   function dropObstacles() { const R = host.obstacles && host.obstacles(); if (R) for (const id of lastObst) if (id) R.remove(id); lastObst = []; }
