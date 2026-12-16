@@ -1,0 +1,17 @@
+pilot-roll70 — WORKER-4
+ref 867c8dfb3be6d9c78b2730b2b26fd8c5fe7b0a57 (checked with git rev-parse), build: node tools/build.js exit 0 (not committed)
+Each flight run with WDIR=70 from flyDiy/; full logs beside this file. Lines below are copied from the logs.
+
+1. WDIR=70 node --max-old-space-size=4096 tools/_p_roll.js fly cub HOME w11 day -> roll_cub_w11_70.log, exit 0 (ended 12:44:21Z)
+   WIND 8 kt / 70
+   END-CIRCLE R 122 lowest 38 m over the ground and the trees (t 1259, turns left 0), widest 24 m off the circle, fastest 26.3 m/s
+   END cub HOME > w11 STOPPED t 1321 s, 111 m from w11; outcome "completed" landing {"run":62,"sink":0.69,"V":15.5,"offCentre":0,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":40,"stopLeft":133}
+   DAMAGE: yields 0, breaks 0, crashed false, dented false, propStrike false
+
+2. WDIR=70 node --max-old-space-size=4096 tools/_p_roll.js fly cub HOME w17 day -> roll_cub_w17_70.log, exit 0 (ended 13:03:33Z)
+   WIND 8 kt / 70
+   END-CIRCLE R 138 lowest 63 m over the ground and the trees (t 1145, turns left 0), widest 27 m off the circle, fastest 28.3 m/s
+   END cub HOME > w17 STOPPED t 1184 s, 101 m from w17; outcome "completed" landing {"run":0,"sink":-0.86,"V":16.2,"offCentre":-2.2,"pastAim":82,"k":1,"three":true,"onStrip":true,"tdIn":142,"stopLeft":75}
+   DAMAGE: yields 0, breaks 0, crashed false, dented false, propStrike false
+
+No gate run in this job, so no GATE lines. Both flights ended before 14:15Z.
