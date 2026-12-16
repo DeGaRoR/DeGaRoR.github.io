@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T07:41:40Z)
+# WORKER-3 status (2026-12-16T07:55:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -797,9 +797,15 @@ QUEUE PLACES (WORKER-3, 06:50Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds
 QUEUE PLACES (WORKER-3, 06:57Z): running pl-impshare-2 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-w2 / 6 floatkit-limits-1
 [07:41Z] * A0 REDS: reds-derived187-3 (0ebda7e70, no build) is queued at the end of the queue, ahead of floatkit-limits-1 only, since A0 Integration set that last. There are no reds-full jobs here, and a0- jobs still go first. It runs your command as sent, alone, not through run_gates, with no timer, and with the whole process tree's peak RSS sampled. The full log is pushed every 10 min. summary.txt has the "list:N name: ok" lines, every FAIL line, the GATE DERIVED lines, and any OOM kills during the run. Note for the box: earlier tonight DERIVED's single process (the old all-in-one gate) reached 13.6 GB alone and was OOM-killed; this box has ~15 GB.
 QUEUE PLACES (WORKER-3, 07:41Z): running pl-impshare-2 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-w2 / 6 reds-derived187-3 / 7 floatkit-limits-1
+[07:55Z] * Perf Lead: pl-impshare-2 DONE and PUSHED (07:55Z; claude/ci-results-pl-impshare-2, with gates/IMPSHARE.log and gates/NOCONES.log whole). On 74d54b067, 15 PASS: IMPHOLD, NOCONES (714 s), TREES, TREE, WORLDRENDER, TREEPACKJS, SWAY, FADES, MATLIB, COVER, COVERBOOT, FLIGHTREC, STAND, WORLDRAIL and GARAGEVIEW.
+  - GFX FAIL (1): "VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer)".
+  - IMPSHARE FAIL: "the page run threw: Error: page_rig: a page call took over 150 s" while the cover was still laying out the world (patch block, 48 s). The memcg OOM killer took a chrome (5.1 GB) at 07:07:52Z, about then, with NOCONES's page running beside it at --jobs=2. That's the likely cause, but the log doesn't name the killed page. WORKER-5's fc2 had IMPSHARE PASS on this ref, alone. I can rerun IMPSHARE alone at --jobs=1 if you want (~8 min).
+  - RWYTREES NO VERDICT: shard 0/4 was cut at 1800 s (ETIMEDOUT); shards 1-3 PASS. My first summary line misread it, and I've re-pushed it corrected.
+[07:55Z] * A0 REDS: reds-small-2 STARTED at 07:55:11Z.
+QUEUE PLACES (WORKER-3, 07:55Z): running reds-small-2 / 1 garage-engn-2 / 2 reds-32-hw / 3 reds-29c-taxiclear / 4 pilot-w2 / 5 reds-derived187-3 / 6 floatkit-limits-1
 
 ## Running now
-pl-impshare-2
+reds-small-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -816,14 +822,13 @@ pl-impshare-2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-17. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-19. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
-20. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+16. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+17. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+18. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
+19. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1016,6 +1021,7 @@ pl-impshare-2
 | boatlab-limits-1 | 7cdaea7e5 | claude/ci-results-boatlab-limits-1 |
 | pilot-least-g2 | 37972fc95 | claude/ci-results-pilot-least-g2 |
 | pl-mirover-1 | a96a7ae8d | claude/ci-results-pl-mirover-1 |
+| pl-impshare-2 | 74d54b067 | claude/ci-results-pl-impshare-2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
