@@ -1,0 +1,338 @@
+===== 2026-12-16T09:13:36Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17
+PICK way 1 | wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb
+fly cub HOME > w17
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 396 agl 308
+SAID t 578 {"t":578,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 775 m (planned 774)"}
+PHASE DOWNWIND t 899 agl 474
+ t 900 DOWNWIND along 493 across 602 over strip 736 agl 468 V 25.4 vs -3.1
+ t 905 DOWNWIND along 375 across 562 over strip 721 agl 469 V 25.3 vs -2.8
+ t 910 DOWNWIND along 250 across 562 over strip 707 agl 467 V 25.3 vs -2.8
+ t 915 DOWNWIND along 124 across 563 over strip 693 agl 478 V 25.4 vs -2.8
+ t 920 DOWNWIND along -2 across 563 over strip 680 agl 520 V 24.7 vs -1.7
+ t 925 DOWNWIND along -123 across 563 over strip 671 agl 568 V 24.1 vs -1.8
+ t 930 DOWNWIND along -244 across 563 over strip 661 agl 622 V 24.4 vs -2.3
+ t 935 DOWNWIND along -366 across 563 over strip 648 agl 596 V 24.7 vs -2.8
+ t 940 DOWNWIND along -489 across 563 over strip 633 agl 615 V 25.0 vs -3.2
+ t 945 DOWNWIND along -614 across 563 over strip 617 agl 593 V 25.3 vs -3.4
+ t 950 DOWNWIND along -740 across 563 over strip 600 agl 617 V 25.5 vs -3.4
+ t 955 DOWNWIND along -867 across 563 over strip 583 agl 640 V 25.6 vs -3.3
+ t 960 DOWNWIND along -994 across 563 over strip 567 agl 660 V 25.5 vs -3.2
+ t 965 DOWNWIND along -1120 across 563 over strip 551 agl 658 V 25.4 vs -3.2
+ t 970 DOWNWIND along -1246 across 563 over strip 535 agl 649 V 25.3 vs -3.2
+ t 975 DOWNWIND along -1371 across 563 over strip 519 agl 643 V 25.2 vs -3.2
+ t 980 DOWNWIND along -1496 across 563 over strip 503 agl 641 V 25.1 vs -3.1
+ t 985 DOWNWIND along -1620 across 563 over strip 488 agl 634 V 25.1 vs -3.1
+ t 990 DOWNWIND along -1745 across 563 over strip 473 agl 631 V 25.1 vs -3.1
+PHASE BASE t 993 agl 634
+ t 995 BASE along -1868 across 558 over strip 458 agl 631 V 24.5 vs -2.9
+ t 1000 BASE along -1965 across 494 over strip 442 agl 624 V 23.9 vs -3.2
+ t 1005 BASE along -1985 across 381 over strip 427 agl 590 V 23.1 vs -2.6
+ t 1010 BASE along -1978 across 269 over strip 414 agl 567 V 22.6 vs -2.9
+ t 1015 BASE along -1977 across 157 over strip 399 agl 539 V 22.5 vs -2.9
+PHASE FINAL t 1016 agl 530
+PLAN {"sAim":-446.65,"sFaf":-2484.255,"sIaf":-2484.255,"hC":396.925,"gs":0.105,"appr":{"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":216.6,"surface":21,"runNeed":111,"up":{"V0":18.7,"H":24,"L":155,"vT":8.9,"aim":-446.65,"gMax":0.397,"short":false},"gs":0.105,"reqGs":0.222,"gsWhy":"obstacle","obst":{"d":575,"h":127.5}},"pat":{"L":537,"R":450,"strip":205,"hC":397}}
+SAID t 1016 {"t":1016.1,"code":"descent-hold","note":"181 m over the slope 2037 m from the aim - circling down to 215 m before the final"}
+ t 1020 FINAL along -1957 across 46 over strip 378 agl 507 V 25.1 vs -5.0
+ t 1025 FINAL along -1854 across -23 over strip 356 agl 474 V 26.5 vs -4.2
+ t 1030 FINAL along -1728 across 3 over strip 336 agl 444 V 26.8 vs -3.8
+ t 1035 FINAL along -1657 across 110 over strip 318 agl 434 V 26.5 vs -3.7
+ t 1040 FINAL along -1677 across 237 over strip 300 agl 432 V 26.2 vs -3.1
+ t 1045 FINAL along -1739 across 349 over strip 285 agl 427 V 25.6 vs -3.2
+ t 1050 FINAL along -1825 across 443 over strip 268 agl 422 V 25.8 vs -3.6
+ t 1055 FINAL along -1940 across 498 over strip 250 agl 424 V 26.2 vs -3.6
+ t 1060 FINAL along -2068 across 496 over strip 231 agl 433 V 26.4 vs -3.8
+ t 1065 FINAL along -2175 across 429 over strip 219 agl 421 V 24.1 vs -1.5
+ t 1070 FINAL along -2229 across 327 over strip 216 agl 418 V 22.6 vs 0.1
+ t 1075 FINAL along -2235 across 217 over strip 216 agl 383 V 22.1 vs 0.0
+ t 1080 FINAL along -2197 across 114 over strip 216 agl 370 V 21.9 vs -0.0
+ t 1085 FINAL along -2122 across 36 over strip 216 agl 365 V 21.7 vs -0.0
+ t 1090 FINAL along -2024 across -3 over strip 215 agl 355 V 20.2 vs -1.3
+ t 1095 FINAL along -1928 across -6 over strip 209 agl 344 V 18.7 vs -1.8
+ t 1100 FINAL along -1835 across 1 over strip 199 agl 321 V 18.8 vs -2.0
+ t 1105 FINAL along -1741 across 3 over strip 189 agl 298 V 18.9 vs -2.0
+ t 1110 FINAL along -1647 across 1 over strip 180 agl 280 V 18.9 vs -2.0
+ t 1115 FINAL along -1553 across -1 over strip 170 agl 256 V 18.9 vs -2.0
+ t 1120 FINAL along -1459 across -1 over strip 160 agl 218 V 18.9 vs -2.0
+ t 1125 FINAL along -1365 across 0 over strip 150 agl 204 V 18.9 vs -2.0
+ t 1130 FINAL along -1271 across 0 over strip 140 agl 200 V 18.9 vs -2.0
+ t 1135 FINAL along -1177 across 0 over strip 130 agl 166 V 18.9 vs -2.0
+ t 1140 FINAL along -1083 across -0 over strip 121 agl 145 V 18.9 vs -2.0
+ t 1145 FINAL along -989 across -0 over strip 111 agl 108 V 18.9 vs -2.0
+ t 1150 FINAL along -895 across 0 over strip 101 agl 63 V 18.9 vs -2.0
+ t 1155 FINAL along -800 across 0 over strip 91 agl 8 V 18.9 vs -2.0
+SAID t 1155 {"t":1155.1,"code":"flare-guard","note":"not flaring 90 m over the aim of Barely A Strip (25 m at most) - the final flies on"}
+ t 1160 FINAL along -710 across 2 over strip 89 agl 1 V 12.9 vs 4.2
+SAID t 1160 {"t":1160.3,"code":"flap-limited","note":"the elevator cannot hold flap 0.70 — landing on 0.45"}
+SAID t 1160 {"t":1160.5,"code":"wings-level","note":"the rudder eased off: the aileron on its stop against 41 deg of bank (1 deg of sideslip)"}
+SAID t 1161 {"t":1160.6,"code":"flap-limited","note":"the elevator cannot hold flap 0.66 — landing on 0.41"}
+SAID t 1161 {"t":1160.9,"code":"flap-limited","note":"the elevator cannot hold flap 0.61 — landing on 0.36"}
+SAID t 1161 {"t":1161.2,"code":"flap-limited","note":"the elevator cannot hold flap 0.57 — landing on 0.32"}
+SAID t 1161 {"t":1161.4,"code":"capsized","note":"on its back in FINAL at 1.6 m/s (bank 90 deg)"}
+SAID t 1162 {"t":1161.5,"code":"flap-limited","note":"the elevator cannot hold flap 0.52 — landing on 0.27"}
+PHASE GOAROUND t 1162 agl 1
+SAID t 1162 {"t":1162.1,"code":"go-around","note":"unstabilised approach at 90 m: slow 4.3 m/s for 18.9 (attempt 1)"}
+PHASE FLARE t 1162 agl 1
+SAID t 1162 {"t":1162.3,"code":"out-of-energy","note":"the engine seized at t=1162 s, 0 m up — an emergency: gliding straight ahead for a forced landing"}
+SAID t 1162 {"t":1162.5,"code":"wings-level","note":"the rudder eased off: the aileron on its stop against 148 deg of bank (7 deg of sideslip)"}
+ t 1165 FLARE along -703 across 5 over strip 90 agl 1 V 0.3 vs 0.2
+ t 1170 FLARE along -703 across 5 over strip 90 agl 1 V 0.1 vs -0.0
+ t 1175 FLARE along -703 across 5 over strip 90 agl 1 V 0.0 vs -0.0
+ t 1180 FLARE along -703 across 6 over strip 90 agl 1 V 0.0 vs -0.0
+ t 1185 FLARE along -703 across 6 over strip 90 agl 1 V 0.0 vs -0.0
+ t 1190 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1195 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1200 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1205 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1210 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1215 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1220 FLARE along -703 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1225 FLARE along -704 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1230 FLARE along -704 across 6 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1235 FLARE along -704 across 7 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1240 FLARE along -704 across 7 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1245 FLARE along -704 across 7 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1250 FLARE along -704 across 7 over strip 89 agl 1 V 0.0 vs -0.0
+ t 1255 FLARE along -704 across 7 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1260 FLARE along -704 across 7 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1265 FLARE along -704 across 7 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1270 FLARE along -704 across 8 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1275 FLARE along -704 across 8 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1280 FLARE along -705 across 8 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1285 FLARE along -705 across 8 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1290 FLARE along -705 across 8 over strip 88 agl 1 V 0.0 vs -0.0
+ t 1295 FLARE along -705 across 8 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1300 FLARE along -705 across 9 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1305 FLARE along -705 across 9 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1310 FLARE along -705 across 9 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1315 FLARE along -705 across 9 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1320 FLARE along -705 across 9 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1325 FLARE along -706 across 10 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1330 FLARE along -706 across 10 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1335 FLARE along -706 across 10 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1340 FLARE along -706 across 10 over strip 87 agl 1 V 0.0 vs -0.0
+ t 1345 FLARE along -706 across 10 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1350 FLARE along -706 across 10 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1355 FLARE along -706 across 10 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1360 FLARE along -706 across 10 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1365 FLARE along -706 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1370 FLARE along -706 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1375 FLARE along -706 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1380 FLARE along -707 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1385 FLARE along -707 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1390 FLARE along -707 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1395 FLARE along -707 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1400 FLARE along -707 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1405 FLARE along -707 across 11 over strip 86 agl 1 V 0.0 vs -0.0
+ t 1410 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1415 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1420 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1425 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1430 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1435 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1440 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1445 FLARE along -707 across 12 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1450 FLARE along -708 across 12 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1455 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1460 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1465 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1470 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1475 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1480 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1485 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1490 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1495 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1500 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs 0.0
+ t 1505 FLARE along -708 across 13 over strip 85 agl 1 V 0.0 vs -0.0
+ t 1510 FLARE along -708 across 13 over strip 84 agl 1 V 0.0 vs -0.0
+ t 1515 FLARE along -708 across 14 over strip 84 agl 1 V 0.0 vs -0.0
+ t 1520 FLARE along -708 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1525 FLARE along -708 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1530 FLARE along -708 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1535 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs -0.0
+ t 1540 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs -0.0
+ t 1545 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1550 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1555 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1560 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1565 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1570 FLARE along -709 across 14 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1575 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1580 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1585 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1590 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1595 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1600 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1605 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1610 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1615 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1620 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1625 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1630 FLARE along -709 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1635 FLARE along -710 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1640 FLARE along -710 across 15 over strip 84 agl 1 V 0.0 vs 0.0
+ t 1645 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs 0.0
+ t 1650 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1655 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1660 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1665 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs 0.0
+ t 1670 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs 0.0
+ t 1675 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1680 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1685 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1690 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1695 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1700 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1705 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1710 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1715 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1720 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1725 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1730 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1735 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1740 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1745 FLARE along -710 across 16 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1750 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1755 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1760 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1765 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1770 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1775 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1780 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1785 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1790 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1795 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1800 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1805 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1810 FLARE along -710 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1815 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1820 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1825 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1830 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1835 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1840 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1845 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1850 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1855 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1860 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1865 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1870 FLARE along -711 across 17 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1875 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1880 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1885 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1890 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1895 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1900 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1905 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1910 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1915 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs 0.0
+ t 1920 FLARE along -711 across 18 over strip 83 agl 1 V 0.0 vs -0.0
+ t 1925 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs 0.0
+ t 1930 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1935 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1940 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1945 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1950 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1955 FLARE along -711 across 18 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1960 FLARE along -711 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1965 FLARE along -711 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1970 FLARE along -711 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1975 FLARE along -711 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1980 FLARE along -711 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1985 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1990 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 1995 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2000 FLARE along -712 across 19 over strip 82 agl 1 V 0.1 vs -0.1
+ t 2005 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2010 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2015 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2020 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2025 FLARE along -712 across 19 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2030 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2035 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2040 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2045 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2050 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2055 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2060 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2065 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2070 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2075 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2080 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2085 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2090 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2095 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2100 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2105 FLARE along -712 across 20 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2110 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2115 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2120 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2125 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2130 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2135 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2140 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2145 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2150 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2155 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2160 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2165 FLARE along -712 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2170 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2175 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2180 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2185 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2190 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2195 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2200 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2205 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2210 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2215 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2220 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2225 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2230 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2235 FLARE along -713 across 21 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2240 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2245 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2250 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2255 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2260 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2265 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2270 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2275 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2280 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2285 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2290 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2295 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2300 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2305 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2310 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2315 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2320 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2325 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2330 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2335 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2340 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2345 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2350 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2355 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2360 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2365 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2370 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2375 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2380 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2385 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2390 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+ t 2395 FLARE along -713 across 22 over strip 82 agl 1 V 0.0 vs -0.0
+END cub HOME > w17 time t 2400 s, 822 m from w17; outcome "capsized" landing null
+===== 2026-12-16T09:37:49Z EXIT 0
