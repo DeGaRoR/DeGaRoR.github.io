@@ -1,4 +1,4 @@
-job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -44,6 +44,10 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== G_cub: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cub_2026-09-20_corrected.json | start 2026-12-16T12:18:29Z | end 2026-12-16T12:25:52Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
 F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
 index 7f3c61f1b9..698db8763c 100644
@@ -72,6 +76,14 @@ ok   C12 cessna172r_2026-11-08 a crash switches the cabin to full once; the next
 ok   C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":4,"hurt":"member 219 broken","sS":"1861:11","end":false,"secs":["wings","bracing"],"torn":1829,"fuselageBroken":0}
 ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":151,"changes":1,"start":true,"br":6,"hurt":"32 triangles torn","sS":"5264:0","end":false,"secs":["gear"],"torn":99,"fuselageBroken":0}
 
+== G_cub: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C10 cub_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.48],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C11 cub_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":301,"changes":1,"start":true,"br":126,"hurt":"member 193 broken","sS":"23666:9688","end":false,"secs":5.02,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9516:1479","end":false,"secs":["wings","bracing"],"torn":614,"fuselageBroken":0}
+ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1871:0","end":false,"secs":["gear","wings"],"torn":124,"fuselageBroken":0}
+
 == F_c172_morningrule_OOM1: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
 
@@ -89,6 +101,9 @@ ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin i
 (no gate sections: probe output, see the log)
 
 ==== F_c172_morningrule_OOM1 ====
+(no gate sections: probe output, see the log)
+
+==== G_cub ====
 (no gate sections: probe output, see the log)
 
 ==== H_hurt_cessna172r_2026-11-08_STOPPED ====
