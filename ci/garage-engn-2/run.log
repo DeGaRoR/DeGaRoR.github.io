@@ -1,0 +1,7 @@
+garage-engn-2 on 9453dc5bd (claude/engn-e3), build.js first (not committed). From flyDiy/: node tools/_engn_check.js --verbose > engn.log 2>&1
+exit code: 0, 103 s
+
+GATE ENGN: PASS
+
+FAIL rows in full:
+(none)
