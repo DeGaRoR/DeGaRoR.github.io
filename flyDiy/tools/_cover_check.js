@@ -264,6 +264,103 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
        '8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1\'s tufts on the mown ground, the wild ground the same; back to 0.1 the same planting',
        'default ' + d1 + '; mown ' + a1[0] + ' (x1) -> ' + a01[0] + ' (default, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
   } catch (e) { ok(false, '8m MOWN-K runs', (e && e.message || String(e)).slice(0, 200)); } }
+// 8n FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider ... without looking more bare"): wideK 0.35 over [20, 45] m. (a) the RING's own default
+// is 1 and the shader's uniform says so (until 15 Dec also the menu's; now the menu's 'far grass' ships at 0.35 - the user, 15 Dec: "yes, 35%
+// as default on all three ... don't reduce the distance" - so its default, the reach and the density of each rung are checked too); (b) the planting within 12 m of the eye is today's exactly; (c) by the shader's own law (trees.js
+// FADE_VS: shown while aRand < keep(d) x w(d), widened by 1 / sqrt(w)) beyond 45 m the shown tufts are 0.35 +- 10 % of today's, and the
+// ground they cover (the sum of the widenings) today's +- 10 %; (d) the far tiers plant fewer tufts (the cost): beyond 45 m no more than
+// the tier law allows (a cell is planted for 0.6 x its nearest point, so w(0.6 (d - 11 m)) of today's, + 10 %) - and back at 1 the
+// planting is today's exactly (each arm a whole replant at the game's reach). The game's near 15 / reach 90 (DENSITY.full's field), not the harness's 10 / 60
+{ try {
+    const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90; const settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().building) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
+    M.CR.set({ near, reach }); M.CR.replant(); settle();   // (near / reach are live fade dials: no replant of their own)
+    const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
+    const wAt = (d, k) => 1 - (1 - k) * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (d - 20) / 25)));
+    const recs = () => { const o = []; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
+      M.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const k = m.userData.n === undefined ? m.count : m.userData.n, R = m.geometry.attributes.aRand ? m.geometry.attributes.aRand.array : null;
+        for (let i = 0; i < k; i++) { m.getMatrixAt(i, M4); P.setFromMatrixPosition(M4); o.push([P.x, P.y, P.z, R ? R[i] : 0]); } });
+      return o; };
+    const re = o => { M.CR.set(o); settle(); return recs(); };
+    const d0 = M.CR.get().wideK, u0 = M.CR.fadeSet && M.CR.fadeSet() && M.CR.fadeSet().wide ? M.CR.fadeSet().wide.value.slice() : null;
+    const A = recs(), B = re({ wideK: 0.35 }), uB = M.CR.fadeSet().wide.value.slice(), C = re({ wideK: 1 });
+    const dist = r => Math.hypot(r[0] - cam.x, r[1] - cam.y, r[2] - cam.z), key = r => r.map(v => v.toFixed(3)).join(',');
+    const nearA = A.filter(r => dist(r) < 12).map(key).sort().join(';'), nearB = B.filter(r => dist(r) < 12).map(key).sort().join(';');
+    let s1 = 0, sK = 0, cov1 = 0, covK = 0;
+    for (const r of A) { const d = dist(r); if (d > 45 && r[3] < keep(d)) { s1++; cov1++; } }
+    for (const r of B) { const d = dist(r), w = wAt(d, 0.35); if (d > 45 && r[3] < keep(d) * w) { sK++; covK += 1 / w; } }
+    const shown = sK / Math.max(1, s1), cover = covK / Math.max(1, cov1), farA = A.filter(r => dist(r) > 45).length, farB = B.filter(r => dist(r) > 45).length,
+      farLaw = A.filter(r => dist(r) > 45).reduce((t, r) => t + wAt(0.6 * Math.max(0, dist(r) - 11), 0.35), 0);
+    // the menu's default on each rung that has tufts: the share 0.35, the reach / near / height cut / tufts of the rung's own row, exactly
+    const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldWide'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN;
+    const DN = M.ctx.COVER_RING.DENSITY, bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = M.ctx.COVER_RING.KINDS(r, { wide: md }).field, D = DN[r].field;
+      return F.wideK !== md || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
+    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 90 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
+       'menu default ' + md + '; reach full ' + DN.full.field.reach + ' lean ' + DN.lean.field.reach + '; rungs changed otherwise: ' + (bad.join(', ') || 'none'));
+    // the height: the shader's own line, read out of trees.js and run - of the tufts kept at the share w, the mean size is the one at w = 1, at any w
+    // (the distance's share _fk 0.8: the field's at 21 m, where the thinning begins - near 15, reach 90; 0.4 at 35 m, 0.1 at 55 m)
+    const ts = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'trees.js'), 'utf8'), gl = /'float _fg = clamp\(\((.+?)\) \/ max\(1e-3, uFadeBand\), 0\.0, 1\.0\);'/.exec(ts), cutK = /'_fk \*= _fw;'/.test(ts);
+    const line = gl ? new Function('_fk', '_fw', 'aRand', 'uFadeBand', 'return Math.max(0, Math.min(1, (' + gl[1] + ') / uFadeBand));') : () => NaN;
+    const mean = (fk, w) => { let n = 0, t = 0; for (let i = 0; i < 20000; i++) { const g = line(cutK ? fk * w : fk, w, (i + 0.5) / 20000, 0.25); if (g > 0) { n++; t += g; } } return [t / n, n / 20000]; };
+    const hts = [0.8, 0.4, 0.1].map(fk => { const a = mean(fk, 1); return [0.35, 0.2, 0.1].map(w => { const b = mean(fk, w); return [b[0] / a[0], b[1] / (fk * 1.25 * w)]; }); }).flat();
+    ok(hts.every(h => Math.abs(h[0] - 1) < 0.01 && Math.abs(h[1] - 1) < 0.01), '8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader\'s own fade line, shares 0.35 / 0.2 / 0.1)',
+       'mean height against today ' + hts.map(h => h[0].toFixed(2)).join(' ') + '; kept against the share ' + hts.map(h => h[1].toFixed(2)).join(' '));
+    ok(d0 === 1 && u0 && u0[2] === 1 && uB[0] === 20 && uB[1] === 45 && Math.abs(uB[2] - 0.35) < 1e-6 && nearA.length > 0 && nearA === nearB
+       && s1 > 100 && shown > 0.315 && shown < 0.385 && cover > 0.9 && cover < 1.1 && farB < farA && farB <= farLaw * 1.1 && C.map(key).join(';') === A.map(key).join(';'),
+       '8n FIELD-WIDE: the ring alone plants today\'s; at 0.35 the near ring is today\'s exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly',
+       'default ' + d0 + ' (uniform ' + JSON.stringify(u0) + ' -> ' + JSON.stringify(uB) + '); near ' + A.filter(r => dist(r) < 12).length + ' same ' + (nearA === nearB)
+       + '; beyond 45 m shown ' + s1 + ' -> ' + sK + ' (x' + shown.toFixed(3) + '), ground covered x' + cover.toFixed(3) + '; planted beyond 45 m ' + farA + ' -> ' + farB + ' (the tier law ' + Math.round(farLaw) + ')' + '; back at 1 same ' + (C.map(key).join(';') === A.map(key).join(';')));
+  } catch (e) { ok(false, '8n FIELD-WIDE runs', (e && e.message || String(e)).slice(0, 200)); } }
+// 8o GRASS-TRIO (the user, 15 Dec: a tenth of the tufts; of the stretched ones "looks odd ... not stretching the image, but having another clump
+// duplicated next to the original one in a single image"): `sparse` 0.1. (a) on the wild ground a tenth of the tufts, each a wide one, never
+// stretched, as tall as today's; (b) the SAME share at every distance, near the eye to the reach (no hand-over, so no step); (c) the mown
+// ground, thinned already by mownK, keeps today's count of today's tufts - never a tenth of a tenth; (d) back at 1 the planting is today's to
+// the tuft; (e) the menu ships 0.1 on every rung with tufts, its reach, near and tufts the rung's own, the far row thinning nothing on top;
+// (f) the wide card: its picture at one scale across and up, the scale of the model's own cards, no more triangles than they have, lit the right way out
+{ try {
+    const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90, settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().tierUp) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
+    M.CR.set({ near, reach }); M.CR.replant(); settle();
+    const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
+    const recs = () => { const o = []; M.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const a = m.instanceMatrix.array, R = m.geometry.attributes.aRand.array, wide = m.geometry.index.count === 108 ? 1 : 0;
+      for (let i = 0; i < m.userData.n; i++) { const e = i * 16; o.push({ x: a[e + 12], z: a[e + 14], h: Math.hypot(a[e + 4], a[e + 5], a[e + 6]), w: Math.hypot(a[e], a[e + 1], a[e + 2]) / Math.hypot(a[e + 4], a[e + 5], a[e + 6]), r: R[i], wide }); } }); return o; };
+    const re = o => { M.CR.set(o); settle(); return recs(); }, d0 = M.CR.get().sparse;
+    const A = recs(), B = re({ sparse: 0.1 }), uB = M.CR.fadeSet().wide.value.slice(), C = re({ sparse: 1 });
+    const mown = r => r.x > 22 && r.x < 42 && r.z > -18 && r.z < 18, wild = r => !(r.x > 18 && r.x < 46 && r.z > -22 && r.z < 22), mean = (L, k) => L.reduce((t, r) => t + r[k], 0) / Math.max(1, L.length), dist = r => Math.hypot(r.x - cam.x, cam.y, r.z - cam.z);
+    const Aw = A.filter(wild), Bw = B.filter(wild), Am = A.filter(mown), Bm = B.filter(mown);
+    const bands = [[0, 20], [20, 35], [35, 50], [50, 65]].map(([a, b]) => { const n = L => L.filter(r => { const d = dist(r); return d >= a && d < b && r.r < keep(d); }).length; return [n(Bw) / Math.max(1, n(Aw)), n(Bw)]; });
+    ok(d0 === 1 && Bw.length > 300 && Aw.every(r => !r.wide) && Bw.every(r => r.wide && Math.abs(r.w - 1) < 1e-3) && Math.abs(mean(Bw, 'h') / mean(Aw, 'h') - 1) < 0.06 && uB[2] === 1 && bands.every(b => Math.abs(b[0] / 0.1 - 1) < Math.max(0.15, 4 / Math.sqrt(Math.max(1, b[1])))),
+      '8o GRASS-TRIO: a tenth of the tufts, each a wide one, as tall and not stretched, the same share from the eye to the far ground (no step)',
+      'wild ' + Aw.length + ' -> ' + Bw.length + ', width x' + mean(Bw, 'w').toFixed(3) + ', height x' + (mean(Bw, 'h') / mean(Aw, 'h')).toFixed(3) + '; the share shown at 0-20 / 20-35 / 35-50 / 50-65 m ' + bands.map(b => b[0].toFixed(3) + ' of ' + b[1]).join(', '));
+    ok(Am.length > 100 && Math.abs(Bm.length / Am.length - 1) < Math.max(0.15, 4 / Math.sqrt(Am.length)) && Bm.every(r => !r.wide && Math.abs(r.w - 1) < 1e-3) && Math.abs(mean(Bm, 'h') / mean(Am, 'h') - 1) < 0.06,
+      '8o GRASS-TRIO: the mown ground keeps today\'s count of today\'s tufts, as tall (never a tenth of a tenth)', 'mown ' + Am.length + ' -> ' + Bm.length + ', width x' + mean(Bm, 'w').toFixed(3) + ', height x' + (mean(Bm, 'h') / mean(Am, 'h')).toFixed(3));
+    ok(JSON.stringify(C) === JSON.stringify(A), '8o GRASS-TRIO: back at 1, today\'s planting to the tuft', A.length + ' / ' + C.length);
+    const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldSparse'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN, mc = +(/k: 'fieldClumps'[^\n]*? def: (\d+),/.exec(gs) || [])[1], DN = M.ctx.COVER_RING.DENSITY, KN = M.ctx.COVER_RING.KINDS;
+    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== 1 || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
+    const WT = M.ctx.COVER_RING.wideTufts(M.THREE, [104, 103, 100, 110]); let sk = 0, sLo = 1e9, sHi = 0, up = 0, inStrip = 0, nT = 0;
+    for (const t of WT) { const g = t.geo, P = g.attributes.position, U = g.attributes.uv, N = g.attributes.normal, ix = g.index.array, v = (A, i, n) => Array.from({ length: n }, (_, q) => A.array[i * n + q]);
+      for (let i = 0; i < P.count; i += 12) { const du = Math.abs(U.array[(i + 3) * 2] - U.array[i * 2]) * 2048, dv = (U.array[(i + 8) * 2 + 1] - U.array[i * 2 + 1]) * 1024, p0 = v(P, i, 3), p3 = v(P, i + 3, 3), p4 = v(P, i + 4, 3), p8 = v(P, i + 8, 3), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        const across = d(p0, p3) / du, along = (d(p0, p4) + d(p4, p8)) / dv; sk = Math.max(sk, Math.abs(across / along - 1)); sLo = Math.min(sLo, across, along); sHi = Math.max(sHi, across, along); }
+      for (let k = 0; k < ix.length; k += 3) { const a = v(P, ix[k], 3), b = v(P, ix[k + 1], 3), c = v(P, ix[k + 2], 3), n = v(N, ix[k], 3), e = b.map((q, i) => q - a[i]), f = c.map((q, i) => q - a[i]); nT++; if ((e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2] > 0) up++; }
+      for (let i = 0; i < U.count; i++) { const x = U.array[i * 2] * 2048, y = U.array[i * 2 + 1] * 1024; if (M.ctx.COVER_RING.WIDE_STRIPS.some(q => x > q[0] - 1 && x < q[0] + 1001 && y > q[1] - 1 && y < q[1] + 481)) inStrip++; } }
+    ok(sk < 0.06 && sLo > 0.17 && sHi < 0.225 && up === nT && WT.every(t => t.tris <= 44) && inStrip === WT.reduce((a, t) => a + t.geo.attributes.uv.count, 0), '8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today\'s cards (0.17 .. 0.22 a pixel), in at most their 44 triangles', 'across against up off by ' + (sk * 100).toFixed(1) + ' %, ' + sLo.toFixed(3) + ' .. ' + sHi.toFixed(3) + ' a pixel, ' + WT[0].tris + ' triangles, ' + up + ' of ' + nT + ' facing their normals');
+    { const F = fieldRing(), run = () => { let k = 0; do { F.CR.update(); k++; } while ((F.CR.stat().pending || F.CR.stat().queued || F.CR.stat().tierUp) && k < 5000); F.CR.update(); }; run();
+      let base = null; F.CR.root.traverse(m => { if (m.isInstancedMesh) base = m.material; }); base.userData.uCut = { value: 0.3 }; base.userData.uFlat = { value: 1 };
+      const asked = [], freed = { 3: 0, 7: 0 }; F.ctx.TREE_LEAF.wideMat = (T, b, n) => { asked.push(n); const t = new T.Texture(); t.image = { width: 4, height: 4 }; t.addEventListener('dispose', () => freed[n]++); const m = new T.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: T.DoubleSide }); m.userData.uFlat = { value: 1 }; m.userData.uFlatMean = { value: 0.4 }; return m; };
+      const log = [], at = (nm, o) => { F.CR.set(o); run(); log.push(nm + ' ' + freed[3] + '/' + freed[7]); return freed[3] * 10 + freed[7]; };
+      const got = [at('fine', { sparse: 1 }), at('three', { sparse: 0.1 }), at('off', { off: true }), at('on', { off: false }), at('seven', { clumps: 7 }), at('fine', { sparse: 1 })];
+      ok(got[0] === 0 && got[1] === 0 && got[2] === 10 && got[3] === 10 && got[4] === 20 && got[5] === 31 && asked.join() === '3,7', '8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip', log.join(', ') + ' (let go: three / seven); made ' + asked.join()); }
+    { // GRASS-GAPS: the flight log's count of the grass that is not there yet
+      const F = fieldRing(), ev = [], W = F.ctx.window || F.ctx; W.FLIGHT_REC = { event: (k, t, ms, d) => { if (k === 'grass') ev.push(d); } };
+      const run = () => { let k = 0; do { F.CR.update(); k++; } while ((F.CR.stat().pending || F.CR.stat().queued || F.CR.stat().tierUp || F.CR.stat().dirty) && k < 5000); F.CR.update(); }; run();
+      const full = F.CR.gaps(); F.CR.set({ budgetMs: 0 }); F.camera.position.x += 40; F.CR.update(); const gone = F.CR.gaps();
+      F.CR.set({ budgetMs: 1e9, blockBudget: 0 }); F.CR.update(); const wait = F.CR.gaps(); F.CR.set({ blockBudget: 1e9 }); run(); const back = F.CR.gaps();
+      F.camera.position.x += 400; F.CR.set({ budgetMs: 0 }); F.CR.update(); const far = F.CR.gaps();
+      // (all the above takes less than the event's second: the far case held for a good one)
+      { const t1 = Date.now(), n0 = ev.length; while (Date.now() - t1 < 2300) F.CR.update(); ev.held = ev.length - n0; }
+      ok(full.c > 20 && full.m === 0 && full.l === 0 && full.d === null && gone.m > 0 && gone.m < gone.c && gone.d > 10 && wait.m === 0 && wait.l > 0 && back.m === 0 && back.l === 0 && far.m === far.c && far.d < 20,
+        'GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump', [full, gone, wait, back, far].map(g => g.c + '/' + g.m + '/' + g.l + ' at ' + g.d).join(', '));
+      ok(ev.held >= 1 && ev.held <= 3 && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.held + ' in 2.3 s, ' + JSON.stringify(ev[ev.length - 1])); }
+    ok(md === 0.1 && mc === 3 && bad.length === 0 && /sparse: S\.fieldSparse, clumps: S\.fieldClumps/.test(gs), '8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; \'fine\' is the carpet as before', 'menu default ' + md + ', ' + mc + ' clumps; rungs wrong: ' + (bad.join(', ') || 'none'));
+  } catch (e) { ok(false, '8o GRASS-TRIO runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
   try { Fd = fieldRing(); } catch (e) { ok(false, '8 the field plants', (e && e.message || String(e)).slice(0, 200)); }
   if (Fd) {

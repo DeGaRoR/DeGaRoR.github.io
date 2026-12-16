@@ -36,7 +36,7 @@ const PROBE = String.raw`(async () => {
   if (/[?&]beta=0/.test(q0)) { try { localStorage.setItem('flydiy.beta', '1'); } catch (e) {} }
   const G = window.GARAGE_SPEC, WE = window.WELCOME, PT = window.PLANE_THUMB;
   try { out.beta = /[?&]beta=0(&|$)/.test(q0) ? false : (/[?&]beta=1(&|$)/.test(q0) || localStorage.getItem('flydiy.beta') === '1'); } catch (e) { out.beta = null; }
-  try { const l = G && G.planeLists ? await G.planeLists() : null; out.list = l ? l.map(p => p.n) : null; out.lists = l ? [...new Set(l.map(p => p.list))] : null; out.extra = l ? l.filter(p => !p.official).map(p => [p.n, p.list]) : null; } catch (e) { out.listErr = String(e); }
+  try { const l = G && G.planeLists ? await G.planeLists() : null; out.list = l ? l.map(p => p.n) : null; out.lists = l ? [...new Set(l.map(p => p.list))] : null; out.extra = l ? l.filter(p => !p.official).map(p => [p.n, p.list]) : null; out.boats = l ? l.filter(p => p.list === 'boatlab').map(p => p.n) : null; } catch (e) { out.listErr = String(e); }
   try { const c = G && G.candidates ? await G.candidates() : null; out.cands = c ? c.length : null; } catch (e) { out.candErr = String(e); }
   try { const c = G && G.officialPool ? await G.officialPool() : null; out.pool = c ? c.length : null; } catch (e) { out.poolErr = String(e); }
   out.isBetaFn = !!(G && typeof G.isBeta === 'function');
@@ -52,7 +52,7 @@ const PROBE = String.raw`(async () => {
   try { const j = await (await fetch('/flyDiy/builds/lists/official_planes.json', { cache: 'no-store' })).json(); out.file = j.rows; } catch (e) { out.fileErr = String(e); }
   let rows = [];
   try { const j = await (await fetch('/flyDiy/builds/lists/plane_lists.json', { cache: 'no-store' })).json(); rows = j.planes;
-    out.deleted = rows.filter(p => p.deleted).map(p => p.n);
+    out.deleted = rows.filter(p => p.deleted).map(p => p.n); out.fileBoats = rows.filter(p => p.list === 'boatlab').map(p => p.n);
     const r1 = rows.find(p => p.n === 1); out.row1 = r1 ? { file: r1.file || null, key: r1.thumb || 'list:1' } : null; } catch (e) {}
   try { out.flagAfter = localStorage.getItem('flydiy.beta'); } catch (e) {}
   out.cub = window.GARAGE_FIRST_CUB || null;
@@ -113,6 +113,9 @@ const boot = query => {
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
   return { P, tail: lines.split('\n').filter(l => /FAIL|PROBE|rror/.test(l)).slice(-3).join(' | ') || 'exit ' + r.status };
 };
+// THE BOAT LAB (15 Dec, the user on the nine flying-boat prototypes: "I'll test them, and they should not appear in the beta"):
+// rows 114-122 have a section of their own on the normal page, class 'boatlab' - not 'wip', and nothing else may take it
+const BOATS = [114, 115, 116, 117, 118, 119, 120, 121, 122], isBoat = n => BOATS.includes(n);
 const firstCub = (P, who) => ok(P.cub && P.cub.n === 1 && P.row1 && P.cub.file === P.row1.file,
   who + ': a fresh profile stands the plane list\'s row 1 itself (its own file, through the list\'s door)', 'opened ' + JSON.stringify(P.cub) + ' / row 1 ' + JSON.stringify(P.row1 && P.row1.file));
 
@@ -154,6 +157,9 @@ console.log('BETA the beta boot (?beta=1)');
     ok(fleet.map(t => t.key).join() === want.map(n => 'list:' + n).join(),
       'BETA: the Fleet displays the authored order', P.fleetErr || fleet.map(t => t.key).join());
     ok(fleet.some(t => t.key === 'list:111' && t.cls === 'wip'), 'BETA: Risen is displayed as work in progress');
+    ok(JSON.stringify(P.fileBoats) === JSON.stringify(BOATS) && (P.list || []).length > 0 && fleet.length > 0 && P.boats && !P.boats.length && !P.list.some(isBoat) &&
+       !fleet.some(t => t.cls === 'boatlab' || isBoat(+String(t.key).replace('list:', ''))),
+       'BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)', 'file ' + JSON.stringify(P.fileBoats) + ', list ' + JSON.stringify(P.boats) + ', Fleet ' + fleet.filter(t => t.cls === 'boatlab').length);
     ok(P.cands === 0, 'BETA: the candidates picker is empty (no planes in progress)', 'candidates ' + P.cands);
     ok(P.isBetaFn && P.pool === 0, 'BETA: New Plane\'s official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)', 'pool ' + P.pool + ', isBeta ' + P.isBetaFn);
     firstCub(P, 'BETA');
@@ -176,8 +182,10 @@ console.log('BETA the normal page (no flag)');
     const L = new Set(P.lists || []);
     ok(L.has('reproduction') && L.has('original') && L.has('wip'), 'the full list includes reproductions, originals and WIP', JSON.stringify(P.lists));
     ok(Array.isArray(P.file) && JSON.stringify((P.list || []).slice(0, P.file.length)) === JSON.stringify(P.file) &&
-       P.extra && P.extra.length > 0 && P.extra.every(row => row[1] === 'wip'),
-       'the full list starts with the same official roster and categorizes extra rows as WIP');
+       P.extra && P.extra.length > 0 && P.extra.every(row => row[1] === (isBoat(row[0]) ? 'boatlab' : 'wip')),
+       'the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab\'s nine as their own',
+       (P.extra || []).filter(row => row[1] !== (isBoat(row[0]) ? 'boatlab' : 'wip')).map(row => row.join(' ')).join(', '));
+    ok(JSON.stringify((P.boats || []).slice().sort((a, b) => a - b)) === JSON.stringify(BOATS), 'the boat lab is rows 114-122, all nine and no other row', JSON.stringify(P.boats));
     ok(P.cands > 0 && P.pool > 0, 'BETA: the normal page offers the candidates and the official pool', 'candidates ' + P.cands + ', pool ' + P.pool);
     firstCub(P, 'BETA (normal)');
   }
