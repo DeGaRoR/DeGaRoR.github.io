@@ -308,6 +308,10 @@
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // CABIN-FAR (WS-299, the user 15 Dec: "it gets a graphics option"): cabin_far.js, live, no reload; ?cabinfar= a rig over the row
+    { k: 'cabinOut', label: 'cabin from outside', free: true, def: 'simple', steps: [
+        { v: 'simple', label: 'simple', why: 'outside the cockpit view the instruments are one picture on the dash, the seats are simpler and only the stick or yoke, the pedals and the throttle move' },
+        { v: 'full', label: 'full', why: 'the whole cabin, every instrument, switch and lever, from outside too' } ] },
     // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
     // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
     // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
@@ -706,6 +710,7 @@
   const LAWN_OF = { ultra: 'D', gamer: 'off', current: 'off', retro: 'off', potato: 'off', laptop: 'off' };
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
+    if (W.CABIN_FAR) W.CABIN_FAR.S.mode = S.cabinOut === 'full' ? 'full' : 'simple';   // CABIN-FAR: read each frame
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
     if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
@@ -944,7 +949,7 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'cabinOut', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
@@ -1211,7 +1216,7 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut', 'farTrees'] },
     { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
