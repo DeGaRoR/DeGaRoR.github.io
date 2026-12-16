@@ -1,0 +1,10 @@
+planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); both built here. 1 b check
+
+== b_check.txt (===== EXIT 1 2026-12-16T03:33:42Z):
+  GATE REALBAND: FAIL
+  every FAIL row, word for word:
+    FAIL pc6 moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 1178.39 -> 1190.34; height 3.66367 -> 3.6232; min mass 1346.79 -> 1358.74; min cgMAC 35.9274 -> 37.4249; min sm 13.5807 -> 12.2225; typ mass 1455.19 -> 1467.14; typ cgMAC 35.577 -> 36.9667; typ sm 14.1579 -> 12.905; mtow cgMAC 34.9463 -> 35.8518; mtow sm 20.3488 -> 19.465
+    FAIL pc6f moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 1587.37 -> 1603.06; min mass 1755.77 -> 1771.46; min cgMAC 23.5782 -> 26.3956; min sm 27.2147 -> 24.5753; typ mass 1864.17 -> 1879.86; typ cgMAC 24.0227 -> 26.674; typ sm 27.0042 -> 24.5301; mtow cgMAC 33.3173 -> 35.2652; mtow sm 21.0299 -> 19.1977
+    FAIL dc3r moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 7418.53 -> 7489.68; Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676; min mass 8048.33 -> 8119.48; min cgMAC 52.5202 -> 53.8849; min sm 15.0439 -> 13.8953; typ mass 8618.13 -> 8689.28; typ cgMAC 51.856 -> 53.1367; typ sm 14.7649 -> 13.7263; mtow cgMAC 51.519 -> 52.0218
+    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698

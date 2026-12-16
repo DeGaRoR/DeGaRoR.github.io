@@ -1,0 +1,6 @@
+job: planes-band-1 (* Planes); b 726288ccb in /workspace/wt, m 9fe29d77f in /workspace/wt-m133; node tools/build.js on both (never committed)
+1 b: node tools/_realband_check.js --jobs=2 > b_check.txt | 2 b: the same with --write --reason=... (b_write.txt), then tools/realband_baseline.json -> b_realband_baseline.json | 3 m: node tools/_realband_check.js --jobs=2 > m_check.txt
+node v22.23.5
+b_build.log: 3 s, ===== EXIT 0 2026-12-16T03:29:31Z
+m_build.log: 6 s, ===== EXIT 0 2026-12-16T03:29:37Z
+b_check.txt: 245 s, ===== EXIT 1 2026-12-16T03:33:42Z
