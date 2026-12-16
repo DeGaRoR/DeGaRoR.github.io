@@ -1,0 +1,78 @@
+== beaver_2026-12-04, cabin, 1600x900, drawing buffer 1600x900 (off again: 1157 draws, 370 material changes)
+eye {"view":"chase","dist":12.7,"fov":46,"zoom":1,"lines":900}
+draws                  1157 ->      1071   -86
+shadowIn24             2020 ->      2020   -0
+shadowCabin               0 ->         0   -0
+materialChanges         370 ->       330   -40
+programChanges          168 ->       157   -11
+craftDraws              232 ->       146   -86
+craftMaterials          131 ->        91   -40
+tris               13926702 ->  13847108   -79594
+craftTris            495463 ->    415869   -79594
+WENT
+    7  gauge | aircraft / skin / cabin liner (bareAlu)
+    6  gauge | aircraft / skin / cabin liner (plastic)
+    5  gauge | aircraft / instrument panel / needles
+    4  gauge | aircraft / lights / lens
+    3  gauge | aircraft / lights / reflector cup and socket
+    2  control stick | aircraft / skin / cabin liner (rubber)
+    2  control stick#2 | aircraft / skin / cabin liner (rubber)
+    2  gauge | aircraft / instrument panel / gauge faces
+    2  gauge | aircraft / skin / cabin liner (trim)
+    1  control brake | aircraft / skin / cabin liner (bareAlu)
+    1  control brake | aircraft / skin / cabin liner (plastic)
+    1  control doorL | aircraft / skin / cabin liner (bareAlu)
+    1  control doorR | aircraft / skin / cabin liner (bareAlu)
+    1  control fuel | aircraft / skin / cabin liner (bareAlu)
+    1  control fuel | aircraft / skin / cabin liner (plastic)
+    1  control pedalL | aircraft / skin / cabin liner (bareAlu)
+    1  control pedalL | aircraft / skin / cabin liner (steelTube)
+    1  control pedalL#2 | aircraft / skin / cabin liner (bareAlu)
+    1  control pedalL#2 | aircraft / skin / cabin liner (steelTube)
+    1  control pedalR | aircraft / skin / cabin liner (bareAlu)
+    1  control pedalR | aircraft / skin / cabin liner (steelTube)
+    1  control pedalR#2 | aircraft / skin / cabin liner (bareAlu)
+    1  control pedalR#2 | aircraft / skin / cabin liner (steelTube)
+    1  control stick | aircraft / skin / cabin liner (bareAlu)
+    1  control stick | aircraft / skin / cabin liner (plasticWorn)
+    1  control stick | aircraft / skin / cabin liner (steelTube)
+    1  control stick#2 | aircraft / skin / cabin liner (bareAlu)
+    1  control stick#2 | aircraft / skin / cabin liner (plasticWorn)
+    1  control stick#2 | aircraft / skin / cabin liner (steelTube)
+    1  control throttle | aircraft / skin / cabin liner (bareAlu)
+    1  control throttle | aircraft / skin / cabin liner (plasticWorn)
+    1  control throttle | aircraft / skin / cabin liner (steelTube)
+    1  control trim | aircraft / skin / cabin liner (plastic)
+    1  control trim | aircraft / skin / cabin liner (rubber)
+    1  control trim | aircraft / skin / cabin liner (trim)
+    1  still | bucket c000000a100Gao | aircraft / instrument panel / contact shadow overlay
+    1  still | bucket c14171bfplasticIKU1 | aircraft / skin / cabin liner (plastic)
+    1  still | bucket c1c1e22fplasticIKU1 | aircraft / skin / cabin liner (plastic)
+    1  still | bucket c1c1e22fplasticWornIKU1 | aircraft / skin / cabin liner (plasticWorn)
+    1  still | bucket c2a2d33fplasticWornIKU1 | aircraft / skin / cabin liner (plasticWorn)
+    1  still | bucket c2a2d33ftrimIKU1 | aircraft / skin / cabin liner (trim)
+    1  still | bucket c2b2e34fplasticIKU1 | aircraft / skin / cabin liner (plastic)
+    1  still | bucket c2b3038fplasticIKU1 | aircraft / skin / cabin liner (plastic)
+    1  still | bucket c363b42fplasticIKU1 | aircraft / skin / cabin liner (plastic)
+    1  still | bucket c4a5056ftrimIKU1 | aircraft / skin / cabin liner (trim)
+    1  still | bucket c6f7a86fsteelTubeIKU1 | aircraft / skin / cabin liner (steelTube)
+    1  still | bucket c7a4f33fleatherDarkIKU1 | aircraft / skin / cabin liner (leatherDark)
+    1  still | bucket c8e949afbareAluIKU1 | aircraft / skin / cabin liner (bareAlu)
+    1  still | bucket c997547Lpinstr | aircraft / lights / lens
+    1  still | bucket c9a7b4efplyIKU1 | aircraft / skin / cabin liner (ply)
+    1  still | bucket cc4c9cffsteelTubeIKU1 | aircraft / skin / cabin liner (steelTube)
+    1  still | bucket cd0d4d8fpanelMetalIKU1 | aircraft / skin / cabin liner (panelMetal)
+    1  still | bucket cd8cdb6fleatherDarkIKU1 | aircraft / skin / cabin liner (leatherDark)
+    1  still | bucket cd8dde3fbareAluIKU1 | aircraft / skin / cabin liner (bareAlu)
+    1  still | bucket cdfe5ecfbareAluIKU1 | aircraft / skin / cabin liner (bareAlu)
+    1  still | bucket ce8e4d8ftrimIKU1 | aircraft / skin / cabin liner (trim)
+    1  still | bucket cf0a030ftrimIKU1 | aircraft / skin / cabin liner (trim)
+    1  still | bucket cffffffGfaces | aircraft / instrument panel / gauge faces
+    1  still | bucket cffffffa100Gcbtape | aircraft / instrument panel / breaker tape
+    1  still | bucket cffffffa100Glabel | aircraft / instrument panel / label tapes
+    1  still | bucket cffffffa100Greg | aircraft / instrument panel / registration tape
+    1  still | bucket cffffffa100Gwordtape | aircraft / instrument panel / word tapes
+    1  still | bucket sdashFace | aircraft / skin / cabin liner (panelMetal)
+CAME
+    1  still | aircraft / instrument panel / gauge faces
+stats {"simple":false,"hurt":null,"poses":115,"draws":1,"tris":36616,"verts":20265,"controls":["stick","pedalR","pedalL","stick#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim","doorL","doorR"],"ctlVerts":4920,"seatTris":5448,"backTris":5832,"live":125,"dash":true,"onDash":215,"furniture":34,"gone":232,"colours":15,"ms":0}

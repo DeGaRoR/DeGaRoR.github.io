@@ -1,4 +1,4 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 18 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 19 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -101,6 +101,10 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== s3_counts: bash /tmp/claude-0/s/667929134728/scratchpad/bin/cd6_cmd.sh | start 2026-12-16T09:40:15Z | end 2026-12-16T10:04:51Z rc=0
+the gates' own lines:
+      NONE
+
 == s1_jodel: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
 ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
 ok   C16 jodel_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 950.00 / 950.00; 41 / 41, draws 950.00 / 950.00; after the crash (member 0 broken) culled 41
@@ -149,6 +153,9 @@ index ac06b0b4bd..868d518c28 100644
        const fu = H.filter(h => h.f === 'full'), gu = G.filter(h => h.f === 'full');
        check('C16 ' + tag, fu.length === 2 && gu.length === 2 && fu.every((h, i) => h.culled > 0 && h.culled === gu[i].culled && h.main === gu[i].main) && !!a.crash && !!a.crash.hurt && a.crash.culled > 0, 'the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin', a.dmgError || 'option off: culled ' + fu.map((h, i) => h.culled + ' / ' + (gu[i] ? gu[i].culled : '-') + ', draws ' + h.main.toFixed(2) + ' / ' + (gu[i] ? gu[i].main.toFixed(2) : '-')).join('; ') + '; after the crash (' + (a.crash && a.crash.hurt) + ') culled ' + (a.crash && a.crash.culled));
        check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, over 48 frames each, twice; a frame with every sun map drawn has OFF\'s shadow draws, and the aeroplane asks for no redraw OFF does not', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-') + ' redraws ' + JSON.stringify(h.why) + ' / ' + JSON.stringify(G[i] ? G[i].why : null) + (h.asked ? '' : ' NOT DRAWN')).join(', ')); }
+PC-6 / Beaver run again with it only if their only FAIL row was C8:
+pc6: FAIL rows 1, no C8 FAIL -> not run again
+beaver: FAIL rows 0, no C8 FAIL -> not run again
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
@@ -253,5 +260,8 @@ UISMOKE        PASS
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s2b_c172_b ====
+(no gate sections: probe output, see the log)
+
+==== s3_counts ====
 (no gate sections: probe output, see the log)
 
