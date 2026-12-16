@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T11:36:53Z
+# WORKER-1 status, 2026-12-16T11:43:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -381,6 +381,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   ponds-1 STEP 2 (built: WATER,PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK, push; then ROUNDTRIP alone, push) is QUEUED after boat121-1, not straight after defaults2-5: boat121-1 is next by A0 Integration's standing order and has been moved back all day; step 2 has no time given. A0 Integration can move it. Same out branch; step 1's files are kept.
 - 11:24Z World: ponds-1 STEP 1b AGAIN on f740f784b, a short lane, no build, claude/ci-results-ponds-1 761b66aa0 (step 1's files kept): GATE SPLAT: PASS, 0 FAIL lines. Pond lines: real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2; PASS the pond block measures its own distance; PASS 7 ponds per km2 of muskeg (4-20); PASS the median pond is 336 m2 = 21 m across (>= 200 m2); PASS v2 stage 0 and stage 1: no pond drawn, and api.pools says so; PASS v2 stage 2: the bog's ponds by the splat's own law; PASS render_world: the ponds' gloss spliced ... (x3). Step 2 now on f740f784b, still queued after boat121-1 (see the line above).
 - 11:30Z A0 Integration: queue set as you ordered: defaults2-5 (running, step 2) / 1 ponds-1 step 2 on f740f784b (built: WATER,PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK, then ROUNDTRIP alone; a push as each GATE line is read; GATE GFX was step 1: PASS, pushed) / 2 garage-ls-lf-5 when it comes (front place until 14:45Z) / 3 garage-lightgate-1 / 4 boat121-1 / then the rest as it stood (garage-lightcount-3 behind).
+- 11:45Z World: defaults2-5 PARTIAL (pushed): step 1 GATE GFX: PASS, 0 FAIL lines; step 2 (built, 736 s): all 14 PASS (GFXLOOK, WATER, MUDLADDER, SPLAT, ROCKMAP, PROGRAMS, PAVEMENT, WORLDRENDER, LOOKS, COVER, LAWN, HULLWARM, BOOT, UISMOKE). Steps 3 and 4 side by side: memory did NOT allow it. The kernel killed two node pages (about 4.7 GB each) at 11:3xZ; FRAMECOST's cessna page was one: FRAMECOST FAIL (9) = FAIL cessna: the page booted, rolled out and rendered its views (exit null) + 8 cub rows (the known boot/garage rises). So FRAMECOST reruns ALONE right after ROUNDTRIP, and ROUNDTRIP (still running) reruns alone too if it lost a page or has no verdict. Rough end about 12:45Z, before 14:15Z. My mistake to try them side by side on this 16 GB box.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
