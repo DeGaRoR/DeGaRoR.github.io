@@ -2,3 +2,4 @@ job: a0-ls4 (A0 Assist, a landing waits); b 046fd8a8b (claude/ready/planes-nostr
 1 b: run_gates --no-build --jobs=2 --verbose --only=ENGINELESS,BOOT,UISMOKE,SIMWORKER,SIMWORKER-START,SAILPLANE,WINCH,DMGDRIVE,DERIVED | 2 b: --only=GLIDE,TOW | 3 b: --only=PILOT | 4 each red alone on m, the same flags; a cut shard is rerun directly with no timer
 node v22.23.5; nproc 4
 step1.log: 2838 s, ===== EXIT 1 2026-12-16T04:33:02Z, memory kills 1
+step2.log: 1333 s, ===== EXIT 1 2026-12-16T04:55:18Z, memory kills 0
