@@ -1,0 +1,11 @@
+pilot-bowl-final-page — WORKER-4 — DONE (Pilot). sha 065eb4a71b8d8b9605f41af503248f68cd8b7524 (fix 2's final, built commit; no build).
+cmd (repo root): node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=BOOT,UISMOKE,SIMWORKER,SIMWORKER-START  -> exit 0
+Run in the light lane between pilot-roll70's two flights (12:44Z-12:52Z).
+
+  GATE SIMWORKER-START: PASS
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE SIMWORKER: PASS
+  no FAIL row (all PASS, as expected). BATTERY: PASS.
+
+Full output: run.log; meta.txt; runs.txt.
