@@ -1,4 +1,4 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 14 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -84,6 +84,10 @@ the gates' own lines:
 the gates' own lines:
    GATE UISMOKE: PASS
 
+== s2_BOOT: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=BOOT | start 2026-12-16T09:27:24Z | end 2026-12-16T09:27:24Z rc=0
+the gates' own lines:
+   GATE BOOT: PASS
+
 == s1_jodel: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
 ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
 ok   C16 jodel_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 950.00 / 950.00; 41 / 41, draws 950.00 / 950.00; after the crash (member 0 broken) culled 41
@@ -121,6 +125,11 @@ ok   C8 beaver_2026-12-04 the option on a held world: full draws OFF's count, si
 
 ==== s1_pc6 ====
 (no gate sections: probe output, see the log)
+
+==== s2_BOOT ====
+BOOT           PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s2_DASH ====
 DASH           PASS

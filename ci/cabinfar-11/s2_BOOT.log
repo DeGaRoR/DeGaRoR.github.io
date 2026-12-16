@@ -1,0 +1,11 @@
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+
+──────── summary ────────
+BOOT      PASS     0.0 s
+total              0.0 s
+wall               0.0 s  (jobs 2)
+
+BATTERY: PASS
