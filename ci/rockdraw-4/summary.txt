@@ -21,3 +21,4 @@ The diff tool: standdiff.js (this runner's own, not in the repo; NORM=1 strips t
 ==== census ====
 (no gate sections: probe output, see the log)
 
+rockdraw-4 DONE
