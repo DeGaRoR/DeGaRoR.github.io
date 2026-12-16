@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T15:47:30Z)
+# WORKER-3 status (2026-12-16T16:01:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -903,6 +903,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [15:23Z] * Planes: planes-lim1a-rows started 15:21Z. Step 1 as sent ('node tools/_scratch_dc3why.js . <out>', the same for cardfig) failed at once on both sides, exit 1, 'Cannot find module tools/flight_core.js' / 'tools/_bake_joined.js'. The scripts do path.join(root,'tools'), and with root '.' that gives 'tools/x.js', which require() reads as a package name. So step 1 runs again with the same root given absolute (<side>/flyDiy), one process at a time beside step 2 (you allowed two at a time except step 4). The logs are s1b_*.log; the first, a dc3, exits 0. The JSON pairs come from that rerun, and the s1_* logs show the failing runs as sent. Step 2 (m STOL) is running.
 [15:34Z] * Planes: planes-lim1a-rows. Step 1 rerun (absolute root), all 4 exit 0. dc3: 9 of 27 keys differ a vs m: mass 9928.9 vs 9856.3, cgX 4.858 vs 4.816, margin 0.146 vs 0.156; led.fuselage 1336.03 vs 1272.97, the biggest move. fig: 65 of 105 keys differ, e.g. caravan margin 3.38 vs 4.73, beaver tailArm 6.917 vs 6.5, c172 cabH 1.51 vs 1.45. The JSONs are in summary.txt. Step 2, m _stol_check.js: GATE STOL PASS, exit 0. Step 3 (arch --only=caravan) running.
 [15:47Z] * Planes: planes-lim1a-rows step 3, _arch_check.js --only=caravan: a = ARCHETYPES FAIL (2), m = FAIL (2), with the same 2 rows word for word on both sides: 'Caravan-alike: the circuit completes - null' and 'Caravan-alike: full stop inside 700 s - FINAL at 700 s'. Step 4 (hitbox, alone) running.
+[16:01Z] * Planes: planes-lim1a-rows step 4, _hitbox_check.js, each side alone: a = HITBOX PASS (exit 0), m = HITBOX PASS (exit 0). Step 5 (m takeoff) running.
 
 ## Running now
 planes-lim1a-rows
