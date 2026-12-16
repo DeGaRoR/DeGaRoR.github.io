@@ -1,0 +1,1 @@
+INTERRUPTED: the WORKER-4 machine restarted at about 00:49Z 16 Dec; _p_ft.sh was killed in 'poses c172 w11'. This run.log is partial; the job runs again in full.
