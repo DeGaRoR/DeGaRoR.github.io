@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T02:47:22Z)
+# WORKER-3 status (2026-12-16T03:05:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -684,6 +684,11 @@ QUEUE PLACES (WORKER-3, 02:39Z): running planes-limgates-1 / 1 garage-lift-2 / 2
   - DERIVED NO VERDICT: it was OOM-killed (exit code null, dmesg anon-rss 8.7 GB) while it ran beside ROUNDTRIP.
   - ROUNDTRIP FAIL (14), but its first row is "cub: the page booted and made its five trips (exit null)". Its page was OOM-killed too (dmesg, 7.2 GB), so its 14 rows follow from that kill, not from the code.
   Fixed: my first summary misread SPECFIX and DERIVED, and I've re-pushed it corrected. Step 4 will run each of these 5 alone on m. Also offered: DERIVED and ROUNDTRIP alone on b at --jobs=1, to get real verdicts there. Say if you want it, and I'll add it after step 4. Batch 2 is running.
+[03:05Z] * Planes: planes-limgates-1 batch 2 is in, on 7cdaea7e5. 7 PASS: CARDS, CANDIDATES, PLANELISTS, BENCH, TANKMOUNT, TANKBAYS and PARKED. No new OOM kills.
+  - REALBAND FAIL: 5 "moved" rows. pc6, pc6f and dc3r because "the core changed (3fce445188586285 -> 0bca9472bddfc877)" (pc6 empty 1178.39 -> 1190.34, min sm 13.58 -> 12.22, ...). archaeo because its build file changed (min sm 6.97 -> 19.99). c172v2: Sv 1.50762 -> 1.48698.
+  - HITBOX FAIL (1): arch:jodel e, "the spec shape costs less than the raster" (210 ms vs 106 ms). The same row was red on b only in a0-183g, and PASS on m.
+  - STOL FAIL: "every card builds, flies 4 s and draws to the bit master 1a223f427 did" lists c172, caravan, spitfire, vtail, da62, twinBush, beaver, ... Also the floats bug report: def DIFFERS.
+  All rows are word for word in the summary, re-pushed with the corrected reader. These 3 go to step 4 alone on m. Batch 3 (FLOATS, TAKEOFF, LINEUP, CONTACT, ARCHETYPES) is running.
 
 ## Running now
 planes-limgates-1
