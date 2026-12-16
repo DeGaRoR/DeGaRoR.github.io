@@ -1,4 +1,4 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 20 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — DONE: all three steps ended
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -267,3 +267,4 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 ==== s3_counts ====
 (no gate sections: probe output, see the log)
 
+cabinfar-11 DONE
