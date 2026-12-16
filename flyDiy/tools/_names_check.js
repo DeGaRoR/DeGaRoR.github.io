@@ -281,6 +281,10 @@ function check(F, opt) {
       ['src/viewer/app.js', /(shed\.name : P\.hangar\)|g\.name : String\(d\.here\))/, /shed\.name : playerHangarWord\(d, P\.hangar/, 'the empty stand prints a hangar id ("in HOME.2")'],
     ];
     for (const [f, bad, good, what] of SRC7) { const t = src(f); shown++; if (!t) hits.push('7 ' + f + ' is missing'); else if (bad.test(t) || !good.test(t)) hits.push('7 ' + f + ': ' + what); }
+    // an id written straight into a line ("the story starts at HOME"), in every text of the source
+    const idIn = new RegExp('(?:^|\\s)(?:at|in|to|from|on|near|over|of) (' + ids.join('|') + ')(\\.\\d+)?(?![\\w:=])');
+    shown++;
+    for (const f of Object.keys(F)) if (/^src\/.*\.js$/.test(f)) for (const x of strings(F[f])) { const m = idIn.exec(x.s); if (m) hits.push('7 ' + f + ':' + x.line + ' writes the id "' + m[1] + (m[2] || '') + '" in its text: "' + x.s.replace(/\s+/g, ' ').slice(0, 140) + '"'); }
     // "the field's name, else its ID": no such fallback left anywhere in the core or the page (the table's name instead)
     const RAW = [/\b(?:CONTRACT_FIELDS|F)\[([\w.]+)\]\.name : \1\b/, /\.name\) \|\| id\b/];
     shown++;
@@ -330,6 +334,7 @@ if (SELF) {
     ['7 the loading screen prints the strip id', () => only(7, check(sub('src/viewer/app.js', "String(lab).replace(/^strip ([\\w.]+)/, (m, id) => placeWord(id, world))", "lab")))],
     ['7 the empty stand prints the hangar id', () => only(7, check(sub('src/viewer/app.js', "shed.name : playerHangarWord(d, P.hangar, world))", "shed.name : P.hangar)")))],
     ['7 a fallback to the raw id', () => only(7, check(sub('src/core/75_career_wire.js', "CONTRACT_FIELDS[id].name : fieldName(id)", "CONTRACT_FIELDS[id].name : id")))],
+    ['7 a line of the story says HOME', () => only(7, check(sub('src/core/79_story.js', "the story starts at ' + fieldName('HOME') + '.'", "the story starts at HOME.'")))],
     ['7 the hangar refusal prints its id', () => only(7, check(F0, { core: Object.assign({}, C, { playerGoTo: (d, h) => ({ ok: false, why: h + ' is not yours yet' }) }) }))],
   );
   const GREEN = [['a real name in a COMMENT (never shown)', () => check(sub('src/core/01_names.js', '// the name a field shows:', '// (Metlakatla) the name a field shows:'))]];
