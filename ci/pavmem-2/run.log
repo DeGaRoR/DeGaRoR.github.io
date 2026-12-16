@@ -1,0 +1,12 @@
+################ r1_retro ################
+start 2026-12-16T07:09:17Z
+cmd: cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_pavmem.js retro > retro.txt 2> retro.err; echo "retro exit $?"
+end 2026-12-16T07:11:56Z rc=0
+
+retro exit 0
+
+################ r2_gamer ################
+start 2026-12-16T07:11:56Z
+cmd: cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_pavmem.js gamer > gamer.txt 2> gamer.err; echo "gamer exit $?"
+
+
