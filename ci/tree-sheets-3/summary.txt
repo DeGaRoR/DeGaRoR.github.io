@@ -1,4 +1,4 @@
-job tree-sheets-3 @ adc57d510fff59be5843d8f987cc475cf125c1f1 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job tree-sheets-3 @ adc57d510fff59be5843d8f987cc475cf125c1f1 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -36,6 +36,10 @@ the gates' own lines:
 == s4_NOCONES: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=NOCONES | start 2026-12-16T14:31:56Z | end 2026-12-16T14:41:29Z rc=0
 the gates' own lines:
    GATE NOCONES: PASS
+
+== s4_WORLDRENDER: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=WORLDRENDER | start 2026-12-16T14:41:32Z | end 2026-12-16T14:41:40Z rc=0
+the gates' own lines:
+   GATE WORLDRENDER: PASS
 
 == s1_treesheets: every row (ok/FAIL/DUMP/COMPARE lines), word for word:
    treesheets exit 0
@@ -89,6 +93,11 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s4_NOCONES ====
 NOCONES        PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== s4_WORLDRENDER ====
+WORLDRENDER    PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
