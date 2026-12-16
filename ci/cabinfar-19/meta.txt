@@ -1,0 +1,9 @@
+job cabinfar-19
+ref 37bd50b098e39b7451614eb67373aa2a87d4f9ce -> 37bd50b098e39b7451614eb67373aa2a87d4f9ce
+start 2026-12-16T16:20:54Z
+nproc 4
+build 1
+cwd /workspace/wt-job-cabinfar-19
+cmd:
+W=$PWD; O=$W/ci/cabinfar-19; mkdir -p $O; echo "build id: $(grep -oE 'build [0-9a-f]{12}' $O/run.log | tail -1) (node flyDiy/tools/build.js run by the job before step 1 on 37bd50b09, not committed)" > $O/build_id.txt; echo "STEP 1 $(cat $O/build_id.txt)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh cabinfar-19 >/dev/null 2>&1; grep -qE 'build [0-9a-f]{12}' $O/build_id.txt
+W=$PWD; O=$W/ci/cabinfar-19; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; sleep 20; echo "STEP 2 $(git rev-parse --short=9 HEAD) built, alone, start $(date -u +%T): node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh cabinfar-19 "grep -c '^GATE ' $O/I_c172.log" ) & PW=$!; node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json > $O/I_c172.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE CABINFAR' $O/I_c172.log | tail -1)"; exit $e
