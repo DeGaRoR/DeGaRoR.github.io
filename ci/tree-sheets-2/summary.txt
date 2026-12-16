@@ -1,8 +1,8 @@
-job tree-sheets-2 @ 7977e0699c692e54307f67876ec5194951f68f2f — PARTIAL: step 1 PASS; step 2 dump on M2 done; TOUR runs next, then the rest
+job tree-sheets-2 @ fed1e4f75f5bff8bb80239016115b457308e37d2 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-tree-sheets-2 PARTIAL: step 1 (N 7977e0699) GATE TREESHEETS: PASS, exit 0. Step 2 on the newer refs: the dump on M2 (4b0972afc) done (exit 0); then pilot-bowl-g1-w5 (TOUR) runs (A0: TOUR goes next when Pilot's SHA arrives), then the dump on N2, the compare, and steps 3-5.
+tree-sheets-2 PARTIAL: step 1 (N 7977e0699) GATE TREESHEETS: PASS, exit 0. Step 2 on the newer refs: the dump on M2 (4b0972afc) done (exit 0); the dump on N2 (fed1e4f75, build 1c25df1c6252) done 11:20:14Z-11:44:13Z, exit 0: "DUMP .../ts3dump/ts_n: 32 sheets, 52599 trees 43f8fdca, 2 views x 2" (M2: 54 sheets, the same 52599 trees 43f8fdca). dump.json and the 4 pngs of each are in out/ts_m and out/ts_n. Then, by A0 (~11:25Z), cabinfar-12's crash probe and cabinfar-13 run at this step boundary; the compare and steps 3-5 follow them.
 Step 1 (N): cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1, 07:40:55Z-08:20:21Z (39.4 min), exit 0, alone. treesheets.log (28 lines) is in out/, whole.
 Every row, word for word:
   ok   T1  1380690 trees dealt over 27 mixes and plantings (115 species in them): every one has its sheet
@@ -19,6 +19,28 @@ GATE TREESHEETS: PASS
 
 Step 2a (M2): cp N2's tools/_treesheets_check.js to M2 (master has no such file); cd flyDiy && node tools/_treesheets_check.js --dump <scratchpad>/ts3dump/ts_m --cap 3600 > dump_m.log 2>&1, 10:05:06Z-10:25:37Z, exit 0, alone. dump_m.log (18 lines) in out/; ts_m/dump.json and the 4 pictures (hold_a, hold_b, over_a, over_b) in out/ts_m/.
 dump_m.log's last line, word for word: DUMP /tmp/claude-0/s/667929134728/scratchpad/ts3dump/ts_m: 54 sheets, 52599 trees 43f8fdca, 2 views x 2
+N = 7977e0699c692e54307f67876ec5194951f68f2f + node flyDiy/tools/build.js (07:40:52Z-07:40:55Z rc 0), NOT committed: build 483d5c9b1e66 (committed files were 7d0461798fce; build changed:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json ). M = master 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (hotfix 186), committed build 7d0461798fce, no build, git status clean. Dump folders under this runner's scratchpad (/tmp/claude-0/s/667929134728/scratchpad/ts2dump/ts_m, ts_n) instead of /tmp.
+STEPS 2-5 (newer refs, * World · piers ~08:25Z): N2 = fed1e4f75f5bff8bb80239016115b457308e37d2 + node flyDiy/tools/build.js (10:05:02Z-10:05:05Z rc 0), NOT committed: build 1c25df1c6252 (committed files were 4cca67c6a843; the build changed dev.html, index.html, sw.js, version.json). M2 = master 4b0972afcdbc05887bcd76fa905bb1e9a0c620af (hotfix 189), committed build 4cca67c6a843, no build, git status clean. Dump folders under this runner's scratchpad (ts3dump/ts_m, ts_n) instead of /tmp. M2's FRAMECOST is run (no table held for 4b0972afc or 1e16f1b56).
+
+== s0_build: node flyDiy/tools/build.js | start 2026-12-16T07:40:52Z | end 2026-12-16T07:40:55Z rc=0
+the gates' own lines:
+      NONE
+
+== s1_treesheets: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?" | start 2026-12-16T07:40:55Z | end 2026-12-16T08:20:21Z rc=0
+the gates' own lines:
+      NONE
+
+== s0b_build_n2: node flyDiy/tools/build.js | start 2026-12-16T10:05:02Z | end 2026-12-16T10:05:05Z rc=0
+the gates' own lines:
+      NONE
+
+== s2_dump_m: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts3dump/ts_m --cap 3600 > dump_m.log 2>&1; echo "dump_m exit $?" | start 2026-12-16T10:05:06Z | end 2026-12-16T10:25:37Z rc=0
+the gates' own lines:
+      NONE
+
+== s2_dump_n: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts3dump/ts_n --cap 3600 > dump_n.log 2>&1; echo "dump_n exit $?" | start 2026-12-16T11:20:14Z | end 2026-12-16T11:44:13Z rc=0
+the gates' own lines:
+      NONE
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
@@ -30,5 +52,8 @@ dump_m.log's last line, word for word: DUMP /tmp/claude-0/s/667929134728/scratch
 (no gate sections: probe output, see the log)
 
 ==== s2_dump_m ====
+(no gate sections: probe output, see the log)
+
+==== s2_dump_n ====
 (no gate sections: probe output, see the log)
 

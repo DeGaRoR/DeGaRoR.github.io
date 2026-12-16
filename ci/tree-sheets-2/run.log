@@ -26,3 +26,10 @@ end 2026-12-16T10:25:37Z rc=0
 
 dump_m exit 0
 
+################ s2_dump_n ################
+start 2026-12-16T11:20:14Z
+cmd: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts3dump/ts_n --cap 3600 > dump_n.log 2>&1; echo "dump_n exit $?"
+end 2026-12-16T11:44:13Z rc=0
+
+dump_n exit 0
+
