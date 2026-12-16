@@ -731,6 +731,9 @@ window.TOWER_GEN.CATALOGUE = Object.keys(PRESETS).map(name => {
     size: P => { const e = ext(P); return { L: 2 * e.hx, w: 2 * e.hz }; },
     hooks: P => [{ name: 'door', kind: 'path', p: [0, 0, ext(P).hz + 1], dir: [0, 0, 1] }], hooksOf: () => [],
     lod: { dist: [0, 200, 600, 1500] }, slots: { lights: 'stats.lit.lights', ao: 'stats.groundAO' },
-    tags: ['airport', 'tower', BASES[Math.round(Pd.base)]], role: 'tower', cat: catOf(name), headless: true, gate: 'HOUSE' };
+    tags: ['airport', 'tower', BASES[Math.round(Pd.base)]], role: 'tower', cat: catOf(name), headless: true, gate: 'HOUSE',
+    // NO LOT: a tower's stair is not a house's (no x, no z1), so the lot's planner threw on every one of them and the game
+    // stood the tower without ("premises dress site:... reading '0'"). Said here: the same picture, no throw
+    lot: false };
 });
 })();

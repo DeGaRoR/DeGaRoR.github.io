@@ -1104,6 +1104,26 @@ if (SELFTEST) {
     const RP = fs.readFileSync(path.join(TOOLS, '..', 'src', 'viewer', 'premises_build.js'), 'utf8');
     check(/entry\.lot === false/.test(RP) && /isFinite\(it\.P\.floorOverWater\)/.test(RP),
           '14n the renderer honours lot:false and refuses a lot over water');
+    // 14n2 EVERY BUILDING THAT TAKES A LOT GETS THROUGH THE PLANNER: genItem's own plot round the entry's own build (premises_build.js),
+    // planned and its ground laid with finite numbers. The seven towers threw here, caught as a warning, since they were first placed
+    if (GENS.VILLAGE_GEN && GENS.VILLAGE_GEN.finishPlot) {
+      const VG = GENS.VILLAGE_GEN, bad = []; let n = 0;
+      for (const e of CAT.entries.values()) {
+        const GEN = GENS[e.gen]; if (!GEN || !GEN.build || e.lot === false || !e.cat || e.cat === 'sports' || e.cat === 'landmark') continue;
+        const P = e.params ? e.params({}) : Object.assign({}, e.P || {}); if (P.lot === false || P.mill || P.station || isFinite(P.floorOverWater)) continue;
+        const L = P.L || 10, w = P.w || 8, at = (x, z) => [x + 100, z + 100], q = [at(-L / 2 - 5, w / 2 + 12), at(L / 2 + 5, w / 2 + 12), at(L / 2 + 5, -w / 2 - 6), at(-L / 2 - 5, -w / 2 - 6)];
+        n++;
+        try {
+          const built = GEN.build(P, 0, null), T = { h: () => 10, size: 400, waterY: 0 };
+          const plot = { id: 'site:t/' + e.key, side: 'land', poly: q, depth: w + 18, n: [0, -1], tg: [1, 0], w: L + 10, front: at(0, w / 2 + 12), cat: e.cat, road: null, seed: 7, synthetic: true };
+          const house = { x: 100, z: 100, yaw: 0, P, gen: e.gen, preset: e.preset, cat: e.cat, toWorld: at, ground: 10, built };
+          const vil = { rnd: PG.mulberry32(7), V: Object.assign({}, VG.VDEF), road: { pts: [at(-60, w / 2 + 18), at(60, w / 2 + 18)], w: 6 }, fenced: new Set(), T, plots: [], houses: [] };
+          VG.finishPlot(vil, plot, house, built);
+          if (!/^\[[^N]*\]$/.test(JSON.stringify([plot.path, plot.fences], (k, v) => (typeof v === 'number' && !isFinite(v) ? 'N' : v)).replace(/null|"[^"N]*"/g, ''))) bad.push(e.key + ': a path or a fence that is not a number');
+        } catch (x) { bad.push(e.key + ': ' + x.message); }
+      }
+      check(n > 20 && bad.length === 0, '14n2 every building that takes a lot gets through the planner (' + n + ')', bad.slice(0, 6).join(' / '));
+    }
     // 14o THE ttype STAMP'S `from` FILTER, and the undo under OVERLAP. Two stamps
     // may cover one cell, and the second one saved what the FIRST had written:
     // unwound forwards the cell keeps the first stamp's code for ever.
