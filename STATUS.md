@@ -1,6 +1,6 @@
-2026-12-16T11:25:43Z
+2026-12-16T11:36:05Z
 RUNNING: tree-sheets-2 dump on N2 since 11:20:14Z
-QUEUE PLACES: 1 cabinfar-12 crash probe + run 3 (A0: at tree-sheets-2's next step boundary) / 2 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
+QUEUE PLACES: 1 cabinfar-12 crash probe + cabinfar-13 (two lanes side by side; A0: at tree-sheets-2's next step boundary) / 2 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -19,7 +19,7 @@ Finished jobs:
 - cabinfar-12 (fleet fixes ~10:30Z, by 12:00Z; + A0's PC-6 glass probes): LIGHT job beside TOUR (a node gate, opens no page), from 10:34Z. Probes start only while TOUR runs; tree-sheets-2 waits for the probe running when TOUR ends; probes left then are held.
 - mirfar-1 (* World): WITHDRAWN ~10:46Z before it started; taken out of the queue.
 - TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
-- A0 ~11:25Z: cabinfar-12 crash probe + run 3 at tree-sheets-2's next step boundary (after its dump on N2), before its remaining steps.
+- A0 ~11:25Z: cabinfar-12 crash probe + run 3 at tree-sheets-2's next step boundary (after its dump on N2). ~11:30Z run 3 dropped, replaced by cabinfar-13 (fleet fixes, by 13:00Z): two lanes side by side there (crash, A, C | lookprobes, hurtprobes); tree-sheets-2 waits for both.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
