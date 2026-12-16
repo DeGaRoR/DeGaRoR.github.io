@@ -3911,6 +3911,9 @@ function makePilot(sim, def, world, opts) {
       const tl = Math.hypot(vcg[0], vcg[2]) || 1e-9, sx = (cg[0] - B.ix) * F.ux + (cg[2] - B.iz) * F.uz, cx = -(cg[0] - B.ix) * F.uz + (cg[2] - B.iz) * F.ux;
       if (B.n === 0 && Math.abs(cg[1] - B.hJ) < 15 && Math.abs(sx) < 0.5 * B.R && Math.abs(cx) < 0.15 * B.R && (vcg[0] * F.ux + vcg[2] * F.uz) / tl > 0.94) {
         B.done = true; committed = true; finalT0 = ap.t; finalLevel = null; slopeCaptured = false;
+        // the course trim the turn wound up is the turn's: kept, it held the bank after the line (8 kt at w11: 51 m back across it, the Cub then
+        // touched 3 m off and left the strip)
+        ap.bowlTrim = SV.eTrim; SV.eTrim = 0;
         say('bowl-final', Math.round(ap.xAim - alongOf(F, cg)) + ' m out, ' + Math.round(cg[1] - ap.altRef) + ' m over ' + (ap.route.to.name || ap.route.to.id) + ' - the short final, committed');
       }
     };
