@@ -3360,7 +3360,7 @@
       geo.boundingSphere = all.clone();
       const mk = G.side + '|' + G.shadowSide;
       let mat = SHADOW_FOLD.mats.get(mk);
-      if (!mat) { mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'aircraft / shadow fold / depth' }, colorWrite: false, depthWrite: false, side: G.side }); mat.shadowSide = G.shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+      if (!mat) { mat = MATLIB.make(THREE, 'basic', { colorWrite: false, depthWrite: false, side: G.side }, 'aircraft / shadow fold / depth'); mat.shadowSide = G.shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
       const fold = new THREE.SkinnedMesh(geo, mat);
       fold.name = 'craftShadowFold';
       fold.userData.shadowFoldMesh = true;
