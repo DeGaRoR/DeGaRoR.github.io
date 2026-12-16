@@ -1,6 +1,6 @@
-2026-12-16T02:48:51Z
-RUNNING: RUNNING: gaugecull-b5 counting runs (cabin_draws cub, c172) since 02:48Z; light lane free
-QUEUE PLACES: QUEUE PLACES: 1 gaugecull-m5 / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
+2026-12-16T02:57:45Z
+RUNNING: RUNNING: gaugecull-m5 batch 1 (master c1d0e0def) since 02:57Z; light lane free
+QUEUE PLACES: QUEUE PLACES: 1 gaugecull-m5 DMGGLASS / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -50,3 +50,4 @@ cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (1
 - pilot-t42f-td (cf58b78d9, build 46b3f99efe1a): shard 0 TDLINE PASS; shard 1 TDLINE FAIL (2), both beaverF (3rd start of shard 1 after 2 restarts)
 - engunits-e0-4 (75081a8a1, build 1c8ff35aa7c9): ENGUNITS PASS; run.sh exit 0; step 3 9 PASS / PARTS FAIL; master 9fe29d77f PARTS same 2 rows
 - pilot-bvlim (a3de79a66, build d1493ca7ad63): TDLINE FAIL (1), beaverF no damage in the turns (1 of 10)
+- gaugecull-b5 (77df17245): GAUGECULL FAIL (2); batch 2 10 PASS / FRAMECOST FAIL (18); cabin_draws counts cub 1196->1176, c172 1217->1187
