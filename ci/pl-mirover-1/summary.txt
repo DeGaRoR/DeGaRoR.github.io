@@ -1,10 +1,12 @@
-pl-mirover-1 (* Perf Lead) on a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f; built, nothing committed.
+DONE pl-mirover-1 (* Perf Lead) on a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f; built, nothing committed.
 (1) cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=MIRROWN,WATER,WATERDAMP,WATERRAMP,WATERTANK,LAKEBED,REFLOCK,HULL,WORLDRENDER,GFX,FLIGHTREC,BUILD
 (2) cd flyDiy && sleep 20 && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST   (--verbose added for the full FRAMECOST log; (2) runs even when (1) is red, as asked)
 Verdicts from GATE lines only; a cut, a kill, a throw or no GATE line is NO VERDICT.
 
 ##### (1) (a96a7ae8d): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=MIRROWN,WATER,WATERDAMP,WATERRAMP,WATERTANK,LAKEBED,REFLOCK,HULL,WORLDRENDER,GFX,FLIGHTREC,BUILD (06:41:54)
 ##### (1) exit 0 (06:51:03)
+##### (2) (a96a7ae8d): cd flyDiy && sleep 20 && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST (06:51:06)
+##### (2) exit 1 (06:57:08)
 
 MIRROWN      PASS
 WATER        PASS
@@ -18,7 +20,7 @@ WORLDRENDER  PASS
 GFX          PASS
 FLIGHTREC    PASS
 BUILD        PASS
-FRAMECOST    (not run yet / no section)
+FRAMECOST    FAIL (16)
 
 == the runners' tables:
 ──────── summary ────────
@@ -38,8 +40,30 @@ total            717.3 s
 wall             544.4 s  (jobs 2)
 
 BATTERY: PASS
+──────── summary ────────
+FRAMECOST FAIL   340.3 s
+total            340.3 s
+
+BATTERY: FAIL — never deliver red.
 
 == FAIL rows in full:
+--- FRAMECOST: FAIL (16)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 == each red gate with no FAIL-word row, its section whole:
 
