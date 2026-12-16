@@ -322628,3 +322628,19 @@ logs and gates key on, is the same. GATE NAMES row 7 runs the page's own rule on
 
 - Holds garage-floor-1 (0da4cf5d6), its entry above. Merged on 196 without a conflict; GATE SHEDSHADOW holds both the glass rows of reds-35-1 and the new row 10.
 - The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+
+## TREE SHEETS: ONLY THE FAR PICTURES A TREE CAN BE DEALT (16 Dec 2026, World · piers, claude/ready/world-tree-sheets-1)
+
+TREE SHEETS (World · piers, A0's ask of 15 Dec; on top of IMP-SHARE). A far tree's flat picture is made only if a tree can be dealt
+it: imp_hold.js made / deal are the one rule, and with TREE_MIX.furnished at 1 (the user's ruling: only full trees) no 'stand'
+picture is ever dealt, so the 15 living models' stand sheets are not baked, not reserved (IMPA.room skips a series with
+made === false) and not uploaded by the warm step. On the island 32 sheets, were 49 after IMP-SHARE. The developer slider below 1
+makes them again (TREE_MIX.apply). A tree dealt a series without a sheet is counted and said (TREE_FILL.sheetStat().missing, an
+event in the flight log). Left without sheets by name: maple (only Metlakatla's streets name it, which the game cuts). New GATE
+TREESHEETS: the rules in node, the page by name, the slider down and back.
+
+## HOTFIX 198 (16 Dec 2026, A0 · Assist): THE TREE SHEETS (on hotfix 197; build 9be5f4586834)
+
+- Holds world-tree-sheets-1 (14defd541), its entry above. Its memory saving is calculated, not measured on a card.
+- On hotfix 195 (450540ad2): WORLDRENDER, the gate of reds-35-1, PASS 8 of 8 (box; the old gate was red once there, WORKER-5, the fault reds-35-1 describes); FRAMECOST the same 16 rows as on 194, none higher.
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
