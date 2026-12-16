@@ -1,0 +1,16 @@
+job pilot-bowl-g1-w5 @ 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+pilot-bowl-g1-w5 PARTIAL (pushed every 10 min while TOUR runs; DONE goes on this line at the end). Ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (Pilot's fix 2, on hotfix 190; replaces a9a7b46a5, which never ran) + node flyDiy/tools/build.js (10:25:42Z-10:25:45Z rc 0, NOT committed): BUILD ID acedfc6abb97 (committed files were a1bbb76aafc8; the build changed dev.html, index.html, sw.js, tools/flight_core.js, version.json). Then from the root: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR (the job names no --jobs; --jobs=2 by the standing rule: TOUR has 4 shards). Alone (between tree-sheets-2's step 2 dumps, by A0's 'TOUR goes next').
+
+== s0_build: node flyDiy/tools/build.js | start 2026-12-16T10:25:42Z | end 2026-12-16T10:25:45Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
+==== s1_tour ====
+(still running)
+
