@@ -1,0 +1,11 @@
+===== CMD 1/1 2026-12-16T03:40:47Z: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=GENFUEL,NEWPLANE,NEWPLANE-BUILDS,DESIGNCHECK,JOINPARITY,SPECFIX,TANKMOUNT,WATERTANK,WEIGHT,DRAG,COOL,LIGHTWING,DEFAULT,MONOWHEEL,SAILPLANE,ENGINELESS,ULTRALIGHT,NACLAG,RETRACT,RODROW,GLIDE,TOW,UNIFY,SLOPE,TRAILER,BUILT,COMMITHYGIENE
+tools/flight_core.js (5197.1 KB), index.html (20869.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 086f4fe1b14a (491 named inputs), 2003 ms
+[run_gates] 0/36 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 270 s
