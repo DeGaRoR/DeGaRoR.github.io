@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:54:31Z)
+# WORKER-3 status (2026-12-16T09:55:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -856,6 +856,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:54Z] QUEUE PLACES (WORKER-3, 09:54Z): running reds-35-hw / 1 names-runways-2 / 2 pilot-bowl-g1-w3 / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 [09:54Z] * A0 Integration: pilot-bowl-g1-w3 is ON HOLD (marked paused, not started, nothing pushed). When Pilot's new SHA arrives it runs first, right after the job that is running then. names-runways-2 stays next.
 [09:54Z] QUEUE PLACES (WORKER-3, 09:54Z): running reds-35-hw / 1 names-runways-2 / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last) / HELD pilot-bowl-g1-w3 (goes first when Pilot's SHA arrives)
+[09:55Z] * A0 REDS: reds-35-hw call 1 (6b1008783, no build): HOUSEWORKER PASS, 774 s, every row ok (local/cold/warm/partial: nothing threw, cold and warm 508/508 entries bit-identical; reds-32-hw had a call-stack crash, this run had none). Call 2, SHEDSHADOW, running now.
 
 ## Running now
 reds-35-hw
