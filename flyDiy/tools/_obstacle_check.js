@@ -162,7 +162,10 @@ console.log('3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAP
   }
   off.sort((a, b) => b[0] - a[0]); const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
   yes(keys.length >= 50, keys.length + ' vehicle models, cell ' + [...new Set(keys.map(cellOf))].join(' / ') + ' m');
-  yes(off[0][0] <= 0.1, 'no contact further than 0.1 m from any of them: worst ' + off.slice(0, 4).map(o => o[1] + ' ' + o[0].toFixed(3)).join(', ') + ' m; median ' + med(off.map(o => o[0])).toFixed(3) + '; ' + off.filter(o => o[0] > 0.1).length + ' models over');
+  // (a long arm or ladder at a slope: its cell's top is the arm's highest point in it, so the cell's low corner stands off by the
+  //  slope too - the four that have one are held to 0.2 m, by name; every other model to 0.1)
+  const ARMS = new Set(['machine_crane', 'machine_loader', 'machine_excavator', 'truck_fire']);
+  yes(off.every(o => o[0] <= (ARMS.has(o[1]) ? 0.2 : 0.1)), 'no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst ' + off.slice(0, 4).map(o => o[1] + ' ' + o[0].toFixed(3)).join(', ') + ' m; median ' + med(off.map(o => o[0])).toFixed(3) + '; ' + off.filter(o => o[0] > 0.1).length + ' models over');
   yes(!miss.length, 'no hole: every 2 cm of every model lies in its shape' + (miss.length ? ': ' + miss.slice(0, 5).join(' ') : ''));
   yes(pdBad === 0, 'the planner\'s plan distance is the nearest cell\'s, on ' + pdN + ' points (' + pdBad + ' differ)');
   console.log('  the cost: the raster ' + med(ms).toFixed(1) + ' ms a model at the median, ' + Math.max(...ms).toFixed(0) + ' at most; ' + med(kb).toFixed(0) + ' KB at the median, ' + Math.max(...kb).toFixed(0) + ' at most');
@@ -171,6 +174,10 @@ console.log('3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAP
   const vc = m ? new Function('OBSTACLES', 'return ' + m[1])(OB) : () => NaN, c = OB.VEHICLE_CELL;
   yes(!!m && vc({ name: 'prop:auto_van_connect', userData: {} }, 0.5) === c && vc({ name: 'traffic:r1:0', userData: { hitShare: 'auto_bus_city' } }, 0.5) === c && vc({ name: 'prop:boat_grady', userData: {} }, 0.5) === 0.5 && vc({ name: '', userData: {} }, 1.0) === 1.0,
     'the page gives a placed car and a traffic car ' + c + ' m, a boat and a house their own cell');
+  // the cars the scenery parks along the streets are plain boxes (scenery_life addObstacles): a car's cell there too
+  const SL = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'scenery_life.js'), 'utf8'), bx = OB.box(4.5, 1.8, 1.5, c); let ex = 0;
+  for (let j = 0; j < bx.nz; j++) for (let i = 0; i < bx.nx; i++) { const n = j * bx.nx + i; if (bx.hi[n] >= bx.lo[n]) ex = Math.max(ex, Math.abs(bx.ox + i * bx.cell) - 0.9, Math.abs(bx.ox + (i + 1) * bx.cell) - 0.9, Math.abs(bx.oz + j * bx.cell) - 2.25, Math.abs(bx.oz + (j + 1) * bx.cell) - 2.25); }
+  yes(/OBSTACLES\.box\(c\.L, c\.W, c\.H, OBSTACLES\.VEHICLE_CELL\)/.test(SL) && ex <= c + 1e-6, 'a car parked along a street: its box at the same cell, at most ' + (ex * 100).toFixed(1) + ' cm past the car');
 }
 
 console.log('4. the solver stops at a wall');
