@@ -2,7 +2,7 @@ planes-limgates-1 (* Planes). b = 7cdaea7e5 (claude/planes-limits-1a; run_gates 
 
 GATE         | b 7cdaea7e5                        | m 9fe29d77f (only red / no verdict on b)
 SPECFIX      | NO VERDICT (threw: TypeError: Cannot read properties of undefined (reading 'tailArm')) | (not run yet)
-GEN          | PASS                               | -
+GEN          | PASS (4 shards)                    | -
 JOIN         | PASS                               | -
 JOINPARITY   | 3 FAIL                             | -
 BUILD        | PASS                               | -
@@ -25,7 +25,7 @@ FLOATS       | PASS                               | -
 TAKEOFF      | FAIL                               | -
 LINEUP       | FAIL (6)                           | -
 CONTACT      | FAIL                               | -
-ARCHETYPES   | PASS                               | -
+ARCHETYPES   | FAIL (shard 2/4 FAIL (3); shard 3/4 FAIL (1)) | -
 
 cuts and exits:
   b1.log:1118:(exit code null)
@@ -87,6 +87,11 @@ cuts and exits:
     FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162295 <= 1977)
     FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
     FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- ARCHETYPES: FAIL (shard 2/4 FAIL (3); shard 3/4 FAIL (1))
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
 
 == FAIL rows word for word, m:
 
