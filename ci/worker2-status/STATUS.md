@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 05:16Z
+# WORKER-2 status, 2026-12-16 05:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-ls4-derived**, started 05:16Z
+- **a0-188b**, started 05:26Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step1 running (summary rebuilt by the side pusher: the file list fixed); build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|running|5de31b73c|node 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -351,30 +351,33 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - Order now: a0-ls4 (TOW on m, then DERIVED), a0-188b, pilot-least-g1, pl-fcbis-6, then the rest.
 - edges-hand-1: step 1 (cessna) is dropped at its sender's word, so only step 2 (the cub) runs, logged in step2.log. It stays in its usual place: the lane is single, and a0-ls4's TOW on m, then DERIVED, runs now. DERIVED alone uses about 13.85 GB.
 - runout-1 (* Planes · seaplanes, 7d30e57a6, no build) is queued last, after edges-hand-1. That is after rodhold-1 as asked, and it has no deadline. The pc6 trial runs first and is pushed. If its swing is over 20 or its bankMax over 15, the trial is rerun with --flipR and then with --flipA, and the calming flag is used for all 13 cases. If neither calms it, both flags together are tried. The json files are written into ci/runout-1/.
+- a0-ls4 DERIVED direct: STOPPED at 05:26 at A0 Assist's word, after 586 s at list:8: NO VERDICT (stopped). The partial log is ci/a0-ls4/derived_b.log. The a0-ls4 summary is rebuilt with run_gates' table, which had come out empty, and m_TOW.log, which it had left out. TOW on m fails on the same ALTIPORT row as b.
+- a0-188b STARTED 05:26. Its own summary listed no logs (the same `set -f` fault), so a side pusher rebuilds summary.txt after each of its pushes.
+- Timing for 16:00, estimated: a0-188b about 2 h (ends about 07:30), pilot-least-g1 about 1 h, pl-fcbis-6 about 1 h (7 FRAMECOST runs). planes-dc3-1 and rodhold-1 would then run from about 09:30 to 11:30, well before 14:30, so the order stays. If anything slips past 11:00, they move up straight after the job then running, and STATUS will say so.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-188b |  |
-| 2 | pilot-least-g1 |  |
-| 3 | pl-fcbis-6 |  |
-| 4 | planes-dc3-1 |  |
-| 5 | rodhold-1 |  |
-| 6 | planes-genfuel-a | e4c594cb2 |
-| 7 | planes-genfuel-m | 6d7c163e4 |
-| 8 | planes-skid-spec | 405838147 |
-| 9 | planes-sheets-1 |  |
+| 1 | pilot-least-g1 |  |
+| 2 | pl-fcbis-6 |  |
+| 3 | planes-dc3-1 |  |
+| 4 | rodhold-1 |  |
+| 5 | planes-genfuel-a | e4c594cb2 |
+| 6 | planes-genfuel-m | 6d7c163e4 |
+| 7 | planes-skid-spec | 405838147 |
+| 8 | planes-sheets-1 |  |
+| 9 | deform-ws189-browser | a7d44154d |
 | 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser | a7d44154d |
+| 11 | deform-ws189-browser-master | c1d0e0def |
 | 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | deform-ws189-browser-master | c1d0e0def |
+| 13 | edges-hand-1 |  |
 | 14 | edges-hand-1 |  |
-| 15 | edges-hand-1 |  |
-| 16 | runout-1 |  |
+| 15 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-ls4-derived | 05:26 | end |  |
 | a0-ls4 | 05:16 | end | a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotfix 185) |
 | planes-band-1 | 03:40 | end | planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); both built here. done; b_realband_baseline.json: copied from b's tools/realband_baseline.json after (2) (never committed) |
 | pc6-water-1 | 03:29 | end | DONE pc6-water-1; A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a, built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto tools/flight_core.js = 0; HEAD {"build":"pc6_floats_2026-11-13.json","order":"SEA,SEA","day":"game","mass":2101,"fuelL":492,"Vs":26.46,"VsFlap":26.46,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":true}; LEG {"build":"pc6_floats_2026-11-13.json","orde |
