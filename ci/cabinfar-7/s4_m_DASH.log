@@ -1,0 +1,12 @@
+[run_gates] 0/1 jobs done · running DASH 30 s
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+
+──────── summary ────────
+DASH      PASS    48.2 s
+total             48.2 s
+wall              48.2 s  (jobs 2)
+
+BATTERY: PASS
