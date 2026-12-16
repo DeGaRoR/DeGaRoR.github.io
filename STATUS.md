@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 05:43Z
+# WORKER-2 status, 2026-12-16 06:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-188b**, started 05:26Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step2 running (summary rebuilt by the side pusher: the file list fixed); build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|1|5de31b73c|node tools/
+- **a0-188b**, started 06:09Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m/UISMOKE running; build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,U
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -355,23 +355,25 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-188b STARTED 05:26. Its own summary listed no logs (the same `set -f` fault), so a side pusher rebuilds summary.txt after each of its pushes.
 - Timing for 16:00, estimated: a0-188b about 2 h (ends about 07:30), pilot-least-g1 about 1 h, pl-fcbis-6 about 1 h (7 FRAMECOST runs). planes-dc3-1 and rodhold-1 would then run from about 09:30 to 11:30, well before 14:30, so the order stays. If anything slips past 11:00, they move up straight after the job then running, and STATUS will say so.
 - edges-hand-1: DROPPED, both steps, at its sender's word (WORKER-4 runs it). It had not started.
+- a0-188b: a fault in my job script, now fixed. Its summary loop overwrote the running step's log name, so ROUNDTRIP's output on b (step 3) was written into m_FRAMECOST.log. ROUNDTRIP then looked cut and was started directly. Both logs are restored from this branch's own pushes: b_step3.log from 555a1ad4e and m_FRAMECOST.log from 6fa900a56. ROUNDTRIP was NOT cut: GATE ROUNDTRIP: FAIL (7) on b. I stopped the false direct run. Step 4 continues from 06:09 in a fixed script: UISMOKE, JOINPARITY and ROUNDTRIP, each alone on m. pilot-least-g1's script had the same fault and is fixed before it starts.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pilot-least-g1 |  |
-| 2 | pl-fcbis-6 |  |
-| 3 | planes-dc3-1 |  |
-| 4 | rodhold-1 |  |
-| 5 | planes-genfuel-a | e4c594cb2 |
-| 6 | planes-genfuel-m | 6d7c163e4 |
-| 7 | planes-skid-spec | 405838147 |
-| 8 | planes-sheets-1 |  |
-| 9 | deform-ws189-browser | a7d44154d |
+| 1 | a0-188b-c |  |
+| 2 | pilot-least-g1 |  |
+| 3 | pl-fcbis-6 |  |
+| 4 | planes-dc3-1 |  |
+| 5 | rodhold-1 |  |
+| 6 | planes-genfuel-a | e4c594cb2 |
+| 7 | planes-genfuel-m | 6d7c163e4 |
+| 8 | planes-skid-spec | 405838147 |
+| 9 | planes-sheets-1 |  |
 | 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser-master | c1d0e0def |
+| 11 | deform-ws189-browser | a7d44154d |
 | 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | runout-1 |  |
+| 13 | deform-ws189-browser-master | c1d0e0def |
+| 14 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
