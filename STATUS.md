@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-16 06:20Z
+# WORKER-2 status, 2026-12-16 07:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. PILOT running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|running|37972f
+- **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/ALTIPORT running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|37972fc
+- **a0-188u**, started 07:09Z: a0-188u: ba0691937 in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built here from sources, never committed; run beside the queue's job (A0 Assist: at once). running; build|0|ba0691937|node flyDiy/tools/build.js; run|running|ba0691937|cd flyDiy && node tools/run_gates.
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -365,26 +366,33 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - ROUNDTRIP on m was stopped at A0 Assist's word.
 - pilot-least-g1 STARTED 06:16.
 - NEW ORDER (A0 Integration, 06:2x): pilot-least-g1 (running), planes-dc3-1, rodhold-1, pl-fcbis-6, then planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, the deform-ws189 pair, runout-1. If pilot-least-g1 passes an hour (07:16) with 5 GB free, planes-dc3-1 runs in the light lane beside it. That lane uses its own worktrees, wt-b2 and wt-m133, and no wt.lock.
+- a0-187bc DONE: BUILT PASS and COMMITHYGIENE PASS on d3951ddab. It ran in the side lane (wtfix, full history). a0-188u is running there now.
+- a0-189b (* A0 Assist) is QUEUED to run as soon as pilot-least-g1 and a0-188u have both finished. Reds on m use fbe605812, which is now on origin.
+  - It takes the main lane, not the side lane. The box is full: pilot-least-g1's master reruns use run_gates' default 4 jobs, and a0-188u and soon planes-dc3-1 (light lane) run beside them. Heavy gates go one lane only.
+  - pilot-least-g1's master reruns should end at about 08:00.
+  - It still goes before rodhold-1, and before planes-dc3-1 unless that has started in the light lane.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-dc3-1 |  |
-| 2 | rodhold-1 |  |
-| 3 | pl-fcbis-6 |  |
-| 4 | planes-genfuel-a | e4c594cb2 |
-| 5 | planes-genfuel-m | 6d7c163e4 |
-| 6 | planes-skid-spec | 405838147 |
-| 7 | planes-sheets-1 |  |
-| 8 | deform-ws189-browser | a7d44154d |
+| 2 | a0-189b |  |
+| 3 | rodhold-1 |  |
+| 4 | pl-fcbis-6 |  |
+| 5 | planes-genfuel-a | e4c594cb2 |
+| 6 | planes-genfuel-m | 6d7c163e4 |
+| 7 | planes-skid-spec | 405838147 |
+| 8 | planes-sheets-1 |  |
 | 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
+| 10 | deform-ws189-browser | a7d44154d |
 | 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | runout-1 |  |
+| 12 | deform-ws189-browser-master | c1d0e0def |
+| 13 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-187bc | 07:09 | end | a0-187bc: d3951ddab in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built files committed, not built; run beside the queue's job (A0 Assist: at once). done; run/0/d3951ddab/cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE; a0-187bc DONE |
 | a0-188b | 06:16 | end | a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. done; build b/0/5de31b73c/node tools/build.js (in flyDiy); b step1/1/5de31b73c/node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY; b step2/1/5de31b73c/node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST; m FRAMECOST/1/3edb8d736/node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST; build b again (afte |
 | a0-ls4-derived | 05:26 | end |  |
 | a0-ls4 | 05:16 | end | a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotfix 185) |
