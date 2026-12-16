@@ -1,6 +1,6 @@
-2026-12-16T10:26:16Z
-RUNNING: pilot-bowl-g1-w5 (TOUR on 90e51f3b2, build acedfc6abb97) since 10:25:46Z
-QUEUE PLACES: 1 pilot-bowl-g1-w5 (running) / 2 tree-sheets-2 rest of steps 2-5 (dump M2 pushed) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
+2026-12-16T10:35:09Z
+RUNNING: pilot-bowl-g1-w5 (TOUR) since 10:25:46Z; beside it the LIGHT job cabinfar-12 since 10:34:53Z
+QUEUE PLACES: 1 tree-sheets-2 (rest of steps 2-5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,6 +16,7 @@ Finished jobs:
 - tree-sheets-2 steps 2-4 moved to newer refs (* World · piers ~08:25Z): N fed1e4f75, M master 4b0972afc (hotfix 189); + step 5 (treesheets on N again). Same place: after cabinfar-11. They had not started.
 - cabinfar-11: after step 2, the C172 run with 15dcb180a's check file (_b), and PC-6/Beaver again if their only red was C8 (fleet fixes ~08:40Z).
 - pilot-bowl-g1-w5 (TOUR): Pilot's new SHA 90e51f3b2 arrived ~10:10Z; runs next: after tree-sheets-2's running step (dump on M2), before its dump on N2. Needed by 15:00Z.
+- cabinfar-12 (fleet fixes ~10:30Z, by 12:00Z; + A0's PC-6 glass probes): LIGHT job beside TOUR (a node gate, opens no page), from 10:34Z. Probes start only while TOUR runs; tree-sheets-2 waits for the probe running when TOUR ends; probes left then are held.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
