@@ -1,0 +1,4 @@
+job: a0-ls4 (A0 Assist, a landing waits); b 046fd8a8b (claude/ready/planes-nostrike-1, built) in /workspace/wt; m e723d4d08 (master, hotfix 185, built) in /workspace/wt-m133; known (Planes): TOW red on its ALTIPORT row on both sides
+1 b: run_gates --no-build --jobs=2 --verbose --only=ENGINELESS,BOOT,UISMOKE,SIMWORKER,SIMWORKER-START,SAILPLANE,WINCH,DMGDRIVE,DERIVED | 2 b: --only=GLIDE,TOW | 3 b: --only=PILOT | 4 each red alone on m, the same flags; a cut shard is rerun directly with no timer
+node v22.23.5; nproc 4
+step1.log: 2838 s, ===== EXIT 1 2026-12-16T04:33:02Z, memory kills 1

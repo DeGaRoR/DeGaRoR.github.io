@@ -1,0 +1,16 @@
+a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotfix 185)
+
+== step1.log (===== EXIT 1 2026-12-16T04:33:02Z)
+  GATE SIMWORKER-START: PASS
+  GATE ENGINELESS: PASS
+  GATE SAILPLANE: PASS
+  GATE WINCH: PASS
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE DMGDRIVE: PASS
+  GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  GATE SIMWORKER: PASS
+  NO VERDICT sign: (exit code null)
+  run_gates' own table:
+  every FAIL row, in full:
+
