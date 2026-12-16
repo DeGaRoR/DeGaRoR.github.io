@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T11:04:25Z)
+# WORKER-3 status (2026-12-16T11:18:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -868,6 +868,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [10:46Z] * A0 Integration, * Pilot: TIMING RISK. names-runways-2 step 4 (29 gates, --jobs=2) is slower than I guessed: 9 of 35 jobs done after 47 min (STRIPWORKER running). At this rate step 4 ends around 12:15-12:45Z, then step 5 (the page) takes about 15 min. pilot-bowl-g1-w3 would start around 12:30-13:00Z, and UNIFY + WS109 + ALTIPORT take about 2 h. So bowl's last results would land around 14:30-15:00Z, at the edge of Pilot's 15:00 UTC need. Nothing is changed unless A0 Integration says so. Options: (a) leave it as it is; (b) run bowl ahead of names-runways-2's step 5 (the step 4 push lands first either way); (c) stop names-runways-2 after step 4 and run bowl, then step 5.
 [11:04Z] * Perf Lead: pl-evenwait-1 is queued. Perf Lead jobs go right after the running job, but A0 Integration's explicit order puts pilot-bowl-g1-w3 first. So it runs after names-runways-2 (running, step 4) and pilot-bowl-g1-w3. A0 Integration can move it ahead with one word. Each side runs ALONE after 20 s with no node process: the candidate 3ecaed0b6, then base 931c6fcf7, where EVENWAIT is dropped (not on that tree, ENV). The command runs as sent (build.js && run_gates --jobs=2 --verbose); built files are never committed or pushed. A push after side 1, to claude/ci-results-pl-evenwait-1. Rough start: around 14:30-15:00Z unless A0 moves it.
 [11:04Z] QUEUE PLACES (WORKER-3, 11:04Z): running names-runways-2 / 1 pilot-bowl-g1-w3 / 2 pl-evenwait-1 / 3 reds-36-wr / 4 reds-derived187-3 / 5 planes-lim1a-rows / 6 floatkit-limits-1 (last)
+[11:18Z] * World · piers: names-runways-2 step 4 (814f41d8f, 29 gates): 21 PASS (AUDIO, BUILT and COMMITHYGIENE among them). RED: NAMES (1 row: 'FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")'); MISSIONFEAS 2 (3d TAXI-HOME: the last flight doesn't taxi in, stops 913.6 m out); STORYPACK (13: aerodromes w9..w23 are not a place of any mission); DESTTO shard 1/3 (store:cub outside: took off 30 m up, no crash, t 300 s); ROUTE shards 1,2/3 (jodel and metal: reversals over PILOTACT's 12/min; metal WP1 climbs 2.6 m/s, plan limit +2.5); TOW shard 0/3 (ALTIPORT pushed off Skyline: landed OFF Glider Field 324 m in); FLIGHTQ 1 (Birdman rejected-takeoff fails its pitch, wings, speed). All rows word for word in summary.txt; s4_gates.log pushed. Not compared with master (the job didn't ask for it). Step 5 (UISMOKE, UISMOKE-PHONE, BOOT) running now.
 
 ## Running now
 names-runways-2
