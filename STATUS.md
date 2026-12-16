@@ -1,9 +1,12 @@
-# WORKER-2 status, 2026-12-16 08:04Z
+# WORKER-2 status, 2026-12-16 08:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
+- **storecub**, started 08:06Z
+- **rodhold-1**, started 08:07Z
+- **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b store:cub running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|running|c727813c3|node --
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -384,24 +387,29 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - Not beside: the box has no spare cores. a0-189b runs in the side lane, and beside-running is what cut master's DESTTO shard.
   - Estimates: h1 about 09:00 to 10:00, which is ready by 14:00. rodhold-1 about 10:00 to 11:30, done before 14:30.
 - a0-189b DONE (08:03, side lane). Step 1: all 12 gates PASS on 91a01202d. FRAMECOST: FAIL (16), and the 16 rows are word for word the same as 187's (a0-188b's m_FRAMECOST.log), by name and number. Nothing else was red, so there was no m run.
+- NEW REFS (* Pilot, 08:07). Every run on 008d91cf1 and a0d3358ef is STOPPED: pilot-least-g1's m/MISSIONFEAS, and the store:cub side job, cut part-way. pilot-least-g1 is closed (370d1bc9f).
+- pilot-least-h1 STARTED 08:08. b is c727813c3, built, in wtfix. m is e0218fdc7 (188), not built, in wt-freight. Each step is pushed as it ends.
+  1. store:cub alone on b, then m.
+  2. MISSIONFEAS on b, then m.
+  3. On b: DESTTO, ALTIPORT, PILOT, STORY, then ONEWAYLAND, which A0's list adds.
+  - A shard cut by run_gates' timer is rerun directly, with no timer.
+- rodhold-1 STARTED 08:07 in the main lane (wt + wt-m133), when pilot-least-g1's runner ended. It runs beside pilot-least-h1, which matches A0's order: the fix first, rodhold-1 in the other lane. pl-fcbis-6 waits for both.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pilot-least-g1-pd |  |
-| 2 | pilot-least-h1 |  |
-| 3 | rodhold-1 |  |
-| 4 | pl-fcbis-6 |  |
-| 5 | planes-genfuel-a | e4c594cb2 |
-| 6 | planes-genfuel-m | 6d7c163e4 |
-| 7 | planes-skid-spec | 405838147 |
-| 8 | planes-sheets-1 |  |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | runout-1 |  |
-| 14 | reds-derived187-2 |  |
+| 1 | q_179_pl-fcbis-4.sh_a183.sh_h2.sh |  |
+| 2 | pl-fcbis-6 |  |
+| 3 | planes-genfuel-a | e4c594cb2 |
+| 4 | planes-genfuel-m | 6d7c163e4 |
+| 5 | planes-skid-spec | 405838147 |
+| 6 | planes-sheets-1 |  |
+| 7 | deform-ws189-browser | a7d44154d |
+| 8 | deform-ws189-browser | a7d44154d |
+| 9 | deform-ws189-browser-master | c1d0e0def |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | runout-1 |  |
+| 12 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
