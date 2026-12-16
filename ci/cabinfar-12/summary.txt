@@ -1,8 +1,8 @@
-job cabinfar-12 @ d713b5bb4fb7a36932e2ff61df5f89013f21dadc — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+job cabinfar-12 @ d713b5bb4fb7a36932e2ff61df5f89013f21dadc — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-cabinfar-12 PARTIAL (pushed after each run; DONE goes on this line at the end). From * Planes · fleet fixes, ~10:30Z 16 Dec.
+cabinfar-12 PARTIAL: runs 1-2 and probes drop4, drop8, idle ended and are pushed; the crash probe and run 3 (f94415171) are HELD (TOUR ended 11:16:55Z; tree-sheets-2's page work follows, and a page job does not run beside a page gate) until a gap. DONE goes on this line at the end. From * Planes · fleet fixes, ~10:30Z 16 Dec.
 Runs 1-2: ref claude/planes-cabinfar-188 = d713b5bb4fb7a36932e2ff61df5f89013f21dadc (only tools/_cabinfar_check.js differs from 442f28fc5). Build c94b673d14c5's tree was gone, so node tools/build.js was run first (id below). From flyDiy/: 1) node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/candidates/pc6_drafting_2026-11-11.json  2) node --max-old-space-size=6144 tools/_cabinfar_check.js
 Probes (added, asked by A0): ref claude/planes-pc6glass-probe = b6bb20f0cf0a0ac2912b780d6af425702f68b3b1 (no build: committed build a1bbb76aafc8). From flyDiy/: timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js <name>, in the order drop4, drop8, idle, crash (the asked priority). Logs p_<name>.log.
 Run as a LIGHT job beside TOUR (pilot-bowl-g1-w5, a node gate that opens no page), by A0's light-beside-heavy rule.
@@ -54,6 +54,10 @@ probe drop8 exit 0 (124 = the 25 min limit)
 PROBE idle: most cracks 1, at the end 0, VANISHED 87: 1 -> 0 as the record went 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 59:0
 probe idle exit 0 (124 = the 25 min limit)
    first lines with Error/throw, if any:
+
+Probes held (TOUR ended, page gates of tree-sheets-2 follow; a page job does not run beside a page gate):
+held before crash 11:20:06Z
+held before run 3 (f94415171) 11:20:07Z
 
 ==== p_drop4 ====
 (no gate sections: probe output, see the log)

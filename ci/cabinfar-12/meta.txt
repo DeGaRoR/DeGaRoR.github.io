@@ -1,7 +1,7 @@
 job: cabinfar-12
 sha: d713b5bb4fb7a36932e2ff61df5f89013f21dadc (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [p_drop4]
 start 2026-12-16T10:59:51Z
