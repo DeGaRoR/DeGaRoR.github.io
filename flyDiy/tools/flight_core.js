@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 73fa2aabfd3c241a
+// body-sha256: 8f02784ddfb9a0c7
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -27752,7 +27752,7 @@ function flightToRecord(world, gear, toId, here) {
   const at = here || null;
   if (!toId || toId === 'CIRCUIT') return { to: at, circuit: true, why: '' };
   const a = L.find(x => x.id === toId);
-  if (!a || a.kind === 'meadow') return { to: at, circuit: true, why: 'no aerodrome ' + toId + ' here' };
+  if (!a || a.kind === 'meadow') return { to: at, circuit: true, why: 'no aerodrome ' + placeWord(toId, world) + ' here' };
   const A = typeof stripAllows === 'function' ? stripAllows(gear || 'wheels', a) : { ok: true, why: '' };
   if (!A.ok) return { to: at, circuit: true, why: (a.name || a.id) + ': ' + A.why };
   return { to: a, circuit: !!at && a === at, why: '' };
@@ -31229,7 +31229,7 @@ function makePilot(sim, def, world, opts) {
     if (PR) {
       const handSide = PR.hand === 'right' ? -1 : PR.hand === 'left' ? 1 : 0;
       if (handSide) {
-        if (sideForced && side !== handSide) { if (!ap.protocolSaid) { ap.protocolSaid = true; say('protocol-overridden', 'the ' + PR.hand + '-hand circuit declared at ' + (to.id || 'the strip') + ' is flown ' + (side > 0 ? 'left' : 'right') + '-hand — the terrain on that side'); } }
+        if (sideForced && side !== handSide) { if (!ap.protocolSaid) { ap.protocolSaid = true; say('protocol-overridden', 'the ' + PR.hand + '-hand circuit declared at ' + (to.name || 'the strip') + ' is flown ' + (side > 0 ? 'left' : 'right') + '-hand — the terrain on that side'); } }
         else { side = handSide; sideForced = true; }
       }
       if (PR.height > 0 && PR.height > hC) { hC = PR.height; setFinal(); }
@@ -31577,7 +31577,7 @@ function makePilot(sim, def, world, opts) {
     ap.path.sStop = ap.path.len;
     ap.pathI = 0; ap.pivAt = null; ap.stopAfterLineup = false; ap.taxiIn = true;
     ap.budget = Math.max(ap.budget || 0, ap.t + 120 + 2 * ap.path.len / Math.max(1, A.taxiV ?? 5));
-    say('taxi-in', 'taxiing in to ' + (ap.arrive.plotId ? 'its own stand (' + ap.arrive.plotId + ')' : 'the stand') + ', ' + Math.round(ap.path.len) + ' m');
+    say('taxi-in', 'taxiing in to ' + (ap.arrive.plotId ? 'its own stand' : 'the stand') + ', ' + Math.round(ap.path.len) + ' m');
     return true;
   };
   const planDeparture = (cg, nose) => {
@@ -62042,7 +62042,7 @@ const BASE_OFFERS = {
     },
   },
   w3: {
-    words: GAME_NAMES.hill + ' · a strip above the trees',
+    words: GAME_NAMES.fields.w3 + ' · a strip above the trees',
     plots: { w3: { shells: ['field'], kits: ['park', 'bench'], pf: 0.8,
                    dims: { field: { HW: 8.5, HD: 9, EAVE: 3.6 } } } },
   },
@@ -63049,7 +63049,7 @@ function playerOffers(doc, world) {
     for (const plot of Object.keys(O.plots)) {
       const P = O.plots[plot];
       const held = !!(doc && doc.sheds && doc.sheds[plot]);
-      out.push({ aero, plot, name: a ? (a.name || aero) : aero, words: O.words, held,
+      out.push({ aero, plot, name: placeWord(aero, world), words: O.words, held,
                  capped: !held && plot !== PREM_MAIN && capped,
                  shells: P.shells.map(s => ({ shell: s, price: plotPrice(aero, plot, s) })),
                  kits: P.kits ? P.kits.slice() : null, water: !!P.water, derelict: !!P.derelict,
@@ -63071,10 +63071,10 @@ function plotPlaced(aero, plot, L) {
 }
 function playerAcquire(doc, aero, plotId, shell, tenure) {
   const O = BASE_OFFERS[aero], P = O && O.plots[plotId];
-  if (!P) return pbNo(doc, 'nothing to hold at ' + aero + ' / ' + plotId);
+  if (!P) return pbNo(doc, 'no such hangar to hold at ' + placeWord(aero));
   if (doc.sheds[plotId]) return pbNo(doc, playerHangarWord(doc, plotId) + ' is already yours');
   if (!P.shells.includes(shell) || !SHELLS[shell] || SHELLS[shell].status !== 'live')
-    return pbNo(doc, 'a ' + shell + ' does not stand on ' + plotId);
+    return pbNo(doc, 'a ' + shell + ' does not stand on that plot at ' + placeWord(aero));
   // G-COST (G2230): no running costs - a hangar is bought, never rented
   if (tenure === 'rent') return pbNo(doc, 'hangars are bought, never rented: there are no running costs');
   // GQ4 (G2230): the main hangar and at most two side hangars
@@ -63141,7 +63141,7 @@ function playerRelease(doc, hangarId) {
   if (!shed) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
   if (hangarId === PREM_MAIN) return pbNo(doc, 'the main hangar is the workshop: it cannot go');
   const inside = playerResidents(doc, hangarId);
-  if (inside.length) return pbNo(doc, hangarId + ' is not empty: ' + inside.join(', '));
+  if (inside.length) return pbNo(doc, playerHangarWord(doc, hangarId) + ' is not empty: ' + inside.join(', '));
   const ids = Object.keys(doc.sheds).filter(id => doc.sheds[id] && typeof doc.sheds[id] === 'object');
   if (ids.length <= 1) return pbNo(doc, 'the last hangar cannot go: a player always has a door to open');
   const d = pbClone(doc);
@@ -63192,7 +63192,7 @@ function playerUpgrade(doc, hangarId, change, opts) {
   change = change || {};
   if (change.shell && (!SHELLS[change.shell] || SHELLS[change.shell].status !== 'live')) return pbNo(doc, 'no shell ' + change.shell);
   const O = BASE_OFFERS[shed.base], P = O && O.plots[hangarId];
-  if (change.shell && P && !P.shells.includes(change.shell)) return pbNo(doc, 'a ' + change.shell + ' does not stand on ' + hangarId);
+  if (change.shell && P && !P.shells.includes(change.shell)) return pbNo(doc, 'a ' + change.shell + ' does not stand on that plot at ' + placeWord(shed.base));
   if (Array.isArray(change.kits) && change.kits.some(k => !HANGAR_KITS[k])) return pbNo(doc, 'no such kit');
   const next = pbNextShed(shed, change);
   const L = shellLims(next.shell), D = hangarDims(next);
@@ -63226,7 +63226,7 @@ function playerSendTo(doc, name, hangarId, opts) {
 }
 function playerGoTo(doc, hangarId) {
   if (!doc.sheds[hangarId]) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
-  if (doc.sheds[hangarId].locked) return pbNo(doc, hangarId + ' is not yours yet');
+  if (doc.sheds[hangarId].locked) return pbNo(doc, playerHangarWord(doc, hangarId) + ' is not yours yet');
   const d = pbClone(doc);
   d.here = hangarId;
   return { ok: true, doc: d, why: '' };
@@ -64232,7 +64232,7 @@ function acceptVerdict(crit, evidence) {
     } else {
       // takeoffAt / landAt: the logbook's rows under this fingerprint
       const id = acceptAeroOf(c), need = acceptLoadOf(c);
-      row.need = (c.k === 'takeoffAt' ? 'a take-off from ' : 'a landing and stop at ') + id + (need.occupants != null ? ' with ' + need.occupants + ' aboard' : '');
+      row.need = (c.k === 'takeoffAt' ? 'a take-off from ' : 'a landing and stop at ') + placeWord(id) + (need.occupants != null ? ' with ' + need.occupants + ' aboard' : '');
       const rowsF = ((ev.flights) || []).filter(f => f && acceptFpOk(ev, f.fp) && acceptLoadOk(need, { occupants: f.occ, payloadKg: f.payloadKg }));
       const hit = rowsF.filter(f => c.k === 'takeoffAt'
         ? f.from === id && f.sink != null                                   // it left that strip and arrived somewhere
@@ -64240,7 +64240,7 @@ function acceptVerdict(crit, evidence) {
       const last = hit[hit.length - 1];
       row.ok = !!last; row.value = last ? id : null;
       row.status = last ? 'ok' : 'needs-flight';
-      row.source = last ? 'the logbook: ' + (last.from || '?') + ' → ' + (last.at || last.to || '?') + ' on ' + (last.on || '?') + (last.run != null ? ', landing run ' + last.run + ' m' : '')
+      row.source = last ? 'the logbook: ' + placeWord(last.from) + ' → ' + placeWord(last.at || last.to) + ' on ' + (last.on || '?') + (last.run != null ? ', landing run ' + last.run + ' m' : '')
                         : 'not yet done there' + (((ev.flights) || []).some(f => f && !acceptFpOk(ev, f.fp)) ? ' (earlier flights were of another build)' : '');
     }
     // THE MARGIN, for the bonus: how far past the line, as a fraction of it
@@ -64844,21 +64844,21 @@ const CONTRACT_TEXT = {
   'job.then.pair': CT_(', then over {at}, then back to {from}.'),
   'job.then.transit': CT_(', then land at {to}.'),
   // the arcs
-  'ct.field.01.title': CT_('Wake the field'), 'ct.field.01.brief': CT_('Show us the old field still flies: over to ' + GAME_NAMES.hill + ' and back.'),
+  'ct.field.01.title': CT_('Wake the field'), 'ct.field.01.brief': CT_('Show us the old field still flies: over to ' + GAME_NAMES.fields.w3 + ' and back.'),
   'ct.field.01.done': CT_('Two landings, no drama. The Trust is listening.'),
-  'ct.field.02.title': CT_('Tools from the hill'), 'ct.field.02.brief': CT_('A crate of hand tools waits at ' + GAME_NAMES.hill + '. Bring it home.'),
+  'ct.field.02.title': CT_('Tools from the hill'), 'ct.field.02.brief': CT_('A crate of hand tools waits at ' + GAME_NAMES.fields.w3 + '. Bring it home.'),
   'ct.field.02.done': CT_('The bench has tools again.'),
   'ct.field.03.title': CT_('The first mail run'), 'ct.field.03.brief': CT_('Two mail sacks: one for the hill, one for the lodge. Any order.'),
   'ct.field.03.done': CT_('The Trust starts on the old wartime hangar.'),
   'ct.field.04.title': CT_('The inspector'), 'ct.field.04.brief': CT_('Take the Trust\'s inspector to the hill, and bring her back.'),
   'ct.field.04.done': CT_('She signed the form without looking up.'),
-  'ct.field.05.title': CT_('Light the tower'), 'ct.field.05.brief': CT_('The tower\'s new lamp is at ' + GAME_NAMES.hill + ', and it is heavy.'),
+  'ct.field.05.title': CT_('Light the tower'), 'ct.field.05.brief': CT_('The tower\'s new lamp is at ' + GAME_NAMES.fields.w3 + ', and it is heavy.'),
   'ct.field.05.done': CT_('The tower is lit and the old wartime hangar stands restored.'),
   'ct.minedock.01.title': CT_('Look at the road'), 'ct.minedock.01.brief': CT_('Fly over the mine street and tell us if it is still a strip.'),
   'ct.minedock.01.done': CT_('Rough, short, landable. The company is in.'),
   'ct.minedock.02.title': CT_('Engineers in'), 'ct.minedock.02.brief': CT_('Two engineers, from the field to the mine street.'),
   'ct.minedock.02.done': CT_('The headframe\'s frame goes up.'),
-  'ct.minedock.03.title': CT_('The pump'), 'ct.minedock.03.brief': CT_('Take the pump up to the mine, then bring the first samples down to ' + GAME_NAMES.hill + ', for the boat.'),
+  'ct.minedock.03.title': CT_('The pump'), 'ct.minedock.03.brief': CT_('Take the pump up to the mine, then bring the first samples down to ' + GAME_NAMES.fields.w3 + ', for the boat.'),
   'ct.minedock.03.done': CT_('The pump runs. The samples look good.'),
   'ct.minedock.04.title': CT_('Four of us, fast'), 'ct.minedock.04.brief': CT_('I need to get my team of four to the mine fast.'),
   'ct.minedock.04.follow': CT_('The team loves it. Same again, with one thing changed.'),
@@ -64873,7 +64873,7 @@ const CONTRACT_TEXT = {
   'ct.minedock.b2.follow': CT_('It works. Now the accountant has a request.'),
   'ct.resort.01.title': CT_('The first guest'), 'ct.resort.01.brief': CT_('Our first guest is at the field. Bring her up.'),
   'ct.resort.01.done': CT_('She wants to stay a week.'),
-  'ct.resort.02.title': CT_('A kitchen uphill'), 'ct.resort.02.brief': CT_('The kitchen\'s first order came in on the boat: from ' + GAME_NAMES.hill + ' to the altiport.'),
+  'ct.resort.02.title': CT_('A kitchen uphill'), 'ct.resort.02.brief': CT_('The kitchen\'s first order came in on the boat: from ' + GAME_NAMES.fields.w3 + ' to the altiport.'),
   'ct.resort.02.done': CT_('The lodge\'s frame goes up.'),
   'ct.resort.03.title': CT_('Show them the hill'), 'ct.resort.03.brief': CT_('Fly our photographer over ' + GAME_NAMES.hill + ', and back to the altiport.'),
   'ct.resort.03.done': CT_('The brochure has a cover.'),
@@ -64895,7 +64895,7 @@ const CONTRACT_TEXT = {
   'ct.survey.04.title': CT_('In and out of East Point'), 'ct.survey.04.brief': CT_('A plane for the East Point clearing: in and out, with an hour of fuel.'),
   'ct.survey.04.follow': CT_('It works. Could it take a second person?'),
   'ct.survey.04.done': CT_('East Point is a station.'),
-  'ct.survey.05.title': CT_('The weather mast'), 'ct.survey.05.brief': CT_('The mast\'s sections, from the field to ' + GAME_NAMES.hill + ', and the old instruments back to the office.'),
+  'ct.survey.05.title': CT_('The weather mast'), 'ct.survey.05.brief': CT_('The mast\'s sections, from the field to ' + GAME_NAMES.fields.w3 + ', and the old instruments back to the office.'),
   'ct.survey.05.done': CT_('The mast is up.'),
   'ct.clients.01.title': CT_('A ride for the doctor'), 'ct.clients.01.brief': CT_('The doctor has a clinic on the hill today, and an evening call at the lodge.'),
   'ct.clients.01.done': CT_('The doctor tells everyone.'),
@@ -64913,13 +64913,13 @@ const CONTRACT_TEXT = {
   'ct.clients.b1.title': CT_('A ridiculous tank'), 'ct.clients.b1.brief': CT_('An hour in the air on a ridiculous tank: twenty litres, no more.'),
   'ct.clients.b1.follow': CT_('An hour was fun. One more thing.'),
   // (G2665 NIGHT-OPS) the night work
-  'ct.field.n1.title': CT_('The night mail'), 'ct.field.n1.brief': CT_('The boat\'s mail sacks wait at ' + GAME_NAMES.hill + '. Into the field between midnight and one: the runway lights and the VASI are on.'),
+  'ct.field.n1.title': CT_('The night mail'), 'ct.field.n1.brief': CT_('The boat\'s mail sacks wait at ' + GAME_NAMES.fields.w3 + '. Into the field between midnight and one: the runway lights and the VASI are on.'),
   'ct.field.n1.done': CT_('The mail made the morning sort.'),
   'ct.minedock.n1.title': CT_('The late shift'), 'ct.minedock.n1.brief': CT_('The shift engineer is stuck at the mine street. Bring them down to the field after dusk.'),
   'ct.minedock.n1.done': CT_('Home for supper, late.'),
-  'ct.clients.n1.title': CT_('Night medevac'), 'ct.clients.n1.brief': CT_('A climber fell on ' + GAME_NAMES.hill + '. Take the doctor up, then bring them both down to the ambulance at the field before dawn. The patient can sit.'),
+  'ct.clients.n1.title': CT_('Night medevac'), 'ct.clients.n1.brief': CT_('A climber fell on ' + GAME_NAMES.hill + '. Fly the doctor up to ' + GAME_NAMES.fields.w3 + ', then bring them both down to the ambulance at the field before dawn. The patient can sit.'),
   'ct.clients.n1.done': CT_('The ambulance was waiting on the apron.'),
-  'ct.clients.n2.title': CT_('A stretcher case'), 'ct.clients.n2.brief': CT_('This one cannot sit: a stretcher and the doctor, from ' + GAME_NAMES.hill + ' to the ambulance at the field, before dawn.'),
+  'ct.clients.n2.title': CT_('A stretcher case'), 'ct.clients.n2.brief': CT_('This one cannot sit: a stretcher and the doctor, from ' + GAME_NAMES.fields.w3 + ' to the ambulance at the field, before dawn.'),
   'ct.clients.n2.done': CT_('The stretcher went straight into the ambulance.'),
   // the criteria (labels; {v} the value, {at} the load or the strip)
   'crit.seats': CT_('{v} seats occupied'), 'crit.emptyKg': CT_('empty mass at most {v} kg'),
@@ -65427,7 +65427,7 @@ const contractFollowKey = rec => 'ct.' + String(rec.base || rec.id).split('+')[0
 // a criterion as words (MAP's card): its label with the value (a strip by its name) and the load it is judged at
 function contractCritWords(c, fields, text) {
   const F = fields || CONTRACT_FIELDS, K = CONTRACT_CRIT_KINDS[c.k] || CONTRACT_CRIT_NEXT[c.k] || {};
-  const v = K.unit === 'strip' ? (F[c.v] ? F[c.v].name : c.v)
+  const v = K.unit === 'strip' ? (F[c.v] ? F[c.v].name : fieldName(c.v))
     : K.unit === 'shell' ? ((typeof SHELLS !== 'undefined' && SHELLS[c.v] ? SHELLS[c.v].name : c.v) + (c.at && c.at.dims ? ' (' + 2 * c.at.dims.HW + ' x ' + 2 * c.at.dims.HD + ' m, eave ' + c.at.dims.EAVE + ' m)' : ''))
     : (c.v === true ? '' : c.v);
   let at = '';
@@ -66041,7 +66041,7 @@ function contractJobById(seed, id, opts) {
 function contractVars(rec, fields, text) {
   const F = fields || CONTRACT_FIELDS, subs = contractSubsOf(rec);
   const s = subs.find(x => x.do === 'carry') || subs.find(x => x.do === 'survey') || subs[0] || {};
-  const nm = id => (F[id] ? F[id].name : id);
+  const nm = id => (F[id] ? F[id].name : fieldName(id));
   const words = u => contractLoadWords(u.load, u.goods || rec.goods, text);
   const v = { from: nm(s.from), to: nm(s.to), at: nm(s.at), load: words(s), then: '' };
   const key = rec && rec.shape && CONTRACT_THEN[rec.shape];
@@ -66140,7 +66140,7 @@ function contractCritDiff(a, b) {
 function contractSubOnStop(rec, sub, prog, stop, hooks, career) {
   const at = stop.aero, row = stop.row || {}, aboard = stop.load || {};
   const F = CONTRACT_FIELDS;
-  const nm = id => (F[id] ? F[id].name : id || 'nowhere');
+  const nm = id => (F[id] ? F[id].name : fieldName(id) || 'nowhere');
   // (G2340 FREIGHT) THE LOAD ABOARD IS THE LOADED ITEMS when the stop carries them: every item of the job's load
   // (by id) is aboard; with no items loaded, the typed kilos stand in (the fallback, as before)
   const itemsMissing = L => (Array.isArray(L.items) && L.items.length && Array.isArray(aboard.items))
@@ -67904,7 +67904,7 @@ function missionTrackEvidence(T) {
 // by 25_ fleetSpotDist); wait: a stop at its field after waiting require.waitMin (stop.waitedMin, the page's Wait); talk:
 // a stop at its field (or anywhere without one): its line is the event
 function missionStepOnStop(rec, sub, prog, stop) {
-  const S = stop || {}, nm = id => (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : id || 'nowhere');
+  const S = stop || {}, nm = id => (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : fieldName(id) || 'nowhere');
   if (missionInFlight(sub)) {
     const ev = S.tracks && S.tracks[rec.id], h = sub.id && ev && ev.hits && ev.hits[sub.id];
     return h ? { st: 'done', why: '', at: h } : { st: 'no', why: sub.do + ' ' + (sub.id || '') + ': not flown yet' };
@@ -69107,7 +69107,7 @@ function careerCrashReset(doc, slot, from) {
   delete d.fleet[slot].damage;
   if (typeof playerWearReset === 'function') d = playerWearReset(d, slot).doc;
   const W = playerWhere(d, slot);
-  const place = W.aero ? (CONTRACT_FIELDS[W.aero] ? CONTRACT_FIELDS[W.aero].name : W.aero) : 'its hangar';
+  const place = W.aero ? (CONTRACT_FIELDS[W.aero] ? CONTRACT_FIELDS[W.aero].name : fieldName(W.aero)) : 'its hangar';
   return { ok: true, doc: d, why: '', where: W, line: { k: 'crash', ok: false, text: contractText('ev.crash', { n: place }) } };
 }
 // the load the tracked contract asks for now (the plate's default cargo): the first open sub's load
@@ -69162,7 +69162,7 @@ function careerAcceptHook(verdictOf) {
 function careerEventLines(res, before, after) {
   const out = [], T = contractText;
   const title = id => { const r = careerContract(after || before, id) || careerContract(before, id); return r ? T(r.title, contractVars(r)) : id; };
-  const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : id);
+  const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : fieldName(id));
   const ev = (res && res.events) || [];
   // one line for what moved: a sub inside its finished stage says nothing more, a finished stage inside its finished
   // contract neither
@@ -70864,7 +70864,7 @@ function procureUsedWords(L) {
       .concat([procureText('used.hours', { h: L.hours }), procureText('used.repair.' + L.repair)])
       .concat(L.older ? [procureText('used.older')] : []).concat(L.kg ? [procureText('used.kg', { k: L.kg })] : []),
     seller: procureText(L.seller),
-    where: procureText('used.where', { a: CONTRACT_FIELDS[L.aero] ? CONTRACT_FIELDS[L.aero].name : L.aero }),
+    where: procureText('used.where', { a: CONTRACT_FIELDS[L.aero] ? CONTRACT_FIELDS[L.aero].name : fieldName(L.aero) }),
   };
 }
 // the listing's spec: the model's, with its kilos carried (cargo.kg: fixed equipment, aboard on every flight)
@@ -72057,7 +72057,7 @@ function pilotsBoatHome(doc, id) {
   if (!pilotsHired(doc).includes(id)) return plNo(doc, id + ' is not on the roster');
   if (pilotsOnRoute(doc, id)) return plNo(doc, pilotsName(id) + ' flies a route: end it first');
   const home = plHome(doc);
-  if (pilotsPlace(doc, id) === home) return plNo(doc, pilotsName(id) + ' is already at ' + home);
+  if (pilotsPlace(doc, id) === home) return plNo(doc, pilotsName(id) + ' is already at ' + placeWord(home));
   const d = plClone(doc), P = d.career.pilots[id];
   P.aero = home; P.plane = null;
   return { ok: true, doc: d, why: '' };
@@ -72119,7 +72119,7 @@ function pilotsCanFly(doc, id, at, leg) {
   if (at && here !== at) {
     const boat = at === plHome(doc);
     const F = CONTRACT_FIELDS[here];
-    const vars = { name: pilotsName(id), at: F ? F.name : here };
+    const vars = { name: pilotsName(id), at: F ? F.name : fieldName(here) };
     const key = boat ? 'pilot.refuse.boat' : 'pilot.refuse.away';
     return { ok: false, kind: 'away', key, vars, boat, why: pilotsText(key, vars) };
   }
@@ -72192,7 +72192,7 @@ function pilotsCard(doc, id, world) {
     level: pilotsText(PILOTS_LEVEL[R.profile.base] || 'pilot.level.club'),
     skills: R.traits.map(t => (PILOTS_TEXT['pilot.skill.' + t] ? pilotsText('pilot.skill.' + t) : pilotsText('pilot.trait.' + t))),
     signOn: pilotsSignOn(id), wage: pilotsWage(id), hired, onOffer: !hired && pilotsOffers(doc).includes(id),
-    at, atName: atRow ? (atRow.name || at) : null, atXZ: atRow ? [atRow.c ? atRow.c[0] : atRow.x, atRow.c ? atRow.c[1] : atRow.z] : null,
+    at, atName: atRow ? (atRow.name || fieldName(at)) : null, atXZ: atRow ? [atRow.c ? atRow.c[0] : atRow.x, atRow.c ? atRow.c[1] : atRow.z] : null,
     plane: rec && hired ? rec.plane || null : null, route: rec && hired ? rec.route || null : null,
     flights: rec ? rec.log.length : 0, landings, grown: Math.round(G.f * 100), ceiling: R.grow ? R.grow.ceiling : null,
     picked: pilotsPicked(doc) === id,
@@ -72997,8 +72997,8 @@ function routeOffer(doc, a, b, plane, o) {
   if (o.gear) {
     const wet = id => !!(F[id] && F[id].surf === 'water');
     for (const id of [a, b]) {
-      if (wet(id) && (o.gear === 'wheels' || o.gear === 'skis')) return rtNo(doc, (F[id].name || id) + ' is water: ' + plane + ' is on ' + o.gear);
-      if (!wet(id) && o.gear === 'floats') return rtNo(doc, (F[id].name || id) + ' is a land strip: ' + plane + ' is on floats');
+      if (wet(id) && (o.gear === 'wheels' || o.gear === 'skis')) return rtNo(doc, (F[id].name || fieldName(id)) + ' is water: ' + plane + ' is on ' + o.gear);
+      if (!wet(id) && o.gear === 'floats') return rtNo(doc, (F[id].name || fieldName(id)) + ' is a land strip: ' + plane + ' is on floats');
     }
   }
   const D = routeDesignOf(doc, plane, o);
@@ -73139,7 +73139,7 @@ function routePos(r, now) {
 }
 // an aerodrome's name in words (its runway's numbers off, as the map's): the world's aerodromes, else CONTRACT_FIELDS
 const routeAeroName = (id, aeros) => { const a = (aeros || []).find(x => x && x.id === id);
-  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || id;
+  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || fieldName(id);
   return String(n).replace(/\s+\d{2}[LRC]?\/\d{2}[LRC]?$/, ''); };
 const routeWords = (r, aeros) => routeAeroName(r.a, aeros) + ' – ' + routeAeroName(r.b, aeros);
 const routeMoney = n => Math.round(n).toLocaleString('en-GB').replace(/,/g, ' ');
@@ -73532,7 +73532,7 @@ const storyOf = doc => (doc && doc.mode === 'career' && doc.career && doc.career
 // plot on offer -> refused with the reason (the start stays at HOME's garage and the page says why; never a guess).
 function storyGrantCabin(d, aero, plot) {
   const O = typeof BASE_OFFERS !== 'undefined' && BASE_OFFERS[aero], P = O && O.plots[plot || aero];
-  if (!P) return 'no shed to hold at ' + aero + ' (BASE_OFFERS has no plot there)';
+  if (!P) return 'no shed to hold at ' + placeWord(aero);
   const id = plot || aero, shell = P.shells[0];
   if (!d.sheds[id]) d.sheds[id] = { shell, kits: (P.kits || []).slice(), base: aero, tenure: 'own',
     dims: Object.assign({}, SHELLS[shell].dims, (P.dims && P.dims[shell]) || {}), price: 0, since: 0, story: true };
@@ -73636,7 +73636,7 @@ const STORY_SLOTS = { starter: 'Rufus', client: 'Client Cub' };
 // THE CABIN'S SHED: the smallest shell (the field's), sized as HOME's own field option so the Rufus's 10.9 m passes its
 // door; a plot the cabin's aerodrome offers (BASE_OFFERS) gives its own id, kits and dims instead
 const STORY_CABIN_SHED = { shell: 'field', dims: { HW: 9, HD: 10, EAVE: 4.0 }, kits: ['park', 'bench'] };
-const STORY_NO_CABIN = 'No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at HOME.';
+const STORY_NO_CABIN = 'No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at ' + fieldName('HOME') + '.';
 // T5 (Q1: the generated list is held, the story's own goals shown instead): the story's three quick jobs are the authored
 // openers of three contractors - a pickup, a survey, a small load (72_contract_data.js; the narrative pack may re-author)
 const STORY_JOBS = ['field.02'];   // TUTORIAL v2: ONE job (STORY_JOB below), not three
@@ -73662,7 +73662,7 @@ const stClone = o => JSON.parse(JSON.stringify(o));
 const stNo = (doc, why) => ({ ok: false, doc, why });
 // an aerodrome's name in words, its runway's numbers off ('Jolene AFB 13/31' -> 'Jolene AFB', as the map's cwBase)
 const storyAeroName = (id, aeros) => { const a = (aeros || []).find(x => x && x.id === id);
-  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || id;
+  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || fieldName(id);
   return String(n).replace(/\s+\d{2}[LRC]?\/\d{2}[LRC]?$/, ''); };
 
 // the cabin's shed: the plot its aerodrome offers a field shell on (its id, dims and kits), else the aerodrome's own id
@@ -73742,7 +73742,7 @@ function storyApply(doc, e, o) {
   let line = null;
   if (e.k === 'hangar') {
     const id = PREM_MAIN;
-    if (!d.sheds[id]) return stNo(doc, 'no hangar at HOME');
+    if (!d.sheds[id]) return stNo(doc, 'no hangar at ' + storyAeroName('HOME'));
     const was = !!d.sheds[id].locked;
     delete d.sheds[id].locked;
     // STORY-HOME-FIX (F3): the hangar has been the player's since the start (STORY-1): the handing over - its ledger line,
@@ -73762,7 +73762,7 @@ function storyApply(doc, e, o) {
     D.career.airframes[slot] = { from: 'story', story: 'client', owner: 'client', factory: false, modified: false, paid: 0, at: clock };
     D.career.story = s;
     const outside = !!(out && out.ok);
-    return { ok: true, doc: D, why: '', line: outside ? 'The client’s Cub is parked outside the hangar at HOME.' : 'The client’s Cub is in the hangar at HOME.',
+    return { ok: true, doc: D, why: '', line: outside ? 'The client’s Cub is parked outside the hangar at ' + storyAeroName('HOME') + '.' : 'The client’s Cub is in the hangar at ' + storyAeroName('HOME') + '.',
              where: outside ? 'outside' : r.ok ? (r.hangar || r.kind) : null };
   } else if (e.k === 'giftPlane') {
     const slot = s.planes.gift || s.planes.client;
