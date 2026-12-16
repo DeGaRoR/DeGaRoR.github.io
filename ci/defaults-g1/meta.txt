@@ -1,7 +1,7 @@
 job: defaults-g1
 sha: 39af55462ef2de3c9b9548e92ff32d0518bf8126 (checked with git rev-parse: 39af55462ef2de3c9b9548e92ff32d0518bf8126)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: GFX PASS; the rest running
+state: PARTIAL: GFX + 7 gates PASS; FRAMECOST running
 
 [a_GFX]
 start 2026-12-16T01:46:41Z
@@ -11,6 +11,11 @@ end 2026-12-16T01:46:43Z rc=0
 [b_gates]
 start 2026-12-16T01:46:43Z
 cmd: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,UISMOKE
+end 2026-12-16T01:54:02Z rc=0
+
+[c_FRAMECOST]
+start 2026-12-16T01:54:02Z
+cmd: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=FRAMECOST
 
 [build]
 build: node flyDiy/tools/build.js at 2026-12-16T01:32:00Z on 39af55462ef2de3c9b9548e92ff32d0518bf8126, NOT committed

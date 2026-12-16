@@ -1,11 +1,13 @@
-job defaults-g1 @ 39af55462ef2de3c9b9548e92ff32d0518bf8126 — PARTIAL: GFX PASS; the rest running
+job defaults-g1 @ 39af55462ef2de3c9b9548e92ff32d0518bf8126 — PARTIAL: GFX + 7 gates PASS; FRAMECOST running
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-defaults-g1 PARTIAL: GFX done and pushed first, as asked: GATE GFX: PASS. The other 7 gates, then FRAMECOST, then master 9fe29d77f are running/queued.
+defaults-g1 PARTIAL: GFX and the other 7 gates PASS (each its own GATE line); FRAMECOST on the branch running, then FRAMECOST on master 9fe29d77f (no gate red above, so FRAMECOST alone there).
 Ref 39af55462ef2de3c9b9548e92ff32d0518bf8126 (claude/defaults-1) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id bd965d91d252 (sha256 of the built files in build.txt). The job's command has no --no-build, so run_gates.js rebuilt before each batch; its build line in a_GFX.log names the same id bd965d91d252.
 Run as three batches from flyDiy/ (every named gate runs): a GFX; b MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,UISMOKE; c FRAMECOST (pilot-t42f-td, node only, paused while FRAMECOST runs). Then FRAMECOST + any red on master 9fe29d77f (built files as committed; a build there reproduced them byte for byte, git status clean).
 Batch a: node tools/run_gates.js --jobs=2 --verbose --only=GFX, 01:46:41Z-01:46:43Z, exit 0. GATE GFX: PASS. Full log: a_GFX.log (227 lines).
+Batch b: node tools/run_gates.js --jobs=2 --verbose --only=MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,UISMOKE, 01:46:43Z-01:54:02Z, exit 0, beside pilot-t42f-td shard 1 (node only).
+Each gate's own line: GATE UISMOKE: PASS / GATE COVER: PASS / GATE GREENGRASS: PASS / GATE SPLAT: PASS / GATE ROCKS: PASS / GATE MICRO: PASS / GATE ROCKMAP: PASS. No FAIL row. Full log: b_gates.log.
 
 ==== a_GFX ====
 GFX            PASS
@@ -13,5 +15,16 @@ GFX            PASS
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== b_gates ====
+UISMOKE        PASS
+COVER          PASS
+GREENGRASS     PASS
+SPLAT          PASS
+ROCKS          PASS
+MICRO          PASS
+ROCKMAP        PASS
+
+counts: PASS 7, FAIL 0, NO VERDICT 0, SKIP 0, total 7
+
+==== c_FRAMECOST ====
 (still running)
 
