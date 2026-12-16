@@ -1,0 +1,9 @@
+official-full-max | drawn tail post 7.23 m, cabin 1.64 m; flown 7.23 / 1.64; tail surfaces at 7.13 m; 1966 kg, CG 1.707 m, 465 members
+official-full-max | sheet Vs 28.95, Vs0 26.28, Vref 34.17, Vrot 29.90, Vy 41.70, Vx 36.28, Vcruise 49.10, climbMax 3.97, gammaClimb 0.10, TORun 523.00, LDGrun 344.85, alphaAppr 0.02, alphaTD 0.16, alphaCruise 0.03, aStall 0.28, thMax 0.19, flareThMax 0.11, liftoffTh 0.15, thrCruise 0.67, thrAppr 0.33, mass 1965.89, W 19285.38
+official-full-max | TRIM at 40 m/s: elevator 0.091, angle of attack 5.5 deg, throttle 0.57, held 40.3 m/s; peaks: tail 0.55 T (356), fus 0.26 C (462), wing 0.22 C (158), wire 0.11 T (281), gear 0.03 C (443)
+official-full-max | TRIM at 50 m/s: elevator 0.048, angle of attack 2.0 deg, throttle 0.66, held 50.1 m/s; peaks: tail 0.75 T (356), fus 0.34 T (6), wing 0.33 C (158), wire 0.11 T (281), gear 0.03 C (443)
+official-full-max | TRIM at 60 m/s: elevator 0.033, angle of attack 0.1 deg, throttle 0.86, held 60.0 m/s; peaks: tail 0.98 T (356), fus 0.47 T (6), wing 0.47 C (158), wire 0.11 T (281), gear 0.03 C (443)
+official-full-max | STALL power off, flap up: slowest 28.0 m/s at 21.5 deg, the break at 17 s, highest angle 22.7 deg, elevator 1.00
+official-full-max | PULL full up for 1 s at 50 m/s: 1.9 g; peaks: tail 1.45 C (355), wing 0.44 C (158), fus 0.34 T (6), wire 0.16 T (351), gear 0.03 C (443)
+official-full-max | TAKE-OFF: 350 m, off at 32.6 m/s, 15 m up after 762 m; peaks so far: tail 2.34 C (366), wire 0.35 T (351), fus 0.29 C (462), wing 0.13 C (158), gear 0.03 C (443)
+official-full-max | LANDING: on the strip, 584 m in, sink 1.41 m/s, 1245 m left (STOPPED at 337 s, HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); peaks of the whole flight: tail 2.34 C (366), wire 0.35 T (351), fus 0.32 C (462), wing 0.19 C (189), gear 0.06 C (443)
