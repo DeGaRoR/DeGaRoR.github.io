@@ -58,7 +58,7 @@ function bootIn(src) {
     setTimeout: C.setTimeout, clearTimeout() {}, performance: { now: () => C.t }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } };
   sb.window = sb; vm.createContext(sb);
   vm.runInContext(src, sb, { filename: 'boot.js' });
-  return { B: sb.BOOT, C };
+  return { B: sb.BOOT, C, sb };
 }
 // a chain of n steps, each resolving after `ms` of virtual time (a promise on the clock)
 const timedSteps = (C, n, ms, extra) => Array.from({ length: n }, (_, i) => ({ id: 's' + i, label: 's' + i, w: 1,
@@ -93,6 +93,27 @@ async function watchdog(src) {
     R.D = { liftAt, fail: (B.log.find(e => e.k === 'fail') || {}).reason || null };
   }
   return R;
+}
+
+// 1E-1G  A SETTINGS PICK WHILE A LIFTED CHAIN STILL RUNS (WS-365, A0 16 Dec): app.js's own settleScreen over the real boot.js.
+// The world is a flag: a pick re-keys it (linked = false), compileSliced links it after 3 s, a frame drawn every 100 ms unless
+// the picture is held. A frame that draws it unlinked is the freeze; with no screen up, the player looks at it
+async function pickInChain(boot, app, stuck) {
+  const { B, C, sb } = bootIn(boot), ran = [], R = { openFreeze: 0, underFreeze: 0 };
+  const a = app.indexOf('  function settleAfter('), b = app.indexOf('  function settleScreen(what) {'), e = app.indexOf('\n  }\n', b);
+  Object.assign(sb, { ran, wait: ms => new Promise(res => C.setTimeout(res, ms)), BOOT: B });
+  vm.runInContext('let holdRender = false, frameWait = null, running = true, inGarage = false, linked = true; const hangarScene = {}, scene = {}, WF = {}, aa = null, renderer = { compileAsync() {} };' +
+    'const loopDone = f => f, shaderProgress = p => p, compileDepthVariants = () => 0, rungPrelink = () => 0, programsReady = () => 0, programsReadyIn = () => 0, warmDrawSliced = () => 0, worldViewWarmDraw = () => 0, cloudsWarm = () => 0, worldPrelinkGfx = () => 0;' +
+    'const compileSliced = () => { ran.push("compile"); return wait(3000).then(() => { linked = true; }); }, framesRendered = n => new Promise(res => { frameWait = { n, res }; });' +
+    app.slice(a >= 0 && a < b ? a : b, e + 4) +
+    'this.S = { pick() { linked = false; settleScreen("ground"); }, tick() { if (holdRender) return null; const bad = !linked; linked = true; if (frameWait && --frameWait.n <= 0) { const r = frameWait.res; frameWait = null; r(); } return bad; }, state: () => ({ holdRender, running, linked }), hold: v => { holdRender = v; }, frames: n => framesRendered(n) };', sb);
+  const S = sb.S, step = (id, fn) => ({ id, label: id, w: 1, fn: () => { ran.push(id); return fn(); } });
+  B.run([step('first', () => sb.wait(2000)), step('long', () => stuck ? new Promise(() => {}) : sb.wait(45000)), step('later', () => sb.wait(1000)), step('draws', () => S.frames(2))], { set: 'garage', require: [] });
+  for (let t = 0; t <= 160000; t += 100) { await C.run(t);
+    if (t === 36000) { R.lifted = B.state === 'gone' && B.busy(); S.pick(); R.up = B.state !== 'gone'; }
+    const bad = S.tick(); if (bad && B.state === 'gone') R.openFreeze++; else if (bad) R.underFreeze++;
+    B.frame(); if (t > 36000 && R.goneAt == null && B.state === 'gone') R.goneAt = t; }
+  return Object.assign(R, { ran: ran.join(' ') }, S.state(), { fail: B.log.filter(x => x.k === 'fail').length });
 }
 
 // =====================================================================================================================
@@ -232,6 +253,11 @@ async function verdicts(boot, gfx, rec, app, ana) {
   check(W.B.fail === 'hard timeout' && W.B.liftAt >= 120000 && W.B.liftAt <= 126000, '1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)');
   check(/nothing landed/.test(W.C.fail || '') && W.C.liftAt >= 30000 && W.C.liftAt <= 34000, "1C nothing at all for 30 s: 'nothing landed for 30 s', as before");
   check(W.D.fail === 'hard timeout' && W.D.liftAt >= 600000 && W.D.liftAt <= 606000, '1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)');
+  const K = await pickInChain(boot, app, false), L = await pickInChain(boot, app, true);
+  out.push('  a pick in a lifted chain: ' + JSON.stringify(K) + ' | its step stuck: ' + JSON.stringify(L));
+  check(K.lifted && K.up && K.openFreeze === 0 && K.underFreeze === 0, '1E WS-365: a graphics pick while a lifted chain still runs puts the settings screen up at once; its programs never link in a drawn frame');
+  check(K.ran === 'first long later draws compile compile' && K.goneAt > 47000 && !K.holdRender && K.running && K.fail === 1, "1F ...the earlier chain's steps finish first, in order, then the pick's; the flight and the picture go on after");
+  check(L.lifted && L.up && L.openFreeze === 0 && L.underFreeze === 0 && L.goneAt < 75000 && !L.holdRender && L.running, '1G ...a step that never ends is left behind after 15 s: the screen still lifts, the pick linked');
   const S = await stepdown(gfx);
   out.push('2 THE STEP-DOWN: ' + JSON.stringify({ table: S.table, off: S.off, explicit: S.explicit }));
   const T = S.table;
@@ -268,6 +294,7 @@ const files = { boot: SRC('src/viewer/boot.js'), gfx: SRC('src/viewer/gfx_settin
 if (SELFTEST) (async () => {
   // each check against a broken twin: the old watchdog, a step-down that never steps / ignores the menu's pick, a recorder without reveal()
   const twins = [
+    ['a pick in a lifted chain falls through (WS-365)', Object.assign({}, files, { app: files.app.replace("    if (BOOT.state !== 'gone') return;\n    // WS-365", "    if (BOOT.state !== 'gone' || BOOT.busy()) return;\n    // WS-365") })],
     ['the train-36 watchdog (no progress test)', Object.assign({}, files, { boot: files.boot.replace('&& !compiling && !moving)', '&& !compiling)') })],
     ['a step-down that ignores S.own', Object.assign({}, files, { gfx: files.gfx.replace("if (S.own) return 'your pick in the menu';", '') })],
     ['a step-down floor at 3 fps', Object.assign({}, files, { gfx: files.gfx.replace('FLOOR_FPS: 15', 'FLOOR_FPS: 3') })],
