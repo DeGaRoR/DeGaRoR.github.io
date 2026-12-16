@@ -11,5 +11,6 @@ verdict: (running)
     list:12 DC-3-alike: ok
 
 == every FAIL line:
+    FAIL list:106 Spitfire (WIP)
 
 OOM kills in dmesg during the run:
