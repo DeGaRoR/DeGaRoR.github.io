@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-16 08:19Z
+# WORKER-2 status, 2026-12-16 08:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b MISSIONFEAS running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|exit 1|c727813c3|node -
+- **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b DESTTO running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|exit 1|c727813c3|node --max-
 - **rodhold-2**, started 08:19Z
 
 ## Waiting beside the queue (side worktrees)
@@ -406,6 +406,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     4. the choice, by the rule given;
     5. holds A, B and D, then cess and cub on B.
   - Each step is pushed as it ends. Expected done well before 13:00 UTC (14:00 Paris). pl-fcbis-6 waits for it.
+- pilot-least-h1 steps 1 and 2 DONE. store:cub: the same FAIL row on b (c727813c3) and on m (e0218fdc7). MISSIONFEAS: the same 2 FAIL rows (3d) on b and on m, word for word. So the fix adds no red in either. Step 3 started 08:33 on b: DESTTO, ALTIPORT, PILOT, STORY, ONEWAYLAND.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
