@@ -29,3 +29,7 @@ GATE GFXLOOK: PASS
 GATE MUDLADDER: PASS
 GATE PAVEMENT: PASS
 GATE ROCKMAP: PASS
+=== CMD exit=1 2026-12-16T10:47:13Z
+=== CMD 2026-12-16T10:47:13Z: W=$PWD; O=$W/ci/defaults2-1; [ -f flyDiy/version.json ] || true; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 5 A built, FRAMECOST alone, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/s5_A_framecost.log 2>&1; e=$?; echo "STEP 5 A exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/s5_A_framecost.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-1 >/dev/null 2>&1; exit $e
+STEP 5 A built, FRAMECOST alone, start 10:47:13: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+STEP 5 A exit 1, 342 s | GATE FRAMECOST: FAIL (16)
