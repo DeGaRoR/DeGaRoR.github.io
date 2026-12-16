@@ -3238,7 +3238,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       }
     });
     // CABIN-FAR (WS-299, the user 15 Dec: "the seats get a low LOD" from outside the cockpit): the same seats built once
-    // more by the same generator at the level the game draws them (1; the phone's 2 gave the C172's seats a pointed corner, 16 Dec), in the model's frame, a flat colour a corner.
+    // more by the same generator at its lowest level (2, the phone's), in the model's frame, a flat colour a corner.
     // Beside the snapshot, never in its buckets: src/viewer/cabin_far.js draws them outside the cockpit view only.
     let seatFar = { ids: seatIds, pos: null, nrm: null, col: null };
     try {
@@ -3246,7 +3246,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       if (SG && SG.build) for (const a of seatGrps) {
         const q = a.userData && a.userData.seatArgs; if (!q) continue;
         const g2 = new THREE.Group(), f0 = SG.force;
-        SG.force = Math.max(1, SG.levelFor ? SG.levelFor(q.P) : 1);
+        SG.force = 2;
         try { SG.build(g2, q.A, q.P, Object.assign({}, q.g), q.SP, q.sbs); } finally { SG.force = f0; }
         g2.updateMatrixWorld(true);
         const M0 = new THREE.Matrix4().multiplyMatrices(inv, a.matrixWorld), M1 = new THREE.Matrix4(), N1 = new THREE.Matrix3();
