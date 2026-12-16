@@ -1,6 +1,6 @@
-2026-12-16T07:41:36Z
+2026-12-16T07:45:27Z
 RUNNING: tree-sheets-2 step 1 (_treesheets_check.js --cap 3600 on N 7977e0699) since 07:40:55Z
-QUEUE PLACES: 1 tree-sheets-2 (running) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
+QUEUE PLACES: 1 tree-sheets-2 (running) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1 / 11 cabinfar-9
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -12,6 +12,7 @@ Finished jobs:
 - cabindraws-6 (fleet fixes ~05:45Z, replaces cabindraws-5 part 3): after cabinfar-7 steps 3-4 and pavmem-2 (A0's explicit #2, if its ref is there), before tree-sheets-1 steps 2-4. A0 can move it.
 - tree-sheets-2 (* World · piers ~06:15Z) REPLACES tree-sheets-1 steps 2-4, same place (after cabindraws-6). Its M FRAMECOST is not run: pl-base186-1 holds one for 008d91cf1 (--jobs=1).
 - presetnote-1 (* World ~07:20Z, 'after pavmem-2, not urgent'): pavmem-2 already done, so at the end of the queue in arrival order; A0 can move it.
+- cabinfar-9 (fleet fixes ~07:45Z, 'after the running job if you can, otherwise your order'): A0 hasn't placed it, so at the end of the queue (after presetnote-1), by A0's standing rule. A0 can move it.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
