@@ -641,8 +641,14 @@ console.log('GATE GFX');
   const arr = (layers, tile) => 2 * layers * Math.pow(8 * tile, 2) * 4 * 4 / 3 / 1048576;
   ok(arr(74, small[0].impTile) <= 200, `VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold ${arr(74, small[0].impTile).toFixed(0)} MB (<= 200; were ${arr(122, 128).toFixed(0)} MB at 122 layers of a 1024 sheet)`);
   const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
-  ok(/if \(!seen\.has\(S\.parts\) && !ATLAS\.get\(S\.parts\)\) \{ seen\.add\(S\.parts\); want\+\+; \}/.test(rw) && !/want \+= H\.series\.length/.test(rw),
-     'VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs\' parts, or a subject listed twice, takes no layer)');
+  // (IMP-SHARE, 16 Dec: the count moved into IMPA.room - run here as it stands, on a pool of its own, the share off and on)
+  { const at = rw.indexOf('    IMPA.room = pool => {'), end = rw.indexOf('\n', rw.indexOf('IMPA.grow(want, true); };', at)), src = at < 0 || end < at ? '' : rw.slice(at, end);
+    const a1 = [1], a2 = [2], a3 = [3], b1 = [4], done = [5]; a1.rung = a2.rung = 'dead'; b1.rung = 'spruce';   // a1, a2: one geometry record in two lists; done: baked already
+    const pool = [{ series: [{ parts: a1 }, { parts: a1 }, { parts: a2 }] }, { series: [{ parts: a3 }, { parts: b1 }] }, { series: [{ parts: b1 }, { parts: done }] }, { series: [{ parts: a1 }] }];
+    const run = share => { const got = [], IMPA = { used: 10, sheets: 10, grow: (n, x) => got.push([n, !!x]) }; if (!src) return got; new Function('IMPA', 'canBake', 'IMP_SHARE', 'ATLAS', 'SHEET_BY_RUNG', src + '\nreturn IMPA;')(IMPA, true, share, new Map([[done, {}]]), new Map()).room(pool); return got; };
+    const off = run(false), on = run(true);
+    ok(JSON.stringify(off) === '[[14,true]]' && JSON.stringify(on) === '[[13,true]]' && /IMPA\.room\(real\);/.test(rw) && /IMPA\.room\(PROTO\);/.test(rw) && !/want \+= H\.series\.length/.test(rw),
+      'VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs\' parts, or a subject listed twice, takes no layer): 10 held, 8 series of 4 lists, 14 wanted, 13 with the sheets shared (' + JSON.stringify([off, on]) + ')'); }
   ok(/layers \(of ' \+ IMPA\.cap \+ ' held, '/.test(rw), "VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken");
 }
 
