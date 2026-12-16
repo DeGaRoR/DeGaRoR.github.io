@@ -22,6 +22,9 @@
 //     P2 every far card planted (the scene's merged meshes) names a layer whose sheet is made, of its own species
 //     P3 the slider to 0.5: the stand sheets are made, trees take them, and still none is missing; back to 1
 //     P4 no page exception
+//   IN THREE SHARDS (run_gates `shards: 3, shardAlone: true`; A0 Assist 16 Dec): one page through all of it took 38 min on a cloud worker and the
+//     battery cuts at 30. Each shard boots its own page and flies: P1 P1b P2 | the slider to 0.5, P3 | to 0.5 until stand trees are drawn and
+//     back, P3b. The rules are seconds and run in each. Without --shard the three run one after the other.
 //
 //   node tools/_treesheets_check.js               -> GATE TREESHEETS: PASS|FAIL
 //   node tools/_treesheets_check.js --no-browser  -> the rules alone
@@ -30,6 +33,7 @@
 //        planted trees' hash round the aeroplane and two pictures (the hold, 120 m over the wood) - run on two builds and compare
 //        (--compare <dirA> <dirB>)
 'use strict';
+const SHD = require('./_shard.js');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : d; };
 let quiet = false; const rows = [], row = (id, ok, what) => { rows.push([id, !!ok, what]); if (!quiet) console.log('  ' + (ok ? 'ok   ' : 'FAIL ') + id + '  ' + what); };
@@ -95,25 +99,31 @@ async function start(name, size) { const P = require('./page_rig.js');
   return P.start({ needGpu: false, soft: true, q: opt('q', 'gfx=potato'), cap: +opt('cap', 3500), boot: 900, size: opt('size', size || '960x540'), name, log: t => console.log('  .    ' + String(t).slice(0, 200)) }); }
 async function settle(rig) {   // the sheets judged, the near cells planted: the same count of trees five times running
   let last = -1, same = 0; for (let i = 0; i < 300 && same < 5; i++) { await rig.frames(3); const c = await rig.J(CARDS), st = await rig.J("(() => { const a = WORLD.treeAtlases().filter(a => a && a.layer >= 0); return a.length && a.every(x => x.check); })()"); if (c.trees === last && c.trees > 0 && st) same++; else same = 0; last = c.trees; } }
-async function page(most, I) {
+async function page(most, I, job) {   // job (the header): 'one' P1 P1b P2, 'half' P3, 'back' P3b - each with its own page and its own P4
   const t0 = Date.now(), at = () => ' [' + Math.round((Date.now() - t0) / 1000) + ' s]';
-  let rig; try { rig = await start('treesheets', '480x270'); } catch (e) { if (/no Chrome found/.test(String(e && e.message))) { console.log('  SKIP the page: ' + e.message); return; } row('P0', false, 'the boot: ' + String(e && e.message || e).slice(0, 300)); return; }
+  let rig; try { rig = await start('treesheets-' + job, '480x270'); } catch (e) { if (/no Chrome found/.test(String(e && e.message))) { console.log('  SKIP the page: ' + e.message); return; } row('P0', false, job + ', the boot: ' + String(e && e.message || e).slice(0, 300)); return; }
   try {
-    await rig.fly(); await settle(rig);
+    await rig.fly();
     const look = async f => { const s = await rig.J(STAT), c = await rig.J(CARDS), want = await rig.J(WANTED(f)), got = c.made.filter(m => !m[3]).map(m => m[1] + ' ' + m[2]), lack = want.filter(k => !got.includes(k)), over = got.filter(k => !want.includes(k)), made = new Map(c.made.map(m => [String(m[0]), m])), off = Object.keys(c.by).filter(l => !made.has(l)), by = [0, 0, 0]; for (const l in c.by) if (made.has(l)) by[SER.indexOf(made.get(l)[2])] += c.by[l]; return { s, c, off, by, same: want.length > 0 && !lack.length && !over.length && got.length === want.length && s.used === want.length && s.held === want.length,
       said: s.used + ' sheets made of ' + s.held + ' held at ' + s.px + ' px, ' + want.length + ' wanted' + (lack.length ? '; NOT made: ' + lack.join(', ') : '') + (over.length ? '; made for nothing: ' + over.join(', ') : '') }; };
-    const a = await look(1);
+    const slide = f => rig.ev('(() => { TREE_MIX.furnished = ' + f + '; TREE_MIX.apply(); return 1; })()');
+    if (job === 'one') {
+    await settle(rig); const a = await look(1);
     row('P1', a.s && !a.s.missing.length && a.same && a.s.used <= most && !a.s.stand, 'flying: ' + a.said + '; planted trees without one: ' + (JSON.stringify(a.s.missing) || '?') + at());
     const lv = await rig.J(`(() => { const r = treeReachOf(FLIGHT_PROBE.world()), l = new Set(treeList().map(e => e.col.name)); return { reach: r && r.filter(n => ${JSON.stringify(I.cols.map(c => c.name))}.includes(n)), list: [...l] }; })()`);
     const out = I.cols.map(c => c.name).filter(n => !lv.list.includes(n)).sort(), bad = out.filter(n => !NOT_HERE[n]).concat(Object.keys(NOT_HERE).filter(n => !out.includes(n)).map(n => n + ' (here after all)')), hit = (lv.reach || out).filter(n => out.includes(n));
     row('P1b', !bad.length && !hit.length, 'without sheets: ' + (out.map(n => n + ' - ' + (NOT_HERE[n] ? NOT_HERE[n].why : 'NO REASON GIVEN')).join('; ') || 'none') + (bad.length ? '; NOT as said: ' + bad.join(', ') : '') + (hit.length ? '; PLANTED on the live map: ' + hit.join(', ') : ''));
     row('P2', a.c.trees > 5000 && !a.off.length && !a.by[1] && a.by[2] > 0, a.c.trees + ' far cards in ' + a.c.meshes + ' meshes: full ' + a.by[0] + ', stand ' + a.by[1] + ', dead ' + a.by[2] + '; on a layer never made: ' + (a.off.map(l => l + ' x' + a.c.by[l]).join(', ') || 'none'));
-    await rig.ev("(() => { TREE_MIX.furnished = 0.5; TREE_MIX.apply(); return 1; })()"); await settle(rig);
+    } else if (job === 'half') {   // the slider moved as soon as it flies
+    const n1 = (await rig.J(WANTED(1))).length; await slide(0.5); await settle(rig);
     const b = await look(0.5);
-    row('P3', b.s.stand && b.same && b.s.used > a.s.used && !b.s.missing.length && !b.off.length && b.by[1] > 0.2 * b.c.trees, 'the slider at 0.5: ' + b.said + '; full ' + b.by[0] + ', stand ' + b.by[1] + ', dead ' + b.by[2] + '; without a sheet: ' + JSON.stringify(b.s.missing) + ' ' + b.off.join(',') + at());
-    await rig.ev("(() => { TREE_MIX.furnished = 1; TREE_MIX.apply(); return 1; })()"); await settle(rig);
-    const c = await look(1); row('P3b', !c.s.stand && !c.by[1] && !c.s.missing.length && !c.off.length && c.c.trees > 5000, 'and back at 1: full ' + c.by[0] + ', stand ' + c.by[1] + ', dead ' + c.by[2] + ', without a sheet ' + c.s.missing.length + at());
-    const exc = rig.errors.filter(t => /^EXC /.test(t)); row('P4', !exc.length, 'page exceptions: ' + (exc.length ? exc.length + ', first ' + exc[0].slice(0, 240) : 'none'));
+    row('P3', b.s.stand && b.same && b.s.used > n1 && !b.s.missing.length && !b.off.length && b.by[1] > 0.2 * b.c.trees, 'the slider at 0.5: ' + b.said + '; full ' + b.by[0] + ', stand ' + b.by[1] + ', dead ' + b.by[2] + '; without a sheet: ' + JSON.stringify(b.s.missing) + ' ' + b.off.join(',') + at());
+    } else {   // to 0.5 until stand trees are drawn, and back
+    await slide(0.5); let st = 0; for (let i = 0; i < 400 && !st; i++) { await rig.frames(3); st = (await look(0.5)).by[1]; }
+    await slide(1); await settle(rig);
+    const c = await look(1); row('P3b', st > 0 && !c.s.stand && !c.by[1] && !c.s.missing.length && !c.off.length && c.c.trees > 5000, '0.5 until ' + st + ' stand trees were drawn, and back at 1: full ' + c.by[0] + ', stand ' + c.by[1] + ', dead ' + c.by[2] + ', without a sheet ' + c.s.missing.length + at());
+    }
+    const exc = rig.errors.filter(t => /^EXC /.test(t)); row('P4', !exc.length, job + ', page exceptions: ' + (exc.length ? exc.length + ', first ' + exc[0].slice(0, 240) : 'none'));
   } catch (e) { row('P0', false, 'the page run threw: ' + String(e && e.stack || e).slice(0, 400)); } finally { try { await rig.close(); } catch (e) {} }
 }
 async function dump(dir) {
@@ -149,6 +159,6 @@ function compare(a, b) {
     console.log('GATE TREESHEETS-SELFTEST: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1);
   }
   console.log('GATE TREESHEETS - the far trees\' sheets: every one a tree can be planted with, and no other');
-  const want = rules(load(HOLD), I); wired(); if (!argv.includes('--no-browser')) await page(want, I);
+  const want = rules(load(HOLD), I); wired(); if (!argv.includes('--no-browser')) for (const job of ['one', 'half', 'back']) if (SHD.take()) await page(want, I, job);
   const bad = rows.filter(r => !r[1]); console.log('GATE TREESHEETS: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 })();
