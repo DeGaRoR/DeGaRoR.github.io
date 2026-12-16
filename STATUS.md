@@ -1,12 +1,11 @@
-# WORKER-2 status, 2026-12-16 10:10Z
+# WORKER-2 status, 2026-12-16 10:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-bowl9**, started 10:09Z: pilot-bowl9 (* Pilot): step 1; ref a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), built in /workspace/wt (node tools/build.js from flyDiy/: exit 0), never committed; step 3 only: 55b96b5420492c85bc7ec3d7b2daeaa0ae1387c7 (55b96b542, the old flare), its own checkout in /workspace/wtfix, built t
-- **pilot-bowl-g1**, started 10:09Z
+- **pilot-bowl-g1**, started 10:09Z: pilot-bowl-g1 (* Pilot): step 1: FINALCLEAR,ONEWAYLAND,PILOT,STORY; ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked; the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -427,29 +426,31 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilot-bowl-g1 is HELD (A0: its ref a9a7b46a5 is being replaced). When Pilot's new SHA comes it goes first, with PILOT, STORY, ONEWAYLAND, FINALCLEAR, DESTTO and MISSIONFEAS only, the short ones first, each pushed as it ends; needed by 15:30Z. TOUR, UNIFY and WS109 have moved to WORKER-5 and WORKER-3.
 - 10:10 pilot-bowl9: step 1 pushed (ALTIPORT shard 4/6 PASS on a9a7b46a5). Step 2 STOPPED at * Pilot's word, NO VERDICT (stopped). Step 3 (the old flare 55b96b542, shard 4/6) runs now in wtfix, then the job ends; steps 4 to 9 are flown elsewhere.
 - 10:10 pilot-bowl-g1 STARTED on 90e51f3b2 (fix 2 on hotfix 190; needed by 15:00Z), first in the lane: 1 FINALCLEAR,ONEWAYLAND,PILOT,STORY; 2 DESTTO; 3 MISSIONFEAS. Each FAIL row is marked NEW or GONE against pilot-least-h1's b logs (FINALCLEAR against h3). pl-fcbis-6 pauses between its refs until both jobs are done.
+- pilot-bowl9 DONE 10:18. Step 3 (the old flare 55b96b542, shard 4/6) is ALTIPORT FAIL (2), the expected red: w17a's propeller strike (t 1109.2) and w17b's sink of 3.9 m/s on 11 %. On a9a7b46a5, step 1 PASSED those same rows.
+- pilot-bowl-g1 step 1 (90e51f3b2): PILOT, ONEWAYLAND and STORY PASS; FINALCLEAR FAIL (1). All 12 old rows are GONE; one is NEW: "D w11 stol: the circle down inside the hills clears them by 30 m (lowest 29 m)". DESTTO is running.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pl-fcbis-6 |  |
-| 2 | q_179_pl-fcbis-4.sh_a183.sh_b9.sh |  |
-| 3 | planes-genfuel-a | e4c594cb2 |
-| 4 | planes-genfuel-m | 6d7c163e4 |
-| 5 | planes-skid-spec | 405838147 |
-| 6 | planes-sheets-1 |  |
+| 2 | planes-genfuel-a | e4c594cb2 |
+| 3 | planes-genfuel-m | 6d7c163e4 |
+| 4 | planes-skid-spec | 405838147 |
+| 5 | planes-sheets-1 |  |
+| 6 | deform-ws189-browser | a7d44154d |
 | 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser | a7d44154d |
+| 8 | deform-ws189-browser-master | c1d0e0def |
 | 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | onelimit-1 |  |
-| 12 | cess-history-1 |  |
-| 13 | ground-refine-1 |  |
-| 14 | runout-1 |  |
-| 15 | reds-derived187-2 |  |
+| 10 | onelimit-1 |  |
+| 11 | cess-history-1 |  |
+| 12 | ground-refine-1 |  |
+| 13 | runout-1 |  |
+| 14 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pilot-bowl9 | 10:17 | end | pilot-bowl9 (* Pilot): step 3; stopped there; ref a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), built in /workspace/wt (node tools/build.js from flyDiy/: exit 0 (syntax OK, see build.log)), never committed; step 3 only: 55b96b5420492c85bc7ec3d7b2daeaa0ae1387c7 (55b96b542, the old flare), its own checkout in /workspace/wtfix, built there (exit 0 (syntax OK, see build_old.log)), never committed; every step from flyDiy/ with node --max-old-space-size=4096, one at a time, cap 3600 s; --shard=4/6 and 5/6 as written; the full logs are stepN.log; verdicts from GATE lines only; a missing GATE  |
 | pilot-least-build | 09:43 | end | pilot-least-build: ref ac659feff60590e0c6b4394274797a00f9900163, in a worktree of its own (/workspace/wtfix), start 2026-12-16T09:40:44Z; node v22.23.5; clean checkout: git status --short before the build: 0 line(s); build: exit 0 (log in build.log); git status --short after the adds:; built commit: b77882efe7b0f3802d71c22a9e60dcd7b64333cf; push to claude/pilot-least-built: ok; gates on b77882efe7b0f3802d71c22a9e60dcd7b64333cf (run_gates --no-build --verbose --only=BUILT,COMMITHYGIENE,ONEWAYLAND,FINALCLEAR): ===== EXIT 1; FAIL rows, word for word:; (12 rows; the first was missed by the first l |
 | rodhold-2 | 09:21 | end | rodhold-2: step 4: no scan passes: hold not run (sheets/D optional, not run); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; probes: d40b29eda (claude/scratch-pitch-hold), run from the scratchpad; ROD = each side's own <side>/flyDiy/builds/boatlab/rodBoat.json (full path); probe _scratch_pitch_hold.js: unchanged; probe _scratch_water_leg.js: unchanged; probe _scratch_gust_leg.js: unchanged; probe _scratch_gust_bar.js: unchanged; NO |
 | pilot-least-h1 | 09:27 | end | pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. done; build b/0/c727813c3/node tools/build.js (in flyDiy); b store:cub/exit 1/c727813c3/node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub; m store:cub/exit 1/e0218fdc7/node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub; b MISSIONFEAS/exit 1/c727813c3/node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS; m MISSIONFEAS/exit 1/e0218fdc7/node flyDiy/t |
