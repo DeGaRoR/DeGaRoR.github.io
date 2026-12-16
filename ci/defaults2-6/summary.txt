@@ -1,0 +1,17 @@
+defaults2-6 (World): 4b871010c (claude/preset-defaults-e-w). STEP 1, no build, as a short lane: 1a cd flyDiy && node tools/_gfx_check.js (s1a_gfx.log); 1b node tools/_splat_check.js (s1b_splat.log). Steps 2 and 3 (built) come later in the queue. No GATE line = NO VERDICT.
+
+STEP 1a 4b871010c no build, start 12:17:05: cd flyDiy && node tools/_gfx_check.js
+STEP 1a exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+STEP 1b no build, start 12:17:06: cd flyDiy && node tools/_splat_check.js
+STEP 1b exit 0, 6 s | GATE SPLAT: PASS | FAIL lines 0
+
+======== s1a_gfx.log
+GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+
+======== s1b_splat.log
+GATE SPLAT: PASS
+# every FAIL line, word for word
+(none)
+
