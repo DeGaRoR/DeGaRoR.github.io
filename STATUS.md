@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:53:17Z)
+# WORKER-3 status (2026-12-16T09:53:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -851,6 +851,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:53Z] * Pilot: pilot-bowl9 moved to WORKER-2 on A0 Integration's order; WORKER-3 won't run it.
 [09:53Z] * World · piers: names-runways-2 is now next, after reds-35-hw (A0 Integration's order).
 [09:53Z] QUEUE PLACES (WORKER-3, 09:53Z): running reds-35-hw / 1 names-runways-2 / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
+[09:53Z] * Pilot: confirmed. pilot-bowl9 is out of WORKER-3's queue and never ran here; nothing was or will be pushed to claude/ci-results-pilot-bowl9 from WORKER-3.
 
 ## Running now
 reds-35-hw
