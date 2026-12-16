@@ -380,6 +380,34 @@ const W8 = world(withMicro('w7', MICRO8));
   delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
   verdict(!bad.length && new Set(Object.values(keys)).size === 3, `the detail rung: full is the shader's text byte for byte, low cuts ${CUT.low.join(', ')}, min those and pvWays, nothing else moves (the table's text ${sizes.full} / ${sizes.low} / ${sizes.min} characters), three program keys${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''} - on low / min the wheels feel what is not drawn`);
 }
+// ---- 9c. EXIT AND LEAN (PAVE-EXIT, World, 16 Dec) ---------------------------------------------------------------------
+// Two cuts of work that shows nowhere (pavement.js CUTS_DEF), constants of the program's text. Pinned: both on by default; ?pavexit=0 / ?pavlean=0
+// take one out and nothing else of the text moves; off, the early leave is not in the program (PV_EXIT_IN 0) and no uniform is declared; the uniform
+// only under ?pavcuts=live; a program key per text (two texts under one key would draw whichever compiled first). And the early leave's own law: the
+// bound is tested with its change across the 2 x 2 quad, outside every branch, before the first texture read - a pixel that left beside one that
+// stayed gave it a garbage texture level (6-7 pixels at w15)
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const WANT = { '': [1, 1], '?pavexit=0': [0, 1], '?pavlean=0': [1, 0], '?pavexit=0&pavlean=0': [0, 0], '?pavcuts=live': 'live' }, bad = [], keys = new Set(), rest = { table: new Set(), strip: new Set() };
+  for (const [q, w] of Object.entries(WANT)) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    keys.add(P.tableMat(THREE).customProgramCacheKey());
+    for (const [nm, hk] of [['table', P.hookT], ['strip', P.hook]]) {
+      const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); const t = sh.fragmentShader;
+      const d = k => { const m = new RegExp('^#define ' + k + ' (.*)$', 'gm'), a = [...t.matchAll(m)]; return a.length === 1 ? a[0][1].trim() : a.length + ' times'; };
+      const got = [d('PV_EXIT_IN'), d('PV_EXIT'), d('PV_LEAN')].join(' | '), uni = /uniform vec2 uPavCut;/.test(t), at = q || 'default';
+      const exp = w === 'live' ? '1 | (uPavCut.x > 0.5) | (uPavCut.y > 0.5)' : [w[0], !!w[0], !!w[1]].join(' | ');
+      if (got !== exp) bad.push(at + ' (' + nm + '): ' + got); if (uni !== (w === 'live')) bad.push(at + ' (' + nm + '): the uniform ' + (uni ? 'declared' : 'missing'));
+      rest[nm].add(t.replace(/^#define PV_(EXIT_IN|EXIT|LEAN) .*$/gm, '').replace(/uniform vec2 uPavCut;\n/, ''));
+      const a = t.indexOf('#if PV_EXIT_IN'), b = t.indexOf('#endif', a), blk = t.slice(a, b).replace(/\/\/.*$/gm, '');
+      if (a < 0 || !/\n    out0 = most \+ 1\.5 \* fwidth\(most\) < 0\.299;/.test(blk) || /texture|pvSet\(/.test(blk)) bad.push(at + ' (' + nm + '): the early leave is not the quad law');
+      if (t.indexOf('Smp base = pvSet(0, uvS);') < b) bad.push(at + ' (' + nm + '): a texture is read before the early leave');
+    }
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  verdict(!bad.length && keys.size === 5 && rest.table.size === 1 && rest.strip.size === 1, `exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (${rest.table.size} / ${rest.strip.size} texts without the switches), ${keys.size} program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''}`);
+}
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the
 // solver's wheels stand on) and survives the editor's save -> load with the same ground; bumpiness 0 takes the field away
