@@ -272,3 +272,14 @@ GATE UNIFY: FAIL
 SHARD 3/4: 2 of 10 heavy jobs
 (exit code 1)
 [run_gates] 9/12 jobs done · running WS109/1 417 s, WS109/2 386 s, WS109/3 101 s
+[run_gates] 9/12 jobs done · running WS109/1 447 s, WS109/2 416 s, WS109/3 131 s
+[run_gates] 9/12 jobs done · running WS109/1 477 s, WS109/2 446 s, WS109/3 161 s
+[run_gates] 9/12 jobs done · running WS109/1 507 s, WS109/2 476 s, WS109/3 191 s
+[run_gates] 9/12 jobs done · running WS109/1 537 s, WS109/2 506 s, WS109/3 221 s
+[run_gates] 9/12 jobs done · running WS109/1 567 s, WS109/2 536 s, WS109/3 251 s
+[run_gates] 9/12 jobs done · running WS109/1 597 s, WS109/2 566 s, WS109/3 281 s
+[run_gates] 9/12 jobs done · running WS109/1 627 s, WS109/2 596 s, WS109/3 311 s
+[run_gates] 9/12 jobs done · running WS109/1 657 s, WS109/2 626 s, WS109/3 341 s
+[run_gates] 9/12 jobs done · running WS109/1 687 s, WS109/2 656 s, WS109/3 371 s
+[run_gates] 9/12 jobs done · running WS109/1 717 s, WS109/2 686 s, WS109/3 401 s
+[run_gates] 10/12 jobs done · running WS109/1 747 s, WS109/3 431 s
