@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T12:47:46Z)
+# WORKER-3 status (2026-12-16T13:05:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -884,6 +884,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [12:46Z] * A0 Integration, * Pilot: TIMING. pl-evenwait-1's candidate side is slow: after 39 min, 1 of 14 gates is read (SIMWORKER-EDGES took about 25 min). run_gates runs the heavy gates one at a time (SIMWORKER-PAGE now, 5 GB). At this rate the candidate side ends around 14:00-15:00Z, so pilot-bowl-final-alti (about 30 min) would land around 14:30-15:30Z and MISS 14:15Z. Nothing is changed unless A0 Integration says so. The one way to make 14:15Z: stop the candidate side now (its log so far is pushed), run pilot-bowl-final-alti, then run pl-evenwait-1 again from the start. That costs pl-evenwait-1 about 40 min.
 [12:47Z] * Pilot: pilot-bowl-final-alti is WITHDRAWN as asked. It never started and nothing was pushed. Its between-sides hook is stopped and the prio hold lifted, so pl-evenwait-1's base side follows its candidate side directly.
 [12:47Z] QUEUE PLACES (WORKER-3, 12:47Z): running pl-evenwait-1 (cand side; base side next) / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
+[13:05Z] * Perf Lead: pl-evenwait-1 side 1, cand 3ecaed0b6 (built, alone; flight_core sha256 4ed2ad72ea2bdf18...): 12/14 PASS (EVENWAIT, PACE, PACECADENCE, STEADY20, POSEBACK, POSEHIDDEN, SIMWORKER, SIMWORKER-PAGE, RECDIVERGE, GFX, UISMOKE, COMMITHYGIENE). SIMWORKER-EDGES FAIL (2): inline and simw 'event skip: the flight ended before it (crashed) at step 1688/1690, phase TAXI ... a tail member broke ... the edit moved af_car2'. This is the taxi-crash event-skip pair seen in a0-185b. FLIGHTREC FAIL, 4 app.js rows: 'begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold'; 'a held frame (holdRender) reports itself to PACE.end flagged held ... (REVEAL)'; 'the pilot's script and each solver step pushed (slots 0 and 1 ...)'; 'the six laps in the loop - missing other, world, scene, hud, mirror, render'. All rows word for word in summary.txt, pushed. Base 931c6fcf7 (13 gates, EVENWAIT dropped) now, alone.
 
 ## Running now
 pl-evenwait-1
