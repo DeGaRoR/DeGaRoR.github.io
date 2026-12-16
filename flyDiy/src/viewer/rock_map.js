@@ -145,8 +145,12 @@ var ROCK_MAP = (() => {
     }
 
     // ---- per frame -------------------------------------------------------------------------
+    // NO MAP WITH THE GROUND COVER OFF (DEFAULTS-1, A0 16 Dec): with the menu's cover row on 'off' no rock ever stands near the eye, so a mark
+    // far off would turn into nothing on the way there. The map sleeps: nothing planned, baked, drawn or read, and its two targets never
+    // reach the card (three allocates a target at its first draw: ~31 MB at 2048). The row is live: cover on again wakes it next frame
+    const asleep = () => { const c = cover && cover.get ? cover.get() : null; return !!c && c.on === false; };
     function update() {
-      if (!S.on || S.off) { gU.uRockRect.value.w = 0; return; }
+      if (!S.on || S.off || asleep()) { gU.uRockRect.value.w = 0; if (asleep()) cx0 = cz0 = NaN; return; }
       // A BAKE BEFORE ITS MAPS IS BLACK (G437's trap, met again here: the first atlas was black blobs on the shore):
       // the sprites bake once every rock subject's texture has an image, not before
       if (!ready) { const protos = cover.rockProtos(); if (!protos.length) return;
@@ -197,11 +201,12 @@ var ROCK_MAP = (() => {
       const aglK = st.aglK === undefined ? 1 : st.aglK;
       gU.uRockFade.value.set(cs.near || 50, cs.reach || 220, cs.taper === undefined ? 0.5 : cs.taper, (cs.rocks === 0 ? 0 : aglK));
     }
-    const api = { get: () => Object.assign({}, S), stat: () => Object.assign({ plans: plans.size }, STAT),
+    const api = { get: () => Object.assign({}, S), stat: () => Object.assign({ plans: plans.size, asleep: asleep() }, STAT),
       set: o => { Object.assign(S, o || {}); complete = false; if (o && o.bushOpacity !== undefined) { mapMatBush.opacity = +S.bushOpacity; dirty = true; } return api.get(); },
       // B9 (G1020): the map's programs, to compile before its first render (the one loading): its sprites are
       // instanced, with and without an instance colour - two programs that linked on the first flight frames
-      warm: () => { const g = new THREE.Scene(), a = new THREE.InstancedMesh(quad, mapMat, 1), b = new THREE.InstancedMesh(quad, mapMat, 1), c = new THREE.InstancedMesh(quad, mapMatBush, 1);
+      warm: () => { if (asleep()) return null;   // (the cover off: they link when the row wakes the map)
+        const g = new THREE.Scene(), a = new THREE.InstancedMesh(quad, mapMat, 1), b = new THREE.InstancedMesh(quad, mapMat, 1), c = new THREE.InstancedMesh(quad, mapMatBush, 1);
         b.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3); c.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3);   // (WS-139: the bushes' sprites too)
         a.frustumCulled = b.frustumCulled = c.frustumCulled = false; g.add(a); g.add(b); g.add(c); return { scene: g, target: MAP }; },
                   replan: () => { plans.clear(); dirty = true; complete = false; }, atlas: () => ATLAS.texture, map: () => MAP.texture, rt: () => MAP, atlasRT: () => ATLAS,

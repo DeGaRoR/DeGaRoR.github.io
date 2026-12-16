@@ -13,6 +13,8 @@
 //   5 THE COST (the user's "performance does not suffer"): the 2 km square round mt_strip, its live cells' mean plan <= 1.5 ms and
 //     the map's instances (rocks + bush sprites) <= 80 000 - by value, printed
 //   6 THE MAP PAINTS: after the eye stands at mt_strip and the page runs, the map has planned cells and rendered (its rect is live)
+//   7 NO MAP WITH THE COVER OFF (DEFAULTS-1, A0 16 Dec): the menu's cover row on 'off' - the map's rect is dead, nothing planned or
+//     rendered at a fresh place, no programs warmed; the row back on, live - it plans, renders and its rect is live again
 // Usage: node --max-old-space-size=6144 tools/_rockmap_check.js. Exit 1 on a FAIL. Ends with: GATE ROCKMAP: PASS|FAIL. No --help.
 'use strict';
 const path = require('path');
@@ -88,6 +90,17 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
       for (let i = 0; i < 60; i++) { await P.frames(10); st = RM.stat(); if (st.renders > 0 && st.rocks > 0) break; } }
     ok(!!(st && st.renders > 0 && st.rocks > 0 && st.planned > 0), '6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered',
       st ? 'planned ' + st.planned + ', rocks ' + st.rocks + ', renders ' + st.renders + ', sprites ' + st.sprites + ', last plan ' + (+st.lastPlanMs).toFixed(2) + ' ms' : 'no map'); }
+  // 7 the cover row off, and on again, live
+  { const a = strip('tw_ski'), was = W.GFX.get().cover, rect = () => { const u = W.WORLD.ground.rockRect ? W.WORLD.ground.rockRect() : null; return u ? u.w : null; };
+    let off = null, on = null;
+    if (RM && a) { const go = async s => { W.FLIGHT_PROBE.devFree(s.x, Wd.terrainH(s.x, s.z) + 60, s.z, 0, -0.3); };
+      W.GFX.set('cover', 'off'); await P.frames(5); const s0 = RM.stat(); await go(a); await P.frames(60); const s1 = RM.stat();
+      off = { asleep: s1.asleep, planned: s1.planned - s0.planned, renders: s1.renders - s0.renders, rect: rect(), warm: RM.warm() };
+      W.GFX.set('cover', was); for (let i = 0; i < 60; i++) { await P.frames(10); const s = RM.stat(); if (s.renders > s1.renders && s.planned > s1.planned) break; }
+      const s2 = RM.stat(); on = { asleep: s2.asleep, planned: s2.planned - s1.planned, renders: s2.renders - s1.renders, rect: rect(), warm: !!RM.warm() }; }
+    ok(!!off && off.asleep === true && off.planned === 0 && off.renders === 0 && off.rect === 0 && off.warm === null,
+      "7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed", JSON.stringify(off));
+    ok(!!on && on.asleep === false && on.planned > 0 && on.renders > 0 && on.rect === 1 && on.warm, '7b ...the row back on (live, no reload): the map plans, renders and is read again', JSON.stringify(on)); }
   const cerr2 = cerr.filter(x => !/sheet EMPTY/.test(x)); if (cerr2.length) console.log('page console: ' + cerr2.slice(0, 5).map(x => x.slice(0, 300)).join(' | '));
   const errs = P.errors.filter(x => !/sheet EMPTY/.test(x)); if (errs.length) console.log('page errors: ' + errs.slice(0, 3).join(' | '));
   console.log('GATE ROCKMAP: ' + (fails ? 'FAIL' : 'PASS'));
