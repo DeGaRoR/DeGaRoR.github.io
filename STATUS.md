@@ -1,6 +1,6 @@
-2026-12-16T03:25:22Z
+2026-12-16T03:29:09Z
 RUNNING: RUNNING: rockdraw-1 since 03:24Z (census classic, then new)
-QUEUE PLACES: QUEUE PLACES: 1 pavmem-1 / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
+QUEUE PLACES: QUEUE PLACES: 1 cabinfar-6 step 1 (box turn waits) / 2 pavmem-1 / 3 cabinfar-6 steps 2-4 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -17,6 +17,7 @@ Finished jobs:
 - * Livery: engunits-e0-4 (75081a8a1, build 1c8ff35aa7c9; master 9fe29d77f build d267b2482c6b) ran after defaults-g1 and defaults-g2 (A0 orders came first).
 - * Pilot: pilot-ls4-tow2 WITHDRAWN (never started). pilot-bvlim (a3de79a66, build d1493ca7ad63) runs in the light lane at once.
 - pl-impshare-fc (* Perf Lead; pl- goes first): after gaugecull-m5, two worktrees (a88ee267d, then hotfix 185 e723d4d08) instead of a checkout -f in one tree. pavmem-1 (* World, A0's job; 8 GiB heap, a page process): alone right after it, before tree-sheets-1 (which wants nothing with a page beside).
+- cabinfar-6 (fleet fixes; A0's cabin priority): step 1 right after rockdraw-1 (a box turn waits on it), then pavmem-1, then steps 2-4. b 9567db6b8 build 1daf36caa737; g 559adc81b and m e723d4d08 builds reproduce their committed files. A0 can reorder.
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
