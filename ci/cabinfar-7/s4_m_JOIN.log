@@ -1,0 +1,21 @@
+[run_gates] 0/1 jobs done · running JOIN 30 s
+[run_gates] 0/1 jobs done · running JOIN 60 s
+[run_gates] 0/1 jobs done · running JOIN 90 s
+[run_gates] 0/1 jobs done · running JOIN 120 s
+[run_gates] 0/1 jobs done · running JOIN 150 s
+[run_gates] 0/1 jobs done · running JOIN 180 s
+[run_gates] 0/1 jobs done · running JOIN 210 s
+[run_gates] 0/1 jobs done · running JOIN 240 s
+[run_gates] 0/1 jobs done · running JOIN 270 s
+[run_gates] 0/1 jobs done · running JOIN 300 s
+=== JOIN ===
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+
+──────── summary ────────
+JOIN      PASS   315.7 s
+total            315.7 s
+wall             315.7 s  (jobs 2)
+
+BATTERY: PASS
