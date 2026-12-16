@@ -1,0 +1,32 @@
+===== 2026-12-16T16:55:04Z in /workspace/wt (f298d4465): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GENFUEL
+[run_gates] 0/2 jobs done · running GENFUEL/0 30 s, GENFUEL/1 30 s
+[run_gates] 0/2 jobs done · running GENFUEL/0 60 s, GENFUEL/1 60 s
+[run_gates] 0/2 jobs done · running GENFUEL/0 90 s, GENFUEL/1 90 s
+=== GENFUEL ===
+--- shard 0/2 (106.0 s) ---
+ok   A every official plane that names litres carries its own tanks (36 files)
+  ok   B the seed walk found 7 fuel loads the generator writes: 5, 20, 50, 65, 70, 90, 120 L
+  ok   B a generated design with 20 L (seed 63352): 20 L in nose, 14 kg of fuel, 408 -> 390 kg
+  ok   B a generated design with 65 L (seed 79190): 65 L in nose, 47 kg of fuel, 757 -> 798 kg
+  ok   B a generated design with 90 L (seed 55433): 90 L in nose, 65 kg of fuel, 587 -> 570 kg
+GATE GENFUEL: PASS
+[stderr]
+SHARD 0/2: 4 of 8 heavy jobs
+--- shard 1/2 (115.8 s) ---
+ok   B the seed walk found 7 fuel loads the generator writes: 5, 20, 50, 65, 70, 90, 120 L
+  ok   B a generated design with 5 L (seed 7919): 5 L in nose, 4 kg of fuel, 568 -> 608 kg
+  ok   B a generated design with 50 L (seed 15838): 50 L in nose, 36 kg of fuel, 490 -> 512 kg
+  ok   B a generated design with 70 L (seed 31676): 70 L in nose, 50 kg of fuel, 701 -> 756 kg
+  ok   B a generated design with 120 L (seed 71271): 120 L in nose, 86 kg of fuel, 962 -> 1031 kg
+GATE GENFUEL: PASS
+[stderr]
+SHARD 1/2: 4 of 8 heavy jobs
+
+──────── summary ────────
+GENFUEL   PASS   115.8 s  [2 shards]
+total            115.8 s
+wall             115.8 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-16T16:57:00Z
