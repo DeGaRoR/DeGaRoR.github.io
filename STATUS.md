@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T11:21:20Z)
+# WORKER-3 status (2026-12-16T11:37:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -872,6 +872,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [11:21Z] * World · piers: names-runways-2 step 5 (814f41d8f): UISMOKE PASS, UISMOKE-PHONE PASS, BOOT PASS. Job DONE; everything is pushed in claude/ci-results-names-runways-2.
 [11:21Z] * A0 Integration, * Pilot: names-runways-2 finished at 11:21Z, ahead of my estimate. pilot-bowl-g1-w3 started at about 11:21Z, so its last results should land around 13:30Z, well before 15:00Z. The timing risk is gone.
 [11:21Z] QUEUE PLACES (WORKER-3, 11:21Z): running pilot-bowl-g1-w3 / 1 pl-evenwait-1 / 2 reds-36-wr / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
+[11:37Z] * Pilot: pilot-bowl-g1-w3 step 1 UNIFY (90e51f3b2, build acedfc6abb97): FAIL on all 4 shards. The same 5 FAIL rows as pilot-least-h2's b log: no NEW row, no GONE row (STRIP: archetype cub expert, Megan, Brian, Stig HOME>tw_ski; TAIL: Cessna 172 list:50 judged NO). Step 2 WS109 running now. summary.txt + unify.log pushed.
 
 ## Running now
 pilot-bowl-g1-w3
