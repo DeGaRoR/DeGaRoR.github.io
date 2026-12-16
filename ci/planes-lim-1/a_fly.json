@@ -1,0 +1,32 @@
+{
+ "8": {
+  "name": "Chinook",
+  "outcome": "rejected-takeoff",
+  "t": 8,
+  "phase": "STOPPED",
+  "topAgl": 0,
+  "run": null,
+  "sink": null,
+  "V": null,
+  "pastAim": null,
+  "off": null,
+  "broken": null,
+  "says": "rejected-takeoff",
+  "phases": "ROLL@0 ABORT@8 STOPPED@8"
+ },
+ "9": {
+  "name": "Stearman-alike",
+  "outcome": "completed",
+  "t": 312,
+  "phase": "STOPPED",
+  "topAgl": 304,
+  "run": 304,
+  "sink": 1.28,
+  "V": 25.3,
+  "pastAim": 38,
+  "off": 1.4,
+  "broken": null,
+  "says": "",
+  "phases": "ROLL@0 LIFTOFF@17 CLIMB@26 CROSSWIND@70 DOWNWIND@98 BASE@196 FINAL@222 FLARE@283 ROLLOUT@288 STOPPED@312"
+ }
+}

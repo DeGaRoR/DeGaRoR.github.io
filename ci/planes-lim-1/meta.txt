@@ -1,3 +1,5 @@
 job: planes-lim-1 (* Planes); a 9642fc0de in /workspace/wt (built here by the script, never committed); m 25a898def in /workspace/wt-m133 (committed, built)
 cmd: cd /workspace/wt/flyDiy && OUT=/tmp/claude-0/s/227682572163/scratchpad/out-planes-lim-1 bash tools/_scratch_lim.sh /workspace/wt-m133/flyDiy  (OUT = this job's ci folder); run alone, one lane (planes-genfuel-a stopped for it and rerun after)
 start: 2026-12-16T01:03:51Z; node v22.23.5; nproc 4
+STOPPED at Planes' word 2026-12-16T01:32:05Z (replaced by planes-lim-1a; its static table is enough): the flights it has are pushed as they are
+exit 143 at 2026-12-16T01:32:12Z
