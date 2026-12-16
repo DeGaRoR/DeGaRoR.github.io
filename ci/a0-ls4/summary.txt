@@ -26,3 +26,10 @@ a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotf
   every FAIL row, in full:
     TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
 
+== step3.log (===== EXIT 0 2026-12-16T05:05:22Z)
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  run_gates' own table:
+  every FAIL row, in full:
+
