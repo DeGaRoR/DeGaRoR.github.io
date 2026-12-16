@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-16 08:08Z
+# WORKER-2 status, 2026-12-16 08:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **rodhold-1**, started 08:07Z
 - **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b store:cub running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|running|c727813c3|node --
 
 ## Waiting beside the queue (side worktrees)
@@ -394,6 +393,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   3. On b: DESTTO, ALTIPORT, PILOT, STORY, then ONEWAYLAND, which A0's list adds.
   - A shard cut by run_gates' timer is rerun directly, with no timer.
 - rodhold-1 STARTED 08:07 in the main lane (wt + wt-m133), when pilot-least-g1's runner ended. It runs beside pilot-least-h1, which matches A0's order: the fix first, rodhold-1 in the other lane. pl-fcbis-6 waits for both.
+- rodhold-1 ENDED 08:09 at its own trial check, as its job asked. On B (9fe29d77f, --quick), trim.settle.pitch = 0.52 deg, not under 0.5, so the job stopped there. Sheets, HOLD and water legs were NOT run.
+  - Grep: A 7cdaea7e5 has clampAuto 6 times, B has 0.
+  - For the 16:00 question, * Planes · seaplanes decides what next: run on past the trial, or change the limit.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -414,6 +416,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| rodhold-1 | 08:09 | end | rodhold-1: IN PROGRESS (STOPPED: trim does not settle); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; NOTE: trial: trim.settle.pitch = 0.52 deg; NOTE: trial: the trim does NOT settle (pitch 0.52 deg, not under 0.5): STOPPED there as asked; its pulses are not reported; SHEET {"build":"rodBoat.json","mass":754.1,"Vs":22.18,"VsFlap":19.04,"ldg":0.7,"tailArm":6.5,"set":null,"hX":6.355,"cabinH":1.45,"margin":0.0086,"cgX":1.2321,"cBar":1.68,"k |
 | a0-189b | 08:03 | end | a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. done; lane/-/-/side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB; build b/0/91a01202d/node tools/build.js (in flyDiy); b step1/0/91a01202d/node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,MIRROWN,WATER,REFLOCK,LAKEBED,ASSETS,PROGRAMS,MATLIB,WORLDRENDER,FLIGHTREC; b step2/1/91a01202d/node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST; FRAMEC |
 | planes-dc3-1 | 07:52 | end | planes-dc3-1: side a 5c93fd87c (built here), side m fc58d4cca. done; DONE |
 | a0-188u | 07:27 | end | a0-188u: ba0691937 in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built here from sources, never committed; run beside the queue's job (A0 Assist: at once). done; build/0/ba0691937/node flyDiy/tools/build.js; run/0/ba0691937/cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,GAUGECULL; a0-188u DONE |
