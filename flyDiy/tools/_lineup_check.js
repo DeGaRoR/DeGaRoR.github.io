@@ -26,6 +26,10 @@
 //    skip's ROLL begins inside HOLD's own gate of where the taxi's ROLL began (< 3 m, < 6 deg). And the
 //    way it went (G772): calm air takes 31 by the taxiway V's right arm (taxiOut1), the flown wing
 //    clear of the parked aircraft and the fence on the apron by 3 m, stand to roll inside 190 s.
+// D. NOSE-OVER (16 Dec): A TAILDRAGGER GETS OUT OF HOME IN WIND. Rufus (the certified card) parked at HOME, 8 kt from 70, the taxi and
+//    the turn at the far end by the pilot alone: lifted off inside 330 s (measured 269), the propeller untouched, never under -10 deg of
+//    pitch, nothing broken. Before: 14.6 m off the centreline after its turn, the line-up timed out, the stop's brake put it on its
+//    nose (the propeller struck at 287 s) and it replanned there for 15 minutes.
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname;
@@ -181,6 +185,28 @@ function taxiRoll(def, W, a, fix) {
   }
   return null;
 }
+// D. the taxi out in wind, to the lift-off (its own world: the day's wind is a world's)
+function windOut(file, dir, tMax, tag) {
+  const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
+  const day = (kts, dirDeg) => W.setDay({ wind: { kts, dirDeg, gust: 0, refH: 10, breeze: 0 } });
+  const a = W.aerodromes.find(q => q.id === 'HOME'), site = C.siteOf(a.id);
+  const def = C.buildGen(C.genMigrateSpec(require('./_load_build.js').loadBuild(file).spec)), sim = C.makeSim(def, W);
+  day(0, 0); startPose(sim, a, site, W, def);
+  const ap = C.makePilot(sim, def, W, { profile: 'expert' });
+  ap.setRoute(a, W.aerodromes.find(q => q.id === 'w11')); day(8, dir); ap.departFrom(a, W.aerodromes.find(q => q.id === 'w11'), site);
+  let t = 0, up = false, low = 99, at = '', strike = null;
+  for (; t < tMax && !up; t += 1 / 60) {
+    ap.update(1 / 60); sim.step(1 / 60);
+    const th = ((ap.dbg || {}).th || 0) * 57.3, D = sim.damage(); if (th < low) { low = th; at = ap.phase + ' ' + t.toFixed(0) + ' s'; }
+    if (D.propStrike && strike == null) strike = t;
+    up = ap.phase === 'LIFTOFF' || ap.phase === 'CLIMB'; if (ap.phase === 'STOPPED' && t > 60) break;
+  }
+  const said = ap.report.verdicts.map(v => v.code).join(',');
+  check(up, tag + 'lifts off inside ' + tMax + ' s of its stand', ap.phase + ' at ' + t.toFixed(0) + ' s | ' + said);
+  check(strike == null && low > -10, tag + 'never on its nose, the propeller untouched', 'lowest pitch ' + low.toFixed(1) + ' deg (' + at + ')' + (strike != null ? ', the propeller struck at ' + strike.toFixed(0) + ' s' : ''));
+  check(!sim.damage().breaks, tag + 'nothing broken', sim.damage().breaks + ' breaks');
+  log(tag + (up ? 'off' : 'NOT off') + ' at ' + t.toFixed(0) + ' s, lowest pitch ' + low.toFixed(1) + ' deg, ' + said);
+}
 // the wing's reach: the widest node pair across the aeroplane, built (a disc of it swept round the CG)
 function spanOf(def) { let lo = Infinity, hi = -Infinity; for (const n of def.nodes) { lo = Math.min(lo, n.p[2]); hi = Math.max(hi, n.p[2]); } return hi - lo; }
 const segDist = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1e-9;
@@ -246,6 +272,9 @@ if (!SELF) {
           d.toFixed(2) + ' m, ' + (e * 57.3).toFixed(2) + ' deg');
     log('jolene HOME cub: the taxi reached its roll after ' + tx.t.toFixed(0) + ' s of taxiing; the skip ' + d.toFixed(2) + ' m / ' + (e * 57.3).toFixed(2) + ' deg from it');
   }
+  // D
+  const RUFUS = path.join(T, '..', 'builds', 'rufus_2026-10-18_certified.json');
+  windOut(RUFUS, 70, 330, 'jolene HOME rufus, 8 kt from 70: ');
   log('wall ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
 } else {
   // NEGATIVE VERIFICATION: each doctored skip must turn its own check red
