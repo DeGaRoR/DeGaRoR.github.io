@@ -3302,7 +3302,7 @@
     /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
   const shadowFoldMat = (side, shadowSide) => {
     const mk = side + '|' + shadowSide; let mat = SHADOW_FOLD.mats.get(mk);
-    if (!mat) { mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'aircraft / shadow fold / depth' }, colorWrite: false, depthWrite: false, side }); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+    if (!mat) { mat = MATLIB.make(THREE, 'basic', { colorWrite: false, depthWrite: false, side }, 'aircraft / shadow fold / depth'); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
     return mat;
   };
   // THE FOLD'S PROGRAMS, BEFORE THE FOLD (ROUNDTRIP, A0 REDS 15 Dec: "the first 40 frames link nothing", 3 links on the Cub, 4 on the
