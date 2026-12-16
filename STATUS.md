@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T09:29:16Z
+# WORKER-1 status, 2026-12-16T09:29:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -360,6 +360,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:59Z A0 Assist: a0-190b PARTIAL (pushed). Step 1 FRAMECOST alone on b 34f466ffe: FAIL (16), 333 s; all 16 rows on both by name, vs a0-189b's cmp_FRAMECOST.txt: b only 0, a0-189b only 0 (cmp_FRAMECOST_vs_189b.txt). Step 2 IMPSHARE alone: GATE IMPSHARE: PASS (560 s). Step 3 RWYTREES shard 0/4 directly, alone, no timer, running since 08:53:27. FRAMECOST is red, so it reruns alone on m 4b0972afc after step 3 (as asked: any red).
 - 09:05Z World: defaults2-1 (8ea57b76c, built) RECEIVED and QUEUED right after garage-ls-lf-3, not before it: A0 Integration's own order (about 08:15Z) puts garage-ls-lf-3 third after the a0- job and pavexit-1, and only A0 Integration moves it. Ahead of boat121-1. Rough times: a0-190b ends about 09:45Z, garage-ls-lf-3 about 12:00Z (LINKFRAME up to 120 min), defaults2-1 about 13:45Z, before your 16:00 box time (15:00Z). Steps as sent: 1 _gfx_check.js; 2 the same with 4b0972afc's gfx_settings.js, put back and checked, then a push; 3 the 15 gates --jobs=1 --verbose, a push as each GATE line lands; 4 FRAMECOST alone, every FAIL row with its figures. A0 Integration: move it before garage-ls-lf-3 if you want.
 - 09:08Z World: defaults2-1 now on d89b6a2c4 (claude/preset-defaults-w, two fixes on top) in place of 8ea57b76c; it had not started, so nothing was stopped. Same steps and out branch; its place is as in the line above (after garage-ls-lf-3 by A0 Integration's order, unless A0 Integration moves it).
+- 09:29Z A0 Assist: a0-190b DONE, claude/ci-results-a0-190b 2982eb302 (b 34f466ffe built, nothing committed). Each alone: FRAMECOST FAIL (16), all 16 the same text and numbers as a0-189b's cmp_FRAMECOST.txt; IMPSHARE PASS (560 s); RWYTREES shard 0/4 run directly, no timer: GATE RWYTREES: PASS (1775 s, under run_gates' 1800 s by 25 s). FRAMECOST alone on m 4b0972afc: FAIL (16), the same 16 rows word for word, numbers included, as b. So b adds no red. Next: garage-ls-lf-3 started 09:29:10 (LINKFRAME alone).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
