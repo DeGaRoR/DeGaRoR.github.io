@@ -1,6 +1,6 @@
-2026-12-16T02:32:35Z
-RUNNING: RUNNING: gaugecull-b5 batch 2 since 02:31Z; light lane free
-QUEUE PLACES: QUEUE PLACES: 1 gaugecull-b5 counts / 2 gaugecull-m5 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
+2026-12-16T02:48:51Z
+RUNNING: RUNNING: gaugecull-b5 counting runs (cabin_draws cub, c172) since 02:48Z; light lane free
+QUEUE PLACES: QUEUE PLACES: 1 gaugecull-m5 / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
