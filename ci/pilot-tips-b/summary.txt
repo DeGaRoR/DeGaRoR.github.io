@@ -1,0 +1,8 @@
+job pilot-tips-b @ 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+pilot-tips-b DONE: DROPPED by its owner (* Pilot, ~16:15Z 16 Dec) before it started; replaced by pilot-taxi-fix-2 and pilot-taxi-live-2. Nothing was run, so there is no verdict.
+  (the queued spec) pilot-tips-b PARTIAL (queued; DONE goes on this line at the end). From * Pilot, ~14:25Z 16 Dec. Ref 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 (the built commit plus probe tools), NO build. From flyDiy/: bash tools/_p_tips.sh b (six whole flights, four at a time, node only), alone. Every file of ptips/ (beside flyDiy/) is in out/ (= ci/pilot-tips-b/out/), errors included.
+  (the queued spec) Place: arrival order, at the end of the queue (after engunits-ab-2); no a0-/pl-/perf- id and no order from A0 to move it. A0 can move it.
+
