@@ -290,8 +290,9 @@ function check(F, opt) {
     for (const [f, bad, good, what] of SRC7) { const t = src(f); shown++; if (!t) hits.push('7 ' + f + ' is missing'); else if (bad.test(t) || !good.test(t)) hits.push('7 ' + f + ': ' + what); }
     // an id written straight into a line ("the story starts at HOME"), in every text of the source
     const idIn = new RegExp('(?:^|\\s)(?:at|in|to|from|on|near|over|of) (' + ids.join('|') + ')(\\.\\d+)?(?![\\w:=])');
+    const noGlslComments = s => s.replace(/(^|\s)\/\/[^\n]*/g, '$1').replace(/\/\*[\s\S]*?\*\//g, ' ');   // (a shader's text carries its own comments: never shown)
     shown++;
-    for (const f of Object.keys(F)) if (/^src\/.*\.js$/.test(f)) for (const x of strings(F[f])) { const m = idIn.exec(x.s); if (m) hits.push('7 ' + f + ':' + x.line + ' writes the id "' + m[1] + (m[2] || '') + '" in its text: "' + x.s.replace(/\s+/g, ' ').slice(0, 140) + '"'); }
+    for (const f of Object.keys(F)) if (/^src\/.*\.js$/.test(f)) for (const x of strings(F[f])) { const m = idIn.exec(noGlslComments(x.s)); if (m) hits.push('7 ' + f + ':' + x.line + ' writes the id "' + m[1] + (m[2] || '') + '" in its text: "' + x.s.replace(/\s+/g, ' ').slice(0, 140) + '"'); }
     // "the field's name, else its ID": no such fallback left anywhere in the core or the page (the table's name instead)
     const RAW = [/\b(?:CONTRACT_FIELDS|F)\[([\w.]+)\]\.name : \1\b/, /\.name\) \|\| id\b/];
     shown++;
