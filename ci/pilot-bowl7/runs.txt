@@ -1,3 +1,4 @@
 fly_cub_w11_day|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 day
 fly_cub_w17|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17
 fly_beaver_w11|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly player/beaver_2026-12-04.json HOME w11
+finalclear|exit 1|node --max-old-space-size=4096 tools/_finalclear_check.js --show
