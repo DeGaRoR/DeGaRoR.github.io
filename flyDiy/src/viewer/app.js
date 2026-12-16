@@ -3300,6 +3300,28 @@
                         pending: [], lastF: null, mats: new Map() };
   const shadowFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_PLANE_FOLD === 0 ||
     /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  const shadowFoldMat = (side, shadowSide) => {
+    const mk = side + '|' + shadowSide; let mat = SHADOW_FOLD.mats.get(mk);
+    if (!mat) { mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'aircraft / shadow fold / depth' }, colorWrite: false, depthWrite: false, side }); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+    return mat;
+  };
+  // THE FOLD'S PROGRAMS, BEFORE THE FOLD (ROUNDTRIP, A0 REDS 15 Dec: "the first 40 frames link nothing", 3 links on the Cub, 4 on the
+  // Cessna, since PLANE-FOLD A): the fold is made as the aeroplane goes into the world, after the craft's compile - its skinned depth
+  // program and its picture one (the learning frame's) linked in the first frames of the flight. One small skinned caster a side the
+  // aeroplane casts with, on the fold's own material: compileCraftLinks compiles them with the craft. Never drawn
+  function shadowFoldProto(mdl) {
+    const G = new THREE.Group();
+    if (!mdl || !mdl.grp || mdl.fbBuilt || mdl.shadowFold || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton) return G;
+    const seen = new Set();
+    mdl.grp.traverse(o => { const mt = o.material; if (!o.isMesh || !o.castShadow || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || !mt || Array.isArray(mt)) return;
+      const k = mt.side + '|' + mt.shadowSide; if (seen.has(k)) return; seen.add(k);
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+      geo.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(12), 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+      geo.setIndex(new THREE.BufferAttribute(new Uint16Array([0, 1, 2]), 1));
+      const q = new THREE.SkinnedMesh(geo, shadowFoldMat(mt.side, mt.shadowSide)); q.bind(new THREE.Skeleton([new THREE.Bone()], [new THREE.Matrix4()]), new THREE.Matrix4());
+      q.castShadow = true; q.receiveShadow = false; G.add(q); });
+    return G;
+  }
   function shadowFoldBuild(mdl) {
     if (!mdl || !mdl.grp || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton || !THREE.BufferGeometry || !THREE.Sphere) return null;
     if (mdl.shadowFold) return mdl.shadowFold;
@@ -3358,9 +3380,7 @@
       geo.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4, true));
       geo.setIndex(new THREE.BufferAttribute(IX, 1));
       geo.boundingSphere = all.clone();
-      const mk = G.side + '|' + G.shadowSide;
-      let mat = SHADOW_FOLD.mats.get(mk);
-      if (!mat) { mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'aircraft / shadow fold / depth' }, colorWrite: false, depthWrite: false, side: G.side }); mat.shadowSide = G.shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+      const mat = shadowFoldMat(G.side, G.shadowSide);
       const fold = new THREE.SkinnedMesh(geo, mat);
       fold.name = 'craftShadowFold';
       fold.userData.shadowFoldMesh = true;
@@ -17443,12 +17463,22 @@
     if (!G.children.length) return null;
     return compileSliced(G, aa && aa.target ? aa.target() : null, scene, false, craftInWorldNow, 1);   // (a program a group: a new skin source is the long part of a task)
   }
+  // what the shadow passes of a scene draw with: point lights distance, the rest depth (shader_warm.js's own scan, for a group without its lights)
+  function shadowKinds(sc) {
+    const kinds = { depth: false, distance: false };
+    sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    return kinds;
+  }
   function compileCraftLinks() {
     const inW = craftInWorldNow, KG =(window.FLOWN_BAKE && FLOWN_BAKE.FB.noKeptCompile) ? new THREE.Group() : keptGroup().KG;   // (?fbake=nokeptcompile)
     const jobs = [compileSliced(craft, aa && aa.target ? aa.target() : null, scene, false, inW)];
+    try { for (const q of shadowFoldProto(model).children.slice()) KG.add(q); } catch (e) { console.warn('craft compile: the shadow fold', e && e.message); }   // (the fold's own programs: shadowFoldProto)
     if (KG.children.length) jobs.push(compileSliced(KG, aa && aa.target ? aa.target() : null, scene, false, inW));
     if (typeof PROG_WARM !== 'undefined' && PROG_WARM.depthVariants) {
-      try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft])); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
+      // (kinds: depthVariants looks for shadow-casting lights in the groups it is given, and the craft and the stand-ins hold none - the sun is the
+      // scene's - so without them this made NO depth program: the craft's came from the scene's own compile, the fold's from its first shadow)
+      const kinds = shadowKinds(scene);
+      try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft], { kinds })); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
       catch (e) { console.warn('craft depth compile:', e && e.message); }
     }
     return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000)
@@ -17497,6 +17527,9 @@
     return shaderProgress(envReady.then(() => compileSliced(gs, aa && aa.target ? aa.target() : null, null, false, inS))
       .then(() => cube ? compileSliced(gs, cube, null, false, f => inS(() => probeCompileDress(f))) : null)
       .then(() => compileDepthVariants(gs, true, inS))
+      // ...and the shadow fold's, which the world gives the aeroplane later and the next shot brings back here (ROUNDTRIP's roll-out 3, A0 REDS 15 Dec)
+      .then(() => { const P = typeof PROG_WARM !== 'undefined' ? shadowFoldProto(model) : null; if (!P || !P.children.length) return null;
+        const { helper } = PROG_WARM.depthVariants(THREE, renderer, [P], { kinds: shadowKinds(gs) }); return helper.children.length ? compileSliced(helper, PLAIN_RT(), gs, true, inS) : null; })
       .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000);
   }
   // The village pool exists before its first update but can still be unarmed.
