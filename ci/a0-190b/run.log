@@ -21,3 +21,4 @@ STEP 3 b exit 0, 1775 s | GATE RWYTREES: PASS
 STEP 4 reds or no verdict on b: FRAMECOST 
 STEP 4 m FRAMECOST alone start 09:23:17: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
 STEP 4 m FRAMECOST exit 1, 337 s | GATE FRAMECOST: FAIL (16)
+=== CMD exit=0 2026-12-16T09:29:02Z
