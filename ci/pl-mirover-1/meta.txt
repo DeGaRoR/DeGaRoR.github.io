@@ -1,0 +1,8 @@
+job: pl-mirover-1
+ref: a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f
+sha: a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f
+start: 2026-12-16T06:41:54Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plmir1.sh
+out: claude/ci-results-pl-mirover-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

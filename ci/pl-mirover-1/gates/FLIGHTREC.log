@@ -1,0 +1,4 @@
+=== FLIGHTREC ===
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+GATE FLIGHTREC: PASS

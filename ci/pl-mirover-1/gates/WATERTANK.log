@@ -1,0 +1,4 @@
+=== WATERTANK ===
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
