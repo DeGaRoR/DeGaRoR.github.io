@@ -1,4 +1,4 @@
-pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b ALTIPORT running
+pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b ALTIPORT
 
 build b|0|c727813c3|node tools/build.js (in flyDiy)
 b store:cub|exit 1|c727813c3|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
@@ -6,7 +6,7 @@ m store:cub|exit 1|e0218fdc7|node --max-old-space-size=4096 flyDiy/tools/_destto
 b MISSIONFEAS|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
 m MISSIONFEAS|exit 1|e0218fdc7|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
 b DESTTO|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
-b ALTIPORT|running|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
+b ALTIPORT|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
 
 == DESTTO_storecub.log (store:cub alone, directly, repo root, no timer):
     store:cub: 1 failed (162 s)
@@ -37,3 +37,16 @@ b ALTIPORT|running|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=ALT
     GATE DESTTO: FAIL
     GATE DESTTO: PASS
       FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+== ALTIPORT.log:
+    GATE ALTIPORT: FAIL (2)
+    GATE ALTIPORT: FAIL (1)
+    GATE ALTIPORT: FAIL (4)
+    GATE ALTIPORT: PASS
+      FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+      FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+      FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+      FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
