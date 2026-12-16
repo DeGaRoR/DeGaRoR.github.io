@@ -322551,3 +322551,9 @@ current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer 
 - perf-lead-evenwait-1 (Perf Lead): under the 30 fps limit, a frame whose work takes 17 to 31 ms gets the browser's next tick the moment it ends, before 33 ms have passed; the limiter refuses it, and the next one comes about 17 ms later: late, with the page idle in between. 9 late gaps in 10 of the 16 Dec logs were this (Gamer low over the forest, and from the pilot's seat; RTX 3080); the average still read 30. With ?evenwait=1 the page waits the missing milliseconds with a timer and draws then. A screen whose ticks fit the limit is never touched, nor are 60, auto's 60, off and scripted browsers. GATE EVENWAIT (new).
 - Off by default: the log times when a frame STARTS, not when it reaches the screen. The user judges it on their own screen with ?evenwait=1; it becomes the default only on their word.
 - Not the cause of steady 20 on the 1660 Ti: in its long logs only 3 to 7 % of the late frames are of this kind.
+
+## HOTFIX 196 (16 Dec 2026, A0 · Assist): EVEN-WAIT, OFF BY DEFAULT (on hotfix 195; build e1d9053ff063)
+
+- Holds evenwait-1 (d089fa630), its entry above. Without ?evenwait=1 the loop runs as before: waitMs answers -1 and no timer is set (read in the diff).
+- On this build, box: EVENWAIT, PACE, STEADY20, FLIGHTREC, BOOT, UISMOKE PASS. Cloud, on hotfix 192 with the same code (pl-evenwait-2): AUDIO, PACECADENCE, POSEBACK, SIMWORKER-PAGE PASS too; SIMWORKER-EDGES FAIL (2), the two rows Perf Lead read word for word on plain 191.
+- Not measured: what it does in the running game.
