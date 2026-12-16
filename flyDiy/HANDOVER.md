@@ -29,6 +29,13 @@ validation anchors, and the roadmap.
    `SHARD i/N: k of K` line must agree — nothing dropped, nothing flown
    twice). Measured G416 under peers' load: core 2 h 15 min sequential →
    see the G416 entry for the after.
+   A GATE LONGER THAN THE 1800 s CUT IS SPLIT, NEVER GIVEN A BIGGER TIMER
+   (REDS 14 Dec, A0): `--jobs=1` shards nothing, so a sharded row run alone
+   is one process; a row whose whole run passes the cut carries
+   `shardAlone: true` and runs as its N shards one after another even at
+   `--jobs=1`, each with its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD).
+   A shard near the cut is split further in the gate (`_shard.js` take),
+   not timed longer: a timeout is not a verdict.
    TIERS (2026-08-11, user call; re-cut G184): core = GEN + PILOT + FLEX +
    STRESS + LOAD + UISMOKE + the editor's gates + the cheap world/skin/codec
    gates; full = ARCHETYPES + PILOTMATRIX + SEAPLANE + HOTHIGH (the slow
@@ -322343,6 +322350,21 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
 - Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
 - Not measured: mirover's gain at w15, and its picture at a seaplane dock.
 
+## TAXICLEAR GIVES A VERDICT INSIDE THE 1800 s CUT (16 Dec 2026, REDS, claude/reds-29, gates only)
+- Run alone it passed run_gates' 1800 s cut and gave no verdict. No timer was raised and no check is loosened.
+- run_gates `shardAlone: true` (a159a9167): a sharded row is still run as its N shards at --jobs=1, one after another, each with
+  its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD). The ritual above says so.
+- The gate's heavy jobs go from 10 to 16 (a159a9167), taken one by one: sections 1-5, 6-8, each flight from the mill, 10, each job
+  of 11, 12.
+- flyOut ends when the pilot has ended the flight (7f7b0acda): STOPPED is 43_pilot.js's terminal phase (throttle 0, the brakes
+  held). Once the aeroplane is in it and still (under 2 cm in a 10 s window), the flight ends. Before, the Cessna's dare from the
+  mill (row 9) was rejected on the roll and then stepped, parked, to the 360 s limit. Box shard 2/4: 1147 -> 400 s; every row the
+  same word for word except the flight's end time.
+- Cloud, WORKER-3, --jobs=1, on b0ede3277: the four shards 328, 245, 277 and 475 s. FAIL 3, the rows master has, word for word
+  (a0-181c, a0-183b): 1 the Chinook's footprint, 11b and 11c the altiport's tram station.
+- No weaker: every row still runs, in one shard or another; a flight ends early only once the pilot has ended it and the aeroplane
+  stands still, so nothing more could be read.
+
 ## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
 The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
 mn_strip Copperhead Mine Street (1.85 km short). It also breaks at w11 Cabin Lake Meadow and w17 Barely A Strip: those two are bowls and are FIX 2.
@@ -322551,3 +322573,20 @@ current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer 
 - perf-lead-evenwait-1 (Perf Lead): under the 30 fps limit, a frame whose work takes 17 to 31 ms gets the browser's next tick the moment it ends, before 33 ms have passed; the limiter refuses it, and the next one comes about 17 ms later: late, with the page idle in between. 9 late gaps in 10 of the 16 Dec logs were this (Gamer low over the forest, and from the pilot's seat; RTX 3080); the average still read 30. With ?evenwait=1 the page waits the missing milliseconds with a timer and draws then. A screen whose ticks fit the limit is never touched, nor are 60, auto's 60, off and scripted browsers. GATE EVENWAIT (new).
 - Off by default: the log times when a frame STARTS, not when it reaches the screen. The user judges it on their own screen with ?evenwait=1; it becomes the default only on their word.
 - Not the cause of steady 20 on the 1660 Ti: in its long logs only 3 to 7 % of the late frames are of this kind.
+
+## THREE GATES PUT RIGHT: SHEDSHADOW, HOUSEWORKER, WORLDRENDER (16 Dec 2026, REDS, claude/reds-35, gates only)
+- SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
+  and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the
+  old rows are read on the panes gamer and ultra build (0.90), same limits. Cloud and box: PASS.
+  No weaker: every old row and limit stands, retro's plain glass is a new row, and "no pane found", once a silent skip, is a FAIL.
+- HOUSEWORKER, red on a race: the parked aeroplanes register their obstacles on the premises' tick, and nothing ticks the world in the
+  shed. The gate now gives those ticks. Its own tag on the finishes' materials made userData a circle, which the tick's material
+  signature walked for ever: the tag is a Symbol now. Cloud: PASS, every row, no aeroplane pending.
+  No weaker: no row is gone and none has a tolerance; an aeroplane that never registers its obstacle still fails by name.
+- WORLDRENDER, red in about 2 runs of 5 ("impostor instances 49697 != canopy instances 48690"): it counted the meshes as they are
+  made and stopped after 60 frames, at times inside a chunk, whose impostor mesh is made first (render_world.js buildGen). Nothing
+  of a chunk joins the scene before its last slice, so the player misses no tree. The gate now streams to the planting's end, no
+  tolerance, and holds on every frame that a chunk's impostor mesh enters the scene with all its trees. Cloud: the old gate FAIL 1
+  of 10 (always with a chunk under way), the new PASS 8 of 8; two planted faults (a species without room in the impostor mesh, one
+  tree in 50 never written) FAIL.
+- DERIVED (hotfix 191, an aeroplane a process) takes `shardAlone: true` too: 18 shards at --jobs=1, each with its own timer.

@@ -18,7 +18,9 @@
 //   9 THE GLASS PASS (G2072, shed_shadow.js G): the transmission target takes under half its draws; INDEPENDENTLY, rays from
 //     the eye through ten points of every transmissive triangle cross no object left out past the pane; the outdoors still
 //     drawn; a transmissive card stood in the room: what is behind it drawn again (the same ray check); the eye on a pane:
-//     the full pass
+//     the full pass. Retro's own panes transmit nothing since SHED-GLASS (2ab16e5e8, the user 14 Dec: "new hangar windows look ok"):
+//     a row holds that, then the shed's glass is set to what gamer and ultra build (0.90, gfx_settings.js) and the rows above are
+//     read on it as before; put back after
 // Usage: node tools/_shedshadow_check.js [--build jodel] (it re-runs itself with a 6 GB heap). Exit 1 on any FAIL. No --help.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -189,7 +191,13 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
           // (intersectBox gives the near hit; a box the ray is inside of at the pane gives the pane's point: test its far side too)
           for (const [o, bx] of boxes) if (!hits.has(o) && bx.containsPoint(q.clone().addScaledVector(ray.direction, 1e-3))) hits.add(o); } }
       return [...hits].map(nameOf); };
-    if (room) {
+    const glassM = W.FLYDIY_SHED && W.FLYDIY_SHED() && W.FLYDIY_SHED().mats ? W.FLYDIY_SHED().mats.glass : null;
+    ok(!!glassM, '9 the shed hands its window glass');
+    if (room && glassM) {
+      // retro's shed as the player has it: no transmission, so no second pass over the room
+      const tr0 = glassM.transmission; SS.G.on = false; await P.frames(2); const plain = await transDraws();
+      ok(!(tr0 > 0) && plain.cnt === 0, '9 retro\'s plain shed glass: nothing drawn into the transmission target', 'transmission ' + tr0 + ', ' + plain.cnt + ' draws');
+      glassM.transmission = 0.90; glassM.needsUpdate = true; await P.frames(2);   // gamer's and ultra's panes (gfx_settings.js apply)
       SS.G.on = false; await P.frames(2); const full = await transDraws();
       SS.G.on = true; await P.frames(2); const skip = await transDraws(); const gs = SS.glassStat();
       ok(full.cnt > 200 && skip.cnt < 0.5 * full.cnt && gs.ok > 0 && !gs.why, '9 the glass pass: what no pane shows left out of the transmission target', full.cnt + ' -> ' + skip.cnt + ' draws (skipped ' + gs.skipped + ', ' + gs.panes + ' panes, why "' + gs.why + '")');
@@ -213,6 +221,8 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
       if (tri) { const camIn = FP.camera().clone(); camIn.position.copy(tri[0]).lerp(tri[1], .5).lerp(tri[2], .2); camIn.updateMatrixWorld(true);
         SS.pre(R, SC, camIn, room); const gs3 = SS.glassStat(); SS.post();
         ok(/^eye (in a pane|past)/.test(gs3.why), '9 the eye on a pane: the full transmission pass', 'why "' + gs3.why + '"'); }
+      else ok(false, '9 the eye on a pane: the full transmission pass', 'no pane found');
+      glassM.transmission = tr0; glassM.needsUpdate = true; await P.frames(2);
     }
   }
   // 8 THE COUNT
