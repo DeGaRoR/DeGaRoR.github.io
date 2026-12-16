@@ -1,0 +1,41 @@
+STEP 1 b d9c692fc7 start 03:12:46 (a lane beside garage-lightcount-2, a count with no timing): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,GFX,PROGRAMS,BOOT,WORLDRENDER,FLIGHTREC,BUILD,JOIN
+STEP 1 b exit 1, 1167 s
+
+-- step 1 b d9c692fc7: b_gates.log
+GATE FLIGHTREC: PASS
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE WORLDRENDER: PASS
+GATE GFX
+GATE GFX: PASS
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+GATE COVER
+GATE COVER: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE SPLAT: PASS
+GATE BUILD: PASS
+GATE JOIN: PASS
+GATE ROCKS: PASS
+GATE MICRO: PASS
+GATE ROCKMAP: FAIL
+FLIGHTREC PASS     1.1 s
+UISMOKE   PASS   162.6 s
+BOOT      PASS     0.0 s
+WORLDRENDER PASS     8.2 s
+GFX       PASS     0.6 s
+PROGRAMS  PASS     4.7 s
+COVER     PASS    46.1 s
+GREENGRASS PASS    33.0 s
+SPLAT     PASS     4.4 s
+BUILD     PASS     1.7 s
+JOIN      PASS   355.4 s
+ROCKS     PASS    19.2 s
+MICRO     PASS   157.5 s
+ROCKMAP   FAIL   372.2 s
+BATTERY: FAIL — never deliver red.
+  ok   8 fieldAt: meadow wild, bare brown nothing, runway killed  ([["wild",12],["no row, not green",0],["kill",0]])
+   ROCKMAP: FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.59 ms (max 10.0), total 2573 ms, instances 42349]
+
+(step 1 only; steps 2 and 3 follow)
