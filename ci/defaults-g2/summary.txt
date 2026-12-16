@@ -1,8 +1,8 @@
-job defaults-g2 @ bbe9818e35755aa7aa229df9be170dd05811d890 — PARTIAL: batch 1 PASS; branch FRAMECOST FAIL (17); train 185 FRAMECOST running
+job defaults-g2 @ bbe9818e35755aa7aa229df9be170dd05811d890 — DONE: batch 1 PASS; FRAMECOST b 17 / t185 16; 1 row branch only (cub stand/draws.main 1045 vs 1044)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-defaults-g2 PARTIAL: batch 1 PASS (5 gates); branch FRAMECOST: GATE FRAMECOST: FAIL (17); FRAMECOST on train 185 677718585 running.
+defaults-g2 DONE: batch 1 PASS (GFX ROCKMAP PROGRAMS BOOT WORLDRENDER); FRAMECOST branch FAIL (17), train 185 677718585 FAIL (16): 16 rows fail on both with the same numbers, 1 row on the branch only (cub stand/draws.main 1034 -> 1045, train 185 1034 -> 1044 passes).
 Ref bbe9818e35755aa7aa229df9be170dd05811d890 (claude/defaults-1-on185) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id 7d0461798fce (sha256 in build.txt). The job's command has no --no-build, so run_gates.js rebuilt; its build line names the same id.
 Train 185 side: 677718585 (no FRAMECOST log of it existed here) + build, uncommitted: build id 2d234c7a2ed3 (the same id as a0-gr185's build of c73d9f07f).
 
@@ -30,6 +30,31 @@ Batch 2: cd flyDiy && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOS
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+Train 185 side: worktree 677718585 + build 2d234c7a2ed3 (uncommitted), cd flyDiy && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST, 02:12:32Z-02:17:05Z, exit 1, alone (pilot-t42f-td still stopped). GATE FRAMECOST: FAIL (16). Log: t185_FRAMECOST.log.
+FRAMECOST rows by check name (branch b2_FRAMECOST.log vs train 185 t185_FRAMECOST.log):
+FAIL ON THE BRANCH ONLY (1):
+  cub stand/draws.main: branch 1034 -> 1045 RED ("FAIL cub stand/draws.main rose 1034 -> 1045 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)"); train 185 1034 -> 1044, passes (no RED).
+FAIL ON TRAIN 185 ONLY: none.
+FAIL ON BOTH (16), branch | train 185, the same numbers on each row:
+  cub boot/garage:firstFrame/bytes.uniforms | 676536 -> 686252 | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | 4098 -> 4180 | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | 4557 -> 4654 | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | 83912 -> 196608 | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | 1949792 -> 2030484 | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | 12304 -> 12933 | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | 61478 -> 65263 | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | 13681 -> 14346 | 13681 -> 14346
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4840 | 4726 -> 4840
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData | 0 -> 196608 | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | 2093728 -> 2169208 | 2093728 -> 2169208
+  cessna boot/garage:landing/draws.total | 14178 -> 14913 | 14178 -> 14913
+  cessna boot/garage:landing/gl.calls | 69641 -> 73969 | 69641 -> 73969
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16851 | 16089 -> 16851
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+Also seen (not FAIL on either side): cessna stand/draws.main branch 1065 -> 1069, train 185 1065 -> 1068.
+Nothing re-pinned.
 
 ==== b1_gates ====
 BOOT           PASS
@@ -66,5 +91,26 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 GATE FRAMECOST: FAIL (17)
 
 ==== t185_FRAMECOST ====
-(still running)
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 
