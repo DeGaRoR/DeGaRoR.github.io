@@ -1,40 +1,27 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T12:16:37Z: W=$PWD; O=$W/ci/pl-hullover-2; mkdir -p $O; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; sleep 20; echo "20 s quiet: no node/chrome $(date -u +%T)"; echo "SIDE 1 candidate $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=HULLOVER,MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh pl-hullover-2 "grep -c '^GATE [A-Z0-9_-]*: ' $O/side1_candidate.log" ) & PW=$!; (cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=HULLOVER,MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE) > $O/side1_candidate.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "SIDE 1 exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/side1_candidate.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-hullover-2 >/dev/null 2>&1; exit $e
-GATE HULLWARM: PASS
-GATE WATERTANK: PASS
-GATE UISMOKE: PASS
-GATE COMMITHYGIENE: PASS
-GATE SIMWORKER-FLOAT: PASS
-GATE WATERRAMP: PASS
-GATE WATER: PASS
-GATE MIRROWN: PASS
-GATE HULLOVER: PASS
-=== CMD 2026-12-16T12:34:12Z: W=$PWD; O=$W/ci/pl-hullover-2; T=/workspace/wt-job-plho2-base; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 1a0ec985d5374b345de71df1367afdece2877035 || { echo "ENV: 1a0ec985d missing"; exit 2; }; echo "SIDE 2 base: ENV: HULLOVER is not on 1a0ec985d's gate list (as Perf Lead said), so it is left out of the --only list there"; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; sleep 20; echo "20 s quiet: no node/chrome $(date -u +%T)"; echo "SIDE 2 base $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh pl-hullover-2 "grep -c '^GATE [A-Z0-9_-]*: ' $O/side2_base.log" ) & PW=$!; (cd $T/flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE) > $O/side2_base.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "SIDE 2 exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/side2_base.log; git worktree remove --force $T 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-hullover-2 >/dev/null 2>&1; exit $e
-GATE HULLWARM: PASS
-GATE WATERTANK: PASS
-GATE UISMOKE: PASS
-GATE COMMITHYGIENE: PASS
-GATE SIMWORKER-FLOAT: PASS
-GATE WATERRAMP: PASS
-GATE WATER: PASS
-GATE MIRROWN: PASS
+pl-hullover-2 (Perf Lead): side 1 candidate 51cabb804 (claude/perf-hullover-1), side 2 base 1a0ec985d (master, hotfix 192, own worktree). Each ALONE, 20 s quiet first: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=HULLOVER,MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE (base without HULLOVER: not on its list = ENV). The build is never committed. No GATE line = NO VERDICT.
 
-# parsed table (ID STATUS | first failing line)
-HULLWARM PASS (direct)
-WATERTANK PASS (direct)
-UISMOKE PASS (direct)
-COMMITHYGIENE PASS (direct)
-SIMWORKER-FLOAT PASS (direct)
-WATERRAMP PASS (direct)
-WATER PASS (direct)
-MIRROWN PASS (direct)
-HULLOVER PASS (direct)
-HULLWARM PASS (direct)
-WATERTANK PASS (direct)
-UISMOKE PASS (direct)
-COMMITHYGIENE PASS (direct)
-SIMWORKER-FLOAT PASS (direct)
-WATERRAMP PASS (direct)
-WATER PASS (direct)
-MIRROWN PASS (direct)
-=== CMD exit=0 2026-12-16T12:34:12Z
+20 s quiet: no node/chrome 12:16:57
+SIDE 1 candidate 51cabb804 start 12:16:57: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=HULLOVER,MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE
+SIDE 1 exit 0, 1032 s
+SIDE 2 base: ENV: HULLOVER is not on 1a0ec985d's gate list (as Perf Lead said), so it is left out of the --only list there
+20 s quiet: no node/chrome 12:34:44
+SIDE 2 base 1a0ec985d start 12:34:44: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=MIRROWN,WATER,WATERRAMP,WATERTANK,HULLWARM,SIMWORKER-FLOAT,UISMOKE,COMMITHYGIENE
+SIDE 2 exit 0, 1002 s
+
+# each gate's verdict, candidate | base
+  HULLOVER         candidate PASS                   base ENV (not on master)
+  MIRROWN          candidate PASS                   base PASS
+  WATER            candidate PASS                   base PASS
+  WATERRAMP        candidate PASS                   base PASS
+  WATERTANK        candidate PASS                   base PASS
+  HULLWARM         candidate PASS                   base PASS
+  SIMWORKER-FLOAT  candidate PASS                   base PASS
+  UISMOKE          candidate PASS                   base PASS
+  COMMITHYGIENE    candidate PASS                   base PASS
+
+# side1_candidate: every FAIL row, word for word
+(none)
+
+# side2_base: every FAIL row, word for word
+(none)
+
