@@ -1,4 +1,4 @@
-cabinfar-18: side b in; red or no verdict: none
+DONE cabinfar-18
 cabinfar-18 (* Planes · fleet fixes): ref 37bd50b098e39b7451614eb67373aa2a87d4f9ce (claude/planes-cabinfar-195src), node flyDiy/tools/build.js: exit 0, build id df35b2168619 (build_id.txt)
 the built files committed LOCALLY apart, never pushed: 01d0c91f9accb4ef765aee0fc2293ba35b573508 (commit exit 0; git show --stat in built_commit.txt)
 gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GFX,GAUGECULL,HULLOVER,BOOT,UISMOKE,BUILT,COMMITHYGIENE (with --verbose for the rows); a red gate again on plain master 1a8bb5e859f9a641ca908bbd62062ccc42a54c41 (not rebuilt)
