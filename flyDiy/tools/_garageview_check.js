@@ -86,6 +86,24 @@ for (const P of PK.packs) {
       if (!(fit < 0)) bad4c++;
       rep.push(s.id + ' (' + (2 * js.HD) + ' x ' + (F.z1 - F.z0) + ' m): cooked ' + (raw > -1e8 ? (raw >= 0 ? '+' : '') + raw.toFixed(2) : 'none') + ' m, stood ' + (fit > -1e8 ? (fit >= 0 ? '+' : '') + fit.toFixed(2) : 'none') + ' m' + (held ? ' (' + held + ' held under)' : '')); }
     ok(!bad4c, '4c ' + P.id + ': no ground or decal over a room\'s slab rises through its floor, as the page stands the scene (WS-055)', rep.join('; ')); }
+  // 4d THE SHED'S OWN SHADOW STAYS OUTDOORS (16 Dec 2026, the user: "the ground looks really dark here"). The sheet that shades the
+  // apron multiplies whatever it is drawn over, and it was drawn over the room's floor too (4 mm under it, its polygonOffset wins):
+  // the lamps' light went dark with the sun's. Measured on the shape the page draws, for suns all round and from 3 to 80 degrees:
+  // no part of it over the room's floor, and outdoors not a square metre of the shadow lost.
+  { const GV = require(path.join(ROOT, 'src', 'viewer', 'garage_view.js')), SH = (worldOf(S.world, S.fixture).C || {}).SHELLS || {}, rep = []; let in4d = 0, lost4d = 0, ctrl = 1e9;
+    // the area of a triangle list inside a rectangle (each triangle clipped to it), and its whole area
+    const area = (A, I, R) => { let a = 0; for (let t = 0; t < I.length; t += 3) { let Q = [0, 1, 2].map(k => [A[3 * I[t + k]], A[3 * I[t + k] + 2]]);
+      if (R) for (const [k, v, s] of [[0, R.x0, -1], [0, R.x1, 1], [1, R.z0, -1], [1, R.z1, 1]]) { const N = []; for (let i = 0; i < Q.length; i++) { const p = Q[i], q = Q[(i + 1) % Q.length], f = s * (p[k] - v), g = s * (q[k] - v); if (f <= 0) N.push(p); if (f * g < 0) { const u = f / (f - g); N.push([p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])]); } } Q = N; }
+      let b = 0; for (let i = 0; i < Q.length; i++) { const p = Q[i], q = Q[(i + 1) % Q.length]; b += p[0] * q[1] - q[0] * p[1]; } a += Math.abs(b) / 2; } return a; };
+    for (const s of P.sheds) { const js = J.sheds.find(q => q.id === s.id) || {}, ss = S.sheds.find(q => q.id === s.id) || {}, gal = SH[ss.shell] && SH[ss.shell].galleries, D = { HD: js.HD, HW: js.HW, EAVE: js.EAVE || 6, RIDGE: js.RIDGE, lean: gal ? +gal.lean || 0 : 0 };
+      if (!(js.HD > 0 && js.HW > 0) || !GV.shadowShape) { in4d = 1e9; rep.push(s.id + ': ' + (GV.shadowShape ? 'no dims' : 'the page has no such shape (shadowShape)')); continue; }
+      const F = GV.roomFloor(D), I = GV.shadowIndex(); let hi = 0, lo = 0;
+      for (const el of [3, 8, 20, 34, 55, 80]) for (let az = 0; az < 360; az += 15) { const e = el * Math.PI / 180, z = az * Math.PI / 180, d = [Math.cos(e) * Math.cos(z), Math.sin(e), Math.cos(e) * Math.sin(z)];
+        const cutA = GV.shadowShape(d, D, F, 0), all = GV.shadowShape(d, D, null, 0), inside = area(cutA, I, F), was = area(all, I, F);
+        hi = Math.max(hi, inside); lo = Math.max(lo, Math.abs(area(cutA, I) - (area(all, I) - was)) / Math.max(1, area(all, I))); ctrl = Math.min(ctrl, was); }
+      in4d = Math.max(in4d, hi); lost4d = Math.max(lost4d, lo); rep.push(s.id + ': ' + hi.toFixed(3) + ' m2 over the floor, the shadow outdoors kept to ' + (100 * lo).toFixed(4) + ' %'); }
+    ok(in4d < 0.01 && lost4d < 1e-4, '4d ' + P.id + ': the shed\'s outdoor shadow has no part over the room\'s floor, and keeps all of itself outdoors', rep.join('; '));
+    ok(ctrl > 10 && ctrl < 1e9, '4d CONTROL ' + P.id + ': the same measure sees the uncut shadow over the floor', ctrl.toFixed(0) + ' m2 at the least'); }
 }
 // 5 the page's seams
 { const src = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), build = src('tools/build.js'), han = src('src/viewer/hangar.js'), gv = src('src/viewer/garage_view.js'), app = src('src/viewer/app.js');
@@ -100,6 +118,7 @@ for (const P of PK.packs) {
   // (and 24 Nov, GATE PROGRAMS 7: both material sites carry MATLIB's owner argument - the scene's and the shed's shadow)
   ok(/fog: false/.test(gv) && /MATLIB\.make\(THREE, 'basic', Object\.assign\(\{ fog: false \}, p\), 'garage \/ door view \/ scene'\)/.test(gv) && /, 'garage \/ door view \/ shadow'\)\);/.test(gv) && !/MeshStandardMaterial/.test(gv) && !/'std'|'house'|'cut'|'glass'|'glow'/.test(gv) && /customProgramCacheKey = \(\) => 'gview-lit' \+ \(nrm \? '-n' : ''\)/.test(gv),
     '5e the scene\'s materials carry the WORLD\'s light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most');
+  ok(/A\.array\.set\(shadowShape\(d, D, FL, S\.sill \+ 0\.016\)\)/.test(gv), '5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)');
   ok(/GV_LAST = \[day, /.test(han) && /if \(GV_LAST && B\.update\) B\.update\(GV_LAST\[0\], GV_LAST\[1\]\)/.test(han), '5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)');
   // THE DOOR VIEW AS THE GAME SHOWS IT (the user, 22 Nov: "why are we not just using the same method?")
   { const rw = src('src/viewer/render_world.js');
