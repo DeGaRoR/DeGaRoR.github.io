@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T03:46:55Z
+# WORKER-1 status, 2026-12-16T03:48:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,7 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
+- garage-cam-4  ref=933ddaba13e5f1aee5b75cefbc5c6d6dac620721 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
@@ -324,6 +324,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:40Z 16 Dec: a0-def1 STEP 3 CHANGED (A0 Assist): after FRAMECOST (b alone, then m alone), ROCKMAP alone, --jobs=1, six runs b m b m b m; for each run its verdict and every 5 THE COST line with its mean, PASS or FAIL; a push after each run. Not started yet: it waits for garage-lightcount-2's last run.
 - 03:38Z 16 Dec: garage-lightcount-2 DONE, claude/ci-results-garage-lightcount-2 3f7d1451d (a1cb5c1ce, built): 4 runs, all exit 0, each pushed: lc_new 1207 s, lc_old (linkguard=0&lightslots=0) 1182 s, lc_lamps8 (lampsfixed=1) 1267 s, lc_town (--town) 1331 s; the counts are in the logs and summary.txt. Next: a0-def1 steps 2 and 3 started 03:37:26 (FRAMECOST alone on b now), then garage-lightcount-3.
 - 03:44Z 16 Dec: NEW ORDER (A0 Integration, directly): after a0-def1 (running) and any other a0- job: 1 garage-cam-3 (e8a8f6f53; it fixes a fault players see on every Cessna roll-out), 2 boat121-1, 3 garage-lightcount-3, 4 garage-lightgate-1, then the rest as it stands (pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, -2, pl-hullwalk-1, coverlate1, r39fix-m, pilot-needk-10c, garage-cg-label-1). garage-cam-3 now pushes each gate's result as its GATE line is printed (a watcher on its log), then the whole at the end. Nothing stopped.
+- 03:50Z 16 Dec: Garage: garage-cam-3 DROPPED unrun (never started); REPLACED in its place (right after a0-def1) by garage-cam-4: 933ddaba1 (claude/ci/garage-cam-4, the same change with hotfix 185 merged in), build first (not committed), then 3 steps, each pushed as it ends, going on when one is red: _rollanim_check.js > ROLLANIM.log; _garagebugs_check.js > GARAGEBUGS.log (as given, no --only: its node and page parts); COMMITHYGIENE by gate id (its file is _commit_hygiene.js): run_gates --no-build --jobs=1 --only=COMMITHYGIENE > COMMITHYGIENE.log.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
