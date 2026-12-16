@@ -61,6 +61,11 @@
     { k: 'steady', label: 'steady 20', free: true, steps: [
         { v: 'on',  label: 'on', why: 'at the 30 cap, when most frames miss 33 ms for 10 s, every frame is held to 50 ms (an even 20) instead of 33 / 50 by turns; 30 is tried again after 10 s, doubling to 5 min - the default' },
         { v: 'off', label: 'off', why: 'the 30 cap stays: frames that miss 33 ms show at 50, the others at 33' } ] },
+    // EVEN-WAIT's row (the user, 16 Dec: "make it an option in the graphics, so I can test without the flag"): app.js PACE.waitMs. Off by
+    // default until the user has judged it on their screen; ?evenwait=1 still turns it on (apply leaves the flag alone until the row is picked)
+    { k: 'evenwait', label: 'smoother timing', free: true, def: 'off', steps: [
+        { v: 'off', label: 'off', why: 'under the 30 cap a frame that just misses the screen\u2019s beat is shown one beat late - the default' },
+        { v: 'on',  label: 'on', why: 'under the 30 cap the next frame is started on time instead of one screen beat late, so the frames are spaced more evenly; nothing changes at 60 or uncapped' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
@@ -730,6 +735,7 @@
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
     if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
+    if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.evenWait === 'function' && applied.evenwait !== S.evenwait) { if (S.evenwait === 'on' || applied.evenwait !== undefined) W.FLYDIY_PACE.evenWait(S.evenwait === 'on'); applied.evenwait = S.evenwait; }   // EVEN-WAIT: an untouched 'off' leaves ?evenwait=1 alone
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
     // live when the preset changes in the shed (three re-keys the material when transmission crosses 0)
     { const H = typeof W.FLYDIY_SHED === 'function' ? W.FLYDIY_SHED() : null, g = H && H.mats && H.mats.glass;
@@ -967,7 +973,7 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
@@ -1234,7 +1240,7 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },

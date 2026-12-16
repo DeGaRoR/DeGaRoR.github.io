@@ -322651,3 +322651,8 @@ TREESHEETS: the rules in node, the page by name, the slider down and back.
 - 30 looping chapters (01A-12A) that teach design and piloting with the fiche's drawings of official planes: src/viewer/handbook/ (README.md there: the files, approved and open, start/stop/step, size, timers). The boot panel keeps one line (the global bar) while a chapter shows; a picker pages through them; ?handbook=0 turns it off.
 - boot.js gains two hooks (BOOT.onShow / onHide); body.html the #bootHb host; build.js inlines the handbook after boot.js (+43 KB gzipped); GATE MEDIA reads media/handbook/ through BARE_DIRS.
 - New GATE HANDBOOK (core, 0.1 s); --fit runs tools/handbook/hb_fit.js (the real boot screen, 13 sizes, PASS 30 x 13). The claims against the code and the handbooks: tools/handbook/CLAIMS.md (09-12 open with the user; only 12A measured).
+
+## HOTFIX 199: THE HANDBOOK ON THE LOADING SCREEN, 'SMOOTHER TIMING' IN THE GRAPHICS MENU (16 Dec 2026, A0)
+
+- builders-handbook-1 (d9249785f), its entry above; the user, 16 Dec: "check that out and integrate if possible". Its chapters 09-12 had no verdict from the user yet.
+- The row 'smoother timing' (gfx_settings.js evenwait: free, off by default; Display, under steady 20) drives FLYDIY_PACE.evenWait: the limiter's even wait without the flag (the user: "make it an option in the graphics"). ?evenwait=1 still works: an untouched 'off' never tells the clock. GATE EVENWAIT holds the row and its apply line; GATE GFX's table has it.
