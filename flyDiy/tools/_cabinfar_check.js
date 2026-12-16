@@ -14,7 +14,9 @@
 //   C3 THE COCKPIT IS MASTER'S: its first frame draws, draw for draw (owner, material, sizes, in order), what OFF draws; no
 //      simple mesh on it; 5 frames on the counts agree.
 //   C4 THE HANDS NEVER STOPPED: every gauge's pose is OFF's to the bit after the simple frames and in the cockpit.
-//   C5 THE GLASS MARK: the aeroplane-wide crack block holds the same values ON and OFF.
+//   C5 THE GLASS MARK: the aeroplane-wide crack block holds the same values ON and OFF. Read as it goes on: the mark is the test
+//      hook's (FLYDIY_GLASS_TEST), which app.js glassMarks drops on purpose when the damage record first changes, and a PC-6
+//      standing still takes permanent sets within 60 frames (0 to 2594, 16 Dec). Once it stands clean, read it later again.
 //   C6 BACK TO THE CHASE: the first frame after the cockpit is simple again, the same draw count as before.
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
 //   C8 THE OPTION, on a held world, 48 frames each and twice over: 'full' draws OFF's count of the same frames, 'simple' saves
@@ -31,6 +33,7 @@
 //   C18 A TREE OFF TO THE SIDE, flown by the solver: whenever it tears the real cabin's own triangles the cabin goes full, once,
 //      whichever members broke. On the C172 it must tear it (there the fuselage's own members stay whole: the rule that counted
 //      those alone left a whole panel in a torn cabin, seen in the stills of 16 Dec).
+//   C19 A DROP AT 7 m/s breaks the C172's gear and nothing else, and 68 triangles of its cabin go with it: full, once, all the same.
 //   C16 THE GAUGE CULL STAYS (app.js gaugeCull, live since hotfix 188): whenever the whole cabin is the one drawn outside - the
 //      option off, a hurt cabin - it hides the gauges it hid before; OFF (?cabinfar=0) is that game, so every saving here is
 //      measured against it, and the rows that compare draws add back the gauges OFF has culled.
@@ -148,7 +151,7 @@ async function damage(P, W, FP, m, rec, farShown, culled) {
     fr.apply(CF, args); const after = X.moving.map(bad), n1 = X.poses; fr.apply(CF, args); const n2 = X.poses; await P.frames(2);
     rec.pose = { n: X.moving.length, before: +Math.max(...before).toFixed(5), moved: +moved.toFixed(3), after: +Math.max(...after).toFixed(5), wrote: n1 - n0, again: n2 - n1 }; }
   const DS = () => (W.FLYDIY_DMG_STATE ? W.FLYDIY_DMG_STATE() : null), low = () => { let y = Infinity; for (let i = 1; i < sim.p.length; i += 3) y = Math.min(y, sim.p[i]); return y; };
-  const watch = async (T, end) => { const t0 = sim.t, r = { frames: 0, changes: 0, start: farShown() > 0, br: 0, hurt: null }; let was = r.start;
+  const watch = async (T, end) => { const sim = FP.sim(), t0 = sim.t, r = { frames: 0, changes: 0, start: farShown() > 0, br: 0, hurt: null }; let was = r.start;
     while (sim.t - t0 < T && r.frames < T * 60 + 900) { await P.frames(1); r.frames++; const now = farShown() > 0; if (now !== was) { r.changes++; was = now; } const D = DS(); if (D) { r.br = Math.max(r.br, D.br.length); r.sS = D.sS; } if (end && end()) break; }
     r.end = was; r.secs = +(sim.t - t0).toFixed(2); r.hurt = (CF.stats(FP.model()) || {}).hurt || null; return r; };
   const place = async o => { let ok = false; FP.place(o).then(() => { ok = true; }); await P.until(() => ok, 120000); };
@@ -160,17 +163,20 @@ async function damage(P, W, FP, m, rec, farShown, culled) {
     rec.crash = await watch(5); rec.crash.culled = culled(); if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar'); }
   if (!FP.over()) FP.endFlight('crashed'); await P.frames(5);
   { const b = W.document.getElementById('bGo'); if (b) b.click(); let n = 0; for (; n < 600; n++) { await P.frames(1); const D = DS(); if (!FP.over() && !(D && D.br.length) && farShown() > 0) break; } const D = DS(); rec.again = { frames: n, over: FP.over(), br: D ? D.br.length : null, simple: farShown() > 0 }; }
-  // C18: a tree off to the side, where the fuselage's own members may all stay whole: if it tore the real cabin, the cabin is full.
-  // Torn: the triangles the skin's break took out of the cabin's own meshes (skin_break.js: three indices on one point)
-  { const m2 = FP.model(), F2 = m2.cabinFar, sim = FP.sim(), torn = () => { let n = 0; for (const o of F2.live) { const ix = o.geometry && o.geometry.index && o.geometry.index.array; if (ix) for (let i = 0; i + 2 < ix.length; i += 3) if (ix[i] === ix[i + 1] && ix[i + 1] === ix[i + 2]) n++; } return n; };
-    FP.setManual(true); sim.ctl.thr = 0; await P.frames(5); const t0 = torn(), [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, c = sim.cgPos(), g = world.terrainH(c[0], c[2]);
-    await place({ at: [c[0], g + 0.05 + c[1] - low(), c[2]], zeroV: true, dv: [SIDE.v * fx, 0, SIDE.v * fz] });
-    const a = sim.cgPos(), tx = a[0] + fx * 6 - fz * SIDE.off, tz = a[2] + fz * 6 + fx * SIDE.off, gt = world.terrainH(tx, tz); world.treeHits.set('fill:cabinfar2', [tx, tz, gt, 0.25, gt + 10]);
-    const w = await watch(4), D = DS(), Z2 = F2.zone; if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar2'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar2');
-    rec.side = Object.assign(w, { torn: torn() - t0, fuselageBroken: D.br.filter(i => Z2 && Z2.beams.has(i)).length, secs: [...new Set(D.br.map(i => def.beams[i].sec))] }); }
+  // C18, C19: hits where the fuselage's own members may all stay whole. Torn: the triangles the skin's break took out of the cabin's own
+  // meshes (skin_break.js: three indices on one point), read off the meshes here and not through the rule
+  const fresh = async () => { if (!FP.over()) FP.endFlight('crashed'); await P.frames(5); const b = W.document.getElementById('bGo'); if (b) b.click(); for (let n = 0; n < 900; n++) { await P.frames(1); const D = DS(); if (!FP.over() && !(D && D.br.length) && farShown() > 0) break; } await P.frames(30); };
+  const hit = async (tree, v) => { const F2 = FP.model().cabinFar, sim = FP.sim(), torn = () => { let n = 0; for (const o of F2.live) { const ix = o.geometry && o.geometry.index && o.geometry.index.array; if (ix) for (let i = 0; i + 2 < ix.length; i += 3) if (ix[i] === ix[i + 1] && ix[i + 1] === ix[i + 2]) n++; } return n; };
+    const low = () => { let y = Infinity; for (let i = 1; i < sim.p.length; i += 3) y = Math.min(y, sim.p[i]); return y; };
+    FP.setManual(true); sim.ctl.thr = 0; sim.ctl.brake = 0; await P.frames(5); const t0 = torn(), [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, c = sim.cgPos(), g = world.terrainH(c[0], c[2]);
+    await place({ at: [c[0], g + (tree ? 0.05 : 0.4) + c[1] - low(), c[2]], zeroV: true, dv: tree ? [v * fx, 0, v * fz] : [0, -v, 0] });
+    if (tree) { const a = sim.cgPos(), tx = a[0] + fx * 6 - fz * SIDE.off, tz = a[2] + fz * 6 + fx * SIDE.off, gt = world.terrainH(tx, tz); world.treeHits.set('fill:cabinfar2', [tx, tz, gt, 0.25, gt + 10]); }
+    const w = await watch(tree ? 4 : 2.5), D = DS(), Z2 = F2.zone; if (tree) { if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar2'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar2'); }
+    return Object.assign(w, { torn: torn() - t0, fuselageBroken: D.br.filter(i => Z2 && Z2.beams.has(i)).length, secs: [...new Set(D.br.map(i => def.beams[i].sec))] }); };
+  rec.side = await hit(true, SIDE.v); await fresh(); rec.drop = await hit(false, SIDE.drop);
 }
 
-const SIDE = { v: 7, off: 2.5 };   // m/s, m: the C172's own fuselage members stay whole in it (measured 16 Dec: 5 wing and bracing members broken, 2068 triangles gone)
+const SIDE = { v: 7, off: 2.5, drop: 7 };   // m/s, m: the C172's own fuselage members stay whole in it (measured 16 Dec: 5 wing and bracing members broken, 2068 triangles gone)
 const CHECKS = []; let FAIL = 0, doorCards = 0;
 const check = (id, ok, what, detail) => { CHECKS.push([id, ok]); if (!ok) FAIL++; console.log((ok ? 'ok   ' : 'FAIL ') + id + ' ' + what + (detail ? ' | ' + detail : '')); };
 const run = (build, mode, out) => new Promise(res => { const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--page', build, mode, out], { stdio: ['ignore', 'pipe', 'pipe'] }); let e = ''; c.stderr.on('data', d => e += d); c.stdout.on('data', d => e += d); c.on('exit', code => res({ code, e })); });
@@ -221,6 +227,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C11 ' + tag, !!a.firm && a.firm.start && a.firm.br === 0 && a.firm.changes === 0 && a.firm.end, 'a firm landing breaks nothing and keeps the simple cabin on every frame', a.dmgError || JSON.stringify(a.firm));
     check('C12 ' + tag, !!a.crash && a.crash.start && !!a.crash.hurt && a.crash.changes === 1 && !a.crash.end && !!a.again && a.again.simple && a.again.br === 0, 'a crash switches the cabin to full once; the next flight is simple again', a.dmgError || JSON.stringify(a.crash) + ', next flight ' + JSON.stringify(a.again));
     check('C18 ' + tag, !!a.side && a.side.start && (a.side.torn > 0 ? !!a.side.hurt && a.side.changes === 1 && !a.side.end : !/cessna172/.test(tag)), 'a tree off to the side that tears the real cabin switches it to full once, whichever members broke', a.dmgError || JSON.stringify(a.side));
+    check('C19 ' + tag, !!a.drop && a.drop.start && a.drop.br > 0 && (a.drop.torn > 0 ? !!a.drop.hurt && a.drop.changes === 1 && !a.drop.end : !/cessna172/.test(tag)), 'a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too', a.dmgError || JSON.stringify(a.drop));
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));
   }
   if (!opt('build')) check('C15', doorCards > 0, 'one of the cards at least has door handles to find');

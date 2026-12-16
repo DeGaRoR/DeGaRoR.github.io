@@ -26,8 +26,8 @@
 // buffers go up under the screen, not at the first look inside), when the option says so, and once the CABIN is hurt: a
 // rigid simple cabin never stands in a bent skin (the user: "not to break deformation with plane merging").
 // HURT (hurt()): a broken member of the fuselage's bays the cabin stands in or of anything else, the gear apart, that the
-// cabin's parts are tied to (zoneOf: tied), one of those bays' nodes off the core piece, or a
-// LASTING bend there of BEND metres. Never the elastic flex (the state holds permanent sets only), never the gear, nor a
+// cabin's parts are tied to (zoneOf: tied), a triangle torn out of the cabin's own meshes whatever broke (torn), one of those bays' nodes off the core piece, or a
+// LASTING bend there of BEND metres. Never the elastic flex (the state holds permanent sets only), never a gear member that tore nothing, nor a
 // bend of the wings, the engine mount or the tail: an ordinary hard landing must not pop the cabin. It holds until the aeroplane is
 // repaired (the state clean again), so it cannot flicker at the threshold. The liner, the glass and the people are not touched.
 // Dials: ?cabinfar=0 | 1 over the graphics row; window.CABIN_FAR.S, .stats().
@@ -368,10 +368,20 @@
     const tied = new Set(); def.beams.forEach((b, bi) => { if (b.sec !== 'gear' && !beams.has(bi) && (near.has(b.a) || near.has(b.b))) tied.add(bi); });
     return { nodes, beams, tied, x0, x1 };
   }
+  // TORN: did the skin's break take a triangle out of one of the cabin's own meshes (skin_break.js's count, kept a record as it rebuilds
+  // its index or tears by stretch)? Whatever broke, the gear too: 68 triangles gone under the C172's broken leg are a torn cabin (16 Dec).
+  // Asked once a frame between a break and the switch; the meshes are looked at only when the count of all the records moved
+  function torn(F) {
+    const recs = W.FLYDIY_SKINBREAK_RECS ? W.FLYDIY_SKINBREAK_RECS() : []; let n = 0; for (const R of recs) n += R.removed || 0;
+    if (n === F.tornN) return 0; F.tornN = n; let t = 0;
+    for (const R of recs) if (R.removed > 0 && F.live.some(o => o.geometry && (R.geo === o.geometry || (R.geos && R.geos.includes(o.geometry))))) t += R.removed;
+    return t;
+  }
   // is the cabin hurt (the header)? D: app.js dmgNow's state. Looked at again only when the breaks or the sets moved
   function hurt(F, D, def, toDef) {
-    if (!D || (!(D.br && D.br.length) && !(D.nPc > 1) && D.sS === '0:0')) { F.hurt = null; F.hurtKey = ''; return false; }   // whole, or repaired
+    if (!D || (!(D.br && D.br.length) && !(D.nPc > 1) && D.sS === '0:0')) { F.hurt = null; F.hurtKey = ''; F.tornN = 0; return false; }   // whole, or repaired
     if (F.hurt) return true;
+    if (D.br && D.br.length && F.live) { const t = torn(F); if (t) { F.hurt = t + ' triangles torn'; return true; } }
     const key = D.vB + '|' + (D.br ? D.br.length : 0) + '|' + D.nPc + '|' + D.sS + '|' + D.vD; if (key === F.hurtKey) return false;
     F.hurtKey = key;
     const Z = F.zone || (F.zone = zoneOf(F, def, toDef));
