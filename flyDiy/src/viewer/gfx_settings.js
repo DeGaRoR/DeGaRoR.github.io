@@ -125,9 +125,9 @@
     // (~900 m) a blotch is a few pixels: 'lean far' draws one set there (8 ms of 44 at 300 m on the wide screen)
     { k: 'ground', label: 'ground blend', steps: [
         // (the user's ladder, A0 9 Dec: TERRAIN STEP 0 = plain, 1 = quick, 2 = quick+, 3 = today's look - full / lean far / lean by preset)
-        { v: 'full', label: 'full', why: 'TERRAIN STEP 3, Ultra\'s: every terrain type blends its 2-3 texture sets at every distance' },
-        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3, Gamer\'s until 16 Dec: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
-        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3, Current\'s until 16 Dec: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
+        { v: 'full', label: 'full', why: 'TERRAIN STEP 3: every terrain type blends its 2-3 texture sets at every distance' },
+        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
+        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
         // G1521 (POTATO-DEEP, the user on the GTX 660: "detailed ground textures were still present" - 'lean' is the same
         // splat program with one set a type: the 5 x 5 code vote, hex-tiled colour + normal fetches, the IBL'd roughness)
         // TERRAIN STEP 1 (the user 8 Dec, 20:35: S0.1 'ok for the performance and should be kept in the ladder'): the ground v2 program
@@ -138,8 +138,8 @@
         // TERRAIN STEP 2, textured (the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
         // v2 stage 2 (the strip 'v2s2') - quick+ with the dominant type's texture in its own colours near (the same 3 fetches at
         // the 256 px level, no normal map, no 5 x 5 vote, no second set's texture): the textures back at quick+'s cost
-        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured, Current\'s and Gamer\'s: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
-        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece), Retro\'s: each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
+        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
+        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
         { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
         { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
     { k: 'terrain', label: 'terrain detail', steps: [
@@ -457,10 +457,10 @@
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     // (retro's ground: quick+ - the user via A0, 16 Dec; plain since 4 Dec)
     retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
-    current: Object.assign({ ground: 'v2c',   scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    current: Object.assign({ ground: 'v2c',   scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',   canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     // (current's and gamer's ground: textured - the user via A0, 16 Dec, before it lean and lean far; what it leaves out: the relief and the gloss of the ground's textures,
     //  the puddles, the second and third texture of a terrain type)
-    gamer:   Object.assign({ ground: 'v2c',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    gamer:   Object.assign({ ground: 'v2c',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',   canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -526,17 +526,22 @@
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   // DEFAULTS-2: WHAT GOES WITH THE GROUND besides its program - the far rocks' map (render_world) and how deep the mud is drawn (pavement
-  // mudTier) follow the ground row: 'plain', 'lean' or 'full'. The quick grounds (v2, v2b, v2c) take lean's on every preset but gamer and ultra, which
-  // keep full's: current and gamer as they were; retro lean's (A0, 16 Dec: plain had neither, and quick+ had brought full's unseen); a
+  // mudTier) follow the ground row: 'plain', 'lean' or 'full'. Gamer and ultra keep full's on any ground but plain; on the
+  // other presets lean and the quick grounds (v2, v2b, v2c) take lean's: current and gamer as they were; retro lean's (A0, 16 Dec: plain had neither, and quick+ had brought full's unseen); a
   // custom mix by the preset it was built on
-  const groundTier = () => S.ground === 'plain' ? 'plain' : S.ground === 'lean' || (/^v2/.test(S.ground) && S.build !== 'gamer' && S.build !== 'ultra') ? 'lean' : 'full';
+  const groundTier = () => S.ground === 'plain' ? 'plain' : S.build === 'gamer' || S.build === 'ultra' ? 'full' : S.ground === 'lean' || /^v2/.test(S.ground) ? 'lean' : 'full';
+  // the ground's and the shadows' words come from the preset's own rows, so a description can't say what the preset no longer does
+  const GROUND_WORDS = { plain: 'plain ground', v2: 'simple ground, one colour a terrain type', v2b: 'simple ground in soft patches of colour', v2c: 'one ground texture a terrain type near you',
+    lean: 'one ground texture a terrain type with its relief, near and far', far1: 'every ground texture near you, one a terrain type past 400 m', full: 'every ground texture at every distance' };
+  const SHADOW_WORDS = { off: 'no shadows', near: 'near shadows', full: 'full shadows', ultra: '4096 shadows' };
+  const gw = p => GROUND_WORDS[PRESETS[p].ground], sw = p => SHADOW_WORDS[PRESETS[p].shadows];
   const PRESET_WHY = {
     laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
     potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
-    retro:   '2 Retro - GTX 1060 / RX 580 class: simple ground in soft patches of colour, near trees and near shadows, the mist on the land, bloom and sun rays',
-    current: '3 Current - RTX 3060 class: one ground texture a terrain type near you, a light ground cover, near shadows, smooth AA, water reflections',
-    gamer:   '4 Gamer - RTX 3080 class: one ground texture a terrain type near you, the full ground cover, a dense forest, full shadows, smooth AA',
-    ultra:   '5 Ultra - everything at its maximum: every ground texture with its relief, real trees, the densest forest, 4096 shadows, the mown lawn, full water, full draw distance, smoothest AA',
+    retro:   '2 Retro - GTX 1060 / RX 580 class: ' + gw('retro') + ', near trees, ' + sw('retro') + ', the mist on the land, bloom and sun rays',
+    current: '3 Current - RTX 3060 class: ' + gw('current') + ', a light ground cover, ' + sw('current') + ', smooth AA, water reflections',
+    gamer:   '4 Gamer - RTX 3080 class: ' + gw('gamer') + ', the full ground cover, a dense forest, ' + sw('gamer') + ', smooth AA',
+    ultra:   '5 Ultra - everything at its maximum: ' + gw('ultra') + ', real trees, the densest forest, ' + sw('ultra') + ', the mown lawn, full water, full draw distance, smoothest AA',
   };
 
   // ---- the state ----------------------------------------------------------
@@ -621,7 +626,7 @@
       // (picking another ground there had made the mix custom, so the saved one was the default; picking the same one by hand leaves no
       // trace and moves too). A custom mix keeps its ground: whether it was picked or came with the preset cannot be told
       if (v && !(v.pv >= 17)) {
-        if (v.preset === 'current' || v.preset === 'gamer') v.ground = PRESETS[v.preset].ground;
+        if (v.preset === 'current' || v.preset === 'gamer') Object.assign(v, PRESETS[v.preset]);
         v.pv = 17;
       }
       v0 = v && typeof v === 'object' ? v : null;
@@ -1446,7 +1451,7 @@
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
   W.GFX = {
-    OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
+    OPTIONS, PRESETS, PRESET_LABEL, PRESET_WHY, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
     groundTier: () => groundTier(),   // DEFAULTS-2: 'plain' | 'lean' | 'full', what the far rocks' map and the mud's depth follow
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)

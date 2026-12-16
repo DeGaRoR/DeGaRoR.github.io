@@ -49,6 +49,51 @@ function boot(store) {
   return w;
 }
 
+// THE ONE TABLE OF DEFAULTS (DEFAULTS-2, A0 16 Dec, the user: "Ensure that Dylan ships with updated defaults for our preset configs"): what
+// every preset sets, row by row, as decided. A default that moves in gfx_settings.js without moving here fails by name, so no default
+// drifts from a decision again; a decision that moves one changes BOTH, with who decided it and when in the last column
+const TABLE = [
+  //  row           0 phone     1 laptop    2 retro     3 current   4 gamer     5 ultra     decided
+  ['ground',      'plain',    'plain',    'v2b',      'v2c',     'v2c',     'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current and gamer textured)'],
+  ['scale',       0.5,        1,          1,          1,          1,          1,          'the user 10 Dec: 50 % on the phone only'],
+  ['cover',       'off',      'off',      'off',      'lean',     'full',     'full',     'the ladder, the user 9 Dec'],
+  ['scenery',     'low',      'low',      'lean',     'full',     'full',     'full',     'the ladder, the user 9 Dec'],
+  ['drawDist',    'vis',      'vis',      'vis',      'vis',      'vis',      'full',     'the ladder, the user 9 Dec'],
+  ['terrain',     6,          6,          2,          2,          1,          1,          'the ladder, the user 9 Dec'],
+  ['aa',          'off',      'msaa4',    'msaa4',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec'],
+  ['density',     100,        100,        100,        128,        160,        200,        'the user 9 Dec: dense on gamer'],
+  ['bands',       'near',     'near',     'mid',      'mid',      'mid',      'far',      'the ladder, the user 9 Dec'],
+  ['shadows',     'off',      'off',      'near',     'near',    'full',    'ultra',    'the ladder, the user 9 Dec'],
+  ['canopy',      'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['rails',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['poles',       'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['glare',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['sway',        'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['mist',        'on',       'on',       'land',     'land',     'banks',    'banks',    'the ladder, the user 9 Dec'],
+  ['clouds',      'off',      'half',     'half',     'half',     'half',     'full',     'the user 4 Dec'],
+  ['water',       'simple',   'simple',   'simple',   'simple',   'simple',   'full',     'the ladder, the user 9 Dec'],
+  ['mirror',      'off',      'off',      'off',      'auto',     'auto',     'auto',     'the user 13 Oct and 9 Dec'],
+  ['lighting',    'sunset',   'sunset',   'sunset',   'sunset',   'sunset',   'sunset',   ''],
+  ['tone',        'cineon',   'cineon',   'cineon',   'cineon',   'cineon',   'cineon',   'the user 13 Sep'],
+  ['exposure',    1,          1,          1,          1,          1,          1,          ''],
+  ['colour',      'managed',  'managed',  'managed',  'managed',  'managed',  'managed',  'the user 13 Sep'],
+  ['bloom',       'off',      'soft',     'soft',     'soft',     'soft',     'soft',     'the ladder, the user 9 Dec'],
+  ['look',        'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
+  ['lens',        'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
+  ['rays',        'off',      'off',      'on',       'on',       'on',       'on',       'the user 9 Dec'],
+  ['eye',         'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
+  ['compositing', 'linear',   'linear',   'linear',   'linear',   'linear',   'linear',   ''],
+  // ...and what an 'auto' row resolves to on each (the rows below are in no preset's own list)
+  ['(frame rate)', 30,        30,         30,         30,         30,         'auto',     'G1295'],
+  ['(road and runway detail)', 'min', 'min', 'min',   'min',      'min',      'full',     'the user 16 Dec: minimal up to gamer, full on ultra'],
+  ['(strip bump detail)', 'x4', 'x4',     'x4',       'x2',       'x1',       'x1',       'WS-298'],
+  ['(far rocks and mud)', 'plain', 'plain', 'lean',   'lean',     'full',     'full',     'current and gamer as before 16 Dec; retro: A0 16 Dec, the user still to confirm it on the pictures'],
+], TIERS = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];
+// the rows no preset sets: one default for everyone
+const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
+  rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', debrisLook: 'classic', covReach: 1, town: 'all', ctlstrip: 'on' };
+const FROZEN = {}; TIERS.forEach((p, i) => { const r = FROZEN[p] = {}; for (const row of TABLE) if (row[0][0] !== '(') r[row[0]] = row[i + 1]; });
+
 console.log('GATE GFX');
 // 1. the presets are complete
 {
@@ -93,10 +138,10 @@ console.log('GATE GFX');
   // (G1524, POTATO-DEEP: the laptop rung under potato - six tiers)
   ok(Object.keys(G.PRESETS).join(',') === 'laptop,potato,retro,current,gamer,ultra' && G.DEFAULT === 'gamer',
      'six tiers, laptop .. ultra, gamer the default (' + Object.keys(G.PRESETS).join(',') + ')');
-  const OLD_MEDIUM = { ground: 'v2c', terrain: 1, scale: 1, drawDist: 'vis', aa: 'msaa', density: 128, bands: 'near', shadows: 'full', canopy: 'on', rails: 'on', poles: 'on', lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed', glare: 'on', sway: 'on', mist: 'land', clouds: 'half', bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear', water: 'simple', mirror: 'off' };
+  const OLD_MEDIUM = { ground: FROZEN.gamer.ground, terrain: 1, scale: 1, drawDist: 'vis', aa: 'msaa', density: 128, bands: 'near', shadows: 'full', canopy: 'on', rails: 'on', poles: 'on', lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed', glare: 'on', sway: 'on', mist: 'land', clouds: 'half', bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear', water: 'simple', mirror: 'off' };
   OLD_MEDIUM.aa = 'msaa'; // USER 4 Dec: the new base of the ladder; LADDER-1 (the user 9 Dec): gamer back to smooth (8x, no supersample)
   OLD_MEDIUM.aa = 'auto'; // AA-AUTO (the user 15 Dec ~11:50 via A0: "yes, 4x auto on gamer at 5K, keep 8x selectable"): gamer's 'auto' = 8x up to 2560 x 1440, 4x above
-  // DEFAULTS-2 (the user via A0, 16 Dec): gamer's ground from lean far to textured ('v2c' above)
+  OLD_MEDIUM.shadows = FROZEN.gamer.shadows;   // DEFAULTS-2 (the user via A0, 16 Dec): gamer's ground and shadows are the one table's
   OLD_MEDIUM.mirror = 'auto';   // G2830 (WATER-STEADY, the user 13 Oct: AUTO the default on gamer and ultra - master's behaviour)
   OLD_MEDIUM.cover = 'full'; OLD_MEDIUM.scenery = 'full';   // G570's rows: gamer keeps the whole of both
   OLD_MEDIUM.bloom = 'soft';   // the default look (2026-09-23): the soft bloom from 'current' up
@@ -476,50 +521,6 @@ console.log('GATE GFX');
   // shadows near on current, the mist more generous, bloom and sun rays wherever affordable, the lawn on ultra): AA off / soft / soft /
   // smooth / smooth / smoothest, current's cover lean, the rows above; the budgets did not move
   // RE-PINNED 16 Dec (DEFAULTS-1, the user via A0: "Retro = quick+"): retro's ground row moved from plain to v2b, nothing else
-  // THE ONE TABLE OF DEFAULTS (DEFAULTS-2, A0 16 Dec, the user: "Ensure that Dylan ships with updated defaults for our preset configs"): what
-  // every preset sets, row by row, as decided. A default that moves in gfx_settings.js without moving here fails by name, so no default
-  // drifts from a decision again; a decision that moves one changes BOTH, with who decided it and when in the last column
-  const TABLE = [
-    //  row           0 phone     1 laptop    2 retro     3 current   4 gamer     5 ultra     decided
-    ['ground',      'plain',    'plain',    'v2b',      'v2c',      'v2c',      'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current and gamer textured)'],
-    ['scale',       0.5,        1,          1,          1,          1,          1,          'the user 10 Dec: 50 % on the phone only'],
-    ['cover',       'off',      'off',      'off',      'lean',     'full',     'full',     'the ladder, the user 9 Dec'],
-    ['scenery',     'low',      'low',      'lean',     'full',     'full',     'full',     'the ladder, the user 9 Dec'],
-    ['drawDist',    'vis',      'vis',      'vis',      'vis',      'vis',      'full',     'the ladder, the user 9 Dec'],
-    ['terrain',     6,          6,          2,          2,          1,          1,          'the ladder, the user 9 Dec'],
-    ['aa',          'off',      'msaa4',    'msaa4',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec'],
-    ['density',     100,        100,        100,        128,        160,        200,        'the user 9 Dec: dense on gamer'],
-    ['bands',       'near',     'near',     'mid',      'mid',      'mid',      'far',      'the ladder, the user 9 Dec'],
-    ['shadows',     'off',      'off',      'near',     'near',     'full',     'ultra',    'the ladder, the user 9 Dec'],
-    ['canopy',      'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
-    ['rails',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
-    ['poles',       'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
-    ['glare',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
-    ['sway',        'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
-    ['mist',        'on',       'on',       'land',     'land',     'banks',    'banks',    'the ladder, the user 9 Dec'],
-    ['clouds',      'off',      'half',     'half',     'half',     'half',     'full',     'the user 4 Dec'],
-    ['water',       'simple',   'simple',   'simple',   'simple',   'simple',   'full',     'the ladder, the user 9 Dec'],
-    ['mirror',      'off',      'off',      'off',      'auto',     'auto',     'auto',     'the user 13 Oct and 9 Dec'],
-    ['lighting',    'sunset',   'sunset',   'sunset',   'sunset',   'sunset',   'sunset',   ''],
-    ['tone',        'cineon',   'cineon',   'cineon',   'cineon',   'cineon',   'cineon',   'the user 13 Sep'],
-    ['exposure',    1,          1,          1,          1,          1,          1,          ''],
-    ['colour',      'managed',  'managed',  'managed',  'managed',  'managed',  'managed',  'the user 13 Sep'],
-    ['bloom',       'off',      'soft',     'soft',     'soft',     'soft',     'soft',     'the ladder, the user 9 Dec'],
-    ['look',        'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
-    ['lens',        'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
-    ['rays',        'off',      'off',      'on',       'on',       'on',       'on',       'the user 9 Dec'],
-    ['eye',         'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
-    ['compositing', 'linear',   'linear',   'linear',   'linear',   'linear',   'linear',   ''],
-    // ...and what an 'auto' row resolves to on each (the rows below are in no preset's own list)
-    ['(frame rate)', 30,        30,         30,         30,         30,         'auto',     'G1295'],
-    ['(road and runway detail)', 'min', 'min', 'min',   'min',      'min',      'full',     'the user 16 Dec: minimal up to gamer, full on ultra'],
-    ['(strip bump detail)', 'x4', 'x4',     'x4',       'x2',       'x1',       'x1',       'WS-298'],
-    ['(far rocks and mud)', 'plain', 'plain', 'lean',   'lean',     'full',     'full',     'current and gamer as before 16 Dec; retro: A0 16 Dec, the user still to confirm it on the pictures'],
-  ], TIERS = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];
-  // the rows no preset sets: one default for everyone
-  const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
-    rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', debrisLook: 'classic', covReach: 1, town: 'all', ctlstrip: 'on' };
-  const FROZEN = {}; TIERS.forEach((p, i) => { const r = FROZEN[p] = {}; for (const row of TABLE) if (row[0][0] !== '(') r[row[0]] = row[i + 1]; });
   // (G1529, A0's call 2026-10-05: retro's BUILD budget moved - no flown bake - after the user's i5-9300H / GTX 1660 Ti laptop loaded
   // the garage in 120.5 s on retro (the bake 38.5 s + 31.3 s at the roll-out); townBoot stays 4000 (1500 streamed houses into the
   // taxi: 217-250 ms hitches); retro's drawn ROWS are untouched, current / gamer / ultra's budgets too)
@@ -541,22 +542,27 @@ console.log('GATE GFX');
   ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'v2b', 'USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)');
   // DEFAULTS-1 (the user via A0, 16 Dec): the presets select what the user decided, for a new player and, once, for a saved one
   { const full = p => Object.assign({}, G.PRESETS[p], { preset: p, build: p }), say = o => { const g = boot(o ? { 'flydiy.gfx': JSON.stringify(o) } : {}).GFX.get(); return [g.preset, g.ground, g.rockLook, g.debrisLook, g.pavdetail].join(' '); };
-    const want = { laptop: 'plain', potato: 'plain', retro: 'v2b', current: 'v2c', gamer: 'v2c', ultra: 'full' }, bad = [];
+    const OPTS = Object.keys(FROZEN.gamer), want = {}, NG = FROZEN.gamer.ground; for (const p of TIERS) want[p] = FROZEN[p].ground;
+    const bad = [];
     const is = (what, got, exp) => { if (got !== exp) bad.push(what + ': ' + got + ', not ' + exp); };
-    is('a new player', say(null), 'gamer v2c new classic auto');
+    is('a new player', say(null), 'gamer ' + NG + ' new classic auto');
     for (const p in want) { is('a new pick of ' + p, say(full(p)).split(' ').slice(0, 2).join(' '), p + ' ' + want[p]);
       for (const pv of [12, 14, 15]) is(p + ' saved at pv ' + pv, say(Object.assign(full(p), p === 'retro' ? { ground: 'plain' } : {}, { rockLook: 'classic', debrisLook: 'classic', pv })), [p, want[p], 'new', 'classic', 'auto'].join(' ')); }
     is('a custom mix on retro', say(Object.assign(full('retro'), { ground: 'plain', scale: 0.85, preset: 'custom', rockLook: 'classic', pv: 14 })), 'custom plain new classic auto');
     is('classic rocks picked since', say(Object.assign(full('retro'), { rockLook: 'classic', pv: 16 })), 'retro v2b classic classic auto');
-    is('new fallen wood and full roads picked', say(Object.assign(full('gamer'), { rockLook: 'classic', debrisLook: 'new', pavdetail: 'full', pv: 14 })), 'gamer v2c new new full');
-    // DEFAULTS-2 (pv 17): a player ON current or gamer had the old ground as the default - textured once; a custom mix, another preset and a later pick stay
+    is('new fallen wood and full roads picked', say(Object.assign(full('gamer'), { rockLook: 'classic', debrisLook: 'new', pavdetail: 'full', pv: 14 })), 'gamer ' + NG + ' new new full');
+    // DEFAULTS-2 (pv 17): a player ON current or gamer had the old rows as the default - the new ones once; a custom mix, another preset and a later pick stay
     const WAS = { current: 'lean', gamer: 'far1' };
     for (const p in WAS) { const old = Object.assign(full(p), { ground: WAS[p], rockLook: 'new', pv: 16 });
-      is(p + ' saved at pv 16', say(old), p + ' v2c new classic auto');
+      is(p + ' saved at pv 16', say(old), p + ' ' + want[p] + ' new classic auto');
+      if (want[p] === WAS[p]) continue;   // (the ground stayed: its old value is the preset's own)
       is('a custom mix on ' + p + ' at pv 16', say(Object.assign({}, old, { density: 200, preset: 'custom' })), 'custom ' + WAS[p] + ' new classic auto');
       is(p + "'s old ground picked since", say(Object.assign({}, old, { preset: 'custom', pv: 17 })), 'custom ' + WAS[p] + ' new classic auto'); }
+    { const s16 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign(full('gamer'), { ground: 'far1', shadows: 'full', pv: 16 })) }).GFX.get(); is('every row of a gamer saved at pv 16', OPTS.filter(k => s16[k] !== FROZEN.gamer[k]).join() + s16.preset, 'gamer'); }
+    { const W = G.PRESET_WHY || {}, words = { v2c: /near you/, lean: /with its relief/ }, sh = { near: /near shadows/, full: /full shadows/ };
+      for (const p of ['current', 'gamer']) is(p + "'s words match its rows", words[want[p]].test(W[p]) && sh[FROZEN[p].shadows].test(W[p]), true); }
     is('quick+ on gamer at pv 16', say(Object.assign(full('gamer'), { ground: 'v2b', preset: 'custom', pv: 16 })), 'custom v2b new classic auto');
-    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('lean far picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'custom far1 17'); }
+    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); if (w2.GFX.PRESETS.gamer.ground === 'far1') bad.push('far1 is the default again'); const g2 = boot(st2).GFX.get(); is('lean far picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'custom far1 17'); }
     const st = {}, w = boot(st); w.GFX.set('rockLook', 'classic'); const again = boot(st).GFX.get();
     is('classic picked in the menu, next load', again.rockLook + ' ' + again.pv, 'classic ' + w.GFX.get().pv);
     ok(!bad.length, 'DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays' + (bad.length ? ' BUT ' + bad.join(' | ') : '')); }
