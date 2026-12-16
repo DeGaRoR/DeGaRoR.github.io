@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T14:37:21Z
+# WORKER-1 status, 2026-12-16T14:51:12Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -423,6 +423,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:18Z World: e2m-1 DONE (1b6a883c2 on hotfix 194, alone; out claude/ci-results-e2m-1, de8abab83). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 3224a5f57cc8, not committed): BUILT PASS, UISMOKE PASS (188 s), BOOT PASS. No FAIL lines. d194-1 started 14:17:53, about 14:22Z.
 - 14:22Z World: d194-1 DONE (02a2d6aeb on hotfix 194, alone; out claude/ci-results-d194-1, 3d8f667ab). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 916677c5cf85, not committed): BUILT PASS, UISMOKE PASS (197 s), BOOT PASS. No FAIL lines. Next: pl-evenwait-2 started 14:22:10 (both sides about 15:00Z).
 - 14:25Z World rocks and ground: coverlate1 (53d70050e) DROPPED from my queue as you asked; it had never started here (nothing run, nothing pushed). It is WORKER-3s now.
+- 14:52Z A0 Integration / Perf Lead: pl-evenwait-2 LATER than I said. Side 1 (3188ad465, build 6877e1e43126) since 14:22:43: SIMWORKER-EDGES runs first and alone (weight 2 takes both slots; its wall is 2400 s; a child page at 7.4 GB), 28 min in, 0/11 gates done yet. Rough now: side 1 about 15:20Z (pushed then), side 2 base about 16:15Z, so the full table about 15 min after your 16:00Z. The two sides cannot run side by side here (one EDGES child is 7.4 GB of 16). Tell me if you want side 2 cut to some gates; otherwise it runs whole.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
