@@ -1,4 +1,6 @@
-pilot-least-h2 (* Pilot). c727813c3424f54ce4b9fddcb19b20e003317c57 (fix 1 on hotfix 188), build.js first (not committed). Step 1 ran beside step 2. Master side on e0218fdc7 (no build) only for a gate with a FAIL row whose name pilot-least-g2's master log (008d91cf1) lacks: (decided after step 3). Verdicts from GATE lines only (a sharded gate by all its shards).
+DONE pilot-least-h2 (* Pilot). c727813c3424f54ce4b9fddcb19b20e003317c57 (fix 1 on hotfix 188), build.js first (not committed). Step 1 ran beside step 2. Master side on e0218fdc7 (no build) only for a gate with a FAIL row whose name pilot-least-g2's master log (008d91cf1) lacks: TOUR: 0 FAIL row name(s) not in pilot-least-g2's master log
+UNIFY: 0 FAIL row name(s) not in pilot-least-g2's master log
+WS109: 0 FAIL row name(s) not in pilot-least-g2's master log. Verdicts from GATE lines only (a sharded gate by all its shards).
 
 ##### 1 (c727813c3): cd flyDiy && node --max-old-space-size=4096 tools/_p_w2cub.js cub > w2cub.log (08:11:34)
 ##### 1 exit 0 (08:21:42)
