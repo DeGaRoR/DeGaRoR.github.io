@@ -1,6 +1,6 @@
-2026-12-16T05:29:47Z
+2026-12-16T05:44:22Z
 RUNNING: tree-sheets-1 step 1 (_treesheets_check.js on N c82decb93) since 05:29:27Z
-QUEUE PLACES: 1 tree-sheets-1 (running) / 2 pavmem-2 (its ref 9926fb3b2 not on origin yet; runs at the first job boundary once it is) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 part 3 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 cabinfar-7 steps 3-4
+QUEUE PLACES: 1 tree-sheets-1 step 1 (running) / 2 a0-189a / 3 tree-sheets-1 steps 2-4 / 4 pavmem-2 (its ref 9926fb3b2 not on origin yet; runs at the first job boundary once it is) / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 part 3 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -24,6 +24,7 @@ Finished jobs:
 - cabinfar-8 (fleet fixes, acbfbfba6, committed build 1daf36caa737): alone right after cabinfar-7 step 2, before pavmem-1 runs 2-3 (a box turn waits). cabinfar-7 steps 3-4 stay at the end of the queue.
 - pl-base186-1 (* Perf Lead, ~05:05Z): runs right after cabinfar-7 step 2, ahead of cabinfar-8 (user's rule: a0- > pl-/perf- > others). Its cmd's '&&' before FRAMECOST becomes ';' as the job asks (FRAMECOST even if the first set is red).
 - 05:29Z: pavmem-2's ref 9926fb3b2 still not on origin (branch claude/pavmem-w2 absent); rather than hold the box idle, tree-sheets-1 runs now and pavmem-2 runs at the first job boundary once its ref is there (checked before tree-sheets-1, draw-who-1, progsort-p1).
+- a0-189a (* A0 Assist, ~05:35Z; a landing waits): right after tree-sheets-1 step 1 (its steps 2-4 held by wait_tree-sheets-1 until a0-189a ends).
 
 - engunits-ab-1 part 1 (f3c8796cc vs 2d66eb3ff): SELF PASS, AB 49/49 identical, COOL PASS (base+head), ENGUNITS PASS (part 2 queued)
 - defaults-g1 (39af55462, build bd965d91d252): 8 gates PASS; FRAMECOST b FAIL 17 / m 9fe29d77f FAIL 16; branch only: cub stand/draws.main 1045 (m 1044)
