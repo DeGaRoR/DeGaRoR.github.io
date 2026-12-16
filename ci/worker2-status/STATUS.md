@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 05:27Z
+# WORKER-2 status, 2026-12-16 05:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-188b**, started 05:26Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step1 running (summary rebuilt by the side pusher: the file list fixed); build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|running|5de31b73c|node 
+- **a0-188b**, started 05:26Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step2 running (summary rebuilt by the side pusher: the file list fixed); build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|1|5de31b73c|node tools/
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -354,6 +354,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-ls4 DERIVED direct: STOPPED at 05:26 at A0 Assist's word, after 586 s at list:8: NO VERDICT (stopped). The partial log is ci/a0-ls4/derived_b.log. The a0-ls4 summary is rebuilt with run_gates' table, which had come out empty, and m_TOW.log, which it had left out. TOW on m fails on the same ALTIPORT row as b.
 - a0-188b STARTED 05:26. Its own summary listed no logs (the same `set -f` fault), so a side pusher rebuilds summary.txt after each of its pushes.
 - Timing for 16:00, estimated: a0-188b about 2 h (ends about 07:30), pilot-least-g1 about 1 h, pl-fcbis-6 about 1 h (7 FRAMECOST runs). planes-dc3-1 and rodhold-1 would then run from about 09:30 to 11:30, well before 14:30, so the order stays. If anything slips past 11:00, they move up straight after the job then running, and STATUS will say so.
+- edges-hand-1: DROPPED, both steps, at its sender's word (WORKER-4 runs it). It had not started.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -370,9 +371,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 10 | deform-ws189-browser | a7d44154d |
 | 11 | deform-ws189-browser-master | c1d0e0def |
 | 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | edges-hand-1 |  |
-| 14 | edges-hand-1 |  |
-| 15 | runout-1 |  |
+| 13 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
