@@ -1,6 +1,6 @@
-2026-12-16T04:14:37Z
+2026-12-16T04:23:06Z
 RUNNING: RUNNING: cabinfar-7 step 1 (_cabinfar_check on b 6b7dcb18e, alone) since 04:12Z
-QUEUE PLACES: QUEUE PLACES: 1 cabinfar-7 step 2 (g, A0 Dylan) / 2 rockdraw-3 / 3 pavmem-1 runs 2-3 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
+QUEUE PLACES: QUEUE PLACES: 1 rockdraw-3 (A0) / 2 cabinfar-7 step 2 (g, A0 Dylan) / 3 pavmem-1 runs 2-3 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -20,6 +20,7 @@ Finished jobs:
 - cabinfar-6 step 1 done (CABINFAR FAIL (2), pushed); its steps 2-4 DROPPED: replaced by cabinfar-7 (b 6b7dcb18e build 1daf36caa737, g 07128c0f7 build a2b9cab57454, m e723d4d08). cabinfar-7 steps 1-2 after pavmem-1; steps 3-4 in arrival order (end of the queue). A0 can reorder.
 - pl-impshare-fc2 (* Perf Lead) runs before rockdraw-2: the standing rule puts pl- ids ahead of other orders (a0- first, then pl-/perf-). rockdraw-2 right after it, then pavmem-1.
 - pavmem-1: run 1 done (PAVMEM DONE meshes 44 errors 63), pushed. My script wrongly skipped runs 2-3 (it wanted the exact line 'PAVMEM DONE'); re-queued right after cabinfar-7 steps 1-2.
+- A0 directly (~04:20Z): rockdraw-3 next, before cabinfar-7 step 2. Step 1 had less than 15 min left (started 04:12Z; cabinfar-6's step 1 took 11.6 min), so rockdraw-3 runs right after it, not beside.
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
