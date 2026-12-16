@@ -1,0 +1,62 @@
+{
+ "4": {
+  "name": "Cessna 172 floats (career)",
+  "outcome": "rejected-takeoff",
+  "t": 40,
+  "phase": "STOPPED",
+  "topAgl": 0,
+  "run": null,
+  "sink": null,
+  "V": null,
+  "pastAim": null,
+  "off": null,
+  "broken": null,
+  "says": "rejected-takeoff",
+  "phases": "ROLL@0 ABORT@40 STOPPED@40"
+ },
+ "12": {
+  "name": "DC-3-alike",
+  "outcome": "completed",
+  "t": 280,
+  "phase": "STOPPED",
+  "topAgl": 306,
+  "run": 577,
+  "sink": 0.44,
+  "V": 33,
+  "pastAim": 63,
+  "off": 0.9,
+  "broken": null,
+  "says": "",
+  "phases": "ROLL@0 LIFTOFF@18 CLIMB@25 CROSSWIND@46 DOWNWIND@79 BASE@154 FINAL@193 FLARE@243 ROLLOUT@249 STOPPED@280"
+ },
+ "57": {
+  "name": "PC-6 Turbo Porter",
+  "outcome": "completed",
+  "t": 302,
+  "phase": "STOPPED",
+  "topAgl": 307,
+  "run": 304,
+  "sink": 1.41,
+  "V": 24.1,
+  "pastAim": 18,
+  "off": -0.1,
+  "broken": null,
+  "says": "",
+  "phases": "ROLL@0 LIFTOFF@7 CLIMB@12 CROSSWIND@25 DOWNWIND@68 BASE@151 FINAL@198 FLARE@274 ROLLOUT@279 STOPPED@302"
+ },
+ "58": {
+  "name": "PC-6 on Wiplines",
+  "outcome": "completed",
+  "t": 314,
+  "phase": "STOPPED",
+  "topAgl": 307,
+  "run": 496,
+  "sink": 0.37,
+  "V": 31,
+  "pastAim": 187,
+  "off": 2,
+  "broken": null,
+  "says": "",
+  "phases": "ROLL@0 LIFTOFF@12 CLIMB@18 CROSSWIND@42 DOWNWIND@81 BASE@165 FINAL@210 FLARE@275 ROLLOUT@284 STOPPED@314"
+ }
+}

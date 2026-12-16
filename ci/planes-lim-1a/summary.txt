@@ -2,6 +2,7 @@ planes-lim-1a: side a f2c8d9586, side m ca99d64c0. progress, run still going
 
 progress.txt:
   STATIC DONE
+  FLY a DONE
 
 moved.txt:
   4 Cessna 172 floats (career) mass 951.33 -> 952.43; cgX 0.6528 -> 0.6511; Vs 24.357 -> 24.367; VsFlap 20.574 -> 20.585; climb 6.508 -> 6.49; TORun 211 -> 210; LD 9.46 -> 9.45; VAppr 36.21 -> 36.22; cabH 1.45 -> 1.5103; deAppr 0.2573 -> 0.2566
@@ -45,8 +46,17 @@ moved.txt:
   LIM DONE 50
 
 == a_fly.log, last lines:
-  4 {"name":"Cessna 172 floats (career)","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 34 s
-  12 {"name":"DC-3-alike","outcome":"completed","t":281,"phase":"STOPPED","topAgl":306,"run":580,"sink":0.96,"V":33.2,"pastAim":53,"off":1.2,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@18 CLIMB@25 CROSSWIND@47 DOWNWIND@80 BASE@155 FINAL@194 FLARE@244 ROLLOUT@250 STOPPED@281"} 219 s
-  57 {"name":"PC-6 Turbo Porter","outcome":"completed","t":303,"phase":"STOPPED","topAgl":307,"run":305,"sink":1.4,"V":24.2,"pastAim":19,"off":-0.2,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@8 CLIMB@12 CROSSWIND@26 DOWNWIND@68 BASE@152 FINAL@199 FLARE@275 ROLLOUT@280 STOPPED@303"} 205 s
-  58 {"name":"PC-6 on Wiplines","outcome":"completed","t":314,"phase":"STOPPED","topAgl":307,"run":397,"sink":0.63,"V":28.5,"pastAim":122,"off":0.5,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@12 CLIMB@18 CROSSWIND@43 DOWNWIND@87 BASE@172 FINAL@222 FLARE@280 ROLLOUT@288 STOPPED@314"} 284 s
-  102 {"name":"Beaver","outcome":"completed","t":303,"phase":"STOPPED","topAgl":305,"run":217,"sink":0.86,"V":23.4,"pastAim":62,"off":0.6,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@13 CLIMB@21 CROSSWIND@47 DOWNWIND@89 BASE@173 FINAL@222 FLARE@277 ROLLOUT@284 STOPPED@303"} 245 s
+  116 {"name":"Boat lab: Pylon tractor","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 39 s
+  117 {"name":"Boat lab: Twin on the hull","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 47 s
+  118 {"name":"Boat lab: Tandem pylon push-pull","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 40 s
+  119 {"name":"Boat lab: Rod boat","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 57 s
+  120 {"name":"Boat lab: Two-step hull","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 41 s
+  121 {"name":"Boat lab: Four bare engines","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 49 s
+  122 {"name":"Boat lab: Twin-boom pusher","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 43 s
+  LIM DONE 15
+
+== m_fly.log, last lines:
+  4 {"name":"Cessna 172 floats (career)","outcome":"rejected-takeoff","t":40,"phase":"STOPPED","topAgl":0,"run":null,"sink":null,"V":null,"pastAim":null,"off":null,"broken":null,"says":"rejected-takeoff","phases":"ROLL@0 ABORT@40 STOPPED@40"} 36 s
+  12 {"name":"DC-3-alike","outcome":"completed","t":280,"phase":"STOPPED","topAgl":306,"run":577,"sink":0.44,"V":33,"pastAim":63,"off":0.9,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@18 CLIMB@25 CROSSWIND@46 DOWNWIND@79 BASE@154 FINAL@193 FLARE@243 ROLLOUT@249 STOPPED@280"} 198 s
+  57 {"name":"PC-6 Turbo Porter","outcome":"completed","t":302,"phase":"STOPPED","topAgl":307,"run":304,"sink":1.41,"V":24.1,"pastAim":18,"off":-0.1,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@7 CLIMB@12 CROSSWIND@25 DOWNWIND@68 BASE@151 FINAL@198 FLARE@274 ROLLOUT@279 STOPPED@302"} 185 s
+  58 {"name":"PC-6 on Wiplines","outcome":"completed","t":314,"phase":"STOPPED","topAgl":307,"run":496,"sink":0.37,"V":31,"pastAim":187,"off":2,"broken":null,"says":"","phases":"ROLL@0 LIFTOFF@12 CLIMB@18 CROSSWIND@42 DOWNWIND@81 BASE@165 FINAL@210 FLARE@275 ROLLOUT@284 STOPPED@314"} 293 s
