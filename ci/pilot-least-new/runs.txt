@@ -1,3 +1,4 @@
 fly_cub_w4|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4
 fly_cub_mn|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME mn_strip
 fly_c172_w8|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w8 away
+finalclear|exit 1|node --max-old-space-size=4096 tools/_finalclear_check.js --show
