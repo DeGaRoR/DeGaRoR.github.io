@@ -468,7 +468,8 @@
             const xF = Number.isFinite(n.xFace) && Math.abs(f.ch[0]) > 0.3 ? Math.max(-0.7, Math.min(-0.02, sparF + (n.xFace - f.pF[0]) / (f.ch[0] * f.chord))) : -0.08;
             for (const yk of [0.62, -0.62]) {
               const yS = yk > 0 ? yk * yU(f, xs) : -yk * yL(f, xs), yE = yk > 0 ? yk * yU(f, 0.02) : -yk * yL(f, 0.02);
-              bar(A, P(f, xs, yS), P(f, xF, yE), 0.026, 0.026, f.up, 'steel', lod ? 4 : 6);
+              // (ENGUNITS E1m: `tubes`, the engine draws its own mount to these fittings - the fittings alone here)
+              if (!n.tubes) bar(A, P(f, xs, yS), P(f, xF, yE), 0.026, 0.026, f.up, 'steel', lod ? 4 : 6);
               bar(A, P(f, xs - 0.003 / f.chord, yS - 0.03), P(f, xs - 0.003 / f.chord, yS + 0.03), 0.05, 0.006, f.ch, 'fit', 0);
             }
           }
@@ -707,10 +708,11 @@
         if (E && (E.mount === 'wing' || E.mount === 'wingTop') && Array.isArray(E.units)) {
           const half = 0.5 * Math.max(0.3, (E.spec && E.spec.fwW) || 0.45) + 0.03, an = W.anchor || {}, wf0 = W.def.parts.wf;
           const ref = wf0 && wf0.R && wf0.R.F ? W.def.nodes[wf0.R.F[0]].p : [0, 0, 0];
-          for (const u of E.units) {
+          for (const [k, u] of E.units.entries()) {
             if (!u || !u.at || Math.abs(u.at[0]) < 0.3) continue;
+            const tubes = (E.mounts || []).some(m => m.unit === k);
             const z = Math.abs(u.at[0]), xFace = Number.isFinite(u.faceZ) && an.zCab != null ? ref[0] + an.zCab + (an.dx || 0) - u.faceZ : NaN;
-            nacelles.push({ side: u.at[0] > 0 ? 'R' : 'L', z0: z - half, z1: z + half, xFace, top: E.mount === 'wingTop' });
+            nacelles.push({ side: u.at[0] > 0 ? 'R' : 'L', z0: z - half, z1: z + half, xFace, top: E.mount === 'wingTop', tubes });
           }
         }
         // the wing tanks the energy layer placed (its results: each side's span x0..x1, cage x = the body's span axis)

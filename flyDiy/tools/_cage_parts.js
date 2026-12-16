@@ -948,7 +948,7 @@ const CAGE_PARTS = [
     groups: [
       // (G2760: what the trunk leaves here is the thrust line and the mount's
       // own dials — no second 'fitted' heading under the trunk's)
-      ['thrust line & mounting', ['engOn', 'spinOn', 'engMount', 'engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engFinAt', 'engFinFwd', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair',
+      ['thrust line & mounting', ['engOn', 'spinOn', 'engMount', 'engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engFinAt', 'engFinFwd', 'engJoin', 'engJoinLen', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair', 'engPylonTube', 'engSparMount',
                   'engBlockZ', 'engBlockY', 'engTilt', 'engShaftDy', 'engPower', 'engPreset', 'engY']],   // G477: the thrust line's tilt; SPIT-SHAFT: the prop shaft's offset
       // THE STAND FIRST (2026-09-03, the user: "the stand is very important for
       // engine placement"): the mount's stand-off is the engine's fore / aft seat
@@ -1593,6 +1593,58 @@ function unitName(units, i) {
 // mounting point, simple or mirror, pusher / puller / both, what it wears, how many, type, tuning) through the editor's
 // panel provider CAGE_ENGUNIT_PANEL. refreshUnitParts(P) splices them into CAGE_PARTS and partByKey in place, so every
 // reader of the table sees them; it returns the units' signature and does nothing while it is unchanged.
+// ENGUNITS E1: A UNIT'S OWN ROWS ARE FLAT KEYS. Unit i (from the second on) may wear ITS OWN LOOK: 'eu2_own' 1, and then
+// 'eu2_<row>' stands for <row> on that unit, a row it does not carry reading Engine 1's. Flat and not a nested list: the
+// cage is saved, loaded, undone, hashed and change-tracked (CAGE_CHAIN) one key at a time, and an edit inside a nested
+// value would be seen by none of them. Every key ABSENT = the unit is Engine 1's, to the bit: no saved build holds one.
+// unitP is a unit's effective P: the shared rows with its own laid over (CAGE_CHAIN.over, so the chain records the rows
+// read and not a copy of all); with no own look it is P itself. UNIT_LOOK: the rows a unit may own - the cowl's part
+// (its size, shape, inlets, scoop, tail cone). The engine's type and its propeller stay the aeroplane's (E4 is held).
+const unitKey = (i, row) => 'eu' + (i + 1) + '_' + row;
+const UNIT_KEY_RE = /^eu(\d+)_(.+)$/;
+const unitLook = () => cagePartParams(partByKey.cowl);
+const unitOwns = (P, i) => i > 0 && !!(P && +P[unitKey(i, 'own')] > 0);
+function unitP(P, i, over) {
+  if (!unitOwns(P, i)) return P;
+  const o = {};
+  // (a stored null is the unit's own ABSENT: the row at its default or following, whatever Engine 1's is set to later)
+  for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
+  return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
+}
+// a further unit in a cowl of its own (its own look, its cowl on: Engine 1's when it does not say)
+const ownCowl = P => { for (let i = 1; i < ENG_UNITS_MAX; i++) if (unitOwns(P, i) && +unitP(P, i).cowlOn) return true; return false; };
+// "its own" starts from what is drawn now: every look row at Engine 1's value (null for one Engine 1 does not state); "same as Engine 1" drops the unit's keys
+function unitOwn(P, i, on) {
+  if (!(i > 0)) return P;
+  if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && +m[1] === i + 1) delete P[k]; } return P; }
+  P[unitKey(i, 'own')] = 1;
+  for (const row of unitLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = P[row] == null ? null : P[row];
+  return P;
+}
+
+// WHAT AN ENGINE WEARS, as one choice over the cowl's own rows (the user: "they should simply be presets in the global
+// flexible system"): read back from the rows - so it always says what is drawn - and written into them. On the body (the
+// nose, the aft bulkhead) there is a cowl or none; off it the cowl can close into a nacelle, its end shut or open to the
+// air. `pod` is the starting shape of a nacelle (the boat lab's: _cage_design.js NACELLE_POD), written only when there was
+// none before; its size is the engine's (fitNose 2 off the body: _cage_cowl.js nacelleOfEngine)
+const WEAR_KINDS = [['none', 'no cowl'], ['cowl', 'a cowl'], ['closed', 'a cowl and a nacelle, closed'], ['open', 'a cowl and a nacelle, open to the air']];
+const unitOffBody = u => !!u && !['nose', 'back'].includes(u.kind);
+function wearKind(Q, u) {
+  if (!+Q.cowlOn) return 'none';
+  if (!unitOffBody(u) || Math.round(+Q.cw_aftMode || 0) !== 1) return 'cowl';
+  return +Q.cw_inletOn ? 'open' : 'closed';
+}
+function wearWrites(Q, u, kind, pod) {
+  if (kind === 'none') return { cowlOn: 0 };
+  if (kind === 'cowl') return unitOffBody(u) ? { cowlOn: 1, cw_aftMode: 0 } : { cowlOn: 1 };
+  const was = wearKind(Q, u), o = { cowlOn: 1, cw_aftMode: 1, cw_inletOn: kind === 'open' ? 1 : 0 };
+  if (was === 'none' || was === 'cowl') Object.assign(o, pod || {}, { fitNose: 2, cw_aftMode: 1 });
+  if (kind === 'open') { o.cw_inletW = Math.max(0.5, +Q.cw_inletW || 0); o.cw_inletH = Math.max(0.5, +Q.cw_inletH || 0); }
+  return o;
+}
+// a unit's rows as a part of the column: the cowl part's table entry under the unit's key (editor.js emitPart)
+const unitPart = p => Object.assign({}, partByKey.cowl, { key: p.key, name: p.name, ofUnit: p.unit, panel: null });
+
 let unitSig = '';
 function refreshUnitParts(P) {
   const units = P && +P.engOn ? engUnitsOf(P) : [];
@@ -1623,7 +1675,9 @@ function refreshUnitParts(P) {
 const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
-              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts };
+              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts,
+              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, UNIT_KEY_RE,
+              WEAR_KINDS, wearKind, wearWrites, unitOffBody };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.CAGE_PARTS = API;
