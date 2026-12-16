@@ -22179,7 +22179,9 @@
     const lampMesh = new Set((m.lamps || []).map(l => l.mesh));
     let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
     for (const g of m.gauges) {
-      const o = g.obj; let r = 0, keep = false;
+      // (the only other code that hides a gauge's group is cockpit.js's 'skiLamp' law, the ski box's lit caps, every frame: a
+      // lamp, so kept - the cull never writes its visible. The wreck hides engines, props and legs, never a gauge)
+      const o = g.obj; let r = 0, keep = !!(g.c && g.c.law === 'skiLamp');
       if (o && o.children) for (const ch of o.children) {
         if (lampMesh.has(ch)) keep = true;
         const geo = ch.geometry; if (!geo || !geo.attributes || !geo.attributes.position) continue;
