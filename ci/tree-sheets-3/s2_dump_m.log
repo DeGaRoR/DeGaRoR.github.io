@@ -1,0 +1,4 @@
+dump_m exit 0
+  .    fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+DUMP /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_m: 54 sheets, 52599 trees 43f8fdca, 2 views x 2
