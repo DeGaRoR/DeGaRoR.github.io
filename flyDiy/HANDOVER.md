@@ -322491,6 +322491,29 @@ GATES:
 - THE WIDE ONES, on 90e51f3b2 (these sources on hotfix 190; 191 and 192 touch no src/core): WS109, STORY PASS; TOUR 7 rows, UNIFY 5, ALTIPORT 7, DESTTO 1 (store:cub), MISSIONFEAS 2 (3d):
   all live's, word for word. THE FINAL LIST on this very commit is in the ready's message. A 12 % turn tried for the STOL Cessna was never used: 6760 plans each side, 0 lines different; dropped.
 
+## READY claude/ready/names-runways-1 (World · piers, 16 Dec 2026): RUNWAY NAMES (the user, 16 Dec: "Ensure all runways have proper names."; World · piers). The 32 runways of the island each had a
+name already; what still printed ids were the texts round them. About 30 builders read through fieldName / placeWord /
+playerHangarWord now: the autopilot's circuit and taxi-in lines (43), the car's lines (vehicle_drive), the loading screen
+("laying out the world: Cabin Lake Meadow"; the yield's label stays 'strip w11', the logs and gates key on it), the hangar
+refusals (71), the acceptance rows (72_accept), the empty stand's panel and card, the story's "at HOME" (79), and every
+"CONTRACT_FIELDS' name, else the id". No id, save, log or route changes. Ridgeback is the hill, Fishing Village Strip its strip:
+eight briefs that land you there say the strip's name; the night medevac names both. Radio Jolene: wx.softStrip.1 says the old
+"Tamgas Hill strip", so radio_talk.js HELD keeps it off the air until it is recorded again (the new line: radio_bible.md);
+its two neighbours take turns. GATE NAMES: row 6 (every runway of the record is in the table, the contract fields and the
+map under one name; no id, "strip N" or duplicate: a strip new in a save goes red until it is named), row 7 (the texts above,
+any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio can play carries an old name).
+
+## HULL-OVER: THE AEROPLANE'S OWN REFLECTION ONLY WHERE WATER CAN SHOW IT (16 Dec 2026, Perf Lead, claude/ready/hullover-1)
+
+- perf-lead-hullover-1 (Perf Lead): the aeroplane's own reflection was drawn again every frame on dry land, when the land lies inside a lake's bounding box and the aeroplane is less than 200 m above the lake's level. At The Pass (177 m over a lake) that was 7.3 to 7.6 ms of the page in every frame from the pilot's seat (RTX 3080, Gamer, 5120x1440, 8 windows; 0.02 ms from outside there). Now the drawn water is asked along the line from the eye to the aeroplane, where its reflection has to lie; and an aeroplane whose mirror image is wholly behind the eye is skipped (it took the whole frame). Over water the picture is the same: the same camera, rectangle and weight. ?hullover=0 brings the old rule back. GATE HULLOVER (new).
+- On by default, like MIR-OVER (A0, 16 Dec), because no pixel changes. NOT MEASURED: the gain with this very build; the graphics card showed none when the reflection was switched off altogether.
+
+## HOTFIX 194 (16 Dec 2026, A0 · Assist): THE RUNWAY NAMES + HULL-OVER (on hotfix 193, Pilot's BOWL-LAND; build 572bc173cfa8)
+
+- Holds names-runways-1 (6200f9a86), its entry above; merged on 065eb4a71 without a conflict (both touch 43_pilot.js, the names only its spoken lines), and hullover-1 (51cabb804), its entry above too.
+- On the joint build, box: NAMES, APHONEST, PILOT (the names on BOWL-LAND, before hullover); BOOT, UISMOKE, SIMWORKER, HULLOVER, WATER, MIRROWN on the whole of it: PASS; NAMES --selftest 27 of 27. The lane's own 25 of 25 on hotfix 192.
+- Looked at in the game (RTX 3080, a visible window): the loading screen said "laying out the world: Cove Land (coarse)" and seven more strips by name; the empty stand's panel and its card said "the medium hangar at Cabin Lake Meadow"; 95 loading lines, none with a raw id. Not looked at: the hangar refusals, the car's lines and the radio.
+
 ## DEFAULTS-2 (World, 16 Dec 2026): THE PRESETS' GROUND, AND ONE TABLE THAT HOLDS EVERY DEFAULT (on hotfix 192)
 The user via A0: "Ensure that Dylan ships with updated defaults for our preset configs (current, gamer, etc.)". Proposal E2: gamer's ground goes from lean far (far1) and
 current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer full, current near); retro keeps quick+ and gets the smaller far-rock map and the simpler mud.
