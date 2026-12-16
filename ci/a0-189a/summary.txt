@@ -90,9 +90,9 @@ Every PARTS FAIL row on m, word for word:
   FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
 
 UISMOKE on m: 06:35:58Z-06:39:21Z (202.8 s), rc 0. The gate's own line: GATE UISMOKE: PASS. Log: s4_m_UISMOKE.log.
-UISMOKE by check, b against m (UISMOKE prints its checks as plain lines, no ok/FAIL rows): b printed 28 check lines in 13.6 s, all 28 word for word the same as m's first 28; then b stops (app.js:22217, the caret under 'new THREE.Sphere()', no error message, GATE UISMOKE: FAIL). m goes on with 45 more lines and ends GATE UISMOKE: PASS. The first check m prints after the 28 shared ones (none of these on b), word for word:
+UISMOKE by check, b against m (UISMOKE prints its checks as plain lines, no ok/FAIL rows): b printed 28 check lines in 13.6 s, all 28 word for word the same as m's first 28; then b stops (app.js:22217, the caret under 'new THREE.Sphere()', no error message, GATE UISMOKE: FAIL). m goes on with 44 more check lines, then GATE UISMOKE: PASS. The first check m prints after the 28 shared ones (none of these on b), word for word:
 the loading screen: 24 steps in order, lifted on frame 0
-So: on both sides: 28 check lines; only on b: the stop at app.js:22217 and its FAIL line; only on m: the 45 lines from 'the loading screen' on, and the PASS.
+So: on both sides: 28 check lines; only on b: the stop at app.js:22217 and its FAIL line; only on m: the 44 check lines from 'the loading screen' on, and the PASS.
 
 ==== s0_build_b ====
 (no gate sections: probe output, see the log)
