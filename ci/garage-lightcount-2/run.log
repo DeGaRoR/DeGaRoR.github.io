@@ -12,3 +12,7 @@ RUN 2 exit 0, 1182 s
 === CMD 2026-12-16T02:53:57Z: W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 3 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1); e=$?; cp flyDiy/lc_lamps8.log $O/; echo "RUN 3 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
 RUN 3 6740cd595 start 02:53:57: cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1
 RUN 3 exit 0, 1267 s
+=== CMD exit=0 2026-12-16T03:15:06Z
+=== CMD 2026-12-16T03:15:06Z: W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 4 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1); e=$?; cp flyDiy/lc_town.log $O/; echo "RUN 4 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
+RUN 4 f471303f2 start 03:15:06: cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1
+RUN 4 exit 0, 1331 s
