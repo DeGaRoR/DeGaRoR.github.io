@@ -1,0 +1,23 @@
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+  ok   A latent: of the 34 cards only the LS4-alike flies it (none other)
+B. THE BILL
+  ok   B the engine's row 2.6 kg (with the Pipistrel E-811 (certified): 64.6)
+  ok   B no vessel (0.0 kg), no fuel (0.0), a propeller of nothing (0 kg, 0 cr)
+  ok   B the empty mass 127.0 kg against 204.2 with the engine (the motor alone 53)
+  ok   B the bill 22082 cr against 60063 (the motor 31500)
+C. THE AIR
+  ok   C the propeller's thrust at 0 / 15 / 30 / 50 m/s: 0.00 / 0.00 / 0.00 / 0.00 N
+  ok   C the body's drag rows: cooling 0, heads 0, stacks 0 (with the engine: stacks 0.00)
+  ok   C2 standing on the ground for 2 s: no propeller strike (false), no engine seized (false), not damaged (false)
+  ok   C2 an engine that is not there is off and cannot be started (false); with the engine it runs (true)
+D. IT FLIES
+  ok   D dropped at 300 m at 1.5 Vs (19.7 m/s), hands off, 10 s: finite true, the CG at 286.0 m
+E. THE PAGE TAKES IT FOR A GLIDER (WS-057)
+  ok   E the core's genUnpowered read from 60_gen_spec.js: the sailplane true, the motorglider false
+  ok   E the trap: the sailplane's build (engOn 0, the LS4's row) counts 1 engine (the entry kept, flagged none)
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
