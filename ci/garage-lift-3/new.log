@@ -1,2 +1,3 @@
    {"name":"the boot","screenMs":55211,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":8483,"maxHeld":2,"frozenMs":17601,"frozenAfterMs":0,"frames":1201,"where":"shed"}
    links so far 436, the lift's wait {"ms":55,"links":10,"held":0,"over":0}
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[0,0,4,2,2,2,2,4,2,2,4,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":17,"wholeAfterMs":757,"maxHeld":4,"frozenMs":0,"frozenAfterMs":0,"frames":3569,"where":"shed"}
