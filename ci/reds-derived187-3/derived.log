@@ -30,3 +30,13 @@
      (737 s, peak memory 4.9 GB)
   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 8
   FAIL list:106 Spitfire (WIP)
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:10 Tiger Moth-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (299 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:10 Tiger Moth-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:9 Stearman-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (299 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:9 Stearman-alike: ok

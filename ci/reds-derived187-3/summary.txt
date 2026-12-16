@@ -9,6 +9,8 @@ verdict: (running)
 
 == the list:N name: ok lines:
     list:12 DC-3-alike: ok
+    list:10 Tiger Moth-alike: ok
+    list:9 Stearman-alike: ok
 
 == every FAIL line:
     FAIL list:106 Spitfire (WIP)
