@@ -5,3 +5,4 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 cabinfar-17 DONE: DROPPED by its owner (~15:22Z) before it started (it goes to WORKER-1). Nothing ran here.
 IT CANNOT START BY 17:00 BOX TIME (16:00Z): it came behind a0-sheets (running since 15:13Z, then FRAMECOST, WORLDRENDER, TREESHEETS ~40 min) and is placed in arrival order, after pilot-tips-b (A0's standing rule: new jobs behind unless a0- or A0 says). A0 can move it.
 
+cabinfar-17 DONE (dropped before it started)
