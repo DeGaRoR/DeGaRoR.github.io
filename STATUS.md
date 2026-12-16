@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-16T02:55:38Z
+# WORKER-1 status, 2026-12-16T03:12:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- garage-lightcount-2 since 02:13:47Z
-- last progress: 
-- gate lines so far: 0
+- a0-def1-step1 since 03:12:33Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +13,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
+- a0-def1  ref=d9c692fc7b0a97cc8f46929a56e0685ae5194d46
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
