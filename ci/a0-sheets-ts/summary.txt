@@ -1,8 +1,10 @@
-job a0-sheets-ts @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-sheets-ts @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-sheets-ts ENDED, runner's reading to follow
+a0-sheets-ts DONE: GATE TREESHEETS: PASS (exit 0), every row ok (T1-T6, P1, P1b, P2, P3, P3b, P4), no FAIL row.
+Ran directly (not through run_gates), alone, --cap 3600, 16:08:50Z-16:46:34Z (37 min 44 s) on 450540ad2 with build c5f3015efafa (not committed).
+P3 at 1541 s, P3b at 2262 s: past run_gates' 1800 s default, which is why a0-sheets' run had no verdict. No OOM kill.
 build: build c5f3015efafa (start 2026-12-16T16:08:43Z, end 2026-12-16T16:08:47Z rc=0); not committed. Run directly, not through run_gates, alone, --cap 3600.
 
 == s0_build: node flyDiy/tools/build.js 2>&1 | tail -5 | start 2026-12-16T16:08:43Z | end 2026-12-16T16:08:47Z rc=0
