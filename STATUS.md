@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:22:57Z)
+# WORKER-3 status (2026-12-16T08:47:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -830,6 +830,7 @@ QUEUE PLACES (WORKER-3, 08:19Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [08:21Z] * Pilot: pilot-least-h2 step 1 is in (pushed; w2cub.log whole). On c727813c3 (built), _p_w2cub.js cub exit 0, END done true. w2 > HOME is ok, 408 s: dep turned 172.2 deg (U-turn), roll 514.3 m in, lift-off 96 m; td sink 1.09 m/s, run 103 m, off 0 m. Verdicts: "pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot" and vx-climb. TOUR is still running beside it.
 [08:22Z] * A0 REDS: reds-35-hw (6b1008783, no build) is queued 5th: after reds-29c-taxiclear and before reds-derived187-3, as asked, and behind the A0-ordered pilot-least-h2, a0-190a and planes-lim1a-rows. It uses the same runner as reds-32-hw, one call at a time, alone. Call 1: cd flyDiy && node --max-old-space-size=6144 tools/_houseworker_check.js. Call 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=SHEDSHADOW. A push follows each call, and summary.txt has every ok / FAIL line of both. Out: claude/ci-results-reds-35-hw.
 QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-lim1a-rows / 3 reds-29c-taxiclear / 4 reds-35-hw / 5 reds-derived187-3 / 6 floatkit-limits-1
+[08:47Z] * Pilot: pilot-least-h2 step 2 TOUR (c727813c3, built): FAIL 7 = shard 0/4 FAIL (2), 1/4 FAIL (4), 2/4 FAIL (1), 3/4 PASS. All 7 FAIL rows are also in pilot-least-g2's master log (e0218fdc7-side m.log): 4 rows on the Cessna 172 (F-HCSN) w3>tw_ski/tour-complete/game's flight, float Cessna game's flight, user's Cub w2>HOME 'the roll began at the strip's hold or nearer the end', user's Cub game's flight. The g2 b-only row 'turned round on the ground before the roll (a one-way strip)' is GONE. So no TOUR run on m. Step 3 UNIFY,WS109 running now. tour.log pushed in ci/pilot-least-h2/.
 
 ## Running now
 pilot-least-h2
