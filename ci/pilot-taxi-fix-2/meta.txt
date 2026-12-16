@@ -1,0 +1,5 @@
+job: pilot-taxi-fix-2
+sha: 6d02f0685d9596ac961ea8b292606ef77b8c1e05 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+
