@@ -1,0 +1,6 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5198.0 KB), index.html (20921.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b015930c6714 (492 named inputs), 3290 ms
+=== build exit=0
+=== CMD 2026-12-16T04:16:47Z: W=$PWD; O=$W/ci/garage-cam-4; mkdir -p $O; echo "STEP 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/_rollanim_check.js > ../ci/garage-cam-4/ROLLANIM.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_rollanim_check.js > ../ci/garage-cam-4/ROLLANIM.log 2>&1); e=$?; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/ROLLANIM.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-cam-4 >/dev/null 2>&1; exit $e
+STEP 1 933ddaba1 start 04:16:47: cd flyDiy && node tools/_rollanim_check.js > ../ci/garage-cam-4/ROLLANIM.log 2>&1
+STEP 1 exit 0, 43 s | GATE ROLLANIM: PASS
