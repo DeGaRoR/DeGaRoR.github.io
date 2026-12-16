@@ -1,0 +1,1 @@
+fly_cub_w4, fly_cub_mn, fly_cub_w17: SKIPPED on the owner's ask (Pilot ~04:13Z, ~04:23Z): pilot-finals2 flies them on 24de5d1e4, the same code -> claude/ci-results-pilot-finals2

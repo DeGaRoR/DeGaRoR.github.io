@@ -1,1 +1,2 @@
 finalclear|exit 1|node --max-old-space-size=4096 tools/_finalclear_check.js --show
+DONE
