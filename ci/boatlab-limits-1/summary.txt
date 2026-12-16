@@ -1,4 +1,4 @@
-boatlab-limits-1 (* Planes · seaplanes). A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a), B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master). Side A built with tools/build.js (not committed), side B as on master; node, no time limits, two flights at a time.
+DONE boatlab-limits-1 (* Planes · seaplanes). A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a), B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master). Side A built with tools/build.js (not committed), side B as on master; node, no time limits, two flights at a time.
 hull_matrix --one prints no empty mass, CG or static margin: given here are its gross (the built mass, kg), stepDeg (the step angle behind the CG) and the settle row; every field is in the .fly.json files.
 grep -c clampAuto tools/flight_core.js: A: 6  B: 0
 Per boat: lift-off (airborne s @ Vlift) | gross | step | settle | verdict
