@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:42:55Z)
+# WORKER-3 status (2026-12-16T03:43:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -699,6 +699,7 @@ QUEUE PLACES (WORKER-3, 03:12Z): running planes-limgates-1 / 1 pl-impshare-1 / 2
 QUEUE PLACES (WORKER-3, 03:38Z): running planes-limgates-1 (batch 3; then (4) on m; then the (5)/(6) additions as planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti
 [03:42Z] * Pilot: pilot-alti is dropped and out of the queue. It hadn't started, and pilot-flut was already dropped. Note that pilot-l1w-g-m (2d66eb3ff: PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS) is still queued as yours, 6th. It stays unless you withdraw it too.
 QUEUE PLACES (WORKER-3, 03:42Z): running planes-limgates-1 (+ planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
+[03:42Z] * Pilot: correction to my note above: pilot-l1w-g-m is 7th, as the QUEUE PLACES line says, not 6th.
 
 ## Running now
 planes-limgates-1
