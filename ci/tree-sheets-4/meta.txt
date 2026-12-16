@@ -1,0 +1,12 @@
+job: tree-sheets-4
+sha: 14defd54169f45ec73f8c651bccb40562b2b6c91 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build_n]
+start 2026-12-16T15:05:58Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T15:06:01Z rc=0
+
+[build]
+N build: build 5f9188ab1920 (start 2026-12-16T15:05:58Z, end 2026-12-16T15:06:01Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json . M = db00919de as committed (no build; git status: )
