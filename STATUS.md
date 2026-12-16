@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T09:11:13Z
+2026-12-16T09:13:33Z
 RUNNING: deform-bfin-master since 08:52Z (call 1 of 7 since 08:52Z)
 QUEUE PLACES: 1 deform-bfin-master / 2 rev40-m2 / 3 reds-derived187-4 (A0 REDS; before any reds-full) / 4 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 5 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build) / 6 planes-pilot-sheet-2 (* Planes; no hurry)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-bowl7: finalclear since 09:11Z | queue after it: pilot-bowl7 rest / least-new cub w17 / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-least-new: fly_cub_w17 since 09:13Z | queue after it: pilot-bowl7 rest / least-new cub w17 / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -40,3 +40,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-bowl6 (light) done: fly_cub_w11_day|exit 0  -> claude/ci-results-pilot-bowl6
 - pl-foldwarm-5 DONE 08:49Z: ROUNDTRIP FAIL (2), same 2 rows and numbers as fw4 CAND; first-40 links 0/0/0 ok; ASSETS, PROGRAMS, MATLIB, BOOT, SHADOWSKY, HWCOV PASS -> claude/ci-results-pl-foldwarm-5
 - planes-pilot-sheet-1 DONE 08:52Z: plane_shot exit 0, probe decoded per key (ch20, ch01, ch02, ch22, ch42, remy; PNGs) -> claude/ci-results-planes-pilot-sheet-1
+- pilot-bowl7 (light) done: fly_cub_w11_day|exit 0 fly_cub_w17|exit 0 fly_beaver_w11|exit 0 finalclear|exit 1  -> claude/ci-results-pilot-bowl7
