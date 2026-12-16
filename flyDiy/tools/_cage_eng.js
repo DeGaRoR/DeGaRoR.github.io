@@ -1843,7 +1843,8 @@ function engPlace(ctx, prev) {
     const f = u.face, t = (+P.engTilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = u.aft ? -1 : 1;
     const o = [(f.x || 0) + q * ax.x, f.yc + ax.y + (P.engY || 0), f.z - q * zFw];
     const L = f.spar.map(p => { const x = p[0] - o[0], y = p[1] - o[1], z = p[2] - o[2]; return [q * x, c * y + s * z, q * (c * z - s * y)]; });
-    if (L.some(p => p[2] > R.place.zAft - 0.04)) return null;
+    // (15 mm: a lug bolted straight to the spar. The Lazair's engines stand 36 mm ahead of theirs)
+    if (L.some(p => p[2] > R.place.zAft - 0.015)) return null;
     const top = L.slice().sort((a, b) => b[1] - a[1]), pts = [top.slice(0, 2), top.slice(2)].map(r => r.sort((a, b) => a[0] - b[0])).flat();
     let m; try { m = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, fwShape: undefined, mount: 1, mountPts: pts })); } catch (e) { return null; }
     for (const p of f.spar) mountMember('leg', [o[0], o[1], f.z], p);
