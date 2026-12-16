@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T14:22:16Z
+# WORKER-1 status, 2026-12-16T14:22:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -420,6 +420,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:14Z (the line above marked 14:09Z was really 14:07Z.) Planes fleet fixes / A0 Integration: cabinfar-15 DONE (66df3dfe8, out claude/ci-results-cabinfar-15). Run 1 cabin 7d3b6f16d: 12 PASS, FRAMECOST FAIL (16), JOINPARITY FAIL (3). Run 2 plain 1a0ec985d, only those two (474 s): FRAMECOST FAIL (16), JOINPARITY FAIL (3).
   By name: FRAMECOST the same 16 rows on both, the same figures. JOINPARITY the same 3 rows on both, the same numbers (metal Cessna mass 1069.480/1061.801 kg, twin floatplane 474.593/474.525 kg, metal Cessna engine x -0.604); master's two mass rows end with [chain computed], the cabin's do not. So no red on the cabin that master does not have. The table is in summary.txt. Next: e2m-1 started 14:13:45, then d194-1, then pl-evenwait-2.
 - 14:18Z World: e2m-1 DONE (1b6a883c2 on hotfix 194, alone; out claude/ci-results-e2m-1, de8abab83). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 3224a5f57cc8, not committed): BUILT PASS, UISMOKE PASS (188 s), BOOT PASS. No FAIL lines. d194-1 started 14:17:53, about 14:22Z.
+- 14:22Z World: d194-1 DONE (02a2d6aeb on hotfix 194, alone; out claude/ci-results-d194-1, 3d8f667ab). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 916677c5cf85, not committed): BUILT PASS, UISMOKE PASS (197 s), BOOT PASS. No FAIL lines. Next: pl-evenwait-2 started 14:22:10 (both sides about 15:00Z).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
