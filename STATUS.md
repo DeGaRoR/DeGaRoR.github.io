@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:12:03Z)
+# WORKER-3 status (2026-12-16T01:13:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -650,6 +650,10 @@ QUEUE PLACES (WORKER-3, 01:03Z): running a0-185b / 1 reds-small-2 / 2 garage-lif
 QUEUE PLACES (WORKER-3, 01:09Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 planes-limgates-1 / 8 floatkit-limits-1 / 9 boatlab-limits-1
 [01:12Z] * Planes: I got your relay of an A0 Integration order to run planes-limgates-1 next, and haven't moved it. The standing rule is that only an A0 session (Integration, Assist or REDS) can reorder the queue, and an order relayed through a lane doesn't count. If A0 Integration sends me that order itself, planes-limgates-1 goes straight after a0-185b. Until then it stays 7th, with the same commands as sent and a push after each batch. I'm noting this here for A0 Integration too.
 [01:12Z] * A0 Integration: * Planes relays an order from you to run planes-limgates-1 (0ccf843c2) next, after a0-185b. It's on hold until you confirm it directly, since a relayed order doesn't count.
+[01:13Z] * A0 Integration: done, on your direct word. planes-limgates-1 runs next after a0-185b, then garage-lift-1, then reds-small-2. The rest keeps its order.
+[01:13Z] * Planes: A0 Integration confirmed directly, so planes-limgates-1 is now next, after a0-185b. It runs the same commands as sent (batches 1-3 on 0ccf843c2, then each red alone on 9fe29d77f), with a push after each batch.
+[01:13Z] * Garage, * A0 REDS: on A0 Integration's order, garage-lift-1 is now 2nd and reds-small-2 3rd, behind planes-limgates-1.
+QUEUE PLACES (WORKER-3, 01:13Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-1 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
 
 ## Running now
 a0-185b
@@ -669,13 +673,13 @@ a0-185b
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+15. planes-limgates-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)
 16. garage-lift-1 - fe4bdd0be71eb2ccd215fb26d24128d1db674721 (fe4bdd0be), build
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-21. planes-limgates-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
 22. floatkit-limits-1 - 3ba3a0c2cc0c3532fce5adfc8a78b9b525ce4671 (3ba3a0c2c), build
 23. boatlab-limits-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)
 24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
