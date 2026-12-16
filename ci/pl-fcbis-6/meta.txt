@@ -1,0 +1,4 @@
+job: pl-fcbis-6 (Perf Lead, the FRAMECOST garage bisect, step 3; replaces pl-fcbis-5, which never ran): seven refs, each alone after 20 s with no node or chrome, each in a worktree of its own apart from the queue (wt-b2, wt-m5, wt-gis in turn, reset and cleaned before each ref), nothing committed
+CMD (each): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=FRAMECOST as sent, plus --verbose (it only prints the full table when the gate passes; it measures nothing else); cap 2400 s (a cut = NO VERDICT (cut))
+node v22.23.5; nproc 4
+65bfca70b in /workspace/wt-b2: hotfix 122-125 (built), start 2026-12-16T09:27:29Z
