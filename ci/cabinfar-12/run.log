@@ -1,3 +1,15 @@
+################ p_drop4 ################
+start 2026-12-16T10:59:51Z
+cmd: cd flyDiy && timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js drop4; echo "probe drop4 exit $? (124 = the 25 min limit)"
+end 2026-12-16T11:07:10Z rc=0
+
+== drop4 builds/candidates/pc6_drafting_2026-11-11.json
+frame 0 t 0.00 cracks drawn 0 (the game's own 0), 0 broken, yields:dents 0:0
+no crack within 600 frames
+flight over: false; page errors other than bakes: 0
+PROBE drop4: most cracks 0, at the end 0, none vanished
+probe drop4 exit 0 (124 = the 25 min limit)
+
 ################ r1_pc6 ################
 start 2026-12-16T10:35:02Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/candidates/pc6_drafting_2026-11-11.json

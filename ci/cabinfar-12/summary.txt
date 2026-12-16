@@ -1,4 +1,4 @@
-job cabinfar-12 @ d713b5bb4fb7a36932e2ff61df5f89013f21dadc — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job cabinfar-12 @ d713b5bb4fb7a36932e2ff61df5f89013f21dadc — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -21,12 +21,24 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== p_drop4: cd flyDiy && timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js drop4; echo "probe drop4 exit $? (124 = the 25 min limit)" | start 2026-12-16T10:59:51Z | end 2026-12-16T11:07:10Z rc=0
+the gates' own lines:
+      NONE
+
 == r1_pc6: every line naming C5, word for word:
 ok   C5 pc6_drafting_2026-11-11 the glass mark put on while simple: the crack block the same ON and OFF | ON point 1973 uCrackN=1 uCrackP=2.8424165825951045e-14,-2.5111889839172363,0.6143986582756042,1;0,0,0,0;0,0,0,0;0,0,0,0 uCra, from the cockpit uCrackN=0 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 2594:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 2594:0) | OFF point 1973 the same blocks
 
 == r2_default: every line naming C5, word for word:
 ok   C5 cub_2026-09-20_corrected the glass mark put on while simple: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=1.6747268253774172e-18,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2700 the same blocks
 ok   C5 cessna172r_2026-11-08 the glass mark put on while simple: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.7918710359426987e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2345 the same blocks
+
+== p_drop4: the PROBE lines, every VANISHED line, the exit line, word for word:
+PROBE drop4: most cracks 0, at the end 0, none vanished
+probe drop4 exit 0 (124 = the 25 min limit)
+   first lines with Error/throw, if any:
+
+==== p_drop4 ====
+(no gate sections: probe output, see the log)
 
 ==== r1_pc6 ====
 (no gate sections: probe output, see the log)
