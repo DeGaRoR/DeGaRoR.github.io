@@ -1,0 +1,31 @@
+tools/flight_core.js (5199.8 KB), index.html (20926.9 KB), dev.html (151.2 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 81bd48b0a109 (492 named inputs), 2203 ms
+[run_gates] 0/1 jobs done · running MISSIONFEAS 30 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 60 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 90 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 120 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 150 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 180 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 210 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 240 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 270 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 300 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 330 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 360 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 390 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 420 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 450 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 480 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 510 s
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+  (533 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MISSIONFEAS FAIL   533.8 s
+total            533.8 s
+wall             533.8 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
