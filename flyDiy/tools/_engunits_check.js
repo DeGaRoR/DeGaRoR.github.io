@@ -217,6 +217,37 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   check(!Object.keys(plain).some(k => PT.UNIT_KEY_RE.test(k)), '4b a build whose units share the cowl saves no unit key');
 }
 
+// ---- 4c (E1) ...and as the game builds it: a push-pull through the load chain (one build each, cached by content) --------
+{
+  const probe = path.join(os.tmpdir(), 'engunits_probe_' + process.pid + '.js'), was = process.env.FLYDIY_JOIN_PROBE;
+  fs.writeFileSync(probe, `var B=new THREE.Box3(),s=window.CAGE_COWL_SHELLS||[];window.__scene.updateMatrixWorld(true);
+    return s.map(function(c){B.setFromObject(c);var r=function(v){return Math.round(v*1e4)/1e4};return {name:c.name,at:[B.min.x,B.min.y,B.min.z,B.max.x,B.max.y,B.max.z].map(r)}});`);
+  process.env.FLYDIY_JOIN_PROBE = probe;
+  const LB = require(path.join(T, '_load_build.js'));
+  const go = rows => {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'bugReports', 'cessnaFloatsWOrks.json'), 'utf8')), sp = j.spec || j;
+    sp.cage = Object.assign({}, sp.cage, { engMount: 4, cowlOn: 1 }, rows);
+    try { const r = LB.loadBuild(j); return { S: r.probe || [], c: r.spec.cooling || {}, err: (r.errors || []).join(' | ') }; } catch (e) { return { S: [], c: {}, err: String(e.message || e).slice(0, 200) }; }
+  };
+  const same = go({}), short = go({ eu2_own: 1, eu2_fitNose: 0, eu2_cw_cowlLen: 0.35 }), none = go({ eu2_own: 1, eu2_cowlOn: 0 }),
+        alone = go({ cowlOn: 0, eu2_own: 1, eu2_cowlOn: 1 }), bare = go({ cowlOn: 0 });
+  const u = (r, i) => ((r.c.units || [])[i] || {}), at = (r, i) => JSON.stringify((r.S[i] || {}).at), say = r => r.S.map(x => (x.name || 'shared') + ' ' + x.at).join(' ; ') + ' / ' + JSON.stringify(r.c.units) + ' ' + r.err;
+  check(same.S.length === 2 && !same.S.some(x => x.name) && !u(same, 1).own, '4c one cowl for both engines: two shells, neither its own', say(same));
+  check(short.S.length === 2 && short.S[1].name === 'edCowlU1' && at(short, 0) === at(same, 0) && at(short, 1) !== at(same, 1) && !!u(short, 1).own,
+    '4c Engine 2 in its own cowl: its shell changes, Engine 1\'s does not move, its openings are its own', say(short));
+  check(none.S.length === 1 && at(none, 0) === at(same, 0) && u(none, 1).bare === 1 && !u(none, 0).bare, '4c Engine 2 bare beside a cowled Engine 1', say(none));
+  check(alone.S.length === 1 && alone.S[0].name === 'edCowlU1' && u(alone, 0).bare === 1 && !!u(alone, 1).own, '4c Engine 2 cowled beside a bare Engine 1', say(alone));
+  check(bare.S.length === 0 && !bare.c.units, '4c neither: no shell', say(bare));
+  const CO = require(path.join(T, 'flight_core.js')).genCoolOpen;
+  if (check(typeof CO === 'function', '4c the core says which way an engine is cooled (genCoolOpen)')) {
+    const E = { engines: [{}, {}], engAt: [{ mount: 'nose' }, { mount: 'pusher', pushes: true }], cage: { cowlOn: 0 },
+                cooling: { face: 0, scoop: 0, exit: 0, gills: 0, nacInlet: 0, headsOut: 0.1, headsAll: 0.1, units: [{ bare: 1 }, { own: { face: 0.02, exit: 0.03 } }] } };
+    check(CO(E, 0).kind === 'bare' && CO(E, 1).kind !== 'bare' && CO(E, 1).inA > 0, '4c ...and cools the cowled one through its own openings', CO(E, 0).kind + ' ' + CO(E, 1).kind);
+  }
+  if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
+  try { fs.unlinkSync(probe); } catch (e) {}
+}
+
 // ---- 5 the official cards, A/B ------------------------------------------------------------------------------------
 (async () => {
 if (NO_AB) console.log('SKIP 5 the official cards A/B (--no-ab)');
