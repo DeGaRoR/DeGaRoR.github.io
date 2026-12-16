@@ -1,0 +1,36 @@
+ROUNDTRIP FAIL rows by check name, b = bd4207c2b (light-slots-12, built here) vs m = 008d91cf1 (master, hotfix 186). Rows are matched by name with the numbers blanked; every row's text is shown word for word from its log where the two sides differ.
+b: GATE ROUNDTRIP: FAIL (5)
+m: GATE ROUNDTRIP: FAIL (7)
+
+-- ROUNDTRIP FAIL rows by name (numbers blanked to match; # = a number): b 5 rows, m 7 rows
+-- on BOTH (3 names)
+  roll-out # with no change runs NO step and links nothing
+      b: roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      b: roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      m: roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+      m: roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  the first # frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)   (the same text and numbers)
+  no background loading in flight: the first # frames after roll-outs # and # upload under # MB of buffers
+      b: no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+      m: no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+-- b ONLY (0 names)
+-- m ONLY (1 names)
+  roll-out # after the boot runs NO step and links nothing  (x2)
+      m: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      m: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+
+# every FAIL row of b, word for word
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+# every FAIL row of m, word for word
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
