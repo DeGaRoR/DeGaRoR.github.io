@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 11:56Z
+# WORKER-2 status, 2026-12-16 12:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -444,20 +444,22 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - The queue now: pilot-set, then pl-hullover-1 (* Perf Lead, a landing today), then planes-genfuel-a, genfuel-m, skid-spec, sheets-1, the deform pair, runout-1, reds-derived187-2, ground-refine-1, cess-history-1, then onelimit-1 with rodshake-1 inside it (last).
 - DROPPED ground-refine-1 and cess-history-1: * World · map reds withdrew them (neither had started; they run on the box now).
 - DROPPED pl-hullover-1: * Perf Lead moved it to WORKER-1 (it had not started). After pilot-set comes the planes-genfuel-a rerun.
+- 12:00 QUEUED cabinfar-16 (* Planes · fleet fixes; A0 lands it at 16:30Z). It runs ALONE right after pilot-set (about 12:15Z), ahead of the genfuel-a rerun. A first push says so (b6ea5f37f).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-genfuel-m | 6d7c163e4 |
-| 2 | planes-skid-spec | 405838147 |
-| 3 | planes-sheets-1 |  |
-| 4 | deform-ws189-browser | a7d44154d |
+| 1 | cabinfar-16 |  |
+| 2 | planes-genfuel-m | 6d7c163e4 |
+| 3 | planes-skid-spec | 405838147 |
+| 4 | planes-sheets-1 |  |
 | 5 | deform-ws189-browser | a7d44154d |
-| 6 | deform-ws189-browser-master | c1d0e0def |
+| 6 | deform-ws189-browser | a7d44154d |
 | 7 | deform-ws189-browser-master | c1d0e0def |
-| 8 | onelimit-1 |  |
-| 9 | runout-1 |  |
-| 10 | reds-derived187-2 |  |
+| 8 | deform-ws189-browser-master | c1d0e0def |
+| 9 | onelimit-1 |  |
+| 10 | runout-1 |  |
+| 11 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
