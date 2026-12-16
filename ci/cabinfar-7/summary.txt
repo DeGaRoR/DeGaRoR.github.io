@@ -1,4 +1,4 @@
-job cabinfar-7 @ 6b7dcb18e6722e64e0dd73ab132775a34332bf82 — PARTIAL: steps 1-2 done; steps 3-4: 1 of 15 gates ended (auto-pushed as each ends)
+job cabinfar-7 @ 6b7dcb18e6722e64e0dd73ab132775a34332bf82 — PARTIAL: steps 1-2 done; steps 3-4: 2 of 15 gates ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -58,6 +58,13 @@ GATE JOINPARITY: 4 FAIL
 == s3_b_JOIN: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=JOIN | start 2026-12-16T06:39:25Z | end 2026-12-16T06:45:16Z rc=0
 the gate's own line: GATE JOIN: PASS
 
+== s3_b_JOINPARITY: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=JOINPARITY | start 2026-12-16T06:45:18Z | end 2026-12-16T06:47:49Z rc=1
+the gate's own line: GATE JOINPARITY: 4 FAIL
+   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+   FAIL no tool flies a validated build raw: _walkskip_check.js
+
 ==== s1_cabinfar ====
 (no gate sections: probe output, see the log)
 
@@ -99,4 +106,17 @@ GATE JOINPARITY: 4 FAIL
 JOIN           PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== s3_b_JOINPARITY ====
+JOINPARITY     NO VERDICT   ((exit code 1))
+
+counts: PASS 0, FAIL 0, NO VERDICT 1, SKIP 0, total 1
+
+---- JOINPARITY (NO VERDICT): every line with FAIL, word for word ----
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+FAIL no tool flies a validated build raw: _walkskip_check.js
+GATE JOINPARITY: 4 FAIL
 
