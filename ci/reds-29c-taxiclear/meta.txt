@@ -1,0 +1,9 @@
+note: * A0 REDS (at A0 Integration's ask). Heavy: run alone. TAXICLEAR is shardAlone on b0ede3277: 4 shards one after the other at --jobs=1. FAIL rows 1, 11b, 11c expected (as on master).
+job: reds-29c-taxiclear
+ref: b0ede3277530386a1cedf312131653c107c24416
+sha: b0ede3277530386a1cedf312131653c107c24416
+start: 2026-12-16T09:20:30Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/recount.sh reds-29c-taxiclear
+out: claude/ci-results-reds-29c-taxiclear (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
