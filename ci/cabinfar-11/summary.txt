@@ -1,11 +1,13 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 19 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 20 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-cabinfar-11 PARTIAL: steps 1-2 ENDED 09:33:09Z (pushed as each ended). Step 1: jodel PASS, default (C172) FAIL (1) [C8], pc6 FAIL (1) [C5], beaver PASS. Step 2: GAUGECULL, JOIN, PROGRAMS, DASH, PANEL, GFX, UISMOKE, BOOT, COOL, DMGINST PASS; FRAMECOST FAIL (16); JOINPARITY "4 FAIL". From each gate's own line. Now: the _b run(s) (15dcb180a's check: C172; PC-6 not again: its red is C5, not C8), then step 3 (counts). DONE goes on this line when all have ended.
+DONE: cabinfar-11, all three steps ended (10:04:51Z). Step 1: jodel PASS, default (C172) FAIL (1) [C8], pc6 FAIL (1) [C5], beaver PASS. Step 2: GAUGECULL, JOIN, PROGRAMS, DASH, PANEL, GFX, UISMOKE, BOOT, COOL, DMGINST PASS; FRAMECOST FAIL (16); JOINPARITY "4 FAIL". The added run (15dcb180a's check, C172): GATE CABINFAR: PASS (pc6 not run again: its red is C5; beaver passed). Step 3: the five counts all exit 0, none threw. From each gate's own line. BUILD ID c94b673d14c5 (442f28fc5 + build, uncommitted).
 Ref 442f28fc57e280fb3f31febda74e99023e1932b0 (claude/planes-cabinfar-188) + cd flyDiy && node tools/build.js (08:27:16Z-08:27:19Z rc 0), NOT committed: BUILD ID c94b673d14c5 (committed files were 497b2478f8d9; the build changed dev.html, index.html, sw.js, version.json).
 Step 1: the four _cabinfar_check.js runs (jodel, default, pc6, beaver), one after the other; step 2: the 12 gates, each in its own run_gates call (--no-build --jobs=2) so each is pushed as it ends; step 3: the five counts as in cabindraws-6. No master side (as asked).
 READING NOTE: JOINPARITY prints its verdict as 'GATE JOINPARITY: 4 FAIL' (not in run_gates' 'FAIL (n)' form), so this runner's per-batch table below labels it 'NO VERDICT ((exit code 1))'. The gate's own line is the verdict: 4 FAIL, every row quoted in these notes.
+
+Step 3: from flyDiy/, one after the other, alone, each node --max-old-space-size=6144 tools/cabin_draws.js --build <card> --out <name>.json > <name>.log 2>&1, exactly as cabindraws-6 (the same wrapper, cd6_cmd.sh; times in s3_counts.log). The five JSON and their logs are in ci/cabinfar-11/out/, whole. After the _b run the check file was put back to 442f28fc5's (git status then: only the built files), so step 3 ran on 442f28fc5 + build as it is.
 
 == s0_build: cd flyDiy && node tools/build.js | start 2026-12-16T08:27:16Z | end 2026-12-16T08:27:19Z rc=0
 the gates' own lines:
