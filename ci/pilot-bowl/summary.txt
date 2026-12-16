@@ -1,0 +1,4 @@
+pilot-bowl — WORKER-4 — DONE
+ref 740fd7dcf898a5c1e11fc9fa036be6d7cfd2830d, built here (build exit 0, not committed)
+cmd (flyDiy/): node --max-old-space-size=4096 tools/_p_bowl.js > bowl.log 2>&1   -> exit 0 (04:07:50Z), 24 lines
+no GATE line (terrain only). Read bowl.log itself.
