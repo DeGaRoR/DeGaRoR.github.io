@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 03:23Z
+# WORKER-2 status, 2026-12-16 03:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **pc6-water-1**, started 02:57Z: pc6-water-1: IN PROGRESS (B_day); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a, built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto tools/flight_core.js = 0; HEAD {"build":"
+- **a0-ls4**, started 03:45Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -316,32 +316,34 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:46Z Queued pc6-water-1 (Planes · seaplanes, a flight A0 asked for; A 7cdaea7e5 built here, B master 9fe29d77f) after the running planes-lim-1a, ahead of planes-genfuel-a, alone (one lane). Trial on B first (--max 60); if it prints no HEAD and LEG line the job pauses for a probe fix (copy only), then A and B, day and calm, uncut.
 - 02:49Z pl-linkearly-1 WITHDRAWN unrun by Perf Lead (the switch won't become a ready). pl-fcbis-6 stays.
 - 03:23Z Queued planes-band-1 (Planes; b 726288ccb, m 9fe29d77f, both built here) after pc6-water-1, before planes-genfuel-a. The --write baseline stays in the worktree and is copied out as b_realband_baseline.json; nothing committed.
+- 03:46Z a0-ls4 (A0 Assist, a landing waits; b 046fd8a8b, m e723d4d08 hotfix 185) STARTED 03:45:44, alone. planes-genfuel-a's third attempt was only 5 min in, so it was STOPPED (NO VERDICT, cut3_run.log) and reruns right after a0-ls4, rather than make the landing wait about 2 h. Steps 1-3 on b, push after each; reds alone on m. A cut shard is rerun directly with no timer.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-band-1 |  |
-| 2 | planes-genfuel-a | e4c594cb2 |
-| 3 | planes-genfuel-m | 6d7c163e4 |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-sheets-1 |  |
-| 6 | pl-fcbis-6 |  |
+| 1 | planes-genfuel-a | e4c594cb2 |
+| 2 | planes-genfuel-m | 6d7c163e4 |
+| 3 | planes-skid-spec | 405838147 |
+| 4 | planes-sheets-1 |  |
+| 5 | pl-fcbis-6 |  |
+| 6 | deform-ws189-browser | a7d44154d |
 | 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser | a7d44154d |
+| 8 | deform-ws189-browser-master | c1d0e0def |
 | 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | deform-ws189-browser-master | c1d0e0def |
+| 10 | pilot-l1w-g-b | 30025bb4c |
 | 11 | pilot-l1w-g-b | 30025bb4c |
-| 12 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-band-1 | 03:40 | end | planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); both built here. done; b_realband_baseline.json: copied from b's tools/realband_baseline.json after (2) (never committed) |
+| pc6-water-1 | 03:29 | end | DONE pc6-water-1; A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a, built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto tools/flight_core.js = 0; HEAD {"build":"pc6_floats_2026-11-13.json","order":"SEA,SEA","day":"game","mass":2101,"fuelL":492,"Vs":26.46,"VsFlap":26.46,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":true}; LEG {"build":"pc6_floats_2026-11-13.json","orde |
 | pl-linkearly-1 | 02:49 | dropped |  |
 | planes-lim-1a | 02:57 | end | planes-lim-1a: side a f2c8d9586, side m ca99d64c0. done; progress.txt:; moved.txt: |
 | planes-lim-2 | 01:32 | dropped |  |
 | planes-lim-1 | 01:32 | end | planes-lim-1: side a 9642fc0de, side m 25a898def. done; progress.txt:; moved.txt: |
 | stones1 | 01:02 | dropped |  |
-| planes-genfuel-a | 01:04 | stopped |  |
+| planes-genfuel-a | 03:46 | stopped |  |
 | planes-limits | 00:05 | end |  |
 | a0-184d | 22:01 | dropped |  |
 | simw-drift-1 | 21:45 | dropped |  |
