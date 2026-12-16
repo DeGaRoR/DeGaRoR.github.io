@@ -457,7 +457,9 @@
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     // (retro's ground: quick+ - the user via A0, 16 Dec; plain since 4 Dec)
     retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
-    current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (current's ground: textured with the ponds too, from lean - proposal E2, A0 16 Dec on Perf Lead's figures: lean here would look richer than gamer above
+    //  it. Standing at Plateau Wild Strip, 1440p 22.0 -> 19.6 ms a frame, 1080p 18.1 -> 16.6)
+    current: Object.assign({ ground: 'v2c',   scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     // (gamer's ground: textured, from lean far - DEFAULTS-2, proposal E, A0 16 Dec under the user's 'updated defaults for our preset configs': one texture a
     //  terrain type near you, the bog's ponds drawn since WS-364, the full shadows kept; the ground's relief is not drawn. 3080, 5K, Plateau Wild Strip's
     //  approach at 60 m: 25.2 ms a frame against lean's 31.1)
