@@ -1,8 +1,8 @@
-pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. m store:cub running
+pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. m store:cub
 
 build b|0|c727813c3|node tools/build.js (in flyDiy)
 b store:cub|exit 1|c727813c3|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
-m store:cub|running|e0218fdc7|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
+m store:cub|exit 1|e0218fdc7|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
 
 == DESTTO_storecub.log (store:cub alone, directly, repo root, no timer):
     store:cub: 1 failed (162 s)
@@ -10,3 +10,10 @@ m store:cub|running|e0218fdc7|node --max-old-space-size=4096 flyDiy/tools/_destt
     DESTTO: 1 failure(s), 162 s
     GATE DESTTO: FAIL
     (===== EXIT 1 2026-12-16T08:11:01Z)
+
+== m/DESTTO_storecub.log (store:cub alone, directly, repo root, no timer):
+    store:cub: 1 failed (167 s)
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+    DESTTO: 1 failure(s), 167 s
+    GATE DESTTO: FAIL
+    (===== EXIT 1 2026-12-16T08:13:59Z)
