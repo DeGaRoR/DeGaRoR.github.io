@@ -1,7 +1,7 @@
 job: pilot-bowl-g1-w5
 sha: 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-16T10:25:42Z
@@ -11,4 +11,5 @@ end 2026-12-16T10:25:45Z rc=0
 [s1_tour]
 start 2026-12-16T10:25:46Z
 cmd: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR
+end 2026-12-16T11:16:55Z rc=1
 
