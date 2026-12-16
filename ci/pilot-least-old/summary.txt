@@ -1,0 +1,37 @@
+pilot-least-old — WORKER-4 — DONE (Pilot). sha 665412f9400b0525c41099661f2cb87e2488249e; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane.
+
+finalclear: (flyDiy/) node --max-old-space-size=4096 tools/_finalclear_check.js --show  -> exit 1
+  GATE FINALCLEAR: FAIL (26)
+  FAIL rows, word for word:
+    FAIL A mn_strip Copperhead Mine Street cub: the planned final 2 m over the ground and the trees  (lowest -96 m, 650 m out of a 1952 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 25.7 deg, climb-out 9.3%, one-way)
+    FAIL A w4 Mountainside Strip cub: the planned final 2 m over the ground and the trees  (lowest -16 m, 950 m out of a 1448 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, downhill -21.1%, approach needs 10.4 deg, climb-out 9.5%, one-way)
+    FAIL A w11 Cabin Lake Meadow cub: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 2588 m final at 6.0 deg, way -1, wind 8 kt / 0; wind 4.7, downhill -5.0%, approach needs 20.5 deg, go-around needs 13.9% climb)
+    FAIL A w17 Barely A Strip cub: the planned final 2 m over the ground and the trees  (lowest -409 m, 1000 m out of a 2588 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -19.0%, approach needs 30.8 deg, climb-out 7.6% turning left)
+    FAIL A w8 Hiking Strip c172: the planned final 2 m over the ground and the trees  (lowest -58 m, 975 m out of a 1573 m final at 6.0 deg, way -1, wind 8 kt / 0; wind 4.3, approach needs 10.1 deg, climb-out 4.9%)
+    FAIL B w8 c172: never the way into the ground while the other is clear  (way 1 14 m, 100 m out, way -1 -58 m, 975 m out)
+    FAIL A w8 Hiking Strip jodel: the planned final 2 m over the ground and the trees  (lowest -56 m, 975 m out of a 2581 m final at 6.0 deg, way -1, wind 8 kt / 0; wind 4.3, approach needs 10.1 deg, climb-out 4.9%)
+    FAIL B w8 jodel: never the way into the ground while the other is clear  (way 1 13 m, 100 m out, way -1 -56 m, 975 m out)
+    FAIL A w11 Cabin Lake Meadow jodel: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 3085 m final at 6.0 deg, way -1, wind 8 kt / 0; wind 4.7, downhill -5.0%, approach needs 20.5 deg, go-around needs 13.9% climb)
+    FAIL A w17 Barely A Strip jodel: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1922 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A mn_strip Copperhead Mine Street stol: the planned final 2 m over the ground and the trees  (lowest -97 m, 650 m out of a 1659 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 25.7 deg, climb-out 9.3%, one-way)
+    FAIL A w11 Cabin Lake Meadow stol: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3462 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w13 Bear Hilltop stol: the planned final 2 m over the ground and the trees  (lowest -4 m, 200 m out of a 1448 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, approach needs 7.5 deg, climb-out 11.6%, one-way)
+    FAIL A w17 Barely A Strip stol: the planned final 2 m over the ground and the trees  (lowest -31 m, 650 m out of a 1162 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 191 m run, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A mn_strip Copperhead Mine Street chinook: the planned final 2 m over the ground and the trees  (lowest -96 m, 650 m out of a 1926 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 25.7 deg, climb-out 9.3%, one-way)
+    FAIL A w4 Mountainside Strip chinook: the planned final 2 m over the ground and the trees  (lowest -16 m, 950 m out of a 1448 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, downhill -21.1%, approach needs 10.4 deg, climb-out 9.5%, one-way)
+    FAIL A w8 Hiking Strip chinook: the planned final 2 m over the ground and the trees  (lowest -56 m, 975 m out of a 2224 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, approach needs 10.1 deg)
+    FAIL B w8 chinook: never the way into the ground while the other is clear  (way 1 11 m, 100 m out, way -1 -56 m, 975 m out)
+    FAIL A w11 Cabin Lake Meadow chinook: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 2844 m final at 6.0 deg, way -1, wind 8 kt / 0; wind 4.7, downhill -5.0%, approach needs 20.5 deg, go-around needs 13.9% climb)
+    FAIL A w17 Barely A Strip chinook: the planned final 2 m over the ground and the trees  (lowest -409 m, 1000 m out of a 2844 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -19.0%, approach needs 30.8 deg, climb-out 7.6% turning left)
+    FAIL A mn_strip Copperhead Mine Street beaver: the planned final 2 m over the ground and the trees  (lowest -96 m, 650 m out of a 1552 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 25.7 deg, climb-out 9.3%, one-way)
+    FAIL A w11 Cabin Lake Meadow beaver: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3659 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 235 m for a 212 m run, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w17 Barely A Strip beaver: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1189 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 212 m run, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A mn_strip Copperhead Mine Street rufus: the planned final 2 m over the ground and the trees  (lowest -97 m, 650 m out of a 1926 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 25.7 deg, one-way)
+    FAIL A w11 Cabin Lake Meadow rufus: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 2217 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -5.0%, approach needs 20.5 deg, climb-out 13.9% turning right)
+    FAIL A w17 Barely A Strip rufus: the planned final 2 m over the ground and the trees  (lowest -409 m, 1000 m out of a 2217 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -19.0%, approach needs 30.8 deg)
+
+NOT RUN:
+  fly_c172_w8: DROPPED by the owner (Pilot ~05:31Z; pilot-w8-probe flies c172 to w8)
+  fly_cub_w4, fly_cub_mn, fly_cub_w17: SKIPPED on the owner's ask (Pilot ~04:13Z, ~04:23Z): pilot-finals2 flies them on 24de5d1e4, the same code -> claude/ci-results-pilot-finals2
+
+Full logs: build.log, finalclear.log; DROPPED.txt; SKIPPED.txt; meta.txt; runs.txt.
