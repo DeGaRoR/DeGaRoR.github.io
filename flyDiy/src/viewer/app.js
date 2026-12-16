@@ -1318,7 +1318,8 @@
   function probeLightPadding(subjects) {
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
-    const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
+    const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene) && !/[?&]cubepad=1(&|$)/.test(location.search);   // ?cubepad=1 (the PROBE's arm, with probepad=1: the cube keeps the stand-ins, so its lights count as the room's)
+   
     if (aside) hangarScene.remove(sg0);
     const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
     if (!enabled || craftInProbe || !hangarScene) return back;

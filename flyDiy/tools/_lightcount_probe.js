@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// _lightcount_probe.js [--query=<extra>] [--town] - a PROBE, never lands (A0 16 Dec): how many LIGHT SETUPS a session links its
+// _lightcount_probe.js [--query=<extra>] [--town] [--visit: stop after the visit] - a PROBE, never lands (A0 16 Dec): how many LIGHT SETUPS a session links its
 // programs for, per scene, and how many characters of shader text. The page in node (tools/_page_node.js), the visit A0 named:
 // the garage (the Cessna), the Cub opened, the interior view, a Cessna with its flood lamp alone opened, roll-out, 90 frames of
 // flight, back, the Cub opened again, roll-out; then every other path of LIGHT-SLOTS-STUDY.md part 2, each a stage of its own:
@@ -51,6 +51,7 @@ const M = n => (n / 1e6).toFixed(2) + ' M';
   stage = 'the Cub opened again'; W.GARAGE_SPEC.openListed(CUB); await P.until(() => false, 25000);
   stage = 'roll-out 2'; await trip('bGo', 'rollout');
   report('THE VISIT (garage, two planes, roll-out, back, a plane, roll-out)');
+  if (process.argv.includes('--visit')) { const T = {}; for (const e of REC) { const t = T[e.stage] || (T[e.stage] = { n: 0, c: 0 }); t.n++; t.c += e.chars; } console.log('## by stage'); for (const k in T) console.log('   ' + k + ': ' + T[k].n + ' programs, ' + M(T[k].c)); for (const l of NEWS) console.log('   ' + l.slice(0, 600)); console.log('LIGHTCOUNT PROBE: the visit done; page errors ' + P.errors.filter(e => /^(script |timer: |frame: )/.test(e)).length); process.exit(0); }
   const FP = W.FLIGHT_PROBE, step = async (name, f) => { stage = name; const n0 = REC.length; try { await f(); } catch (e) { console.log('  !! ' + name + ': ' + String(e && e.stack || e).slice(0, 300)); } console.log('-- ' + name + ': ' + (REC.length - n0) + ' programs, ' + M(REC.slice(n0).reduce((a, e) => a + e.chars, 0))); };
   const settle = async f => { await P.frames(f || 120); await P.until(() => false, 8000); }, day = n => { const r = W.DAY_CLOCK.preset(n); if (r && r.ok === false) console.log('  !! ' + n + ': ' + r.why); };
   const armed = () => { const w = FP.wf && FP.wf(), l = w && w.premises && w.premises.lamps; return l ? String(l.armed) : 'no pool'; };
