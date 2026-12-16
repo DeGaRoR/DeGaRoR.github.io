@@ -5,6 +5,8 @@ names-runways-2 (* World · piers). ref = 814f41d8f94f022b194ddd42e8897f786faa48
 ##### (2) ref selftest exit 1 (09:59:45)
 ##### (3) live 4b0972afc + ref's _names_check.js (4b0972afc): node flyDiy/tools/_names_check.js (10:00:01)
 ##### (3) live 4b0972afc + ref's _names_check.js exit 1 (10:00:03)
+##### (4) ref node gates (814f41d8f): node flyDiy/tools/run_gates.js --jobs=2 --only=NAMES,AUDIO,REALREFS,GAMEPREM,ACCEPT,CONTRACTS,MISSIONS,MISSIONFEAS,MISSIONLIVE,STORY,STORYPACK,ROUTES,ECON,PROCURE,PILOTS,DESTTO,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,APHONEST,FLIGHTQ,STARTCHOOSER,SIMWORKER,STRIPWORKER,HISTORY,COMMITHYGIENE,BUILT (10:00:08)
+##### (4) ref node gates exit 1 (11:17:52)
 
 == (2) _names_check.js --selftest on the ref (expected GREEN):
   GATE NAMES - 19 real names held out of 301 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save, 32 runways named, 80 texts read for ids, 351 radio takes
@@ -64,35 +66,35 @@ names-runways-2 (* World · piers). ref = 814f41d8f94f022b194ddd42e8897f786faa48
     FAIL 8 the radio speaks an old name (wx.softStrip.1: Tamgas): "After this rain, Tamgas Hill strip will be soft, so land uphill and take off downhill."
 
 == (4) node gates on the ref:
-  NAMES          | -
-  AUDIO          | -
-  REALREFS       | -
-  GAMEPREM       | -
-  ACCEPT         | -
-  CONTRACTS      | -
-  MISSIONS       | -
-  MISSIONFEAS    | -
-  MISSIONLIVE    | -
-  STORY          | -
-  STORYPACK      | -
-  ROUTES         | -
-  ECON           | -
-  PROCURE        | -
-  PILOTS         | -
-  DESTTO         | -
-  ROUTE          | -
-  VEHICLE        | -
-  DRIVE-TRIP     | -
-  TOW            | -
-  TRAILER        | -
-  APHONEST       | -
-  FLIGHTQ        | -
-  STARTCHOOSER   | -
-  SIMWORKER      | -
-  STRIPWORKER    | -
-  HISTORY        | -
-  COMMITHYGIENE  | -
-  BUILT          | -
+  NAMES          | FAIL
+  AUDIO          | PASS
+  REALREFS       | PASS
+  GAMEPREM       | PASS
+  ACCEPT         | PASS
+  CONTRACTS      | PASS
+  MISSIONS       | PASS
+  MISSIONFEAS    | FAIL (2)
+  MISSIONLIVE    | PASS
+  STORY          | PASS
+  STORYPACK      | FAIL
+  ROUTES         | PASS
+  ECON           | PASS
+  PROCURE        | PASS
+  PILOTS         | PASS
+  DESTTO         | FAIL/NO VERDICT (shard 1/3 FAIL)
+  ROUTE          | FAIL/NO VERDICT (shard 1/3 FAIL; shard 2/3 FAIL)
+  VEHICLE        | PASS
+  DRIVE-TRIP     | PASS
+  TOW            | FAIL/NO VERDICT (shard 0/3 FAIL)
+  TRAILER        | PASS
+  APHONEST       | PASS
+  FLIGHTQ        | FAIL (1)
+  STARTCHOOSER   | PASS
+  SIMWORKER      | PASS
+  STRIPWORKER    | PASS
+  HISTORY        | PASS
+  COMMITHYGIENE  | PASS
+  BUILT          | PASS
 
 == (5) page on the ref:
   UISMOKE        | -
@@ -100,6 +102,23 @@ names-runways-2 (* World · piers). ref = 814f41d8f94f022b194ddd42e8897f786faa48
   BOOT           | -
 
 == FAIL rows word for word (4, 5):
+--- NAMES: FAIL
+    FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")
+--- MISSIONFEAS: FAIL (2)
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (913.6 m)
+--- STORYPACK: FAIL
+    FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23)
+--- DESTTO: FAIL/NO VERDICT (shard 1/3 FAIL)
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+--- ROUTE: FAIL/NO VERDICT (shard 1/3 FAIL; shard 2/3 FAIL)
+    FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+--- TOW: FAIL/NO VERDICT (shard 0/3 FAIL)
+  FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+--- FLIGHTQ: FAIL (1)
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
 
 OOM kills (dmesg, all tonight):
   [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
