@@ -1,0 +1,6 @@
+===== 2026-12-16T17:37:35Z: node flyDiy/tools/plane_shot.js --build flyDiy/builds/cessna172r_2026-11-08.json --out /tmp/claude-0/s/227682572163/scratchpad/out-sheets1/hinge_c172 --views s --gfx laptop --probe flyDiy/tools/_scratch_hinge_sheet.js --probe-out --probe-secs 1800 --secs 3600
+[   0.2 s] plane_shot: 1 build(s) x s at 1920x1080 on SwiftShader with /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+[   0.8 s] browser Chrome/158.0.8127.88 (SwiftShader)
+[   1.1 s] page http://localhost:45905/flyDiy/index.html?profile=phone&gfx=laptop&intro=0&idle=0&phmat=full
+[ 113.0 s] garage up 112 s, 11 steps, on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) - profile phone room studio preset laptop
+[ 132.7 s] cessna172r_2026-11-08 25 of the file's cage rows are retired by this game (left out of the share)

@@ -2,3 +2,4 @@ job: planes-sheets-1 (* Planes): pictures the user asked for; ref 724067c8e34ebb
 three plane_shot.js runs from the repo root, one at a time, alone in the queue; --out is a folder of this ci dir; the *_probe.json files are left out (PNGs and summary only)
 node v22.23.5; nproc 4
 hinge_cub: 190 s, ===== EXIT 0 2026-12-16T17:37:31Z
+end: 2026-12-16T17:40:21Z (stopped)
