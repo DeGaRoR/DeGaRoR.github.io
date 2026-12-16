@@ -2533,7 +2533,9 @@ function makePilot(sim, def, world, opts) {
 
     const thRaw = Math.asin(clamp(-xA[1], -1, 1));
     const phRaw = Math.atan2(-zR[1], yU[1]);
-    const beta = (vcg[0]*zR[0] + vcg[1]*zR[1] + vcg[2]*zR[2]) / Math.max(Vt, 5);
+    // DRIFT: THE SIDESLIP IS THE AIR'S (the solver's out.beta). It was read off the velocity over the GROUND: in a crosswind that is the crab,
+    // and the rudder's trim (39b rollTo, betaI) wound up to 0.20 pulling the nose out of it - a standing slip, whose side force is the wind's way
+    const beta = ((vcg[0] - (o_.windX || 0))*zR[0] + (vcg[1] - (o_.windY || 0))*zR[1] + (vcg[2] - (o_.windZ || 0))*zR[2]) / Math.max(Vt, 5);
     if (pendReEng) {
       pendReEng = false;
       SV.relatch();                           // every servo memory, from the live state (SV.sense)
