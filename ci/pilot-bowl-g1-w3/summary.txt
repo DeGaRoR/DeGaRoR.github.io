@@ -3,6 +3,8 @@ build: build exit: 0, build acedfc6abb97; sha256 flyDiy/tools/flight_core.js (bu
 
 ##### 1 UNIFY (90e51f3b2): node flyDiy/tools/run_gates.js --no-build --verbose --only=UNIFY (11:21:34)
 ##### 1 UNIFY exit 1 (11:37:47)
+##### 2 WS109 (90e51f3b2): node flyDiy/tools/run_gates.js --no-build --verbose --only=WS109 (11:37:49)
+##### 2 WS109 exit 0 (11:53:30)
 
 == UNIFY: FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL)   (reference: FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL))
   --- shard 0/4 (973.0 s) ---
@@ -19,6 +21,19 @@ build: build exit: 0, build acedfc6abb97; sha256 flyDiy/tools/flight_core.js (bu
     FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
     FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  NEW (not in the reference), word for word:
+  GONE (in the reference, not here), word for word:
+
+== WS109: PASS (4 shards)   (reference: PASS (4 shards))
+  --- shard 0/4 (324.2 s) ---
+  GATE WS109: PASS
+  --- shard 1/4 (940.6 s) ---
+  GATE WS109: PASS
+  --- shard 2/4 (692.8 s) ---
+  GATE WS109: PASS
+  --- shard 3/4 (458.4 s) ---
+  GATE WS109: PASS
+  all FAIL rows here:
   NEW (not in the reference), word for word:
   GONE (in the reference, not here), word for word:
 
