@@ -1,0 +1,14 @@
+job rockdraw-1 @ d9c692fc7b0a97cc8f46929a56e0685ae5194d46 — DONE: classic exit 0, new exit 0; stand draws.main 1044 / 1045
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rockdraw-1 DONE: both counts exit 0 ("classic exit 0", "new exit 0"). The four files are in out/, whole: classic.json, new.json, classic.err, new.err.
+Ref d9c692fc7b0a97cc8f46929a56e0685ae5194d46 (claude/a0-cand-defaults1), no build: the committed built files (build 7d0461798fce), git status clean.
+Command, word for word, from a script file (rockdraw_cmd.sh) so the quoting stays as sent, from the worktree root:
+(cd flyDiy && for v in classic new; do FRAMECOST_WHAT=1 FRAMECOST_GFX="{\"rockLook\":\"$v\"}" node --max-old-space-size=6144 tools/_framecost_check.js --census cub > $v.json 2> $v.err; echo "$v exit $?"; done)
+03:24:33Z-03:33:44Z, alone. census.log holds the two exit lines.
+Read from the JSONs (views/<view>/draws.main): classic stand 1044, taxi 1120; new stand 1045, taxi 1119. This runner compared no other number.
+
+==== census ====
+(no gate sections: probe output, see the log)
+

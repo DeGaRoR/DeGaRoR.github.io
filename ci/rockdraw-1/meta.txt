@@ -1,0 +1,10 @@
+job: rockdraw-1
+sha: d9c692fc7b0a97cc8f46929a56e0685ae5194d46 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: classic exit 0, new exit 0; stand draws.main 1044 / 1045
+
+[census]
+start 2026-12-16T03:24:33Z
+cmd: bash /tmp/claude-0/s/667929134728/scratchpad/bin/rockdraw_cmd.sh
+end 2026-12-16T03:33:44Z rc=0
+
