@@ -1,6 +1,6 @@
-2026-12-16T15:03:55Z
-RUNNING: draw-who-1 since 14:41:46Z (its own 45 min stop)
-QUEUE PLACES: 1 * World · piers' job on world-tree-sheets-1 14defd541 (A0: first; waiting for its spec) / 2 progsort-p1 (held) / 3 deform-ws189-card / 4 deform-ws189-master / 5 floatkit-2 / 6 planes-ws332-r1-b5 / 7 planes-ws332-r1-m5 / 8 presetnote-1 / 9 engunits-ab-2 / 10 pilot-tips-b
+2026-12-16T15:07:33Z
+RUNNING: draw-who-1 since 14:41:46Z (its own 45 min stop; ends by 15:26:46Z)
+QUEUE PLACES: 1 a0-sheets (A0 Assist; built, starts when draw-who-1 ends) / 2 progsort-p1 (held) / 3 deform-ws189-card / 4 deform-ws189-master / 5 floatkit-2 / 6 planes-ws332-r1-b5 / 7 planes-ws332-r1-m5 / 8 presetnote-1 / 9 engunits-ab-2 / 10 pilot-tips-b
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -22,7 +22,7 @@ Finished jobs:
 - RULE (12:1xZ, after 3 OOM kills): memory limit 13.35 GiB (cgroup); a page process takes 2.5-5.4 GB; a CABINFAR run opens two. Nothing beside a CABINFAR run; page jobs one at a time.
 - tree-sheets-3 (* World · piers ~12:45Z) replaces tree-sheets-2's rest (dropped); after cabinfar-14, before draw-who-1.
 - pilot-tips-b (* Pilot ~14:25Z, 'tonight'): arrival order, last (after engunits-ab-2), alone; no a0-/pl-/perf- id or A0 order to move it. A0 can move it.
-- A0 ~15:00Z: * World · piers' next job (world-tree-sheets-1, 14defd541) first, ahead of draw-who-1 (already running since 14:41Z, left to finish): it goes right after draw-who-1, before progsort-p1 (held). Its spec has not come yet.
+- a0-sheets (A0 Assist ~15:08Z) replaces tree-sheets-4 (withdrawn by piers): right after draw-who-1 (running, left to end), then progsort-p1 (held).
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
@@ -48,3 +48,4 @@ engunits-ab-1 (f3c8796cc): part 1 SELF PASS, AB 49/49, COOL PASS x2, ENGUNITS PA
 tree-sheets-2 (7977e0699; fed1e4f75/4b0972afc): step 1 TREESHEETS PASS; dumps M2 54 sheets, N2 32 sheets (same trees 43f8fdca); rest dropped (tree-sheets-3); DONE 12:4xZ
 cabinfar-14 (16a265a68 build f6011333c9a7): E C172 PASS, G Cub PASS, PC-6 FAIL C19 (check), Jodel PASS; new check file: Beaver PASS, PC-6 PASS; F no verdict (OOM, moved); DONE 13:0xZ
 tree-sheets-3 (adc57d510 build e5e5e378bce6; M 1a0ec985d): TREESHEETS PASS; dumps 54 -> 36 sheets, trees the same; IMPSHARE, NOCONES, WORLDRENDER PASS; DONE 15:0xZ
+tree-sheets-4: withdrawn before it ran (a0-sheets replaces it); DONE 15:1xZ
