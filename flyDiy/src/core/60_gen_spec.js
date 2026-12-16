@@ -7231,7 +7231,11 @@ function clampSpec(spec) {
   // respectively — again fractions, so a bigger propeller gets a bigger nose
   sn.len = genClamp(sn.len == null ? 2.2  : sn.len, 0.6,  4.0);
   sn.dia = genClamp(sn.dia == null ? 0.17 : sn.dia, 0.08, 0.32);
-  cb.noseGap = genClamp(cb.noseGap, 0.40, 3.00);   // (LIMITS-UP: 1.10 cut the Risen's drawn 1.82 m, the 172's 1.60)
+  // LIMITS-UP: the cabin's set-back as drawn (1.10 cut the 172's 1.60 m). A drawn cabin SHORTER than the length's floor is
+  // stretched to it below, so past 1.10 its set-back gives way by the stretch: the rear bulkhead stays where it is drawn
+  // (the Risen's 1.82 + 0.23 m flies 1.45 + 0.60, not 1.82 + 0.60)
+  { const lo = genFieldClamp('cabin.len', 0, S), L = cb.len != null && Number.isFinite(+cb.len) ? +cb.len : null, g = genClamp(cb.noseGap, 0.40, 3.00);
+    cb.noseGap = L != null && L < lo && g > 1.10 ? Math.max(1.10, g - (lo - L)) : g; }
   S.gear.stiffness = genClamp(S.gear.stiffness == null ? 1 : S.gear.stiffness, 0.35, 3.0);
   S.gear.place.dx = genFieldClamp('gear.place.dx', S.gear.place.dx);
   S.gear.place.dtrack = genFieldClamp('gear.place.dtrack', S.gear.place.dtrack);

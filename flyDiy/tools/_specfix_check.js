@@ -274,6 +274,9 @@ console.log('-- B8 / B9 / B13 --');
     ok(near(K.fuse.tailArm, 7.2265) && near(K.cab.h, 1.638) && near(K.cab.noseGap, 1.82) && near(K2.fuse.tailArm, 7.2265) && near(K2.cab.h, 1.638),
        `LIMITS-UP: a drawn tail arm 7.227 / cabin 1.638 high / set back 1.82 flies as drawn (${K.fuse.tailArm.toFixed(3)} / ${K.cab.h.toFixed(3)} / ${K.cab.noseGap.toFixed(3)}), resolved twice the same`);
     const F = C.GEN_FIELDS; ok(['cabin.h', 'fuselage.tailArm', 'tail.hX', 'tail.vX'].every(p => F[p].clampAuto && F[p].clampAuto[1] < F[p].clamp[1] && F[p].clamp[1] === F[p].clampBig[1]), 'LIMITS-UP: a derived value keeps its own, nearer bound'); }
+  { const s = D0(); Object.assign(s.cabin, { len: 0.231, noseGap: 1.818 });   // the Risen's: a short cabin, its rear bulkhead kept
+    const K = C.clampSpec(s), K2 = C.clampSpec(JSON.parse(JSON.stringify(K)));
+    ok(near(K.cabin.noseGap + K.cabin.len, 2.049) && near(K.cabin.len, 0.60) && near(K2.cabin.noseGap, K.cabin.noseGap), `LIMITS-UP: a cabin drawn shorter than its floor keeps its rear bulkhead (${K.cabin.noseGap.toFixed(3)} + ${K.cabin.len.toFixed(3)})`); }
   // B9: zero and negative areas
   for (const [k, v, f] of [['Sh', 0], ['Sh', -1], ['Sv', 0], ['Svt', 0, s => { s.tail.type = 'v'; s.tail.hSpan = 2.4; s.tail.hChord = 0.7; }]]) {
     const s = mk(x => { x.tail[k] = v; if (f) f(x); });
