@@ -1,0 +1,11 @@
+job garage-lightcount-2
+ref a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e -> a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e
+start 2026-12-16T02:14:00Z
+nproc 4
+build 1
+cwd /workspace/wt-job-garage-lightcount-2
+cmd:
+W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js  > lc_new.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js  > lc_new.log 2>&1); e=$?; cp flyDiy/lc_new.log $O/; echo "RUN 1 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 2 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js \"--query=linkguard=0&lightslots=0\" > lc_old.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js "--query=linkguard=0&lightslots=0" > lc_old.log 2>&1); e=$?; cp flyDiy/lc_old.log $O/; echo "RUN 2 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 3 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1); e=$?; cp flyDiy/lc_lamps8.log $O/; echo "RUN 3 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 4 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1); e=$?; cp flyDiy/lc_town.log $O/; echo "RUN 4 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e

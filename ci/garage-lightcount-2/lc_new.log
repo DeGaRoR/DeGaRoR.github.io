@@ -1,0 +1,254 @@
+
+## after the boot, as it is: 449 programs linked, 41.33 M characters; repeats but for the light numbers (or let go and linked again): 133, 12.50 M
+   (setup = sun.directional.point.spot.spot maps.hemi.area.shadows x4-5.probes as three r186 writes them)
+  no scene (shadow pass): 2 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   17 programs, 0.47 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   7 programs, 0.17 M, first at: boot
+  other: Mesh: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   3 programs, 0.02 M, first at: boot
+  other: Scene: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   31 programs, 0.79 M, first at: boot
+  other: Scene, never drawn: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   10 programs, 0.13 M, first at: boot
+  other: postfx: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   6 programs, 0.04 M, first at: boot
+  shed: 2 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   60 programs, 5.99 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   28 programs, 2.02 M, first at: boot
+  shed, never drawn: 3 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   61 programs, 7.87 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   58 programs, 6.02 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   2 programs, 0.05 M, first at: boot
+  world: 1 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   110 programs, 12.73 M, first at: boot
+  world, never drawn: 1 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   56 programs, 5.02 M, first at: boot
+
+## before the first roll-out: 451 programs linked, 41.39 M characters; repeats but for the light numbers (or let go and linked again): 135, 12.56 M
+   (setup = sun.directional.point.spot.spot maps.hemi.area.shadows x4-5.probes as three r186 writes them)
+  no scene (shadow pass): 2 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   17 programs, 0.47 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   7 programs, 0.17 M, first at: boot
+  other: Mesh: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   3 programs, 0.02 M, first at: boot
+  other: Scene: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   31 programs, 0.79 M, first at: boot
+  other: Scene, never drawn: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   10 programs, 0.13 M, first at: boot
+  other: postfx: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   6 programs, 0.04 M, first at: boot
+  shed: 3 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   62 programs, 6.05 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   28 programs, 2.02 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   1 programs, 0.03 M, first at: boot
+  shed, never drawn: 3 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   61 programs, 7.87 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   58 programs, 6.02 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   1 programs, 0.03 M, first at: boot
+  world: 1 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   110 programs, 12.73 M, first at: boot
+  world, never drawn: 1 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   56 programs, 5.02 M, first at: boot
+
+## THE VISIT (garage, two planes, roll-out, back, a plane, roll-out): 479 programs linked, 42.98 M characters; repeats but for the light numbers (or let go and linked again): 157, 13.86 M
+   (setup = sun.directional.point.spot.spot maps.hemi.area.shadows x4-5.probes as three r186 writes them)
+  no scene (shadow pass): 2 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   18 programs, 0.50 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   8 programs, 0.20 M, first at: boot
+  other: Mesh: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   3 programs, 0.02 M, first at: boot
+  other: Scene: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   31 programs, 0.79 M, first at: boot
+  other: Scene, never drawn: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   10 programs, 0.13 M, first at: boot
+  other: postfx: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   6 programs, 0.04 M, first at: boot
+  shed: 3 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   79 programs, 8.68 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   34 programs, 2.25 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   1 programs, 0.03 M, first at: boot
+  shed, never drawn: 3 setup(s)
+     0.1.1.5.0.0.0.0.1.0.5.0.0   68 programs, 6.82 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   47 programs, 5.42 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   2 programs, 0.05 M, first at: boot
+  world: 3 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   113 programs, 12.98 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   2 programs, 0.01 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   1 programs, 0.01 M, first at: boot
+  world, never drawn: 1 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   59 programs, 5.08 M, first at: boot
+   pool armed true
+-- in flight: dusk: 147 programs, 15.07 M
+   pool armed true
+-- in flight: night: 1 programs, 0.12 M
+   pool armed false
+-- in flight: noon again: 6 programs, 0.30 M
+   pool armed true
+-- in flight: night again: 1 programs, 0.03 M
+-- back to the shed at night: 2 programs, 0.12 M
+-- the shed at noon: 0 programs, 0.00 M
+-- editor: landing lamp lit: 4 programs, 0.14 M
+-- editor: landing and pedal lit: 0 programs, 0.00 M
+-- editor: flood unlit: 0 programs, 0.00 M
+-- editor: all unlit: 0 programs, 0.00 M
+-- editor: all three lit: 0 programs, 0.00 M
+   {"room":"HOME.2","cached":false,"genMs":0,"bakeMs":0,"buildMs":0,"mobile":1,"cubeMs":5,"cubeDepthMs":1,"frameMs":5,"frameDepthMs":1,"compileMs":12,"linkMs":0,"pending":0,"depthMs":0,"uploadMs":1,"firstUseMs":23,"firstUse
+-- room: HOME.2: 136 programs, 14.31 M
+   {"room":"w1","cached":false,"genMs":0,"bakeMs":0,"buildMs":0,"mobile":5,"cubeMs":3,"cubeDepthMs":1,"frameMs":3,"frameDepthMs":1,"compileMs":8,"linkMs":0,"pending":0,"depthMs":0,"uploadMs":1,"firstUseMs":23,"firstUse":{"n
+-- room: w1: 15 programs, 1.29 M
+   {"room":"XCABIN","cached":false,"genMs":0,"bakeMs":0,"buildMs":0,"mobile":5,"cubeMs":5,"cubeDepthMs":1,"frameMs":6,"frameDepthMs":1,"compileMs":13,"linkMs":0,"pending":0,"depthMs":0,"uploadMs":1,"firstUseMs":28,"firstUse
+-- room: XCABIN: 152 programs, 15.31 M
+
+## EVERY PATH BUT THE PRESETS: 943 programs linked, 89.67 M characters; repeats but for the light numbers (or let go and linked again): 611, 59.62 M
+   (setup = sun.directional.point.spot.spot maps.hemi.area.shadows x4-5.probes as three r186 writes them)
+  no scene (shadow pass): 5 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   18 programs, 0.50 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   16 programs, 0.44 M, first at: in flight: dusk
+     0.1.3.6.0.0.0.0.1.0.5.0.0   8 programs, 0.20 M, first at: boot
+     0.1.2.12.0.0.0.0.1.0.5.0.0   2 programs, 0.06 M, first at: room: HOME.2
+     0.1.1.5.0.0.0.0.1.0.5.0.0   1 programs, 0.03 M, first at: boot
+  other: Mesh: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   3 programs, 0.02 M, first at: boot
+  other: Scene: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   31 programs, 0.79 M, first at: boot
+  other: Scene, never drawn: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   10 programs, 0.13 M, first at: boot
+  other: postfx: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   6 programs, 0.04 M, first at: boot
+  shed: 5 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   80 programs, 8.71 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   36 programs, 2.33 M, first at: boot
+     0.1.2.12.0.0.0.0.1.0.5.0.0   5 programs, 0.13 M, first at: room: HOME.2
+     0.0.0.0.0.0.0.0.0.0.0.0.0   2 programs, 0.05 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   2 programs, 0.01 M, first at: in flight: dusk
+  shed, never drawn: 7 setup(s)
+     0.1.3.7.0.0.0.0.1.0.5.0.0   80 programs, 8.38 M, first at: room: XCABIN
+     0.1.1.5.0.0.0.0.1.0.5.0.0   75 programs, 7.39 M, first at: boot
+     0.1.1.6.0.0.0.0.1.0.5.0.0   72 programs, 6.93 M, first at: room: XCABIN
+     0.1.0.11.0.0.0.0.1.0.5.0.0   66 programs, 6.70 M, first at: room: HOME.2
+     0.1.2.12.0.0.0.0.1.0.5.0.0   63 programs, 7.42 M, first at: room: HOME.2
+     0.1.3.6.0.0.0.0.1.0.5.0.0   57 programs, 6.27 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   1 programs, 0.03 M, first at: boot
+  world: 4 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   116 programs, 13.14 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   93 programs, 11.53 M, first at: in flight: dusk
+     0.1.1.5.0.0.0.0.1.0.5.0.0   2 programs, 0.01 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   1 programs, 0.01 M, first at: boot
+  world, never drawn: 2 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   62 programs, 5.21 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   40 programs, 3.25 M, first at: in flight: dusk
+-- shadows off: 0 programs, 0.00 M
+-- shadows on again: 0 programs, 0.00 M
+-- preset laptop (1): 2 programs, 0.24 M
+-- preset gamer again: 0 programs, 0.00 M
+-- roll-out 3, after the preset change: 12 programs, 1.03 M
+
+## EVERY PATH: 957 programs linked, 90.94 M characters; repeats but for the light numbers (or let go and linked again): 623, 60.64 M
+   (setup = sun.directional.point.spot.spot maps.hemi.area.shadows x4-5.probes as three r186 writes them)
+  no scene (shadow pass): 5 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   18 programs, 0.50 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   16 programs, 0.44 M, first at: in flight: dusk
+     0.1.3.6.0.0.0.0.1.0.5.0.0   8 programs, 0.20 M, first at: boot
+     0.1.2.12.0.0.0.0.1.0.5.0.0   2 programs, 0.06 M, first at: room: HOME.2
+     0.1.1.5.0.0.0.0.1.0.5.0.0   1 programs, 0.03 M, first at: boot
+  other: Mesh: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   3 programs, 0.02 M, first at: boot
+  other: Scene: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   31 programs, 0.79 M, first at: boot
+  other: Scene, never drawn: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   10 programs, 0.13 M, first at: boot
+  other: postfx: 1 setup(s)
+     0.0.0.0.0.0.0.0.0.0.0.0.0   6 programs, 0.04 M, first at: boot
+  shed: 6 setup(s)
+     0.1.3.6.0.0.0.0.1.0.5.0.0   82 programs, 8.95 M, first at: boot
+     0.1.1.5.0.0.0.0.1.0.5.0.0   36 programs, 2.33 M, first at: boot
+     0.1.2.12.0.0.0.0.1.0.5.0.0   5 programs, 0.13 M, first at: room: HOME.2
+     0.1.3.7.0.0.0.0.1.0.5.0.0   5 programs, 0.13 M, first at: room: XCABIN
+     0.0.0.0.0.0.0.0.0.0.0.0.0   2 programs, 0.05 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   2 programs, 0.01 M, first at: in flight: dusk
+  shed, never drawn: 7 setup(s)
+     0.1.1.5.0.0.0.0.1.0.5.0.0   75 programs, 7.39 M, first at: boot
+     0.1.3.7.0.0.0.0.1.0.5.0.0   75 programs, 8.25 M, first at: room: XCABIN
+     0.1.1.6.0.0.0.0.1.0.5.0.0   72 programs, 6.93 M, first at: room: XCABIN
+     0.1.0.11.0.0.0.0.1.0.5.0.0   66 programs, 6.70 M, first at: room: HOME.2
+     0.1.2.12.0.0.0.0.1.0.5.0.0   63 programs, 7.42 M, first at: room: HOME.2
+     0.1.3.6.0.0.0.0.1.0.5.0.0   57 programs, 6.27 M, first at: boot
+     0.0.0.0.0.0.0.0.0.0.0.0.0   1 programs, 0.03 M, first at: boot
+  world: 4 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   116 programs, 13.14 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   100 programs, 12.28 M, first at: in flight: dusk
+     0.1.1.5.0.0.0.0.1.0.5.0.0   2 programs, 0.01 M, first at: boot
+     0.1.3.6.0.0.0.0.1.0.5.0.0   1 programs, 0.01 M, first at: boot
+  world, never drawn: 2 setup(s)
+     0.2.2.1.0.1.0.0.2.0.0.0.0   65 programs, 5.33 M, first at: boot
+     0.2.10.1.0.1.0.0.2.0.0.0.0   42 programs, 3.41 M, first at: in flight: dusk
+
+## each setup the first time, and the lights that made it (* casts a shadow)
+   [boot] NEW 0.0.0.0.0.0.0.0.0.0.0.0.0 @ other: Scene by ?; lights: 
+   [boot] NEW 0.1.3.6.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Directional*:?, 1x Point:cageLayer:light, 1x Point:craftLightStandIns, 1x Spot:craftLightStandIns
+   [boot] NEW 0.0.0.0.0.0.0.0.0.0.0.0.0 @ other: Mesh by SphericalGaussianBlur; lights: 
+   [boot] NEW 0.2.2.1.0.1.0.0.2.0.0.0.0 @ world by ?; lights: 1x Hemisphere:?, 1x Directional*:?, 1x Directional*:sunNear, 2x Point:craftLightStandIns, 1x Spot:craftLightStandIns
+   [boot] NEW 0.1.1.5.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Directional*:?
+   [boot] NEW 0.0.0.0.0.0.0.0.0.0.0.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Directional*:?, 1x Point:cageLayer:light, 1x Point:craftLightStandIns, 1x Spot:craftLightStandIns
+   [roll-out 1] NEW 0.2.2.1.0.1.0.0.2.0.0.0.0 @ no scene by ?; lights: 
+   [in flight: dusk] NEW 0.2.10.1.0.1.0.0.2.0.0.0.0 @ world by ?; lights: 1x Hemisphere:?, 1x Directional*:?, 1x Directional*:sunNear, 1x Point:premises:lamp0, 1x Point:premises:lamp1, 1x Point:premises:lamp2, 1x Point:premises:lamp3, 1x Point:premises:lamp4, 1x Point:premises:lamp5, 1x Point:premises:lamp6, 1x Point:premises:lamp7, 1x Spot:craft, 2x Point:craft
+   [room: HOME.2] NEW 0.1.0.11.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: HOME.2] NEW 0.1.2.12.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.1.6.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.3.7.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+
+## let go and linked again under the SAME key
+   3 roll-out 1 | 
+   3 in flight: noon again | 
+   3 roll-out 3, after the preset change | 
+   2 the Cub opened | 
+   2 roll-out 2 | 
+   1 boot | 
+   1 back | 
+   1 the Cub opened again | 
+   1 back to the shed at night | 
+   1 room: w1 | 
+
+## by stage
+   boot: 449 programs, 41.33 M
+   the Cub opened: 2 programs, 0.06 M
+   roll-out 1: 20 programs, 1.08 M
+   back: 2 programs, 0.06 M
+   the Cub opened again: 1 programs, 0.03 M
+   roll-out 2: 5 programs, 0.42 M
+   in flight: dusk: 147 programs, 15.07 M
+   in flight: night: 1 programs, 0.12 M
+   in flight: noon again: 6 programs, 0.30 M
+   in flight: night again: 1 programs, 0.03 M
+   back to the shed at night: 2 programs, 0.12 M
+   editor: landing lamp lit: 4 programs, 0.14 M
+   room: HOME.2: 136 programs, 14.31 M
+   room: w1: 15 programs, 1.29 M
+   room: XCABIN: 152 programs, 15.31 M
+   preset laptop (1): 2 programs, 0.24 M
+   roll-out 3, after the preset change: 12 programs, 1.03 M
+
+## compiled and never drawn, by setup and stage
+   0.1.3.6.0.0.0.0.1.0.5.0.0 boot: 46 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 boot: 52 ?, animal:elk:Head
+   0.0.0.0.0.0.0.0.0.0.0.0.0 boot: 11 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 boot: 57 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 1: 4 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 roll-out 1: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 1: 6 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 2: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 2: 2 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: dusk: 37 ?, parked:baked, stick_05, animal:elk:Head, craftShadowFold
+   0.2.2.1.0.1.0.0.2.0.0.0.0 in flight: noon again: 5 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: night again: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 back to the shed at night: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 editor: landing lamp lit: 4 craftShadowFold, ?
+   0.1.0.11.0.0.0.0.1.0.5.0.0 room: HOME.2: 66 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.2.12.0.0.0.0.1.0.5.0.0 room: HOME.2: 63 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.1.1.5.0.0.0.0.1.0.5.0.0 room: w1: 10 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 room: w1: 5 ?
+   0.1.1.6.0.0.0.0.1.0.5.0.0 room: XCABIN: 72 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.3.7.0.0.0.0.1.0.5.0.0 room: XCABIN: 75 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 4 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 3 ?
+LIGHTCOUNT PROBE: done; page errors 0
