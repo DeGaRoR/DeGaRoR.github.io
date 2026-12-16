@@ -1,6 +1,6 @@
-2026-12-16T07:55:12Z
-RUNNING: tree-sheets-2 step 1 (_treesheets_check.js --cap 3600 on N 7977e0699) since 07:40:55Z
-QUEUE PLACES: 1 tree-sheets-2 step 1 (running) / 2 cabinfar-9 (Jodel check only) / 3 cabinfar-11 (replaces cabinfar-10) / 4 tree-sheets-2 steps 2-4 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 engunits-ab-1 part 2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 presetnote-1
+2026-12-16T08:20:47Z
+RUNNING: cabinfar-9 (Jodel check only, acbfbfba6) since 08:20:2xZ
+QUEUE PLACES: 1 cabinfar-9 Jodel (running) / 2 cabinfar-11 (442f28fc5) / 3 tree-sheets-2 steps 2-4 (step 1 TREESHEETS PASS, pushed) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
