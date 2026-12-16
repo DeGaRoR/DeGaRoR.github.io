@@ -1,0 +1,5 @@
+
+== DERIVED run directly, no timer:
+  derived_b.log (===== EXIT 143 2026-12-16T05:26:04Z):
+    NO VERDICT: no GATE line
+    every FAIL row:

@@ -33,3 +33,8 @@ a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotf
   run_gates' own table:
   every FAIL row, in full:
 
+
+== DERIVED run directly, no timer:
+  derived_b.log (===== EXIT 143 2026-12-16T05:26:04Z):
+    NO VERDICT: no GATE line
+    every FAIL row:

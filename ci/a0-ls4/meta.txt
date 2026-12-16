@@ -7,3 +7,5 @@ step3.log: 601 s, ===== EXIT 0 2026-12-16T05:05:22Z, memory kills 0
 step 4: red on b: TOW
 m_TOW.log: 645 s, ===== EXIT 1 2026-12-16T05:16:11Z, memory kills 0
 end: 2026-12-16T05:16:14Z
+derived_b.log: STOPPED at A0 Assist's word 05:26:03 (would die at list:11 again, as before); NO VERDICT (stopped)
+derived_b.log: 046fd8a8b, 586 s, ===== EXIT 143 2026-12-16T05:26:04Z, memory kills 0

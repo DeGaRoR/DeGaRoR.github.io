@@ -1,0 +1,9 @@
+===== 046fd8a8b 2026-12-16T05:16:18Z in /workspace/wt/flyDiy/tools: node _derived_check.js (DERIVED's own file, the arguments run_gates gives it: none; no timer)
+  GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (193 s)
+  list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
+  == list:2 Jodel D112  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (256 s)
+  list:8 not loaded in the page (the spec on the stand did not change): a fresh boot
+===== EXIT 143 2026-12-16T05:26:04Z
