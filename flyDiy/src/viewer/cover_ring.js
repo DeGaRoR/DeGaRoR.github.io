@@ -39,7 +39,7 @@
 //                              aglOff, density, budgetMs, cell
 //     ring.stat()              cells live / queued, instances, the last build's ms
 //     ring.scar(prims)         G2358 (DMG-SCAR): a crash's scar culls the grass (and the shrubs, the debris) under it;
-//                              ring.scar(null) plants it back
+//                              ring.scar(null) plants it back; COVER_RING.scarAll(rings, prims) does every ring at once
 //     ring.dispose()
 // ============================================================================
 'use strict';
@@ -1275,6 +1275,7 @@ var COVER_RING = (() => {
           col = lifted([G.col[k3], G.col[k3 + 1], G.col[k3 + 2]], l).map(v => v * j);
         }
         if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; continue; }   // SHED-FLOOR: not on a standing shed's floor (after the draws)
+        if (SCR.n && scarCut('cover', x, z)) { STAT.scarSkip++; continue; }   // CRASH-GRASS: nor where a crash tore the ground (push's own rule, after the draws)
         let it = items.get(p); if (!it) { it = { p, xs: [], col: [], rand: [] }; items.set(p, it); }
         it.xs.push(x, G.hAt(x, z), z, h / p.h0, rY * 6.2831853, 0, 0); it.col.push(col[0], col[1], col[2]); it.rand.push(rand);
       }
@@ -1379,6 +1380,7 @@ var COVER_RING = (() => {
           const pv = mmin(np - 1, ((hkp & 0xffff) * np) >>> 16), p = P[pv];
           if (tierOn && rand >= keepD(dTier / mmax(0.05, 1 + (mmin(S.sizeMax, mmax(0.05, (h / p.h0) / (S.hRef / fieldH0))) - 1) * S.sizeFade)) * (1 + band) * 1.05) continue;
           if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; continue; }
+          if (SCR.n && scarCut('cover', x, z)) { STAT.scarSkip++; continue; }   // CRASH-GRASS
           const hj = hq(kq, 5), jit = 1 + ((hj >>> 16) * I16 * 2 - 1) * vary;
           const n = nOf[pv]++, X = LB.xs[pv], o = n * 7;
           X[o] = x; X[o + 1] = (h00 * (1 - u) + h10 * u) * (1 - v) + (h01 * (1 - u) + h11 * u) * v; X[o + 2] = z; X[o + 3] = h / p.h0; X[o + 4] = (hj & 0xffff) * I16 * 6.2831853; X[o + 5] = 0; X[o + 6] = 0;
@@ -1929,7 +1931,7 @@ var COVER_RING = (() => {
     // program key moves: the fade's program draws fewer instances. `scar(null)` lets it go: the cells it touched are
     // dropped and plant again whole (the planting is hashed on the cell: the same cover as before the crash).
     const WHO = { on: false };   // WS-117: who(true) keeps each cell's plants by species and root (the gates' census; off in the game)
-    const SCR = { n: 0, prims: [], boxF: null, boxS: null, bx: null };   // (bx: each primitive's box - scarBoxes, G2382)
+    const SCR = { n: 0, prims: [], boxF: null, boxS: null, bx: null, keys: [] };   // (bx: each primitive's box - scarBoxes, G2382)
     const inBox = (b, x, z) => !!b && x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3];
     // (scarIn is the core's, 34_scar.js: the one footprint the page and the gate test)
     function scarCut(kind, x, z) {
@@ -1938,18 +1940,33 @@ var COVER_RING = (() => {
       return false;
     }
     const cellIn = (cell, b) => !!b && (cell.cx + 1) * S.cell >= b[0] && cell.cx * S.cell <= b[2] && (cell.cz + 1) * S.cell >= b[1] && cell.cz * S.cell <= b[3];
+    // the marks that tear the ground of one cell (no sweep: grass stays standing in it), their boxes, and the box round them
+    function hotIn(cell) {
+      const P = [], B = [], box = [Infinity, Infinity, -Infinity, -Infinity];
+      SCR.prims.forEach((p, q) => { if (p.k === 's') return; const b = [SCR.bx[q * 4], SCR.bx[q * 4 + 1], SCR.bx[q * 4 + 2], SCR.bx[q * 4 + 3]]; if (!cellIn(cell, b)) return;
+        P.push(p); B.push(...b); box[0] = Math.min(box[0], b[0]); box[1] = Math.min(box[1], b[1]); box[2] = Math.max(box[2], b[2]); box[3] = Math.max(box[3], b[3]); });
+      return { P, B, box };
+    }
     function scarApply(prims) {
       const t0 = performance.now();
-      const was = SCR.boxS;
+      const was = SCR.boxS, had = SCR.keys;
       SCR.prims = (prims && prims.length && typeof scarIn === 'function') ? prims.slice() : []; SCR.n = SCR.prims.length;
       SCR.boxF = SCR.n ? scarBox(SCR.prims, false) : null; SCR.boxS = SCR.n ? scarBox(SCR.prims, true) : null;
       SCR.bx = SCR.n && typeof scarBoxes === 'function' ? scarBoxes(SCR.prims) : null;
+      // CRASH-GRASS: a second event of the same crash adds to the marks it already left: the cells stand, and lose only what the new
+      // marks take. Dropped, the whole grass round the wreck would go for a moment and grow back
+      SCR.keys = SCR.prims.map(p => JSON.stringify(p));
+      const adds = had.length > 0 && SCR.n >= had.length && had.every((k, i) => k === SCR.keys[i]);
       let cut = 0, cells0 = 0, dropped = 0;
       // the cells under the scar before: planted again whole (or under the new scar, by push)
       markStale();
-      if (was) for (const [k, cell] of [...cells]) if (cellIn(cell, was)) { dropCell(k); dropped++; }
+      if (was && !adds) for (const [k, cell] of [...cells]) if (cellIn(cell, was)) { dropCell(k); dropped++; }
+      const near = FIELD ? SCR.boxF : SCR.boxS;   // (grass stays standing in the swept band, so its rings need only the torn ground's box)
       if (SCR.n) for (const cell of cells.values()) {
-        if (!cellIn(cell, SCR.boxS)) continue;
+        if (!cellIn(cell, near)) continue;
+        // (a grass cell asks the marks that reach it alone, and only inside their box; the other rings' plants may stand out of their cell)
+        const hot = FIELD && SCR.bx ? hotIn(cell) : null;
+        if (hot && !hot.P.length) continue;
         let n0 = cut;
         // the per-block instances (the tufts, the flowers; the shrubs on the A/B's instanced path): a prototype's parts
         // share one record's arrays - compacted once
@@ -1958,12 +1975,18 @@ var COVER_RING = (() => {
           if (d.kind !== 'cover' && d.kind !== 'shrub' && d.kind !== 'debris') continue;
           let c = done.get(d.mats);
           if (!c) {
-            const keep = [];
-            for (let i = 0; i < d.n; i++) if (!scarCut(d.kind, d.mats[i * 16 + 12], d.mats[i * 16 + 14])) keep.push(i);
-            c = { n: keep.length, cut: d.n - keep.length };
+            // (CRASH-GRASS: the instances that go, then the runs between them copied whole - a cell of the lawn holds ~19 000 cards, and the
+            // crash's frame is the slowest there is; a cell that loses none is not copied at all)
+            const out = [], M = d.mats, K = d.kind;
+            if (hot) { const [ax, az, bx, bz] = hot.box, P = hot.P, B = hot.B;
+              for (let i = 0, e = 12; i < d.n; i++, e += 16) { const x = M[e], z = M[e + 2]; if (x >= ax && x <= bx && z >= az && z <= bz && scarIn(P, x, z, false, B)) out.push(i); }
+            } else for (let i = 0; i < d.n; i++) if (scarCut(K, M[i * 16 + 12], M[i * 16 + 14])) out.push(i);
+            c = { n: d.n - out.length, cut: out.length };
             if (c.cut) {
-              c.mats = new Float32Array(c.n * 16); c.rand = new Float32Array(c.n); c.born = d.born ? new Float32Array(c.n) : undefined; c.col = d.col ? new Float32Array(c.n * 3) : null;
-              keep.forEach((i, j) => { c.mats.set(d.mats.subarray(i * 16, i * 16 + 16), j * 16); c.rand[j] = d.rand[i]; if (c.born) c.born[j] = d.born[i]; if (c.col) { c.col[j * 3] = d.col[i * 3]; c.col[j * 3 + 1] = d.col[i * 3 + 1]; c.col[j * 3 + 2] = d.col[i * 3 + 2]; } });
+              const runs = (a, w) => { if (!a) return a; const b = new Float32Array(c.n * w); let at = 0, from = 0;
+                for (let q = 0; q <= out.length; q++) { const to = q < out.length ? out[q] : d.n; if (to > from) { b.set(a.subarray(from * w, to * w), at * w); at += to - from; } from = to + 1; }
+                return b; };
+              c.mats = runs(d.mats, 16); c.rand = runs(d.rand, 1); c.born = runs(d.born, 1); c.col = runs(d.col, 3);
               cut += c.cut; cell.n -= c.cut;
             }
             done.set(d.mats, c);
@@ -2244,6 +2267,13 @@ var COVER_RING = (() => {
     };
     return api;
   }
-  return { make, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  // CRASH-GRASS (the user, 7 Oct: "at minimum remove the grass at impact"; 16 Dec: "a thick layer of green on top"): a crash's marks are
+  // EVERY ring's - the first ring's plants, the near grass and the mown lawn are rings of their own, and only the first was cut
+  function scarAll(rings, prims) {
+    const r = { cut: 0, cells: 0, dropped: 0, ms: 0 };
+    for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
+    return r;
+  }
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;

@@ -322241,6 +322241,71 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - ROCKMAP's timing row 5 (mt_strip, limit 1.5 ms) failed once in the series at 1.59 ms. Alone, three runs a side on WORKER-1: 1.32 / 1.18 / 1.19 with the change, 1.16 / 1.47 / 1.60 on 185 (its last one red). It is that machine's clock.
 - Browser, RTX 3080 (World): 22 checks and two flights, no page errors. Not measured: Retro's quick+ ground on the GTX 1060.
 
+## PLANES-NOSTRIKE (16 Dec 2026): A SAILPLANE'S MISSING PROPELLER STRIKES NOTHING (Planes, claude/ready/planes-nostrike-1, on master e723d4d08)
+
+- The fault: an aeroplane built with no engine keeps its first engine entry, flagged `none`, and the entry keeps its old 1.91 m propeller. Standing on the ground that disc reached into it, so the LS4 was recorded as damaged from its first step ("the propeller struck the ground"), its engine as seized, and no landing of its counted as a clean arrival.
+- 30_solver.js: `def.spec.prop.none` means no propeller. Such an aeroplane records no strike and no nose contact from a disc, and its engine is off and cannot be started. An aeroplane with an engine is untouched: the propeller rows and the drivetrain read the same numbers.
+- No card and no saved file changed. On the official file (builds/candidates/ls4_2026-11.json), standing 5 s: no strike, not damaged, engine off; the Beaver beside it still runs its engine.
+- Gates: ENGINELESS has two new rows (C2: 2 s on the ground, no strike, nothing seized, not damaged; the engine cannot be started, and with an engine it runs), PASS. GLIDE has a new row (ARRIVES: the LS4 lands undamaged).
+- Cloud, both sides (planes-nostrike-a 9013d98c5 / -m 54568cfb1, the same 30_solver.js and GLIDE as here): GLIDE PASS with the fix, and without it red on ARRIVES alone; SAILPLANE, WINCH, DMGDRIVE and BUILT PASS. TOW is red on both sides on its ALTIPORT row and DMGDETERMINISM on both sides on the same rows: neither moves with this change.
+
+## GARAGE-CAM (EDITOR-WINS, 16 Dec 2026): THE GARAGE'S AND THE ROLL-OUT'S CAMERA STAY IN THE SHED
+
+- The user, 15 Dec, with a picture: a dark corrugated wall filled the view. Cause for the roll-out film: kit in the fixed eye's way sent it farther out, past the door and behind the parked door leaves (the test took an eye in front of the door as legal: the tracking shot ends there).
+- app.js garageEyeFit: the garage's opening eye is tested on the axes placeCamera orbits on (the old test had sin and cos swapped) and in every room, not only a moved one. An eye 1.2 m or more inside the walls is left as it is; else it is drawn in, else the nearest bearing with room, else the farthest the room gives.
+- rollanim.js: the fixed eye must stand inside the door plane. Out in front of the door now scores twice as bad as another bad place; nearer distances are tried where none of the usual ones is inside; where every eye stands in the roll's way, the eye goes round, the least turn first. The wing may pass close to the eye, never through it.
+- Seen on the real card (RTX 3080, 1600x900, dev page, the default shed): hotfix 183 (a0c0713c1, the live page that evening; its rollanim.js is byte for byte the one in hotfix 185) films the whole Cessna roll-out from behind the dark panel, the aeroplane only in a strip at the right; with the change the whole film is clear. The Cub is clear on both. Those films were taken with the change on hotfix 183 (its rollanim.js is byte for byte this one); the change as merged here with hotfix 185 was not filmed again. The smaller sheds were checked by the gates only, not by eye.
+- Gates, WORKER-1 on 933ddaba1 (185 merged in, built): ROLLANIM PASS (32 archetypes in the club; the eye planned in the works and field sheds), GARAGEBUGS PASS (new rows: the opening eye over the sheds' range, with a control that the old test leaves the room; the film's eye in the club with its kit; the nearest wing tip 0.80 m), COMMITHYGIENE PASS. BOOT, UISMOKE, ROUNDTRIP and the others: the landing's own run.
+
+## HOTFIX 187 (16 Dec 2026, A0 · Assist): PLANES-NOSTRIKE AND GARAGE-CAM (on hotfix 186; build e1f139c5bed2)
+
+- Holds claude/ready/planes-nostrike-1 (046fd8a8b) and claude/ready/garage-cam-2 (796ea50d4), their entries above. Nothing else.
+- The LS4 fix, cloud, WORKER-2, on 046fd8a8b (its flight_core.js is byte for byte this build's): ENGINELESS, GLIDE (4 shards), PILOT (3 shards), SAILPLANE, WINCH, DMGDRIVE, SIMWORKER, SIMWORKER-START, BOOT, UISMOKE PASS. DERIVED over its whole roster never ends on a 16 GB worker (killed by memory at list:11, on hotfix 183 too). The change is inert unless the engine is flagged none, and of the listed cards only the LS4 (list:97) is; so it was run on list:97, 38, 12 and 41, a process each, on 3edb8d736: PASS, all four. TOW FAIL on its ALTIPORT row alone, the same row with the same figures on hotfix 185 (324 m in, -132 m left).
+- The garage camera, cloud, WORKER-1, on 933ddaba1 (the same sources, on 185): ROLLANIM, GARAGEBUGS, BOOT, UISMOKE, GARAGEFIRST, HULLWARM, BUILD, JOIN PASS. ROUNDTRIP FAIL 7, the same 7 rows with the same figures on hotfix 185.
+- Both together, on the built tree 3edb8d736: cloud, WORKER-1: BOOT, UISMOKE, GFX, GARAGEBUGS, ROLLANIM, ENGINELESS PASS.
+- Limits: the roll-out film was seen on the card on hotfix 183 with the change, not on 185 or later; the smaller sheds were checked by the gates only. FRAMECOST was not run (the flight model's change draws nothing; the camera only moves).
+
+## GAUGE CULL (16 Dec 2026, Planes, WS-299, claude/ready/planes-gaugecull-2 c0ba54969): THE PANEL'S SMALL MOVING PARTS ARE NOT DRAWN FROM OUTSIDE
+
+- From outside the cockpit, the panel's moving parts under 4 px are not drawn (Cub 20 draws fewer, C172 30). All of them return on the cockpit's first frame and in the shed; a part with a warning light is never hidden (nor the ski box's two lamps); ?gaugecull=0 turns it off. GATE GAUGECULL. The simplified cabin (planes-cabinfar, after the user's look) replaces it.
+
+## CRASH GRASS: A CRASH CLEARS THE GRASS FROM THE GROUND IT TORE (16 Dec 2026, World, rocks & ground, claude/ready/crash-grass-1 4e5830dd7)
+
+- For the player: after a crash on grass, the torn ground shows. Until now only bushes, flowers and debris were cleared; the near grass and the mown lawn stood on in the marks and hid most of them. Fly again puts every plant back. The user asked on 7 Oct for the grass to go at an impact; the near grass became its own ring the day after the marks were made, and nothing had cut it since.
+- cover_ring.js: COVER_RING.scarAll runs the cut over the cover, the near grass and the lawn, by the same footprint test (the swept band keeps its grass). Nothing is replanted at the crash. Grass planted later leaves the torn ground bare. A further event of the same crash cuts only its new marks. app.js lays and clears the marks through TREE_FILL.scar.
+- Cost, once, on the frame the marks are laid (RTX 3080, marks laid by hand, no wreck, one crash each): Gamer 0.9 ms (239 plants), Ultra's mown lawn 2.2 ms (4,710 plants). Both frames were no longer than the median. The old cut on the same spot at Gamer: 1.2 ms (7 plants).
+- The green tint on the torn rim is unchanged: at half strength it made no visible difference on grass or on a dirt strip.
+- GATE LAWN, new rows 11a-11e: cut inside the marks and not one plant outside; a second event replants nothing; later planting leaves it bare; the reset gives back the same grass; the page cuts and gives back all three rings. Without the fix 11a, 11b, 11c and 11e are red. LAWN and COVER PASS on a738e4a8c (the same change on 184b).
+- DMGSCAR there: 2 of 111 red, both "a drop onto the wheels", and not this change's: REDS traced them to the 172's tail post touching after a flat drop, since L40U; owner Deform.
+- Not measured: a real crash with its wreck, a slower card, Retro.
+
+## STRIP STONES: ONE MATERIAL FOR THE STRIPS' LOOSE STONES (16 Dec 2026, World, rocks & ground, claude/ready/strip-stones-1 cb2c1bf90)
+
+- For the player: nothing to see; the stones should look the same. Fewer draw calls on and near the strips.
+- render_world.js: the strips' stones had a material a picture, so a batch a picture. One material now binds the seven rock pictures, in at most two batches a 400 m square (with and without shadow). ?rockmaps=N caps the pictures a material: 1 is the old way, 4 makes two groups.
+- Draws, stones only, RTX 3080, Retro, old -> new: w3 rolling 34 -> 7, w3 looking east 19 -> 5, w5 looking east 18 -> 5. Pictures old against new: within what a page load changes by itself.
+- Texture slots, the risk of one material: 14 of 16 at Retro, Gamer and Ultra. Gamer loaded clean in a fresh browser (with hotfix 186 and the crash grass), Ultra in a tab that had already flown. In an earlier trial the new stones hung in a reused tab; my measuring code had run in that page. Since then Gamer to Ultra in one tab ran clean three times, and Gamer, garage, Gamer, F5, Gamer once; the early hang's cause was never found.
+- FRAMECOST's count, all draws at Gamer, 184b -> stones: Cub parked 1084 -> 1064, taxi 1158 -> 1131; Cessna parked 1108 -> 1088, taxi 1183 -> 1178.
+- GATE MATLIB checks the grouping, with a self-test. Cloud, stones2 on 9d1297407 (on 184b): MATLIB PROGRAMS PAVEMENT STRIPINC STRIPWORKER FADES WORLDRENDER COMMITHYGIENE PASS; FRAMECOST FAIL 16, the same rows and figures as 184b.
+- Not measured: any time saved in a frame, on any card. The draws are the claim.
+
+## ROUNDTRIP FLIES A START AT A CHOSEN STRIP, AND SAYS WHY A DRAW HAD TO LINK A PROGRAM (15 Dec 2026, REDS, claude/reds-33, gate only)
+- After roll-out 3 the trips go back and roll out at w6 (the Old Community Runway), chosen as the start chooser does. New row: the
+  aeroplane stands there, the worker flies it (one flight, none refused). The three trips all start at HOME, so hotfix 181's fault
+  (the worker seated without the roll) went a day unseen. Its costs are not held, only its flight.
+  Box, the Cub: ok on 5714c1ee1 (182c); RED on a0c0713c1 (183), "the worker placed another aeroplane: p[0] -4067.812 vs -4067.788".
+- A program a draw had to link prints its whole key, the closest one alive field by field (names read off vendor/three.min.js), and
+  whether the same key was linked before and RELEASED. It showed Perf Lead the shadow fold's light counts, Garage the CG labels'.
+- ROUNDTRIP stays red as a whole: Garage's and Perf Lead's rows (reds-31's entry).
+
+## HOTFIX 188 (16 Dec 2026, A0 · Assist): GAUGE CULL, STRIP STONES, CRASH GRASS (on hotfix 187; build 497b2478f8d9)
+
+- Holds planes-gaugecull-3, strip-stones-1 and crash-grass-1 (their entries above), and reds-33-1 (GATE ROUNDTRIP says why a program was linked, and flies a 4th trip from a chosen strip; gate only).
+- Cloud, WORKER-2, on 5de31b73c (the same game sources): BOOT, GFX, PROGRAMS, MATLIB, WORLDRENDER, LAWN, COVER, FADES, PAVEMENT, GAUGECULL, DMGINST, COOL, PANEL PASS. UISMOKE was red there: the gate's stand-in for three.js had no Sphere; with planes-gaugecull-3 (the stand-in only) it passes: UISMOKE and GAUGECULL PASS on ba0691937.
+- Red on both sides, the same rows: FRAMECOST 16 and JOINPARITY 4 against hotfix 187, ROUNDTRIP 7 against hotfix 185 (its new rows pass).
+- The stones on the card (RTX 3080, build 497b2478f8d9, no measuring code in the page): three browser sessions (one Gamer, garage, Gamer, F5, Gamer; two Gamer, live switch to Ultra, F5, Ultra), no hang, no errors. Longest freezes, all while loading: 2.4 s at Gamer, 2.8 s after F5, 2.7 and 4.0 s after F5 into Ultra. There is no run with the old stones to compare them with.
+- Not measured: frame time of any of the three; the gauge cull's picture pair at 2560x1440 is still to come.
+
 ## POSE-HOLD (16 Dec 2026, * World · map reds): AFTER "SIM DIVERGED", FLY AGAIN GAVE A DEAD COCKPIT AND A BROKEN PILOT UNTIL A RELOAD
 
 - THE FAULT, live on hotfix 185: the physics breaks down (the SIM DIVERGED card), the page posed the aeroplane on positions that are not numbers, and everything eased from its last value kept the NaN for good (`R += (raw - R) * k`). After Fly, with no reload: airspeed, altitude and G dead in the cockpit, the pilot's arms and four moving groups gone, the wreck's geometry measured on NaN.
@@ -322250,3 +322315,30 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - Cloud, WORKER-4, on 39d454efe (hotfix 185 + this): SIMWORKER-EDGES cub, RECDIVERGE, DMGWRECK, DMGSKIN, DMGHEAL, DMGGLASS, POSEHIDDEN, POSEBACK PASS.
 - KNOWN REDS, not this (neither gate loads app.js or cockpit.js): DMGSETTLE, 3 rows with the numbers of 10 Dec (cub trunk-2.5 cover -26.5 cm, metal trunk-0 cover -45.0 cm, metal trunk-2.5 0.080 m/s; * Deform); DMGLOOK, 2 time-limit rows (4.4 ms a plan, on the list of limits missed on the cloud machines).
 - KNOWN RED, not this: SIMWORKER-EDGES cessna, the flight ends before the edit (crashed). It is the script's own hand: 5 s with nothing held, 14 to 39 km/h, through the user's parked cars. Its fix is the next ready (EDGES-HAND).
+
+## ENGUNITS E0: THE ENGINES ARE A LIST IN THE GARAGE, AND NOTHING MOVED (* Livery, 15 Dec 2026)
+
+WHY: the user wants the engines to be "a properly managed dynamic number", each with its own mount, cowl, count and type, and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working". E0 gives the editor that shape only; what is drawn and flown stays as it was. E1 (a cowl and a nacelle per engine), E1m (pylons) and E2 (Add engine) build on it. E2b (retractable pylon, ducted, tip propellers) and E4 (mixed engine types) are on hold by the user: no code.
+
+- The list is DERIVED: tools/_cage_parts.js engUnitsOf reads engMount and its rows and gives the units (mount, simple or mirror, pusher / puller / both, count). Nothing writes P.engUnits and no card's spec carries one.
+- The parts tree shows one part per unit, named by its place ("Engine 2 · back · pusher"), added after Engine 1's by refreshUnitParts. Selecting one shows its seven sections in the user's order: mounting point, simple or mirror, pusher / puller / both, what it wears, number, type, tuning. They are sections of the panel, not a sequence of steps. In E0 the panel only reads.
+- The panel follows the list (src/viewer/editor.js unitSync): another plane loaded, a tile or an undo redraws the selection, and a unit that went away hands it to Engine 1. It never redraws under a slider in hand.
+- The cowl layer's faces (engineFaces) and the engine layer's count go through the list. Two counts the old table had wrong are right now (the tandem is 2 engines, the fin 1), and the reason given for an engine that could not be drawn names its own mount.
+- FLYDIY_LAYER_OVERRIDE (tools/_scene_headless.js, _load_build.js): a test-only folder of other copies of some editor layers, for a gate's A/B. Unset, nothing changes.
+- New GATE ENGUNITS (tools/_engunits_check.js): the mapping, the count, the tree, the panel's redraw, never written, and every official plane plus 13 engine layouts through the game's load chain against master's layers (c1d0e0def): the spec the game flies is byte-identical.
+- GATES on 147190956 against master c1d0e0def (WORKER-5, claude/ci-results-engunits-e0-2): PARTS, FRAMES, JOINPARITY and ENGCONFIG are red on both sides with the same 24 rows, word for word.
+- After those gates ran, its pictures showed one more: a push-pull, then a trimotor loaded with Engine 2 selected, and the section kept the heading "Engine 2 · back · pusher". editor.js partsShown remembers what a selection shows; that memory now goes when the units' parts are spliced (CAGE_PARTS.rev). Two new rows in GATE ENGUNITS 3b.
+- GATES on 041137be5's sources, before that fix (WORKER-5, claude/ci-results-engunits-e0-3), against master a0c0713c1: GARAGEFIRST SKINMAT LIVERYREACH EDBUGS GARAGEBUGS HISTORY JOIN SAVE BENCH PASS; UISMOKE PHONETAP GARAGETAPS PARTS red on both sides, the same rows.
+- GATES on these sources, built (WORKER-5, claude/ci-results-engunits-e0-4), against master 9fe29d77f: ENGUNITS PASS (49 of 49 byte-identical), COWL ENGID ENGDRAWN DESIGN JOIN EDBUGS GARAGEBUGS HISTORY SAVE PASS; PARTS red on both sides, the same 2 rows. In the page (push-pull, then the trimotor with Engine 2 selected): title, section heading, text and the Powerplant's list are each plane's own.
+
+## MIR-OVER AND THE FOLDED SHADOW'S MATERIAL (16 Dec 2026, Perf Lead, claude/ready/mirover-1 a96a7ae8d and claude/ready/matsite-1 5be25d791)
+
+- perf-lead-mirover-1 a96a7ae8d (Perf Lead, MIR-OVER): the lake reflection is no longer drawn again for water the player can't really see while the aeroplane stands on dry land inside a lake's bounding rectangle. For the player: fewer long frames on the strips concerned (w13, w15, w22, parts of cb_sea and w17); where water is seen, the reflection looks the same. Why: the size test of WS-280 was skipped "over water", and over water was answered for the lake's box (at w15 a 4.8 x 3.2 km lake, 176 m below the strip). Now `WF.overWaterDraw(x, z)` asks for the lake itself plus 10 m of shore, for the eye and for the aeroplane; the sea as before. ON; ?mirover=0 or `WATER.mirror.overBox = true` (live) puts the old rule back. GATE MIRROWN section 8; it fails with the old rule. Cost before the fix, w15, parked, 3080, 5120 x 1440, Gamer, from the GPU timers of one flight log (f1194d316): 10.5 ms in each frame that drew the mirror, 18 % of the frames, about 1.9 ms a frame on average. 1920 x 1080, at a lake's bank from 20 m and 4 m: old and new pictures differ no more than two of the old rule; slow roll from 20 m inland to the water: no pop. NOT MEASURED YET: the gain at w15, a picture at a seaplane dock, other cards. Seen and not fixed: where two lakes' boxes overlap, the first box wins and the mirror plane can be the wrong lake's.
+- perf-lead-matsite-1 5be25d791: the plane's folded shadow material is made through MATLIB with the same settings (GATE ASSETS had been red since hotfix 175: 13 material sites in app.js, 12 allowed). Nothing to see.
+
+## HOTFIX 189 (16 Dec 2026, A0 · Assist): POSE-HOLD, THE ENGINE LIST, MIR-OVER, MATSITE (on hotfix 188; build 4cca67c6a843)
+
+- Holds mapreds-posehold-1 (938c27984), engunits-1 (2b389d1ae), mirover-1 (a96a7ae8d) and matsite-1 (5be25d791); their entries above.
+- Cloud, WORKER-5, on 259a9552f (without mirover and matsite): SIMDIVERGE, FLIGHTREC, EDBUGS, HISTORY, SAVE, JOIN, COWL, ENGID, ENGDRAWN, BOOT, GARAGEFIRST PASS; ENGUNITS whole PASS, 49 of 49 planes byte-identical. PARTS red with the same 2 rows as hotfix 187. FRAMECOST 16 rows. UISMOKE was red for the stand-in repaired in 188.
+- Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
+- Not measured: mirover's gain at w15, and its picture at a seaplane dock.
