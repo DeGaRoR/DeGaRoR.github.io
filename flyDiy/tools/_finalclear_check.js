@@ -16,6 +16,11 @@ const fs = require('fs'), path = require('path');
 const T = __dirname, r = f => require(path.join(T, f));
 const C = r('flight_core.js'), IN = r('island_node.js'), J = r('_load_build.js');
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean), SHOW = process.argv.includes('--show');
+// WHY a strip is red today, printed with its rows (they stay FAIL: no allowance). A strip cured leaves this list
+const WHY = {
+  w11: 'in a bowl: 330-450 m of hill 1.2 km out at both ends, no straight final at 6 deg either way. Cure: FIX 2, BOWL-LAND (claude/bowl-land: cross high, circle down inside, short final)',
+  w17: 'in a bowl: one way asks 12.5 deg, the other 30.8. Cure: FIX 2, BOWL-LAND (claude/bowl-land)',
+};
 const WHEELS = 2, OUT0 = 100, STEP = 25;
 const CARDS = { cub: 'cub_2026-09-20_corrected.json', c172: 'cessna172r_2026-11-08.json', jodel: 'jodel_2026-09-20_corrected.json', stol: 'cessna_stol_2026-12-07.json',
   chinook: 'chinook_2026-09-21_corrected.json', beaver: 'player/beaver_2026-12-04.json', rufus: 'rufus_2026-10-18_certified.json', dc3: 'candidates/dc3_2026-10.json' };
@@ -53,7 +58,7 @@ for (const key of Object.keys(CARDS)) {
     if (!worst) { check(false, 'A ' + a.id + ' ' + (a.name || '') + ' ' + key + ': a final is planned', 'none'); continue; }
     const say = m => m.c.toFixed(0) + ' m, ' + m.d + ' m out';
     check(worst.m.c >= WHEELS, 'A ' + a.id + ' ' + (a.name || '') + ' ' + key + ': the planned final ' + WHEELS + ' m over the ground and the trees',
-      'lowest ' + say(worst.m) + ' of a ' + worst.q.dIaf.toFixed(0) + ' m final at ' + (Math.atan(worst.q.gs) * 57.3).toFixed(1) + ' deg, way ' + worst.q.way + ', wind ' + worst.k + ' kt / ' + worst.dir + '; ' + worst.q.why);
+      'lowest ' + say(worst.m) + ' of a ' + worst.q.dIaf.toFixed(0) + ' m final at ' + (Math.atan(worst.q.gs) * 57.3).toFixed(1) + ' deg, way ' + worst.q.way + ', wind ' + worst.k + ' kt / ' + worst.dir + '; ' + worst.q.why + (worst.m.c < WHEELS && WHY[a.id] ? ' | ' + WHY[a.id] : ''));
     if (worst.m.c < WHEELS) (bad[a.id + ' ' + (a.name || '')] = bad[a.id + ' ' + (a.name || '')] || []).push(key);
     if (ways[1] && ways[-1]) check(!(Math.min(ways[1].c, ways[-1].c) < 0 && Math.max(ways[1].c, ways[-1].c) >= WHEELS), 'B ' + a.id + ' ' + key + ': never the way into the ground while the other is clear', 'way 1 ' + say(ways[1]) + ', way -1 ' + say(ways[-1]));
   }
@@ -65,6 +70,6 @@ if (calib) {
   check(m.c < -50, 'C calibration: a 200 m hill across ' + calib.id + "'s clear final (" + calib.key + ') is seen', m.c.toFixed(0) + ' m, ' + m.d + ' m out');
 } else check(false, 'C calibration: a clear final to put a hill on', 'none');
 check(plans > 300, 'every strip was asked', plans + ' plans');
-console.log('  finals into the ground: ' + (Object.keys(bad).length ? Object.keys(bad).map(k => k + ' (' + bad[k].join(' ') + ')').join('; ') : 'none') + ' | ' + plans + ' plans, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
+console.log('  finals into the ground: ' + (Object.keys(bad).length ? Object.keys(bad).map(k => k + ' (' + bad[k].join(' ') + (WHY[k.split(' ')[0]] ? '; known, fix 2' : '; NEW') + ')').join('; ') : 'none') + ' | ' + plans + ' plans, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
 console.log('GATE FINALCLEAR: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
