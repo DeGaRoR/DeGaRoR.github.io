@@ -31,3 +31,4 @@ GATE CABINFAR: PASS
 ==== s_jodel ====
 (no gate sections: probe output, see the log)
 
+cabinfar-9 DONE
