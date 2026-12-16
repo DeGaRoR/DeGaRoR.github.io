@@ -717,6 +717,7 @@ function makePilot(sim, def, world, opts) {
   // G3077 (TORQUE-RETUNE-66): the water rudders held down through a crosswind run's hump (ROLL, below) - the handle given
   // back to the rule the moment the phase changes; wrUp: raised for good this run (the hull labours)
   let wrHold = false, wrUp = false, wrLanded = false;   // wrLanded: G3329, the blades lowered on this landing run
+  const NOSE_PH = new Set(['DEPART', 'TAXI', 'LINEUP', 'STOP', 'HOLD', 'STOPPED']); let noseT = 0;   // NOSE-OVER: where a taildragger's brakes are watched (tailGuard)
   const go = (ph) => {
     if (ph !== ap.phase) ap.report.phases.push({ t: Math.round(ap.t * 10) / 10, phase: ph });
     // PATIENCE FROM THE TAKE-OFF (Game, the HOME.2 page legs 13 Nov: list:50 w3>HOME taxied 227 s at w3, then 'gave-up,
@@ -725,6 +726,7 @@ function makePilot(sim, def, world, opts) {
     if (ph === 'ROLL' && ap.phase !== 'ROLL' && ap.route && ap.budget) ap.budget = Math.max(ap.budget, ap.t + routeBudget(ap.route.from, ap.route.to));
     ap.phase = ph; phaseT = 0;
     if (wrHold) { sim.ctl.wr = null; wrHold = false; }
+    if (ph === 'ROLL' || ph === 'TAXI') ap.lineupTry = 0;   // NOSE-OVER: the turn's tries are a line-up's
     if (ph === 'ROLLOUT') wrLanded = false;
     piv = null; bsT = 0; bsN = 0;                // G1938: a pivot belongs to the phase that began it (G3480: and its count)
     { const S_ = ap.afcs.sel; S_.wK = S_.vFloor = S_.toCap = S_.thrFull = S_.flc = S_.thMin = null; if (flcOn) { flcOn = false; SV.IthGain = null; SV.pitchK = 1; } }   // G2125: the climb law's selections are the phase's that set them
@@ -2501,6 +2503,11 @@ function makePilot(sim, def, world, opts) {
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
               : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
+              // LINEUP-LOOK (the user, 10 Dec, the Beaver at Plateau: "it fails lining up correctly on most strip after arrival"): ...AND SO
+              // DOES EVERY TAILDRAGGER'S. lookC is the CRUISE's: Rufus at HOME (8 kt from 70, 16 Dec) ended its turn 14.6 m off the centreline and
+              // drove 180 m beside it to win 6 m, 8.5 m off at the 60 s limit. The look is the wheels': lineupLookK x the circle they steer at the
+              // line-up's 0.45 of rudder (RgMin is at 0.85)
+              : (ap.phase === 'LINEUP' && !trike && !sim.hydro && isFinite(RgMin)) ? Math.min(lookC, (A.lineupLookK ?? 1.2) * RgMin * 0.85 / 0.45)
               : lookC;
       const fx = ap.dirX * L, fz = -sCr;
       tx = fx * F.ux - fz * F.uz; tz = fx * F.uz + fz * F.ux;
@@ -4407,7 +4414,21 @@ function makePilot(sim, def, world, opts) {
         break;
       }
 
+      // NOSE-OVER (A0 16 Dec; Rufus out of HOME in 8 kt from 70): THE LINE-UP'S TIME IS NO REASON TO BRAKE A ROLLING AEROPLANE. Aligned, on
+      // the strip and closing the line it rolls on (as long again at most); a turn not finished is flown again from a roll (the user, 14 Dec:
+      // "release and add power", no standing on the brake) - two more tries, then the replan as before
       case 'LINEUP': {
+        const lineupGoesOn = () => {
+          const al = -(nose[0] * F.ux + nose[1] * F.uz), half = (ap.route.from.wid || 30) / 2, lim = RgMin > (A.taxiBsRg ?? 13) ? 120 : 60;
+          if (trike || sim.hydro) return false;
+          if (al > 0.9 && Math.abs(sCr) < half - 1 && phaseT < 2 * lim && runwayLeft() > 0.5 * runNeeded()) return true;
+          if (al <= 0.9 && (ap.lineupTry || 0) < 2) {
+            ap.lineupTry = (ap.lineupTry || 0) + 1; piv = null; SV.relatch(); phaseT = 1;
+            say('lineup-again', 'the turn is not finished after ' + lim + ' s - rolling on and turning again');
+            return true;
+          }
+          return false;
+        };
         const alig = -(nose[0] * F.ux + nose[1] * F.uz);
         // G1938: facing more than ~100 deg away from the take-off direction (a one-way strip's far end), the line-up
         // is a turn on the spot, not a circle round the strip's edge
@@ -4497,6 +4518,7 @@ function makePilot(sim, def, world, opts) {
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
+        } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60) && lineupGoesOn()) { /* NOSE-OVER: rolling on (below) */
         } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60)) { say('lineup-timeout', 'could not line up in ' + Math.round(phaseT) + ' s — stopping to replan'); go('STOP'); }   // (G3480: a big airframe's turn on the spot, 120 s)
         break;
       }
@@ -6467,7 +6489,25 @@ function makePilot(sim, def, world, opts) {
         if (onG > 0) go('ROLLOUT'); else go('CLIMB');
         break;
     }
-    if (!BX.on) { apply(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
+    // NOSE-OVER (A0 16 Dec): A TAILDRAGGER'S BRAKES ARE ITS TAIL'S, whatever asks for them on the ground (STOP's 0.7 from 4.5 m/s put Rufus on
+    // its nose, pitch +8 to -37 deg, the propeller into the runway; then 15 minutes of replanning stood on it). From a roll the brake comes in
+    // at brakeRoll and the stick is back; the tail coming up over the ground it stands on (led 0.35 s by its rate) eases it to 0.15
+    const tailGuard = () => {
+      if (trike || sim.hydro || !onG || !(world && typeof world.terrainH === 'function') || !NOSE_PH.has(ap.phase)) { noseT = 0; return; }
+      const gp = Math.atan2(groundH(cg[0] + 2 * nose[0], cg[2] + 2 * nose[1]) - groundH(cg[0] - 2 * nose[0], cg[2] - 2 * nose[1]), 4), up = th - gp;
+      if (c.brake > 0.15 && Vg > 0.5) {
+        if (Vg > 1.5) c.brake = Math.min(c.brake, A.brakeRoll ?? 0.35);
+        c.de = Math.max(c.de, A.deBack ?? 0.8);
+        if (up + 0.35 * Math.min(0, q) < (A.tailUpTh ?? 0.03)) c.brake = 0.15;
+      }
+      // ...and one that stands on its nose says so: no plan moves it
+      noseT = up < -0.30 && Vg < 1 ? noseT + dt : 0;
+      if (noseT > 3 && ap.phase !== 'STOPPED') {
+        say('nosed-over', 'standing on the nose (' + Math.round(up * 57.3) + ' deg) - the flight ends here');
+        ap.report.outcome = ap.report.outcome || 'gave-up'; go('STOPPED');
+      }
+    };
+    if (!BX.on) { apply(); flapsTo(flapTgt); tailGuard(); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
     // G1880 (DMG-FLOATTO): THE PORPOISE DAMPED BY BOTH HANDS on a high thrust line's water take-off (39b S.porpoise):
     // the run and the lift-off on floats, until CLIMB; the power's ceiling and the stick's damping over what the laws
     // above set (nothing anywhere else: the base's controls to the bit)
