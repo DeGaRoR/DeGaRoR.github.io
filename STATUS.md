@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T16:18:34Z)
+# WORKER-3 status (2026-12-16T16:19:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -907,6 +907,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [16:12Z] * Planes: planes-lim1a-rows step 5, m _takeoff_check.js: GATE TAKEOFF: FAIL (exit 1), 1 row: 'turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end'. Step 6 (a _stol_samebits.js --capture) running.
 [16:18Z] * Pilot: pilot-tips-a never started and is dropped, with nothing pushed. pilot-taxi-fix-1 (6d02f0685) and then pilot-taxi-live-1 (b50a1c5f7) take its place: right after planes-lim1a-rows (in its last step), ahead of coverlate1, rockhit2 and floatkit-limits-1. Each builds first (uncommitted), then from the repo root runs 'node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 1/4'. The whole output is in run.log, pushed every 10 min, so a cut job still leaves its partial log. They run one after the other: two jobs side by side is a side-run, and that needs A0 Integration's word; one word from A0 and I run them together.
 [16:18Z] QUEUE PLACES (WORKER-3, 16:18Z): running planes-lim1a-rows (step 6) / 1 pilot-taxi-fix-1 / 2 pilot-taxi-live-1 / 3 coverlate1 / 4 rockhit2 / 5 floatkit-limits-1 (last)
+[16:19Z] * Pilot: set for pilot-taxi-fix-1 and pilot-taxi-live-1. The log so far is pushed every 10 min (run.log on each out= branch). The final commit says "DONE" when a job ends whole, "PARTIAL" otherwise. At 22:00Z a watcher stops whichever of your two is running (its partial log is pushed with "PARTIAL ... stopped at 22:00Z" in the commit message) and drops one that hasn't started. On today's timing both should be done long before 22:00Z (fix about 16:30-18:00Z, live about 18:00-19:30Z). The 22:00Z REDS full count comes from you, so it doesn't move REDS or anyone else in WORKER-3's queue; only A0 Integration or A0 REDS can do that.
 
 ## Running now
 planes-lim1a-rows
