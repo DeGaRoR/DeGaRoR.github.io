@@ -1,0 +1,25 @@
+planes-genfuel-land: r SKIS in (1 PASS)
+planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT)
+each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log
+verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
+
+gate          ref f298d4465                master 61fe2c4d3
+SKIS          1 PASS                       -
+SNOWFLY       -                            -
+SKISARDENT    -                            -
+GENFUEL       -                            (not asked)
+BUILT         -                            (not asked)
+COMMITHYGIENE -                            (not asked)
+PLANELISTS    -                            (not asked)
+CARDS         -                            (not asked)
+JOINPARITY    -                            (not asked)
+SPECFIX       -                            (not asked)
+UISMOKE       -                            (not asked)
+
+== r_SKIS.log: ===== 2026-12-16T16:08:26Z in /workspace/wt (f298d4465): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS -> ===== EXIT 0 2026-12-16T16:11:28Z
+  FAIL rows, word for word:
+  ok rows naming the PC-6, word for word:
+    === SKIS ===
+        ok   the PC-6's wheel-ski kit: 148.8 kg (the references: 100-150 kg), $56736
+        ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+        ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":15,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
