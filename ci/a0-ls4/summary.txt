@@ -45,6 +45,15 @@ a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotf
     PILOT     PASS   343.3 s  [3 shards]
   every FAIL row, in full:
 
+== m_TOW.log (===== EXIT 1 2026-12-16T05:16:11Z)
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+  run_gates' own table:
+    TOW       FAIL   379.8 s  [3 shards]
+  every FAIL row, in full:
+    TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+
 
 == DERIVED run directly, no timer:
   derived_b.log (===== EXIT 143 2026-12-16T05:26:04Z):
