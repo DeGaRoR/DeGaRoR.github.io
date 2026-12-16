@@ -3,3 +3,8 @@ A0's bar (flydiy-notes/plans/FLOWN-LIMITS-2026-12-16.md, fixed by A0 before any 
 1b trial: HEAD wind at100m max - min = 5.08 m/s
 1b: master's gusty circuit: end/outcome/stopped = STOPPED completed True
 1b: master completed the gusty circuit: no 3 m/s pair
+choice: s1: A last window fails (pitch 1.04, elevator 0.1001); B last window fails (pitch 0.51, elevator 0.0989)
+choice: s2: A last window fails (pitch 1.04, elevator 0.1002); B last window fails (pitch 0.51, elevator 0.099)
+choice: s3: A last window fails (pitch 0.98, elevator 0.2188); B last window fails (pitch 0.4, elevator 0.2071)
+choice: s4: A last window fails (pitch 0.98, elevator 0.2188); B last window fails (pitch 0.4, elevator 0.2071)
+choice: NONE of s1..s4 passes on both sides: the hold part stops here, no pulses reported

@@ -1,4 +1,4 @@
-rodhold-2: step 3: trim scans
+rodhold-2: step 4: no scan passes: hold not run (sheets/D optional, not run)
 A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6
 B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0
 probes: d40b29eda (claude/scratch-pitch-hold), run from the scratchpad; ROD = each side's own <side>/flyDiy/builds/boatlab/rodBoat.json (full path)
@@ -12,6 +12,11 @@ NOTE: A0's bar (flydiy-notes/plans/FLOWN-LIMITS-2026-12-16.md, fixed by A0 befor
 NOTE: 1b trial: HEAD wind at100m max - min = 5.08 m/s
 NOTE: 1b: master's gusty circuit: end/outcome/stopped = STOPPED completed True
 NOTE: 1b: master completed the gusty circuit: no 3 m/s pair
+NOTE: choice: s1: A last window fails (pitch 1.04, elevator 0.1001); B last window fails (pitch 0.51, elevator 0.0989)
+NOTE: choice: s2: A last window fails (pitch 1.04, elevator 0.1002); B last window fails (pitch 0.51, elevator 0.099)
+NOTE: choice: s3: A last window fails (pitch 0.98, elevator 0.2188); B last window fails (pitch 0.4, elevator 0.2071)
+NOTE: choice: s4: A last window fails (pitch 0.98, elevator 0.2188); B last window fails (pitch 0.4, elevator 0.2071)
+NOTE: choice: NONE of s1..s4 passes on both sides: the hold part stops here, no pulses reported
 
 == A_calm.log (===== EXIT 0 2026-12-16T08:39:23Z):
 HEAD {"build":"rodBoat.json","order":"SEA,SEA","day":"calm","mass":758.6,"fuelL":25,"Vs":22.25,"VsFlap":19.25,"Vref":null,"margin":null,"tailArm":6.742012175,"cabinH":1.4912373785899447,"flaps":{"to":0.25,"ldg":0.65,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":false}
@@ -112,3 +117,5 @@ SCAN {"build":"rodBoat.json","mass":754.1,"Vs":22.18,"VsFlap":19.04,"ldg":0.7,"t
 == trial_gust.log (===== EXIT 0 2026-12-16T08:44:40Z):
 HEAD {"build":"rodBoat.json","order":"SEA,SEA","wind":{"asked":"6,1.8,30","base":[1.6538,0,5.7676],"gust":1.8,"at100m":{"mean":8.464,"min":6.08,"max":11.16,"upDown":[-0.907,0.891]}},"mass":754.1,"Vs":22.18,"VsFlap":19.04,"tailArm":6.5}
 GUST {"build":"rodBoat.json","order":"SEA,SEA","wind":{"asked":"6,1.8,30","base":[1.6538,0,5.7676],"gust":1.8,"at100m":{"mean":8.464,"min":6.08,"max":11.16,"upDown":[-0.907,0.891]}},"mass":754.1,"Vs":22.18,"VsFlap":19.04,"tailArm":6.5,"end":"timeout","outcome":null,"t":90,"lift":{"t":25.2,"ias":24.01},"touch":null,"stop":null,"phases":["ROLL@0","LIFTOFF@24.3","CLIMB@35","CROSSWIND@90"],"byPhase":{"LIFTOFF":{"s":9.3,"noseRange":11.5,"noseSwing":10.09,"elevRange":0.807,"elevSwing":0.742,"elevMost":0.638,"overStall":1.112},"CLIMB":{"s":55,"noseRange":5.73,"noseSwing":2.78,"elevRange":0.274,"elevSwing":0.147,"elevMost":0.299,"overStall":1.395},"CROSSWIND":{"s":0,"noseRange":0,"noseSwing":0,"elevRange":0,"elevSwing":0,"elevMost":0.078,"overStall":1.642}},"cruise":{"leg":null,"s":0,"short":true},"wetAfterLift":[[25.2,"LIFTOFF","dry"],[26,"LIFTOFF","wet"],[26.5,"LIFTOFF","dry"]],"quality":[["fq.leg",0,"warn"],["fq.att","2 / 12 / 6","pass"],["fq.speed",1.42,"pass"],["fq.stops","0 % / 0 s","pass"]],"landing":null,"verdicts":["40 vx-climb"]}
+
+DONE rodhold-2
