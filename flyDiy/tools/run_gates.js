@@ -672,6 +672,7 @@ const GATES = [
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
   { id: 'LINKFRAME', file: '_linkframe_check.js', tier: 'core', wall: 5400 },   // LINK-FRAME (A0 item 18, the user's 1660 log: the Cub's 32.3 s frame, the interior's 17.2 s): no program linked inside a garage frame on a plane change or the interior view; the craft's light share fixed at 2,1 in the shed and the world (plans/LIGHT-SLOTS-STUDY.md), the views, no card over 2,1, the night pool two-valued; a control (?linkguard=0&lightslots=0) must show the fault
+  { id: 'LIGHTSETUPS', file: '_lightsetups_check.js', tier: 'core', wall: 4200 },   // A0 16 Dec (LIGHT-SLOTS-STUDY.md part 2): every light setup a session can reach is on the gate's list with its cause - night, rooms, presets, the story's opening; a new one fails by name (its scene, step and lights); a control (a stray light)
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s
