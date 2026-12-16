@@ -12,3 +12,10 @@ sheet_d1.log: 17 s, ===== EXIT 0 2026-12-16T08:40:51Z
 part2|-|-|08:41:43: the first part was stopped in step 2 (sheet d / scans) for step 1b; its partial sheet and scan logs are removed (redone later)
 A rebuilt for part 2: exit 0
 trial_gust.log: 174 s, ===== EXIT 0 2026-12-16T08:44:40Z
+1b: the four in parallel (free 10101 MB)
+A_calm2.log: 912 s, ===== EXIT 0 2026-12-16T08:59:55Z
+B_calm2.log: 915 s, ===== EXIT 0 2026-12-16T08:59:58Z
+A_gust.log: 1012 s, ===== EXIT 0 2026-12-16T09:01:35Z
+B_gust.log: 1049 s, ===== EXIT 0 2026-12-16T09:02:12Z
+bar_calm.log: 0 s, ===== EXIT 0 2026-12-16T09:02:12Z
+bar_gust.log: 0 s, ===== EXIT 0 2026-12-16T09:02:12Z

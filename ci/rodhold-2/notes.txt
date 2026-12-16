@@ -1,3 +1,5 @@
 sheet (d): boomLen 3.82507 gives tailArm 6.499939325 after 1 step(s) (within 6.50 +-0.005)
 A0's bar (flydiy-notes/plans/FLOWN-LIMITS-2026-12-16.md, fixed by A0 before any number was in). ALL must hold, calm AND gusts, both sides in: 1. the same outcome on both sides; 2. the largest nose movement and the largest elevator use on 1a at most 1.25 times master, and not growing along the flight; 3. no stall and no water contact that master does not have. One fails, or only one side is in: 1a waits for after the bench.
 1b trial: HEAD wind at100m max - min = 5.08 m/s
+1b: master's gusty circuit: end/outcome/stopped = STOPPED completed True
+1b: master completed the gusty circuit: no 3 m/s pair

@@ -1,0 +1,16 @@
+===== 2026-12-16T09:02:12Z in /tmp/claude-0/s/227682572163/scratchpad/out-rodhold-2: node /tmp/claude-0/s/227682572163/scratchpad/rodhold2/_scratch_gust_bar.js /tmp/claude-0/s/227682572163/scratchpad/out-rodhold-2/A_calm2.json /tmp/claude-0/s/227682572163/scratchpad/out-rodhold-2/B_calm2.json calm
+BAR calm: FAILS
+  HOLDS 0 the same wind: identical
+  HOLDS 1 the same outcome: 1a STOPPED completed, master STOPPED completed
+  phases on both sides: LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE
+  FAILS 2 noseRange: 1a 26.44, master 19.61, ratio 1.35   per phase (1a/master): LIFTOFF 26.44/19.61  CLIMB 5.16/5.43  CROSSWIND 5.49/3.04  DOWNWIND 10.43/12.55  BASE 5.58/4.27  FINAL 9.62/8.34  FLARE 2.59/2.6
+  FAILS 2 noseSwing: 1a 16.43, master 10.51, ratio 1.56   per phase (1a/master): LIFTOFF 16.43/10.51  CLIMB 1.88/2.78  CROSSWIND 3.48/1.54  DOWNWIND 2.79/3.19  BASE 2.15/1.4  FINAL 5.93/6.4  FLARE 1.98/2.09
+  FAILS 2 elevRange: 1a 0.907, master 0.697, ratio 1.30   per phase (1a/master): LIFTOFF 0.907/0.697  CLIMB 0.21/0.176  CROSSWIND 0.164/0.193  DOWNWIND 0.266/0.337  BASE 0.141/0.202  FINAL 0.166/0.191  FLARE 0.144/0.159
+  FAILS 2 elevSwing: 1a 0.733, master 0.585, ratio 1.25   per phase (1a/master): LIFTOFF 0.733/0.585  CLIMB 0.097/0.085  CROSSWIND 0.12/0.11  DOWNWIND 0.106/0.117  BASE 0.096/0.139  FINAL 0.106/0.13  FLARE 0.094/0.094
+  FAILS 2 not growing, noseSwing: 1a first/second half 0.92 / 2.79, master 0.65 / 2.06
+  FAILS 2 not growing, elevSwing: 1a first/second half 0.065 / 0.106, master 0.104 / 0.108
+  per 10 s of the cruise leg [nose, elevator]: 1a [[0.92,0.065],[0.94,0.068],[0.94,0.094],[0.81,0.054],[1.16,0.098],[0.81,0.085],[0.95,0.067],[1.36,0.104],[3.02,0.077],[1.33,0.047],[0.77,0.059],[0.85,0.069]]  master [[0.65,0.104],[0.68,0.118],[0.68,0.108],[0.58,0.081],[0.41,0.072],[0.53,0.107],[0.65,0.118],[0.69,0.114],[2.01,0.119],[1.64,0.086],[0.35,0.076],[0.38,0.08]]
+  HOLDS 3 no new stall: slowest over the stall: 1a 1.087, master 1.119
+  FAILS 3 no new water contact: wet again in the air phases 1a 0, master 0; all touches from lift-off to the stop 1a 6, master 4
+  take-off s: 1a 47.2, master 40.5
+===== EXIT 0 2026-12-16T09:02:12Z
