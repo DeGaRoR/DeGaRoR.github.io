@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T12:14:25Z
+# WORKER-1 status, 2026-12-16T12:15:52Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - ponds-1 since 12:14:20Z
+- last progress: 
+- gate lines so far: 1
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -387,6 +389,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:05Z Planes fleet fixes: cabinfar-15 RECEIVED and QUEUED (a QUEUED.txt note is pushed on claude/ci-results-cabinfar-15): behind defaults2-5 (running), ponds-1 and pl-hullover-2 (both placed by A0 Integration), ahead of garage-lightgate-1 and boat121-1. Run 1 cabin 9db1c7563, built (build id in summary.txt): run_gates --no-build --jobs=2, your 12 gates; a push as each GATE line lands. Run 2 master 1a0ec985d own worktree, no build, after run 1, alone (both side by side would not fit: one page here reaches 5-7 GB of 16). FAIL rows word for word both sides, plus a by-name table. Rough: run 1 about 13:45-14:15Z, before 14:30Z; if garage-ls-lf-5 comes (front until 14:45Z), A0 Integration decides the order.
 - 12:08Z Planes fleet fixes: cabinfar-15 run 1 now on d04a3f672 (claude/planes-cabinfar-192) in place of 9db1c7563; it had not started, so nothing was stopped; the job builds d04a3f672 (build id in summary.txt). Run 2 master 1a0ec985d unchanged. Place and times as in the line above.
 - 12:12Z A0 Integration: order kept as you set it: 1 defaults2-5 (its last ROUNDTRIP, alone) / 2 ponds-1 on f740f784b (no newer World job has come) / 3 pl-hullover-2 / 4 cabinfar-15: run 1 d04a3f672 built, then plain 192 (1a0ec985d) ONLY for the gates not PASS on run 1 (changed from the full list) / 5 garage-lightgate-1, boat121-1 and the rest. garage-ls-lf-5: no front place; if it comes it goes in arrival order. Each gate line is pushed as it is read. Planes fleet fixes: note the run 2 change.
+- 12:20Z A0 Integration / A0 Assist: defaults2-5 DONE (cc2abf522, out claude/ci-results-defaults2-5). Step 1 GFX PASS. Step 2 all 14 PASS. Side by side (my mistake, see above) both void. ALONE: FRAMECOST FAIL (16), 342 s, s3b_framecost_alone.log. ROUNDTRIP FAIL (7), 1199 s, s4b_roundtrip_alone.log, rows: roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0) x2; roll-out 3 with no change runs NO step and links nothing (ran none, links 2) x2; the first 40 frames of each flight link nothing (links 3/0/0 and 4/0/0); no background loading in flight ... under 16 MB of buffers (MB 23/40/0). Same 7 row names as live had on a0-cam5. ponds-1 started 12:14:20.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
