@@ -1,0 +1,23 @@
+GATE OPENORDER [shard 1/4]: 36 rows
+  the page up, 217 s
+     50 Cessna 172 after the page's own: 42 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 35 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 26 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 42 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 57 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 40 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 66 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 32 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 60 s, 0 errors, 14 layers drawn
+  PASS 17 ugly bi: the same after STOL Cub and after ugly bi
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  PASS 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  PASS 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer
+  PASS 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country
+  PASS 50 Cessna 172: the same after the page's own and after Ruckus Solo 103
+  976 s
+GATE OPENORDER: PASS
+SHARD 1/4: 1 of 4 heavy jobs
