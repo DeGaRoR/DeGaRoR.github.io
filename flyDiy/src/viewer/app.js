@@ -24717,7 +24717,7 @@
       if (far.children.length) jobs.push(pass(far, (WF.far && WF.far.rt) || (WF.cover && WF.cover.rt) || PLAIN_RT()).catch(e => console.warn('far compile:', e && e.message)));
       // B9: the rock map's sprites (rock_map.js warm: its own scene and target; they first draw in flight)
       const RM = WF.ground && WF.ground.rockMap ? WF.ground.rockMap() : null;
-      if (RM && RM.warm) { try { const w = RM.warm(); jobs.push(pass(w.scene, w.target).catch(e => console.warn('rock map compile:', e && e.message))); } catch (e) {} }
+      if (RM && RM.warm) { try { const w = RM.warm(); if (w) jobs.push(pass(w.scene, w.target).catch(e => console.warn('rock map compile:', e && e.message))); } catch (e) {} }
     }
     // G584: THE PASSES OUTSIDE THE SCENE - the resolve's blit, the post chain, the clouds' bake / march / shadow:
     // full-screen quads in scenes of their own that compileAsync(scene) never meets; each module lists its own
