@@ -1,0 +1,34 @@
+pilot-least-new — WORKER-4 — DONE (Pilot). sha 51bb9e5c4812aaa01570ff94b0de94a054bfb859; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane, one node process at a time, in the owner's changing order (04:45Z-12:18Z).
+
+fly_cub_w4: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4  -> exit 0
+  last line: END cub HOME > w4 STOPPED t 1145 s, 9 m from w4; outcome "completed" landing {"run":0,"sink":0.93,"V":10.9,"offCentre":-0.8,"pastAim":38,"k":0,"three":true,"onStrip":true,"tdIn":98,"stopLeft":119}
+
+fly_cub_mn: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME mn_strip  -> exit 0
+  last line: END cub HOME > mn_strip STOPPED t 1141 s, 4 m from mn_strip; outcome "completed" landing {"run":80,"sink":1.49,"V":15.1,"offCentre":-0.2,"pastAim":34,"k":0,"three":false,"onStrip":true,"tdIn":49,"stopLeft":121}
+
+fly_c172_w8: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w8 away  -> exit 0
+  last line: END c172 HOME > w8 STOPPED t 889 s, 49 m from w8; outcome "completed" landing {"run":149,"sink":4.61,"V":21.5,"offCentre":-0.1,"pastAim":86,"k":1,"three":false,"onStrip":true,"tdIn":96,"stopLeft":147}
+
+fly_cub_w17: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17  -> exit 0
+  last line: END cub HOME > w17 time t 2400 s, 822 m from w17; outcome "capsized" landing null
+
+finalclear: (flyDiy/) node --max-old-space-size=4096 tools/_finalclear_check.js --show  -> exit 1
+  GATE FINALCLEAR: FAIL (12)
+  FAIL rows, word for word:
+    FAIL A w11 Cabin Lake Meadow cub: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 2588 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w17 Barely A Strip cub: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 2063 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A w11 Cabin Lake Meadow jodel: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3085 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w17 Barely A Strip jodel: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1922 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A w11 Cabin Lake Meadow stol: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3462 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w17 Barely A Strip stol: the planned final 2 m over the ground and the trees  (lowest -31 m, 650 m out of a 1162 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 191 m run, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A w11 Cabin Lake Meadow chinook: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 2844 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w17 Barely A Strip chinook: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1964 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A w11 Cabin Lake Meadow beaver: the planned final 2 m over the ground and the trees  (lowest -216 m, 1250 m out of a 3659 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 235 m for a 212 m run, approach needs 16.4 deg, go-around needs 19.9% climb)
+    FAIL A w17 Barely A Strip beaver: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1189 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, strip 217 m for a 212 m run, approach needs 12.5 deg, go-around needs 60.5% climb)
+    FAIL A w11 Cabin Lake Meadow rufus: the planned final 2 m over the ground and the trees  (lowest -326 m, 1275 m out of a 2217 m final at 6.0 deg, way -1, wind 0 kt / 0; wind 0.0, downhill -5.0%, approach needs 20.5 deg, climb-out 13.9% turning right)
+    FAIL A w17 Barely A Strip rufus: the planned final 2 m over the ground and the trees  (lowest -32 m, 650 m out of a 1974 m final at 6.0 deg, way 1, wind 0 kt / 0; wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb)
+
+onewayland: (flyDiy/) node tools/_onewayland_check.js  -> exit 0
+  GATE ONEWAYLAND: PASS   (no FAIL row)
+
+Full logs: build.log, fly_cub_w4.log, fly_cub_mn.log, fly_c172_w8.log, fly_cub_w17.log, finalclear.log, onewayland.log; meta.txt; runs.txt.
