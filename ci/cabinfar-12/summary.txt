@@ -1,0 +1,27 @@
+job cabinfar-12 @ d713b5bb4fb7a36932e2ff61df5f89013f21dadc — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabinfar-12 PARTIAL (pushed after each run; DONE goes on this line at the end). From * Planes · fleet fixes, ~10:30Z 16 Dec.
+Runs 1-2: ref claude/planes-cabinfar-188 = d713b5bb4fb7a36932e2ff61df5f89013f21dadc (only tools/_cabinfar_check.js differs from 442f28fc5). Build c94b673d14c5's tree was gone, so node tools/build.js was run first (id below). From flyDiy/: 1) node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/candidates/pc6_drafting_2026-11-11.json  2) node --max-old-space-size=6144 tools/_cabinfar_check.js
+Probes (added, asked by A0): ref claude/planes-pc6glass-probe = b6bb20f0cf0a0ac2912b780d6af425702f68b3b1 (no build: committed build a1bbb76aafc8). From flyDiy/: timeout 1500 node --max-old-space-size=6144 tools/_pc6glass_probe.js <name>, in the order drop4, drop8, idle, crash (the asked priority). Logs p_<name>.log.
+Run as a LIGHT job beside TOUR (pilot-bowl-g1-w5, a node gate that opens no page), by A0's light-beside-heavy rule.
+build: build c94b673d14c5 (start 2026-12-16T10:34:58Z, end 2026-12-16T10:35:02Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
+
+== s0_build: cd flyDiy && node tools/build.js | start 2026-12-16T10:34:58Z | end 2026-12-16T10:35:02Z rc=0
+the gates' own lines:
+      NONE
+
+== r1_pc6: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/candidates/pc6_drafting_2026-11-11.json | start 2026-12-16T10:35:02Z | end 2026-12-16T10:44:06Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
+== r1_pc6: every line naming C5, word for word:
+ok   C5 pc6_drafting_2026-11-11 the glass mark put on while simple: the crack block the same ON and OFF | ON point 1973 uCrackN=1 uCrackP=2.8424165825951045e-14,-2.5111889839172363,0.6143986582756042,1;0,0,0,0;0,0,0,0;0,0,0,0 uCra, from the cockpit uCrackN=0 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 2594:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 2594:0) | OFF point 1973 the same blocks
+
+==== r1_pc6 ====
+(no gate sections: probe output, see the log)
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
