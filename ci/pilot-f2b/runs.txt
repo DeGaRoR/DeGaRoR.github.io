@@ -1,3 +1,4 @@
 finalclear|exit 1|node --max-old-space-size=4096 tools/_finalclear_check.js --show
 circ_stol_w11|exit 0|node --max-old-space-size=4096 tools/_p_circ.js stol w11 8/250,8/70
 circ_cub_w11|exit 0|node --max-old-space-size=4096 tools/_p_circ.js cub w11 8/250,8/70
+circ_jodel_w11|exit 0|node --max-old-space-size=4096 tools/_p_circ.js jodel w11 8/250,8/70

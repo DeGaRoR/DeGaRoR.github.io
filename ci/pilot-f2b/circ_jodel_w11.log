@@ -1,0 +1,8 @@
+===== 2026-12-16T11:11:56Z (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js jodel w11 8/250,8/70
+CIRC jodel > w11 wind 8/250: BROKEN a tail member broke t 292 | R 160 planned clear 46 m | NEAREST ground or tree 45 m (t 254, 24 m to the side, 38 m below, 0 turns left), half span 4.2 | WAY IN nearest 354 m (t 70, 256 m to the side, 244 m below, 1496 m from the centre) | least height 50 | fastest 30 m/s
+   turns left: out / in of the circle, least height, nearest: 0: +10/-13, 50, 45 | 1: +16/-10, 156, 138 | 2: +135/-28, 277, 231
+   touch 7.37 m/s across 31 %, {} yields 0 breaks 16 prop true | bowl bowl-final committed-unstable | ENROUTE 0 > FINAL 103 > FLARE 286 > ROLLOUT 287
+CIRC jodel > w11 wind 8/70: STOPPED t 345 | R 160 planned clear 46 m | NEAREST ground or tree 45 m (t 295, 24 m to the side, 38 m below, 0 turns left), half span 4.2 | WAY IN nearest 350 m (t 161, 136 m to the side, 322 m below, 192 m from the centre) | least height 56 | fastest 30 m/s
+   turns left: out / in of the circle, least height, nearest: 0: +11/-13, 56, 45 | 1: +21/-14, 156, 138 | 2: +24/-22, 269, 238
+   touch 1.59 m/s across 3 %, {"off":2.1,"sink":0.92,"on":true,"left":105} yields 0 breaks 0 prop false | bowl bowl-final committed-unstable slope slope-top | ENROUTE 0 > FINAL 146 > FLARE 320 > ROLLOUT 325 > STOPPED 345
+===== 2026-12-16T11:20:09Z EXIT 0
