@@ -27,3 +27,6 @@ Order (A0 Integration ~05:40Z): a0-189a, cabinfar-7 steps 3-4, pavmem-2 (if its 
 ==== s1_treesheets ====
 (no gate sections: probe output, see the log)
 
+
+tree-sheets-1 CLOSED ~06:30Z 16 Dec: steps 2-4 DROPPED by * World · piers ("they were on the old base"), never run: replaced by tree-sheets-2 (7977e0699 against master 008d91cf1, out claude/ci-results-tree-sheets-2), same place in the queue. Step 1 above stays as pushed. The owner, word for word: "Thank you for step 1: its red was my row's own count, now a comparison by name."
+tree-sheets-1 DONE
