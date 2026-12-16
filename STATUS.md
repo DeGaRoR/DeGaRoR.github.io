@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-16T16:58:04Z
-RUNNING: rev40-m2 since 16:58Z (waiting for the running light step to end; light lane closed)
+2026-12-16T16:58:07Z
+RUNNING: rev40-m2 since 16:58Z (setup)
 QUEUE PLACES: 1 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 2 rev40-m2 / 3 reds-derived187-4 (A0 REDS; before any reds-full) / 4 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 5 planes-pilot-sheet-2 (* Planes; no hurry) [all Pilot jobs stop at 22:00Z on the owner's ask, partials pushed]  (WITHDRAWN, none started here: pilot-drift1, pilot-drift2 (Pilot ~16:55Z: the box flies them), pilot-taxi-fix-3 (Pilot ~16:55Z: replaced by pilot-taxi-fix2-3), pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
 LIGHT: NONE RUNNING (light lane closed by pl-fcbis-7, rev40-m2, reds-derived187-4: alone) | queue after it: pilot-taxi-fix2-3 / pilot-taxi-live-3 / pilot-ft-new2 rest / pilot-ft-old2 / poses c172 w11 x2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
