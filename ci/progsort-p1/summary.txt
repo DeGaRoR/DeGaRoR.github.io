@@ -1,0 +1,16 @@
+job progsort-p1 @ f51c8d720e81ee04617551ad9a3feba26be2b9b7 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+progsort-p1 DONE: GATE PROGSORT: PASS (exit 0), every row ok, no FAIL row. New rows P1r and P2r both ok:
+  P1r  the taxi pin: the switch really ran - 6 lists gathered in 6 frames on, 0 after it went off
+  P2r  120 m up: the switch really ran - 6 lists gathered in 6 frames on, 0 after it went off
+Ran 16:02:23Z-16:08:40Z on f51c8d720 (build inside the command, not committed), alone; ended by itself before a0-sheets-ts started its check (not stopped).
+
+== run: cd flyDiy && mkdir -p ../out && node tools/build.js 2>&1 | tail -3 && node --max-old-space-size=6144 tools/_progsort_check.js 2>&1 | tee ../out/progsort_p1.log; echo "progsort exit ${PIPESTATUS[0]}" | start 2026-12-16T16:02:23Z | end 2026-12-16T16:08:40Z rc=0
+the gates' own lines:
+   GATE PROGSORT: PASS
+
+==== run ====
+(no gate sections: probe output, see the log)
+

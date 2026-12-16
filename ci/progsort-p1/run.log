@@ -1,0 +1,147 @@
+tools/flight_core.js (5196.2 KB), index.html (20870.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 304723c85d52 (492 named inputs), 3232 ms
+GATE PROGSORT - ?progsort=1: the opaque draws gathered by program, the picture's order kept where it matters
+  ok   U1  400 lists, 31775 draws, 3833 of them held: the same draws, renderOrder kept, held ones where they stood
+  ok   U2  fewer program changes in 284 lists, more in 0, a program standing twice in a stretch in 0
+  ok   U3  gathering a gathered list changes nothing (0 lists changed)
+  ok   S0  the page ships the file and app.js hands it the renderer
+  ok   S1  without ?progsort=1 the switch is off and three's list is its own
+  ok   P1r  the taxi pin: the switch really ran - 6 lists gathered in 6 frames on, 0 after it went off
+  ok   P1  the taxi pin: 930 opaque draws off, 930 on, 0 in one only; the same draws, renderOrder never crossed, held ones kept
+  ok   P1b  the taxi pin: program changes 118 -> 71 (the lists of the last scene drawn: {"lists":36,"draws":930,"held":4,"before":119,"after":72,"moved":528})
+  ok   P1c  the taxi pin: switched off again, three's own order is back; the order the same on three frames running: true
+  HELD at the taxi pin (opaque draws that keep their place): 4 draws
+       2 draws   2 materials  town / tram cabin / livery decal | - | order 0 | polygon offset -1/-1
+       1 draws   1 materials  sky / atmosphere / dome | - | order -1000 | no depth write + no depth test
+       1 draws   1 materials  terrain / premises patch / ground | - | order -0.45 | polygon offset -1/-1
+  PASSED at the taxi pin (pairs of draws whose order changed, by owner): 254 kinds
+     1050  order 0: town / power lines / cable  now before  town / guard rails / rail
+      766  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      746  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (trim)
+      619  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      594  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (trim)
+      594  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      450  order 0: town / trams / rope  now before  town / guard rails / rail
+      376  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / lights / lens
+      335  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+      328  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / lights / reflector cup and socket
+      306  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      306  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / instrument panel / needles
+      296  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / lights / lens
+      289  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      279  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (trim)
+      272  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / instrument panel / needles
+      260  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+      252  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / lights / reflector cup and socket
+      239  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / lights / lens
+      238  order 0: town / power lines / cable  now before  pavement / runway lights / fixtures
+      218  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / lights / reflector cup and socket
+      210  order 0: town / power lines / cable  now before  town / houses / finish slots
+      204  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (leatherDark)
+      204  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (steelTube)
+      180  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / skin / structure (alclad) + scuff
+      171  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      168  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (steelTube)
+      157  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      153  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / cabin liner (trim)
+      150  order 0: town / tram cabin / window gasket  now before  town / guard rails / rail
+      146  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (leatherDark)
+      140  order -1: aircraft / lights / reflector cup and socket  now before  aircraft / skin / structure (alclad) + scuff
+      135  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / lights / lens
+      134  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / model / body groups
+      126  order -1: aircraft / skin / cabin liner (trim)  now before  aircraft / lights / lens
+      126  order 0: town / power lines / cable  now before  water / buoys / body
+      120  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+      117  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      105  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / model / body groups
+      103  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (liner)
+      102  order 0: town / trams / rope  now before  pavement / runway lights / fixtures
+      100  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / lights / reflector cup and socket
+       90  order 0: town / trams / rope  now before  town / houses / finish slots
+       86  order -1: forest / tree library / leaves and bark  now before  forest / tree library / leaves and bark
+       84  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (liner)
+       80  order -1: aircraft / lights / lens  now before  aircraft / skin / structure (alclad) + scuff
+       78  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (steelTube)
+       77  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / lights / lens
+       72  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / model / body groups
+       71  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (leatherDark)
+       70  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+       69  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (panelMetal)
+       66  order -1: aircraft / skin / surface (alclad) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+       66  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (plasticWorn)
+       66  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / lights / reflector cup and socket
+       63  order -1: aircraft / skin / surface (alclad) + scuff  now before  aircraft / skin / cabin liner (trim)
+       56  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (panelMetal)
+       54  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / skin / cabin liner (leatherDark)
+       54  order 0: town / trams / rope  now before  water / buoys / body
+       51  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / instrument panel / needles
+  ok   P2r  120 m up: the switch really ran - 6 lists gathered in 6 frames on, 0 after it went off
+  ok   P2  120 m up: 844 opaque draws off, 844 on, 0 in one only; the same draws, renderOrder never crossed, held ones kept
+  ok   P2b  120 m up: program changes 75 -> 49 (the lists of the last scene drawn: {"lists":72,"draws":844,"held":3,"before":76,"after":50,"moved":404})
+  ok   P2c  120 m up: switched off again, three's own order is back; the order the same on three frames running: true
+  HELD at 120 m up (opaque draws that keep their place): 3 draws
+       2 draws   2 materials  town / tram cabin / livery decal | - | order 0 | polygon offset -1/-1
+       1 draws   1 materials  sky / atmosphere / dome | - | order -1000 | no depth write + no depth test
+  PASSED at 120 m up (pairs of draws whose order changed, by owner): 190 kinds
+     1050  order 0: town / power lines / cable  now before  town / guard rails / rail
+      766  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      746  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (trim)
+      619  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      594  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (trim)
+      594  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      450  order 0: town / trams / rope  now before  town / guard rails / rail
+      376  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / lights / lens
+      335  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+      328  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / lights / reflector cup and socket
+      306  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      306  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / instrument panel / needles
+      296  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / lights / lens
+      289  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      279  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (trim)
+      272  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / instrument panel / needles
+      260  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+      252  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / lights / reflector cup and socket
+      239  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / lights / lens
+      238  order 0: town / power lines / cable  now before  pavement / runway lights / fixtures
+      218  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / lights / reflector cup and socket
+      204  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (leatherDark)
+      204  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (steelTube)
+      196  order 0: town / power lines / cable  now before  town / houses / finish slots
+      180  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / skin / structure (alclad) + scuff
+      171  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      168  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (steelTube)
+      157  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+      153  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / cabin liner (trim)
+      150  order 0: town / tram cabin / window gasket  now before  town / guard rails / rail
+      146  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (leatherDark)
+      140  order -1: aircraft / lights / reflector cup and socket  now before  aircraft / skin / structure (alclad) + scuff
+      135  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / lights / lens
+      134  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / model / body groups
+      126  order -1: aircraft / skin / cabin liner (trim)  now before  aircraft / lights / lens
+      126  order 0: town / power lines / cable  now before  water / buoys / body
+      120  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+      117  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / cabin liner (plastic)
+      105  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / model / body groups
+      103  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (liner)
+      102  order 0: town / trams / rope  now before  pavement / runway lights / fixtures
+      100  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / lights / reflector cup and socket
+       84  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (liner)
+       84  order 0: town / trams / rope  now before  town / houses / finish slots
+       80  order -1: aircraft / lights / lens  now before  aircraft / skin / structure (alclad) + scuff
+       78  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (steelTube)
+       77  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / lights / lens
+       72  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / model / body groups
+       71  order -1: aircraft / skin / surface (rubber) + scuff  now before  aircraft / skin / cabin liner (leatherDark)
+       70  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / skin / structure (alclad) + scuff
+       69  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (panelMetal)
+       66  order -1: aircraft / skin / surface (alclad) + scuff  now before  aircraft / skin / cabin liner (bareAlu)
+       66  order -1: aircraft / skin / surface (bareAlu) + scuff  now before  aircraft / skin / cabin liner (plasticWorn)
+       66  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / lights / reflector cup and socket
+       63  order -1: aircraft / skin / surface (alclad) + scuff  now before  aircraft / skin / cabin liner (trim)
+       56  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / skin / cabin liner (panelMetal)
+       54  order -1: aircraft / skin / cabin liner (plastic)  now before  aircraft / skin / cabin liner (leatherDark)
+       54  order 0: town / trams / rope  now before  water / buoys / body
+       51  order -1: aircraft / skin / surface (trim) + scuff  now before  aircraft / instrument panel / needles
+       51  order -1: aircraft / skin / surface (steelTube) + scuff  now before  aircraft / instrument panel / needles
+  ok   S2  page errors: none
+GATE PROGSORT: PASS
+progsort exit 0

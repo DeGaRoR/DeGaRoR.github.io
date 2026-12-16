@@ -1,0 +1,10 @@
+job: progsort-p1
+sha: f51c8d720e81ee04617551ad9a3feba26be2b9b7 (checked with git rev-parse: fd33904e975bcb3df2120841c806e8a9396726a5)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[run]
+start 2026-12-16T16:02:23Z
+cmd: cd flyDiy && mkdir -p ../out && node tools/build.js 2>&1 | tail -3 && node --max-old-space-size=6144 tools/_progsort_check.js 2>&1 | tee ../out/progsort_p1.log; echo "progsort exit ${PIPESTATUS[0]}"
+end 2026-12-16T16:08:40Z rc=0
+
