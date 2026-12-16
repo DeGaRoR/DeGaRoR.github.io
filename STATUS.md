@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-16 17:34Z
+# WORKER-2 status, 2026-12-16 17:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-taxi-fix-0**, started 16:19Z: PARTIAL pilot-taxi-fix-0: STOPPED 16:48:18 at Pilot's word, replaced by pilot-taxi-fix2-0 (a175449bc); the rest dropped; pilot-taxi-fix-0: 4 taxis begun-and-logged, 4 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70:
-- **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0 17:28:34; pilot-taxi-fix2-0: 5 taxis begun-and-logged, 5 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70: LIFTED OFF t 284 prop strike false lowest pitch 2.8 across -2.1 broken 0; RESULT ..
+- **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0 17:38:37; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70: LIFTED OFF t 284 prop strike false lowest pitch 2.8 across -2.1 broken 0; RESULT ..
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 
@@ -466,6 +466,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - planes-genfuel-land DONE 17:04 (e7b01611c): SKIS, SNOWFLY PASS both sides; SKISARDENT FAIL(4) on ref vs FAIL(2) on master (2 rows new on ref: powder landing uphill, powder rut); JOINPARITY 3 FAIL (same 3 as genfuel-m); GENFUEL, BUILT, COMMITHYGIENE, PLANELISTS, CARDS, SPECFIX, UISMOKE PASS. planes-skid-spec STARTED 17:04.
 - planes-skid-spec DONE 17:05 (b3618e359): motorglider and archaeopteryx specs, errors 0. planes-pc6skis-492 STARTED 17:09 ahead of planes-sheets-1 (Planes' order): sheets-1 was stopped 3 min into its first picture (nothing pushed) and reruns whole after. deform-ws189-browser slipped in for 30 s and was put back behind them (nothing pushed).
 - planes-pc6skis-492 DONE 17:34 (325d897f0): SKISARDENT FAIL(5) (one more than f298d4465: PACKED TAKE-OFF), SKIS PASS, SNOWFLY PASS. Per-gate commit labels all read (SNOWFLY) by a script slip; see note.txt there. planes-sheets-1 RESTARTED 17:34.
+- reds-derived187-2 WITHDRAWN 17:38 (A0 REDS: reds-full-2 replaces it; never started).
+- reds-full-2 (A0 REDS, the full count on 3000143ba, 25 lines: 111 gates + DERIVED 11 of 42) ARMED: STARTS 22:00Z right after the main lane's running job, alone (one lane), ahead of every other waiting job; everything else waits till it is done (about 10 h). Pilot's taxi jobs stop at 22:00Z by Pilot's word.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -475,11 +477,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 3 | points36-1 |  |
 | 4 | onelimit-1 |  |
 | 5 | runout-1 |  |
-| 6 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-derived187-2 | 17:38 | dropped |  |
 | planes-pc6skis-492 | 17:34 | end | planes-pc6skis-492: all three in; planes-pc6skis-492 (* Planes): ref b1b71fe5e73516f2b968cc43e9298361dffb2dcc (claude/scratch-pc6skis-492 = f298d4465 + one number in tools/fixtures/test_copies/pc6_skis.json; BUILT); each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE>; one log per gate: r_<GATE>.log (raw, the JSON lines kept); verdicts from GATE lines only; no GATE line = NO VERDICT; SKISARDENT   1 FAIL (5); SKIS         1 PASS; SNOWFLY      1 PASS; DONE |
 | planes-skid-spec | 17:05 | end |  |
 | planes-genfuel-land | 17:04 | end | DONE planes-genfuel-land; planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT); each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log; verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT; gate          ref f298d4465                master 61fe2c4d3; SKIS          1 PASS                       1 PASS; SN |
