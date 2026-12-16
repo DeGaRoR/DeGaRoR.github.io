@@ -1307,6 +1307,21 @@ function make(THREE, scene, world, rec0, opts) {
       for (const pp of O.pavePolys || []) { const L = PG.RUNWAY_LOOKS[pp.look]; if (L && L.cls !== 'grass' && nearRunway(pp.poly)) refinedS.add(pp.id); } }
     return refinedS.has(id);
   };
+  // (EASTPOINT, 15 Dec 2026: pavement.js localSplit) the boxes round the strips a GRASS polygon lies by, in the world: the strip, its two
+  // over-runs (100 m: PATCH_OVERRUN's) and 6 m beside it - where wheels roll and GATE TERRAINMATCH measures. null: none near
+  const STRIP_LOCAL = { over: 100, side: 6 };
+  const stripBoxes = (poly, cls) => {
+    if (cls !== 'grass' || !poly || !poly.length) return null;
+    const B = [];
+    for (const r of O.runways || []) {
+      if (PG.runwayIsWater && PG.runwayIsWater(r)) continue;
+      const b = PG.runwayBox(r, 0); if (!poly.some(q => PG.sdPoly(b, q[0], q[1]) < REFINE_NEAR)) continue;
+      const w = b.map(q => O.frame.toWorld(q[0], q[1])), L0 = Math.hypot(w[1][0] - w[0][0], w[1][1] - w[0][1]), L1 = Math.hypot(w[2][0] - w[1][0], w[2][1] - w[1][1]);
+      const k = L0 >= L1 ? 0 : 1, L = Math.max(L0, L1), W = Math.min(L0, L1);
+      B.push([(w[0][0] + w[2][0]) / 2, (w[0][1] + w[2][1]) / 2, (w[k + 1][0] - w[k][0]) / L, (w[k + 1][1] - w[k][1]) / L, L / 2 + STRIP_LOCAL.over, W / 2 + STRIP_LOCAL.side]);
+    }
+    return B.length ? B : null;
+  };
   const pavSeed = id => { let h = 2166136261; for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return (h % 1000) / 37; };
   // a road crossing a strip's box draws no band over the concrete (the bench's rule)
   // A STRIP'S BAND DOES NOT LIE OVER ANOTHER PAVEMENT (2026-09-23, the user: "where the 2 runways
@@ -1364,7 +1379,7 @@ function make(THREE, scene, world, rec0, opts) {
     refine: nearRunway(rd.pts) });   // G2115: an aerodrome's taxiway or lane: its stations where the ground curves (pavement.js REFINE)
   const polySpec = (pp, RS) => ({ cls: RS.cls, seed: pavSeed(pp.id), shoulderW: PAV.shoulderFor(RS.band, RS.recipe), lift: 0.08, res: 2, yaw: (pp.yaw || 0) + O.frame.yaw,
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly') : null,
-    refine: RS.cls !== 'grass' && nearRunway(pp.poly) });   // G2115: an aerodrome's apron or stand: its rows where the ground curves (pavement.js REFINE); not a grass one (translucent: the patch is seen through it - 41 k for nv_meadow)
+    refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls) });   // G2115: an aerodrome's apron or stand: its rows where the ground curves (pavement.js REFINE); not a grass one (translucent: the patch is seen through it - 41 k for nv_meadow)
   const paveLift = () => !!(o.game && O.pavedAt && PAV.liftOver);
   const paveKey = spec => JSON.stringify([spec, paveLift(), world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
   function paveAsk() {
@@ -2314,7 +2329,7 @@ function make(THREE, scene, world, rec0, opts) {
     // G1437 (METLA-TAXI): ...AND OUT OF THE FRAME'S WALKS. An unposed car still stood in the scene graph - its LOD ladder
     // re-composed by updateMatrixWorld and its LOD updated by the render's projectObject every frame, for a car that
     // draws nothing there (its last level is empty at the reach). Hidden and its matrices held until the eye comes back
-    if (pose !== t.shown) { t.shown = pose; for (const c of t.cars) { c.grp.visible = pose; c.grp.matrixWorldAutoUpdate = pose; } }
+    if (pose !== t.shown) { t.shown = pose; for (const c of t.cars) { c.grp.visible = pose; c.grp.matrixWorldAutoUpdate = pose; if (typeof WALK_SKIP !== 'undefined') WALK_SKIP.hold(c.grp, !pose); } }
     // G3416 (CITY-B): A ROAD OUT OF REACH WAITS. Its cars were advanced every frame (the one-ahead sort, a Map and two arrays a
     // road a frame) for a road nothing of which is drawn. Its time is kept and paid when the eye comes back: each car runs on
     // at its own speed for the time it waited, round the road's ends as it would have (the following law resumes there).
@@ -2338,7 +2353,7 @@ function make(THREE, scene, world, rec0, opts) {
       if (!pose) continue;
       const a = t.pr.at(c.s), tx = a.tg[0] * c.dir, tz = a.tg[1] * c.dir;
       // (G2917) a car past the draw reach is not posed (its last level is empty there): an island road's far cars cost nothing
-      if (eye) { const w0 = F.toWorld(a.p[0], a.p[1]), far = Math.hypot(w0[0] - eye.x, w0[1] - eye.z) > tReach(t); if (far !== !!c.far) { c.far = far; c.grp.visible = !far; c.grp.matrixWorldAutoUpdate = !far; } if (far) continue; }
+      if (eye) { const w0 = F.toWorld(a.p[0], a.p[1]), far = Math.hypot(w0[0] - eye.x, w0[1] - eye.z) > tReach(t); if (far !== !!c.far) { c.far = far; c.grp.visible = !far; c.grp.matrixWorldAutoUpdate = !far; if (typeof WALK_SKIP !== 'undefined') WALK_SKIP.hold(c.grp, far); } if (far) continue; }
       const rx = -tz, rz = tx;                                    // the right-hand side of the direction of travel (x right, z toward the viewer, y up)
       const w = F.toWorld(a.p[0] + rx * off, a.p[1] + rz * off);
       const ry = Math.atan2(tx, tz) + (F.yaw || 0);
@@ -3601,6 +3616,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (RISE.list.length) riseTick();
     t1 = tmNow(); TM.ms[TMI.rise] += t1 - t; t = t1;
     if (++freezeTick % 60 === 0) freezeStatic(true);
+    if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
     if (PWR && PWR.cull && freezeTick % 20 === 0 && o.eye) { const e = o.eye(); if (e) stats.cables = PWR.cull(e); }
