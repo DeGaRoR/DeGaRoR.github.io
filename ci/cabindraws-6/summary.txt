@@ -1,0 +1,23 @@
+job cabindraws-6 @ acbfbfba6b4947433d9468c6c7525127ace9f9cc — DONE: five counts, all exit 0
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabindraws-6 DONE: all five counts exit 0, none threw (no THREW line in any log). Counts only, no gate. The five JSON and their five logs are in out/, whole (ci/cabindraws-6/out/).
+Ref acbfbfba6b4947433d9468c6c7525127ace9f9cc (claude/planes-cabinfar), no build: the committed built files ("build":"1daf36caa737"), git status clean but for the outputs.
+From flyDiy/, one after the other, alone, each: node --max-old-space-size=6144 tools/cabin_draws.js --build <card> --out <name>.json > <name>.log 2>&1 (the wrapper script cd6_cmd.sh, in counts.log with times):
+  == cub start 07:15:37
+  == cub exit 0 end 07:20:13
+  == c172 start 07:20:13
+  == c172 exit 0 end 07:25:41
+  == jodel start 07:25:41
+  == jodel exit 0 end 07:30:31
+  == pc6 start 07:30:31
+  == pc6 exit 0 end 07:35:41
+  == beaver start 07:35:41
+  == beaver exit 0 end 07:40:44
+Cards: cub = builds/cub_2026-09-20_corrected.json, c172 = builds/cessna172r_2026-11-08.json, jodel = builds/jodel_2026-09-20_corrected.json, pc6 = builds/candidates/pc6_drafting_2026-11-11.json, beaver = builds/player/beaver_2026-12-04.json.
+Replaces cabindraws-5 part 3 (dropped). Ran 07:15:37Z-07:40:44Z, after cabinfar-7 steps 3-4 and pavmem-2.
+
+==== counts ====
+(no gate sections: probe output, see the log)
+
