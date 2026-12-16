@@ -1,0 +1,9 @@
+job: pilot-fill
+sha: 38ba779cfb7c11ec1532bc4755d90f48e3da0a29
+start: 2026-12-16T14:26:32Z
+end: 2026-12-16T14:32:02Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node --max-old-space-size=6000 tools/_p_fill.js w11,w17 > fill.log 2>&1 (no build: the built commit plus one tool, as the owner asked); the running light flight was paused (SIGSTOP/SIGCONT) for the run
