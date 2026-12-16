@@ -845,6 +845,7 @@ BATTERY: FAIL — never deliver red.
 ################ s2_engunits_b ################
 start 2026-12-16T06:24:34Z
 cmd: cd flyDiy && node tools/_engunits_check.js --verbose; echo "engunits exit $?"
+end 2026-12-16T06:30:23Z rc=0
 
 PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
 PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
@@ -876,4 +877,65 @@ PASS 3b ...and the whole powerplant shows this plane's engines
 PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
 PASS 5 every official row has its card file (36 of 36)
 PASS 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _cage_parts.js) load from git
+     #1 Piper Cub: e554115830 = e554115830
+     #2 Jodel D112: be1eb296c5 = be1eb296c5
+     #8 Chinook: 01ccf15e6e = 01ccf15e6e
+     #9 Stearman-alike: e72962ba65 = e72962ba65
+     #10 Tiger Moth-alike: db14dda571 = db14dda571
+     #12 DC-3-alike: 5c016ab622 = 5c016ab622
+     #25 PA-18 on floats: 240c0a982c = 240c0a982c
+     #41 Super Petrel LS: 4ff7541305 = 4ff7541305
+     #47 Carbon Cub SS: 5bf4a46b84 = 5bf4a46b84
+     #50 Cessna 172: 5422d94c16 = 5422d94c16
+     #53 Ruckus Solo 103: 46de36137f = 46de36137f
+     #54 Ruckus Back-Country: 92ba897ade = 92ba897ade
+     #61 Electric trainer: 5024298428 = 5024298428
+     #85 Archaeopteryx-alike: cb04c80278 = cb04c80278
+     #97 LS4-alike: 19c18f2d4e = 19c18f2d4e
+     #6 Twin busher floats 4b: 0a85d35bd4 = 0a85d35bd4
+     #13 STOL Cub: 9533811fab = 9533811fab
+     #17 ugly bi: decc5bf3d9 = decc5bf3d9
+     #18 mosquito: 50d7ef8b92 = 50d7ef8b92
+     #21 pusherLight: 5397ca5e77 = 5397ca5e77
+     #22 twinBoomFail: 424c47bcca = 424c47bcca
+     #23 B-ITES: 03e7763644 = 03e7763644
+     #27 Ultralight twin on floats: 44ab8232b0 = 44ab8232b0
+     #26 Client Cub: ba9304b2cb = ba9304b2cb
+     #57 PC-6 Turbo Porter: f525b218d1 = f525b218d1
+     #58 PC-6 on Wiplines: dac04897eb = dac04897eb
+     #102 Beaver: 246e73c425 = 246e73c425
+     #103 Christen Eagle: 3e5620cf57 = 3e5620cf57
+     #104 Lazair: cd40f66588 = cd40f66588
+     #105 Mini-Max: e0a3072654 = e0a3072654
+     #106 Spitfire (WIP): 06a823dbe2 = 06a823dbe2
+     #107 Chinook STOL: 236f293d2d = 236f293d2d
+     #108 Garage Touring Prototype: 5df0b62377 = 5df0b62377
+     #109 PA-28 Cherokee: 1454eb4727 = 1454eb4727
+     #110 Pipistrel Starter: 46793c2368 = 46793c2368
+     #111 Risen: cb29cfd6a4 = cb29cfd6a4
+     layout back: 4454cc1534 = 4454cc1534
+     layout double pylon on the wing: 5bdd456851 = 5bdd456851
+     layout pylon on the wing: fcb6b3cd53 = fcb6b3cd53
+     layout pylon on the fuselage: 855ae7d0a5 = 855ae7d0a5
+     layout wing pair: 3d00025e1e = 3d00025e1e
+     layout wing pair on its skin, lifted: b4d80506e9 = b4d80506e9
+     layout rear fuselage stubs: 58f82e7532 = 58f82e7532
+     layout push-pull: e7ecf5f875 = e7ecf5f875
+     layout three: 0f3ebc8a3f = 0f3ebc8a3f
+     layout four: a223035c8b = a223035c8b
+     layout tandem: 326c651643 = 326c651643
+     layout fin: e7db584648 = e7db584648
+     layout fin, nacelle: 3affea1b59 = 3affea1b59
+PASS 5 every card and layout loads through the game's chain, both sides
+PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 49 of 49 (36 official planes + 13 engine layouts), 349 s
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+engunits exit 0
+
+################ s3_framecost_b ################
+start 2026-12-16T06:30:23Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST
+
 
