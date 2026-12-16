@@ -1,0 +1,2 @@
+build b|0|c727813c3|node tools/build.js (in flyDiy)
+b store:cub|running|c727813c3|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
