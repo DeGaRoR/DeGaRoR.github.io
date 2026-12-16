@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:32:32Z)
+# WORKER-3 status (2026-12-16T09:42:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -845,6 +845,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:30Z] QUEUE PLACES (WORKER-3, 09:30Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 names-runways-1 / 5 pilot-bowl9 / 6 floatkit-limits-1 (last)
 [09:32Z] * World · piers: names-runways-2 (814f41d8f) replaces names-runways-1 in the same place; -1 had not started and is withdrawn, so nothing was pushed for it. It runs the same 5 steps: AUDIO is added to step 4, UISMOKE-PHONE to step 5, and step 3 expects the 'FAIL 7' and 'FAIL 8' rows. Results go to claude/ci-results-names-runways-2.
 [09:32Z] QUEUE PLACES (WORKER-3, 09:32Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 names-runways-2 / 5 pilot-bowl9 / 6 floatkit-limits-1 (last)
+[09:42Z] * A0 REDS: reds-29c-taxiclear (b0ede3277, no build): TAXICLEAR FAIL (3 rows). Shard 0/4 FAIL 1 'chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)'. Shard 1/4 FAIL '11b calibration: the altiport pose, the pilot blind: ... drawn 3 m clear, driven into the tram station (drawn 5.14 m prop ob:tw_o19, driven 1.94 m item tw_s_summit/pilothut)'. Shard 2/4 FAIL '11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station (0 node contacts, wing -0.01 m, tw_s_summit/station, crashed false)'. Shard 3/4 PASS. Logs in ci/reds-29c-taxiclear/.
 
 ## Running now
 reds-29c-taxiclear
@@ -1069,6 +1070,7 @@ reds-29c-taxiclear
 | reds-32-hw | 8cb920c78 | claude/ci-results-reds-32-hw |
 | pilot-least-h2 | c727813c3 | claude/ci-results-pilot-least-h2 |
 | a0-190a | 34f466ffe | claude/ci-results-a0-190a |
+| reds-29c-taxiclear | b0ede3277 | claude/ci-results-reds-29c-taxiclear |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
