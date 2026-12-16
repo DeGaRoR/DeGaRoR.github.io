@@ -1,6 +1,6 @@
-2026-12-16T17:34:12Z
-RUNNING: deform-ws189-card since 16:46:34Z (batch c1; held after it for a0-198is)
-QUEUE PLACES: 1 a0-198is (in the gap after deform-ws189-card c1) / 2 deform-ws189-card c2-c7 / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-taxi-fix2-2 + pilot-taxi-live-2 / 10 draw-out-1 / 11 progsort-pics-1 / 12 treesheets-shards-1 / 13 pilot-taxi-far-fix + pilot-taxi-far-live
+2026-12-16T17:40:40Z
+RUNNING: a0-198is since 17:40Z (IMPSHARE on 3000143ba, alone; the last job: A0 Integration wrapped up the week, everything else dropped)
+QUEUE PLACES: none (queue dropped at 17:39Z on A0 Integration's order; after a0-198is this runner stops until A0 writes next week)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -32,3 +32,5 @@ progsort-p1 DONE 16:08Z: PROGSORT PASS, P1r/P2r ok (claude/ci-results-progsort-p
 pilot-tips-b DROPPED 16:16Z by * Pilot (replaced by pilot-taxi-fix-2/-live-2)
 a0-sheets-ts DONE 16:46Z: TREESHEETS PASS direct --cap 3600 (37.7 min)
 pilot-taxi-fix-2 DROPPED ~16:55Z by * Pilot (replaced by pilot-taxi-fix2-2)
+deform-ws189-card STOPPED 17:39Z on A0's order (c1 partial, NO VERDICT)
+DROPPED 17:39Z on A0 Integration's order (week wrap-up), never ran: deform-ws189-master, floatkit-2, planes-ws332-r1-b5, planes-ws332-r1-m5, presetnote-1, engunits-ab-2, pilot-taxi-fix2-2, pilot-taxi-live-2, draw-out-1, progsort-pics-1, treesheets-shards-1, pilot-taxi-far-fix, pilot-taxi-far-live
