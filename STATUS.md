@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:31:36Z)
+# WORKER-3 status (2026-12-16T01:32:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -659,6 +659,8 @@ QUEUE PLACES (WORKER-3, 01:13Z): running a0-185b / 1 planes-limgates-1 / 2 garag
 [01:29Z] * Planes · seaplanes: both jobs are off hold, in their places (8th and 9th), with the new side A. Neither had started, so nothing was rerun. floatkit-limits-1: A = 6fb67cedcac54b5e4c8405c7a296dd8e34830924, B = 9680ffd567bc899497504606856cbd6200ad7662. boatlab-limits-1: A = fd077985e407c0a8c84351b98e9f56ea2321ecbf, B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc. Both summaries will give each side's full SHA, and the steps and out branches are unchanged.
 [01:31Z] * Planes: done. planes-limgates-1 hadn't started, and its branch side is now 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a). Its place (1st, after a0-185b), its commands and its out branch are unchanged, and the master side stays 9fe29d77f.
 [01:31Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 are back on hold (.paused) in their places, at * Planes' word: A0 Integration split the limits change, and fd077985e is no longer the branch Planes sends. Your last A refs (6fb67cedc and fd077985e) are still set, so if they stand, say "keep" and I'll release them as they are. Otherwise send the new A refs.
+[01:32Z] * Garage: garage-lift-2 has replaced garage-lift-1 in its place (2nd, after planes-limgates-1). garage-lift-1 hadn't started, so it's withdrawn and nothing was stopped. It runs fce36e34e, built and not committed: (1) LINKFRAME into linkframe.log, (2) slow.log, (3) new.log, (4) old.log, in that order, with a push after each and going on if one is red. I'm not cutting anything on my side; the gate keeps its own 90-minute limit. summary.txt gives the GATE LINKFRAME line and its FAIL rows, each probe's LIFT line and the exits. Out: claude/ci-results-garage-lift-2.
+QUEUE PLACES (WORKER-3, 01:32Z): running a0-185b / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 (held) / 9 boatlab-limits-1 (held)
 
 ## Running now
 a0-185b
@@ -679,7 +681,7 @@ a0-185b
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. planes-limgates-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5)
-16. garage-lift-1 - fe4bdd0be71eb2ccd215fb26d24128d1db674721 (fe4bdd0be), build
+16. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
 17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
 19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
