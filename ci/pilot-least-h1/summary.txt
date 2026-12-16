@@ -1,4 +1,4 @@
-pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b PILOT running
+pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b PILOT
 
 build b|0|c727813c3|node tools/build.js (in flyDiy)
 b store:cub|exit 1|c727813c3|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
@@ -7,7 +7,7 @@ b MISSIONFEAS|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=M
 m MISSIONFEAS|exit 1|e0218fdc7|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
 b DESTTO|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
 b ALTIPORT|exit 1|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
-b PILOT|running|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=PILOT
+b PILOT|exit 0|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=PILOT
 
 == DESTTO_storecub.log (store:cub alone, directly, repo root, no timer):
     store:cub: 1 failed (162 s)
@@ -51,3 +51,8 @@ b PILOT|running|c727813c3|node flyDiy/tools/run_gates.js --verbose --only=PILOT
       FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
       FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
       FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+
+== PILOT.log:
+    GATE PILOT: PASS
+    GATE PILOT: PASS
+    GATE PILOT: PASS
