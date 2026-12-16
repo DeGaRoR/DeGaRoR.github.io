@@ -1,0 +1,15 @@
+===== 2026-12-16T14:02:20Z START (flyDiy/) node --max-old-space-size=4096 tools/_p_trunks2.js
+rule mapx treeAeroBlocked function treeGround function premises object treePaveAt undefined excludeAt undefined
+w11 7 m wide; on the strip itself a tree is blocked: true
+  side -1: the strip rule ends 11.5 m from the LINE at 0; first place a tree may stand 11.5 m from the LINE at 0; on forest ground 11.5 m from the LINE at 26 | by metres along 0:11.5 20:11.5 40:11.5 60:11.5 80:11.5 100:11.5 120:11.5 140:11.5 160:11.5 180:11.5 200:11.5 220:11.5
+  side 1: the strip rule ends 11.5 m from the LINE at 0; first place a tree may stand 11.5 m from the LINE at 0; on forest ground 11.5 m from the LINE at 65 | by metres along 0:11.5 20:11.5 40:11.5 60:11.5 80:11.5 100:11.5 120:11.5 140:11.5 160:11.5 180:11.5 200:11.5 220:12
+w17 5 m wide; on the strip itself a tree is blocked: true
+  side -1: the strip rule ends 10.5 m from the LINE at 0; first place a tree may stand 10.5 m from the LINE at 0; on forest ground 10.5 m from the LINE at 0 | by metres along 0:10.5 20:10.5 40:10.5 60:10.5 80:10.5 100:13.25 120:22 140:22.5 160:11.5 180:10.5 200:10.5
+  side 1: the strip rule ends 10.5 m from the LINE at 0; first place a tree may stand 10.5 m from the LINE at 0; on forest ground 10.5 m from the LINE at 0 | by metres along 0:10.5 20:10.5 40:10.5 60:10.5 80:10.5 100:10.5 120:10.5 140:10.5 160:10.5 180:10.5 200:10.5
+w4 8 m wide; on the strip itself a tree is blocked: true
+  side -1: the strip rule ends 12 m from the LINE at 0; first place a tree may stand 12 m from the LINE at 0; on forest ground 12 m from the LINE at 156 | by metres along 0:12 20:12 40:12 60:12 80:12 100:12 120:12 140:12 160:12 180:12 200:12
+  side 1: the strip rule ends 12 m from the LINE at 0; first place a tree may stand 12 m from the LINE at 0; on forest ground 12 m from the LINE at 42 | by metres along 0:12 20:12 40:12 60:12 80:12 100:12 120:12 140:12 160:12 180:12 200:12
+mn_strip 18 m wide; on the strip itself a tree is blocked: true
+  side -1: the strip rule ends 17 m from the LINE at 0; first place a tree may stand 17 m from the LINE at 29; on forest ground 17 m from the LINE at 29 | by metres along 0:17.25 20:17.25 40:17 60:17 80:17 100:17 120:17 140:17 160:17 180:17 200:17 220:17 240:17.25
+  side 1: the strip rule ends 17 m from the LINE at 44; first place a tree may stand 17 m from the LINE at 44; on forest ground 17 m from the LINE at 44 | by metres along 0:21.25 60:29.5 80:29.5 100:29.5 120:29.5 140:29.5 160:17 180:17 200:17 220:17 240:17
+===== 2026-12-16T14:02:28Z EXIT 0
