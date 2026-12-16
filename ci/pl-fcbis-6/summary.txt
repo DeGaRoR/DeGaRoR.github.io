@@ -70,3 +70,17 @@ c5dbb1c98 (c5dbb1c98853e4742d09b77c267c2a40a98ed2bb): GATE FRAMECOST: FAIL (21) 
   cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
   cessna  boot/garage:landing/links                NO SUCH ROW
 
+c628c9d99 (c628c9d9961a5a0240880803a5404d6490df6848): GATE FRAMECOST: FAIL (2)   [260 s, ===== EXIT 1, memory kills 0]
+  cub     boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cub     boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cub     boot/garage:firstFrame/links             NO SUCH ROW
+  cub     boot/garage:landing/draws.total          NO SUCH ROW
+  cub     boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cub     boot/garage:landing/links                1 (1)
+  cessna  boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cessna  boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cessna  boot/garage:firstFrame/links             NO SUCH ROW
+  cessna  boot/garage:landing/draws.total          NO SUCH ROW
+  cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cessna  boot/garage:landing/links                NO SUCH ROW
+
