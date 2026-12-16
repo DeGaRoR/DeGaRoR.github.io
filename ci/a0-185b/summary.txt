@@ -1,0 +1,71 @@
+a0-185b: side b = d59bd52bf (claude/a0-cand-185src, build.js first, uncommitted), side m = 5bd83b5d7 (master, hotfix 184, built); --no-build. Step 1 on b (--jobs=2); step 2 WS087 then SKIP-AMPHIB each alone on b; step 3 each red gate alone on m, SIMWORKER-PLACE/-PAGE expected PASS (alone on m if red), SIMWORKER-EDGES expected 4 rows (alone on m if more than 4).
+build: build 195af2ab8bf3; sha256 flyDiy/tools/flight_core.js (built, uncommitted): 378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e
+Verdicts from GATE lines only; a cut or a missing GATE line is named as NO VERDICT.
+
+GATE            | step | side b                           | side m
+SIMWORKER       | 1    | PASS                             | -
+SIMWORKER-START | 1    | PASS                             | -
+SIMWORKER-FLOAT | 1    | PASS                             | -
+SPAWNSEAT       | 1    | PASS                             | -
+HONESTY         | 1    | PASS                             | -
+SIMWORKER-PLACE | 1    | PASS                             | -
+SIMWORKER-EDGES | 1    | FAIL (4)                         | -
+SIMWORKER-PAGE  | 1    | PASS                             | -
+CLIMATE         | 1    | PASS                             | -
+DAY             | 1    | PASS                             | -
+ATMOS           | 1    | PASS                             | -
+BUILD           | 1    | PASS                             | -
+JOIN            | 1    | PASS                             | -
+WS087           | 2    | (not run yet)                    | -
+SKIP-AMPHIB     | 2    | (not run yet)                    | -
+
+cuts, missing verdicts and exits:
+  step1.log:1195:##### step 1, b exit 1 (01:55:59)
+
+== FAIL rows in full, side b:
+--- SIMWORKER-EDGES (step 1)
+  FAIL inline errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+  FAIL simw errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+
+== FAIL rows in full, side m:
+
+== red gates run on both, FAIL rows by name: < b only / > m only
+
+== each red gate's whole section, side b (some gates print rows without the word FAIL):
+--- SIMWORKER-EDGES
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 5899 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  inline NaN radius: BufferGeometry 10560 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  inline NaN radius: BufferGeometry 6636 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  inline NaN radius: BufferGeometry 1440 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  inline NaN radius: BufferGeometry 5412 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  simw NaN radius: BufferGeometry 10560 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  simw NaN radius: BufferGeometry 6636 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  simw NaN radius: BufferGeometry 1440 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  simw NaN radius: BufferGeometry 5412 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24063:5)
+  wall: inline 411 s, simw 322 s; rss 5821 / 7553 MB
+  FAIL inline errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+  FAIL simw errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1688 steps; simw 1690
+    flight 0 (roll-out / worker init): 844 steps, 844 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART
+  main-thread solver steps in the flights: inline 1688, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 1 flights asked (0 inline), legs 1, premises edits 1, world version sent 884 seen 884, wvBad 0, strays 0, the world made in the shed in 6663 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  wall: inline 346 s, simw 345 s; rss 5808 / 7676 MB
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+GATE SIMWORKER-EDGES: FAIL (4)
