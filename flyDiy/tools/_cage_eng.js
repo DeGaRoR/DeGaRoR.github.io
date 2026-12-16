@@ -1612,12 +1612,18 @@ function engPlace(ctx, prev) {
   // CONFIG-MATRIX: EVERY ENGINE THE MOUNT LISTS IS BOLTED ON, OR THE LAYER SAYS WHICH IS NOT AND WHY. The join flies
   // the mount's list whatever was drawn; CAGE_ENG_LOST is what it files as an error row (an engine flown and not
   // drawn), and CAGE_ENG no longer outlives a build that drew nothing (its stations flew on as the old drawing's)
-  const want = ({ 3: 2, 4: 2, 5: 3, 6: 4 })[mountK] || 1;
+  // ENGUNITS E0: the engines the UNIT LIST stands for (_cage_parts.js engineCount: the tandem's two, the fin's one), and
+  // the reason read from the units' own mounts (the tandem's is its pylon's, the fin's its fin - both read "no wing to
+  // hang the nacelles on" when the count was a table on engMount)
+  const PTU = window.CAGE_PARTS;
+  const want = PTU && PTU.engineCount ? PTU.engineCount(P) : (({ 3: 2, 4: 2, 5: 3, 6: 4 })[mountK] || 1);
+  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).map(u => (u.src || {}).mount) : [mountK];
   const aftFace = !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P)));
-  const whyLost = mountK === 1 || (mountK === 4 && !aftFace)
+  const whyLost = srcM.includes(1) && (srcM.length === 1 || !aftFace)
       ? (aftFace ? 'no aft bulkhead face' : 'an aft engine needs the pod to end at the aft bulkhead (Rod & pod, or twin booms)')
-    : mountK === 2 ? ([0, 3].includes(Math.round(P.wgPos || 0)) ? 'no wing to sit on' : 'the over-the-wing mount needs a HIGH wing (or a parasol)')
-    : mountK === 3 || mountK >= 5 ? 'no wing to hang the nacelles on'
+    : srcM.includes(2) ? ([0, 3].includes(Math.round(P.wgPos || 0)) ? 'no wing to sit on' : 'the over-the-wing mount needs a HIGH wing (or a parasol)')
+    : srcM.includes(3) ? 'no wing to hang the nacelles on'
+    : srcM.includes(8) ? 'no fin to stand on'
     : 'no engine face on this body';
   if (units.length < want) window.CAGE_ENG_LOST = { mount: mountK, want, got: units.length, why: whyLost };
   if (!units.length) {
