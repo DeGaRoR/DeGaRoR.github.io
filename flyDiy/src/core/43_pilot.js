@@ -4495,7 +4495,7 @@ function makePilot(sim, def, world, opts) {
             if (!pivSaid) { pivSaid = true; say('pivot', 'lined up the wrong way on a strip narrower than the turn — turning on the spot'); }
           }
           setStatus('turning on the spot (the inside brake, full rudder)', [cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 9, false, 'deg')]);
-          if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); }
+          if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); ap.luPivT = ap.t; }
           break;
         }
         const trikeMerge = trikePiv && ap.stopAfterLineup;   // G1949: (below)
@@ -4508,13 +4508,20 @@ function makePilot(sim, def, world, opts) {
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
                                         gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
+        const holdEnd = !trike && !sim.hydro && ap.stopAfterLineup;   // (below)
+        const offEnd = ap.luPivT != null && ap.t - ap.luPivT < 10 ? 2.4 : 2;   // (just turned on the spot: HOLD takes 2.5 m, and 0.3 m less cost 15 m of Cannery's 310)
         setStatus('lining up on the centreline', [
-          cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
-          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 9, alig > 0.988, 'deg')]);
+          cond('off centre', Math.abs(sCr), holdEnd ? offEnd : 8, Math.abs(sCr) < (holdEnd ? offEnd : 8), 'm'),
+          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 4 : 9, alig > (holdEnd ? 0.99756 : 0.988), 'deg')]);
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
+        // ...AND A TAILDRAGGER THAT STOPS AT THE HOLD ends where HOLD calls it lined (6 deg, 2.5 m - HOLD's `lined`), 9 Dec: ended
+        // at LINEUP's 9 deg / 8 m (the Cub at HOME's hold after its 180: 8 deg), HOLD sent it back to a LINEUP already content,
+        // twice (LINEUP>STOP>HOLD x2), and rolled on holdN 2's 18 deg - the taxi's roll 12.7 deg off the skip's (GATE LINEUP C, 16 Dec)
+        // (Not on the water: the float Cessna held to it re-planned twice and water-taxied 2309 m before its roll, 81 m without)
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
+            : holdEnd ? (alig > 0.99756 && Math.abs(sCr) < offEnd && Math.abs(eR) < 0.15)   // (4 deg, 2 m: INSIDE HOLD's `lined`, the stop still to come)
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
