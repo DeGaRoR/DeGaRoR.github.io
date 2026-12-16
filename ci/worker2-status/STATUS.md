@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 05:07Z
+# WORKER-2 status, 2026-12-16 05:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -336,27 +336,34 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   3. crash186.
   4. pl-fcbis-6.
   5. Then, as they stand: planes-dc3-1, rodhold-1, planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, the deform-ws189 pair, edges-hand-1.
+- a0-188a (* A0 Assist) is queued right after a0-ls4 and its DERIVED run, before pilot-least-g1, because a0- jobs go first.
+  - b is 4886542fd, built here. Step 1 runs BOOT, UISMOKE, GAUGECULL, DMGINST, COOL, PANEL and JOINPARITY with --jobs=2. Step 2 runs ROUNDTRIP alone.
+  - A gate cut by run_gates is run directly from its own file with no timer.
+  - Every gate red on b then runs alone on m (3edb8d736, not built). b's FAIL rows are compared with m's by check name, with the numbers.
+  - For ROUNDTRIP, the rows only b has are listed apart.
+  - m has no GAUGECULL gate, so GAUGECULL is ENV on m if it is red on b.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-ls4-derived |  |
-| 2 | pilot-least-g1 |  |
-| 3 | stones186 |  |
-| 4 | crash186 |  |
-| 5 | pl-fcbis-6 |  |
-| 6 | planes-dc3-1 |  |
-| 7 | rodhold-1 |  |
-| 8 | planes-genfuel-a | e4c594cb2 |
-| 9 | planes-genfuel-m | 6d7c163e4 |
-| 10 | planes-skid-spec | 405838147 |
-| 11 | planes-sheets-1 |  |
-| 12 | deform-ws189-browser | a7d44154d |
+| 2 | a0-188a |  |
+| 3 | pilot-least-g1 |  |
+| 4 | stones186 |  |
+| 5 | crash186 |  |
+| 6 | pl-fcbis-6 |  |
+| 7 | planes-dc3-1 |  |
+| 8 | rodhold-1 |  |
+| 9 | planes-genfuel-a | e4c594cb2 |
+| 10 | planes-genfuel-m | 6d7c163e4 |
+| 11 | planes-skid-spec | 405838147 |
+| 12 | planes-sheets-1 |  |
 | 13 | deform-ws189-browser | a7d44154d |
-| 14 | deform-ws189-browser-master | c1d0e0def |
+| 14 | deform-ws189-browser | a7d44154d |
 | 15 | deform-ws189-browser-master | c1d0e0def |
-| 16 | edges-hand-1 |  |
+| 16 | deform-ws189-browser-master | c1d0e0def |
 | 17 | edges-hand-1 |  |
+| 18 | edges-hand-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
