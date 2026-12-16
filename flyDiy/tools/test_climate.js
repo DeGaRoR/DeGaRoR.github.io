@@ -643,6 +643,24 @@ console.log('11. the front');
   yes(noon > dawn + 6 && night < dawn + 3, `the diurnal swing: ${dawn.toFixed(1)} C at 05:00, ${noon.toFixed(1)} at 15:00, ${night.toFixed(1)} at 02:00`);
   W5.setDay({ diurnalC: 0 });
   yes(Math.abs(W5.day.oatC - 15) < 1e-9, 'and diurnalC 0 - the default - is exactly the declared temperature');
+  // DAY-AIR (15 Dec): THE AIR IS A FUNCTION OF ITS KEY. Two worlds on one day, one ticked there and one set there (the page
+  // and the physics worker after the shed): wherever their keys agree their airs and waters agree to the bit. Red before
+  // the fix (the air kept the exact temperature of the moment its rounded key was first met)
+  for (const [tag, spec] of [['a daily swing', { oatC: 22, qnhPa: 101800, dewC: 8, diurnalC: 8, lapse: 'mixed', mixH: 1900, storm: null }],
+                             ['a swing on a humidity', { oatC: 15, rh: 0.6, dewC: null, diurnalC: 12, storm: null }],
+                             ['a front', { oatC: 18, qnhPa: 101500, dewC: 9, diurnalC: 0, storm: { at: 8000 } }]]) {
+    const A = makeWorld(0, {}), B = makeWorld(0, {});
+    A.setDay(Object.assign({ date: '2026-06-21', utc: 7000.37 }, spec)); B.setDay(A.day.spec());
+    const facts = W => { const p = W.climate.profile(100, 0, 0); return [W.atmos.rho(0), W.atmos.rho(100), W.atmos.T(500), p.rh, p.Td, p.lcl].join(); };
+    let same = 0, bad = 0, keys = new Set();
+    for (let k = 0; k < 40; k++) {
+      for (let i = 0; i < 97; i++) A.dayTick(1 / 60, 0, 0, 0);      // the shed's frames: the page's day only
+      facts(A); B.setDay(A.day.spec());                             // the roll-out: the worker takes the day as it stands
+      keys.add(A.day.airKey);
+      if (A.day.airKey !== B.day.airKey || facts(A) !== facts(B)) bad++; else same++;
+    }
+    yes(bad === 0 && keys.size > 3, `the air is its key's, ${tag}: ${same} of ${same + bad} starts the same to the bit over ${keys.size} keys`);
+  }
 }
 
 // ---- 15. the two clocks -------------------------------------------------------------------

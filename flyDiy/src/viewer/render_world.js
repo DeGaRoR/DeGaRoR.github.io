@@ -2938,7 +2938,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       tier: () => groundTier,   // G2115: the contact tier (its dials S, mode, centre, stats) for the rigs and F8
       ringLod: () => ringLod,   // the inner ring's chunks: tolPx / minQuads / rimE dials, stats (PERF 2026-09-23)
       farLod: () => farLod,   // the far terrain's cut: tolPx / budget dials, stats (nodes, tris, rebuilds)
-      rockMap: () => (rockMap ? rockMap.api : null), rockMapWhy: () => rockMapWhy,
+      rockMap: () => (rockMap ? rockMap.api : null), rockMapWhy: () => rockMapWhy, rockRect: () => (groundU && groundU.uRockRect ? groundU.uRockRect.value : null),
       cliffs: () => (cliffs ? cliffs.api : null),
       on: () => GROUND.on,
       get: () => Object.assign({}, GROUND),
@@ -5492,13 +5492,28 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // edges, the partition's table and the impostor's inner edge together,
     // and forces a re-partition. [150, 150, 150] is "L0 then impostor".
     let lodAt = null;                       // the partition's last CG (see lodUpdate)
+    // TREE-CAP (A0 15 Dec, from the user's 5K log: 'leaves and bark' 24-35 M triangles at a strip edge vs 3.47 M at the
+    // SUZANNE bench). The rungs are dealt by DISTANCE (the bands row: gamer L0 to 50 m, L1 to 120 m), so how many trees a
+    // rung draws is the forest's, not the screen's: a dense edge, density 160 and a 3.6:1 frustum put hundreds of level-0
+    // trees on screen. The cap is a TRIANGLE BUDGET per rung, counted at each partition refresh from the eye: when the
+    // trees within the row's L0 edge would carry more than tris[0] triangles at L0, the L0 edge comes in to where the
+    // budget is spent (never under 10 m), the L1 edge the same with tris[1] from there, and the near tier's edge (uNear:
+    // the impostors' inner edge) with tris[2] for the last rung; the trees past a pulled edge go down one rung - past
+    // uNear to the impostor cards - through the same fade window as at the row's edges. (Pulling L0/L1 alone only moved
+    // trees to L2 at ~3.7 k triangles each: the 'far' row's 60-270 m L1 band was the user's 35 M at a strip edge.) The edges only ever come IN (the row's are
+    // the most), move by more than 'hold' metres or back to the row's, and the resolution is never touched (the user's
+    // no-dynamic-resolution rule). tris Infinity = off (the default until a bands row gives a budget, gfx_settings
+    // CAPS); ?treecap=0 = off for the A/B. TREE_LOD.cap([t0, t1]) sets it live; TREE_LOD.census().eff = the drawn edges.
+    const TREE_CAP = { on: !(typeof location !== 'undefined' && /[?&]treecap=0(?:&|$)/.test(location.search || '')),
+                       tris: [Infinity, Infinity, Infinity], nom: null, hold: 2, last: null, h: null };
     const treeLod = {
       fade: v => { if (v !== undefined) { uFadeW.value = Math.max(0, +v); lodAt = null; } return uFadeW.value; },
-      get: () => [LOD_U[0].value, LOD_U[1].value, uNear.value],
+      get: () => TREE_CAP.nom ? TREE_CAP.nom.slice() : [LOD_U[0].value, LOD_U[1].value, uNear.value],   // (the row's edges; census().eff the drawn ones)
       set: a => {
         const l0 = Math.max(10, +a[0] || LOD_U[0].value), l1 = Math.max(l0, +a[1] || LOD_U[1].value);
-        const nr = Math.max(l1, +a[2] || uNear.value);
+        const nr = Math.max(l1, +a[2] || (TREE_CAP.nom ? TREE_CAP.nom[2] : uNear.value));
         LOD_U[0].value = LOD_R[0] = l0; LOD_U[1].value = LOD_R[1] = l1; uNear.value = LOD_R[2] = nr;
+        TREE_CAP.nom = [l0, l1, nr]; TREE_CAP.last = null;   // TREE-CAP: the row's edges, the most the cap may give
         lodAt = null;
         return treeLod.get();
       },
@@ -5547,6 +5562,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const rec of ladderChunks) for (const S of rec.rungs) S.forEach((parts, b) => { for (const m of parts) { if (!m.count) continue;
         if (m === parts[0]) inst[b] += m.count; draws[b]++; const g = m.geometry; tris[b] += m.count * (g.index ? g.index.count : g.attributes.position.count) / 3; } });
       return { inst, tris: tris.map(Math.round), draws, bands: treeLod.get(), fade: uFadeW.value }; };
+    const capOn = () => TREE_CAP.on && TREE_CAP.tris.some(t => t < Infinity);
+    treeLod.cap = a => { if (a) { TREE_CAP.tris = [0, 1, 2].map(k => +a[k] > 0 ? +a[k] : Infinity); lodAt = null;
+        if (!capOn() && TREE_CAP.nom) { LOD_U[0].value = TREE_CAP.nom[0]; LOD_U[1].value = TREE_CAP.nom[1]; uNear.value = TREE_CAP.nom[2]; TREE_CAP.last = null; } }
+      return TREE_CAP.tris.slice(); };
+    { const c0 = treeLod.census; treeLod.census = () => Object.assign(c0(), { eff: [LOD_U[0].value, LOD_U[1].value, uNear.value], cap: TREE_CAP.tris.slice(), capLast: TREE_CAP.last }); }
     if (typeof window !== 'undefined') window.TREE_LOD = treeLod;
     // ================= W0c.5: THE MIX ======================================
     // Which SERIES a tree is drawn as. The bench's rule, ported: a fraction is
@@ -6361,6 +6381,47 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     }                                     // ---- end plantWoodland
 
     let lodTick = 0, lodVer = -1;
+    // TREE-CAP: a record's triangles per tree of the rung each edge ends, per series: L0's edge ends rung 0 (2+ rungs),
+    // L1's rung 1 (3 rungs), uNear the series' last rung (any: a 1-rung series spans the near tier, a 2-rung one's L1
+    // runs to uNear)
+    const recTris = rec => rec.capTris || (rec.capTris = rec.rungs.map(L => {
+      const t = b => { let s2 = 0; for (const m of L[b] || []) { const g = m.geometry; s2 += (g.index ? g.index.count : g.attributes.position.count) / 3; } return s2; };
+      return [L.length >= 2 ? t(0) : 0, L.length >= 3 ? t(1) : 0, L.length ? t(L.length - 1) : 0]; }));
+    const capApply = eye => {
+      const C = TREE_CAP, t0 = performance.now();
+      if (!C.nom) C.nom = [LOD_U[0].value, LOD_U[1].value, uNear.value];
+      const reach = C.nom[2] + uFadeW.value * 0.5, NB = Math.ceil(reach) + 1;   // (the row's reach: a pulled edge must see what would bring it back)
+      if (!C.h || C.h[0].length < NB) C.h = [0, 1, 2].map(() => new Float64Array(NB)); else for (const a of C.h) a.fill(0);
+      const h0 = C.h[0], h1 = C.h[1], h2 = C.h[2];
+      // the triangles each rung would carry, by 1 m of distance from the eye (the partition's 3-D distance, its cells)
+      for (const rec of ladderChunks) {
+        const G = recGrid(rec); if (recNear(G, eye) > reach) continue;
+        const T = recTris(rec), pos = rec.pos, ser = rec.ser;
+        const cx0 = Math.max(0, Math.floor((eye[0] - reach - G.x0) / PCELL)), cx1 = Math.min(G.nx - 1, Math.floor((eye[0] + reach - G.x0) / PCELL));
+        const cz0 = Math.max(0, Math.floor((eye[2] - reach - G.z0) / PCELL)), cz1 = Math.min(G.nz - 1, Math.floor((eye[2] + reach - G.z0) / PCELL));
+        for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
+          const c = cz * G.nx + cx;
+          for (let o = G.start[c], oe = G.start[c + 1]; o < oe; o++) {
+            const i = G.order[o], w = T[ser[i]]; if (!w) continue;
+            const dx = pos[i * 3] - eye[0], dy = pos[i * 3 + 1] - eye[1], dz = pos[i * 3 + 2] - eye[2];
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d >= NB) continue;
+            h0[d | 0] += w[0]; h1[d | 0] += w[1]; h2[d | 0] += w[2];
+          }
+        }
+      }
+      // each edge: where its rung's budget is spent, counted from the edge before (the row's edge when it is not)
+      const N = C.nom, e = N.slice(), H = [h0, h1, h2];
+      for (let k = 0; k < 3; k++) {
+        const from = k ? Math.floor(e[k - 1]) : 0;
+        if (C.tris[k] < Infinity) { let cum = 0; for (let b = from; b < Math.min(NB, Math.ceil(N[k])); b++) { cum += H[k][b]; if (cum > C.tris[k]) { e[k] = Math.max(10, b); break; } } }
+        if (k) e[k] = Math.max(e[k - 1], e[k]);
+      }
+      const U = [LOD_U[0], LOD_U[1], uNear];
+      for (let k = 0; k < 3; k++) { const cur = U[k].value; if (Math.abs(e[k] - cur) > C.hold || (e[k] === N[k] && cur !== N[k])) U[k].value = e[k]; }
+      if (LOD_U[1].value < LOD_U[0].value) LOD_U[1].value = LOD_U[0].value;
+      if (uNear.value < LOD_U[1].value) uNear.value = LOD_U[1].value;
+      C.last = { want: e, ms: +(performance.now() - t0).toFixed(3) };
+    };
     lodUpdate = cg => {
       IMPA.frame();   // the arrays' mips after a bake, the tint dials into the layer table (PERF 2026-09-23)
       const ex = uCam.value.x, ez = uCam.value.z;
@@ -6386,6 +6447,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // G1114.1: a record is in reach when its trees' box comes within uNear + the window of the eye (it was the
         // chunk's CENTRE within uNear + the woodland's 2 km half-diagonal - every chunk within ~1.5 km walked whole),
         // and one out of reach is parked ONCE (it was re-parked, every mesh of it, at every refresh)
+        if (capOn()) capApply(eye);   // TREE-CAP (before the deal: spanFor reads the edges)
         const reach = uNear.value + uFadeW.value * 0.5;
         for (const rec of ladderChunks) {
           if (recNear(recGrid(rec), eye) > reach) { if (!rec.parked) { parkChunk(rec); rec.parked = true; } continue; }
