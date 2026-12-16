@@ -1,2 +1,2 @@
 build|0|ba0691937|node flyDiy/tools/build.js
-run|running|ba0691937|cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,GAUGECULL
+run|0|ba0691937|cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,GAUGECULL
