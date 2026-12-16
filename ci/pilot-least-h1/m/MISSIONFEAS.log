@@ -1,0 +1,35 @@
+===== 2026-12-16T08:23:41Z in /workspace/wt-freight: node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
+tools/flight_core.js (5198.6 KB), index.html (20939.7 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 497b2478f8d9 (492 named inputs), 4238 ms
+[run_gates] 0/1 jobs done · running MISSIONFEAS 30 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 60 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 90 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 120 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 150 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 180 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 210 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 240 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 270 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 300 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 330 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 360 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 390 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 420 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 450 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 480 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 510 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 540 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 570 s
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+  (591 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MISSIONFEAS FAIL   591.1 s
+total            591.1 s
+wall             591.1 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-16T08:33:36Z
