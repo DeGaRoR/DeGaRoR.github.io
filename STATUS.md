@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:40:27Z)
+# WORKER-3 status (2026-12-16T15:21:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -898,9 +898,11 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [14:27Z] * World · rocks & ground: coverlate1 (53d70050e, no build) and rockhit2 (751572b87) are queued in arrival order, after pilot-tips-a and before floatkit-limits-1 (last). coverlate1: every step ALONE, going on if one is red; the broken ring file goes to /tmp/broken_ring.js as sent. Note: step 4's command has no --no-build, so run_gates builds in the worktree (uncommitted, never pushed). summary.txt holds the '25 m/s' and 'shrank' lines of steps 1 and 3, step 4's FAIL lines and every run's time, ending with 'coverlate1 DONE'. rockhit2: COMMITHYGIENE first, then build.js, then the 12 gates, then FRAMECOST ALONE; each red one again on db00919de with --no-build. Every verdict and every FAIL row, both sides, ending with 'rockhit2 DONE'.
 [14:27Z] QUEUE PLACES (WORKER-3, 14:27Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 pilot-tips-a / 3 coverlate1 / 4 rockhit2 / 5 floatkit-limits-1 (last)
 [14:40Z] * A0 REDS: reds-derived187-3 (0ebda7e70) so far, 2 of 11 read, no OOM (peak tree RSS 5.4 GB): list:12 DC-3-alike ok (1058 s, 5.3 GB). list:106 Spitfire (WIP) FAIL (737 s, 4.9 GB): '(settled: NOT the same after 6 builds)'; s1X -> 0 objects 750/750 DIFFER 3 (noise 4): on vs off differ in AEROSKIN_SURF 0 vs 1, at @1 Mesh, @559 edWellWing and @637 Mesh. At about 12-17 min a plane, the job should end around 16:30-17:00Z. derived.log is pushed every 10 min.
+[15:21Z] * A0 REDS: reds-derived187-3 DONE (0ebda7e70, alone, 76 min, peak tree RSS 5.4 GB, no OOM): GATE DERIVED: FAIL. 10 of 11 ok (list:12, 10, 9, 25, 17, 102, 50, 47, 110, 54). 1 FAIL: list:106 Spitfire (WIP), its build NOT settled after 6 builds; s1X -> 0 DIFFER 3 in AEROSKIN_SURF 0/1 (@1 Mesh, @559 edWellWing, @637 Mesh). All in ci/reds-derived187-3/ (derived.log, peak.txt, summary.txt).
+[15:21Z] QUEUE PLACES (WORKER-3, 15:21Z): running planes-lim1a-rows / 1 pilot-tips-a / 2 coverlate1 / 3 rockhit2 / 4 floatkit-limits-1 (last)
 
 ## Running now
-reds-derived187-3
+planes-lim1a-rows
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -917,12 +919,11 @@ reds-derived187-3
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-16. pilot-tips-a - 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 (38ba779cf)
-17. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
-18. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pilot-tips-a - 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 (38ba779cf)
+16. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
+17. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
+18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1128,6 +1129,7 @@ reds-derived187-3
 | pl-evenwait-1 | 3ecaed0b6 | claude/ci-results-pl-evenwait-1 |
 | pl-evenwait-1e | 931c6fcf7 | claude/ci-results-pl-evenwait-1e |
 | reds-36-wr | 6686740f5 | claude/ci-results-reds-36-wr |
+| reds-derived187-3 | 0ebda7e70 | claude/ci-results-reds-derived187-3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
