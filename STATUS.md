@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T17:40:27Z
+2026-12-16T17:40:36Z
 RUNNING: NONE: stopped at 17:40Z on A0 Integration's ask (the user is wrapping up the week). No job runs; nothing is queued; no timer is set.
 QUEUE PLACES: (empty) — DROPPED at 17:40Z on A0 Integration's ask, never started: pl-fcbis-8 (Perf Lead), cars-shape-1 step 4 (World · map reds), planes-pilot-sheet-2 (* Planes), reds-full-4 (A0 REDS full count), pilot-taxi-fix2-3 and pilot-taxi-live-3 (* Pilot), the rest of pilot-ft-new2 ('poses c172 w11') and pilot-ft-old2 (* Pilot), boatlab-pics-2. WITHDRAWN earlier: reds-derived187-4, pilot-drift1, pilot-drift2, pilot-taxi-fix-3. Waiting for A0 to write next week.
-LIGHT: NONE (light lane: nothing running, nothing queued) | then: boatlab-pics-2
+LIGHT: NONE (light lane: nothing running, nothing queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
