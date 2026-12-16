@@ -1,0 +1,9 @@
+job: pilot-w11-new
+sha: d3969e12360c5ddfee152462d96321430600e8c4
+start: 2026-12-16T02:22:59Z
+end: 2026-12-16T02:31:42Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node tools/build.js ; node --max-old-space-size=4096 tools/_p_w11.js tools cub w11 > cub.log 2>&1   (jodel flight dropped by the Pilot 02:22Z)
