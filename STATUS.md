@@ -1,5 +1,5 @@
-2026-12-16T15:26:33Z
-RUNNING: a0-sheets step 2 FRAMECOST (alone) since 15:26:1xZ; step 1 BOOT, UISMOKE, GFX, IMPSHARE all PASS
+2026-12-16T15:32:36Z
+RUNNING: a0-sheets step 3 WORLDRENDER since 15:32Z (step 2 FRAMECOST FAIL (16): 14 rows as a0-189b, 2 gl.calls rows differ by 4)
 QUEUE PLACES: 1 progsort-p1 (held until a0-sheets ends) / 2 deform-ws189-card / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-tips-b
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
