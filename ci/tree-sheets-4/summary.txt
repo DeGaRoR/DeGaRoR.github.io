@@ -2,7 +2,7 @@ job tree-sheets-4 @ 14defd54169f45ec73f8c651bccb40562b2b6c91 — PARTIAL: 1 batc
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-tree-sheets-4 PARTIAL (pushed after each step; DONE goes on this line at the end). FOR TONIGHT'S LANDING (A0 Integration, relayed by * World · piers ~15:05Z), wanted by 17:20Z.
+tree-sheets-4 DONE: WITHDRAWN by * World · piers (~15:08Z) before any step ran (only N's build had been made); * A0 Assist's a0-sheets (450540ad2) takes its place.
 Ref N = claude/ready/world-tree-sheets-1 = 14defd54169f45ec73f8c651bccb40562b2b6c91 (on hotfix 194) + node flyDiy/tools/build.js (NOT committed; id below). Master side M = db00919de47760c227e2e954ed93e819be62b2a5 (hotfix 194) as committed. No whole FRAMECOST for db00919de existed here, so it runs.
 One at a time, --jobs=1 (as the job says: nothing sharded, a gate is cut at 1800 s), from flyDiy/: 1. run_gates --no-build --verbose --jobs=1 --only=BOOT, then UISMOKE  2. node tools/_treesheets_check.js --cap 3600 > treesheets.log  3. FRAMECOST on N, alone on the machine  4. FRAMECOST on M the same way, then the two tables row by row.
 Place: draw-who-1 was already running when this came (since 14:41:46Z, its own 45 min stop, no page beside it); it was left to end (at 15:26:46Z at the latest) and this job starts the moment it ends; the trees and N's build were made at once (4 s). progsort-p1 and the rest follow.
