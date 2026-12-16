@@ -1,4 +1,4 @@
-a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m/JOINPARITY compared
+a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. done
 
 build b|0|5de31b73c|node tools/build.js (in flyDiy)
 b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY
@@ -164,3 +164,5 @@ m/JOINPARITY|1|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose -
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
       FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+a0-188b DONE
