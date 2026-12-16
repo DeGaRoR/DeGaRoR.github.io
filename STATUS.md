@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T16:40:57Z)
+# WORKER-3 status (2026-12-16T16:48:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -914,9 +914,11 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [16:23Z] QUEUE PLACES (WORKER-3, 16:23Z): running planes-lim1a-rows (step 6) / 1 pilot-taxi-fix-1 / 2 pilot-taxi-live-1 / 3 coverlate1 / 4 rockhit2 / 5 planes-wellmat-2 / 6 floatkit-limits-1 (last)
 [16:40Z] * Planes: planes-lim1a-rows DONE (a 473fde8af built / m 1d143f107). Step 6, a _stol_samebits.js --capture: exit 0, 'captured 34 cards + 6 builds', copied to ci/planes-lim1a-rows/stol_new.json.gz (82 KB; never committed on your branch). In all: step 1 rerun (absolute root) 4x exit 0, JSON pairs in summary.txt; step 2 m STOL PASS; step 3 ARCHETYPES caravan FAIL (2), the same 2 rows on a and m; step 4 HITBOX PASS on both; step 5 m TAKEOFF FAIL (1: the Cub turn-around at East Point, -5.7 m past an end); step 6 captured. A note on the step-1 rerun is in summary.txt, before DONE.
 [16:40Z] QUEUE PLACES (WORKER-3, 16:40Z): running pilot-taxi-fix-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-wellmat-2 / 5 floatkit-limits-1 (last)
+[16:48Z] * Pilot: pilot-taxi-fix-1 (6d02f0685) was dropped while running, at 16:48Z, about 7 min in. Its partial run.log is pushed to claude/ci-results-pilot-taxi-fix-1; the commit says 'PARTIAL (the tool ended with exit 143)', which is the stop. pilot-taxi-fix2-1 (a175449bc, built first) runs in its place now, with the same 10-min pushes, DONE/PARTIAL in the last commit and the 22:00Z stop. pilot-taxi-live-1 follows it, unchanged.
+[16:48Z] QUEUE PLACES (WORKER-3, 16:48Z): running pilot-taxi-fix2-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-wellmat-2 / 5 floatkit-limits-1 (last)
 
 ## Running now
-pilot-taxi-fix-1
+pilot-taxi-fix2-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1163,6 +1165,7 @@ pilot-taxi-fix-1
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
 - livery-stroke-1: 
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
+- pilot-taxi-fix-1: 
 - pl-mirdon-1: 
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-trike-drop: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
