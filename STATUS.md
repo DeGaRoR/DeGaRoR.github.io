@@ -1,6 +1,6 @@
-2026-12-16T00:45:01Z
-RUNNING: cabinfar-5 since 00:45Z (5f8ed6f53, build 76bbde5254a7) + light: pilot-t42f-td shard 1 beside it (since 00:29Z; memory guard; see notes)
-QUEUE PLACES: 1 cabinfar-5 (running; GATE CABINFAR pushed as soon as it ends) / 2 engunits-e0-3 (905b51a3d) / 3 engunits-ab-1 part 1 / 4 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 5 gaugecull-m5 (+ DMGGLASS) / 6 tree-sheets-1 / 7 draw-who-1 re-run / 8 progsort-p1 / 9 deform-ws189-card / 10 deform-ws189-master / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5 / 16 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1
+2026-12-16T01:03:56Z
+RUNNING: RUNNING: engunits-e0-3 since 01:01Z (step 1 page run.sh) + pilot-t42f-td shard 1 since 00:29Z (light, node)
+QUEUE PLACES: QUEUE PLACES: 1 engunits-e0-3 s2+s3 / 2 engunits-ab-1 p1 / 3 gaugecull-b5 b2+counts / 4 gaugecull-m5 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5 / 15 pilot-ls4-tow2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -69,3 +69,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - a0-184ls (fa421f465, build 36f9b368631a uncommitted): STOPPED at A0 Assist's word in step 1; FLIGHTREC, UISMOKE, BOOT, GFX, PROGRAMS PASS; rest NO VERDICT. Pushed.
 - a0-185a (6fc66c872, build 3848f42f57e7 uncommitted vs 5bd83b5d7): step 1 all 12 PASS; FRAMECOST 16 = 16 same; BETA b FAIL (pictures current), m FAIL (pictures current + WIP row; first m try cut by the restart). Pushed.
 - a0-gr185 (c73d9f07f, build 2d234c7a2ed3 uncommitted): step 1 all 12 PASS; FRAMECOST 16 = hotfix 184's 16, no number changed. Pushed.
+cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (18), JOINPARITY 4 FAIL, 4 PASS
