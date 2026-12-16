@@ -1528,6 +1528,7 @@ const SPLAT_GROUND = (() => {
       // asks for the arrays the first time the sets are wanted, and re-keys the host's programs (onInspect: groundSync)
       // GROUND-COST G2075: the strips (above) - strip() reads them, strip([..]) sets them and re-keys the host's programs
       strip: v => { if (v === undefined) return strips.slice(); strips = [].concat(v).filter(x => GS_OK.test(x)).sort(); if (v2Stage() >= 0) ensure(); if (api.onInspect) api.onInspect(); return strips.slice(); },
+      pools: () => v2Stage() < 0 ? !plain : !!(V2 && V2.POOLS && V2.POOLS.includes(v2Stage())),   // WS-364: does the ground drawn now paint the bog's ponds (render_world poolAt, gfx_settings)
       v2: () => v2Stage(),   // WS-216: the ground v2 stage drawn (-1: the splat) - the host splices v2Common / v2Map and keys ':v2s<N>'
       lean: () => lean,   // G2075: the lean program (one set a type compiled in) - the host keys ':lean' and defines SPLAT_ONE
       stripKey: () => (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
@@ -1548,6 +1549,7 @@ const SPLAT_GROUND = (() => {
     };
     return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
       get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
+      get v2Rough() { return V2 && V2.glslRough ? V2.glslRough(Math.max(0, v2Stage())) : ''; },   // WS-364: the open water's gloss, '' for a stage that draws no ponds
       v2Map: V2 ? V2.glslMap(0) : '' };
   }
   return { make, oneCode, oneCodeSteps };

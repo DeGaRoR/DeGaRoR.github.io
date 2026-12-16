@@ -79,7 +79,7 @@
     for (const id in G.places) { const p = G.places[id]; const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = p; } }
     return best;
   }
-  const placeName = id => (G && G.places[id] && G.places[id].name) || id;
+  const placeName = id => (G && G.places[id] && G.places[id].name) || (typeof fieldName === 'function' ? fieldName(id) : id);
 
   // ---- THE CAR IN USE (13 Nov, the user's "put the car in the garage, roll out, pick a destination, drive there"): the
   //      stock Conquer '89 pickup unless the caller hands one - ctx.sheet (a car sheet: tools/car_sheet.js's, the shell's
