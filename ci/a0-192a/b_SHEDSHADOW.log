@@ -1,0 +1,45 @@
+===== 2026-12-16T11:07:44Z 4e2a8f71191b43da4703fbdb428a77e2fe292496 (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=SHEDSHADOW
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 9 -> 9]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 10 -> 11 {"joined":7,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  FAIL 9 the glass pass: what no pane shows left out of the transmission target  [0 -> 0 draws (skipped 0, 0 panes, why "no glass")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  FAIL 9 the outdoors still drawn into the target (the sky, the field through the door)  [0 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [637 draws (was 0), 0 behind, why ""]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: 2 FAIL
+(exit code 1)
+
+──────── summary ────────
+SHEDSHADOW FAIL   233.4 s
+total            233.4 s
+
+BATTERY: FAIL — never deliver red.
+===== 2026-12-16T11:11:38Z EXIT 1
