@@ -12,3 +12,6 @@ the gates' own lines:
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
+==== s1_treesheets ====
+(still running)
+

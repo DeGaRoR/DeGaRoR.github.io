@@ -8,5 +8,9 @@ start 2026-12-16T16:08:43Z
 cmd: node flyDiy/tools/build.js 2>&1 | tail -5
 end 2026-12-16T16:08:47Z rc=0
 
+[s1_treesheets]
+start 2026-12-16T16:08:50Z
+cmd: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?"; cat treesheets.log
+
 [build]
 build: build c5f3015efafa (start 2026-12-16T16:08:43Z, end 2026-12-16T16:08:47Z rc=0); not committed. Run directly, not through run_gates, alone, --cap 3600.
