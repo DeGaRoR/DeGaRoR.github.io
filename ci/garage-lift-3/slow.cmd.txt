@@ -1,0 +1,1 @@
+cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js --link=2000 --threads=2 --lift-only
