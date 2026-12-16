@@ -188,6 +188,24 @@ var GARAGE_VIEW = (() => {
     for (let v = 0; v < N; v++) if (mark[v] && P[3 * v + 1] > yTop) { if (out === P) out = new Float32Array(P); out[3 * v + 1] = yTop; n++; }
     return { pos: out, n };
   }
+  // cutFloor(A, I, R, F) -> { A, I }: a decal LESS the room's floor F: its triangles over the floor dropped, the ones that cross
+  // its edge cut along it (A = { name: [array, item size] }, position first; the new corners take every attribute's own mix).
+  // (16 Dec 2026: the apron's near picture reaches ~5 m in at the door, 1 cm under the floor, and its polygonOffset beats 1 cm at a
+  // floor's angle: the apron was painted over the floor inside the door, as the shed's own shadow was)
+  function cutFloor(A, I, R, F) {
+    const P = A.position[0], names = Object.keys(A), add = names.map(() => []), idx = []; let N = P.length / 3;
+    const X = v => P[3 * v] * R.c - P[3 * v + 2] * R.s + R.x, Z = v => P[3 * v] * R.s + P[3 * v + 2] * R.c + R.z;
+    const clip = (Q, k, v, s) => { const O = []; for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length], da = s * (a[k] - v), db = s * (b[k] - v);
+      if (da <= 0) O.push(a); if ((da < 0 && db > 0) || (da > 0 && db < 0)) { const t = da / (da - db); O.push(a.map((q, j) => q + t * (b[j] - q))); } } return O; };
+    for (let t = 0; t + 2 < I.length; t += 3) { const T = [I[t], I[t + 1], I[t + 2]], Q = T.map((v, j) => [X(v), Z(v), j === 0 ? 1 : 0, j === 1 ? 1 : 0, j === 2 ? 1 : 0]);
+      if (Math.max(Q[0][0], Q[1][0], Q[2][0]) <= F.x0 || Math.min(Q[0][0], Q[1][0], Q[2][0]) >= F.x1 || Math.max(Q[0][1], Q[1][1], Q[2][1]) <= F.z0 || Math.min(Q[0][1], Q[1][1], Q[2][1]) >= F.z1) { idx.push(T[0], T[1], T[2]); continue; }
+      const mid = clip(clip(Q, 0, F.x0, -1), 0, F.x1, 1);
+      for (const p of [clip(Q, 0, F.x0, 1), clip(Q, 0, F.x1, -1), clip(mid, 1, F.z0, 1), clip(mid, 1, F.z1, -1)]) { if (p.length < 3) continue;
+        const at = N; for (const q of p) { names.forEach((n, k) => { const a = A[n][0], w = A[n][1]; for (let c = 0; c < w; c++) add[k].push(q[2] * a[w * T[0] + c] + q[3] * a[w * T[1] + c] + q[4] * a[w * T[2] + c]); }); N++; }
+        for (let i = 1; i < p.length - 1; i++) idx.push(at, at + i, at + i + 1); } }
+    const out = {}; names.forEach((n, k) => { const a = A[n][0], b = new a.constructor(a.length + add[k].length), r = a.constructor === Float32Array ? add[k] : add[k].map(Math.round); b.set(a); b.set(r, a.length); out[n] = [b, A[n][1]]; });
+    return { A: out, I: N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx) };
+  }
 
   // ---- the scene, in a shed's room frame ---------------------------------------------------------------------------------
   function build(THREE, pack, o) {
@@ -217,11 +235,14 @@ var GARAGE_VIEW = (() => {
       const g = new THREE.BufferGeometry();
       let pos = arr(M.pos);
       if (FL && (M.kind === 'ground' || M.kind === 'decal')) { const U2 = underFloor(pos, arr(M.idx), toRoom, FL, M.kind === 'decal' ? S.sill / 2 : S.sill); pos = U2.pos; held += U2.n; }
+      let nrm = M.nrm && arr(M.nrm), uv = M.uv && arr(M.uv), col = M.col && arr(M.col), idx = arr(M.idx);
+      if (FL && M.kind === 'decal') { const A = { position: [pos, 3] }; if (nrm) A.normal = [nrm, 3]; if (uv) A.uv = [uv, 2]; if (col) A.color = [col, 4];
+        const K = cutFloor(A, idx, toRoom, FL); pos = K.A.position[0]; idx = K.I; if (nrm) nrm = K.A.normal[0]; if (uv) uv = K.A.uv[0]; if (col) col = K.A.color[0]; }
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      if (M.nrm) g.setAttribute('normal', new THREE.BufferAttribute(arr(M.nrm), 3, M.nrm.t === 'i8'));   // (signed bytes, normalised: the bin's diet)
-      if (M.uv) g.setAttribute('uv', new THREE.BufferAttribute(arr(M.uv), 2));
-      if (M.col) g.setAttribute('color', new THREE.BufferAttribute(arr(M.col), M.kind === 'decal' ? 4 : 3));
-      g.setIndex(new THREE.BufferAttribute(arr(M.idx), 1));
+      if (nrm) g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3, M.nrm.t === 'i8'));   // (signed bytes, normalised: the bin's diet)
+      if (uv) g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      if (col) g.setAttribute('color', new THREE.BufferAttribute(col, M.kind === 'decal' ? 4 : 3));
+      g.setIndex(new THREE.BufferAttribute(idx, 1));
       if (!M.nrm) g.computeVertexNormals();
       g.computeBoundingSphere();
       const map = M.tex ? pack.tex[M.tex] : null;
@@ -301,7 +322,7 @@ var GARAGE_VIEW = (() => {
       },
       dispose() { group.traverse(m => { if (m.geometry) m.geometry.dispose(); }); for (const m of mats) m.dispose(); for (const k of Object.keys(pack.tex)) pack.tex[k].dispose(); } };
   }
-  return { S, find, load, build, roomFloor, underFloor, shadowShape, shadowIndex, light: U };
+  return { S, find, load, build, roomFloor, underFloor, cutFloor, shadowShape, shadowIndex, light: U };
 })();
 if (typeof window !== 'undefined') window.GARAGE_VIEW = GARAGE_VIEW;
 if (typeof module !== 'undefined' && module.exports) module.exports = GARAGE_VIEW;
