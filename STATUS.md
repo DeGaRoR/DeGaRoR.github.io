@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 09:34Z
+# WORKER-2 status, 2026-12-16 09:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -418,6 +418,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rodhold-2 DONE 09:21. None of the scans s1 to s4 passes on both sides: the last window fails every time (A pitch 0.98 to 1.04; B pitch 0.40 to 0.51, elevator 0.099 to 0.22). So the holds, cess, cub, the sheets and D were not run, as the job says. Part 3 is dropped from the queue.
 - pilot-least-h1 DONE 09:27. On b and m alike, store:cub fails on the same row and MISSIONFEAS fails (2) with identical rows. Step 3 on b: DESTTO FAIL (only the store:cub row), ALTIPORT FAIL (the same 7 rows as g1), PILOT PASS, STORY PASS, ONEWAYLAND PASS. pl-fcbis-6 is next.
 - 09:40 QUEUED rodshake-1 (* Planes · seaplanes; replaces what was left of rodhold-2), inside onelimit-1 between its part A and part B, so still behind everything. The probe v3 from 8679c7716 passes node --check. Step 1 is the four --shake runs (Rod A and B, cess, cub), then a push; step 2 is the four full runs, then a push.
+- pilot-least-build DONE 09:43. The built commit b77882efe (only the built files, on ac659feff) is pushed to claude/pilot-least-built. BUILT PASS, COMMITHYGIENE PASS, ONEWAYLAND PASS, FINALCLEAR FAIL (12): w11 and w17 for each of the 6 planes, the red that was expected.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -440,6 +441,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pilot-least-build | 09:43 | end | pilot-least-build: ref ac659feff60590e0c6b4394274797a00f9900163, in a worktree of its own (/workspace/wtfix), start 2026-12-16T09:40:44Z; node v22.23.5; clean checkout: git status --short before the build: 0 line(s); build: exit 0 (log in build.log); git status --short after the adds:; built commit: b77882efe7b0f3802d71c22a9e60dcd7b64333cf; push to claude/pilot-least-built: ok; gates on b77882efe7b0f3802d71c22a9e60dcd7b64333cf (run_gates --no-build --verbose --only=BUILT,COMMITHYGIENE,ONEWAYLAND,FINALCLEAR): ===== EXIT 1; FAIL rows, word for word:; (12 rows; the first was missed by the first l |
 | rodhold-2 | 09:21 | end | rodhold-2: step 4: no scan passes: hold not run (sheets/D optional, not run); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto flyDiy/tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; probes: d40b29eda (claude/scratch-pitch-hold), run from the scratchpad; ROD = each side's own <side>/flyDiy/builds/boatlab/rodBoat.json (full path); probe _scratch_pitch_hold.js: unchanged; probe _scratch_water_leg.js: unchanged; probe _scratch_gust_leg.js: unchanged; probe _scratch_gust_bar.js: unchanged; NO |
 | pilot-least-h1 | 09:27 | end | pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. done; build b/0/c727813c3/node tools/build.js (in flyDiy); b store:cub/exit 1/c727813c3/node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub; m store:cub/exit 1/e0218fdc7/node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub; b MISSIONFEAS/exit 1/c727813c3/node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS; m MISSIONFEAS/exit 1/e0218fdc7/node flyDiy/t |
 | rodhold-1 | 08:09 | end | rodhold-1: IN PROGRESS (STOPPED: trim does not settle); A = 7cdaea7e5de5436d026df920882087fe7c1beecb (built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto = 0; NOTE: trial: trim.settle.pitch = 0.52 deg; NOTE: trial: the trim does NOT settle (pitch 0.52 deg, not under 0.5): STOPPED there as asked; its pulses are not reported; SHEET {"build":"rodBoat.json","mass":754.1,"Vs":22.18,"VsFlap":19.04,"ldg":0.7,"tailArm":6.5,"set":null,"hX":6.355,"cabinH":1.45,"margin":0.0086,"cgX":1.2321,"cBar":1.68,"k |
