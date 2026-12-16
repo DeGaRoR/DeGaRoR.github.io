@@ -1,9 +1,10 @@
-pilot-least-g2 (* Pilot). b = 37972fc95b41772f64416248bcedbd83b89070e5 (build.js first, not committed): node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109
+DONE pilot-least-g2 (* Pilot). b = 37972fc95b41772f64416248bcedbd83b89070e5 (build.js first, not committed): node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109
 m = 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (master, no build: --no-build), only b's red / no-verdict gates, files in m/. Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT.
 
 ##### b (37972fc95): node flyDiy/tools/run_gates.js --only=UNIFY,TOUR,WS109 (05:24:34)
 ##### b exit 1 (06:06:48)
 ##### m (008d91cf1): node flyDiy/tools/run_gates.js --no-build --only=UNIFY,TOUR (06:07:02)
+##### m exit 1 (06:41:21)
 
 
 GATE     | b 37972fc95                              | m 008d91cf1
