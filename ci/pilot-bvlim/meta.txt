@@ -1,0 +1,26 @@
+job: pilot-bvlim
+sha: a3de79a66a9eaf56c5077caca63b650f7aa8f287 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: TDLINE FAIL (1) (no damage in the turns)
+
+[beaverF]
+start 2026-12-16T02:28:15Z
+cmd: cd flyDiy && node tools/_tdline_check.js --only=beaverF > beaverF.log 2>&1
+end 2026-12-16T02:31:43Z rc=1
+
+[build]
+build: node flyDiy/tools/build.js at 2026-12-16T02:28:05Z on a3de79a66a9eaf56c5077caca63b650f7aa8f287, NOT committed
+tools/flight_core.js (5226.4 KB), index.html (20934.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d1493ca7ad63 (491 named inputs
+rc=0
+{"build":"d1493ca7ad63","date":"2026-12-16T02:28:07.647Z"}
+
+b3ad539a0cf4d5b2ec9672b8b59691a8629207b339cad904bc0765b81d0b526b  flyDiy/index.html
+e2b67595d39253f6be16cf5cf069ec2ea49a2a9c35a617b0916418f4752b6a6f  flyDiy/dev.html
+39c999653a60ac96d955843cd9c6db049de5be0b49cc50838acb3b931c877427  flyDiy/sw.js
+b273f0e90aa02a6c4df84584321bf0860849fcfa3b946c241540c628f8665b75  flyDiy/version.json
+d7c35f8c25ff7aca214061feda8b3f5fba7149c47dfeb5c4e5b769e074f10493  flyDiy/tools/flight_core.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json

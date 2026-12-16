@@ -1,0 +1,6 @@
+################ beaverF ################
+start 2026-12-16T02:28:15Z
+cmd: cd flyDiy && node tools/_tdline_check.js --only=beaverF > beaverF.log 2>&1
+end 2026-12-16T02:31:43Z rc=1
+
+
