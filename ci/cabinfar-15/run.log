@@ -1,3 +1,18 @@
 === CMD 2026-12-16T13:38:32Z: W=$PWD; O=$W/ci/cabinfar-15; mkdir -p $O; echo "build id: $(grep -oE '"build":"[0-9a-f]+"' flyDiy/version.json) (committed in 7d3b6f16d itself: no build step, --no-build reads what would land)" > $O/build_id.txt; cat $O/build_id.txt; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "RUN 1 cabin $(git rev-parse --short=9 HEAD) committed built files, no build, start $(date -u +%T): node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh cabinfar-15 "grep -c '^GATE [A-Z0-9_-]*: ' $O/run1_cabin.log" ) & PW=$!; node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE > $O/run1_cabin.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "RUN 1 exit $e, $(( $(date +%s) - st )) s"; grep -E '^[A-Z0-9_-]+ +(PASS|FAIL|CUT)' $O/run1_cabin.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh cabinfar-15 >/dev/null 2>&1; exit $e
 build id: "build":"f6011333c9a7" (committed in 7d3b6f16d itself: no build step, --no-build reads what would land)
 RUN 1 cabin 7d3b6f16d committed built files, no build, start 13:38:32: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE
+RUN 1 exit 1, 1609 s
+UISMOKE   PASS   187.2 s
+BOOT      PASS     0.0 s
+DMGINST   PASS   281.6 s
+GFX       PASS     0.7 s
+PROGRAMS  PASS     5.0 s
+FRAMECOST FAIL   349.9 s
+GAUGECULL PASS   609.5 s
+COMMITHYGIENE PASS     1.1 s
+JOIN      PASS   311.8 s
+JOINPARITY FAIL   121.2 s
+COOL      PASS   144.4 s
+PANEL     PASS     1.0 s
+DASH      PASS    56.7 s
+BUILT     PASS     3.5 s
