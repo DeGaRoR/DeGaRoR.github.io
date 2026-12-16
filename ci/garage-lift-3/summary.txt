@@ -1,10 +1,62 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T05:24:29Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 1 new 20
-=== CMD 2026-12-16T05:35:23Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 2 before 0
-=== CMD 2026-12-16T05:46:57Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 4 slow 0
-=== CMD 2026-12-16T05:51:50Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 5 old 0
+garage-lift-3 (Garage, via A0 Integration from WORKER-3's queue): e6b1c5afa (claude/ci/light-slots-11), built in the worktree (node flyDiy/tools/build.js, nothing of it committed). Steps in Garage's order: (1) new.log, (2) before.log (src from fce36e34e, then put back), (3) LINKFRAME SKIPPED on Garage's word (garage-ls-rt-2 step 4 runs the newer LINKFRAME), (4) slow.log, (5) old.log; a push after each. Each probe's exact command (Garage's, word for word; before.log adds git reset -- src after its checkout so a partial push never commits the old src) is in <name>.cmd.txt.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=0 2026-12-16T05:35:23Z
-=== CMD exit=0 2026-12-16T05:46:57Z
-=== CMD exit=0 2026-12-16T05:51:50Z
+STEP 1 new e6b1c5afa start 05:24:29: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js
+STEP 1 new exit 0, 652 s |    the film: played, frames 660, most draws left out of one 0, the first ten 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0    the film: null, frames 0, most draws left out of one 0, the first ten  LIFT {"o":{"link":400,"threads":4,"plane":"172","query":"","liftOnly":false},"steps":[{"name":"the boot","screenMs":55211,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":8483,"maxHeld":2,"frozenMs":17601,"frozenAfterMs":0,"frames 
+STEP 2 before 8fb4fb0ff start 05:35:23: cd flyDiy && git checkout fce36e34e124bcb51635d3030254e143b8b85128 -- src && git reset -q -- src && node --max-old-space-size=8192 tools/_lift_probe.js; e=$?; git checkout e6b1c5afa7dcf1cbb877a1642946746092cee228 -- src; d=$(git diff e6b1c5afa7dcf1cbb877a1642946746092cee228 -- src | wc -l); s=$(git status --porcelain -- src | wc -l); echo "before.log probe exit $e; src put back: git diff e6b1c5afa -- src = $d lines, git status src = $s entries ($( [ $d = 0 ] && [ $s = 0 ] && echo EMPTY, src is back at e6b1c5afa || echo NOT EMPTY))" | tee -a ../ci/garage-lift-3/steps.txt >&2; exit $e
+STEP 2 before exit 0, 692 s |    the film: played, frames 660, most draws left out of one 1422, the first ten 1422/0 1248/0 612/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0    the film: null, frames 0, most draws left out of one 0, the first ten  LIFT {"o":{"link":400,"threads":4,"plane":"172","query":"","liftOnly":false},"steps":[{"name":"the boot","screenMs":55211,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":7100,"maxHeld":2,"frozenMs":17601,"frozenAfterMs":0,"frames 
+STEP 4 slow f70fd8d7a start 05:46:57: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js --link=2000 --threads=2 --lift-only
+STEP 4 slow exit 0, 290 s | 
+STEP 5 old ebb6bb2f2 start 05:51:50: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js "--query=linkguard=0&lightslots=0&liftwait=0"
+STEP 5 old exit 0, 623 s |    the film: played, frames 0, most draws left out of one 0, the first ten     the film: null, frames 0, most draws left out of one 0, the first ten  LIFT {"o":{"link":400,"threads":4,"plane":"172","query":"linkguard=0&lightslots=0&liftwait=0","liftOnly":false},"steps":[{"name":"the boot","screenMs":64961,"last3":[],"first30":[],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":23123,"frozenAfterMs":800,"frames":0,"where":"-","ok":true},{"na 
+
+======== new.log
+   {"name":"the boot","screenMs":55211,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":8483,"maxHeld":2,"frozenMs":17601,"frozenAfterMs":0,"frames":1201,"where":"shed"}
+   links so far 436, the lift's wait {"ms":55,"links":10,"held":0,"over":0}
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[0,0,4,2,2,2,2,4,2,2,4,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":17,"wholeAfterMs":757,"maxHeld":4,"frozenMs":0,"frozenAfterMs":0,"frames":3569,"where":"shed"}
+   {"name":"the roll-out","screenMs":18795,"last3":[0,0,0],"first30":[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":1,"wholeAfterMs":462,"maxHeld":2,"frozenMs":800,"frozenAfterMs":800,"frames":1148,"where":"world"}
+   the film: played, frames 660, most draws left out of one 0, the first ten 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+   {"name":"the way back","screenMs":512,"last3":[2,2,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":0,"frozenAfterMs":0,"frames":1201,"where":"shed"}
+   the film: null, frames 0, most draws left out of one 0, the first ten 
+  (left-out rows: 4)
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 26 frames, 8050 to 8467 ms after the boot's lift
+   left out: open shed | editor / design aids / indicator lines / craft / LineBasicMaterial | 3 frames, 20097 to 20474 ms after the boot's lift
+   left out: open shed | ui / garage labels / sprite / craft / SpriteMaterial | 34 frames, 20097 to 20740 ms after the boot's lift
+   left out: rollout world | aircraft / shadow fold / depth / craftShadowFold < craft / craftShadowFold casts | 2 frames, 99261 to 99261 ms after the boot's lift
+
+======== before.log
+   {"name":"the boot","screenMs":55211,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":26,"wholeAfterMs":7100,"maxHeld":2,"frozenMs":17601,"frozenAfterMs":0,"frames":1201,"where":"shed"}
+   links so far 436, the lift's wait {"ms":17,"links":10,"held":0,"over":0}
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[0,0,4,2,2,2,2,4,2,2,4,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":17,"wholeAfterMs":757,"maxHeld":4,"frozenMs":0,"frozenAfterMs":0,"frames":3569,"where":"shed"}
+   {"name":"the roll-out","screenMs":18762,"last3":[0,0,0],"first30":[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":1,"wholeAfterMs":462,"maxHeld":2,"frozenMs":800,"frozenAfterMs":800,"frames":1146,"where":"world"}
+   the film: played, frames 660, most draws left out of one 1422, the first ten 1422/0 1248/0 612/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+   {"name":"the way back","screenMs":512,"last3":[2,2,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":0,"frozenAfterMs":0,"frames":1201,"where":"shed"}
+   the film: null, frames 0, most draws left out of one 0, the first ten 
+  (left-out rows: 6)
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 26 frames, 6667 to 7083 ms after the boot's lift
+   left out: open shed | editor / design aids / indicator lines / craft / LineBasicMaterial | 3 frames, 20097 to 20474 ms after the boot's lift
+   left out: open shed | ui / garage labels / sprite / craft / SpriteMaterial | 34 frames, 20097 to 20740 ms after the boot's lift
+   left out: rollout shed | craft / MeshDepthMaterial (its shadow) casts | 23 frames, 82497 to 82538 ms after the boot's lift
+   left out: rollout shed | craftStill < craft / MeshDepthMaterial (its shadow) casts | 1 frames, 82497 to 82497 ms after the boot's lift
+   left out: rollout world | aircraft / shadow fold / depth / craftShadowFold < craft / craftShadowFold casts | 2 frames, 99227 to 99227 ms after the boot's lift
+
+======== slow.log
+   {"name":"the boot","screenMs":458527,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":122,"wholeAfterMs":16900,"maxHeld":2,"frozenMs":129357,"frozenAfterMs":0,"frames":1199,"where":"shed"}
+   links so far 431, the lift's wait {"ms":2268,"links":40,"held":0,"over":0}
+  (left-out rows: 1)
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 122 frames, 14867 to 16883 ms after the boot's lift
+
+======== old.log
+   {"name":"the boot","screenMs":64961,"last3":[],"first30":[],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":23123,"frozenAfterMs":800,"frames":0,"where":"-"}
+   links so far 504, the lift's wait null
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":2400,"frozenAfterMs":2400,"frames":0,"where":"-"}
+   {"name":"the roll-out","screenMs":18812,"last3":[],"first30":[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":1,"wholeAfterMs":462,"maxHeld":2,"frozenMs":800,"frozenAfterMs":800,"frames":1148,"where":"world"}
+   the film: played, frames 0, most draws left out of one 0, the first ten 
+   {"name":"the way back","screenMs":1343,"last3":[],"first30":[],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":1200,"frozenAfterMs":0,"frames":0,"where":"-"}
+   the film: null, frames 0, most draws left out of one 0, the first ten 
+  (left-out rows: 1)
+   left out: rollout world | aircraft / shadow fold / depth / craftShadowFold < craft / craftShadowFold casts | 2 frames, 99261 to 99261 ms after the boot's lift
+
+======== steps.txt
+before.log probe exit 0; src put back: git diff e6b1c5afa -- src = 0 lines, git status src = 0 entries (EMPTY, src is back at e6b1c5afa)
+
+======== LINKFRAME: SKIPPED on Garage's word (garage-ls-rt-2 step 4 runs the newer version)
