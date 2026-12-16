@@ -1,6 +1,6 @@
 reds-32-hw on 8cb920c78, no build. Verdicts from GATE lines only; a gate cut by the runner timer (ETIMEDOUT) is CUT, not red; no GATE line is THROW (a crash) or ENV (the machine lacks something), with the line that says why.
-calls run: 1 of 2
-tally: 1 gates seen; PASS 0, FAIL 1, CUT 0, THROW 0, ENV 0, not run yet 2
+calls run: 2 of 2
+tally: 3 gates seen; PASS 2, FAIL 1, CUT 0, THROW 0, ENV 0, not run yet 0
 
 == RED by name (a FAIL GATE line, in any shard):
 HOUSEWORKER
@@ -14,6 +14,8 @@ HOUSEWORKER
 == verdict per gate:
 (one line a gate: GATE  VERDICT  seconds by the runner table; CUT = the runner timer, then the direct rerun; ENV / THROW say why)
 HOUSEWORKER            FAIL  724 s
+COMMITHYGIENE          PASS  1.7 s
+BUILT                  PASS  4.3 s
 
 == call 1: cd flyDiy && node --max-old-space-size=6144 tools/_houseworker_check.js
 ##### call 1: cd flyDiy && node --max-old-space-size=6144 tools/_houseworker_check.js (07:58:53)
@@ -26,4 +28,6 @@ GATE HOUSEWORKER: FAIL (4)
       FAIL partial: the child failed (2)
 
 == call 2: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE,BUILT
-(not run yet)
+##### call 2 exit 0 (08:11:04)
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
