@@ -11,6 +11,7 @@
 //   3 A PROP MOVED (0.3 m): that frame re-bakes ('moved') without it, it draws live, the union still the full pass's;
 //     still again, it joins the static depth ('joined') within 2 x 2K frames
 //   4 A PROP HIDDEN: re-baked at once ('gone'); drawn nowhere; shown again, drawn live, then joined
+//  10 ANOTHER SCENE DRAWN FIRST in the frame (the clouds through the door): the bake still holds the shed's casters
 //   5 A LAMP MOVED (5 cm): that light alone re-bakes ('light'); the other maps keep their static depth (one binding)
 //   6 THE KEY HELD: the day moved 2 s (0.01 deg of sun) - the key's pose and its static depth kept; a jump of 30 min re-bakes it
 //   7 OFF (?shedshadow=0 / S.on false): the full pass every frame, the static depths released
@@ -132,6 +133,15 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
     ok(live > 0, '4 shown again: it draws live at once', live + ' live draws');
     const j = await untilBake('joined', 40); ok(!!j, '4 ...and joins the static depth');
   }
+  // 10 ANOTHER SCENE DRAWN FIRST IN THE FRAME (the clouds through the door, the world loaded: app.js gviewCloudPre): the bake is the
+  //    shed's, never that scene's - it was spent on it, every static depth stored empty (16 Dec, the floor without a shadow)
+  { const pre0 = SS.pre, other = new W.THREE.Scene(), ocam = new W.THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); let first = 0;
+    other.add(new W.THREE.Mesh(new W.THREE.PlaneGeometry(2, 2), new W.THREE.MeshBasicMaterial()));
+    SS.pre = function () { const r = pre0.apply(this, arguments); first++; R.render(other, ocam); return r; };
+    try { const F = await fullSets(), r = await untilBake('joined', 60); ok(!!r && first > 0, '10 a full-screen scene rendered before the shed in every frame: the cache still bakes', first + ' such renders');
+      if (r) exact(r, F, '10 EXACT with another scene drawn first'); }
+    finally { SS.pre = pre0; }
+    await untilBake('joined', 60); }
   // 5 A LAMP MOVED
   { const spots = lightsNow().filter(L => L.isSpotLight);
     ok(spots.length >= 5, '5 the shed\'s lamps cast', spots.length + ' spot lights');
