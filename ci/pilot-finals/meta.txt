@@ -1,5 +1,5 @@
 job: pilot-finals
-sha: 
+sha: 24de5d1e49dd122b54e2b3cd2ac9eaa33921295b (the ref of the job as sent; the worktree had been removed before this meta was written, so not read back here)
 start: 2026-12-16T03:44:15+00:00
 end: 2026-12-16T03:57:36Z
 node: v22.23.5

@@ -1,0 +1,14 @@
+pilot-finals — WORKER-4 — DONE (Pilot). sha 24de5d1e49dd122b54e2b3cd2ac9eaa33921295b; (repo root) node flyDiy/tools/build.js: build exit 0 (not committed).
+
+ground: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js ground w11  -> exit 0
+  last line:  340    16    81   154   278   499     4
+
+sweep: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js sweep cub,c172,jodel,stol  -> exit 0
+  last line: stol w23 378 m way 1 gs 0.105 final 1448 m | lowest over the ground 27 m, 100 m out; over the trees 27 | 40 of 40 | "wind 0.0, go-around needs 17.5% climb"
+
+fly_cub: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11  -> exit 0
+  last line: END cub HOME > w11 BROKEN t 1187 s, 1854 m from w11; outcome null landing null
+
+NOT RUN: 'fly c172 HOME w11' (dropped by the owner ~04:23Z, before it started; pilot-bowl1 flew c172 to w11) and 'fly stol HOME w11' (dropped by the owner ~04:00Z).
+
+Full logs: build.log, ground.log, sweep.log, fly_cub.log; meta.txt; runs.txt.
