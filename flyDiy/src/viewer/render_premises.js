@@ -2185,7 +2185,7 @@ function make(THREE, scene, world, rec0, opts) {
         const grp = pp(THREE, key, 0, 0, 0, 0); grp.name = 'traffic:' + id + ':' + i; grp.userData.hitShare = key;   // (G2917: one raster per model)
         G.traffic.add(grp);
         const car = { grp, key, K, s: (i + 0.5) * L / n, dir, v: v0, v0, hit: 0 };
-        if (TRAFFIC_HITBOX) hitAdd(grp, 'traffic', OBSTACLES.propCell(key), id => { car.hit = id; });   // (CAR-SHAPE: 7 cm, one raster a model)
+        if (TRAFFIC_HITBOX) hitAdd(grp, 'traffic', 0.5, id => { car.hit = id; });
         cars.push(car);
       }
       // G1192 (METLA-RETURN): the road's box in the world and the farthest its cars can be drawn (props.js propCullDist)
@@ -4077,8 +4077,13 @@ function make(THREE, scene, world, rec0, opts) {
     const e = grp.matrixWorld.elements;
     return { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape };
   }
+  // CAR-SHAPE (16 Dec 2026): A VEHICLE'S CELL IS 7 CM (OBSTACLES.propCell), wherever it stands - by a house, in a lot, placed by
+  // the editor, on the road. One rule, here, read from the model's own name (props.js propPlace 'prop:<key>'; a traffic car's
+  // hitShare is its key); the callers keep their 0.5 m (their lines are lifted and hashed by the premises cook)
+  const vehCell = (grp, cell) => { const ud = grp.userData, m = /^prop:(.+)$/.exec(grp.name || ''), k = (ud && ud.hitShare) || (m && m[1]); return k && OBSTACLES.propCell(k) < cell ? OBSTACLES.propCell(k) : cell; };
   function hitAdd(grp, tag, cell, then) {
     const R = OBS(); if (!R || !grp) return 0;
+    cell = vehCell(grp, cell || 0.5);
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
     let air = null;
     if (tag === 'item' && grp.userData && grp.userData.hitPieces) try { air = piecesOf(grp); } catch (e) { console.warn('obstacle: the pieces of an item', e && e.message); }
@@ -4281,7 +4286,7 @@ function make(THREE, scene, world, rec0, opts) {
     const lotCars = plot.lot && plot.lot.cars ? plot.lot.cars : [];
     for (const c of [plot.car, plot.boat].concat(lotCars)) if (c && pp && PR && PR.props[c.key]) {
       const ob = pp(THREE, c.key, c.x, c.z, c.ry, c.y); tiltToGround(ob, h, c.x, c.z, c.ry); grp.add(ob);
-      hitAdd(ob, plot.boat === c ? 'boat' : 'car', OBSTACLES.propCell(c.key));   // (CAR-SHAPE: a vehicle's cell is 7 cm)
+      hitAdd(ob, plot.boat === c ? 'boat' : 'car', 0.5);
       if (plot.boat !== c) printAdd(ob, c.key);   // (G3543: its print on the ground)
     }
     if (D.lot && window.LOT_GROUND) {
@@ -4350,7 +4355,7 @@ function make(THREE, scene, world, rec0, opts) {
       if (+ob.s > 0 && Math.abs(+ob.s - 1) > 1e-3) g.scale.setScalar(+ob.s);   // (v1.36, G2914: the placer's scale; the instancer reads the proxy's matrix)
       if (ob.on === 'ground') tiltToGround(g, (x, z) => O.terrainAt(x, z), w[0], w[1], yaw);
       G.houses.add(g);
-      hitAdd(g, 'prop', OBSTACLES.propCell(ob.key));   // (CAR-SHAPE)
+      hitAdd(g, 'prop', 0.5);
       // WS-107 (the user, 29 Nov: "past the ring where shadows are drawn, there's nothing"): a vehicle the editor placed (the cars
       // in front of HOME) wears G3543's print like the yards' and the lots' - the sun map ends ~540 m out. ?vehprints=0: not these
       if (PRINT.veh && VEH_PRINT_KEY.test(ob.key) && !g.userData.propInst) printAdd(g, ob.key);
@@ -4362,7 +4367,7 @@ function make(THREE, scene, world, rec0, opts) {
         const g2 = pp(THREE, k, w[0], w[1], yaw, obY, true);
         if (+ob.s > 0 && Math.abs(+ob.s - 1) > 1e-3) g2.scale.setScalar(+ob.s);
         if (ob.on === 'ground') tiltToGround(g2, (x, z) => O.terrainAt(x, z), w[0], w[1], yaw);
-        G.houses.add(g2); hitAdd(g2, 'prop', OBSTACLES.propCell(k)); extra.push(g2); placed.push(k);
+        G.houses.add(g2); hitAdd(g2, 'prop', 0.5); extra.push(g2); placed.push(k);
       }
       const ntOf = k => (PR.props[k] && PR.props[k].nt) || 0;
       if (g.userData.propInst) return { grp: g, extra, tris: placed.reduce((a, k) => a + ntOf(k), ntOf(ob.key)), house: ob };   // no meshes of its own: the full level's count

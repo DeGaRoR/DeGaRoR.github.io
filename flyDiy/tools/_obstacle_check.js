@@ -166,9 +166,11 @@ console.log('3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAP
   yes(!miss.length, 'no hole: every 2 cm of every model lies in its shape' + (miss.length ? ': ' + miss.slice(0, 5).join(' ') : ''));
   yes(pdBad === 0, 'the planner\'s plan distance is the nearest cell\'s, on ' + pdN + ' points (' + pdBad + ' differ)');
   console.log('  the cost: the raster ' + med(ms).toFixed(1) + ' ms a model at the median, ' + Math.max(...ms).toFixed(0) + ' at most; ' + med(kb).toFixed(0) + ' KB at the median, ' + Math.max(...kb).toFixed(0) + ' at most');
-  // the page: every place that stands a vehicle asks propCell (a car by the house, the lot's, the editor's props and their parts, the traffic)
-  const RP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
-  yes((RP.match(/hitAdd\([^\n]*OBSTACLES\.propCell\(/g) || []).length === 4, 'the page stands its vehicles at that cell: 4 places ask OBSTACLES.propCell');
+  // the page: hitAdd, the one door every placed thing goes through, gives a vehicle that cell by its model's name - the function itself, lifted
+  const RP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'), m = /const vehCell = (.*);\n  function hitAdd\(grp, tag, cell, then\) \{\n.*\n    cell = vehCell\(grp, cell \|\| 0\.5\);\n/.exec(RP);
+  const vc = m ? new Function('OBSTACLES', 'return ' + m[1])(OB) : () => NaN, c = OB.VEHICLE_CELL;
+  yes(!!m && vc({ name: 'prop:auto_van_connect', userData: {} }, 0.5) === c && vc({ name: 'traffic:r1:0', userData: { hitShare: 'auto_bus_city' } }, 0.5) === c && vc({ name: 'prop:boat_grady', userData: {} }, 0.5) === 0.5 && vc({ name: '', userData: {} }, 1.0) === 1.0,
+    'the page gives a placed car and a traffic car ' + c + ' m, a boat and a house their own cell');
 }
 
 console.log('4. the solver stops at a wall');
