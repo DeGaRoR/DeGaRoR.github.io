@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-16 12:53Z
+# WORKER-2 status, 2026-12-16 13:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **planes-genfuel-a**, started 12:30Z
+- **pilot-bowl-final-alti2**, started 13:48Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -448,6 +449,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilot-bowl-build DONE 12:30. The built commit 065eb4a71 (only the built files, on b13e3c73a) is on claude/pilot-bowl-built. BUILT, COMMITHYGIENE, ONEWAYLAND and PILOT PASS; FINALCLEAR FAIL (1), the expected "D w11 stol ... lowest 29 m" row.
 - 12:30 planes-genfuel-a rerun STARTED (whole).
 - 12:40 (A0 Integration) pilot-least-g1 and storecub are NOT running. Both ended at 08:07Z at * Pilot's word, with their results pushed (closed 370d1bc9f), and no process of either is left. STATUS's Running list showed them only because their END lines were missing; they are written now. planes-genfuel-a has had the cores since 12:30.
+- 13:48 STARTED pilot-bowl-final-alti2 (* Pilot, urgent, by 14:10Z): ALTIPORT --jobs=4 on the built commit 065eb4a71, alone. planes-genfuel-a was stopped again for it, at 30 of 36 jobs. My first note said 10 of 36, which was wrong and is corrected. Its 15 complete gates keep their verdicts (run_stopped_1322.log, 2b1b3e70e); only the other 12 gates rerun, right after alti2.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
