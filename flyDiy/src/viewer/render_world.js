@@ -4398,6 +4398,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // kept for the life of the page; the cone's atlases key on their
     // geometry and are the only other entries.
     const ATLAS = new Map();
+    const SHEET_BY_RUNG = new Map();   // IMP-SHARE: the geometry record -> the first sheet baked from it (bakeImpostorAtlas)
     // grid cell -> view direction: the exact inverse of the hemi-octahedral fold
     // the fragment shader does. These two must agree or every tile reads rotated.
     const impDir = (i, j) => {
@@ -4494,11 +4495,22 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     function bakeImpostorAtlas(src, tag) {
       const hit = ATLAS.get(src);
       if (hit) return hit;
+      // IMP-SHARE: the same geometry record in the same materials as a series already baked is the same picture: no bake, a row
+      // of its own on that sheet
+      const rung = IMP_SHARE && Array.isArray(src) ? src.rung : null, M = rung && SHEET_BY_RUNG.get(rung);
+      if (M && M.atlas.layer >= 0 && M.src.length === src.length && src.every((q, i) => q.mat === M.src[i].mat)) {
+        const layer = IMPA.share(M.atlas.layer);
+        if (layer >= 0) {
+          const a = Object.assign({}, M.atlas, { layer, key: tag ? tag.key : undefined, series: tag ? tag.series : undefined, shares: M.atlas.layer });
+          Object.defineProperty(a, 'check', { get: () => M.atlas.check, enumerable: true });
+          ATLAS.set(src, a); return a;
+        }
+      }
       const atlas = bakeImpostorAtlasNow(src, tag);
       if (tag) { atlas.key = tag.key; atlas.series = tag.series; }
       // a refused bake (a map not yet decoded) is NOT cached: the next call,
       // after the maps land, bakes for real (TREE-IMPORT.md section 6 trap 1)
-      if (atlas.tex && !atlas.refused) ATLAS.set(src, atlas);
+      if (atlas.tex && !atlas.refused) { ATLAS.set(src, atlas); if (rung && !M) SHEET_BY_RUNG.set(rung, { atlas, src }); }
       return atlas;
     }
     // the drawn fraction and the mean byte of the drawn texels of a sheet
@@ -4604,7 +4616,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const list = [];
       pick.forEach((a, k) => {
         const t = IMPA.tintU[a.layer];
-        U.uLayer.value = a.layer; U.uHue.value = t ? t.uHue.value : 0; U.uSat.value = t ? t.uSat.value : 1; U.uLight.value = t ? (t.uLightB || t.uLight).value : 1;
+        U.uLayer.value = IMPA.sheetOf(a.layer); U.uHue.value = t ? t.uHue.value : 0; U.uSat.value = t ? t.uSat.value : 1; U.uLight.value = t ? (t.uLightB || t.uLight).value : 1;
         renderer.setViewport(k * T, 0, T, T); renderer.render(sc, cam);
         list.push({ u0: k / K, u1: (k + 1) / K, cy: a.cy, diam: a.diam, key: a.key });
       });
@@ -4663,6 +4675,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     };
     // no array textures to be had (the headless stub, GATE WORLDRENDER): the layers are counted, nothing allocated
     IMPA.stub = !(THREE.DataArrayTexture && renderer && renderer.initTexture);
+    // IMP-SHARE (Perf Lead 16 Dec, the 1060's memory list): A LAYER NUMBER IS A ROW OF THE TABLE, NOT A SHEET. The four dead
+    // species carry one set of geometry, so their stand and snag series fall back to the rungs (trees.js treeBuild) and were
+    // baked three times over - the same parts in the same materials - and only the row's own numbers differ (the cut, IMP_CUT).
+    // Such a row now points at the sheet already baked (sheetOf; row 2 .z for the merged meshes), and follows its hold. The
+    // arrays are sized once for the rows' distinct sheets: one by one they grew 8, 13, 18 .. 59, 74 for 61, a copy each time.
+    // On Retro at 1080p: 74 layers -> 49, 280 MB at a 1024 px sheet, 70 MB on a 3 GB card's. ?impshare=0: as before
+    const IMP_SHARE = !(typeof location !== 'undefined' && /[?&]impshare=0(?:&|$)/.test(location.search || ''));
+    IMPA.sheets = 0; IMPA.sheet = [];
+    IMPA.sheetOf = l => (IMPA.sheet[l] === undefined ? l : IMPA.sheet[l]);
     // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
     // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
     // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
@@ -4675,6 +4696,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         IMPA.rqNext(); });
     };
     IMPA.H = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).make({
+      sheetOf: l => IMPA.sheetOf(l),
       apply: (l, shown, diam) => { if (!IMPA.tbl || diam === null) return; IMPA.tbl.image.data[l * 4 + 1] = shown ? diam : 0; IMPA.tbl.needsUpdate = true; },
       // THE RETRIES ONE A FRAME (PERF-LEAD 9 Dec, hotfix 131's SHEDSHADOW red): sheets baked together that read back bad
       // together retry together - each timer at its own 2 / 4 / 8 / 16 s, but all of them in one task: 5344 ortho renders in
@@ -4684,15 +4706,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       log: (kind, text) => { console.warn('impostor bake: ' + text);
         try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
       retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
-    IMPA.grow = need => {
+    IMPA.grow = (need, exact) => {   // exact: the sheets are counted (a pool's), no room over
       if (need <= IMPA.cap) return true;
       if (need > IMPA_MAX) { console.error('impostor layers: ' + need + ' wanted, ' + IMPA_MAX + ' the most'); return false; }
       if (IMPA.stub) { IMPA.cap = need; return true; }
-      const cap = Math.min(IMPA_MAX, Math.max(need + 4, Math.ceil(IMPA.cap * 1.25), 8));
+      const cap = (exact && IMP_SHARE) ? need : Math.min(IMPA_MAX, Math.max(need + 4, Math.ceil(IMPA.cap * 1.25), 8));
       const col = impaArr(cap, true), nrm = impaArr(cap, false);
-      if (IMPA.col && IMPA.used) {
+      if (IMPA.col && IMPA.sheets) {
         const N = IMP_G * IMP_TILE, box = new THREE.Box3(), at = new THREE.Vector3();
-        for (let l = 0; l < IMPA.used; l++) {
+        for (let l = 0; l < IMPA.sheets; l++) {
           box.min.set(0, 0, l); box.max.set(N, N, l + 1); at.set(0, 0, l);
           renderer.copyTextureToTexture(IMPA.col, col, box, at);
           renderer.copyTextureToTexture(IMPA.nrm, nrm, box, at);
@@ -4709,7 +4731,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       return true;
     };
-    IMPA.take = () => (IMPA.grow(IMPA.used + 1) ? IMPA.used++ : -1);
+    // a row of its own sheet; share(m): a row that draws row m's sheet (no bake, no layer), held and shown with it
+    IMPA.take = () => { if (IMPA.used >= IMPA_MAX || !IMPA.grow(IMPA.sheets + 1)) return -1; const l = IMPA.used++; IMPA.sheet[l] = IMPA.sheets++; return l; };
+    IMPA.share = m => { if (IMPA.used >= IMPA_MAX) return -1; const l = IMPA.used++; IMPA.sheet[l] = IMPA.sheetOf(m); IMPA.H.follow(l, m); return l; };
+    // the sheets a pool will take (the series' parts not baked yet, a shared series once): one grow up front
+    IMPA.room = pool => { if (!canBake) return; let want = IMP_SHARE ? IMPA.sheets : IMPA.used; const seen = new Set();
+      for (const H of pool) for (const S of H.series) { if (ATLAS.get(S.parts)) continue; const k = (IMP_SHARE && S.parts.rung) || S.parts;
+        if (seen.has(k) || (IMP_SHARE && SHEET_BY_RUNG.has(k))) continue; seen.add(k); want++; }
+      IMPA.grow(want, true); };
     // a layer's own numbers (row 0: cy, diam, gain, cut; row 1: the tint's hue, sat, light, and 1 for a bark-only
     // sheet - G1975; row 2: the BARK's light and the sheet's level - G2590), from its series' material
     // G2591 (IMPOSTOR-MATCH): THE SHEET'S LEVEL - a factor on the tier gain per baked sheet ('key|series'), measured
@@ -4743,7 +4772,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       d[o2 + 3] = tintU && tintU.bark ? 1 : 0;
       if (key) IMPA.levelKey[layer] = key;
       const o3 = (2 * IMPA_MAX + layer) * 4;
-      d[o3] = tintU ? (tintU.uLightB || tintU.uLight).value : 1; d[o3 + 1] = impLevelOf(IMPA.levelKey[layer]);
+      d[o3] = tintU ? (tintU.uLightB || tintU.uLight).value : 1; d[o3 + 1] = impLevelOf(IMPA.levelKey[layer]); d[o3 + 2] = IMPA.sheetOf(layer);   // .z: the sheet the row draws (IMP-SHARE)
       IMPA.tbl.needsUpdate = true;
     };
     // once a frame: the mips of what was baked since, and the tint dials (live, F8's) into the table
@@ -4922,7 +4951,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           ' bake ' + (atlas.bakeMs != null ? atlas.bakeMs.toFixed(1) : '?') + ' ms read ' + (bakeNow() - tRead0).toFixed(1) + ' ms try ' + (tries || 0));
         if (--BAKE_EV.inFlight <= 0) {
           BAKE_EV.inFlight = 0; const st = IMPA.H.stat();
-          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers (of ' + IMPA.cap + ' held, ' + (IMP_G * IMP_TILE) + ' px), ' + BAKE_EV.judged + ' sheets judged, bake ' +
+          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.sheets + ' layers (of ' + IMPA.cap + ' held, ' + IMPA.used + ' series, ' + (IMP_G * IMP_TILE) + ' px), ' + BAKE_EV.judged + ' sheets judged, bake ' +
             BAKE_EV.bakeMs.toFixed(0) + ' ms in all, ' + st.retries + ' retries, ' + st.held + ' held, ' + st.gaveUp + ' given up');
         }
       };
@@ -4952,7 +4981,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const layer = intoLayer >= 0 ? intoLayer : IMPA.take();
       if (layer < 0) { atlas.refused = true; return atlas; }
       if (IMPA.stub) { atlas.layer = layer; atlas.tex = atlas.nrm = new THREE.DataTexture(null, 1, 1); holdOrJudge(layer); return atlas; }   // headless: the loop ran, there is nothing to copy
-      const at0 = new THREE.Vector3(0, 0, layer);
+      const sheet = IMPA.sheetOf(layer), at0 = new THREE.Vector3(0, 0, sheet);
       renderer.copyTextureToTexture(rt.texture, IMPA.col, null, at0);
       renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
@@ -4963,7 +4992,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // target and read (readRenderTargetPixels needs a framebuffer; the array has none)
       atlas.N = N;
       atlas.read = (px, which) => { const T = which === 'nrm' ? IMPA.nrm : IMPA.col, R = which === 'nrm' ? rtN : rt;
-        renderer.copyTextureToTexture(T, R.texture, new THREE.Box3(new THREE.Vector3(0, 0, atlas.layer), new THREE.Vector3(N, N, atlas.layer + 1)), null);
+        renderer.copyTextureToTexture(T, R.texture, new THREE.Box3(new THREE.Vector3(0, 0, sheet), new THREE.Vector3(N, N, sheet + 1)), null);
         renderer.readRenderTargetPixels(R, 0, 0, N, N, px); return px; };
       return atlas;
     }
@@ -5031,7 +5060,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1);
       g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
       const n = E.length, P3 = new Float32Array(n * 3), S1 = new Float32Array(n), L1 = new Float32Array(n), C1 = new Float32Array(n), D1 = new Float32Array(n), V1 = new Float32Array(n);
-      E.forEach(({ e, a }, i) => { P3[i * 3] = e.x; P3[i * 3 + 1] = 0; P3[i * 3 + 2] = e.z; S1[i] = e.s; L1[i] = a.layer; C1[i] = a.cy; D1[i] = a.diam; V1[i] = impLevelOf(a.key + '|rungs'); });
+      E.forEach(({ e, a }, i) => { P3[i * 3] = e.x; P3[i * 3 + 1] = 0; P3[i * 3 + 2] = e.z; S1[i] = e.s; L1[i] = IMPA.sheetOf(a.layer); C1[i] = a.cy; D1[i] = a.diam; V1[i] = impLevelOf(a.key + '|rungs'); });
       g.setAttribute('aPos', new THREE.InstancedBufferAttribute(P3, 3)); g.setAttribute('aS', new THREE.InstancedBufferAttribute(S1, 1));
       g.setAttribute('aL', new THREE.InstancedBufferAttribute(L1, 1)); g.setAttribute('aCy', new THREE.InstancedBufferAttribute(C1, 1));
       g.setAttribute('aDiam', new THREE.InstancedBufferAttribute(D1, 1)); g.setAttribute('aLev', new THREE.InstancedBufferAttribute(V1, 1));
@@ -5062,12 +5091,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.toneMapping = pTM; renderer.setViewport(pVP); renderer.setScissor(pSC); renderer.setRenderTarget(pRT); renderer.autoClear = pAC; renderer.setClearColor(pCol, pA);
       g.dispose();
       const layer = IMPA.take(); if (layer < 0) { atlas.refused = true; return atlas; }
-      const at0 = new THREE.Vector3(0, 0, layer);
+      const sheet = IMPA.sheetOf(layer), at0 = new THREE.Vector3(0, 0, sheet);
       renderer.copyTextureToTexture(rt.texture, IMPA.col, null, at0); renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
       atlas.layer = layer; atlas.tex = IMPA.col; atlas.nrm = IMPA.nrm; atlas.N = N;
       atlas.read = (px, which) => { const T = which === 'nrm' ? IMPA.nrm : IMPA.col, R2 = which === 'nrm' ? rtN : rt;
-        renderer.copyTextureToTexture(T, R2.texture, new THREE.Box3(new THREE.Vector3(0, 0, atlas.layer), new THREE.Vector3(N, N, atlas.layer + 1)), null);
+        renderer.copyTextureToTexture(T, R2.texture, new THREE.Box3(new THREE.Vector3(0, 0, sheet), new THREE.Vector3(N, N, sheet + 1)), null);
         renderer.readRenderTargetPixels(R2, 0, 0, N, N, px); return px; };
       ATLAS.set('card:' + (tag ? tag.key : n), atlas);   // the audit's and sheetMean's list (WORLD.treeAtlases)
       return atlas;
@@ -5081,7 +5110,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     let IMPM_ = null;
     const IMPM = () => {
       if (IMPM_) return IMPM_;
-      if (canBake) IMPA.grow(Math.max(1, IMPA.used));
+      if (canBake) IMPA.grow(Math.max(1, IMPA.sheets));
       // the shadow and far-cascade materials only where there are arrays to read (headless: none - GATE WORLDRENDER)
       const far = IMPA.col ? impostorDepth(null, 0, true, 6, true) : null;
       if (far) (far.userData = far.userData || {}).cover = impostorDepth(null, 0, 'cover', 6, true);
@@ -5170,7 +5199,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uNearB, uFadeW, uShadowR;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           .replace('#include <project_vertex>', [
-            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer;' : 'vImpL = uLayer;',
+            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z;' : 'vImpL = uLayer;',   // row 2 .z: the row's sheet (IMP-SHARE)
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
             'vec3 ctr = iPos + vec3(0.0, uCy * sY, 0.0);',
@@ -5325,7 +5354,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <project_vertex>', [
             // the layer: the instance's (merged) or the material's; its numbers from the table (merged)
             inst ? 'int impL = int(max(aLayer, 0.0) + 0.5); vec4 impP0 = texelFetch(uImpTbl, ivec2(impL, 0), 0), impP1 = texelFetch(uImpTbl, ivec2(impL, 1), 0), impP2 = texelFetch(uImpTbl, ivec2(impL, 2), 0);\n' +
-                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer;' : 'vImpL = uLayer;',
+                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' : 'vImpL = uLayer;',
             'vUvI = uv;',
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
@@ -6196,11 +6225,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // 900 m — and a brown trunk cannot ride a per-species tint anyway.
     const impQuadW = impQuad(CHW);
     // one atlas per SERIES per side: the far band of a dead tree is a dead tree
+    // IMP-SHARE: the cones' own sheets (four) are not baked where no cone is ever drawn (WS-171: the browser, GATE NOCONES) - a
+    // refused atlas, as one whose maps are out: its material draws nothing
+    const noConeSheet = () => (HOSTB && IMP_SHARE) ? { cy: 0, diam: 1, tex: null, nrm: null, layer: -1, refused: true } : null;
     const impMatsFor = (P, fallbackGeo) => {
       const srcs = P ? P.series.map(S => S.parts) : [fallbackGeo];
       return srcs.map((src, si) => {
         const gain = P ? impaOf(P.key) : 6;
-        const at = bakeImpostorAtlas(src, P ? { key: P.key, series: SERIES[si] } : null),
+        const at = (!P && noConeSheet()) || bakeImpostorAtlas(src, P ? { key: P.key, series: SERIES[si] } : null),
               m = impostorMat(at, FAR_WOOD, si, P ? tintUniformsOf(src) : null, gain);
         m.userData.depth = impostorDepth(at, si, false, gain);
         m.userData.farDepth = impostorDepth(at, si, true, gain);
@@ -6213,6 +6245,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       });
     };
     // one group per prototype (the fallback keeps its two: cone and blob)
+    if (PROTO) IMPA.room(PROTO);   // IMP-SHARE: the woodland plants first, so it makes the room
     const GROUPS = PROTO
       ? PROTO.map((P, gi) => ({ P, imp: impMatsFor(P, null), geo: null }))
       : [{ P: null, imp: impMatsFor(null, coneGeo), geo: coneGeo },
@@ -6654,7 +6687,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the fill's near band draws the CHEAPEST rung of whichever series the
       // instance was dealt, and its far band that series' own atlas
       const SHAPE = { list: [], real: false, kit: [] };
-      const shapeFallback = geo => { const at = bakeImpostorAtlas(geo); return {
+      const shapeFallback = geo => { const at = noConeSheet() || bakeImpostorAtlas(geo); return {
         dead: 0, series: [{ parts: [{ geo, mat: matF }],
                             imp: impostorMat(at, FAR_FILL), scaleY: 1, atlas: at }],
         white: false,
@@ -6693,9 +6726,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log): the series of a tree without a stand / snag set of its own share
           // the rungs' parts, and bakeImpostorAtlas caches by parts - so the layers taken are the DISTINCT parts not baked yet, not
           // one a series. Counting one a series sized the arrays for 118 layers and 61 were taken: 2 x 651 MB at a 1024 sheet
-          if (canBake) { let want = IMPA.used; const seen = new Set();
-            for (const H of real) for (const S of H.series) if (!seen.has(S.parts) && !ATLAS.get(S.parts)) { seen.add(S.parts); want++; }
-            IMPA.grow(want); }
+          IMPA.room(real);
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
@@ -7490,6 +7521,19 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             for (const a of ATLAS.values()) { if (!a || !(a.layer >= 0) || a.refused || !a.key) continue; const t = IMPA.tintU[a.layer];
               out.push({ key: a.key, series: a.series, layer: a.layer, N: a.N, grid: IMP_G, tile: IMP_TILE, cy: a.cy, diam: a.diam,
                 tint: t ? { hue: num(t.uHue), sat: num(t.uSat), light: num(t.uLightB || t.uLight), flat: num(t.uFlat) } : null }); }
+            return out; },
+          // IMP-SHARE (GATE IMPSHARE): the rows and the sheets they draw; proof(): every shared series baked afresh, as ?impshare=0
+          // does, and both its maps compared byte for byte with the sheet it draws
+          impShare: () => { const d = IMPA.tbl && IMPA.tbl.image.data;
+            return { on: IMP_SHARE, rows: IMPA.used, sheets: IMPA.sheets, cap: IMPA.cap, px: IMP_G * IMP_TILE,
+              list: [...ATLAS.values()].filter(a => a && a.layer >= 0).map(a => ({ key: a.key || 'cone', series: a.series || '', row: a.layer, sheet: IMPA.sheetOf(a.layer),
+                z: d ? d[(2 * IMPA_MAX + a.layer) * 4 + 2] : null, cut: d ? +d[a.layer * 4 + 3].toFixed(3) : null, diam: d ? d[a.layer * 4 + 1] : null, want: a.diam, held: IMPA.H.held(a.layer), shares: a.shares === undefined ? null : a.shares })) }; },
+          impShareProof: () => { const out = [], N = IMP_G * IMP_TILE;
+            for (const [src, a] of [...ATLAS.entries()]) { if (!a || a.shares === undefined) continue;
+              const b = bakeImpostorAtlasNow(src, { key: a.key, series: a.series }), r = { key: a.key, series: a.series, sheet: IMPA.sheetOf(a.layer), fresh: b.layer >= 0 ? IMPA.sheetOf(b.layer) : -1, cy: a.cy === b.cy, diam: a.diam === b.diam };
+              for (const w of ['col', 'nrm']) { const p = new Uint8Array(N * N * 4), q = new Uint8Array(N * N * 4); a.read(p, w); b.read(q, w);
+                let diff = 0, drawn = 0; for (let i = 0; i < p.length; i++) { if (p[i] !== q[i]) diff++; if (p[i]) drawn++; } r[w] = { diff, drawn }; }
+              out.push(r); }
             return out; },
           sheetRead: (layer, which) => { for (const a of ATLAS.values()) if (a && a.layer === layer && a.read) { const px = new Uint8Array(a.N * a.N * 4); a.read(px, which); return px; } return null; },
           set: ng => { FILL.ng = NG = Math.max(16, Math.min(400, ng | 0)); SP2 = CH / NG; staleAll(); return NG; },

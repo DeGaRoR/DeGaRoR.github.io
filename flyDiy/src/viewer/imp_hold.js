@@ -27,18 +27,22 @@
   const empty = c => !!c && c.cover < (c.floor > 0 ? c.floor : FLOOR);
   const bad = c => !!c && (empty(c) || c.mean < 8);
   const make = io => {
-    const held = [], dia = [], uL = [], state = [];
+    const held = [], dia = [], uL = [], state = [], fol = [];   // fol[m]: the rows that draw row m's sheet (IMP-SHARE)
+    const sheetOf = l => (io && io.sheetOf) ? io.sheetOf(l) : l;
     let retries = 0, gaveUp = 0;
     const apply = (l, shown) => {
       held[l] = !shown;
-      if (uL[l]) uL[l].value = shown ? l : -1;
+      if (uL[l]) uL[l].value = shown ? sheetOf(l) : -1;
       if (io && io.apply) io.apply(l, shown, dia[l] !== undefined ? dia[l] : null);
+      if (fol[l]) for (const f of fol[l]) apply(f, shown);
     };
     const H = {
       TRIES, bad, empty, floorOf,
       // the one-layer materials' uLayer: one object a layer, so a hold reaches every material made from that sheet
-      layerU: l => uL[l] || (uL[l] = { value: held[l] ? -1 : l }),
+      layerU: l => uL[l] || (uL[l] = { value: held[l] ? -1 : sheetOf(l) }),
       held: l => !!held[l],
+      // row l draws row m's sheet: hidden and shown with it from now on
+      follow: (l, m) => { (fol[m] || (fol[m] = [])).push(l); state[l] = 'row ' + m; apply(l, !held[m]); },
       // IMPA.set's diameter: kept, and written as 0 while the layer is held
       diamOf: (l, d) => { dia[l] = d; return held[l] ? 0 : d; },
       // the sheet is copied into its layer and its read-back is on its way: hidden till the verdict
