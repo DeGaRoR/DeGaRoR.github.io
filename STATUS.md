@@ -1,6 +1,6 @@
-2026-12-16T07:20:59Z
-RUNNING: cabindraws-6 (acbfbfba6, five counts) since 07:15:37Z
-QUEUE PLACES: 1 cabindraws-6 (running) / 2 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
+2026-12-16T07:41:36Z
+RUNNING: tree-sheets-2 step 1 (_treesheets_check.js --cap 3600 on N 7977e0699) since 07:40:55Z
+QUEUE PLACES: 1 tree-sheets-2 (running) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -27,3 +27,4 @@ Finished jobs:
 - gaugecull-smoke-1 (a8b24362d) 07:10Z: exit 0, GATE UISMOKE: PASS; cancelled by the owner after it ran; pushed as is
 - cabinfar-7 (b 6b7dcb18e / g 07128c0f7 / m e723d4d08) DONE 07:12Z: steps 3-4 b and m the same verdicts and FAIL rows (JOINPARITY 4 both; FRAMECOST 16 = master's 16, same numbers)
 - pavmem-2 (9926fb3b2) DONE 07:15Z: retro x4, gamer x1, both exit 0, PAVMEM DONE meshes 44 errors 63
+- cabindraws-6 (acbfbfba6) DONE 07:40Z: five counts (cub, c172, jodel, pc6, beaver) all exit 0, none threw
