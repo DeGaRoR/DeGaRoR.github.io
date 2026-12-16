@@ -1,0 +1,39 @@
+  b FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      m: the same row, word for word
+  b FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      m: the same row, word for word
+  b FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      m: the same row, word for word
+  b FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      m: the same row, word for word
+  b FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+      m: the same row, word for word
+  b FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+      m: the same row, word for word
+  b FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+      m: the same row, word for word
+  b FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+      m: the same row, word for word
+  b FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      m: the same row, word for word
+  b FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      m: the same row, word for word
+  b FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      m: the same row, word for word
+  b FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+      m: the same row, word for word
+  b FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+      m: the same row, word for word
+  b FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+      m: the same row, word for word
+  b FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+      m: the same row, word for word
+  b FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+      m: the same row, word for word
+  rows on b only (by check name; new in b's version of the gate): 2
+      ok SELF-TEST b_uniformPerFrame_x1080 turns the gate red  (16 counters: bytes.uniforms 399370 -> 403620; gl.uniform1f 499.5 -> 519; gl.uniform3f 242 -> 274)
+      ok SELF-TEST c_matrixAutoUpdate_x14718 turns the gate red  (20 counters: three.updateMatrix 3931 -> 5454.5)
+  rows on m only: 2
+      ok SELF-TEST b_uniformPerFrame_x1086 turns the gate red  (16 counters: bytes.uniforms 420246 -> 424460; gl.uniform1f 502.5 -> 522; gl.uniform3f 245.5 -> 277)
+      ok SELF-TEST c_matrixAutoUpdate_x15221 turns the gate red  (20 counters: three.updateMatrix 3927 -> 5952.5)
+  rows both have: 8 by check name; FAIL on b: 16, FAIL on m: 16

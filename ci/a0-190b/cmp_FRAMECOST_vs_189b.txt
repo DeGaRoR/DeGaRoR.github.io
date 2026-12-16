@@ -1,0 +1,23 @@
+FRAMECOST FAIL rows, b 34f466ffe (this run) vs a0-189b's cmp_FRAMECOST.txt (its 16 b FAIL rows, the same as hotfix 187; a copy is a0-189b_cmp_FRAMECOST.txt). Matched by name with numbers blanked; where the text differs both are shown, word for word. Here 'm' = a0-189b's rows.
+b: GATE FRAMECOST: FAIL (16)
+
+-- FRAMECOST FAIL rows by name (numbers blanked to match; # = a number): b 16 rows, m 16 rows
+-- on BOTH (16 names)
+  cub boot/garage:firstFrame/bytes.uniforms rose # -> #   (the same text and numbers)
+  cub boot/garage:firstFrame/draws.total rose # -> #   (the same text and numbers)
+  cub boot/garage:firstFrame/three.frustumTests rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/bytes.bufferData rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/bytes.uniforms rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/draws.total rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/gl.calls rose # -> #   (the same text and numbers)
+  cub boot/garage:landing/three.frustumTests rose # -> #   (the same text and numbers)
+  cessna boot/garage:firstFrame/draws.total rose # -> #   (the same text and numbers)
+  cessna boot/garage:firstFrame/three.frustumTests rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/bytes.bufferData rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/bytes.uniforms rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/draws.total rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/gl.calls rose # -> #   (the same text and numbers)
+  cessna boot/garage:landing/three.frustumTests rose # -> #   (the same text and numbers)
+  cessna boot/garage:restore/three.updateMatrixWorld rose # -> #   (the same text and numbers)
+-- b ONLY (0 names)
+-- m ONLY (0 names)
