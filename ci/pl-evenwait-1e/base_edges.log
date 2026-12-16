@@ -1,0 +1,108 @@
+##### base SIMWORKER-EDGES (931c6fcf7): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=SIMWORKER-EDGES (13:28:29)
+[box] alone from 13:28:49
+tools/flight_core.js (5200.7 KB), index.html (20970.3 KB), dev.html (151.3 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e5edaff76c18 (493 named inputs), 2903 ms
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 90 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 120 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 390 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 420 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 450 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 480 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 510 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 541 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 571 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 601 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 631 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 661 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 691 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 721 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1561 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1591 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1622 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1652 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1682 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1712 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1742 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1772 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1802 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1832 s
+[run_gates] 0/1 jobs done · running SIMWORKER-EDGES 1862 s
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 8951 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  wall: inline 477 s, simw 454 s; rss 5729 / 7556 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1688 steps; simw 1690
+    flight 0 (roll-out / worker init): 844 steps, 844 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART
+  main-thread solver steps in the flights: inline 1688, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 1 flights asked (0 inline), legs 1, premises edits 1, world version sent 884 seen 884, wvBad 0, strays 0, the world made in the shed in 8866 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[0,"prop -82.22,607.64","HTL","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  inline at the edit, after:  {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[1.13,"prop -78.22,607.64","WR","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  simw at the edit, before: {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[0,"prop -82.22,607.64","HTL","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  simw at the edit, after:  {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[1.13,"prop -78.22,607.64","WR","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  wall: inline 497 s, simw 461 s; rss 5826 / 7642 MB
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+GATE SIMWORKER-EDGES: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+SIMWORKER-EDGES FAIL  1888.3 s
+total           1888.3 s
+wall            1888.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+[box] alone end 14:00:21
+##### base SIMWORKER-EDGES exit 1 (14:00:21)

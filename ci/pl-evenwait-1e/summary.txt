@@ -1,0 +1,14 @@
+DONE pl-evenwait-1, base side cut short to SIMWORKER-EDGES (* Perf Lead). base = 931c6fcf7f55d3e4f253a46564fea0f2c744e492 (master, hotfix 191), build.js first (uncommitted, never pushed), ALONE (20 s with no node first): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=SIMWORKER-EDGES. The candidate side is in ci/pl-evenwait-1/ (cand.log). Verdict from the GATE line only.
+
+##### base SIMWORKER-EDGES (931c6fcf7): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=SIMWORKER-EDGES (13:28:29)
+##### base SIMWORKER-EDGES exit 1 (14:00:21)
+
+== SIMWORKER-EDGES:
+  GATE SIMWORKER-EDGES: FAIL (2)
+
+== every FAIL row, word for word (base):
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+
+== the candidate's rows (3ecaed0b6, cand.log), for comparison:
+  cand GATE SIMWORKER-EDGES: FAIL (2)
