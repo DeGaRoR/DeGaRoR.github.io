@@ -1,6 +1,6 @@
-2026-12-16T04:45:30Z
+2026-12-16T04:56:29Z
 RUNNING: cabinfar-7 step 2 (FRAMECOST, JOINPARITY, GAUGECULL on g 07128c0f7) since 04:42:52Z
-QUEUE PLACES: 1 cabinfar-7 step 2 (running) / 2 cabinfar-8 / 3 pavmem-1 runs 2-3 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 part 3 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
+QUEUE PLACES: 1 cabinfar-7 step 2 (running) / 2 pl-base186-1 / 3 cabinfar-8 / 4 pavmem-1 runs 2-3 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5 / 15 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -22,6 +22,7 @@ Finished jobs:
 - pavmem-1: run 1 done (PAVMEM DONE meshes 44 errors 63), pushed. My script wrongly skipped runs 2-3 (it wanted the exact line 'PAVMEM DONE'); re-queued right after cabinfar-7 steps 1-2.
 - * World ~04:32Z: rockdraw-4 replaced rockdraw-3 (stopped 8 min in); rockdraw-4 DONE 04:42Z, pushed.
 - cabinfar-8 (fleet fixes, acbfbfba6, committed build 1daf36caa737): alone right after cabinfar-7 step 2, before pavmem-1 runs 2-3 (a box turn waits). cabinfar-7 steps 3-4 stay at the end of the queue.
+- pl-base186-1 (* Perf Lead, ~05:05Z): runs right after cabinfar-7 step 2, ahead of cabinfar-8 (user's rule: a0- > pl-/perf- > others). Its cmd's '&&' before FRAMECOST becomes ';' as the job asks (FRAMECOST even if the first set is red).
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
