@@ -1,4 +1,4 @@
-pilot-bowl-g1 (* Pilot): step 3: MISSIONFEAS
+pilot-bowl-g1 (* Pilot): done
 ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked
 the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3), all on c727813c3424f54ce4b9fddcb19b20e003317c57; rows compared word for word, a gate at a time
 verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
@@ -45,3 +45,5 @@ verdicts from GATE lines only (a sharded gate by all its shards); no GATE line =
 == step 3: ===== 2026-12-16T10:49:44Z (flyDiy/..) node flyDiy/tools/run_gates.js --no-build --verbose --only=MISSIONFEAS -> ===== EXIT 1 2026-12-16T10:58:18Z
   GATE MISSIONFEAS: FAIL (2)
   MISSIONFEAS: 2 FAIL row(s) now, 2 in the reference; the same word for word: 2; NEW 0; GONE 0   [reference: pilot-least-h1 b (MISSIONFEAS.log)]
+
+DONE pilot-bowl-g1
