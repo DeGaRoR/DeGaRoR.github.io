@@ -322545,3 +322545,12 @@ current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer 
 - Holds DEFAULTS-2, its entry above: proposal E2 (1b6a883c2): gamer and current TEXTURED WITH THE BOG'S PONDS; retro keeps quick+ with the smaller far-rock map and the simpler mud. The choice: A0, 16 Dec 16:00, under the user's "updated defaults for our preset configs".
 - On hotfix 194, cloud (WORKER-1): GFX, SPLAT, UISMOKE, BOOT, COMMITHYGIENE, BUILT PASS (e2m-1).
 - over the bog near 13/31 (3080, World, 16 Dec 15:10+): lean 30.2 ms, textured with ponds 22.2.
+
+## EDGES-HAND (16 Dec 2026, * World · map reds): GATE SIMWORKER-EDGES LETS GO IN THE AIR, AND ITS HAND ACTS (gate only; no game file)
+
+- The gate takes the controls from the pilot twice: on the ground (a stop on the brakes) and in the air (hands off for 300 steps). The second began at a fixed step, 2800, and its header calls it "the take-off's roll and climb". On today's Cessna 172 step 2800 is still the take-off roll: hands off at ~25 m/s on the wheels, it left the strip and capsized, and the gate went red for that - not for the worker it is there to check.
+- Now the stretch starts once EVERY node has stood 0.5 m clear of the ground for 2 s (120 steps), from step 2800 on and at most 3000 later. The inline run finds the step; the simw run is given it (`--air=`) and must be at the same place to the bit. Events after it keep their distances. Two AIR rows: flying when let go, flying when taken back, not broken.
+- Two HAND rows hold that the hand acts: the stop on the ground ends under 0.1 m/s, and the pilot is back on its route 5 s later. (Before: the events could be no-ops and the gate still pass.)
+- Both aeroplanes, on 4b0972afc (box, node): Cessna PASS, 2969 steps and 2966 frames bit-identical; hands off at step 3238, 1.91 m up, 30.5 m/s, taken back at 13.0 m. Cub PASS, 2756 / 2753; step 2812, 1.32 m, 20.7 m/s, back at 11.1 m. The hand on the ground 4.01 -> 0.001 m/s and 4.34 -> 0.001.
+- BEFORE / AFTER, one time: the old fixed step on 79dcde033, Cessna FAIL (2), both the capsize after step 2800; Cub PASS.
+- THE PLANTED FAULT: `--plant=airhand` (the worker's hand one frame late): FAIL (3) - the first step after the hand, what the page reads there, the events' own steps.
