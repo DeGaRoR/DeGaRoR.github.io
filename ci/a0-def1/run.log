@@ -1,0 +1,8 @@
+=== CMD 2026-12-16T03:37:39Z: W=$PWD; O=$W/ci/a0-def1; mkdir -p $O; D=/tmp/claude-0/s/347597138356/scratchpad/q/adef1_s1; until [ -f $D/done ]; do sleep 20; done; cp $D/step1.txt $D/b_gates.log $O/; cat $D/step1.txt
+STEP 1 b d9c692fc7 start 03:12:46 (a lane beside garage-lightcount-2, a count with no timing): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,GFX,PROGRAMS,BOOT,WORLDRENDER,FLIGHTREC,BUILD,JOIN
+STEP 1 b exit 1, 1167 s
+pushed 5ee480133
+=== CMD exit=0 2026-12-16T03:37:39Z
+=== CMD 2026-12-16T03:37:39Z: W=$PWD; O=$W/ci/a0-def1; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 2 b FRAMECOST alone start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/b_framecost.log 2>&1; e=$?; echo "STEP 2 b exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-def1 >/dev/null 2>&1; exit $e
+STEP 2 b FRAMECOST alone start 03:37:39: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+STEP 2 b exit 1, 294 s
