@@ -112,3 +112,5 @@ PHASE HOLD t 179 along 2216.0 across 0.2 speed 0.19 hdg-off -1 pitch 10.0 thr 0.
 PHASE ROLL t 181 along 2216.0 across 0.2 speed 0.00 hdg-off -1 pitch 10.1 thr 0.01 dr 0.00 br [0.5,null,null] de 0.30
 PHASE LIFTOFF t 216 along 2117.3 across 2.0 speed 13.25 hdg-off 6 pitch 6.2 thr 1.00 dr -0.23 br [0,null,null] de 0.13
 RESULT ../builds/candidates/stol_cub_showcase.json HOME > w11 8/250: LIFTED OFF t 216 prop strike false lowest pitch 5.7 across 2.0 broken 0
+Terminated
+##### PARTIAL: the tool ended with exit 143 (17:39:54)

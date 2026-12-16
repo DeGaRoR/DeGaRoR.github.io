@@ -8,3 +8,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pilotaxi.sh pilot-taxi-fix2-1
 out: claude/ci-results-pilot-taxi-fix2-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 143
+end: 2026-12-16T17:39:59Z
