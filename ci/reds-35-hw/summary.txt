@@ -1,0 +1,20 @@
+##### call 1: cd flyDiy && node --max-old-space-size=6144 tools/_houseworker_check.js (09:42:57)
+GATE HOUSEWORKER
+  local: 508 entries, 191 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 63
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 198 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":10651,"composeMs":5165,"built":49,"hits":0,"misses":0,"genMs":4308,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 63
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 186 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":10581,"composeMs":4842,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 63
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)

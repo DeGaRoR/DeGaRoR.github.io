@@ -1,0 +1,8 @@
+job: reds-35-hw
+ref: 6b1008783e6eabffb4bd67290cd33a347f368983
+sha: 6b1008783e6eabffb4bd67290cd33a347f368983
+start: 2026-12-16T09:42:57Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/recount2.sh reds-35-hw
+out: claude/ci-results-reds-35-hw (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
