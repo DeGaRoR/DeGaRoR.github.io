@@ -12,6 +12,15 @@ a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotf
   GATE SIMWORKER: PASS
   NO VERDICT sign: (exit code null)
   run_gates' own table:
+    SIMWORKER-START PASS    21.6 s
+    ENGINELESS PASS   347.9 s
+    SAILPLANE PASS    49.9 s
+    WINCH     PASS   279.0 s
+    UISMOKE   PASS   198.2 s
+    BOOT      PASS     0.0 s
+    DMGDRIVE  PASS  1147.6 s
+    DERIVED   FAIL  1690.4 s
+    SIMWORKER PASS    87.6 s
   every FAIL row, in full:
 
 == step2.log (===== EXIT 1 2026-12-16T04:55:18Z)
@@ -23,6 +32,8 @@ a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotf
   GATE TOW: PASS
   GATE TOW: PASS
   run_gates' own table:
+    GLIDE     PASS   407.9 s  [4 shards]
+    TOW       FAIL   424.7 s  [3 shards]
   every FAIL row, in full:
     TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
 
@@ -31,6 +42,7 @@ a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotf
   GATE PILOT: PASS
   GATE PILOT: PASS
   run_gates' own table:
+    PILOT     PASS   343.3 s  [3 shards]
   every FAIL row, in full:
 
 
