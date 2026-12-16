@@ -1,6 +1,6 @@
-2026-12-16T01:21:30Z
-RUNNING: RUNNING: engunits-e0-3 step 3 (UISMOKE, PHONETAP, GARAGETAPS, PARTS on master a0c0713c1) since 01:20Z + pilot-t42f-td shard 1 since 01:07Z (light, node)
-QUEUE PLACES: QUEUE PLACES: 1 engunits-ab-1 p1 / 2 gaugecull-b5 b2+counts / 3 gaugecull-m5 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 pilot-ls4-tow2
+2026-12-16T01:27:57Z
+RUNNING: RUNNING: engunits-ab-1 part 1 since 01:27Z + pilot-t42f-td shard 1 since 01:07Z (light, node)
+QUEUE PLACES: QUEUE PLACES: 1 gaugecull-b5 b2+counts / 2 gaugecull-m5 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 pilot-ls4-tow2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -44,3 +44,4 @@ Finished jobs:
 - a0-185a (6fc66c872, build 3848f42f57e7 uncommitted vs 5bd83b5d7): step 1 all 12 PASS; FRAMECOST 16 = 16 same; BETA b FAIL (pictures current), m FAIL (pictures current + WIP row; first m try cut by the restart). Pushed.
 - a0-gr185 (c73d9f07f, build 2d234c7a2ed3 uncommitted): step 1 all 12 PASS; FRAMECOST 16 = hotfix 184's 16, no number changed. Pushed.
 cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (18), JOINPARITY 4 FAIL, 4 PASS
+- engunits-e0-3 (905b51a3d): step 1 exit 0 (3 stills); step 2 9 PASS / 4 FAIL; master a0c0713c1 same 4 FAIL, rows identical
