@@ -1,0 +1,36 @@
+===== CMD 1/1 2026-12-16T00:46:11Z: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=GENFUEL,NEWPLANE,NEWPLANE-BUILDS,DESIGNCHECK,JOINPARITY,SPECFIX,TANKMOUNT,WATERTANK,WEIGHT,DRAG,COOL,LIGHTWING,DEFAULT,MONOWHEEL,SAILPLANE,ENGINELESS,ULTRALIGHT,NACLAG,RETRACT,RODROW,GLIDE,TOW,UNIFY,SLOPE,TRAILER,BUILT,COMMITHYGIENE
+tools/flight_core.js (5197.1 KB), index.html (20869.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 086f4fe1b14a (491 named inputs), 15082 ms
+[run_gates] 0/36 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 300 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 330 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 360 s
+[run_gates] 0/36 jobs done · running MONOWHEEL 390 s
+[run_gates] 1/36 jobs done · running TOW/0 29 s, TOW/1 29 s
+[run_gates] 1/36 jobs done · running TOW/0 59 s, TOW/1 59 s
+[run_gates] 1/36 jobs done · running TOW/0 89 s, TOW/1 89 s
+[run_gates] 1/36 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 1/36 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 1/36 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 1/36 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 2/36 jobs done · running TOW/0 240 s, TOW/2 1 s
+[run_gates] 2/36 jobs done · running TOW/0 270 s, TOW/2 31 s
+[run_gates] 2/36 jobs done · running TOW/0 300 s, TOW/2 61 s
+[run_gates] 3/36 jobs done · running TOW/2 91 s, RETRACT 2 s
+[run_gates] 3/36 jobs done · running TOW/2 121 s, RETRACT 32 s
+[run_gates] 3/36 jobs done · running TOW/2 151 s, RETRACT 62 s
+[run_gates] 3/36 jobs done · running TOW/2 181 s, RETRACT 92 s
+[run_gates] 3/36 jobs done · running TOW/2 211 s, RETRACT 122 s
+[run_gates] 3/36 jobs done · running TOW/2 241 s, RETRACT 152 s
+[run_gates] 3/36 jobs done · running TOW/2 271 s, RETRACT 182 s
+[run_gates] 3/36 jobs done · running TOW/2 301 s, RETRACT 212 s
+[run_gates] 3/36 jobs done · running TOW/2 331 s, RETRACT 242 s
+[run_gates] 3/36 jobs done · running TOW/2 361 s, RETRACT 272 s
+[run_gates] 4/36 jobs done · running RETRACT 302 s, GENFUEL/0 25 s
