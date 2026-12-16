@@ -9884,6 +9884,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (Number.isFinite(h) && Math.abs(h) < 3) return seaPlaneY;   // the sea's plane
     return null;
   }
+  // overWaterDraw(x, z): is this spot over the DRAWN water itself? waterDrawY answers for a lake's whole box (its bounding rectangle): right
+  // for the mirror's plane, wrong as "over the water" - the big lake's box on Jolene is 4.8 x 3.2 km, with The Pass's strip in it on dry land
+  // 175 m higher. The drawn lakes' own field (+ inside), one 10 m texel of margin; the sea as waterDrawY says it
+  function overWaterDraw(x, z) {
+    const y = waterDrawY(x, z); if (y === null || !Number.isFinite(y)) return false;
+    for (let i = 0; i < lakeQuads.length; i++) { const q = lakeQuads[i]; if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) { const sd = drawnLakeSD(x, z); return sd < -1e8 ? true : sd > -10; } }   // (no field: the box, as before)
+    return true;
+  }
   // G680: the callbacks held while the build was in slices (only a sliced build holds any: a synchronous one runs no
   // .then before it returns), each in a task of its own after the last slice - the cover ring's make, a rock job
   BUILT.done = true;
@@ -9903,7 +9911,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
-      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },

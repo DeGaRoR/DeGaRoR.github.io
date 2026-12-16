@@ -1484,7 +1484,11 @@ const WATER = (() => {
     // fading; OFF the sky. ?wrefl=legacy brings master's old AUTO back for a rig's A/B
     const RING = PROTO.ring && MIR.mode === 'auto';
     if (MIR.mode === 'off') { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } MIR.w = 0; return false; }
-    const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under); DOTS.over = hasUnder;
+    const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under);
+    // MIR-OVER (PERF-LEAD 16 Dec 2026): 'under' is the mirror's plane, and it answers for a lake's whole bounding box. At The Pass (w15, dry, in the
+    // box of a lake 175 m below and out of sight) that read as "over the water": a few dots had no say, and the scene was drawn again every fifth
+    // frame, 10.5 ms each on a 3080 at 5K. opts.over: the caller's own answer, over the lake itself; not given, as before
+    DOTS.over = hasUnder && opts.over !== false;
     // LEGACY AUTO (master's behaviour until G2839, ?wrefl=legacy): no water under the eye or the CG = the mirror off. THE RING has no
     // such switch: its plane is kept over land (mirrorPlane) and its inland factor dissolves it over the first 150 m
     if (auto && !RING && !hasUnder) { if (MIR.on || MIR.last) mirrorOff(); MIR.w = 0; return false; }
