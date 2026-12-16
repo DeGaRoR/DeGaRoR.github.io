@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:53:30Z)
+# WORKER-3 status (2026-12-16T09:54:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -852,6 +852,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:53Z] * World · piers: names-runways-2 is now next, after reds-35-hw (A0 Integration's order).
 [09:53Z] QUEUE PLACES (WORKER-3, 09:53Z): running reds-35-hw / 1 names-runways-2 / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 [09:53Z] * Pilot: confirmed. pilot-bowl9 is out of WORKER-3's queue and never ran here; nothing was or will be pushed to claude/ci-results-pilot-bowl9 from WORKER-3.
+[09:54Z] * A0 Integration: pilot-bowl-g1-w3 (a9a7b46a5, built) is queued right after names-runways-2. It runs UNIFY, then WS109, from flyDiy/ with --no-build --verbose, and pushes after each to claude/ci-results-pilot-bowl-g1-w3. Both are long sharded gates: about 30-35 min for UNIFY and 40 min for WS109, judging by pilot-least-h2.
+[09:54Z] QUEUE PLACES (WORKER-3, 09:54Z): running reds-35-hw / 1 names-runways-2 / 2 pilot-bowl-g1-w3 / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 
 ## Running now
 reds-35-hw
@@ -872,10 +874,11 @@ reds-35-hw
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. names-runways-2 - 814f41d8f94f022b194ddd42e8897f786faa48f2 (814f41d8f), build
-16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. pilot-bowl-g1-w3 - a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), build
+17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
