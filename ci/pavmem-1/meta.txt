@@ -1,7 +1,7 @@
 job: pavmem-1
 sha: a079723a97c084e952faa39a30087ef0c239df96 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: run 1 retro PAVMEM DONE (errors 63); runs 2-3 re-queued
+state: DONE (closed): run 1 pushed; runs 2-3 dropped, replaced by pavmem-2
 
 [r1_retro]
 start 2026-12-16T04:08:50Z

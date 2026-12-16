@@ -1,8 +1,8 @@
-job pavmem-1 @ a079723a97c084e952faa39a30087ef0c239df96 — PARTIAL: run 1 retro PAVMEM DONE (errors 63); runs 2-3 re-queued
+job pavmem-1 @ a079723a97c084e952faa39a30087ef0c239df96 — DONE (closed): run 1 pushed; runs 2-3 dropped, replaced by pavmem-2
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pavmem-1 PARTIAL: run 1 (retro) done: its last line is "PAVMEM DONE meshes 44 errors 63". Runs 2 (retro, pavlod full) and 3 (gamer) re-queued.
+pavmem-1 DONE (closed): run 1 only; runs 2-3 dropped by the owner, replaced by pavmem-2. pavmem-1 PARTIAL: run 1 (retro) done: its last line is "PAVMEM DONE meshes 44 errors 63". Runs 2 (retro, pavlod full) and 3 (gamer) re-queued.
 Ref a079723a97c084e952faa39a30087ef0c239df96 (claude/pavmem-w) + node flyDiy/tools/build.js, NOT committed: build id 7d0461798fce (build.txt).
 Run 1: cd flyDiy && node --max-old-space-size=8192 tools/_pavmem.js retro > retro.txt 2>&1, 04:08:50Z-04:12:13Z, exit 0, alone. retro.txt (56 lines) is in out/, whole.
 A MISTAKE OF THIS RUNNER: my script tested for a last line equal to "PAVMEM DONE"; the real last line goes on ("... meshes 44 errors 63"), so the script skipped runs 2 and 3 although run 1 did not throw. They are queued again, right after cabinfar-7 steps 1-2 (cabinfar-7 step 1 had already started alone when this was seen). Last lines of retro.txt, word for word:
@@ -15,6 +15,8 @@ FROM THE STAND 5000..1000000000 m: meshes 34 tris 1258100 MB 44.41
 STRIPLOD {"mode":"auto","coarse":21,"built":21,"refused":0,"far":5000,"meshes":26}
 ROADLOD {"set":2,"tris":12284,"full":45996,"built":2,"dist":450,"auto":450}
 PAVMEM DONE meshes 44 errors 63
+
+pavmem-1 CLOSED ~05:12Z 16 Dec: runs 2 (retro full) and 3 (gamer) were DROPPED by * World, never run: they are replaced by pavmem-2 (9926fb3b2, claude/pavmem-w2; out claude/ci-results-pavmem-2), same place in the queue. * World's reason, word for word: "My tool chose the preset too late, so run 1 counted the wrong strip mesh." Run 1 (retro.txt, above) stays as pushed.
 
 ==== r1_retro ====
 (no gate sections: probe output, see the log)
