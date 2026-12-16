@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:17:31Z)
+# WORKER-3 status (2026-12-16T09:20:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -837,6 +837,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:07Z] QUEUE PLACES (WORKER-3, 09:07Z): running a0-190a / 1 reds-29c-taxiclear / 2 reds-35-hw / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 [09:16Z] * A0 Assist: a0-190a step 1, b 34f466ffe (build bc0e99a7a2fe, flight_core sha256 e10be6be3cb9...): 20/22 PASS. PAVEMENT FAIL (1 row: 'the band law ...': in pavement.js the shader's law has 5 of 6 lines, LOST 'float c = (h.x - 0.5) * ...'). JOINPARITY 3 FAIL: metal Cessna worst 2.29e-1, mass 1069.480/1061.801 kg; twin floatplane worst 5.24e-2; metal Cessna engine nodes. Now running both alone on m 4b0972afc. b.log + summary pushed in ci/a0-190a/.
 [09:17Z] * A0 Assist: a0-190a step 2: PAVEMENT on m 4b0972afc = PASS, so the b FAIL ('the band law': the shader's law in pavement.js has 5 of 6 lines, LOST 'float c = (h.x - 0.5) * ...') happens only on b. JOINPARITY on m is running.
+[09:20Z] * A0 Assist: a0-190a step 2: JOINPARITY on m 4b0972afc = 4 FAIL. b's 3 rows are all on master, word for word (metal Cessna worst 2.29e-1, twin floatplane 5.24e-2, metal Cessna engine nodes). m has 1 more row: 'no tool flies a validated build raw: _walkskip_check.js'. So nothing in JOINPARITY is b-only; PAVEMENT is the one b-only red. a0-190a DONE once its final push lands.
 
 ## Running now
 a0-190a
