@@ -33,7 +33,7 @@ const ground = (x, z) => Math.max(W.terrainH(x, z), W.waterH ? W.waterH(x, z) : 
 const lowest = (q, gear, g) => { let c = Infinity, at = 0; for (let d = OUT0; d <= q.dIaf; d += STEP) { const v = q.aimY - gear + d * q.gs - g(q.aim[0] - q.u[0] * d, q.aim[1] - q.u[1] * d); if (v < c) { c = v; at = d; } } return { c, d: at }; };
 // the lowest the wheels pass on the last turn down of a bowl plan b (its circle, its sense, the height at the tangent point, 10 % of slope)
 const turn = (b, gear) => { const a0 = Math.atan2(b.iz - b.z, b.ix - b.x); let c = Infinity, at = 0;
-  for (let l = 0; l <= 2 * Math.PI * b.R; l += 2) for (const f of [0.85, 0.925, 1, 1.075, 1.15]) { const a = a0 - b.sg * l / b.R, v = b.hJ - gear + 0.10 * l - ground(b.x + b.R * f * Math.cos(a), b.z + b.R * f * Math.sin(a)); if (v < c) { c = v; at = l; } } return { c, d: Math.round(at) }; };
+  for (let l = 0; l <= 2 * Math.PI * b.R; l += 2) for (const f of [0.85, 0.925, 1, 1.075, 1.15]) { const a = a0 - b.sg * l / b.R, v = b.hJ - gear + (b.G || 0.10) * l - ground(b.x + b.R * f * Math.cos(a), b.z + b.R * f * Math.sin(a)); if (v < c) { c = v; at = l; } } return { c, d: Math.round(at) }; };
 const H = W.aerodromes.find(a => a.id === 'HOME'), land = W.aerodromes.filter(a => !a.water && a.kind !== 'water' && a.surface !== 4);
 const t0 = Date.now(), bad = {}; let plans = 0, calib = null, bowls = {};
 for (const key of Object.keys(CARDS)) {
