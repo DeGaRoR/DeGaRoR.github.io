@@ -4,7 +4,7 @@ const { openPage } = require('../_page_node.js');
   const P = await openPage({ quiet: true, storage: {}, query: 'simw=0' }), W = P.win, $ = i => W.document.getElementById(i);
   // each raster the page makes: its cell, its ms, and what the player sees then (a loading screen, or the frame)
   const LOG = []; let frame = 0, hooked = false; P.onFrame(ph => { if (ph === 'end') frame++; });
-  const hook = () => { if (hooked || !W.OBSTACLES || !W.OBSTACLES.rasterise) return hooked; const O = W.OBSTACLES, r0 = O.rasterise; O.rasterise = function (p, i, c, o) { const a = performance.now(), s = r0.call(this, p, i, c, o); LOG.push([c, performance.now() - a, W.BOOT && W.BOOT.state === 'gone' ? 'SEEN' : 'loading', frame]); return s; }; return hooked = O.rasterise !== r0; };
+  const hook = () => { if (hooked) return true; let O = null; try { O = require('vm').runInContext('OBSTACLES', P.ctx); } catch (e) { return false; } const r0 = O.rasterise; O.rasterise = function (p, i, c, o) { const a = performance.now(), s = r0.call(this, p, i, c, o); LOG.push([c, performance.now() - a, W.BOOT && W.BOOT.state === 'gone' ? 'SEEN' : 'loading', frame]); return s; }; return hooked = O.rasterise !== r0; };
   await P.until(() => hook() || (W.BOOT && W.BOOT.state === 'gone'), 900000); console.log('raster hooked', hooked);
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000); await P.frames(120);
   $('bGo').click(); await P.until(() => { const T = W.FLYDIY_TRIPS, t = T && T[T.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); }, 900000);
