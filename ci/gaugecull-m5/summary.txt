@@ -1,0 +1,72 @@
+job gaugecull-m5 @ c1d0e0def9b15d6478be9ded99686492009dfd5b — PARTIAL: batch 1 10 PASS + FRAMECOST FAIL (18), same as b5; DMGGLASS running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+gaugecull-m5 PARTIAL: batch 1 done on master c1d0e0def: 10 PASS, GATE FRAMECOST: FAIL (18); batch 2 (DMGGLASS alone) running.
+Ref c1d0e0def9b15d6478be9ded99686492009dfd5b, node flyDiy/tools/build.js run (not committed): build id 68c2aa9949dd, the same as the committed built files (git status clean).
+Batch 1: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,DMGINST,PLANELISTS,WEATHER,COOL,PARKED,POD,RPM,PANEL,DASH,GPSFACE, 02:57:06Z-03:14:26Z, exit 1, alone.
+Each gate's own line: GATE DMGINST: PASS / GATE FRAMECOST: FAIL (18) / GATE PLANELISTS: PASS / GATE WEATHER: PASS / GATE COOL: PASS / GATE PARKED: PASS / GATE POD: PASS / GATE RPM: PASS / GATE PANEL: PASS / GATE DASH: PASS / GATE GPSFACE: PASS
+FRAMECOST, every FAIL row, word for word:
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+Comparison with gaugecull-b5 batch 2 (77df17245, the same 11 gates, same machine, 02:31-02:48Z):
+  gates: the same verdict for all 11 on both sides (10 PASS, FRAMECOST FAIL (18)).
+  FRAMECOST rows by check name: on both sides 18; only on b5 none; only on m5 none.
+  Rows with different numbers (both sides FAIL): cub taxi/tris.main b5 21913010 -> 22224730, m5 21913010 -> 22234930; cessna taxi/tris.main b5 22040785 -> 22348158, m5 22040785 -> 22360094. The other 16 rows carry the same numbers.
+
+==== batch1 ====
+DMGINST        PASS
+FRAMECOST      FAIL   ((exit code 1))
+PLANELISTS     PASS
+WEATHER        PASS
+COOL           PASS
+PARKED         PASS
+POD            PASS
+RPM            PASS
+PANEL          PASS
+DASH           PASS
+GPSFACE        PASS
+
+counts: PASS 10, FAIL 1, NO VERDICT 0, SKIP 0, total 11
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+
+==== batch2_DMGGLASS ====
+(still running)
+

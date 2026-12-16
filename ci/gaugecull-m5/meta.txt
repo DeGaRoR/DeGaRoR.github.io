@@ -1,0 +1,14 @@
+job: gaugecull-m5
+sha: c1d0e0def9b15d6478be9ded99686492009dfd5b (checked with git rev-parse: c1d0e0def9b15d6478be9ded99686492009dfd5b)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: batch 1 10 PASS + FRAMECOST FAIL (18), same as b5; DMGGLASS running
+
+[batch1]
+start 2026-12-16T02:57:06Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,DMGINST,PLANELISTS,WEATHER,COOL,PARKED,POD,RPM,PANEL,DASH,GPSFACE
+end 2026-12-16T03:14:26Z rc=1
+
+[batch2_DMGGLASS]
+start 2026-12-16T03:14:26Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=DMGGLASS
+
