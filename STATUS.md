@@ -1,6 +1,6 @@
-2026-12-15T23:42:43Z
-RUNNING: a0-185a since 23:42Z (build uncommitted; step 1) + light: pilot-t42f-td shard 1 (paused for FRAMECOST and BETA)
-QUEUE PLACES: 1 a0-185a (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 engunits-e0-3 (905b51a3d) / 4 engunits-ab-1 part 1 / 5 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 6 gaugecull-m5 (+ DMGGLASS) / 7 tree-sheets-1 / 8 draw-who-1 re-run / 9 progsort-p1 / 10 deform-ws189-card / 11 deform-ws189-master / 12 floatkit-2 / 13 cabindraws-5 part 3 / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5 / 17 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1
+2026-12-16T00:24:04Z
+RUNNING: a0-185a step 4 AGAIN since 00:24Z (BETA alone on m; the container restarted ~00:20Z and cut it) | light: pilot-t42f-td shard 1 restarts from the start after this BETA
+QUEUE PLACES: 1 a0-185a step 4 (running) / 2 a0-gr185 (build uncommitted; 12 gates, FRAMECOST, reds on m) / 3 cabinfar-5 (5f8ed6f53, build first) / 4 engunits-e0-3 (905b51a3d) / 5 engunits-ab-1 part 1 / 6 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 7 gaugecull-m5 (+ DMGGLASS) / 8 tree-sheets-1 / 9 draw-who-1 re-run / 10 progsort-p1 / 11 deform-ws189-card / 12 deform-ws189-master / 13 floatkit-2 / 14 cabindraws-5 part 3 / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5 / 18 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1 (from the start; paused for alone steps)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -21,6 +21,7 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - pilot-t42f-td shard 1: ALIVE, NOT dead: frozen with SIGSTOP since 19:16:45Z under A0's rule (light job paused beside any page-opening gate; every job since has opened the page). It had 2.5 min of CPU before that; shard 0 needed 61 min. It resumes (SIGCONT, no rerun) at the first heavy job that opens no page: engunits-ab-1 part 1 in A0's order. If A0 wants it sooner (hotfix 185 waits on it, says Pilot), A0 says so.
 - Pilot: pilot-ls4-a2 DROPPED (flown on the box; never started here). pilot-ls4-tow2: last, only if nothing better.
 - A0 23:55 (relayed by Pilot): pilot-t42f-td shard 1 resumes as soon as a0-184e ended, ahead of cabinfar-5. RESUMED (SIGCONT, same process) at 22:51:23Z, beside a0-184d step 3; memory guard pauses it below 3 GiB available.
+- ~00:20Z 16 Dec: THE CONTAINER RESTARTED; every running process ended (no kill of mine). Cut: a0-185a step 4 (BETA on m, 6 min in) and pilot-t42f-td shard 1 (it had run 22:51-00:00Z). Both run again from the start: a0-185a step 4 first (alone), then a0-gr185; t42f shard 1 restarts from the beginning in the light lane once BETA is done. The cut logs are kept as *_cut_by_restart.*.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
