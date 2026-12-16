@@ -1,6 +1,6 @@
-2026-12-16T16:13:32Z
+2026-12-16T16:18:49Z
 RUNNING: a0-sheets-ts since 16:08:47Z (TREESHEETS direct, --cap 3600, alone; asked by World·piers ahead of progsort-p1)
-QUEUE PLACES: 1 deform-ws189-card / 2 deform-ws189-master / 3 floatkit-2 / 4 planes-ws332-r1-b5 / 5 planes-ws332-r1-m5 / 6 presetnote-1 / 7 engunits-ab-2 / 8 pilot-tips-b / 9 draw-out-1 / 10 progsort-pics-1 / 11 treesheets-shards-1
+QUEUE PLACES: 1 deform-ws189-card / 2 deform-ws189-master / 3 floatkit-2 / 4 planes-ws332-r1-b5 / 5 planes-ws332-r1-m5 / 6 presetnote-1 / 7 engunits-ab-2 / 8 pilot-taxi-fix-2 + pilot-taxi-live-2 (side by side, in pilot-tips-b's place) / 9 draw-out-1 / 10 progsort-pics-1 / 11 treesheets-shards-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -29,3 +29,4 @@ draw-who-1 (e07f03282): re-run exit 0, DRAW_WHY_OK, 2 BY CASE, 2 WHO, 2 THE SWIT
 cabinfar-17: dropped before it started (WORKER-1); DONE 15:2xZ
 a0-sheets (450540ad2 build c5f3015efafa): BOOT/UISMOKE/GFX/IMPSHARE PASS; FRAMECOST FAIL (16) = a0-189b's names (2 gl.calls numbers -4); WORLDRENDER FAIL (impostor 52565 != canopy 50315); TREESHEETS NO VERDICT (run_gates 1800 s cut, all printed rows ok); DONE 16:0xZ
 progsort-p1 DONE 16:08Z: PROGSORT PASS, P1r/P2r ok (claude/ci-results-progsort-p1)
+pilot-tips-b DROPPED 16:16Z by * Pilot (replaced by pilot-taxi-fix-2/-live-2)
