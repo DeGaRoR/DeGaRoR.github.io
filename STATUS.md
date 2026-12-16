@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-16T07:57:10Z
+2026-12-16T07:57:36Z
 RUNNING: edges-hand-2 since 07:57Z (step 1 since 07:57Z)
-QUEUE PLACES: 1 pl-foldwarm-4 (Perf Lead: hotfix 186 cand/base, alone; A0 Integration ~07:25Z: first, wanted for a landing) / 2 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 3 planes-pilot-sheet-1 / 4 deform-bfin-master / 5 rev40-m2 / 6 reds-derived187-4 (A0 REDS; end of queue, before any reds-full)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
+QUEUE PLACES: 1 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 2 planes-pilot-sheet-1 / 3 deform-bfin-master / 4 rev40-m2 / 5 reds-derived187-4 (A0 REDS; end of queue, before any reds-full)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING pilot-bowl5: fly_c172_w11 since 07:57Z | queue after it: pilot-bowl5 / least-new cub w17 / pilot-w8-live / least checks / least c172 w8, cub w17 / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -31,3 +31,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-housebc-3 DONE 05:5xZ: GFX FAIL (1), ASSETS FAIL (1), 10 PASS; FRAMECOST FAIL (16) = hotfix 185 rows -> claude/ci-results-pl-housebc-3
 - pl-foldwarm-3 DONE 06:4xZ: ROUNDTRIP CAND FAIL (4) vs BASE FAIL (5) (first-40 links 0/0/0 vs 3/0/0); BOOT, HWCOV, PROGRAMS, SHADOWSKY PASS -> claude/ci-results-pl-foldwarm-3
 - planes-ws347-tow4 DONE 07:25Z: 8 runs, GATE TOW FAIL each (ALTIPORT row), PERF rows in summary -> claude/ci-results-planes-ws347-tow4
+pl-foldwarm-4 DONE 07:56Z: ROUNDTRIP CAND FAIL (2) / BASE FAIL (3); first-40 links CAND 0/0/0 ok, BASE 3/0/0; SHEDSHADOW 2 FAIL (CAND), 4 others PASS; FRAMECOST FAIL (16) both, same rows
