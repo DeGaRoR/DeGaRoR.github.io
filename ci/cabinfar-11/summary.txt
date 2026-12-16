@@ -1,0 +1,27 @@
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabinfar-11 PARTIAL (auto-pushed as each run and gate ends; DONE goes on this line once all three steps have ended)
+Ref 442f28fc57e280fb3f31febda74e99023e1932b0 (claude/planes-cabinfar-188) + cd flyDiy && node tools/build.js (08:27:16Z-08:27:19Z rc 0), NOT committed: BUILD ID c94b673d14c5 (committed files were 497b2478f8d9; the build changed dev.html, index.html, sw.js, version.json).
+Step 1: the four _cabinfar_check.js runs (jodel, default, pc6, beaver), one after the other; step 2: the 12 gates, each in its own run_gates call (--no-build --jobs=2) so each is pushed as it ends; step 3: the five counts as in cabindraws-6. No master side (as asked).
+
+== s0_build: cd flyDiy && node tools/build.js | start 2026-12-16T08:27:16Z | end 2026-12-16T08:27:19Z rc=0
+the gates' own lines:
+      NONE
+
+== s1_jodel: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/jodel_2026-09-20_corrected.json; echo "exit $?" | start 2026-12-16T08:27:20Z | end 2026-12-16T08:34:06Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
+== step 1 jodel: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
+ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C16 jodel_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 950.00 / 950.00; 41 / 41, draws 950.00 / 950.00; after the crash (member 0 broken) culled 41
+ok   C8 jodel_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 880.00 / 950.00 shadow 410.00 / 410.00 redraws {"craft":2} / {"craft":2}, full 950.00 / 950.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, simple 880.00 / 950.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, full 950.00 / 950.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
+==== s1_jodel ====
+(no gate sections: probe output, see the log)
+
