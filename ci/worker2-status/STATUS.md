@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 05:13Z
+# WORKER-2 status, 2026-12-16 05:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-ls4**, started 03:45Z: a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotfix 185)
+- **a0-ls4-derived**, started 05:16Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -350,30 +350,32 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - Step 4 runs every other gate red on b alone on m, compared by check name. m has no GAUGECULL, so it is ENV there.
   - Order now: a0-ls4 (TOW on m, then DERIVED), a0-188b, pilot-least-g1, pl-fcbis-6, then the rest.
 - edges-hand-1: step 1 (cessna) is dropped at its sender's word, so only step 2 (the cub) runs, logged in step2.log. It stays in its usual place: the lane is single, and a0-ls4's TOW on m, then DERIVED, runs now. DERIVED alone uses about 13.85 GB.
+- runout-1 (* Planes · seaplanes, 7d30e57a6, no build) is queued last, after edges-hand-1. That is after rodhold-1 as asked, and it has no deadline. The pc6 trial runs first and is pushed. If its swing is over 20 or its bankMax over 15, the trial is rerun with --flipR and then with --flipA, and the calming flag is used for all 13 cases. If neither calms it, both flags together are tried. The json files are written into ci/runout-1/.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-ls4-derived |  |
-| 2 | a0-188b |  |
-| 3 | pilot-least-g1 |  |
-| 4 | pl-fcbis-6 |  |
-| 5 | planes-dc3-1 |  |
-| 6 | rodhold-1 |  |
-| 7 | planes-genfuel-a | e4c594cb2 |
-| 8 | planes-genfuel-m | 6d7c163e4 |
-| 9 | planes-skid-spec | 405838147 |
-| 10 | planes-sheets-1 |  |
+| 1 | a0-188b |  |
+| 2 | pilot-least-g1 |  |
+| 3 | pl-fcbis-6 |  |
+| 4 | planes-dc3-1 |  |
+| 5 | rodhold-1 |  |
+| 6 | planes-genfuel-a | e4c594cb2 |
+| 7 | planes-genfuel-m | 6d7c163e4 |
+| 8 | planes-skid-spec | 405838147 |
+| 9 | planes-sheets-1 |  |
+| 10 | deform-ws189-browser | a7d44154d |
 | 11 | deform-ws189-browser | a7d44154d |
-| 12 | deform-ws189-browser | a7d44154d |
+| 12 | deform-ws189-browser-master | c1d0e0def |
 | 13 | deform-ws189-browser-master | c1d0e0def |
-| 14 | deform-ws189-browser-master | c1d0e0def |
+| 14 | edges-hand-1 |  |
 | 15 | edges-hand-1 |  |
-| 16 | edges-hand-1 |  |
+| 16 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-ls4 | 05:16 | end | a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotfix 185) |
 | planes-band-1 | 03:40 | end | planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); both built here. done; b_realband_baseline.json: copied from b's tools/realband_baseline.json after (2) (never committed) |
 | pc6-water-1 | 03:29 | end | DONE pc6-water-1; A = 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a, built here, never committed): grep -c clampAuto tools/flight_core.js = 6; B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc (master, built): grep -c clampAuto tools/flight_core.js = 0; HEAD {"build":"pc6_floats_2026-11-13.json","order":"SEA,SEA","day":"game","mass":2101,"fuelL":492,"Vs":26.46,"VsFlap":26.46,"Vref":null,"margin":null,"tailArm":6.5,"cabinH":1.45,"flaps":{"to":0.25,"ldg":0,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4},"retract":true}; LEG {"build":"pc6_floats_2026-11-13.json","orde |
 | pl-linkearly-1 | 02:49 | dropped |  |
