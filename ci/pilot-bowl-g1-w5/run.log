@@ -89,4 +89,24 @@ cmd: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR
 [run_gates] 2/4 jobs done · running TOUR/2 631 s, TOUR/3 52 s
 [run_gates] 2/4 jobs done · running TOUR/2 661 s, TOUR/3 82 s
 [run_gates] 2/4 jobs done · running TOUR/2 691 s, TOUR/3 112 s
+[run_gates] 2/4 jobs done · running TOUR/2 721 s, TOUR/3 142 s
+[run_gates] 2/4 jobs done · running TOUR/2 751 s, TOUR/3 172 s
+[run_gates] 2/4 jobs done · running TOUR/2 781 s, TOUR/3 202 s
+[run_gates] 2/4 jobs done · running TOUR/2 811 s, TOUR/3 232 s
+[run_gates] 2/4 jobs done · running TOUR/2 841 s, TOUR/3 262 s
+[run_gates] 2/4 jobs done · running TOUR/2 871 s, TOUR/3 292 s
+[run_gates] 2/4 jobs done · running TOUR/2 901 s, TOUR/3 322 s
+[run_gates] 2/4 jobs done · running TOUR/2 931 s, TOUR/3 352 s
+[run_gates] 2/4 jobs done · running TOUR/2 961 s, TOUR/3 382 s
+[run_gates] 2/4 jobs done · running TOUR/2 991 s, TOUR/3 412 s
+[run_gates] 2/4 jobs done · running TOUR/2 1021 s, TOUR/3 442 s
+[run_gates] 2/4 jobs done · running TOUR/2 1051 s, TOUR/3 472 s
+[run_gates] 2/4 jobs done · running TOUR/2 1081 s, TOUR/3 502 s
+[run_gates] 3/4 jobs done · running TOUR/3 532 s
+[run_gates] 3/4 jobs done · running TOUR/3 562 s
+[run_gates] 3/4 jobs done · running TOUR/3 592 s
+[run_gates] 3/4 jobs done · running TOUR/3 622 s
+[run_gates] 3/4 jobs done · running TOUR/3 652 s
+[run_gates] 3/4 jobs done · running TOUR/3 682 s
+[run_gates] 3/4 jobs done · running TOUR/3 712 s
 
