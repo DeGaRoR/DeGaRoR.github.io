@@ -1,6 +1,6 @@
-2026-12-16T15:39:45Z
-RUNNING: a0-sheets step 3 WORLDRENDER since 15:32Z (step 2 FRAMECOST FAIL (16): 14 rows as a0-189b, 2 gl.calls rows differ by 4)
-QUEUE PLACES: 1 progsort-p1 (held until a0-sheets ends) / 2 deform-ws189-card / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-tips-b / 10 draw-out-1
+2026-12-16T16:03:49Z
+RUNNING: progsort-p1 since 16:02:23Z
+QUEUE PLACES: 1 deform-ws189-card / 2 deform-ws189-master / 3 floatkit-2 / 4 planes-ws332-r1-b5 / 5 planes-ws332-r1-m5 / 6 presetnote-1 / 7 engunits-ab-2 / 8 pilot-tips-b / 9 draw-out-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -25,6 +25,7 @@ Finished jobs:
 - a0-sheets (A0 Assist ~15:08Z) replaces tree-sheets-4 (withdrawn by piers): right after draw-who-1 (running, left to end), then progsort-p1 (held).
 - cabinfar-17: dropped by its owner ~15:22Z before it started.
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
+- run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
@@ -53,3 +54,4 @@ tree-sheets-3 (adc57d510 build e5e5e378bce6; M 1a0ec985d): TREESHEETS PASS; dump
 tree-sheets-4: withdrawn before it ran (a0-sheets replaces it); DONE 15:1xZ
 draw-who-1 (e07f03282): re-run exit 0, DRAW_WHY_OK, 2 BY CASE, 2 WHO, 2 THE SWITCH; DONE 15:1xZ
 cabinfar-17: dropped before it started (WORKER-1); DONE 15:2xZ
+a0-sheets (450540ad2 build c5f3015efafa): BOOT/UISMOKE/GFX/IMPSHARE PASS; FRAMECOST FAIL (16) = a0-189b's names (2 gl.calls numbers -4); WORLDRENDER FAIL (impostor 52565 != canopy 50315); TREESHEETS NO VERDICT (run_gates 1800 s cut, all printed rows ok); DONE 16:0xZ
