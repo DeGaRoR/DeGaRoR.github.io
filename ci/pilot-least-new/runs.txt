@@ -4,3 +4,4 @@ fly_c172_w8|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly c172 HO
 finalclear|exit 1|node --max-old-space-size=4096 tools/_finalclear_check.js --show
 fly_cub_w17|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17
 onewayland|exit 0|node tools/_onewayland_check.js
+DONE
