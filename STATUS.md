@@ -1,6 +1,6 @@
-2026-12-16T05:15:53Z
-RUNNING: cabinfar-8 (acbfbfba6, _cabinfar_check.js) since 05:15:18Z
-QUEUE PLACES: 1 cabinfar-8 (running) / 2 pavmem-2 (replaces pavmem-1 runs 2-3) / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 part 3 / 10 engunits-ab-1 part 2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 cabinfar-7 steps 3-4
+2026-12-16T05:29:47Z
+RUNNING: tree-sheets-1 step 1 (_treesheets_check.js on N c82decb93) since 05:29:27Z
+QUEUE PLACES: 1 tree-sheets-1 (running) / 2 pavmem-2 (its ref 9926fb3b2 not on origin yet; runs at the first job boundary once it is) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 part 3 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -23,19 +23,8 @@ Finished jobs:
 - * World ~04:32Z: rockdraw-4 replaced rockdraw-3 (stopped 8 min in); rockdraw-4 DONE 04:42Z, pushed.
 - cabinfar-8 (fleet fixes, acbfbfba6, committed build 1daf36caa737): alone right after cabinfar-7 step 2, before pavmem-1 runs 2-3 (a box turn waits). cabinfar-7 steps 3-4 stay at the end of the queue.
 - pl-base186-1 (* Perf Lead, ~05:05Z): runs right after cabinfar-7 step 2, ahead of cabinfar-8 (user's rule: a0- > pl-/perf- > others). Its cmd's '&&' before FRAMECOST becomes ';' as the job asks (FRAMECOST even if the first set is red).
+- 05:29Z: pavmem-2's ref 9926fb3b2 still not on origin (branch claude/pavmem-w2 absent); rather than hold the box idle, tree-sheets-1 runs now and pavmem-2 runs at the first job boundary once its ref is there (checked before tree-sheets-1, draw-who-1, progsort-p1).
 
-- (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
-- a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
-- beta-boatlab-1 (53a041fad, alone, full history): GATE BETA: FAIL, 1 row: 'pictures are current' (50, 106, 107, 111); WIP row ok. Pushed.
-- a0-185cam (e8a8f6f53, build 4804e22b7e87 uncommitted): GARAGEBUGS-PAGE PASS, GARAGEBUGS PASS. Pushed.
-- a0-184e (c1ef6f9ca vs 5714c1ee1): FRAMECOST FAIL (16) both, identical rows and numbers. Pushed.
-- a0-184fin (5bd83b5d7): BUILT PASS, COMMITHYGIENE PASS. Pushed.
-- a0-184d (c1ef6f9ca vs 5714c1ee1): step 1 all 9 PASS; step 3 SIMWORKER-PAGE FAIL (4), rest PASS; step 4 master the same 4 rows. Pushed.
-- a0-184ls (fa421f465, build 36f9b368631a uncommitted): STOPPED at A0 Assist's word in step 1; FLIGHTREC, UISMOKE, BOOT, GFX, PROGRAMS PASS; rest NO VERDICT. Pushed.
-- a0-185a (6fc66c872, build 3848f42f57e7 uncommitted vs 5bd83b5d7): step 1 all 12 PASS; FRAMECOST 16 = 16 same; BETA b FAIL (pictures current), m FAIL (pictures current + WIP row; first m try cut by the restart). Pushed.
-- a0-gr185 (c73d9f07f, build 2d234c7a2ed3 uncommitted): step 1 all 12 PASS; FRAMECOST 16 = hotfix 184's 16, no number changed. Pushed.
-cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (18), JOINPARITY 4 FAIL, 4 PASS
-- engunits-e0-3 (905b51a3d): step 1 exit 0 (3 stills); step 2 9 PASS / 4 FAIL; master a0c0713c1 same 4 FAIL, rows identical
 - engunits-ab-1 part 1 (f3c8796cc vs 2d66eb3ff): SELF PASS, AB 49/49 identical, COOL PASS (base+head), ENGUNITS PASS (part 2 queued)
 - defaults-g1 (39af55462, build bd965d91d252): 8 gates PASS; FRAMECOST b FAIL 17 / m 9fe29d77f FAIL 16; branch only: cub stand/draws.main 1045 (m 1044)
 - defaults-g2 (bbe9818e3, build 7d0461798fce): 5 gates PASS (ROCKMAP 7a/7b ok); FRAMECOST b FAIL 17 / t185 677718585 FAIL 16; branch only: cub stand/draws.main 1045 (t185 1044)
@@ -54,3 +43,4 @@ cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (1
 - cabinfar-7 step 2 (g 07128c0f7) 05:00Z, pushed: FRAMECOST FAIL (16), GAUGECULL PASS, JOINPARITY '4 FAIL' (row names _walkskip_check.js)
 - pavmem-1 (a079723a9) CLOSED 05:12Z: run 1 only (PAVMEM DONE meshes 44 errors 63); runs 2-3 dropped by the owner -> pavmem-2
 - pl-base186-1 (hotfix 186 008d91cf1) DONE 05:15Z: first set 12/12 PASS; FRAMECOST FAIL (16)
+- cabinfar-8 (acbfbfba6) DONE 05:28Z: GATE CABINFAR: PASS (29 ok), pushed whole
