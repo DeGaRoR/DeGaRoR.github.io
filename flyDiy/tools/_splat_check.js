@@ -503,7 +503,7 @@ function checkV2(splice, splice0, quiet, stage = 0) {
       ['water', '*uSPud2.z,vec3(0.022,0.030,0.034)', '*uSPud2.z,vec3(0.022,0.030,0.034)'], ['gloss', 'vec4(0.0,0.0,0.0,0.03)', null]];
     const bad = law.filter(([, a, b]) => !O.includes(a) || (b && !T.includes(b))).map(q => q[0]), rough = splice.v2Rough || '';
     if (stage === 2) say(!bad.length && /#define V2_POOLS/.test(tx) && /roughnessFactor = mix\(roughnessFactor, 1\.0 - 0\.97 \* uSNrm\.y, gV2pool\);/.test(rough) && splice.api.pools() === true, 'v2 stage 2: the bog\'s ponds by the splat\'s own law (mask, edge, level place, margin, water, gloss)' + (bad.length ? ' - NOT THE SAME: ' + bad.join(', ') : ''));
-    else say(!/V2_POOLS|uSPud/.test(tx) && rough === '' && splice.api.pools() === false, `v2 stage ${stage}: no pond drawn, and api.pools says so`); }
+    else say(!/#define V2_POOLS/.test(tx) && !/uSPud|gV2pool/.test(tx.replace(/#ifdef V2_POOLS[\s\S]*?#endif/g, '')) && rough === '' && splice.api.pools() === false, `v2 stage ${stage}: no pond drawn, and api.pools says so`); }
   { const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
     say(/if \(V2T && SP\.v2Rough\) sh\.fragmentShader = sh\.fragmentShader\.replace\('#include <roughnessmap_fragment>'/.test(rw) && /if \(sp && sp\.pools && !sp\.pools\(\)\) return 0;/.test(rw), 'render_world: the ponds\' gloss spliced, and the plants ask the ground whether it paints them');
     say(/V2T \? SP\.v2Common/.test(rw) && /V2T \? SP\.v2Map : SP\.glslMap/.test(rw) && /if \(SP && !V2T\) sh\.fragmentShader/.test(rw), 'render_world splices v2\'s text in the splat\'s place (common, map under the apron skip; no normal / roughness splice)'); }
