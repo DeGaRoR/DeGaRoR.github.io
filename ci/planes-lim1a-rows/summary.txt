@@ -433,4 +433,12 @@ grep -c clampAuto tools/flight_core.js: a 6  m
     "CdS": null
    }
   }
+
+== WORKER-3 NOTE on step 1: the lines as sent ('node tools/_scratch_dc3why.js . <out>' and the same for cardfig) failed at once on both sides, exit 1: 'Cannot find module tools/flight_core.js' (dc3why) and 'tools/_bake_joined.js' (cardfig). See s1_*.log. The scripts do require(path.join(root,'tools',...)), and with root '.' that gives 'tools/x.js', which node reads as a package name. So step 1 ran again with the same root given absolute (<side>/flyDiy), beside step 2 (two at a time is allowed except step 4). All 4 exit 0 (s1b_*.log). The JSON pairs above come from that rerun.
+== the step 1 exit codes of the rerun:
+  ##### s1b_a_dc3 exit 0 (15:23:17)
+  ##### s1b_a_fig exit 0 (15:25:01)
+  ##### s1b_m_dc3 exit 0 (15:25:29)
+  ##### s1b_m_fig exit 0 (15:27:20)
+
 DONE
