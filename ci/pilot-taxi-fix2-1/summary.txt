@@ -40,3 +40,36 @@ CARD 109 PA-28 Cherokee | builds/player/pa28_cherokee_2026-12-04.json | nosewhee
 CARD 110 Pipistrel Starter | builds/player/pipistrel_starter_2026-12-04.json | nosewheel
 CARD 111 Risen | builds/player/risen_2026-12-04.json | nosewheel
 CARD 113 Cessna STOL | builds/cessna_stol_2026-12-07.json | nosewheel
+=== 1 Piper Cub 8/250
+PHASE TAXI t 0 along 1535.6 across 202.3 speed 0.00 hdg-off -96 pitch 7.2 thr 0.00 dr 0.00 br [0,null,null] de 0.02
+PHASE STOP t 224 along 111.5 across 0.0 speed 1.74 hdg-off 0 pitch 7.5 thr 0.00 dr -0.01 br [0.29,null,null] de 0.32
+PHASE HOLD t 225 along 111.0 across 0.0 speed 0.21 hdg-off 0 pitch 7.1 thr 0.00 dr 0.00 br [0.7,null,null] de 0.72
+PHASE LINEUP t 227 along 111.0 across 0.0 speed 0.01 hdg-off 0 pitch 7.5 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 236 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 260 along 139.2 across 1.6 speed 4.38 hdg-off 0 pitch 7.0 thr 0.07 dr -0.02 br [0,null,null] de 0.30
+PHASE HOLD t 262 along 143.8 across 1.1 speed 0.22 hdg-off -162 pitch 6.6 thr 0.00 dr 0.62 br [0.7,null,null] de 0.72
+PHASE LINEUP t 264 along 143.8 across 1.1 speed 0.01 hdg-off -161 pitch 7.0 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 271 along 150.6 across -0.3 speed 4.61 hdg-off 2 pitch 7.0 thr 0.21 dr -0.25 br [0,null,null] de 0.30
+PHASE HOLD t 273 along 155.8 across -0.5 speed 0.19 hdg-off -166 pitch 6.6 thr 0.00 dr 0.60 br [0.7,null,null] de 0.72
+PHASE ROLL t 275 along 155.7 across -0.5 speed 0.01 hdg-off -166 pitch 6.9 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 286 along 262.5 across 0.3 speed 17.82 hdg-off -1 pitch 4.2 thr 1.00 dr -0.01 br [0,null,null] de 0.20
+RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/250: LIFTED OFF t 286 prop strike false lowest pitch 2.8 across 0.3 broken 0
+=== 8 Chinook 8/250
+PHASE TAXI t 0 along 1536.1 across 203.1 speed 0.00 hdg-off -96 pitch 2.0 thr 0.00 dr 0.00 br [0,null,null] de 0.02
+PHASE STOP t 223 along 111.5 across 0.0 speed 1.81 hdg-off 0 pitch 2.1 thr 0.00 dr -0.01 br [0.15,null,null] de 0.39
+PHASE HOLD t 224 along 110.4 across 0.0 speed 0.21 hdg-off 0 pitch 2.2 thr 0.00 dr 0.00 br [0.7,null,null] de 0.69
+PHASE LINEUP t 226 along 110.5 across 0.0 speed 0.00 hdg-off 0 pitch 2.2 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 259 along 173.3 across 1.2 speed 4.49 hdg-off 0 pitch 1.7 thr 0.06 dr -0.02 br [0,null,null] de 0.30
+PHASE HOLD t 264 along 182.6 across -3.8 speed 0.23 hdg-off -110 pitch 1.8 thr 0.00 dr 0.02 br [0.7,null,null] de 0.73
+PHASE LINEUP t 266 along 182.6 across -3.8 speed 0.00 hdg-off -110 pitch 1.8 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 282 along 240.7 across -1.0 speed 4.42 hdg-off -1 pitch 1.7 thr 0.08 dr 0.05 br [0,null,null] de 0.30
+PHASE HOLD t 286 along 249.6 across 3.1 speed 0.21 hdg-off 116 pitch 1.9 thr 0.00 dr -0.14 br [0.7,null,null] de 0.71
+PHASE DEPART t 288 along 249.6 across 3.1 speed 0.00 hdg-off 116 pitch 1.8 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 288 replan: not lined up with a run ahead (2075 m, 3.1 m off) — planning the departure again
+PHASE TAXI t 288 along 249.6 across 3.1 speed 0.00 hdg-off 116 pitch 1.9 thr 0.00 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 302 pivot: a turn of 85 deg that the wheels (8.1 m) cannot steer on the route - turning on the spot
+PHASE STOP t 381 along 108.5 across 0.0 speed 1.88 hdg-off 1 pitch 1.5 thr 0.00 dr -0.05 br [0.15,null,null] de 0.53
+PHASE HOLD t 383 along 110.6 across -0.0 speed 0.27 hdg-off 1 pitch 1.5 thr 0.00 dr 0.00 br [0.15,null,null] de 0.80
+PHASE ROLL t 385 along 110.5 across -0.0 speed 0.00 hdg-off 1 pitch 1.7 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 396 along 261.2 across 0.1 speed 23.54 hdg-off -1 pitch 2.7 thr 1.00 dr 0.16 br [0,null,null] de 0.24
+RESULT ../builds/player/chinook_modified_2026-12-04.json HOME > w11 8/250: LIFTED OFF t 396 prop strike false lowest pitch -1.5 across 0.1 broken 0
