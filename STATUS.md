@@ -1,6 +1,6 @@
-2026-12-16T07:12:37Z
-RUNNING: pavmem-2 run 2 (gamer) since 07:11:56Z
-QUEUE PLACES: 1 pavmem-2 (running; run 1 pushed) / 2 cabindraws-6 / 3 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
+2026-12-16T07:16:16Z
+RUNNING: cabindraws-6 (acbfbfba6, five counts) since 07:15:37Z
+QUEUE PLACES: 1 cabindraws-6 (running) / 2 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -54,3 +54,4 @@ Finished jobs:
 - a0-189a (b 259a9552f / m 3edb8d736) DONE 06:47Z: b UISMOKE FAIL (stops at app.js:22217), PARTS FAIL (2), ENGUNITS PASS 49/49, FRAMECOST FAIL (16); m PARTS same 2 rows, UISMOKE PASS
 - gaugecull-smoke-1 (a8b24362d) 07:10Z: exit 0, GATE UISMOKE: PASS; cancelled by the owner after it ran; pushed as is
 - cabinfar-7 (b 6b7dcb18e / g 07128c0f7 / m e723d4d08) DONE 07:12Z: steps 3-4 b and m the same verdicts and FAIL rows (JOINPARITY 4 both; FRAMECOST 16 = master's 16, same numbers)
+- pavmem-2 (9926fb3b2) DONE 07:15Z: retro x4, gamer x1, both exit 0, PAVMEM DONE meshes 44 errors 63
