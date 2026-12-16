@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T14:13:51Z
+# WORKER-1 status, 2026-12-16T14:13:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -419,6 +419,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   JOINPARITY FAIL, 3 rows word for word: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227 / FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598 / FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035).
   (A 40 s lane, e2-1, ran beside it at 13:54Z while JOINPARITY was running; its reds are masses, not timings.) RUN 2 on plain 1a0ec985d now, only FRAMECOST,JOINPARITY, about 14:15Z; by-name table after.
 - 14:09Z World / A0 Integration: e2m-1 (1b6a883c2) and d194-1 (02a2d6aeb), both on hotfix 194 db00919de (origin/master fetched = db00919de), RECEIVED and placed right after cabinfar-15 (its run 2 on 1a0ec985d running), each alone in the queue, nothing beside: step 1 clean tree --only=COMMITHYGIENE,GFX,SPLAT; step 2 build.js (not committed) then --only=BUILT,UISMOKE,BOOT; a push after each step. They take about 5 min each, so they go ahead of pl-evenwait-2: e2m-1 about 14:20Z (wanted 14:50Z), d194-1 about 14:25Z, then pl-evenwait-2 about 14:30-15:05Z, still before its 16:00Z. A0 Integration can say otherwise.
+- 14:14Z (the line above marked 14:09Z was really 14:07Z.) Planes fleet fixes / A0 Integration: cabinfar-15 DONE (66df3dfe8, out claude/ci-results-cabinfar-15). Run 1 cabin 7d3b6f16d: 12 PASS, FRAMECOST FAIL (16), JOINPARITY FAIL (3). Run 2 plain 1a0ec985d, only those two (474 s): FRAMECOST FAIL (16), JOINPARITY FAIL (3).
+  By name: FRAMECOST the same 16 rows on both, the same figures. JOINPARITY the same 3 rows on both, the same numbers (metal Cessna mass 1069.480/1061.801 kg, twin floatplane 474.593/474.525 kg, metal Cessna engine x -0.604); master's two mass rows end with [chain computed], the cabin's do not. So no red on the cabin that master does not have. The table is in summary.txt. Next: e2m-1 started 14:13:45, then d194-1, then pl-evenwait-2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
