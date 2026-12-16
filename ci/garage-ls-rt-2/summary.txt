@@ -1,20 +1,76 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T07:00:46Z: W=$PWD; O=$W/ci/garage-ls-rt-2; mkdir -p $O; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 1 b $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_roundtrip_check.js > ../ci/garage-ls-rt-2/roundtrip_b.log 2>&1 (alone)"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh garage-ls-rt-2 "grep -cE '^ *(FAIL|✗)' $O/roundtrip_b.log" ) & PW=$!; (cd flyDiy && node --max-old-space-size=8192 tools/_roundtrip_check.js > ../ci/garage-ls-rt-2/roundtrip_b.log 2>&1); e=$?; kill $PW 2>/dev/null; echo "STEP 1 b exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/roundtrip_b.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-ls-rt-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T07:17:50Z: W=$PWD; O=$W/ci/garage-ls-rt-2; T=/workspace/wt-job-glsrt2-m; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 || { echo "ENV: 008d91cf1 missing"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 2 m $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_roundtrip_check.js > roundtrip_m.log (alone, m's committed built files, no build)"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh garage-ls-rt-2 "grep -cE '^ *(FAIL|✗)' $O/roundtrip_m.log" ) & PW=$!; (cd $T/flyDiy && node --max-old-space-size=8192 tools/_roundtrip_check.js > $O/roundtrip_m.log 2>&1); e=$?; kill $PW 2>/dev/null; echo "STEP 2 m exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/roundtrip_m.log | tail -1)"; git worktree remove --force $T 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-ls-rt-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T07:36:27Z: W=$PWD; O=$W/ci/garage-ls-rt-2; echo "STEP 3 byname.txt $(date -u +%T)"; for s in b m; do { echo "=== ROUNDTRIP ==="; cat $O/roundtrip_$s.log; } > /tmp/claude-0/s/347597138356/scratchpad/glsrt2_$s.log; done; { echo "ROUNDTRIP FAIL rows by check name, b = bd4207c2b (light-slots-12, built here) vs m = 008d91cf1 (master, hotfix 186). Rows are matched by name with the numbers blanked; every row's text is shown word for word from its log where the two sides differ."; echo "b: $(grep -E '^GATE ' $O/roundtrip_b.log | tail -1)"; echo "m: $(grep -E '^GATE ' $O/roundtrip_m.log | tail -1)"; echo; python3 /tmp/claude-0/s/347597138356/scratchpad/q/cmprows_full.py /tmp/claude-0/s/347597138356/scratchpad/glsrt2_b.log /tmp/claude-0/s/347597138356/scratchpad/glsrt2_m.log ROUNDTRIP; echo; echo "# every FAIL row of b, word for word"; grep -E '^\s*(FAIL|✗)' $O/roundtrip_b.log || echo "(none)"; echo; echo "# every FAIL row of m, word for word"; grep -E '^\s*(FAIL|✗)' $O/roundtrip_m.log || echo "(none)"; } > $O/byname.txt; e=$?; sed -n '1,6p' $O/byname.txt | grep -E '^-- '; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-ls-rt-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T07:36:30Z: W=$PWD; O=$W/ci/garage-ls-rt-2; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 4 b LINKFRAME $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js > ../ci/garage-ls-rt-2/linkframe_b.log 2>&1 (alone, the gate's own limit, Garage says 120 min; nothing cut here)"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh garage-ls-rt-2 "grep -cE '^ *(FAIL|✗)' $O/linkframe_b.log" ) & PW=$!; (cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js > ../ci/garage-ls-rt-2/linkframe_b.log 2>&1); e=$?; kill $PW 2>/dev/null; echo "STEP 4 b exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/linkframe_b.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-ls-rt-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T08:14:15Z: W=$PWD; O=$W/ci/garage-ls-rt-2; echo "STEP 5 b $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEFIRST,HULLWARM,PROGRAMS,COMMITHYGIENE > ../ci/garage-ls-rt-2/gates_b.log"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh garage-ls-rt-2 "grep -c '^GATE [A-Z0-9_-]*: ' $O/gates_b.log" ) & PW=$!; (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEFIRST,HULLWARM,PROGRAMS,COMMITHYGIENE > ../ci/garage-ls-rt-2/gates_b.log 2>&1); e=$?; kill $PW 2>/dev/null; echo "STEP 5 b exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/gates_b.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-ls-rt-2 >/dev/null 2>&1; exit $e
+garage-ls-rt-2 (Garage): b = bd4207c2b (claude/ci/light-slots-13 = light-slots-12 + LINKFRAME rows 12 and 13), built in the worktree (node flyDiy/tools/build.js, nothing of it committed); m = 008d91cf1 (master at hotfix 186, its committed built files, no build, own worktree). Steps: 1 b ROUNDTRIP file alone (roundtrip_b.log), 2 m the same (roundtrip_m.log), 3 byname.txt, 4 b LINKFRAME file alone (linkframe_b.log, the gate's own limit, Garage says 120 min; nothing cut here), 5 b run_gates GARAGEFIRST,HULLWARM,PROGRAMS,COMMITHYGIENE --jobs=1 --verbose (gates_b.log). No GATE line = NO VERDICT.
+
+STEP 1 b bd4207c2b start 07:00:46: cd flyDiy && node --max-old-space-size=8192 tools/_roundtrip_check.js > ../ci/garage-ls-rt-2/roundtrip_b.log 2>&1 (alone)
+STEP 1 b exit 1, 1022 s | GATE ROUNDTRIP: FAIL (5)
+STEP 2 m 008d91cf1 start 07:18:03: cd flyDiy && node --max-old-space-size=8192 tools/_roundtrip_check.js > roundtrip_m.log (alone, m's committed built files, no build)
+STEP 2 m exit 1, 1097 s | GATE ROUNDTRIP: FAIL (7)
+STEP 3 byname.txt 07:36:27
+-- ROUNDTRIP FAIL rows by name (numbers blanked to match; # = a number): b 5 rows, m 7 rows
+-- on BOTH (3 names)
+STEP 4 b LINKFRAME 559260297 start 07:36:30: cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js > ../ci/garage-ls-rt-2/linkframe_b.log 2>&1 (alone, the gate's own limit, Garage says 120 min; nothing cut here)
+STEP 4 b exit 137, 2262 s | 
+STEP 5 b 9fc30caf3 start 08:14:15: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEFIRST,HULLWARM,PROGRAMS,COMMITHYGIENE > ../ci/garage-ls-rt-2/gates_b.log
+STEP 5 b exit 0, 7 s
+
+======== roundtrip_b.log
+GATE ROUNDTRIP: FAIL (5)
+======== roundtrip_m.log
+GATE ROUNDTRIP: FAIL (7)
+======== linkframe_b.log
+NO VERDICT (no GATE line)
+
+-- step 5 b: gates_b.log
 GATE HULLWARM: PASS
+GATE PROGRAMS
 GATE PROGRAMS: PASS
 GATE GARAGEFIRST: PASS
 GATE COMMITHYGIENE: PASS
+HULLWARM  PASS     0.0 s
+PROGRAMS  PASS     5.1 s
+GARAGEFIRST PASS     0.2 s
+COMMITHYGIENE PASS     1.4 s
+BATTERY: PASS
 
-# parsed table (ID STATUS | first failing line)
-HULLWARM PASS (direct)
-PROGRAMS PASS (direct)
-GARAGEFIRST PASS (direct)
-COMMITHYGIENE PASS (direct)
-=== CMD exit=1 2026-12-16T07:17:50Z
-=== CMD exit=1 2026-12-16T07:36:27Z
-=== CMD exit=0 2026-12-16T07:36:30Z
-=== CMD exit=137 2026-12-16T08:14:15Z
+======== byname.txt (ROUNDTRIP)
+ROUNDTRIP FAIL rows by check name, b = bd4207c2b (light-slots-12, built here) vs m = 008d91cf1 (master, hotfix 186). Rows are matched by name with the numbers blanked; every row's text is shown word for word from its log where the two sides differ.
+b: GATE ROUNDTRIP: FAIL (5)
+m: GATE ROUNDTRIP: FAIL (7)
+
+-- ROUNDTRIP FAIL rows by name (numbers blanked to match; # = a number): b 5 rows, m 7 rows
+-- on BOTH (3 names)
+  roll-out # with no change runs NO step and links nothing
+      b: roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      b: roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      m: roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+      m: roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  the first # frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)   (the same text and numbers)
+  no background loading in flight: the first # frames after roll-outs # and # upload under # MB of buffers
+      b: no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+      m: no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+-- b ONLY (0 names)
+-- m ONLY (1 names)
+  roll-out # after the boot runs NO step and links nothing  (x2)
+      m: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      m: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+
+# every FAIL row of b, word for word
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+# every FAIL row of m, word for word
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+# LINKFRAME b FAIL rows, word for word
+(none)
+
+# step 5 FAIL rows, word for word
+(none)
