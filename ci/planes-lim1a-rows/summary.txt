@@ -7,14 +7,20 @@ grep -c clampAuto tools/flight_core.js: a 6  m 0
   s1_m_dc3: s1_m_dc3 exit 1 (15:22:03) | 
   s1_m_fig: s1_m_fig exit 1 (15:22:03) | 
   s2_m_stol: s2_m_stol exit 0 (15:34:25) | GATE STOL: PASS
-  s3_a_arch: (not run yet)
-  s3_m_arch: (not run yet)
+  s3_a_arch: s3_a_arch exit 1 (15:41:05) | GATE ARCHETYPES: FAIL (2)
+  s3_m_arch: s3_m_arch exit 1 (15:47:21) | GATE ARCHETYPES: FAIL (2)
   s4_a_hitbox: (not run yet)
   s4_m_hitbox: (not run yet)
   s5_m_takeoff: (not run yet)
   s6_a_samebits: (not run yet)
 
 == every FAIL row word for word:
+--- s3_a_arch
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+--- s3_m_arch
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
 
 == step 1 JSON pairs:
 --- dc3_a.json
