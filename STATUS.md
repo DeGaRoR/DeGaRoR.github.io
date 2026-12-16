@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 15:54Z
+# WORKER-2 status, 2026-12-16 16:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -455,20 +455,22 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:21 cabinfar-18 is now on 37bd50b09 (the sender replaced 1f62f4f99). Nothing had run, so every gate runs on the new SHA. It is still right after genfuel-m: expected start about 16:10Z, end about 16:35Z, inside the new deadline of 16:45Z.
 - 15:25 QUEUED points36-1 (* World, not urgent; 9ba738f07 built): 4 steps, each alone, a push after each. It is in arrival order: after reds-derived187-2 and before onelimit-1, which is last.
 - planes-genfuel-m DONE 15:54 (89dbde8f2): 21 PASS, 6 FAIL. cabinfar-18 STARTED 15:54 on 37bd50b09, well inside its 16:45Z deadline.
+- planes-genfuel-land QUEUED (f298d4465 + master 61fe2c4d3, 14 gate runs one by one, a push after each): after cabinfar-18, ahead of skid-spec and sheets-1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-skid-spec | 405838147 |
-| 2 | planes-sheets-1 |  |
-| 3 | deform-ws189-browser | a7d44154d |
+| 1 | planes-genfuel-land |  |
+| 2 | planes-skid-spec | 405838147 |
+| 3 | planes-sheets-1 |  |
 | 4 | deform-ws189-browser | a7d44154d |
-| 5 | deform-ws189-browser-master | c1d0e0def |
+| 5 | deform-ws189-browser | a7d44154d |
 | 6 | deform-ws189-browser-master | c1d0e0def |
-| 7 | points36-1 |  |
-| 8 | onelimit-1 |  |
-| 9 | runout-1 |  |
-| 10 | reds-derived187-2 |  |
+| 7 | deform-ws189-browser-master | c1d0e0def |
+| 8 | points36-1 |  |
+| 9 | onelimit-1 |  |
+| 10 | runout-1 |  |
+| 11 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
