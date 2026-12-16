@@ -5,10 +5,24 @@ end 2026-12-16T07:40:55Z rc=0
 
 tools/flight_core.js (5198.0 KB), index.html (20930.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 483d5c9b1e66 (492 named inputs), 2696 ms
 
+################ s0b_build_n2 ################
+start 2026-12-16T10:05:02Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T10:05:05Z rc=0
+
+tools/flight_core.js (5198.6 KB), index.html (20960.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 1c25df1c6252 (492 named inputs), 3703 ms
+
 ################ s1_treesheets ################
 start 2026-12-16T07:40:55Z
 cmd: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?"
 end 2026-12-16T08:20:21Z rc=0
 
 treesheets exit 0
+
+################ s2_dump_m ################
+start 2026-12-16T10:05:06Z
+cmd: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts3dump/ts_m --cap 3600 > dump_m.log 2>&1; echo "dump_m exit $?"
+end 2026-12-16T10:25:37Z rc=0
+
+dump_m exit 0
 

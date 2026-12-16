@@ -1,17 +1,28 @@
 job: tree-sheets-2
 sha: 7977e0699c692e54307f67876ec5194951f68f2f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: step 1 TREESHEETS PASS; steps 2-4 queued
+state: PARTIAL: step 1 PASS; step 2 dump on M2 done; TOUR runs next, then the rest
 
 [s0_build]
 start 2026-12-16T07:40:52Z
 cmd: node flyDiy/tools/build.js
 end 2026-12-16T07:40:55Z rc=0
 
+[s0b_build_n2]
+start 2026-12-16T10:05:02Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T10:05:05Z rc=0
+
 [s1_treesheets]
 start 2026-12-16T07:40:55Z
 cmd: cd flyDiy && node tools/_treesheets_check.js --cap 3600 > treesheets.log 2>&1; echo "treesheets exit $?"
 end 2026-12-16T08:20:21Z rc=0
 
+[s2_dump_m]
+start 2026-12-16T10:05:06Z
+cmd: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts3dump/ts_m --cap 3600 > dump_m.log 2>&1; echo "dump_m exit $?"
+end 2026-12-16T10:25:37Z rc=0
+
 [build]
 N = 7977e0699c692e54307f67876ec5194951f68f2f + node flyDiy/tools/build.js (07:40:52Z-07:40:55Z rc 0), NOT committed: build 483d5c9b1e66 (committed files were 7d0461798fce; build changed:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json ). M = master 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (hotfix 186), committed build 7d0461798fce, no build, git status clean. Dump folders under this runner's scratchpad (/tmp/claude-0/s/667929134728/scratchpad/ts2dump/ts_m, ts_n) instead of /tmp.
+STEPS 2-5 (newer refs, * World · piers ~08:25Z): N2 = fed1e4f75f5bff8bb80239016115b457308e37d2 + node flyDiy/tools/build.js (10:05:02Z-10:05:05Z rc 0), NOT committed: build 1c25df1c6252 (committed files were 4cca67c6a843; the build changed dev.html, index.html, sw.js, version.json). M2 = master 4b0972afcdbc05887bcd76fa905bb1e9a0c620af (hotfix 189), committed build 4cca67c6a843, no build, git status clean. Dump folders under this runner's scratchpad (ts3dump/ts_m, ts_n) instead of /tmp. M2's FRAMECOST is run (no table held for 4b0972afc or 1e16f1b56).
