@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 11:04Z
+# WORKER-2 status, 2026-12-16 11:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **planes-genfuel-a**, started 11:03Z
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
+- **pilot-set**, started 11:26Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -438,6 +439,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - The queue resumes: pl-fcbis-6 (2 refs left), then planes-genfuel-a.
 - pl-fcbis-6 DONE: all seven refs are in (4a26ddf0c).
 - 11:08 QUEUED pl-hullover-1 (* Perf Lead) at the next job boundary, right after planes-genfuel-a (which started 11:03) and before genfuel-m. Candidate 4509bc48d first, then base 931c6fcf7, each alone after 20 s of quiet, with a push after side 1.
+- 11:26 STARTED pilot-set (* Pilot; the ready waits on it, by 14:00Z). Steps 1 and 2 run on 1244ffb74 (trace, then planes) and step 3 on 8a1e055f1 (live). _p_set.sh runs three flights at a time by itself, so the steps go one after the other on 4 cores. A flight running over 25 min is killed alone and named.
+- 11:26 STOPPED planes-genfuel-a after 23 min (4 of 36 gate jobs done; it was going slowly, about 2 to 3 h in all), so that pilot-set can meet 14:00Z. NO VERDICT (stopped); the partial log is pushed (15e1e5952). It reruns WHOLE after pl-hullover-1.
+- The queue now: pilot-set, then pl-hullover-1 (* Perf Lead, a landing today), then planes-genfuel-a, genfuel-m, skid-spec, sheets-1, the deform pair, runout-1, reds-derived187-2, ground-refine-1, cess-history-1, then onelimit-1 with rodshake-1 inside it (last).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
