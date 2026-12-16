@@ -1,4 +1,4 @@
-job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,6 +9,8 @@ Two lanes side by side (each CABINFAR run opens two pages; 4 CPUs): lane 1 = E, 
 SHA CHANGE (~12:08Z, the owner): E, G, I on claude/planes-cabinfar-probe5 = 16a265a6863868ce7d7a3f51063399ff90f6ae77 (only tools/_cage_join.js differs), copy n14 with its own build (id below); H too, as it had not started. E had started on 895684b41 at 12:03:29Z: STOPPED by me at 12:09:01Z (rc 143, NO VERDICT), its log kept as E_c172_895684b41_STOPPED.log; E runs again on 16a265a68. F goes on as it is, on 895684b41 (copy f14, build c880ffd50b9a).
 SHA by result: F_c172_morningrule = 895684b41 (f14). E_c172, G_cub, H_hurt_*, I_pc6, I_jodel, I_beaver = 16a265a68 (n14). E_c172_895684b41_STOPPED = 895684b41 (e14, stopped).
 Lanes now: lane 1 = E, G, I pc6, I jodel (n14); lane 2 = F (f14, running), then H C172, H Cub, I beaver (n14).
+MEMORY (12:1xZ): this box's memory limit is 13.35 GiB (cgroup) and each page process takes 2.5-5.4 GB. dmesg: "Memory cgroup out of memory: Killed process 15558 (node) ... anon-rss:3512224kB" and "Killed process 15559 (node) ... anon-rss:3447708kB", both at 12:07:28Z, while E (895684b41) and F ran side by side (four pages). F's ON page was one of them: F_c172_morningrule_OOM1.log ends "FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0" and "GATE CABINFAR: FAIL (1)": the gate's own line says FAIL, but its one red is the OOM kill, not the game. Read F as NO VERDICT on the game. The lanes were my call to run them side by side; they are gone.
+From ~12:12Z (the owner's order): one thing at a time on 16a265a68 (n14): E (running since 12:09:38Z; the C172 hurtprobe ran beside it 12:11:01Z-12:11:50Z and was stopped by me, its log kept as H_hurt_cessna172r_2026-11-08_STOPPED.log; E runs again alone if it ends with an 'exit null'), then G, I PC-6, I Jodel, I Beaver, then H C172, H Cub. F is left out (it moves to WORKER-2).
 tree e14 (895684b4106820a44327b4b21747babc76e64501): build 57ce5d0ac82d (start 2026-12-16T12:03:19Z, end 2026-12-16T12:03:23Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
 tree f14 (895684b4106820a44327b4b21747babc76e64501): build c880ffd50b9a (start 2026-12-16T12:03:23Z, end 2026-12-16T12:03:26Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 
 tree n14 (16a265a6863868ce7d7a3f51063399ff90f6ae77): build f6011333c9a7 (start 2026-12-16T12:09:32Z, end 2026-12-16T12:09:36Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
@@ -29,10 +31,14 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
-== F_c172_morningrule: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json | start 2026-12-16T12:03:29Z | end 2026-12-16T12:10:58Z rc=1
+== F_c172_morningrule_OOM1: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json | start 2026-12-16T12:03:29Z | end 2026-12-16T12:10:58Z rc=1
 the gates' own lines:
    GATE CABINFAR: FAIL (1)
    FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
+
+== H_hurt_cessna172r_2026-11-08_STOPPED: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_hurtprobe.js "$PWD" builds/cessna172r_2026-11-08.json; echo "hurtprobe exit $? (124 = a 40 min limit)" | start 2026-12-16T12:11:01Z | end 2026-12-16T12:11:50Z rc=0
+the gates' own lines:
+      NONE
 
 F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
@@ -54,11 +60,15 @@ index 7f3c61f1b9..698db8763c 100644
      for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
        if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
 
-== F_c172_morningrule: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+== F_c172_morningrule_OOM1: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
 
 == E_c172_895684b41_STOPPED: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
+
+== H_hurt_cessna172r_2026-11-08_STOPPED: its last 4 lines (the whole log is H_hurt_cessna172r_2026-11-08_STOPPED.log):
+   Terminated
+   hurtprobe exit 143 (124 = a 40 min limit)
 
 ==== E_c172 ====
 (still running)
@@ -66,7 +76,10 @@ index 7f3c61f1b9..698db8763c 100644
 ==== E_c172_895684b41_STOPPED ====
 (no gate sections: probe output, see the log)
 
-==== F_c172_morningrule ====
+==== F_c172_morningrule_OOM1 ====
+(no gate sections: probe output, see the log)
+
+==== H_hurt_cessna172r_2026-11-08_STOPPED ====
 (no gate sections: probe output, see the log)
 
 ==== s0_build_e14 ====

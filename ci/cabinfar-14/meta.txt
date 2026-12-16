@@ -1,7 +1,7 @@
 job: cabinfar-14
 sha: 16a265a6863868ce7d7a3f51063399ff90f6ae77 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 
 [E_c172]
 start 2026-12-16T12:09:38Z
@@ -12,10 +12,15 @@ start 2026-12-16T12:03:29Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
 end 2026-12-16T12:09:01Z rc=143
 
-[F_c172_morningrule]
+[F_c172_morningrule_OOM1]
 start 2026-12-16T12:03:29Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
 end 2026-12-16T12:10:58Z rc=1
+
+[H_hurt_cessna172r_2026-11-08_STOPPED]
+start 2026-12-16T12:11:01Z
+cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_hurtprobe.js "$PWD" builds/cessna172r_2026-11-08.json; echo "hurtprobe exit $? (124 = a 40 min limit)"
+end 2026-12-16T12:11:50Z rc=0
 
 [s0_build_e14]
 start 2026-12-16T12:03:19Z

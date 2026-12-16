@@ -13,7 +13,7 @@ end 2026-12-16T12:09:01Z rc=143
 ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
 ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
 
-################ F_c172_morningrule ################
+################ F_c172_morningrule_OOM1 ################
 start 2026-12-16T12:03:29Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
 end 2026-12-16T12:10:58Z rc=1
@@ -22,6 +22,14 @@ ok   C7 cabinFar after the eye is placed, before the render; its material is the
 ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
 FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
 GATE CABINFAR: FAIL (1)
+
+################ H_hurt_cessna172r_2026-11-08_STOPPED ################
+start 2026-12-16T12:11:01Z
+cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_hurtprobe.js "$PWD" builds/cessna172r_2026-11-08.json; echo "hurtprobe exit $? (124 = a 40 min limit)"
+end 2026-12-16T12:11:50Z rc=0
+
+Terminated
+hurtprobe exit 143 (124 = a 40 min limit)
 
 ################ s0_build_e14 ################
 start 2026-12-16T12:03:19Z
