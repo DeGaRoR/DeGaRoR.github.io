@@ -322645,3 +322645,9 @@ TREESHEETS: the rules in node, the page by name, the slider down and back.
 - On hotfix 195 (450540ad2): WORLDRENDER, the gate of reds-35-1, PASS 8 of 8 (box; the old gate was red once there, WORKER-5, the fault reds-35-1 describes); FRAMECOST the same 16 rows as on 194, none higher.
 - The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
 - GATE TREESHEETS takes about 38 minutes on a cloud worker and run_gates cuts it at 1800 s: in a battery it gives no verdict until it is split (the ritual: split, never a bigger timer; asked of World · piers). Run directly it does: node tools/_treesheets_check.js.
+
+## BUILDERS-HANDBOOK-1 (16 Dec 2026, Builder's handbook): THE HANDBOOK ON THE LOADING SCREEN
+
+- 30 looping chapters (01A-12A) that teach design and piloting with the fiche's drawings of official planes: src/viewer/handbook/ (README.md there: the files, approved and open, start/stop/step, size, timers). The boot panel keeps one line (the global bar) while a chapter shows; a picker pages through them; ?handbook=0 turns it off.
+- boot.js gains two hooks (BOOT.onShow / onHide); body.html the #bootHb host; build.js inlines the handbook after boot.js (+43 KB gzipped); GATE MEDIA reads media/handbook/ through BARE_DIRS.
+- New GATE HANDBOOK (core, 0.1 s); --fit runs tools/handbook/hb_fit.js (the real boot screen, 13 sizes, PASS 30 x 13). The claims against the code and the handbooks: tools/handbook/CLAIMS.md (09-12 open with the user; only 12A measured).

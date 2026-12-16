@@ -499,7 +499,9 @@ const MANIFEST = {
     // appended inside #wsUI, scoped entirely under #bpDesk.
     // ...and phone.css (G2102, MOBILE-GARAGE 1): the workshop re-laid for a phone, scoped entirely under html.phone
     // (profile.js sets it on the phone profile only - on the desktop not one of its selectors matches)
-    styles: ['style.css', 'editor.css', 'flight.css', 'controls.css', 'bench.css', 'blueprint.css', 'phone.css'],
+    // ...and handbook/handbook.css (BUILDERS-HANDBOOK-1): the builder's handbook on the loading screen, its classes all .hb-*
+    // and its game rules under #boot / #bootHb
+    styles: ['style.css', 'editor.css', 'flight.css', 'controls.css', 'bench.css', 'blueprint.css', 'phone.css', 'handbook/handbook.css'],
     body: 'body.html',
     // THE LOADING SCREEN (LOADING S1, 2026-09-14): boot.js fills the BOOT slot
     // of body.html - a plain script in BOTH pages (inlined here, a src ref in
@@ -511,6 +513,13 @@ const MANIFEST = {
     // G640: the carousel's cards (window.BOOT_CARDS, data only) ride in the
     // SAME inline block, ahead of boot.js (a second tag in dev.html)
     bootCards: 'boot_cards.js',
+    // BUILDERS-HANDBOOK-1 (2026-12-16): THE BUILDER'S HANDBOOK - the page kit (window.HANDBOOK), its chapters (each file
+    // pushes its own onto window.HANDBOOK_PAGES, in its own scope) and boot_hb.js, which shows one on every loading
+    // screen. Its OWN inline block right after boot.js's (a fault here never touches the boot); a tag each in dev.html.
+    // Its pictures are media/handbook/, fetched only for the chapter on screen (GATE MEDIA reads the pages as manifests)
+    handbook: ['handbook/handbook.js', 'handbook/page01_balance.js', 'handbook/page02_wing.js', 'handbook/page03_tail.js',
+      'handbook/page04_cooling.js', 'handbook/page05_materials.js', 'handbook/page06_wheels.js', 'handbook/page07_body.js',
+      'handbook/page08_fin.js', 'handbook/page09_pilot.js', 'handbook/boot_hb.js'],
     // G1210 (WELCOME): the welcome screen and the device gate - its OWN inline block right after boot.js's (a plain
     // script in both pages): it decides before the vendor, and the island loader waits on its FLYDIY_WELCOME
     welcome: 'welcome.js',
@@ -1093,6 +1102,9 @@ function buildViewer(core) {
   const cardsPath = path.join(VIEW_DIR, V.bootCards);
   const cardsJs = fs.existsSync(cardsPath) ? read(cardsPath) : '';
   if (cardsJs) syntaxCheck(V.bootCards, cardsJs);
+  // BUILDERS-HANDBOOK-1: the handbook's files, read and checked one by one, one inline block in index.html
+  const hbFiles = (V.handbook || []).filter(f => fs.existsSync(path.join(VIEW_DIR, f)));
+  const hbJs = hbFiles.map(f => { const t = read(path.join(VIEW_DIR, f)); syntaxCheck(f, t); return t; });
   const welcomeJs = V.welcome && fs.existsSync(path.join(VIEW_DIR, V.welcome)) ? read(path.join(VIEW_DIR, V.welcome)) : '';
   if (welcomeJs) syntaxCheck(V.welcome, welcomeJs);
   const profileJs = V.profile && fs.existsSync(path.join(VIEW_DIR, V.profile)) ? read(path.join(VIEW_DIR, V.profile)) : '';
@@ -1116,10 +1128,12 @@ function buildViewer(core) {
   const menuMusicArt = menuMusicJs ? `\n<script>window.FLYDIY_MUSIC=${MUSIC_BOOT};\n${menuMusicJs}</script>` : '';
   const menuMusicDev = menuMusicJs ? `\n<script>window.FLYDIY_MUSIC=${MUSIC_BOOT};</script>\n<script src="src/viewer/audio/menu_music.js?v=${sha(menuMusicJs).slice(0, 8)}"></script>` : '';
   const bodyArt = fill(bodyHtml, 'BOOT', BUILD_MARK + `\n<script>\n${namesJs}\n${cardsJs}\n${bootJs}</script>`
+    + (hbJs.length ? `\n<script>\n${hbJs.join('\n')}</script>` : '')
     + (updateJs ? `\n<script>\n${updateJs}</script>` : '') + (profileJs ? `\n<script>\n${profileJs}</script>` : '') + menuMusicArt + (welcomeJs ? `\n<script>\n${welcomeJs}</script>` : ''));
   const bodyDev = fill(bodyHtml, 'BOOT', BUILD_MARK + '\n' + (namesJs ? `<script src="src/core/01_names.js?v=${sha(namesJs).slice(0, 8)}"></script>\n` : '')
     + (cardsJs ? `<script src="src/viewer/${V.bootCards}?v=${sha(cardsJs).slice(0, 8)}"></script>\n` : '')
     + `<script src="src/viewer/${V.boot}?v=${sha(bootJs).slice(0, 8)}"></script>`
+    + hbFiles.map((f, i) => `\n<script src="src/viewer/${f}?v=${sha(hbJs[i]).slice(0, 8)}"></script>`).join('')
     + (updateJs ? `\n<script src="src/viewer/${V.updateNow}?v=${sha(updateJs).slice(0, 8)}"></script>` : '')
     + (profileJs ? `\n<script src="src/viewer/${V.profile}?v=${sha(profileJs).slice(0, 8)}"></script>` : '')
     + menuMusicDev
