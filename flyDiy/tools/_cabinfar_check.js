@@ -17,7 +17,7 @@
 //   C6 BACK TO THE CHASE: the first frame after the cockpit is simple again, the same draw count as before.
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
 //   C8 THE OPTION, on a held world, 48 frames each and twice over: 'full' draws OFF's count of the same frames, 'simple' saves
-//      what the chase saved, and the shadow pass is OFF's.
+//      what the chase saved; a frame with every sun map drawn has OFF's shadow draws, and the cabin asks for no redraw.
 //   C14 WHEN IT IS MADE: under the roll-out's screen. C15: the doors' handles and the backs of the open sheets are in it.
 //   C9 WHAT IT HOLDS: a dash picture, the low seats, and a control mesh for the pedals, throttle and stick or yoke.
 //   C13 THE CONTROLS MOVE in the one mesh: a control turned by its group lands within 2 mm of that group's matrix; one that
@@ -76,12 +76,16 @@ async function page(build, mode, out) {
   // the option, on one HELD world: simple, full, simple, full, 48 frames each (the shadow maps are redrawn in turn); OFF counts
   // the same frames, so every figure has its own moment's twin
   const hold = async on => { if (!!W.FLYDIY_HELD !== on) W.document.getElementById('bPause').click(); await P.frames(6); return !!W.FLYDIY_HELD === on; };
-  // (the chase settled first: on the way back from the cockpit the full cabin's parts leave the picture one by one. And each
-  // window starts on a near-map redraw: a switch is one, rightly - a caster shown or hidden - and starts shadow_near's 2 s
-  // clock again on ON alone, so the windows caught different shares of it)
-  FP.camSettle(); await P.frames(60); const redraw = () => { if (W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE) W.SHADOW_NEAR.CACHE.at = -1e9; };
+  // (the chase settled first: on the way back from the cockpit the full cabin's parts leave the picture one by one.) The
+  // shadow pass is compared on ONE frame a window with every sun map drawn - the near map asked for, the far map's cadence
+  // at 1: how OFTEN the near map is redrawn over 48 frames differed by one either way between the two pages, so it is
+  // judged by its reasons (shadow_near CACHE.stat.whys, printed): none may be the aeroplane's own that OFF does not have
+  FP.camSettle(); await P.frames(60); const CA = W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE, SR = W.SHADOW_RATE;
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); redraw(); const c = await count(48); rec.held.push({ f, main: c.main, shadow: c.shadow, cast: c.cast, far: farShown() }); }
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {};
+    if (CA) for (const k in CA.stat.whys) if (CA.stat.whys[k] !== (w0[k] || 0)) why[k] = CA.stat.whys[k] - (w0[k] || 0);
+    const every = SR && SR.every; if (SR) SR.every = 1; if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every;
+    rec.held.push({ f, main: c.main, shadow: one.shadow, cast: one.cast, why, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
   if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
   rec.heldOk = (await hold(false)) && rec.heldOk;
   // the doors' handles this card has as controls (the Cessna's have none: its doors are not the player's)
@@ -163,8 +167,8 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
     check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
     { const H = a.held || [], G = o.held || [], save = o.chase.main - a.chase.main;
-      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.shadow === G[i].shadow && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && G[i].main - h.main === save));
-      check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, the shadow pass the same, over 48 frames each, twice', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-')).join(', ')); }
+      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && G[i].main - h.main === save));
+      check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, over 48 frames each, twice; a frame with every sun map drawn has OFF\'s shadow draws, and the aeroplane asks for no redraw OFF does not', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-') + ' redraws ' + JSON.stringify(h.why) + ' / ' + JSON.stringify(G[i] ? G[i].why : null) + (h.asked ? '' : ' NOT DRAWN')).join(', ')); }
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && /pedal/.test(I.controls) && /throttle/.test(I.controls) && /stick|yoke|wheel/i.test(I.controls), 'a dash picture, the low seats, the pedals, the throttle and the stick or yoke', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, controls ' + (I.controls || []).join(' ') + ' (' + I.ctlVerts + ' vertices), made in ' + I.ms + ' ms');
     doorCards += (a.doors || []).length ? 1 : 0;
     check('C15 ' + tag, Array.isArray(a.doors) && a.doors.every(d => (I.fixed || []).includes(d)) && I.backTris > 0, 'every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors\' gaps)', 'the card\'s: ' + ((a.doors || []).join(' ') || 'none') + '; at rest: ' + (I.fixed || []).join(' ') + ', back triangles ' + I.backTris);
