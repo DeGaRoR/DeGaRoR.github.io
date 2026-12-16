@@ -1,0 +1,2 @@
+fly_cub_w17: STOPPED mid-flight by WORKER-4 on the owner's ask (Pilot ~10:00Z: pilot-circ-new goes first, the rest of bowl8 dropped); partial log fly_cub_w17_partial_stopped.log
+fly_cub_mn_day, finalclear: DROPPED by the owner (Pilot ~10:00Z), not run
