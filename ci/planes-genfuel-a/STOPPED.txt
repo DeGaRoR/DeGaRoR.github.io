@@ -1,2 +1,28 @@
 planes-genfuel-a: STOPPED at 11:26:39Z after 23 min (4 of 36 gate jobs done) so that pilot-set (* Pilot; the ready waits on it, by 14:00Z) could run; NO VERDICT (stopped). The partial log is run_stopped_1126.log. It reruns WHOLE after pl-hullover-1.
-planes-genfuel-a: STOPPED AGAIN at 13:48:38Z after 52 min (10 of 36 gate jobs done) for pilot-bowl-final-alti2 (* Pilot, urgent: fix 2 waits on it, by 14:10Z; 4 shards side by side need the 4 cores); NO VERDICT (stopped); partial log run_stopped_1322.log; it reruns WHOLE after it.
+planes-genfuel-a: STOPPED AGAIN at 13:48:38Z after 78 min (30 of 36 gate jobs done; I first wrote 10 of 36, which was wrong: that was the count at 13:19) for pilot-bowl-final-alti2 (* Pilot, urgent: fix 2 waits on it, by 14:10Z; 4 shards side by side need the 4 cores); NO VERDICT (stopped); partial log run_stopped_1322.log; it does NOT rerun whole: the 15 gates with all their GATE lines in run_stopped_1322.log keep those verdicts, and only the other 12 are run after it.
+
+GATE lines in run_stopped_1322.log (the 15 complete gates keep these verdicts):
+  GATE GLIDE: PASS
+  GATE GLIDE: PASS
+  GATE GLIDE: PASS
+  GATE GLIDE: PASS
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE SLOPE: FAIL (3)
+  GATE MONOWHEEL: PASS
+  GATE LIGHTWING: PASS
+  GATE RODROW: PASS
+  GATE ULTRALIGHT: PASS
+  GATE ENGINELESS: PASS
+  GATE WATERTANK: PASS
+  GATE SAILPLANE: PASS
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+  GATE TRAILER: PASS
+  GATE DEFAULT: PASS
+  GATE WEIGHT: PASS
+  GATE DRAG: PASS
+the rest, run after: GENFUEL,NEWPLANE,NEWPLANE-BUILDS,DESIGNCHECK,JOINPARITY,SPECFIX,TANKMOUNT,COOL,NACLAG,RETRACT,BUILT,COMMITHYGIENE
