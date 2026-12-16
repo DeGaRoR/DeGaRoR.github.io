@@ -82,7 +82,12 @@ async function page(build, mode, out) {
   rec.info = W.CABIN_FAR ? W.CABIN_FAR.stats(m) : null; rec.farChase = farShown();
   rec.dash = W.CABIN_FAR ? dashSeen(THREE, m) : null;
   // 90 frames on, a glass mark put on with the gauges hidden
-  await P.frames(30); rec.mark = W.FLYDIY_GLASS_TEST ? W.FLYDIY_GLASS_TEST(1) : 'no hook'; await P.frames(60);
+  // (the block is read as the mark goes on, and again from the cockpit: a game whose damage record moves between the two makes its
+  // marks again and drops a test one - the PC-6, 16 Dec, with the option on and off alike - so the two records are printed)
+  const U = W.AEROSKIN && W.AEROSKIN.aeroSharedU ? W.AEROSKIN.aeroSharedU(THREE) : null;
+  const crack = () => U ? ['uCrackN', 'uCrackP', 'uCrackQ'].map(k => { const v = U[k] && U[k].value; return k + '=' + (v == null ? '-' : Array.isArray(v) ? v.map(x => x && x.toArray ? x.toArray().join(',') : x).join(';') : v.toArray ? v.toArray().join(',') : String(v)); }).join(' ') : 'no block';
+  const dmgSig = () => { const D = W.FLYDIY_DMG_STATE ? W.FLYDIY_DMG_STATE() : null; return D ? D.br.length + ' broken, yields:dents ' + D.sS : 'no record'; };
+  await P.frames(30); rec.mark = W.FLYDIY_GLASS_TEST ? W.FLYDIY_GLASS_TEST(1) : 'no hook'; rec.crackPut = crack(); rec.dmgPut = dmgSig(); await P.frames(60);
   rec.poseChase = pose();
   // the cockpit: its first frame, draw by draw
   FP.camMode('cockpit');
@@ -90,8 +95,7 @@ async function page(build, mode, out) {
   rec.farCockpit = farShown();
   rec.cockpit5 = await count(5);
   rec.poseCockpit = pose();
-  const U = W.AEROSKIN && W.AEROSKIN.aeroSharedU ? W.AEROSKIN.aeroSharedU(THREE) : null;
-  rec.crack = U ? ['uCrackN', 'uCrackP', 'uCrackQ'].map(k => { const v = U[k] && U[k].value; return k + '=' + (v == null ? '-' : Array.isArray(v) ? v.map(x => x && x.toArray ? x.toArray().join(',') : x).join(';') : v.toArray ? v.toArray().join(',') : String(v)); }).join(' ') : 'no block';
+  rec.crack = crack(); rec.dmgLate = dmgSig();
   // back to the chase
   FP.camMode('chase');
   rec.back1 = await count(1); rec.back1.culled = culled(); rec.farBack = farShown();
@@ -187,8 +191,8 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C3 ' + tag, same && a.farCockpit === 0 && a.cockpit5.main === o.cockpit5.main && a.cockpit5.shadow === o.cockpit5.shadow, 'the cockpit\'s FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts', 'first frame ' + a.cockpit1.keys.length + ' / ' + o.cockpit1.keys.length + (firstDiff ? ', ' + firstDiff : '') + '; 5 frames main ' + a.cockpit5.main + ' / ' + o.cockpit5.main);
     check('C4 ' + tag, a.poseChase === o.poseChase && a.poseCockpit === o.poseCockpit && a.poseChase.length > 0, 'every gauge\'s pose is OFF\'s to the bit after the simple frames and in the cockpit');
     check('C17 ' + tag, !!a.dash && a.dash.dials >= 5 && a.dash.seen === a.dash.dials, 'the dash is there: a ray from the pilot\'s side at each dial meets the simple cabin\'s mesh where the dial stands', a.dash ? a.dash.seen + ' of ' + a.dash.dials + (a.dash.miss.length ? ', missed by ' + a.dash.miss.join(' ') : '') : 'no simple cabin');
-    const placed = r => !!(r.mark && Number.isInteger(r.mark.at)) && /uCrackN=1 /.test(r.crack);   // (the hook returns the mark it placed, null with no glazing)
-    check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
+    const placed = r => !!(r.mark && Number.isInteger(r.mark.at)) && /uCrackN=1 /.test(r.crackPut);   // (the hook returns the mark it placed, null with no glazing)
+    check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crackPut === o.crackPut && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crackPut).slice(0, 110) + ', from the cockpit ' + String(a.crack).slice(0, 9) + ' (' + a.dmgPut + ' -> ' + a.dmgLate + '; OFF ' + o.dmgPut + ' -> ' + o.dmgLate + ')' + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crackPut === a.crackPut && o.crack === a.crack ? 'the same blocks' : String(o.crackPut).slice(0, 300) + ' | ' + String(o.crack).slice(0, 300)));
     check('C6 ' + tag, o.back1.main + o.back1.culled - a.back1.main === save && a.farBack === 1, 'the first chase frame after the cockpit is simple again', 'OFF + its culled gauges - ON ' + (o.back1.main + o.back1.culled - a.back1.main) + ' (was ' + save + '), culled in OFF ' + o.back1.culled + ' (was ' + o.chase.culled + ')');
     { const H = a.held || [], G = o.held || [];
       const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && Math.abs(G[i].main + G[i].culled - h.main - save) < 1e-6));   // (means over 48 frames: one draw in one frame is 0.02, a rounding of the sum 1e-13)
