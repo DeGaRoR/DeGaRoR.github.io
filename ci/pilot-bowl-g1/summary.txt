@@ -1,10 +1,12 @@
-pilot-bowl-g1 (* Pilot): step 1: FINALCLEAR,ONEWAYLAND,PILOT,STORY
+pilot-bowl-g1 (* Pilot): step 2: DESTTO
 ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69, built here (node flyDiy/tools/build.js: exit 0), never committed; no master side, as asked
 the reference for NEW/GONE: the b side of pilot-least-h1 (mine; FINALCLEAR from pilot-least-h3), all on c727813c3424f54ce4b9fddcb19b20e003317c57; rows compared word for word, a gate at a time
 verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
 
 ## step 1 gates: FINALCLEAR ONEWAYLAND PILOT STORY
 ## step 1: 434 s, ===== EXIT 1 2026-12-16T10:17:13Z
+## step 2 gates: DESTTO
+## step 2: 1662 s, ===== EXIT 1 2026-12-16T10:44:58Z
 
 == step 1: ===== 2026-12-16T10:09:59Z (flyDiy/..) node flyDiy/tools/run_gates.js --no-build --verbose --only=FINALCLEAR,ONEWAYLAND,PILOT,STORY -> ===== EXIT 1 2026-12-16T10:17:13Z
   GATE PILOT: PASS
@@ -30,3 +32,9 @@ verdicts from GATE lines only (a sharded gate by all its shards); no GATE line =
   ONEWAYLAND: 0 FAIL row(s) now, 0 in the reference; the same word for word: 0; NEW 0; GONE 0   [reference: pilot-least-h1 b (ONEWAYLAND.log)]
   PILOT: 0 FAIL row(s) now, 0 in the reference; the same word for word: 0; NEW 0; GONE 0   [reference: pilot-least-h1 b (PILOT.log)]
   STORY: 0 FAIL row(s) now, 0 in the reference; the same word for word: 0; NEW 0; GONE 0   [reference: pilot-least-h1 b (STORY.log)]
+
+== step 2: ===== 2026-12-16T10:17:16Z (flyDiy/..) node flyDiy/tools/run_gates.js --no-build --verbose --only=DESTTO -> ===== EXIT 1 2026-12-16T10:44:58Z
+  GATE DESTTO: PASS
+  GATE DESTTO: FAIL
+  GATE DESTTO: PASS
+  DESTTO: 1 FAIL row(s) now, 1 in the reference; the same word for word: 1; NEW 0; GONE 0   [reference: pilot-least-h1 b (DESTTO.log)]

@@ -1,2 +1,4 @@
 ## step 1 gates: FINALCLEAR ONEWAYLAND PILOT STORY
 ## step 1: 434 s, ===== EXIT 1 2026-12-16T10:17:13Z
+## step 2 gates: DESTTO
+## step 2: 1662 s, ===== EXIT 1 2026-12-16T10:44:58Z
