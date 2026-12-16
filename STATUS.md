@@ -1,6 +1,6 @@
-2026-12-16T03:59:45Z
-RUNNING: RUNNING: rockdraw-2 since 03:59Z (census classic, then new)
-QUEUE PLACES: QUEUE PLACES: 1 pavmem-1 / 2 cabinfar-7 steps 1-2 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 cabinfar-7 steps 3-4
+2026-12-16T04:09:38Z
+RUNNING: RUNNING: pavmem-1 since 04:08Z (retro, then retro full, then gamer; alone)
+QUEUE PLACES: QUEUE PLACES: 1 cabinfar-7 steps 1-2 / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -44,3 +44,4 @@ cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (1
 - rockdraw-1 (d9c692fc7): classic exit 0 / new exit 0; stand draws.main 1044 / 1045
 - cabinfar-6 (9567db6b8): step 1 CABINFAR FAIL (2), C8 x2; steps 2-4 dropped (-> cabinfar-7)
 - pl-impshare-fc2 (74d54b067): FRAMECOST FAIL (16) = hotfix 185's rows; IMPSHARE PASS
+- rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
