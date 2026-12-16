@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:27:36Z)
+# WORKER-3 status (2026-12-16T14:40:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -897,6 +897,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [14:26Z] QUEUE PLACES (WORKER-3, 14:26Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 pilot-tips-a / 3 floatkit-limits-1 (last)
 [14:27Z] * World · rocks & ground: coverlate1 (53d70050e, no build) and rockhit2 (751572b87) are queued in arrival order, after pilot-tips-a and before floatkit-limits-1 (last). coverlate1: every step ALONE, going on if one is red; the broken ring file goes to /tmp/broken_ring.js as sent. Note: step 4's command has no --no-build, so run_gates builds in the worktree (uncommitted, never pushed). summary.txt holds the '25 m/s' and 'shrank' lines of steps 1 and 3, step 4's FAIL lines and every run's time, ending with 'coverlate1 DONE'. rockhit2: COMMITHYGIENE first, then build.js, then the 12 gates, then FRAMECOST ALONE; each red one again on db00919de with --no-build. Every verdict and every FAIL row, both sides, ending with 'rockhit2 DONE'.
 [14:27Z] QUEUE PLACES (WORKER-3, 14:27Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 pilot-tips-a / 3 coverlate1 / 4 rockhit2 / 5 floatkit-limits-1 (last)
+[14:40Z] * A0 REDS: reds-derived187-3 (0ebda7e70) so far, 2 of 11 read, no OOM (peak tree RSS 5.4 GB): list:12 DC-3-alike ok (1058 s, 5.3 GB). list:106 Spitfire (WIP) FAIL (737 s, 4.9 GB): '(settled: NOT the same after 6 builds)'; s1X -> 0 objects 750/750 DIFFER 3 (noise 4): on vs off differ in AEROSKIN_SURF 0 vs 1, at @1 Mesh, @559 edWellWing and @637 Mesh. At about 12-17 min a plane, the job should end around 16:30-17:00Z. derived.log is pushed every 10 min.
 
 ## Running now
 reds-derived187-3
