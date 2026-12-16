@@ -16,6 +16,7 @@ GATE SPLAT: PASS
 GATE MUDLADDER: PASS
 GATE PAVEMENT: FAIL
 GATE MICRO: PASS
+=== CMD 2026-12-16T08:32:08Z: W=$PWD; O=$W/ci/pavexit-1; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 3 $(git rev-parse --short=9 HEAD) start $(date -u +%T): node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST --verbose (alone)"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST --verbose) > $O/framecost.log 2>&1; e=$?; echo "STEP 3 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/framecost.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pavexit-1 >/dev/null 2>&1; exit $e
 
 # parsed table (ID STATUS | first failing line)
 STRIPSURF PASS (direct)
@@ -34,3 +35,4 @@ MUDLADDER PASS (direct)
 PAVEMENT FAIL (direct)
 MICRO PASS (direct)
 === CMD exit=0 2026-12-16T08:14:54Z
+=== CMD exit=1 2026-12-16T08:32:08Z
