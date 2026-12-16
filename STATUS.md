@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T15:23:42Z)
+# WORKER-3 status (2026-12-16T15:34:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -901,6 +901,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [15:21Z] * A0 REDS: reds-derived187-3 DONE (0ebda7e70, alone, 76 min, peak tree RSS 5.4 GB, no OOM): GATE DERIVED: FAIL. 10 of 11 ok (list:12, 10, 9, 25, 17, 102, 50, 47, 110, 54). 1 FAIL: list:106 Spitfire (WIP), its build NOT settled after 6 builds; s1X -> 0 DIFFER 3 in AEROSKIN_SURF 0/1 (@1 Mesh, @559 edWellWing, @637 Mesh). All in ci/reds-derived187-3/ (derived.log, peak.txt, summary.txt).
 [15:21Z] QUEUE PLACES (WORKER-3, 15:21Z): running planes-lim1a-rows / 1 pilot-tips-a / 2 coverlate1 / 3 rockhit2 / 4 floatkit-limits-1 (last)
 [15:23Z] * Planes: planes-lim1a-rows started 15:21Z. Step 1 as sent ('node tools/_scratch_dc3why.js . <out>', the same for cardfig) failed at once on both sides, exit 1, 'Cannot find module tools/flight_core.js' / 'tools/_bake_joined.js'. The scripts do path.join(root,'tools'), and with root '.' that gives 'tools/x.js', which require() reads as a package name. So step 1 runs again with the same root given absolute (<side>/flyDiy), one process at a time beside step 2 (you allowed two at a time except step 4). The logs are s1b_*.log; the first, a dc3, exits 0. The JSON pairs come from that rerun, and the s1_* logs show the failing runs as sent. Step 2 (m STOL) is running.
+[15:34Z] * Planes: planes-lim1a-rows. Step 1 rerun (absolute root), all 4 exit 0. dc3: 9 of 27 keys differ a vs m: mass 9928.9 vs 9856.3, cgX 4.858 vs 4.816, margin 0.146 vs 0.156; led.fuselage 1336.03 vs 1272.97, the biggest move. fig: 65 of 105 keys differ, e.g. caravan margin 3.38 vs 4.73, beaver tailArm 6.917 vs 6.5, c172 cabH 1.51 vs 1.45. The JSONs are in summary.txt. Step 2, m _stol_check.js: GATE STOL PASS, exit 0. Step 3 (arch --only=caravan) running.
 
 ## Running now
 planes-lim1a-rows
