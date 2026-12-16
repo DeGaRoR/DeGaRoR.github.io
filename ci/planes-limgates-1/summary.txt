@@ -9,7 +9,7 @@ BUILD        | PASS                               | -
 DEFAULT      | PASS                               | -
 DRAG         | PASS                               | -
 WEIGHT       | FAIL (1)                           | -
-DERIVED      | NO VERDICT (no GATE line)          | -
+DERIVED      | NO VERDICT (killed: exit code null) | -
 ROUNDTRIP    | FAIL (14)                          | -
 REALBAND     | (not run yet)                      | -
 CARDS        | (not run yet)                      | -
@@ -42,7 +42,7 @@ cuts and exits:
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 --- WEIGHT: FAIL (1)
     FAIL   beaver: the gear is 2-9 % of the design gross — 2.0 %
---- DERIVED: NO VERDICT (no GATE line)
+--- DERIVED: NO VERDICT (killed: exit code null)
 --- ROUNDTRIP: FAIL (14)
     FAIL cub: the page booted and made its five trips  (exit null: )
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
@@ -89,3 +89,7 @@ cuts and exits:
 --- DERIVED
   | === DERIVED ===
   | GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  |   == list:1 Piper Cub  (boot)  derived reads on: none
+  |      neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (219 s)
+  |   list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
+  | (exit code null)
