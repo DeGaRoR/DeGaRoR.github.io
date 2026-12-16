@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-16 16:20Z
+# WORKER-2 status, 2026-12-16 16:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-genfuel-land**, started 16:08Z: planes-genfuel-land: r SNOWFLY in (1 PASS); planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT); each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2
-- **pilot-taxi-fix-0**, started 16:19Z
+- **planes-genfuel-land**, started 16:08Z: planes-genfuel-land: m SNOWFLY in (1 PASS); planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT); each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2
+- **pilot-taxi-fix-0**, started 16:19Z: PARTIAL pilot-taxi-fix-0: STOPPED 16:48:18 at Pilot's word, replaced by pilot-taxi-fix2-0 (a175449bc); the rest dropped; pilot-taxi-fix-0: 4 taxis begun-and-logged, 4 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70:
+- **pilot-taxi-fix2-0**, started 16:48Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -460,6 +461,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - cabinfar-18 DONE 16:08 (6165c2147), well inside 16:45Z: all 7 gates PASS on 37bd50b09 (built locally, not pushed), so no master reruns. planes-genfuel-land STARTED 16:08.
 - pilot-taxi-fix-0 STARTED 16:18 in the side lane (built first, the fix is in sources only), beside planes-genfuel-land; pilot-taxi-live-0 next in the same lane. Partial push every 15 min.
 - pilot-taxi-fix-0 RESTARTED 16:19:53 (10-min PARTIAL pushes, DONE when whole, stop at 22:00Z per Pilot). Ignore its commit 1224c2d14 "(done)": that was the first start being stopped (0 taxis), not a result.
+- pilot-taxi-fix-0 STOPPED 16:48 at Pilot's word (4 RESULT lines; PARTIAL 6ac53427a). pilot-taxi-fix2-0 (a175449bc) STARTED 16:48 in its place; pilot-taxi-live-0 next; same 10-min PARTIAL pushes and 22:00Z stop.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
