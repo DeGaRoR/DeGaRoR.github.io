@@ -1,0 +1,14 @@
+commit 01d0c91f9accb4ef765aee0fc2293ba35b573508
+Author: Claude <noreply@anthropic.com>
+Date:   Wed Dec 16 15:53:52 2026 +0000
+
+    cabinfar-18: rebuild (built)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01RorUqEtpXnhcRa5RrNeLNQ
+
+ flyDiy/dev.html     |  13 +-
+ flyDiy/index.html   | 494 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ flyDiy/sw.js        |   2 +-
+ flyDiy/version.json |   2 +-
+ 4 files changed, 498 insertions(+), 13 deletions(-)

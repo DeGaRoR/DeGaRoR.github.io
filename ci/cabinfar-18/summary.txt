@@ -1,1 +1,17 @@
-QUEUED cabinfar-18 at 15:20Z, now on 37bd50b09 (replaces 1f62f4f99 at your word; nothing had run, so every gate runs on the new SHA). WORKER-2 is running planes-genfuel-m (11 of 36 at 15:20Z); cabinfar-18 comes right after it, ahead of everything else. Expected start about 16:10Z, end about 16:35Z, inside 16:45Z. Nothing run yet.
+cabinfar-18: side b in; red or no verdict: none
+cabinfar-18 (* Planes · fleet fixes): ref 37bd50b098e39b7451614eb67373aa2a87d4f9ce (claude/planes-cabinfar-195src), node flyDiy/tools/build.js: exit 0, build id df35b2168619 (build_id.txt)
+the built files committed LOCALLY apart, never pushed: 01d0c91f9accb4ef765aee0fc2293ba35b573508 (commit exit 0; git show --stat in built_commit.txt)
+gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GFX,GAUGECULL,HULLOVER,BOOT,UISMOKE,BUILT,COMMITHYGIENE (with --verbose for the rows); a red gate again on plain master 1a8bb5e859f9a641ca908bbd62062ccc42a54c41 (not rebuilt)
+verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
+
+gate           37bd50b09 (built)              master 1a8bb5e85
+GFX            1 PASS                         -                             
+GAUGECULL      1 PASS                         -                             
+HULLOVER       1 PASS                         -                             
+BOOT           1 PASS                         -                             
+UISMOKE        1 PASS                         -                             
+BUILT          1 PASS                         -                             
+COMMITHYGIENE  1 PASS                         -                             
+
+== b.log: ===== 2026-12-16T15:53:52Z in /workspace/wt (01d0c91f9): node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GFX,GAUGECULL,HULLOVER,BOOT,UISMOKE,BUILT,COM -> ===== EXIT 0 2026-12-16T16:08:11Z
+  FAIL rows, word for word:
