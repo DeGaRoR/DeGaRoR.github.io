@@ -10,3 +10,4 @@ classic.json was still empty (0 bytes). The partial classic.err (15691 bytes whe
 ==== census ====
 (no gate sections: probe output, see the log)
 
+rockdraw-3 DONE (stopped, replaced by rockdraw-4)
