@@ -1,0 +1,9 @@
+job: pilot-finals
+sha: 
+start: 2026-12-16T03:44:15+00:00
+end: 2026-12-16T03:57:36Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root) node flyDiy/tools/build.js ; (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js <args> > ci/pilot-finals/<log> 2>&1 for: ground w11 -> ground.log ; sweep cub,c172,jodel,stol -> sweep.log ; fly cub HOME w11 -> fly_cub.log. One after the other, not in two lanes (one light node process beside a heavy job: A0's rule); pilot-alti2 ran between sweep and fly cub, pilot-finals2, pilot-bowl, pilot-alti3, pilot-alti4 after fly cub. 'fly c172 HOME w11' NOT RUN: dropped by the owner before it started (Pilot ~04:23Z; pilot-bowl1 flies c172 to w11 on 92c211010). 'fly stol HOME w11' NOT RUN: dropped by the owner (Pilot ~04:00Z). Each log pushed as it ended.
