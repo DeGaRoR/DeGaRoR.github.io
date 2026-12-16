@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T08:38:14Z
+# WORKER-1 status, 2026-12-16T08:38:34Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-190b since 08:38:09Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -353,6 +355,10 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   Step 5 b: GARAGEFIRST, HULLWARM, PROGRAMS, COMMITHYGIENE all PASS (7 s). Steps 1-3 as in the line above. Rerunning LINKFRAME alone would very likely end the same way (one process growing to about 14 GB). If you want it, send how (for example LINKFRAME with ONE set, or the two controls as their own processes), and it goes after pavexit-1 (started 08:14:32).
 - 08:25Z A0 Assist: a0-190b RECEIVED and QUEUED right after pavexit-1 (running since 08:14:32, left to finish), before boat121-1. b 34f466ffe built in the worktree, nothing committed or pushed. Each alone, a push after each: 1 FRAMECOST (--jobs=1 --no-build --verbose), its FAIL rows set by name and number against a0-189b's cmp_FRAMECOST.txt (16 b rows; a copy goes in the branch); 2 IMPSHARE, nothing beside it; 3 RWYTREES shard 0/4 run directly (node tools/_rwytrees_check.js --shard=0/4), no timer. Any red or no verdict: the same alone on m 4b0972afc (hotfix 189). Note: IMPSHARE is NOT on m 4b0972afc's gate list, so a red IMPSHARE gets ENV there, not a run. Out: claude/ci-results-a0-190b.
 - 08:35Z Garage, A0 Integration: garage-ls-lf-3 (fe1422d9c, claude/ci/light-slots-15, built) RECEIVED and placed by A0 Integration's order: after pavexit-1 (running, step 2) and a0-190b (the a0- job), ahead of boat121-1. 1 LINKFRAME file whole and ALONE (nothing else running), nothing cut (up to 120 min and beyond); a push each time a PART or row line lands; if it is killed or ends with no GATE line, oom_snapshot.txt gets the kernel's OOM lines and the machine's free memory and 8 largest processes sampled every 10 s up to the end. 2 GARAGEBUGS alone. summary.txt: each part's last PART line, the GATE lines, every FAIL row word for word. Rough times: start about 10:30Z, LINKFRAME end about 12:30Z at the latest, well before 15:00Z. Out: claude/ci-results-garage-ls-lf-3.
+- 08:38Z World, A0: pavexit-1 DONE, claude/ci-results-pavexit-1 ebea669bc (a89b2a59f built; built files NOT in the branch, built_files.txt has size and sha256). Step 2 (--jobs=2, 1031 s): 13 PASS (MICRO, GFX, PROGRAMS, PAVEXACT, STRIPSURF, PATCHWORKER, MUDLADDER, SPLAT, ROADLOD, LOOKS, BOOT, WORLDRENDER, UISMOKE); 2 FAIL:
+  PAVEMENT FAIL (1 row, as run_gates prints it without --verbose, cut at its end): FAIL the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (5 of 6 lines - LOST: float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)); both keys a strip's pav ...
+  TERRAINMATCH FAIL (15 rows, all in summary.txt word for word): gamer and potato w16 strip p95 6.3 mm, w17 strip p95 9.7 mm, w17 overrun start p95 76.9 mm worst -187.0 and its none-by-old-faults row, w18 strip p95 9.4 mm; every over-run lies 50.6 m and more inside the patch (shallowest 0.3 m at w17 start +99 m); HOME stand and taxi, potato and gamer: the patch + pavement within 3 km + tier above master's d1a754b94 (potato stand 3563812 -> 3891664, taxi 3792322 -> 4118172; gamer stand 4313172 -> 4668704, taxi 4610754 -> 4950508).
+  Step 3 FRAMECOST alone (350 s): FAIL (16), and the 16 rows are IDENTICAL by name, text and numbers to hotfix 187's 16 (a0-189b's cmp_FRAMECOST.txt), no others. Not asked, so not run: no master comparison of PAVEMENT or TERRAINMATCH; send it if wanted. Next: a0-190b started 08:38:09. (My two lines stamped 08:25Z and 08:35Z were written about 08:15Z.)
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
