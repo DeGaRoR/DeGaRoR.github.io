@@ -183,12 +183,12 @@ GATE GFX
   ok   no row says anything in title= (R17: nothing hover-only)
   ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
   ok   no career saved: no Continue, no Careers... row
-  ok   New career (none saved): FLYDIY_MODE career, a new id cmxpylnka named "your career", listed and the last; no fresh flag
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxpz2klw named "your career", listed and the last; no fresh flag
   ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
   ok   the fresh flag retired (cleared), no .prev backup made
   ok   Continue: the career 'main', its document untouched
   ok   New career says it starts beside the others (no backup, nothing replaced)
-  ok   New career over a saved one: a NEW id (cmxpylnke), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   New career over a saved one: a NEW id (cmxpz2km1), "your career 2", the old document byte for byte (app.js writes the new one)
   ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
   ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
   ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
