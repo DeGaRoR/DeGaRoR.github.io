@@ -8,3 +8,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plim1arows.sh
 out: claude/ci-results-planes-lim1a-rows (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-16T16:40:33Z

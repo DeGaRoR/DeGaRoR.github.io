@@ -1,0 +1,436 @@
+planes-lim1a-rows (* Planes). a = 473fde8af3d7aedd0243ac370e26a591b62b014a (build.js first, not committed), m = 1d143f107cad0caab79d64fc634f3428f5069f21 (as it is). Each line from that side's flyDiy/, one process at a time. Verdicts from GATE lines only.
+grep -c clampAuto tools/flight_core.js: a 6  m 
+
+== exit codes and GATE lines, one log per line:
+  s1_a_dc3: s1_a_dc3 exit 1 (15:22:03) | 
+  s1_a_fig: s1_a_fig exit 1 (15:22:03) | 
+  s1_m_dc3: s1_m_dc3 exit 1 (15:22:03) | 
+  s1_m_fig: s1_m_fig exit 1 (15:22:03) | 
+  s2_m_stol: s2_m_stol exit 0 (15:34:25) | GATE STOL: PASS
+  s3_a_arch: s3_a_arch exit 1 (15:41:05) | GATE ARCHETYPES: FAIL (2)
+  s3_m_arch: s3_m_arch exit 1 (15:47:21) | GATE ARCHETYPES: FAIL (2)
+  s4_a_hitbox: s4_a_hitbox exit 0 (15:54:37) | GATE HITBOX: PASS
+  s4_m_hitbox: s4_m_hitbox exit 0 (16:01:30) | GATE HITBOX: PASS
+  s5_m_takeoff: s5_m_takeoff exit 1 (16:12:05) | GATE TAKEOFF: FAIL
+  s6_a_samebits: s6_a_samebits exit 0 (16:40:22) | 
+  stol_new.json.gz: copied from a's tools/fixtures/stol_baseline.json.gz after the capture (82383 bytes, sha256 040447a216055aa9); never committed
+
+== every FAIL row word for word:
+--- s3_a_arch
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+--- s3_m_arch
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+--- s5_m_takeoff
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+== step 1 JSON pairs:
+--- dc3_a.json
+  {
+   "file": "builds/candidates/dc3_2026-10.json",
+   "mass": 9928.878644238626,
+   "cgX": 4.858274306443117,
+   "margin": 0.1459625744127246,
+   "tailArm": 17.152,
+   "cabH": 2.5767428265398715,
+   "hX": 16.339801534448245,
+   "vX": 15.338603428975395,
+   "prof": null,
+   "landWeight": 42.07456801309217,
+   "led": {
+    "fuselage": [
+     1336.03,
+     null
+    ],
+    "engines": [
+     1814.2,
+     null
+    ],
+    "wings": [
+     1740.27,
+     null
+    ],
+    "bracing": [
+     251.28,
+     null
+    ],
+    "tail": [
+     307.78,
+     null
+    ],
+    "gear": [
+     755.18,
+     null
+    ],
+    "fillet": [
+     13.74,
+     null
+    ],
+    "cabin": [
+     160,
+     null
+    ],
+    "vessel": [
+     64.64,
+     null
+    ],
+    "fuel": [
+     2239.2,
+     null
+    ],
+    "panel": [
+     8.3,
+     null
+    ],
+    "elec": [
+     22.95,
+     null
+    ],
+    "avionics": [
+     3.3,
+     null
+    ],
+    "outfit": [
+     287.21,
+     null
+    ],
+    "furnish": [
+     841.37,
+     null
+    ],
+    "paint": [
+     43.44,
+     null
+    ],
+    "cargo": [
+     40,
+     null
+    ]
+   }
+  }--- dc3_m.json
+  {
+   "file": "builds/candidates/dc3_2026-10.json",
+   "mass": 9856.32370640402,
+   "cgX": 4.815579817052706,
+   "margin": 0.15627880035590846,
+   "tailArm": 17.152,
+   "cabH": 2.5767428265398715,
+   "hX": 16.339801534448245,
+   "vX": 15.338603428975395,
+   "prof": null,
+   "landWeight": 41.8844651337005,
+   "led": {
+    "fuselage": [
+     1272.97,
+     null
+    ],
+    "engines": [
+     1814.2,
+     null
+    ],
+    "wings": [
+     1740.27,
+     null
+    ],
+    "bracing": [
+     251.28,
+     null
+    ],
+    "tail": [
+     307.02,
+     null
+    ],
+    "gear": [
+     751.16,
+     null
+    ],
+    "fillet": [
+     13.74,
+     null
+    ],
+    "cabin": [
+     160,
+     null
+    ],
+    "vessel": [
+     64.64,
+     null
+    ],
+    "fuel": [
+     2239.2,
+     null
+    ],
+    "panel": [
+     8.3,
+     null
+    ],
+    "elec": [
+     22.95,
+     null
+    ],
+    "avionics": [
+     3.3,
+     null
+    ],
+    "outfit": [
+     287.21,
+     null
+    ],
+    "furnish": [
+     837.29,
+     null
+    ],
+    "paint": [
+     42.8,
+     null
+    ],
+    "cargo": [
+     40,
+     null
+    ]
+   }
+  }--- fig_a.json
+  {
+   "c172": {
+    "mass": 996.7,
+    "gross": 1156.7,
+    "empty": null,
+    "len": 7.347,
+    "hgt": 2.34,
+    "margin": 19.32,
+    "Vs": 24.465,
+    "VsFlap": 20.785,
+    "climb": 4.005,
+    "TORun": 309,
+    "LD": 11.51,
+    "tailArm": 5.751,
+    "cabH": 1.51,
+    "hX": 5.444,
+    "CdS": null
+   },
+   "caravan": {
+    "mass": 2074.5,
+    "gross": 2794.5,
+    "empty": null,
+    "len": 10.845,
+    "hgt": 2.877,
+    "margin": 3.38,
+    "Vs": 30.067,
+    "VsFlap": 25.919,
+    "climb": 13.216,
+    "TORun": 174,
+    "LD": 12.59,
+    "tailArm": 7.699,
+    "cabH": 1.306,
+    "hX": 7.49,
+    "CdS": null
+   },
+   "spitfire": {
+    "mass": 1878.7,
+    "gross": 1878.7,
+    "empty": null,
+    "len": 9.149,
+    "hgt": 2.703,
+    "margin": 30.39,
+    "Vs": 29.646,
+    "VsFlap": 27.48,
+    "climb": 19.108,
+    "TORun": 132,
+    "LD": 11.43,
+    "tailArm": 5.714,
+    "cabH": 1.523,
+    "hX": 5.787,
+    "CdS": null
+   },
+   "vtail": {
+    "mass": 872.6,
+    "gross": 1432.6,
+    "empty": null,
+    "len": 8.252,
+    "hgt": 1.937,
+    "margin": -6.65,
+    "Vs": 24.194,
+    "VsFlap": 22.15,
+    "climb": 5.708,
+    "TORun": 225,
+    "LD": 11.74,
+    "tailArm": 6.917,
+    "cabH": 1.3,
+    "hX": 6.667,
+    "CdS": null
+   },
+   "da62": {
+    "mass": 1190.7,
+    "gross": 1750.7,
+    "empty": null,
+    "len": 8.519,
+    "hgt": 2.851,
+    "margin": 0.49,
+    "Vs": 25.794,
+    "VsFlap": 23.543,
+    "climb": 10.709,
+    "TORun": 156,
+    "LD": 13.48,
+    "tailArm": 6.917,
+    "cabH": 1.316,
+    "hX": 7.913,
+    "CdS": null
+   },
+   "twinBush": {
+    "mass": 1474.8,
+    "gross": 2406.5,
+    "empty": null,
+    "len": 8.428,
+    "hgt": 2.691,
+    "margin": -12.92,
+    "Vs": 22.038,
+    "VsFlap": 18.936,
+    "climb": 6.835,
+    "TORun": 151,
+    "LD": 11.96,
+    "tailArm": 7.699,
+    "cabH": 1.293,
+    "hX": 7.792,
+    "CdS": null
+   },
+   "beaver": {
+    "mass": 1499.2,
+    "gross": 2059.2,
+    "empty": null,
+    "len": 8.179,
+    "hgt": 2.477,
+    "margin": 17.51,
+    "Vs": 25.727,
+    "VsFlap": 22.306,
+    "climb": 9.315,
+    "TORun": 200,
+    "LD": 12.16,
+    "tailArm": 6.917,
+    "cabH": 1.306,
+    "hX": 6.995,
+    "CdS": null
+   }
+  }--- fig_m.json
+  {
+   "c172": {
+    "mass": 995.4,
+    "gross": 1155.4,
+    "empty": null,
+    "len": 7.347,
+    "hgt": 2.34,
+    "margin": 19.26,
+    "Vs": 24.455,
+    "VsFlap": 20.774,
+    "climb": 4.026,
+    "TORun": 308,
+    "LD": 11.56,
+    "tailArm": 5.751,
+    "cabH": 1.45,
+    "hX": 5.444,
+    "CdS": null
+   },
+   "caravan": {
+    "mass": 2060.2,
+    "gross": 2780.2,
+    "empty": null,
+    "len": 10.845,
+    "hgt": 2.877,
+    "margin": 4.73,
+    "Vs": 29.995,
+    "VsFlap": 25.857,
+    "climb": 13.322,
+    "TORun": 172,
+    "LD": 12.58,
+    "tailArm": 6.5,
+    "cabH": 1.306,
+    "hX": 7.49,
+    "CdS": null
+   },
+   "spitfire": {
+    "mass": 1877.4,
+    "gross": 1877.4,
+    "empty": null,
+    "len": 9.149,
+    "hgt": 2.703,
+    "margin": 30.45,
+    "Vs": 29.64,
+    "VsFlap": 27.474,
+    "climb": 19.132,
+    "TORun": 131,
+    "LD": 11.46,
+    "tailArm": 5.714,
+    "cabH": 1.45,
+    "hX": 5.787,
+    "CdS": null
+   },
+   "vtail": {
+    "mass": 866.6,
+    "gross": 1426.6,
+    "empty": null,
+    "len": 7.835,
+    "hgt": 1.937,
+    "margin": -5.48,
+    "Vs": 24.131,
+    "VsFlap": 22.075,
+    "climb": 5.752,
+    "TORun": 221,
+    "LD": 11.72,
+    "tailArm": 6.5,
+    "cabH": 1.3,
+    "hX": 6.667,
+    "CdS": null
+   },
+   "da62": {
+    "mass": 1187.1,
+    "gross": 1747.1,
+    "empty": null,
+    "len": 8.519,
+    "hgt": 2.851,
+    "margin": 1.1,
+    "Vs": 25.766,
+    "VsFlap": 23.517,
+    "climb": 10.721,
+    "TORun": 154,
+    "LD": 13.46,
+    "tailArm": 6.5,
+    "cabH": 1.316,
+    "hX": 7.913,
+    "CdS": null
+   },
+   "twinBush": {
+    "mass": 1458.8,
+    "gross": 2390.5,
+    "empty": null,
+    "len": 8.316,
+    "hgt": 2.691,
+    "margin": -11.02,
+    "Vs": 21.935,
+    "VsFlap": 18.852,
+    "climb": 6.894,
+    "TORun": 147,
+    "LD": 11.91,
+    "tailArm": 6.5,
+    "cabH": 1.293,
+    "hX": 7.792,
+    "CdS": null
+   },
+   "beaver": {
+    "mass": 1494.6,
+    "gross": 2054.6,
+    "empty": null,
+    "len": 8.179,
+    "hgt": 2.477,
+    "margin": 18.02,
+    "Vs": 25.697,
+    "VsFlap": 22.281,
+    "climb": 9.346,
+    "TORun": 198,
+    "LD": 12.13,
+    "tailArm": 6.5,
+    "cabH": 1.306,
+    "hX": 6.995,
+    "CdS": null
+   }
+  }
+DONE
