@@ -1,0 +1,10 @@
+job: pilot-bowl-g1-w3
+ref: 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69
+sha: 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69
+start: 2026-12-16T11:21:31Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pbowlg1.sh
+out: claude/ci-results-pilot-bowl-g1-w3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
