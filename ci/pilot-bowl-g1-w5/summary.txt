@@ -1,8 +1,22 @@
-job pilot-bowl-g1-w5 @ 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job pilot-bowl-g1-w5 @ 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pilot-bowl-g1-w5 PARTIAL (pushed every 10 min while TOUR runs; DONE goes on this line at the end). Ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (Pilot's fix 2, on hotfix 190; replaces a9a7b46a5, which never ran) + node flyDiy/tools/build.js (10:25:42Z-10:25:45Z rc 0, NOT committed): BUILD ID acedfc6abb97 (committed files were a1bbb76aafc8; the build changed dev.html, index.html, sw.js, tools/flight_core.js, version.json). Then from the root: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR (the job names no --jobs; --jobs=2 by the standing rule: TOUR has 4 shards). Alone (between tree-sheets-2's step 2 dumps, by A0's 'TOUR goes next').
+pilot-bowl-g1-w5 DONE. Ref 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (Pilot's fix 2, on hotfix 190; replaces a9a7b46a5, which never ran) + node flyDiy/tools/build.js (10:25:42Z-10:25:45Z rc 0, NOT committed): BUILD ID acedfc6abb97 (committed files were a1bbb76aafc8; the build changed dev.html, index.html, sw.js, tools/flight_core.js, version.json). Then from the root: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR (the job names no --jobs; --jobs=2 by the standing rule: TOUR has 4 shards). 10:25:46Z-11:16:55Z, exit 1, wall 3069.7 s. Beside it from 10:34:53Z ran the light job cabinfar-12 (page checks; TOUR opens no page), by A0's light-beside-heavy rule.
+
+VERDICT, from the gate's own lines (one per shard): GATE TOUR: FAIL (2) / GATE TOUR: FAIL (4) / GATE TOUR: FAIL (1) / GATE TOUR: PASS. run_gates' summary: TOUR FAIL 2290.6 s [4 shards].
+
+COMPARISON with ci/pilot-least-h2/tour.log on origin/claude/ci-results-pilot-least-h2 (head 02633fab8f, read 10:2xZ), FAIL rows compared word for word (diff of every line starting with FAIL):
+- FAIL rows NOT in pilot-least-h2's log (new): NONE.
+- FAIL rows of pilot-least-h2's log that are gone: NONE.
+- The 7 FAIL rows are identical, word and figure, and so are the four GATE lines (FAIL (2) / FAIL (4) / FAIL (1) / PASS). The 7 rows, as in this log:
+  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
 
 == s0_build: node flyDiy/tools/build.js | start 2026-12-16T10:25:42Z | end 2026-12-16T10:25:45Z rc=0
 the gates' own lines:
