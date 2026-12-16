@@ -1,11 +1,12 @@
-# WORKER-2 status, 2026-12-16 17:05Z
+# WORKER-2 status, 2026-12-16 17:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-taxi-fix-0**, started 16:19Z: PARTIAL pilot-taxi-fix-0: STOPPED 16:48:18 at Pilot's word, replaced by pilot-taxi-fix2-0 (a175449bc); the rest dropped; pilot-taxi-fix-0: 4 taxis begun-and-logged, 4 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70:
-- **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0 16:58:24; pilot-taxi-fix2-0: 0 taxis begun-and-logged, 0 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0
-- **planes-skid-spec**, started 17:04Z
+- **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0 17:08:27; pilot-taxi-fix2-0: 2 taxis begun-and-logged, 2 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70: LIFTED OFF t 284 prop strike false lowest pitch 2.8 across -2.1 broken 0; RESULT ..
+- **deform-ws189-browser**, started 17:08Z
+- **planes-pc6skis-492**, started 17:09Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -463,26 +464,26 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilot-taxi-fix-0 RESTARTED 16:19:53 (10-min PARTIAL pushes, DONE when whole, stop at 22:00Z per Pilot). Ignore its commit 1224c2d14 "(done)": that was the first start being stopped (0 taxis), not a result.
 - pilot-taxi-fix-0 STOPPED 16:48 at Pilot's word (4 RESULT lines; PARTIAL 6ac53427a). pilot-taxi-fix2-0 (a175449bc) STARTED 16:48 in its place; pilot-taxi-live-0 next; same 10-min PARTIAL pushes and 22:00Z stop.
 - planes-genfuel-land DONE 17:04 (e7b01611c): SKIS, SNOWFLY PASS both sides; SKISARDENT FAIL(4) on ref vs FAIL(2) on master (2 rows new on ref: powder landing uphill, powder rut); JOINPARITY 3 FAIL (same 3 as genfuel-m); GENFUEL, BUILT, COMMITHYGIENE, PLANELISTS, CARDS, SPECFIX, UISMOKE PASS. planes-skid-spec STARTED 17:04.
+- planes-skid-spec DONE 17:05 (b3618e359): motorglider and archaeopteryx specs, errors 0. planes-pc6skis-492 STARTED 17:09 ahead of planes-sheets-1 (Planes' order): sheets-1 was stopped 3 min into its first picture (nothing pushed) and reruns whole after. deform-ws189-browser slipped in for 30 s and was put back behind them (nothing pushed).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-sheets-1 |  |
-| 2 | deform-ws189-browser | a7d44154d |
-| 3 | deform-ws189-browser | a7d44154d |
-| 4 | deform-ws189-browser-master | c1d0e0def |
-| 5 | deform-ws189-browser-master | c1d0e0def |
-| 6 | points36-1 |  |
-| 7 | onelimit-1 |  |
-| 8 | runout-1 |  |
-| 9 | reds-derived187-2 |  |
+| 2 | deform-ws189-browser-master | c1d0e0def |
+| 3 | deform-ws189-browser-master | c1d0e0def |
+| 4 | points36-1 |  |
+| 5 | onelimit-1 |  |
+| 6 | runout-1 |  |
+| 7 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-skid-spec | 17:05 | end |  |
 | planes-genfuel-land | 17:04 | end | DONE planes-genfuel-land; planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT); each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log; verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT; gate          ref f298d4465                master 61fe2c4d3; SKIS          1 PASS                       1 PASS; SN |
 | cabinfar-18 | 16:08 | end | DONE cabinfar-18; cabinfar-18 (* Planes · fleet fixes): ref 37bd50b098e39b7451614eb67373aa2a87d4f9ce (claude/planes-cabinfar-195src), node flyDiy/tools/build.js: exit 0, build id df35b2168619 (build_id.txt); the built files committed LOCALLY apart, never pushed: 01d0c91f9accb4ef765aee0fc2293ba35b573508 (commit exit 0; git show --stat in built_commit.txt); gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GFX,GAUGECULL,HULLOVER,BOOT,UISMOKE,BUILT,COMMITHYGIENE (with --verbose for the rows); a red gate again on plain master 1a8bb5e859f9a641ca908bbd62062ccc42a54c41 (not rebuilt); v |
-| planes-genfuel-m | 15:53 | end | BUILT PASS; COMMITHYGIENE PASS; COOL PASS; DEFAULT PASS; DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x); DRAG PASS; ENGINELESS PASS; GENFUEL FAIL  FAIL B a generated design with 20 L (seed 63352): 12 L in nose, 9 kg of fuel, 408 -> 383 kg; GLIDE PASS; JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227; LIGHTWING PASS; MONOWHEEL PASS; NACLAG PASS; NEWPLANE PASS |
+| planes-genfuel-m | 15:53 | end |  |
 | pilot-bowl-final-alti2 | 14:06 | end | pilot-bowl-final-alti2 (* Pilot): ref 065eb4a71b8d8b9605f41af503248f68cd8b7524 (the built commit, NOT rebuilt), in /workspace/wtfix, run ALONE (planes-genfuel-a stopped for it); cmd (from the repo root): node flyDiy/tools/run_gates.js --no-build --verbose --jobs=4 --only=ALTIPORT   [1075 s, ===== EXIT 1 2026-12-16T14:06:32Z]; FAIL rows, word for word:; the whole log is altiport.log; DONE pilot-bowl-final-alti2 |
 | pilot-bowl-build | 12:30 | end | pilot-bowl-build: ref b13e3c73a6abe907b49b21c539bfa5a9634ddebd, in a worktree of its own (/workspace/wtfix), start 2026-12-16T12:23:22Z; node v22.23.5; clean checkout: git status --short before the build: 0 line(s); build (from flyDiy/: node tools/build.js): exit 0 (log in build.log); git status --short after the adds:; built commit: 065eb4a71b8d8b9605f41af503248f68cd8b7524; push to claude/pilot-bowl-built: ok; gates on 065eb4a71b8d8b9605f41af503248f68cd8b7524 (run_gates --no-build --verbose --only=BUILT,COMMITHYGIENE,ONEWAYLAND,FINALCLEAR,PILOT): ===== EXIT 1; FAIL rows, word for word:; FAIL  |
 | cabinfar-16 | 12:23 | end | DONE cabinfar-16: GATE CABINFAR: FAIL (3)   [461 s, ===== EXIT 1 2026-12-16T12:23:14Z, memory kills during the run: 0]; ref 16a265a6863868ce7d7a3f51063399ff90f6ae77 (claude/planes-cabinfar-probe5), in /workspace/wt; the sed as sent on flyDiy/src/viewer/cabin_far.js (nothing committed): git diff --numstat = "2	2	flyDiy/src/viewer/cabin_far.js" (the diff is cabin_far.diff); node tools/build.js: exit 0, build fe1ad1bc4ca6; the check: from flyDiy/, node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json, run alone (20 s with no node or chrome first), cap 3 |
