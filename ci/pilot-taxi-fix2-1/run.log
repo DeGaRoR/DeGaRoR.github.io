@@ -87,3 +87,7 @@ PHASE HOLD t 272 along 141.5 across -0.8 speed 0.19 hdg-off -171 pitch 8.4 thr 0
 PHASE ROLL t 274 along 141.5 across -0.8 speed 0.00 hdg-off -171 pitch 8.5 thr 0.03 dr 0.00 br [0.5,null,null] de 0.30
 PHASE LIFTOFF t 287 along 310.3 across -0.1 speed 23.90 hdg-off -1 pitch 7.4 thr 1.00 dr -0.09 br [0,null,null] de 0.15
 RESULT ../builds/candidates/tigermoth_2026-10.json HOME > w11 8/250: LIFTED OFF t 287 prop strike false lowest pitch 6.9 across -0.1 broken 0
+=== 12 DC-3-alike 8/250
+PHASE STOPPED t 0 along 1538.0 across 205.8 speed 0.00 hdg-off -96 pitch 9.1 thr 0.00 dr 0.00 br [0.25,null,null] de 0.02
+SAID t 0 strip-too-short: Cabin Lake Meadow has 235 m of strip for a 418 m landing run (and a 358 m take-off) - not going there
+RESULT ../builds/candidates/dc3_2026-10.json HOME > w11 8/250: GAVE UP t 60 prop strike false lowest pitch 9.1 across 205.8 broken 0
