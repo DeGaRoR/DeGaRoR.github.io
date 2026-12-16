@@ -1,8 +1,8 @@
-job gaugecull-b5 @ 77df172451c6712fe822089f133c1843a8156828 — PARTIAL: batch 2 done (10 PASS, FRAMECOST FAIL 18); counts running
+job gaugecull-b5 @ 77df172451c6712fe822089f133c1843a8156828 — DONE: GAUGECULL FAIL (2); batch 2 10 PASS + FRAMECOST FAIL (18); counts exit 0
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-gaugecull-b5 PARTIAL: batch 1 GATE GAUGECULL: FAIL (2) (pushed earlier); batch 2 done: 10 PASS, GATE FRAMECOST: FAIL (18); the two cabin_draws counting runs (5f8ed6f53's tool) running.
+gaugecull-b5 DONE: batch 1 GATE GAUGECULL: FAIL (2); batch 2 10 PASS, GATE FRAMECOST: FAIL (18); two cabin_draws counts exit 0 (cub draws 1196 -> 1176, c172 1217 -> 1187).
 Ref 77df172451c6712fe822089f133c1843a8156828, built, not committed (build.txt).
 Batch 2: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,DMGINST,PLANELISTS,WEATHER,COOL,PARKED,POD,RPM,PANEL,DASH,GPSFACE, 02:31:23Z-02:48:19Z, exit 1, beside pilot-bvlim until 02:31:43Z (node only), then alone.
 Each gate's own line: GATE DMGINST: PASS / GATE FRAMECOST: FAIL (18) / GATE PLANELISTS: PASS / GATE WEATHER: PASS / GATE COOL: PASS / GATE PARKED: PASS / GATE POD: PASS / GATE RPM: PASS / GATE PANEL: PASS / GATE DASH: PASS / GATE GPSFACE: PASS
@@ -25,7 +25,15 @@ FRAMECOST, every FAIL row, word for word:
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-The master side of this pair is gaugecull-m5 (c1d0e0def), queued next.
+The master side of this pair is gaugecull-m5 (c1d0e0def), which runs next on its own branch.
+
+Counting runs: flyDiy/tools/cabin_draws.js taken from 5f8ed6f5373761cc9c718ba3a74f47106a25bc9e (git show) into the gb5 tree (uncommitted), then from flyDiy/:
+  count_cub: node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cub_2026-09-20_corrected.json --out cub_gauges2.json, 02:48:19Z-02:52:19Z, exit 0, alone.
+  count_c172: node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cessna172r_2026-11-08.json --out c172_gauges2.json, 02:52:19Z-02:57:06Z, exit 0, alone.
+  The JSONs are in out/ (cub_gauges2.json, c172_gauges2.json); logs count_cub.log, count_c172.log. No GATE line: no PASS/FAIL claimed.
+  From the logs, word for word:
+  cub:  draws 1196 -> 1176 -20; craftDraws 261 -> 241 -20; shadowIn24 2036 -> 2184 +148; materialChanges 398 -> 395 -3; tris 13779945 -> 13778121 -1824. WENT: 9 cabin liner (plastic), 9 cabin liner (trim), 2 instrument panel / needles. CAME: none listed. stats {"gauges":37,"hidden":0,"kept":7,"T":4,"on":false}
+  c172: draws 1217 -> 1187 -30; craftDraws 283 -> 253 -30; shadowIn24 2036 -> 2180 +144; materialChanges 401 -> 398 -3; tris 13900711 -> 13897887 -2824. WENT: 14 cabin liner (plastic), 14 cabin liner (trim), 2 instrument panel / needles. CAME: none listed. stats {"gauges":49,"hidden":0,"kept":7,"T":4,"on":false}
 
 ==== batch1 ====
 GAUGECULL      FAIL   ((exit code 1))
@@ -73,6 +81,9 @@ counts: PASS 10, FAIL 1, NO VERDICT 0, SKIP 0, total 11
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (18)
 
+==== count_c172 ====
+(no gate sections: probe output, see the log)
+
 ==== count_cub ====
-(still running)
+(no gate sections: probe output, see the log)
 

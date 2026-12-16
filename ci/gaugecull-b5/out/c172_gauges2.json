@@ -1,0 +1,76 @@
+{
+ "build": "cessna172r_2026-11-08",
+ "what": "gauge cull",
+ "size": [
+  1600,
+  900
+ ],
+ "buffer": [
+  1600,
+  900
+ ],
+ "off": {
+  "draws": 1217,
+  "shadowIn24": 2036,
+  "shadowCabin": 0,
+  "materialChanges": 401,
+  "programChanges": 175,
+  "craftDraws": 283,
+  "craftMaterials": 158,
+  "tris": 13900711,
+  "craftTris": 525323
+ },
+ "on": {
+  "draws": 1187,
+  "shadowIn24": 2180,
+  "shadowCabin": 0,
+  "materialChanges": 398,
+  "programChanges": 175,
+  "craftDraws": 253,
+  "craftMaterials": 155,
+  "tris": 13897887,
+  "craftTris": 522499
+ },
+ "offAgain": {
+  "draws": 1217,
+  "shadowIn24": 2036,
+  "shadowCabin": 0,
+  "materialChanges": 401,
+  "programChanges": 175,
+  "craftDraws": 283,
+  "craftMaterials": 158,
+  "tris": 13900711,
+  "craftTris": 525323
+ },
+ "saved": {
+  "draws": 30,
+  "shadowIn24": -144,
+  "shadowCabin": 0,
+  "materialChanges": 3,
+  "programChanges": 0,
+  "craftDraws": 30,
+  "craftMaterials": 3,
+  "tris": 2824,
+  "craftTris": 2824
+ },
+ "went": {
+  "gauge | aircraft / skin / cabin liner (trim)": 14,
+  "gauge | aircraft / instrument panel / needles": 2,
+  "gauge | aircraft / skin / cabin liner (plastic)": 14
+ },
+ "came": {},
+ "eye": {
+  "view": "chase",
+  "dist": 9.55,
+  "fov": 46,
+  "zoom": 1,
+  "lines": 900
+ },
+ "stats": {
+  "gauges": 49,
+  "hidden": 0,
+  "kept": 7,
+  "T": 4,
+  "on": false
+ }
+}

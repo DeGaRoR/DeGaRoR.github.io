@@ -546,8 +546,49 @@ wall            1014.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 
+################ count_c172 ################
+start 2026-12-16T02:52:19Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cessna172r_2026-11-08.json --out c172_gauges2.json
+end 2026-12-16T02:57:06Z rc=0
+
+== cessna172r_2026-11-08, gauge cull, 1600x900, drawing buffer 1600x900 (off again: 1217 draws, 401 material changes)
+eye {"view":"chase","dist":9.55,"fov":46,"zoom":1,"lines":900}
+draws                  1217 ->      1187   -30
+shadowIn24             2036 ->      2180   +144
+shadowCabin               0 ->         0   -0
+materialChanges         401 ->       398   -3
+programChanges          175 ->       175   -0
+craftDraws              283 ->       253   -30
+craftMaterials          158 ->       155   -3
+tris               13900711 ->  13897887   -2824
+craftTris            525323 ->    522499   -2824
+WENT
+   14  gauge | aircraft / skin / cabin liner (plastic)
+   14  gauge | aircraft / skin / cabin liner (trim)
+    2  gauge | aircraft / instrument panel / needles
+CAME
+stats {"gauges":49,"hidden":0,"kept":7,"T":4,"on":false}
+
 ################ count_cub ################
 start 2026-12-16T02:48:19Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cub_2026-09-20_corrected.json --out cub_gauges2.json
+end 2026-12-16T02:52:19Z rc=0
 
+== cub_2026-09-20_corrected, gauge cull, 1600x900, drawing buffer 1600x900 (off again: 1196 draws, 398 material changes)
+eye {"view":"chase","dist":9.29,"fov":46,"zoom":1,"lines":900}
+draws                  1196 ->      1176   -20
+shadowIn24             2036 ->      2184   +148
+shadowCabin               0 ->         0   -0
+materialChanges         398 ->       395   -3
+programChanges          173 ->       173   -0
+craftDraws              261 ->       241   -20
+craftMaterials          154 ->       151   -3
+tris               13779945 ->  13778121   -1824
+craftTris            404555 ->    402731   -1824
+WENT
+    9  gauge | aircraft / skin / cabin liner (plastic)
+    9  gauge | aircraft / skin / cabin liner (trim)
+    2  gauge | aircraft / instrument panel / needles
+CAME
+stats {"gauges":37,"hidden":0,"kept":7,"T":4,"on":false}
 
