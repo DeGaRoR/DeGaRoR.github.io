@@ -59,6 +59,29 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
+  // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
+  // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
+  // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
+  // to the linker: the TEXT is the win. 'full' is the text as it was, byte for byte. Paved classes never reach these five. VISUAL ONLY: the
+  // wheels, the pilot and the dust read STRIP_MICRO and world.terrainH, so on low / min they still feel the ruts and holes no longer drawn.
+  // The rung is this load's (GFX.pavdetail(), a change reloads); ?pavdetail=full|low|min the rig; 'full' where there is no GFX (node, benches)
+  const DETAIL_CUT = { full: [], low: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles'], min: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles', 'pvWays'] };
+  const DETAIL_NONE = { pvTread: 'return 0.0;', pvBand: 'return 0.0;', pvRuts2: 'return vec4(0.0, 0.0, 9.0, w);', pvHoles: 'return vec4(0.0);', pvWays: 'return vec4(0.0, 0.0, -1.0, 9.0);' };
+  const DETAIL_Q = (/[?&]pavdetail=(full|low|min)(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
+  const detail = () => { if (DETAIL_Q) return DETAIL_Q;
+    const g = typeof window !== 'undefined' && window.GFX && window.GFX.pavdetail ? window.GFX.pavdetail().rung : null; return DETAIL_CUT[g] ? g : 'full'; };
+  const detailKey = () => { const d = detail(); return d === 'full' ? '' : ':detail-' + d; };
+  function detailText(src, rung) {
+    let s = src; const miss = [];
+    for (const fn of DETAIL_CUT[rung || detail()]) {
+      const m = new RegExp('\\n(?:float|vec4) ' + fn + '\\([^)]*\\) *\\{').exec(s); if (!m) { miss.push(fn); continue; }
+      const a = m.index + m[0].length; let d = 1, b = a;
+      for (; b < s.length; b++) { const c = s[b]; if (c === '{') d++; else if (c === '}' && !--d) break; }
+      s = s.slice(0, a) + ' ' + DETAIL_NONE[fn] + ' ' + s.slice(b);
+    }
+    if (miss.length) console.error('pavement: the detail rung lost ' + miss.join(', '));
+    return s;
+  }
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
   // lanes: the concrete's paving lanes; hexRot: degrees a hex tile may turn (a brushed finish is
@@ -2146,7 +2169,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     Object.assign(sh.uniforms, sh._pavU);
     const G = tableGLSL();
     sh.vertexShader = G.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + G.vertexBody);
-    sh.fragmentShader = G.common + '\n' + sh.fragmentShader
+    sh.fragmentShader = detailText(G.common) + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + G.map)
       .replace('#include <roughnessmap_fragment>', G.rough)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + G.normal)
@@ -2455,7 +2478,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -2485,7 +2508,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (typeof ATMO !== 'undefined') ATMO.inject(sh);
     Object.assign(sh.uniforms, sh._pavU);
     sh.vertexShader = GLSL.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + GLSL.vertexBody);
-    sh.fragmentShader = GLSL.common + '\n' + sh.fragmentShader
+    sh.fragmentShader = detailText(GLSL.common) + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + GLSL.map)
       .replace('#include <roughnessmap_fragment>', GLSL.rough)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + GLSL.normal)
@@ -2729,7 +2752,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY;
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + detailKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3050,7 +3073,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
-    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
+    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, DETAIL_CUT, detail, detailText, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAVEMENT;

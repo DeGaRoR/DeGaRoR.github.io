@@ -244,6 +244,25 @@ console.log('GATE GFX');
     const own = rungOf('gamer', 'x4'), rig = rungOf('ultra', 'x1', '?bumps=x2');
     ok(Object.keys(want).every(p => got[p] === want[p]) && own.rung === 'x4' && own.k === 4 && rig.rung === 'x2' && rig.k === 2,
        'auto picks the rung by the preset (' + Object.keys(got).map(p => p + ' ' + got[p]).join(', ') + '); a player\'s pick stays (gamer + light: ' + own.rung + '); ?bumps= rigs over the row (' + rig.rung + ')'); }
+  // PAVE-MIN + DEFAULTS-1 (THE USER via A0, 16 Dec, after the full / min pictures: min on every preset but ultra, full on ultra, all three
+  // stay in the menu): road and runway detail - a free reload row, 'auto' by the preset (a custom mix: its build preset's); a pick stays;
+  // ?pavdetail= rigs over it; a change reloads the page only when the rung this load compiled differs
+  { const O = G.OPTIONS.find(o => o.k === 'pavdetail'), WANT = { laptop: 'min', potato: 'min', retro: 'min', current: 'min', gamer: 'min', ultra: 'full' };
+    ok(O && O.free && O.reload && G.get().pavdetail === 'auto' && O.def === 'auto' && O.steps.map(x => x.v).join(',') === 'auto,full,low,min' && O.steps.filter(x => /^(low|min)$/.test(x.v)).every(x => /still feel/.test(x.why)) &&
+       Object.keys(G.PRESETS).every(p => !('pavdetail' in G.PRESETS[p])) && G.GROUPS.find(g => g.k === 'terrain').rows.includes('pavdetail'),
+       'the road and runway detail: a free reload row, auto by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)');
+    const at = (preset, pick, search, build) => { const n = { reloads: 0 }, st = { 'flydiy.gfx': JSON.stringify(Object.assign({}, G.PRESETS[build || preset], build ? { scale: 0.85, build } : {}, { preset, pv: 99 }, pick ? { pavdetail: pick } : {})) };
+      const w = makeWindow(st); w.location = { search: search || '', reload() { n.reloads++; } };
+      vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+      return { rung: () => w.GFX.pavdetail().rung, preset: () => w.GFX.get().preset, set: v => w.GFX.set('pavdetail', v), n }; };
+    const got = {}; for (const p in G.PRESETS) got[p] = at(p).rung();
+    ok(JSON.stringify(got) === JSON.stringify(WANT), 'the road and runway detail by preset: min on every preset but ultra, full on ultra (the user, 16 Dec): ' + JSON.stringify(got));
+    const cu = at('custom', null, '', 'ultra'), cg = at('custom', null, '', 'gamer');
+    ok(cu.preset() === 'custom' && cu.rung() === 'full' && cg.preset() === 'custom' && cg.rung() === 'min', '...a custom mix takes its build preset\'s (' + cu.rung() + ' from ultra, ' + cg.rung() + ' from gamer)');
+    const own = at('gamer', 'full'), rig = at('gamer', 'full', '?pavdetail=low'), live = at('gamer');
+    live.set('min'); const same = live.n.reloads; live.set('full');
+    ok(own.rung() === 'full' && rig.rung() === 'low' && same === 0 && live.n.reloads === 1 && live.rung() === 'min',
+       '...a pick stays (' + own.rung() + '); ?pavdetail= rigs over it (' + rig.rung() + '); a new rung reloads once (' + live.n.reloads + '), the same one never (' + same + ')'); }
   ok(G.GROUPS[0].rows.slice(0, 3).join() === 'fps,scale,aa', 'performance carries the frame rate, the scale and the smoothing (the preset heads it)');
   const collect = grouped => {
     const got = { rows: [], pills: [], secs: [] };
@@ -445,7 +464,8 @@ console.log('GATE GFX');
   // should be implemented right now", with the user's own changes - forest dense on gamer, real trees and everything to the max on ultra,
   // shadows near on current, the mist more generous, bloom and sun rays wherever affordable, the lawn on ultra): AA off / soft / soft /
   // smooth / smooth / smoothest, current's cover lean, the rows above; the budgets did not move
-  const FROZEN = {"retro":{"ground":"plain","scale":1,"cover":"off","scenery":"lean","drawDist":"vis","terrain":2,"aa":"msaa4","density":100,"bands":"mid","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"land","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"current":{"ground":"lean","scale":1,"cover":"lean","scenery":"full","drawDist":"vis","terrain":2,"aa":"msaa","density":128,"bands":"mid","shadows":"near","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":160,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"}};
+  // RE-PINNED 16 Dec (DEFAULTS-1, the user via A0: "Retro = quick+"): retro's ground row moved from plain to v2b, nothing else
+  const FROZEN = {"retro":{"ground":"v2b","scale":1,"cover":"off","scenery":"lean","drawDist":"vis","terrain":2,"aa":"msaa4","density":100,"bands":"mid","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"land","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"current":{"ground":"lean","scale":1,"cover":"lean","scenery":"full","drawDist":"vis","terrain":2,"aa":"msaa","density":128,"bands":"mid","shadows":"near","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":160,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"}};
   // (G1529, A0's call 2026-10-05: retro's BUILD budget moved - no flown bake - after the user's i5-9300H / GTX 1660 Ti laptop loaded
   // the garage in 120.5 s on retro (the bake 38.5 s + 31.3 s at the roll-out); townBoot stays 4000 (1500 streamed houses into the
   // taxi: 217-250 ms hitches); retro's drawn ROWS are untouched, current / gamer / ultra's budgets too)
@@ -455,7 +475,20 @@ console.log('GATE GFX');
   const G = boot({}).GFX;
   ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.PRESETS[k]) === JSON.stringify(FROZEN[k])), 'retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)');
   ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.BUDGETS[k]) === JSON.stringify(FROZEN_B[k])), '...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)');
-  ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'plain', 'USER 4 Dec: laptop, potato and retro draw plain ground');
+  ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'v2b', 'USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)');
+  // DEFAULTS-1 (the user via A0, 16 Dec): the presets select what the user decided, for a new player and, once, for a saved one
+  { const full = p => Object.assign({}, G.PRESETS[p], { preset: p, build: p }), say = o => { const g = boot(o ? { 'flydiy.gfx': JSON.stringify(o) } : {}).GFX.get(); return [g.preset, g.ground, g.rockLook, g.debrisLook, g.pavdetail].join(' '); };
+    const want = { laptop: 'plain', potato: 'plain', retro: 'v2b', current: 'lean', gamer: 'far1', ultra: 'full' }, bad = [];
+    const is = (what, got, exp) => { if (got !== exp) bad.push(what + ': ' + got + ', not ' + exp); };
+    is('a new player', say(null), 'gamer far1 new classic auto');
+    for (const p in want) { is('a new pick of ' + p, say(full(p)).split(' ').slice(0, 2).join(' '), p + ' ' + want[p]);
+      for (const pv of [12, 14, 15]) is(p + ' saved at pv ' + pv, say(Object.assign(full(p), p === 'retro' ? { ground: 'plain' } : {}, { rockLook: 'classic', debrisLook: 'classic', pv })), [p, want[p], 'new', 'classic', 'auto'].join(' ')); }
+    is('a custom mix on retro', say(Object.assign(full('retro'), { ground: 'plain', scale: 0.85, preset: 'custom', rockLook: 'classic', pv: 14 })), 'custom plain new classic auto');
+    is('classic rocks picked since', say(Object.assign(full('retro'), { rockLook: 'classic', pv: 16 })), 'retro v2b classic classic auto');
+    is('new fallen wood and full roads picked', say(Object.assign(full('gamer'), { rockLook: 'classic', debrisLook: 'new', pavdetail: 'full', pv: 14 })), 'gamer far1 new new full');
+    const st = {}, w = boot(st); w.GFX.set('rockLook', 'classic'); const again = boot(st).GFX.get();
+    is('classic picked in the menu, next load', again.rockLook + ' ' + again.pv, 'classic ' + w.GFX.get().pv);
+    ok(!bad.length, 'DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays' + (bad.length ? ' BUT ' + bad.join(' | ') : '')); }
   for (const [tier, row] of Object.entries(G.PRESETS)) {
     // RESTATED 10 Dec (the user: "keep 50% resolution on the phone setting, and only for this one please"): laptop = 0 Phone at 0.5, every other preset still 1
     ok(row.scale === (tier === 'laptop' ? 0.5 : 1) && row.clouds === (tier === 'laptop' ? 'off' : tier === 'ultra' ? 'full' : 'half') &&
