@@ -12,3 +12,4 @@ STEP 2 exit 0, 446 s | GATE GARAGEBUGS: PASS
 === CMD 2026-12-16T04:25:01Z: W=$PWD; O=$W/ci/garage-cam-4; mkdir -p $O; echo "STEP 3 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE > ../ci/garage-cam-4/COMMITHYGIENE.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE > ../ci/garage-cam-4/COMMITHYGIENE.log 2>&1); e=$?; echo "STEP 3 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/COMMITHYGIENE.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-cam-4 >/dev/null 2>&1; exit $e
 STEP 3 1fabf4b19 start 04:25:01: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE > ../ci/garage-cam-4/COMMITHYGIENE.log 2>&1
 STEP 3 exit 0, 1 s | GATE COMMITHYGIENE: PASS
+=== CMD exit=0 2026-12-16T04:25:04Z
