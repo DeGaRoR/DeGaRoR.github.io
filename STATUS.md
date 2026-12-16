@@ -1,6 +1,6 @@
-2026-12-16T06:10:14Z
-RUNNING: a0-189a step 1 (b 259a9552f, 13 gates) since 06:09:33Z
-QUEUE PLACES: 1 a0-189a (running) / 2 cabinfar-7 steps 3-4 / 3 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 4 cabindraws-6 / 5 tree-sheets-1 steps 2-4 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
+2026-12-16T06:26:14Z
+RUNNING: a0-189a step 2 (ENGUNITS whole on b, direct, no timer) since 06:24:34Z
+QUEUE PLACES: 1 a0-189a (running) / 2 cabinfar-7 steps 3-4 / 3 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 4 cabindraws-6 / 5 tree-sheets-2 (replaces tree-sheets-1 steps 2-4) / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -27,6 +27,7 @@ Finished jobs:
 - a0-189a (* A0 Assist, ~05:35Z; a landing waits): right after tree-sheets-1 step 1 (its steps 2-4 held by wait_tree-sheets-1 until a0-189a ends).
 - A0 Integration ~05:40Z: after tree-sheets-1 step 1 and a0-189a: cabinfar-7 steps 3-4 (one gate per run_gates call, pushed as each ends), pavmem-2 if its ref is there, then tree-sheets-1 steps 2-4, then the rest.
 - cabindraws-6 (fleet fixes ~05:45Z, replaces cabindraws-5 part 3): after cabinfar-7 steps 3-4 and pavmem-2 (A0's explicit #2, if its ref is there), before tree-sheets-1 steps 2-4. A0 can move it.
+- tree-sheets-2 (* World · piers ~06:15Z) REPLACES tree-sheets-1 steps 2-4, same place (after cabindraws-6). Its M FRAMECOST is not run: pl-base186-1 holds one for 008d91cf1 (--jobs=1).
 
 - engunits-ab-1 part 1 (f3c8796cc vs 2d66eb3ff): SELF PASS, AB 49/49 identical, COOL PASS (base+head), ENGUNITS PASS (part 2 queued)
 - defaults-g1 (39af55462, build bd965d91d252): 8 gates PASS; FRAMECOST b FAIL 17 / m 9fe29d77f FAIL 16; branch only: cub stand/draws.main 1045 (m 1044)
@@ -49,3 +50,4 @@ Finished jobs:
 - cabinfar-8 (acbfbfba6) DONE 05:28Z: GATE CABINFAR: PASS (29 ok), pushed whole
 - cabindraws-5 CLOSED 05:47Z: parts 1+2 pushed; part 3 dropped by fleet fixes -> cabindraws-6
 - tree-sheets-1 step 1 (N c82decb93) 06:09Z, pushed: NO VERDICT (the tool's own 2400 s cap, no GATE line); rows T1-T5 ok, P1 FAIL, P2-P3 ok
+- tree-sheets-1 CLOSED 06:30Z: step 1 only (NO VERDICT, own cap); steps 2-4 dropped by the owner -> tree-sheets-2
