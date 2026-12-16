@@ -1,0 +1,7 @@
+pilot-finals2 — WORKER-4 — DONE
+ref 24de5d1e49dd122b54e2b3cd2ac9eaa33921295b (run in the pilot-finals worktree, built there, not committed)
+(flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME <w> > fly_cub_<w>.log 2>&1, one after the other
+no GATE lines (flights). Exit code and last line of each log, word for word:
+  w4: exit 0 | END cub HOME > w4 BROKEN t 1173 s, 1102 m from w4; outcome null landing null
+  w17: exit 0 | END cub HOME > w17 BROKEN t 1060 s, 2027 m from w17; outcome null landing null
+  mn_strip: exit 0 | END cub HOME > mn_strip BROKEN t 907 s, 1847 m from mn_strip; outcome null landing null
