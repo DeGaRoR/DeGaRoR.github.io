@@ -57,6 +57,10 @@ var RADIO_TALK = (function () {
   // the rests (seconds) between the takes of one segment: the turns of a call or the interview, the weather's sentences
   const R_TURN = 0.4, R_SENT = 0.45;
   const CURSOR_KEY = 'flydiy.audio.radioCursor';
+  // NOT ON THE AIR until recorded again: key -> the line to record. The take says a name the game no longer uses (a real
+  // place's: none is shown or spoken), so no pool plays it; its neighbours take turns. The file stays. Recorded again
+  // (radio_gen.js's line changed, prep_voice.js), its row here goes: GATE NAMES (8) says so
+  const HELD = { 'wx.softStrip.1': 'After this rain, Fishing Village Strip will be soft, so land uphill and take off downhill.' };
 
   const norm360 = d => ((d % 360) + 360) % 360;
   const coverClass = c => (c < 0.0625 ? '' : c < 0.3125 ? 'few' : c < 0.5625 ? 'scattered' : c < 0.9375 ? 'broken' : 'overcast');
@@ -181,7 +185,7 @@ var RADIO_TALK = (function () {
   // the least recently heard of the keys (never heard first; ties: the pool's order); marked heard now
   function pick(c, keys) {
     let best = null, bh = Infinity;
-    for (const k of keys || []) { if (!SCRIPT.items[k]) continue; const h = c.h[k] != null ? c.h[k] : -1; if (h < bh) { bh = h; best = k; } }
+    for (const k of keys || []) { if (!SCRIPT.items[k] || HELD[k]) continue; const h = c.h[k] != null ? c.h[k] : -1; if (h < bh) { bh = h; best = k; } }
     if (best) c.h[best] = c.n;
     return best;
   }
@@ -365,7 +369,7 @@ var RADIO_TALK = (function () {
   }
 
   const api = {
-    DECL, RATE, PITCH, PREFERRED_VOICE, BANDS, GUST_SPREAD_KT, FOG_M, MIST_M, LOW_M, CURSOR_KEY, R_TURN, R_SENT, SEG_REST,
+    DECL, RATE, PITCH, PREFERRED_VOICE, BANDS, GUST_SPREAD_KT, FOG_M, MIST_M, LOW_M, CURSOR_KEY, R_TURN, R_SENT, SEG_REST, HELD,
     readGame, conditions, partOfDay, coverClass, load, setScript, ready, get script() { return SCRIPT; }, get loadState() { return loadState; },
     cursor, saveCursor, breakScript, estSeconds, makeSpeaker, makeTalker,
   };

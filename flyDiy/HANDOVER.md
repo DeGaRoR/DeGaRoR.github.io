@@ -322437,3 +322437,79 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Holds foldwarm-2 (33649566d), its entry above; app.js only.
 - Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
 - Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
+
+## READY claude/ready/pilot-bowl-land-1 (PILOT, 16 Dec 2026) - A STRIP IN A BOWL IS LANDED FROM INSIDE IT (fix 2 of 2)
+The fault (live up to hotfix 192): at w11 Cabin Lake Meadow (330-450 m of hill 1.2 km out at BOTH ends; the user's own strip) and w17 Barely A Strip the autopilot flew a straight
+final into the hill. No straight final at the aeroplane's slope clears them, either way.
+- BOWL-LAND (43_pilot.js bowlPlan + flyBowl): asked only when the planned final goes into the ground or the trees. The longest final that clears them, and beside it a circle
+  tangent to the line at its start, flown down as a spiral of 10 % whose last turn clears the ground and the trees all round, 15 % either side of it. Over the rim, down
+  inside, out on the short final, committed. The side, the length and the radius are the ones with the most room; a circle with 32 m of it is taken before any with less.
+  The circle is flown at the approach speed, at 26 deg of bank, on the radius that speed turns with the day's wind behind it.
+- THE CIRCLE IS THE TRACK'S: the nose leads into the wind by the drift it measures. Held by the nose alone the 8 kt carried the Cub 44 m wide where the plan had read 18 m.
+- THE OLD ROUTE ENDS WITH THE CIRCLE: the final lets go of the route only with the nose within 11 deg of the strip, and 8 kt across asks 14 of crab: the Cub banked back
+  after the old route, touched 3 m off the line and left the strip.
+- THE FLARE ONTO ANY SLOPE OF 10 % OR MORE AT THE AIM, marked an altiport or not (altiGrade). w17 climbs 16 % and is no altiport: the Cub flared for level ground, met the slope at
+  about 4.6 m/s across it and struck its propeller, while the report's own sink said 1.6. By the strips' profiles no other strip outside the altiports is touched by it.
+- 25_airfield.js: where the approach itself is past the aeroplane's slope the go-around is said "not weighed" (the final is the short one from inside the hills).
+FLOWN:
+- The Cub > w11 (the circle from 3 km out in the air; calm, 8 kt from 70, 160, 250, 340): lands in all five, nearest ground or tree 40-45 m in any direction, at most 0.4 m off the
+  line, 1.3-1.8 m/s across the slope, 117-177 m left, nothing bent.
+- The Cub > w17 (the same; calm, 8 kt from 70, 250): lands in all three, no propeller strike, 0.5-0.7 m/s across the slope, 67-99 m left, nothing bent. TWO WEAK POINTS: the hill BESIDE the
+  last turn is 33 m from the Cub's centre at its nearest (about 28 m from the wingtip; 63 m or more of height under it), and no gate measures the side yet; and from 70 deg it
+  touched 2.2 m off the line of a strip 5 m wide, one wheel at the edge.
+- The way in over the rim at w11: the Cub, flown from 3 km out in the air: nearest ground or tree 393 m (8 kt from 250) and 352 m (8 kt from 70) on the way to the first turn; then 45 m and 41 m on the last one.
+- The STOL Cessna > w11: **BY HAND TONIGHT.** It lands undamaged where live flies it into the hill, but outside what the gate lets the Cub do. From 250: nearest ground or tree 33 m on the circle,
+  357 m on the way in, 3.1 m/s across the slope, 1.4 m off the line, 121 m left. From 70: 37 m, 350 m, 1.6 m/s, 5.8 m OFF THE LINE of a strip 7 m wide (it came back within
+  5.5 m before it stopped), called unstable by the pilot and landed, 36 m left.
+- The Jodel > w11: **BY HAND TONIGHT.** Calm, 4 kt from 250 and 8 kt from 70: lands undamaged, at most 2.1 m off the line. 8 kt from 250: IT BREAKS. The circle is good (45 m from anything),
+  then the short final drifts off the line in the crosswind and never comes back: 43 m beside it and 37 m short of the strip at the touch, 7.4 m/s across a 31 % bank, the tail breaks.
+- PLANE BY PLANE AGAINST LIVE, from 3 km out in the air, 8 kt from 250: NO STEP BACK, for every aeroplane flown. LIVE LANDS NONE: of 14 flights 11 break the aeroplane
+  against the hills, and three at w17 had not landed after 20 minutes: the Cub and the Rufus with the propeller struck and down to 6 m/s or less, the Chinook with its frame bent.
+  With this one, w11: the Cub, the Chinook, the Rufus land undamaged at most 0.4 m off the line, the official Beaver 2.3 m off (78 m left; whether it accepts the trip on the stand is not checked),
+  the STOL Cessna as above, the Jodel breaks. w17: the Cub and the Chinook land undamaged 0.7 m off; the STOL Cessna on the line but 3.2 m/s across a 35 % slope, 30 m left; the C172 undamaged
+  5.2 m off, beside the strip, 3.9 m/s across 37 %; the Jodel undamaged 13.9 m off, beside the strip; the Rufus lands 2.2 m off and STRIKES ITS PROPELLER; the official Beaver BREAKS ITS TAIL 6 m off.
+  NOT FLOWN: other winds for the Chinook, the Rufus, the Beaver and the C172 (and at w17 for the Jodel and the STOL Cessna); any aeroplane not named here (the DC-3 among them).
+- FOR THE PLAYER TONIGHT: w11 on autopilot: Cub, Chinook, Rufus; by hand: Jodel, STOL Cessna. w17 on autopilot: Cub, Chinook; by hand: every other.
+- Whole flights of the Cub from HOME, 8 kt from 250, nothing bent in any: w11 0.4 m off the line, 172 m left (its roll: below); mn_strip 0.1 m off, 168 m left; w4 3.2 m off, on the strip, 146 m
+  left; w17 0.6 m off, on three points, no propeller strike, 103 m left.
+- THE CUB'S ROLL AT w11, measured on a second whole flight in the same wind: it leaves the 7 m strip 54 m in at about 8 m/s, its centre at most 2 m past the edge (5.5 m off the line, 63 m in, 5 m/s),
+  and is back on it 72 m in on power; it stops at the top 0.2 m off the line, nothing bent. On that side no house, fence or prop within 22 m of the edge and no forest within 40 m. The forest stands 11 m from
+  the OTHER edge, 46 m in, and its drawn trunks ARE SOLID in the game (TREE_HITS); these flights' world has the premises' trees but not that forest's trunks. The ground beside the strip is steep: 20-30 %
+  on the side it leaves, 30-60 % on the other. Live has no roll to compare: it never lands there.
+WHO GOES: each aeroplane's own refusal stands, said on the stand. The C172 declines w11 (242 m of landing run on 235 m of strip), the user's Beaver too (298 m).
+NOT INSIDE: the official Beaver card of 4 Dec (its tail can break in the turn on its own stand, an older fault; the user's own Beaver made that turn, flew HOME > w2 and landed undamaged, one flight), the Cessna's hard short landings and its crash at tw_ski, taxi4-2, the turn-around.
+GATES:
+- FINALCLEAR: fix 1's twelve rows (w11 and w17) are GONE, its WHY list is empty. It has a row D: the last turn of every circle planned clears the ground and the trees by 30 m.
+  **ONE ROW RED, NEW WITH THIS LANDING, PILOT'S, NOT LIVE'S:** "D w11 stol: the circle down inside the hills clears them by 30 m (lowest 29 m, 684 m of turn before the final; 192 m
+  round onto a 581 m final)". Live plans that aeroplane's straight final 216 m under the hill. WHY: the pilot reads its circle every 10 degrees (33 m apart on this one) and finds the 32 m
+  it wants, the gate reads every 2 m and finds 29 between two points. The bar stays at 30. NEXT (17 Dec): the pilot checks the circle it picks as finely, and the gate reads the side distance too;
+  the final in a crosswind holds the line (the Jodel, the STOL Cessna); and whether a go-around is possible on the bowl's short final, which is committed today.
+  The report's "on the strip" is judged where the aeroplane STOPS (half the width + 2 m), not where it touched.
+  The other eleven circles have 33 m or more by the gate's reading (the Cub: w11 35, w17 43).
+- ALTIPORT has a case 6: the Cub HOME > w17 and > w11 in the game's flight, damage on; a propeller strike is a fault, and the sink ACROSS THE SLOPE at the touch is at most 2.5 m/s.
+  CALIBRATION (the flare before this, the same row): w17 RED, propeller struck, 3.9 m/s across an 11 % slope; with this one PASS, 0.33 m/s across 9.6 %.
+- THE WIDE ONES, on 90e51f3b2 (these sources on hotfix 190; 191 and 192 touch no src/core): WS109, STORY PASS; TOUR 7 rows, UNIFY 5, ALTIPORT 7, DESTTO 1 (store:cub), MISSIONFEAS 2 (3d):
+  all live's, word for word. THE FINAL LIST on this very commit is in the ready's message. A 12 % turn tried for the STOL Cessna was never used: 6760 plans each side, 0 lines different; dropped.
+
+## READY claude/ready/names-runways-1 (World · piers, 16 Dec 2026): RUNWAY NAMES (the user, 16 Dec: "Ensure all runways have proper names."; World · piers). The 32 runways of the island each had a
+name already; what still printed ids were the texts round them. About 30 builders read through fieldName / placeWord /
+playerHangarWord now: the autopilot's circuit and taxi-in lines (43), the car's lines (vehicle_drive), the loading screen
+("laying out the world: Cabin Lake Meadow"; the yield's label stays 'strip w11', the logs and gates key on it), the hangar
+refusals (71), the acceptance rows (72_accept), the empty stand's panel and card, the story's "at HOME" (79), and every
+"CONTRACT_FIELDS' name, else the id". No id, save, log or route changes. Ridgeback is the hill, Fishing Village Strip its strip:
+eight briefs that land you there say the strip's name; the night medevac names both. Radio Jolene: wx.softStrip.1 says the old
+"Tamgas Hill strip", so radio_talk.js HELD keeps it off the air until it is recorded again (the new line: radio_bible.md);
+its two neighbours take turns. GATE NAMES: row 6 (every runway of the record is in the table, the contract fields and the
+map under one name; no id, "strip N" or duplicate: a strip new in a save goes red until it is named), row 7 (the texts above,
+any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio can play carries an old name).
+
+## HULL-OVER: THE AEROPLANE'S OWN REFLECTION ONLY WHERE WATER CAN SHOW IT (16 Dec 2026, Perf Lead, claude/ready/hullover-1)
+
+- perf-lead-hullover-1 (Perf Lead): the aeroplane's own reflection was drawn again every frame on dry land, when the land lies inside a lake's bounding box and the aeroplane is less than 200 m above the lake's level. At The Pass (177 m over a lake) that was 7.3 to 7.6 ms of the page in every frame from the pilot's seat (RTX 3080, Gamer, 5120x1440, 8 windows; 0.02 ms from outside there). Now the drawn water is asked along the line from the eye to the aeroplane, where its reflection has to lie; and an aeroplane whose mirror image is wholly behind the eye is skipped (it took the whole frame). Over water the picture is the same: the same camera, rectangle and weight. ?hullover=0 brings the old rule back. GATE HULLOVER (new).
+- On by default, like MIR-OVER (A0, 16 Dec), because no pixel changes. NOT MEASURED: the gain with this very build; the graphics card showed none when the reflection was switched off altogether.
+
+## HOTFIX 194 (16 Dec 2026, A0 · Assist): THE RUNWAY NAMES + HULL-OVER (on hotfix 193, Pilot's BOWL-LAND; build 572bc173cfa8)
+
+- Holds names-runways-1 (6200f9a86), its entry above; merged on 065eb4a71 without a conflict (both touch 43_pilot.js, the names only its spoken lines), and hullover-1 (51cabb804), its entry above too.
+- On the joint build, box: NAMES, APHONEST, PILOT (the names on BOWL-LAND, before hullover); BOOT, UISMOKE, SIMWORKER, HULLOVER, WATER, MIRROWN on the whole of it: PASS; NAMES --selftest 27 of 27. The lane's own 25 of 25 on hotfix 192.
+- Looked at in the game (RTX 3080, a visible window): the loading screen said "laying out the world: Cove Land (coarse)" and seven more strips by name; the empty stand's panel and its card said "the medium hangar at Cabin Lake Meadow"; 95 loading lines, none with a raw id. Not looked at: the hangar refusals, the car's lines and the radio.

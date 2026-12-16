@@ -1741,9 +1741,21 @@ const WATER = (() => {
   // a margin), the scene drawn with every top-level object hidden but the aircraft and the lights - alpha 0 around the hull,
   // so the shader keeps the sky (or the lake's mirror) there. Weighted by the aircraft's height over the water (full under
   // nearAgl, gone by farAgl: a speck the wind smears out) and, per pixel, by (1 - roughness)^2.
-  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null };
+  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
   const hullTmp = {};
   function hullOff() { HULL.on = false; HULL.w = 0; if (U && U.uWHull4) U.uWHull4.value.x = 0; }
+  // HULL-OVER (perf lead, 16 Dec 2026; ?hullover=0 as before): IS THERE WATER WHERE THE REFLECTION WOULD LIE? waterY comes from waterDrawY, which
+  // answers for a lake's whole bounding box: at The Pass (dry land, 177 m over a lake's level) the pilot's seat drew the aeroplane again every
+  // frame, 7 ms, for a reflection no pixel could show. The spot that mirrors a point of the aeroplane lies on the straight line, seen from above,
+  // from the eye to that point: so the drawn water is asked along it, over the aeroplane's width, and all round it. One yes is enough
+  function hullWet(at, ex, ez, cx, cz, r) {
+    let dx = cx - ex, dz = cz - ez; const d = Math.hypot(dx, dz), n = Math.max(1, Math.min(48, Math.ceil(d / 10)));
+    if (d > 1e-6) { dx /= d; dz /= d; } else { dx = 1; dz = 0; }
+    for (let i = 0; i <= n; i++) { const t = d * i / n, x = ex + dx * t, z = ez + dz * t, s = r * i / n;
+      if (at(x, z) || at(x - dz * s, z + dx * s) || at(x + dz * s, z - dx * s)) return true; }
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; if (at(cx + r * Math.cos(a), cz + r * Math.sin(a))) return true; }
+    return false;
+  }
   function hullRender(THREE, renderer, scene, camera, waterY, root, opts) {
     opts = opts || {};
     if (!PROTO.hull || MIR.mode === 'off' || !U || !root || !root.parent || !(waterY !== null && waterY !== undefined && Number.isFinite(waterY))) { if (HULL.on) hullOff(); return false; }
@@ -1770,6 +1782,7 @@ const WATER = (() => {
     const agl = C.y - HULL.r * 0.3 - waterY;
     const w = agl <= HULL.nearAgl ? 1 : Math.max(0, 1 - (agl - HULL.nearAgl) / Math.max(1, HULL.farAgl - HULL.nearAgl));
     if (w <= 0.001 || camera.position.y - waterY <= 0.1) { if (HULL.on) hullOff(); return false; }
+    if (opts.overAt && !HULL.overBox && !hullWet(opts.overAt, camera.position.x, camera.position.z, C.x, C.z, HULL.r)) { HULL.dry++; if (HULL.on) hullOff(); return false; }
     if (!HULL.cam) HULL.cam = new THREE.PerspectiveCamera();
     const mc = HULL.cam;
     if (typeof UI_LAYER !== 'undefined') UI_LAYER.blind(mc);
@@ -1785,15 +1798,16 @@ const WATER = (() => {
     mc.updateProjectionMatrix(); mc.updateMatrixWorld(true);
     // the rectangle: the sphere's box corners through the mirrored eye (no offset yet), in the frame's pixels
     const size = renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(hullTmp.v2 || (hullTmp.v2 = new THREE.Vector2())) : { x: 1920, y: 1080 };
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = false;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = 0;
     const p = hullTmp.p || (hullTmp.p = new THREE.Vector3());
     for (let i = 0; i < 8; i++) {
       p.set(C.x + (i & 1 ? 1 : -1) * HULL.r, C.y + (i & 2 ? 1 : -1) * HULL.r, C.z + (i & 4 ? 1 : -1) * HULL.r);
-      p.applyMatrix4(mc.matrixWorldInverse); if (p.z > -mc.near) { behind = true; continue; }
+      p.applyMatrix4(mc.matrixWorldInverse); if (p.z > -mc.near) { behind++; continue; }
       p.applyMatrix4(mc.projectionMatrix);
       const px = (p.x * 0.5 + 0.5) * size.x, py = (0.5 - p.y * 0.5) * size.y;
       x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
     }
+    if (behind === 8 && !HULL.overBox) { HULL.behind++; if (HULL.on) hullOff(); return false; }   // (HULL-OVER: wholly behind the eye - it took the whole frame too)
     if (behind) { x0 = 0; y0 = 0; x1 = size.x; y1 = size.y; }   // the eye inside the sphere (the cockpit): the whole frame
     const mx = (x1 - x0) * HULL.margin, my = (y1 - y0) * HULL.margin;
     x0 = Math.max(0, Math.floor(x0 - mx)); y0 = Math.max(0, Math.floor(y0 - my)); x1 = Math.min(size.x, Math.ceil(x1 + mx)); y1 = Math.min(size.y, Math.ceil(y1 + my));
