@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T10:22:29Z
+2026-12-16T10:28:53Z
 RUNNING: deform-bfin-master since 08:52Z (call 2 of 7 since 10:05Z)
 QUEUE PLACES: 1 deform-bfin-master (call 2 of 7) / 2 a0-192a (A0 Assist: runs at deform's call boundary after call 2, deform waiting) / 3 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 4 rev40-m2 / 5 reds-derived187-4 (A0 REDS; before any reds-full) / 6 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 7 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build) / 8 planes-pilot-sheet-2 (* Planes; no hurry)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-circ-new: circ_cub_w17 since 10:18Z | queue after it (Pilot ~10:20Z): pilot-f2b (62525f8c9: build, finalclear, circ stol / cub / jodel w11; replaces circ-new step 4) / pilot-f2-fly at 62525f8c9 (4 day flights) / least checks / pilot-w11-old / pilot-bvcut / ft-new2, ft-old2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-f2b (setup + build) since 10:28Z | queue after it: pilot-f2b rest / pilot-f2-fly (62525f8c9) / least checks / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -44,3 +44,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pavexit-pavement-1 DONE 09:16Z: GATE PAVEMENT: PASS on 5c3501d37 (pave-exit-2-w) -> claude/ci-results-pavexit-pavement-1
 - a0-191p DONE 09:56Z: BUILT, COMMITHYGIENE, BOOT, UISMOKE, SIMWORKER, SIMWORKER-START, ONEWAYLAND all PASS on b77882efe -> claude/ci-results-a0-191p
 - pilot-bowl8 (light) done: slopes|exit 0 fly_cub_w17_day|exit 0 fly_cub_w17|STOPPED (owner ~10:00Z), no exit code  -> claude/ci-results-pilot-bowl8
+- pilot-circ-new (light) done: circ_cub_w11_a|exit 0 circ_cub_w11_b|exit 0 circ_cub_w17|exit 0  -> claude/ci-results-pilot-circ-new
