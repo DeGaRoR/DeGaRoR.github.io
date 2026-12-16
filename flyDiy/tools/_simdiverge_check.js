@@ -99,7 +99,8 @@ async function child() {
   // THE DRAWN POSE (A0, 16 Dec: "hold the last good pose, not hide the broken parts"; after Fly "in the right place, not the old
   // wreck's"): the group's place against the solver's body origin, in the body's axes; each part's place in the group; what is shown
   const V = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  const pose = () => { const g = FP.model().grp, s = FP.sim(), T = W.THREE; g.updateWorldMatrix(true, true);
+  const pose = () => { const g = FP.model().grp, s = FP.sim(), T = W.THREE; let root = g; while (root.parent) root = root.parent; root.updateMatrixWorld();   // (as the renderer does before a frame: from the scene down. From the group down the pose's own refresh has cleared its flag, and the crew's hand-set frame read the place before)
+   
     const e = g.matrixWorld.elements, at = [e[12], e[13], e[14]], inv = new T.Matrix4().copy(g.matrixWorld).invert(), M = new T.Matrix4(), parts = new Map(); let shown = 0;
     g.traverse(o => { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) { v = false; break; } if (o.isMesh && v) shown++;
       const q = M.multiplyMatrices(inv, o.matrixWorld).elements; parts.set(o.uuid, [[q[12], q[13], q[14]], (o.name || o.type) + ' < ' + ((o.parent && (o.parent.name || o.parent.type)) || '')]); });
