@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:52:49Z)
+# WORKER-3 status (2026-12-16T04:53:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -740,6 +740,12 @@ QUEUE PLACES (WORKER-3, 04:43Z): running planes-limgates-1x / 1 boatlab-limits-1
 [04:52Z] * Planes: planes-limgates-1x DONE and PUSHED (04:52:40Z). summary.txt in ci/planes-limgates-1/ ends with DONE. (b) cards: a 92d5ca013 (built) vs m bcd951c0c, CARDS DONE 34 on each side, cmp: "CARDS 34 built, 27 the same". MOVED: c172 (W0 1167.8 -> 1169, cabH 1.45 -> 1.51), caravan (W0 2780.2 -> 2794.5, arm 6.5 -> 7.699), spitfire (cabH 1.45 -> 1.523), vtail (arm 6.5 -> 6.917, W0 1426.6 -> 1432.6), da62 (arm 6.5 -> 6.917), twinBush (arm 6.5 -> 7.699, W0 2390.5 -> 2406.5), beaver (arm 6.5 -> 6.917, gear 42.63 -> 40.54). Those are the same 7 cards STOL named. Full lines in cards_moved.txt.
 [04:52Z] * Planes · seaplanes: boatlab-limits-1 STARTED, on A0 Integration's order. Side A 7cdaea7e5 is built first, then the clampAuto grep per side, then 9 flights per side two at a time, then BOATLAB on each side.
 QUEUE PLACES (WORKER-3, 04:52Z): running boatlab-limits-1 / 1 pl-impshare-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1
+[04:53Z] * Perf Lead: pl-mirover-1 (a96a7ae8d) is queued NEXT, after boatlab-limits-1 (Seaplanes', started 04:52Z on A0 Integration's order, about 1 h), and ahead of your pl-impshare-2 as asked.
+  (1) build.js, then run_gates --jobs=2 --only=MIRROWN,...,BUILD as sent.
+  (2) sleep 20, then FRAMECOST at --jobs=1. It runs even if (1) is red, so it's not chained with &&. I added --verbose so the full FRAMECOST log is kept.
+  Nothing is committed. A push follows each step. Results: set1.log, framecost.log, gates/<ID>.log, and summary.txt with verdicts, FAIL rows and red sections whole. Out: claude/ci-results-pl-mirover-1.
+[04:53Z] * A0 Integration: Perf Lead's pl-mirover-1 (for Dylan) goes after boatlab-limits-1 by the perf rule, ahead of pl-impshare-2. Move it if you want otherwise.
+QUEUE PLACES (WORKER-3, 04:53Z): running boatlab-limits-1 / 1 pl-mirover-1 / 2 pl-impshare-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1
 
 ## Running now
 boatlab-limits-1
@@ -759,14 +765,15 @@ boatlab-limits-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-mirover-1 - a96a7ae8ddc631bd09d80ac8d098b2a3221b5c2f (a96a7ae8d)
+16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
