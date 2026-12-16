@@ -1,0 +1,18 @@
+job: cabinfar-14
+sha: 895684b4106820a44327b4b21747babc76e64501 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[s0_build_e14]
+start 2026-12-16T12:03:19Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T12:03:23Z rc=0
+
+[s0_build_f14]
+start 2026-12-16T12:03:23Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T12:03:26Z rc=0
+
+[build]
+tree e14 (895684b4106820a44327b4b21747babc76e64501): build 57ce5d0ac82d (start 2026-12-16T12:03:19Z, end 2026-12-16T12:03:23Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
+tree f14 (895684b4106820a44327b4b21747babc76e64501): build c880ffd50b9a (start 2026-12-16T12:03:23Z, end 2026-12-16T12:03:26Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 

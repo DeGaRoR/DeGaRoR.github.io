@@ -1,0 +1,45 @@
+job cabinfar-14 @ 895684b4106820a44327b4b21747babc76e64501 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabinfar-14 PARTIAL (pushed as each run ends; DONE goes on this line at the end). From * Planes · fleet fixes, ~12:00Z 16 Dec; E and F first (the 17:30 landing). It replaces cabinfar-13 (A and its hurtprobes stopped, C skipped) in its place: the simple-cabin bench that A0 (~11:25Z) put before tree-sheets-2's remaining steps.
+Ref claude/planes-cabinfar-probe4 = 895684b4106820a44327b4b21747babc76e64501, two copies, each with node tools/build.js (NOT committed; ids below): e14 as is (E, G, H, I), f14 with F's sed (two lines). All from flyDiy/ with node --max-old-space-size=6144.
+E: tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json. F: the same in f14 after sed -i 's/ || Z\.tied\.has(bi)//; s/if (D\.br \&\& D\.br\.length \&\& F\.live) {/if (false) {/' src/viewer/cabin_far.js (expected red: C10, C18, C19). G: --build builds/cub_2026-09-20_corrected.json. H: tools/_hurtprobe.js "$PWD" builds/<card>, C172 then Cub, each under timeout 2400 (a limit of mine; 124 = cut). I: --build with builds/candidates/pc6_drafting_2026-11-11.json, builds/jodel_2026-09-20_corrected.json, builds/player/beaver_2026-12-04.json.
+Two lanes side by side (each CABINFAR run opens two pages; 4 CPUs): lane 1 = E, G, I pc6, I jodel; lane 2 = F, H C172, H Cub, I beaver.
+tree e14 (895684b4106820a44327b4b21747babc76e64501): build 57ce5d0ac82d (start 2026-12-16T12:03:19Z, end 2026-12-16T12:03:23Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
+tree f14 (895684b4106820a44327b4b21747babc76e64501): build c880ffd50b9a (start 2026-12-16T12:03:23Z, end 2026-12-16T12:03:26Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 
+
+== s0_build_e14: cd flyDiy && node tools/build.js | start 2026-12-16T12:03:19Z | end 2026-12-16T12:03:23Z rc=0
+the gates' own lines:
+      NONE
+
+== s0_build_f14: cd flyDiy && node tools/build.js | start 2026-12-16T12:03:23Z | end 2026-12-16T12:03:26Z rc=0
+the gates' own lines:
+      NONE
+
+F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
+diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
+index 7f3c61f1b9..698db8763c 100644
+--- a/flyDiy/src/viewer/cabin_far.js
++++ b/flyDiy/src/viewer/cabin_far.js
+@@ -381,11 +381,11 @@
+   function hurt(F, D, def, toDef) {
+     if (!D || (!(D.br && D.br.length) && !(D.nPc > 1) && D.sS === '0:0')) { F.hurt = null; F.hurtKey = ''; F.tornN = 0; return false; }   // whole, or repaired
+     if (F.hurt) return true;
+-    if (D.br && D.br.length && F.live) { const t = torn(F); if (t) { F.hurt = t + ' triangles torn'; return true; } }
++    if (false) { const t = torn(F); if (t) { F.hurt = t + ' triangles torn'; return true; } }
+     const key = D.vB + '|' + (D.br ? D.br.length : 0) + '|' + D.nPc + '|' + D.sS + '|' + D.vD; if (key === F.hurtKey) return false;
+     F.hurtKey = key;
+     const Z = F.zone || (F.zone = zoneOf(F, def, toDef));
+-    for (const bi of D.br || []) if (Z.beams.has(bi) || Z.tied.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
++    for (const bi of D.br || []) if (Z.beams.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
+     if (D.pc && D.nPc > 1) for (const i of Z.nodes) if (D.pc[i] !== 0) { F.hurt = 'node ' + i + ' on a loose piece'; return true; }
+     for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
+       if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
+
+==== s0_build_e14 ====
+(no gate sections: probe output, see the log)
+
+==== s0_build_f14 ====
+(no gate sections: probe output, see the log)
+
