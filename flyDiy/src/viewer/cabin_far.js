@@ -153,9 +153,13 @@
     // ---- colours: the cabin's own darkness (aeroskin.js AERO_CABIN_FS) is in the swatch, this shader has none
     let dk = 1; try { const U = W.AEROSKIN.aeroSharedU(THREE); dk = 1 - Math.max(0, Math.min(1, U.uCabin.value.x)); } catch (e) {}
     const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, enc = v => Math.round(255 * Math.min(1, v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
-    const shade = (hex, inside) => hexOf(hex).map(v => enc(lin(v) * (inside ? dk : 1)));
+    // METALS: this shader draws every piece matt, and a metal has next to no colour of its own - in here it mirrors a dark cabin. The
+    // instrument plate (metal 0.92) came out five times too light on the stills of 16 Dec, cream in the panel lamps' light: measured
+    // there, 0.2 of its colour is what the game shows
+    const AF = (W.AEROSKIN && W.AEROSKIN.AERO_FINISH) || {}, metalOf = rec => { const a = rec && rec.fin && AF[rec.fin]; return a ? a.metal || 0 : 0; };
+    const shade = (hex, rec) => { const k = (rec && rec.inside ? dk : 1) * (1 - 0.87 * metalOf(rec)); return hexOf(hex).map(v => enc(lin(v) * k)); };
     const cells = new Map(), MAXC = Math.floor(TW / CELL) * Math.floor(SWH / CELL);
-    const cellOf = (hex, inside) => { const k = shade(hex, inside).map(v => v >> 2).join(); let c = cells.get(k); if (!c) { if (cells.size >= MAXC) return cells.values().next().value; c = { i: cells.size, rgb: shade(hex, inside) }; cells.set(k, c); } return c; };
+    const cellOf = (hex, rec) => { const k = shade(hex, rec).map(v => v >> 2).join(); let c = cells.get(k); if (!c) { if (cells.size >= MAXC) return cells.values().next().value; c = { i: cells.size, rgb: shade(hex, rec) }; cells.set(k, c); } return c; };
     const uvCell = c => { const nx = Math.floor(TW / CELL), x = c.i % nx, y = Math.floor(c.i / nx); return [(x + 0.5) * CELL / TW, (y + 0.5) * CELL / TH]; };
     // ---- the picture
     const buf = new Float32Array(TW * TH * 4), tris = [], overs = [], sc = new Map();
@@ -166,7 +170,7 @@
       const smp = mt ? sampler(mt, sc) : null, cut = mt && pk !== 'faces' && pk !== 'needle' && (mt.transparent || mt.alphaTest > 0), over = pk === 'ao' || (pk && rec.opacity < 1) || cut;   // (cut: a paper label, its edges its own alpha)
       if (!pk && rec.opacity < 1) return;                       // a clear thing over the dash
       if (over && !smp) return;                                  // an overlay without its pixels would be a solid block
-      const col = pk === 'gps' || pk === 'gps2' ? [16, 22, 26] : pk === 'ao' ? [0, 0, 0] : pk ? hexOf(rec.color == null ? 0xffffff : rec.color) : shade(rec.color == null ? 0x808080 : rec.color, rec.inside);
+      const col = pk === 'gps' || pk === 'gps2' ? [16, 22, 26] : pk === 'ao' ? [0, 0, 0] : pk ? hexOf(rec.color == null ? 0xffffff : rec.color) : shade(rec.color == null ? 0x808080 : rec.color, rec);
       const p = g.pos, nn = g.nrm, uv = g.uv;
       for (let v = v0; v + 2 < v1; v += 3) {
         const q3 = [], z3 = []; let nk = 0;
@@ -187,7 +191,7 @@
       nearDash = pt => { const w = P(pt.pivot[0], pt.pivot[1], pt.pivot[2]); return w[0] > box[0] && w[0] < box[2] && w[1] > box[1] && w[1] < box[3] && w[2] > BACK && w[2] < FRONT + 0.06; };
       for (const pt of gaugeP.concat(ctl.filter(p => !KEEP.test(p.ctl.name)))) if (pt.pivot && nearDash(pt)) for (const key in pt.groups) addTris(key, pt.groups[key], 0, pt.groups[key].pos.length / 3, pt.pivot);
       // the ground of the picture: the dash's own colour, so nothing shows through where no triangle fell
-      const bg = shade((MT.sdashFace && MT.sdashFace.color) || 0x2a2d33, 1);
+      const bg = shade((MT.sdashFace && MT.sdashFace.color) || 0x2a2d33, Object.assign({}, MT.sdashFace, { inside: 1 }));
       for (let i = 0; i < TW * PH; i++) { buf[i * 4] = bg[0] * 0.8; buf[i * 4 + 1] = bg[1] * 0.8; buf[i * 4 + 2] = bg[2] * 0.8; }
       const z = new Float32Array(TW * PH).fill(-1e9);
       raster(tris, buf, z); raster(overs, buf, z);
@@ -232,12 +236,12 @@
       for (const [key, v0, v1] of o.runs) {
         const rec = MT[key] || {};
         if (!cabin.has(key) || rec.panel || rec.lamp || rec.lampCup || rec.opacity < 1) continue;
-        if (on) pict(G[key], v0, v1, 0); else sided(G[key], v0, v1, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside)), rec.sd, open);
+        if (on) pict(G[key], v0, v1, 0); else sided(G[key], v0, v1, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec)), rec.sd, open);
       }
       nFurn++;
     }
     const SF = D.seatFar; let seatT = 0;
-    if (SF && SF.pos) for (let v = 0; v + 2 < SF.pos.length / 3; v += 3) { const uv = uvCell(cellOf(SF.col[v], 1)); tri(SF.pos.subarray(v * 3, v * 3 + 9), SF.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); seatT++; }
+    if (SF && SF.pos) for (let v = 0; v + 2 < SF.pos.length / 3; v += 3) { const uv = uvCell(cellOf(SF.col[v], { inside: 1 })); tri(SF.pos.subarray(v * 3, v * 3 + 9), SF.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); seatT++; }
     // ---- the material: the faces', with this texture
     const mat = faces.clone();
     // (the faces' OWN hook, not what ATMO's accessor hands out: that one is wrapped already, and wrapped twice is a program of
@@ -266,7 +270,7 @@
       for (const key in pt.groups) { const p = pt.groups[key].pos; for (let i = 0; i < p.length; i++) { const k = i % 3; if (p[i] < lo[k]) lo[k] = p[i]; if (p[i] > hi[k]) hi[k] = p[i]; } }
       if (!(Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 >= FURN_R)) continue;
       const a0 = pos.length;
-      for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1) && !rec.panel && !rec.lamp) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside))); }
+      for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1) && !rec.panel && !rec.lamp) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec))); }
       for (let k = a0; k < pos.length; k++) pos[k] += pt.pivot[k % 3];   // (its parts stand about its pivot, as the gauges' do)
       if (pos.length > a0) fixed.push(pt.ctl.name.replace('edCtl_', ''));
     }
@@ -277,7 +281,7 @@
       const cm = (m.ctlMoves || []).find(x => x.c === pt.ctl); if (!cm) continue;
       for (const ch of cm.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
       if (!KEEP.test(pt.ctl.name)) continue;
-      for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1)) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside))); }
+      for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1)) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec))); }
       if (!pos.length) continue;
       const [v0, v1] = weld(); let r = 0; for (let v = v0; v < v1; v++) r = Math.max(r, Math.hypot(P3[v * 3], P3[v * 3 + 1], P3[v * 3 + 2]));
       moving.push({ obj: cm.obj, name: pt.ctl.name, v0, v1, r, at: null, p: new Float32Array(P3.slice(v0 * 3, v1 * 3)), n: new Float32Array(N3.slice(v0 * 3, v1 * 3)) });
