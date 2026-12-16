@@ -1250,6 +1250,7 @@ const WATER = (() => {
     // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
+    overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
@@ -1484,7 +1485,11 @@ const WATER = (() => {
     // fading; OFF the sky. ?wrefl=legacy brings master's old AUTO back for a rig's A/B
     const RING = PROTO.ring && MIR.mode === 'auto';
     if (MIR.mode === 'off') { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } MIR.w = 0; return false; }
-    const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under); DOTS.over = hasUnder;
+    const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under);
+    // MIR-OVER (PERF-LEAD 16 Dec 2026): 'under' is the mirror's plane, and it answers for a lake's whole bounding box. At The Pass (w15, dry, in the
+    // box of a lake 175 m below and out of sight) that read as "over the water": a few dots had no say, and the scene was drawn again every fifth
+    // frame, 10.5 ms each on a 3080 at 5K. opts.over: the caller's own answer, over the lake itself; not given, as before
+    DOTS.over = hasUnder && (MIR.overBox || opts.over !== false);
     // LEGACY AUTO (master's behaviour until G2839, ?wrefl=legacy): no water under the eye or the CG = the mirror off. THE RING has no
     // such switch: its plane is kept over land (mirrorPlane) and its inland factor dissolves it over the first 150 m
     if (auto && !RING && !hasUnder) { if (MIR.on || MIR.last) mirrorOff(); MIR.w = 0; return false; }
