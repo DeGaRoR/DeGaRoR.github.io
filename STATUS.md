@@ -1,6 +1,6 @@
-2026-12-16T16:48:34Z
-RUNNING: deform-ws189-card since 16:46:34Z
-QUEUE PLACES: 1 deform-ws189-master / 2 floatkit-2 / 3 planes-ws332-r1-b5 / 4 planes-ws332-r1-m5 / 5 presetnote-1 / 6 engunits-ab-2 / 7 pilot-taxi-fix2-2 + pilot-taxi-live-2 (side by side) / 8 draw-out-1 / 9 progsort-pics-1 / 10 treesheets-shards-1
+2026-12-16T16:49:22Z
+RUNNING: deform-ws189-card since 16:46:34Z (batch c1; held after it for a0-198is)
+QUEUE PLACES: 1 a0-198is (in the gap after deform-ws189-card c1) / 2 deform-ws189-card c2-c7 / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-taxi-fix2-2 + pilot-taxi-live-2 / 10 draw-out-1 / 11 progsort-pics-1 / 12 treesheets-shards-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
