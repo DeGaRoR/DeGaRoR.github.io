@@ -297,7 +297,7 @@
       }
     }
     function snapshot(reason) {
-      const owners = new Map(), top = [];
+      const owners = new Map(), top = [], sizes = new Map();   // sizes: the render targets by size and format, however small ([how many, bytes, owner])
       let unknownLevels = 0;
       for (const r of live.values()) {
         for (const l of r.levels.values()) if (l.bytes == null) unknownLevels++;
@@ -306,12 +306,17 @@
         if (r.kind !== 'buffers') {
           let first;
           for (const l of r.levels.values()) if (!first || l.n < first.n) first = l;
+          if (first && r.kind === 'targets') {
+            const k = first.w + 'x' + first.h + (first.d > 1 ? 'x' + first.d : '') + ' 0x' + first.f.toString(16) + (r.levels.size > 1 ? ' mips' : ''), g = sizes.get(k) || [0, 0, r.owner];
+            g[0]++; g[1] += r.bytes; if (g[2] === 'unowned') g[2] = r.owner; sizes.set(k, g);
+          }
           if (first) top.push({ kind: r.kind, bytes: r.bytes, width: first.w, height: first.h, depth: first.d,
             format: '0x' + first.f.toString(16), owner: r.owner });
         }
       }
       top.sort((a, b) => b.bytes - a.bytes);
-      return { reason, live: Object.assign({}, totals), peak, owners: Object.fromEntries(owners), top: top.slice(0, 20), unknownLevels };
+      return { reason, live: Object.assign({}, totals), peak, owners: Object.fromEntries(owners), top: top.slice(0, 20),
+        targets: Array.from(sizes, ([k, g]) => [k].concat(g)).sort((a, b) => b[2] - a[2]).slice(0, 40), unknownLevels };
     }
     function reset() {
       live.clear(); textures.clear(); buffers.clear(); elements.clear();
