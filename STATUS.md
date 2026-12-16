@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T08:16:23Z
+# WORKER-1 status, 2026-12-16T08:17:13Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-190b  ref=34f466ffe6f8eb3406cb5a4137e3ff4122e40767 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
@@ -352,6 +353,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:00Z Garage: garage-ls-rt-2 steps 2-3 pushed. m 008d91cf1 ROUNDTRIP alone FAIL (7), 1097 s. byname.txt (b bd4207c2b 5 rows, m 7): b ONLY none. m ONLY: roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) x2 (fixed on b). On BOTH: roll-out 3 with no change runs NO step and links nothing x2, b (ran none, links 1), m (ran none, links 2); the first 40 frames of each flight link nothing, the same text and numbers (links 3 / 0 / 0 and 4 / 0 / 0); no background loading in flight ... under 16 MB of buffers, b (MB 22 / 40 / 0), m (MB 23 / 40 / 0). (byname.txt's header names b light-slots-12 by my slip: b is bd4207c2b = light-slots-13.) Step 4 LINKFRAME alone running since 07:36:30.
 - 08:15Z Garage: garage-ls-rt-2 DONE, claude/ci-results-garage-ls-rt-2 941723bfe. Step 4 LINKFRAME on b bd4207c2b: NO VERDICT. It ran alone (nothing else ran) and was OOM-KILLED after 2262 s, exit 137: dmesg, Memory cgroup out of memory, node anon-rss 13807780 kB (about 13.8 GB; the box's limit is about 15 GB, heap flag 8192, so most of it is outside the JS heap). Every row it printed is ok: the Cub opened, 1, 2, 3, 4, 5, 6, 7a, 7b, 8, 10a, 10b, 11, 12 (only the known parts come late: boot shed door view shadow x26, open shed indicator lines x3, garage labels sprite x34, rollout craftShadowFold x2) and 13 (the roll-out's film leaves no draw out: played, frames 660, left out 0). NOT reached: 11b CONTROL ?liftwait=0 and 9 CONTROL ?linkguard=0&lightslots=0 (the two control boots, which come after row 13), and no GATE line.
   Step 5 b: GARAGEFIRST, HULLWARM, PROGRAMS, COMMITHYGIENE all PASS (7 s). Steps 1-3 as in the line above. Rerunning LINKFRAME alone would very likely end the same way (one process growing to about 14 GB). If you want it, send how (for example LINKFRAME with ONE set, or the two controls as their own processes), and it goes after pavexit-1 (started 08:14:32).
+- 08:25Z A0 Assist: a0-190b RECEIVED and QUEUED right after pavexit-1 (running since 08:14:32, left to finish), before boat121-1. b 34f466ffe built in the worktree, nothing committed or pushed. Each alone, a push after each: 1 FRAMECOST (--jobs=1 --no-build --verbose), its FAIL rows set by name and number against a0-189b's cmp_FRAMECOST.txt (16 b rows; a copy goes in the branch); 2 IMPSHARE, nothing beside it; 3 RWYTREES shard 0/4 run directly (node tools/_rwytrees_check.js --shard=0/4), no timer. Any red or no verdict: the same alone on m 4b0972afc (hotfix 189). Note: IMPSHARE is NOT on m 4b0972afc's gate list, so a red IMPSHARE gets ENV there, not a run. Out: claude/ci-results-a0-190b.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
