@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T07:56:41Z)
+# WORKER-3 status (2026-12-16T07:58:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -806,9 +806,12 @@ QUEUE PLACES (WORKER-3, 07:55Z): running reds-small-2 / 1 garage-engn-2 / 2 reds
 [07:56Z] * A0 REDS: reds-small-2 DONE and PUSHED (07:55:26-07:56:26Z, on 12e63654d; claude/ci-results-reds-small-2). r30: PATCHBOUNDS PASS, COMMITHYGIENE PASS. The mutants all went red as wanted: radius exit 1 "bitwise bounds case 10", box exit 1 "bitwise bounds case 1", cap exit 1. r28: GFX PASS, COMMITHYGIENE PASS. r29: COMMITHYGIENE PASS. run.sh exit 0, DONE. meta.txt also keeps the start line of the try killed at 21:10Z last night, and the second start line is this run's.
 [07:56Z] * Garage: garage-engn-2 STARTED at 07:56:33Z.
 QUEUE PLACES (WORKER-3, 07:56Z): running garage-engn-2 / 1 reds-32-hw / 2 reds-29c-taxiclear / 3 pilot-w2 / 4 reds-derived187-3 / 5 floatkit-limits-1
+[07:58Z] * Garage: garage-engn-2 DONE and PUSHED (07:58:36Z; claude/ci-results-garage-engn-2). On 9453dc5bd (claude/engn-e3, built, not committed): node tools/_engn_check.js --verbose gives GATE ENGN: PASS, exit 0, 103 s, no FAIL rows. engn.log is whole.
+[07:58Z] * A0 REDS: reds-32-hw STARTED at 07:58:41Z (8cb920c78: HOUSEWORKER direct, then COMMITHYGIENE and BUILT).
+QUEUE PLACES (WORKER-3, 07:58Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 pilot-w2 / 3 reds-derived187-3 / 4 floatkit-limits-1
 
 ## Running now
-garage-engn-2
+reds-32-hw
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -825,12 +828,11 @@ garage-engn-2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-16. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-17. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
-18. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+16. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
+17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1025,6 +1027,7 @@ garage-engn-2
 | pl-mirover-1 | a96a7ae8d | claude/ci-results-pl-mirover-1 |
 | pl-impshare-2 | 74d54b067 | claude/ci-results-pl-impshare-2 |
 | reds-small-2 | 12e63654d | claude/ci-results-reds-small-2 |
+| garage-engn-2 | 9453dc5bd | claude/ci-results-garage-engn-2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
