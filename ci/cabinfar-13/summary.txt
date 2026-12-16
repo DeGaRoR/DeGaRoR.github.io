@@ -100,3 +100,4 @@ ok   C14 the cabin is made under the roll-out's screen, before the trip closes (
 ==== s0_build_d13 ====
 (no gate sections: probe output, see the log)
 
+cabinfar-13 DONE
