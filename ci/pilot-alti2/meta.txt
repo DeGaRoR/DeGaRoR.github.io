@@ -1,0 +1,9 @@
+job: pilot-alti2
+sha: 8d16d2a76cfe2c0c1cac7f138e63d027012ccd02
+start: 2026-12-16T03:45:51Z
+end: 2026-12-16T03:48:47Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root, no build) node --max-old-space-size=4096 flyDiy/tools/_p_alti2.js flyDiy/tools D2 150 > run.log 2>&1   (run between pilot-finals' sweep and its flights: one light process at a time)
