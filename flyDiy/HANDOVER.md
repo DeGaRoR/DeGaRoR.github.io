@@ -322362,6 +322362,8 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
   same word for word except the flight's end time.
 - Cloud, WORKER-3, --jobs=1, on b0ede3277: the four shards 328, 245, 277 and 475 s. FAIL 3, the rows master has, word for word
   (a0-181c, a0-183b): 1 the Chinook's footprint, 11b and 11c the altiport's tram station.
+- No weaker: every row still runs, in one shard or another; a flight ends early only once the pilot has ended it and the aeroplane
+  stands still, so nothing more could be read.
 
 ## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
 The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
@@ -322538,9 +322540,11 @@ any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio 
 - SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
   and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the
   old rows are read on the panes gamer and ultra build (0.90), same limits. Cloud and box: PASS.
+  No weaker: every old row and limit stands, retro's plain glass is a new row, and "no pane found", once a silent skip, is a FAIL.
 - HOUSEWORKER, red on a race: the parked aeroplanes register their obstacles on the premises' tick, and nothing ticks the world in the
   shed. The gate now gives those ticks. Its own tag on the finishes' materials made userData a circle, which the tick's material
   signature walked for ever: the tag is a Symbol now. Cloud: PASS, every row, no aeroplane pending.
+  No weaker: no row is gone and none has a tolerance; an aeroplane that never registers its obstacle still fails by name.
 - WORLDRENDER, red in about 2 runs of 5 ("impostor instances 49697 != canopy instances 48690"): it counted the meshes as they are
   made and stopped after 60 frames, at times inside a chunk, whose impostor mesh is made first (render_world.js buildGen). Nothing
   of a chunk joins the scene before its last slice, so the player misses no tree. The gate now streams to the planting's end, no
