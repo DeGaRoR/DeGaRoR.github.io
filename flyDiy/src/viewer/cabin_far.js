@@ -127,12 +127,16 @@
     const nl = Math.hypot(n[0], n[1], n[2]), dash = wA > 0 && nl > 0.3 * wA;
     let u = null, r = null, box = null; const onDash = new Set();
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    const face = G.sdashFace || null;
+    let face = G.sdashFace || null;
+    const neg = a => { const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = -a[i]; return o; };
     let P = null;      // a model point -> [right, up, out] on the dash, metres
     if (dash) {
       n = n.map(x => x / nl); c0 = c0.map(x => x / wA);
       u = [-n[1] * n[0], 1 - n[1] * n[1], -n[1] * n[2]]; const ul = Math.hypot(u[0], u[1], u[2]) || 1; u = u.map(x => x / ul);
       r = [u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0]];
+      // the plate is one open sheet, and its own normals look away from the pilot (its material draws both sides): turned round,
+      // or the picture has no surface (seen on the stills of 16 Dec: a hole where the dash should be; GATE CABINFAR C17)
+      if (face) { let s = 0; for (let v = 0; v < face.nrm.length; v += 3) s += face.nrm[v] * n[0] + face.nrm[v + 1] * n[1] + face.nrm[v + 2] * n[2]; if (s < 0) face = { pos: face.pos, nrm: neg(face.nrm), uv: face.uv }; }
       P = (x, y, z) => { const d = [x - c0[0], y - c0[1], z - c0[2]]; return [dot(d, r), dot(d, u), dot(d, n)]; };
       // the rectangle: the dash's own face, or the dials' spread where a build has none
       const R = [1e9, 1e9, -1e9, -1e9], grow = q2 => { R[0] = Math.min(R[0], q2[0]); R[1] = Math.min(R[1], q2[1]); R[2] = Math.max(R[2], q2[0]); R[3] = Math.max(R[3], q2[1]); };
@@ -200,7 +204,6 @@
     const flat = (g, v0, v1, uv) => { for (let v = v0; v + 2 < v1; v += 3) tri(g.pos.subarray(v * 3, v * 3 + 9), g.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); };
     // BOTH SIDES: a cabin material draws both (rec.sd none), this mesh's program the front alone. A solid needs no more; an
     // open sheet (a door's panel, seen from behind through the door's gaps) gets its back as triangles of its own. sd 'b': the back alone
-    const neg = a => { const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = -a[i]; return o; };
     const openOf = runs => { const E = new Map(), id = (p, v) => Math.round(p[v * 3] * 5e3) + ',' + Math.round(p[v * 3 + 1] * 5e3) + ',' + Math.round(p[v * 3 + 2] * 5e3);
       for (const [g, v0, v1] of runs) for (let v = v0; v + 2 < v1; v += 3) { const q = [id(g.pos, v), id(g.pos, v + 1), id(g.pos, v + 2)]; if (q[0] === q[1] || q[1] === q[2] || q[2] === q[0]) continue;
         for (let j = 0; j < 3; j++) { const a = q[j], b = q[(j + 1) % 3], k = a < b ? a + '|' + b : b + '|' + a; E.set(k, (E.get(k) || 0) + 1); } }

@@ -31,11 +31,26 @@
 //   C16 THE GAUGE CULL STAYS (app.js gaugeCull, live since hotfix 188): whenever the whole cabin is the one drawn outside - the
 //      option off, a hurt cabin - it hides the gauges it hid before; OFF (?cabinfar=0) is that game, so every saving here is
 //      measured against it, and the rows that compare draws add back the gauges OFF has culled.
+//   C17 THE DASH IS THERE: a ray from the pilot's side at each dial meets the one mesh (its front faces) where the dial stands.
+//      (The counts and the picture were right while the picture's surface was missing: only the stills showed it.)
 // Usage: node tools/_cabinfar_check.js [--build builds/x.json[,...]]   (one final `GATE CABINFAR: PASS|FAIL`)
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const BUILDS = opt('build', 'builds/cub_2026-09-20_corrected.json,builds/cessna172r_2026-11-08.json').split(',');
+
+// ---- C17: is the dash there to be seen? A ray from 0.3 m in front of each dial (the dials' mean normal), front faces only, as
+// the renderer draws the mesh: it must meet it within 8 cm of the dial
+function dashSeen(THREE, m) {
+  const D = m.data, F = m.cabinFar, n = new THREE.Vector3(), spots = [];
+  for (const [lay, key, v0, v1] of D.layers) { if (lay !== 'crew' || !D.groups[key] || ((D.mats || m.mats || {})[key] || {}).panel !== 'faces' || v1 <= v0) continue;
+    const p = D.groups[key].pos, q = D.groups[key].nrm, c = new THREE.Vector3(); for (let v = v0; v < v1; v++) { n.x += q[v * 3]; n.y += q[v * 3 + 1]; n.z += q[v * 3 + 2]; c.x += p[v * 3]; c.y += p[v * 3 + 1]; c.z += p[v * 3 + 2]; } spots.push(c.multiplyScalar(1 / (v1 - v0))); }
+  if (!F || !F.far.length || !spots.length) return { dials: spots.length, seen: 0, miss: [] };
+  n.normalize(); const o = F.far[0], rc = new THREE.Raycaster(), toW = v => v.applyMatrix4(o.matrixWorld), d = n.clone().negate().transformDirection(o.matrixWorld); o.updateWorldMatrix(true, false); rc.layers.enableAll(); rc.far = 5;
+  const mid = spots.map(s => s.dot(n)).sort((a, b) => a - b)[spots.length >> 1], on = spots.filter(s => Math.abs(s.dot(n) - mid) < 0.1), r = { dials: on.length, seen: 0, miss: [] };
+  for (const s of on) { rc.set(toW(s.clone().addScaledVector(n, 0.3)), d); const h = rc.intersectObject(o, false)[0]; if (h && Math.abs(h.distance - 0.3) < 0.08) r.seen++; else r.miss.push(h ? (h.distance - 0.3).toFixed(2) + 'm' : 'all'); }
+  return r;
+}
 
 // ---- one page (a child process): --page <build> <on|off> <out.json>
 async function page(build, mode, out) {
@@ -65,6 +80,7 @@ async function page(build, mode, out) {
   // the chase
   rec.chase = await count(4); rec.chase.culled = culled(); cam = [...camN.entries()].sort((x, y) => y[1] - x[1]).map(x => x[0])[0] || null;
   rec.info = W.CABIN_FAR ? W.CABIN_FAR.stats(m) : null; rec.farChase = farShown();
+  rec.dash = W.CABIN_FAR ? dashSeen(THREE, m) : null;
   // 90 frames on, a glass mark put on with the gauges hidden
   await P.frames(30); rec.mark = W.FLYDIY_GLASS_TEST ? W.FLYDIY_GLASS_TEST(1) : 'no hook'; await P.frames(60);
   rec.poseChase = pose();
@@ -170,6 +186,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     let firstDiff = ''; if (!same) { const n = Math.max(a.cockpit1.keys.length, o.cockpit1.keys.length); for (let i = 0; i < n; i++) if (a.cockpit1.keys[i] !== o.cockpit1.keys[i]) { firstDiff = 'draw ' + i + ': ON ' + a.cockpit1.keys[i] + ' / OFF ' + o.cockpit1.keys[i]; break; } }
     check('C3 ' + tag, same && a.farCockpit === 0 && a.cockpit5.main === o.cockpit5.main && a.cockpit5.shadow === o.cockpit5.shadow, 'the cockpit\'s FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts', 'first frame ' + a.cockpit1.keys.length + ' / ' + o.cockpit1.keys.length + (firstDiff ? ', ' + firstDiff : '') + '; 5 frames main ' + a.cockpit5.main + ' / ' + o.cockpit5.main);
     check('C4 ' + tag, a.poseChase === o.poseChase && a.poseCockpit === o.poseCockpit && a.poseChase.length > 0, 'every gauge\'s pose is OFF\'s to the bit after the simple frames and in the cockpit');
+    check('C17 ' + tag, !!a.dash && a.dash.dials >= 5 && a.dash.seen === a.dash.dials, 'the dash is there: a ray from the pilot\'s side at each dial meets the simple cabin\'s mesh where the dial stands', a.dash ? a.dash.seen + ' of ' + a.dash.dials + (a.dash.miss.length ? ', missed by ' + a.dash.miss.join(' ') : '') : 'no simple cabin');
     const placed = r => !!(r.mark && Number.isInteger(r.mark.at)) && /uCrackN=1 /.test(r.crack);   // (the hook returns the mark it placed, null with no glazing)
     check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
     check('C6 ' + tag, o.back1.main + o.back1.culled - a.back1.main === save && a.farBack === 1, 'the first chase frame after the cockpit is simple again', 'OFF + its culled gauges - ON ' + (o.back1.main + o.back1.culled - a.back1.main) + ' (was ' + save + '), culled in OFF ' + o.back1.culled + ' (was ' + o.chase.culled + ')');
