@@ -1,0 +1,70 @@
+pl-housebc-3 — WORKER-4 — DONE (Perf Lead; replaces pl-housebc-2 and -1)
+ref 48000c82ac55a48eb84c457eceea087abae05ccd, built here (build.log:  build exit 0), not committed
+Verdicts from each gate's own GATE line. A timeout, crash, kill or missing GATE line is NO VERDICT (none here).
+
+1) (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=BC7,TARR,PACKINPUTS,KITHOST,CITYHOST,METKIT,FLIGHTREC,GLLOSS,ASSETS,BUILD,GFX,BOOT -> run.log, exit 1, wall 83.5 s, no shard cut
+  GATE PACKINPUTS: PASS
+  GATE FLIGHTREC: PASS
+  GATE GLLOSS: PASS
+  GATE BOOT: PASS
+  GATE GFX: FAIL
+  GATE ASSETS: FAIL
+  GATE BUILD: PASS
+  GATE TARR: PASS
+  GATE BC7: PASS
+  GATE KITHOST: PASS
+  GATE CITYHOST: PASS
+  GATE METKIT: PASS
+  FAIL rows, word for word:
+    FAIL VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer)
+    FAIL mats: src/viewer/app.js has 13 (allowed 12) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+
+2) light lane closed, 20 s quiet, alone: (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST -> framecost.log (full), exit 1 (run although set 1 was red, as asked)
+  GATE FRAMECOST
+  GATE FRAMECOST: FAIL (16)
+  ok   cub: the page booted, rolled out and rendered its views  (garage 222.0 s, roll-out 45.4 s, total 336.9 s wall; 559 programs; page errors 250)
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 243.5 s, roll-out 73.7 s, total 341.7 s wall; 569 programs; page errors 200)
+  FAIL rows, word for word:
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+FRAMECOST FAIL rows by check name, pl-housebc-3 (48000c82a) vs hotfix 185 (e723d4d08; its log master_hotfix185_from_pl-impshare-fc.log in claude/ci-results-pl-impshare-fc2): both 16, housebc-3 only 0, hotfix 185 only 0
+
+-- both: check | housebc-3 | hotfix 185
+  cub boot/garage:firstFrame/bytes.uniforms | 676536 -> 686252 | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | 4098 -> 4180 | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | 4557 -> 4654 | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | 83912 -> 196608 | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | 1949792 -> 2030484 | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | 12304 -> 12933 | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | 61478 -> 65263 | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | 13681 -> 14346 | 13681 -> 14346
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4840 | 4726 -> 4840
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData | 0 -> 196608 | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | 2093728 -> 2169208 | 2093728 -> 2169208
+  cessna boot/garage:landing/draws.total | 14178 -> 14913 | 14178 -> 14913
+  cessna boot/garage:landing/gl.calls | 69641 -> 73969 | 69641 -> 73969
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16851 | 16089 -> 16851
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+
+-- housebc-3 only: check | housebc-3
+  none
+
+-- hotfix 185 only: check | hotfix 185
+  none
+  (the numbers are identical on every row as well)
