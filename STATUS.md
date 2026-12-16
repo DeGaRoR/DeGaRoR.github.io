@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 09:27Z
+# WORKER-2 status, 2026-12-16 09:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -417,6 +417,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rodhold-2: the pitch test (scans, choice, holds A/B, cess, cub) keeps running now, as Seaplanes asked ("finish it first if it is already running"). After step 5 the optional sheets and D are cut, and they move behind onelimit-1.
 - rodhold-2 DONE 09:21. None of the scans s1 to s4 passes on both sides: the last window fails every time (A pitch 0.98 to 1.04; B pitch 0.40 to 0.51, elevator 0.099 to 0.22). So the holds, cess, cub, the sheets and D were not run, as the job says. Part 3 is dropped from the queue.
 - pilot-least-h1 DONE 09:27. On b and m alike, store:cub fails on the same row and MISSIONFEAS fails (2) with identical rows. Step 3 on b: DESTTO FAIL (only the store:cub row), ALTIPORT FAIL (the same 7 rows as g1), PILOT PASS, STORY PASS, ONEWAYLAND PASS. pl-fcbis-6 is next.
+- 09:40 QUEUED rodshake-1 (* Planes · seaplanes; replaces what was left of rodhold-2), inside onelimit-1 between its part A and part B, so still behind everything. The probe v3 from 8679c7716 passes node --check. Step 1 is the four --shake runs (Rod A and B, cess, cub), then a push; step 2 is the four full runs, then a push.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
