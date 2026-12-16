@@ -1,30 +1,12 @@
-ponds-1 (World). STEP 1 on 0f4fdfcd7 (11:22Z): s1a_gfx.log, s1b_splat.log. STEP 1b AGAIN on f740f784b (only tools/_splat_check.js changed), no build, a short lane: cd flyDiy && node tools/_splat_check.js (s1b2_splat.log). Step 2 comes later in the queue on f740f784b. No GATE line = NO VERDICT.
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-16T11:22:02Z: W=$PWD; O=$W/ci/ponds-1; mkdir -p $O; echo "STEP 1a $(git rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s1a_gfx.log 2>&1; e=$?; echo "STEP 1a exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s1a_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s1a_gfx.log)"; exit $e
+=== CMD 2026-12-16T11:22:03Z: W=$PWD; O=$W/ci/ponds-1; echo "STEP 1b no build, start $(date -u +%T): cd flyDiy && node tools/_splat_check.js"; st=$(date +%s); (cd flyDiy && node tools/_splat_check.js) > $O/s1b_splat.log 2>&1; e=$?; echo "STEP 1b exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s1b_splat.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s1b_splat.log)"; exit $e
+=== CMD 2026-12-16T12:14:37Z: W=$PWD; O=$W/ci/ponds-1; echo "STEP 2a WATER $(git rev-parse --short=9 HEAD) built, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATER"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh ponds-1 "grep -c '^GATE [A-Z0-9_-]*: ' $O/s2a_water.log" ) & PW=$!; (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATER) > $O/s2a_water.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "STEP 2a WATER exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/s2a_water.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh ponds-1 >/dev/null 2>&1; exit $e
+GATE WATER: PASS
 
-STEP 1a 0f4fdfcd7 no build, start 11:22:02: cd flyDiy && node tools/_gfx_check.js
-STEP 1a exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
-STEP 1b no build, start 11:22:03: cd flyDiy && node tools/_splat_check.js
-STEP 1b exit 1, 5 s | GATE SPLAT: FAIL | FAIL lines 2
-
-======== s1a_gfx.log (0f4fdfcd7)
-GATE GFX: PASS
-
-======== s1b_splat.log (0f4fdfcd7)
-GATE SPLAT: FAIL
-FAIL v2 stage 0: no pond drawn, and api.pools says so
-FAIL v2 stage 1: no pond drawn, and api.pools says so
-
-======== s1b2_splat.log (f740f784b)
-GATE SPLAT: PASS
-# every FAIL line, word for word
-(none)
-# every line containing pond
-   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
-PASS the pond block measures its own distance (far, 0 at the eye and 1 by 500 m)
-PASS 7 ponds per km2 of muskeg (4-20: it was 105 when the user called it noise)
-PASS the median pond is 336 m2 = 21 m across (>= 200 m2: it was 112)
-PASS v2 stage 0: no pond drawn, and api.pools says so
-PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
-PASS v2 stage 1: no pond drawn, and api.pools says so
-PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
-PASS v2 stage 2: the bog's ponds by the splat's own law (mask, edge, level place, margin, water, gloss)
-PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+# parsed table (ID STATUS | first failing line)
+WATER PASS (direct)
+=== CMD exit=0 2026-12-16T11:22:03Z
+=== CMD exit=1 2026-12-16T11:22:08Z
+=== CMD exit=0 2026-12-16T11:23:48Z
+=== CMD exit=0 2026-12-16T12:14:37Z
