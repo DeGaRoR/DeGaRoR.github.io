@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 12:15Z
+# WORKER-2 status, 2026-12-16 12:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **planes-genfuel-a**, started 11:03Z
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
+- **cabinfar-16**, started 12:15Z: QUEUED cabinfar-16 at 12:12:18Z: WORKER-2 is running pilot-set (* Pilot), whose last step should end at about 12:15Z; cabinfar-16 runs ALONE right after it, ahead of the rest of the queue. Nothing run yet.
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -445,11 +446,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - DROPPED pl-hullover-1: * Perf Lead moved it to WORKER-1 (it had not started). After pilot-set comes the planes-genfuel-a rerun.
 - 12:00 QUEUED cabinfar-16 (* Planes · fleet fixes; A0 lands it at 16:30Z). It runs ALONE right after pilot-set (about 12:15Z), ahead of the genfuel-a rerun. A first push says so (b6ea5f37f).
 - pilot-set DONE 12:15. No flight was killed. Step 1 trace (1244ffb74): 4 STOPPED, 1 BROKEN (jodel w11 8/250). Step 2 planes: 8 STOPPED, 1 BROKEN (beaver w17). Step 3 live (8a1e055f1): no flight completed; 11 BROKEN and 3 "time t 1200" (chinook w17, cub w17, rufus w17), all with "no circle".
+- 12:22 QUEUED pilot-bowl-build (* Pilot, the final build of fix 2: b13e3c73a, built and committed on top, to claude/pilot-bowl-built, then 5 gates). It comes next after cabinfar-16 (which runs alone, with two 5 to 7 GB pages, so not beside it), ahead of the genfuel-a rerun.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | cabinfar-16 |  |
+| 1 | pilot-bowl-build |  |
 | 2 | planes-genfuel-m | 6d7c163e4 |
 | 3 | planes-skid-spec | 405838147 |
 | 4 | planes-sheets-1 |  |
