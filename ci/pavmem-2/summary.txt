@@ -20,3 +20,4 @@ Last line of gamer.txt: PAVMEM DONE meshes 44 errors 63
 ==== r2_gamer ====
 (no gate sections: probe output, see the log)
 
+pavmem-2 DONE
