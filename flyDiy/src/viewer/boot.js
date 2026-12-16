@@ -643,6 +643,7 @@
     // a step may hand back a promise (LOADING S2: the parallel shader compile
     // polls the driver); the chain waits for it. GATE UISMOKE's harness has
     // no such renderer, so there every step stays synchronous.
+    B.cur = r && typeof r.then === 'function' ? r : null;   // WS-365: the step still running (a settings screen shown over a lifted chain waits for it: app.js settleScreen)
     if (r && typeof r.then === 'function') r.then(finish, err => { failed(err); finish(); });
     else finish();
   }
