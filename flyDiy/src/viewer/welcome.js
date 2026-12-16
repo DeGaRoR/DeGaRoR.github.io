@@ -677,7 +677,7 @@
   // ---- THE RUN ----------------------------------------------------------------------------------------------------
   const nav = W.navigator || {};
   const API = W.WELCOME = {
-    ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, mobileWhy, decide, isRig, probe,
+    ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, vramGB, mobileWhy, decide, isRig, probe,
     MODES, READY, decideMode, mode: null,   // G2210: mode = decideMode's answer for this load
     // (GATE BETA's door: the mode menu itself, opened on this page as at a start - the gate reads its rows and removes it)
     menu: () => showMenu(API.env || probe(), API.decision || {}, W.localStorage),

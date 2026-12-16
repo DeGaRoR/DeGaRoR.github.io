@@ -652,6 +652,7 @@
       warmList: () => (S.rt && S.mat ? [AA_FS_TENT, AA_FS_UP, AA_FS_BLIT].map(fs => ({ m: blitMat(fs), to: null })) : []),
       dither: () => S.dither,
       tier: () => S.tier,
+      canvasPx: () => S.w * S.h,   // AA-AUTO (gfx_settings aaTier): the drawing buffer's pixels app.js sized it to
       able: () => S.able,
       report: () => ({
         tier: S.tier, able: S.able, ss: S.ss, scale: S.scale, floor: S.floor, drawScale: drawScale(), auto: AUTO.on, dither: S.dither,

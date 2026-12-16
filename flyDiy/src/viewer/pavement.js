@@ -59,6 +59,29 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
+  // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
+  // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
+  // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
+  // to the linker: the TEXT is the win. 'full' is the text as it was, byte for byte. Paved classes never reach these five. VISUAL ONLY: the
+  // wheels, the pilot and the dust read STRIP_MICRO and world.terrainH, so on low / min they still feel the ruts and holes no longer drawn.
+  // The rung is this load's (GFX.pavdetail(), a change reloads); ?pavdetail=full|low|min the rig; 'full' where there is no GFX (node, benches)
+  const DETAIL_CUT = { full: [], low: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles'], min: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles', 'pvWays'] };
+  const DETAIL_NONE = { pvTread: 'return 0.0;', pvBand: 'return 0.0;', pvRuts2: 'return vec4(0.0, 0.0, 9.0, w);', pvHoles: 'return vec4(0.0);', pvWays: 'return vec4(0.0, 0.0, -1.0, 9.0);' };
+  const DETAIL_Q = (/[?&]pavdetail=(full|low|min)(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
+  const detail = () => { if (DETAIL_Q) return DETAIL_Q;
+    const g = typeof window !== 'undefined' && window.GFX && window.GFX.pavdetail ? window.GFX.pavdetail().rung : null; return DETAIL_CUT[g] ? g : 'full'; };
+  const detailKey = () => { const d = detail(); return d === 'full' ? '' : ':detail-' + d; };
+  function detailText(src, rung) {
+    let s = src; const miss = [];
+    for (const fn of DETAIL_CUT[rung || detail()]) {
+      const m = new RegExp('\\n(?:float|vec4) ' + fn + '\\([^)]*\\) *\\{').exec(s); if (!m) { miss.push(fn); continue; }
+      const a = m.index + m[0].length; let d = 1, b = a;
+      for (; b < s.length; b++) { const c = s[b]; if (c === '{') d++; else if (c === '}' && !--d) break; }
+      s = s.slice(0, a) + ' ' + DETAIL_NONE[fn] + ' ' + s.slice(b);
+    }
+    if (miss.length) console.error('pavement: the detail rung lost ' + miss.join(', '));
+    return s;
+  }
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
   // lanes: the concrete's paving lanes; hexRot: degrees a hex tile may turn (a brushed finish is
@@ -635,6 +658,40 @@ const PAVEMENT = (() => {
   // 1; the alpha past the band is the mesh's own fade, so the grid's waste beyond it draws nothing.
   // `poly` is in the WORLD (the caller transforms a premises polygon first).
   const POLY_REACH = 6;   // m past the shoulder a polygon's grid is still built (AFB39, below)
+  // (EASTPOINT, 15 Dec 2026) THE CELLS ROUND A STRIP, SPLIT ONE BY ONE. A grass polygon's 2 m grid is not refined (refineAxis puts a
+  // row across the whole polygon: +33 k triangles for nv_meadow), and at East Point's over-run its drawn ground stood 51 mm off the
+  // wheels': the side's 7-8 cm lift (G1001) fell to 0 over a whole 2 m cell, and the ground curves there (25-31 mm of chord alone).
+  // o.local: boxes in the world [cx, cz, ax, az, halfL, halfW] (the axis a unit vector: plain numbers, the worker's message and key
+  // carry them). A cell that touches one, and whose surface strays more than LOCAL.tol from its own law (the ground + the lift)
+  // between its corners, is cut in four. A middle on a side whose other cell is whole stays ON that side's chord: no gap opens.
+  // No box, or no cell over the bound: the arrays are the ones built before, byte for byte
+  const LOCAL = { tol: 0.01 };
+  function localSplit(o, X, Z, D, quad, sd, law, n) {
+    const nx = X.length - 1, nz = Z.length - 1, tol = o.localTol > 0 ? o.localTol : LOCAL.tol, split = new Map(), verts = [], mid = new Map();
+    const touches = (x, z, r) => o.local.some(b => { const dx = x - b[0], dz = z - b[1]; return Math.abs(dx * b[2] + dz * b[3]) <= b[4] + r && Math.abs(-dx * b[3] + dz * b[2]) <= b[5] + r; });
+    const Y = new Map(), yAt = (i, j) => { const k = i * (nz + 1) + j; let y = Y.get(k); if (y === undefined) Y.set(k, y = law(X[i], Z[j], D[k])); return y; };
+    const free = (x, z) => { const dE = sd(x, z); return { x, z, dE, y: law(x, z, dE) }; };
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const x0 = X[i], x1 = X[i + 1], z0 = Z[j], z1 = Z[j + 1], xm = (x0 + x1) / 2, zm = (z0 + z1) / 2;
+      if (!quad(i, j) || !touches(xm, zm, Math.hypot(x1 - x0, z1 - z0) / 2)) continue;
+      const a = yAt(i, j), b = yAt(i, j + 1), c = yAt(i + 1, j), d = yAt(i + 1, j + 1);   // the cell's triangles: (a, b, c), (b, d, c)
+      const at = (fu, fv) => (fu + fv <= 1 ? a + fu * (c - a) + fv * (b - a) : d + (1 - fu) * (b - d) + (1 - fv) * (c - d));
+      let e = 0;
+      for (let p = 0; p <= 4 && e <= tol; p++) for (let r = 0; r <= 4; r++) { const x = x0 + (x1 - x0) * p / 4, z = z0 + (z1 - z0) * r / 4; e = Math.max(e, Math.abs(law(x, z, sd(x, z)) - at(p / 4, r / 4))); }
+      if (e > tol) split.set(i * nz + j, null);
+    }
+    const whole = (i, j) => i >= 0 && j >= 0 && i < nx && j < nz && quad(i, j) && !split.has(i * nz + j);
+    // a side's middle, one vertex for its two cells: side 0 runs along x from (i, j), side 1 along z
+    const side = (i, j, s) => {
+      const key = (i * (nz + 1) + j) * 2 + s; let p = mid.get(key); if (p) return p.k;
+      const i1 = s ? i : i + 1, j1 = s ? j + 1 : j; p = free((X[i] + X[i1]) / 2, (Z[j] + Z[j1]) / 2);
+      if (s ? whole(i - 1, j) || whole(i, j) : whole(i, j - 1) || whole(i, j)) { p.y = (yAt(i, j) + yAt(i1, j1)) / 2; p.dE = (D[i * (nz + 1) + j] + D[i1 * (nz + 1) + j1]) / 2; }
+      p.k = n++; verts.push(p); mid.set(key, p); return p.k;
+    };
+    for (const key of split.keys()) { const i = Math.floor(key / nz), j = key % nz, m = free((X[i] + X[i + 1]) / 2, (Z[j] + Z[j + 1]) / 2);
+      m.k = n++; verts.push(m); split.set(key, [side(i, j, 0), side(i, j + 1, 0), side(i, j, 1), side(i + 1, j, 1), m.k]); }
+    return split.size ? { split, verts, n } : null;
+  }
   function polyGeometry(THREE, o) {
     const cls = CLASSES.indexOf(o.cls || 'concrete'), seed = o.seed || 0, shW = o.shoulderW !== undefined ? o.shoulderW : 6;
     const lift = o.lift !== undefined ? o.lift : 0.08, res = o.res || 2;
@@ -666,6 +723,8 @@ const PAVEMENT = (() => {
     let nq = 0;
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (quad(i, j)) { const a = i * (nz + 1) + j, b = a + nz + 1; id[a] = id[a + 1] = id[b] = id[b + 1] = 0; nq++; }
     let n = 0; for (let g = 0; g < ng; g++) if (id[g] === 0) id[g] = n++;
+    const LQ = o.local && o.local.length ? localSplit(o, X, Z, D, quad, sd, (x, z, dE) => (o.heightAt ? o.heightAt(x, z) : 0) + liftOf(o, lift, dE, x, z), n) : null;   // (EASTPOINT: the cells split round a strip)
+    if (LQ) { n = LQ.n; nq += LQ.split.size * 3; }
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
     for (let i = 0, g = 0; i <= nx; i++) for (let j = 0; j <= nz; j++, g++) {
       const k = id[g]; if (k < 0) continue;
@@ -678,10 +737,21 @@ const PAVEMENT = (() => {
       pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
       uv[k * 2] = u; uv[k * 2 + 1] = v;
     }
+    if (LQ) for (const p of LQ.verts) {   // (the split cells' own vertices, the same attributes)
+      const k = p.k, dx = p.x - cx, dz = p.z - cz, u = dx * c + dz * sn, v = -dx * sn + dz * c;
+      pos[k * 3] = p.x; pos[k * 3 + 1] = p.y; pos[k * 3 + 2] = p.z;
+      pav[k * 4] = u + halfW; pav[k * 4 + 1] = v; pav[k * 4 + 2] = p.dE; pav[k * 4 + 3] = shW;
+      pk[k * 4] = cls; pk[k * 4 + 1] = seed; pk[k * 4 + 2] = halfW; pk[k * 4 + 3] = halfW;
+      pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
+      uv[k * 2] = u; uv[k * 2 + 1] = v;
+    }
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)(nq * 6);
     let q = 0;
+    const cell = (A, A1, B, B1) => { idx[q++] = A; idx[q++] = A1; idx[q++] = B; idx[q++] = A1; idx[q++] = B1; idx[q++] = B; };
     // x then z is the left-handed order of the strip's u then v: wound the other way so the faces look up
-    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j)) continue; const a = i * (nz + 1) + j, b = a + nz + 1, A = id[a], A1 = id[a + 1], B = id[b], B1 = id[b + 1]; idx[q++] = A; idx[q++] = A1; idx[q++] = B; idx[q++] = A1; idx[q++] = B1; idx[q++] = B; }
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j)) continue; const a = i * (nz + 1) + j, b = a + nz + 1, A = id[a], A1 = id[a + 1], B = id[b], B1 = id[b + 1];
+      const S = LQ && LQ.split.get(i * nz + j);   // S: [the x side's middle at z0, at z1, the z side's at x0, at x1, the centre]
+      if (S) { cell(A, S[2], S[0], S[4]); cell(S[2], A1, S[4], S[1]); cell(S[0], S[4], B, S[3]); cell(S[4], S[1], S[3], B1); } else cell(A, A1, B, B1); }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('aPav', new THREE.BufferAttribute(pav, 4));
@@ -2146,7 +2216,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     Object.assign(sh.uniforms, sh._pavU);
     const G = tableGLSL();
     sh.vertexShader = G.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + G.vertexBody);
-    sh.fragmentShader = G.common + '\n' + sh.fragmentShader
+    sh.fragmentShader = detailText(G.common) + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + G.map)
       .replace('#include <roughnessmap_fragment>', G.rough)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + G.normal)
@@ -2455,7 +2525,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -2485,7 +2555,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (typeof ATMO !== 'undefined') ATMO.inject(sh);
     Object.assign(sh.uniforms, sh._pavU);
     sh.vertexShader = GLSL.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + GLSL.vertexBody);
-    sh.fragmentShader = GLSL.common + '\n' + sh.fragmentShader
+    sh.fragmentShader = detailText(GLSL.common) + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + GLSL.map)
       .replace('#include <roughnessmap_fragment>', GLSL.rough)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + GLSL.normal)
@@ -2729,7 +2799,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY;
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + detailKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3050,7 +3120,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
-    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
+    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, DETAIL_CUT, detail, detailText, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAVEMENT;

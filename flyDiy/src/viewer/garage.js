@@ -803,7 +803,9 @@ function garageInit(api) {
       .then(j => (j && Array.isArray(j.rows) ? j.rows.map(Number).filter(Number.isFinite) : null), () => null);
     return officialP;
   };
-  const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip'];
+  // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes, "I'll test them, and they should not appear in the beta" - the
+  // normal game shows them in their own section; the beta never does: it lists the official rows only)
+  const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip', 'boatlab'];
   let listsP = null;
   const planeLists = () => {
     if (!listsP) {
@@ -822,7 +824,7 @@ function garageInit(api) {
       if (isBeta()) return official;
       const selected = new Set(ids);
       const wip = visible(l).filter(p => !p.deleted && !selected.has(p.n))
-        .map(p => publicRow(Object.assign({}, p, { list: 'wip' }), false));
+        .map(p => publicRow(Object.assign({}, p, { list: p.list === 'boatlab' ? 'boatlab' : 'wip' }), false));   // (BOAT-LAB: its own section)
       return official.concat(wip);
     });
   };

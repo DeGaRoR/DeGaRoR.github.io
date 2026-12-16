@@ -63,7 +63,9 @@ function chainFiles() {
   const { MANIFEST } = require(path.join(T, 'build.js'));
   const out = [path.join(T, 'flight_core.js'), path.join(ROOT, 'vendor', 'three.min.js'), __filename,
     path.join(T, '_scene_headless.js'), path.join(T, 'build.js')];
-  for (const f of MANIFEST.editor) out.push(path.join(T, f));
+  // (a layer read from FLYDIY_LAYER_OVERRIDE's folder - _scene_headless.js - is fingerprinted from there)
+  const OV = process.env.FLYDIY_LAYER_OVERRIDE;
+  for (const f of MANIFEST.editor) out.push(OV && fs.existsSync(path.join(OV, f)) ? path.join(OV, f) : path.join(T, f));
   const CH = path.join(ROOT, 'src', 'chars');
   for (const f of charFiles()) out.push(path.join(CH, f));
   return out;

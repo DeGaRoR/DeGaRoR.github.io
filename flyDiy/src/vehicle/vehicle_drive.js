@@ -211,12 +211,15 @@ function vehProfile(path, world) {
   return (path.kv = kv);
 }
 function vehSpeedTarget(path, loc, uT, tune) {
-  const P = path.pts, vC = tune.vCruise, aLat = tune.aLat ?? 2.2, aDec = tune.aDec ?? 1.6, aV = tune.aVert ?? 2.0, KV = path.kv;
+  const P = path.pts, vC = tune.vCruise, aDec = tune.aDec ?? 1.6, aV = tune.aVert ?? 2.0, KV = path.kv;
+  // aLat: the side acceleration held in a bend. aLatWide (absent = aLat everywhere): the open road's, from a 60 m radius up;
+  // under 30 m (the town's corners, the junctions) aLat as ever, between the two a straight blend on the curvature
+  const aT = tune.aLat ?? 2.2, aW = tune.aLatWide ?? aT, aLatAt = k => aT + (aW - aT) * Math.max(0, Math.min(1, (1 / 30 - k) * 60));
   // (the deceleration of the profile that binds is fed forward: `a`, so the pedals do not lag a braking curve)
   let v2 = vC * vC, a = 0;
   const look = uT * uT / (2 * aDec) + 15;
   for (let j = loc.i; j < P.length && P[j].s - loc.s < look; j++) {
-    const k = Math.abs(P[j].kap), kz = KV ? Math.abs(KV[j]) : 0, lim = Math.min(k > 1e-5 ? aLat / k : Infinity, kz > 1e-4 ? aV / kz : Infinity);
+    const k = Math.abs(P[j].kap), kz = KV ? Math.abs(KV[j]) : 0, lim = Math.min(k > 1e-5 ? aLatAt(k) / k : Infinity, kz > 1e-4 ? aV / kz : Infinity);
     if (lim < Infinity) {
       const c = lim + 2 * aDec * Math.max(0, P[j].s - loc.s);
       if (c < v2) { v2 = c; a = P[j].s > loc.s + 0.5 ? -aDec : 0; }

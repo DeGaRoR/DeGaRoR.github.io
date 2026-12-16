@@ -38,14 +38,14 @@ const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'terrainmatch-'));
 // ---- 1-2. the sites and the wheels (tools/terrain_match.js, its own processes: the preset is read at its load) ----------
 const TOL = { p95: 5, worst: 30, wheel: 11 };
 // ALLOW: a site over the bound, its own bound and why (an entry admits that site only)
+// (EASTPOINT, 15 Dec: the user, "5 cm is ok, no more though, and no everywhere" - one place, no general tolerance. Not needed: the grass
+//  cells round a strip are split (pavement.js localSplit), nv_strip's two over-runs stand in the plain bounds and their entries are gone)
 const ALLOW = [
   { id: 'nv_strip stand', p95: 15, worst: 50, why: 'nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato\'s count would grow (pavement.js REFINE: grass polygons not refined)' },
-  { id: 'nv_strip overrun end', p95: 8, worst: 40, why: 'nv_meadow (as nv_strip stand)' },
   // (AFB-0220, 13 Nov, A RE-PIN, NOT A FIX - master's own, unmasked: terrain_match.js drew every site's jitter off ONE stream in record
   //  order, so adding Jolene's xw_rough moved tw_ski's sample; seeded per runway now, tw_ski's overrun end reads its real worst, 34.2 mm on
   //  its apron's concrete rim at (343, -7877) - master's 29.6 was the old stream's luck. Tightening it back is the apron's rim, Game's)
   { id: 'tw_ski overrun end', worst: 40, why: 'its apron\'s concrete rim at (343, -7877): 34.2 mm, master\'s own (unmasked by the per-runway sample, AFB-0220)' },
-  { id: 'nv_strip overrun start', p95: 8, worst: 48, why: 'nv_meadow (as nv_strip stand); AFB39: worst 45.3 mm at (10058.9, -11752.1) on its grass apron (master 18.2) - the CAUSE IS UNPROVEN, accepted as the still shows it' + ' - AFB39 (the user\'s rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: nv_strip_overrun_start_close.png / _wide.png)' },
   { id: 'nv_strip lane', p95: 10, why: 'nv_meadow (as nv_strip stand)' },
   { id: 'mn_strip overrun start', p95: 8, why: 'mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)' },
   { id: 'w3 overrun start', worst: 45, why: 'r5\'s rim where r40\'s square end meets its side: G1001\'s side lift over a sliver pavedAt names r40\'s (so the site\'s edge filter keeps it); the 0.42 m pit under r40\'s cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)' },
@@ -68,6 +68,10 @@ const ALLOW = [
   { id: 'w23 strip', p95: 8, why: "AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68" + ' - AFB39 (the user\'s rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)' },
 ];
 const allow = id => ALLOW.find(a => a.id === id) || {};
+const inBound = (id, p95, worst) => { const A = allow(id); return p95 <= (A.p95 || TOL.p95) && Math.abs(worst) <= (A.worst || TOL.worst); };
+// this table can tell: East Point's over-run end as it was (p95 15.7, worst 51.3 mm) is red, and so is 40 mm on a strip with no entry
+ok(!inBound('nv_strip overrun end', 15.7, 51.3) && !inBound('nv_strip overrun end', 4.9, 51.3) && !inBound('nv_strip overrun start', 4, 45.3) && !allow('w15 strip').id && !inBound('w15 strip', 4, 40) && inBound('w15 strip', 4, 29),
+  'the bounds: East Point\'s over-runs as they were are red, and 40 mm on another strip is red');
 for (const preset of ['gamer', 'potato']) {
   const jf = path.join(TMP, 'tm_' + preset + '.json');
   node([path.join(T, 'terrain_match.js'), '--preset', preset, '--brief', '--json', jf].concat(preset === 'gamer' ? [] : ['--nowheels']));
@@ -76,7 +80,7 @@ for (const preset of ['gamer', 'potato']) {
   ok(gated.length >= 25, preset + ': the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)', gated.length + ' sites');
   for (const r of gated) {
     const A = allow(r.id), bp = A.p95 || TOL.p95, bw = A.worst || TOL.worst;
-    ok(r.p95s <= bp && Math.abs(r.worstS) <= bw, `${preset} ${r.id}: |drawn - terrainH| p95 ${r.p95s.toFixed(1)} mm (<= ${bp}), worst ${r.worstS.toFixed(1)} (<= ${bw}) off ${r.creased} creased / stepped points` + (A.why ? ' [ALLOW: ' + A.why + ']' : ''),
+    ok(inBound(r.id, r.p95s, r.worstS), `${preset} ${r.id}: |drawn - terrainH| p95 ${r.p95s.toFixed(1)} mm (<= ${bp}), worst ${r.worstS.toFixed(1)} (<= ${bw}) off ${r.creased} creased / stepped points` + (A.why ? ' [ALLOW: ' + A.why + ']' : ''),
       r.worstS ? 'worst at ' + r.atS + ' on ' + r.onS : '');
     // the construction's own faults are gone from every site: no pavement's sink in a visible triangle, no patch border,
     // no far terrain, no 2 m or 5 m lattice under the aeroplane
@@ -157,7 +161,25 @@ const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 
     for (let t = 0; t < I.length; t += 3) { const a = I[t], b = I[t + 1], c = I[t + 2]; if (Math.min(AP[a * 4 + 2], AP[b * 4 + 2], AP[c * 4 + 2]) < PAV.SINK.liftIn) continue;
       const cx = (Q[a * 3] + Q[b * 3] + Q[c * 3]) / 3, cz = (Q[a * 3 + 2] + Q[b * 3 + 2] + Q[c * 3 + 2]) / 3, cy = (Q[a * 3 + 1] + Q[b * 3 + 1] + Q[c * 3 + 1]) / 3; worst = Math.max(worst, Math.abs(cy - crest(cx, cz))); } }
   ok(cols(g1) > cols(g0) && worst <= PAV.REFINE.tol * 1.5, 'pavement.js REFINE: a strip on a crest gains rows where it curves (its triangles\' centres within the tolerance past liftIn); no sinkD0 (the analytic world): its own rows', cols(g0) + ' -> ' + cols(g1) + ' rows along, worst centre ' + (worst * 1000).toFixed(2) + ' mm');
-  ok(/refine: nearRunway\(rd\.pts\)/.test(RP) && /refine: RS\.cls !== 'grass' && nearRunway\(pp\.poly\)/.test(RP) && PAV.REFINE.roadV === false, 'render_premises: an aerodrome\'s roads (along) and its opaque aprons refine - the town\'s, the harbour\'s and the grass ones do not');
+  ok(/refine: nearRunway\(rd\.pts\)/.test(RP) && /refine: RS\.cls !== 'grass' && nearRunway\(pp\.poly\)/.test(RP) && PAV.REFINE.roadV === false, 'render_premises: an aerodrome\'s roads (along) and its opaque aprons refine - the town\'s, the harbour\'s and the grass ones do not (a grass one\'s cells round a strip alone, below)');
+  // (EASTPOINT, 15 Dec) the grass cells round a strip, split one by one (pavement.js localSplit; render_premises stripBoxes)
+  ok(/local: stripBoxes\(pp\.poly, RS\.cls\)/.test(RP) && /if \(cls !== 'grass'/.test(RP), '...but a grass one\'s cells round a strip split where they stray from their law (polySpec local: the strip\'s box, its over-runs, 6 m beside)');
+  {
+    const hL = (x, z) => 3 * Math.sin(x / 9) * Math.cos(z / 7) + 0.4 * Math.sin(x / 2.3) + 0.02 * x, box = [45, 35, Math.cos(0.4), Math.sin(0.4), 30, 9];
+    const base = { poly: [[0, 0], [90, 10], [80, 70], [20, 60]], cls: 'grass', seed: 3, shoulderW: 7, heightAt: hL, lift: 0.08, res: 2, yaw: 0.3, sinkD0: Infinity };
+    const bytes = g => ['position', 'aPav', 'aPavK', 'aPavT', 'uv'].map(a => g.attributes[a].array).concat([g.index.array]).map(a => Buffer.from(a.buffer, a.byteOffset, a.byteLength));
+    const G0 = PAV.polyGeometry(THREE, base), B0 = bytes(G0), same = o => bytes(PAV.polyGeometry(THREE, Object.assign({}, base, o))).every((b, i) => b.equals(B0[i]));
+    ok(same({ local: null }) && same({ local: [] }) && same({ local: [[900, 900, 1, 0, 30, 9]] }), 'pavement.js localSplit: no box, or none on the polygon - the arrays byte for byte');
+    const g = PAV.polyGeometry(THREE, Object.assign({}, base, { local: [box] })), p = g.attributes.position.array, I = g.index.array;
+    const areaOf = (P, J) => { let s = 0, bad = 0; for (let t = 0; t < J.length; t += 3) { const [a, b, c] = [J[t], J[t + 1], J[t + 2]], A = (P[b * 3 + 2] - P[a * 3 + 2]) * (P[c * 3] - P[a * 3]) - (P[b * 3] - P[a * 3]) * (P[c * 3 + 2] - P[a * 3 + 2]); if (!(A > 1e-6)) bad++; s += A / 2; } return [s, bad]; };
+    const [a0] = areaOf(G0.attributes.position.array, G0.index.array), [a1, bad] = areaOf(p, I);
+    // an edge one triangle owns, with a vertex at its middle: a whole cell beside a split one. That vertex stands ON the edge, or the seam opens
+    const E = new Map(); for (let t = 0; t < I.length; t += 3) for (const [a, b] of [[I[t], I[t + 1]], [I[t + 1], I[t + 2]], [I[t + 2], I[t]]]) { const k = Math.min(a, b) + ',' + Math.max(a, b); E.set(k, (E.get(k) || 0) + 1); }
+    const V = new Map(); for (let k = 0; k < p.length / 3; k++) V.set(p[k * 3].toFixed(3) + ',' + p[k * 3 + 2].toFixed(3), k);
+    let seams = 0, gap = 0; for (const [k, m] of E) { if (m !== 1) continue; const [a, b] = k.split(',').map(Number), v = V.get(((p[a * 3] + p[b * 3]) / 2).toFixed(3) + ',' + ((p[a * 3 + 2] + p[b * 3 + 2]) / 2).toFixed(3)); if (v === undefined) continue; seams++; gap = Math.max(gap, Math.abs(p[v * 3 + 1] - (p[a * 3 + 1] + p[b * 3 + 1]) / 2)); }
+    ok(I.length > G0.index.count && bad === 0 && Math.abs(a1 - a0) < 0.01 && p.every(Number.isFinite), '...a box on it: cells split, every face up, the same ground covered', G0.index.count / 3 + ' -> ' + I.length / 3 + ' triangles, ' + bad + ' bad, area ' + (a1 - a0).toFixed(4) + ' m2 off');
+    ok(seams > 20 && gap < 1e-5, '...no gap at a split cell\'s edge (its middle on the whole neighbour\'s chord)', seams + ' seams, ' + (gap * 1000).toFixed(4) + ' mm');
+  }
   // a grass road: its 1 cm margin (the patch 1 cm under, the road 1 cm over past its lift) - not the 7 + 2 cm
   ok(PAV.translucent('grass', 'road') && !PAV.translucent('grass', 'strip') && !PAV.translucent('grass', 'poly') && !PAV.translucent('gravel', 'road'), 'pavement.js translucent: a grass road alone (its tracks drawn, the grass between them the patch)');
   ok(PAV.sinkAt(5, Infinity, 5, PAV.SINK.tl) === PAV.SINK.tl && PAV.SINK.tl === 0.01, 'sinkAt under a grass road: 1 cm, no pre-sink', PAV.sinkAt(5, Infinity, 5, PAV.SINK.tl));

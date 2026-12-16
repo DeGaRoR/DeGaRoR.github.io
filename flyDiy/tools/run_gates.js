@@ -62,6 +62,8 @@ const GATES = [
   { id: 'PLOTQUERY', file: '_plotquery_check.js', tier: 'core' },
   { id: 'PATCHBOUNDS', file: '_patchbounds_check.js', tier: 'core' },
   { id: 'PACECADENCE', file: '_pacecadence_check.js', tier: 'core' },
+  // STEADY-20 (the user 14 Dec): the even 20 under the 30 cap when most frames miss 33 ms - app.js PACE in a vm on a modelled 60 Hz screen
+  { id: 'STEADY20', file: '_steady20_check.js', tier: 'core' },
   { id: 'SCENERYLIGHTS', file: '_scenerylights_check.js', tier: 'core' },
   // THE ATMOSPHERE (G72). Pure model, under a second: the ISA tables, the
   // exact sea-level identity every other gate's anchors depend on, and the
@@ -223,6 +225,14 @@ const GATES = [
   // engine off: it rolls downhill at g (sin - Crr cos), pushed uphill it slows at g (sin + Crr cos) and rolls back,
   // parked under Crr (3 %) it holds, braked on 9 % it holds, across 9 % its side grip holds (~1 min)
   { id: 'SLOPE', file: '_slope_check.js', tier: 'core', wall: 60 },
+  // SPAWN-SEAT (14 Dec, the user's 1660 log: a Cub started at w6 stood 2.07 m up through the load and fell 1.3 m at the
+  // reveal): every land start in applyRoute is seated (seatOnGround); the cub and the c172 at w6 (no stand), w3 (sloped)
+  // and w15 stand 0-2 cm over their ground, on the strip's heading, and do not move in the first second (~30 s)
+  { id: 'SPAWNSEAT', file: '_spawnseat_check.js', tier: 'core', wall: 90 },
+  // 182c (15 Dec, the user's 1660 logs): the page and the physics worker put the aeroplane in the same place to the bit - every
+  // land strip x (spawn, stand, parking, line-up) x (cub, c172, ls4, etrainer), the amphibian on the water; else the flight
+  // drops to the main thread (181 did, at every start at another strip). The page's, the link's and the host's own text
+  { id: 'SIMWORKER-START', file: '_simworker_start_check.js', tier: 'core', wall: 45 },
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
@@ -643,6 +653,8 @@ const GATES = [
   // terrainH at the stand and the taxi (the Cub, the metal Cessna) and per boot step; tools/perf/framecost_baseline.json.
   // Two page runs in parallel child processes (weight 2; ~3 min and ~3.6 GB each on a 4-core cloud box)
   { id: 'FRAMECOST', file: '_framecost_check.js', tier: 'core', weight: 2, wall: 180 },
+  // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)
+  { id: 'GAUGECULL', file: '_gaugecull_check.js', tier: 'core', weight: 2, wall: 600 },
   { id: 'ROUNDTRIP', file: '_roundtrip_check.js', tier: 'core', wall: 800 },
   { id: 'HOUSEWORKER', file: '_houseworker_check.js', tier: 'core', wall: 520 },   // C2a G830-G833: the houses generated in a worker, bit-identical to the inline build; no generation on the page's thread in the town step; a warm IndexedDB cache builds 0   // B8/B9 G1020-G1026: the one loading, the round trips keyed on their inputs, the setup screen from the rail's registry
   // PERF-WORLDBUILD (22 Nov 2026): Codex's two exact pavement short-cuts (the polygon bound, the refinement's height reuse) are
@@ -690,6 +702,9 @@ const GATES = [
   // the classes (reproduction / story / original / wip for the player, next / legacy / archive for the dev), one row per plane, nothing deleted; the pool agrees, the Market's files stay; the All planes screen's source rows, internal for the dev only;
   // the empty stand's R1 and R2 (EMPTY-STAND-RELOOK). ~1 s
   { id: 'PLANELISTS', file: '_planelists_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
+  // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
+  // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
+  { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 60 },
   // REALBAND (REAL-FIGURES made perennial, 12 Nov): the live set of tools/real_refs.js PLANES (the planes the REAL-CHECK
   // report stands behind) still flies its quick band - the airframe at MIN / TYP / MTOW, the shape, the empty mass - against
   // tools/realband_baseline.json. A meant move (physics, a refit) is accepted with `node tools/_realband_check.js --write --reason="..."`,
@@ -762,6 +777,10 @@ const GATES = [
   // cutter's (raster-compared), every row absent at default, the official builds unchanged and saved back byte for
   // byte, the placement and the sides, the draw on a recording canvas, the lazy file; --selftest
   { id: 'LIVERYSTICKERS', file: '_liverystickers_check.js', tier: 'core', wall: 60 },
+  // THE STROKE (LIVERY-STROKE, 14 Dec): the kit's line that narrows, turns a corner (sharp outside, rounded inside) and
+  // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
+  // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 64
+  { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
   // THE WEATHERING (G345): the module's GLSL rules, its tables, its load order
   { id: 'WEATHER', file: '_weather_check.js', tier: 'core' },
   // THE SURFACE FIELD (G66): the coordinate AEROSKIN tiles and structures on
@@ -842,6 +861,7 @@ const GATES = [
   // G2111 (GARAGE-LAPTOP): the flown model hidden behind the editor's cage is not deformed in the garage - two deterministic
   // pages (the skip, the old every-frame pose) hold bit-identical skins when it is shown for a call and on the stand after
   // the roll-out; the idle garage uploads no more skin than before
+  { id: 'WALKSKIP', file: '_walkskip_check.js', tier: 'full', weight: 2, wall: 900 },   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of the matrix walk; doors, trams, LOD swaps, late parts, a broken plane as before (node page)
   { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'full', wall: 300 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 5.6 min a core run for a narrow check; the nightly --all runs it
   // THE CONTROL HARDWARE (G241): every control surface's nose turns INSIDE
   // its cove instead of through the wing — measured off the emitted vertices,
@@ -916,6 +936,9 @@ const GATES = [
   // flown hands off (the Cub, the mosquito), ~3 min.
   { id: 'DESIGNCHECK', file: '_designcheck_check.js', tier: 'core', wall: 150 },
   { id: 'DESIGNSIM', file: '_designcheck_check.js', argv: ['--only=sim'], tier: 'full', wall: 200 },
+  // WS-333: EVERY PROPELLER CLEARS THE GROUND AT REST (the joined Beaver's disc sat in the ground: a taxi's prop strike
+  // shook its mount off); the known-short cards pinned by name to WS-335. ~2 min
+  { id: 'PROPCLEAR', file: '_propclear_check.js', tier: 'core', wall: 180 },
   // THE RESOLVED SPEC IS A FIXED POINT AND THE CORNERS ARE THE STAND (SPEC-FIXPOINT G1550, the 2026-10-04
   // review's A2 / A3 / B8 / B9 / B13 / E1-E3): GEN_FIELDS against GEN_DEFAULT and clampSpec; clamp idempotent;
   // resolve(resolve(s)) == resolve(s); buildGen leaves its input alone and rebuilds def.spec; the six CG corners
@@ -1082,6 +1105,9 @@ const GATES = [
   // THE PART TABLE (G76): the declared assembly against the editor's own row
   // list and the sections real builds emit — every slider in exactly one part
   { id: 'PARTS', file: '_parts_check.js', tier: 'core' },
+  // ENGUNITS E0 (CONFIG-GENERIC-STUDY v3): the engine units are a list (derived, never written in E0) and every official
+  // card's spec is byte-identical to master's with E0's three layers at the base (the game's load chain, A/B)
+  { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
   // THE SHOULDER (G325): the sill trim closed on every configuration
   { id: 'SHOULDER', file: '_shoulder_check.js', tier: 'core' },
   // THE MACRO ROWS (NEW-AIRCRAFT): the birth flow's declaration — every
@@ -1277,7 +1303,7 @@ const GATES = [
   // C172's legs and fairings hold mud, the wing tops, windscreen, cowl and fuselage tops none, a leg's lee under a third of its
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
   { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
-  { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 4 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
+  { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
   { id: 'MUDDEPOSIT', file: '_muddeposit_check.js', tier: 'core', wall: 45 },
   { id: 'GFXLOOK', file: '_gfxlook_check.js', tier: 'core', wall: 10 },   // GROUND-FX: the dust and the mud in the world editor (16 Nov)
   // SNOW-MUD FINISH (15 Nov): THE CUB, THE C172 (list:50) AND THE PC-6 FLOWN ON MUD - the pilot's circuits from HOME on

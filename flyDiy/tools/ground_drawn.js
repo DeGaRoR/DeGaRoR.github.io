@@ -74,7 +74,7 @@ const fineOn = (x, z) => Math.max(Math.abs(x), Math.abs(z)) <= INNER - FR - FBAN
 // ---- the pavement, built as the game builds it (tools/ground_surface.js's meshes, the kind argument as the page) ------
 const MESHES = [];
 // (G2115: render_premises' nearRunway, lifted - which roads and polygons refine their rows)
-const nearRunway = new Function('O', 'PG', lift0(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'), 'utf8'), '  const REFINE_NEAR = ', '  const pavSeed = ') + 'return nearRunway;')(O, PG);
+const { nearRunway, stripBoxes } = new Function('O', 'PG', lift0(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'), 'utf8'), '  const REFINE_NEAR = ', '  const pavSeed = ') + 'return { nearRunway, stripBoxes: typeof stripBoxes === "function" ? stripBoxes : () => null };')(O, PG);   // (EASTPOINT: and the boxes round a strip)
 function indexMesh(name, kind, order, g) {
   const pos = g.attributes.position.array, idx = g.index.array, pav = g.attributes.aPav ? g.attributes.aPav.array : null;
   const CELL = 4, cells = new Map(); let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
@@ -115,7 +115,7 @@ function meshAt(M, x, z) {
     const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
     const RS = PAV.resolve(pp, rec, L), poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
     indexMesh('pave:' + pp.id, 'apron:' + RS.cls, 2 + (pp.z || 0) * 0.01, PAV.polyGeometry(THREE, { poly, cls: RS.cls, seed: 1, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), heightAt: hB, lift: 0.08, res: 2,
-      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly'), liftAt: PAV.liftOver ? PAV.liftOver(O.pavedAt, pp.id) : null, refine: RS.cls !== 'grass' && nearRunway(pp.poly) }));
+      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly'), liftAt: PAV.liftOver ? PAV.liftOver(O.pavedAt, pp.id) : null, refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls) }));
   }
   for (const a of W.aerodromes) {
     if (!a.len || !a.wid || a.kind === 'water') continue;

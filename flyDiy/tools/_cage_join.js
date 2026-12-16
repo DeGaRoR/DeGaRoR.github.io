@@ -196,12 +196,23 @@ function cageTailCuts(P, M, CORE) {
     // (G3801: a V from the booms flies its own panels - ivS on the reach the booms or ivReach give - and the
     // tip-to-tip hSpan is a reading, not what the frame builds: an outward one's runs past the stab envelope)
     if (key === 'hSpan' && typeof M.ivAngle === 'number' && M.ivAngle >= 20) continue;
+    // TAIL-MSG (12 Dec): a chord is said only where the flown aeroplane USES the stored one. The stab's truss and its
+    // strips take the mean chord as Sh / hSpan and the fin's as Sv over its own height (61_gen_frame P4, 62_gen_aero),
+    // so a conventional, T or twin-boom stab flies the chord DRAWN whatever hChord is cut to (the LS4-alike's 0.355 m
+    // and the Electric trainer's 0.353 were refused for a number no part of them reads). hChord is read by a V without
+    // its own panel area (Svt: with it the chord is Svt over the span) and an inverted V from the booms without its own
+    // area (ivS); vChord by twin booms (where the fin stands) and by the fin's rake when the rake is not measured. GATE
+    // JOIN builds both sides.
+    if (key === 'hChord' && !((cageTailIsV(M) && !(M.Svt > 0)) || (typeof M.ivAngle === 'number' && M.ivAngle >= 20 && !(M.ivS > 0)))) continue;
+    if (key === 'vChord' && !(M.boomX > 0 || typeof M.vSweep !== 'number')) continue;
     if (v < r[0] - 1e-9 || v > r[1] + 1e-9)
       out.push(`tail: the drawn ${key} ${v.toFixed(3)}${unit} is outside the flown envelope ` +
                `${r[0]}–${r[1]}${unit} and flies clamped — the drawn tail is not the flown tail`);
   }
   return out;
 }
+// a V tail, by the join's own rule (cageJoinSpec: a cant of 20 deg or more either way)
+function cageTailIsV(M) { return typeof M.tailCant === 'number' && Math.abs(M.tailCant) >= 20; }
 
 // G185: the SECOND plane, from its own rows — the fields of the first plus
 // its position band, cabane height, stagger, nudge and its own controls

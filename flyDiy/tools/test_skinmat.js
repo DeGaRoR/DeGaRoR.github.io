@@ -1912,8 +1912,19 @@ function patternGate() {
   // 6 — THE PANEL OFFERS WHAT THE TABLE DECLARES: four knobs, a transparent
   //     tick per colour, the fit — and the fit is lazy (the 43.1 lesson:
   //     nothing per garage change that nobody asked for)
-  check(UI.indexOf('knob(0); knob(1); knob(2); knob(3);') >= 0 && UI.indexOf("const key = q + 'PQRS'[j];") >= 0,
+  // (LIVERY-STROKE, 14 Dec, A0-approved re-cut: the stroke declares eleven knobs. The panel builds AERO_KIT_KNOBS knob
+  //  rows keyed P Q R S then K4 .. through aeroKitKey - the check still holds the panel to the count, and every
+  //  pattern to it in kitGate 3)
+  check(UI.indexOf('for (let j = 0; j < (A.AERO_KIT_KNOBS || 4); j++) knob(j);') >= 0
+        && UI.indexOf("const key = q + kkey(j);") >= 0
+        && UI.indexOf("const kkey = j => A.aeroKitKey ? A.aeroKitKey(j) : 'PQRS'[j];") >= 0
+        && A.AERO_KIT_KNOBS >= Math.max.apply(null, A.AERO_KIT.map(p => (p.k || []).length))
+        && [0, 1, 2, 3, 4, 10].map(A.aeroKitKey).join(',') === 'P,Q,R,S,K4,K10',
     'patterns: the panel shows fewer knobs than a pattern declares');
+  // ...and every knob row exists in the layer, so it persists (the save door walks AERO_DEC_DEF)
+  check(Array.from({ length: A.AERO_KIT_KNOBS }, (_, j) => 'm1' + A.aeroKitKey(j)).every(k => k in A.AERO_DEC_DEF)
+        && 'm1Fx' in A.AERO_DEC_DEF && A.AERO_KIT_LDEF.Fx === '' && A.AERO_KIT_LDEF.K10 === null,
+    'patterns: a knob row past the fourth (or the formula) never reaches AERO_DEC_DEF, or is not absent by default');
   check(UI.indexOf('tc.dataset.clr = q + slot;') >= 0
         && UI.indexOf("DEC[q + 'Clr'] = tc.checked ? (v | bit) : (v & ~bit);") >= 0,
     'patterns: no colour well offers TRANSPARENT');
@@ -1975,9 +1986,10 @@ function kitGate() {
           && pat.cn.every(n => typeof n === 'string' && n),
       'kit: a pattern does not name its colour slots — the panel would show ' +
       'unlabelled wells, or hide a colour the draw actually reads', pat.name);
-    // G2870: two to four — the panel and the layer carry P, Q, R, S
-    check(Array.isArray(pat.k) && pat.k.length >= 2 && pat.k.length <= 4,
-      'kit: a pattern does not declare two to four knobs', pat.name);
+    // G2870: two to four — the panel and the layer carry P, Q, R, S. LIVERY-STROKE (14 Dec, A0-approved re-cut):
+    // two to AERO_KIT_KNOBS (11) - the layer carries P Q R S then K4 .. K10, the panel builds that many rows
+    check(Array.isArray(pat.k) && pat.k.length >= 2 && pat.k.length <= A.AERO_KIT_KNOBS && A.AERO_KIT_KNOBS === 11,
+      'kit: a pattern does not declare two to AERO_KIT_KNOBS knobs', pat.name);
     for (const kd of (pat.k || [])) {
       check(kd && kd.n && typeof kd.lo === 'number' && typeof kd.hi === 'number'
             && typeof kd.st === 'number' && typeof kd.def === 'number',
