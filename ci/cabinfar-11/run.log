@@ -148,6 +148,25 @@ wall               0.0 s  (jobs 2)
 
 BATTERY: PASS
 
+################ s2_COOL ################
+start 2026-12-16T09:27:27Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=COOL
+end 2026-12-16T09:28:55Z rc=0
+
+[run_gates] 0/1 jobs done · running COOL 30 s
+[run_gates] 0/1 jobs done · running COOL 60 s
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+
+──────── summary ────────
+COOL      PASS    88.6 s
+total             88.6 s
+wall              88.6 s  (jobs 2)
+
+BATTERY: PASS
+
 ################ s2_DASH ################
 start 2026-12-16T09:23:15Z
 cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DASH

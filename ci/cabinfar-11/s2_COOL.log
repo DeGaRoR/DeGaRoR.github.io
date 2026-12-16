@@ -1,0 +1,13 @@
+[run_gates] 0/1 jobs done · running COOL 30 s
+[run_gates] 0/1 jobs done · running COOL 60 s
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+
+──────── summary ────────
+COOL      PASS    88.6 s
+total             88.6 s
+wall              88.6 s  (jobs 2)
+
+BATTERY: PASS
