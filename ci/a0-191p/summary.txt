@@ -1,0 +1,15 @@
+a0-191p — WORKER-4 — DONE (* A0 Assist). sha b77882efe7b0f3802d71c22a9e60dcd7b64333cf (claude/ready/pilot-landing-way-1); no build (built files committed); full history.
+Started at once in the light lane (09:45Z) beside deform-bfin-master (heavy) and pilot-bowl8's flight (light).
+cmd (flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE,BOOT,UISMOKE,SIMWORKER,SIMWORKER-START,ONEWAYLAND  -> exit 0
+
+GATE lines (7 of 7):
+  GATE SIMWORKER-START: PASS
+  GATE ONEWAYLAND: PASS
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SIMWORKER: PASS
+  GATE BUILT: PASS
+  no FAIL row; no red, so nothing run on m (4b0972afc). BATTERY: PASS, total 683.2 s.
+
+Full output: run.log; meta.txt; runs.txt.
