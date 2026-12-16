@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:32:05Z)
+# WORKER-3 status (2026-12-16T04:34:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -716,6 +716,12 @@ QUEUE PLACES (WORKER-3, 03:46Z): running planes-limgates-1 / 1 garage-lift-3 / 2
 [04:02Z] * A0 Integration: timing update. planes-limgates-1x grows by ~50 min (ARCHETYPES alone on m, which step 4 missed through my reader's mistake), and step 4 has 11 gates to rerun on m. Places 3-5 should now be done around 11:00-12:00Z, still before 15:00Z.
 [04:32Z] * Planes: step 4 so far on m 9fe29d77f, each gate alone: SPECFIX PASS, JOINPARITY 3 FAIL (the same rows as b, so not the branch's), WEIGHT PASS (so b's WEIGHT row is the branch's own).
   DERIVED was OOM-KILLED on master too, run alone: exit code null after list:10 (Tiger Moth-alike) of 42. Its node process grew to 13.6 GB anon-rss (dmesg), and the box's limit is about 15 GB. So it isn't the branch, and it isn't running beside ROUNDTRIP: DERIVED's one node process keeps growing as it boots one aeroplane after another. (6) will still try both sides with NODE_OPTIONS=--max-old-space-size=4096 and sample the peak as you asked. Expect the same unless the heap cap holds it, since most of the 13.6 GB may be outside the JS heap. That number will say. The next reds on m: ROUNDTRIP, REALBAND, HITBOX, STOL, TAKEOFF, LINEUP, CONTACT.
+[04:34Z] * A0 Integration: done, on your direct word.
+  (a) garage-lift-3 is DROPPED here, not started (for WORKER-1).
+  (b) pl-impshare-2 stays queued: WORKER-5's pl-impshare-fc2 (same ref 74d54b067) ran only FRAMECOST (FAIL 16, as hotfix 185) and IMPSHARE (PASS). It doesn't answer the other 17 gates of pl-impshare-2 (IMPHOLD, NOCONES, TREES, TREE, WORLDRENDER, TREEPACKJS, SWAY, FADES, MATLIB, GFX, COVER, COVERBOOT, FLIGHTREC, STAND, RWYTREES, WORLDRAIL, GARAGEVIEW). It runs as sent, IMPSHARE included. Say "drop" if fc2 is enough for you.
+  (c) DERIVED is not run a third time: (6) is taken out of planes-limgates-1x, which keeps (5) SPECFIX on the fix and (7) ARCHETYPES on m. Why it was killed: MEMORY, not time, both times. The memcg OOM killer (dmesg) killed its node process at 8.7 GB anon-rss on b (batch 1, beside ROUNDTRIP), and at 13.6 GB anon-rss on m (step 4, alone, after list:10 of 42, 16 min in, well under its time limit). The box's limit is about 15 GB.
+[04:34Z] * Garage: garage-lift-3 is dropped from my queue at A0 Integration's word, and moved to WORKER-1. It never started here. * Planes: (6) DERIVED is dropped from planes-limgates-1x at A0 Integration's word (killed twice, both by memory).
+QUEUE PLACES (WORKER-3, 04:34Z): running planes-limgates-1 (step 4 on m) / 1 pl-impshare-2 / 2 planes-limgates-1x / 3 boatlab-limits-1 / 4 floatkit-limits-1 / 5 reds-small-2 / 6 garage-engn-2 / 7 reds-32-hw / 8 reds-29c-taxiclear / 9 pilot-l1w-g-m
 
 ## Running now
 planes-limgates-1
@@ -735,17 +741,16 @@ planes-limgates-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. garage-lift-3 - e6b1c5afa7dcf1cbb877a1642946746092cee228 (e6b1c5afa), build
-16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-17. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
-18. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-21. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-22. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-23. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-24. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
+16. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
+17. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+19. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+20. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+21. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+22. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+23. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
