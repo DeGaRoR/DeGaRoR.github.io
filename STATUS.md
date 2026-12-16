@@ -1,6 +1,6 @@
-2026-12-16T01:08:53Z
-RUNNING: RUNNING: engunits-e0-3 step 2 since 01:08Z (restarted after the 01:06Z container restart; step 1 pushed) + pilot-t42f-td shard 1 since 01:08Z (light, node, restarted)
-QUEUE PLACES: QUEUE PLACES: 1 engunits-e0-3 s3 (master reds) / 2 engunits-ab-1 p1 / 3 gaugecull-b5 b2+counts / 4 gaugecull-m5 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5 / 15 pilot-ls4-tow2
+2026-12-16T01:21:30Z
+RUNNING: RUNNING: engunits-e0-3 step 3 (UISMOKE, PHONETAP, GARAGETAPS, PARTS on master a0c0713c1) since 01:20Z + pilot-t42f-td shard 1 since 01:07Z (light, node)
+QUEUE PLACES: QUEUE PLACES: 1 engunits-ab-1 p1 / 2 gaugecull-b5 b2+counts / 3 gaugecull-m5 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 pilot-ls4-tow2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
