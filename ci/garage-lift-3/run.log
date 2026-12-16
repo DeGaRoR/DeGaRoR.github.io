@@ -12,3 +12,6 @@ STEP 2 before exit 0, 692 s |    the film: played, frames 660, most draws left o
 === CMD 2026-12-16T05:46:57Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 4 slow 0
 STEP 4 slow f70fd8d7a start 05:46:57: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js --link=2000 --threads=2 --lift-only
 STEP 4 slow exit 0, 290 s | 
+=== CMD exit=0 2026-12-16T05:51:50Z
+=== CMD 2026-12-16T05:51:50Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 5 old 0
+STEP 5 old ebb6bb2f2 start 05:51:50: cd flyDiy && node --max-old-space-size=8192 tools/_lift_probe.js "--query=linkguard=0&lightslots=0&liftwait=0"

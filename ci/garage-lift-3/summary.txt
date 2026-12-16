@@ -2,7 +2,9 @@
 === CMD 2026-12-16T05:24:29Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 1 new 20
 === CMD 2026-12-16T05:35:23Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 2 before 0
 === CMD 2026-12-16T05:46:57Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 4 slow 0
+=== CMD 2026-12-16T05:51:50Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/glift3_step.sh 5 old 0
 
 # parsed table (ID STATUS | first failing line)
 === CMD exit=0 2026-12-16T05:35:23Z
 === CMD exit=0 2026-12-16T05:46:57Z
+=== CMD exit=0 2026-12-16T05:51:50Z
