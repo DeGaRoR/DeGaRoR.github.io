@@ -1,0 +1,12 @@
+===== 2026-12-16T12:04:55Z (flyDiy/) node --max-old-space-size=4096 tools/_p_roll.js fly cub HOME w11 day (stdout and stderr)
+WIND 8 kt / 250
+PICK way 1 | wind 2.5, approach needs 16.4 deg, go-around needs 19.9% climb, not weighed
+fly cub HOME > w11
+SOLID 3 within 25 m of the edge of w11 (235.2 x 7 m)
+SOLID ? s79/i1 along 229 across 31.4 r 5.8 -> 22.1 m from the edge
+SOLID ? s79/i1#bin_metal2 along 227 across 26.6 r 0.5 -> 22.6 m from the edge
+SOLID ? s79/i1#person_koky0 along 228 across 28.1 r 0.3 -> 24.3 m from the edge
+FOREST side -1: 11 m from the edge, along 46
+FOREST side 1: none within 40 m
+BESIDE the strip, the steepest cross slope by metres past the edge: 0:10% 0:8% -2:29% 2:21% -4:41% 4:30% -6:49% 6:32% -8:49% 8:29% -10:41% 10:25% -12:62% 12:23%
+PHASE TAXI t 0 agl 1
