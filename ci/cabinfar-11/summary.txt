@@ -1,4 +1,4 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -14,12 +14,28 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== s1_default: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js ; echo "exit $?" | start 2026-12-16T08:34:09Z | end 2026-12-16T08:46:44Z rc=0
+the gates' own lines:
+   GATE CABINFAR: FAIL (1)
+   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 976.92 / 1039.92 shadow 410.00 / 410.00 redraws {"craft":1} / {"craft":1}, full 1040.00 / 1040.00 shadow 364.00 / 364.00 redraws {} / {}, simple 977.00 / 1040.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, full 1040.00 / 1040.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}
+
 == step 1 jodel: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
 ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
 ok   C16 jodel_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 950.00 / 950.00; 41 / 41, draws 950.00 / 950.00; after the crash (member 0 broken) culled 41
 ok   C8 jodel_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 880.00 / 950.00 shadow 410.00 / 410.00 redraws {"craft":2} / {"craft":2}, full 950.00 / 950.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, simple 880.00 / 950.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, full 950.00 / 950.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}
 
+== step 1 default: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C16 cub_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 949.00 / 949.00; 41 / 41, draws 949.00 / 949.00; after the crash (member 47 bent 4.1 cm) culled 41
+ok   C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 886.00 / 949.00 shadow 414.00 / 414.00 redraws {"craft":1} / {"craft":1}, full 949.00 / 949.00 shadow 368.00 / 368.00 redraws {"craft":1} / {"craft":1}, simple 886.00 / 949.00 shadow 368.00 / 368.00 redraws {"craft":1} / {"craft":1}, full 949.00 / 949.00 shadow 368.00 / 368.00 redraws {"craft":1} / {"craft":1}
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 1040.00 / 1040.00; 59 / 59, draws 1040.00 / 1040.00; after the crash (member 1 broken) culled 59
+FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 976.92 / 1039.92 shadow 410.00 / 410.00 redraws {"craft":1} / {"craft":1}, full 1040.00 / 1040.00 shadow 364.00 / 364.00 redraws {} / {}, simple 977.00 / 1040.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, full 1040.00 / 1040.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}
+
 ==== s0_build ====
+(no gate sections: probe output, see the log)
+
+==== s1_default ====
 (no gate sections: probe output, see the log)
 
 ==== s1_jodel ====

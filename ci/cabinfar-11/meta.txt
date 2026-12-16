@@ -1,12 +1,17 @@
 job: cabinfar-11
 sha: 442f28fc57e280fb3f31febda74e99023e1932b0 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-16T08:27:16Z
 cmd: cd flyDiy && node tools/build.js
 end 2026-12-16T08:27:19Z rc=0
+
+[s1_default]
+start 2026-12-16T08:34:09Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js ; echo "exit $?"
+end 2026-12-16T08:46:44Z rc=0
 
 [s1_jodel]
 start 2026-12-16T08:27:20Z
