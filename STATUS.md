@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 04:33Z
+# WORKER-2 status, 2026-12-16 04:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -321,16 +321,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:53Z Queued rodhold-1 (Planes · seaplanes; probes from 583146292 run from the scratchpad; A 7cdaea7e5 built here, B 9fe29d77f) in Planes' place in the order received: after planes-genfuel-a/-m, planes-skid-spec and planes-sheets-1, before pl-fcbis-6. Trial on B gates it (SHEET + HOLD lines, trim.settle.pitch under 0.5 deg, else it stops there); (d) iterates boomLen by proportion to tailArm 6.50 +-0.005. One lane, so its runs go one at a time.
 - 04:27Z Queued edges-hand-1 (World · map reds, 1b1b678a7, built here) LAST, after pilot-l1w-g-b: A0 Integration's order puts World's jobs in "the rest", in the order received. runs.txt gets "step1|running" the moment it starts.
 - 04:33Z a0-ls4 step 1 (b 046fd8a8b): 8 PASS (SIMWORKER-START, ENGINELESS, SAILPLANE, WINCH, UISMOKE, BOOT, DMGDRIVE, SIMWORKER). DERIVED: NO VERDICT, killed by memory (OOM kill 04:14, "exit code null") at list:11 of 42 after 1690 s; lists 1, 2, 8, 9, 10 had no FAIL row. This is the SAME place DERIVED died on 15 Dec (a0-183d, also at list:11, also by memory, that time running alone), so a direct rerun would very likely die there again: NOT rerun unless A0 Assist asks (it is a memory kill, not a timer cut). Steps 2 (GLIDE, TOW) and 3 (PILOT) go on.
+- 04:49Z Planes gave up its own four waiting places to rodhold-1 (Planes · seaplanes; it answers A0 Integration's question for the 16:00 landing). Order now, after a0-ls4: planes-dc3-1, rodhold-1, planes-genfuel-a, planes-genfuel-m, planes-skid-spec, planes-sheets-1, then pl-fcbis-6, the deform pair, pilot-l1w-g-b, edges-hand-1. Nobody else's place changed, so no word from A0 was needed.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-dc3-1 |  |
-| 2 | planes-genfuel-a | e4c594cb2 |
-| 3 | planes-genfuel-m | 6d7c163e4 |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-sheets-1 |  |
-| 6 | rodhold-1 |  |
+| 2 | rodhold-1 |  |
+| 3 | planes-genfuel-a | e4c594cb2 |
+| 4 | planes-genfuel-m | 6d7c163e4 |
+| 5 | planes-skid-spec | 405838147 |
+| 6 | planes-sheets-1 |  |
 | 7 | pl-fcbis-6 |  |
 | 8 | deform-ws189-browser | a7d44154d |
 | 9 | deform-ws189-browser | a7d44154d |
