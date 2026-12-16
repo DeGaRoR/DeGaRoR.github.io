@@ -1,4 +1,4 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -31,6 +31,26 @@ the gates' own lines:
 == s2_GAUGECULL: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL | start 2026-12-16T08:59:37Z | end 2026-12-16T09:09:33Z rc=0
 the gates' own lines:
    GATE GAUGECULL: PASS
+
+== s2_FRAMECOST: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST | start 2026-12-16T09:09:36Z | end 2026-12-16T09:14:54Z rc=1
+the gates' own lines:
+   GATE FRAMECOST: FAIL (16)
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 == s1_jodel: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
 ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
@@ -69,6 +89,30 @@ ok   C8 beaver_2026-12-04 the option on a held world: full draws OFF's count, si
 
 ==== s1_pc6 ====
 (no gate sections: probe output, see the log)
+
+==== s2_FRAMECOST ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 
 ==== s2_GAUGECULL ====
 GAUGECULL      PASS
