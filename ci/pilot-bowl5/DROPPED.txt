@@ -1,0 +1,2 @@
+fly_c172_w11_day: DROPPED by the owner (Pilot ~08:05Z: the Cessna declines w11 by itself, the strip is too short)
+fly_cub_w17, finalclear: REPLACED by pilot-bowl6 (Pilot ~08:15Z), not run here
