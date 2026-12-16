@@ -1,0 +1,1 @@
+step 10: 5b7a5403642554933c8d37cc860039a528ff8863 (claude/pose-hold-wip with hotfix 186), built here (build_step10.log), not committed; (flyDiy/) node tools/run_gates.js --no-build --verbose --only=SIMDIVERGE,FLIGHTREC,UISMOKE,BOOT,COMMITHYGIENE --jobs=1 -> step10.log; asked by the owner ~05:06Z; --no-build (just built) and --verbose (full output) added
