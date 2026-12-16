@@ -2452,8 +2452,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     return ss01(-0.25 * lk.snow[1], lk.snow[1], eS) * lk.snow[0];
   }
   // (MUD, L40f) the settings tier's share of the mud's DRAWN detail: GFX's ground row - 'plain' (potato, laptop: the phones) 0.35,
-  // 'lean' (retro) 0.65, else 1. Read as a part is applied (a build, a look change); the felt relief never reads it
-  function mudTier() { try { const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null, g = G && G.ground; return g === 'plain' ? 0.35 : (g === 'lean' ? 0.65 : 1); } catch (e) { return 1; } }
+  // 'lean' (current, its textured ground too: GFX.groundTier) 0.65, else 1. Read as a part is applied (a build, a look change); the felt relief never reads it
+  function mudTier() { try { const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null, g = window.GFX && window.GFX.groundTier ? window.GFX.groundTier() : G && G.ground; return g === 'plain' ? 0.35 : (g === 'lean' ? 0.65 : 1); } catch (e) { return 1; } }
   function applyOne(THREE, m) {
     const U = m.uniforms, d = m.userData.pav, lib = m.userData.pavLib, cls = CLASS_DEF[d.cls];
     const lk = lookOf(d.cls, m.userData.pavRecipe || R), r = wornRecipe(m.userData.pavRecipe || R, lk);
