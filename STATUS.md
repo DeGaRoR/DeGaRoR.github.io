@@ -1,6 +1,6 @@
-2026-12-16T07:45:56Z
+2026-12-16T07:53:05Z
 RUNNING: tree-sheets-2 step 1 (_treesheets_check.js --cap 3600 on N 7977e0699) since 07:40:55Z
-QUEUE PLACES: 1 tree-sheets-2 step 1 (running) / 2 cabinfar-9 / 3 tree-sheets-2 steps 2-4 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
+QUEUE PLACES: 1 tree-sheets-2 step 1 (running) / 2 cabinfar-9 (Jodel check only) / 3 cabinfar-11 when it arrives (cabinfar-10 on HOLD, its place kept) / 4 tree-sheets-2 steps 2-4 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 engunits-ab-1 part 2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -12,7 +12,7 @@ Finished jobs:
 - cabindraws-6 (fleet fixes ~05:45Z, replaces cabindraws-5 part 3): after cabinfar-7 steps 3-4 and pavmem-2 (A0's explicit #2, if its ref is there), before tree-sheets-1 steps 2-4. A0 can move it.
 - tree-sheets-2 (* World · piers ~06:15Z) REPLACES tree-sheets-1 steps 2-4, same place (after cabindraws-6). Its M FRAMECOST is not run: pl-base186-1 holds one for 008d91cf1 (--jobs=1).
 - presetnote-1 (* World ~07:20Z, 'after pavmem-2, not urgent'): pavmem-2 already done, so at the end of the queue in arrival order; A0 can move it.
-- A0 Integration ~07:50Z: cabinfar-9 first after the running job (tree-sheets-2 step 1, not stopped), then tree-sheets-2 steps 2-4, then the rest as it stands.
+- A0 Integration ~07:50Z: cabinfar-9 first after the running job (tree-sheets-2 step 1, not stopped), then tree-sheets-2 steps 2-4. Fleet fixes then replaced cabinfar-9 by cabinfar-10 (07:52Z) and put cabinfar-10 ON HOLD (07:55Z, nothing of it ran, no build): its place is kept for cabinfar-11 (new SHA, same steps, "within the hour"); meanwhile only the Jodel check of cabinfar-9 runs there (acbfbfba6). If cabinfar-11 is not here when the Jodel run ends, tree-sheets-2 goes on and cabinfar-11 runs at the next boundary.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
