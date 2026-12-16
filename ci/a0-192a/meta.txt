@@ -1,0 +1,6 @@
+job: a0-192a (* A0 Assist)
+b: 4e2a8f71191b43da4703fbdb428a77e2fe292496 (claude/a0-cand-192src, source only: built here, not committed)
+m: b77882efe7b0f3802d71c22a9e60dcd7b64333cf (master hotfix 190, built: no build)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap
+start: 2026-12-16T10:43:01Z
+run between deform-bfin-master's call 2 and call 3 (a0- jobs first); step 1 beside the light lane, steps 2-4 alone (light lane closed)
