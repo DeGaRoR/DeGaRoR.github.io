@@ -795,6 +795,7 @@ GATE EDBUGS: PASS
 ################ s3_master ################
 start 2026-12-16T01:20:38Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=UISMOKE,PHONETAP,GARAGETAPS,PARTS
+end 2026-12-16T01:27:13Z rc=1
 
 === UISMOKE ===
 the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
@@ -815,4 +816,93 @@ GATE UISMOKE: FAIL
 PHONETAP {"size":[375,812],"dpr":2,"builds":[{"build":"builds/cessna172r_2026-11-08.json","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"},{"build":"default","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}],"fails":["builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"],"secs":1.4}
 GATE PHONETAP: FAIL (2)
 (exit code 1)
+=== GARAGETAPS ===
+GARAGETAPS the phone (915x412)
+  ok   GARAGETAPS phone: the garage booted and the probe ran
+  ok   GARAGETAPS phone: THE SWEEP - every visible control (17) is under its own centre
+  ok   GARAGETAPS phone: edTabFinish acts
+  ok   GARAGETAPS phone: edTabWear acts
+  ok   GARAGETAPS phone: edTabShape acts
+  ok   GARAGETAPS phone: slider topRound acts
+  ok   GARAGETAPS phone: undo acts
+  ok   GARAGETAPS phone: redo acts
+  ok   GARAGETAPS phone: select canopy acts
+  ok   GARAGETAPS phone: check canClear acts
+  ok   GARAGETAPS phone: bar inside acts
+  ok   GARAGETAPS phone: bar aids acts
+  ok   GARAGETAPS phone: bar sound acts
+  ok   GARAGETAPS phone: sound card opens acts
+  ok   GARAGETAPS phone: sound card shuts acts
+  ok   GARAGETAPS phone: bar time acts
+  ok   GARAGETAPS phone: rail camera acts
+  ok   GARAGETAPS phone: rail display acts
+  ok   GARAGETAPS phone: display: side view pill acts
+  ok   GARAGETAPS phone: rail night acts
+  ok   GARAGETAPS phone: rail controls acts
+  FAIL GARAGETAPS phone: rail graphics acts  (FAIL no flyout)
+  ok   GARAGETAPS phone: rail audio acts
+  ok   GARAGETAPS phone: rail legend acts
+  ok   GARAGETAPS phone: the three tabs are there to tap
+  ok   GARAGETAPS phone: the probe found the bar, the rail, the tree and the rows
+  FAIL GARAGETAPS phone: no control failed  (["rail graphics: no flyout"])
+  ok   GARAGETAPS phone: no page error while tapping
+GARAGETAPS the desktop (1600x900)
+  ok   GARAGETAPS desktop: the garage booted and the probe ran
+  ok   GARAGETAPS desktop: THE SWEEP - every visible control (61) is under its own centre
+  ok   GARAGETAPS desktop: edTabFinish acts
+  ok   GARAGETAPS desktop: edTabWear acts
+  ok   GARAGETAPS desktop: edTabShape acts
+  ok   GARAGETAPS desktop: tree Design & construction acts
+  ok   GARAGETAPS desktop: tree ▾Fuselage acts
+  ok   GARAGETAPS desktop: tree Nose · deck acts
+  ok   GARAGETAPS desktop: slider topRound acts
+  ok   GARAGETAPS desktop: undo acts
+  ok   GARAGETAPS desktop: redo acts
+  ok   GARAGETAPS desktop: select canopy acts
+  ok   GARAGETAPS desktop: check canClear acts
+  ok   GARAGETAPS desktop: bar inside acts
+  ok   GARAGETAPS desktop: bar aids acts
+  ok   GARAGETAPS desktop: bar sound acts
+  ok   GARAGETAPS desktop: sound card opens acts
+  ok   GARAGETAPS desktop: sound card shuts acts
+  ok   GARAGETAPS desktop: bar time acts
+  ok   GARAGETAPS desktop: rail camera acts
+  ok   GARAGETAPS desktop: rail display acts
+  ok   GARAGETAPS desktop: display: side view pill acts
+  ok   GARAGETAPS desktop: rail night acts
+  ok   GARAGETAPS desktop: rail controls acts
+  FAIL GARAGETAPS desktop: rail graphics acts  (FAIL no flyout)
+  ok   GARAGETAPS desktop: rail audio acts
+  ok   GARAGETAPS desktop: rail legend acts
+  ok   GARAGETAPS desktop: the three tabs are there to tap
+  ok   GARAGETAPS desktop: the probe found the bar, the rail, the tree and the rows
+  FAIL GARAGETAPS desktop: no control failed  (["rail graphics: no flyout"])
+  ok   GARAGETAPS desktop: no page error while tapping
+GATE GARAGETAPS: FAIL
+(exit code 1)
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+(exit code 1)
+
+──────── summary ────────
+UISMOKE   FAIL     4.1 s
+PHONETAP  FAIL     1.5 s
+GARAGETAPS FAIL   382.6 s
+PARTS     FAIL     6.3 s
+total            394.5 s
+
+BATTERY: FAIL — never deliver red.
 

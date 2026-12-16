@@ -1,7 +1,7 @@
 job: engunits-e0-3
 sha: 905b51a3dd6d64961ed0b85e19eb268708f6ad67 (checked with git rev-parse: 905b51a3dd6d64961ed0b85e19eb268708f6ad67)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: step 2 done, 9 PASS 4 FAIL; step 3 running
+state: DONE: same 4 FAIL on branch and master, rows identical
 
 [s1_runsh]
 start 2026-12-16T01:01:47Z
@@ -20,4 +20,5 @@ cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=U
 [s3_master]
 start 2026-12-16T01:20:38Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=UISMOKE,PHONETAP,GARAGETAPS,PARTS
+end 2026-12-16T01:27:13Z rc=1
 
