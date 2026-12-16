@@ -322264,3 +322264,44 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - The garage camera, cloud, WORKER-1, on 933ddaba1 (the same sources, on 185): ROLLANIM, GARAGEBUGS, BOOT, UISMOKE, GARAGEFIRST, HULLWARM, BUILD, JOIN PASS. ROUNDTRIP FAIL 7, the same 7 rows with the same figures on hotfix 185.
 - Both together, on the built tree 3edb8d736: cloud, WORKER-1: BOOT, UISMOKE, GFX, GARAGEBUGS, ROLLANIM, ENGINELESS PASS.
 - Limits: the roll-out film was seen on the card on hotfix 183 with the change, not on 185 or later; the smaller sheds were checked by the gates only. FRAMECOST was not run (the flight model's change draws nothing; the camera only moves).
+
+## GAUGE CULL (16 Dec 2026, Planes, WS-299, claude/ready/planes-gaugecull-2 c0ba54969): THE PANEL'S SMALL MOVING PARTS ARE NOT DRAWN FROM OUTSIDE
+
+- From outside the cockpit, the panel's moving parts under 4 px are not drawn (Cub 20 draws fewer, C172 30). All of them return on the cockpit's first frame and in the shed; a part with a warning light is never hidden (nor the ski box's two lamps); ?gaugecull=0 turns it off. GATE GAUGECULL. The simplified cabin (planes-cabinfar, after the user's look) replaces it.
+
+## CRASH GRASS: A CRASH CLEARS THE GRASS FROM THE GROUND IT TORE (16 Dec 2026, World, rocks & ground, claude/ready/crash-grass-1 4e5830dd7)
+
+- For the player: after a crash on grass, the torn ground shows. Until now only bushes, flowers and debris were cleared; the near grass and the mown lawn stood on in the marks and hid most of them. Fly again puts every plant back. The user asked on 7 Oct for the grass to go at an impact; the near grass became its own ring the day after the marks were made, and nothing had cut it since.
+- cover_ring.js: COVER_RING.scarAll runs the cut over the cover, the near grass and the lawn, by the same footprint test (the swept band keeps its grass). Nothing is replanted at the crash. Grass planted later leaves the torn ground bare. A further event of the same crash cuts only its new marks. app.js lays and clears the marks through TREE_FILL.scar.
+- Cost, once, on the frame the marks are laid (RTX 3080, marks laid by hand, no wreck, one crash each): Gamer 0.9 ms (239 plants), Ultra's mown lawn 2.2 ms (4,710 plants). Both frames were no longer than the median. The old cut on the same spot at Gamer: 1.2 ms (7 plants).
+- The green tint on the torn rim is unchanged: at half strength it made no visible difference on grass or on a dirt strip.
+- GATE LAWN, new rows 11a-11e: cut inside the marks and not one plant outside; a second event replants nothing; later planting leaves it bare; the reset gives back the same grass; the page cuts and gives back all three rings. Without the fix 11a, 11b, 11c and 11e are red. LAWN and COVER PASS on a738e4a8c (the same change on 184b).
+- DMGSCAR there: 2 of 111 red, both "a drop onto the wheels", and not this change's: REDS traced them to the 172's tail post touching after a flat drop, since L40U; owner Deform.
+- Not measured: a real crash with its wreck, a slower card, Retro.
+
+## STRIP STONES: ONE MATERIAL FOR THE STRIPS' LOOSE STONES (16 Dec 2026, World, rocks & ground, claude/ready/strip-stones-1 cb2c1bf90)
+
+- For the player: nothing to see; the stones should look the same. Fewer draw calls on and near the strips.
+- render_world.js: the strips' stones had a material a picture, so a batch a picture. One material now binds the seven rock pictures, in at most two batches a 400 m square (with and without shadow). ?rockmaps=N caps the pictures a material: 1 is the old way, 4 makes two groups.
+- Draws, stones only, RTX 3080, Retro, old -> new: w3 rolling 34 -> 7, w3 looking east 19 -> 5, w5 looking east 18 -> 5. Pictures old against new: within what a page load changes by itself.
+- Texture slots, the risk of one material: 14 of 16 at Retro, Gamer and Ultra. Gamer loaded clean in a fresh browser (with hotfix 186 and the crash grass), Ultra in a tab that had already flown. In an earlier trial the new stones hung in a reused tab; my measuring code had run in that page. Since then Gamer to Ultra in one tab ran clean three times, and Gamer, garage, Gamer, F5, Gamer once; the early hang's cause was never found.
+- FRAMECOST's count, all draws at Gamer, 184b -> stones: Cub parked 1084 -> 1064, taxi 1158 -> 1131; Cessna parked 1108 -> 1088, taxi 1183 -> 1178.
+- GATE MATLIB checks the grouping, with a self-test. Cloud, stones2 on 9d1297407 (on 184b): MATLIB PROGRAMS PAVEMENT STRIPINC STRIPWORKER FADES WORLDRENDER COMMITHYGIENE PASS; FRAMECOST FAIL 16, the same rows and figures as 184b.
+- Not measured: any time saved in a frame, on any card. The draws are the claim.
+
+## ROUNDTRIP FLIES A START AT A CHOSEN STRIP, AND SAYS WHY A DRAW HAD TO LINK A PROGRAM (15 Dec 2026, REDS, claude/reds-33, gate only)
+- After roll-out 3 the trips go back and roll out at w6 (the Old Community Runway), chosen as the start chooser does. New row: the
+  aeroplane stands there, the worker flies it (one flight, none refused). The three trips all start at HOME, so hotfix 181's fault
+  (the worker seated without the roll) went a day unseen. Its costs are not held, only its flight.
+  Box, the Cub: ok on 5714c1ee1 (182c); RED on a0c0713c1 (183), "the worker placed another aeroplane: p[0] -4067.812 vs -4067.788".
+- A program a draw had to link prints its whole key, the closest one alive field by field (names read off vendor/three.min.js), and
+  whether the same key was linked before and RELEASED. It showed Perf Lead the shadow fold's light counts, Garage the CG labels'.
+- ROUNDTRIP stays red as a whole: Garage's and Perf Lead's rows (reds-31's entry).
+
+## HOTFIX 188 (16 Dec 2026, A0 · Assist): GAUGE CULL, STRIP STONES, CRASH GRASS (on hotfix 187; build 497b2478f8d9)
+
+- Holds planes-gaugecull-3, strip-stones-1 and crash-grass-1 (their entries above), and reds-33-1 (GATE ROUNDTRIP says why a program was linked, and flies a 4th trip from a chosen strip; gate only).
+- Cloud, WORKER-2, on 5de31b73c (the same game sources): BOOT, GFX, PROGRAMS, MATLIB, WORLDRENDER, LAWN, COVER, FADES, PAVEMENT, GAUGECULL, DMGINST, COOL, PANEL PASS. UISMOKE was red there: the gate's stand-in for three.js had no Sphere; with planes-gaugecull-3 (the stand-in only) it passes: UISMOKE and GAUGECULL PASS on ba0691937.
+- Red on both sides, the same rows: FRAMECOST 16 and JOINPARITY 4 against hotfix 187, ROUNDTRIP 7 against hotfix 185 (its new rows pass).
+- The stones on the card (RTX 3080, build 497b2478f8d9, no measuring code in the page): three browser sessions (one Gamer, garage, Gamer, F5, Gamer; two Gamer, live switch to Ultra, F5, Ultra), no hang, no errors. Longest freezes, all while loading: 2.4 s at Gamer, 2.8 s after F5, 2.7 and 4.0 s after F5 into Ultra. There is no run with the old stones to compare them with.
+- Not measured: frame time of any of the three; the gauge cull's picture pair at 2560x1440 is still to come.
