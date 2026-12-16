@@ -5,3 +5,4 @@ planes-genfuel-a, first attempt: NO VERDICT (cut). The container was restarted a
 GATE lines in it: 0
 
 Second attempt (started 00:46:11): stopped at 01:03 at Planes' word, for the urgent planes-lim-1 (one lane only): NO VERDICT (cut), at 3/36 jobs. Kept as cut2_run.log. The job reruns after planes-lim-1.
+Third attempt (started 03:40:44): stopped at 03:45 for A0's urgent a0-ls4 (a landing waits; one lane only): NO VERDICT (cut), a few minutes in. Kept as cut3_run.log. The job reruns after a0-ls4.
