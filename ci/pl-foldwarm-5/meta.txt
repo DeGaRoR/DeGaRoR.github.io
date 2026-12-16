@@ -1,0 +1,8 @@
+job: pl-foldwarm-5 (Perf Lead)
+sha: 33649566dcd9a79a1914ed7d56f75fcb2561d85f (the head of claude/perf-foldwarm-2 when the job arrived, ~08:20Z: fa926689a + 5be25d791, the matlib material fix)
+branch head when the run started: 33649566dcd9a79a1914ed7d56f75fcb2561d85f
+start: 2026-12-16T08:40:30Z
+end: 2026-12-16T08:49:07Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+light lane closed for the whole job; 20 s quiet before step 1; build not committed; commands exactly as asked
