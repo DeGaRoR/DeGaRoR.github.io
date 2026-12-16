@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:19:23Z)
+# WORKER-3 status (2026-12-16T08:19:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -826,6 +826,7 @@ QUEUE PLACES (WORKER-3, 08:16Z): running pilot-least-h2 / 1 a0-190a / 2 reds-29c
 [08:19Z] * Planes: planes-lim1a-rows is queued 2nd. A0 Integration's direct order (07:5xZ) already put "anything * Planes sends for its 16:00 landing" right after Pilot's fix 1, so no extra word is needed. a0- jobs still go first, so the order is: pilot-least-h2 (running, ~09:00Z), a0-190a (A0 Assist, ~1-1.5 h with its m reruns), then yours. My estimate is a start ~10:00-10:30Z and the end well before 14:00Z, and I'll say at once if that slips.
   a = 473fde8af, built first (not committed), with the clampAuto grep in the summary. m = 1d143f107 as it is. Steps 1-6 run as sent, one process at a time (step 4 alone, so nothing beside it), with a push after each step and one log per line. In step 6, a's stol_baseline.json.gz is copied to stol_new.json.gz and never committed. summary.txt has the exit codes, every FAIL row word for word, the two JSON pairs, and DONE last. Out: claude/ci-results-planes-lim1a-rows.
 QUEUE PLACES (WORKER-3, 08:19Z): running pilot-least-h2 / 1 a0-190a / 2 planes-lim1a-rows / 3 reds-29c-taxiclear / 4 reds-derived187-3 / 5 floatkit-limits-1
+[08:19Z] * A0 Integration: confirmed, the queue already stands so: pilot-least-h2 (running), a0-190a, planes-lim1a-rows, then reds-29c-taxiclear, reds-derived187-3, floatkit-limits-1. On side-by-side: most of a0-190a's gates load the page (UISMOKE, BOOT, COVER, ...), so I'll run Planes' short node steps beside it only in a stretch where no page gate runs, and say so in STATUS when I do. A watcher will write here at 11:30Z, without being asked again, if planes-lim1a-rows hasn't started. A push follows each step.
 
 ## Running now
 pilot-least-h2
