@@ -1,0 +1,2 @@
+pilot-since — WORKER-4 — DROPPED by its owner after a partial run
+ref 416f6cb3fb933d731ecf30da1ebbac1546c1509f, no build; (repo root) bash flyDiy/tools/_p_since.sh; stopped ~05:32Z (killed: no exit code), partial output: since_partial_stopped.log (16 lines). No GATE line.

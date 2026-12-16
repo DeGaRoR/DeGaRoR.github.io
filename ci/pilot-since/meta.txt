@@ -1,0 +1,9 @@
+job: pilot-since
+sha: 416f6cb3fb933d731ecf30da1ebbac1546c1509f
+start: 2026-12-16T05:30Z
+end: 2026-12-16T05:32Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root, no build) bash flyDiy/tools/_p_since.sh > since.log 2>&1 ; stopped after ~2 min for pilot-w8-probe (since_partial_stopped.log); then dropped by the owner
