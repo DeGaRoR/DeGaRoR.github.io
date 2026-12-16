@@ -1,0 +1,6 @@
+== builds/cub_2026-09-20_corrected.json
+{"how":"tree","v":4,"off":0,"broken":{},"atCabinNotCounted":{},"rule":"simple stays","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":0},"sS":"0:0","pieces":1,"over":false}
+{"how":"tree","v":7,"off":0,"broken":{"engines":2,"wings":1},"atCabinNotCounted":{"engines":2,"wings":1},"rule":"member 126 broken","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":109},"sS":"3037:1460","pieces":1,"over":false}
+{"how":"tree","v":10,"off":0,"broken":{"wings":11,"gear":6,"bracing":1},"atCabinNotCounted":{"wings":4,"bracing":1},"rule":"member 193 broken","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":599},"sS":"5198:0","pieces":2,"over":false}
+Terminated
+hurtprobe exit 143 (124 = a 40 min limit)

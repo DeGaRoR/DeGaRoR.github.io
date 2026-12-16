@@ -1,9 +1,23 @@
 ################ A_cabinfar ################
 start 2026-12-16T11:51:39Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js
+end 2026-12-16T12:02:09Z rc=143
 
 ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
 ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit 0  | off exit null 
+
+################ D_hurt_cub_2026-09-20_corrected ################
+start 2026-12-16T11:55:01Z
+cmd: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_hurtprobe.js "$PWD" builds/cub_2026-09-20_corrected.json; echo "hurtprobe exit $? (124 = a 40 min limit)"
+end 2026-12-16T12:02:09Z rc=0
+
+== builds/cub_2026-09-20_corrected.json
+{"how":"tree","v":4,"off":0,"broken":{},"atCabinNotCounted":{},"rule":"simple stays","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":0},"sS":"0:0","pieces":1,"over":false}
+{"how":"tree","v":7,"off":0,"broken":{"engines":2,"wings":1},"atCabinNotCounted":{"engines":2,"wings":1},"rule":"member 126 broken","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":109},"sS":"3037:1460","pieces":1,"over":false}
+{"how":"tree","v":10,"off":0,"broken":{"wings":11,"gear":6,"bracing":1},"atCabinNotCounted":{"wings":4,"bracing":1},"rule":"member 193 broken","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":599},"sS":"5198:0","pieces":2,"over":false}
+Terminated
+hurtprobe exit 143 (124 = a 40 min limit)
 
 ################ D_look_cessna172r_2026-11-08 ################
 start 2026-12-16T11:48:51Z

@@ -1,11 +1,15 @@
-job cabinfar-13 @ f6d43eee62d0b85c6a4f5910dc6d692d1681079f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job cabinfar-13 @ f6d43eee62d0b85c6a4f5910dc6d692d1681079f — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-cabinfar-13 PARTIAL (pushed as each run ends; DONE goes on this line at the end). From * Planes · fleet fixes, ~11:30Z 16 Dec, wanted by 13:00Z; it replaces cabinfar-12's run 3 on f94415171 (dropped before it started) and takes its place: by A0 (~11:25Z) at tree-sheets-2's next step boundary (after its dump on N2), before its remaining steps.
-Ref claude/planes-cabinfar-probe2 = f6d43eee62d0b85c6a4f5910dc6d692d1681079f, three copies (a13, c13, d13), each with node tools/build.js (NOT committed; ids below). All from flyDiy/ with node --max-old-space-size=6144.
-A (a13): tools/_cabinfar_check.js. C (c13): sed -i 's/ || Z\.tied\.has(bi)//' src/viewer/cabin_far.js, then build, then tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json. D (d13): tools/_lookprobe.js builds/<card> and tools/_hurtprobe.js "$PWD" builds/<card>, for cub_2026-09-20_corrected and cessna172r_2026-11-08, each under timeout 2400 (a limit of mine; 124 = cut).
-Two lanes side by side (page jobs; 4 CPUs): lane 1 = cabinfar-12's crash probe (on claude/ci-results-cabinfar-12), then A, then C; lane 2 = D's two lookprobes, then the two hurtprobes.
+cabinfar-13 DONE (closed early by its owner: cabinfar-14 replaces it). From * Planes · fleet fixes, ~11:30Z 16 Dec. Ref claude/planes-cabinfar-probe2 = f6d43eee62d0b85c6a4f5910dc6d692d1681079f, three copies with node tools/build.js (NOT committed): a13 and d13 build c2aa4e290819, c13 (after C's one-line sed) build 7e02d35a614d.
+- D's two lookprobes ended, exit 0 (Cub 11:44:14Z-11:48:48Z, C172 11:48:51Z-11:54:58Z); whole logs here.
+- B: cabinfar-12's crash probe ended (exit 0), pushed on claude/ci-results-cabinfar-12.
+- A (tools/_cabinfar_check.js) STOPPED by me at 12:02:0xZ on the owner's word (started 11:51:39Z; rc 143): NO VERDICT. No GATE line. Its one FAIL row ("FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit 0  | off exit null") comes from the stop itself (the 'off' page was killed), not from the game.
+- D's Cub hurtprobe STOPPED by me at the same time (started 11:55:01Z; 'Terminated', exit 143): its lines up to the stop are in its log. The C172 hurtprobe never started.
+- C (old rule on the C172) SKIPPED: it had not started (the owner: skip it if not started; cabinfar-14's F replaces it).
+Two lanes ran side by side: lane 1 = crash probe, then A; lane 2 = the lookprobes, then the Cub hurtprobe.
+A0 (~11:25Z) put this bench at tree-sheets-2's step boundary, before its remaining steps.
 tree a13 (f6d43eee62d0b85c6a4f5910dc6d692d1681079f): build c2aa4e290819 (start 2026-12-16T11:35:29Z, end 2026-12-16T11:35:33Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
 tree c13 (f6d43eee62d0b85c6a4f5910dc6d692d1681079f): build 7e02d35a614d (start 2026-12-16T11:35:33Z, end 2026-12-16T11:35:37Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 
 tree d13 (f6d43eee62d0b85c6a4f5910dc6d692d1681079f): build c2aa4e290819 (start 2026-12-16T11:35:37Z, end 2026-12-16T11:35:41Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
@@ -30,6 +34,15 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== A_cabinfar: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js | start 2026-12-16T11:51:39Z | end 2026-12-16T12:02:09Z rc=143
+the gates' own lines:
+      NONE
+   FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit 0  | off exit null 
+
+== D_hurt_cub_2026-09-20_corrected: cd flyDiy && timeout 2400 node --max-old-space-size=6144 tools/_hurtprobe.js "$PWD" builds/cub_2026-09-20_corrected.json; echo "hurtprobe exit $? (124 = a 40 min limit)" | start 2026-12-16T11:55:01Z | end 2026-12-16T12:02:09Z rc=0
+the gates' own lines:
+      NONE
+
 C's change (git diff in tree c13 after the sed; numstat: 1	1	flyDiy/src/viewer/cabin_far.js):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
 index e245160ada..13dc058eaf 100644
@@ -45,6 +58,15 @@ index e245160ada..13dc058eaf 100644
      for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
        if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
 
+== A_cabinfar: every C10 to C18 row, word for word:
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+
+== D_hurt_cub_2026-09-20_corrected: its last 4 lines (the whole log is D_hurt_cub_2026-09-20_corrected.log):
+   {"how":"tree","v":7,"off":0,"broken":{"engines":2,"wings":1},"atCabinNotCounted":{"engines":2,"wings":1},"rule":"member 126 broken","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":109},"sS":"3037:1460","pieces":1,"over":false}
+   {"how":"tree","v":10,"off":0,"broken":{"wings":11,"gear":6,"bracing":1},"atCabinNotCounted":{"wings":4,"bracing":1},"rule":"member 193 broken","parts":{"worstCm":0,"vertsOver2cm":0,"dashCm":0,"trisGone":599},"sS":"5198:0","pieces":2,"over":false}
+   Terminated
+   hurtprobe exit 143 (124 = a 40 min limit)
+
 == D_look_cessna172r_2026-11-08: its last 4 lines (the whole log is D_look_cessna172r_2026-11-08.log):
    cabin box [ '-3.14', '-0.30', '-0.51' ] [ '-0.68', '0.65', '0.49' ]
    cabin objects outside the skin: 1
@@ -58,7 +80,10 @@ index e245160ada..13dc058eaf 100644
    lookprobe exit 0 (124 = a 40 min limit)
 
 ==== A_cabinfar ====
-(still running)
+(no gate sections: probe output, see the log)
+
+==== D_hurt_cub_2026-09-20_corrected ====
+(no gate sections: probe output, see the log)
 
 ==== D_look_cessna172r_2026-11-08 ====
 (no gate sections: probe output, see the log)
