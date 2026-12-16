@@ -1,6 +1,6 @@
-2026-12-16T03:38:49Z
-RUNNING: RUNNING: cabinfar-6 step 1 (_cabinfar_check on b 9567db6b8, alone) since 03:33Z
-QUEUE PLACES: QUEUE PLACES: 1 pl-impshare-fc2 / 2 rockdraw-2 / 3 pavmem-1 / 4 cabinfar-6 steps 2-4 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
+2026-12-16T03:45:59Z
+RUNNING: RUNNING: pl-impshare-fc2 since 03:45Z (build, FRAMECOST, then IMPSHARE); cabinfar-6 step 1 pushed
+QUEUE PLACES: QUEUE PLACES: 1 rockdraw-2 / 2 pavmem-1 / 3 cabinfar-6 steps 2-4 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -18,6 +18,7 @@ Finished jobs:
 - * Pilot: pilot-ls4-tow2 WITHDRAWN (never started). pilot-bvlim (a3de79a66, build d1493ca7ad63) runs in the light lane at once.
 - pl-impshare-fc (* Perf Lead; pl- goes first): after gaugecull-m5, two worktrees (a88ee267d, then hotfix 185 e723d4d08) instead of a checkout -f in one tree. pavmem-1 (* World, A0's job; 8 GiB heap, a page process): alone right after it, before tree-sheets-1 (which wants nothing with a page beside).
 - cabinfar-6 (fleet fixes; A0's cabin priority): step 1 right after rockdraw-1 (a box turn waits on it), then pavmem-1, then steps 2-4. b 9567db6b8 build 1daf36caa737; g 559adc81b and m e723d4d08 builds reproduce their committed files. A0 can reorder.
+- pl-impshare-fc2 (* Perf Lead) runs before rockdraw-2: the standing rule puts pl- ids ahead of other orders (a0- first, then pl-/perf-). rockdraw-2 right after it, then pavmem-1.
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
