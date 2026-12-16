@@ -1,0 +1,104 @@
+pose-hold-1 — WORKER-4 — DONE (owner: * World · map reds)
+Every verdict below is a gate's own GATE line in the step's log; FAIL rows are copied word for word (each check prints its FAIL rows twice, once as it runs and once in its closing list: each row is given once here, in the first form).
+
+step 1 on acdee2bdd: (flyDiy/) node tools/_simdiverge_check.js --show  -> 1
+  GATE SIMDIVERGE: FAIL (3)
+  FAIL rows:
+    FAIL DRAWN again: no number in the drawn scene that is not finite  (1: matrix @ Group < Group x13)
+    FAIL FRESH: every part, the pilot's arms with them, where a sound flight has it, as many meshes shown  ({"parts":{"frame":0,"max":"NaN","name":"Group < Group","n":206,"lost":0},"shown":[260,260]})
+    FAIL RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once  (1 {"t":4.516666666666638,"step":271,"lastT":4.499999999999996,"lastV":null,"name":"Piper Cub","reg":"F-BCUB","key":"gen","fault":null,"firstNaN":{"field":"p","i":0,"node":0,"axis":0,"tag":"S0BL"},"simw":true,"from":"HOME","spawn":null})
+
+step 2 on acdee2bdd: (flyDiy/) node tools/_simdiverge_check.js --selftest  -> 0
+  GATE SIMDIVERGE selftest: CAUGHT (the old page after the divergence: eye [null,null,null], cT null, eye wind [null,null,null])
+
+step 3 on acdee2bdd: (flyDiy/) node tools/_recdiverge_check.js  -> 0
+  GATE RECDIVERGE: PASS
+
+step 4 on acdee2bdd: (flyDiy/) node tools/_simworker_edges_check.js --builds=cessna  -> 1
+  GATE SIMWORKER-EDGES: FAIL (2)
+  FAIL rows:
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+
+step 5 on acdee2bdd: (flyDiy/) node tools/_simworker_edges_check.js --builds=cessna --only=pause,manual,manualOff,flyon,skip  -> 1
+  GATE SIMWORKER-EDGES: FAIL (2)
+  FAIL rows:
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}
+
+step 1b on 39d454efe: (flyDiy/) node tools/_simdiverge_check.js --show  -> 1
+  GATE SIMDIVERGE: FAIL (1)
+  FAIL rows:
+    FAIL FRESH: every part, the pilot's arms with them, where a sound flight has it, as many meshes shown  ({"parts":{"frame":8,"max":119.2303,"name":"crewFrame < Group","n":459,"lost":0},"shown":[260,260]})
+
+step 2b on 39d454efe: (flyDiy/) node tools/_simdiverge_check.js --selftest  -> 0
+  GATE SIMDIVERGE selftest: CAUGHT (the old page after the divergence: eye [null,null,null], cT null, eye wind [null,null,null])
+
+step 1c on 82c5304b1: (flyDiy/) node tools/_simdiverge_check.js --show  -> 0
+  GATE SIMDIVERGE: PASS
+
+step 8 on a985f241e (expected red): (flyDiy/) node tools/_simdiverge_check.js --show  -> 1
+  GATE SIMDIVERGE: FAIL (8)
+  FAIL rows:
+    FAIL DRAWN diverged: no number in the drawn scene that is not finite  (13: matrix @ dmglook:pool < Scene x3 | matrix @ Group < craft x12 | uniform uCraftInv of ShaderMaterial @ Mesh < Mesh x16 | uniform uCraftInv of ShaderMaterial @ Mesh < Mesh x16 | matrix @ Group < Group x13 | matrix @ Group < Group x16 | matrix @ Group < Group x16 | matrix @ mixamorig6:LeftArm < mixamorig6:LeftShoulder x9 | matrix @ mixamorig6:RightArm < mixamorig6:RightShoulder x9 | matrix @ wreckWire < Scene x4 | bounding sphere @ wreckWire < Scene x1 | matrix @ wreckWire < Scene x4)
+    FAIL DRAWN again: no number in the drawn scene that is not finite  (7: matrix @ dmglook:pool < Scene x3 (hidden) | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ mixamorig6:LeftArm < mixamorig6:LeftShoulder x9 | matrix @ mixamorig6:RightArm < mixamorig6:RightShoulder x9)
+    FAIL DRAWN: no geometry measured on a position that is not finite  (BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24064:5))
+    FAIL HELD: the last sound pose, whole: the place and every part within 5 cm, as many meshes shown  ({"sound":false,"d":null,"parts":{"max":"NaN","name":"Group < craft","n":1,"lost":0},"shown":[260,257],"after":2})
+    FAIL FRESH: every part, the pilot's arms with them, where a sound flight has it, as many meshes shown  ({"parts":{"frame":0,"max":"NaN","name":"Group < Group","n":92,"lost":0},"shown":[260,260]})
+    FAIL INSTRUMENTS: after Fly every reading in the cockpit is a number  (21 readings: ias NaN, alt NaN, nz NaN)
+    FAIL INSTRUMENTS: ...and the altimeter reads the stand again (2 m)  (0.037 -> NaN)
+    FAIL RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once  (1 {"t":4.516666666666638,"name":"Piper Cub","reg":"F-BCUB","key":"gen","fault":null,"firstNaN":{"field":"p","i":0,"node":0,"axis":0,"tag":"S0BL"},"simw":true,"from":"HOME","spawn":null})
+
+step 9 on 59445c61d (expected red): (flyDiy/) node tools/_simdiverge_check.js --show  -> 1
+  GATE SIMDIVERGE: FAIL (5)
+  FAIL rows:
+    FAIL DRAWN again: no number in the drawn scene that is not finite  (1: matrix @ Group < Group x13)
+    FAIL FRESH: every part, the pilot's arms with them, where a sound flight has it, as many meshes shown  ({"parts":{"frame":0,"max":"NaN","name":"Group < Group","n":206,"lost":0},"shown":[260,260]})
+    FAIL INSTRUMENTS: after Fly every reading in the cockpit is a number  (21 readings: ias NaN, alt NaN, nz NaN)
+    FAIL INSTRUMENTS: ...and the altimeter reads the stand again (2 m)  (0.037 -> NaN)
+    FAIL RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once  (1 {"t":4.516666666666638,"step":271,"lastT":4.499999999999996,"lastV":null,"name":"Piper Cub","reg":"F-BCUB","key":"gen","fault":null,"firstNaN":{"field":"p","i":0,"node":0,"axis":0,"tag":"S0BL"},"simw":true,"from":"HOME","spawn":null})
+
+step 6 on 39d454efe: (flyDiy/) node tools/_simworker_edges_check.js --builds=cub  -> 0
+  GATE SIMWORKER-EDGES: PASS
+
+step 7 on 39d454efe: (flyDiy/) run_gates --only=DMGWRECK,DMGSETTLE,DMGGLASS,DMGSKIN,DMGHEAL,DMGLOOK,POSEHIDDEN,POSEBACK,RECDIVERGE --jobs=1  -> 1
+  GATE RECDIVERGE: PASS
+  GATE DMGSKIN: PASS
+  GATE DMGSETTLE: FAIL
+  GATE DMGWRECK: PASS
+  GATE DMGLOOK: FAIL
+  GATE DMGHEAL: PASS
+  GATE DMGGLASS: PASS
+  GATE POSEHIDDEN: PASS
+  GATE POSEBACK: PASS
+  FAIL rows:
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.44 ms over 26 events (measure 2.7 ms once); stations {"whole":3,"unparted":6,"station":57}
+  FAIL metal trunk-0 (18 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.39 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+
+step 7_master on e723d4d08 (STOPPED): (flyDiy/) the same nine on master  -> killed (its EXIT 0 line is the killed run, not a verdict)
+  GATE RECDIVERGE: PASS
+  GATE DMGSKIN: PASS
+  GATE DMGSETTLE: FAIL
+  GATE DMGWRECK: PASS
+  GATE DMGLOOK: FAIL
+  GATE DMGHEAL: PASS
+  GATE DMGGLASS: PASS
+  FAIL rows:
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  FAIL jodel trunk-2.5 (10 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.31 ms over 2 events (measure 0.7 ms once); stations {"whole":16,"unparted":0,"station":1}
+  FAIL metal trunk-0 (17 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.28 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+
+step 10 on 5b7a54036: (flyDiy/) run_gates --only=SIMDIVERGE,FLIGHTREC,UISMOKE,BOOT,COMMITHYGIENE --jobs=1  -> 0
+  GATE FLIGHTREC: PASS
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SIMDIVERGE: PASS
+
+step 7_master: STOPPED at 05:26:29Z on A0 Integration's ask (DMGSETTLE and DMGLOOK already in the red ledger; step 10 first). POSEHIDDEN, POSEBACK: NO VERDICT (not run).
+Builds: every ref was built here with node tools/build.js, not committed (build*.log); see meta.txt and meta_step10.txt. runs.txt also holds 'running' marker lines asked by the owner.

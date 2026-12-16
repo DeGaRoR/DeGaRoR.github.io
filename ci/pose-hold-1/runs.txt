@@ -13,6 +13,7 @@ step6|exit 0|39d454efe|node tools/_simworker_edges_check.js --builds=cub
 step7|running since 2026-12-16T04:29:16Z on 39d454efe
 step7|exit 1|39d454efe|node tools/run_gates.js --no-build --verbose --only=DMGWRECK,DMGSETTLE,DMGGLASS,DMGSKIN,DMGHEAL,DMGLOOK,POSEHIDDEN,POSEBACK,RECDIVERGE --jobs=1
 step7_master|done|e723d4d08
-step7_master|STOPPED 2026-12-16T05:26:29Z on A0 Integration's ask (see STOPPED_step7_master.txt): NO VERDICT for DMGGLASS, POSEHIDDEN, POSEBACK
+step7_master|STOPPED 2026-12-16T05:26:29Z on A0 Integration's ask (see STOPPED_step7_master.txt): NO VERDICT for POSEHIDDEN, POSEBACK (DMGGLASS finished: PASS); its EXIT 0 is the killed run's
 step10|running since 2026-12-16T05:26:39Z on 5b7a54036
 step10|exit 0|5b7a54036|node tools/run_gates.js --no-build --verbose --only=SIMDIVERGE,FLIGHTREC,UISMOKE,BOOT,COMMITHYGIENE --jobs=1
+DONE
