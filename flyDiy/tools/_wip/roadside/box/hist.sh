@@ -1,0 +1,2 @@
+O=D:/Dev/_tmp/world/box; cd D:/Dev/_wt/world-mapreds-hist; for c in c09ec476d d2e7cc4c2 0e58d5d67 1a0ec985d; do git checkout -q --detach $c || { echo "checkout $c failed"; continue; }
+ cd flyDiy; node --max-old-space-size=6000 tools/_simworker_edges_check.js --child=inline --build=cessna --only=skip --out=$O/h_$c.json > $O/h_$c.log 2>&1; echo "== $c exit $? $(date +%T)"; node $O/phases.js $O/h_$c.json; cd ..; done

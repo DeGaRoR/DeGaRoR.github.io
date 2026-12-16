@@ -1,0 +1,1 @@
+O=D:/Dev/_tmp/world/box; cd D:/Dev/_wt/world-mapreds-stills/flyDiy; for e in 0.012 0.03; do GS_OVER=$e GS_DUMP='road side' node --max-old-space-size=4096 tools/ground_surface_over.js --sep > $O/over_$e.txt 2>&1; echo "over $e exit $?"; grep -vE "^  dump" $O/over_$e.txt | grep -E "TRIAL|road" | cut -c1-200; done

@@ -1,0 +1,1 @@
+O=D:/Dev/_tmp/world/box; for t in stills m; do for r in 1 0; do cd D:/Dev/_wt/world-mapreds-$t/flyDiy; GS_REFINE=$r GS_DUMP='road side' node --max-old-space-size=4096 tools/ground_surface_mr.js --sep > $O/roads_${t}_$r.txt 2>&1; echo "$t refine=$r exit $? $(date +%T) $(grep -E 'road side.*under 5 mm' $O/roads_${t}_$r.txt | cut -c1-160)"; done; done

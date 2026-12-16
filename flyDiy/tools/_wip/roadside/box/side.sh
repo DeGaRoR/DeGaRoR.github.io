@@ -1,0 +1,2 @@
+O=D:/Dev/_tmp/world/box; cd D:/Dev/_wt/world-mapreds-stills/flyDiy; export GS_PAV=D:/Dev/_wt/world-mapreds-roadside/flyDiy/src/viewer/pavement.js GS_DUMP='road side'
+for v in "0 0.15" "1 0.15" "1 0.5"; do set -- $v; GS_SIDE=$1 GS_CAP=$2 node --max-old-space-size=4096 tools/ground_surface_side.js --sep > $O/side_$1_$2.txt 2>&1; echo "side $v exit $? $(date +%T)"; grep -E "ROADS|^  road (side|edge)" $O/side_$1_$2.txt | cut -c1-190; done
