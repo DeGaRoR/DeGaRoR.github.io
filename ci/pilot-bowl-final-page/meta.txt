@@ -1,0 +1,9 @@
+job: pilot-bowl-final-page
+sha: 065eb4a71b8d8b9605f41af503248f68cd8b7524
+start: 2026-12-16T12:44:43Z
+end: 2026-12-16T12:52:37Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root) node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=BOOT,UISMOKE,SIMWORKER,SIMWORKER-START  (BUILT ref: no build). Run in the light lane between pilot-roll70's two flights.
