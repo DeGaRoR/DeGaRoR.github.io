@@ -495,7 +495,17 @@ function checkV2(splice, splice0, quiet, stage = 0) {
     say(/#define V2_TEX/.test(tx) && /relC = mix\(vec3\(1\.0\), pow\(max\(tx \/ mc/.test(tx) && /col \*= relC;/.test(tx), 'v2 stage 2: the texture worn in colour (V2_TEX: the texel over its set\'s mean rgb)');
     say(!!S2 && S2.some(v => v.x > 0 && v.w > 0) && S2.every(v => v.w >= 0 && v.w <= 65535 && v.w === Math.floor(v.w)), 'v2 stage 2: every drawn code\'s set mean chroma packed in uV2Set.w (r8 x 256 + b8)'); }
   else say(!/#define V2_TEX/.test(tx), `v2 stage ${stage}: the texture's luminance alone (no V2_TEX: TERRAIN STEP ${stage + 1} as measured)`);
+  // WS-364 (16 Dec): THE BOG'S PONDS on 'textured' (stage 2) - the splat's own law, piece by piece, in the splat's text and in this one: the mask's call, the edge
+  // and the margin with the distance, the level place, the still water's colour, the gloss. Stages 0 and 1 draw none, and say so (api.pools)
+  { const sp = fs.readFileSync(path.join(ROOT, 'src/viewer/splat_ground.js'), 'utf8'), sq = t => t.replace(/\s+/g, ''), T = sq(tx), O = sq(sp);
+    const law = [['mask', '(P.xz+vec2(uSPud.x))*uSPud.w,uSPud.y', '(xz+vec2(uSPud.x))*uSPud.w,uSPud.y'], ['edge', 'uSPud.z*(1.0+uSPud2.x*far)', 'uSPud.z*(1.0+uSPud2.x*pf)'], ['distance', 'clamp(pd/500.0,0.0,1.0)', '/500.0,0.0,1.0)'],
+      ['level', 'clamp((uSPud2.w-gSSlope)/(uSPud2.w*0.5),0.0,1.0)', 'clamp((uSPud2.w-slope)/(uSPud2.w*0.5),0.0,1.0)'], ['margin', 'rim>0.001?smoothstep(rim,1.0,m):1.0', 'rim>0.001?smoothstep(rim,1.0,pm):1.0'],
+      ['water', '*uSPud2.z,vec3(0.022,0.030,0.034)', '*uSPud2.z,vec3(0.022,0.030,0.034)'], ['gloss', 'vec4(0.0,0.0,0.0,0.03)', null]];
+    const bad = law.filter(([, a, b]) => !O.includes(a) || (b && !T.includes(b))).map(q => q[0]), rough = splice.v2Rough || '';
+    if (stage === 2) say(!bad.length && /#define V2_POOLS/.test(tx) && /roughnessFactor = mix\(roughnessFactor, 1\.0 - 0\.97 \* uSNrm\.y, gV2pool\);/.test(rough) && splice.api.pools() === true, 'v2 stage 2: the bog\'s ponds by the splat\'s own law (mask, edge, level place, margin, water, gloss)' + (bad.length ? ' - NOT THE SAME: ' + bad.join(', ') : ''));
+    else say(!/V2_POOLS|uSPud/.test(tx) && rough === '' && splice.api.pools() === false, `v2 stage ${stage}: no pond drawn, and api.pools says so`); }
   { const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
+    say(/if \(V2T && SP\.v2Rough\) sh\.fragmentShader = sh\.fragmentShader\.replace\('#include <roughnessmap_fragment>'/.test(rw) && /if \(sp && sp\.pools && !sp\.pools\(\)\) return 0;/.test(rw), 'render_world: the ponds\' gloss spliced, and the plants ask the ground whether it paints them');
     say(/V2T \? SP\.v2Common/.test(rw) && /V2T \? SP\.v2Map : SP\.glslMap/.test(rw) && /if \(SP && !V2T\) sh\.fragmentShader/.test(rw), 'render_world splices v2\'s text in the splat\'s place (common, map under the apron skip; no normal / roughness splice)'); }
   if (!quiet) for (const [ok, line] of out) verdict(ok, line);
   return out.every(x => x[0]);
