@@ -1,0 +1,9 @@
+job: pilot-bowl
+sha: 740fd7dcf898a5c1e11fc9fa036be6d7cfd2830d
+start: 2026-12-16T04:07:37Z
+end: 2026-12-16T04:07:50Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node tools/build.js (not committed) ; node --max-old-space-size=4096 tools/_p_bowl.js > bowl.log 2>&1
