@@ -1,0 +1,29 @@
+job a0-185a @ 6fc66c87289f0e015424a5471dfdf05a92ce8d8f — PARTIAL: step 1 all 12 PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-185a PARTIAL: step 1 done; step 2 FRAMECOST running (b, then m), then step 3 BETA.
+b = 6fc66c87289f0e015424a5471dfdf05a92ce8d8f (claude/a0-cand-185src) + node flyDiy/tools/build.js, UNCOMMITTED: build id 3848f42f57e7 (version.json {"build":"3848f42f57e7","date":"2026-12-15T23:42:45.461Z"}; changed: dev.html, index.html, sw.js, version.json). m = 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 (hotfix 184, built).
+
+STEP 1: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,BOOT,BUILD,JOIN,GFX,WORLDRENDER,PROGRAMS,PREMISES,PAVEMENT,PROPCLEAR,CARDS,FLIGHTREC, 23:42:45Z-00:00:11Z, exit 0 (pilot-t42f-td shard 1, node only, beside it): all 12 PASS, BATTERY: PASS.
+GATE lines: GATE FLIGHTREC: PASS|GATE UISMOKE: PASS|GATE BOOT: PASS|GATE WORLDRENDER: PASS|GATE GFX: PASS|GATE PROGRAMS: PASS|GATE CARDS: PASS|GATE BUILD: PASS|GATE JOIN: PASS|GATE PROPCLEAR: PASS|GATE PREMISES: PASS|GATE PAVEMENT: PASS|
+
+==== s1 ====
+FLIGHTREC      PASS
+UISMOKE        PASS
+BOOT           PASS
+WORLDRENDER    PASS
+GFX            PASS
+PROGRAMS       PASS
+CARDS          PASS
+BUILD          PASS
+JOIN           PASS
+PROPCLEAR      PASS
+PREMISES       PASS
+PAVEMENT       PASS
+
+counts: PASS 12, FAIL 0, NO VERDICT 0, SKIP 0, total 12
+
+==== s2_framecost_b ====
+(still running)
+
