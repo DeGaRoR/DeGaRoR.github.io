@@ -102,3 +102,37 @@ PHASE LINEUP t 498 along 110.9 across -0.1 speed 0.00 hdg-off -0 pitch 14.0 thr 
 SAID t 498 pivot: lined up 180 deg off the take-off heading, 0.1 m off the centreline - turning on the spot onto a 0 deg intercept (the tailwheel swivels)
 SAID t 578 lineup-again: the turn is not finished after 60 s - rolling on and turning again
 RESULT ../builds/candidates/ruckus_2026-11-09.json HOME > w11 8/70: 600 s t 600 prop strike false lowest pitch 10.6 across 113.5 broken 0
+=== 7 Rufus 8/70
+PHASE TAXI t 0 along 1535.6 across 202.3 speed 0.00 hdg-off -96 pitch 8.3 thr 0.00 dr 0.00 br [0,null,null] de 0.03
+PHASE STOP t 223 along 111.5 across -0.0 speed 1.74 hdg-off -0 pitch 8.6 thr 0.00 dr 0.02 br [0.29,null,null] de 0.33
+PHASE HOLD t 223 along 111.0 across -0.0 speed 0.16 hdg-off -0 pitch 7.3 thr 0.00 dr 0.00 br [0.7,null,null] de 0.68
+PHASE LINEUP t 225 along 111.0 across -0.0 speed 0.01 hdg-off -1 pitch 8.5 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 235 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 255 along 145.2 across -1.6 speed 4.43 hdg-off 0 pitch 8.1 thr 0.07 dr -0.01 br [0,null,null] de 0.30
+PHASE HOLD t 257 along 149.8 across -1.1 speed 0.23 hdg-off 162 pitch 6.9 thr 0.00 dr -0.53 br [0.7,null,null] de 0.68
+PHASE LINEUP t 259 along 149.8 across -1.1 speed 0.01 hdg-off 160 pitch 8.0 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 261 along 155.1 across -0.1 speed 3.93 hdg-off -0 pitch 8.2 thr 0.36 dr 0.14 br [0,null,null] de 0.30
+PHASE HOLD t 263 along 158.7 across -0.3 speed 0.22 hdg-off -164 pitch 7.0 thr 0.00 dr 0.52 br [0.7,null,null] de 0.68
+PHASE DEPART t 265 along 158.7 across -0.2 speed 0.00 hdg-off -162 pitch 8.1 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 265 replan: not lined up with a run ahead (2166 m, 0.2 m off) — planning the departure again
+PHASE HOLD t 265 along 158.7 across -0.2 speed 0.00 hdg-off -162 pitch 8.1 thr 0.00 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LINEUP t 267 along 158.7 across -0.2 speed 0.00 hdg-off -162 pitch 8.1 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 270 along 166.0 across -1.4 speed 4.39 hdg-off 2 pitch 8.1 thr 0.30 dr -0.23 br [0,null,null] de 0.30
+PHASE HOLD t 272 along 170.7 across -1.1 speed 0.16 hdg-off 177 pitch 6.8 thr 0.00 dr 0.00 br [0.7,null,null] de 0.68
+PHASE ROLL t 274 along 170.6 across -1.1 speed 0.01 hdg-off 177 pitch 8.0 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 281 along 225.3 across -0.4 speed 16.92 hdg-off 2 pitch 6.0 thr 1.00 dr -0.22 br [0,null,null] de 0.06
+RESULT ../builds/rufus_2026-10-18_certified.json HOME > w11 8/70: LIFTED OFF t 281 prop strike false lowest pitch 5.2 across -0.4 broken 0
+=== 13 STOL Cub 8/70
+PHASE TAXI t 0 along 1535.6 across 202.4 speed 0.00 hdg-off -96 pitch 9.9 thr 0.00 dr 0.00 br [0,null,null] de 0.03
+PHASE STOP t 224 along 111.5 across -0.0 speed 1.76 hdg-off -0 pitch 10.1 thr 0.00 dr 0.01 br [0.3,null,null] de 0.33
+PHASE HOLD t 224 along 111.0 across -0.0 speed 0.21 hdg-off -0 pitch 10.0 thr 0.00 dr 0.00 br [0.7,null,null] de 0.70
+PHASE LINEUP t 226 along 111.0 across -0.0 speed 0.00 hdg-off -0 pitch 10.1 thr 0.01 dr 0.00 br [0.5,null,null] de 0.30
+SAID t 236 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 267 along 140.8 across 1.3 speed 4.45 hdg-off 1 pitch 9.6 thr 0.07 dr -0.06 br [0,null,null] de 0.30
+PHASE HOLD t 269 along 145.7 across 0.7 speed 0.23 hdg-off -160 pitch 9.5 thr 0.00 dr 0.54 br [0.7,null,null] de 0.70
+PHASE LINEUP t 271 along 145.7 across 0.7 speed 0.00 hdg-off -160 pitch 9.6 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE STOP t 274 along 153.2 across -1.2 speed 4.44 hdg-off 6 pitch 9.7 thr 0.29 dr -0.42 br [0,null,null] de 0.30
+PHASE HOLD t 276 along 158.2 across -1.5 speed 0.24 hdg-off -165 pitch 9.5 thr 0.00 dr 0.54 br [0.7,null,null] de 0.70
+PHASE ROLL t 278 along 158.2 across -1.5 speed 0.00 hdg-off -165 pitch 9.6 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
+PHASE LIFTOFF t 287 along 206.3 across -1.3 speed 13.75 hdg-off 5 pitch 5.5 thr 1.00 dr -0.40 br [0,null,null] de 0.14
+RESULT ../builds/candidates/stol_cub_showcase.json HOME > w11 8/70: LIFTED OFF t 287 prop strike false lowest pitch 4.3 across -1.3 broken 0
