@@ -1646,8 +1646,11 @@ function aeroDetailTex(THREE, key) {
 // LIVERY-TEXT (9 Nov, the user: several pieces of text a plane - a name, a slogan): +6, one slot a text piece. The
 // loop breaks at uDecN (a uniform), so a plane wearing fewer pays for the slots it uses, not for fifteen.
 // LIVERY-STICKERS (9 Nov, the user: "19 slots seems like a lot ... let's try 15"): the four stickers do NOT add slots - fifteen
-// is a CAP, shared: the fixed markings and the text pieces are kept, the kit then the stickers give way (aeroDecalsFor).
-const AERO_MAXD = 15;            // G208: +1, the certification stickers' strip; A9: +1, the master; LIVERY-5: 5 kit layers; LIVERY-TEXT: 6 text pieces; LIVERY-STICKERS: the same 15, a cap
+// was a CAP (22 since LIVERY-10, below), shared: the fixed markings and the text pieces are kept, the kit then the stickers give way (aeroDecalsFor).
+// LIVERY-10 (10 Dec, the user: "Let's go to 10 ... Chop off a couple of test or stickers slots if required"): 22 = ten kit layers,
+// four texts, two stickers, the four fixed markings and the drop shadow's two. The packing (aeroDecPack) brought a slot from five
+// vec4 to three, so 22 take 66 vectors where 15 took 75. The fullest build of before (5 + 6 + 4 + 4 + 2 = 21) fits whole.
+const AERO_MAXD = 22;
 const AERO_ATLAS_N = 4;              // 4x4 pages
 // 1024 -> 4096 (G207, the user: "the current decals are too low resolution,
 // the pixels are clearly visible"). A page was 256 px, stretched over a
@@ -1923,12 +1926,23 @@ const AERO_TEXT_ASPECT = {};
 // G3798c: WHAT EACH PAGE LAST WORE, to paint it again when the canvas comes back blank (its context restored): the
 // arguments, not the pixels - a page is repainted by the same call that drew it
 const AERO_PAGE_LAST = {};
+// LIVERY-10: A PAGE CAN CHANGE HANDS (layers 6-10 take the pages a build leaves unused), and every painter keeps what it last
+// drew there and skips a repaint that would draw the same. So the one that takes a page drops the others' memory of it: without
+// this a text switched back on would find its own signature and leave the kit layer's paint under its letters.
+const AERO_PAGE_OWNER = {};
+function aeroPageClaim(page, kind) {
+  if (AERO_PAGE_OWNER[page] === kind) return;
+  AERO_PAGE_OWNER[page] = kind;
+  delete AERO_TEXT_SIG[page];
+  for (const k of [page, page + '.0', page + '.1', page + '.2', page + '.3']) { delete AERO_PAGE_LAST[k]; delete AERO_KIT_SIG[k]; }
+  if (page === AERO_VINYL_PAGE) for (const k of Object.keys(AERO_VINYL_LAST)) { delete AERO_VINYL_LAST[k]; delete AERO_VINYL_SIG[k]; }
+}
 function aeroAtlasRepaint() {
   for (const p of Object.keys(AERO_PAGE_LAST)) {
     const L = AERO_PAGE_LAST[p];
     try {
       if (L.kind === 'text') { delete AERO_TEXT_SIG[p]; AERO_LINE_K = L.lk || 1; try { aeroDecalText.apply(null, L.args); } finally { AERO_LINE_K = 1; } }   // (WS-054: its own width)
-      else if (L.kind === 'kit') { delete AERO_KIT_SIG[p]; aeroKitDraw.apply(null, L.args); }
+      else if (L.kind === 'kit') { delete AERO_KIT_SIG[p]; aeroKitDraw.apply(null, L.args); }   // (p: the page, or page.cell)
     } catch (e) {}
   }
   // LIVERY-STICKERS: the sticker cells too (page 15's four, kept by slot)
@@ -1941,6 +1955,7 @@ let AERO_LINE_K = 1;
 function aeroDecalText(THREE, page, text, colHex, outHex, font) {
   const t = aeroAtlas(THREE), S = AERO_ATLAS_PX, N = AERO_ATLAS_N;
   const P = S / N, px = (page % N) * P, py = Math.floor(page / N) * P;
+  aeroPageClaim(page, 'text');
   // LIVERY-TEXT: the face as drawn (its load state in the key: the stand-in's page is drawn again when the face arrives)
   const F = aeroTxtFont(font);
   // WS-054 (2 Dec): THE OUTLINE'S WIDTH, x the keyline's own 14 px a page (AERO_LINE_K, set by the caller round the
@@ -2402,6 +2417,7 @@ const AERO_DEC_MODES = ['field', 'side', 'plan'];
 // registration's own path - so it is as sharp as the registration at any size. Off and empty by default: an aeroplane
 // nobody lettered, and every official one, wears what it always wore.
 const AERO_TXT_N = 6, AERO_TXT_MAX = 24;
+const AERO_TXT_OFFER = 4;        // LIVERY-10: the panel offers four; 5 and 6 are still read, drawn and shown on a build that wears them
 const AERO_TXT_PAGES = [8, 9, 10, 11, 12, 13];
 // CARBON-CUB-LIVERY: the registration's drop shadow (regShd*) - the atlas's one free page (15 is the stickers'), its
 // default colour (a near-black, as a shadow on paint reads), and which way "the reader's right" runs on the +x flank
@@ -2459,10 +2475,42 @@ const aeroTxtClean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u00
 // new pattern arrives complete with its controls and cannot arrive without
 // them.
 const AERO_KIT_PAGE0 = 3;        // 0 is the registration; layers 1-3 on pages 3-5 (as they always were)
-const AERO_KIT_LAYERS = 5;
+const AERO_KIT_LAYERS = 10;      // LIVERY-10 (was 5)
 // LIVERY-5: layers 4 and 5 take the image channels' old pages 1 and 2 - layers 1-3 do not move, so a page a saved
 // build's layer drew on is the page it draws on now (6 is the stickers' strip, 7 the master)
 const AERO_KIT_PAGES = [3, 4, 5, 1, 2];
+// LIVERY-10: LAYERS 6-10 HAVE NO PAGE OF THEIR OWN (the atlas's sixteen are all spoken for): each takes a page THIS aeroplane
+// leaves unused - a text it does not wear, the drop shadow, the stickers, a layer 1-5 that is off. When the pages run out the
+// last of them are cut in four cells (as the stickers' page 15), so a layer is drawn smaller and never dropped: ten layers with
+// four texts, a shadow and a sticker are six whole pages and one page of four cells. No bigger atlas, no memory. Layers 1-5
+// alone are placed exactly as before. Pure arithmetic: [{ page, cell }], cell -1 = the whole page, one for each layer that is on.
+function aeroKitPlaces(D) {
+  const on = [];
+  for (let i = 0; i < AERO_KIT_LAYERS; i++) if (D['m' + (i + 1) + 'On']) on.push(i);
+  const own = on.filter(i => i < AERO_KIT_PAGES.length).map(i => AERO_KIT_PAGES[i]);
+  if (own.length === on.length) return own.map(page => ({ page, cell: -1 }));
+  const used = new Set(own);
+  for (let i = 1; i <= AERO_TXT_N; i++)
+    if (+D['t' + i + 'On'] && aeroTxtClean(D['t' + i + 'Txt']).trim()) used.add(AERO_TXT_PAGES[i - 1]);
+  if (+D.regShd) used.add(AERO_REG_SHADOW_PAGE);
+  for (let i = 1; i <= AERO_VINYL_N; i++) if (D['vn' + i + 'On']) used.add(AERO_VINYL_PAGE);
+  const pool = own.concat([13, 12, 14, 15, 11, 10, 9, 8, 2, 1, 5, 4, 3].filter(p => !used.has(p)));
+  const cut = Math.max(0, Math.ceil((on.length - pool.length) / 3)), whole = pool.length - cut;
+  return on.map((_, j) => {
+    if (j < whole) return { page: pool[j], cell: -1 };
+    const c = j - whole, page = pool[whole + (c >> 2)];
+    return page == null ? null : { page, cell: c & 3 };
+  });
+}
+// where a place is on the atlas, in pixels of a side S: the corner and the side
+function aeroKitBox(page, cell, S) {
+  const N = AERO_ATLAS_N, P = S / N, C = cell >= 0 ? P / 2 : P;
+  return { x: (page % N) * P + (cell > 0 ? cell % 2 : 0) * C, y: Math.floor(page / N) * P + (cell > 0 ? cell >> 1 : 0) * C, C };
+}
+function aeroKitRect(page, cell) {   // atlas uv, flipY once - as aeroPageRect
+  const b = aeroKitBox(page, cell, 1);
+  return [b.x, 1 - b.y - b.C, b.C, b.C];
+}
 
 // THE KIT'S THREE LAYERS (G162), generated rather than written out, because
 // forty-eight hand-typed defaults is forty-eight chances for layer 3 to differ
@@ -3395,16 +3443,19 @@ function aeroKitLayers(D) {
   if (!D) return out;
   const onOf = t => AERO_DEC_ON[Math.max(0, Math.min(AERO_DEC_ON.length - 1, +t || 0))];
   const modeOf = m => AERO_DEC_MODES[Math.max(0, Math.min(2, +m || 0))];
+  const places = aeroKitPlaces(D); let at = 0;
   for (let i = 0; i < AERO_KIT_LAYERS; i++) {
     const q = 'm' + (i + 1);
     if (!D[q + 'On']) continue;
+    const spot = places[at++];
+    if (!spot) continue;                                  // (no page left at all: ten layers never get here - GATE LIVERY10)
     const pi = Math.max(0, Math.min(AERO_KIT.length - 1,
                  Math.round(+D[q + 'Pat'] || 0)));
-    const pat = AERO_KIT[pi], page = AERO_KIT_PAGES[i];
+    const pat = AERO_KIT[pi], page = spot.page, cell = spot.cell;
     const w = Math.max(0.02, +D[q + 'W'] || 0.02),
           h = Math.max(0.02, +D[q + 'H'] || 0.02);
     out.push({
-      page, pat: pi, name: pat.name,
+      page, cell, pat: pi, name: pat.name,
       a: D[q + 'A'], b: D[q + 'B'], d: D[q + 'D'],
       p: aeroKitKnob(pat, 0, D[q + 'P']),
       q: aeroKitKnob(pat, 1, D[q + 'Q']),
@@ -3421,7 +3472,7 @@ function aeroKitLayers(D) {
       asp: pat.asp ? +(w / h).toFixed(3) : 1,
       flip: D[q + 'Flip'] ? 1 : 0,
       place: {
-        page,
+        page, ...(cell >= 0 ? { rect: aeroKitRect(page, cell) } : null),
         sL: +D[q + 'L'] || 0, sC: +D[q + 'C'] || 0,
         w, h,
         rot: +D[q + 'Rot'] || 0,
@@ -3462,13 +3513,15 @@ function aeroKitArgs(L) {
            rgb: { a: rgb(L.a), b: rgb(L.b), d: rgb(L.d) } };
 }
 function aeroKitDraw(THREE, L) {
-  const t = aeroAtlas(THREE), S = AERO_ATLAS_PX, N = AERO_ATLAS_N;
+  const t = aeroAtlas(THREE), S = AERO_ATLAS_PX;
+  const cell = L.cell >= 0 ? L.cell : -1, key = cell < 0 ? L.page : L.page + '.' + cell;
+  aeroPageClaim(L.page, cell < 0 ? 'kit' : 'cells');
   const sig = [L.pat, L.a, L.b, L.d, L.p, L.q, L.flip,
                L.r, L.s, L.clr, L.asp, (L.k || []).slice(4).join(','), L.fx || ''].join('|');
-  if (AERO_KIT_SIG[L.page] === sig) return false;
-  AERO_KIT_SIG[L.page] = sig;
-  AERO_PAGE_LAST[L.page] = { kind: 'kit', args: [THREE, L] };
-  const P = S / N, px = (L.page % N) * P, py = Math.floor(L.page / N) * P;
+  if (AERO_KIT_SIG[key] === sig) return false;
+  AERO_KIT_SIG[key] = sig;
+  AERO_PAGE_LAST[key] = { kind: 'kit', args: [THREE, L] };
+  const { x: px, y: py, C: P } = aeroKitBox(L.page, cell, S);   // (P: the side it is drawn in, a page or a cell)
   const g = AERO_ATLAS_CV.getContext('2d');
   g.save();
   // CLIPPED, because a pattern overhangs its page on purpose and an overhang
@@ -3510,6 +3563,7 @@ function aeroKitDraw(THREE, L) {
 // DEFAULTS ABSENT: every row below is off / its default in AERO_DEC_DEF, `finish.decals` stores deviations, so a build
 // saved before this - every official plane - carries none of them and is bit-identical.
 const AERO_VINYL_N = 4;                // the sticker slots
+const AERO_VINYL_OFFER = 2;            // LIVERY-10: the panel offers two; 3 and 4 are still read, drawn and shown on a build that wears them
 const AERO_VINYL_PAGE = 15;            // the atlas page they share (2 x 2 cells)
 // THE MARKS, inline: id, name, the ink box in the mark's own units (x0, y0, x1, y1) - livery_marks.js's own, held to
 // it by GATE LIVERYSTICKERS (a mark added there and not here, or moved, is red)
@@ -3669,6 +3723,7 @@ const AERO_VINYL_SIG = {}, AERO_VINYL_LAST = {}, AERO_VINYL_FIELD = {};
 function aeroVinylDraw(THREE, L) {
   const t = aeroAtlas(THREE), S = AERO_ATLAS_PX;
   const c = aeroVinylCell(L.slot, L.asp, S);
+  aeroPageClaim(AERO_VINYL_PAGE, 'vinyl');
   const G = aeroVinylGeo();
   const sig = [L.mk, L.col, L.flip, S, G ? 1 : 0].join('|');
   if (AERO_VINYL_SIG[L.slot] === sig) return false;
@@ -3820,10 +3875,11 @@ function aeroDecalsFor(THREE, D, opts) {
             ? window.AERO_EXTRA_DECALS(THREE, D, list.slice()) : null;   // (WS-071: the markings already placed, which the stickers keep clear of)
     if (X) for (const p of X) list.push(p);
   } catch (e) {}
-  // THE BUDGET (LIVERY-STICKERS, the user's cap of 15): the fixed markings and LIVERY-TEXT's pieces first (`list`, never
+  // THE BUDGET (LIVERY-STICKERS; 22 slots since LIVERY-10): the fixed markings and LIVERY-TEXT's pieces first (`list`, never
   // dropped), then in what is left THE STICKERS, then THE KIT - so THE KIT GIVES WAY FIRST (its last layers), THEN THE
-  // STICKERS (their last slots). Worst case today: 4 fixed + 6 text = 10, leaving 5: all four stickers and one kit layer
-  // (CARBON-CUB-LIVERY: a drop shadow on both flanks is 2 more fixed - 12, leaving 3: no kit layer, three stickers).
+  // STICKERS (their last slots). Worst case today: 4 fixed + 6 text = 10, leaving 12: all four stickers and eight kit layers
+  // (CARBON-CUB-LIVERY: a drop shadow on both flanks is 2 more fixed - six kit layers). What the panel offers, all on - ten
+  // layers, four texts, two stickers, the fixed four and the shadow's two - is exactly 22.
   // `dropped` says how many pieces found no slot, so a panel can say it. Paint order: the kit, the stickers, the rest.
   const room = Math.max(0, AERO_MAXD - list.length);
   const keepV = Math.min(vinyl.length, room), keepK = Math.min(kit.length, room - keepV);
@@ -4100,7 +4156,7 @@ function aeroFastTex(THREE, gk, G) {
 }
 
 const AERO_PARS_FS = `
-#define AERO_MAXD 15
+#define AERO_MAXD 22
 uniform sampler2D tDetail;
 uniform sampler2D tFast;
 uniform vec4 uG0;   // x framePitch  y stringerPitch  z panelAlong  w panelAround
@@ -6492,12 +6548,12 @@ if (typeof window !== 'undefined')
                       aeroDecalText,
                       aeroAtlas, aeroPageRect, AERO_MAXD, AERO_ATLAS_N, aeroDecPack, aeroDecUnpack,
                       AERO_DEC_FONTS, AERO_DEC_FONT_FACE,
-                      AERO_TXT_FACES, AERO_TXT_N, AERO_TXT_MAX, AERO_TXT_PAGES, AERO_TXT_LDEF, AERO_TXT_FIELDS, aeroTxtClean, aeroTxtStyle, aeroTxtFont,   // LIVERY-TEXT
-                      AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, AERO_FLAGS,
+                      AERO_TXT_FACES, AERO_TXT_N, AERO_TXT_OFFER, AERO_TXT_MAX, AERO_TXT_PAGES, AERO_TXT_LDEF, AERO_TXT_FIELDS, aeroTxtClean, aeroTxtStyle, aeroTxtFont,   // LIVERY-TEXT
+                      AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, aeroKitPlaces, aeroKitBox, aeroKitRect, AERO_FLAGS,
                       AERO_KIT_LDEF, AERO_KIT_FIELDS, AERO_KIT_KNOBS, aeroKitKey, aeroFxParse, aeroStrokeGeom, aeroStrokeCurve, AERO_STROKE_CURVES, aeroStrokeArea,
                       aeroKitKnob, aeroKitLayers, aeroKitDraw, aeroKitArgs, AERO_KIT_CLEAR,
                       // LIVERY-STICKERS
-                      AERO_VINYL_N, AERO_VINYL_PAGE, AERO_VINYL_MARKS, AERO_VINYL_LDEF, AERO_VINYL_FIELDS, AERO_VINYL_SIDES,
+                      AERO_VINYL_N, AERO_VINYL_OFFER, AERO_VINYL_PAGE, AERO_VINYL_MARKS, AERO_VINYL_LDEF, AERO_VINYL_FIELDS, AERO_VINYL_SIDES,
                       AERO_VINYL_RIGHT, aeroDecalMerge,
                       aeroVinylLayers, aeroVinylCell, aeroVinylRect, aeroVinylDraw, aeroVinylGeo, aeroVinylReady, aeroVinylRings,
                       aeroVinylWait,
@@ -6515,7 +6571,7 @@ if (typeof module !== 'undefined')
                      AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                      aeroLinear, AERO_TEX, AERO_MAXD, AERO_ATLAS_N, aeroDecPack, aeroDecUnpack,
                      aeroPageRect, AERO_DEC_FONTS, AERO_DEC_FONT_FACE,
-                     AERO_TXT_FACES, AERO_TXT_N, AERO_TXT_MAX, AERO_TXT_PAGES, AERO_TXT_LDEF, AERO_TXT_FIELDS, aeroTxtClean, aeroTxtStyle, aeroTxtFont,   // LIVERY-TEXT
+                     AERO_TXT_FACES, AERO_TXT_N, AERO_TXT_OFFER, AERO_TXT_MAX, AERO_TXT_PAGES, AERO_TXT_LDEF, AERO_TXT_FIELDS, aeroTxtClean, aeroTxtStyle, aeroTxtFont,   // LIVERY-TEXT
                      AERO_HARD, AERO_PROP_FIN, AERO_WEAR_K, aeroHardFinish,
                      // AERO_DEC_DEF is exported to node so a gate can prove the
                      // MERGE without a canvas: `finish.decals` holds deviations,
@@ -6526,11 +6582,11 @@ if (typeof module !== 'undefined')
                      // reason: which page a layer owns, what its knobs resolve
                      // to and where it lands are all arithmetic, and node has
                      // no canvas to draw the other half with.
-                     AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, AERO_FLAGS,
+                     AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, aeroKitPlaces, aeroKitBox, aeroKitRect, AERO_FLAGS,
                      AERO_KIT_LDEF, AERO_KIT_FIELDS, AERO_KIT_KNOBS, aeroKitKey, aeroFxParse, aeroStrokeGeom, aeroStrokeCurve, AERO_STROKE_CURVES, aeroStrokeArea,
                      aeroKitKnob, aeroKitLayers, aeroKitArgs, AERO_KIT_CLEAR,
                      // LIVERY-STICKERS: the placement half (the draw needs a canvas)
-                     AERO_VINYL_N, AERO_VINYL_PAGE, AERO_VINYL_MARKS, AERO_VINYL_LDEF, AERO_VINYL_FIELDS, AERO_VINYL_SIDES,
+                     AERO_VINYL_N, AERO_VINYL_OFFER, AERO_VINYL_PAGE, AERO_VINYL_MARKS, AERO_VINYL_LDEF, AERO_VINYL_FIELDS, AERO_VINYL_SIDES,
                      AERO_VINYL_RIGHT, aeroVinylLayers, aeroVinylCell, aeroVinylRect, aeroVinylRings,
                      AERO_SEC, aeroSecResolve, aeroBaseReach, aeroFinishLegacy, aeroPlaneClone, aeroPlaneRepaint, aeroDupe,
                      AERO_FINISH_DEF, AERO_LAB_FIELDS, AERO_LAB_GRAM,

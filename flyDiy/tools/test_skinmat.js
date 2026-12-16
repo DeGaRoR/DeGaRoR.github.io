@@ -1983,14 +1983,15 @@ function kitGate() {
   //     layers, the registration, its wing copy, the certification strip and
   //     the master is nine (the image channels are gone); a cap below that is
   //     a marking the builder placed and cannot see.
-  const need = A.AERO_KIT_LAYERS + 4 + (A.AERO_TXT_N || 0);   // LIVERY-TEXT: + the six text pieces
+  // LIVERY-10: + the texts and the stickers the panel offers, + the drop shadow's two
+  const need = A.AERO_KIT_LAYERS + 4 + A.AERO_TXT_OFFER + A.AERO_VINYL_OFFER + 2;
   check(A.AERO_MAXD >= need,
     'kit: the decal array cannot hold every marking the panel offers',
     A.AERO_MAXD + ' < ' + need);
   const KP = A.AERO_KIT_PAGES || [];
-  check(KP.length === A.AERO_KIT_LAYERS && KP.every(p => p > 0 && p < 6) && new Set(KP).size === KP.length
+  check(KP.length === 5 && KP.every(p => p > 0 && p < 6) && new Set(KP).size === KP.length
         && KP.slice(0, 3).join(',') === '3,4,5',
-    'kit: a layer off its own page (0 the registration, 6-7 the stickers; layers 1-3 on 3-5 as saved)', KP.join(','));
+    'kit: a layer 1-5 off its own page (0 the registration, 6-7 the stickers; layers 1-3 on 3-5 as saved)', KP.join(','));
 
   // 3 — EVERY PATTERN ARRIVES WITH ITS OWN CONTROLS. The panel is generated
   //     from this table, so a pattern that declares no knob names, no ranges
@@ -2049,9 +2050,9 @@ function kitGate() {
   const pages = all.map(l => l.page);
   check(new Set(pages).size === pages.length,
     'kit: two layers share an atlas page', pages.join(','));
-  // LIVERY-5: pages 1-5 (the image channels' 1 and 2 are kit layers 4 and 5); 0 is the registration, 6 and 7 the
-  // certification strip and the master
-  check(pages.every(p => p >= 1 && p <= 5),
+  // LIVERY-5: pages 1-5 are layers 1-5's; 0 is the registration, 6 and 7 the certification strip and the master. LIVERY-10:
+  // layers 6-10 take pages this aeroplane leaves unused (a text's, the shadow's, the stickers' - GATE LIVERY10)
+  check(pages.slice(0, 5).join(',') === '3,4,5,1,2' && pages.every(p => p >= 1 && p !== 6 && p !== 7 && p < 16),
     'kit: a layer has taken the registration\'s or a sticker\'s page',
     pages.join(','));
 

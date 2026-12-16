@@ -5778,6 +5778,10 @@ function buildDecPanel() {
         sum.style.opacity = on && t ? '' : '.55';
       };
       DEC_RELOAD.push(say);
+      // LIVERY-10: four are offered; 5 and 6 are there on a build that wears them (asked when a build loads, so a line
+      // switched off keeps its rows while you work)
+      const offer = () => { det.style.display = ti <= (A.AERO_TXT_OFFER || 6) || DEC[q + 'On'] || String(DEC[q + 'Txt'] || '').trim() ? '' : 'none'; };
+      offer(); DEC_RELOAD.push(offer);
       flag('on', q + 'On', 'letter this line onto the aeroplane', say, det);
       {
         const d = row('text', 'one line, up to ' + (A.AERO_TXT_MAX || 24) + ' characters - a name, a slogan', det);
@@ -6059,6 +6063,9 @@ function buildDecPanel() {
         sum.textContent = 'sticker ' + li + ' — ' + (on ? mkOf(q).name : 'off');
         sum.style.opacity = on ? '' : '.55';
       };
+      // LIVERY-10: two are offered; 3 and 4 are there on a build that wears them
+      const offer = () => { det.style.display = li <= (A.AERO_VINYL_OFFER || 4) || DEC[q + 'On'] ? '' : 'none'; };
+      offer(); DEC_RELOAD.push(offer);
       const redo = () => { for (const f of refresh) f(); say(); };
       DEC_RELOAD.push(redo);
       flag('on', q + 'On', 'put this sticker on the aeroplane - switched on, it goes to the middle of the fuselage',

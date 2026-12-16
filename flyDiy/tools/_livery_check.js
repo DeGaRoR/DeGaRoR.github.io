@@ -249,12 +249,12 @@ const canon = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !A
 const finishRead = f => { if (!f || f.wear !== 0 || f.weather) return f || null; const g = Object.assign({}, f); delete g.wear; return g; };
 const consOfSpec = s => (s.cage && s.cage.intCons != null ? s.cage.intCons : 2);
 
-// LIVERY-5: the slot arithmetic, off the module (9 slots: 5 layers, the registration and its wing copy, the strip,
-// the master)
+// LIVERY-5, LIVERY-10: the slot arithmetic, off the module (22 slots, ten layers, the first five on the pages they always had;
+// GATE LIVERY10 holds the rest)
 function A_ok(SRC) {
   const A = skinOf(SRC);
-  return A.AERO_KIT_LAYERS === 5 && (A.AERO_KIT_PAGES || []).join(',') === '3,4,5,1,2' && A.AERO_MAXD === 15 &&
-         /#define AERO_MAXD 15\n/.test(SRC.skin) && typeof A.aeroDecalImage === 'undefined';
+  return A.AERO_KIT_LAYERS === 10 && (A.AERO_KIT_PAGES || []).join(',') === '3,4,5,1,2' && A.AERO_MAXD === 22 &&
+         /#define AERO_MAXD 22\n/.test(SRC.skin) && typeof A.aeroDecalImage === 'undefined';
 }
 function run(SRC) {
   const fail = [];

@@ -1150,11 +1150,11 @@ function editorInit(api) {
         // QOL 2 / WS-050 (2 Dec): the registration's drop shadow, its own group (its rows tagged 'shd' by _cage_ui)
         if (by.shd.length) emitEls(p0, 'drop shadow', by.shd, 'a copy of the letters under them, set down and to the right');
         // LIVERY-TEXT (9 Nov): the six text pieces - a name, a slogan - under their own heading
-        if (by.txt.length) emitEls(p0, 'lettering', by.txt, 'up to six lines of text — a name, a slogan');
-        emitEls(p0, 'livery', by.kit, 'the marking kit — three layers');
+        if (by.txt.length) emitEls(p0, 'lettering', by.txt, 'up to four lines of text — a name, a slogan');
+        emitEls(p0, 'livery', by.kit, 'the marking kit — ten layers, the first painted first');
         // LIVERY-STICKERS: the twelve Alaska marks, four slots
         if (by.vny.length)
-          emitEls(p0, 'stickers', by.vny, 'vinyl marks — four slots, one colour each, placed like a livery layer');
+          emitEls(p0, 'stickers', by.vny, 'vinyl marks — two slots, one colour each, placed like a livery layer');
         emitEls(p0, 'body image', by.body, 'a picture on the fuselage');
         emitEls(p0, 'wing image', by.wing, 'a picture on the wing');
         // G208.2: the certification stickers' place and fine tuning
