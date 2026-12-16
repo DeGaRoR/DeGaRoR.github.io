@@ -1,0 +1,11 @@
+===== 2026-12-16T10:08:04Z (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js cub w11 0/0,8/160,8/340
+CIRC cub > w11 wind 0/0: STOPPED t 368 | R 120 planned clear 43 m | NEAREST ground or tree 43 m (t 305, 18 m to the side, 39 m below, 0 turns left), half span 5.4 | least height 46 | fastest 21 m/s
+   turns left: out / in of the circle, least height, nearest: 0: +2/2, 46, 43 | 1: +4/1, 120, 112 | 2: +6/3, 199, 174 | 3: +22/-17, 298, 251
+   touch 1.45 m/s across 3 %, {"off":-0.4,"sink":1.02,"on":true,"left":141} yields 0 breaks 0 prop false | bowl bowl-final slope slope-top | ENROUTE 0 > FINAL 145 > FLARE 341 > ROLLOUT 346 > STOPPED 368
+CIRC cub > w11 wind 8/160: STOPPED t 375 | R 122 planned clear 43 m | NEAREST ground or tree 43 m (t 292, 0 m to the side, 43 m below, 0 turns left), half span 5.4 | least height 43 | fastest 28 m/s
+   turns left: out / in of the circle, least height, nearest: 0: +10/-6, 43, 43 | 1: +11/-10, 120, 115 | 2: +30/-10, 188, 168 | 3: +67/-19, 299, 242
+   touch 1.30 m/s across 1 %, {"off":-0.2,"sink":1.2,"on":true,"left":177} yields 0 breaks 0 prop false | bowl bowl-final slope slope-top | ENROUTE 0 > FINAL 121 > FLARE 347 > ROLLOUT 351 > STOPPED 375
+CIRC cub > w11 wind 8/340: STOPPED t 433 | R 122 planned clear 43 m | NEAREST ground or tree 40 m (t 379, 16 m to the side, 37 m below, 0 turns left), half span 5.4 | least height 47 | fastest 26 m/s
+   turns left: out / in of the circle, least height, nearest: 0: +11/-7, 47, 40 | 1: +15/-8, 123, 111 | 2: +16/-6, 192, 173 | 3: +23/-21, 267, 231
+   touch 1.78 m/s across 6 %, {"off":0.4,"sink":0.77,"on":true,"left":117} yields 0 breaks 0 prop false | bowl bowl-final slope slope-top | ENROUTE 0 > FINAL 194 > FLARE 408 > ROLLOUT 413 > STOPPED 433
+===== 2026-12-16T10:18:07Z EXIT 0

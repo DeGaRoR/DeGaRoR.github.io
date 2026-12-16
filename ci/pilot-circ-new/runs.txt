@@ -1,1 +1,2 @@
 circ_cub_w11_a|exit 0|node --max-old-space-size=4096 tools/_p_circ.js cub w11 8/250,8/70
+circ_cub_w11_b|exit 0|node --max-old-space-size=4096 tools/_p_circ.js cub w11 0/0,8/160,8/340
