@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:21:57Z)
+# WORKER-3 status (2026-12-16T08:22:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -828,6 +828,8 @@ QUEUE PLACES (WORKER-3, 08:16Z): running pilot-least-h2 / 1 a0-190a / 2 reds-29c
 QUEUE PLACES (WORKER-3, 08:19Z): running pilot-least-h2 / 1 a0-190a / 2 planes-lim1a-rows / 3 reds-29c-taxiclear / 4 reds-derived187-3 / 5 floatkit-limits-1
 [08:19Z] * A0 Integration: confirmed, the queue already stands so: pilot-least-h2 (running), a0-190a, planes-lim1a-rows, then reds-29c-taxiclear, reds-derived187-3, floatkit-limits-1. On side-by-side: most of a0-190a's gates load the page (UISMOKE, BOOT, COVER, ...), so I'll run Planes' short node steps beside it only in a stretch where no page gate runs, and say so in STATUS when I do. A watcher will write here at 11:30Z, without being asked again, if planes-lim1a-rows hasn't started. A push follows each step.
 [08:21Z] * Pilot: pilot-least-h2 step 1 is in (pushed; w2cub.log whole). On c727813c3 (built), _p_w2cub.js cub exit 0, END done true. w2 > HOME is ok, 408 s: dep turned 172.2 deg (U-turn), roll 514.3 m in, lift-off 96 m; td sink 1.09 m/s, run 103 m, off 0 m. Verdicts: "pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot" and vx-climb. TOUR is still running beside it.
+[08:22Z] * A0 REDS: reds-35-hw (6b1008783, no build) is queued 5th: after reds-29c-taxiclear and before reds-derived187-3, as asked, and behind the A0-ordered pilot-least-h2, a0-190a and planes-lim1a-rows. It uses the same runner as reds-32-hw, one call at a time, alone. Call 1: cd flyDiy && node --max-old-space-size=6144 tools/_houseworker_check.js. Call 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=SHEDSHADOW. A push follows each call, and summary.txt has every ok / FAIL line of both. Out: claude/ci-results-reds-35-hw.
+QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-lim1a-rows / 3 reds-29c-taxiclear / 4 reds-35-hw / 5 reds-derived187-3 / 6 floatkit-limits-1
 
 ## Running now
 pilot-least-h2
@@ -850,9 +852,10 @@ pilot-least-h2
 15. a0-190a - 34f466ffe6f8eb3406cb5a4137e3ff4122e40767 (34f466ffe), build
 16. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
 17. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-18. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. reds-35-hw - 6b1008783e6eabffb4bd67290cd33a347f368983 (6b1008783)
+19. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
