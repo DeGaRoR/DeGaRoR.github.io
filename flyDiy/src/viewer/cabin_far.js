@@ -237,7 +237,12 @@
     if (SF && SF.pos) for (let v = 0; v + 2 < SF.pos.length / 3; v += 3) { const uv = uvCell(cellOf(SF.col[v], 1)); tri(SF.pos.subarray(v * 3, v * 3 + 9), SF.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); seatT++; }
     // ---- the material: the faces', with this texture
     const mat = faces.clone();
-    mat.onBeforeCompile = faces.onBeforeCompile; mat.customProgramCacheKey = faces.customProgramCacheKey;
+    // (the faces' OWN hook, not what ATMO's accessor hands out: that one is wrapped already, and wrapped twice is a program of
+    // its own; and the defines, which a copied standard material resets: without CRAFT_NEAR_ONLY the cabin took the far map's shadow)
+    const ownHas = k => Object.prototype.hasOwnProperty.call(faces, k), hook = ownHas('onBeforeCompile') ? faces.onBeforeCompile : faces._atmoHook;
+    if (hook) mat.onBeforeCompile = hook;
+    if (ownHas('customProgramCacheKey')) mat.customProgramCacheKey = faces.customProgramCacheKey;
+    mat.defines = Object.assign({}, faces.defines);
     mat.userData = Object.assign({}, faces.userData);
     mat.name = 'cabinFar';
     // welded: equal corners share a vertex (the controls are re-posed a vertex at a time)
@@ -280,7 +285,8 @@
       g.setIndex(new THREE.BufferAttribute(P3.length / 3 > 65535 ? new Uint32Array(IX) : new Uint16Array(IX), 1));
       poseCtl(g, moving); g.computeBoundingBox(); g.computeBoundingSphere(); g.boundingSphere.radius += 0.3;   // (the controls' travel)
       for (const k of ['position', 'normal']) g.attributes[k].clearUpdateRanges();   // (the first upload is whole)
-      const o = new THREE.Mesh(g, mat); o.castShadow = false; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; m.grp.add(o); far.push(o);
+      const o = new THREE.Mesh(g, mat); o.castShadow = false; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; { const r = live.find(x => x.material === faces) || faceMesh; if (r) { o.layers.mask = r.layers.mask; o.renderOrder = r.renderOrder; } } m.grp.add(o);   // (made after the craft was tagged: its layer and its place before the ground, as the faces have)
+      far.push(o);
     }
     for (const g of m.gauges || []) for (const ch of g.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
     const seen = new Set();

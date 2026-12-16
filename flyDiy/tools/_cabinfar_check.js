@@ -16,7 +16,8 @@
 //   C5 THE GLASS MARK: the aeroplane-wide crack block holds the same values ON and OFF.
 //   C6 BACK TO THE CHASE: the first frame after the cockpit is simple again, the same draw count as before.
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
-//   C8 THE OPTION: the menu's 'full' draws OFF's count, simple again after.
+//   C8 THE OPTION, on a held world, 48 frames each and twice over: 'full' draws OFF's count of the same frames, 'simple' saves
+//      what the chase saved, and the shadow pass is OFF's.
 //   C14 WHEN IT IS MADE: under the roll-out's screen. C15: the doors' handles and the backs of the open sheets are in it.
 //   C9 WHAT IT HOLDS: a dash picture, the low seats, and a control mesh for the pedals, throttle and stick or yoke.
 //   C13 THE CONTROLS MOVE in the one mesh: a control turned by its group lands within 2 mm of that group's matrix; one that
@@ -72,9 +73,15 @@ async function page(build, mode, out) {
   // back to the chase
   FP.camMode('chase');
   rec.back1 = await count(1);
-  // the option, then a part come loose
-  if (W.CABIN_FAR) { const C = W.CABIN_FAR.S; C.mode = 'full'; rec.optFull = await count(1); C.mode = 'simple'; rec.optBack = await count(1);
-  }
+  // the option, on one HELD world: simple, full, simple, full, 48 frames each (the shadow maps are redrawn in turn); OFF counts
+  // the same frames, so every figure has its own moment's twin
+  const hold = async on => { if (!!W.FLYDIY_HELD !== on) W.document.getElementById('bPause').click(); await P.frames(6); return !!W.FLYDIY_HELD === on; };
+  rec.heldOk = await hold(true); rec.held = [];
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const c = await count(48); rec.held.push({ f, main: c.main, shadow: c.shadow, far: farShown() }); }
+  if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
+  rec.heldOk = (await hold(false)) && rec.heldOk;
+  // the doors' handles this card has as controls (the Cessna's have none: its doors are not the player's)
+  rec.doors = ((m.data || {}).parts || []).filter(p => p.ctl && /^edCtl_door/.test(p.ctl.name || '')).map(p => p.ctl.name.replace('edCtl_', ''));
   rec.programs = (R.info.programs || []).map(p => p.cacheKey).sort();
   rec.gauges = m.gauges.length; rec.errors = (P.errors || []).slice(0, 5).map(String);
   R.renderBufferDirect = orig;
@@ -118,7 +125,7 @@ async function damage(P, W, FP, m, rec, farShown) {
   { const b = W.document.getElementById('bGo'); if (b) b.click(); let n = 0; for (; n < 600; n++) { await P.frames(1); const D = DS(); if (!FP.over() && !(D && D.br.length) && farShown() > 0) break; } const D = DS(); rec.again = { frames: n, over: FP.over(), br: D ? D.br.length : null, simple: farShown() > 0 }; }
 }
 
-const CHECKS = []; let FAIL = 0;
+const CHECKS = []; let FAIL = 0, doorCards = 0;
 const check = (id, ok, what, detail) => { CHECKS.push([id, ok]); if (!ok) FAIL++; console.log((ok ? 'ok   ' : 'FAIL ') + id + ' ' + what + (detail ? ' | ' + detail : '')); };
 const run = (build, mode, out) => new Promise(res => { const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--page', build, mode, out], { stdio: ['ignore', 'pipe', 'pipe'] }); let e = ''; c.stderr.on('data', d => e += d); c.stdout.on('data', d => e += d); c.on('exit', code => res({ code, e })); });
 
@@ -147,9 +154,12 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     const placed = r => !!(r.mark && Number.isInteger(r.mark.at)) && /uCrackN=1 /.test(r.crack);   // (the hook returns the mark it placed, null with no glazing)
     check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
     check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
-    check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.optFull.main === o.chase.main, 'the option full draws the full cabin, simple again after', a.optFull ? 'full ' + a.optFull.main + ' / ' + o.chase.main + ', simple ' + a.optBack.main : '-');
+    { const H = a.held || [], G = o.held || [], save = o.chase.main - a.chase.main;
+      const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.shadow === G[i].shadow && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && G[i].main - h.main === save));
+      check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, the shadow pass the same, over 48 frames each, twice', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-')).join(', ')); }
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && /pedal/.test(I.controls) && /throttle/.test(I.controls) && /stick|yoke|wheel/i.test(I.controls), 'a dash picture, the low seats, the pedals, the throttle and the stick or yoke', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, controls ' + (I.controls || []).join(' ') + ' (' + I.ctlVerts + ' vertices), made in ' + I.ms + ' ms');
-    check('C15 ' + tag, /door/.test(I.fixed) && I.backTris > 0, 'the doors\' handles are in the mesh, and the open sheets have their backs (seen through the doors\' gaps)', 'at rest: ' + (I.fixed || []).join(' ') + ', back triangles ' + I.backTris);
+    doorCards += (a.doors || []).length ? 1 : 0;
+    check('C15 ' + tag, Array.isArray(a.doors) && a.doors.every(d => (I.fixed || []).includes(d)) && I.backTris > 0, 'every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors\' gaps)', 'the card\'s: ' + ((a.doors || []).join(' ') || 'none') + '; at rest: ' + (I.fixed || []).join(' ') + ', back triangles ' + I.backTris);
     const Q = a.rule, all = (x, v) => !!x && Object.values(x).every(y => y === v);
     check('C10 ' + tag, !!Q && Q.found && Q.zone > 0 && Q.zone < Q.fus && Q.secs.join() === 'fuselage' && all(Q.keep, false) && all(Q.full, true) && JSON.stringify(Q.held) === '[true,true,false,false]', 'the damage rule: only the fuselage round the cabin, broken or lastingly bent; held until the repair', a.dmgError || JSON.stringify(Q));
     const V = a.pose;
@@ -158,6 +168,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C12 ' + tag, !!a.crash && a.crash.start && !!a.crash.hurt && a.crash.changes === 1 && !a.crash.end && !!a.again && a.again.simple && a.again.br === 0, 'a crash switches the cabin to full once; the next flight is simple again', a.dmgError || JSON.stringify(a.crash) + ', next flight ' + JSON.stringify(a.again));
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));
   }
+  if (!opt('build')) check('C15', doorCards > 0, 'one of the cards at least has door handles to find');
   console.log('GATE CABINFAR: ' + (FAIL ? 'FAIL (' + FAIL + ')' : 'PASS'));
   process.exit(FAIL ? 1 : 0);
 })().catch(e => { console.log('FAIL thrown: ' + (e && e.stack || e)); console.log('GATE CABINFAR: FAIL (thrown)'); process.exit(1); });
