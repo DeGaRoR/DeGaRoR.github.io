@@ -322437,3 +322437,9 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Holds foldwarm-2 (33649566d), its entry above; app.js only.
 - Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
 - Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
+
+## EVEN-WAIT: THE 30 FPS LIMITER'S OWN LATE FRAMES (16 Dec 2026, Perf Lead, claude/ready/evenwait-1) - OFF BY DEFAULT
+
+- perf-lead-evenwait-1 (Perf Lead): under the 30 fps limit, a frame whose work takes 17 to 31 ms gets the browser's next tick the moment it ends, before 33 ms have passed; the limiter refuses it, and the next one comes about 17 ms later: late, with the page idle in between. 9 late gaps in 10 of the 16 Dec logs were this (Gamer low over the forest, and from the pilot's seat; RTX 3080); the average still read 30. With ?evenwait=1 the page waits the missing milliseconds with a timer and draws then. A screen whose ticks fit the limit is never touched, nor are 60, auto's 60, off and scripted browsers. GATE EVENWAIT (new).
+- Off by default: the log times when a frame STARTS, not when it reaches the screen. The user judges it on their own screen with ?evenwait=1; it becomes the default only on their word.
+- Not the cause of steady 20 on the 1660 Ti: in its long logs only 3 to 7 % of the late frames are of this kind.
