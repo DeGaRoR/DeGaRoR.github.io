@@ -1,0 +1,11 @@
+=== IMPSHARE ===
+  ok   9 no page exception (0)
+  .    527 s
+GATE IMPSHARE: PASS
+
+──────── summary ────────
+IMPSHARE  PASS   527.2 s
+total            527.2 s
+
+BATTERY: PASS
+run_gates exit 0

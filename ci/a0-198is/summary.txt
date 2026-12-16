@@ -1,0 +1,16 @@
+job a0-198is @ 3000143ba57b92ab8e8e74c7a2af31e49051d727 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-198is PARTIAL (auto-pushed as each batch ends; this runner's own reading follows at the end)
+no build (master, already built); none run, none committed. git status in the tree before: 
+
+== s1_impshare: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=IMPSHARE; echo "run_gates exit $?" | start 2026-12-16T17:40:05Z | end 2026-12-16T17:48:52Z rc=0
+the gates' own lines:
+   GATE IMPSHARE: PASS
+
+==== s1_impshare ====
+IMPSHARE       PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
