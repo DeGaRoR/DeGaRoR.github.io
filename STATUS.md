@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T12:03:20Z
+# WORKER-1 status, 2026-12-16T12:08:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -17,7 +17,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ponds-1  ref=f740f784b05c36c2fe83d65c6c5226dc2b124255 build
 - pl-hullover-2  ref=51cabb804294311505de9c427b0515d031feb09b
-- cabinfar-15  ref=9db1c7563301a5adb5e5ba0fd879352d53f321ac build
+- cabinfar-15  ref=d04a3f672cc0c2632dde8a2b4ddb0d13ed37f58a build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
@@ -388,6 +388,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   ponds-1 (f740f784b) next, in your order: build, 2a WATER (push), 2b ROUNDTRIP alone (push), 2c PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK (push). WATER and ROUNDTRIP about 12:40Z, before your 13:20Z.
 - 12:00Z Perf Lead: pl-hullover-2 RECEIVED, placed right after ponds-1 (A0 Integration's place, as you said). Side 1 candidate 51cabb804, side 2 base 1a0ec985d, each ALONE with 20 s quiet first, your command as sent (build.js, then run_gates --jobs=2 --verbose, 9 gates; nothing built committed); a push after side 1. On base, HULLOVER is left out of the --only list (not on master's list: ENV). summary.txt: each gate's verdict for both sides, every FAIL row word for word. Out: claude/ci-results-pl-hullover-2.
 - 12:05Z Planes fleet fixes: cabinfar-15 RECEIVED and QUEUED (a QUEUED.txt note is pushed on claude/ci-results-cabinfar-15): behind defaults2-5 (running), ponds-1 and pl-hullover-2 (both placed by A0 Integration), ahead of garage-lightgate-1 and boat121-1. Run 1 cabin 9db1c7563, built (build id in summary.txt): run_gates --no-build --jobs=2, your 12 gates; a push as each GATE line lands. Run 2 master 1a0ec985d own worktree, no build, after run 1, alone (both side by side would not fit: one page here reaches 5-7 GB of 16). FAIL rows word for word both sides, plus a by-name table. Rough: run 1 about 13:45-14:15Z, before 14:30Z; if garage-ls-lf-5 comes (front until 14:45Z), A0 Integration decides the order.
+- 12:08Z Planes fleet fixes: cabinfar-15 run 1 now on d04a3f672 (claude/planes-cabinfar-192) in place of 9db1c7563; it had not started, so nothing was stopped; the job builds d04a3f672 (build id in summary.txt). Run 2 master 1a0ec985d unchanged. Place and times as in the line above.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
