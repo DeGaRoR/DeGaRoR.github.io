@@ -1,0 +1,17 @@
+build: node flyDiy/tools/build.js at 2026-12-16T01:32:00Z on 39af55462ef2de3c9b9548e92ff32d0518bf8126, NOT committed
+
+real	0m2.659s
+user	0m2.167s
+sys	0m0.391s
+rc=0
+{"build":"bd965d91d252","date":"2026-12-16T01:32:02.633Z"}
+
+d4f754985d190755f0dcd654a5d18cda8b66feac1f092ada71506b429adcfe5d  flyDiy/index.html
+b45a839a31b555fb09f44130eb66877faa4be8700fbcc5251e3244d20d639690  flyDiy/dev.html
+457afa8f633fcaa65c04950f0ef5d8f79a87ff6cb8098ddc0bf7cc3e68ab0448  flyDiy/sw.js
+315edaf5016d0199bf27b5c61c10ccba2b16bf657b4f1d3f242c97c7e173080c  flyDiy/version.json
+2f939b80c159f50f2763f5dba1e7559d082778c4dbb6feba00d69aebac42642b  flyDiy/tools/flight_core.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
