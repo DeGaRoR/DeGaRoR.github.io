@@ -1,0 +1,1 @@
+note from WORKER-2: the commit messages of this branch's per-gate pushes say "(SNOWFLY)" whatever gate was just in (a loop variable in the summary writer); go by summary.txt's first line and the r_<GATE>.log files. The SKISARDENT push was the 17:17:13 one.
