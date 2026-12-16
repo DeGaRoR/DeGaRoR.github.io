@@ -8547,10 +8547,12 @@
     // any floating build (an amphibian too) on the water lane, as it says ("the base's water lane"); floats always did
     if (sim.hydro && (wet(from) || gearNow === 'floats' || (START_WATER && gearNow === 'amphibian'))) {
       lastStart = null;   // the water lane has no land taxi, including after a previous land start
+      lastSea = null;
       // (WATER-START: an amphibian put on the water by the player's choice takes the NEAREST water lane to its field; floats as before)
       const near = (START_WATER && gearNow === 'amphibian' && !wet(from) && Array.isArray(from.spawn)) ? world.aerodromes.filter(wet).filter(a => Array.isArray(a.spawn))
         .sort((p, q) => Math.hypot(p.spawn[0] - from.spawn[0], p.spawn[1] - from.spawn[1]) - Math.hypot(q.spawn[0] - from.spawn[0], q.spawn[1] - from.spawn[1]))[0] : null;
       const sea = wet(from) ? from : (near || world.aerodromes.find(wet) || aeroById('SEA') || { hdg: Math.PI / 2, spawn: [0, 1285], elev: 0 });
+      lastSea = sea.id || null;   // the lane this start chose, for the physics worker (sim_link init.place.water)
       placeAtAerodrome(sim, sea);
       patternVisFor(sea, null);
       ap.setRoute(sea, did === 'CIRCUIT' || to === from ? sea : to);
@@ -8591,15 +8593,15 @@
     const stand = (st && taxiStart) ? (spotStand || chained || null) : null;
     const stSite = (st && stand && stand !== st.stand) ? Object.assign({}, st, { stand }) : st;
     patternVisFor(from, stSite);
-    // G771: how this flight began - the skip reads it (the stand it would taxi from, the site it plans on)
+    // G771: how this flight began - the skip reads it (the stand it would taxi from, the site it plans on); 182c: `at` is where a
+    // taxi start really stands (a tie-down spot, the parking when the front is taken), for the physics worker's own placement
     const walked = (st && typeof standFor === 'function' && shedD) ? standFor(st, shedD, stGround) : (st && st.stand);
     lastStart = { from, to, stSite: (st && walked && walked !== st.stand) ? Object.assign({}, st, { stand: walked }) : st,
-                  stand: walked || null, taxi: !!stand, skipped: false, arrive: arriveFor(to) };
+                  stand: walked || null, at: stand, taxi: !!stand, skipped: false, arrive: arriveFor(to) };
     skipAir = false;
     arriveSet(ap, lastStart.arrive);   // TAXI-HOME
     if (stand) {
-      placeAtStand(sim, from, stand);
-      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs, { roll: true });   // G700: the wheels on the ground under them (SPAWN-SEAT: across the slope too)
+      placeStart(sim, from, stand, stGround, def.refs);   // G700: the wheels on the ground under them (SPAWN-SEAT: across the slope too); the worker's place() calls the same
       ap.setRoute(from, to);      // frame + altRef, so the HUD has them at once
       // G193: the whole SITE, not its taxiOut list — the pilot builds the
       // pattern (the taxi graph, the hold, the two touchdown targets) from it
@@ -8609,14 +8611,13 @@
       // spawn is its stand (27_premises: a premises strip's spawn IS the stand), so the old spawn start
       // put the aeroplane on the apron with the pilot already in ROLL: it took off across the grass
     } else {
-      placeAtAerodrome(sim, from);   // HOME is a bit-exact no-op
       // SPAWN-SEAT (14 Dec, the user's 1660 log: a Cub started at w6 - no site, no stand, so this branch - stood 2.07 m up
       // through the 25 s load and fell 1.3 m onto the strip at the reveal): placeAtAerodrome lifts the airframe by the
       // record's ONE height (spawnElev, else elev) and nothing seated it; a strip's ground runs a metre or more off that
       // datum along its profile. The wheels go onto the ground under them now, as on a stand (G700) and on the line-up
       // (G771): the third wheel pitched onto its own ground, the lowest contact 1 cm over world.terrainH. The heading is
       // the strip's (placeAtAerodrome's; seatOnGround pitches and, asked, rolls the mains level on their ground). GATE SPAWNSEAT
-      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs, { roll: true });
+      placeStart(sim, from, null, stGround, def.refs);
       ap.setRoute(from, to);
     }
   }
@@ -8650,7 +8651,7 @@
     for (const s of order) if (!busy(s[0], s[1], 3)) return { stand: { x: s[0], z: s[1], hdg: -s[2], spot: s[3] }, why: 'parking' };
     return { stand: null, why: 'lineup' };
   }
-  let lastStart = null, skipAir = false;
+  let lastStart = null, lastSea = null, skipAir = false;
   // Only a land start records lastStart. An amphibian must also be on its wheels.
   function skipStartAllowed(S) {
     return !!(S && sim && (!sim.hydro || sim.wheelsOnGround() > 0));
@@ -23763,7 +23764,7 @@
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();
   const SIMW = (SIMW_ON && !GARAGE_ONLY && typeof SIM_LINK !== 'undefined' && typeof location !== 'undefined') ? SIM_LINK.make({
-    get: () => ({ sim, ap, def, world, started, manual, INP, curKey, genSpec, pilotChoice, pilotProfile: CAREER_DEV ? careerCrewLatched() : personaProfile(), lastStart, fromId, destId, shake: shakeOf, over: flightOver }),
+    get: () => ({ sim, ap, def, world, started, manual, INP, curKey, genSpec, pilotChoice, pilotProfile: CAREER_DEV ? careerCrewLatched() : personaProfile(), lastStart, lastSea, fromId, destId, shake: shakeOf, over: flightOver }),
     rig: () => PACE.state().legacy, premises: () => WB.premisesPlaced }) : null;
   if (SIMW) { window.FLYDIY_SIMW = SIMW; PACE.worker = () => SIMW.perf(); }
   let simwRan = -1;   // G820: the steps the worker's snapshot moved the picture on this frame (the recorder's wran)
