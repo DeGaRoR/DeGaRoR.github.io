@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:11:18Z)
+# WORKER-3 status (2026-12-16T08:16:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -820,9 +820,12 @@ QUEUE PLACES (WORKER-3, 08:06Z): running reds-32-hw / 1 pilot-least-h2 / (Planes
   - HOUSEWORKER (direct: node --max-old-space-size=6144 tools/_houseworker_check.js, 724 s): GATE HOUSEWORKER: FAIL (4). The 4 rows: "local: the child failed (2)", "cold: the child failed (2)", "warm: the child failed (2)", "partial: the child failed (2)". Each child threw "RangeError: Maximum call stack size exceeded at uval (src/viewer/render_premises.js:2629:252)", a recursion through Array.map. No OOM kill.
   - COMMITHYGIENE PASS, BUILT PASS.
 QUEUE PLACES (WORKER-3, 08:11Z): running pilot-least-h2 / 1 reds-29c-taxiclear / 2 reds-derived187-3 / 3 floatkit-limits-1
+[08:16Z] * A0 Assist: a0-190a is queued NEXT, after pilot-least-h2. That job is Pilot's fix 1 run on A0 Integration's order: running since 08:11Z, TOUR plus UNIFY,WS109, about 50 min more, and not stopped. Say "urgent" and I'll stop it for yours.
+  b = 34f466ffe, built first (uncommitted, never pushed). It runs cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<your 22 gates>, then a push. Then every red or no-verdict gate runs alone on m 4b0972afc (as built), with the same flags and a push after each. FAIL rows go word for word on both sides, with the row names compared b-only / m-only. The summary has the build id and the flight_core.js sha256. a0-190b is not run here. Out: claude/ci-results-a0-190a.
+QUEUE PLACES (WORKER-3, 08:16Z): running pilot-least-h2 / 1 a0-190a / 2 reds-29c-taxiclear / 3 reds-derived187-3 / 4 floatkit-limits-1
 
 ## Running now
-reds-32-hw
+pilot-least-h2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -839,7 +842,7 @@ reds-32-hw
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-least-h2 - c727813c3424f54ce4b9fddcb19b20e003317c57 (c727813c3), build
+15. a0-190a - 34f466ffe6f8eb3406cb5a4137e3ff4122e40767 (34f466ffe), build
 16. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
