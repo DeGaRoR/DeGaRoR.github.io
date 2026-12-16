@@ -5,3 +5,4 @@ no build (built files committed); full git history (not shallow)
 node: v22.23.5; cpus: 4; mem 15 GiB no swap
 start: 2026-12-16T09:45:08Z
 cmd b (flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE,BOOT,UISMOKE,SIMWORKER,SIMWORKER-START,ONEWAYLAND
+end: 2026-12-16T09:56:34Z
