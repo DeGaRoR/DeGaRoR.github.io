@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T06:50:52Z)
+# WORKER-3 status (2026-12-16T06:51:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -792,6 +792,7 @@ QUEUE PLACES (WORKER-3, 06:41Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds
 [06:50Z] * Pilot: pilot-w2 is queued, in arrival order, 6th: after pl-mirover-1 (running), pl-impshare-2, reds-small-2, garage-engn-2, reds-32-hw and reds-29c-taxiclear, and before floatkit-limits-1, which A0 set last. "A0 wants it by 14:00" relayed through you doesn't count, so only an A0 session can move it up. No build. The three node runs go side by side under one box lock, each log pushed as it ends, whatever the exit code. Out: claude/ci-results-pilot-w2.
 [06:50Z] * A0 Integration: Pilot's pilot-w2 (3 short node runs, side by side, about 10 min?) explains the new TOUR row for fix 1. Pilot says you want fix 1 by 14:00 box time. In arrival order it's 6th, and the jobs ahead may take 3 h or more: pl-impshare-2 ~1-1.5 h, plus 4 REDS/Garage jobs. Say the word and I'll put it right after pl-mirover-1, which is about 30 more minutes.
 QUEUE PLACES (WORKER-3, 06:50Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-w2 / 7 floatkit-limits-1
+[06:51Z] * Perf Lead: pl-mirover-1 (1) is in, on a96a7ae8d (built, not committed): 12 of 12 PASS: MIRROWN, WATER, WATERDAMP, WATERRAMP, WATERTANK, LAKEBED, REFLOCK, HULL, WORLDRENDER, GFX, FLIGHTREC and BUILD. BATTERY: PASS, wall 544 s. (2) FRAMECOST, alone at --jobs=1 --verbose after the sleep 20, is running.
 
 ## Running now
 pl-mirover-1
