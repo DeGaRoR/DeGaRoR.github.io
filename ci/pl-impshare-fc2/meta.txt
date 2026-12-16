@@ -1,0 +1,14 @@
+job: pl-impshare-fc2
+sha: 74d54b06755d19f628c096ab77fed6b03ef32d6c (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: FRAMECOST FAIL (16) = hotfix 185's 16 rows; IMPSHARE running
+
+[framecost]
+start 2026-12-16T03:45:30Z
+cmd: cd flyDiy && node tools/build.js && sleep 20 && node tools/run_gates.js --jobs=1 --only=FRAMECOST
+end 2026-12-16T03:50:59Z rc=1
+
+[impshare]
+start 2026-12-16T03:50:59Z
+cmd: cd flyDiy && node tools/run_gates.js --jobs=1 --only=IMPSHARE
+
