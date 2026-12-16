@@ -164,7 +164,7 @@ const BASE_OFFERS = {
     },
   },
   w3: {
-    words: GAME_NAMES.hill + ' · a strip above the trees',
+    words: GAME_NAMES.fields.w3 + ' · a strip above the trees',
     plots: { w3: { shells: ['field'], kits: ['park', 'bench'], pf: 0.8,
                    dims: { field: { HW: 8.5, HD: 9, EAVE: 3.6 } } } },
   },

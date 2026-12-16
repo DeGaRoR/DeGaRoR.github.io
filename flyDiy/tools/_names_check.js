@@ -269,6 +269,11 @@ function check(F, opt) {
     const job = { title: '', stages: [{ subs: [{ do: 'carry', from: 'w3', to: 'mn_strip', load: { kg: 10, pax: 0 } }] }] };
     see('contractVars (a field out of CONTRACT_FIELDS)', () => { const v = C.contractVars(job, {}); return v.from + ' to ' + v.to; });
     see('contractCritWords (a field out of CONTRACT_FIELDS)', () => C.contractCritWords({ k: 'landAt', op: '==', v: 'w3' }, {}));
+    // THE HILL AND ITS STRIP (the user's two names): a line that lands you there says the strip's, the hill is what a thing
+    // is ON or OVER ("a climber fell on Ridgeback", "fly our photographer over Ridgeback")
+    const hill = C.GAME_NAMES.hill, hillOn = new RegExp('(?:^|\\s)(?:on|over) ' + hill + '\\b', 'g');
+    for (const x of tableStrings(C.CONTRACT_TEXT, 'CONTRACT_TEXT').concat(tableStrings(C.BASE_OFFERS, 'BASE_OFFERS'))) { if (x.s.indexOf(hill) < 0) continue; shown++;
+      if (x.s.replace(hillOn, '').indexOf(hill) >= 0) hits.push('7 ' + x.line + ' sends you to land at the hill, not its strip ("' + C.GAME_NAMES.fields.w3 + '"): "' + x.s + '"'); }
     const src = f => F[f] != null ? F[f] : (fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '');
     const SRC7 = [
       ['src/core/43_pilot.js', /declared at ' \+ \(to\.id/, /declared at ' \+ \(to\.name/, 'the autopilot\'s circuit line prints the field id ("declared at w3")'],
@@ -308,7 +313,7 @@ if (SELF) {
   const C = require('./flight_core.js');
   const sub = (f, a, b) => { const G = Object.assign({}, F0); if (G[f].indexOf(a) < 0) throw new Error('selftest: "' + a + '" not in ' + f); G[f] = G[f].split(a).join(b); return G; };   // every occurrence (a sign's name rides in two tables)
   const CASES = [
-    ['a brief names the real hill', () => check(sub('src/core/72_contract_data.js', "CT_('Show us the old field still flies: over to ' + GAME_NAMES.hill + ' and back.')", "CT_('Show us the old field still flies: over to Tamgas Hill and back.')"))],
+    ['a brief names the real hill', () => check(sub('src/core/72_contract_data.js', "CT_('Show us the old field still flies: over to ' + GAME_NAMES.fields.w3 + ' and back.')", "CT_('Show us the old field still flies: over to Tamgas Hill and back.')"))],
     ['the table names the real town', () => check(sub('src/core/01_names.js', "town:     'Cedar Harbour',", "town:     'Metlakatla',"), { core: Object.assign({}, C, { GAME_NAMES: Object.assign({}, C.GAME_NAMES, { town: 'Metlakatla' }) }) })],
     ['the record\'s site back to a real organisation', () => check(sub('tools/fixtures/island_jolene.json', '"name": "Harbour Credit Union"', '"name": "Tongass Federal Credit Union"'))],
     ['a card names the real island', () => check(sub('src/viewer/boot_cards.js', "its names are the game's own.", "it is Annette Island."))],
@@ -334,6 +339,7 @@ if (SELF) {
     ['7 the loading screen prints the strip id', () => only(7, check(sub('src/viewer/app.js', "String(lab).replace(/^strip ([\\w.]+)/, (m, id) => placeWord(id, world))", "lab")))],
     ['7 the empty stand prints the hangar id', () => only(7, check(sub('src/viewer/app.js', "shed.name : playerHangarWord(d, P.hangar, world))", "shed.name : P.hangar)")))],
     ['7 a fallback to the raw id', () => only(7, check(sub('src/core/75_career_wire.js', "CONTRACT_FIELDS[id].name : fieldName(id)", "CONTRACT_FIELDS[id].name : id")))],
+    ['7 a job lands at the hill', () => only(7, check(F0, { core: Object.assign({}, C, { CONTRACT_TEXT: Object.assign({}, C.CONTRACT_TEXT, { 'ct.field.02.brief': { t: 'A crate waits at ' + C.GAME_NAMES.hill + '.' } }) }) }))],
     ['7 a line of the story says HOME', () => only(7, check(sub('src/core/79_story.js', "the story starts at ' + fieldName('HOME') + '.'", "the story starts at HOME.'")))],
     ['7 the hangar refusal prints its id', () => only(7, check(F0, { core: Object.assign({}, C, { playerGoTo: (d, h) => ({ ok: false, why: h + ' is not yours yet' }) }) }))],
   );
