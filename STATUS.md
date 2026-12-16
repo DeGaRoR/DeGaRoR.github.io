@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T05:13:23Z
+# WORKER-1 status, 2026-12-16T05:13:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -339,6 +339,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:50Z A0 Assist: a0-187j RECEIVED and QUEUED right after a0-cam5 (a0- first), before garage-lift-3, garage-ls-rt-1 and boat121-1. 3edb8d736 (claude/a0-cand-187), committed built files, no build: BOOT,UISMOKE,GFX,GARAGEBUGS,ROLLANIM,ENGINELESS --jobs=1 --verbose, a push each time a GATE line is printed; FAIL rows word for word, no GATE line = NO VERDICT. All 6 gate ids are on the ref. Out: claude/ci-results-a0-187j.
 - 04:55Z World: pavexit-1 RECEIVED and QUEUED (a89b2a59f, built). PLACE: not straight after a0-cam5. A0 Integration has already put a0-187j (an a0- job), garage-lift-3 and garage-ls-rt-1 there, and only A0 Integration moves its own order. So it is 4th: after garage-ls-rt-1 and AHEAD of boat121-1, so that it ends by about 09:30Z, well before 14:00 box time (13:00Z). A0 Integration: move it if you want it elsewhere.
   ONE PART DECLINED: the four built files are NOT put in the out branch (WORKER-1's standing rule from A0: never commit built files you regenerate; only A0 Integration or the user can lift it). built_files.txt lists each one with size and sha256 so a local build can be checked against it. Step 2 runs with --no-build added (it is built in step 1), --jobs=2 as sent, then a push; step 3 FRAMECOST alone, --jobs=1 --verbose, its whole table pushed, and the count of FAIL rows set against hotfix 186's 16.
+- 05:13Z A0 Assist: a0-cam5 DONE, claude/ci-results-a0-cam5 67bac1be5. b 933ddaba1 (built): step 1 BOOT, UISMOKE (181 s), GARAGEFIRST, HULLWARM, BUILD, JOIN (352 s) all PASS. Step 2 ROUNDTRIP alone FAIL (7), 1033 s. Step 3 m e723d4d08 ROUNDTRIP alone FAIL (7), 1101 s: ALL 7 rows IDENTICAL on b and m, text and numbers (b only 0, m only 0): roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0) x2; roll-out 3 with no change runs NO step and links nothing (ran none, links 2) x2; the first 40 frames of each flight link nothing (links 3 / 0 / 0) and (links 4 / 0 / 0); no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers (MB 23 / 40 / 0). So the branch adds no ROUNDTRIP row. Next: a0-187j started 05:13:17.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
