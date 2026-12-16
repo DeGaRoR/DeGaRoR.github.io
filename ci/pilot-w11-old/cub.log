@@ -1,0 +1,90 @@
+strip w11 Cabin Lake Meadow len 235 half 3.5 y 0 oneWay null
+PHASE TAXI t 0 agl 1
+PHASE STOP t 226 agl 1
+PHASE HOLD t 226 agl 1
+PHASE LINEUP t 228 agl 1
+PHASE STOP t 242 agl 1
+PHASE HOLD t 242 agl 1
+PHASE ROLL t 244 agl 1
+PHASE LIFTOFF t 255 agl 1
+PHASE CLIMB t 264 agl 15
+PHASE ENROUTE t 321 agl 186
+PHASE DOWNWIND t 878 agl 536
+PHASE BASE t 1002 agl 397
+PHASE FINAL t 1027 agl 386
+t 1074 FINAL along -2804 across 398 y 433.0 ground 249.5 V 28.7 vs -1.8 thr 0.05 near -
+t 1075 FINAL along -2817 across 373 y 431.3 ground 259.1 V 28.0 vs -1.6 thr 0.05 near -
+t 1076 FINAL along -2827 across 347 y 429.7 ground 265.4 V 27.3 vs -1.5 thr 0.05 near -
+t 1077 FINAL along -2835 across 321 y 428.3 ground 270.5 V 26.7 vs -1.4 thr 0.05 near -
+t 1078 FINAL along -2839 across 295 y 427.0 ground 275.4 V 26.0 vs -1.2 thr 0.05 near -
+t 1079 FINAL along -2841 across 270 y 425.8 ground 282.0 V 25.3 vs -1.2 thr 0.05 near -
+t 1080 FINAL along -2841 across 245 y 424.8 ground 288.4 V 24.5 vs -0.8 thr 0.05 near -
+t 1081 FINAL along -2838 across 221 y 424.3 ground 292.0 V 23.4 vs -0.2 thr 0.05 near -
+t 1082 FINAL along -2833 across 199 y 424.1 ground 293.5 V 22.3 vs -0.3 thr 0.05 near -
+t 1083 FINAL along -2827 across 178 y 423.6 ground 291.7 V 21.4 vs -0.8 thr 0.09 near -
+t 1084 FINAL along -2819 across 158 y 422.7 ground 286.5 V 21.0 vs -1.0 thr 0.28 near -
+t 1085 FINAL along -2810 across 139 y 421.8 ground 283.4 V 20.8 vs -0.7 thr 0.37 near -
+t 1086 FINAL along -2800 across 121 y 421.2 ground 281.7 V 20.6 vs -0.4 thr 0.42 near -
+t 1087 FINAL along -2788 across 105 y 421.0 ground 280.3 V 20.4 vs -0.1 thr 0.47 near -
+t 1088 FINAL along -2775 across 89 y 421.0 ground 278.2 V 20.3 vs 0.0 thr 0.50 near -
+t 1089 FINAL along -2761 across 74 y 421.1 ground 277.7 V 20.1 vs 0.1 thr 0.52 near -
+t 1090 FINAL along -2747 across 60 y 421.1 ground 278.1 V 20.0 vs 0.1 thr 0.53 near -
+t 1091 FINAL along -2731 across 48 y 421.2 ground 276.4 V 20.0 vs 0.0 thr 0.54 near -
+t 1092 FINAL along -2715 across 37 y 421.2 ground 272.6 V 19.9 vs 0.0 thr 0.54 near -
+t 1093 FINAL along -2698 across 26 y 421.2 ground 269.1 V 19.9 vs -0.0 thr 0.54 near -
+t 1094 FINAL along -2680 across 18 y 421.2 ground 268.1 V 19.9 vs -0.0 thr 0.54 near -
+t 1095 FINAL along -2661 across 10 y 421.2 ground 265.8 V 19.9 vs -0.0 thr 0.54 near -
+t 1096 FINAL along -2643 across 4 y 420.8 ground 261.9 V 19.1 vs -0.6 thr 0.19 near -
+t 1097 FINAL along -2624 across 0 y 419.9 ground 258.5 V 18.7 vs -1.2 thr 0.23 near -
+t 1098 FINAL along -2606 across -2 y 418.8 ground 255.0 V 18.4 vs -1.0 thr 0.26 near -
+t 1099 FINAL along -2588 across -3 y 417.9 ground 251.4 V 17.8 vs -0.7 thr 0.32 near -
+t 1100 FINAL along -2570 across -3 y 417.3 ground 250.3 V 17.3 vs -0.7 thr 0.37 near -
+t 1101 FINAL along -2553 across -3 y 416.4 ground 250.7 V 17.1 vs -1.1 thr 0.38 near -
+t 1102 FINAL along -2536 across -3 y 415.1 ground 250.8 V 17.1 vs -1.5 thr 0.36 near -
+t 1103 FINAL along -2519 across -2 y 413.4 ground 249.7 V 17.2 vs -1.7 thr 0.33 near -
+t 1104 FINAL along -2502 across -2 y 411.7 ground 248.7 V 17.3 vs -1.8 thr 0.32 near -
+t 1105 FINAL along -2485 across -1 y 409.9 ground 247.2 V 17.3 vs -1.8 thr 0.31 near -
+t 1106 FINAL along -2468 across 0 y 408.1 ground 247.3 V 17.3 vs -1.8 thr 0.30 near -
+t 1107 FINAL along -2450 across 1 y 406.3 ground 247.2 V 17.3 vs -1.8 thr 0.30 near -
+t 1108 FINAL along -2433 across 2 y 404.5 ground 247.0 V 17.4 vs -1.8 thr 0.30 near -
+t 1109 FINAL along -2416 across 2 y 402.6 ground 247.4 V 17.4 vs -1.9 thr 0.30 near -
+t 1110 FINAL along -2399 across 3 y 400.8 ground 248.4 V 17.4 vs -1.8 thr 0.30 near -
+t 1111 FINAL along -2381 across 3 y 399.0 ground 250.0 V 17.4 vs -1.8 thr 0.30 near -
+t 1112 FINAL along -2364 across 3 y 397.2 ground 251.1 V 17.4 vs -1.8 thr 0.30 near -
+t 1113 FINAL along -2347 across 3 y 395.4 ground 252.3 V 17.4 vs -1.8 thr 0.30 near -
+t 1114 FINAL along -2329 across 2 y 393.6 ground 253.6 V 17.4 vs -1.8 thr 0.30 near -
+t 1115 FINAL along -2312 across 2 y 391.8 ground 255.8 V 17.4 vs -1.8 thr 0.30 near -
+t 1116 FINAL along -2295 across 2 y 390.0 ground 257.1 V 17.4 vs -1.8 thr 0.30 near -
+t 1117 FINAL along -2277 across 1 y 388.3 ground 258.3 V 17.4 vs -1.8 thr 0.30 near -
+t 1118 FINAL along -2260 across 1 y 386.5 ground 257.1 V 17.4 vs -1.8 thr 0.30 near -
+t 1119 FINAL along -2243 across 1 y 384.7 ground 256.5 V 17.4 vs -1.8 thr 0.30 near -
+t 1120 FINAL along -2225 across 0 y 382.9 ground 257.5 V 17.4 vs -1.8 thr 0.30 near -
+t 1121 FINAL along -2208 across 0 y 381.1 ground 259.2 V 17.4 vs -1.8 thr 0.30 near -
+t 1122 FINAL along -2191 across -0 y 379.3 ground 258.9 V 17.4 vs -1.8 thr 0.30 near -
+t 1123 FINAL along -2173 across -0 y 377.5 ground 256.4 V 17.4 vs -1.8 thr 0.30 near -
+t 1124 FINAL along -2156 across -0 y 375.7 ground 253.4 V 17.4 vs -1.8 thr 0.30 near -
+t 1125 FINAL along -2139 across -0 y 373.9 ground 253.7 V 17.4 vs -1.8 thr 0.30 near -
+t 1126 FINAL along -2121 across -0 y 372.1 ground 253.1 V 17.4 vs -1.8 thr 0.30 near -
+t 1127 FINAL along -2104 across -0 y 370.3 ground 251.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1128 FINAL along -2087 across -0 y 368.5 ground 250.4 V 17.5 vs -1.8 thr 0.29 near -
+t 1129 FINAL along -2069 across 0 y 366.7 ground 250.1 V 17.5 vs -1.8 thr 0.29 near -
+t 1130 FINAL along -2052 across 0 y 364.9 ground 249.1 V 17.5 vs -1.8 thr 0.29 near -
+t 1131 FINAL along -2035 across 0 y 363.1 ground 248.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1132 FINAL along -2017 across 0 y 361.3 ground 247.5 V 17.5 vs -1.8 thr 0.29 near -
+t 1133 FINAL along -2000 across 0 y 359.5 ground 248.4 V 17.5 vs -1.8 thr 0.29 near -
+t 1134 FINAL along -1982 across 0 y 357.7 ground 249.1 V 17.5 vs -1.8 thr 0.29 near -
+t 1135 FINAL along -1965 across 0 y 355.9 ground 248.1 V 17.5 vs -1.8 thr 0.29 near -
+t 1136 FINAL along -1948 across 0 y 354.0 ground 249.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1137 FINAL along -1930 across 0 y 352.2 ground 252.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1138 FINAL along -1913 across 0 y 350.4 ground 254.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1139 FINAL along -1896 across 0 y 348.6 ground 257.3 V 17.5 vs -1.8 thr 0.29 near -
+t 1140 FINAL along -1878 across 0 y 346.8 ground 261.5 V 17.5 vs -1.8 thr 0.29 near -
+t 1141 FINAL along -1861 across 0 y 345.0 ground 268.4 V 17.5 vs -1.8 thr 0.29 near -
+t 1142 FINAL along -1843 across 0 y 343.2 ground 275.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1143 FINAL along -1826 across 0 y 341.4 ground 283.0 V 17.5 vs -1.8 thr 0.29 near -
+t 1144 FINAL along -1809 across 0 y 339.6 ground 290.3 V 17.5 vs -1.8 thr 0.29 near -
+t 1145 FINAL along -1791 across 0 y 337.7 ground 299.2 V 17.5 vs -1.8 thr 0.29 near -
+t 1146 FINAL along -1774 across 0 y 335.9 ground 309.0 V 17.5 vs -1.8 thr 0.29 near -
+t 1147 FINAL along -1756 across -0 y 334.1 ground 319.4 V 17.5 vs -1.8 thr 0.29 near -
+t 1148 FINAL along -1739 across -0 y 332.3 ground 327.7 V 17.5 vs -1.8 thr 0.29 near -
+END cub w11 BROKEN {"over":false,"crashed":true,"firstBreak":{"beam":42,"cls":"fus","t":1158.3762221617537,"seam":null,"grp":-1,"how":"kink"},"firstYield":{"beam":172,"cls":"wing","t":1158.2626666062138},"n":1,"hit":null} at 1148.4 s; outcome null landing null
