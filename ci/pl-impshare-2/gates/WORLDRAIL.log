@@ -1,0 +1,20 @@
+=== WORLDRAIL ===
+ok   vegetation builds  ()
+  ok   the forest edge rows are there (the outward band, the old inside ramp, the band)
+  ok   the outward band reach moves  (edgeReach 25)
+  ok   a forest edge slider moves the knob and replants  (edgeYoung 10, replants 2)
+  ok   types builds  ()
+  ok   the subalpine panel is on code 19  (its header)
+  ok   the subalpine ramp moves  (subH0 400)
+  ok   the shaped species' rows on its card
+  ok   the cut moves the pack row and re-builds the cards  (alpha 0.2, reshaped alp_x)
+  ok   the split moves the splat and the planters read it  (cliffLo 20, code at 25 deg, r 0.1: 12)
+  ok   the look saves the knobs and the card rows  ({"edgeYoung":10,"subH0":400} {"alp_x":{"alpha":0.2,"size":1.1,"bend":0.22,"lean":0.18,"tilt":70,"upright":0.85}})
+  ok   an untouched biome map is not saved
+  ok   a saved look puts them back
+  ok   a code set to none saves as null  ({"2":"heath","7":"scrub","18":null,"19":"subalpine"})
+  ok   the null comes back as none (18 was never restored before)
+  ok   a look without code 19 leaves the subalpine alone
+  ok   a full import without them resets to the shipped  (subH0 420, alpha 0.3)
+  ok   the export names where they go  (2 changes)
+GATE WORLDRAIL: PASS

@@ -1,0 +1,63 @@
+pl-impshare-2 (* Perf Lead) on 74d54b06755d19f628c096ab77fed6b03ef32d6c; build.js first, nothing committed: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=IMPSHARE,IMPHOLD,NOCONES,TREES,TREE,WORLDRENDER,TREEPACKJS,SWAY,FADES,MATLIB,GFX,COVER,COVERBOOT,FLIGHTREC,STAND,RWYTREES,WORLDRAIL,GARAGEVIEW
+(--verbose added so every gate's log is whole; gates/<ID>.log holds each section.) Verdicts from GATE lines only; a cut, a kill, a throw or no GATE line is NO VERDICT.
+
+##### 74d54b067: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=IMPSHARE,IMPHOLD,NOCONES,TREES,TREE,WORLDRENDER,TREEPACKJS,SWAY,FADES,MATLIB,GFX,COVER,COVERBOOT,FLIGHTREC,STAND,RWYTREES,WORLDRAIL,GARAGEVIEW (06:57:43)
+##### exit 1 (07:55:01)
+
+IMPSHARE     FAIL
+IMPHOLD      PASS
+NOCONES      PASS
+TREES        PASS
+TREE         PASS
+WORLDRENDER  PASS
+TREEPACKJS   PASS
+SWAY         PASS
+FADES        PASS
+MATLIB       PASS
+GFX          FAIL
+COVER        PASS
+COVERBOOT    PASS
+FLIGHTREC    PASS
+STAND        PASS
+RWYTREES     PASS; NO VERDICT (cut: [spawn error] ETIMEDOUT after 1800000 ms); NO VERDICT (killed: exit code null)
+WORLDRAIL    PASS
+GARAGEVIEW   PASS
+
+== the runner's table:
+──────── summary ────────
+FLIGHTREC PASS     1.6 s
+SWAY      PASS     0.1 s
+TREE      PASS     6.6 s
+WORLDRENDER PASS     8.6 s
+TREES     PASS    12.7 s
+GFX       FAIL     0.8 s
+COVER     PASS    52.6 s
+WORLDRAIL PASS     0.1 s
+TREEPACKJS PASS     0.1 s
+STAND     PASS     0.1 s
+FADES     PASS     0.5 s
+MATLIB    PASS    54.0 s
+GARAGEVIEW PASS     7.1 s
+RWYTREES  FAIL  1800.2 s  [4 shards]
+COVERBOOT PASS   274.0 s
+IMPHOLD   PASS     0.0 s
+NOCONES   PASS   714.4 s
+IMPSHARE  FAIL   462.7 s
+total           3396.2 s
+wall            3429.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+== FAIL rows in full:
+--- IMPSHARE: FAIL
+    FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+--- GFX: FAIL
+    FAIL VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer)
+
+== each red gate with no FAIL-word row, its section whole:
+
+OOM kills in dmesg during the run:
+  [ 5884.572781] Memory cgroup out of memory: Killed process 11241 (node) total-vm:61302916kB, anon-rss:7205592kB, file-rss:35616kB, shmem-rss:0kB, UID:0 pgtables:59500kB oom_score_adj:0
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
