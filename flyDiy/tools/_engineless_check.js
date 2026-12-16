@@ -65,6 +65,13 @@ console.log('C. THE AIR');
   ok(th.every(t => t === 0), `C the propeller's thrust at 0 / 15 / 30 / 50 m/s: ${th.map(r2).join(' / ')} N`);
   ok(g.cool === 0 && g.heads === 0 && g.exh === 0, `C the body's drag rows: cooling ${g.cool}, heads ${g.heads}, stacks ${g.exh} (with the engine: stacks ${r2(gOn.exh)})`); }
 
+// ---- C2: NO PROPELLER, NO STRIKE (15 Dec: the LS4 was 'damaged' from its first step, its arrival never counted) ----------
+{ const at = def => { const W0 = L.flatWorld(0), s = C.makeSim(def, W0.W); s.reset(0); s.setEngine(0, { key: 'both', running: true }); for (let i = 0; i < 120; i++) s.step(1 / 60);
+    const D = s.damage(); return { strike: D.propStrike, what: D.noseAt && D.noseAt.what, seized: Array.from(s.eng || []).some(e => e.seized), runs: Array.from(s.eng || []).some(e => e.running || e.key !== 'off'), damaged: !!(D.structural && D.structural.damaged) }; };
+  const q = at(dOff), w = at(dOn);
+  ok(!q.strike && q.what !== 'prop' && !q.seized && !q.damaged, `C2 standing on the ground for 2 s: no propeller strike (${q.strike}), no engine seized (${q.seized}), not damaged (${q.damaged})`);
+  ok(!q.runs && w.runs, `C2 an engine that is not there is off and cannot be started (${q.runs}); with the engine it runs (${w.runs})`); }
+
 console.log('D. IT FLIES');
 { const W0 = L.flatWorld(0), s = C.makeSim(dOff, W0.W); s.reset(0);
   C.placeAtAerodrome(s, Object.assign({}, W0.strip, { elev: 0, spawnElev: 300 }));
