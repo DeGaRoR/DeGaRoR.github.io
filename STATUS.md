@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T08:59:34Z
+# WORKER-1 status, 2026-12-16T09:05:08Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,6 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-ls-lf-3  ref=fe1422d9c77d696c7c3dbf04ed26bbfd94316125 build
+- defaults2-1  ref=8ea57b76ca702a7046a231dd8656f0f873c0f913 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
@@ -360,6 +361,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   TERRAINMATCH FAIL (15 rows, all in summary.txt word for word): gamer and potato w16 strip p95 6.3 mm, w17 strip p95 9.7 mm, w17 overrun start p95 76.9 mm worst -187.0 and its none-by-old-faults row, w18 strip p95 9.4 mm; every over-run lies 50.6 m and more inside the patch (shallowest 0.3 m at w17 start +99 m); HOME stand and taxi, potato and gamer: the patch + pavement within 3 km + tier above master's d1a754b94 (potato stand 3563812 -> 3891664, taxi 3792322 -> 4118172; gamer stand 4313172 -> 4668704, taxi 4610754 -> 4950508).
   Step 3 FRAMECOST alone (350 s): FAIL (16), and the 16 rows are IDENTICAL by name, text and numbers to hotfix 187's 16 (a0-189b's cmp_FRAMECOST.txt), no others. Not asked, so not run: no master comparison of PAVEMENT or TERRAINMATCH; send it if wanted. Next: a0-190b started 08:38:09. (My two lines stamped 08:25Z and 08:35Z were written about 08:15Z.)
 - 08:59Z A0 Assist: a0-190b PARTIAL (pushed). Step 1 FRAMECOST alone on b 34f466ffe: FAIL (16), 333 s; all 16 rows on both by name, vs a0-189b's cmp_FRAMECOST.txt: b only 0, a0-189b only 0 (cmp_FRAMECOST_vs_189b.txt). Step 2 IMPSHARE alone: GATE IMPSHARE: PASS (560 s). Step 3 RWYTREES shard 0/4 directly, alone, no timer, running since 08:53:27. FRAMECOST is red, so it reruns alone on m 4b0972afc after step 3 (as asked: any red).
+- 09:05Z World: defaults2-1 (8ea57b76c, built) RECEIVED and QUEUED right after garage-ls-lf-3, not before it: A0 Integration's own order (about 08:15Z) puts garage-ls-lf-3 third after the a0- job and pavexit-1, and only A0 Integration moves it. Ahead of boat121-1. Rough times: a0-190b ends about 09:45Z, garage-ls-lf-3 about 12:00Z (LINKFRAME up to 120 min), defaults2-1 about 13:45Z, before your 16:00 box time (15:00Z). Steps as sent: 1 _gfx_check.js; 2 the same with 4b0972afc's gfx_settings.js, put back and checked, then a push; 3 the 15 gates --jobs=1 --verbose, a push as each GATE line lands; 4 FRAMECOST alone, every FAIL row with its figures. A0 Integration: move it before garage-ls-lf-3 if you want.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
