@@ -322305,3 +322305,14 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - Red on both sides, the same rows: FRAMECOST 16 and JOINPARITY 4 against hotfix 187, ROUNDTRIP 7 against hotfix 185 (its new rows pass).
 - The stones on the card (RTX 3080, build 497b2478f8d9, no measuring code in the page): three browser sessions (one Gamer, garage, Gamer, F5, Gamer; two Gamer, live switch to Ultra, F5, Ultra), no hang, no errors. Longest freezes, all while loading: 2.4 s at Gamer, 2.8 s after F5, 2.7 and 4.0 s after F5 into Ultra. There is no run with the old stones to compare them with.
 - Not measured: frame time of any of the three; the gauge cull's picture pair at 2560x1440 is still to come.
+
+## DERIVED GIVES A VERDICT AGAIN, AN AEROPLANE A PROCESS; WALKSKIP IS A LISTED DOOR (16 Dec 2026, REDS, claude/reds-34, gates only)
+- DERIVED walked the whole list in one process and was killed by memory at the eleventh aeroplane on a 16 GB worker: no verdict on
+  hotfixes 183 to 187 (found by A0 · Assist). It now starts itself once per aeroplane. One whose process ends without its own verdict is a
+  FAIL that names it. The rows, the comparisons and the tolerances are unchanged; each aeroplane already had a fresh boot since LOAD-WAIT.
+- 18 shards in run_gates (tools/_shard.js): the whole list is about 3 h on a cloud worker, the longest shard ~1430 s by the cloud times of
+  8 Dec, under the 1800 s cut. The Super Petrel alone is 1319 s. With --jobs=1 the runner does not shard: use --planes list:N then.
+- JOINPARITY: _walkskip_check.js is on the page-door list. It boots the page itself with the Cub's file as its autosave, so the aeroplane
+  comes in through the page's own load chain. The other three rows (the metal Cessna twice, the twin floatplane) stay red.
+- Box: DERIVED on list:7, 24 and 12 PASS (12: 902 s, peak 5.2 GB); a child starved of memory = FAIL, NO VERDICT; a shard with no aeroplane
+  passes. JOINPARITY FAIL 3 (was 4). The whole list on hotfix 187 (d3951ddab): jobs reds-derived187-1 to -4, results in lanes/REDS.md.
