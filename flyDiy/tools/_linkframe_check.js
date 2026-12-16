@@ -40,6 +40,8 @@
 //   node tools/_linkframe_check.js --one      -> the fixed page only (no control: a quick look)
 //   EACH PAGE IN A PROCESS OF ITS OWN (PARTS below; 16 Dec: five whole pages in one process were killed for memory, exit 137, before the
 //   controls): the plain run starts them one after the other, and a part that dies or leaves out its last line FAILS the gate.
+//  15  A PICTURE TAKEN BETWEEN TWO FRAMES (the room's reflection cube, the floor's contact print) goes without no draw; 15b CONTROL, the
+//      guard on between the frames too: the same count sees them
 //   node tools/_linkframe_check.js --part=main|night|lift|liftctl|stuck|oldctl  -> that part alone
 //   node tools/_linkframe_check.js --night    -> row 8's page alone;  --query=lightslots=0  -> the fixed page with one more switch
 'use strict';
@@ -209,7 +211,7 @@ async function nightRun() {
     ok(two === true, '8 the world at night: the lamp pool armed or not, the craft\'s share stays 2,1 and the counts are two-valued (day / day + the pool)', N ? JSON.stringify(N) : 'no world scene'); }
   if (on('lift') || on('liftctl')) { const { lift } = require('./_lift_probe.js'), T = async (q, only) => { try { return await lift({ query: q, liftOnly: !!only }); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
     const sum = a => (a || []).reduce((x, y) => x + y, 0);
-    if (on('lift')) { const A = await T(XQ), b = A.boot;
+    let LA = null; if (on('lift')) { const A = LA = await T(XQ), b = A.boot;
     ok(b.ok && b.last3.length === 3 && b.first30.length === 30 && sum(b.last3) + sum(b.first30) === 0 && !(A.lift && A.lift.over), '11 nothing is missing when the garage\'s screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met', JSON.stringify(b) + ', the wait ' + JSON.stringify(A.lift));
     // 12: what may still appear late after a lift, by name and with its count of draws (A0, 16 Dec: the list is in the HANDOVER; anything
     //     else fails). None is the aeroplane, the floor or the door. Counted 26, 3, 34 and 2 in the model (400 ms a link, 4 threads)
@@ -220,6 +222,12 @@ async function nightRun() {
     const fm = step('the roll-out').film || [], lost = fm.reduce((a, q) => a + q.held, 0);
     ok(step('the roll-out').anim === 'played' && fm.length > 100 && lost === 0, '13 the roll-out\'s film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)', step('the roll-out').anim + ', frames ' + fm.length + ', left out ' + lost);
     }
+    // 15: A BAKE IS DRAWN ONCE AND KEPT (16 Dec): the room's reflection cube, the floor's contact print, the warm-ups between two frames go
+    //     without nothing - the guard is for the frame on the screen. Before: 903 casters out of each face of the boot's cube, all 234 of the print
+    const bk = X => (X.baked || []).map(q => q.n + ' x' + q.renders + ': ' + q.held).join('; ');
+    if (on('lift')) ok(LA.boot.ok && Array.isArray(LA.baked) && !LA.baked.length, '15 no draw is left out of a picture taken between two frames (the reflection cube, the floor\'s print)', bk(LA) || 'none');
+    if (on('liftctl')) { let D; try { D = await lift({ query: XQ, liftOnly: true, always: true }); } catch (e) { D = { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; }
+      ok(D.boot.ok && (D.baked || []).some(q => q.held > 500), '15b CONTROL, the guard on between the frames too: the same count sees the draws left out', bk(D) || JSON.stringify(D.boot)); }
     if (on('liftctl')) { const C = await T('liftwait=0', true), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
   if (on('stuck')) { const { lift } = require('./_lift_probe.js'), T = async more => { try { return await lift(Object.assign({ liftOnly: true, stuck: true, preset: 'retro' }, more)); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
     const A = await T({}), a = A.lift || {}, C = await T({ nolimit: true }), c = C.lift || {}, say = X => JSON.stringify({ lift: X.lift, stuck: X.stuck, up: X.boot && { ok: X.boot.ok, why: X.boot.why, screenMs: X.boot.screenMs } });
