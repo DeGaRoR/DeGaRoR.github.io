@@ -1,0 +1,39 @@
+pl-evenwait-1 (* Perf Lead). Each side ALONE (20 s with no node process first): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=<14 gates>. cand = 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9 (claude/perf-evenwait-1); base = 931c6fcf7f55d3e4f253a46564fea0f2c744e492 (master, hotfix 191), EVENWAIT dropped there (ENV: not on that tree). Built files are left uncommitted and never pushed. Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT.
+sha256 tools/flight_core.js (built, uncommitted): cand 4ed2ad72ea2bdf18  base 
+
+##### (1) cand (3ecaed0b6): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=EVENWAIT,PACE,PACECADENCE,STEADY20,POSEBACK,POSEHIDDEN,SIMWORKER,SIMWORKER-PAGE,SIMWORKER-EDGES,FLIGHTREC,RECDIVERGE,GFX,UISMOKE,COMMITHYGIENE (12:07:33)
+##### (1) cand exit 1 (13:05:03)
+
+GATE             | cand 3ecaed0b6                               | base 931c6fcf7
+EVENWAIT         | PASS                                         | ENV (not on this tree; dropped)
+PACE             | PASS                                         | -
+PACECADENCE      | PASS                                         | -
+STEADY20         | PASS                                         | -
+POSEBACK         | PASS                                         | -
+POSEHIDDEN       | PASS                                         | -
+SIMWORKER        | PASS                                         | -
+SIMWORKER-PAGE   | PASS                                         | -
+SIMWORKER-EDGES  | FAIL (2)                                     | -
+FLIGHTREC        | FAIL                                         | -
+RECDIVERGE       | PASS                                         | -
+GFX              | PASS                                         | -
+UISMOKE          | PASS                                         | -
+COMMITHYGIENE    | PASS                                         | -
+
+== FAIL rows word for word, cand:
+--- SIMWORKER-EDGES: FAIL (2)
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+--- FLIGHTREC: FAIL
+  PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+  FAIL   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+  FAIL   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+  FAIL   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+  FAIL   app.js: the six laps in the loop - missing other, world, scene, hud, mirror, render
+
+== FAIL rows word for word, base:
+
+OOM kills (dmesg, all tonight):
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
