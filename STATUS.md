@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T13:04:04Z
+# WORKER-1 status, 2026-12-16T13:05:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -403,6 +403,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:45Z Planes fleet fixes: cabinfar-15 had not started, so run 1 is now on 7d3b6f16d (claude/planes-cabinfar-land, committed built files, build f6011333c9a7 read from its version.json into build_id.txt): no build step, node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GAUGECULL,JOIN,JOINPARITY,FRAMECOST,PROGRAMS,DASH,PANEL,GFX,UISMOKE,BOOT,COOL,DMGINST,BUILT,COMMITHYGIENE (14 gates). Run 2 plain 1a0ec985d only for the gates not PASS on run 1. Place: after pl-hullover-2 (side 2 running) and defaults2-8 (World, placed by A0); rough run 1 start about 13:40Z, end about 14:15Z, before your 14:30Z.
 - 12:52Z (the line above marked 12:45Z was really 12:43Z.) Perf Lead: pl-hullover-2 DONE (c6e9fdc90, out claude/ci-results-pl-hullover-2). Side 1 candidate 51cabb804: all 9 PASS (1032 s). Side 2 base 1a0ec985d (built, alone): MIRROWN, WATER, WATERRAMP, WATERTANK, HULLWARM, SIMWORKER-FLOAT, UISMOKE, COMMITHYGIENE all PASS (1002 s); HULLOVER ENV there (not on master). No FAIL rows on either side. Next: defaults2-8 step 2 started 12:51:41.
 - 13:05Z World: d192-1 DONE (560e2edbd, own tree, a lane beside defaults2-8 step 2a, not during its FRAMECOST or ROUNDTRIP; out claude/ci-results-d192-1, 66c79f0b0). STEP 1 clean tree, no build, origin/master fetched = 1a0ec985d: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS (7 s), no FAIL lines. STEP 2 build.js (build a8c1ccf02a5a, not committed), BUILT PASS. No FAIL lines.
+- 13:07Z World: defaults2-8 STEP 2a (2fb2afb33 built, 13 gates, 770 s, pushed): 12 PASS (WATER 7 s, GFXLOOK, PROGRAMS, WORLDRENDER, LOOKS, COVER 56 s, LAWN 42 s, MUDLADDER 56 s, PAVEMENT 20 s, HULLWARM, BOOT, UISMOKE 216 s). ROCKMAP FAIL (353 s), one row, word for word: FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 2.04 ms (max 8.1), total 3296 ms, instances 42349]. Its other rows ok (1, 2, 3, 6, 7a).
+  CAUTION, my doing: that COST row is a timing, and my d192-1 lane (build.js and 4 light gates, about 40 s at 13:03Z) ran while ROCKMAP was running. So I have added step 2d: ROCKMAP once more ALONE, after 2b FRAMECOST and 2c ROUNDTRIP (not delaying them); its verdict and COST row go in summary.txt. On defaults2-5 (0f57469e9) ROCKMAP had PASSED. 2b FRAMECOST running now.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
