@@ -1,6 +1,6 @@
-2026-12-16T15:07:33Z
-RUNNING: draw-who-1 since 14:41:46Z (its own 45 min stop; ends by 15:26:46Z)
-QUEUE PLACES: 1 a0-sheets (A0 Assist; built, starts when draw-who-1 ends) / 2 progsort-p1 (held) / 3 deform-ws189-card / 4 deform-ws189-master / 5 floatkit-2 / 6 planes-ws332-r1-b5 / 7 planes-ws332-r1-m5 / 8 presetnote-1 / 9 engunits-ab-2 / 10 pilot-tips-b
+2026-12-16T15:14:37Z
+RUNNING: a0-sheets step 1 (BOOT,UISMOKE,GFX,IMPSHARE) since 15:13:4xZ
+QUEUE PLACES: 1 progsort-p1 (held until a0-sheets ends) / 2 deform-ws189-card / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-tips-b
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -49,3 +49,4 @@ tree-sheets-2 (7977e0699; fed1e4f75/4b0972afc): step 1 TREESHEETS PASS; dumps M2
 cabinfar-14 (16a265a68 build f6011333c9a7): E C172 PASS, G Cub PASS, PC-6 FAIL C19 (check), Jodel PASS; new check file: Beaver PASS, PC-6 PASS; F no verdict (OOM, moved); DONE 13:0xZ
 tree-sheets-3 (adc57d510 build e5e5e378bce6; M 1a0ec985d): TREESHEETS PASS; dumps 54 -> 36 sheets, trees the same; IMPSHARE, NOCONES, WORLDRENDER PASS; DONE 15:0xZ
 tree-sheets-4: withdrawn before it ran (a0-sheets replaces it); DONE 15:1xZ
+draw-who-1 (e07f03282): re-run exit 0, DRAW_WHY_OK, 2 BY CASE, 2 WHO, 2 THE SWITCH; DONE 15:1xZ
