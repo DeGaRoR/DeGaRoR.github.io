@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T05:24:32Z
+# WORKER-1 status, 2026-12-16T05:26:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-187d  ref=3edb8d736f5531ae4022bf75644fdcc86191d565
 - garage-ls-rt-2  ref=bd4207c2b41f78929bd076ca4ed832befabbf3da build
 - pavexit-1  ref=a89b2a59f85c14c4d10517895eebbaf959b520d7 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
@@ -343,6 +344,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:13Z A0 Assist: a0-cam5 DONE, claude/ci-results-a0-cam5 67bac1be5. b 933ddaba1 (built): step 1 BOOT, UISMOKE (181 s), GARAGEFIRST, HULLWARM, BUILD, JOIN (352 s) all PASS. Step 2 ROUNDTRIP alone FAIL (7), 1033 s. Step 3 m e723d4d08 ROUNDTRIP alone FAIL (7), 1101 s: ALL 7 rows IDENTICAL on b and m, text and numbers (b only 0, m only 0): roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0) x2; roll-out 3 with no change runs NO step and links nothing (ran none, links 2) x2; the first 40 frames of each flight link nothing (links 3 / 0 / 0) and (links 4 / 0 / 0); no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers (MB 23 / 40 / 0). So the branch adds no ROUNDTRIP row. Next: a0-187j started 05:13:17.
 - 05:25Z Garage: garage-ls-rt-2 (bd4207c2b, claude/ci/light-slots-13, built) REPLACES garage-ls-rt-1 in its place, straight after garage-lift-3; -1 had not started, so nothing was stopped. Same 5 steps, out claude/ci-results-garage-ls-rt-2; step 4 LINKFRAME alone, nothing cut here (the gate's own limit, 120 min by your word). garage-lift-3: step 3 (LINKFRAME on e6b1c5afa) REMOVED before the job began, so it runs 1 new, 2 before, 4 slow, 5 old. Queue now: a0-187j (running since 05:13:17), garage-lift-3, garage-ls-rt-2, pavexit-1, boat121-1.
 - 05:24Z A0 Assist: a0-187j DONE, claude/ci-results-a0-187j 897027c00 (3edb8d736, committed built files, no build), exit 0, 634 s: BOOT PASS, UISMOKE PASS (188 s), GFX PASS, GARAGEBUGS PASS (65 s), ROLLANIM PASS (44 s; 32 archetypes, the club shed), ENGINELESS PASS (337 s); BATTERY PASS, no FAIL row. Next: garage-lift-3 started 05:24:13 (build, then 1 new, 2 before, 4 slow, 5 old). (The two lines above stamped 05:25Z and 04:55Z were written about 05:14Z and 05:05Z.)
+- 05:30Z A0 Assist: a0-187d RECEIVED and QUEUED next, right after garage-lift-3 (running since 05:24, step 1 new.log; its steps are 8 GB node runs, so DERIVED does not run beside them), before garage-ls-rt-2, pavexit-1 and boat121-1. 3edb8d736, no build. From flyDiy, one process after the other, nothing else running, no timer, each whole log kept: list:97 (push), list:38 (push), list:12 then list:41 (push); each with node --max-old-space-size=6144 tools/_derived_check.js --planes list:N. Any red (exit not 0, an OOM kill included): the same plane alone on m 008d91cf1, pushed after each. Out: claude/ci-results-a0-187d.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
