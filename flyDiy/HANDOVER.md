@@ -322342,3 +322342,15 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
 - Cloud, WORKER-5, on 259a9552f (without mirover and matsite): SIMDIVERGE, FLIGHTREC, EDBUGS, HISTORY, SAVE, JOIN, COWL, ENGID, ENGDRAWN, BOOT, GARAGEFIRST PASS; ENGUNITS whole PASS, 49 of 49 planes byte-identical. PARTS red with the same 2 rows as hotfix 187. FRAMECOST 16 rows. UISMOKE was red for the stand-in repaired in 188.
 - Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
 - Not measured: mirover's gain at w15, and its picture at a seaplane dock.
+
+## THREE GATES PUT RIGHT: SHEDSHADOW, HOUSEWORKER, WORLDRENDER (16 Dec 2026, REDS, claude/reds-35, gates only)
+- SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
+  and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the
+  old rows are read on the panes gamer and ultra build (0.90), same limits. Cloud and box: PASS.
+- HOUSEWORKER, red on a race: the parked aeroplanes register their obstacles on the premises' tick, and nothing ticks the world in the
+  shed. The gate now gives those ticks. Its own tag on the finishes' materials made userData a circle, which the tick's material
+  signature walked for ever: the tag is a Symbol now. Cloud: PASS, every row, no aeroplane pending.
+- WORLDRENDER, red in about 2 runs of 5 ("impostor instances 49697 != canopy instances 48690"): it counted the meshes as they are
+  made and stopped after 60 frames, at times inside a chunk, whose impostor mesh is made first (render_world.js buildGen). Nothing
+  of a chunk joins the scene before its last slice, so the player misses no tree. The gate now streams to the planting's end, no
+  tolerance, and holds on every frame that a chunk's impostor mesh enters the scene with all its trees.
