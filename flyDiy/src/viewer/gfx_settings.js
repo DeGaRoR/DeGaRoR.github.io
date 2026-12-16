@@ -56,11 +56,20 @@
         { v: 60, label: '60', why: 'capped at 60 fps' },
         { v: 30, label: '30', why: 'capped at 30 fps: every frame the same length, two physics steps each - the even frame, the default on every preset but ultra' },
         { v: 'off', label: 'uncapped', why: 'every refresh of the screen drawn (a 144 Hz screen draws up to 144)' } ] },
+    // STEADY-20 (the user, 14 Dec): under the 30 cap, a machine that misses most refreshes (33 / 50 / 33 / 50 ms - a judder at
+    // 22-24 fps) runs an even 20 instead, and tries 30 again (app.js FLYDIY_PACE, STEADY-20). `free`: not the picture's
+    { k: 'steady', label: 'steady 20', free: true, steps: [
+        { v: 'on',  label: 'on', why: 'at the 30 cap, when most frames miss 33 ms for 10 s, every frame is held to 50 ms (an even 20) instead of 33 / 50 by turns; 30 is tried again after 10 s, doubling to 5 min - the default' },
+        { v: 'off', label: 'off', why: 'the 30 cap stays: frames that miss 33 ms show at 50, the others at 33' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
         { v: 'msaa', label: 'smooth', why: '8x MSAA' },
-        { v: 'full', label: 'smoothest', why: '8x MSAA and a 1.25x supersample - the dearest frame' } ] },
+        { v: 'full', label: 'smoothest', why: '8x MSAA and a 1.25x supersample - the dearest frame' },
+        // AA-AUTO (G4181; the user 15 Dec ~11:50: "yes, 4x auto on gamer at 5K, keep 8x selectable"): gamer's own step. 8x on a screen up to
+        // 2560 x 1440 pixels, 4x above it (AA_AUTO_PX: 3440 x 1440, 4K, 5120 x 1440) - at 5120 x 1440 4x is 3.9 ms of GPU less in flight
+        // (RTX 3080, tw_ski, 15 Dec ABBA: 47.6 -> 43.7 ms), in the shed 0.1. 'smooth' picked stays 8x on any screen (a custom mix)
+        { v: 'auto', label: 'auto', why: '8x MSAA on a screen up to 2560 x 1440 pixels, 4x above it (ultrawide, 4K, 5K: about 4 ms less a frame at 5120 x 1440) - gamer\u2019s default; pick smooth for 8x on any screen' } ] },
     // THE RENDER SCALE (PERF 2026-09-23): the scene drawn at a fraction of the screen's pixels and enlarged
     // (aa_resolve.js, bicubic). The frame is fill-bound: on the 3080 the default preset is 16-23 ms at 1080p
     // and 38-50 ms at 5120x1440 - the pixels, not the content, decide the frame rate on a big screen.
@@ -222,6 +231,11 @@
         { v: 'x1', label: 'fine', why: 'a bumpy strip drawn on rows 0.3 m along and 5 cm across: the drawn ground within about a centimetre of what the wheels feel - RELOADS the page' },
         { v: 'x2', label: 'medium', why: 'rows 0.6 m x 10 cm: fewer triangles on a bumpy strip, the drawn ground within about 2 cm of the felt - RELOADS the page' },
         { v: 'x4', label: 'light', why: 'rows 0.75 m x 20 cm (along no wider than on a plain strip): fewer still, within about 5 cm of the felt (the smallest bumps soften to the eye; the wheels feel them all) - RELOADS the page' } ] },
+    // TREE-CAP (A0 15 Dec): its own row, so a custom set's 'far' forest is never pulled in against the player's choice
+    // unseen - 'auto' (every preset) keeps the bands row's budget (CAPS), 'off' draws the row's edges whatever the forest
+    { k: 'treecap', label: 'tree budget', free: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'the forest detail edges come in only where the trees around you would go past the budget (a dense forest edge, a wide screen); everywhere else the forest detail row is drawn as set' },
+        { v: 'off', label: 'off', why: 'the forest detail row is drawn as set everywhere, however many trees stand near you (a dense forest edge on the far row can cost the frame several times over)' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -241,6 +255,28 @@
         { v: 0.5, label: '×0.5', why: 'half of ' + what }, { v: 0.75, label: '×0.75', why: 'three quarters of ' + what },
         { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
         { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
+    // GRASS-TRIO (the user, 15 Dec: a tenth of the tufts, each card three times as wide, "not stretching the image, but having another clump
+    // duplicated next to the original one"): how many tufts carry the field's grass, near and far alike (cover_ring.js `sparse`): fewer, each
+    // card wearing several whole clumps side by side, as tall, over the same ground to the same distance. The default on every
+    // preset that draws tufts (Current, Gamer, Ultra); 'fine' is the carpet as before, and the only one the far grass row below still thins
+    { k: 'fieldSparse', label: 'grass tufts', free: true, def: 0.1, steps: [
+        { v: 1, label: 'fine', why: 'the full carpet of fine tufts, as before' },
+        { v: 0.25, label: 'wide', why: 'a quarter of the tufts, several clumps of grass on each card' },
+        { v: 0.1, label: 'widest', why: 'a tenth of the tufts, several clumps of grass on each card' } ] },
+    // (the user, 15 Dec, from the stills of today's grass, three clumps and seven: "3 clumps") - the same cards and triangles either way
+    { k: 'fieldClumps', label: 'clumps per card', free: true, def: 3, steps: [
+        { v: 3, label: 'three', why: 'three clumps side by side on each wide grass card: the single blades stand out (nothing moves with fine grass tufts)' },
+        { v: 7, label: 'seven', why: 'four more clumps behind the three: fuller grass, closer to the full carpet (nothing moves with fine grass tufts)' } ] },
+    // FIELD-WIDE (WS-341 F1, the user 14 Dec: "combine our grass ... make them wider to save some perf without looking more bare"): beyond
+    // 20 m the grass field keeps fewer tufts, each wider, over the same ground (cover_ring.js wideK; ?fieldwide= a rig over the row)
+    // THE DEFAULT IS x0.35 (the user, 15 Dec, from the S4 stills: "yes, 35% as default on all three ... don't reduce the distance") - every
+    // preset that draws tufts (Current, Gamer, Ultra); the reach and the height cut are the cover row's, untouched; 'full' is as before
+    // (GRASS-TRIO: with 'grass tufts' under 'fine' the whole field is already that wide, and this row moves nothing)
+    { k: 'fieldWide', label: 'far grass', free: true, def: 0.35, steps: [
+        { v: 1, label: 'full', why: 'every grass tuft out to the field’s reach, as before' },
+        { v: 0.5, label: 'wider ×0.5', why: 'beyond 20 m half the tufts, each wider, over the same ground (full by 45 m)' },
+        { v: 0.35, label: 'wider ×0.35', why: 'beyond 20 m about a third of the tufts, each wider, over the same ground (full by 45 m)' },
+        { v: 0.2, label: 'wider ×0.2', why: 'beyond 20 m a fifth of the tufts, each wider still, over the same ground (full by 45 m)' } ] },
     // ROCKS-NEW (rocks-1; the user 9 Dec via A0: "the new rocks ... as graphics options (old / new), so the user can swap and measure")
     { k: 'rockLook', label: 'rock style', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
@@ -259,6 +295,15 @@
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
+    // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
+    // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
+    // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
+    // the preset's own on potato / laptop; the player's pick always wins
+    { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -353,7 +398,13 @@
   // 15 to 45 m - and the L0/L1 window (-5..25 m) overlapped it: the "dotted transition sprite" the user saw in almost
   // every view. 12 m keeps the seam (the partition refreshes every window/3 m, render_world lodMove) and shows it
   // only on the trees that really stand at an edge.
-  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
+  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };
+  // TREE-CAP (A0 15 Dec, the user's 5K log): the most triangles each near rung may carry around the eye - L0, L1, and the
+  // last rung before the impostors - past which render_world pulls that rung's edge in (TREE_LOD.cap; 0 = no cap). The
+  // rows' edges stay the most a tree gets. 'far' at a forest-edge strip (-1614, -7910), density 128, node census: 18.3 M
+  // dealt -> 8.2 M, the edges 60/270/270 -> 60/147/193 (never under the 'mid' row's 50/120/120 there); 'mid' only bites
+  // past its own worst seen (HOME taxi at density 160: 1.82 / 2.66 M); near / minimum: none
+  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
   const SHADOWS = { off: { on: false, map: 1024, far: false }, near: { on: true, map: 2048, far: false, world: false },   // near: map 2048 = the craft's 1024 (G655)
                     full: { on: true, map: 2048, far: true }, ultra: { on: true, map: 4096, far: true } };
 
@@ -393,7 +444,7 @@
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     retro:   Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
     current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
-    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'msaa',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -448,8 +499,11 @@
     // garage in 120.5 s - the flown bake 38.5 s (+31.3 s again at the roll-out for a second build): retro flies the live aeroplane
     // (no bake: the stand +2-3 ms of render CPU on the box, the taxi at the 30 cap - HANDOVER G1529). townBoot stays 4000: at 1500
     // the houses not built under the screen streamed in during the taxi (0.3 builds a frame, 217-250 ms hitches - measured)
-    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    // THE GARAGE LADDER (the user 14 Dec, via A0: "new hangar windows look ok"): retro and current take the shed's plain
+    // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
+    // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
+    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
     gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
     ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
   };
@@ -468,7 +522,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 15, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -531,6 +585,9 @@
       // pv 13 -> 14 (AFB39, A0 10 Dec): a saved far strips 'full' was the old default (every save writes the free rows), not a pick -
       // it takes 'auto' once; a saved 'coarse' is the player's and stays, and so does a 'full' picked from now on
       if (v && !(v.pv >= 14)) { if (v.pavlod === 'full') v.pavlod = 'auto'; v.pv = 14; }
+      // pv 14 -> 15 (AA-AUTO, the user 15 Dec): a player ON gamer had 'smooth' as gamer's default, not a pick - it takes 'auto' once;
+      // a custom mix's 'smooth' is the player's and stays, and so does 'smooth' picked from now on (that makes the mix custom)
+      if (v && !(v.pv >= 15)) { if (v.preset === 'gamer' && v.aa === 'msaa') v.aa = 'auto'; v.pv = 15; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -561,15 +618,43 @@
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
-  const budget = () => Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
   // BUMP-DETAIL (WS-298): the rung by the preset (A0 14 Dec, the user's OK: today's on gamer and ultra, twice as wide on current, four times on
   // retro, laptop and the phone - potato); a custom mix takes its build's. BOOT_BUMPS: the rung this load's strips are built with
   const BUMPS_OF = { ultra: 'x1', gamer: 'x1', current: 'x2', retro: 'x4', potato: 'x4', laptop: 'x4' }, BUMPS_K = { x1: 1, x2: 2, x4: 4 };
   const bumpsRung = () => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
     return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
   let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
+  // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
+  // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
+  // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
+  // A card whose name says 3 GB or less (welcome.js vramGB; ?vram=N for a test) takes the small card's levers - the 512 sheet and
+  // the 2048 decal atlas, what laptop / potato already build - UNDER THE 'far trees' ROW'S auto only (VRAM-3b, the user 14 Dec: an
+  // option, not forced): 1024 / 512 picked are the player's on any card and preset; resolution, AA, shadows and every row stay theirs
+  const SMALL_CARD = { impTile: 64, aeroAtlas: 2048 };
+  const cardGB = () => { try { const q = /[?&]vram=(\d{1,2})(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return +q[1];
+    const E = W.WELCOME && W.WELCOME.env; return E && typeof W.WELCOME.vramGB === 'function' ? W.WELCOME.vramGB(E.gpu) : 0; } catch (e) { return 0; } };
+  let BOOT_FT = null;   // VRAM-3b: the 'far trees' row this load's forest was built with (the first budget() - render_world's, at load)
+  const budget = () => {
+    const b = Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
+    const gb = cardGB(), ft = S.farTrees || 'auto';
+    if (gb > 0 && gb <= 3) b.card = gb;
+    if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '1024') b.impTile = 128;
+    else if (ft === '512') b.impTile = 64;
+    b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
+    return b;
+  };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  // AA-AUTO (the user 15 Dec): 'auto' is 8x up to 2560 x 1440 drawing-buffer pixels, 4x above (the scene target's samples at 5K
+  // were 88 % of the frame at tw_ski); the drawing buffer from aa_resolve (app.js sizes it), else the window's x the pixel ratio
+  const AA_AUTO_PX = 2560 * 1440;
+  const aaPx = () => { const A = W.FLYDIY_AA; if (A && typeof A.canvasPx === 'function') { const n = +A.canvasPx(); if (n > 1) return n; }
+    const r = +W.devicePixelRatio || 1; return (+W.innerWidth || 0) * (+W.innerHeight || 0) * r * r; };
+  const aaTier = () => S.aa === 'auto' ? (aaPx() > AA_AUTO_PX ? 'msaa4' : 'msaa') : S.aa;
+  // (a window moved to another screen, or resized across the line: 'auto' re-resolved once the canvas has its new size)
+  { let rzT = 0; if (W.addEventListener && typeof setTimeout === 'function') W.addEventListener('resize', () => { if (S.aa !== 'auto') return; clearTimeout(rzT);
+      rzT = setTimeout(() => { try { if (aaTier() !== applied.aa) apply(); } catch (e) {} }, 500); }); }
   // which preset the current options ARE, or 'custom'
   const presetOf = () => {
     for (const p in PRESETS) if (OPTIONS.every(o => o.free || PRESETS[p][o.k] === S[o.k])) return p;
@@ -594,6 +679,7 @@
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
+    if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
     // live when the preset changes in the shed (three re-keys the material when transmission crosses 0)
     { const H = typeof W.FLYDIY_SHED === 'function' ? W.FLYDIY_SHED() : null, g = H && H.mats && H.mats.glass;
@@ -604,7 +690,7 @@
     // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
     // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
     // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
-    const KF = { bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
+    const KF = { bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, wide: S.fieldWide, sparse: S.fieldSparse, clumps: S.fieldClumps, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
     const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
     const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
     if (cov && cov.set && KS && applied.cover !== covKey) {
@@ -642,7 +728,7 @@
     // PROP-VIEW (WS-301; A0 14 Dec: the kit must answer the scenery row): the town kit's yard props - a kind's reach is k x its size
     // (full: every row to the cook's propFar, where the camera looks; lean 150 x, low 50 x - a 1.4 m bin to ~210 / ~70 m)
     if (PR && PR.setPropK && applied.propK !== S.scenery) { PR.setPropK({ full: Infinity, lean: 150, low: 50 }[S.scenery] || Infinity); applied.propK = S.scenery; }
-    if (AA && AA.setTier && applied.aa !== S.aa) { AA.setTier(S.aa); applied.aa = S.aa; }
+    { const t = aaTier(); if (AA && AA.setTier && applied.aa !== t) { AA.setTier(t); applied.aa = t; } }   // AA-AUTO: 'auto' resolved by the screen's pixels
     { const cap = budget().msaa; const want = cap == null ? null : cap;   // G1524: the budget's sample cap
       if (AA && AA.setMsaaCap && (applied.msaa === undefined ? want != null : applied.msaa !== want)) { AA.setMsaaCap(want); applied.msaa = want; } }   // (a budget without a cap never calls it)
     if (AA && AA.setScale && applied.scale !== S.scale) {
@@ -660,6 +746,8 @@
       applied.density = S.density;
     }
     if (W.TREE_LOD && applied.bands !== S.bands) { W.TREE_LOD.set(BANDS[S.bands]); if (W.TREE_LOD.fade) W.TREE_LOD.fade(FADE[S.bands]); applied.bands = S.bands; }
+    { const ck = S.bands + '|' + (S.treecap || 'auto');   // TREE-CAP: the bands row's budget, or none when the player turned it off
+      if (W.TREE_LOD && W.TREE_LOD.cap && applied.treecap !== ck) { W.TREE_LOD.cap(S.treecap === 'off' ? [0, 0, 0] : (CAPS[S.bands] || [0, 0, 0])); applied.treecap = ck; } }
     if (rig && world && world.sun && applied.shadows !== S.shadows) {
       const sh = SHADOWS[S.shadows];
       // castShadow off/on is what changes the light's shadow count and
@@ -763,6 +851,8 @@
   const reloadCheck = ks => {
     // the aircraft skin (planeMat) and the rocks' picture (rockTex) are decided when their materials are made: reload when
     // the row and what this load built differ (BOOT_MAT), never under a ?planemat= / ?rockcliff= rig
+    // VRAM-3b: the far trees' sheets are sized when the forest is built - reload when the row and what this load built differ
+    if (ks.includes('farTrees') && W.location && BOOT_FT != null && BOOT_FT !== (S.farTrees || 'auto')) { W.location.reload(); return; }
     if (ks.some(k => k === 'planeMat' || k === 'rockTex') && W.location && (BOOT_MAT.planeMat !== S.planeMat && !/[?&]planemat=/.test(W.location.search || '') ||
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
@@ -808,6 +898,7 @@
     const med = f[f.length >> 1], p90 = f[Math.floor(f.length * 0.9)];
     let pace = '';
     if (PC && PC.state) { const st = PC.state(); if (!st.legacy) pace = ' · ' + (st.mode === 'auto' ? 'auto, holding ' + st.cap : st.mode === 'off' ? 'uncapped' : 'capped at ' + st.cap) + (st.cap ? ' fps' : '')
+      + (st.steady && st.steady.cap ? ' · held to a steady 20 (the 30 missed - a fallback; tries 30 again in ' + st.steady.holdUpS + ' s)' : '')   // STEADY-20: said, never hidden
       // G612: the step-debt guard - the game's time slower than the wall's (the solver cannot keep up)
       + (st.dilation != null && st.dilation < 0.97 ? ' · the game at ' + Math.round(100 * st.dilation) + ' % speed' : ''); }
     // G620: A FREEZE IS KEPT, and said: the history holds every interval (it dropped any of 250 ms or more, so a
@@ -823,9 +914,9 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -900,6 +991,11 @@
   // no timer, no reading.
   if (!('own' in S)) S.own = false;           // (keys in S before load(): load() reads back only the keys S has)
   if (!('hw' in S)) S.hw = null;
+  // HW-FLIGHT (A0 14 Dec, the user's GTX 1060 log: retro -> potato at 900 s, 12 fps ON THE RUNWAY, put up a 67 s settings
+  // screen mid-flight): THE STEP NEVER PUTS UP A SCREEN IN FLIGHT. A step measured on the ground (the stand, the taxi, a
+  // landing) is RECORDED here and applied at the next garage (the shed's first tick) or roll-out screen (applyPending), with
+  // the quiet note; the aeroplane flying keeps its preset. Saved, so a reload in between still applies it in the garage
+  if (!('hwPending' in S)) S.hwPending = null;
   const HW = (() => {
     const ORDER = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];   // GATE GFX holds welcome.js's ORDER to the presets
     const P = { FLOOR_FPS: 15, WIN_MS: 8000, SETTLE_MS: 5000, TICK_MS: 1000, MIN_FRAMES: 12, READINGS: 2 };
@@ -992,7 +1088,7 @@
       el.hidden = false;
       clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, L.reload ? 30000 : 15000);
     }
-    function step(to, r) {
+    function step(to, r, applied) {
       const from = S.preset;
       const L = { from, to, kind: r.kind, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
                   workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, gpu: gpuName(), at: new Date().toISOString(), t: Math.round(performance.now()) };
@@ -1000,7 +1096,9 @@
       // (POTATO-DEEP's list: shedGlass and the msaa cap are live, town reloads by its own rule)
       { const BT = ['mipSkip', 'townBoot', 'parked', 'forestK', 'impTile', 'aeroAtlas', 'flownBake', 'islandHalf', 'islandColour', 'patchTolPx', 'cabinFar', 'shedLamps'], a = BUDGETS[S.build] || {}, b = BUDGETS[to] || {};
         const ch = BT.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])); if (ch.length) L.reload = ch; }
-      st.stepped.push(r.kind); st.last = L;
+      if (applied) L.applied = applied;      // (HW-FLIGHT: measured in flight, applied here)
+      if (st.stepped.indexOf(r.kind) < 0) st.stepped.push(r.kind);
+      st.last = L;
       set('preset', to);                     // (saved, applied, logged as a 'gfx' event - S.own untouched: not the player's pick)
       S.hw = L; save();
       try { W.localStorage.setItem('flydiy.hwclass', JSON.stringify(L)); } catch (e) {}
@@ -1009,10 +1107,21 @@
       if (typeof W.FLYDIY_SETTLE === 'function') W.FLYDIY_SETTLE('preset');   // the new programs under the settings screen
       st.since = 0;
     }
+    // HW-FLIGHT: the step measured in flight, applied now (the garage, or the roll-out screen: app.js may call it there) -
+    // unless the player chose since (a pick in the menu, a custom mix: never lowered) or the preset already moved off its 'from'
+    function applyPending(where) {
+      const Pd = S.hwPending;
+      if (!Pd) return null;
+      S.hwPending = null; save();
+      if (explicit() || S.preset !== Pd.from || !PRESETS[Pd.to]) return null;
+      step(Pd.to, { kind: Pd.kind, fps: Pd.fps, medMs: Pd.medMs, gpuMs: Pd.gpuMs == null ? NaN : Pd.gpuMs, workMs: Pd.workMs == null ? NaN : Pd.workMs }, where || 'garage');
+      return st.last;
+    }
     function tick() {
       st.ticks++;
       if (st.held) { st.kind = null; return; }   // (the self-test holds it: its variants are not the player's frame)
       const k = kindNow(), t = performance.now();
+      if (k === 'shed' && S.hwPending) applyPending('garage');
       if (k !== st.kind) { st.kind = k; st.since = t; st.below = 0; return; }
       if (!k || !st.since || t - st.since < P.SETTLE_MS + P.WIN_MS) return;
       // the SHED with the player's hands on the editor (a slider dragged, a click, the wheel) in the window: the frames are the
@@ -1024,7 +1133,17 @@
       // G1997b THE PLATEAU (A0, the laptop's ?diag: its card changed state mid-run, ~3x): a step needs TWO readings running under the
       // floor in the same state - one slow window (a clock ramp, a transient) is not a machine's class
       st.below = d.to ? (st.below || 0) + 1 : 0;
-      if (d.to && st.below >= P.READINGS) { st.below = 0; step(d.to, r); }
+      if (d.to && st.below >= P.READINGS) {
+        st.below = 0;
+        if (k === 'shed') step(d.to, r);
+        else {                                // HW-FLIGHT: in flight, recorded only - no preset change, no screen
+          st.stepped.push(k);
+          S.hwPending = { to: d.to, from: S.preset, kind: k, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
+                          workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, at: new Date().toISOString() };
+          save();
+          if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('hwstep-pending', null, S.hwPending);
+        }
+      }
       else st.since = t - P.SETTLE_MS;       // (judged: the next reading is a fresh window, WIN_MS on)
     }
     function start() {
@@ -1033,7 +1152,7 @@
       if (st.on && !st.iv && typeof setInterval === 'function') st.iv = setInterval(tick, P.TICK_MS);
     }
     return {
-      P, ORDER, decide, measure, start, tick, explicit, offWhy,
+      P, ORDER, decide, measure, start, tick, explicit, offWhy, applyPending, pending: () => S.hwPending || null,
       reveal: () => { st.kind = null; st.since = 0; },
       hold: on => { st.held = !!on; return st.held; },   // diag.js (?diag) holds it while it measures   // (app.js flRevealStart: the flight's first frames are not a reading)
       last: () => S.hw || null,
@@ -1062,8 +1181,8 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat'] },
-    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
@@ -1283,6 +1402,7 @@
   W.GFX = {
     OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
+    aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
