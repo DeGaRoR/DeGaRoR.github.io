@@ -1,0 +1,5 @@
+job: pl-fcbis-7 (Perf Lead): FRAMECOST on four older refs, oldest first, each ALONE (light lane closed for the whole job), 20 s quiet first, each in a worktree of its own (removed after), nothing committed
+CMD (each): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST
+node: v22.23.5; cpus: 4; mem 15 GiB no swap
+start: 2026-12-16T16:29:55Z
+50d13c493 in /workspace/wt-pl-fcbis-7-1: start 2026-12-16T16:30:35Z
