@@ -1,0 +1,7 @@
+job: a0-191p (* A0 Assist, ~09:45Z, a0- job: started at once in the light lane beside the heavy job deform-bfin-master and the light step running then)
+sha b: b77882efe7b0f3802d71c22a9e60dcd7b64333cf (claude/ready/pilot-landing-way-1)
+m: 4b0972afcdbc05887bcd76fa905bb1e9a0c620af (master, hotfix 189)
+no build (built files committed); full git history (not shallow)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap
+start: 2026-12-16T09:45:08Z
+cmd b (flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE,BOOT,UISMOKE,SIMWORKER,SIMWORKER-START,ONEWAYLAND
