@@ -1,0 +1,9 @@
+job: planes-pilot-sheet-1
+sha: a70703ffdd67cf806efe206243e10c15ade78053
+start: 2026-12-16T08:49:37Z
+end: 2026-12-16T08:52:18Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root) node flyDiy/tools/plane_shot.js --build flyDiy/builds/cub_2026-09-20_corrected.json --out /workspace/out-planes-pilot-sheet-1/ci/planes-pilot-sheet-1/sheet --views s --probe flyDiy/tools/_scratch_pilot_sheet.js --probe-out --probe-secs 1500 --secs 3600

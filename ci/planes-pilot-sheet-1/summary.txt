@@ -1,0 +1,9 @@
+planes-pilot-sheet-1 @ a70703ffdd67cf806efe206243e10c15ade78053 - WORKER-4 (SwiftShader, headless Chromium)
+shot.log exit code: 0
+probe files: ['cub_2026-09-20_corrected_probe.json']
+ch20: tris [49867, 24933, 12467, 4987], pctPixelsOver24 {'50 %': 0.16, '25 %': 0.44, '10 %': 1.68} -> ch20.png
+ch01: tris [42818, 21408, 10860, 4562], pctPixelsOver24 {'50 %': 0, '25 %': 0, '10 %': 0} -> ch01.png
+ch02: tris [53460, 27648, 16948, 10614], pctPixelsOver24 {'50 %': 0.15, '25 %': 0.42, '10 %': 1.35} -> ch02.png
+ch22: tris [54961, 28513, 17507, 11073], pctPixelsOver24 {'50 %': 0.23, '25 %': 0.57, '10 %': 2.04} -> ch22.png
+ch42: tris [50187, 26081, 16373, 10585], pctPixelsOver24 {'50 %': 0.14, '25 %': 0.42, '10 %': 1.56} -> ch42.png
+remy: tris [35196, 17732, 10130, 5564], pctPixelsOver24 {'50 %': 0.2, '25 %': 0.65, '10 %': 2.31} -> remy.png
