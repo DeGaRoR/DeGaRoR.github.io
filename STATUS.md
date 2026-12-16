@@ -1,5 +1,5 @@
-2026-12-16T02:03:46Z
-RUNNING: RUNNING: defaults-g2 since 02:03Z (batch 1: GFX ROCKMAP PROGRAMS BOOT WORLDRENDER) + pilot-t42f-td shard 1 (light, node; paused during FRAMECOST)
+2026-12-16T02:08:39Z
+RUNNING: RUNNING: defaults-g2 FRAMECOST (branch, then train 185 677718585) since 02:08Z (batch 1 all PASS, pushed); pilot-t42f-td shard 1 PAUSED while FRAMECOST runs
 QUEUE PLACES: QUEUE PLACES: 1 engunits-e0-4 / 2 gaugecull-b5 b2+counts / 3 gaugecull-m5 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 pilot-ls4-tow2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
