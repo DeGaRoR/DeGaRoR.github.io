@@ -1,0 +1,3 @@
+CIRC chinook_2026-09-21_corrected.json > w17 wind 8/250: time t 1200 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.3 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+   turns left: out / in of the circle, least height, nearest: 
+   touch null, {} yields 103 breaks 0 prop false | go-around [terrain under the approach (attempt 1)] | DOWNWIND 135 > BASE 205 > FINAL 247 > GOAROUND 363 > CROSSWIND 423 > DOWNWIND 620 > BASE 825 > FINAL 1035

@@ -1,0 +1,3 @@
+CIRC jodel > w17 wind 8/250: BROKEN a tail member broke t 337 | no circle | NEAREST ground or tree 1000000000 m (null), half span 4.2 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+   turns left: out / in of the circle, least height, nearest: 
+   touch null, {} yields 0 breaks 16 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 135 > BASE 191 > FINAL 234 > GOAROUND 334

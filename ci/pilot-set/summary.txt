@@ -1,4 +1,4 @@
-pilot-set (* Pilot): step 2: planes
+pilot-set (* Pilot): step 3: live
 1244ffb74 = 1244ffb74db146a62cc8869ce15a74d84c1f6b40 (fix 2 on 191), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed: steps 1 (trace) and 2 (planes)
 8a1e055f1 = 8a1e055f112916a1332dc87b85d0d7289ea4e66a (live 190), built in /workspace/wt-freight (exit 0), never committed: step 3 (live)
 each: from flyDiy/, bash tools/_p_set.sh <what> (three flights at a time by itself; one log a flight in pset_<what>/, and its ALL.txt); the steps one after the other
@@ -6,6 +6,7 @@ no gate: a BROKEN line is a result, not a failure. A flight running over 25 min 
 
 step 1 (trace, in /workspace/wtfix at 1244ffb74): exit 0, 476 s; trace done
 step 2 (planes, in /workspace/wtfix at 1244ffb74): exit 0, 762 s; planes done
+step 3 (live, in /workspace/wt-freight at 8a1e055f1): exit 0, 1638 s; live done
 
 == pset_trace/ALL.txt:
   CIRC jodel > w11 wind 0/0: STOPPED t 323 | R 120 planned clear 41 m | NEAREST ground or tree 43 m (t 268, 16 m to the side, 40 m below, 0 turns left), half span 4.2 | WAY IN nearest 366 m (t 132, 72 m to the side, 359 m below, 172 m from the centre) | least height 49 | fastest 24 m/s
@@ -54,3 +55,48 @@ step 2 (planes, in /workspace/wtfix at 1244ffb74): exit 0, 762 s; planes done
     rufus_w11_8-250.log:    touch 1.66 m/s across 1 %, {"off":0,"sink":1.51,"on":true,"left":192} yields 0 breaks 0 prop false | bowl bowl-final [670 m out, 68 m over Cabin Lake Meadow - the short final, committed] slope slop
     rufus_w17_8-250.log:    touch 1.01 m/s across 4 %, {"off":2.2,"sink":0.45,"on":true,"left":123} yields 0 breaks 0 prop true | bowl bowl-final [491 m out, 54 m over Barely A Strip - the short final, committed] slope slope-
     stol_w17_8-250.log:    touch 3.18 m/s across 35 %, {"off":0.1,"sink":-2.65,"on":true,"left":30} yields 0 breaks 0 prop false | strip-short bowl bowl-final [452 m out, 51 m over Barely A Strip - the short final, committed
+
+== pset_live/ALL.txt:
+  CIRC beaver > w11 wind 8/250: BROKEN the airframe crushed (5.1 kJ of plastic work) t 350 | no circle | NEAREST ground or tree 1000000000 m (null), half span 7.3 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 606 breaks 0 prop false | strip-short | ENROUTE 0 > DOWNWIND 92 > BASE 206 > FINAL 255
+  CIRC beaver > w17 wind 8/250: BROKEN an impact of 10 g t 615 | no circle | NEAREST ground or tree 1000000000 m (null), half span 7.3 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 0 breaks 0 prop false | strip-short go-around [terrain under the approach (attempt 1)] strip-short go-around [terrain under the approach (attempt 2)] strip-short | DOWNWIND 329 > BASE 357 > FINAL 428 > GOAROUND 443 > CROSSWIND 460 > DOWNWIND 500 > BASE 528 > FINAL 599
+  CIRC c172 > w17 wind 8/250: BROKEN a fus member broke t 327 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.5 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 51 breaks 2 prop true | strip-short go-around [unstabilised approach at 89 m: slow 22.8 m/s for 28.4 (attempt 1)] | ENROUTE 0 > DOWNWIND 65 > BASE 197 > FINAL 261 > GOAROUND 285
+  CIRC chinook_2026-09-21_corrected.json > w11 wind 8/250: BROKEN a fus member broke t 306 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.3 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 150 breaks 2 prop false |  | ENROUTE 0 > DOWNWIND 100 > BASE 209 > FINAL 233
+  CIRC chinook_2026-09-21_corrected.json > w17 wind 8/250: time t 1200 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.3 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 103 breaks 0 prop false | go-around [terrain under the approach (attempt 1)] | DOWNWIND 135 > BASE 205 > FINAL 247 > GOAROUND 363 > CROSSWIND 423 > DOWNWIND 620 > BASE 825 > FINAL 1035
+  CIRC cub > w11 wind 8/250: BROKEN a fus member broke t 375 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.4 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 716 breaks 2 prop true | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 103 > BASE 213 > FINAL 238 > GOAROUND 375
+  CIRC cub > w17 wind 8/250: time t 1200 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.4 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 0 breaks 0 prop true | go-around [terrain under the approach (attempt 1)] go-around [terrain under the approach (attempt 2)] committed-unstable [unstabilised (slow 5.8 m/s for 18.7) but committed - landing it] | DOWNWIND 466 > BASE 571 > FINAL 617 > GOAROUND 678 > CROSSWIND 726 > DOWNWIND 748 > BASE 854 > FINAL 901
+  CIRC jodel > w11 wind 8/250: BROKEN a tail member broke t 315 | no circle | NEAREST ground or tree 1000000000 m (null), half span 4.2 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 0 breaks 16 prop true | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 95 > BASE 207 > FINAL 233 > GOAROUND 315
+  CIRC jodel > w17 wind 8/250: BROKEN a tail member broke t 337 | no circle | NEAREST ground or tree 1000000000 m (null), half span 4.2 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 0 breaks 16 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 135 > BASE 191 > FINAL 234 > GOAROUND 334
+  CIRC rufus_2026-10-18_certified.json > w11 wind 8/250: BROKEN a fus member broke t 369 | no circle | NEAREST ground or tree 1000000000 m (null), half span 4.9 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 217 breaks 1 prop true |  | ENROUTE 0 > DOWNWIND 92 > BASE 290 > FINAL 354
+  CIRC rufus_2026-10-18_certified.json > w17 wind 8/250: time t 1200 | no circle | NEAREST ground or tree 1000000000 m (null), half span 4.9 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 0 breaks 0 prop true | go-around [terrain under the approach (attempt 1)] go-around [terrain under the approach (attempt 2)] committed-unstable [unstabilised (slow 4.5 m/s for 16.7) but committed - landing it] | DOWNWIND 387 > BASE 447 > FINAL 510 > GOAROUND 561 > CROSSWIND 585 > DOWNWIND 609 > BASE 669 > FINAL 733
+  CIRC stol > w11 wind 8/250: BROKEN a wing member broke t 336 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.5 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 319 breaks 1 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 88 > BASE 205 > FINAL 248 > GOAROUND 335
+  CIRC stol > w11 wind 8/70: BROKEN a wing member broke t 374 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.5 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 501 breaks 1 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 90 > BASE 237 > FINAL 305 > GOAROUND 374
+  CIRC stol > w17 wind 8/250: BROKEN an impact of 10 g t 627 | no circle | NEAREST ground or tree 1000000000 m (null), half span 5.5 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+     touch null, {} yields 515 breaks 0 prop false | strip-short slope-power go-around [unstabilised approach at 88 m: 44 m off the centreline (attempt 1)] strip-short go-around [terrain under the approach (attempt 2)] strip-short committed-unstable [unstabilised (slow 23.1 m/s for 26.2) but committed - landing it] | DOWNWIND 332 > BASE 365 > FINAL 432 > GOAROUND 446 > CROSSWIND 470 > DOWNWIND 509 > BASE 541 > FINAL 607
+  flight logs: 14; the last line of each:
+    beaver_w11_8-250.log:    touch null, {} yields 606 breaks 0 prop false | strip-short | ENROUTE 0 > DOWNWIND 92 > BASE 206 > FINAL 255
+    beaver_w17_8-250.log:    touch null, {} yields 0 breaks 0 prop false | strip-short go-around [terrain under the approach (attempt 1)] strip-short go-around [terrain under the approach (attempt 2)] strip-short | DOWNWIND 32
+    c172_w17_8-250.log:    touch null, {} yields 51 breaks 2 prop true | strip-short go-around [unstabilised approach at 89 m: slow 22.8 m/s for 28.4 (attempt 1)] | ENROUTE 0 > DOWNWIND 65 > BASE 197 > FINAL 261 > GOAROUND 2
+    chinook_w11_8-250.log:    touch null, {} yields 150 breaks 2 prop false |  | ENROUTE 0 > DOWNWIND 100 > BASE 209 > FINAL 233
+    chinook_w17_8-250.log:    touch null, {} yields 103 breaks 0 prop false | go-around [terrain under the approach (attempt 1)] | DOWNWIND 135 > BASE 205 > FINAL 247 > GOAROUND 363 > CROSSWIND 423 > DOWNWIND 620 > BASE 825 > F
+    cub_w11_8-250.log:    touch null, {} yields 716 breaks 2 prop true | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 103 > BASE 213 > FINAL 238 > GOAROUND 375
+    cub_w17_8-250.log:    touch null, {} yields 0 breaks 0 prop true | go-around [terrain under the approach (attempt 1)] go-around [terrain under the approach (attempt 2)] committed-unstable [unstabilised (slow 5.8 m/s for
+    jodel_w11_8-250.log:    touch null, {} yields 0 breaks 16 prop true | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 95 > BASE 207 > FINAL 233 > GOAROUND 315
+    jodel_w17_8-250.log:    touch null, {} yields 0 breaks 16 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 135 > BASE 191 > FINAL 234 > GOAROUND 334
+    rufus_w11_8-250.log:    touch null, {} yields 217 breaks 1 prop true |  | ENROUTE 0 > DOWNWIND 92 > BASE 290 > FINAL 354
+    rufus_w17_8-250.log:    touch null, {} yields 0 breaks 0 prop true | go-around [terrain under the approach (attempt 1)] go-around [terrain under the approach (attempt 2)] committed-unstable [unstabilised (slow 4.5 m/s for
+    stol_w11_8-250.log:    touch null, {} yields 319 breaks 1 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 88 > BASE 205 > FINAL 248 > GOAROUND 335
+    stol_w11_8-70.log:    touch null, {} yields 501 breaks 1 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 90 > BASE 237 > FINAL 305 > GOAROUND 374
+    stol_w17_8-250.log:    touch null, {} yields 515 breaks 0 prop false | strip-short slope-power go-around [unstabilised approach at 88 m: 44 m off the centreline (attempt 1)] strip-short go-around [terrain under the appro

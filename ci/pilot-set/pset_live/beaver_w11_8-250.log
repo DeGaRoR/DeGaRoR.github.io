@@ -1,0 +1,3 @@
+CIRC beaver > w11 wind 8/250: BROKEN the airframe crushed (5.1 kJ of plastic work) t 350 | no circle | NEAREST ground or tree 1000000000 m (null), half span 7.3 | WAY IN nearest 1000000000 m () | least height 1000000000 | fastest 0 m/s
+   turns left: out / in of the circle, least height, nearest: 
+   touch null, {} yields 606 breaks 0 prop false | strip-short | ENROUTE 0 > DOWNWIND 92 > BASE 206 > FINAL 255

@@ -1,2 +1,3 @@
 step 1 (trace, in /workspace/wtfix at 1244ffb74): exit 0, 476 s; trace done
 step 2 (planes, in /workspace/wtfix at 1244ffb74): exit 0, 762 s; planes done
+step 3 (live, in /workspace/wt-freight at 8a1e055f1): exit 0, 1638 s; live done
