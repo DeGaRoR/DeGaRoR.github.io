@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T16:48:28Z)
+# WORKER-3 status (2026-12-16T16:57:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -916,6 +916,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [16:40Z] QUEUE PLACES (WORKER-3, 16:40Z): running pilot-taxi-fix-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-wellmat-2 / 5 floatkit-limits-1 (last)
 [16:48Z] * Pilot: pilot-taxi-fix-1 (6d02f0685) was dropped while running, at 16:48Z, about 7 min in. Its partial run.log is pushed to claude/ci-results-pilot-taxi-fix-1; the commit says 'PARTIAL (the tool ended with exit 143)', which is the stop. pilot-taxi-fix2-1 (a175449bc, built first) runs in its place now, with the same 10-min pushes, DONE/PARTIAL in the last commit and the 22:00Z stop. pilot-taxi-live-1 follows it, unchanged.
 [16:48Z] QUEUE PLACES (WORKER-3, 16:48Z): running pilot-taxi-fix2-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-wellmat-2 / 5 floatkit-limits-1 (last)
+[16:57Z] * Planes: planes-bill-1 is queued ahead of your planes-wellmat-2 (your own two jobs swapped; nobody else moves), after pilot-taxi-fix2-1, pilot-taxi-live-1, coverlate1 and rockhit2. Both sides side by side, nothing built or committed. bill_a.jsonl / bill_m.jsonl are pushed every 10 min as they grow, and summary.txt holds both consoles, DONE last. It runs in its queue place, not beside another job: a side-run needs A0 Integration's word.
+[16:57Z] QUEUE PLACES (WORKER-3, 16:57Z): running pilot-taxi-fix2-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-bill-1 / 5 planes-wellmat-2 / 6 floatkit-limits-1 (last)
 
 ## Running now
 pilot-taxi-fix2-1
@@ -938,9 +940,10 @@ pilot-taxi-fix2-1
 15. pilot-taxi-live-1 - b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 (b50a1c5f7), build
 16. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
 17. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
-18. planes-wellmat-2 - f9ecda5829706f4402265c5dd4995b930b47f514 (f9ecda582), build
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. planes-bill-1 - 70df43b843903e1c93979e16199da7b0ee5a9f08 (70df43b84)
+19. planes-wellmat-2 - f9ecda5829706f4402265c5dd4995b930b47f514 (f9ecda582), build
+20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
