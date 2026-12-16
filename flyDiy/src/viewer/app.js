@@ -5342,10 +5342,28 @@
       DPROF.ring.push([+(sim ? sim.t : 0).toFixed(2), +c[0].toFixed(1), +c[1].toFixed(1), +c[2].toFixed(1), +c[3].toFixed(1), +c[4].toFixed(1), +c[5].toFixed(1), DPROF.wcur]);
       if (DPROF.ring.length > 900) DPROF.ring.shift(); }
     c.fill(0); DPROF.wcur = 0; }
+  // POSE-HOLD (16 Dec, map reds: GATE SIMWORKER-EDGES' "Computed radius is NaN"): THE DRAWN AEROPLANE KEEPS ITS LAST SOUND
+  // POSE. A solver that broke down leaves positions that are not numbers (or past any map: 1e7 m, which a float32 buffer
+  // squares to Infinity); posed, they went into the group's matrix, and the break's layers released wreck parts cut from
+  // them - and some kept them: after the card's Fly the pilot's arms and four rigs stayed lost (an eased state never leaves a
+  // NaN). The world and the eye already held (cgFinite, G2630). Nothing is hidden: the flight ends 'sim-diverged' and the
+  // recorder's 'diverged' event says what broke (endFlight). One pass over the nodes a frame; FLYDIY_NANGUARD_OFF: the old page
+  const POSE_MAX = 1e7;
+  const poseLast = { t: null, v: null };              // the last sound frame of the flight: its time, the CG's speed (the recorder's line)
+  function poseSound() {
+    const p = sim && sim.p;
+    if (!p || window.FLYDIY_NANGUARD_OFF) return true;
+    for (let i = 0; i < p.length; i++) { const x = p[i]; if (!(x > -POSE_MAX && x < POSE_MAX)) return false; }   // (a NaN fails both)
+    // (...and the speed: a break shows there first, a frame before the positions - what is posed off it would keep the NaN,
+    // and the recorder's line would lose the last sound speed)
+    if (!inGarage && typeof sim.cgVel === 'function') { const c = sim.cgVel(), v = Math.hypot(c[0], c[1], c[2]); if (!Number.isFinite(v)) return false; poseLast.t = sim.t; poseLast.v = v; }
+    return true;
+  }
   function poseModel(catchUp) {
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
+    if (!poseSound()) return;                           // POSE-HOLD
     if (!inGarage && !model.restBaked) restBake();      // G2750: the first flight frame, before its pose writes
     // G179: THE POSE IS PINNED TO THE STRUCTURE. `cg` here is sim.bodyOrigin()
     // — the firewall ring, the datum the axes are already taken from — not
@@ -10883,7 +10901,7 @@
           const ni = (i / 3) | 0, nd = def && def.nodes && def.nodes[ni]; return { field: name, i, node: ni, axis: i % 3, tag: nd ? nd.tag || null : null }; } return null; };
         let fault = null; try { fault = sim && typeof sim.fault === 'function' ? sim.fault() : null; } catch (e) {}
         const meta = (genSpec && genSpec.meta) || {};
-        FRc.event('diverged', null, { t: sim ? +sim.t : null, name: meta.name || (def && def.params && def.params.name) || null, reg: meta.reg || null, key: curKey || null,
+        FRc.event('diverged', null, { t: sim ? +sim.t : null, step: sim ? Math.round(sim.t * 60) : null, lastT: poseLast.t, lastV: poseLast.v == null ? null : +poseLast.v.toFixed(2), name: meta.name || (def && def.params && def.params.name) || null, reg: meta.reg || null, key: curKey || null,
           fault: fault ? Object.assign({}, fault, { tag: def && def.nodes && def.nodes[fault.node] ? def.nodes[fault.node].tag || null : null }) : null,
           firstNaN: (sim && (first(sim.p, 'p') || first(sim.v, 'v'))) || null, simw: !!(SIMW && SIMW.live && SIMW.live()),
           from: typeof fromId === 'string' ? fromId : null, spawn: typeof spawnId === 'string' ? spawnId : null });
@@ -10903,6 +10921,7 @@
   // G179.2: the live model too, so a session can ask WHICH vertices follow
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
   window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
+                          readings: () => (CK ? CK.readings : null),            // POSE-HOLD: the cockpit's instruments, for GATE SIMDIVERGE
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
                           garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
                           world: () => world,                                   // W2: the world that booted (an island, or the analytic one)
@@ -19697,7 +19716,8 @@
     if (instOn && instOn.netto) {
       const sk = apSheet();
       if (sk && sk.sinkAt) {
-        const raw = o.vs + sk.sinkAt(o.V || 0);
+        let raw = o.vs + sk.sinkAt(o.V || 0);
+        if (!Number.isFinite(raw)) raw = nettoF;      // POSE-HOLD: a broken solver's number never enters the filter (it kept it)
         nettoF += (raw - nettoF) * Math.min(1, (1 / 60) / 3 * 3);
         nettoRing[nettoI = (nettoI + 1) % nettoRing.length] = raw;
         let m = 0; for (const q of nettoRing) m += q;
