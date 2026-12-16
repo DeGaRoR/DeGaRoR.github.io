@@ -1,0 +1,70 @@
+===== 2026-12-16T08:18:56Z 79dcde033 (flyDiy/) node tools/_wip/cars_study.js . study.json
+car_junk r50 0.568  r25 0.429  r10 0.429  r07 0.429  r05 0.19  slab25 0.429  slab10 0.429
+car_fiat r50 0.541  r25 0.295  r10 0.149  r07 0.189  r05 0.12  slab25 0.217  slab10 0.189
+car_hudson r50 0.537  r25 0.26  r10 0.126  r07 0.126  r05 0.073  slab25 0.261  slab10 0.154
+car_multicab r50 0.788  r25 0.788  r10 0.788  r07 0.788  r05 0.674  slab25 0.788  slab10 0.788
+car_crashed r50 0.628  r25 0.392  r10 0.326  r07 0.337  r05 0.321  slab25 0.375  slab10 0.337
+car_buick r50 0.523  r25 0.303  r10 0.272  r07 0.272  r05 0.272  slab25 0.386  slab10 0.376
+car_kcar r50 0.469  r25 0.268  r10 0.196  r07 0.177  r05 0.167  slab25 0.215  slab10 0.202
+truck_fire r50 0.678  r25 0.663  r10 0.483  r07 0.511  r05 0.461  slab25 0.664  slab10 0.619
+truck_fire_small r50 0.668  r25 0.443  r10 0.413  r07 0.389  r05 0.387  slab25 0.522  slab10 0.478
+auto_semi_tarp r50 0.514  r25 0.26  r10 0.191  r07 0.139  r05 0.092  slab25 0.472  slab10 0.466
+auto_semi_box r50 0.643  r25 0.289  r10 0.139  r07 0.138  r05 0.099  slab25 0.539  slab10 0.539
+auto_truck_canvas r50 0.575  r25 0.291  r10 0.16  r07 0.155  r05 0.151  slab25 0.558  slab10 0.558
+auto_boxtruck_white r50 0.518  r25 0.263  r10 0.144  r07 0.08  r05 0.105  slab25 0.291  slab10 0.286
+auto_boxtruck_stripe r50 0.524  r25 0.263  r10 0.107  r07 0.075  r05 0.068  slab25 0.412  slab10 0.412
+auto_boxtruck_reefer r50 0.556  r25 0.271  r10 0.145  r07 0.133  r05 0.124  slab25 0.244  slab10 0.23
+auto_flatbed_cabover r50 0.478  r25 0.301  r10 0.14  r07 0.123  r05 0.073  slab25 0.473  slab10 0.365
+auto_flatbed_unimog r50 0.643  r25 0.298  r10 0.177  r07 0.178  r05 0.177  slab25 0.539  slab10 0.514
+auto_flatbed_gazelle r50 0.51  r25 0.259  r10 0.251  r07 0.224  r05 0.208  slab25 0.457  slab10 0.443
+auto_bus_city r50 0.675  r25 0.299  r10 0.121  r07 0.09  r05 0.065  slab25 0.398  slab10 0.398
+auto_minibus_yellow r50 0.529  r25 0.253  r10 0.11  r07 0.076  r05 0.056  slab25 0.601  slab10 0.601
+auto_van_sprinter r50 0.598  r25 0.304  r10 0.115  r07 0.075  r05 0.065  slab25 0.244  slab10 0.236
+auto_van_econoline r50 0.558  r25 0.297  r10 0.109  r07 0.082  r05 0.063  slab25 0.318  slab10 0.278
+auto_van_connect r50 0.534  r25 0.303  r10 0.123  r07 0.087  r05 0.065  slab25 0.249  slab10 0.21
+auto_pickup_bronze r50 0.578  r25 0.304  r10 0.117  r07 0.103  r05 0.061  slab25 0.477  slab10 0.477
+auto_pickup_white r50 0.58  r25 0.274  r10 0.118  r07 0.094  r05 0.058  slab25 0.51  slab10 0.51
+auto_pickup_red r50 0.558  r25 0.303  r10 0.113  r07 0.102  r05 0.102  slab25 0.42  slab10 0.42
+auto_suv_black_box r50 0.506  r25 0.266  r10 0.162  r07 0.103  r05 0.161  slab25 0.352  slab10 0.343
+auto_suv_black_long r50 0.582  r25 0.275  r10 0.116  r07 0.118  r05 0.108  slab25 0.305  slab10 0.263
+auto_suv_blue r50 0.553  r25 0.27  r10 0.127  r07 0.075  r05 0.057  slab25 0.234  slab10 0.226
+auto_suv_green_niva r50 0.437  r25 0.273  r10 0.203  r07 0.219  r05 0.185  slab25 0.431  slab10 0.382
+auto_police_4x4 r50 0.459  r25 0.253  r10 0.133  r07 0.113  r05 0.116  slab25 0.442  slab10 0.416
+auto_sedan_navy r50 0.553  r25 0.257  r10 0.114  r07 0.084  r05 0.068  slab25 0.302  slab10 0.3
+auto_sedan_red r50 0.504  r25 0.274  r10 0.103  r07 0.077  r05 0.056  slab25 0.221  slab10 0.13
+auto_sedan_white r50 0.622  r25 0.287  r10 0.122  r07 0.122  r05 0.122  slab25 0.273  slab10 0.273
+auto_sedan_silver r50 0.508  r25 0.287  r10 0.156  r07 0.153  r05 0.054  slab25 0.286  slab10 0.286
+auto_sedan_orange r50 0.551  r25 0.301  r10 0.126  r07 0.086  r05 0.063  slab25 0.337  slab10 0.295
+auto_sedan_rusty r50 0.443  r25 0.297  r10 0.115  r07 0.085  r05 0.07  slab25 0.334  slab10 0.331
+auto_estate_maroon r50 0.579  r25 0.261  r10 0.142  r07 0.14  r05 0.132  slab25 0.328  slab10 0.328
+auto_estate_white r50 0.524  r25 0.286  r10 0.115  r07 0.111  r05 0.062  slab25 0.262  slab10 0.154
+auto_coupe_red r50 0.493  r25 0.268  r10 0.109  r07 0.07  r05 0.05  slab25 0.403  slab10 0.403
+auto_coupe_white r50 0.534  r25 0.288  r10 0.115  r07 0.099  r05 0.062  slab25 0.251  slab10 0.136
+auto_rally_pink r50 0.555  r25 0.313  r10 0.134  r07 0.134  r05 0.134  slab25 0.426  slab10 0.426
+auto_hatch_lime r50 0.551  r25 0.307  r10 0.125  r07 0.1  r05 0.06  slab25 0.336  slab10 0.329
+auto_hatch_green r50 0.409  r25 0.279  r10 0.179  r07 0.18  r05 0.056  slab25 0.306  slab10 0.306
+auto_hatch_silver r50 0.594  r25 0.283  r10 0.144  r07 0.143  r05 0.111  slab25 0.338  slab10 0.305
+auto_hatch_red_small r50 0.585  r25 0.247  r10 0.111  r07 0.08  r05 0.053  slab25 0.231  slab10 0.18
+auto_hatch_red r50 0.498  r25 0.299  r10 0.118  r07 0.098  r05 0.061  slab25 0.217  slab10 0.139
+auto_hatch_blue r50 0.521  r25 0.279  r10 0.108  r07 0.102  r05 0.084  slab25 0.242  slab10 0.158
+auto_hatch_green_pale r50 0.621  r25 0.274  r10 0.11  r07 0.078  r05 0.055  slab25 0.219  slab10 0.2
+auto_hatch_silver_kia r50 0.564  r25 0.306  r10 0.107  r07 0.086  r05 0.058  slab25 0.223  slab10 0.167
+auto_micro_white r50 0.471  r25 0.298  r10 0.103  r07 0.066  r05 0.057  slab25 0.427  slab10 0.427
+machine_excavator r50 1.038  r25 0.73  r10 0.597  r07 0.598  r05 0.56  slab25 1.069  slab10 1.015
+machine_backhoe r50 0.703  r25 0.46  r10 0.223  r07 0.263  r05 0.223  slab25 0.522  slab10 0.513
+machine_loader r50 0.601  r25 0.54  r10 0.528  r07 0.535  r05 0.528  slab25 0.722  slab10 0.655
+machine_crane r50 0.777  r25 0.652  r10 0.657  r07 0.573  r05 0.572  slab25 0.885  slab10 0.854
+machine_loader_rusty r50 0.584  r25 0.508  r10 0.476  r07 0.214  r05 0.476  slab25 0.528  slab10 0.476
+machine_skidsteer r50 0.612  r25 0.379  r10 0.192  r07 0.172  r05 0.145  slab25 0.335  slab10 0.285
+tractor_farm r50 0.776  r25 0.668  r10 0.511  r07 0.519  r05 0.498  slab25 0.652  slab10 0.627
+tractor_scan r50 0.623  r25 0.296  r10 0.241  r07 0.103  r05 0.088  slab25 0.413  slab10 0.388
+
+variant | worst of all (model) | median worst | build ms median / max | ns a query median | KB median / max | first push max | missed max
+r50 1.038 machine_excavator | 0.556 | 0.68 129.92 | 71 | 1.2 4.3 | 1.8 | 0
+r25 0.788 car_multicab | 0.295 | 0.88 16.8 | 64 | 3.2 13.6 | 1.18 | 0
+r10 0.788 car_multicab | 0.139 | 2.23 30.62 | 59 | 14.4 74.1 | 1 | 0
+r07 0.788 car_multicab | 0.122 | 3.1 47.08 | 54 | 27.5 149.4 | 0.85 | 0
+r05 0.674 car_multicab | 0.099 | 5.49 83.03 | 54 | 51.1 283 | 0.93 | 0
+slab25 1.069 machine_excavator | 0.375 | 6.91 88.57 | 124 | 14.7 30.3 | 1.03 | 0
+slab10 1.015 machine_excavator | 0.343 | 7.41 59.32 | 130 | 35 70.6 | 0.62 | 0
+===== 2026-12-16T08:21:01Z EXIT 0
