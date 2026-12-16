@@ -1,0 +1,58 @@
+names-runways-2 (* World · piers). ref = 814f41d8f94f022b194ddd42e8897f786faa48f2 (claude/names-runways). Step 1 build.js (uncommitted, never pushed); every step runs even when an earlier one is red. Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT.
+(1) build.js build exit: 0: build f402037325ff; build.log in this folder; sha256 flyDiy/tools/flight_core.js (built, uncommitted): 29c518d073231739284d38ee23ac95f05b50dccba1da65591f7cf42f9c7bf8f0
+
+##### (2) ref selftest (814f41d8f): node flyDiy/tools/_names_check.js --selftest (09:59:07)
+##### (2) ref selftest exit 1 (09:59:45)
+
+== (2) _names_check.js --selftest on the ref (expected GREEN):
+  GATE NAMES - 19 real names held out of 301 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save, 32 runways named, 80 texts read for ids, 351 radio takes
+  SELFTEST (each break must go red; the kept case must stay green)
+    selftest: 26 of 27 as they must be
+  GATE NAMES: FAIL
+  ##### (2) ref selftest exit 1 (09:59:45)
+    FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")
+
+== (3) live master 4b0972afc with the ref's _names_check.js copied over (expected RED, rows 'FAIL 7' and 'FAIL 8'):
+
+== (4) node gates on the ref:
+  NAMES          | -
+  AUDIO          | -
+  REALREFS       | -
+  GAMEPREM       | -
+  ACCEPT         | -
+  CONTRACTS      | -
+  MISSIONS       | -
+  MISSIONFEAS    | -
+  MISSIONLIVE    | -
+  STORY          | -
+  STORYPACK      | -
+  ROUTES         | -
+  ECON           | -
+  PROCURE        | -
+  PILOTS         | -
+  DESTTO         | -
+  ROUTE          | -
+  VEHICLE        | -
+  DRIVE-TRIP     | -
+  TOW            | -
+  TRAILER        | -
+  APHONEST       | -
+  FLIGHTQ        | -
+  STARTCHOOSER   | -
+  SIMWORKER      | -
+  STRIPWORKER    | -
+  HISTORY        | -
+  COMMITHYGIENE  | -
+  BUILT          | -
+
+== (5) page on the ref:
+  UISMOKE        | -
+  UISMOKE-PHONE  | -
+  BOOT           | -
+
+== FAIL rows word for word (4, 5):
+
+OOM kills (dmesg, all tonight):
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300

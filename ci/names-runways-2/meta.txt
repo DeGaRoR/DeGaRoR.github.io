@@ -1,0 +1,10 @@
+job: names-runways-2
+ref: 814f41d8f94f022b194ddd42e8897f786faa48f2
+sha: 814f41d8f94f022b194ddd42e8897f786faa48f2
+start: 2026-12-16T09:59:04Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/namesrw2.sh
+out: claude/ci-results-names-runways-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
