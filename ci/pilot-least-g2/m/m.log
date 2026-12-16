@@ -48,3 +48,12 @@
 [run_gates] 2/8 jobs done · running TOUR/0 1411 s, TOUR/1 1411 s, UNIFY/0 738 s, UNIFY/1 496 s
 [run_gates] 2/8 jobs done · running TOUR/0 1441 s, TOUR/1 1441 s, UNIFY/0 768 s, UNIFY/1 526 s
 [run_gates] 4/8 jobs done · running TOUR/0 1471 s, UNIFY/0 798 s, UNIFY/2 27 s, UNIFY/3 17 s
+[run_gates] 4/8 jobs done · running TOUR/0 1501 s, UNIFY/0 828 s, UNIFY/2 57 s, UNIFY/3 47 s
+[run_gates] 4/8 jobs done · running TOUR/0 1531 s, UNIFY/0 858 s, UNIFY/2 87 s, UNIFY/3 77 s
+[run_gates] 4/8 jobs done · running TOUR/0 1561 s, UNIFY/0 888 s, UNIFY/2 117 s, UNIFY/3 107 s
+[run_gates] 4/8 jobs done · running TOUR/0 1591 s, UNIFY/0 919 s, UNIFY/2 147 s, UNIFY/3 137 s
+[run_gates] 4/8 jobs done · running TOUR/0 1621 s, UNIFY/0 949 s, UNIFY/2 177 s, UNIFY/3 167 s
+[run_gates] 4/8 jobs done · running TOUR/0 1652 s, UNIFY/0 979 s, UNIFY/2 207 s, UNIFY/3 197 s
+[run_gates] 4/8 jobs done · running TOUR/0 1682 s, UNIFY/0 1009 s, UNIFY/2 237 s, UNIFY/3 227 s
+[run_gates] 4/8 jobs done · running TOUR/0 1712 s, UNIFY/0 1039 s, UNIFY/2 267 s, UNIFY/3 257 s
+[run_gates] 6/8 jobs done · running TOUR/0 1742 s, UNIFY/3 287 s
