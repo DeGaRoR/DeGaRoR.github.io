@@ -1,7 +1,8 @@
-pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b store:cub
+pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. m store:cub running
 
 build b|0|c727813c3|node tools/build.js (in flyDiy)
 b store:cub|exit 1|c727813c3|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
+m store:cub|running|e0218fdc7|node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
 
 == DESTTO_storecub.log (store:cub alone, directly, repo root, no timer):
     store:cub: 1 failed (162 s)
