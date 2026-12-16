@@ -1,6 +1,6 @@
-2026-12-16T09:33:50Z
-RUNNING: cabinfar-11 _b run (C172, 15dcb180a's check) since 09:33Z; steps 1-2 ended and pushed
-QUEUE PLACES: 1 cabinfar-11 (_b run, then step 3) / 2 tree-sheets-2 steps 2-5 (N fed1e4f75, M 4b0972afc) / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 engunits-ab-1 part 2 / 9 planes-ws332-r1-b5 / 10 planes-ws332-r1-m5 / 11 presetnote-1
+2026-12-16T09:54:33Z
+RUNNING: cabinfar-11 step 3 (five counts) since 09:4xZ; steps 1-2 and the _b run pushed. cabinfar-11 ends ~10:05Z (before 12:00Z)
+QUEUE PLACES: 1 cabinfar-11 (step 3) / 2 pilot-bowl-g1-w5 (TOUR) / 3 tree-sheets-2 steps 2-5 (N fed1e4f75, M 4b0972afc) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -15,6 +15,7 @@ Finished jobs:
 - A0 Integration ~07:50Z: cabinfar-9 first after the running job (tree-sheets-2 step 1, not stopped), then tree-sheets-2 steps 2-4. Fleet fixes: cabinfar-9 -> only its Jodel check (on acbfbfba6); cabinfar-10 held, then replaced by cabinfar-11 (~07:55Z) in the same place: after the Jodel check, before tree-sheets-2 steps 2-4. Step 2 one gate per call, each pushed as it ends.
 - tree-sheets-2 steps 2-4 moved to newer refs (* World · piers ~08:25Z): N fed1e4f75, M master 4b0972afc (hotfix 189); + step 5 (treesheets on N again). Same place: after cabinfar-11. They had not started.
 - cabinfar-11: after step 2, the C172 run with 15dcb180a's check file (_b), and PC-6/Beaver again if their only red was C8 (fleet fixes ~08:40Z).
+- pilot-bowl-g1-w5 (A0 Integration ~09:40Z, needed by 15:30Z): right after cabinfar-11 (on time: it ends ~10:05Z, before 12:00Z), ahead of tree-sheets-2 steps 2-5.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
