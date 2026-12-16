@@ -1,0 +1,11 @@
+job: pose-hold-1
+steps 1-5 sha: acdee2bdd243ec9f968be36d23bb5b1a5cfbfe7f (built here, not committed) -> build.log, step1..5.log
+steps 1b, 2b, 6, 7 sha: 39d454efeb46b7112cdabbe3f5f74435852c595b (claude/pose-hold-wip, master e723d4d08 merged in; built here, not committed) -> build_b.log, step1b/2b/6/7.log
+master (step 7 reds): e723d4d08f6add68e4b7cdf29ae53dd3f74fea77 built here -> build_master.log, step7_master.log
+steps 8, 9 (expected to fail, owner's ask ~03:05Z): a985f241e -> build_step8.log, step8.log; 59445c61d -> build_step9.log, step9.log; each built in its own worktree; then 39d454efe rebuilt (build_b2.log) before 6 and 7
+the ref switch after step 5 was asked by the owner (* World · map reds) ~02:55Z; steps 6 and 7 on acdee2bdd were not run
+start: 2026-12-16T02:36:30Z
+end: 2026-12-16T05:42:00Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+step 7: --no-build (just built) and --verbose (full output) added to the owner's command; every step's output is 2>&1
