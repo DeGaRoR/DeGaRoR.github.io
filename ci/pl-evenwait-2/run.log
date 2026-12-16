@@ -19,3 +19,15 @@ GATE SIMWORKER-EDGES: FAIL (2)
 SIDE 2 base: ENV: EVENWAIT is not on 1a0ec985d's gate list (as Perf Lead said), so it is left out of the --only list there
 20 s quiet: no node/chrome 15:20:48
 SIDE 2 base 1a0ec985d start 15:20:48: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --verbose --only=FLIGHTREC,AUDIO,PACE,PACECADENCE,STEADY20,POSEBACK,SIMWORKER-PAGE,SIMWORKER-EDGES,UISMOKE,COMMITHYGIENE
+SIDE 2 exit 1, 3576 s
+GATE PACECADENCE: PASS
+GATE STEADY20: PASS
+GATE PACE: PASS
+GATE FLIGHTREC: PASS
+GATE AUDIO: PASS
+GATE UISMOKE: PASS
+GATE COMMITHYGIENE: PASS
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+GATE SIMWORKER-PAGE: PASS
+GATE SIMWORKER-EDGES: FAIL (2)
