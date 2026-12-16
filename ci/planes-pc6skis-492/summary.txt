@@ -1,11 +1,11 @@
-planes-pc6skis-492: SKIS in (1 PASS)
+planes-pc6skis-492: SNOWFLY in (1 PASS)
 planes-pc6skis-492 (* Planes): ref b1b71fe5e73516f2b968cc43e9298361dffb2dcc (claude/scratch-pc6skis-492 = f298d4465 + one number in tools/fixtures/test_copies/pc6_skis.json; BUILT)
 each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE>; one log per gate: r_<GATE>.log (raw, the JSON lines kept)
 verdicts from GATE lines only; no GATE line = NO VERDICT
 
 SKISARDENT   1 FAIL (5)
 SKIS         1 PASS
-SNOWFLY      -
+SNOWFLY      1 PASS
 
 == r_SKISARDENT.log: ===== 2026-12-16T17:09:11Z in /workspace/wt (b1b71fe5e): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKISARDENT -> ===== EXIT 1 2026-12-16T17:17:13Z
   FAIL rows, word for word:
@@ -18,6 +18,9 @@ SNOWFLY      -
   JSON lines in the log: 20 (left whole in r_SKISARDENT.log)
 
 == r_SKIS.log: ===== 2026-12-16T17:17:15Z in /workspace/wt (b1b71fe5e): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS -> ===== EXIT 0 2026-12-16T17:21:37Z
+  FAIL rows, word for word:
+
+== r_SNOWFLY.log: ===== 2026-12-16T17:21:40Z in /workspace/wt (b1b71fe5e): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SNOWFLY -> ===== EXIT 0 2026-12-16T17:34:07Z
   FAIL rows, word for word:
 
 PARTIAL
