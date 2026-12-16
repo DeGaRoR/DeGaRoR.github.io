@@ -1,0 +1,9 @@
+job: planes-ws347-tow4
+B sha: 7d24ec203ad58f9a1042ed4dbb4e9a26e45da885 (claude/planes-archaeo-skid)
+M sha: c1d0e0def9b15d6478be9ded99686492009dfd5b
+order: M B B M M B B M, each alone on the machine
+start: 2026-12-16T06:24:55Z
+end: 2026-12-16T07:25:28Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+command: (flyDiy/) node tools/_tow_check.js --shard=0/3
