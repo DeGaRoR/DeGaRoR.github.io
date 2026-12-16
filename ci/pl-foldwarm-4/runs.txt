@@ -3,3 +3,4 @@
 2 cand_gates|exit 1
 3 cand framecost|exit 1
 3 base framecost|exit 1
+DONE

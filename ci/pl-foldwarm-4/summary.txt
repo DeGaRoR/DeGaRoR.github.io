@@ -1,0 +1,71 @@
+pl-foldwarm-4 — WORKER-4 — DONE (Perf Lead). Each side alone, light lane closed, 20 s quiet first; both builds exit 0 (not committed).
+CAND = fa926689a219f15e358eff0bea411bcbdc027e3d (claude/perf-foldwarm-186)   BASE = 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (master hotfix 186)
+Commands: each side (flyDiy/) node tools/build.js && node tools/_roundtrip_check.js --only trips:cub ;
+  CAND only: node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,SHADOWSKY,HWCOV,BOOT,SHEDSHADOW ;
+  each side alone: node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST
+LINKFRAME: left out - it is not a gate id in tools/run_gates.js at either ref (CAND or BASE).
+
+LINKS (as asked, first):
+  first 40 frames:  CAND links 0 / 0 / 0   BASE links 3 / 0 / 0
+    CAND: ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+    BASE: FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  roll-out 3 (no change):  CAND links 1   BASE links 2
+    CAND: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    BASE: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+
+CAND: GATE ROUNDTRIP: FAIL (2)
+BASE: GATE ROUNDTRIP: FAIL (3)
+
+ROWS WITH DIFFERENT VERDICTS (CAND | BASE), each side's full row:
+* the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)
+    CAND ok | BASE FAIL
+    CAND: ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+    BASE: FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+rows only in CAND: 0; rows only in BASE: 0
+
+RED ON BOTH (word for word, CAND then BASE):
+* roll-out 1 after the boot runs NO step and links nothing
+    CAND: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    BASE: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+* roll-out 3 with no change runs NO step and links nothing
+    CAND: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    BASE: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+
+CAND's "made by" lines in the first 40 frames: none. BASE prints 3, whole:
+  BASE: made by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:927:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < SM.render (shadow_near.js:350:71) < sm.render (flight_recorder.js:864:125) [drawing craftShadowFold SkinnedMesh skinned, under craft (2 up), material craftShadowFold MeshBasicMaterial side 0, drawn with no name MeshDepthMaterial side 1]
+  BASE: made by: craftShadowFold: renderer.compile (program_id.js:194:93) < start (shader_warm.js:219:22) < G.settle (shader_warm.js:232:7) < Object.hold (app.js:24551:115)
+  BASE: made by: craftShadowFold: renderer.compile (program_id.js:194:93) < start (shader_warm.js:219:22) < G.settle (shader_warm.js:232:7) < Object.hold (app.js:24551:115)
+
+OTHER GATES (CAND only, cand_gates.log, exit 1):
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE PROGRAMS: PASS
+  GATE SHADOWSKY: PASS
+  GATE SHEDSHADOW: 2 FAIL
+  SHEDSHADOW FAIL rows, word for word:
+    FAIL 9 the glass pass: what no pane shows left out of the transmission target  [0 -> 0 draws (skipped 0, 0 panes, why "no glass")]
+    FAIL 9 the outdoors still drawn into the target (the sky, the field through the door)  [0 draws]
+
+FRAMECOST (each side alone, --jobs=1):
+  CAND: GATE FRAMECOST: FAIL (16)   (exit 1)
+  BASE: GATE FRAMECOST: FAIL (16)   (exit 1)
+  FAIL rows compared by check name (text before " rose"): on both 16, only on CAND 0, only on BASE 0; every number the same on both sides.
+  The 16 rows (identical on both sides, word for word):
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+Full logs: cand_roundtrip.log, base_roundtrip.log, cand_gates.log, cand_framecost.log, base_framecost.log; meta.txt; runs.txt.
