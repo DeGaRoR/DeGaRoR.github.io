@@ -1,13 +1,35 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T11:17:17Z: W=$PWD; O=$W/ci/defaults2-5; mkdir -p $O; echo "STEP 1 $(git rev-parse --short=9 HEAD) no build, start $(date -u +%T): cd flyDiy && node tools/_gfx_check.js"; st=$(date +%s); (cd flyDiy && node tools/_gfx_check.js) > $O/s1_gfx.log 2>&1; e=$?; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE [A-Z0-9_-]+: ' $O/s1_gfx.log | tail -1) | FAIL lines $(grep -cE '^\s*(FAIL|✗)' $O/s1_gfx.log)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T11:17:22Z: W=$PWD; O=$W/ci/defaults2-5; echo "STEP 2 build start $(date -u +%T): node flyDiy/tools/build.js (not committed)"; node flyDiy/tools/build.js > $O/s2_build.log 2>&1 || { echo "STEP 2 build FAILED (s2_build.log)"; exit 2; }; echo "STEP 2 built, start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFXLOOK,WATER,MUDLADDER,SPLAT,ROCKMAP,PROGRAMS,PAVEMENT,WORLDRENDER,LOOKS,COVER,LAWN,HULLWARM,BOOT,UISMOKE"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/pushwatch.sh defaults2-5 "grep -c '^GATE [A-Z0-9_-]*: ' $O/s2_gates.log" ) & PW=$!; (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFXLOOK,WATER,MUDLADDER,SPLAT,ROCKMAP,PROGRAMS,PAVEMENT,WORLDRENDER,LOOKS,COVER,LAWN,HULLWARM,BOOT,UISMOKE) > $O/s2_gates.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; grep -E '^GATE [A-Z0-9_-]+: ' $O/s2_gates.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1; exit $e
+defaults2-5 (World, what ships tonight): 0f57469e9 (claude/preset-defaults-d-w, on hotfix 191). 1 _gfx_check.js, no build (s1_gfx.log). 2 built (node flyDiy/tools/build.js, not committed), the 14 gates --jobs=1 --verbose (s2_gates.log). 3 FRAMECOST (s3_framecost.log) and 4 ROUNDTRIP (s4_roundtrip.log), side by side as World allowed (not timing runs). No GATE line = NO VERDICT.
+
+STEP 1 0f57469e9 no build, start 11:17:17: cd flyDiy && node tools/_gfx_check.js
+STEP 1 exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+STEP 2 build start 11:17:22: node flyDiy/tools/build.js (not committed)
+STEP 2 built, start 11:17:25: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFXLOOK,WATER,MUDLADDER,SPLAT,ROCKMAP,PROGRAMS,PAVEMENT,WORLDRENDER,LOOKS,COVER,LAWN,HULLWARM,BOOT,UISMOKE
+STEP 2 exit 0, 736 s
+STEPS 3 and 4 side by side (World: not timing runs; counts and verdicts) start 11:29:44: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST  |  the same with --only=ROUNDTRIP
+STEP 3 FRAMECOST exit 1, 402 s | GATE FRAMECOST: FAIL (9)
+STEP 4 ROUNDTRIP exit 1, 1119 s | GATE ROUNDTRIP: FAIL (5)
+STEPS 3-4 done 11:48:23, free MB now 15275
+STEP 3 AGAIN, ALONE (side by side, its cessna page was killed: exit null), start 11:48:25: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+STEP 3 AGAIN exit 1, 343 s | GATE FRAMECOST: FAIL (16)
+STEP 4 AGAIN, ALONE (side by side a page was killed or no verdict), start 11:54:11: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+STEP 4 AGAIN exit 1, 1199 s | GATE ROUNDTRIP: FAIL (7)
+
+======== s1_gfx.log: GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+
+-- step 2: s2_gates.log
 GATE HULLWARM: PASS
 GATE UISMOKE: PASS
 GATE BOOT: PASS
 GATE WORLDRENDER: PASS
+GATE PROGRAMS
 GATE PROGRAMS: PASS
+GATE COVER
 GATE COVER: PASS
+GATE LAWN
 GATE LAWN: PASS
+GATE LOOKS
 GATE LOOKS: PASS
 GATE SPLAT: PASS
 GATE WATER: PASS
@@ -15,26 +37,67 @@ GATE GFXLOOK: PASS
 GATE MUDLADDER: PASS
 GATE PAVEMENT: PASS
 GATE ROCKMAP: PASS
-=== CMD 2026-12-16T11:29:44Z: W=$PWD; O=$W/ci/defaults2-5; echo "STEPS 3 and 4 side by side (World: not timing runs; counts and verdicts) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST  |  the same with --only=ROUNDTRIP"; st=$(date +%s); ( (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/s3_framecost.log 2>&1; echo "STEP 3 FRAMECOST exit $?, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/s3_framecost.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1 ) & P3=$!; ( (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP) > $O/s4_roundtrip.log 2>&1; echo "STEP 4 ROUNDTRIP exit $?, $(( $(date +%s) - st )) s | $(grep -E '^GATE ROUNDTRIP: ' $O/s4_roundtrip.log | tail -1)" ) & P4=$!; wait $P3; wait $P4; echo "STEPS 3-4 done $(date -u +%T), free MB now $(free -m | awk '/^Mem/{print $7}')"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1; exit 0
-=== CMD 2026-12-16T11:48:25Z: W=$PWD; O=$W/ci/defaults2-5; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (FRAMECOST alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 3 AGAIN, ALONE (side by side, its cessna page was killed: exit null), start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/s3b_framecost_alone.log 2>&1; e=$?; echo "STEP 3 AGAIN exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/s3b_framecost_alone.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T11:54:11Z: W=$PWD; O=$W/ci/defaults2-5; if grep -qE '^GATE ROUNDTRIP: (PASS|FAIL)' $O/s4_roundtrip.log && ! grep -qE 'exit null|exit code null|SIGKILL' $O/s4_roundtrip.log; then echo "STEP 4 kept: ROUNDTRIP side by side has its verdict and no killed page"; exit 0; fi; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (ROUNDTRIP alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 4 AGAIN, ALONE (side by side a page was killed or no verdict), start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP) > $O/s4b_roundtrip_alone.log 2>&1; e=$?; echo "STEP 4 AGAIN exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ROUNDTRIP: ' $O/s4b_roundtrip_alone.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh defaults2-5 >/dev/null 2>&1; exit $e
+HULLWARM  PASS     0.0 s
+UISMOKE   PASS   178.3 s
+BOOT      PASS     0.0 s
+WORLDRENDER PASS     6.9 s
+PROGRAMS  PASS     4.0 s
+COVER     PASS    45.9 s
+LAWN      PASS    34.2 s
+LOOKS     PASS     6.4 s
+SPLAT     PASS     4.3 s
+WATER     PASS     6.6 s
+GFXLOOK   PASS     0.0 s
+MUDLADDER PASS    51.7 s
+PAVEMENT  PASS    19.3 s
+ROCKMAP   PASS   378.7 s
+BATTERY: PASS
 
-# parsed table (ID STATUS | first failing line)
-HULLWARM PASS (direct)
-UISMOKE PASS (direct)
-BOOT PASS (direct)
-WORLDRENDER PASS (direct)
-PROGRAMS PASS (direct)
-COVER PASS (direct)
-LAWN PASS (direct)
-LOOKS PASS (direct)
-SPLAT PASS (direct)
-WATER PASS (direct)
-GFXLOOK PASS (direct)
-MUDLADDER PASS (direct)
-PAVEMENT PASS (direct)
-ROCKMAP PASS (direct)
-=== CMD exit=0 2026-12-16T11:17:22Z
-=== CMD exit=0 2026-12-16T11:29:44Z
-=== CMD exit=0 2026-12-16T11:48:25Z
-=== CMD exit=1 2026-12-16T11:54:11Z
+======== step 3 FRAMECOST: GATE FRAMECOST: FAIL (9)
+# every FAIL row with its figures
+  FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+
+======== step 4 ROUNDTRIP: GATE ROUNDTRIP: FAIL (5)
+# every FAIL row, word for word
+  FAIL cub: the page booted and made its five trips  (exit null: )
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+======== step 3 AGAIN, ALONE (side by side its cessna page was killed): GATE FRAMECOST: FAIL (16)
+# every FAIL row with its figures
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+======== step 4 AGAIN, ALONE: GATE ROUNDTRIP: FAIL (7)
+# every FAIL row, word for word
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
