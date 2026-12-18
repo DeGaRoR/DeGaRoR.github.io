@@ -369,6 +369,10 @@ console.log('GATE GFX');
     ['AMD Radeon(TM) Graphics', 'laptop'],
     ['Google SwiftShader', 'potato'], ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'potato'],
     ['Apple M2 Pro', 'current'], ['', 'current'], ['Some Future Card 9000', 'current'],
+    // FIREFOX-NAME (WS-382): Firefox names a family by one old model, ", or similar" - an RTX 5060 Ti read as a GTX 600-900
+    ['ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', 'current', 'NVIDIA GeForce GTX 980, or similar'],
+    ['GeForce GTX 980, or similar', 'current'], ['ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar', 'current', 'Radeon R9 200 Series, or similar'],
+    ['ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar', 'laptop'], ['GeForce GTX 480, or similar', 'potato'],
     // LADDER-1 (the user 9 Dec via A0): a laptop part one rung lower than its desktop name; the bench machines (BENCH-MACHINES.md)
     ['ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'current', 'NVIDIA GeForce RTX 4070 Laptop GPU'],
     ['NVIDIA GeForce RTX 3060 Laptop GPU', 'retro'], ['NVIDIA GeForce RTX 4080', 'gamer'],
@@ -401,6 +405,10 @@ console.log('GATE GFX');
   const seen = { 'flydiy.welcome': JSON.stringify({ gpu: 'NVIDIA GeForce RTX 3080', preset: 'ultra' }) };
   ok(D(desk('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)'), seen).screen === 'none', 'remembered per card: the same card (its ANGLE name) is not asked again');
   ok(D(desk('NVIDIA GeForce RTX 4090'), seen).screen === 'welcome', '...a new card is');
+  { const FX = 'ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', was = g => ({ 'flydiy.welcome': JSON.stringify({ gpu: g, preset: 'potato' }) });
+    const a = D(desk(FX, { mem: 0 })), b = D(desk(FX, { mem: 0 }), was('ANGLE (NVIDIA, NVIDIA GeForce GTX 980')), c = D(desk(FX, { mem: 0 }), was(WL.cleanGpu(FX)));
+    ok(a.screen === 'welcome' && a.suggest === 'current' && a.gpu.hidden === true && b.screen === 'welcome' && c.screen === 'none' && !D(desk('NVIDIA GeForce GTX 980')).gpu.hidden,
+       "FIREFOX-NAME: a card hidden behind 'or similar' is the middle and says so; who was given the old answer is asked once more, then never; a real GTX 980 is read as before"); }
   ok(D(desk('NVIDIA GeForce RTX 3080'), { 'flydiy.gfx': '{"preset":"retro"}' }).screen === 'none' && D(desk('NVIDIA GeForce RTX 3080'), { 'flydiy.gfx': '{"preset":"retro"}' }).adopt,
      "the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)");
   ok(D(desk('NVIDIA GeForce RTX 3080'), {}, '?gfx=potato').screen === 'none', '?gfx= skips it');

@@ -322677,3 +322677,12 @@ The user, 18 Dec: "The loading screens aren't OK yet, and the phone interface is
 - git revert of 72ca00452 (BUILDERS-HANDBOOK-1) on 200: src/viewer/handbook/, media/handbook/, tools/handbook/, GATE HANDBOOK, the build's handbook block and css, boot.js onShow/onHide, body.html #bootHb, MEDIA's BARE_DIRS line. The loading screen is 198's again. The sections above (BUILDERS-HANDBOOK-1, HOTFIX 199) are history.
 - The work is kept whole on claude/ready/builders-handbook-1 (and in 72ca00452). Before it comes back: the phone (stuck on the loading screen), each chapter's pictures loaded before its animation starts (no empty plane), the user's tests.
 - PLANELISTS: its red since 199 (tools/handbook/cub_*.json) leaves with the files.
+
+## HOTFIX 202: FIREFOX HIDES THE GRAPHICS CARD'S NAME (19 Dec 2026, A0; WS-382)
+
+The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-something"; Edge was right. "yes please" to the fix.
+
+- Firefox gives one old model for a whole family, ending in ", or similar" (GTX 980 = any GeForce from the 900 series to an RTX 50). welcome.js read it as a GTX 600-900: the laptop preset.
+- welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
+- GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
+- Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
