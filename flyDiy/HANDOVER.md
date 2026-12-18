@@ -322669,3 +322669,11 @@ The user, 16 Dec: "I'd rather that you publish the changes, and we might have a 
 - NOT run on this tree: the full battery, TAXICLEAR / DESTTO / RWYTREES (30 min each), FRAMECOST, flights. After Sat 19 Dec: plans/WEEK-2026-12-19-PLAN.md section 3 in flydiy-notes.
 - Gates on this tree (box, 16 Dec 22:22): PASS BUILT COMMITHYGIENE MEDIA PREMISES CITYCOOK TOWNKIT AFB0220 MAPBAKE NAMES CONTRACTS STORAGE RWYKIT RWYLIGHTS PAVEMENT GARAGEVIEW STRIPSURF STAND FLEET SITE GAMEPREM WORLD SPAWNSEAT HANDBOOK BOOT SIMWORKER SIMWORKER-START WORLDRENDER; UISMOKE after its map pins followed the save (31 places: + Deer's Bar, Cabin Lake Meadow an altiport; 138 roads: + r63..r70).
 - RED, by name: PREMCOOK (the known row, worst 47.0 mm); SCENERYED 20b (a stopwatch: 2535 ms of 2500); PLANELISTS (since 199: the handbook's two plane files in tools/handbook have no list row, A0's to fix); STRIPWORKER 'load' (8 rows: the early ground links key another program than the final 'v2s2' ground; it passed on 184b, the textured default came in 195: believed from 195, not proven on 199; an early link that builds the wrong program is loading time lost, World).
+
+## HOTFIX 201: THE HANDBOOK TAKEN OFF THE LOADING SCREEN (18 Dec 2026, A0, EMERGENCY)
+
+The user, 18 Dec: "The loading screens aren't OK yet, and the phone interface is stuck on it. Revert that please, Emergency and hot fix. Can't share the beta as it is." And: "the picture of the plane is not yet loaded when the animation begins, with an empty plane. Will need further testing."
+
+- git revert of 72ca00452 (BUILDERS-HANDBOOK-1) on 200: src/viewer/handbook/, media/handbook/, tools/handbook/, GATE HANDBOOK, the build's handbook block and css, boot.js onShow/onHide, body.html #bootHb, MEDIA's BARE_DIRS line. The loading screen is 198's again. The sections above (BUILDERS-HANDBOOK-1, HOTFIX 199) are history.
+- The work is kept whole on claude/ready/builders-handbook-1 (and in 72ca00452). Before it comes back: the phone (stuck on the loading screen), each chapter's pictures loaded before its animation starts (no empty plane), the user's tests.
+- PLANELISTS: its red since 199 (tools/handbook/cub_*.json) leaves with the files.

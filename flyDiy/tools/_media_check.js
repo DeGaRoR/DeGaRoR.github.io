@@ -369,18 +369,13 @@ function manifestFiles() {
   // GARAGE-VIEW (22 Nov): tools/garage_view/install.js owns media/garage_view; the pack list names every file of every cooked scene
   // (its row's `files`), and install prunes what a scene no longer names
   const gviewp = path.join(ROOT, 'src', 'core', 'garage_view_packs.json'), gview = fs.existsSync(gviewp) ? [gviewp] : [];
-  // THE BUILDER'S HANDBOOK (BUILDERS-HANDBOOK-1, 16 Dec): the loading screen's chapters name their pictures BARE
-  // (boot_hb.js prefixes media/handbook/), so collectRefs reads them through BARE_DIRS below; GATE HANDBOOK checks the rest
-  const hbDir = path.join(ROOT, 'src', 'viewer', 'handbook');
-  const hb = fs.existsSync(hbDir) ? fs.readdirSync(hbDir).filter(f => /^page\d.*\.js$/.test(f)).sort().map(f => path.join(hbDir, f)) : [];
-  return v.concat(packs, pier, totems, panelhw, cabin, loads, scenery, cars, camp, infra, models, chars, animals, trees, shots, worlds, townkit, sound, maps, people, faces, gview, hb);
+  return v.concat(packs, pier, totems, panelhw, cabin, loads, scenery, cars, camp, infra, models, chars, animals, trees, shots, worlds, townkit, sound, maps, people, faces, gview);
 }
 
 const REF_RE = /media\/[A-Za-z0-9_\-./]+?\.(?:jpg|png|webp|bin|ktx2|mp3|ogg|json|woff2|woff|txt)/g;   // webp: LOADING S4's texture prep; ktx2: AS3's (G916); mp3: the sound (G1636); json: Radio Jolene's broadcast script (G1701); ogg: the story's opening (G3380); woff2/woff/txt: LIVERY-TEXT's faces and their licences
 
 // the manifests that name their files bare, under one media directory (the generated table: '<key>': '<file>')
 const BARE_DIRS = { '72_people_faces.js': 'media/people/', '72_people_bgs.js': 'media/people/', 'trees.js': 'media/tex/trees/' };
-for (const f of manifestFiles()) if (/[\\/]handbook[\\/]page\d[^\\/]*\.js$/.test(f)) BARE_DIRS[path.basename(f)] = 'media/handbook/';   // the handbook's chapters
 const BARE_RE = /'([A-Za-z0-9_\-.]+?\.(?:jpg|png|webp))'/g;
 
 function collectRefs(files) {
