@@ -1,6 +1,6 @@
-2026-12-19T23:44:54Z
+2026-12-19T23:57:46Z
 RUNNING: reds-40-1 since 23:34:5xZ (CASE A, 1bb4c5303; build done, l1 23 gates --jobs=2 since 23:35:00Z; then l2 STRIPWORKER,WORLDRENDER, l3 _rwytrees shards 0-4)
-QUEUE PLACES: 1 a0-small3-2 (b 312990b1d, built) / 2 reds-taxi42d-1 / 3 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 4 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-1 (Livery; base = claude/engunits-e1-land tip def80c3c82b15, since def80c3c8e names no commit)
+QUEUE PLACES: 1 a0-small3-2 (b 312990b1d, built) / 2 reds-taxi42d-1 / 3 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 4 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -48,3 +48,4 @@ a0-fog2-1 DONE 22:43Z (STOPPED after batch 1 by A0 Assist): CLOUD PASS, CLOUDSOF
 engunits-ab-3-a DONE 22:55Z (Livery, moved to front by A0): build exit 0; self PASS; ab exit 1, 47/49 identical, DIFF layout pylon on the fuselage + rear fuselage stubs; COOL x2, ENGUNITS, MOUNTMATCH PASS
 a0-warm-1 DONE 23:34Z: C 4 FRAMECOST rollout rows not on M; L none not on M (10 FRAMECOST rows higher on L); LINKFRAME on L 5 parts 0 failed; CABINFAR PASS on C
 pilot-ow2-gates, pilot-ow2-master REPLACED ~23:4xZ by * Pilot (neither had started) with pilot-nine-gates, pilot-nine-master
+engunits-e2-1 DROPPED ~23:5xZ by its owner before it started (replaced by engunits-e2-2)
