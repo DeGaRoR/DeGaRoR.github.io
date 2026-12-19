@@ -1513,3 +1513,23 @@ total           1381.2 s
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ b4_L_main ################
+start 2026-12-19T22:01:25Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T22:09:56Z rc=0
+
+   {"extra":"(fixed)","second":{"ok":true,"plane":"cessna172","own1":"2,1","own2":"1,0","world1":"2,1","world2":"2,1","mats1":528,"mats2":510,"links1":16,"links2":0,"inF1":0,"inF2":0,"newDrawn":0,"again":0,"other":0,"pav1":3,"pav2":0,"who":[],"whoOther":[]},"plane":"Piper Cub","rendersA":38640,"rendersB":10145,"A":0,"B":0,"outA":0,"outB":0,"lights":"3,6 -> 3,6","lightsB":"3,6","views":["cockpit 3,6","exterior 3,6"],"night":{"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"},"share":"2,1 / 2,1 | 2,1 / 2,1 | 2,1 / 2,1","interior":true,"st":{"on":true,"compiles":7,"roots":51,"last":{"roots":1,"ms":0},"share":"2,1","over":0,"drawnShed":"0,0","drawnWorld":"0,0","held":2953,"ready":21},"whoA":{},"whoB":{},"keys":[]}
+  ok   the Cub was opened from the garage list  (Piper Cub)
+  ok   1 A: no program linked inside a frame while the Cub is built and shown  (0 in frames, 0 between)
+  ok   2 B: none while the interior view comes on  (0 in frames, 0 between, view true)
+  ok   3 the Cub's layers were compiled as they landed on the editor's mount (between frames)  ({"on":true,"compiles":7,"roots":51,"last":{"roots":1,"ms":0},"share":"2,1","over":0,"drawnShed":"0,0","drawnWorld":"0,0","held":2953,"ready":21})
+  ok   4 the shed's light counts are the same before and after the plane change  (3,6 -> 3,6)
+  ok   5 the craft's share is 2 point + 1 spot in the shed AND the world, before the Cub, after it, in the interior view  (2,1 / 2,1 | 2,1 / 2,1 | 2,1 / 2,1)
+  ok   6 the shed's counts do not move with the interior, cockpit or outside view  (3,6 / interior 3,6 / cockpit 3,6 / exterior 3,6)
+  ok   7a no aeroplane light over the share was ever drawn (the Cessna, the Cub: LSI.over)  (over 0)
+  ok   7b no card can make more than 2 point + 1 spot: the aeroplane's lights are cockpit.js setupLights' and the cage's (2,1 each), no other aeroplane builder makes one (a new light = a new share: plans/LIGHT-SLOTS-STUDY.md)  (cockpit.js 2,1, _cage_light.js 2,1)
+  ok   10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)  (528 and 510 materials, pavement 3, point,spot 2,1 then 1,0)
+  ok   10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had  (again 0, pavement 0 new (3 drawn in the first), other variants 0; links 16 then 0 (0 in frames); the aeroplane has 2,1 then 1,0; world lights 2,1 then 2,1)
+PART main DONE 11 rows, 0 failed
+part exit 0 (124 = my 5400 s limit)
+

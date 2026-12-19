@@ -1,7 +1,7 @@
 job: a0-warm-1
 sha: d8e2379224aadf97f37e39fda3b3718db42c63fc (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 
 [b0_build_C]
 start 2026-12-19T20:44:05Z
@@ -27,6 +27,11 @@ end 2026-12-19T21:28:29Z rc=0
 start 2026-12-19T21:28:31Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP,FRAMECOST; echo "run_gates exit $?"
 end 2026-12-19T21:51:33Z rc=0
+
+[b4_L_main]
+start 2026-12-19T22:01:25Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T22:09:56Z rc=0
 
 [build]
 builds: C build ec91cfd7bf5d (end 2026-12-19T20:44:07Z rc=0); L build 0fbb366c31e7 (end 2026-12-19T20:44:10Z rc=0); neither committed. M: no build.
