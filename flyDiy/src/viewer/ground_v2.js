@@ -73,7 +73,7 @@ const GROUND_V2 = (() => {
       // FAR-DETAIL (WS-392, the user 19 Dec: "drops detail far too quickly, and we end up with visible plain colours"): past the
       // distance where a tile is small on the screen the same texture goes on at 4 x its size, then 16 x ... two sizes crossed, so a
       // tile always spans some pixels. x on / off, y the pixels a tile spans at least (pixE below), z the strength kept on the larger sizes, w the largest size (a power of 4)
-      uV2O: { value: V4(1, 64, 0.9, 4) },
+      uV2O: { value: V4(1, 64, 1.35, 4) },
       uV2On: { value: 0 },   // the splat's R.on: off = the stack alone (F8's splat switch)
       // S0.2: each code's sets as the splat resolves them (near: uSMatA under uSNearN; far: uSMatF, an absent far set its
       // near one, under uSFarN) - rgb the set's graded mean, w 1 when the set is drawn (A's always, -1 for no code)

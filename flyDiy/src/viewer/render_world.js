@@ -3113,7 +3113,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           '    float tx = 1.0 / 2048.0, zb = fp.z ' + (DEPTH_RZ ? '+' : '-') + ' 0.0004, lit = 0.0;\n' +
           [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([a, b]) => { const t = 'unpackRGBAToDepth(texture2D(uFarMap, fp.xy + vec2(' + a.toFixed(1) + ', ' + b.toFixed(1) + ') * tx))';
             return '    lit += ' + (DEPTH_RZ ? 'step(' + t + ', zb)' : 'step(zb, ' + t + ')') + ';\n'; }).join('') +
-          '    reflectedLight.directDiffuse *= 0.25 * lit;\n' +
+          // FAR-EDGE (WS-394, the user 19 Dec: "top view shows that line extremely clearly"): the trees' shade ended on the map's square edge, a
+          // line that moved with the aeroplane; it thins out over the outer 45 % of the way now, round, not square
+          '    float fe = smoothstep(0.55, 0.98, length(fp.xy * 2.0 - 1.0));\n' +
+          '    reflectedLight.directDiffuse *= mix(0.25 * lit, 1.0, fe);\n' +
           '  }\n' +
           '}')
         .replace('#include <map_fragment>', '#include <map_fragment>\n' +
@@ -5548,7 +5551,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             (DEPTH_RZ ? 'vec3 fp = vec3(fc.xy / fc.w * 0.5 + 0.5, fc.z / fc.w);' : 'vec3 fp = fc.xyz / fc.w * 0.5 + 0.5;') + '\n' +
             '  if (fp.x > 0.0 && fp.x < 1.0 && fp.y > 0.0 && fp.y < 1.0) { float tx = 1.0 / 2048.0, zb = fp.z ' + (DEPTH_RZ ? '+' : '-') + ' 0.0004, lit = 0.0;\n' +
             [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([a, b]) => { const t = 'unpackRGBAToDepth(texture2D(uFarMap, fp.xy + vec2(' + a.toFixed(1) + ', ' + b.toFixed(1) + ') * tx))'; return '    lit += ' + (DEPTH_RZ ? 'step(' + t + ', zb)' : 'step(zb, ' + t + ')') + ';\n'; }).join('') +
-            '    reflectedLight.directDiffuse *= mix(1.0, 0.25 * lit, uIFar); } }\n' +
+            '    reflectedLight.directDiffuse *= mix(1.0, 0.25 * lit, uIFar * (1.0 - smoothstep(0.55, 0.98, length(fp.xy * 2.0 - 1.0)))); } }\n' +   // FAR-EDGE: the ground's own fade
             // (G1975: _iLit - a bark-only sheet's is IMPK.barkLit, set with the sheet's other terms)
             'reflectedLight.directDiffuse *= _iLit;\nreflectedLight.indirectDiffuse *= _iLit;\n' +
             'reflectedLight.directSpecular *= _iLit;\nreflectedLight.indirectSpecular *= _iLit;');
