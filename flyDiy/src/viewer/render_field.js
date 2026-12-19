@@ -75,8 +75,7 @@ const FIELD_VIEW = (() => {
       C.set(c, i * 3);
     }
     g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.deleteAttribute('uv');
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthTest: false, depthWrite: false }));
-    m.material.userData.progOwner = 'field / sky'; m.name = 'field:sky'; m.renderOrder = -100; m.frustumCulled = false; return m;
+    const m = new THREE.Mesh(g, MATLIB.make(THREE, 'basic', { vertexColors: true, side: THREE.BackSide, fog: false, depthTest: false, depthWrite: false }, 'field / sky')); m.name = 'field:sky'; m.renderOrder = -100; m.frustumCulled = false; return m;
   }
   function build(scene, world, renderer) {
     const THREE = window.THREE, a = world.aerodromes[0], site = (typeof siteOf === 'function') ? siteOf(a.id) : null;
@@ -87,7 +86,7 @@ const FIELD_VIEW = (() => {
     // it drew a dashed line of black, white and blue there: both held to what they can be)
     const held = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= clamp( vColor.rgb, 0.6, 1.4 );')
       .replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, vFogDepth < 0.0 ? 1.0 : smoothstep( fogNear, fogFar, vFogDepth ) );'); };
-    const mat = (map, own) => { const m = new THREE.MeshBasicMaterial({ map, vertexColors: true, depthWrite: false }); m.onBeforeCompile = held; m.customProgramCacheKey = () => 'field'; m.userData.progOwner = 'field / ' + own; return m; };
+    const mat = (map, own) => { const m = MATLIB.make(THREE, 'basic', { map, vertexColors: true, depthWrite: false }, 'field / ' + own); m.onBeforeCompile = held; m.customProgramCacheKey = () => 'field'; return m; };
     const G = new THREE.PlaneGeometry(LOOK.span, LOOK.span, LOOK.cells, LOOK.cells); G.rotateX(-Math.PI / 2);
     const R = rng(23), col = new Float32Array(G.attributes.position.count * 3);
     for (let i = 0; i < col.length; i += 3) { const k = 0.80 + 0.34 * R(), w = R() * 0.14; col[i] = k + w; col[i + 1] = k; col[i + 2] = k - w * 0.7; }
@@ -111,7 +110,7 @@ const FIELD_VIEW = (() => {
     scene.fog = new THREE.Fog(new THREE.Color().setRGB(...LOOK.horizon), LOOK.fog[0], LOOK.fog[1]);
     scene.background = null;
     if (THREE.PMREMGenerator && renderer && renderer.setRenderTarget) try {
-      const es = new THREE.Scene(), s2 = skyMesh(THREE, 20), gd = new THREE.Mesh(new THREE.CircleGeometry(19, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: LOOK.groundHex, fog: false }));
+      const es = new THREE.Scene(), s2 = skyMesh(THREE, 20), gd = new THREE.Mesh(new THREE.CircleGeometry(19, 24).rotateX(-Math.PI / 2), MATLIB.make(THREE, 'basic', { color: LOOK.groundHex, fog: false }, 'field / reflections ground'));
       gd.position.y = -1.5; gd.renderOrder = -50; es.add(s2, gd);
       const pg = new THREE.PMREMGenerator(renderer), rt = pg.fromScene(es, 0, 0.1, 100);
       scene.environment = rt.texture; pg.dispose(); s2.geometry.dispose(); s2.material.dispose(); gd.geometry.dispose(); gd.material.dispose();
