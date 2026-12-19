@@ -48,11 +48,12 @@ const HOOK = `(() => {
     const k = [r.kind, r.w + 'x' + r.h + (r.d > 1 ? 'x' + r.d : '') + (r.s > 1 ? ' s' + r.s : '') + (r.cube ? ' cube' : ''), typeof r.f === 'number' ? '0x' + r.f.toString(16) : r.f, r.n || '-', r.by].join('|'); const e = g.get(k) || [0, 0, k]; e[0]++; e[1] += b; g.set(k, e); }
     for (const k in tot) tot[k] = Math.round(tot[k]); return { tot, err: window.__GNE || null, rows: [...g.values()].map(e => [e[0], Math.round(e[1]), e[2]]).sort((a, b) => b[1] - a[1]) }; };
 })();`;
+if (require.main !== module) { module.exports = { HOOK }; return; }
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const rig = await require('../page_rig.js').start({ cap: +opt('cap', 3000), boot: +opt('boot', 1800), q: opt('q', 'gfx=retro&vram=3'), size: opt('size', '1920x1080'), page: opt('page', 'index.html'),
     soft: SOFT, needGpu: !SOFT, init: HOOK, name: 'gpu_names' });
-  const dump = async n => { const d = await rig.J('JSON.stringify(Object.assign(window.__GN(), { gfx: window.GFX && GFX.get ? GFX.get() : null, budget: window.GFX && GFX.budget ? GFX.budget() : null }))');
+  const dump = async n => { const d = await rig.J('Object.assign(window.__GN(), { gfx: window.GFX && GFX.get ? GFX.get() : null, budget: window.GFX && GFX.budget ? GFX.budget() : null })');
     fs.writeFileSync(path.join(OUT, 'names_' + n + '.json'), JSON.stringify(d)); console.log(n, 'MB', JSON.stringify(Object.fromEntries(Object.entries(d.tot).map(e => [e[0], Math.round(e[1] / 1e6)]))), 'rows', d.rows.length, d.err || '');
     for (const r of d.rows.slice(0, 45)) console.log('  ' + (r[1] / 1e6).toFixed(1).padStart(6) + ' MB x' + r[0] + ' ' + r[2].slice(0, 230)); };
   let code = 0;
