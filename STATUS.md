@@ -1,6 +1,6 @@
-2026-12-19T19:25:50Z
-RUNNING: afb0220-gates-2 since 19:05Z (step 2: TAXICLEAR, CONTACT, MICRO on master; then the census)
-QUEUE PLACES: 1 a0-last-1 / 2 a0-warm-1 / 3 pl-gpunames-1 / 4 reds-40-1 (a277826fd) / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master
+2026-12-19T19:31:58Z
+RUNNING: afb0220-gates-2 since 19:05Z (step 2: TAXICLEAR on master; MICRO, CONTACT red on master too; then the census)
+QUEUE PLACES: 1 a0-last-1 / 2 a0-warm-1 (new SHAs L 3cdc9e78b, C 623610725) / 3 pl-gpunames-1 / 4 reds-40-1 (a277826fd) / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
