@@ -14430,8 +14430,9 @@
     // berth's lane (laneD: the lane's d, inboard < 0) - on the finger's far half: a guide pile stands on its near half at
     // the root (x -5.0 .. -4.2, z 1.2 .. 3.0 in the collider), and the main float's flank piles reach z 1.0
     berth: { o: [-4.2, 1.6], u: [0, 1], n: [1, 0], at: 9, s: [0, 13], laneD: -1.2, via: [[2.5, 0.6], [-5.4, 0.6]] },
-    clear: 0.60,             // its hull / floats this far off the DRAWN edge: the float's collider (1 m cells on the item's
-                             // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
+    clear: 0.76,             // its hull / floats this far off the DRAWN edge (at 0.30 they sat in the float's collider and were shoved
+                             // up the side, 8 Dec). 0.60 -> 0.76, 19 Dec: WS-190's float has a mooring ball at the finger's end, its
+                             // collider 0.70 m out, 4.4 m fore of the station (GATE SCENES)
     // the cargo, deck-local (x along, z across: +-1.6 the flanks), on the main float's +x reach out from under the trestle
     // and off the walkers' lane
     cargo: [['pallets_stack', 6.4, 0.7, 0.2], ['crate_wood_a', 7.9, 0.8, 1.4], ['crate_wood_b', 7.7, -0.1, 0.6],
