@@ -1,4 +1,4 @@
-job a0-fog2-1 @ d2faaceb383891ed2f17e887893a89f453601468 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-fog2-1 @ d2faaceb383891ed2f17e887893a89f453601468 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,9 +9,23 @@ build: build 4bbfb2900e1d (start 2026-12-19T22:10:07Z, end 2026-12-19T22:10:10Z 
 the gates' own lines:
       NONE
 
+== b1_b_cloud: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CLOUD,CLOUDSOFT; echo "run_gates exit $?" | start 2026-12-19T22:10:12Z | end 2026-12-19T22:43:00Z rc=0
+the gates' own lines:
+   GATE CLOUD: PASS
+   GATE CLOUDSOFT: PASS
+
+==== b1_b_cloud ====
+CLOUD          PASS
+CLOUDSOFT      PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
+
 ==== job ====
 (still running)
 
 ==== l0_build ====
 (no gate sections: probe output, see the log)
+
+==== q65 ====
+(still running)
 

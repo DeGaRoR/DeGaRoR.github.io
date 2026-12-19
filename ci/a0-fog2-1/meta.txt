@@ -1,7 +1,12 @@
 job: a0-fog2-1
 sha: d2faaceb383891ed2f17e887893a89f453601468 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[b1_b_cloud]
+start 2026-12-19T22:10:12Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CLOUD,CLOUDSOFT; echo "run_gates exit $?"
+end 2026-12-19T22:43:00Z rc=0
 
 [l0_build]
 start 2026-12-19T22:10:07Z
