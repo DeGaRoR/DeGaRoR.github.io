@@ -54,7 +54,7 @@ function boot(store) {
 // drifts from a decision again; a decision that moves one changes BOTH, with who decided it and when in the last column
 const TABLE = [
   //  row           0 phone     1 laptop    2 retro     3 current   4 gamer     5 ultra     decided
-  ['ground',      'plain',    'plain',    'v2b',      'v2c',     'v2c',     'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current and gamer textured with the bog ponds (WS-364))'],
+  ['ground',      'plain',    'plain',    'v2b',      'v2c',     'far1',    'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current textured with the bog ponds (WS-364)) / the user 19 Dec: gamer goes to high'],
   ['scale',       0.5,        1,          1,          1,          1,          1,          'the user 10 Dec: 50 % on the phone only'],
   ['cover',       'off',      'off',      'off',      'lean',     'full',     'full',     'the ladder, the user 9 Dec'],
   ['scenery',     'low',      'low',      'lean',     'full',     'full',     'full',     'the ladder, the user 9 Dec'],
@@ -580,10 +580,14 @@ console.log('GATE GFX');
     is('quick saved at pv 17', say(Object.assign(full('gamer'), { ground: 'v2', preset: 'custom', pv: 17 })), 'custom v2b new classic auto');
     { const r0 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign(full('retro'), { shadows: 'near', pv: 17 })) }).GFX.get(); is('a retro saved with near shadows at pv 17', r0.preset + ' ' + r0.shadows, 'retro off'); }
     { const s16 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign(full('gamer'), { ground: 'far1', shadows: 'full', pv: 16 })) }).GFX.get(); is('every row of a gamer saved at pv 16', OPTS.filter(k => s16[k] !== FROZEN.gamer[k]).join() + s16.preset, 'gamer'); }
-    { const W = G.PRESET_WHY || {}, words = { v2c: /near you/, lean: /with its relief/ }, sh = { near: /near shadows/, full: /full shadows/ };
+    { const W = G.PRESET_WHY || {}, words = { v2c: /near you/, lean: /with its relief/, far1: /one a terrain type past 400 m/ }, sh = { near: /near shadows/, full: /full shadows/ };
       for (const p of ['current', 'gamer']) is(p + "'s words match its rows", words[want[p]].test(W[p]) && sh[FROZEN[p].shadows].test(W[p]), true); }
     is('quick+ on gamer at pv 16', say(Object.assign(full('gamer'), { ground: 'v2b', preset: 'custom', pv: 16 })), 'custom v2b new classic auto');
-    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); if (w2.GFX.PRESETS.gamer.ground === 'far1') bad.push('far1 is the default again'); const g2 = boot(st2).GFX.get(); is('lean far picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'custom far1 18'); }
+    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('high picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'gamer far1 19'); }
+    // GAMER HIGH (pv 19, the user 19 Dec: "gamer goes to high"): a player ON gamer had medium as the default and takes high once; medium picked since, or on a mix, stays
+    is('a gamer saved on medium at pv 18', say(Object.assign(full('gamer'), { ground: 'v2c', pv: 18 })), 'gamer far1 new classic auto');
+    is('medium on a custom mix at pv 18', say(Object.assign(full('gamer'), { ground: 'v2c', shadows: 'off', preset: 'custom', pv: 18 })), 'custom v2c new classic auto');
+    { const st3 = {}, w3 = boot(st3); w3.GFX.set('ground', 'v2c'); const g3 = boot(st3).GFX.get(); is('medium picked in the menu, next load', g3.preset + ' ' + g3.ground, 'custom v2c'); }
     const st = {}, w = boot(st); w.GFX.set('rockLook', 'classic'); const again = boot(st).GFX.get();
     is('classic picked in the menu, next load', again.rockLook + ' ' + again.pv, 'classic ' + w.GFX.get().pv);
     ok(!bad.length, 'DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays' + (bad.length ? ' BUT ' + bad.join(' | ') : '')); }
