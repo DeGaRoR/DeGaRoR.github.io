@@ -322701,3 +322701,14 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - The default: the user's yes of 16 Dec 20:39 ("totally OK, can't see the difference").
 - AT THE ROLL-OUT (A0 · Assist, 19 Dec; app.js cabinWarm): the simple mesh wears a new copy of the dials' material, so the link guard left its first draw out while the whole cabin was already hidden: one frame with no cabin (GATE LINKFRAME 12 on the light-slots branch). It is compiled behind the roll-out's screen now, and one triangle of it drawn off screen: its 0.6 MB of buffers no longer go up in the first flight frames (GATE ROUNDTRIP, first plane: 15.3 to 15.9 MB without this).
 - The option sits on the Display page of the graphics menu (MENU-SPLIT, 19 Dec).
+## HOTFIX 203: THE LOOKS OF 19 DECEMBER (19 Dec 2026, A0; WS-392, WS-393, WS-397; on d8e237922, build 27a4a3128462; entry written by A0 · Assist from the commits)
+
+- Vegetation, final (VEG-FINAL, WS-393): no plant on a strip, ferns in the ground, one round light on flowers, bushes and trees (half on the 3D trees, a quarter on the far ones), far trees matched with a dark foot. The windsock stands on its own ground.
+- The Chinook STOL's tail wheel (TAIL-STRUT, WS-397): the garage writes some gear rows only when chosen and the merge kept the old ones for ever, so a tail wheel put back from the oleo strut to the leaf spring flew on the rigid strut. genSpecMerge drops the rows the new gear doesn't state; clampSpec repairs a saved plane whose cage doesn't draw the strut. GATE SPECFIX: two round trips more; LEAVES row 4.
+- The textured ground looking ahead (FAR-DETAIL, WS-392): past the distance where a tile gets small the same texture goes on at 4 x its size, then 16 x. Live dial: WORLD.ground.splat().farDetail({ on, px, k, max }).
+- Five grounds: lowest, low, medium, high, highest (plain, quick+, textured, lean far, full); lean and quick left the menu, a saved one moves once (pv 18).
+- Shadows by preset: off on retro, near on current, full on gamer and ultra.
+- The trees' far shade thins out over its outer part: no square line that moves with the aeroplane (FAR-EDGE). Fallen logs and sticks at one lightness (DEBRIS-LUM), a trunk against the sun keeps its sky light (BARK-FILL), more contrast in the hand-drawn bushes (BUSH-CONTRAST), the flowers' and bushes' pictures at one lightness and saturation (PICTURE-LEVEL).
+- The graphics screen (MENU-SPLIT): 'Ground & forest' (24 rows) is Ground & runways, Trees, Grass, Plants & rocks. GATE GFX: no page over nine rows; far trees moved from Display to Trees.
+- ?recmem=1: the whole graphics memory account with who asked for each piece (window.GPU_MEM).
+- Measured by A0, RTX 3080, 1440p, Gamer: the card's frame 16.9 ms before, 16.8 after.
