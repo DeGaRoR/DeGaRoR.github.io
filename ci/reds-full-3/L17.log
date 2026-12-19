@@ -1,0 +1,10 @@
+##### L17 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (21:33:34)
+=== SKISEL ===
+GATE SKISEL: PASS
+
+──────── summary ────────
+SKISEL    PASS   737.0 s
+total            737.0 s
+
+BATTERY: PASS
+##### L17 exit 0 (21:45:51)
