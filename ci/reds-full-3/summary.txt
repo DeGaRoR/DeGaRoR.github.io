@@ -32,6 +32,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L14 exit 0 (21:16:24)
 ##### L15 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE (21:16:29)
 ##### L15 exit 0 (21:23:46)
+##### L16 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB (21:23:50)
+##### L16 exit 0 (21:33:29)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -149,7 +151,7 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   TREECRASH        | FAIL/NO VERDICT (shard 1/3 FAIL; shard 2/3 FAIL) | rerun alone: FAIL/NO VERDICT (shard 1/3 FAIL; shard 2/3 FAIL)
   GAUGECULL        | PASS
   PROFILE          | PASS
-  SKIP-AMPHIB      | -
+  SKIP-AMPHIB      | PASS
   SKISEL           | -
   ROUNDTRIP        | -
   SIMWORKER-EDGES  | -
