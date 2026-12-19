@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-19T23:58:59Z
+2026-12-19T23:59:03Z
 RUNNING: reds-full-4 since 18:12Z (line 24 of 24 since 23:50Z; light lane closed)
 QUEUE PLACES: 1 reds-full-4 (A0 REDS, ordered by A0 Integration 19 Dec: 123 gates on 94d5db388, about 10 h, alone, light lane closed; STARTED 2026-12-19T18:12Z; SKIPPED-BROWSER so far: PHONETAP; the page rig refuses this machine's software GPU (SwiftShader), there is no real GPU here) / 2 engunits-ab-3-b (* Livery; moved ahead of pilot-nine by A0 Integration ~22:30Z: right after reds-full-4; build, Lazair stills lz_plain/lz_marks first and pushed at once, then the other stills, 28 gates --jobs=1, reds on master 87f68efbb; alone) (only an a0- job may go between two lines of reds-full-4)
 LIGHT: CLOSED for reds-full-4 (nothing beside it); nothing queued
