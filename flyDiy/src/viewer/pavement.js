@@ -2317,7 +2317,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     T.common = c;
     T.map = rep(GLSL.map, 'float cls = floor(vPavK.x + 0.5), seed = floor(vPavK.y * 37.0 + 0.5) / 37.0, halfW = vPavK.z, halfL = vPavK.w;',
       `pvLoad(); vec4 pvK = PVT(${PV.K});   // G925: the row (the table), cls/seed/halfW/halfL exact per part\n    float cls = floor(pvK.x + 0.5), seed = floor(pvK.y * 37.0 + 0.5) / 37.0, halfW = pvK.z, halfL = pvK.w;`);
-    if (P36.on) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'pvLoad(); vec4 pvK', `pvLoad(); shW = PVT(${PV.E}).x; vec4 pvK`); }
+    if (P36.on) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'halfW = pvK.z, halfL = pvK.w;', `halfW = pvK.z, halfL = pvK.w; shW = PVT(${PV.E}).x;`); }
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
