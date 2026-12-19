@@ -65,8 +65,14 @@
   // The browser's name for a card is ANGLE's on Windows ("ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206)
   // Direct3D11 vs_5_0 ps_5_0, D3D11)"), the driver's elsewhere. cleanGpu() keeps the model, which is both what the
   // screen shows and the key the choice is remembered under (a driver update must not ask again).
+  // FIREFOX-NAME (WS-382, the user 18 Dec on a tester's RTX 5060 Ti): FIREFOX HIDES THE CARD. It names a whole family by one old
+  // model and ends with ", or similar" ("ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar" is any
+  // GeForce from the 900 series to an RTX 50): the name says the maker and little else, so the table must not read its number
+  const HIDDEN = /,\s*or similar\s*$/i;
+  const gpuHidden = raw => HIDDEN.test(String(raw || ''));
   const cleanGpu = s => {
     s = String(s || '').trim();
+    if (HIDDEN.test(s)) return cleanGpu(s.replace(HIDDEN, '')) + ', or similar';   // (its own key: who was given the old answer is asked once more)
     const m = /^ANGLE \((.*)\)$/.exec(s);
     if (m) { const parts = m[1].split(', '); s = parts.length >= 2 ? parts[1] : parts[0]; }
     return s.replace(/\s*\(0x[0-9a-f]+\)/ig, '').replace(/\s+(Direct3D|D3D1|OpenGL|Vulkan|Metal)\S*.*$/i, '').replace(/\s+/g, ' ').trim();
@@ -90,6 +96,10 @@
     let m;
     if (!s) return { cls: 'current', why: 'the card did not say its name' };
     if (isSoftware(s)) return { cls: 'potato', why: 'a software renderer (no graphics card in use)' };
+    // FIREFOX-NAME: the two newest families it names hold everything from ten years ago to today - the middle, and the player
+    // picks. Its other names (an Intel HD, a GTX 480, a Radeon HD) are old or integrated parts, read below as they stand
+    if (gpuHidden(s) && /GTX 9\d\d|\bR9\b/i.test(s)) return { cls: 'current', why: 'this browser hides the real name: a middle choice', hidden: true };
+    if (gpuHidden(s) && /GTX [4-8]\d\d|GeForce 8800|Radeon HD/i.test(s)) return { cls: 'potato', why: 'an older card' };
     // G1524 (POTATO-DEEP): the integrated parts and the phones take the LAPTOP rung (the user's EliteBook: an Intel HD 620, ~1/3
     // of the GTX 660 potato was cut for); Intel's Iris Xe (96 EU, about a GTX 660) stays potato
     if (/Mali|Adreno|PowerVR|Apple A\d|Videocore/i.test(s)) return { cls: 'laptop', why: 'a phone or tablet graphics part' };
@@ -331,7 +341,8 @@
     card.appendChild(el('div', 'wsec', 'Your computer'));
     const dl = el('dl');
     const row = (k, v, note) => { dl.appendChild(el('dt', null, k)); const dd = el('dd', null, v); if (note) { dd.appendChild(W.document.createTextNode(' ')); dd.appendChild(el('i', null, note)); } dl.appendChild(dd); };
-    row('graphics', d.gpuName || (env.webgl2 ? 'not named by the browser' : 'no WebGL2'), env.webgl2 ? '→ ' + LABEL[d.gpu.cls] + ' (' + d.gpu.why + ')' : '');
+    if (d.gpu.hidden) row('graphics', (/NVIDIA|GeForce/i.test(d.gpuName) ? 'an NVIDIA card' : 'an AMD card'), '→ this browser hides its real name (it says "' + d.gpuName.replace(/^(NVIDIA|AMD) /, '') + '")');   // FIREFOX-NAME
+    else row('graphics', d.gpuName || (env.webgl2 ? 'not named by the browser' : 'no WebGL2'), env.webgl2 ? '→ ' + LABEL[d.gpu.cls] + ' (' + d.gpu.why + ')' : '');
     row('processor', env.threads ? env.threads + ' threads' : 'not said');
     row('memory', env.mem ? (env.mem >= 8 ? '8 GB or more' : env.mem + ' GB') : 'not said', '→ ' + (d.mem.cls === 'gamer' ? 'no cap' : LABEL[d.mem.cls] + ' at most'));
     row('screen', env.screen || 'not said', d.mobile ? '(' + d.mobile + ')' : '');
@@ -346,12 +357,15 @@
     const sug = el('div', 'wsug');
     const sugT = el('div'); sug.appendChild(sugT);
     const sugW = el('small'); sug.appendChild(sugW);
-    const pills = el('div', 'wpills'); pills.hidden = true;
+    const pills = el('div', 'wpills'); pills.hidden = !d.gpu.hidden;   // (FIREFOX-NAME: the choice is open when the name is hidden)
     const play = el('button', 'wplay'); play.type = 'button';
     const paint = () => {
       sugT.textContent = ''; sugT.appendChild(W.document.createTextNode(pick === d.suggest ? 'Suggested: ' : 'Chosen: '));
       sugT.appendChild(el('b', null, LABEL[pick]));
-      sugW.textContent = pick === d.suggest ? 'the lower of the graphics card (' + LABEL[d.gpu.cls] + ') and the memory (' + (d.mem.cls === 'gamer' ? 'no cap' : LABEL[d.mem.cls]) + ') - ' + WHY[pick] : WHY[pick];
+      sugW.textContent = pick === d.suggest && d.gpu.hidden ? 'a middle choice, because the card\'s real name is hidden. Pick the one that fits your card: ' + (/NVIDIA|GeForce/i.test(d.gpuName) ?
+        LABEL.potato + ' for a GTX 900, ' + LABEL.retro + ' for a GTX 10 or 16, ' + LABEL.current + ' for an RTX up to a 5060, ' + LABEL.gamer + ' for an RTX 3070, 4070, 5070 or better' :
+        LABEL.retro + ' for an RX 400 or 500, ' + LABEL.current + ' for an RX 5000, 6600, 7600 or 9060, ' + LABEL.gamer + ' for an RX 6800, 7800, 9070 or better')
+        : pick === d.suggest ? 'the lower of the graphics card (' + LABEL[d.gpu.cls] + ') and the memory (' + (d.mem.cls === 'gamer' ? 'no cap' : LABEL[d.mem.cls]) + ') - ' + WHY[pick] : WHY[pick];
       for (const b of pills.children) b.classList.toggle('on', b.dataset.p === pick);
       // G2210: the card that leads to the menu (a first run, or the menu's Settings) uses the preset; the last screen plays
       play.textContent = (opt && (opt.next || opt.back) ? 'Use ' : 'Play on ') + LABEL[pick];
@@ -677,7 +691,7 @@
   // ---- THE RUN ----------------------------------------------------------------------------------------------------
   const nav = W.navigator || {};
   const API = W.WELCOME = {
-    ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, vramGB, mobileWhy, decide, isRig, probe,
+    ORDER, LABEL, KEY, cleanGpu, gpuHidden, gpuClass, isSoftware, memClass, vramGB, mobileWhy, decide, isRig, probe,
     MODES, READY, decideMode, mode: null,   // G2210: mode = decideMode's answer for this load
     // (GATE BETA's door: the mode menu itself, opened on this page as at a start - the gate reads its rows and removes it)
     menu: () => showMenu(API.env || probe(), API.decision || {}, W.localStorage),

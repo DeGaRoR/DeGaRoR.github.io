@@ -29,6 +29,13 @@ validation anchors, and the roadmap.
    `SHARD i/N: k of K` line must agree — nothing dropped, nothing flown
    twice). Measured G416 under peers' load: core 2 h 15 min sequential →
    see the G416 entry for the after.
+   A GATE LONGER THAN THE 1800 s CUT IS SPLIT, NEVER GIVEN A BIGGER TIMER
+   (REDS 14 Dec, A0): `--jobs=1` shards nothing, so a sharded row run alone
+   is one process; a row whose whole run passes the cut carries
+   `shardAlone: true` and runs as its N shards one after another even at
+   `--jobs=1`, each with its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD).
+   A shard near the cut is split further in the gate (`_shard.js` take),
+   not timed longer: a timeout is not a verdict.
    TIERS (2026-08-11, user call; re-cut G184): core = GEN + PILOT + FLEX +
    STRESS + LOAD + UISMOKE + the editor's gates + the cheap world/skin/codec
    gates; full = ARCHETYPES + PILOTMATRIX + SEAPLANE + HOTHIGH (the slow
@@ -322343,6 +322350,21 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
 - Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
 - Not measured: mirover's gain at w15, and its picture at a seaplane dock.
 
+## TAXICLEAR GIVES A VERDICT INSIDE THE 1800 s CUT (16 Dec 2026, REDS, claude/reds-29, gates only)
+- Run alone it passed run_gates' 1800 s cut and gave no verdict. No timer was raised and no check is loosened.
+- run_gates `shardAlone: true` (a159a9167): a sharded row is still run as its N shards at --jobs=1, one after another, each with
+  its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD). The ritual above says so.
+- The gate's heavy jobs go from 10 to 16 (a159a9167), taken one by one: sections 1-5, 6-8, each flight from the mill, 10, each job
+  of 11, 12.
+- flyOut ends when the pilot has ended the flight (7f7b0acda): STOPPED is 43_pilot.js's terminal phase (throttle 0, the brakes
+  held). Once the aeroplane is in it and still (under 2 cm in a 10 s window), the flight ends. Before, the Cessna's dare from the
+  mill (row 9) was rejected on the roll and then stepped, parked, to the 360 s limit. Box shard 2/4: 1147 -> 400 s; every row the
+  same word for word except the flight's end time.
+- Cloud, WORKER-3, --jobs=1, on b0ede3277: the four shards 328, 245, 277 and 475 s. FAIL 3, the rows master has, word for word
+  (a0-181c, a0-183b): 1 the Chinook's footprint, 11b and 11c the altiport's tram station.
+- No weaker: every row still runs, in one shard or another; a flight ends early only once the pilot has ended it and the aeroplane
+  stands still, so nothing more could be read.
+
 ## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
 The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
 mn_strip Copperhead Mine Street (1.85 km short). It also breaks at w11 Cabin Lake Meadow and w17 Barely A Strip: those two are bowls and are FIX 2.
@@ -322545,3 +322567,122 @@ current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer 
 - Holds DEFAULTS-2, its entry above: proposal E2 (1b6a883c2): gamer and current TEXTURED WITH THE BOG'S PONDS; retro keeps quick+ with the smaller far-rock map and the simpler mud. The choice: A0, 16 Dec 16:00, under the user's "updated defaults for our preset configs".
 - On hotfix 194, cloud (WORKER-1): GFX, SPLAT, UISMOKE, BOOT, COMMITHYGIENE, BUILT PASS (e2m-1).
 - over the bog near 13/31 (3080, World, 16 Dec 15:10+): lean 30.2 ms, textured with ponds 22.2.
+
+## EVEN-WAIT: THE 30 FPS LIMITER'S OWN LATE FRAMES (16 Dec 2026, Perf Lead, claude/ready/evenwait-1) - OFF BY DEFAULT
+
+- perf-lead-evenwait-1 (Perf Lead): under the 30 fps limit, a frame whose work takes 17 to 31 ms gets the browser's next tick the moment it ends, before 33 ms have passed; the limiter refuses it, and the next one comes about 17 ms later: late, with the page idle in between. 9 late gaps in 10 of the 16 Dec logs were this (Gamer low over the forest, and from the pilot's seat; RTX 3080); the average still read 30. With ?evenwait=1 the page waits the missing milliseconds with a timer and draws then. A screen whose ticks fit the limit is never touched, nor are 60, auto's 60, off and scripted browsers. GATE EVENWAIT (new).
+- Off by default: the log times when a frame STARTS, not when it reaches the screen. The user judges it on their own screen with ?evenwait=1; it becomes the default only on their word.
+- Not the cause of steady 20 on the 1660 Ti: in its long logs only 3 to 7 % of the late frames are of this kind.
+
+## THREE GATES PUT RIGHT: SHEDSHADOW, HOUSEWORKER, WORLDRENDER (16 Dec 2026, REDS, claude/reds-35, gates only)
+- SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
+  and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the
+  old rows are read on the panes gamer and ultra build (0.90), same limits. Cloud and box: PASS.
+  No weaker: every old row and limit stands, retro's plain glass is a new row, and "no pane found", once a silent skip, is a FAIL.
+- HOUSEWORKER, red on a race: the parked aeroplanes register their obstacles on the premises' tick, and nothing ticks the world in the
+  shed. The gate now gives those ticks. Its own tag on the finishes' materials made userData a circle, which the tick's material
+  signature walked for ever: the tag is a Symbol now. Cloud: PASS, every row, no aeroplane pending.
+  No weaker: no row is gone and none has a tolerance; an aeroplane that never registers its obstacle still fails by name.
+- WORLDRENDER, red in about 2 runs of 5 ("impostor instances 49697 != canopy instances 48690"): it counted the meshes as they are
+  made and stopped after 60 frames, at times inside a chunk, whose impostor mesh is made first (render_world.js buildGen). Nothing
+  of a chunk joins the scene before its last slice, so the player misses no tree. The gate now streams to the planting's end, no
+  tolerance, and holds on every frame that a chunk's impostor mesh enters the scene with all its trees. Cloud: the old gate FAIL 1
+  of 10 (always with a chunk under way), the new PASS 8 of 8; two planted faults (a species without room in the impostor mesh, one
+  tree in 50 never written) FAIL.
+- DERIVED (hotfix 191, an aeroplane a process) takes `shardAlone: true` too: 18 shards at --jobs=1, each with its own timer.
+
+## THE LOADING LINE SHOWS THE NAME ALONE (16 Dec 2026, World · piers, claude/ready/names-loading-1)
+
+LOADING LINE (World · piers; Assist saw it on 194). "laying out the world: Cove Land (coarse)": the builder's word behind a strip's
+name ("(coarse)", ": its geometry") is no longer shown, only the name. app.js, shown text alone: the step's own label, which the
+logs and gates key on, is the same. GATE NAMES row 7 runs the page's own rule on the three labels a strip's step can give.
+
+## HOTFIX 196 (16 Dec 2026, A0 · Assist): EVEN-WAIT (OFF BY DEFAULT), THE LOADING LINE, REDS-35 (on hotfix 195; build 365c29e08fa5)
+
+- Holds evenwait-1 (d089fa630), names-loading-1 (6cbbbd51f) and reds-35-1 (4832cffaf), their entries above. Without ?evenwait=1 the loop runs as before: waitMs answers -1 and no timer is set (read in the diff).
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+- Cloud, evenwait on hotfix 192 with the same code (pl-evenwait-2): SIMWORKER-EDGES FAIL (2), the two rows Perf Lead read word for word on plain 191. TAXICLEAR stays red on three rows of master (1, 11b, 11c).
+- Not measured: what evenwait does in the running game.
+
+## GARAGE FLOOR (16 Dec 2026, Garage): THE FLOOR STAYS LIT, WITH ITS SHADOWS (the user: "the ground looks really dark here, more than on the 3080. Lights from the roof go on and off, it's odd")
+
+- Three faults on live, each hiding the next, so they land together:
+  1. THE HANGAR'S OUTDOOR SHADOW WAS DRAWN OVER THE FLOOR INDOORS. `gview:shadow` (garage_view.js, since the door view of 22 Nov) is one sheet that multiplies what lies under it by what is left of the light without the sun. It covered the hangar's footprint too, 4 mm under the floor, and trusted the floor to hide it; its polygonOffset (-3, needed over the apron) beats 4 mm at a floor's angle. Lamps, sun and reflection went dark together once the door's scene landed, then bluish with the world's colours, and came back when a cloud covered the sun. Now the room's floor (roomFloor, the side gallery included) is cut out of the sheet's shape (GARAGE_VIEW.shadowShape). No new program, nothing per frame: the shape is rebuilt when the sun has moved, as before.
+  2. THE ROOM LOST ITS SHADOWS once the world had loaded: the clouds through the door are marched first in the frame and used up the shadow store's one bake (shed_shadow.js), so every static depth was stored empty. Only the shed's own render takes the bake now.
+  3. THE APRON'S NEAR PICTURE WAS PAINTED OVER THE FLOOR INSIDE THE DOOR (its own commit, 459361c23): `gview:ground:near`, 1 cm under the floor, the same kind of polygonOffset (-2). A pale strip about 5 m deep, hidden under the dark sheet on live while the sun shines. Every decal of the scene is cut along the room's floor once, at the build (GARAGE_VIEW.cutFloor); nothing per frame. Over the floor before, now 0.000 m2: 180 m2 (main hangar), 292 (large), 108 (small).
+- Mean brightness of the floor on the card (RTX 3080, 1600 x 900, the C172R, afternoon; after opening / 25 s / 60 s / after a clock change):
+  - live 192, Gamer: 61 / 23 / 76 (bluish) / 81
+  - the sheet's cut alone, Gamer: 62 / 62 / 130 / 92 (no shadows left: the sun on the whole floor)
+  - both, Gamer: 62 / 62 / 73 / 65 (75 at 85 s)
+  - both, Retro: 62 / 62 / 73 / 65
+  - all three on hotfix 195, Gamer: 62 / 62 / 73 / 66; Retro: 62 / 62 / 75 / 66
+  A cloud passing over the sun moves these numbers by itself.
+- Also looked at: into the world and back (2, 14 and 40 s after the return, Gamer and Retro, with the first two fixes: lit, shadows there), and the view out of the door in full sun, Gamer and Retro, with all three: the hangar's shadow on the apron is as live's and runs up to the sill, and the strip is gone.
+- The large and the small hangar, Gamer, in the sun, 60 s after going in: both with the door in view, floor lit, shadows there, the shadow outside running up to the sill.
+- Not claimed: the user's 1660 was not tested.
+- GATE GARAGEVIEW 4d (the shape over the floor for 144 suns: 0.000 m2; its outdoor part unchanged; control: at least 396 m2 at the cabin strip and 750 m2 at home when uncut) and 5o; 4e (the decals: nothing over the floor, all of it kept outdoors, each new corner's attributes its triangle's own mix; control: at least 108 m2 uncut) and 5p. Red on live's page: live has no such shape, so 4d and 5o fail there for its absence (4e and 5p were not run on live's page). GATE SHEDSHADOW 10: another scene drawn first in the frame, the bake still holds the shed's casters; its two glass rows 9 follow REDS' e73005e9d.
+- FRAMECOST: red on the same 16 boot/garage rows as hotfix 194 itself (landing: Cub 12,933 and Cessna 14,913 draws, as on 194; GL calls 4 lower on both). No row is new and none is higher.
+- The floor lift (the x4 reflection tried the same day) is dropped: that darkness was faults 1 and 2.
+
+## HOTFIX 197 (16 Dec 2026, A0 · Assist): THE HANGAR FLOOR (on hotfix 196; build cf4c8ad97c1b)
+
+- Holds garage-floor-1 (0da4cf5d6), its entry above. Merged on 196 without a conflict; GATE SHEDSHADOW holds both the glass rows of reds-35-1 and the new row 10.
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+
+## TREE SHEETS: ONLY THE FAR PICTURES A TREE CAN BE DEALT (16 Dec 2026, World · piers, claude/ready/world-tree-sheets-1)
+
+TREE SHEETS (World · piers, A0's ask of 15 Dec; on top of IMP-SHARE). A far tree's flat picture is made only if a tree can be dealt
+it: imp_hold.js made / deal are the one rule, and with TREE_MIX.furnished at 1 (the user's ruling: only full trees) no 'stand'
+picture is ever dealt, so the 15 living models' stand sheets are not baked, not reserved (IMPA.room skips a series with
+made === false) and not uploaded by the warm step. On the island 32 sheets, were 49 after IMP-SHARE. The developer slider below 1
+makes them again (TREE_MIX.apply). A tree dealt a series without a sheet is counted and said (TREE_FILL.sheetStat().missing, an
+event in the flight log). Left without sheets by name: maple (only Metlakatla's streets name it, which the game cuts). New GATE
+TREESHEETS: the rules in node, the page by name, the slider down and back.
+
+## HOTFIX 198 (16 Dec 2026, A0 · Assist): THE TREE SHEETS (on hotfix 197; build 9be5f4586834)
+
+- Holds world-tree-sheets-1 (14defd541), its entry above. Its memory saving is calculated, not measured on a card.
+- On hotfix 195 (450540ad2): WORLDRENDER, the gate of reds-35-1, PASS 8 of 8 (box; the old gate was red once there, WORKER-5, the fault reds-35-1 describes); FRAMECOST the same 16 rows as on 194, none higher.
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+- GATE TREESHEETS takes about 38 minutes on a cloud worker and run_gates cuts it at 1800 s: in a battery it gives no verdict until it is split (the ritual: split, never a bigger timer; asked of World · piers). Run directly it does: node tools/_treesheets_check.js.
+
+## BUILDERS-HANDBOOK-1 (16 Dec 2026, Builder's handbook): THE HANDBOOK ON THE LOADING SCREEN
+
+- 30 looping chapters (01A-12A) that teach design and piloting with the fiche's drawings of official planes: src/viewer/handbook/ (README.md there: the files, approved and open, start/stop/step, size, timers). The boot panel keeps one line (the global bar) while a chapter shows; a picker pages through them; ?handbook=0 turns it off.
+- boot.js gains two hooks (BOOT.onShow / onHide); body.html the #bootHb host; build.js inlines the handbook after boot.js (+43 KB gzipped); GATE MEDIA reads media/handbook/ through BARE_DIRS.
+- New GATE HANDBOOK (core, 0.1 s); --fit runs tools/handbook/hb_fit.js (the real boot screen, 13 sizes, PASS 30 x 13). The claims against the code and the handbooks: tools/handbook/CLAIMS.md (09-12 open with the user; only 12A measured).
+
+## HOTFIX 199: THE HANDBOOK ON THE LOADING SCREEN, 'SMOOTHER TIMING' IN THE GRAPHICS MENU (16 Dec 2026, A0)
+
+- builders-handbook-1 (d9249785f), its entry above; the user, 16 Dec: "check that out and integrate if possible". Its chapters 09-12 had no verdict from the user yet.
+- The row 'smoother timing' (gfx_settings.js evenwait: free, off by default; Display, under steady 20) drives FLYDIY_PACE.evenWait: the limiter's even wait without the flag (the user: "make it an option in the graphics"). ?evenwait=1 still works: an untouched 'off' never tells the clock. GATE EVENWAIT holds the row and its apply line; GATE GFX's table has it.
+
+## HOTFIX 200: JOLENE MAP REV 40, THE USER'S AFB (41) SAVE (16 Dec 2026, A0; WS-336)
+
+The user, 16 Dec: "I'd rather that you publish the changes, and we might have a few things to iron out later, but at least the latest version is in place. We'll also call it Dylan."
+
+- What it gives: the strip Deer's Bar (w24, 247.5 x 5 m, grass, unlit) with eight roads r63-r70 (29 km); Cabin Lake Meadow (w11) an altiport with its stand, hut, field shed, lookout cab and boats; the Cabin Lake sea lane about 500 m over; Hiking Strip (w8) 390 x 15 m; The Ridge (w12) a wider band.
+- How: World - map reds' claude/afb41-rev40-wip3 (51f457b37, on c1d0e0def) merged on 199 (sources clean, only the built files conflicted), the island cooked again on the joint tree. Merged item by item on rev 39: tools/fixtures/scenery_ship_afb41.json names every difference from the save (GATE SCENERYED 15). The user's calls (13-15 Dec): w11 stays 7 m wide, AFB (41)'s Cabin Lake Meadow set replaces rev 39's, w24's name, the field shed s82 stays.
+- 25_airfield.js fleetSpots: a parking spot's flatness is tested at every footprint's corners, as GATE TAXICLEAR 10 measures it (w11 10 -> 9 spots).
+- Gate pins that follow the user's content, by name: 33 runways (MAPBAKE, TAXICLEAR 10, CONTRACTS), spots (STORAGE), map sizes (MAPBAKE), RWYLIGHTS r67 / r64, RWYKIT w24 unlit, PAVEMENT 14 w11's own rutBand / bareSide, RWYTREES' areas.
+- KNOWN, SHIPPED BY NAME, NOT RE-PINNED: (1) TAXICLEAR 11a, the C172 at w11: the shed covers the strip's last 5.9 m and the pilot's turn-around does not yet stop before it (Pilot; the user: not a priority). (2) CONTACT road side: the ground over the new roads' faded border (13345 points, 424 with claude/road-side-wip, which lands on its own once its page wait is gone). (3) w24: the Cub flew the circuit in one wind; with wind (3, 1.4) it turned off and ended on its back. (4) PREMRASTER, PREMCOOK, SCENERYED 20b: the same rows as before rev 40.
+- NOT run on this tree: the full battery, TAXICLEAR / DESTTO / RWYTREES (30 min each), FRAMECOST, flights. After Sat 19 Dec: plans/WEEK-2026-12-19-PLAN.md section 3 in flydiy-notes.
+- Gates on this tree (box, 16 Dec 22:22): PASS BUILT COMMITHYGIENE MEDIA PREMISES CITYCOOK TOWNKIT AFB0220 MAPBAKE NAMES CONTRACTS STORAGE RWYKIT RWYLIGHTS PAVEMENT GARAGEVIEW STRIPSURF STAND FLEET SITE GAMEPREM WORLD SPAWNSEAT HANDBOOK BOOT SIMWORKER SIMWORKER-START WORLDRENDER; UISMOKE after its map pins followed the save (31 places: + Deer's Bar, Cabin Lake Meadow an altiport; 138 roads: + r63..r70).
+- RED, by name: PREMCOOK (the known row, worst 47.0 mm); SCENERYED 20b (a stopwatch: 2535 ms of 2500); PLANELISTS (since 199: the handbook's two plane files in tools/handbook have no list row, A0's to fix); STRIPWORKER 'load' (8 rows: the early ground links key another program than the final 'v2s2' ground; it passed on 184b, the textured default came in 195: believed from 195, not proven on 199; an early link that builds the wrong program is loading time lost, World).
+
+## HOTFIX 201: THE HANDBOOK TAKEN OFF THE LOADING SCREEN (18 Dec 2026, A0, EMERGENCY)
+
+The user, 18 Dec: "The loading screens aren't OK yet, and the phone interface is stuck on it. Revert that please, Emergency and hot fix. Can't share the beta as it is." And: "the picture of the plane is not yet loaded when the animation begins, with an empty plane. Will need further testing."
+
+- git revert of 72ca00452 (BUILDERS-HANDBOOK-1) on 200: src/viewer/handbook/, media/handbook/, tools/handbook/, GATE HANDBOOK, the build's handbook block and css, boot.js onShow/onHide, body.html #bootHb, MEDIA's BARE_DIRS line. The loading screen is 198's again. The sections above (BUILDERS-HANDBOOK-1, HOTFIX 199) are history.
+- The work is kept whole on claude/ready/builders-handbook-1 (and in 72ca00452). Before it comes back: the phone (stuck on the loading screen), each chapter's pictures loaded before its animation starts (no empty plane), the user's tests.
+- PLANELISTS: its red since 199 (tools/handbook/cub_*.json) leaves with the files.
+
+## HOTFIX 202: FIREFOX HIDES THE GRAPHICS CARD'S NAME (19 Dec 2026, A0; WS-382)
+
+The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-something"; Edge was right. "yes please" to the fix.
+
+- Firefox gives one old model for a whole family, ending in ", or similar" (GTX 980 = any GeForce from the 900 series to an RTX 50). welcome.js read it as a GTX 600-900: the laptop preset.
+- welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
+- GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
+- Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
