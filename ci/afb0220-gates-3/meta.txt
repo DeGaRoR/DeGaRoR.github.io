@@ -1,12 +1,17 @@
 job: afb0220-gates-3
 sha: 94d5db388f0903444d27ce38606f0e5b553de885 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [s1_master]
 start 2026-12-19T20:31:12Z
 cmd: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=2 --only=TERRAINMATCH,PREMRASTER,PREMCOOK,SCENERYED; echo "run_gates exit $?"
 end 2026-12-19T20:43:13Z rc=0
+
+[s2_branch_sceneryed]
+start 2026-12-19T20:43:15Z
+cmd: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=1 --only=SCENERYED; echo "run_gates exit $?"
+end 2026-12-19T20:44:00Z rc=0
 
 [build]
 no build on either (master 94d5db388 built; 13e901253 built and cooked): none run, none committed. git status before: master '', 13e901253 ''
