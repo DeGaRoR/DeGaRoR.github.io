@@ -1,6 +1,6 @@
-2026-12-19T22:10:20Z
-RUNNING: a0-warm-1 b4 since 22:01:25Z (LINKFRAME --part=main on L 2fadc76e0). Then a0-fog2-1 lands (A0 Assist) before a0-warm-1's liftctl/night/oldctl and b5. NOTE for a0-fog2-1: tools/_linkframe_check.js does not exist in d2faaceb3 (claude/a0-fog2b); its batch 4 will run as written and report what happens unless a new ref comes
-QUEUE PLACES: 1 a0-fog2-1 (b d2faaceb3, m 87f68efbb) / 2 a0-warm-1 b4 liftctl,night,oldctl + b5 / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
+2026-12-19T22:12:25Z
+RUNNING: a0-fog2-1 batch 1 since 22:10Z (CLOUD,CLOUDSOFT on b d2faaceb3; the browser opened, CLOUD running). HELD by A0 Assist: the job stops after this batch is pushed; whether both gates can run here goes in its summary and here
+QUEUE PLACES: 1 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 2 reds-40-1 (CASE A, 1bb4c5303) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master / 7 ws365-4 / 8 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
