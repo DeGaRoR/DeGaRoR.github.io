@@ -1,0 +1,7 @@
+job afb0220-gates-3 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+afb0220-gates-3 PARTIAL (pushed after each step)
+no build on either (master 94d5db388 built; 13e901253 built and cooked): none run, none committed. git status before: master '', 13e901253 ''
+
