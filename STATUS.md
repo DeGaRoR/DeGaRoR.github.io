@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T17:40:36Z
-RUNNING: NONE: stopped at 17:40Z on A0 Integration's ask (the user is wrapping up the week). No job runs; nothing is queued; no timer is set.
-QUEUE PLACES: (empty) — DROPPED at 17:40Z on A0 Integration's ask, never started: pl-fcbis-8 (Perf Lead), cars-shape-1 step 4 (World · map reds), planes-pilot-sheet-2 (* Planes), reds-full-4 (A0 REDS full count), pilot-taxi-fix2-3 and pilot-taxi-live-3 (* Pilot), the rest of pilot-ft-new2 ('poses c172 w11') and pilot-ft-old2 (* Pilot), boatlab-pics-2. WITHDRAWN earlier: reds-derived187-4, pilot-drift1, pilot-drift2, pilot-taxi-fix-3. Waiting for A0 to write next week.
-LIGHT: NONE (light lane: nothing running, nothing queued)
+2026-12-19T18:10:42Z
+RUNNING: reds-full-4 since 18:10Z (waiting for a running light step to end; light lane closed)
+QUEUE PLACES: 1 reds-full-4 (A0 REDS, ordered by A0 Integration 19 Dec: 123 gates on 94d5db388, about 10 h, alone, light lane closed; STARTED 2026-12-19T18:10Z) / nothing else queued (only an a0- job may go between two lines)
+LIGHT: CLOSED for reds-full-4 (nothing beside it); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -50,3 +50,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-fcbis-7 done: FRAMECOST FAIL on all 4 refs (50d13c493 FAIL (10), 0aba98bf3 FAIL (11), 83ecc3f57 FAIL (2), e6f28a133 FAIL (2)); summary pushed -> claude/ci-results-pl-fcbis-7
 - reds-derived187-4 WITHDRAWN ~17:30Z by A0 REDS (never started): reds-full-4 replaces it
 - rev40-m2 STOPPED 17:40Z on A0 Integration's ask: batch a cut mid-run (TAKEOFF FAIL, LINEUP FAIL (6), 6 gates NO VERDICT); the rest dropped; PARTIAL pushed -> claude/ci-results-rev40-m2
+- (19 Dec) the queue of 16 Dec was dropped at 17:40Z on A0 Integration's ask; nothing ran 16 Dec 17:40Z - 19 Dec 18:09Z
