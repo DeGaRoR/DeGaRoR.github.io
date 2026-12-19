@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-19T20:35:59Z
+# WORKER-1 status, 2026-12-19T21:02:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -453,6 +453,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:34Z (the line above marked 19:13Z was really 19:09Z.) A0 REDS: reds-full-1 lines 01-08 of 26 done, each pushed. So far 81 PASS / 4 FAIL / 1 NO VERDICT. FAIL: SCENES (1 row), POSTFX (FAILED CHECKS: every preset says off for all five rows (the soft bloom allowed from current up)), SLOPE (3 rows: free roll a 0.465 vs the law 0.505 m/s2, -7.8 %; pushed uphill -1.687 vs -1.604, 5.1 %; parked on 3.0 % moves 3.22 cm in 2-10 s) and one more in summary.txt; NO VERDICT: REFBLOCK (THROW). Line 09 running; the slow single-gate lines come later.
 - 20:09Z reds-full-1: lines 09-10 done and pushed (995c4818c). Line 09: DESIGNCHECK FAIL (200 N sideways 4.1 mm vs 1.8 mm), ENGCONFIG FAIL (quad never wings-level on the downwind; pushpull, trimotor, four cards DIFFER from the saved files). Line 10: 7 PASS, LAZY FAIL (default: the door's first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it). SO FAR 93 PASS / 7 FAIL / 1 NO VERDICT (REFBLOCK THROW). Line 11 GARAGEBUGS-PAGE running.
 - 20:36Z reds-full-1: lines 11-12 done and pushed. GARAGEBUGS-PAGE PASS; CESSNAVREF, LOAD, ENGUNITS PASS; CONTACT FAIL (Jolene: strip gravel and grass past liftIn drawn surface p5 -10.2 / -11.4 mm vs the 10 mm band; apron edge 848 pavement points within 5 mm vs <= 749; apron side 2164 vs <= 1977). SO FAR 97 PASS / 8 FAIL / 1 NO VERDICT. Line 13 running.
+- 21:03Z reds-full-1: line 13 done and pushed. MONOWHEEL, DMGWIND, STORESPOT PASS; MISSIONFEAS FAIL (2): 3d the last flight never taxis in after its roll-out (TAXI-HOME; phases end ROLLOUT>STOPPED) and does not stop on the stand (913.6 m off). SO FAR 100 PASS / 9 FAIL / 1 NO VERDICT. Line 14 running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
