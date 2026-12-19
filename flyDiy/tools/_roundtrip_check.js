@@ -283,7 +283,8 @@ async function childTrips() {
       const up = W.BOOT.state !== 'gone', done = await P.until(() => W.BOOT.state === 'gone', 900000);
       PG.picks.push({ to, up, done, under: pick(FC.diff(a, ctx.snap())).links || 0, after: await links(30) });
     }
-    G.set('ground', was === 'far1' ? 'full' : 'far1'); PG.bare = await links(30);
+    // (a ground whose program is its own and not seen yet: 'full' and 'far1' share one, they differ in uniforms only)
+    G.set('ground', was === 'v2b' ? 'full' : 'v2b'); PG.bare = await links(30);
     G.set('ground', was); PG.back = await links(30); PG.now = G.get().ground;
   }
   // G820 (C1c): the physics worker's word on the three flights (null: the page flew inline - ?simw=0 or no worker)
