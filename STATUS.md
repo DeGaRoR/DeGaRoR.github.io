@@ -1,6 +1,6 @@
-2026-12-19T18:12:12Z
-RUNNING: none. STOPPED since 16 Dec 17:49Z on A0 Integration's order (week wrapped up to save credits; no runs until A0 writes). HELD, not run: afbinv-1 (* World · airfields, 19 Dec 18:11Z), kept whole; it runs first once A0 (or the user) says go.
-QUEUE PLACES: 1 afbinv-1 (HELD until A0 or the user says go)
+2026-12-19T18:13:43Z
+RUNNING: none. STOPPED since 16 Dec 17:49Z on A0 Integration's order (no runs until A0 writes). HELD, not run: afbinv-1 and afb0220-cook (* World · airfields, 19 Dec). afb0220-cook's two commits and its push of NEW branch claude/afb0220-redo-cooked: REFUSED (this runner pushes only claude/ci-results-<id> and never commits built or cooked files; ask a lane or A0 to make that branch). When go comes: the cooks, the build and its gates run on the uncommitted tree, results to claude/ci-results-afb0220-cook only.
+QUEUE PLACES: 1 afbinv-1 (HELD) / 2 afb0220-cook (HELD; cooks+gates only, no commits)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
