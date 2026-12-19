@@ -116,6 +116,12 @@
     const live = new Map(), textures = new Map(), buffers = new Map(), elements = new Map();
     const arrays = new WeakMap();
     const totals = { textures: 0, buffers: 0, targets: 0 };
+    // ?recmem=1 (the user, 19 Dec, on the 3 GB card: "can we get laptop or retro to operate on less than 3 GB?"): the whole account, each
+    // piece with who asked for it (the call stack at its birth), on window.GPU_MEM() - the log's own rows keep the 20 largest. Off: nothing is added
+    const WHOMADE = /[?&]recmem=1(?:&|$)/.test((W.location && W.location.search) || '');
+    if (WHOMADE) Error.stackTraceLimit = 48;
+    if (WHOMADE) W.GPU_MEM = () => [...live.values()].filter(r => r.bytes).map(r => { let f; for (const l of r.levels.values()) if (!f || l.n < f.n) f = l;
+      return { kind: r.kind, bytes: r.bytes, w: f && f.w, h: f && f.h, d: f && f.d, f: f && f.f ? '0x' + f.f.toString(16) : '', owner: r.owner, by: r.by }; });
     let unit = 0x84C0, vao = null, rb = null, peak = 0;
     const cube = 0x8513, array2D = 0x8C1A, element = 0x8893;
     const sized = new Map();
@@ -166,7 +172,8 @@
     function record(key, kind) {
       if (!key) return null;
       let r = live.get(key);
-      if (!r) { r = { kind, bytes: 0, owner: 'unowned', levels: new Map() }; live.set(key, r); }
+      if (!r) { r = { kind, bytes: 0, owner: 'unowned', levels: new Map() }; live.set(key, r);
+        if (WHOMADE) r.by = (new Error().stack || '').split('\n').slice(3, 40).map(l => (/at (?:async )?([\w$.<> ]+)/.exec(l) || [0, '?'])[1].trim()).join(' < '); }
       return r;
     }
     function resize(r, bytes) {
