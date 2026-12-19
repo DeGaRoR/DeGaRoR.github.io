@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-19T19:09:37Z
+# WORKER-1 status, 2026-12-19T19:33:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -450,6 +450,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:07Z A0 REDS: reds-full-1 STARTED 19:06:51 on 94d5db388 (lists of 23ea34883), alone. About 10 h: about 05:00Z on 20 Dec. A push after every line to claude/ci-results-reds-full-1.
 - 19:13Z A0 REDS: reds-full-1 lines 01-05 done and pushed (HEAD 94d5db388 in meta.txt; run_gates_long.js made, uncommitted). So far 41 PASS / 2 FAIL / 1 NO VERDICT. My slip: lines 03-05 first ran with a rule that read the table row; by your README the verdict is the gates own GATE line. Fixed for the lines not yet run, and a catch-up ran every gate of lines 03-05 that had no GATE line once more alone.
   REFBLOCK: NO VERDICT, REASON THROW, both times (in the line and alone --jobs=1): TypeError: Cannot read properties of null (reading tris) at tools/_ref_block_check.js:189 (its table row says FAIL, but it prints no GATE line). SCENES: GATE SCENES: FAIL, row: FAIL the hulls side at the station (d 0.60) is clear of the floats collider (it starts at d 0.07) - in it at 13.5/0.05. Line 06 running since 19:09Z.
+- 19:34Z (the line above marked 19:13Z was really 19:09Z.) A0 REDS: reds-full-1 lines 01-08 of 26 done, each pushed. So far 81 PASS / 4 FAIL / 1 NO VERDICT. FAIL: SCENES (1 row), POSTFX (FAILED CHECKS: every preset says off for all five rows (the soft bloom allowed from current up)), SLOPE (3 rows: free roll a 0.465 vs the law 0.505 m/s2, -7.8 %; pushed uphill -1.687 vs -1.604, 5.1 %; parked on 3.0 % moves 3.22 cm in 2-10 s) and one more in summary.txt; NO VERDICT: REFBLOCK (THROW). Line 09 running; the slow single-gate lines come later.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
