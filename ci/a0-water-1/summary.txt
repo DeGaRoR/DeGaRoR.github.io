@@ -1,8 +1,17 @@
-job a0-water-1 @ 0616e7929e7acd4bb44a088f621c3ee6d5355826 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-water-1 @ 0616e7929e7acd4bb44a088f621c3ee6d5355826 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-water-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=0616e7929 (claude/a0-water, sources: build run here, not committed); m=87f68efbb (origin/master, built, no build).
+a0-water-1 DONE (2026-12-19T22:01:18Z). b=0616e7929e7acd4bb44a088f621c3ee6d5355826 (claude/a0-water, build run here, not committed); m=87f68efbb54adaedd3d813ac33e9a415eb08c020 (origin/master, built, no build).
+FRAMECOST, run_gates --no-build --jobs=1 --verbose --only=FRAMECOST, once on each side:
+  b: GATE FRAMECOST: FAIL (16)  (290.2 s; ratchet down 143 counters; ALLOWED 108 rises)
+  m: GATE FRAMECOST: FAIL (16)  (278.6 s; ratchet down 130 counters; ALLOWED 112 rises)
+By name (FAIL rows):
+  rows on both sides: 16, and every one has the same numbers on b and m (diff of the sorted FAIL rows is empty)
+  rows only on b: none
+  rows only on m: none
+  rows whose numbers differ: none
+The 16 rows of each side are copied below from each batch.
 build: build 8be902c9de5f (start 2026-12-19T21:51:41Z, end 2026-12-19T21:51:44Z rc=0); not committed. m: no build.
 
 == l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T21:51:41Z | end 2026-12-19T21:51:44Z rc=0
