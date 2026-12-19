@@ -1,0 +1,16 @@
+################ p_stuck ################
+start 2026-12-19T18:18:30Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=stuck; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T18:26:56Z rc=0
+
+   {"name":"the boot","screenMs":67760,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":24,"wholeAfterMs":11300,"maxHeld":2,"frozenMs":16279,"frozenAfterMs":3000,"frames":1015,"where":"shed"}
+   links so far 434, the lift's wait {"ms":15423,"links":2,"held":1,"over":1}
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 24 frames, 10888 to 11283 ms after the boot's lift
+   {"name":"the boot","screenMs":75377,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":8200,"maxHeld":2,"frozenMs":16279,"frozenAfterMs":0,"frames":1197,"where":"shed"}
+   links so far 434, the lift's wait {"ms":20017,"links":2,"held":0,"over":0}
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 7788 to 8183 ms after the boot's lift
+  ok   14 a shadow program that never finishes: the garage's screen lifts all the same, by its own limit  ({"lift":{"ms":15423,"links":2,"held":1,"over":1},"stuck":{"planted":true,"usedAfterLiftMs":4546},"up":{"ok":true,"screenMs":67760}})
+  ok   14b CONTROL, that limit taken away: no limit is reported and the wait is longer  ({"lift":{"ms":20017,"links":2,"held":0,"over":0},"stuck":{"planted":true,"usedAfterLiftMs":-3054},"up":{"ok":true,"screenMs":75377}})
+PART stuck DONE 2 rows, 0 failed
+part exit 0 (124 = my 5400 s limit)
+
