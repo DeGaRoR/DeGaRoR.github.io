@@ -1,6 +1,6 @@
-2026-12-19T22:29:22Z
+2026-12-19T22:38:22Z
 RUNNING: a0-fog2-1 batch 1 since 22:10Z (CLOUD,CLOUDSOFT on b d2faaceb3; the browser opened, CLOUD running). HELD by A0 Assist: the job stops after this batch is pushed; whether both gates can run here goes in its summary and here
-QUEUE PLACES: 1 engunits-ab-3-a (moved to the front by A0 Integration; pushes after self, ab and at the end show here with ab.log's last lines) / 2 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
+QUEUE PLACES: 1 engunits-ab-3-a (moved to the front by A0 Integration; pushes after self, ab and at the end show here with ab.log's last lines) / 2 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 (CHANGED: b 312990b1d, built, no build; planeload, GARAGEBUGS, ROUNDTRIP,FRAMECOST,CABINFAR; GARAGEBUGS on m if not green) / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
