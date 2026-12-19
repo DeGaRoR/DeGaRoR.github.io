@@ -1513,6 +1513,22 @@ total           1381.2 s
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ b4_L_liftctl ################
+start 2026-12-19T22:55:24Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=liftctl; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T23:03:12Z rc=0
+
+   {"name":"the boot","screenMs":56294,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":7367,"maxHeld":2,"frozenMs":17175,"frozenAfterMs":0,"frames":1198,"where":"shed"}
+   links so far 446, the lift's wait null
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 6955 to 7350 ms after the boot's lift
+  ok   15b CONTROL, the guard on between the frames too: the same count sees the draws left out  (MeshDepthMaterial bake 1024x1024 x8: 1568; MeshDepthMaterial bake 256x256 x1: 1; hangar env cube x12: 10836; MeshBasicMaterial bake 300x150 x3: 900)
+   {"name":"the boot","screenMs":55946,"last3":[1,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10948,"maxHeld":2,"frozenMs":18907,"frozenAfterMs":0,"frames":1196,"where":"shed"}
+   links so far 445, the lift's wait null
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 10537 to 10931 ms after the boot's lift
+  ok   11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)  ({"name":"the boot","screenMs":55946,"last3":[1,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10948,"maxHeld":2,"frozenMs":18907,"frozenAfterMs":0,"frames":1196,"where":"shed","ok":true})
+PART liftctl DONE 2 rows, 0 failed
+part exit 0 (124 = my 5400 s limit)
+
 ################ b4_L_main ################
 start 2026-12-19T22:01:25Z
 cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "part exit $? (124 = my 5400 s limit)"
