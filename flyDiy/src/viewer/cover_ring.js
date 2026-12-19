@@ -498,7 +498,12 @@ var COVER_RING = (() => {
         uv.push(0, 1, 1, 1, 1, 0, 0, 0); idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
       }
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      // VOLUME NORMALS, as the shaped bushes have (shapedCards below; the user 1 Dec, and again 19 Dec: "bushes and flowers are still hard
+      // shaded"): a flower's three cards wore their own planes' normals, so one card stood lit and the next black, split where they cross.
+      // The old crown's law (trees.js CROWN_VS): out from the plant's own axis, up at its middle - two cards share it where they cross
+      const N = []; for (let i = 0; i < pos.length; i += 3) { const x = pos[i], z = pos[i + 2], y = Math.hypot(x, z) * 0.55 + 0.35 * H, l = Math.hypot(x, y, z) || 1; N.push(x / l, y / l, z / l); }
+      g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
       return g;
     }
     // THE SHAPED CARDS (MOUNTAIN-VEG, the user 15 Nov: "something between the basic cross and the full bush geometry ... a few
@@ -580,7 +585,7 @@ var COVER_RING = (() => {
       // no normal override (the bench has none): upHook forced the object normal up on this
       // DoubleSide card, which three flips to (0,-1,0) on the back face - half of every flower dark
       LEAF.fadeHook(m); if (LEAF.flowerHook) LEAF.flowerHook(m);   // G2566: the flowers' colour (VEGETATION > the flowers' colour)
-      if (c && shapedOf(c)) {   // the shaped cards' normals hold on both faces (see shapedCards): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
+      {   // the cards' normals hold on both faces (see shapedCards; since 19 Dec the flowers' too): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
         const prev = m.onBeforeCompile;
         // WS-127 (the user 30 Nov: "these new ones ... are very plain ... if they start getting reflective or anything, they look real bad ...
         // maybe we can just do a pure roughness, or even delete the specular ... take a back step and ensure that ... the method itself
@@ -701,6 +706,15 @@ var COVER_RING = (() => {
           T.forEach((t, i) => P.push({ key: c.name + '|tuft' + i, w: 1 / T.length, kind: 'cover', h: t.top, h0: t.top, parts: [{ geo: t.geo, mat }], size: 1, r0: 1, tris: t.tris }));
         }
       }
+      // THE FERN'S FOOT AND REACH (the user 19 Dec: "ferns hover 20-30 cm over the ground ... they should be buried 5 cm"): the scan's lowest
+      // point is a drooping frond's tip, 2 m out - its fronds leave the heart 35 cm up. The foot is the lowest point near the axis, the
+      // reach what the fronds cover; both in the model's units, push() scales them
+      if (c.kind === 'cover' && !(c.maps && c.maps.length) && !/^grass/.test(c.name)) for (const q of P) {
+        let rm = 0; for (const t of q.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) rm = Math.max(rm, Math.hypot(A.getX(i), A.getZ(i))); }
+        let ft = Infinity; for (const t of q.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) if (Math.hypot(A.getX(i), A.getZ(i)) < 0.2 * rm) ft = Math.min(ft, A.getY(i)); }
+        q.foot = isFinite(ft) ? ft : 0; q.reach = 0.85 * rm;
+      }
+      if (c.kind === 'shrub') for (const q of P) for (const t of q.parts) t.mat.userData.uCrownN = { value: 1 };   // the berry bushes round by day too (trees.js CROWN_VS): one light over the bush, not one per card
       for (const q of P) { q.out = outOf(c); q.sp = c.name; }   // WS-117: kept out by a 'no trees' polygon (push); its species (who)
       if (P.length) protos.set(c.name, P);   // G908: an empty set is not kept - its bins may come later (a grown tree catalogue)
       P.species = c.name;
@@ -1506,7 +1520,20 @@ var COVER_RING = (() => {
       const items = new Map();   // proto -> { pos: [], col: [] | null }
       // the instance record: x y z s yaw tx tz - tx/tz the ground's slope under a rock that `tilt`s to it (0 0 = upright)
       // (G2358: none where a crash scarred the ground - after the draws, so the cell's stream is the same either way)
-      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; } let it = items.get(p); if (!it) { it = { p, xs: [], col: col ? [] : null }; items.set(p, it); } it.xs.push(x, y, z, s, yaw, tx || 0, tz || 0); if (col) it.col.push(col[0], col[1], col[2]); };
+      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; }
+        // NO PLANT ON A STRIP (the user 19 Dec: the ferns were gone, "but I can still see small flowers/bushes. It should go through
+        // everything"): every species of this ring but the mown lawn, by its own reach; the rocks and the debris keep their own test
+        if (!LAWN && p.kind !== 'rock' && p.kind !== 'debris' && world.stripPlantBlocked) {
+          if (p.wide === undefined) { let w = 0; for (const t of p.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) w = Math.max(w, Math.hypot(A.getX(i), A.getZ(i))); } p.wide = w; }
+          if (world.stripPlantBlocked(x, z, p.wide * s)) { STAT.stripSkip = (STAT.stripSkip || 0) + 1; const nm = p.sp || 'plant', B = STAT.stripBy || (STAT.stripBy = {}); B[nm] = (B[nm] || 0) + 1; return; }
+        }
+        if (p.foot !== undefined) {   // the fern: off a strip by its own reach, its foot 5 cm in the ground, leaning with the slope (a 5 m clump)
+          const rc = p.reach * s; if (world.bushAeroBlocked && world.bushAeroBlocked(x, z, rc)) { STAT.aeroSkip = (STAT.aeroSkip || 0) + 1; return; }
+          const e = rc * 0.6, k = v => Math.max(-0.6, Math.min(0.6, v));
+          tx = k((world.terrainH(x + e, z) - world.terrainH(x - e, z)) / (2 * e)); tz = k((world.terrainH(x, z + e) - world.terrainH(x, z - e)) / (2 * e));
+          y = world.terrainH(x, z) - p.foot * s - 0.05;
+        }
+        let it = items.get(p); if (!it) { it = { p, xs: [], col: col ? [] : null }; items.set(p, it); } it.xs.push(x, y, z, s, yaw, tx || 0, tz || 0); if (col) it.col.push(col[0], col[1], col[2]); };
       // THE LAWN (a plot's, kind 1): the dry tuft short and dense - the height from the plot's rule (0.10-0.15 m),
       // LAWN_D tufts a m2 x the rule's density factor - on the lawn nodes alone, the biome's rows skip them
       if (G.lawn > 0 && !ROCKS) {
