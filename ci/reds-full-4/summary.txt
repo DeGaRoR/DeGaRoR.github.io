@@ -20,7 +20,22 @@ line 2 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
   PROPS                GATE PROPS: PASS
   SURF                 GATE SURF: PASS
 
-line 3: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIER
+line 3 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND
+  SEATS                GATE SEATS: PASS
+  FADES                GATE FADES: PASS
+  ASSETBUDGET          GATE ASSETBUDGET: PASS
+  DAY                  GATE DAY: PASS
+  REALREFS             GATE REALREFS: PASS
+  STORAGE              GATE STORAGE: PASS
+  ELEC                 GATE ELEC: PASS
+  STORY                GATE STORY: PASS
+  PLANETHUMB           GATE PLANETHUMB: PASS
+  WEARTAB              GATE WEARTAB: PASS
+  SKINMAT              GATE SKINMAT: PASS
+  TIPROW               GATE TIPROW: PASS
+  PIERS                GATE PIERS: PASS
+  STRIPGROUND          GATE STRIPGROUND: PASS
+
 line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD
 line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CER
 line 6: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HU
@@ -42,4 +57,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 2 of 24; gates so far: PASS 14 / FAIL 0 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 3 of 24; gates so far: PASS 28 / FAIL 0 / NO VERDICT 0 (DERIVED rows listed apart)
