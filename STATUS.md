@@ -1,6 +1,6 @@
-2026-12-16T17:49:21Z
-RUNNING: none. STOPPED 17:49Z on A0 Integration's order (week wrapped up); a0-198is DONE: IMPSHARE PASS. Waiting for A0 next week.
-QUEUE PLACES: none (queue dropped at 17:39Z on A0 Integration's order)
+2026-12-19T18:12:12Z
+RUNNING: none. STOPPED since 16 Dec 17:49Z on A0 Integration's order (week wrapped up to save credits; no runs until A0 writes). HELD, not run: afbinv-1 (* World · airfields, 19 Dec 18:11Z), kept whole; it runs first once A0 (or the user) says go.
+QUEUE PLACES: 1 afbinv-1 (HELD until A0 or the user says go)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
