@@ -1,0 +1,6 @@
+job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-last-1 PARTIAL (pushed after each batch). m=94d5db388 c=bd23abbee w=6d1a95589 (built, no build); g=212c5c928 sources only: node tools/build.js in its tree, not committed.
+
