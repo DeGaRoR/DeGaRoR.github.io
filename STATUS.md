@@ -1,6 +1,6 @@
-2026-12-19T20:32:14Z
+2026-12-19T20:36:30Z
 RUNNING: afb0220-gates-3 since 20:31:20Z (step 1: 4 gates on master)
-QUEUE PLACES: 1 a0-warm-1 (L 3cdc9e78b, C 623610725) / 2 reds-40-1 (a277826fd) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
+QUEUE PLACES: 1 a0-warm-1 (M d8e237922, C 57f9b4316, L 2fadc76e0) / 2 reds-40-1 (a277826fd) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
