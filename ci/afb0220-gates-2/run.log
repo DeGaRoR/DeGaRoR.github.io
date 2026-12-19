@@ -522,3 +522,12 @@ wall             742.6 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ s3_census ################
+start 2026-12-19T19:38:47Z
+cmd: cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=3 FRAMECOST_EYES=tools/perf/eyes_afb_vs_strips.json node --max-old-space-size=6000 tools/_framecost_check.js --census cub --frames 6 > afbinv_after.json 2> afbinv_after.err; echo "census exit $?"; ls -la afbinv_after.json afbinv_after.err
+end 2026-12-19T19:49:23Z rc=0
+
+census exit 0
+-rw-r--r-- 1 root root  22046 Dec 19 19:49 afbinv_after.err
+-rw-r--r-- 1 root root 233317 Dec 19 19:49 afbinv_after.json
+

@@ -1,4 +1,4 @@
-job afb0220-gates-2 @ 13e9012534e0aba67908945da42e22c38cd095bb — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job afb0220-gates-2 @ 13e9012534e0aba67908945da42e22c38cd095bb — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -69,6 +69,10 @@ the gates' own lines:
      FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+
+== s3_census: cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=3 FRAMECOST_EYES=tools/perf/eyes_afb_vs_strips.json node --max-old-space-size=6000 tools/_framecost_check.js --census cub --frames 6 > afbinv_after.json 2> afbinv_after.err; echo "census exit $?"; ls -la afbinv_after.json afbinv_after.err | start 2026-12-19T19:38:47Z | end 2026-12-19T19:49:23Z rc=0
+the gates' own lines:
+      NONE
 
 ==== s1_gates ====
 TAXICLEAR      FAIL   (shards: FAIL / FAIL / FAIL / PASS; (exit code 1); (exit code 1); (exit code 1))
@@ -153,4 +157,7 @@ GATE TAXICLEAR: FAIL (9)
 GATE TAXICLEAR: FAIL (1)
   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 GATE TAXICLEAR: FAIL (1)
+
+==== s3_census ====
+(no gate sections: probe output, see the log)
 
