@@ -5,7 +5,7 @@
      08B  the size rows: height (x the drawn), tip chord (of the root), sweep (deg, the post rakes), rudder chord (of the root).
      08C  three expert rows: the leading edge's root length (forward point), the corner sharpness (0 rounded .. 3 crisp, corner
           by corner), the mid row = the horn cut's line (finMidY: the rudder's top reaching forward over the fin, finCut 2).
-   Cards: cub_handbook.json through the join, one row changed each (fin/p/e_*.json). Measured through the join (spec.tail Sv,
+   Cards: the handbook Cub (CLAIMS.md) through the join, one row changed each (fin/p/e_*.json). Measured through the join (spec.tail Sv,
    spec.controls.rudder.chord = the cut's area share):
      the Cub      Sv 0.983 m2, rudder 0.607      | height 1.3   Sv 1.233 | tip chord 0.5  Sv 0.838 | sweep 25 deg  Sv 0.991
      rudder chord 0.35 (from 0.207): rudder 0.731 | root forward 0.5  Sv 1.093 | all corners sharp 3  Sv 0.991
@@ -32,7 +32,7 @@ const ST8 = [['rounded', 'Rounded'], ['straight', 'Straight taper'], ['swept', '
 const PAGE08A = { num: '08', short: 'Fin', title: 'A stereotype is a whole tail to start from',
   picture: { w: 702, le: 0, xle: 0, ppm: 1 },
   // every picture named in full: the packer and the game's media check find them by their names
-  images: { rounded: 'finA_rounded.webp', straight: 'finA_straight.webp', swept: 'finA_swept.webp', broad: 'finA_broad.webp', tall: 'finA_tall.webp' },
+  images: { rounded: 'finA_rounded_y.webp', straight: 'finA_straight_y.webp', swept: 'finA_swept_y.webp', broad: 'finA_broad_y.webp', tall: 'finA_tall_y.webp' },
   planes: { tail: { lay: { side: ST8.map(([k]) => k) } } },
   legend: [
     { icon: 'sw', color: '#f0b36a', key: 'stereotype', def: 'an outline and the size that goes with it, for the fin and the tailplane' },
@@ -50,7 +50,7 @@ const N8B = [
   [{ key: 'rud', x: 52.6, y: 45, label: 'rudder chord', dir: 'r', h: 25 }] ];
 const PAGE08B = { num: '08', short: 'Fin', title: 'The size rows reshape the whole fin',
   picture: { w: 702, le: 0, xle: 0, ppm: 1 },
-  images: { j: 'finS_j.webp', h: 'finS_h13.webp', tip: 'finS_tip5.webp', sw: 'finS_sw25.webp', rud: 'finS_hg35.webp' },
+  images: { j: 'finS_j_y.webp', h: 'finS_h13_y.webp', tip: 'finS_tip5_y.webp', sw: 'finS_sw25_y.webp', rud: 'finS_hg35_y.webp' },
   planes: { tail: { lay: { side: ['j', 'h', 'tip', 'sw', 'rud'], notes: CR8(N8B) } } },
   legend: [
     { icon: 'sw', color: '#f3c969', key: 'height', def: 'how tall, as a share of the drawn fin' },
@@ -79,7 +79,7 @@ const N8C = [
   [{ key: 'horn', x: 46, y: 33, label: 'horn cut', dir: 'l', h: 10 }] ];
 const PAGE08C = { num: '08', short: 'Fin', title: 'Expert rows move one point at a time',
   picture: { w: 702, le: 0, xle: 0, ppm: 1 },
-  images: { j: 'finS_j.webp', le: 'finS_le3.webp', sh: 'finS_sh3.webp', lo: 'finS_mD2.webp', hi: 'finS_mU2.webp' },
+  images: { j: 'finS_j_y.webp', le: 'finS_le3_y.webp', sh: 'finS_sh3_y.webp', lo: 'finS_mD2_y.webp', hi: 'finS_mU2_y.webp' },
   planes: { tail: { lay: { side: ['j', 'le', 'sh', 'lo', 'hi'], notes: CR8(N8C) } } },
   legend: [
     { icon: 'sw', color: '#f3c969', key: 'leading edge', def: 'its root can run forward along the body' },

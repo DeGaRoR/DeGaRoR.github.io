@@ -2,7 +2,7 @@
    Numbers (genDesignAids aid.stance, the angle between the vertical through the main wheels and the line to the CG, in the
    design frame; the garage's band: a taildragger's mains 12-25 deg ahead of the CG - 'nose-over under 12'; a tricycle's
    15-25 deg behind - 'it sits on its tail when loaded aft under 15'):
-   06A - the Cub (cub_handbook.json through the join): as built 12.96 deg (pass, noseOver 22.8); the mains 0.25 m aft
+   06A - the Cub (the handbook Cub (CLAIMS.md) through the join): as built 12.96 deg (pass, noseOver 22.8); the mains 0.25 m aft
          (s1AxZ) 2.17 deg, warn ('the mains 0.22 m forward'). The game's physics noses a taildragger over by itself when the
          wheels stop and the CG keeps going; the braking roll-out is the picture of the row, not a timed simulation.
          Pictures: plane_shot profiles of both cards (the variant's own ground attitude, shifted onto the base's ground
@@ -29,7 +29,7 @@ const noseOverOn = (TAB, a, th0 = 0) => { const at = th => { const k = Math.max(
   for (let t = 0; t <= 1.0001; t += .05) { const v = +th(t).toFixed(2); P.push([+(a + t).toFixed(3), v]); Tp.push([+(a + t).toFixed(3), at(v)]); }
   return { pitch: P, tip: [[0, [0, 0]], ...Tp] }; };
 const PICS_6A = { picture: { w: 1551, le: 378, xle: 0.285, ppm: 216 }, wheels: '20.97% 96.62%',
-  images: { side: 'cub_whole.webp', aft: 'cub_aft.webp' },
+  images: { side: 'cub_side.webp', aft: 'cub_side_aft.webp' },
   planes: { cub: { img: 'side' }, aft: { img: 'aft' }, gear: { w: 1551, h: 591, img: 'side', fade: 'aft' } } };
 const CG6A = [28.3, 53.5], PIV_OK = '20.97% 96.62%', PIV_AFT = '24.27% 96.62%';
 const ROLLOUT = [[0, 0], [1, 73], [2, 133], [3, 180], [4, 213], [5, 233], [6, 240], [9, 240]];
@@ -52,7 +52,7 @@ const PAGE06A = { num: '06', short: 'Wheels', title: 'Taildraggers need the whee
     GEAR6('back', 'ahead', 'Move the wheels forward') ] };
 /* 06B: the Cessna on the ramp, the back seat and the baggage loaded: the CG goes aft */
 const PICS_6B = { picture: { w: 1551, le: 0, xle: 0, ppm: 187 }, wheels: '33.8% 89.17%',
-  images: { c: 'c172.webp', f: 'c172_fwd.webp' },
+  images: { c: 'c172_side.webp', f: 'c172_side_fwd.webp' },
   planes: { c172: { img: 'c' }, fwd: { img: 'f' }, gear: { w: 1551, h: 591, img: 'c', fade: 'f' } } };
 const CG6B = [27.3, 53.0], LOAD = 4.0;   // the CG's travel, % of the picture (0.33 m)
 const LOADED = (good) => ({ kind: good ? 'good' : 'bad', name: good ? 'Mains well behind' : 'Mains too far forward', dur: 9, scene: 'garage', wide: true,

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // hold_de.js - THE HANDBOOK'S CHAPTER 12A MEASURED (BUILDERS-HANDBOOK-1, 16 Dec): a copy of tools/hydro_trim_table.js with
 // HOLD_DE=<0..1> in the environment (the stick held back that far the whole run, no PD on the step) and the build 'hbcub'
-// (cub_floats.json beside this file: the official Cub, builds/cub_2026-09-20_corrected.json, on floats, 542 kg).
+// (the official Cub, builds/cub_2026-09-20_corrected.json, with cub_floats_rows.json beside this file on it: on floats, 542 kg).
 //   HOLD_DE=0.15 node tools/handbook/hold_de.js --only hbcub
 // The results are in CLAIMS.md (12A): held full or 0.45 the Cub never leaves the water in 90 s; eased to 0.15 it is off at
 // 45 s, ~500 m. The original header follows.
@@ -48,8 +48,16 @@ function gross(S0) {
   if (M < STC_GROSS) { S.cargo.kg = Math.min(400, STC_GROSS - M); def = build(S); }
   return def;
 }
+// the official Cub + the rows of its floats (no second plane file: GATE PLANELISTS, one file an aeroplane)
+function cubOnFloats() {
+  const R = f => JSON.parse(fs.readFileSync(f, 'utf8')), o = R(path.join(__dirname, '..', '..', 'builds', 'cub_2026-09-20_corrected.json')), d = R(path.join(__dirname, 'cub_floats_rows.json'));
+  const at = (q, f) => { const k = q.split('.'), l = k.pop(); f(k.reduce((a, x) => a[x] || (a[x] = {}), o), l); };
+  d.del.forEach(q => at(q, (a, l) => { delete a[l]; }));
+  for (const q in d.set) at(q, (a, l) => { a[l] = d.set[q]; });
+  return o.spec || o;
+}
 const CASES = {
-  hbcub: { label: 'handbook Cub on floats', def: () => build((j => j.spec || j)(JSON.parse(fs.readFileSync(path.join(__dirname, 'cub_floats.json'), 'utf8')))) },
+  hbcub: { label: 'handbook Cub on floats', def: () => build(cubOnFloats()) },
   c172r_stc: { label: '172R + 2350, STC prop, 1157 kg', def: () => gross(readSpec('tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json')) },
   c172r_land: { label: '172R + 2350, land prop, 1157 kg', def: () => gross(readSpec('tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json')) },
   floats: { label: 'Cessna floats (cessnaFloatsWOrks)', def: () => build(readSpec('bugReports/cessnaFloatsWOrks.json')) },

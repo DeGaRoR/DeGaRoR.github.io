@@ -83,6 +83,14 @@ for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]*\{/g,
     check(/(^|\s|:is\(|:not\(|:has\()(\.hb|#bootHb|#boot)/.test(one) || /^(from|to|\d+%)$/.test(one), `handbook.css: selector "${one}" reaches beyond the handbook (.hb* / #bootHb / #boot only)`);
 }
 
+// 5. HANDBOOK-2 (the user, 18 Dec: "the picture of the plane is not yet loaded when the animation beginning, with an empty plane"):
+// a chapter is built outside the page and takes its place only with every picture decoded; one size of file for all of them
+check(/K\.render\(el,/.test(hook) && !/K\.render\(pageEl/.test(hook), 'boot_hb.js renders a chapter straight into the page (its animation would start before its pictures)');
+check(/if \(c\.ready\) \{? ?show\(c, byHand\)/.test(hook) && /\.decode\(\)/.test(hook), 'boot_hb.js no longer waits for a chapter\'s pictures before it shows');
+check(/pictureFirst\(\)/.test(hook) && /B\._cardHold = true/.test(hook) && /B\._cardHold = false/.test(hook) && /_cardHold/.test(boot), 'boot_hb.js: a chapter no longer waits for the loading picture, or the picture can change under it');
+for (const f of present) { const n = fs.statSync(path.join(MEDIA, f)).size; check(n <= 64 * 1024, `media/handbook/${f} is ${(n / 1024).toFixed(0)} KB (64 at most: 1200 px for a side view, webp quality 76)`); }
+for (const p of pages) { const kb = [...new Set(Object.values(p.images || {}))].reduce((a, f) => a + (present.includes(f) ? fs.statSync(path.join(MEDIA, f)).size : 0), 0) / 1024; check(kb <= 150, `${p.id}: its pictures weigh ${kb.toFixed(0)} KB (150 at most: it is fetched while the game loads)`); }
+
 console.log(`  ${pages.length} chapters (${[...ids].join(' ')}), ${named.size} pictures`);
 if (process.argv.includes('--fit') && !fails) {
   const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'handbook', 'hb_fit.js'), '--gate', '--step=1'], { stdio: 'inherit' });

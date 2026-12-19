@@ -34,12 +34,12 @@ const PAGE09A = { num: '09', short: 'Take-off', theme: 'pilot', title: 'Catch th
               move: [[[0, [0, 0]], [3.6, [0, 0]], [4.2, [-0.1, 0]], [4.7, [-0.35, 0.02]], [5.2, [-0.65, 0.06]], [5.7, [-0.9, 0.1]], [6.2, [-1.02, 0.12]], [6.6, [-1.05, 0.12]]], 'linear'],
               arc: [[0, 0], [2.9, 0], [3.2, 1], [5.0, 1], [5.3, 0]], pedal: [[0, 0]] } },
     FEET9(true, 'Feet back on the pedals') ] };
-/* 09B - the landing, side view (06A's runway and picture: cub_whole.webp is drawn level; pitch 0 = the picture's own three-point attitude,
+/* 09B - the landing, side view (06A's runway and picture: cub_side.webp is drawn level; pitch 0 = the picture's own three-point attitude,
    -11 = level, tail up; + = nose up). Good: a slow approach, the flare ends in the three-point attitude as the wheels touch, the roll-out. Bad:
    fast and level, the main wheels touch first; the tail drops (the centre of gravity is behind them), the wing's angle grows,
    the plane balloons, stalls and comes down hard: the legs give and it pitches onto its nose. The game: no rule for this - it comes out of the tyre and leg springs, the
    tail's contact and the wing's polar (30_solver.js ~4814, 1004-1021); a leg yields at 1.5 x its limit load. */
-const SIDE9 = { picture: { w: 1551, le: 378, xle: 0.285, ppm: 216 }, wheels: '20.97% 96.62%', images: { side: 'cub_whole.webp' }, planes: { cub: { img: 'side' } } };
+const SIDE9 = { picture: { w: 1551, le: 378, xle: 0.285, ppm: 216 }, wheels: '20.97% 96.62%', images: { side: 'cub_side.webp' }, planes: { cub: { img: 'side' } } };
 const PIV9B = '20.97% 96.62%';
 const THREE_DEF = { icon: 'sw', color: '#9fd2f5', key: 'three-point', def: 'the main wheels and the tailwheel touch together, the wing near its stall' };
 const BOUNCE_DEF = { icon: 'sw', color: '#ea6a4a', key: 'bounce', def: 'fast on the main wheels, the tail drops and the wing lifts the plane back up' };
@@ -57,13 +57,13 @@ const PAGE09B = { num: '09', short: 'Landing', theme: 'pilot', title: 'Land slow
               pitch: [[[0, -11], [3.6, -11], [3.8, -2], [4.4, 4], [5.0, -3], [5.5, -13], [5.8, -19], [10, -19]], 'ease-in-out'],   // and pitches onto its nose
               roll: [[[0, -420], [3.6, -144], [4.7, -95], [5.5, -70], [6, -62], [7, -58], [10, -58]], 'linear'], stick: [[0, 0], [3.6, 4], [10, 4]] } },
     SPEED9(false, 'Come in slower') ] };
-/* 10A - the nose-wheel landing, side view (06B's Cessna: c172.webp stands on all three wheels, pitch 0; the mains at 33.75%, the nose
+/* 10A - the nose-wheel landing, side view (06B's Cessna: c172_side.webp stands on all three wheels, pitch 0; the mains at 33.75%, the nose
    wheel at 14.02%, both at 89.17%; 1.64 m apart; the propeller's tip 0.33 m off the ground). Good: slow, the flare holds the nose up, the
    main wheels touch first and the nose wheel is held off and lowered as the speed goes. Bad: fast and flat, the nose wheel touches first,
    bounces, touches again, the nose leg folds and the propeller hits the runway (the pivot is then the nose wheel: the mains come down with
    it 12 deg nose-down). The game: no rule - the tyres' and legs' springs and the wing's polar; the nose fork is a gear member that yields
    in compression past 1.5 x its limit load and gives over its own travel (66_gen_cert.js leg.nose, 30_solver.js gear bracket ~1004). */
-const SIDE10 = { picture: { w: 1551, le: 0, xle: 0, ppm: 187 }, wheels: '33.75% 89.17%', images: { c: 'c172.webp' }, planes: { c172: { img: 'c' } } };
+const SIDE10 = { picture: { w: 1551, le: 0, xle: 0, ppm: 187 }, wheels: '33.75% 89.17%', images: { c: 'c172_side.webp' }, planes: { c172: { img: 'c' } } };
 const PIV10 = '33.75% 89.17%', PIV10N = '14.02% 89.17%';
 const MAINS10_DEF = { icon: 'sw', color: '#9fd2f5', key: 'mains first', def: 'the nose held up, the main wheels touch, the nose wheel comes down as the speed goes' };
 const NOSE10_DEF = { icon: 'sw', color: '#ea6a4a', key: 'nose first', def: 'fast and flat, the light nose leg takes the blow' };
@@ -124,14 +124,14 @@ const PAGE11B = { num: '11', short: 'Short landing', theme: 'pilot', title: 'Sho
       keys: { path: [[[0, [102, 58]], [2.6, [72, 71]], [3.4, [62, 79]], [4.6, [46, 80]], [5.6, [33, 81]], [6.2, [27, 82]], [6.7, [22, 82]], [7.0, [20, 82]], [9, [20, 82]]], 'linear'],
               pitch: [[[0, -11], [3.4, -10], [5.6, -8], [6.2, -7], [7.0, -7], [7.4, -34], [9, -34]], 'ease-in-out'], stick: [[0, 0], [3.4, 4], [5.6, 10], [9, 10]] } },
     SPEED11(false, 'Come in slower') ] };
-/* 12A - the take-off on floats, side view on a lake (the handbook Cub on the official Cub-on-floats rows: pilot/cub_floats.json; the
+/* 12A - the take-off on floats, side view on a lake (the handbook Cub on the official Cub-on-floats rows: tools/handbook/cub_floats_rows.json; the
    picture cut at the surface, pivot = the floats' step). Good: full power, stick back - the nose rises, the floats push water (the hump),
    then the stick eases forward: the floats climb onto the step, skim, the speed comes and the plane lifts off over the trees.
    Bad: the stick held back: the nose stays high, the floats stay at the hump, the speed never comes and the lake ends.
    The game: 32_hydro.js hydroPanels - planing (Savitsky), the step and the wake, the hump. MEASURED (2026-12-16, GATE HYDROTRIM's run,
    tools/hydro_trim_table.js, the stick held, calm, 542 kg): stick back 0.45 or full back -> not off the water in 90 s; eased to 0.15 ->
    off at 45 s, 504 m; the gate's own technique (back, then the step attitude) -> off at 54 s, 515 m. No bow wave (kWave 0), no spray. */
-const FLOATS12 = { picture: { w: 1551, le: 0, xle: 0, ppm: 216 }, wheels: '38.7% 96.8%', images: { fl: 'cub_floats.webp' }, planes: { fl: { img: 'fl' } } };
+const FLOATS12 = { picture: { w: 1551, le: 0, xle: 0, ppm: 216 }, wheels: '38.7% 96.8%', images: { fl: 'cub_side_floats.webp' }, planes: { fl: { img: 'fl' } } };
 const PIV12 = '38.7% 96.8%';
 const STEP_DEF = { icon: 'sw', color: '#9fd2f5', key: 'on the step', def: 'the floats skim on their front half, like a speedboat' };
 const HUMP_DEF = { icon: 'sw', color: '#ea6a4a', key: 'the hump', def: 'nose high, the floats push the water and the speed stops growing' };

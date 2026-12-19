@@ -1,5 +1,5 @@
 /* 05 - Materials. Two chapters: light planes take off sooner; build the wing for the weight.
-   Numbers (genShakedown / genDesignCheck, cub_handbook.json through the page's join; the garage's 'Construction' tile,
+   Numbers (genShakedown / genDesignCheck, the handbook Cub (CLAIMS.md) through the page's join; the garage's 'Construction' tile,
    cage.intCons, and its 'Wing structure' tile, cage.wgCons):
    05A - Construction 'Aluminium tube' (bolted 6061 tube under fabric, the ultralight's): 396 kg empty, take-off run 95 m,
          climb 3.74 m/s; 'Aluminium' (riveted sheet, a stressed skin): 514 kg, 179 m, 2.96 m/s. (As built, 'Steel tube':
@@ -21,7 +21,7 @@ const SHEET_DEF = { icon: 'dot', color: '#e9e2d4', key: 'aluminium', def: 'a she
 const UL_DEF = { icon: 'dot', color: '#e9e2d4', key: 'ultralight wing', def: 'the garage\'s foot-launch wing, built for a plane a fraction of the weight' };
 const KG5 = kg => +((kg - 300) / 250).toFixed(3);   // the weight dial: 300 -> 550 kg
 const W5 = { tube: KG5(396), sheet: KG5(514) };
-const PICS_5A = { picture: PICS.picture, wheels: PICS.wheels, images: { side: 'cub_whole.webp' }, planes: { cub: { img: 'side' } } };
+const PICS_5A = { picture: PICS.picture, wheels: PICS.wheels, images: { side: 'cub_side.webp' }, planes: { cub: { img: 'side' } } };
 const WGAUGE = { label: 'weight', pos: 'l' };
 const BUILD5 = (from, to, name) => ({ kind: 'fix', dur: 6, scene: 'garage', plane: 'cub', verdictAt: 3.6, name, mark: '⇄', gauge: WGAUGE,
   hand: { icon: 'slider', ends: ['tube', 'sheet'] },
@@ -35,7 +35,7 @@ const PAGE05A = { num: '05', short: 'Materials', title: 'Light planes take off s
 /* 05B: the front view, the wing in two panels that fold at their roots (cub_fbody: the body, the struts and the centre
    section; cub_fwingL / R: the panels; the roots at 46.34 / 53.66 % across, 26 % down) */
 const FPIV5 = '50% 53%';
-const PICS_5B = { images: { fb: 'cub_fbody.webp', fl: 'cub_fwingL.webp', fr: 'cub_fwingR.webp' },
+const PICS_5B = { images: { fb: 'cub_front_body.webp', fl: 'cub_front_wingL.webp', fr: 'cub_front_wingR.webp' },
   planes: { front: { img: 'fb', fold: { l: 'fl', r: 'fr', root: [46.34, 53.66, 26.01] } } } };
 const WOBBLE = { light: [[0, 0], [3.4, 0], [3.6, -4], [3.95, 3], [4.3, -2.2], [4.65, 1.4], [5.0, -0.7], [5.4, 0]],
                  sturdy: [[0, 0], [3.4, 0], [3.55, -1.5], [3.75, 1], [3.95, -0.5], [4.15, 0]] };

@@ -1,6 +1,6 @@
 # Builder's handbook - claims table (30 chapters)
 
-Every number is from `cub_handbook.json` (the corrected official Cub; wingtip coloured, throttle moved in; the tint and
+Every number is from the official Cub, `builds/cub_2026-09-20_corrected.json` (its wingtip coloured: finish.sections.wingTip.tint 16751616; its throttle moved in: cage.thrX -0.05; the tint and
 the throttle change no number: pages 01 and 02A/B re-measured on it, identical). Code: `tools/flight_core.js` -
 `genAidBalance` (balance), `genShakedown` (performance), `genDesignCheck` (rows by id). Changes made through the garage's
 own join (`tools/_rejoin_build.js`) where the cage drives the spec. Nothing is on screen as a number.
@@ -63,7 +63,7 @@ own join (`tools/_rejoin_build.js`) where the cage drives the spec. Nothing is o
 17. **10A** - the handbooks' wheelbarrowing (too much weight on the nose wheel on the roll-out) has no rule in the game;
     the page shows the nose-first touch and the fold, which the game can do.
 
-## Pictures (all from `cub_handbook.json` through `plane_shot`; no private material)
+## Pictures (all from that Cub through `plane_shot`; no private material)
 
 01: body and wing layers · 02A/B/D/C: side + top (span and chord cut in CSS) · 02E: two front cuts (6° and 0°, cross-faded) ·
 03A: side + the 1 m shorter render + top · 03B: side + top · 03C: top + side without fin + fin layer.
@@ -73,4 +73,4 @@ Three pictures: 03A, 03C, 04A, 04B, 05B (the brief said two; told before). The C
 07A: three side views (one bay, two bays, two bays + taper) with their body masks · 07B: side views of the Cub, the deeper keel, the deeper keel + narrow roof; the sections are inline SVG drawn from the mesh (no picture) · 07C: side views of the Cub, the raised and the lowered waist; the sections inline SVG.
 07D: side views of the Cub, the longer nose, the longer nose + boom, with their body masks · 07E: side views of the Cub, the passenger frame's own bottom, its own bottom + top, with their body masks.
 08A: five side views of the tail, one per stereotype (frame A) · 08B: the Cub's tail + taller, smaller tip, more sweep, wider rudder · 08C: the Cub's tail + longer leading edge, sharp corners, horn cut lower and higher (frame S). Five pictures a chapter, each about 23 KB (about 120 KB a chapter, the body chapters' weight): over the brief's two or three by count, not by bytes.
-09A: the Cub from above (cub_top) · 09B, 11A, 11B: the Cub's side (cub_whole) · 10A: the Cessna 172R's side (06B's c172) · 12A: the handbook Cub on the official Cub-on-floats rows (`client_cub_floats`'s float rows on `cub_handbook.json`; plane_shot profile on a flat backdrop, keyed). One picture each.
+09A: the Cub from above (cub_top) · 09B, 11A, 11B: the Cub's side (cub_side) · 10A: the Cessna 172R's side (06B's c172_side) · 12A: the handbook Cub on the official Cub-on-floats rows (`client_cub_floats`'s float rows on `cub_handbook.json`; plane_shot profile on a flat backdrop, keyed). One picture each.
