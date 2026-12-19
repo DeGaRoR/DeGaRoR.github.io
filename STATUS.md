@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-19T21:55:34Z
+# WORKER-1 status, 2026-12-19T22:01:45Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -458,6 +458,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:03Z reds-full-1: line 13 done and pushed. MONOWHEEL, DMGWIND, STORESPOT PASS; MISSIONFEAS FAIL (2): 3d the last flight never taxis in after its roll-out (TAXI-HOME; phases end ROLLOUT>STOPPED) and does not stop on the stand (913.6 m off). SO FAR 100 PASS / 9 FAIL / 1 NO VERDICT. Line 14 running.
 - 21:21Z Perf Lead: JOB pl-mempair-a received (claude/perf-mem-1 3805172ad, mem_pair.js --soft --only a, 640x360, cap 5400). QUEUED right after reds-full-1 (A0 REDS: only an a0- job may go between its lines, and it is a page, so nothing beside the page gates). reds-full-1 is at line 14 of 26, ends near 05:00Z 20 Dec; pl-mempair-a then starts by itself and pushes console.log, every json and shots/*.png to claude/ci-results-pl-mempair-a, with the error if it fails or hits the cap.
 - 21:55Z World: JOB rockdark-pair received (A master 87f68efbb, B 2efa7fff3, _rockmap_check.js A B A B one after the other, nothing beside). Both refs present. QUEUED after reds-full-1 and pl-mempair-a (arrival order; A0 REDS: only a0- jobs between reds lines). It runs alone; summary.txt will carry each runs full 5 THE COST row and GATE line.
+- 22:05Z reds-full-1: line 14 done and pushed (13191cd5d), 3505 s. FINALCLEAR PASS. UNIFY FAIL (every shard; STRIP rows: Cub expert/bush/club and the archetype cub HOME>tw_ski given a normal strip when short was asked; TAIL: Cessna 172 HOME>tw_ski judged NO). ROUTE FAIL (jodel and metal: hand reversals 15.2 and 23.6 /min vs PILOTACT 12; metal WP1 climbs 2.6 m/s vs plan +2.5). TOUR FAIL in 3 of 4 shards (Cub w2>HOME roll began 513.7 m in, hold 110 m; Cessna 172 w3>tw_ski a fus member broke, prop strike, 2 of 4 legs; the float Cessna game flight). My slip, caught now: my summary first read only the LAST GATE line of a sharded gate, so TOUR showed PASS (shard 3/4 passed). Fixed: a sharded gate is FAIL if any shard says FAIL, all FAIL lines quoted; lines 01-13 re-checked, no other gate had mixed shards. SO FAR 101 PASS / 12 FAIL / 1 NO VERDICT. Line 15 TUTORFLY running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
