@@ -404,7 +404,7 @@ var COVER_RING = (() => {
     const FSET = (FIELD || ROCKS) && LEAF.fadeSet ? LEAF.fadeSet() : null;
     const S = ROCKS
       ? { on: true, cell: 32, reach: 380, near: 140, taper: 0.5, aglFull: 200, aglOff: 450, aglPre: 520, preBudgetMs: 1, density: 2, shrubs: 0, rocks: 1, rockSplit: 0.45,
-          rockSkin: 1, rockTone: 0.7, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
+          rockSkin: 1, rockTone: 0.9, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
       : FIELD
       ? { on: true, cell: 16, reach: 90, near: 15, taper: 1, aglFull: 27, aglOff: 90, density: 1, shrubs: 0, rocks: 0, budgetMs: 3, maxCells: 1400, blockBudget: 4, debrisKinds: 4, castMinH: 99, batch: false,
           aglPre: 150, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 60,
@@ -421,7 +421,7 @@ var COVER_RING = (() => {
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
-      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.7, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
+      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.9, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
         debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers,   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
@@ -1047,7 +1047,7 @@ var COVER_RING = (() => {
           col = [(1 + (g[0] / gm - 1) * row.tint) * j, (1 + (g[1] / gm - 1) * row.tint) * j, (1 + (g[2] / gm - 1) * row.tint) * j];
         }
         if (dim !== 1) { if (!col) col = [1, 1, 1]; col = [col[0] * dim, col[1] * dim, col[2] * dim]; }
-        if (NEW) { if (!col) col = [1, 1, 1]; const k = S.rockTone; col = [col[0] * k, col[1] * k, col[2] * k]; }   // (ROCKS-NEW: 50 % darker on 8 Dec; the user, 19 Dec: "the rocks themselves are too dark now ... a little lighter please" - rockTone 0.7)
+        if (NEW) { if (!col) col = [1, 1, 1]; const k = S.rockTone; col = [col[0] * k, col[1] * k, col[2] * k]; }   // (ROCKS-NEW: 50 % darker on 8 Dec; the user, 19 Dec: "the rocks themselves are too dark now ... a little lighter please", then, judging 0.9 live: "lighter still is the best setting for the new stones")
         // `tilt`: the rock leans to the ground's slope over its OWN footprint (a 10 m strip read at +-1.5 m stood on
         // the wrong plane and showed its skirt as a plate), scaled by the row's tilt (1 = the ground's own)
         let tx = 0, tz = 0;
