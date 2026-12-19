@@ -786,7 +786,10 @@ function makePilot(sim, def, world, opts) {
     ap.shortFld = false;
     ap.budget = Math.max(ap.budget, routeBudget(from, to));
   };
-  ap.setRoute = (from, to) => setRoute0(from, landable(from, to));
+  // ONE-WAY-OUT (19 Dec): a start on a one-way strip's own spawn (its closed end, the nose to the open one: 27_premises spawnHdg) rolls
+  // with no taxi and no plan - the roll's direction is that nose, not the strip's heading (it read 19 m of runway ahead and gave up)
+  ap.setRoute = (from, to) => { setRoute0(from, landable(from, to));
+    if (from && typeof from.spawnHdg === 'number' && ap.phase === 'ROLL') setTakeoffDir([snap(CORE_MATH.cos(from.spawnHdg)), snap(CORE_MATH.sin(from.spawnHdg))]); };
   setRoute0(world ? world.aerodromes[0] : HOMEISH, world ? world.aerodromes[0] : HOMEISH);
   let holdN = 0, planN = 0;
   // G771: `opts.atHold` = the pose ap.lineupPose() gave, the aeroplane placed on it (placeAtLineup): DEPART

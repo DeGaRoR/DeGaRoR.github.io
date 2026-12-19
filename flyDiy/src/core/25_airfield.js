@@ -902,7 +902,8 @@ function sitePattern(aero, site, opts) {
     const dir = T === 0 ? d : [-d[0], -d[1]];
     const E = [ends[T].x, ends[T].z];
     const hdg = Math.atan2(dir[1], dir[0]);
-    const hold = add('hold' + T, at(E[0], E[1], dir, GP_HOLD_IN * kIn), 'hold', { hdg });
+    // THE ORANGE POINT (27_premises runwayHoldOf): the record's own line-up at a one-way strip's closed end, else the pattern's
+    const hold = add('hold' + T, at(E[0], E[1], dir, aero.holdEnd === T && aero.holdIn > 0 ? aero.holdIn : GP_HOLD_IN * kIn), 'hold', { hdg });
     holds.push(hold);
     // the lane-and-U-turn back to this hold from anywhere on the strip
     const la = add('l' + T + 'a', at(...at(E[0], E[1], dir, 27 * kIn), n, laneSg * lane), 'taxi', { r: GP_UTURN_R });
@@ -1020,11 +1021,13 @@ function sitePattern(aero, site, opts) {
     }
   } else if (aero.spawn) {
     // a generated strip: the spawn identity is 35 m in from end0
+    // (ONE-WAY-OUT, 19 Dec: a one-way strip's at its closed end, the nose to the open one - spawnHdg against d is end 1's side)
+    const rev = typeof aero.spawnHdg === 'number' && CORE_MATH.cos(aero.spawnHdg) * d[0] + CORE_MATH.sin(aero.spawnHdg) * d[1] < 0, T0 = rev ? 1 : 0;
     const sp = add('spawn', [aero.spawn[0], aero.spawn[1]], 'stand',
-                   { hdg: Math.atan2(d[1], d[0]) });
-    link(sp, holds[0]);
-    routes.out[0] = [sp, holds[0]];
-    routes.out[1] = routes.back[1];
+                   { hdg: Math.atan2(d[1] * (rev ? -1 : 1), d[0] * (rev ? -1 : 1)) });
+    link(sp, holds[T0]);
+    routes.out[T0] = [sp, holds[T0]];
+    routes.out[1 - T0] = routes.back[1 - T0];
   }
   // the two approaches — the targets are siteRunway's td0/td1 (G202: one
   // keeper, and the strip's paint reads the same two). aimAP is where the
