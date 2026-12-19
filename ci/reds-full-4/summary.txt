@@ -135,8 +135,8 @@ line 9 (exit 1): node tools/run_gates_long.js --no-build --jobs=1 --verbose --on
       FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
   COVERBOOT            GATE COVERBOOT: PASS
 
-line 10 (exit running): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
-  ROCKMAP              (not reached yet)
+line 10 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+  ROCKMAP              GATE ROCKMAP: PASS
 
 line 11: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
 line 12: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
@@ -152,4 +152,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 9 of 24; gates so far: PASS 93 / FAIL 7 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 10 of 24; gates so far: PASS 94 / FAIL 7 / NO VERDICT 0 (DERIVED rows listed apart)
