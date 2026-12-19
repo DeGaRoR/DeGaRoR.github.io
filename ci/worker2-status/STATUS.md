@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-19 21:20Z
+# WORKER-2 status, 2026-12-19 21:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **reds-full-2**, started 18:11Z: reds-full-2: line 11/25 in 21:03:54; reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order; verdicts from each gate's own GATE lin
+- **reds-full-2**, started 18:11Z: reds-full-2: line 12/25 in 21:26:50; reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order; verdicts from each gate's own GATE lin
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -476,12 +476,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - water-calm-1 (World · water) QUEUED 18:3x behind reds-full-2 (A0 REDS' order: everything else waits till the count is done, about 10 h from 18:11Z). Its build needs seconds; it could go between two of the count's lines only at A0's word.
 - a0-small3-1 DONE 19:27 (31de54be5): b HWCOV, GARAGEBUGS, GARAGEFIRST, PLANELISTS, PLANELOAD PASS; ROUNDTRIP FAIL(6) on b vs FAIL(5) on m (the 16 MB row fails in both passes on b, in one on m). reds-full-2 RESUMED 19:27 with line 7.
 - pl-mempair-b (* Perf Lead) QUEUED 21:1x behind reds-full-2 and water-calm-1 (A0 REDS' order). Its --out goes to the scratchpad in place of /tmp/mempair; nothing else differs.
+- pole-far-1 (* World · airfields) QUEUED 21:3x behind reds-full-2, water-calm-1 and pl-mempair-b (A0 REDS' order). eyes.json kept in its out dir in place of /tmp.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pl-mempair-b |  |
 | 2 | water-calm-1 |  |
+| 3 | pole-far-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
