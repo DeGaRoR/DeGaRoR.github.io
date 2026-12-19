@@ -69,7 +69,23 @@ line 5 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
   FLOATKIT             GATE FLOATKIT: PASS
   KITHOST              GATE KITHOST: PASS
 
-line 6: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HU
+line 6 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HULL,POSEBACK,DASH
+  DESIGN               GATE DESIGN: PASS
+  PODEDITOR            GATE PODEDITOR: FAIL
+      FAIL editor.css: the section in IBM Plex Sans, no serif, no italic; red / amber the --ed-bad / --ed-warn tokens
+  PAVEMENT             GATE PAVEMENT: PASS
+  ROCKS                GATE ROCKS: PASS
+  MOUNT                GATE MOUNT: PASS
+  DRAGROWS             GATE DRAGROWS: PASS
+  LODS                 GATE LODS: PASS
+  PHONELAND            GATE PHONELAND: PASS
+  GEARFALL             GATE GEARFALL: PASS
+  BENCHTIME            GATE BENCHTIME: PASS
+  MUDDEPOSIT           GATE MUDDEPOSIT: PASS
+  HULL                 GATE HULL: PASS
+  POSEBACK             GATE POSEBACK: PASS
+  DASH                 GATE DASH: PASS
+
 line 7: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,S
 line 8: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
 line 9: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,PHONETAP,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT
@@ -88,4 +104,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 5 of 24; gates so far: PASS 55 / FAIL 1 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 6 of 24; gates so far: PASS 68 / FAIL 2 / NO VERDICT 0 (DERIVED rows listed apart)
