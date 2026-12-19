@@ -428,7 +428,7 @@ var ATMO = (function () {
   // stands at the sampler limit (16), so the clouds' transmittance tile lives in the rows above the
   // aerial-perspective slices of this ONE texture every fogged material already binds - a 512^2
   // tile at row AP_TILE_Y, two rows of gap; apSample() reads the bottom AP_H rows only
-  const AP_TILE = 512, AP_TILE_Y = AP_H + 2, AP_ATLAS_H = AP_TILE_Y + AP_TILE;
+  const AP_TILE = 512, AP_TILE_Y = AP_H + 2, AP_ATLAS_H = AP_TILE_Y + AP_TILE + (typeof HILL !== 'undefined' ? HILL.ROWS : 0);   // (HILL SHADE, hill_shade.js: its rows on top; 0 without ?hillshade)
   // THE MIST'S FIELD (FOG-MIST F2) rides the SAME atlas, in the columns the clouds' tile leaves
   // free: the tile is x [0, 512) of the rows above AP_TILE_Y, so x [512, 512 + MIST_MAP) is ours
   // and no new sampler is needed (the island's ground programs stand at 15 of 16 units - one more
@@ -1492,7 +1492,8 @@ ${STAR_FIELD_GLSL}
     // `cameraPosition`, but the dome's mist takes `uEyeY`, which is the MAIN eye's. A capture that
     // wants it exact brackets itself with this (the water session's ask, 2026-09-22).
     setEyeY(y) { U.eyeY.value = y; }, getEyeY() { return U.eyeY.value; },
-    PROBE_FADE, get installed() { return installed; }, AP: { N: AP_N, W: AP_W, H: AP_H, DMAX: AP_DMAX, TILE: AP_TILE, TILE_Y: AP_TILE_Y, ATLAS_H: AP_ATLAS_H },
+    PROBE_FADE, get installed() { return installed; }, AP: { N: AP_N, W: AP_W, H: AP_H, DMAX: AP_DMAX, TILE: AP_TILE, TILE_Y: AP_TILE_Y, ATLAS_H: AP_ATLAS_H, HILL_Y: AP_TILE_Y + AP_TILE + 2 },
+    atlasRT: () => G.rtAP,   // (hill_shade.js draws its tile into its own rows)
     MIST, apUniforms, GLSL: { MIST: MIST_GLSL, MIST_CLOUD: FM_ON && FMIST.A && !FM_VEIL ? MIST_GLSL + '\n' + FMIST.GLSL(AP_N * AP_W, AP_ATLAS_H, AP_TILE_Y) : MIST_GLSL, AP: AP_SAMPLE_GLSL, STARS: STAR_FIELD_GLSL },   // density library only in passes that use it
   };
 })();

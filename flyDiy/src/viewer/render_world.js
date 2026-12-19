@@ -1503,6 +1503,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // FOREST-MIST (prototype, ?fmist only): where the pockets can sit, baked from the same land, into the same atlas
     if (HOSTB) yield 'sky: the forest mist';
     if (typeof FMIST !== 'undefined' && FMIST.ON) { try { if (HOSTB && FMIST.bakeSteps) yield* FMIST.bakeSteps(renderer, world, scene); else FMIST.bake(renderer, world, scene); } catch (e) { console.warn('forest mist: ' + e.message); } }
+    // HILL SHADE (lab, ?hillshade only): the island's heights read once, the picture swept at the first frames
+    if (typeof HILL !== 'undefined' && HILL.ON) { try { const g = HILL.bakeSteps(renderer, world, HOSTB ? null : () => false); if (HOSTB) yield* g; else while (!g.next().done); console.log('hill shade: ' + HILL.N + '^2, heights ' + HILL.st.readMs + ' ms'); } catch (e) { console.warn('hill shade: ' + e.message); } }
     if (typeof SKY_LIGHT !== 'undefined' && SKY_LIGHT.calibrate()) ATMO.U.scale.value = SKY_LIGHT.K().K_SUN * Math.PI;
     // G1460 (SOFT-GPU) NO SKY PROBE ON A SOFTWARE RENDERER: on SwiftShader the probe's PMREM poisons every Standard
     // material of the world - the ground, the trees, the sheds and the aeroplane drew BLACK at the stand (the Lambert far
@@ -9745,6 +9747,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
+    if (ATMO_ON && typeof HILL !== 'undefined' && HILL.ON && typeof CLOUDS !== 'undefined' && CLOUDS.shadowScalars) HILL.update(day, CLOUDS.shadowScalars);   // HILL SHADE (lab): the sweep when the sun has moved, the splice's lanes
     try { if (PAV && PAV.roadLodTick) { const pm = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().pavlod : 'full', RL = PAV.ROADLOD;
       PAV.roadLodTick(camera.position, pm === 'coarse' || (pm === 'auto' && isFinite(RL.auto)), pm === 'auto' ? RL.auto * ((STRIPLOD && STRIPLOD.k) || 1) : RL.near); } } catch (e) { PAV.ROADLOD.err = String(e && e.message || e); PAV.ROADLOD.set.forEach(L => { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); }); PAV.ROADLOD.set.clear(); }   // ROAD-FAR-LOD
     try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)

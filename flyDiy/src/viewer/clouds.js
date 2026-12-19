@@ -75,7 +75,8 @@ var CLOUDS = (function () {
   // THE SHADOW'S SHARED UNIFORM: the scalars by reference through ShaderLib and inject(); the tile itself is
   // in ATMO's atlas (uApAtlas, already on every fogged program)
   // uCloudP[0] = (drift x, drift z, span, on), [1] = (sun dir xyz, the layer's middle y), [2] = (strength x fade, 0, 0, 0)
-  const cloudScalars = new Float32Array(12);
+  const HS = typeof HILL !== 'undefined' && HILL.ON;   // HILL SHADE (?hillshade, hill_shade.js): the hills' shade rides this splice - lanes [3] = (the island's corner x, z, 1 / its side, on), [4] = (strength, edge m, penumbra m per km, 0)
+  const cloudScalars = new Float32Array(HS ? 20 : 12);
   const cloudUniforms = { uCloudP: { value: cloudScalars } };
   const AT = () => (typeof ATMO !== 'undefined' && ATMO.AP && ATMO.AP.TILE) ? ATMO.AP : { N: 32, W: 64, H: 32, TILE: 512, TILE_Y: 34, ATLAS_H: 546 };
   // the tile's place in the atlas, in GLSL: u over the tile's 512 of the atlas's width, v over its rows, half a texel in from every edge (no seam bleed)
@@ -664,8 +665,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   const shadowPars = () => `
     #ifdef USE_FOG
     #define CLOUD_SHADOW 1
-    uniform vec4 uCloudP[3];
-    float cloudShadow() {
+    uniform vec4 uCloudP[${HS ? 5 : 3}];${HS ? HILL.GLSL() : ''}
+    float ${HS ? 'cloudShade' : 'cloudShadow'}() {
       if (uCloudP[0].w < 0.5) return 1.0;
       vec3 L = uCloudP[1].xyz; if (L.y < 0.04) return 1.0;
       vec3 wp = cameraPosition + (vec4(vAtmoV, 0.0) * viewMatrix).xyz;
@@ -673,7 +674,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       vec2 tuv = (xz + uCloudP[0].xy) / uCloudP[0].z;
       float T = texture2D(uApAtlas, ${TILE_UV()}).r;
       return mix(1.0, T, uCloudP[2].x);
-    }
+    }${HS ? `
+    float cloudShadow() { return cloudShade() * hillShade(cameraPosition + (vec4(vAtmoV, 0.0) * viewMatrix).xyz); }` : ''}
     #endif`;
   const SHADOW_APPLY = `
     #ifdef CLOUD_SHADOW
@@ -917,6 +919,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // (S.driftWrap 0 = the old unwrapped upload: the A/B dial, for the eye and tools/cloud_flicker.js)
   const wrapSpan = (d, span) => (span > 0 && S.driftWrap ? d - Math.floor(d / span) * span : d);
   function update(day, camera, world) {
+    if (HS) cloudScalars[15] = 0;   // HILL SHADE: HILL.update sets its lanes after this, in the world only - never in the shed
     if (!ready || !day) return;
     dayRef = day;
     const L = CLOUD_FIELD.layers(day, { base: S.base > 0 ? S.base : null, thick: S.thick > 0 ? S.thick : null });
@@ -1357,7 +1360,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     return best;
   }
-  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
+  const API = { S, shadowScalars: cloudScalars, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
   if (typeof window !== 'undefined') { window.CLOUDS = API; API.install(); }   // BEFORE any program compiles, like ATMO.install
   return API;
 })();
