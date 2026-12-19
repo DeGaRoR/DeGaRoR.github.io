@@ -322686,3 +322686,11 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
 - GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
 - Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
+
+## ROCK-TONE-1: LIGHTER NEW STONES (19 Dec 2026, World · rocks & ground; WS-341)
+
+The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault for asking for darker rocks. Get them a little lighter please." Then, judging 0.9 live: "lighter still is the best setting for the new stones."
+
+- cover_ring.js, the new look: the stones at 0.9 of their undarkened brightness (rockTone), was 0.5. The far map's pictures of them lighten with it, as in the build the user judged.
+- GATE COVER 18c: was at most 0.6 a channel, now exactly 0.9 of the same stone undarkened, stone by stone.
+- Not in it: the dark patches under far and strip stones (claude/ready/rock-dark-1, held until the user has seen them).
