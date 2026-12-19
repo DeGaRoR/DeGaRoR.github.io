@@ -2114,7 +2114,7 @@ function engPlace(ctx, prev) {
       // ...and one turning through a twin boom (its tube from the wing to its tail end)
       const TB = FREE && +P.boomTwin ? window.CAGE_BOOMS : null;
       if (TB && hz < TB.zRoot && hz > TB.zTip) {
-        const by = TB.y + Math.tan((TB.incl || 0)) * (TB.zRoot - hz), miss = Math.hypot(Math.abs(hx) - TB.x, hy - by) - R - (TB.r0 || 0.1);
+        const by = TB.yAx ? TB.yAx(hz) : TB.y, miss = Math.hypot(Math.abs(hx) - TB.x, hy - by) - R - (TB.r0 || 0.1);
         if (miss < 0) why.push('through the tail boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
       }
       if (FREE) for (const v of unitOut) {
