@@ -81,6 +81,10 @@ function rockBiasStart(world, BUD) {
 }
 function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   if (typeof FIELD_VIEW !== 'undefined' && FIELD_VIEW.on(world)) return FIELD_VIEW.build(scene, world, renderer);   // WS-391: the phone's test field (render_field.js) - nothing below runs
+  // PACK-WAIT (19 Dec, the user: "the pavement is not drawn ... not the first time it happens"): THE WORLD IS NOT LAID OUT BEFORE ITS CODE IS IN.
+  // The log: render_premises.js asked for at 19.5 s and handed over at 96 s, behind a stuck connection; the world built at 78 s, with no
+  // apron, no road, no town. The sliced build (the screen's, the garage-first one) sleeps on the pack's promise (build.js promote); 3 min at most
+  for (const WP = typeof window !== 'undefined' ? window.FLYDIY_WORLDPACK : null, t0 = performance.now(); WP && !WP.done && window.FLYDIY_WORLD_ASYNC && performance.now() - t0 < 180000;) { window.FLYDIY_WORLD_WAIT = WP.p; yield 'its files'; }
   // G1230 (MEM-BUDGET): the build budget of the player's preset (gfx_settings.js BUDGETS) - what this build makes and
   // holds; null (a gate's stub, no GFX): everything at full
   const BUD = (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function') ? window.GFX.budget() : null;
