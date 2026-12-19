@@ -1,8 +1,16 @@
-job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-last-1 PARTIAL (pushed after each batch). m=94d5db388 c=bd23abbee w=6d1a95589 (built, no build); g=212c5c928 sources only: node tools/build.js in its tree, not committed.
+a0-last-1 DONE. m=94d5db388 c=bd23abbee w=6d1a95589 (built, no build); g=212c5c928 (sources: build 7fa748b4e673, not committed). Each line its own batch; all ran.
+1. m JOINPARITY (19:49:27Z-19:51:50Z): GATE JOINPARITY: 3 FAIL -- the three rows below.
+2. c JOINPARITY (19:51:52Z-19:54:17Z): GATE JOINPARITY: 3 FAIL -- the SAME three rows, word for word (diff empty).
+3. w 13 gates (19:54:19Z-20:30:46Z): 11 PASS (TREE, BOOT, BOOTLIFT, WORLDRENDER, GARAGEFIRST, COMMITHYGIENE, COVERBOOT, LIFE, GAMEPREM, LINKFLEX, BUILT). HULLWARM and PROGRAMS: NO VERDICT -- each crashed before its GATE line (run_gates' table says FAIL):
+     HULLWARM: AssertionError [ERR_ASSERTION]: reflection awaited and main light state restored before release (tools/_hullwarm_check.js:6)
+     PROGRAMS: rows 1-4 all ok, then ReferenceError: PHONE_FLY is not defined (at patternVisFor, tools/_program_check.js:267)
+4. g CLOUDGHOST, WORLDRENDER, BOOT (20:30:52Z-20:31:00Z): all 3 PASS.
+5. m, the gates not green in 3 and 4 = HULLWARM, PROGRAMS (20:31:40Z-20:31:41Z; picked by hand: my auto pick read only "GATE ...: FAIL" lines and found none): the SAME two crashes on m, same messages -> NO VERDICT on m too.
+Rows not on m: NONE. c's JOINPARITY rows are m's; w's two crashes are m's; g has no red row. No OOM kill.
 g build: build 7fa748b4e673 (start 2026-12-19T20:30:48Z, end 2026-12-19T20:30:52Z rc=0); not committed.
 
 == b1_m_joinparity: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY; echo "run_gates exit $?" | start 2026-12-19T19:49:27Z | end 2026-12-19T19:51:50Z rc=0
@@ -42,6 +50,10 @@ the gates' own lines:
    GATE CLOUDGHOST: PASS
    GATE BOOT: PASS
    GATE WORLDRENDER: PASS
+
+== b5_m_reds: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=HULLWARM,PROGRAMS | start 2026-12-19T20:31:40Z | end 2026-12-19T20:31:41Z rc=0
+the gates' own lines:
+      NONE
 
 ==== b1_m_joinparity ====
 JOINPARITY     NO VERDICT   ((exit code 1))
@@ -93,4 +105,10 @@ counts: PASS 3, FAIL 0, NO VERDICT 0, SKIP 0, total 3
 
 ==== b4_g_build ====
 (no gate sections: probe output, see the log)
+
+==== b5_m_reds ====
+HULLWARM       NO VERDICT   ((exit code 1))
+PROGRAMS       NO VERDICT   ((exit code 1))
+
+counts: PASS 0, FAIL 0, NO VERDICT 2, SKIP 0, total 2
 
