@@ -1,22 +1,22 @@
-reds-full-2: line 1/25 in 18:11:16
+reds-full-2: line 2/25 in 18:11:26
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
 line 01 (makes tools/run_gates_long.js): ===== EXIT 0 2026-12-19T18:11:16Z
-L02 PACKINPUTS       not run yet
-L02 COOKWAIT         not run yet
-L02 CUTFOLD          not run yet
-L02 STAND            not run yet
-L02 ENGID            not run yet
-L02 PACE             not run yet
-L02 LIVERYTEXT       not run yet
-L02 FLOWNBAKE        not run yet
-L02 LIFE             not run yet
-L02 CARDDRAG         not run yet
-L02 CARS             not run yet
-L02 NAVAID           not run yet
-L02 COWL             not run yet
-L02 HYPOT            not run yet
+L02 PACKINPUTS       PASS
+L02 COOKWAIT         PASS
+L02 CUTFOLD          PASS
+L02 STAND            PASS
+L02 ENGID            PASS
+L02 PACE             PASS
+L02 LIVERYTEXT       PASS
+L02 FLOWNBAKE        PASS
+L02 LIFE             PASS
+L02 CARDDRAG         PASS
+L02 CARS             PASS
+L02 NAVAID           PASS
+L02 COWL             PASS
+L02 HYPOT            PASS
 L03 WINGSPLIT        not run yet
 L03 STARTER          not run yet
 L03 SAVE             not run yet
@@ -138,6 +138,6 @@ L25 DERIVED list:47  NO VERDICT (not run yet)
 L25 DERIVED list:110 NO VERDICT (not run yet)
 L25 DERIVED list:54  NO VERDICT (not run yet)
 
+== L02.log: ===== LINE 2/25 2026-12-19T18:11:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL -> ===== EXIT 0 2026-12-19T18:11:26Z
 
-
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 14 / FAIL 0 / NO VERDICT 0
