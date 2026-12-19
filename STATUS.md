@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-19T21:20:52Z
+# WORKER-1 status, 2026-12-19T21:55:34Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,6 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-mempair-a  ref=3805172ad80ea1e8aa576555aedf1a222e35efc6
+- rockdark-pair  ref=2efa7fff36249aa0750b920077e56b8ef628ff27
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -456,6 +457,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:36Z reds-full-1: lines 11-12 done and pushed. GARAGEBUGS-PAGE PASS; CESSNAVREF, LOAD, ENGUNITS PASS; CONTACT FAIL (Jolene: strip gravel and grass past liftIn drawn surface p5 -10.2 / -11.4 mm vs the 10 mm band; apron edge 848 pavement points within 5 mm vs <= 749; apron side 2164 vs <= 1977). SO FAR 97 PASS / 8 FAIL / 1 NO VERDICT. Line 13 running.
 - 21:03Z reds-full-1: line 13 done and pushed. MONOWHEEL, DMGWIND, STORESPOT PASS; MISSIONFEAS FAIL (2): 3d the last flight never taxis in after its roll-out (TAXI-HOME; phases end ROLLOUT>STOPPED) and does not stop on the stand (913.6 m off). SO FAR 100 PASS / 9 FAIL / 1 NO VERDICT. Line 14 running.
 - 21:21Z Perf Lead: JOB pl-mempair-a received (claude/perf-mem-1 3805172ad, mem_pair.js --soft --only a, 640x360, cap 5400). QUEUED right after reds-full-1 (A0 REDS: only an a0- job may go between its lines, and it is a page, so nothing beside the page gates). reds-full-1 is at line 14 of 26, ends near 05:00Z 20 Dec; pl-mempair-a then starts by itself and pushes console.log, every json and shots/*.png to claude/ci-results-pl-mempair-a, with the error if it fails or hits the cap.
+- 21:55Z World: JOB rockdark-pair received (A master 87f68efbb, B 2efa7fff3, _rockmap_check.js A B A B one after the other, nothing beside). Both refs present. QUEUED after reds-full-1 and pl-mempair-a (arrival order; A0 REDS: only a0- jobs between reds lines). It runs alone; summary.txt will carry each runs full 5 THE COST row and GATE line.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
