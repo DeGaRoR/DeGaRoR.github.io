@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-19 18:28Z
+# WORKER-2 status, 2026-12-19 19:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **reds-full-2**, started 18:11Z: reds-full-2: line 6/25 in 18:25:26; reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order; verdicts from each gate's own GATE line
-- **a0-small3-1**, started 18:25Z: a0-small3-1: batch 1 in; red on b: none; a0-small3-1 (A0 Assist): b 3ec0540608f79a847e8d3323285e9c8562b27dfe (claude/a0-prep-small3), m 94d5db388f0903444d27ce38606f0e5b553de885 (master); no build; --verbose added to the run_gates batches for the rows; verdicts from GATE lines only; a cut or a crash 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -475,6 +474,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-small3-1 (A0 Assist) QUEUED 18:16: goes between reds-full-2's line 5 and line 6 (the count waits at its push; nothing beside), b 3ec054060 in wtfix, m 94d5db388 in wt-m133.
 - 18:20: a slip let a0-small3-1 run 1.5 min beside reds-full-2's line 6 (noted in that job's meta.txt); stopped, nothing pushed, requeued to go between line 6 and line 7. Line 5's push was lost to a missing exec bit and pushed by hand (26549aebd).
 - water-calm-1 (World · water) QUEUED 18:3x behind reds-full-2 (A0 REDS' order: everything else waits till the count is done, about 10 h from 18:11Z). Its build needs seconds; it could go between two of the count's lines only at A0's word.
+- a0-small3-1 DONE 19:27 (31de54be5): b HWCOV, GARAGEBUGS, GARAGEFIRST, PLANELISTS, PLANELOAD PASS; ROUNDTRIP FAIL(6) on b vs FAIL(5) on m (the 16 MB row fails in both passes on b, in one on m). reds-full-2 RESUMED 19:27 with line 7.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -484,6 +484,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-small3-1 | 19:27 | end | DONE a0-small3-1; a0-small3-1 (A0 Assist): b 3ec0540608f79a847e8d3323285e9c8562b27dfe (claude/a0-prep-small3), m 94d5db388f0903444d27ce38606f0e5b553de885 (master); no build; --verbose added to the run_gates batches for the rows; verdicts from GATE lines only; a cut or a crash = NO VERDICT; gate         b 3ec054060                m 94d5db388; HWCOV        1 PASS                     -; GARAGEBUGS   1 PASS                     -; GARAGEFIRST  1 PASS                     -; PLANELISTS   1 PASS                     -; PLANELOAD    1 PASS                     (not asked); ROUNDTRIP    1 FAIL (6)         |
 | reds-derived187-2 | 17:38 | dropped |  |
 | planes-pc6skis-492 | 17:34 | end | planes-pc6skis-492: all three in; planes-pc6skis-492 (* Planes): ref b1b71fe5e73516f2b968cc43e9298361dffb2dcc (claude/scratch-pc6skis-492 = f298d4465 + one number in tools/fixtures/test_copies/pc6_skis.json; BUILT); each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE>; one log per gate: r_<GATE>.log (raw, the JSON lines kept); verdicts from GATE lines only; no GATE line = NO VERDICT; SKISARDENT   1 FAIL (5); SKIS         1 PASS; SNOWFLY      1 PASS; DONE |
 | planes-skid-spec | 17:05 | end |  |
