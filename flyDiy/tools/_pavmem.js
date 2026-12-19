@@ -3,7 +3,7 @@
 // The page in node (tools/_page_node.js) booted to the end of its loading, the world ticked, then every mesh drawn with a pavement
 // material: its kind, distance from the stand, vertices, triangles, bytes by attribute and of the index, which form stands (a strip
 // refined or coarse), what waits in the page's memory, and what is constant over the part (a constant needs no attribute).
-//   PAVMEM_Q='pav36=0' (the 56-byte points)   PAVMEM_GFX='{"pavlod":"full"}' node tools/_pavmem.js [preset]     JSON on the last line, the table above it
+//   PAVMEM_Q='pav36=1' (the 36-byte points)   PAVMEM_GFX='{"pavlod":"full"}' node tools/_pavmem.js [preset]     JSON on the last line, the table above it
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const { openPage } = require('./_page_node.js');

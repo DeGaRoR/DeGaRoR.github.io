@@ -2209,16 +2209,17 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
   // ---- POINTS36 (World, 16 Dec 2026; the plan: flydiy-notes PAVEMENT-MEMORY-RETRO.md, step 1) -----------------------
-  // A table pavement's point was 56 bytes: position 12, aPav 16 (u, v, dEdge, the shoulder's width), aPavT 12 (the tangent and the
-  // shoulder's keep), normal 12, aPavId 4. It is 36 now, and the shader reads the same values:
+  // OFF BY DEFAULT until it is measured (A0, 19 Dec): ?pav36=1 turns it on.
+  // A table pavement's point is 56 bytes: position 12, aPav 16 (u, v, dEdge, the shoulder's width), aPavT 12 (the tangent and the
+  // shoulder's keep), normal 12, aPavId 4. With ?pav36=1 it is 36, and the shader reads the same values:
   //   position  3 x float     as it was: the drawn surface is the wheels', to the bit
   //   aPav      2 x float     u, v as they were
   //   aPavT     4 x int16     [the tangent's angle / PI, the shoulder's keep, dEdge / P36.D, the row's number / 32767]
   //   normal    4 x int16     x, y, z, 0 (four: a 3 x int16 attribute has no native form on D3D11, ANGLE would widen it)
   // dEdge steps by 2 mm and stops at +-65.5 m (the shader's widest look inside an edge is 10 m, the shoulder's reach 20); the
-  // shoulder's width is one number a part: the row's (PV.E). ?pav36=0: the 56-byte points, as they were.
+  // shoulder's width is one number a part: the row's (PV.E). Without the flag: the 56-byte points, as they were.
   // point36() makes them where a part takes its row (make, and the far form of a strip); point() reads either kind.
-  const P36 = { on: !(typeof location !== 'undefined' && /[?&]pav36=0(?:&|$)/.test(location.search || '')), D: 65.534, N: 32767 };
+  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767 };
   const i16 = v => Math.round(Math.max(-1, Math.min(1, v)) * P36.N);
   const norm16 = N => { const n = N.length / 3, a = new Int16Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = i16(N[i * 3]); a[i * 4 + 1] = i16(N[i * 3 + 1]); a[i * 4 + 2] = i16(N[i * 3 + 2]); } return a; };
   // the row's number on every point of a part, and the attributes the table does not carry dropped
