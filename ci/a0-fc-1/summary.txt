@@ -1,10 +1,96 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-19T18:42:47Z: W=$PWD; O=$W/ci/a0-fc-1; mkdir -p $O; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "BATCH m $(git -C $W rev-parse --short=9 HEAD) (built as committed, $(grep -oE '"build":"[0-9a-f]+"' $W/flyDiy/version.json), no build) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd $W/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/fc_m.log 2>&1; e=$?; echo "BATCH m exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/fc_m.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-fc-1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-19T18:48:46Z: W=$PWD; O=$W/ci/a0-fc-1; mkdir -p $O; git worktree remove --force /workspace/wt-job-a0fc1-c 2>/dev/null; git worktree add -q --detach /workspace/wt-job-a0fc1-c bd23abbeeffecc2ff9671f58e0bd4c0a57523f2f || { echo "ENV: c ref missing"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "BATCH c $(git -C /workspace/wt-job-a0fc1-c rev-parse --short=9 HEAD) (built as committed, $(grep -oE '"build":"[0-9a-f]+"' /workspace/wt-job-a0fc1-c/flyDiy/version.json), no build) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd /workspace/wt-job-a0fc1-c/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/fc_c.log 2>&1; e=$?; echo "BATCH c exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/fc_c.log | tail -1)"; git worktree remove --force /workspace/wt-job-a0fc1-c 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-fc-1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-19T18:54:51Z: W=$PWD; O=$W/ci/a0-fc-1; mkdir -p $O; git worktree remove --force /workspace/wt-job-a0fc1-s 2>/dev/null; git worktree add -q --detach /workspace/wt-job-a0fc1-s 3ec0540608f79a847e8d3323285e9c8562b27dfe || { echo "ENV: s ref missing"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "BATCH s $(git -C /workspace/wt-job-a0fc1-s rev-parse --short=9 HEAD) (built as committed, $(grep -oE '"build":"[0-9a-f]+"' /workspace/wt-job-a0fc1-s/flyDiy/version.json), no build) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd /workspace/wt-job-a0fc1-s/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/fc_s.log 2>&1; e=$?; echo "BATCH s exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/fc_s.log | tail -1)"; git worktree remove --force /workspace/wt-job-a0fc1-s 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-fc-1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-19T19:00:55Z: W=$PWD; O=$W/ci/a0-fc-1; mkdir -p $O; git worktree remove --force /workspace/wt-job-a0fc1-l 2>/dev/null; git worktree add -q --detach /workspace/wt-job-a0fc1-l 9342a5a30d8c1ce367d597e7496d8301d641bb17 || { echo "ENV: l ref missing"; exit 2; }; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (alone) $(date -u +%T)"; w=1; sleep 10; done; echo "BATCH l $(git -C /workspace/wt-job-a0fc1-l rev-parse --short=9 HEAD) (built as committed, $(grep -oE '"build":"[0-9a-f]+"' /workspace/wt-job-a0fc1-l/flyDiy/version.json), no build) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST"; st=$(date +%s); (cd /workspace/wt-job-a0fc1-l/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST) > $O/fc_l.log 2>&1; e=$?; echo "BATCH l exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE FRAMECOST: ' $O/fc_l.log | tail -1)"; git worktree remove --force /workspace/wt-job-a0fc1-l 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-fc-1 >/dev/null 2>&1; exit $e
+a0-fc-1 (A0 Assist): GATE FRAMECOST alone on four built refs, no build: m 94d5db388 (origin/master), c bd23abbee (a0-prep-cabin), s 3ec054060 (a0-prep-small3), l 9342a5a30 (a0-prep-lights). Each: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST (fc_<x>.log). A cut or a crash = NO VERDICT.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=1 2026-12-19T18:48:46Z
-=== CMD exit=1 2026-12-19T18:54:51Z
-=== CMD exit=1 2026-12-19T19:00:55Z
+BATCH m 94d5db388 (built as committed, "build":"2945c5baed9f", no build) start 18:42:47: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+BATCH m exit 1, 357 s | GATE FRAMECOST: FAIL (16)
+BATCH c bd23abbee (built as committed, "build":"c823942e2771", no build) start 18:49:01: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+BATCH c exit 1, 345 s | GATE FRAMECOST: FAIL (16)
+BATCH s 3ec054060 (built as committed, "build":"4a95b50f6a89", no build) start 18:55:05: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+BATCH s exit 1, 345 s | GATE FRAMECOST: FAIL (16)
+BATCH l 9342a5a30 (built as committed, "build":"ed9908d276e3", no build) start 19:01:08: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+BATCH l exit 1, 332 s | GATE FRAMECOST: FAIL (13)
+
+# GATE FRAMECOST per ref: m FAIL (16) | c FAIL (16) | s FAIL (16) | l FAIL (13)
+# red rows by name; each cell = the figures of that ref (base -> now), - = not red there
+  cub boot/garage:firstFrame/bytes.uniforms  ||  m: 676536 -> 686252 | c: 676536 -> 686252 | s: 676536 -> 686252 | l: -
+  cub boot/garage:firstFrame/draws.total  ||  m: 4098 -> 4180 | c: 4098 -> 4180 | s: 4098 -> 4180 | l: -
+  cub boot/garage:firstFrame/three.frustumTests  ||  m: 4557 -> 4654 | c: 4557 -> 4654 | s: 4557 -> 4654 | l: 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData  ||  m: 83912 -> 196608 | c: 83912 -> 196608 | s: 83912 -> 196608 | l: 83912 -> 262144
+  cub boot/garage:landing/bytes.uniforms  ||  m: 1949792 -> 2075744 | c: 1949792 -> 2075744 | s: 1949792 -> 2075744 | l: 1949792 -> 2098480
+  cub boot/garage:landing/draws.total  ||  m: 12304 -> 13189 | c: 12304 -> 13189 | s: 12304 -> 13189 | l: 12304 -> 13328
+  cub boot/garage:landing/gl.calls  ||  m: 61478 -> 68858 | c: 61478 -> 68858 | s: 61478 -> 68858 | l: 61478 -> 70416
+  cub boot/garage:landing/three.frustumTests  ||  m: 13681 -> 14602 | c: 13681 -> 14602 | s: 13681 -> 14602 | l: 13681 -> 14730
+  cessna boot/garage:firstFrame/draws.total  ||  m: 4726 -> 4840 | c: 4726 -> 4840 | s: 4726 -> 4840 | l: -
+  cessna boot/garage:firstFrame/three.frustumTests  ||  m: 5363 -> 5489 | c: 5363 -> 5489 | s: 5363 -> 5489 | l: 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData  ||  m: 0 -> 196608 | c: 0 -> 196608 | s: 0 -> 196608 | l: 0 -> 262144
+  cessna boot/garage:landing/bytes.uniforms  ||  m: 2093728 -> 2214468 | c: 2093728 -> 2214468 | s: 2093728 -> 2214468 | l: 2093728 -> 2237484
+  cessna boot/garage:landing/draws.total  ||  m: 14178 -> 15169 | c: 14178 -> 15169 | s: 14178 -> 15169 | l: 14178 -> 15308
+  cessna boot/garage:landing/gl.calls  ||  m: 69641 -> 77564 | c: 69641 -> 77564 | s: 69641 -> 77564 | l: 69641 -> 79166
+  cessna boot/garage:landing/three.frustumTests  ||  m: 16089 -> 17107 | c: 16089 -> 17107 | s: 16089 -> 17107 | l: 16089 -> 17235
+  cessna boot/garage:restore/three.updateMatrixWorld  ||  m: 944 -> 962 | c: 944 -> 962 | s: 944 -> 962 | l: 944 -> 962
+# rows not on m: 0
+
+# m: every FAIL row, word for word
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075744
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68858
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214468
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77564
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+# c: every FAIL row, word for word
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075744
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68858
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214468
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77564
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+# s: every FAIL row, word for word
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075744
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68858
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214468
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77564
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+# l: every FAIL row, word for word
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2098480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 70416
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2237484
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 79166
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
