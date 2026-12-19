@@ -412,7 +412,7 @@ var COVER_RING = (() => {
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
-      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
+      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 1, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
         debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers,   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
@@ -1013,7 +1013,9 @@ var COVER_RING = (() => {
       if (!F.rockMap) return null;
       // (a thinned mix reads the far lattice; a mix that keeps every rock - the coast's - reads the ring's own 4 m one, so its map is
       //  exactly the ring's rocks, as before the sleep)
-      const RK = ref ? 1 : Math.max(1, Math.round(+F.rockMapK || 1)), RS = Math.sqrt(RK);
+      // (ROCK-DARK, 19 Dec: "the size is not matching": K 8 drew one stone in eight 2.8 x too wide, and the new look's clusters ran into one
+      //  blot. The new look plants ~0.4 of the classic stones and refuses the rest before any test: rockFarK keeps them all, at their own size)
+      const RK = ref ? 1 : Math.max(1, Math.round(S.rockNew > 0 ? Math.min(+S.rockFarK || 1, +F.rockMapK || 1) : +F.rockMapK || 1)), RS = Math.sqrt(RK);
       const G = ref ? subGrid(x0, z0, C) : subGrid(x0, z0, C, true, RK > 1 ? S.farGrid : SG0);
       const out = [];
       for (const c of speciesOf()) { if (!rockish(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
