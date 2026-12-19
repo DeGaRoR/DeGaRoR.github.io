@@ -14,53 +14,53 @@ LINE 03: REFBLOCK has no GATE line or a page killed: run once more ALONE, --jobs
 LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
 
 # one row per gate: its verdict (the table row), every FAIL row word for word; NO VERDICT says why
-  BUILT            PASS       line 01: BUILT     PASS     4.0 s
-  COMMITHYGIENE    PASS       line 01: COMMITHYGIENE PASS     0.8 s
-  BOOT             PASS       line 03: BOOT      PASS     0.0 s
-  TREEPACKJS       PASS       line 03: TREEPACKJS PASS     0.1 s
-  HANGARVIEW       PASS       line 03: HANGARVIEW PASS     0.1 s
-  BEACON           PASS       line 03: BEACON    PASS     0.1 s
-  GARAGEFIRST      PASS       line 03: GARAGEFIRST PASS     0.2 s
-  REFBLOCK         FAIL       line 03: REFBLOCK  FAIL     0.2 s | ALONE again --jobs=1: FAIL (REFBLOCK  FAIL     0.3 s)
-  SCENES           FAIL       line 03: SCENES    FAIL     0.2 s
+  BUILT            PASS       line 01: GATE BUILT: PASS
+  COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
+  BOOT             PASS       line 03: GATE BOOT: PASS
+  TREEPACKJS       PASS       line 03: GATE TREEPACKJS: PASS
+  HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
+  BEACON           PASS       line 03: GATE BEACON: PASS
+  GARAGEFIRST      PASS       line 03: GATE GARAGEFIRST: PASS
+  REFBLOCK         NO VERDICT line 03: REFBLOCK  FAIL     0.2 s NO GATE LINE in the line (table row: REFBLOCK  FAIL     0.2 s) | ALONE again --jobs=1: NO VERDICT, no GATE line (REFBLOCK  FAIL     0.3 s)
+  SCENES           FAIL       line 03: GATE SCENES: FAIL
         FAIL the hull's side at the station (d 0.60) is clear of the float's collider (it starts at d 0.07) - in it at 13.5/0.05
-  RAIN             PASS       line 03: RAIN      PASS     0.3 s
-  ENGINEDIALS      PASS       line 03: ENGINEDIALS PASS     0.3 s
-  ROUTES           PASS       line 03: ROUTES    PASS     0.7 s
-  PILOTS           PASS       line 03: PILOTS    PASS     0.5 s
-  ROADLOD          PASS       line 03: ROADLOD   PASS     0.5 s
-  REF              PASS       line 03: REF       PASS     0.6 s
-  GEAR             PASS       line 03: GEAR      PASS     0.7 s
-  TARR             PASS       line 04: TARR      PASS     1.0 s
-  BOOMBOX          PASS       line 04: BOOMBOX   PASS     0.7 s
-  UILAYER          PASS       line 04: UILAYER   PASS     1.6 s
-  OBSTFRAME        PASS       line 04: OBSTFRAME PASS     1.2 s
-  ATMOS            PASS       line 04: ATMOS     PASS     1.2 s
-  MEDIA            PASS       line 04: MEDIA     PASS     1.3 s
-  SINKVIS          PASS       line 04: SINKVIS   PASS     2.0 s
-  GROUNDLIB        PASS       line 04: GROUNDLIB PASS     2.2 s
-  STRUT            PASS       line 04: STRUT     PASS     3.3 s
-  BUGPILL          PASS       line 04: BUGPILL   PASS     0.1 s
-  MIRROWN          PASS       line 04: MIRROWN   PASS    10.7 s
-  DUST             PASS       line 04: DUST      PASS     6.5 s
-  TREE             PASS       line 04: TREE      PASS     4.6 s
-  WEATHER          PASS       line 04: WEATHER   PASS    11.0 s
-  LOOKS            PASS       line 05: LOOKS     PASS     7.5 s
-  BLDLIGHT         PASS       line 05: BLDLIGHT  PASS     7.7 s
-  UPDATE           PASS       line 05: UPDATE    PASS     0.2 s
-  LAKEBED          PASS       line 05: LAKEBED   PASS     9.7 s
-  PARTS            FAIL       line 05: PARTS     FAIL     7.1 s
+  RAIN             PASS       line 03: GATE RAIN: PASS
+  ENGINEDIALS      PASS       line 03: GATE ENGINEDIALS: PASS
+  ROUTES           PASS       line 03: GATE ROUTES: PASS
+  PILOTS           PASS       line 03: GATE PILOTS: PASS
+  ROADLOD          PASS       line 03: GATE ROADLOD: PASS
+  REF              PASS       line 03: GATE REF: PASS
+  GEAR             PASS       line 03: GATE GEAR: PASS
+  TARR             PASS       line 04: GATE TARR: PASS
+  BOOMBOX          PASS       line 04: GATE BOOMBOX: PASS
+  UILAYER          PASS       line 04: GATE UILAYER: PASS
+  OBSTFRAME        PASS       line 04: GATE OBSTFRAME: PASS
+  ATMOS            PASS       line 04: GATE ATMOS: PASS
+  MEDIA            PASS       line 04: GATE MEDIA: PASS
+  SINKVIS          PASS       line 04: GATE SINKVIS: PASS
+  GROUNDLIB        PASS       line 04: GATE GROUNDLIB: PASS
+  STRUT            PASS       line 04: GATE STRUT: PASS
+  BUGPILL          PASS       line 04: GATE BUGPILL: PASS
+  MIRROWN          PASS       line 04: GATE MIRROWN: PASS
+  DUST             PASS       line 04: GATE DUST: PASS
+  TREE             PASS       line 04: GATE TREE: PASS
+  WEATHER          PASS       line 04: GATE WEATHER: PASS
+  LOOKS            PASS       line 05: GATE LOOKS: PASS
+  BLDLIGHT         PASS       line 05: GATE BLDLIGHT: PASS
+  UPDATE           PASS       line 05: GATE UPDATE: PASS
+  LAKEBED          PASS       line 05: GATE LAKEBED: PASS
+  PARTS            FAIL       line 05: GATE PARTS: FAIL
         FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
         FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
-  CGBAND           PASS       line 05: CGBAND    PASS    11.2 s
-  QSPARITY         PASS       line 05: QSPARITY  PASS    20.7 s
-  RWYKIT           PASS       line 05: RWYKIT    PASS    13.7 s
-  WORLDRENDER      PASS       line 05: WORLDRENDER PASS     8.4 s
-  STARTCHOOSER     PASS       line 05: STARTCHOOSER PASS     1.8 s
-  GAMEPREM         PASS       line 05: GAMEPREM  PASS    16.0 s
-  WETFX            PASS       line 05: WETFX     PASS    25.6 s
-  INTROSCENE       PASS       line 05: INTROSCENE PASS     0.0 s
-  SCENEDETAIL      PASS       line 05: SCENEDETAIL PASS     0.4 s
+  CGBAND           PASS       line 05: GATE CGBAND: PASS
+  QSPARITY         PASS       line 05: GATE QSPARITY: PASS
+  RWYKIT           PASS       line 05: GATE RWYKIT: PASS
+  WORLDRENDER      PASS       line 05: GATE WORLDRENDER: PASS
+  STARTCHOOSER     PASS       line 05: GATE STARTCHOOSER: PASS
+  GAMEPREM         PASS       line 05: GATE GAMEPREM: PASS
+  WETFX            PASS       line 05: GATE WETFX: PASS
+  INTROSCENE       PASS       line 05: GATE INTROSCENE: PASS
+  SCENEDETAIL      PASS       line 05: GATE SCENEDETAIL: PASS
   POSTFX           NOT RUN YET (line 06)
   STRESS           NOT RUN YET (line 06)
   BACKGUARD        NOT RUN YET (line 06)
@@ -144,4 +144,4 @@ LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 41 / FAIL 3 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 41 / FAIL 2 / NO VERDICT 1 (DERIVED counted per aeroplane)

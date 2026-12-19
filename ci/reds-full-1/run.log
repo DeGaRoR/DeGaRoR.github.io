@@ -23,3 +23,4 @@ LINE 05 exit 1, 78 s | 14 GATE lines
 CATCH-UP 19:09:05: lines 03-05 ran with my table-row rule; by README a gate with no GATE line of its own is NO VERDICT and runs once more alone
 LINE 03: REFBLOCK has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
+CATCH-UP done 19:09:08
