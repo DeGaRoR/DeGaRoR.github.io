@@ -1,6 +1,6 @@
-2026-12-19T22:02:05Z
-RUNNING: a0-warm-1 b4 since 22:01:25Z (LINKFRAME --part=main on L 2fadc76e0; then liftctl, night, oldctl; then b5 L ROUNDTRIP,FRAMECOST)
-QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2
+2026-12-19T22:10:20Z
+RUNNING: a0-warm-1 b4 since 22:01:25Z (LINKFRAME --part=main on L 2fadc76e0). Then a0-fog2-1 lands (A0 Assist) before a0-warm-1's liftctl/night/oldctl and b5. NOTE for a0-fog2-1: tools/_linkframe_check.js does not exist in d2faaceb3 (claude/a0-fog2b); its batch 4 will run as written and report what happens unless a new ref comes
+QUEUE PLACES: 1 a0-fog2-1 (b d2faaceb3, m 87f68efbb) / 2 a0-warm-1 b4 liftctl,night,oldctl + b5 / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
