@@ -70,11 +70,15 @@ async function stripSide(fault) {
   const S = [...st.values()].map(s => { const pts = []; for (const g of s.geos) { const p = g.attributes.position, I = g.index, n = I ? I.count : p.count, w = i => V.set(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(s.m).clone();
       for (let t = 0; t + 2 < n; t += 3) { const T = [0, 1, 2].map(e => w(I ? I.getX(t + e) : t + e)); for (let e = 0; e < 3; e++) { const a = T[e], b = T[(e + 1) % 3], ya = a.y - 2, yb = b.y - 2; if (ya >= -1e-6) pts.push([a.x, a.z]); if (ya * yb < 0) { const k = ya / (ya - yb); pts.push([a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k]); } } } }
     let x = 0, z = 0; for (const q of pts) { x += q[0] / pts.length; z += q[1] / pts.length; } return { pts, x, z }; }).sort((a, b) => a.x - b.x);
-  let offC = 0, rLo = 9, rHi = 0;
-  for (const q of quads) { let s = null, d = 1e9; for (const o of S) { if (Math.abs(o.x - q.x) > 1) continue; const e = Math.hypot(o.x - q.x, o.z - q.z); if (e < d) { d = e; s = o; } }
-    if (!s) { offC = 9; continue; } let u0 = 9, u1 = -9, v0 = 9, v1 = -9; for (const [x, z] of s.pts) { const dx = x - q.x, dz = z - q.z, u = dx * q.ux + dz * q.uz, v = dz * q.ux - dx * q.uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
-    offC = Math.max(offC, Math.abs(u0 + u1) / 2 / q.hx, Math.abs(v0 + v1) / 2 / q.hz); for (const r of [q.hx / ((u1 - u0) / 2), q.hz / ((v1 - v0) / 2)]) { rLo = Math.min(rLo, r); rHi = Math.max(rHi, r); } }
-  return { n: quads.length, stones: S.length, worst, over, offC, rLo, rHi, wide: P.shadeWide };
+  // which stone is a shade's: the one near it that it fits best, and no stone may have two (stones lie against one another: the nearest is not it)
+  let offC = 0, rLo = 99, rHi = 0; const taken = new Set();
+  for (const q of quads) { let best = null;
+    for (const s of S) { if (s.x < q.x - 2) continue; if (s.x > q.x + 2) break; if (Math.abs(s.z - q.z) > 2) continue;
+      let u0 = 99, u1 = -99, v0 = 99, v1 = -99; for (const [x, z] of s.pts) { const dx = x - q.x, dz = z - q.z, u = dx * q.ux + dz * q.uz, v = dz * q.ux - dx * q.uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+      const off = Math.max(Math.abs(u0 + u1) / 2 / q.hx, Math.abs(v0 + v1) / 2 / q.hz), r = [q.hx / ((u1 - u0) / 2), q.hz / ((v1 - v0) / 2)], e = off + Math.abs(Math.log(r[0] / P.shadeWide)) + Math.abs(Math.log(r[1] / P.shadeWide));
+      if (!best || e < best.e) best = { e, off, r, s }; }
+    if (!best) { offC = 9; continue; } taken.add(best.s); offC = Math.max(offC, best.off); rLo = Math.min(rLo, ...best.r); rHi = Math.max(rHi, ...best.r); }
+  return { n: quads.length, stones: S.length, worst, over, offC, rLo, rHi, pairs: taken.size, wide: P.shadeWide };
 }
 
 (async () => {
@@ -89,7 +93,7 @@ async function stripSide(fault) {
   const s = await stripSide();
   ok(s.n > 500 && s.n === s.stones, '3 every strip stone has its shade', s.n + ' shades, ' + s.stones + ' stones');
   ok(s.worst > 0.02 && s.worst <= BOUND + EPS, '3 the ground under a strip\'s stones is at most 15 % darker, shades over one another counted', 'the most ' + pc(s.worst) + ', ' + s.over + ' points under two or more');
-  ok(s.offC < 0.03 && s.rLo > s.wide - 0.05 && s.rHi < s.wide + 0.05, '4 each shade lies on its stone\'s outline at the ground, as long and as wide', 'off centre ' + pc(s.offC) + ', size x' + s.rLo.toFixed(2) + ' - ' + s.rHi.toFixed(2) + ' of the outline');
+  ok(s.pairs === s.n && s.offC < 0.03 && s.rLo > s.wide - 0.05 && s.rHi < s.wide + 0.05, '4 each shade lies on its stone\'s outline at the ground, as long and as wide', 'off centre ' + pc(s.offC) + ', size x' + s.rLo.toFixed(2) + ' - ' + s.rHi.toFixed(2) + ' of the outline, ' + s.pairs + ' stones paired');
   { const w = darkest(F.grey, { keep: 0.5, mix: F.tone.mix }); ok(w.w > BOUND + EPS, 'SELF-TEST the far tone at half the ground\'s brightness is seen', pc(w.w)); }
   for (const [k, lab, bad] of [['dark', 'the old 0.5 shade is seen', q => q.worst > BOUND + EPS], ['share', 'shades that do not share are seen', q => q.worst > BOUND + EPS], ['round', 'a shade of another shape than its stone is seen', q => q.rHi > q.wide + 0.05]]) { const q = await stripSide(k); ok(bad(q), 'SELF-TEST ' + lab, 'the most ' + pc(q.worst) + ', size to x' + q.rHi.toFixed(2)); }
   console.log('GATE ROCKDARK: ' + (fails ? 'FAIL' : 'PASS')); process.exit(fails ? 1 : 0);

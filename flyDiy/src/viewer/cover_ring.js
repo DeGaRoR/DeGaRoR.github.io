@@ -395,7 +395,7 @@ var COVER_RING = (() => {
     const FSET = (FIELD || ROCKS) && LEAF.fadeSet ? LEAF.fadeSet() : null;
     const S = ROCKS
       ? { on: true, cell: 32, reach: 380, near: 140, taper: 0.5, aglFull: 200, aglOff: 450, aglPre: 520, preBudgetMs: 1, density: 2, shrubs: 0, rocks: 1, rockSplit: 0.45,
-          rockSkin: 1, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
+          rockSkin: 1, rockTone: 0.7, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
       : FIELD
       ? { on: true, cell: 16, reach: 90, near: 15, taper: 1, aglFull: 27, aglOff: 90, density: 1, shrubs: 0, rocks: 0, budgetMs: 3, maxCells: 1400, blockBudget: 4, debrisKinds: 4, castMinH: 99, batch: false,
           aglPre: 150, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 60,
@@ -412,7 +412,7 @@ var COVER_RING = (() => {
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
-      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 1, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
+      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.7, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
         debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers,   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
@@ -893,7 +893,7 @@ var COVER_RING = (() => {
       const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
       const vary = place.vary === undefined ? 0.05 : place.vary;
       const n = Math.round(perA * C * C); let made = 0;
-      const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, 50 % darker
+      const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, darker (rockTone)
       const NEWD = c.kind === 'debris' && S.debrisNew > 0 && !!ctx.edgeD;   // DEBRIS-NEW (above DEBRIS_TREE_CODES): by the trees (inert without the edge field)
       for (let i = 0; i < n; i++) {
         if (K > 1 && i % K) continue;
@@ -982,7 +982,7 @@ var COVER_RING = (() => {
           col = [(1 + (g[0] / gm - 1) * row.tint) * j, (1 + (g[1] / gm - 1) * row.tint) * j, (1 + (g[2] / gm - 1) * row.tint) * j];
         }
         if (dim !== 1) { if (!col) col = [1, 1, 1]; col = [col[0] * dim, col[1] * dim, col[2] * dim]; }
-        if (NEW) { if (!col) col = [1, 1, 1]; col = [col[0] * 0.5, col[1] * 0.5, col[2] * 0.5]; }   // (ROCKS-NEW: 50 % darker - the rock skin's tone and the rock map's sprite read it)
+        if (NEW) { if (!col) col = [1, 1, 1]; const k = S.rockTone; col = [col[0] * k, col[1] * k, col[2] * k]; }   // (ROCKS-NEW: 50 % darker on 8 Dec; the user, 19 Dec: "the rocks themselves are too dark now ... a little lighter please" - rockTone 0.7)
         // `tilt`: the rock leans to the ground's slope over its OWN footprint (a 10 m strip read at +-1.5 m stood on
         // the wrong plane and showed its skirt as a plate), scaled by the row's tilt (1 = the ground's own)
         let tx = 0, tz = 0;
@@ -1014,7 +1014,8 @@ var COVER_RING = (() => {
       // (a thinned mix reads the far lattice; a mix that keeps every rock - the coast's - reads the ring's own 4 m one, so its map is
       //  exactly the ring's rocks, as before the sleep)
       // (ROCK-DARK, 19 Dec: "the size is not matching": K 8 drew one stone in eight 2.8 x too wide, and the new look's clusters ran into one
-      //  blot. The new look plants ~0.4 of the classic stones and refuses the rest before any test: rockFarK keeps them all, at their own size)
+      //  blot. The new look plants ~0.4 of the classic stones and refuses the rest before any test: rockFarK 2 keeps one in two, 1.4 x wider (all of them: 83 800
+      //  marks in the 2 km square round mt_strip, over GATE ROCKMAP's 80 000; one in two 60 000))
       const RK = ref ? 1 : Math.max(1, Math.round(S.rockNew > 0 ? Math.min(+S.rockFarK || 1, +F.rockMapK || 1) : +F.rockMapK || 1)), RS = Math.sqrt(RK);
       const G = ref ? subGrid(x0, z0, C) : subGrid(x0, z0, C, true, RK > 1 ? S.farGrid : SG0);
       const out = [];
@@ -2218,7 +2219,7 @@ var COVER_RING = (() => {
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'mownK', 'sparse', 'clumps', 'wideK', 'wideD', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
-                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
+                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'rockTone', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)
         if (wideMats.size) wideFree(S.on && !S.off && S.sparse < 1 ? wideN() : 0);
