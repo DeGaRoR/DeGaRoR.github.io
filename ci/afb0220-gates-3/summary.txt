@@ -80,3 +80,4 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 ---- SCENERYED (FAIL): every line with FAIL, word for word ----
 GATE SCENERYED: FAIL (1)
 
+afb0220-gates-3 DONE
