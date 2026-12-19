@@ -22356,7 +22356,15 @@
   // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
   // in the shed, and from a broken or lastingly bent member round the cabin until the repair. No gauge is drawn then; GAUGECULL, below, works whenever the whole cabin is the one drawn outside.
   const cabinToDef = v => wreckToDef()(v);
-  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) CABIN_FAR.ready(THREE, model); }   // made under the roll-out's screen (~0.15 s)
+  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); } }   // made under the roll-out's screen (~0.15 s)
+  // (A0 ASSIST, 19 Dec, GATE LINKFRAME 12: its material is a new copy of the dials', so the link guard left its first draw out - and the
+  // whole cabin was hidden that same frame: one frame of flight with no cabin at all. Compiled here, still under the screen, the craft in
+  // the world as the frame will find it; the program is the dials' own, already linked)
+  function cabinWarm() {
+    const F = model.cabinFar; if (!F || typeof PROG_WARM === 'undefined' || typeof renderer.compileAsync !== 'function') return;
+    try { const G = new THREE.Group(); for (const o of F.far) G.add(PROG_WARM.standIn(o, o.material));
+      craftInWorldNow(() => compilePass(G, aa && aa.target ? aa.target() : null, scene)).catch(() => {}); } catch (e) { console.warn('cabin far warm:', e && e.message); }
+  }
   function cabinFar() {
     // (PHONE-LIGHT, WS-391: not on the phone's test flight - its cabin has no dials to picture, and the simple one wears the dials' program, dropped there)
     if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
