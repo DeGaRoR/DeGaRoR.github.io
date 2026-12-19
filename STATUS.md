@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-19T21:03:19Z)
+# WORKER-3 status (2026-12-19T23:44:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -937,6 +937,8 @@ QUEUE PLACES (WORKER-3, 19:00Z): running reds-full-3 / 1 pilot-nine-w0 / 2 pilot
 QUEUE PLACES (WORKER-3, 19:45Z): running reds-full-3 / 1 pl-patchcensus-1 / 2 pl-gpunames-2 / 3 pilot-nine-w0 / 4 pilot-nine-w2 / 5 hillshade-1
 [20:50Z] * World: hillshade-1 WITHDRAWN as asked (owner's withdrawal; it had not started). Taken off the queue, nothing ran, nothing pushed.
 QUEUE PLACES (WORKER-3, 20:50Z): running reds-full-3 (line 13 of 24) / 1 pl-patchcensus-1 / 2 pl-gpunames-2 / 3 pilot-nine-w0 / 4 pilot-nine-w2
+[23:40Z] * Pilot: pilot-nine-w0 and pilot-nine-w2 WITHDRAWN as asked (neither had started). Taken off the queue, nothing ran, nothing pushed.
+QUEUE PLACES (WORKER-3, 23:40Z): running reds-full-3 (line 24 of 24, the DERIVED planes) / 1 pl-patchcensus-1 / 2 pl-gpunames-2
 
 ## Running now
 reds-full-3
@@ -944,19 +946,17 @@ reds-full-3
 ## Queue, in run order
 1. pl-patchcensus-1 - ca7fbc69290fd99fc4f283c8b3f5a0e78051415e (ca7fbc692)
 2. pl-gpunames-2 - ca7fbc69290fd99fc4f283c8b3f5a0e78051415e (ca7fbc692)
-3. pilot-nine-w0 - e19ba68b215dfefc4b7dfc6429cd032d641d8c9e (e19ba68b2), build
-4. pilot-nine-w2 - e19ba68b215dfefc4b7dfc6429cd032d641d8c9e (e19ba68b2), build
-5. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-6. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-7. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-8. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-9. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-10. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-11. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-12. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-13. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+6. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+7. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+12. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
