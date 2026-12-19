@@ -38,6 +38,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L17 exit 0 (21:45:51)
 ##### L18 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (21:45:56)
 ##### L18 exit 1 (22:01:12)
+##### L19 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES (22:01:17)
+##### L19 exit 1 (22:24:01)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -158,7 +160,7 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   SKIP-AMPHIB      | PASS
   SKISEL           | PASS
   ROUNDTRIP        | FAIL (5)
-  SIMWORKER-EDGES  | -
+  SIMWORKER-EDGES  | FAIL (2)
   PILOTMATRIX      | -
   INSTANT          | -
   OPENORDER        | -
@@ -200,5 +202,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- SIMWORKER-EDGES: FAIL (2)
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
 
 OOM kills since the container restart: 0
