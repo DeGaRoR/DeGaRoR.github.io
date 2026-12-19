@@ -18,6 +18,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L8 exit 0 (18:46:29)
 ##### L9 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE (18:46:34)
 ##### L9 exit 1 (18:56:05)
+##### L10 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL (18:56:10)
+##### L10 exit 1 (19:26:51)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -116,12 +118,12 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   DMGSETTLE        | FAIL
   APHONEST         | PASS
   ROOMMERGE        | PASS
-  WETFX-PAGE       | -
-  TREEHIT          | -
-  GARAGETAPS       | -
-  CTXRESTORE       | -
-  COMPSTEPS        | -
-  DMGWALL          | -
+  WETFX-PAGE       | PASS
+  TREEHIT          | FAIL
+  GARAGETAPS       | FAIL
+  CTXRESTORE       | PASS
+  COMPSTEPS        | PASS
+  DMGWALL          | FAIL
   FREIGHT          | -
   SOAR             | -
   SNOWFLY          | -
@@ -159,5 +161,15 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
     FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
     FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+--- TREEHIT: FAIL
+    FAIL the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 481 beam contacts, 1.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+--- GARAGETAPS: FAIL
+    FAIL GARAGETAPS phone: rail graphics acts  (FAIL no flyout)
+    FAIL GARAGETAPS phone: no control failed  (["rail graphics: no flyout"])
+    FAIL GARAGETAPS desktop: rail graphics acts  (FAIL no flyout)
+    FAIL GARAGETAPS desktop: no control failed  (["rail graphics: no flyout"])
+--- DMGWALL: FAIL
+    FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+    FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 
 OOM kills since the container restart: 0
