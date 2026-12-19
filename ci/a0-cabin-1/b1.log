@@ -1,0 +1,43 @@
+[run_gates] 0/3 jobs done · running GAUGECULL 30 s
+[run_gates] 0/3 jobs done · running GAUGECULL 60 s
+[run_gates] 0/3 jobs done · running GAUGECULL 90 s
+[run_gates] 0/3 jobs done · running GAUGECULL 120 s
+[run_gates] 0/3 jobs done · running GAUGECULL 150 s
+[run_gates] 0/3 jobs done · running GAUGECULL 180 s
+[run_gates] 0/3 jobs done · running GAUGECULL 210 s
+[run_gates] 0/3 jobs done · running GAUGECULL 240 s
+[run_gates] 0/3 jobs done · running GAUGECULL 270 s
+[run_gates] 0/3 jobs done · running GAUGECULL 300 s
+[run_gates] 0/3 jobs done · running GAUGECULL 330 s
+[run_gates] 0/3 jobs done · running GAUGECULL 360 s
+[run_gates] 0/3 jobs done · running GAUGECULL 390 s
+[run_gates] 0/3 jobs done · running GAUGECULL 420 s
+[run_gates] 0/3 jobs done · running GAUGECULL 450 s
+[run_gates] 0/3 jobs done · running GAUGECULL 480 s
+[run_gates] 0/3 jobs done · running GAUGECULL 510 s
+[run_gates] 0/3 jobs done · running GAUGECULL 541 s
+[run_gates] 0/3 jobs done · running GAUGECULL 571 s
+[run_gates] 0/3 jobs done · running GAUGECULL 601 s
+[run_gates] 2/3 jobs done · running UISMOKE-PHONEFLY 8 s
+[run_gates] 2/3 jobs done · running UISMOKE-PHONEFLY 38 s
+=== UISMOKE-PHONEFLY ===
+the phone test flight: out on the test field (flat, HOME alone), armed, the hand refused, html.phfly
+the way back: the shed button loads /flyDiy/?profile=phone (the garage page, no world in memory)
+GATE UISMOKE-PHONEFLY: PASS
+=== GAUGECULL ===
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== HULLOVER ===
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+
+──────── summary ────────
+UISMOKE-PHONEFLY PASS    54.7 s
+GAUGECULL PASS   622.6 s
+HULLOVER  PASS     1.0 s
+total            678.3 s
+wall             677.3 s  (jobs 2)
+
+BATTERY: PASS
