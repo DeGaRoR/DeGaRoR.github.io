@@ -262,6 +262,10 @@ console.log('GATE GFX');
     const twice = inS.filter((k, i) => inS.indexOf(k) !== i), none = keys.filter(k => !inS.includes(k)), alien = inS.filter(k => !keys.includes(k));
     ok(!twice.length && !none.length && !alien.length, 'the screen: every option on exactly one page' + (twice.length ? ' - twice: ' + twice.join(', ') : '') +
        (none.length ? ' - on none: ' + none.join(', ') : '') + (alien.length ? ' - not an option: ' + alien.join(', ') : ''));
+    // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options"): a page is read at a glance. A new row past nine
+    // goes to a page of its own kind, never to the end of a long one
+    const big = S.pages().filter(c => c.rows.length > 9);
+    ok(!big.length, 'the screen: no page over nine rows (' + S.pages().map(c => c.label + ' ' + c.rows.length).join(', ') + ')');
     ok(S.WATER.map(x => x.v + '=' + x.set.water + '/' + x.set.mirror).join() === 'simple=simple/off,auto=simple/auto,full=full/auto' &&
        S.waterOf({ water: 'full', mirror: 'auto' }) === 'full' && S.waterOf({ water: 'simple', mirror: 'live' }) === 'custom',
        'the screen: one water row, simple / auto / full (a saved live mirror reads custom)');

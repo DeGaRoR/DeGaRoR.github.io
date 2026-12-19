@@ -1262,8 +1262,13 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
-    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
+    // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options in the graphics menu"): 'Ground & forest' had grown to 24
+    // rows, so it is four pages of nine rows at most; GATE GFX holds the count
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat'] },
+    { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps'] },
+    { k: 'trees',   label: 'Trees', rows: ['density', 'bands', 'treecap', 'farTrees', 'canopy', 'sway'] },
+    { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
+    { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
