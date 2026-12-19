@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: c425e7180c97a2db
+// body-sha256: ea7daad8996024c8
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -43184,10 +43184,13 @@ function genSpecMerge(base, over) {
   // is the join's (it states gear.type, tools/_cage_join.js spec.gear = { type }); a patch of other rows is not touched.
   // The join's export, and so every certificate's body hash, is unchanged: absent is still how it says 'steerable'
   if (genIsPlain(over.gear) && over.gear.type != null && genIsPlain(out.gear))
-    for (const g of GEN_JOIN_GEAR_WHEN_CHOSEN) if (!(g in over.gear)) delete out.gear[g];
+    for (const g of GEN_JOIN_GEAR_WHEN_CHOSEN) if (!(g in over.gear) && !(g === 'twOleo' && over.gear.twX == null) && !(g === 'stiffness' && +out.gear[g] === 1)) delete out.gear[g];   // (the strut: only where the tail wheel was measured; a stiffness of 1 is the default itself)
   return out;
 }
-const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes'];
+// THE CHINOOK STOL (the user, 19 Dec: "the tail wheel ... keeps breaking ... the physics build the wrong structure I think"): its tail went
+// from the oleo strut back to the leaf spring, and the merge kept the strut: a rigid steel leg, every spring row unheard. The rest of the
+// rows the join writes only when chosen (tools/_cage_join.js: each `else delete spec.gear.X`) had the same hole
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -44534,6 +44537,12 @@ function clampSpec(spec) {
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
   if (!['lock', 'fixed', 'skid'].includes(S.gear.twMode)) delete S.gear.twMode;
+  // (19 Dec) a saved build that still carries the strut its own cage no longer draws (the merge's hole, GEN_JOIN_GEAR_WHEN_CHOSEN): the
+  // cage is the aeroplane - the style row absent IS the leaf spring (GEN_LEVER_ROW_OFF)
+  if (S.gear.twOleo && S.cage && typeof S.cage === 'object' && Math.round(+(S.cage.s2_twStyle != null ? S.cage.s2_twStyle : S.cage.twStyle) || 0) !== 1) {
+    delete S.gear.twOleo;
+    const n = Math.round(+S.cage.s2_twLeaves || 1); if (S.gear.twLeaves == null && n >= 2 && Math.round(+S.cage.s2Leg) === 3) S.gear.twLeaves = Math.min(4, n);
+  }
   // WS-237: THE TAIL SPRING'S LEAF PACK (61_gen_frame LEAF) - 2 to 4 leaves; 1 (or no key) is the single leaf every build
   // flew, so no key: a saved build without it flies as it did; a taildragger's leaf spring only (a tricycle's nose leg, floats, the PC-6 oleo strut: no key)
   if (S.gear.twLeaves != null) { const n = Math.round(+S.gear.twLeaves); if (n >= 2 && S.gear.type === 'taildragger' && !S.gear.twOleo) S.gear.twLeaves = Math.min(4, n); else delete S.gear.twLeaves; }
