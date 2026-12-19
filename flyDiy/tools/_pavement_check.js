@@ -986,6 +986,11 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
     `the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip`);
 }
 
+{ // the 36-byte point stops the depth at 65.5 m: no triangle may join a point past that to one near an edge, or the edge would read wrong (Perf Lead, 19 Dec). A 200 m apron, 100 m deep
+  const g = P.polyGeometry(THREE, { poly: [[0, 0], [200, 0], [200, 200], [0, 200]], cls: 'concrete', seed: 7, heightAt: hAt }), d = P.point(g).d, I = g.index.array; let bad = 0, past = 0, span = 0, deep = 0;
+  for (let t = 0; t < I.length; t += 3) { const q = [d(I[t]), d(I[t + 1]), d(I[t + 2])], hi = Math.max(...q), lo = Math.min(...q); span = Math.max(span, hi - lo); deep = Math.max(deep, hi); if (hi >= 65.5) { past++; if (lo < 20) bad++; } }
+  verdict(deep > 90 && past > 0 && bad === 0 && span < 5, `an apron ${f(deep)} m deep: ${past} triangles past the 65.5 m stop, ${bad} of them with a point under 20 m; no triangle spans more than ${f(span)} m of depth`);
+}
 if (!P36RUN) {
   console.log('12b. POINTS36 - the same gate with ?pav36=1');
   const r = require('child_process').spawnSync(process.execPath, [__filename, '--p36'], { encoding: 'utf8', maxBuffer: 1 << 26 }), L = String(r.stdout || '').split(/\r?\n/);

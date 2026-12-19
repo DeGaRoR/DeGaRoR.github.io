@@ -20,6 +20,8 @@ const PRESET = process.argv[2] || 'retro', MB = b => (b / 1e6).toFixed(2);
       page: Object.values(g.attributes).reduce((s, A) => s + (A.array.byteLength || 0), 0) + (g.index ? g.index.array.byteLength : 0) }; };
   const konst = (g, k, c) => { const A = g.attributes[k]; if (!A || !A.array.length) return null; const s = A.itemSize, v0 = A.array[c]; for (let i = c; i < A.array.length; i += s) if (A.array[i] !== v0) return false; return true; };
   const rows = []; let names = null;
+  // POINTS36 stops the depth at +-65.5 m: a triangle with one point past that and one under 20 m would read its edge wrong (Perf Lead, 19 Dec)
+  const EDGE = { tris: 0, past: 0, bad: 0, span: 0, deepest: 0, where: {} };
   scene.traverse(o => {
     if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
     const g = o.geometry; if (!(g.attributes.aPav && g.attributes.aPavT)) return;
@@ -27,6 +29,8 @@ const PRESET = process.argv[2] || 'retro', MB = b => (b / 1e6).toFixed(2);
     if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere, d = Math.max(0, Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius);
     // how much of it lies past the paved edge (aPav.z < 0: the shoulder), and the spacing of a strip's stations
     let past = 0; const pt = PAV.point ? PAV.point(g) : null, pv = g.attributes.aPav.array; for (let i = 0; i < B.n; i++) if ((pt ? pt.d(i) : pv[i * 4 + 2]) < 0) past++;   // (POINTS36: either kind of point)
+    if (pt && g.index && g.index.array.length) { const I = g.index.array; for (let t = 0; t + 2 < I.length; t += 3) { const a = pt.d(I[t]), b = pt.d(I[t + 1]), c = pt.d(I[t + 2]), hi = Math.max(a, b, c), lo = Math.min(a, b, c); EDGE.tris++;
+      if (hi > EDGE.deepest) EDGE.deepest = hi; if (hi - lo > EDGE.span) EDGE.span = hi - lo; if (hi >= 65.5 || lo <= -65.5) EDGE.past++; if ((hi >= 65.5 && lo < 20) || lo <= -65.5) { EDGE.bad++; const k = (u.kind || '') + ' ' + (o.name || ''); EDGE.where[k] = (EDGE.where[k] || 0) + 1; } } }
     let up = 0, Nn = g.attributes.normal && g.attributes.normal.array; 
     const r = { kind: u.kind, id: L && L.a ? L.a.id : (o.name || ''), cls: u.cls || '', d: Math.round(d), len: u.len, wid: u.wid, rows: u.rows, cols: u.cols, parts: u.parts || 1, vis: !!o.visible, n: B.n, tris: B.tris, bytes: B.all, a: B.a, ix: B.ix, ixType: B.ixType, page: B.page, past,
       form: L ? (g === L.far ? 'coarse' : 'refined') : '', konst: { shW: g.attributes.aPav.itemSize === 4 ? konst(g, 'aPav', 3) : true, Tx: konst(g, 'aPavT', 0), Tz: konst(g, 'aPavT', 2), sh: konst(g, 'aPavT', 1) } };
@@ -43,6 +47,7 @@ const PRESET = process.argv[2] || 'retro', MB = b => (b / 1e6).toFixed(2);
   for (const [a, b] of [[0, 500], [500, 1500], [1500, 5000], [5000, 1e9]]) { const p = r => r.d >= a && r.d < b; console.log('FROM THE STAND ' + a + '..' + b + ' m: meshes ' + rows.filter(p).length + ' tris ' + sum(r => r.tris, p) + ' MB ' + MB(sum(r => r.bytes, p))); }
   if (W.FLYDIY_STRIPLOD) { const S = W.FLYDIY_STRIPLOD; console.log('STRIPLOD ' + JSON.stringify({ mode: S.mode, coarse: S.coarse, built: S.built, refused: S.refused, far: S.far, meshes: S.meshes.size })); }
   if (PAV.ROADLOD) { const R = PAV.ROADLOD; console.log('ROADLOD ' + JSON.stringify({ set: R.set.size, tris: R.tris, full: R.full, built: R.built, dist: R.dist, auto: R.auto })); }
+  console.log('EDGE ' + JSON.stringify(EDGE) + ' (read on the 56-byte points: with pav36=1 the depth is already cut)');
   console.log('PAVMEM DONE meshes ' + rows.length + ' errors ' + P.errors.length);
   process.exit(0);
 })().catch(e => { console.log('PAVMEM THREW ' + (e && e.stack || e)); process.exit(2); });
