@@ -1,0 +1,30 @@
+reds-full-4 — WORKER-4. Ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203), no build. Job list: reds-full-4.txt on claude/reds-full-jobs (23ea34883), each line run with bash from flyDiy/, in order.
+One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
+
+line 1 (exit 0): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
+  (setup line: makes tools/run_gates_long.js, never committed)
+
+line 2: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTO
+line 3: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIER
+line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD
+line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CER
+line 6: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HU
+line 7: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,S
+line 8: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+line 9: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,PHONETAP,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT
+line 10: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+line 11: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
+line 12: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+line 15: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+line 16: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+line 17: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+line 18: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+line 19: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+line 20: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
+line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+lines done: 1 of 24; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0 (DERIVED rows listed apart)

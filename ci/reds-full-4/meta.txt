@@ -1,0 +1,7 @@
+job: reds-full-4 (A0 REDS, ordered by A0 Integration)
+sha: 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203; git rev-parse HEAD, checked against the job's ref)
+list: reds-full-4.txt on origin/claude/reds-full-jobs 23ea34883 (copied here)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap
+no build (built ref); tools/run_gates_long.js made by line 1, never committed
+start: 2026-12-19T18:12:16Z
+light lane closed for the whole job; nothing beside it
