@@ -1,4 +1,4 @@
-reds-full-2: line 5/25 in 18:17:20
+reds-full-2: line 6/25 in 18:25:26
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -59,20 +59,20 @@ L05 CREWSYM          PASS
 L05 WINGROWS         PASS
 L05 HUB              PASS
 L05 CREWSEATS        PASS
-L06 SUBSTEP          not run yet
-L06 TANKBAYS         not run yet
-L06 DMGLOOK          not run yet
-L06 SAILPLANE        not run yet
-L06 CONTRACTS        not run yet
-L06 PHONEBENCH       not run yet
-L06 TOWNKIT          not run yet
-L06 LIVERYFRAME      not run yet
-L06 WATERRAMP        not run yet
-L06 COVER            not run yet
-L06 GREENGRASS       not run yet
-L06 DMGSCUFF         not run yet
-L06 CABINLAMP        not run yet
-L06 LIVERYSET        not run yet
+L06 SUBSTEP          PASS
+L06 TANKBAYS         PASS
+L06 DMGLOOK          FAIL
+L06 SAILPLANE        PASS
+L06 CONTRACTS        PASS
+L06 PHONEBENCH       PASS
+L06 TOWNKIT          PASS
+L06 LIVERYFRAME      PASS
+L06 WATERRAMP        PASS
+L06 COVER            PASS
+L06 GREENGRASS       PASS
+L06 DMGSCUFF         PASS
+L06 CABINLAMP        PASS
+L06 LIVERYSET        PASS
 L07 ONEWAYLAND       not run yet
 L07 DMGFABRIC        not run yet
 L07 SIMWORKER        not run yet
@@ -146,5 +146,9 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
 == L05.log: ===== LINE 5/25 2026-12-19T18:14:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,C -> ===== EXIT 1 2026-12-19T18:17:20Z
   ASSETS FAIL rows, word for word:
         FAIL mats: src/viewer/render_field.js has 3 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+== L06.log: ===== LINE 6/25 2026-12-19T18:17:20Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKBAYS,DMGLOOK,SAILPLANE,CONTRACTS,PHONEBENCH,TOWNKIT,LIVERYFRAME,WATERRAMP,COVER,GREE -> ===== EXIT 1 2026-12-19T18:25:26Z
+  DMGLOOK FAIL rows, word for word:
+      FAIL jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 12.72 ms over 4 events (measure 2.0 ms once); stations {"whole":16,"unparted":6,"station":4}
+      FAIL jodel trunk-2.5 (9 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.01 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
 
-counts so far: PASS 51 / FAIL 2 / NO VERDICT 2 / OTHER 1
+counts so far: PASS 64 / FAIL 3 / NO VERDICT 2 / OTHER 1

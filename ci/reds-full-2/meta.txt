@@ -5,3 +5,4 @@ start: 2026-12-19T18:11:16Z
 node: v22.23.5; nproc 4
 each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
 tools/run_gates_long.js is made by line 1 in the worktree, never committed; it is remade on any restart
+note: from 18:18:02 to 18:19:38 a slip of mine let the a0-small3-1 job (run_gates, --jobs=2) run beside line 6 (SUBSTEP...LIVERYSET, begun 18:17:20); a timing row in line 6 may carry that load. Line 5's push of 18:17:20 failed (a push script without its exec bit); line 5 was pushed by hand at 18:17:55 (26549aebd).
