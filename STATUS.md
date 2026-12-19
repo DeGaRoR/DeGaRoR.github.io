@@ -1,6 +1,6 @@
-2026-12-19T21:50:27Z
-RUNNING: a0-warm-1 since 20:44:02Z (b1 C: FRAMECOST FAIL (20), CABINFAR PASS, ROUNDTRIP FAIL (5); b2 L lift: 4 rows, 0 failed; b3 M ROUNDTRIP,FRAMECOST running)
-QUEUE PLACES: 1 a0-water-1 (after a0-warm-1's b3, before its b4-b5; a0-fw-1 cancelled before it started) / 2 a0-warm-1 b4 (LINKFRAME main, liftctl, night, oldctl), b5 / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
+2026-12-19T21:51:52Z
+RUNNING: a0-water-1 since 21:51:40Z (b FRAMECOST, then m). a0-warm-1 held after b3 (b3 M: FRAMECOST FAIL (16), ROUNDTRIP FAIL (5))
+QUEUE PLACES: 1 a0-warm-1 b4 (LINKFRAME main, liftctl, night, oldctl), b5 / 2 reds-40-1 (CASE A, 1bb4c5303) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master / 7 ws365-4 / 8 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
