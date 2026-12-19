@@ -20,6 +20,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L9 exit 1 (18:56:05)
 ##### L10 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL (18:56:10)
 ##### L10 exit 1 (19:26:51)
+##### L11 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK (19:26:55)
+##### L11 exit 1 (19:37:57)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -124,10 +126,10 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   CTXRESTORE       | PASS
   COMPSTEPS        | PASS
   DMGWALL          | FAIL
-  FREIGHT          | -
-  SOAR             | -
-  SNOWFLY          | -
-  PREMCOOK         | -
+  FREIGHT          | PASS
+  SOAR             | PASS
+  SNOWFLY          | PASS
+  PREMCOOK         | FAIL
   INSTANTREL       | -
   GEN              | -
   FLOATSCLASSIC-WATER | -
@@ -171,5 +173,7 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 --- DMGWALL: FAIL
     FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
     FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+--- PREMCOOK: FAIL
+    FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
 
 OOM kills since the container restart: 0
