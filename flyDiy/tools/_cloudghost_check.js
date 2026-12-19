@@ -36,6 +36,17 @@ yes(/\} else uRP\.value\.x = 0;/.test(dr), 'a mirror or a capture (not the main 
 yes(/if \(main\) rpN = 0; if \(main\) hN = 0; return;/.test(dr), 'a paused pass forgets the last frame');
 yes(/rpOk = !!S\.depthRP && rpN > 0 && rpW === target\.width && rpH === target\.height/.test(dr), 'only the same target size reprojects');
 yes(/get\('cldrp'\) === '0'\) S\.depthRP = 0/.test(cj), '?cldrp=0: as it was');
+// WS-304 (the user 12 Dec, D:/Dev/flydiy-notes/evidence/mist-edges-2026-12-12: a dashed outline of a peak hidden in the clouds, and a
+// thin line inset from the screen's edge on a fast turn): the composite took its COLOUR from the texels whose key agrees with the
+// pixel's depth and its DEPTH from the nearest texel - the two disagreed at every half-res edge
+const cf = cj.slice(cj.indexOf('const COMP_FRAG'), cj.indexOf('// THE SHADOW BAKE'));
+yes(/if \(w > wTop\) \{ wTop = w; kTop = dk \* 0\.001; \}/.test(cf) && /if \(wsum > 1e-4 && uDepthK > 0\.0 && uKSel > 0\.5\) kSel = kTop;/.test(cf), 'WS-304: the upsample keeps the key of the texel its colour leans on most (the plain bilinear fallback keeps the nearest)');
+yes(/float w = max\(0\.0, kSel \* 1000\.0 \* \(-dv\.z\)\);[^}]*gl_FragDepth = wDz\(w\);/.test(cf) && cf.indexOf('gl_FragDepth') > cf.indexOf('kSel = kTop'), 'WS-304: the composite\'s depth is written from that key, after the upsample chose it');
+yes(/get\('cldsel'\) === '0'\) S\.depthSel = 0/.test(cj) && /U\.uKSel\.value = S\.depthSel;/.test(cj) && /uKSel: U\.uKSel/.test(cj), 'WS-304: ?cldsel=0 (S.depthSel, live) puts the nearest texel\'s depth back - the A/B');
+// (19 Dec, the user judged both live: two fixes on top of WS-304's key, each a step of S.depthSel - 1 WS-304 alone, 2 + FOG-DISC, 3 + FOG-RIM, the default)
+yes(/if \(uKSel > 1\.5\) w = max\(0\.0, w - length\(uRP\.yzw\) \* uRP\.x - 0\.002 \* w\);\s*gl_FragDepth = wDz\(w\);/.test(cf), 'FOG-DISC: the mist comes forward by the eye\'s move of the frame and the key\'s own step, last thing before the depth is written (the circle in the middle of the fog)');
+yes(/ka\[kn\] = vec2\(dk \* 0\.001, s\.a\); kn\+\+;/.test(cf) && /if \(uKSel > 2\.5\) for \(int i = 0; i < 9; i\+\+\) if \(ka\[i\]\.y >= 0\.75 \* c\.a\) kSel = min\(kSel, ka\[i\]\.x\);/.test(cf), 'FOG-RIM: the key is the nearest neighbour\'s that stands as deep in the mist as the pixel does (the dark rims of far trees)');
+yes(/S\.depthSel = 3;/.test(cj), 'the default wears all three');
 
 // 2. THE MEASURE - RETIRED 8 Dec 2026 (REDS, reds-16; the user 8 Dec 18:40 "retire the stale pins", A0: rows, not files): the stored box record (tools/evidence/ws149_ghost.json, dusk + drizzle, the
 //    lag <= 1 px with the fix) is a machine number from one GPU run; drizzle read 4.894 px since 3 Dec and nobody re-measured it.

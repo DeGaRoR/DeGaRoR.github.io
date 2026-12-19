@@ -322719,3 +322719,9 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - Gates on this build: BOOT, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, SIMWORKER, GFX, GAUGECULL, HULLOVER, TREES, TREE, SWAY, COVER, LEAVES, SPECFIX, BUILT, COMMITHYGIENE PASS. In the cloud, on the same cabin sources over d8e237922: CABINFAR PASS; LINKFRAME's lift part PASS with light slots on top.
 - Red as on the live version: JOINPARITY 3, ROUNDTRIP 5, FRAMECOST 16.
 - GATE FRAMECOST has four new ALLOW rows, boot/rollout:landing: the cabin's 0.63 MB (Cub) and 0.77 MB (Cessna) go up behind the roll-out's screen and no longer in the first flight frames, to the byte, and that one off-screen draw walks the scene once.
+## HOTFIX 205: THE FOG AND THE WATER, THE USER'S PICKS ON A LIVE PAGE (19 Dec 2026, A0 and A0 · Assist; WS-304; on hotfix 204)
+
+- Fog, three fixes in the clouds' composite (clouds.js COMP_FRAG), each a step of CLOUDS.S.depthSel (?cldsel=0 = none of them): 1, WS-304, the depth comes from the texel the colour leans on (the dashed outline of a hidden peak, the thin line on a fast turn); 2, FOG-DISC, the mist comes forward by the eye's move of the frame and by the key's own step (the circle in the middle of the fog at speed); 3, FOG-RIM, the key is the nearest neighbour's that stands as deep in the mist (the dark rims of far trees). Default 3.
+- Water (water.js), the user: "slower + sharper is the best". The reflection is captured at 0.8 of the screen with 4 samples (was 0.4 and none), capped at 2 million pixels; the ripples go at 0.41 of their old speed (driftK, a new dial).
+- The price: about 90 MB more graphics memory where reflections are on (A0's estimate). Uncapped, 0.8 cost about 12 ms more than 0.4 by the shore at 5120 x 1440 on the 3080, hence the cap.
+- GATE CLOUDGHOST: the three WS-304 rows (12 Dec), and one each for FOG-DISC, FOG-RIM and the default. tools/look1_temporal.js: sel 0 to 3.
