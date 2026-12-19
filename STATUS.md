@@ -1,6 +1,6 @@
-2026-12-19T19:15:18Z
-RUNNING: afb0220-gates-2 since 19:05Z (step 1 of 3: 8 gates on 13e901253; afb0220-cook stopped 19:04Z on its owner's order, NO VERDICT)
-QUEUE PLACES: 1 a0-last-1 / 2 a0-warm-1 / 3 reds-40-1 (now a277826fd, 20 gates in line 1) / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master
+2026-12-19T19:21:31Z
+RUNNING: afb0220-gates-2 since 19:05Z (step 1 done: TAXICLEAR, CONTACT, MICRO FAIL, 5 PASS; step 2: those 3 on master; then the census)
+QUEUE PLACES: 1 a0-last-1 / 2 a0-warm-1 / 3 reds-40-1 (a277826fd) / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
