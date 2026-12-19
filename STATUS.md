@@ -1,6 +1,6 @@
-2026-12-19T22:38:22Z
-RUNNING: a0-fog2-1 batch 1 since 22:10Z (CLOUD,CLOUDSOFT on b d2faaceb3; the browser opened, CLOUD running). HELD by A0 Assist: the job stops after this batch is pushed; whether both gates can run here goes in its summary and here
-QUEUE PLACES: 1 engunits-ab-3-a (moved to the front by A0 Integration; pushes after self, ab and at the end show here with ab.log's last lines) / 2 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 (CHANGED: b 312990b1d, built, no build; planeload, GARAGEBUGS, ROUNDTRIP,FRAMECOST,CABINFAR; GARAGEBUGS on m if not green) / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
+2026-12-19T22:43:49Z
+RUNNING: engunits-ab-3-a since 22:43:08Z (ref bb057c455; build be3760d03058, build exit 0, not committed; now run.sh vs 87f68efbb, part self). Pushes after self / ab / end will be noted here with ab.log's last lines
+QUEUE PLACES: 1 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 2 reds-40-1 (CASE A, 1bb4c5303) / 3 a0-small3-2 (b 312990b1d, built) / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master / 7 ws365-4 / 8 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -44,3 +44,4 @@ a0-last-1 DONE 20:32Z: JOINPARITY 3 FAIL on m and c (same rows); w 11 PASS + HUL
 afb0220-gates-3 DONE 20:44Z: master TERRAINMATCH/PREMRASTER/PREMCOOK FAIL, SCENERYED PASS; branch SCENERYED FAIL(1) timing 2716>2500 ms
 a0-fw-1 CANCELLED ~21:5xZ by A0 Assist before it started (replaced by a0-water-1)
 a0-water-1 DONE 22:01Z: FRAMECOST FAIL (16) on b 0616e7929 and m 87f68efbb, same 16 rows, same numbers
+a0-fog2-1 DONE 22:43Z (STOPPED after batch 1 by A0 Assist): CLOUD PASS, CLOUDSOFT PASS (SwiftShader) on d2faaceb3
