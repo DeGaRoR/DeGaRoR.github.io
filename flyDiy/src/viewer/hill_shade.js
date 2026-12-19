@@ -21,7 +21,7 @@
 //
 // THE SOFT EDGE. The sun is half a degree wide: the edge's half height is 0.0047 D / cos^2(el), x S.soft, over S.edge metres.
 //
-// WHEN. Swept again when the sun has moved S.stepDeg (a 17th of its own width), one pass a frame, the old picture
+// WHEN. Swept again when the sun has moved S.stepDeg (a 35th of its own width), one pass a frame, the old picture
 // standing until the new one is whole; all at once when it jumped (a clock cut, the time slider). Under the moon: off.
 //
 // WHERE. In rows added on top of ATMO's atlas (atmo.js AP_TILE: the one texture every fogged material already binds - the
@@ -33,7 +33,7 @@ var HILL = (function () {
   let N = 0;
   try { const v = new URLSearchParams(location.search).get('hillshade'); if (v && v !== '0') N = v === '2048' ? 2048 : v === '512' ? 512 : 1024; } catch (e) {}
   const ON = N > 0, GAP = 2, ROWS = ON ? N + GAP : 0;
-  const S = { on: true, k: 0.92, soft: 1.5, edge: 2.5, stepDeg: 0.03, jumpDeg: 0.5, minEl: 0.6 };
+  const S = { on: true, k: 0.92, soft: 1.5, edge: 2.5, stepDeg: 0.015, jumpDeg: 0.5, minEl: 0.6 };
   const st = { N, sweeps: 0, passes: 0, readMs: 0, uploadMs: 0, sweepMs: 0, err: null, el: null };
   let R = null, b = null, size = 0, hMax = 0, hTex = null, rt = [null, null], mats = null, scene = null, cam = null, quad = null, ready = false;
   let job = null, cur = null;   // the sweep in work, the sun the atlas stands at
@@ -135,7 +135,7 @@ var HILL = (function () {
     return { P, A, D, shade: (x, y, z) => { const u = (x - H.x0) / tx, v = (z - H.z0) / tx; if (u < 0.001 * n || v < 0.001 * n || u > 0.999 * n || v > 0.999 * n) return 1;
       const p = S.edge + P.pen * 1000 * S.soft * at(D, u, v), t = Math.max(0, Math.min(1, (at(A, u, v) - y + p) / (2 * p))); return 1 - S.k * t * t * (3 - 2 * t); } };
   }
-  return { ON, N, GAP, ROWS, S, st, GLSL, heightSteps, plan, bakeSteps, update, sweepCPU, warm: () => (mats ? [mats.first, mats.step, mats.copy] : []), get ready() { return ready; }, get cur() { return cur; }, rts: () => rt };
+  return { ON, N, GAP, ROWS, S, st, GLSL, heightSteps, plan, bakeSteps, update, sweepCPU, warm: () => (mats ? [mats.first, mats.step, mats.copy] : []), get ready() { return ready; }, get cur() { return cur; }, rts: () => rt, force: () => { cur = null; job = null; } };
 })();
 if (typeof window !== 'undefined') window.HILL = HILL;
 if (typeof module !== 'undefined' && module.exports) module.exports = HILL;
