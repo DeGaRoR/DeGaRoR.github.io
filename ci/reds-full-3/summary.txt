@@ -1,0 +1,138 @@
+reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, BUILT, no build). The lines of reds-full-3.txt on claude/reds-full-jobs (23ea34883), each with bash from flyDiy/, in order, nothing beside them; a push after every line. tools/run_gates_long.js = run_gates.js with a 3 h timer (uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason, never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported.
+
+##### L1 (make run_gates_long.js) (94d5db388): cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (18:14:36)
+##### L1 (make run_gates_long.js) exit 0 (18:14:36)
+##### L2 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH (18:14:36)
+##### L2 exit 1 (18:14:38)
+
+== one row per gate (own GATE line):
+  NIGHTVISIBILITY  | PASS
+  STEADY20         | PASS
+  TOTEM            | PASS
+  LIVERYREACH      | PASS
+  CAGEFIT          | PASS
+  SWAY             | PASS
+  SHADOWSKY        | FAIL (1)
+  WS156            | PASS
+  GROUNDBOX        | PASS
+  FLEET            | PASS
+  PACECADENCE      | PASS
+  SCENERY          | PASS
+  ENGINE           | PASS
+  PERFBENCH        | PASS
+  MISSIONLIVE      | -
+  PANEL            | -
+  GENPAIRS         | -
+  WIRES            | -
+  PROPFIT          | -
+  WORKBENCH        | -
+  TECH             | -
+  ANIMALS          | -
+  FLAPS            | -
+  PLOTQUERY        | -
+  FLOATLETTERS     | -
+  GEO              | -
+  BUILD            | -
+  DEPOSITCOST      | -
+  FARSLOTS         | -
+  LIVERYSTICKERS   | -
+  DEFAULT          | -
+  PWA              | -
+  MISSIONS         | -
+  MUDCOAT          | -
+  FRAMES           | -
+  SPITFIX          | -
+  GFXLOOK          | -
+  PRICE            | -
+  NAMES            | -
+  PLANEFICHE       | -
+  SPAWNSEAT        | -
+  WINDRASTER       | -
+  AA               | -
+  CLOUDGHOST       | -
+  CABIN            | -
+  QUADWIN          | -
+  STRUTOPT         | -
+  BC7              | -
+  MISSIONPROPS     | -
+  RPM              | -
+  LAWN             | -
+  INTERIORCUT      | -
+  FLOATS           | -
+  SIMWORKER-START  | -
+  STRIPSURF        | -
+  HOUSE            | -
+  HULLOVER         | -
+  WEIGHT           | -
+  CITYHOST         | -
+  ENGDRAWN         | -
+  METKIT           | -
+  NEWPLANE         | -
+  HINGE            | -
+  DMGPOD           | -
+  BRAKEDRAW        | -
+  MAPBAKE          | -
+  DMGMEMBERS       | -
+  DMGSKINGPU       | -
+  SCENERYED        | -
+  SPECFIX          | -
+  BIPLANE          | -
+  COVERGROW        | -
+  DMGSKIN          | -
+  AUDIOENG         | -
+  TESTFIELD        | -
+  ENGTORQUE        | -
+  DMGPLOUGH        | -
+  POD              | -
+  DMGFLOATTO       | -
+  CANDIDATES       | -
+  KTX2             | -
+  AUDIO            | -
+  OBSTACLE         | -
+  PILOTACT         | -
+  TRAILER          | -
+  WIPLINE          | -
+  DMGCOMPOSITE     | -
+  MUDFLY           | -
+  SPLAT            | -
+  GARAGEVIEW       | -
+  CARDS            | -
+  SHEETWORKER      | -
+  GARAGEBUGS       | -
+  DMGSETTLE        | -
+  APHONEST         | -
+  ROOMMERGE        | -
+  WETFX-PAGE       | -
+  TREEHIT          | -
+  GARAGETAPS       | -
+  CTXRESTORE       | -
+  COMPSTEPS        | -
+  DMGWALL          | -
+  FREIGHT          | -
+  SOAR             | -
+  SNOWFLY          | -
+  PREMCOOK         | -
+  INSTANTREL       | -
+  GEN              | -
+  FLOATSCLASSIC-WATER | -
+  DMGDRIVE         | -
+  SKISARDENT       | -
+  WS109            | -
+  TREECRASH        | -
+  GAUGECULL        | -
+  PROFILE          | -
+  SKIP-AMPHIB      | -
+  SKISEL           | -
+  ROUNDTRIP        | -
+  SIMWORKER-EDGES  | -
+  PILOTMATRIX      | -
+  INSTANT          | -
+  OPENORDER        | -
+  DMGDETERMINISM   | -
+  DERIVED (11 of 42 aeroplanes, a process each) - a row per aeroplane:
+
+== every FAIL row, word for word:
+--- SHADOWSKY: FAIL (1)
+    FAIL 5 G1125: app.js hooks the renderer's shadow pass
+
+OOM kills since the container restart: 0
