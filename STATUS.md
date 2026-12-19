@@ -1,5 +1,5 @@
-2026-12-19T22:56:00Z
-RUNNING: a0-warm-1 b4 liftctl since 22:55Z (LINKFRAME --part=liftctl on L 2fadc76e0; then night, oldctl, then b5 L ROUNDTRIP,FRAMECOST)
+2026-12-19T23:03:28Z
+RUNNING: a0-warm-1 b4 night since 23:03:15Z (LINKFRAME on L 2fadc76e0; liftctl done: PART liftctl DONE 2 rows, 0 failed; then oldctl, then b5 L ROUNDTRIP,FRAMECOST)
 QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 (b 312990b1d, built) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
