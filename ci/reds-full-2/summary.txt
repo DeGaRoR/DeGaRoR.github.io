@@ -1,4 +1,4 @@
-reds-full-2: line 2/25 in 18:11:26
+reds-full-2: line 3/25 in 18:11:57
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -17,20 +17,20 @@ L02 CARS             PASS
 L02 NAVAID           PASS
 L02 COWL             PASS
 L02 HYPOT            PASS
-L03 WINGSPLIT        not run yet
-L03 STARTER          not run yet
-L03 SAVE             not run yet
-L03 HANGAR           not run yet
-L03 FLIGHTREC        not run yet
-L03 SNAPSHOTS        not run yet
-L03 LIVERYSTROKE     not run yet
-L03 EDBUGS           not run yet
-L03 AERO             not run yet
-L03 SKIN             not run yet
-L03 HYDRO            not run yet
-L03 DERELICT         not run yet
-L03 SETTLE           not run yet
-L03 PROGRAMS         not run yet
+L03 WINGSPLIT        PASS
+L03 STARTER          PASS
+L03 SAVE             PASS
+L03 HANGAR           PASS
+L03 FLIGHTREC        PASS
+L03 SNAPSHOTS        PASS
+L03 LIVERYSTROKE     PASS
+L03 EDBUGS           2x 40 rows, 0 red / PASS
+L03 AERO             PASS
+L03 SKIN             PASS
+L03 HYDRO            PASS
+L03 DERELICT         PASS
+L03 SETTLE           PASS
+L03 PROGRAMS         NO VERDICT (THROW)  | alone again --jobs=1: NO VERDICT (THROW)
 L04 WINGSMITH        not run yet
 L04 WEATHERPLAN      not run yet
 L04 DRYHULL          not run yet
@@ -139,5 +139,6 @@ L25 DERIVED list:110 NO VERDICT (not run yet)
 L25 DERIVED list:54  NO VERDICT (not run yet)
 
 == L02.log: ===== LINE 2/25 2026-12-19T18:11:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL -> ===== EXIT 0 2026-12-19T18:11:26Z
+== L03.log: ===== LINE 3/25 2026-12-19T18:11:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,S -> ===== EXIT 1 2026-12-19T18:11:56Z
 
-counts so far: PASS 14 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 26 / FAIL 0 / NO VERDICT 1 / OTHER 1
