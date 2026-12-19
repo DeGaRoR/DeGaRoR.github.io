@@ -13,6 +13,7 @@ LINE 05 exit 1, 78 s | 14 GATE lines
 LINE 03: REFBLOCK has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
 LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
+LINE 06 exit 1, 202 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -68,9 +69,9 @@ LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build
   BACKGUARD        PASS       line 06: GATE BACKGUARD: PASS
   BAY              PASS       line 06: GATE BAY: PASS
   BLUEPRINT        PASS       line 06: GATE BLUEPRINT: PASS
-  HYDRODYN         NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
-  ECON             NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
-  BIOME            NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  HYDRODYN         PASS       line 06: GATE HYDRODYN: PASS
+  ECON             PASS       line 06: GATE ECON: PASS
+  BIOME            PASS       line 06: GATE BIOME: PASS
   CLIMATE          PASS       line 06: GATE CLIMATE: PASS
   CREWLOAD         PASS       line 06: GATE CREWLOAD: PASS
   FIN              PASS       line 06: GATE FIN: PASS
@@ -146,4 +147,4 @@ LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 51 / FAIL 3 / NO VERDICT 4 (DERIVED counted per aeroplane)
+SO FAR: PASS 54 / FAIL 3 / NO VERDICT 1 (DERIVED counted per aeroplane)
