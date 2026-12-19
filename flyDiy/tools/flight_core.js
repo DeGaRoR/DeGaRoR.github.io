@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: fcbc3a0b4009a041
+// body-sha256: dddfe2d10387f5f8
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -4783,7 +4783,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // the island keeps HOME alone - at the field's height; no meadows, no
   // sea lane (the analytic coordinates mean nothing on it)
   if (ISL) { aerodromes.splice(1); aerodromes[0].elev = PADH; }
-  if (FLAT) aerodromes.splice(1);   // (the test field: HOME alone, at 0)
+  if (FLAT) { aerodromes.splice(1); aerodromes[0].surface = SURFACE.PAVED; }   // (the test field: HOME alone, at 0 - paved, WS-391: the user, 19 Dec)
   // an island with premises: the analytic HOME record goes the moment the
   // premises declare one (setPremises below); the shim record stays until then
   // landing meadows: blend terrain toward the height at each meadow centre.
