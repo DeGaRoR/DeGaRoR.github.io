@@ -1,4 +1,4 @@
-job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -17,6 +17,20 @@ the gates' own lines:
    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+== b3_w: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=BOOT,BOOTLIFT,WORLDRENDER,LIFE,GARAGEFIRST,GAMEPREM,TREE,HULLWARM,LINKFLEX,PROGRAMS,COVERBOOT,BUILT,COMMITHYGIENE; echo "run_gates exit $?" | start 2026-12-19T19:54:19Z | end 2026-12-19T20:30:46Z rc=0
+the gates' own lines:
+   GATE TREE: PASS
+   GATE BOOT: PASS
+   GATE BOOTLIFT: PASS
+   GATE WORLDRENDER: PASS
+   GATE GARAGEFIRST: PASS
+   GATE COMMITHYGIENE: PASS
+   GATE COVERBOOT: PASS
+   GATE LIFE: PASS
+   GATE GAMEPREM: PASS
+   GATE LINKFLEX: PASS
+   GATE BUILT: PASS
 
 ==== b1_m_joinparity ====
 JOINPARITY     NO VERDICT   ((exit code 1))
@@ -41,4 +55,21 @@ FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 k
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 GATE JOINPARITY: 3 FAIL
+
+==== b3_w ====
+HULLWARM       NO VERDICT   ((exit code 1))
+TREE           PASS
+BOOT           PASS
+BOOTLIFT       PASS
+WORLDRENDER    PASS
+PROGRAMS       NO VERDICT   ((exit code 1))
+GARAGEFIRST    PASS
+COMMITHYGIENE  PASS
+COVERBOOT      PASS
+LIFE           PASS
+GAMEPREM       PASS
+LINKFLEX       PASS
+BUILT          PASS
+
+counts: PASS 11, FAIL 0, NO VERDICT 2, SKIP 0, total 13
 

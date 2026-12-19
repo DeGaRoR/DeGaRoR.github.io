@@ -1,7 +1,7 @@
 job: a0-last-1
 sha: 94d5db388f0903444d27ce38606f0e5b553de885 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [b1_m_joinparity]
 start 2026-12-19T19:49:27Z
@@ -12,4 +12,9 @@ end 2026-12-19T19:51:50Z rc=0
 start 2026-12-19T19:51:52Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY; echo "run_gates exit $?"
 end 2026-12-19T19:54:17Z rc=0
+
+[b3_w]
+start 2026-12-19T19:54:19Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=BOOT,BOOTLIFT,WORLDRENDER,LIFE,GARAGEFIRST,GAMEPREM,TREE,HULLWARM,LINKFLEX,PROGRAMS,COVERBOOT,BUILT,COMMITHYGIENE; echo "run_gates exit $?"
+end 2026-12-19T20:30:46Z rc=0
 
