@@ -2,7 +2,11 @@ job a0-lights-1 @ 9342a5a30d8c1ce367d597e7496d8301d641bb17 — PARTIAL: 2 batch(
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-lights-1 PARTIAL (pushed after each part; DONE goes on this line at the end)
+a0-lights-1 DONE: closed after 2 of its 6 parts on A0 Assist's order (19 Dec ~19:0xZ: a0-warm-1 replaces the parts that hadn't started: liftctl, main, night, oldctl; they were never run here).
+  stuck: PART stuck DONE 2 rows, 0 failed (exit 0), 18:18:30Z-18:26:56Z
+  lift:  PART lift DONE 4 rows, 1 failed (exit 1), 18:26:59Z-18:38:21Z; the row not ok, word for word:
+  FAIL 12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late  (rollout world | aircraft / instrument panel / gauge faces / cabinFar < craft / cabinFar casts x1)
+Run directly (not through run_gates), one part per batch, each under timeout 5400; no build (already built), nothing committed. No OOM kill.
 no build (claude/a0-prep-lights, already built): none run, none committed. git status in the tree before: 
 
 == p_stuck: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=stuck; echo "part exit $? (124 = my 5400 s limit)" | start 2026-12-19T18:18:30Z | end 2026-12-19T18:26:56Z rc=0
