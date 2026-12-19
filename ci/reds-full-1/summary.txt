@@ -22,6 +22,8 @@ LINE 09/26 start 19:33:20, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 09 exit 1, 1035 s | 9 GATE lines
 LINE 10/26 start 19:50:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PAGERIG,GLLOSS,PHONEFX,LAZY,SHEDSHADOW,DMGPAGEW,DMGOCCUPANT
 LINE 10 exit 1, 1041 s | 8 GATE lines
+LINE 11/26 start 20:08:01, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
+LINE 11 exit 0, 414 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -142,7 +144,7 @@ LINE 10 exit 1, 1041 s | 8 GATE lines
   SHEDSHADOW       PASS       line 10: GATE SHEDSHADOW: PASS
   DMGPAGEW         PASS       line 10: GATE DMGPAGEW: PASS
   DMGOCCUPANT      PASS       line 10: GATE DMGOCCUPANT: PASS
-  GARAGEBUGS-PAGE  NOT RUN YET (line 11)
+  GARAGEBUGS-PAGE  PASS       line 11: GATE GARAGEBUGS-PAGE: PASS
   CESSNAVREF       NOT RUN YET (line 12)
   LOAD             NOT RUN YET (line 12)
   CONTACT          NOT RUN YET (line 12)
@@ -168,4 +170,4 @@ LINE 10 exit 1, 1041 s | 8 GATE lines
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 93 / FAIL 7 / NO VERDICT 1 (DERIVED counted per aeroplane)
+SO FAR: PASS 94 / FAIL 7 / NO VERDICT 1 (DERIVED counted per aeroplane)
