@@ -1,6 +1,6 @@
-2026-12-19T23:23:28Z
-RUNNING: a0-warm-1 b5 since 23:14:19Z (ROUNDTRIP,FRAMECOST on L 2fadc76e0); b4 LINKFRAME all green: main 11, liftctl 2, night 1, oldctl 2 rows, 0 failed. Then a0-warm-1 DONE
-QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 (b 312990b1d, built) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2 / 8 engunits-e2-1 (Livery; base = claude/engunits-e1-land tip def80c3c82b15, since def80c3c8e names no commit)
+2026-12-19T23:36:17Z
+RUNNING: reds-40-1 since 23:34:5xZ (CASE A, 1bb4c5303; build done, l1 23 gates --jobs=2 since 23:35:00Z; then l2 STRIPWORKER,WORLDRENDER, l3 _rwytrees shards 0-4)
+QUEUE PLACES: 1 a0-small3-2 (b 312990b1d, built) / 2 reds-taxi42d-1 / 3 pilot-ow2-gates / 4 pilot-ow2-master / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-1 (Livery; base = claude/engunits-e1-land tip def80c3c82b15, since def80c3c8e names no commit)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -46,3 +46,4 @@ a0-fw-1 CANCELLED ~21:5xZ by A0 Assist before it started (replaced by a0-water-1
 a0-water-1 DONE 22:01Z: FRAMECOST FAIL (16) on b 0616e7929 and m 87f68efbb, same 16 rows, same numbers
 a0-fog2-1 DONE 22:43Z (STOPPED after batch 1 by A0 Assist): CLOUD PASS, CLOUDSOFT PASS (SwiftShader) on d2faaceb3
 engunits-ab-3-a DONE 22:55Z (Livery, moved to front by A0): build exit 0; self PASS; ab exit 1, 47/49 identical, DIFF layout pylon on the fuselage + rear fuselage stubs; COOL x2, ENGUNITS, MOUNTMATCH PASS
+a0-warm-1 DONE 23:34Z: C 4 FRAMECOST rollout rows not on M; L none not on M (10 FRAMECOST rows higher on L); LINKFRAME on L 5 parts 0 failed; CABINFAR PASS on C
