@@ -1,4 +1,4 @@
-reds-full-2: line 8/25 in 20:00:27
+reds-full-2: line 9/25 in 20:13:04
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -92,14 +92,14 @@ L08 ROLLSND          PASS
 L08 PROCURE          PASS
 L08 TANKMOUNT        PASS
 L08 ENGINELESS       PASS
-L09 GFX              not run yet
-L09 ATMO             not run yet
-L09 FMIST            not run yet
-L09 LIGHT            not run yet
-L09 ROLLANIM         not run yet
-L09 NACLAG           not run yet
-L09 CLOCKBAKE        not run yet
-L09 DMGHEAL          not run yet
+L09 GFX              PASS
+L09 ATMO             PASS
+L09 FMIST            PASS
+L09 LIGHT            FAIL
+L09 ROLLANIM         2x 32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS
+L09 NACLAG           PASS
+L09 CLOCKBAKE        PASS
+L09 DMGHEAL          PASS
 L10 SIMDIVERGE       not run yet
 L10 PATCHWORKER      not run yet
 L10 FRAMECOST        not run yet
@@ -168,5 +168,8 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
   PREMRASTER FAIL rows, word for word:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 == L08.log: ===== LINE 8/25 2026-12-19T19:48:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS -> ===== EXIT 0 2026-12-19T20:00:27Z
+== L09.log: ===== LINE 9/25 2026-12-19T20:00:31Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,ROLLANIM,NACLAG,CLOCKBAKE,DMGHEAL -> ===== EXIT 1 2026-12-19T20:13:04Z
+  LIGHT FAIL rows, word for word:
+        FAIL G2620 pre-exposure: every light / emissive / unlit writer in the world sources takes P or names why not (180 files swept; untagged: src/viewer/render_field.js:78 src/viewer/render_field.js:90 src/viewer/render_field.js:114)
 
-counts so far: PASS 78 / FAIL 8 / NO VERDICT 2 / OTHER 1
+counts so far: PASS 84 / FAIL 9 / NO VERDICT 2 / OTHER 2
