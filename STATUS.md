@@ -1,6 +1,6 @@
-2026-12-19T20:39:52Z
-RUNNING: afb0220-gates-3 since 20:31:20Z (step 1: 4 gates on master)
-QUEUE PLACES: 1 a0-warm-1 (M d8e237922, C 57f9b4316, L 2fadc76e0) / 2 reds-40-1: CASE A (had not started): on 1bb4c5303 claude/reds-41, build first, line 1 with 23 gates incl. LIGHT, TREEHIT, GARAGETAPS (no reds-41-1 job needed) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
+2026-12-19T20:43:32Z
+RUNNING: afb0220-gates-3 since 20:31:12Z (step 1 master: TERRAINMATCH, PREMRASTER, PREMCOOK FAIL, SCENERYED PASS; step 2 SCENERYED on 13e901253 running)
+QUEUE PLACES: 1 a0-warm-1 (M d8e237922, C 57f9b4316, L 2fadc76e0) / 2 reds-40-1: CASE A (had not started): on 1bb4c5303, build first, 23 gates in line 1 / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
