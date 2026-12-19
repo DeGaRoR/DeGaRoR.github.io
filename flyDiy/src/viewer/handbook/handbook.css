@@ -256,9 +256,13 @@
 #boot.hbOn #bootShots figcaption { display:none; }
 #bootHbPick { animation:hbFade 1s ease .5s both; }
 @keyframes hbFade { from { opacity:0; } to { opacity:1; } }
-/* THE PROGRESS IS ONE LINE (the user, 16 Dec): the brand, the step, the global bar and its per cent; not the step's
-   words, not the assets' ticker, not the shaders' own bar (the compile still moves the global one: boot.js sub) */
-#boot.hbLine :is(#bootWhy, #bootTick, #bootShader, #bootCard) { display:none !important; }
+/* THE PROGRESS: the brand, the step, the one global bar and its per cent, and UNDER them what is being done right now
+   (the user, 19 Dec: "they hide some detail feedback on the loading, and I think they shouldn't; wait is shorter when we
+   get frequent status updates"): the step's words, the assets' ticker, the shaders' count. Still one bar (16 Dec) */
+#boot.hbLine :is(#bootCard, #bootShaderHead, #bootShaderText, #bootShaderBar) { display:none !important; }
+#boot.hbLine :is(#bootWhy, #bootTick, #bootShader) { flex-basis:100%; min-height:0; margin:0; padding:0; border:0; background:none; max-width:none; }
+#boot.hbLine :is(#bootWhy, #bootTick):empty { display:none; }
+#boot.hbLine #bootShaderN { font-size:12px; line-height:1.45; margin:0; color:#c0b8ac; }
 #boot.hbLine #bootPanel { flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px; }
 #boot.hbLine #bootPhase { min-height:0; }
 #boot.hbLine #bootBar { width:180px; }
