@@ -1,6 +1,6 @@
-2026-12-19T19:57:49Z
-RUNNING: a0-last-1 since 19:49:27Z (batches 1 m, 2 c JOINPARITY: 3 FAIL each, the same rows; batch 3 w running)
-QUEUE PLACES: 1 afb0220-gates-3 / 2 a0-warm-1 (L 3cdc9e78b, C 623610725) / 3 reds-40-1 (a277826fd) / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master
+2026-12-19T20:32:14Z
+RUNNING: afb0220-gates-3 since 20:31:20Z (step 1: 4 gates on master)
+QUEUE PLACES: 1 a0-warm-1 (L 3cdc9e78b, C 623610725) / 2 reds-40-1 (a277826fd) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -40,3 +40,4 @@ a0-lights-1 DONE 19:0xZ: closed after stuck (0 failed) and lift (1 failed, row 1
 afb0220-cook STOPPED 19:04Z by its owner (NO VERDICT), replaced by afb0220-gates-2
 pl-gpunames-1 DROPPED ~19:4xZ by Perf Lead (to WORKER-3)
 afb0220-gates-2 DONE 19:49Z: TAXICLEAR/CONTACT/MICRO red on branch and master; CONTACT concrete band branch-only; census after pushed
+a0-last-1 DONE 20:32Z: JOINPARITY 3 FAIL on m and c (same rows); w 11 PASS + HULLWARM/PROGRAMS crash (same on m); g 3 PASS; rows not on m: none
