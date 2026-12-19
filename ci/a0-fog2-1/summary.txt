@@ -1,3 +1,4 @@
+a0-fog2-1 DONE (STOPPED after batch 1, A0 Assist HOLD): GATE CLOUD: PASS, GATE CLOUDSOFT: PASS; both run on this machine.
 job a0-fog2-1 @ d2faaceb383891ed2f17e887893a89f453601468 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -34,3 +35,4 @@ counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
 ==== q65 ====
 (still running)
 
+a0-fog2-1 DONE (stopped after batch 1)
