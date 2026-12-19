@@ -8,6 +8,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L3 exit 0 (18:14:50)
 ##### L4 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER (18:14:53)
 ##### L4 exit 1 (18:15:57)
+##### L5 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE (18:16:00)
+##### L5 exit 0 (18:17:32)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -52,20 +54,20 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   PLANEFICHE       | PASS
   SPAWNSEAT        | PASS
   WINDRASTER       | PASS
-  AA               | -
-  CLOUDGHOST       | -
-  CABIN            | -
-  QUADWIN          | -
-  STRUTOPT         | -
-  BC7              | -
-  MISSIONPROPS     | -
-  RPM              | -
-  LAWN             | -
-  INTERIORCUT      | -
-  FLOATS           | -
-  SIMWORKER-START  | -
-  STRIPSURF        | -
-  HOUSE            | -
+  AA               | PASS
+  CLOUDGHOST       | PASS
+  CABIN            | PASS
+  QUADWIN          | PASS
+  STRUTOPT         | PASS
+  BC7              | PASS
+  MISSIONPROPS     | PASS
+  RPM              | PASS
+  LAWN             | PASS
+  INTERIORCUT      | PASS
+  FLOATS           | PASS
+  SIMWORKER-START  | PASS
+  STRIPSURF        | PASS
+  HOUSE            | PASS
   HULLOVER         | -
   WEIGHT           | -
   CITYHOST         | -
