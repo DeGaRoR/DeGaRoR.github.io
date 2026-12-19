@@ -1,24 +1,25 @@
-# JOB reds-full-3: ref=3000143ba57b92ab8e8e74c7a2af31e49051d727 cmd= (123 gates; each line is one command, run from flyDiy/, in this order)
+# JOB reds-full-3: ref=94d5db388f0903444d27ce38606f0e5b553de885 cmd= (123 gates; each line is one command, run from flyDiy/, in this order)
 node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,CUTFOLD,LIVERYREACH,ENGID,PACE,SHADOWSKY,FLOWNBAKE,FLIGHTEVIDENCE,ENGINEDIALS,PACECADENCE,CARS,PATCHBOUNDS,ENGINE
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEAR,TARR,FADES,SAVE,DAY,REALREFS,LIVERYSTROKE,TECH,EDBUGS,GROUNDLIB,FLOATLETTERS,AERO,HYDRO,DEPOSITCOST
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,PROGRAMS,DEFAULT,UPDATE,MASS,DRAFTING,FRAMES,CGBAND,SPITFIX,STORYPACK,IDLEPROP,VEHICLE,SITE
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORLD,SPAWNSEAT,INTROSCENE,WINDRASTER,AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,CERTGATES,MIXLEAD
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-START,BATTPLACE,DESIGN,SUBSTEP,PODEDITOR,TANKBAYS,MOUNT,SAILPLANE,METKIT,CONTRACTS,TOWNKIT,BENCHTIME,WATERRAMP,COVER
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HONESTY,DASH,AIDS,SPECFIX,ONEWAYLAND,PETRELTRIM,SIMWORKER,DMGSKIN,SEAPLANE,SKIS,NEWPLANE-BUILDS,DMGPLOUGH,WATERDAMP,POD
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CANDIDATES,UISMOKE-PHONEFLY,BOATLAB,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT,ROCKMAP
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
-for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE   # LAST, and only if claude/ci-results-a0-198is has no GATE IMPSHARE verdict by then; else write "IMPSHARE: see a0-198is"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt
