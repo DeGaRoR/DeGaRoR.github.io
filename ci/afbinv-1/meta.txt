@@ -1,7 +1,7 @@
 job: afbinv-1
 sha: 32ec4d72a20f55e5f9803de6310d32d3855936fb (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [s1_census]
 start 2026-12-19T18:39:06Z

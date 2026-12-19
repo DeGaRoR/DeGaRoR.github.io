@@ -1,8 +1,9 @@
-job afbinv-1 @ 32ec4d72a20f55e5f9803de6310d32d3855936fb — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job afbinv-1 @ 32ec4d72a20f55e5f9803de6310d32d3855936fb — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-afbinv-1 PARTIAL (a census, not a gate: no verdict expected)
+afbinv-1 DONE: census exit 0 (a census, not a gate: no verdict). Both files beside this summary: afbinv_gamer.json (234392 bytes, valid JSON, eyes: 15) and afbinv_gamer.err (22065 bytes, no "error"/"exception"/"fail" line in it).
+Ran 18:39:06Z-18:50:41Z on 32ec4d72a, no build, alone (a0-lights-1 held between its parts), node only. No OOM kill.
 no build (none run, none committed)
 
 == s1_census: cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=3 FRAMECOST_EYES=tools/perf/eyes_afb_vs_strips.json node --max-old-space-size=6000 tools/_framecost_check.js --census cub --frames 6 > afbinv_gamer.json 2> afbinv_gamer.err; echo "census exit $?"; ls -la afbinv_gamer.json afbinv_gamer.err; tail -5 afbinv_gamer.err | start 2026-12-19T18:39:06Z | end 2026-12-19T18:50:41Z rc=0
