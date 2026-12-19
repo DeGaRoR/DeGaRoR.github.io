@@ -202,6 +202,27 @@ line 21 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
 line 22 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
   SOFTGPU              GATE SOFTGPU: PASS
 
-line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
+line 23 (exit 0): for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aer
+  DERIVED list:103: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:103 Christen Eagle: ok
+  DERIVED list:8: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:8 Chinook: ok
+  DERIVED list:1: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:1 Piper Cub: ok
+  DERIVED list:113: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:113 Cessna STOL: ok
+  DERIVED list:53: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:53 Ruckus Solo 103: ok
+  DERIVED list:61: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:61 Electric trainer: ok
+  DERIVED list:109: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:109 PA-28 Cherokee: ok
+  DERIVED list:108: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:108 Garage Touring Prototype: ok
+  DERIVED list:38: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:38 sailPlane: ok
+  DERIVED list:7: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
+      list:7 Rufus: ok
+
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 22 of 24; gates so far: PASS 108 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 23 of 24; gates so far: PASS 108 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
