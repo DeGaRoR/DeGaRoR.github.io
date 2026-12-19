@@ -6,6 +6,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L2 exit 1 (18:14:38)
 ##### L3 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST (18:14:41)
 ##### L3 exit 0 (18:14:50)
+##### L4 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER (18:14:53)
+##### L4 exit 1 (18:15:57)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -36,20 +38,20 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   GEO              | PASS
   BUILD            | PASS
   DEPOSITCOST      | PASS
-  FARSLOTS         | -
-  LIVERYSTICKERS   | -
-  DEFAULT          | -
-  PWA              | -
-  MISSIONS         | -
-  MUDCOAT          | -
-  FRAMES           | -
-  SPITFIX          | -
-  GFXLOOK          | -
-  PRICE            | -
-  NAMES            | -
-  PLANEFICHE       | -
-  SPAWNSEAT        | -
-  WINDRASTER       | -
+  FARSLOTS         | PASS
+  LIVERYSTICKERS   | PASS
+  DEFAULT          | PASS
+  PWA              | PASS
+  MISSIONS         | PASS
+  MUDCOAT          | PASS
+  FRAMES           | FAIL (1)
+  SPITFIX          | PASS
+  GFXLOOK          | PASS
+  PRICE            | PASS
+  NAMES            | PASS
+  PLANEFICHE       | PASS
+  SPAWNSEAT        | PASS
+  WINDRASTER       | PASS
   AA               | -
   CLOUDGHOST       | -
   CABIN            | -
@@ -136,5 +138,7 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 == every FAIL row, word for word:
 --- SHADOWSKY: FAIL (1)
     FAIL 5 G1125: app.js hooks the renderer's shadow pass
+--- FRAMES: FAIL (1)
+  FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
 
 OOM kills since the container restart: 0
