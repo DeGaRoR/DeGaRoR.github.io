@@ -322712,3 +322712,4 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - The graphics screen (MENU-SPLIT): 'Ground & forest' (24 rows) is Ground & runways, Trees, Grass, Plants & rocks. GATE GFX: no page over nine rows; far trees moved from Display to Trees.
 - ?recmem=1: the whole graphics memory account with who asked for each piece (window.GPU_MEM).
 - Measured by A0, RTX 3080, 1440p, Gamer: the card's frame 16.9 ms before, 16.8 after.
+- After it, the same evening (87f68efbb, the user: "gamer goes to high"): the Gamer preset's ground is 'high', from 'medium'.
