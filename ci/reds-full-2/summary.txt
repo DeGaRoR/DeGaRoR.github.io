@@ -1,4 +1,4 @@
-reds-full-2: line 7/25 in 19:48:34
+reds-full-2: line 8/25 in 20:00:27
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -87,11 +87,11 @@ L07 STICKERFIT       PASS
 L07 STABILATOR       PASS
 L07 DMGDAMP          FAIL (4)
 L07 PREMRASTER       FAIL
-L08 DMGFALL          not run yet
-L08 ROLLSND          not run yet
-L08 PROCURE          not run yet
-L08 TANKMOUNT        not run yet
-L08 ENGINELESS       not run yet
+L08 DMGFALL          PASS
+L08 ROLLSND          PASS
+L08 PROCURE          PASS
+L08 TANKMOUNT        PASS
+L08 ENGINELESS       PASS
 L09 GFX              not run yet
 L09 ATMO             not run yet
 L09 FMIST            not run yet
@@ -167,5 +167,6 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
       FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
   PREMRASTER FAIL rows, word for word:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+== L08.log: ===== LINE 8/25 2026-12-19T19:48:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS -> ===== EXIT 0 2026-12-19T20:00:27Z
 
-counts so far: PASS 73 / FAIL 8 / NO VERDICT 2 / OTHER 1
+counts so far: PASS 78 / FAIL 8 / NO VERDICT 2 / OTHER 1
