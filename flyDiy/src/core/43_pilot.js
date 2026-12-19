@@ -989,6 +989,10 @@ function makePilot(sim, def, world, opts) {
   // G2450: the room a turn on the spot asks from a strip's end - the half-span + 1.5 m (the wing sweeps round the CG),
   // 6 m at least (the tail's swing behind the mains)
   const pivRoom = () => Math.max(6, ((def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : 5) + 1.5);
+  // THE ORANGE POINT (19 Dec 2026, the user's drawing; 27_premises runwayHoldOf): where a one-way strip's own point is set, the turn's spot
+  // and the line-up are THERE - never further back toward the closed end, whatever the strip behind it would add (the user placed it: flat
+  // ground, clear of the tents). `t`: the take-off direction; the point counts only for a take-off from its end. Never under the wing's own room
+  const turnIn = (from, t) => { const own = from && from.holdIn > 0 && t && (t[0] * CORE_MATH.cos(from.hdg) + t[1] * CORE_MATH.sin(from.hdg) > 0 ? 0 : 1) === from.holdEnd; return own ? Math.max(pivRoom(), from.holdIn) : pivRoom(); };
   // G1943: THE HUMAN IN THE LOOP (a profile's skill; the expert never enters it) - the reaction's delay line on the
   // stick and pedals, the ham-fist's disturbance (an Ornstein-Uhlenbeck sequence, 0.3 s, from a fixed seed: every
   // flight of a profile is the same flight, the gates stay deterministic)
@@ -2278,7 +2282,7 @@ function makePilot(sim, def, world, opts) {
       // there (LINEUP's creep, then the pivot); a tricycle has its own set-up (LINEUP, G1949: 8 m short)
       ap.pivSpot = null;
       if (!trike && (nose[0] * t[0] + nose[1] * t[1]) < -0.2 && (tightS || runAhead < need)) {
-        const spot = pivRoom(), dEnd = sPos + from.len / 2;
+        const spot = turnIn(from, t), dEnd = sPos + from.len / 2;
         if (dEnd > spot + 3) ap.pivSpot = { x: from.x - t[0] * (from.len / 2 - spot), z: from.z - t[1] * (from.len / 2 - spot), spot, from: Math.round(dEnd) };
       }
       return 'LINEUP';
@@ -2293,7 +2297,7 @@ function makePilot(sim, def, world, opts) {
     // (STRIP-LANE 2: ...and on a rough strip; over 300 m it turns where the run it needs + 30 m is ahead, not at the end:
     // w7's 1020 m at a rough strip's walking pace would outlast the taxi's own clock)
     if (!trike && onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 && (nose[0] * t[0] + nose[1] * t[1]) > 0.2) {
-      const spot = pivRoom(), sEnd = tightS ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
+      const spot = turnIn(from, t), sEnd = tightS || spot > pivRoom() ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
       if (sPos - sEnd > spot + 3) {
         ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true;
         ap.taxiTgt = [from.x + t[0] * sEnd, from.z + t[1] * sEnd];
@@ -2392,7 +2396,7 @@ function makePilot(sim, def, world, opts) {
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
       const topQ = (q, how, tD) => {
         if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
-          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
+          const spot = turnIn(from, tD), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
           if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
@@ -4572,7 +4576,7 @@ function makePilot(sim, def, world, opts) {
               const kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
               const needW = 0.85 * toRun * clamp(((vr0 - hw) / vr0) ** 2, 0.3, 4) * kS;
               // the run it will have: a taildragger on a strip under 300 m backtracks to the end first (below) - the strip behind it too
-              const behS = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + (fr.len || 0) / 2, spS = pivRoom();
+              const behS = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + (fr.len || 0) / 2, spS = turnIn(fr, tD);
               const runS = left + ((!trike && (fr.len || 1100) < 300 && behS - spS >= 20) ? behS - spS : 0);
               // (only a TAILWIND makes it a no-go here: in calm air or into wind the roll's own call judges, as before -
               // the sheet's run is a chart's, conservative against the roll it measures: GATE LINEUP's East Point skip)
@@ -4617,7 +4621,7 @@ function makePilot(sim, def, world, opts) {
           // on a strip this narrow (TAXI's pivot is a taildragger's): its hold stays the graph's - OWED
           if (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
               (ap.route.from.len || 1100) < 300 && ap.takeoffDir) {
-            const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
+            const fr = ap.route.from, tD = ap.takeoffDir, spot = turnIn(fr, tD);
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
             const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
             if ((fitTO > left || fr.altiport) && behind - spot >= (fr.altiport ? 8 : 20)) {
