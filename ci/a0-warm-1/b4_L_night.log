@@ -1,0 +1,4 @@
+   night {"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"}
+  ok   8 the world at night: the lamp pool armed or not, the craft's share stays 2,1 and the counts are two-valued (day / day + the pool)  ({"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"})
+PART night DONE 1 rows, 0 failed
+part exit 0 (124 = my 5400 s limit)
