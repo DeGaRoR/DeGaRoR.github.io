@@ -1,7 +1,12 @@
 job: a0-water-1
 sha: 0616e7929e7acd4bb44a088f621c3ee6d5355826 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[b1_b_framecost]
+start 2026-12-19T21:51:47Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST; echo "run_gates exit $?"
+end 2026-12-19T21:56:37Z rc=0
 
 [l0_build]
 start 2026-12-19T21:51:41Z
