@@ -190,10 +190,12 @@ line 17 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
 line 18 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
   HOUSEWORKER          GATE HOUSEWORKER: PASS
 
-line 19: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+line 19 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+  DMGCRASHUI           GATE DMGCRASHUI: PASS
+
 line 20: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
 line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 18 of 24; gates so far: PASS 104 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 19 of 24; gates so far: PASS 105 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
