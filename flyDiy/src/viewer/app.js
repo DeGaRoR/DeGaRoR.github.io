@@ -916,6 +916,10 @@
   // reader below guards `WF &&` (S3 moves it under the roll-out screen).
   let WF = null;
   let lampsPrepSet = false, drawGuard = null;   // G1340 (SHADER-GUARD: lampsPrep, the draw guard - set up by the compile helpers below)
+  // LINK-FRAME (A0 14 Dec): the garage's own guard and the editor's layers' compile (set up beside the draw guard, below)
+  let garageGuard = null;
+  const LKF = { on: !(typeof location !== 'undefined' && /[?&]linkguard=0(&|$)/.test(location.search || '')), pend: new Set(), armed: false,
+                compiles: 0, roots: 0, last: null };
   const worldShed = () => Object.assign({ shell: shedMain().shell },
     playerShedDims(playerLoad(), 'HOME', (typeof siteOf === 'function') ? siteOf('HOME') : null));
   // G2310 (PREM-S3, GAME §4.4): THE SIDE HANGARS YOU HOLD IN THE WORLD - each at its plot (the site's `plots`, premises
@@ -986,7 +990,10 @@
     WF = wf;
     // G2310 (PREM-S3): the side hangars held stand at their plots from the world's first frame (none in the sandbox)
     shedTexSliced = typeof window !== 'undefined' && !!window.FLYDIY_WORLD_BUDGET;   // (PERF-WORLDBUILD: a host's budget - the sheds' textures a tick at a time)
-    try { if (WF && WF.setPlayerSheds) { WF.setPlayerSheds(worldSideSheds()); shedTexWarm(); } } catch (e) { console.warn('flyDiy: the side hangars could not stand -', e && e.message); }
+    // (...at their stages as they stand today: a restoration whose days are up is settled first, and the roll-out's 'restore' step
+    //  - which does just this - takes the key it stood on: the first roll-out after the boot ran it again for nothing, GATE ROUNDTRIP)
+    try { restoreSettleNow(); } catch (e) {}
+    try { if (WF && WF.setPlayerSheds) { WF.setPlayerSheds(worldSideSheds()); shedTexWarm(); tripKeys.restore = TRIP_BY.restore.key(); } } catch (e) { console.warn('flyDiy: the side hangars could not stand -', e && e.message); }
     shedTexSliced = false;
     if (typeof window !== 'undefined') window.WORLD = WF;   // DEVCAM: the inspector's handle on the world
     // GFX (G286): the saved graphics settings are applied the moment the
@@ -1311,7 +1318,7 @@
   const probePadPool = { point: [], spot: [] };
   // THE AIRCRAFT'S LIGHT STAND-INS (craftLightsGuess, syncLightLayout): one group, held here so the cube's dress (below, it can
   // run at boot) can set it aside - the cube excludes the subjects and their lights, so it must not see their stand-ins either
-  const LSI = { by: new Map(), m: null, n: 0, sig: null };
+  const LSI = { by: new Map(), m: null, n: 0, sig: null, over: 0 };
   function probeLightPadding(subjects) {
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
@@ -11011,7 +11018,7 @@
                           // camera, then its pose: x y z in world metres, yaw / pitch in radians as devCam reads them)
                           devFree: (x, y, z, yaw, pitch) => { if (cam.mode !== 'free') flCamMode('free'); devCam.pos.set(x, y, z); devCam.yaw = yaw; devCam.pitch = pitch; devCam.last = performance.now(); return cam.mode; },
                           craft: () => craft,                                   // G1460: the drawn aeroplane, for GATE SOFTGPU's hidden-craft frame
-                          renderer: () => renderer, hangarScene: () => hangarScene, camera: () => camera,
+                          renderer: () => renderer, hangarScene: () => hangarScene, worldScene: () => scene, wf: () => WF, camera: () => camera,
                           compileScreen: (sc, lit) => compileSliced(sc, null, lit, false, null, 2),   // PLANE-RENDERS R1: the thumb's screen variant, sliced
                           pan: (x, y, z) => edPan.set(x, y, z), camGet: () => ({ az, el, dist, eye: camera.position.toArray(), target: target.toArray(), fov: camera.fov, exposure: renderer.toneMappingExposure, tone: renderer.toneMapping, envDeferred, envDirty, envAway, envPM: !!envPM, envSource }) };   // G439: the rig reads the eye back
   // ---- MANUAL CONTROLS (G200): who is flying, and the ending when it is you
@@ -17753,7 +17760,41 @@
     for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
     return false;
   }
+  // THE CRAFT'S FIXED SHARE OF THE LIGHT COUNT (flydiy-notes/plans/LIGHT-SLOTS-STUDY.md, A0 approved 14 Dec; the user's 1660 log:
+  // the Cub's load ran ONE 32.3 s frame - the shed's lit programs re-keyed with the Cub's skins). three keys every lit program on
+  // the scene's point / spot light counts; lever 2's stand-ins copied the CURRENT plane's light set, so the counts moved from plane
+  // to plane (GATE LINKFRAME's control: the shed 4,6 -> 3,6 on the Cub). Now the aeroplane's share is FIXED at what cockpit.js can
+  // make at most - the landing / taxi spot, the flood and the pedal lights, 2 point + 1 spot (the editor's cage the same, and
+  // the default the boot's prelink always keyed with: the Cessna pays nothing new) - in every scene, for every plane, shown or
+  // hidden: a scene's group holds 2 point + 1 spot at intensity 0, and slot i shows only while the aeroplane lights DRAWN in that
+  // scene leave it free, read LIVE by three's own traversal (every render, every compile - the one-call paths too: the roll-out
+  // shot, craftInShed). A light over the share (a future card with 3: GATE LINKFRAME fails it by name) is counted in LSI.over.
+  // ?lightslots=0 = lever 2's per-plane signature, as before (the gate's control)
+  const LIGHT_SLOTS = !/[?&]lightslots=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const CRAFT_MAX = [2, 1];
+  const drawnIn = (o, S) => { for (let q = o; q; q = q.parent) { if (q.visible === false) return false; if (q === S) return true; } return false; };
+  function craftDrawn(S) {   // the aeroplane lights drawn in S: the flown model's (cockpit.js setupLights) and the editor cage's (_cage_light.js)
+    let p = 0, sp = 0;
+    if (model) { if (model.floodLight && drawnIn(model.floodLight, S)) p++; if (model.pedalLight && drawnIn(model.pedalLight, S)) p++; if (model.spot && drawnIn(model.spot, S)) sp++; }
+    const C = typeof window !== 'undefined' ? window.CAGE_LIGHT_SET : null;
+    if (C) for (const L of C) if (drawnIn(L, S)) { if (L.isPointLight) p++; else if (L.isSpotLight) sp++; }
+    if (p > CRAFT_MAX[0] || sp > CRAFT_MAX[1]) LSI.over = Math.max(LSI.over | 0, p - CRAFT_MAX[0], sp - CRAFT_MAX[1]);
+    return [p, sp];
+  }
+  function craftShare(S) {
+    let g = LSI.by.get(S);
+    if (g && g.userData.sig === 'share') return g;
+    if (g && g.parent) g.parent.remove(g);
+    g = new THREE.Group(); g.userData.sig = 'share'; g.name = 'craftLightStandIns';
+    const live = (L, kind, n) => Object.defineProperty(L, 'visible', { configurable: true,
+      get() { const P = g.parent; return !P || n < CRAFT_MAX[kind] - craftDrawn(P)[kind]; }, set(v) {} });
+    for (let n = 0; n < CRAFT_MAX[0]; n++) { const L = new THREE.PointLight(0xffffff, 0, 2, 1.6); live(L, 0, n); g.add(L); }  // pre-ok: intensity 0: the craft share's slot
+    for (let n = 0; n < CRAFT_MAX[1]; n++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); live(L, 1, n); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: the craft share's slot
+    LSI.by.set(S, g);
+    return g;
+  }
   function lightStandIns(want, S) {
+    if (LIGHT_SLOTS && LIGHT_LAYOUT && S) return craftShare(S);
     const k = LIGHT_LAYOUT && S ? S : 'task';
     let g = LSI.by.get(k);
     if (!g || g.userData.sig !== want) {
@@ -17770,6 +17811,7 @@
     return g;
   }
   function craftLightsGuess(fn) {
+    if (LIGHT_SLOTS && LIGHT_LAYOUT) { syncLightLayout(scene); return fn(); }   // (the fixed share: always the world's group)
     const sg = craftLightSig();
     if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec'; lever 2's groups hide themselves)
     if (LIGHT_LAYOUT) { syncLightLayout(scene); return fn(); }   // (lever 2: the world's own group, live)
@@ -18504,7 +18546,7 @@
     // B9: the way back is logged with the trips (GATE ROUNDTRIP: it stays instant, and nothing of the world runs in it)
     const trip = tripOpen('rollin');
     for (const s of steps) { const fn = s.fn; s.fn = () => { trip.steps.push({ id: s.id, ran: true }); return fn(); }; }
-    BOOT.show('garage', { steps, set: 'garage', deck: 'rollin', require: [], landingLabel: 'the last pieces', done: loopDone(() => { tripClose(trip); if (after) after(); }), idle: 20000, hard: 60000, quietFrames: 1 });
+    BOOT.show('garage', { steps, set: 'garage', deck: 'rollin', require: [], pending: [shedHeld], landingLabel: 'the last pieces', done: loopDone(() => { tripClose(trip); if (after) after(); }), idle: 20000, hard: 60000, quietFrames: 1 });
   }
   // G640: A SETTINGS CHANGE HAS A SCREEN TOO (the 2026-09-26 playtest: "progress bars for every loading
   // screen ... This includes possible setting changes"). A graphics row that re-keys the lit programs
@@ -18893,6 +18935,13 @@
   };
   const edSit = new THREE.Group(), edSitP = new THREE.Group();
   edSit.add(edSitP);
+  { // LINK-FRAME (A0 14 Dec): what lands on the editor's mount (every layer: the editor rebuilds them in place, one by one)
+    // has its programs compiled as it lands - linkFrameLayer, below; and the shed's light slots re-read its lights
+    const add0 = edSitP.add;
+    edSitP.add = function () { const r = add0.apply(this, arguments);
+      if (LKF.on) for (let i = 0; i < arguments.length; i++) { const o = arguments[i]; if (o && o.isObject3D) linkFrameLayer(o); }
+      return r; };
+  }
   // THE BUILD'S OWN CLIPPING PLANES (G142), and nothing else in the project
   // sets them. Kept here beside the mount it acts on rather than in
   // refplane.js, which is not allowed to touch the editor's materials.
@@ -24405,7 +24454,7 @@
     // linked (S3): a frame between the world step and the compile step drew
     // the fresh scene and compiled everything synchronously - 12 s in one
     // task. The `frames` step lifts the hold and waits for two real frames.
-    if (holdRender || uiHold || (window.NEW_PLANE && window.NEW_PLANE.isOpen()) || (window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen())) { if (FR) FR.end(false, cg); POSE_LERP.back(); PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran, true); BOOT.frame(); return; }   // (REVEAL: the held frame told, not counted)   // (G1100: the newest step back)
+    if (holdRender || uiHold || (inGarage && liftSkips()) || (window.NEW_PLANE && window.NEW_PLANE.isOpen()) || (window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen())) { if (FR) FR.end(false, cg); POSE_LERP.back(); PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran, true); BOOT.frame(); return; }   // (REVEAL: the held frame told, not counted)   // (G1100: the newest step back)
     if (window.WORLD_RIG && WORLD_RIG.interior) WORLD_RIG.interior(!inGarage && HEADCAM_ACTIVE);   // A6: the cabin's probe while the eye is in the cockpit
     // THE WATER'S MIRROR (G460.11): the decor captured from the eye mirrored about the water when the eye is low
     // over it (the plane: the water under the eye, else under the CG - a shore eye looking at a lake); the sky
@@ -24472,6 +24521,7 @@
     // out of the shed its static depths are let go
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
+    if (garageGuard && inShed) garageGuard.begin();   // from here to its flush the garage's guard is on: this frame's draws, never a bake's (shader_warm.js)
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
     syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
@@ -24504,6 +24554,12 @@
     if (shedSh) SHED_SHADOW.post();
     if (FR) FR.lap(FR.S.render);       // G620: the submit (the shadow passes and the shader links pushed apart)
     if (drawGuard && !inShed) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame
+    if (garageGuard && inShed) { garageGuard.flush(camera);   // LINK-FRAME: the shed's held draws, compiled after the frame
+      // (a shadow left out is not left baked out: shed_shadow.js again(). ONE more bake, when the shadow passes' programs are all there -
+      //  or every second while they keep landing - never one a frame: each bake draws every caster into every lamp's map, and a frame
+      //  that waits for a link was paying it over and over, GATE FRAMECOST's garage:landing 12 933 -> 44 899 draws)
+      if (garageGuard.shadowLast && !SHOWE.on && window.SHED_SHADOW && SHED_SHADOW.bakedNow()) { SHOWE.on = true; SHOWE.t = perfNow(); SHOWE.ready = garageGuard.stats.ready; }
+      if (SHOWE.on && (!garageGuard.linkingShadow() || (garageGuard.stats.ready !== SHOWE.ready && perfNow() - SHOWE.t > 1000))) { SHOWE.on = false; if (window.SHED_SHADOW) SHED_SHADOW.again('held'); } }
     // F1: the contract comes OFF here, after the main render and the mirror capture it covers
     if (!inShed && WF && WF.vis) WF.vis.release();
     // THE SUN'S GLARE (SKY S7): additive quads over the resolved frame, gated on occlusion rays
@@ -24804,6 +24860,88 @@
     if (drawGuard && aa && aa.hold && HQ !== '0') aa.hold(() => { if (!drawGuard.heldNow) return false; drawGuard.settle(camera); return (HQ === 'all' ? drawGuard.waitNow : drawGuard.waitGround) > 0; });
     if (typeof window !== 'undefined') window.FLYDIY_HOLDFRAME = HQ; }
   if (typeof window !== 'undefined') window.FLYDIY_GUARD = drawGuard;
+  // LINK-FRAME (A0 14 Dec, the user's GTX 1660 Ti log, Perf Lead's read): NO SHADER LINK EVER LANDS INSIDE A GARAGE FRAME. After
+  // the Cub was loaded in the editor ONE frame ran 32.3 s: 37 programs linked and waited for inside render() - the Cub's skin
+  // and cabin liners (3-4 s each) and the SHED's own walls, door and glass (re-keyed: the Cub's lights are not the Cessna's);
+  // the interior view's first frame 17.2 s (the cabin's liner, tube, spruce and acrylic edge). The draw guard above stood down
+  // in the garage (its frame hold is the world's). Three parts:
+  //  (1) THE GARAGE'S OWN GUARD: a draw in the shed of a material with no program yet is held - that object alone, never the
+  //      frame (no aa.hold here) - while it links on the driver's threads, then drawn; the shadow pass's too, and a depth
+  //      material met with a new object kind (the pilot's skinned depth: opt.kinds, shader_warm.js);
+  //  (2) THE EDITOR'S LAYERS, COMPILED AS THEY LAND (edSitP.add, above): every part of a layer - the hidden ones too, the cabin
+  //      the interior view shows, the prop's disc (compileSliced walks stand-ins) - and its casters' depth variants, against the
+  //      shed's lights and target, a microtask after the build (one batch per build); what is still linking when it is first
+  //      drawn, the guard holds. (The editor rebuilds its layers in place, one by one: there is no whole old aeroplane to keep
+  //      on screen - a held part shows a frame later on a cached program, when its link lands on a cold one);
+  //  (3) THE CRAFT'S FIXED SHARE OF THE LIGHT COUNT (craftShare): a plane change or a view never moves a scene's light counts,
+  //      so nothing lit re-keys (plans/LIGHT-SLOTS-STUDY.md).
+  // ?linkguard=0 = (1) and (2) off; ?lightslots=0 = (3) off (GATE LINKFRAME's control: the gate must see the fault it guards).
+  garageGuard = (LKF.on && typeof PROG_WARM !== 'undefined' && PROG_WARM.guard && typeof renderer.compileAsync === 'function')
+    ? PROG_WARM.guard(THREE, renderer, { on: () => inGarage && !holdRender && !raBusy && !!garageGuard && garageGuard.inFrame, scenes: () => LKF_SC, shadow: () => true, shadowScene: () => hangarScene, kinds: true, pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
+  if (typeof window !== 'undefined') window.FLYDIY_LINKFRAME = { guard: garageGuard,
+    state: () => ({ on: !!garageGuard, compiles: LKF.compiles, roots: LKF.roots, last: LKF.last, share: LIGHT_SLOTS ? CRAFT_MAX.join(',') : null, over: LSI.over | 0,
+                    drawnShed: craftDrawn(garageScene()).join(','), drawnWorld: craftDrawn(scene).join(','),
+                    held: garageGuard ? garageGuard.stats.held : 0, ready: garageGuard ? garageGuard.stats.ready : 0 }) };
+  // (!raBusy: not in the roll-out's film. Its programs are linked under the loading screen before it; holding its first frames only left
+  //  parts out of the picture - the real card, 16 Dec: 1 590 and 666 draws in its first two frames, 0.7 s)
+  const LKF_SC = [hangarScene];
+  const SHOWE = { on: false, t: 0, ready: 0 };   // the stored shadows owe a bake: a shadow draw was left out (the frame's end, above)
+  // LIFT-WHOLE (A0 + Assist 16 Dec, on GATE FRAMECOST's landing row, 12 304 -> 3 446 draws): THE GARAGE'S SCREEN LIFTS ON A WHOLE
+  // GARAGE. The guard above leaves a draw out until its program is linked, and the loading screen only counted three quiet
+  // frames: it could lift on a room with pieces still missing, which then popped in one by one - on a card that links slowly, for
+  // seconds. So the screens that end in the shed (the boot's, the way back's, a settings change's) wait until the frame just
+  // drawn went without nothing (BOOT's opt.pending: the three quiet frames are counted from there). THE LIMIT, so that a link
+  // that never comes cannot keep the screen up: 15 s with no program finished, 90 s in all, or 30 frames that hold draws
+  // with nothing linking (a material made anew every frame); then it lifts as it did before, the missing pieces appear when
+  // their programs land, and the log says so ('liftheld', over: 1). ?liftwait=0 = off (GATE LINKFRAME 11's control)
+  const LIFT = { on: !(typeof location !== 'undefined' && /[?&]liftwait=0(&|$)/.test(location.search || '')), t0: 0, at: 0, ready: 0, n: 0, idle: 0, fl: -1, over: false, last: null,
+    quiet: 15000, max: 90000, idleMax: 30, drawn: 0 };   // (the limit's three numbers: GATE LINKFRAME 14's control takes them away)
+  const liftEnd = (held, t) => { LIFT.last = { ms: Math.round(t - LIFT.t0), links: LIFT.n, held, over: LIFT.over ? 1 : 0 };
+    if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('liftheld', LIFT.last.ms, { links: LIFT.n, held, over: LIFT.last.over }); };
+  function shedHeld() {
+    const G = garageGuard, held = LIFT.on && G && inGarage && !holdRender ? (G.heldLast | 0) || (SHOWE.on ? 1 : 0) : 0, t = perfNow();   // (a shadow still owed is a missing piece too)
+    if (!held) { if (LIFT.t0 && !LIFT.over) liftEnd(0, t); LIFT.t0 = 0; LIFT.over = false; return false; }
+    if (LIFT.over) return false;
+    const linking = G.linking();
+    if (!LIFT.t0) { LIFT.t0 = LIFT.at = LIFT.drawn = t; LIFT.ready = G.stats.ready; LIFT.n = linking; LIFT.idle = 0; LIFT.fl = G.flushes; }
+    if (G.stats.ready !== LIFT.ready && linking) { LIFT.ready = G.stats.ready; LIFT.at = t; }
+    if (linking) { LIFT.idle = 0; LIFT.n = Math.max(LIFT.n, linking); if (BOOT.shaders) BOOT.shaders(LIFT.n - linking, LIFT.n); }   // (the screen's shader block counts them; it re-arms the watchdog)
+    else LIFT.idle += G.flushes - LIFT.fl;
+    LIFT.fl = G.flushes;
+    if (t - LIFT.at > LIFT.quiet || t - LIFT.t0 > LIFT.max || LIFT.idle > LIFT.idleMax) { LIFT.over = true; liftEnd(held, t); console.warn('flyDiy: the garage opens with ' + held + ' draw(s) still waiting for ' + linking + ' program(s)'); return false; }
+    return true;
+  }
+  // ...AND DRAWS NOTHING MEANWHILE: a frame behind the screen costs the whole shadow pass (9 300 draws, the still casters not stored
+  // yet) and shows nobody anything. One frame asks for the programs, one a second while they link, the next when all are there
+  function liftSkips() {
+    if (!LIFT.t0 || LIFT.over || BOOT.state !== 'landing' || !garageGuard || raBusy) return false;
+    garageGuard.pump(camera);
+    const t = perfNow(); if (garageGuard.linking() && t - LIFT.drawn < 1000) return true;
+    LIFT.drawn = t; return false;
+  }
+  if (typeof window !== 'undefined') window.FLYDIY_LIFT = LIFT;
+  function linkFrameLayer(o) {
+    LKF.pend.add(o);
+    if (LKF.armed) return;
+    LKF.armed = true;
+    Promise.resolve().then(linkFrameCompile);   // (after the build's task: every layer of it, its lights and decals in)
+  }
+  function linkFrameCompile() {
+    LKF.armed = false;
+    const roots = [...LKF.pend].filter(o => o.parent); LKF.pend.clear();
+    if (!roots.length || typeof renderer.compileAsync !== 'function' || typeof compileSliced !== 'function') return;
+    const sc = garageScene(), t0 = perfNow(), kinds = { depth: false, distance: false };
+    if (inGarage) syncLightLayout(sc);   // (the light layout as the frames will have it)
+    sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    const grp = { traverse: fn => { for (const r of roots) r.traverse(fn); } };   // (compileSliced only walks it)
+    LKF.roots += roots.length;
+    Promise.resolve(compileSliced(grp, aa && aa.target ? aa.target() : null, sc)).then(() => {
+      if (!renderer.shadowMap || !renderer.shadowMap.enabled || !PROG_WARM.depthVariants) return null;
+      const { helper } = PROG_WARM.depthVariants(THREE, renderer, roots, { kinds });
+      return helper.children.length ? compileSliced(helper, PLAIN_RT(), sc, true) : null;
+    }).then(() => { LKF.compiles++; LKF.last = { roots: roots.length, ms: Math.round(perfNow() - t0) }; },
+            e => console.warn('link frame:', e && e.message));
+  }
   function lampsPrep(want) {
     const L = WF && WF.premises && WF.premises.lamps;
     if (!L || L.fixedCount || typeof renderer.compileAsync !== 'function') return Promise.resolve();
@@ -25888,6 +26026,7 @@
       if (PHONE_FLY) setTimeout(phoneFlyGo, 0);   // G3791: the phone's test flight rolls out as the screen lifts
       if (CAREER_DEV && STORY_PAGE) storyIntroBoot(); }),   // G3380 (STORY-INTRO): a New career's opening, as the screen lifts   // G820 (C1c): the physics worker's world made on its own thread while the player is in the shed
     require: ['sky', 'env', 'room', 'props', 'propTex', 'skin', 'crew', 'crewTex', 'crewBuild'],
+    pending: [shedHeld],   // LIFT-WHOLE: not before the garage is drawn whole
     // the program count rides on every step's log entry: what each step compiled
     probe: () => ({ programs: renderer.info && renderer.info.programs ? renderer.info.programs.length : -1 }) };
   BOOT.run(bootSteps, bootOpts);
