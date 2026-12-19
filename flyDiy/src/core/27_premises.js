@@ -2106,7 +2106,7 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   const nm = (dflt) => typeof fieldName === 'function' ? fieldName(r.id, r.name || dflt) : (r.name || dflt);
   if (runwayIsWater(r)) return { id: r.id, name: nm('sea lane'), kind: 'water', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat: () => true,
            surface: SURFACE.WATER, look: 'none', elev, tdz, spawn: outS ? [c[0] - outS * dw[0] * (hl - 35), c[1] - outS * dw[1] * (hl - 35)] : spawn, spawnElev: elev,
-           ...(outS ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]), takeoffHdg: outS > 0 ? hdg : hdg + Math.PI } : {}),   // (ONE-WAY-OUT: a one-way lane as a one-way strip) flyIn: false, premises: true, water: true,
+           ...(outS ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]), takeoffHdg: outS > 0 ? hdg : hdg + Math.PI } : {}), flyIn: false, premises: true, water: true,   // (ONE-WAY-OUT: a one-way lane as a one-way strip)
            landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null, slope: 0, disp: [0, 0], papi: [false, false], circuit: r.circuit || null };
   return { id: r.id, name: nm('strip'), kind: 'strip', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat,
            surface: r.surface === undefined ? SURFACE.GRASS : +r.surface, look: RUNWAY_LOOKS[r.look] ? r.look : 'grass', elev, tdz, spawn: spawnAt, spawnElev, ...(oneSpawn ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]) } : {}), ...(H1 && H1.in !== null ? { holdEnd: H1.end, holdIn: H1.in } : {}), flyIn: false, premises: true,
