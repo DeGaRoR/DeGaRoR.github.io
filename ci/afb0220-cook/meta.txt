@@ -1,0 +1,12 @@
+job: afb0220-cook
+sha: d82dc05e1f9af696c0c149c1e81baa7c258cc4ed (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build]
+start 2026-12-19T18:50:50Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; cd flyDiy && git status --short | head -50
+end 2026-12-19T18:50:55Z rc=0
+
+[build]
+build: build d44a7737a688 (start 2026-12-19T18:50:50Z, end 2026-12-19T18:50:55Z rc=0); not committed.
