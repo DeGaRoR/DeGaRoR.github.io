@@ -1,6 +1,6 @@
-2026-12-19T18:15:06Z
-RUNNING: none. STOPPED since 16 Dec 17:49Z on A0 Integration's order (no runs until A0 writes). HELD, not run: afbinv-1, afb0220-cook (* World · airfields), pilot-ow2-gates, pilot-ow2-master (* Pilot). afb0220-cook's two commits and its push of NEW branch claude/afb0220-redo-cooked: REFUSED (this runner pushes only claude/ci-results-<id> and never commits built or cooked files). No pilot-taxi-*/pilot-11c-* job is held (all dropped 16 Dec).
-QUEUE PLACES: 1 afbinv-1 (HELD) / 2 afb0220-cook (HELD; cooks+gates only, no commits) / 3 pilot-ow2-gates (HELD) / 4 pilot-ow2-master (HELD)
+2026-12-19T18:19:54Z
+RUNNING: a0-lights-1 since 18:18:30Z (LINKFRAME direct, part 1 of 6: stuck). A0 has written (new week): the stop is lifted.
+QUEUE PLACES: 1 afbinv-1 / 2 afb0220-cook (cook chain + gates on the uncommitted tree; its 2 commits and new branch claude/afb0220-redo-cooked REFUSED) / 3 pilot-ow2-gates / 4 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
