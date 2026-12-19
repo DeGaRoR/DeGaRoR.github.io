@@ -322686,3 +322686,14 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
 - GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
 - Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
+
+## ROCK-DARK-1: LIGHTER STONES, NO DARK PATCHES UNDER THEM (19 Dec 2026, World · rocks & ground; WS-341, R1)
+
+The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches we need to fix for the rocks ... a blended color, a much lighter color, and much less regular borders of the shape ... this same issue happens around the strips ... the size is not matching well." Then: "the rocks themselves are too dark now, and that's my fault for asking for darker rocks." Then, judging it live: "lighter still is the best setting for the new stones."
+
+- The stones (cover_ring.js, the new look): 0.9 of their undarkened brightness (rockTone), was 0.5.
+- The far stones (rock_map.js, the ground's read in render_world.js): each was its own near-black picture at full strength, one in eight, 2.8 x too wide, so clusters ran into blots. Now a soft mark with a broken edge, the ground's own brightness x0.85, 0.8 of the way (uRockTone): 12 % darker at most. One stone in two (rockFarK), 1.4 x wider. The far bushes are mixed as before. WORLD.ground.rockMap().tone({ keep, mix }) changes both live.
+- The strip stones' shade (rockPartsOf, standRocks): was a round black disc at 0.5. Now the stone's own outline at the ground, turned with it, 12 % at most; shades over one another share it.
+- GATE ROCKDARK (new): both marks at most 15 % under the ground round them, each strip shade on its own stone, four planted faults seen.
+- Rows changed, with their reason in the file: COVER 18c, was at most 0.6 a channel, now exactly 0.9 of the same stone undarkened; ROCKMAP 2 reads the thinning in force (2), was the mix's 8.
+- Not done: no before / after pictures of the marks (the user judged live, A0 stood the picture run down); no frame time measured. The ground reads the same one map as before plus a few sums; the strip shades keep their one mesh a cell.
