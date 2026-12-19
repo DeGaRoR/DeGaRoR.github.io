@@ -224,5 +224,7 @@ line 23 (exit 0): for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED l
   DERIVED list:7: GATE DERIVED: 1 aeroplanes, a process each | GATE DERIVED: 1 aeroplanes, the derived reads' own rows | GATE DERIVED: PASS  [exit 0]
       list:7 Rufus: ok
 
-line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 23 of 24; gates so far: PASS 108 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
+line 24 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+  IMPSHARE             GATE IMPSHARE: PASS
+
+lines done: 24 of 24; gates so far: PASS 109 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
