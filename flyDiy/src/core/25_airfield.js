@@ -958,7 +958,7 @@ function sitePattern(aero, site, opts) {
     // entry nearer the threshold than that hold holds one fillet past the entry instead (the turn onto the
     // centreline needs its radius of straight); longer strips and later entries keep hold0 to the bit
     const inEntry = along + lenR / 2, inHold = GP_HOLD_IN * kIn;
-    if (lenR < 300 && inEntry + GP_FILLET < inHold) {
+    if (lenR < 300 && inEntry + GP_FILLET < inHold && !(aero.holdEnd === 0 && aero.holdIn >= inEntry + GP_FILLET)) {   // (the orange point set further in: the line-up is there)
       const hs = add('hold0s', at(ex, ez, d, GP_FILLET), 'hold', { hdg: Math.atan2(d[1], d[0]) });
       link(c0, hs);
       routes.out[0] = [st].concat(ids, [c0, hs]);
@@ -1012,7 +1012,7 @@ function sitePattern(aero, site, opts) {
         const Pl = nodes.find(q => q.id === (ids.length ? ids[ids.length - 1] : st));
         const vx = V[0] - Pl.x, vz = V[1] - Pl.z, vl = Math.hypot(vx, vz) || 1e-9;
         const th = Math.acos(Math.max(-1, Math.min(1, (vx * dn[0] + vz * dn[1]) / vl)));
-        const sH = sV + GP_ALTI_R * Math.tan(Math.min(1.4, th / 2)) + 3;
+        const sH = Math.max(sV + GP_ALTI_R * Math.tan(Math.min(1.4, th / 2)) + 3, aero.holdEnd === Td && aero.holdIn > 0 ? aero.holdIn : 0);   // (the orange point, when it is further down)
         const tv = add('topV', V, 'taxi', { r: GP_ALTI_R });
         const th2 = add('holdT', at(Et.x, Et.z, dn, sH), 'hold', { hdg: Math.atan2(dn[1], dn[0]) });
         link(prev, tv); link(tv, th2);
