@@ -3456,9 +3456,11 @@
   // curDef is only read on the GARAGE path: the generated payload is a function
   // of the very fiche the sim is running, so it must be that object and not a
   // second call to the builder.
+  // SKIS: the weight the gear layer sizes a new ski for (its rows at 0: the core's pDesign rule)
+  function noteGross(d) { try { if (d && d.parts && d.parts.designGross > 0) window.FLYDIY_LAST_GROSS = d.parts.designGross; } catch (e) {} }
   function buildModel(key, curDef) {
-    // SKIS: the weight the gear layer sizes a new ski for (its rows at 0: the core's pDesign rule)
-    try { if (curDef && curDef.parts && curDef.parts.designGross > 0) window.FLYDIY_LAST_GROSS = curDef.parts.designGross; } catch (e) {}
+    noteGross(curDef);
+    if (key === 'gen') window.FLYDIY_GEN_MODELS = (window.FLYDIY_GEN_MODELS || 0) + 1;   // (GATE PLANELOAD counts them)
     // the generated model is never cached — the whole point is that a slider
     // rebuilds it. Everything else decodes once and is kept forever.
     if (key !== 'gen' && modelCache[key]) return modelCache[key];
@@ -9807,8 +9809,15 @@
       m.geometry.computeVertexNormals();
     }
   }
-  function setAircraft(key) {
+  // PLANE-LOAD (A0 15 Dec, the user's 1660: 10-11 s of JavaScript per opening): `bare` - everything of the new aeroplane but
+  // its drawn model. A load stands it three times (garage.js loadSpec: the file's, the join's, the sync's); CAGE_VISUAL is
+  // frozen only in the third, so the first two dressed the new frame in the PREVIOUS aeroplane's meshes and threw them
+  // away. What is read between them - def, sim, the CG / mass / propeller / tip joint doors, the pod's frame, the gross
+  // weight - is the NEW def's and is published either way. modelOwed: the stand has no model yet (loadSpec pays it)
+  let modelOwed = false;
+  function setAircraft(key, bare) {
     def = AIRCRAFT[key]();
+    modelOwed = false;
     // G2675 (BELLY-POD-2): the garage's aeroplane is the frame its belly pod's section and mesh hang under
     if (key === 'gen' && typeof window !== 'undefined' && window.CAGE_POD && window.CAGE_POD.frame) try { window.CAGE_POD.frame(def); } catch (e) {}
     sim = makeSim(def, world);
@@ -9857,7 +9866,8 @@
         if (P.inst && window.CAGE_CHAR) window.CAGE_CHAR.dispose(P.inst);
       }
     }
-    model = buildModel(key, def);
+    if (bare === true && key === 'gen') { model = null; modelOwed = true; noteGross(def); }
+    else model = buildModel(key, def);
     buildFloatMeshes();          // H2: after the model, which says whether the floats are drawn parts
     buildWaterFx();              // H2: the spray and the wakes, per float
     // H2 (G389): THE AEROPLANE'S OWN CG, model frame, design pose — the float
@@ -15644,7 +15654,7 @@
       ' — measured on this build, not estimated.';
   }
 
-  let gInd = null, gLabels = [], gLabelsOld = [], gIndMeshMat = null;
+  let gInd = null, gLabels = [], gLabelMats = [], gIndMeshMat = null;
   // P1 CG-COLOURS: THE TOOLTIP - the band in words and what to move, over either label: the pointer's hover (mouse,
   // the existing hover throttle) or a TAP (no hover-only: the phone has none); a tap anywhere else closes it
   let gTipBand = null, gTipEl = null;
@@ -15684,6 +15694,17 @@
   // `sub` (2026-09-11): a second, smaller line under the word — the number
   // the post stands for (CG in % MAC, the static margin), so the reading is
   // on the line the user reads and not only on the plaque.
+  // THE LABELS' MATERIALS ARE KEPT (REDS 15 Dec, GATE ROUNDTRIP: the sprite's program linked again at draw time on every way
+  // back to the garage). three lets a program go with its last material; G1027 held the last generation one build longer, but
+  // a roll-out builds none, so the way back disposed the held ones first and drew the new ones with nothing holding the
+  // program. A label taken down gives its material back (its picture's texture is freed) and the next label wears it
+  function labelDown(l) { gGrp.remove(l); const m = l.material; if (!m) return; if (m.map) m.map.dispose(); gLabelMats.push(m); }
+  function labelMat(tex) {
+    const m = gLabelMats.pop();
+    if (m) { m.map = tex; m.opacity = 1; return m; }
+    return new THREE.SpriteMaterial({ userData: { progOwner: 'ui / garage labels / sprite' },
+      map: tex, transparent: true, depthTest: false, sizeAttenuation: false });
+  }
   function makeLabel(text, rgb, sub) {
     const c = document.createElement('canvas');
     c.width = 512; c.height = 64;
@@ -15702,8 +15723,7 @@
     }
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ userData: { progOwner: 'ui / garage labels / sprite' },
-      map: tex, transparent: true, depthTest: false, sizeAttenuation: false }));
+    const sp = new THREE.Sprite(labelMat(tex));
     sp.scale.set(0.220, 0.028, 1);
     sp.renderOrder = 999;
     return sp;
@@ -15822,7 +15842,7 @@
   function aidsClear() {
     if (!gAid) return;
     for (const o of gAid) { gGrp.remove(o); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }
-    for (const l of gAidLabels) { gGrp.remove(l); if (l.material) { if (l.material.map) l.material.map.dispose(); l.material.dispose(); } }
+    for (const l of gAidLabels) labelDown(l);
     gAid = []; gAidLabels = [];
   }
   // the design frame (def.nodes: x aft, y up, z left) onto the posed lattice (sim.p), by the mains - the landmark the
@@ -16095,12 +16115,9 @@
     }
     indStale = false;
     if (gInd) { gGrp.remove(gInd); gInd.geometry.dispose(); gInd = null; }
-    // G1027: THE LABELS' OLD MATERIALS GO ONE BUILD LATE. Disposed at once, the last label sprite released the sprite
-    // program and the new labels linked it again on the next frame - a synchronous link on every refresh (a slider's
-    // balance answer; seen as 2 links in the first roll-out's shot). The previous generation holds it until the next.
-    for (const m of gLabelsOld) { if (m.map) m.map.dispose(); m.dispose(); }
-    gLabelsOld = [];
-    for (const l of gLabels) { gGrp.remove(l); gLabelsOld.push(l.material); }
+    // G1027: A REFRESH LINKS NOTHING (a slider's balance answer; 2 links in the first roll-out's shot): labelDown keeps the
+    // materials, and the program with them
+    for (const l of gLabels) labelDown(l);
     gLabels = [];
     if (!inGarage || curKey !== 'gen') return;
     const P = def.parts;
@@ -18496,10 +18513,33 @@
   // parallel compile, counted (the world's depth variants too), then two frames. The overlay fades in only
   // after 0.45 s (style.css), so a change that re-keys nothing never shows. gfx_settings.js calls it after a
   // row is picked; the frame rate row, a screen already up and a page without compileAsync skip it.
+  // WS-365: an earlier chain's steps under the settings screen. Its picture is held, so a step that waits for drawn frames is let
+  // go (this screen draws its own at the end); a step that shows no sign of life for 15 s is left behind (the screen's own
+  // watchdog lifts at 20: it would show the world before the pick's programs are linked); one that fails does not stop the rest
+  function settleAfter(left, cur) {
+    const under = p => new Promise(res => {
+      let on = true; const t0 = performance.now(), end = () => { if (on) { on = false; res(); } };
+      Promise.resolve(p).then(end, e => { console.warn('settings, an earlier step:', e && e.message); end(); });
+      const look = () => {
+        if (!on) return;
+        if (holdRender && frameWait) { const w = frameWait; frameWait = null; w.res(); }
+        if (performance.now() - Math.max(t0, BOOT.lastEvent || 0) > 15000) { console.warn('settings: an earlier loading step never ended'); end(); return; }
+        setTimeout(look, 50);
+      };
+      look();
+    });
+    return [{ id: 'earlier', label: 'the loading before', w: 4, fn: () => under(cur) }]
+      .concat(left.map(s => ({ id: s.id, label: s.label, w: s.w, fn: () => { holdRender = true; return under(typeof s.fn === 'function' ? s.fn() : null); } })),
+        [{ id: 'hold', label: 'the new settings', w: 1, fn: () => { holdRender = true; } }]);
+  }
   function settleScreen(what) {
     if (what === 'fps' || typeof BOOT === 'undefined' || typeof BOOT.show !== 'function' || !BOOT.log || typeof renderer.compileAsync !== 'function') return;
-    // a loading screen is up (its own steps compile what they draw), or a lifted one's chain still runs
-    if (BOOT.state !== 'gone' || (typeof BOOT.busy === 'function' && BOOT.busy())) return;
+    // a loading screen is up: its own steps compile what they draw
+    if (BOOT.state !== 'gone') return;
+    // WS-365 (A0, 16 Dec): A LIFTED SCREEN'S CHAIN STILL RUNS (the watchdog, 'skip'). The pick fell through here and its programs
+    // linked in the next drawn frame, in the open. Now the settings screen takes the chain over: the step running is waited
+    // for, the steps left run first, in their order, then this pick's own
+    const left = typeof BOOT.busy === 'function' && BOOT.busy() ? BOOT.steps.slice(BOOT.stepI) : null, cur = left ? BOOT.cur : null;
     const garage = !!inGarage, sc = garage ? hangarScene : scene;
     if (!sc || (!garage && !WF)) return;
     // the flight holds while the screen is up (nobody flies blind), and goes on where it was
@@ -18507,6 +18547,7 @@
     if (held) running = false;
     holdRender = true;
     const steps = [
+      ...(left ? settleAfter(left, cur) : []),
       { id: 'compile', label: 'the new settings', w: 10, fn: () => shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null)
           .then(() => garage ? null : compileDepthVariants(scene, true)).then(() => garage ? null : rungPrelink())   // G730: the parked rungs re-key too
           .catch(e => console.warn('settings compile:', e && e.message)), garage ? 'garage' : 'world', 60000) },
@@ -23301,7 +23342,8 @@
     // later (under load, after the roll-out screen has lifted) - it used to rebuild the aeroplane and
     // walk the flight back into the shed. Measured on Jolene headless: every roll-out ended in the
     // garage 5 s after it began. A late spec waits for the next visit to the garage.
-    apply(spec) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen'); enterGarage(); },
+    apply(spec, bare) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen', bare === true); enterGarage(); },
+    modelOwed: () => modelOwed,   // PLANE-LOAD: the stand is bare (setAircraft)
     resolved: () => (curKey === 'gen' ? def.spec : null),
     ledger: () => (curKey === 'gen' && def && def.parts ? def.parts.ledger : null),   // G2806: the bill by section
     shake: () => shakeOf(),
