@@ -1,4 +1,4 @@
-reds-full-2: line 14/25 in 22:44:39
+reds-full-2: line 15/25 in 22:54:27
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -116,7 +116,7 @@ L13 RADIALDIV        FAIL (3)
 L13 ALTIPORT         4x FAIL (2) / FAIL (2) / FAIL (4) / PASS
 L13 TAXICLEAR        4x FAIL (9) / FAIL (1) / FAIL (1) / PASS
 L14 RETRACT          PASS
-L15 SIMWORKER-FLOAT  not run yet
+L15 SIMWORKER-FLOAT  PASS
 L16 HITBOX           not run yet
 L17 RECDIVERGE       not run yet
 L18 BETA             not run yet
@@ -248,5 +248,6 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
         FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
         FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 == L14.log: ===== LINE 14/25 2026-12-19T22:32:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT -> ===== EXIT 0 2026-12-19T22:44:39Z
+== L15.log: ===== LINE 15/25 2026-12-19T22:44:42Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT -> ===== EXIT 0 2026-12-19T22:54:27Z
 
-counts so far: PASS 92 / FAIL 17 / NO VERDICT 2 / OTHER 2
+counts so far: PASS 93 / FAIL 17 / NO VERDICT 2 / OTHER 2
