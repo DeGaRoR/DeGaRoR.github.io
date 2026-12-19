@@ -1,8 +1,20 @@
-job engunits-ab-3-a @ bb057c455f8b04669ed1e0a9cebc6a663f144187 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job engunits-ab-3-a @ bb057c455f8b04669ed1e0a9cebc6a663f144187 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-engunits-ab-3-a PARTIAL (pushed after self, after ab, at the end). ref bb057c455 (claude/ci/engunits-ab-3; sparse checkout of flyDiy/ and ci/), master 87f68efbb; node flyDiy/tools/build.js run first, not committed. The run's out dir is under ci/engunits-ab-3-a/out/ (every log, parts.txt, base_tree.txt).
+engunits-ab-3-a DONE (2026-12-19T22:55:10Z). ref bb057c455f8b04669ed1e0a9cebc6a663f144187 (claude/ci/engunits-ab-3; sparse checkout of all of flyDiy/ and ci/), master 87f68efbb54adaedd3d813ac33e9a415eb08c020 (in the clone).
+1. node flyDiy/tools/build.js: build be3760d03058, "build exit 0" (log: l0_build.log); built files not committed.
+2. bash ci/engunits-ab/run.sh <out> 87f68efbb... (22:43:14Z-22:55:10Z, "run.sh exit 0"); out dir pushed under ci/engunits-ab-3-a/out/ (every log, parts.txt, base_tree.txt). parts.txt:
+   self exit 0 | ab exit 1 | cool_head exit 0 | cool_base exit 0 | engunits exit 0 | mountmatch exit 0
+   base_tree.txt: "base 87f68efbb...  head bb057c455..." and no "not linked (differs)" line.
+   self: "SELF: PASS, the same plane twice is identical and 1 mm shows" (its one DIFF row is the CONTROL, which must differ).
+   ab: "AB: 47 of 49 identical (36 official planes + 13 engine layouts); NOT: layout pylon on the fuselage, layout rear fuselage stubs"; the two rows word for word:
+     DIFF  layout pylon on the fuselage  spec def cool
+     DIFF  layout rear fuselage stubs  spec def cool
+   No BROKE line in any log.
+   cool_head: GATE COOL: PASS | cool_base: GATE COOL: PASS | engunits (--no-ab): GATE ENGUNITS: PASS (its row 5, the official cards A/B, SKIP by --no-ab) | mountmatch: GATE MOUNTMATCH: PASS
+   No FAIL row in any log.
+Pushes: after self c193fbef8, after ab 627de8e2a, at the end faaa1782b, then this DONE.
 build: build be3760d03058, build exit 0 (start 2026-12-19T22:43:08Z, end 2026-12-19T22:43:11Z rc=0); not committed.
 
 == l0_build: git rev-parse HEAD; node flyDiy/tools/build.js; echo "build exit $?"; git status --short | head -50 | start 2026-12-19T22:43:08Z | end 2026-12-19T22:43:11Z rc=0
