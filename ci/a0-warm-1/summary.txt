@@ -1,0 +1,28 @@
+job a0-warm-1 @ d8e2379224aadf97f37e39fda3b3718db42c63fc — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-warm-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). M=d8e237922 (origin/master, built, no build); C=57f9b4316 (claude/a0-cabin-m2), L=2fadc76e0 (claude/a0-lights-m2): sources only, node tools/build.js run in each, not committed. (Two earlier sets of SHAs were replaced before anything ran on them.)
+builds: C build ec91cfd7bf5d (end 2026-12-19T20:44:07Z rc=0); L build 0fbb366c31e7 (end 2026-12-19T20:44:10Z rc=0); neither committed. M: no build.
+
+== b0_build_C: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T20:44:05Z | end 2026-12-19T20:44:07Z rc=0
+the gates' own lines:
+      NONE
+
+== b0_build_L: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T20:44:07Z | end 2026-12-19T20:44:10Z rc=0
+the gates' own lines:
+      NONE
+
+== each LINKFRAME part's own end line (PART <p> DONE <rows> rows, <n> failed; none = NO VERDICT):
+   b2_L_lift: not run yet
+   b4_L_main: not run yet
+   b4_L_liftctl: not run yet
+   b4_L_night: not run yet
+   b4_L_oldctl: not run yet
+
+==== b0_build_C ====
+(no gate sections: probe output, see the log)
+
+==== b0_build_L ====
+(no gate sections: probe output, see the log)
+

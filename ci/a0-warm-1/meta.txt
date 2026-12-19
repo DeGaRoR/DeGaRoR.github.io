@@ -1,0 +1,17 @@
+job: a0-warm-1
+sha: d8e2379224aadf97f37e39fda3b3718db42c63fc (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[b0_build_C]
+start 2026-12-19T20:44:05Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-19T20:44:07Z rc=0
+
+[b0_build_L]
+start 2026-12-19T20:44:07Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-19T20:44:10Z rc=0
+
+[build]
+builds: C build ec91cfd7bf5d (end 2026-12-19T20:44:07Z rc=0); L build 0fbb366c31e7 (end 2026-12-19T20:44:10Z rc=0); neither committed. M: no build.
