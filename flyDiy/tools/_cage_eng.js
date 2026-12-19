@@ -1705,7 +1705,8 @@ function engPlace(ctx, prev) {
       ? (aftFace ? 'no aft bulkhead face' : 'an aft engine needs the pod to end at the aft bulkhead (Rod & pod, or twin booms)')
     : srcM.includes(2) ? ([0, 3].includes(Math.round(P.wgPos || 0)) ? 'no wing to sit on' : 'the over-the-wing mount needs a HIGH wing (or a parasol)')
     : srcM.includes(3) ? 'no wing to hang the nacelles on'
-    : srcM.includes(8) ? (FREE && !finForEngine(P) ? 'the engine needs one fin on the centreline' : 'no fin to stand on')
+    : FREE && srcM.includes(8) && !finForEngine(P) ? 'the engine needs one fin on the centreline'
+    : srcM.includes(8) ? 'no fin to stand on'
     : 'no engine face on this body';
   if (units.length < want) window.CAGE_ENG_LOST = Object.assign({ mount: mountK, want, got: units.length, why: whyLost }, FREE ? { free: 1 } : {});
   if (!units.length) {

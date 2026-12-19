@@ -269,6 +269,10 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   check(PT.unitDuplicate(P, 2, env) === -2 && PT.engUnitsOf(P).length === 3, '6 no room for another pair: refused, nothing changed');
   check(PT.kindWhyNot(P, 2, 'nose', env) && PT.kindWhyNot(P, 2, 'back', env) && !PT.kindWhyNot(P, 2, 'pylonBody', env) && PT.kindWhyNot(P, 2, 'fin', Object.assign({}, env, { fin: false })),
     '6 one engine per end of the body; none on a fin that is not there');
+  { const Q = { engOn: 1, engMount: 2, engPylonAt: 1, cowlOn: 1 }, r1 = PT.unitDuplicate(Q, 0, env), L = PT.engUnitsOf(Q);
+    check(r1 === 1 && L[1].kind === 'pylonWing' && L[1].mirror, '6 a centreline pylon duplicated: the copy is a pair on the wing, never in the first one', names(Q));
+    const N = { engOn: 1, engMount: 0, cowlOn: 1 }; PT.unitDuplicate(N, 0, env); PT.unitDuplicate(N, 0, env); const M = PT.engUnitsOf(N);
+    check(M.length === 3 && M[1].kind === 'pylonBody' && !M[1].mirror && M[2].kind === 'pylonWing' && M[2].mirror, '6 the nose duplicated twice: the fuselage\'s pylon, then a pair', names(N)); }
   const G = require(path.join(T, '_cage_gen.js')), back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
   check(names(back) === names(P), '6 saved and loaded: the same engines', names(back));
   const Q2 = PT.unitP(P, 2), Q0 = PT.unitP(P, 0);

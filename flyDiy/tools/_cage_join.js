@@ -483,8 +483,10 @@ function cageJoinSpec(P, M, T) {
             // (the layer draws a pair's two sides next to each other)
             const pairs = []; for (let k = 0; k + 1 < mine.length; k += 2) pairs.push(mine[k]);
             const todo = any ? pairs : Array.from({ length: Math.max(1, (PTF.unitEngines(u) / 2)) }, () => null);
+            // (two in line on one pod: the rear one turns the other way round, as the body's push-pull)
+            const inLine = e => u.stack === 'both' && e && e.aft ? -1 : 1;
             for (const e of todo) for (const sd of [-1, 1])
-              out.push(entry(e, { aim: aimOf(e), side: sd, sense: rot ? ((sd < 0) === (rot === 1) ? 1 : -1) : 1 }));
+              out.push(entry(e, { aim: aimOf(e), side: sd, sense: inLine(e) * (rot ? ((sd < 0) === (rot === 1) ? 1 : -1) : 1) }));
           } else {
             const todo = any ? mine : Array.from({ length: PTF.unitEngines(u) }, () => null);
             todo.forEach((e, k) => out.push(entry(e, Object.assign(mt === 'nose' || mt === 'pusher' ? {} : { aim: !e && u.stack === 'both' ? (k ? 'pusher' : 'puller') : aimOf(e) },

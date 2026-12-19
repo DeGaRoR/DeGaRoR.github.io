@@ -1747,8 +1747,10 @@ function seedLook(P, i, pod) {
 // the kind "Add engine" starts with: the wing when a pair has room, else the end of the body that has none, else a pylon
 function nextKind(P, env) {
   const K = engUnitsOf(P).map(u => u.kind);
-  return nextStation(P, env) != null && env && env.wing ? 'wing' : !K.includes('nose') ? 'nose' : 'pylonBody';
+  return nextStation(P, env) != null && env && env.wing ? 'wing' : !K.includes('nose') ? 'nose' : !centreTaken(P, 'pylonBody') ? 'pylonBody' : null;
 }
+// (a single pylon stands on the centreline: one of them per kind, a second would stand in the first)
+const centreTaken = (P, kind) => engUnitsOf(P).some(u => u.kind === kind && !u.mirror);
 // why a kind cannot be picked for unit i (null = it can): one engine per end of the body, one on the fin
 function kindWhyNot(P, i, kind, env) {
   if (['nose', 'back', 'fin'].includes(kind) && engUnitsOf(P).some((u, k) => k !== i && u.kind === kind)) return 'there is already one';
@@ -1761,6 +1763,7 @@ function unitAdd(P, env, pod, kind) {
   const n = engUnitsOf(P).length;
   if (n >= ENG_UNITS_MAX) return -1;
   kind = kind || nextKind(P, env);
+  if (!kind) return -2;
   unitsMake(P);
   for (const k of unitKeys(P, n)) delete P[k];                              // (keys a dropped unit left)
   const rows = kindRows(kind, P, env);
@@ -1775,14 +1778,20 @@ function unitDuplicate(P, i, env) {
   const L = engUnitsOf(P), n = L.length;
   if (n >= ENG_UNITS_MAX || !L[i]) return -1;
   const at = nextStation(P, env);
-  if (L[i].mirror && L[i].at && L[i].kind !== 'pylonBody' && at == null) return -2;   // (no room left on the wing)
+  // (the copy of an engine with one place only - an end of the body, the fin, a centreline pylon - stands on the fuselage's
+  // pylon, or, that one taken, as a pair on the wing's)
+  const one = !L[i].mirror, pair = one ? ['nose', 'back', 'fin', 'pylonBody', 'pylonWing'].includes(L[i].kind) && centreTaken(P, 'pylonBody') : L[i].kind === 'pylonBody';
+  if ((pair || (!one && L[i].at)) && at == null) return -2;                  // (no room left on the wing)
   unitsMake(P);
   for (const k of unitKeys(P, n)) delete P[k];
   for (const k of unitKeys(P, i)) P[unitKey(n, UNIT_KEY_RE.exec(k)[2])] = P[k];
   if (L[i].mirror && L[i].at && at != null) { P[unitKey(n, 'count')] = 1; P[unitKey(n, 'engNacAt')] = at; }
-  if (['nose', 'back', 'fin'].includes(L[i].kind)) {                        // (one per place: the copy stands on a pylon)
-    P[unitKey(n, 'kind')] = UNIT_KINDS.indexOf('pylonBody'); P[unitKey(n, 'mirror')] = 0;
-    const rows = kindRows('pylonBody', P, env); for (const r in rows) P[unitKey(n, r)] = rows[r];
+  if (pair || (one && L[i].kind !== 'wing')) {
+    const to = pair ? 'pylonWing' : 'pylonBody';
+    P[unitKey(n, 'kind')] = UNIT_KINDS.indexOf(to); P[unitKey(n, 'mirror')] = pair ? 1 : 0; P[unitKey(n, 'count')] = 1;
+    if (!pair) P[unitKey(n, 'stack')] = UNIT_STACKS.indexOf(kindStart(to));
+    const rows = kindRows(to, P, env); for (const r in rows) P[unitKey(n, r)] = rows[r];
+    if (pair) P[unitKey(n, 'engNacAt')] = at;
   }
   P.engMount = freeMount(P);
   return n;
@@ -1815,7 +1824,8 @@ function unitSet(P, i, what, v, env, pod) {
     if (i > 0 && unitOffBody(engUnitsOf(P)[i]) !== unitOffBody(was)) { unitOwn(P, i, false); seedLook(P, i, pod); }
   } else P[unitKey(i, what)] = what === 'stack' ? UNIT_STACKS.indexOf(v) : what === 'mirror' ? (v ? 1 : 0) : Math.max(1, Math.min(5, Math.round(+v || 1)));
   if (what === 'stack' && v !== 'push' && engUnitsOf(P)[i].kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
-    const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + 0.15)) / 100;
+    // (and behind the disc of an engine on the back of the body, whose plane it would share)
+    const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + (engUnitsOf(P).some(u => u.kind === 'back') ? 0.50 : 0.15))) / 100;
     if (!(+P[unitKey(i, 'engPylonAft')] >= need)) P[unitKey(i, 'engPylonAft')] = need;
   }
   if (what === 'stack' && v !== 'pull' && env && env.boom > 0 && engUnitsOf(P)[i].kind === 'wing') {
