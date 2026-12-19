@@ -154,19 +154,25 @@
   }
 
   // ---- the alpha rescale, level by level --------------------------------
-  function coverage(data, cut, scale) {
-    let n = 0;
-    for (let i = 3; i < data.length; i += 4)
-      if (Math.min(255, data[i] * scale) >= cut) n++;
-    return n / (data.length / 4);
+  // GARAGE-STALLS (c), 8 Dec: THE SAME COUNTS OFF A 256-BIN ALPHA HISTOGRAM - one pass over a level instead of thirteen
+  // (the search's twelve, the target's one). An alpha here is an integer 0-255 (a Uint8ClampedArray: getImageData's, or a
+  // mip's), so each bin's test is the very expression each texel had: every count, every scale and every texel exactly as
+  // before. The 3080 profile (8 Dec, behind the live garage): img.onload > coverageMips 479 ms in one task.
+  function alphaHist(data) { const H = new Uint32Array(256); for (let i = 3; i < data.length; i += 4) H[data[i]]++; return H; }
+  function coverageH(H, n, cut, scale) {
+    let c = 0;
+    for (let a = 0; a < 256; a++) if (H[a] && Math.min(255, a * scale) >= cut) c += H[a];
+    return c / n;
   }
+  function coverage(data, cut, scale) { return coverageH(alphaHist(data), data.length / 4, cut, scale); }
 
   function rescale(data, target, cut) {
     if (target <= 0) return;
+    const H = alphaHist(data), N = data.length / 4;
     let lo = 0, hi = 64, best = 1;
     for (let it = 0; it < 12; it++) {
       const mid = (lo + hi) * 0.5;
-      if (coverage(data, cut, mid) < target) lo = mid; else { hi = mid; best = mid; }
+      if (coverageH(H, N, cut, mid) < target) lo = mid; else { hi = mid; best = mid; }
     }
     if (Math.abs(best - 1) < 0.02) return;
     for (let i = 3; i < data.length; i += 4) data[i] = Math.min(255, data[i] * best);
