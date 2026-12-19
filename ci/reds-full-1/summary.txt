@@ -17,6 +17,7 @@ LINE 06 exit 1, 202 s | 14 GATE lines
 LINE 07/26 start 19:12:36, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,HEADING,MATLIB,TUTORWALK,MUDLADDER,GEOPARITY,IMPHOLD,WEARPRICE,BUGBATCH,ROUGHWHEEL,HONESTY,HYDROTRIM,DMGNOSEOVER,NACELLE
 LINE 07 exit 0, 376 s | 14 GATE lines
 LINE 08/26 start 19:18:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHYSPAGES,SLOPE,PETRELTRIM,VILLAGE,INPUT,SEAPLANE,NEWPLANE-BUILDS,PILLAR,DMGWRECK,HANDLE,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
+LINE 08 exit 1, 863 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -95,20 +96,23 @@ LINE 08/26 start 19:18:55, from flyDiy/: node tools/run_gates_long.js --no-build
   HYDROTRIM        PASS       line 07: GATE HYDROTRIM: PASS
   DMGNOSEOVER      PASS       line 07: GATE DMGNOSEOVER: PASS
   NACELLE          PASS       line 07: GATE NACELLE: PASS
-  PHYSPAGES        RUNNING    (line 08)
-  SLOPE            RUNNING    (line 08)
-  PETRELTRIM       RUNNING    (line 08)
-  VILLAGE          RUNNING    (line 08)
-  INPUT            RUNNING    (line 08)
-  SEAPLANE         RUNNING    (line 08)
-  NEWPLANE-BUILDS  RUNNING    (line 08)
-  PILLAR           RUNNING    (line 08)
-  DMGWRECK         RUNNING    (line 08)
-  HANDLE           RUNNING    (line 08)
-  DRIVE-TRIP       RUNNING    (line 08)
-  GE               RUNNING    (line 08)
-  UISMOKE-PHONEFLY RUNNING    (line 08)
-  UISMOKE          RUNNING    (line 08)
+  PHYSPAGES        PASS       line 08: GATE PHYSPAGES: PASS
+  SLOPE            FAIL       line 08: GATE SLOPE: FAIL (3)
+        FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+        FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+        FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  PETRELTRIM       PASS       line 08: GATE PETRELTRIM: PASS
+  VILLAGE          PASS       line 08: GATE VILLAGE: PASS
+  INPUT            PASS       line 08: GATE INPUT: PASS
+  SEAPLANE         PASS       line 08: GATE SEAPLANE: PASS
+  NEWPLANE-BUILDS  PASS       line 08: GATE NEWPLANE-BUILDS: PASS
+  PILLAR           PASS       line 08: GATE PILLAR: PASS
+  DMGWRECK         PASS       line 08: GATE DMGWRECK: PASS
+  HANDLE           PASS       line 08: GATE HANDLE: PASS
+  DRIVE-TRIP       PASS       line 08: GATE DRIVE-TRIP: PASS
+  GE               PASS       line 08: GATE GE: PASS
+  UISMOKE-PHONEFLY PASS       line 08: GATE UISMOKE-PHONEFLY: PASS
+  UISMOKE          PASS       line 08: GATE UISMOKE: PASS
   BEAMSIMD         NOT RUN YET (line 09)
   DMGHULL          NOT RUN YET (line 09)
   LIGHTWING        NOT RUN YET (line 09)
@@ -150,4 +154,4 @@ LINE 08/26 start 19:18:55, from flyDiy/: node tools/run_gates_long.js --no-build
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 68 / FAIL 3 / NO VERDICT 1 (DERIVED counted per aeroplane)
+SO FAR: PASS 81 / FAIL 4 / NO VERDICT 1 (DERIVED counted per aeroplane)
