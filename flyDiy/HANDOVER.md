@@ -322734,3 +322734,5 @@ The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault fo
 ## HOTFIX 206: THE LIGHTER STONES (19 Dec 2026, World · rocks & ground, landed by A0 · Assist; on hotfix 205)
 
 - ROCK-TONE-1 above, as it came: the new stones at 0.9 of their undarkened brightness, was 0.5. The stones' marks on the ground do not change.
+- Gates on build 13864b44a80c: COVER (18c: exactly 0.9), MATLIB, SPECFIX, GFX, BOOT, SIMWORKER, UISMOKE, UISMOKE-PHONE, BUILT, COMMITHYGIENE PASS; FRAMECOST 16 red rows, the live version's own, same numbers.
+- GATE WORLDRENDER crashed on the live version since VEG-FINAL (a2b66ea82): its stand-in for three.js had no Vector2. Added; it passes. No check in it changed.
