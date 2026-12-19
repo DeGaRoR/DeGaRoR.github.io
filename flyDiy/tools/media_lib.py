@@ -255,6 +255,18 @@ def _ext_of(raw):
     return 'bin'
 
 
+def srgb_profile(im):
+    """An embedded profile that IS sRGB changes no pixel (PERF-MEM, 19 Dec 2026: five hangar walls carry one): the picture
+    taken through it to sRGB moves no channel by more than one step. Measured, not read off the profile's name."""
+    from PIL import ImageChops, ImageCms
+    try:
+        rgb = im.convert('RGB')
+        out = ImageCms.profileToProfile(rgb, ImageCms.ImageCmsProfile(io.BytesIO(im.info['icc_profile'])), ImageCms.createProfile('sRGB'))
+        return max(hi for _, hi in ImageChops.difference(rgb, out).getextrema()) <= 1
+    except ImageCms.PyCMSError:
+        return False
+
+
 def decode_rgba(raw):
     """THE CANVAS-EXACT DECODE (G910, AS2): an image's pixels as a browser 2D canvas hands them to
     getImageData after drawImage at its own size - RGBA8, straight alpha, no colour management (the
@@ -265,7 +277,7 @@ def decode_rgba(raw):
     canvas pass. -> (width, height, bytes)"""
     from PIL import Image
     im = Image.open(io.BytesIO(raw))
-    if im.info.get('icc_profile'):
+    if im.info.get('icc_profile') and not srgb_profile(im):
         raise ValueError('decode_rgba: an ICC profile - a browser would colour-manage this image; strip it first')
     im = im.convert('RGBA')
     return im.width, im.height, im.tobytes()
