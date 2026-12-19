@@ -30,6 +30,7 @@ LINE 13/26 start 20:35:52, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 13 exit 1, 1614 s | 4 GATE lines
 LINE 14/26 start 21:02:48, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FINALCLEAR,UNIFY,TOUR,ROUTE
 LINE 14 exit 1, 3505 s | 12 GATE lines
+LINE 15/26 start 22:01:15, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -130,7 +131,7 @@ LINE 14 exit 1, 3505 s | 12 GATE lines
   LIGHTWING        PASS       line 09: GATE LIGHTWING: PASS
   DESIGNCHECK      FAIL       line 09: GATE DESIGNCHECK: FAIL
         FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
-  PILOT            PASS       line 09: GATE PILOT: PASS
+  PILOT            PASS       line 09: GATE PILOT: PASS (3 GATE lines, one per shard)
   ENGCONFIG        FAIL       line 09: GATE ENGCONFIG: FAIL
         FAIL  quad level: never wings-level on the downwind
         FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
@@ -151,7 +152,7 @@ LINE 14 exit 1, 3505 s | 12 GATE lines
   DMGPAGEW         PASS       line 10: GATE DMGPAGEW: PASS
   DMGOCCUPANT      PASS       line 10: GATE DMGOCCUPANT: PASS
   GARAGEBUGS-PAGE  PASS       line 11: GATE GARAGEBUGS-PAGE: PASS
-  CESSNAVREF       PASS       line 12: GATE CESSNAVREF: PASS
+  CESSNAVREF       PASS       line 12: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
   LOAD             PASS       line 12: GATE LOAD: PASS
   CONTACT          FAIL       line 12: GATE CONTACT: FAIL
         FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
@@ -169,13 +170,13 @@ LINE 14 exit 1, 3505 s | 12 GATE lines
   DMGWIND          PASS       line 13: GATE DMGWIND: PASS
   STORESPOT        PASS       line 13: GATE STORESPOT: PASS
   FINALCLEAR       PASS       line 14: GATE FINALCLEAR: PASS
-  UNIFY            FAIL       line 14: GATE UNIFY: FAIL
+  UNIFY            FAIL       line 14: GATE UNIFY: FAIL + GATE UNIFY: FAIL + GATE UNIFY: FAIL + GATE UNIFY: FAIL (4 GATE lines, one per shard)
         FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
         FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
         FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
         FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
         FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
-  TOUR             PASS       line 14: GATE TOUR: PASS
+  TOUR             FAIL       line 14: GATE TOUR: FAIL (2) + GATE TOUR: FAIL (4) + GATE TOUR: FAIL (1) (4 GATE lines, one per shard)
         FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
         FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
         FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
@@ -183,11 +184,11 @@ LINE 14 exit 1, 3505 s | 12 GATE lines
         FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
         FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
         FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
-  ROUTE            FAIL       line 14: GATE ROUTE: FAIL
+  ROUTE            FAIL       line 14: GATE ROUTE: FAIL + GATE ROUTE: FAIL (3 GATE lines, one per shard)
         FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
         FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
         FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
-  TUTORFLY         NOT RUN YET (line 15)
+  TUTORFLY         RUNNING    (line 15)
   FLOATDUP         NOT RUN YET (line 16)
   POSEHIDDEN       NOT RUN YET (line 17)
   PARKED           NOT RUN YET (line 18)
@@ -200,4 +201,4 @@ LINE 14 exit 1, 3505 s | 12 GATE lines
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 102 / FAIL 11 / NO VERDICT 1 (DERIVED counted per aeroplane)
+SO FAR: PASS 101 / FAIL 12 / NO VERDICT 1 (DERIVED counted per aeroplane)
