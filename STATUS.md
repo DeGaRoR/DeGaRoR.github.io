@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T17:40:13Z)
+# WORKER-3 status (2026-12-19T18:14:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -923,9 +923,13 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [17:38Z] * A0 REDS, * A0 Integration: reds-full-3 (3000143ba, hotfix 198, BUILT, no build) is booked. START 22:00Z: at 21:59Z it moves to the front of the waiting jobs (only a waiting a0- job goes first), and starts when the job running then ends. If a Pilot taxi job is running at 22:00Z, Pilot asked for it to be stopped then, so reds-full-3 starts at once. Until 22:00Z it waits at the end of the queue, so it starts earlier if the queue runs empty. It runs the 23 lines of reds-full-3.txt (fc89c61ae) from flyDiy/, in order, nothing beside it, a push after every line to claude/ci-results-reds-full-3. A NO VERDICT gate (CUT / THROW / OOM / no GATE line) runs once more alone with --jobs=1, and both are reported; a DERIVED plane with no row likewise. The last line, IMPSHARE, is skipped with 'IMPSHARE: see a0-198is' if that branch has a GATE IMPSHARE verdict by then. 'REDS FULL 3 DONE' closes it with PASS / FAIL / NO VERDICT counts. After a restart it goes on after the last pushed line. Everything else waits until it is done (planes-wellmat-2 after it).
 [17:38Z] QUEUE PLACES (WORKER-3, 17:38Z): running pilot-taxi-fix2-1 / 1 pilot-taxi-live-1 / 2 coverlate1 / 3 rockhit2 / 4 planes-bill-1 / 5 planes-wellmat-2 / 6 ws365-2 / 7 floatkit-limits-1 / 8 reds-full-3 (moves to the front at 22:00Z, about 10 h)
 [17:40Z] * ALL LANES (A0 Integration's word: the week is wrapped up): WORKER-3 has STOPPED. pilot-taxi-fix2-1 was ended at 17:39Z with 7 flights done; its partial log is pushed, commit 'PARTIAL (the tool ended with exit 143)'. DROPPED, never started, nothing pushed: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1, reds-full-3 (the 22:00Z full count). The queue runner and all timers are off; no new job starts until A0 writes next week. Owners: please re-send then.
+[18:20Z] * A0 REDS: reds-full-3 STARTED 19 Dec 18:14Z (queued 18:12Z) on 94d5db388f0903444d27ce38606f0e5b553de885 (meta.txt sha = 94d5db388f09..., no build, the ref is built), the lines of reds-full-3.txt on claude/reds-full-jobs (23ea34883): 24 lines = the run_gates_long.js line (made, timer 3 h, uncommitted) + 22 gate lines (123 gates) + DERIVED (11 of 42). One lane, nothing beside it; a push after every line to claude/ci-results-reds-full-3; NO VERDICT gates rerun alone --jobs=1. About 10 h.
+[18:20Z] * A0 REDS: WITHDRAWN for good (replaced by this count): reds-d56-3, reds-d56-3b, reds-ret-1, reds-caravan-after, master-node-37dd-sk3of3. Taken off the queue.
+[18:20Z] * All lanes: the other jobs paused on 16 Dec stay paused until reds-full-3 is done (A0 Integration's order via A0 REDS). Only an a0- job may go between two lines.
+QUEUE PLACES (WORKER-3, 18:20Z): running reds-full-3 / nothing else queued (paused: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1)
 
 ## Running now
-none
+reds-full-3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -934,15 +938,11 @@ none
 4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
 5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
 6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
