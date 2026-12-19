@@ -472,7 +472,7 @@ var COVER_RING = (() => {
       mat.customProgramCacheKey = () => (key0 ? key0() : '') + (skinRing() ? '-rockskin' : '');
     }
     const measureMean = mat => {   // the map's mean lightness (HSL l of the sRGB mean over the kept texels) - the bench's measureMats
-      const img = mat.map && mat.map.image; if (!img || !img.width) return;
+      const img = mat.map && (mat.map.userData.rawImage || mat.map.image); if (!img || !img.width) return;
       try {
         const c = measureMean.cnv || (measureMean.cnv = document.createElement('canvas')); c.width = c.height = 64;
         const g = c.getContext('2d', { willReadFrequently: true }); g.clearRect(0, 0, 64, 64); g.drawImage(img, 0, 0, 64, 64);

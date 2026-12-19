@@ -280,14 +280,14 @@ async function checkTwins(over) {
   const fams = [...new Set(Object.values(T).map(r => r.fam))];
   // coverage per (family, kind) the table carries at all (tools/ktx2_twins.js --kinds may leave a kind to its images)
   const has = new Set(Object.entries(T).map(([k, r]) => r.fam + '|' + k.split('|')[1]));
-  for (const fam of Object.keys(TW.FAMILIES)) for (const w of TW.wanted(fam)) if (has.has(fam + '|' + w.kind) && !T[w.rel + '|' + w.kind]) miss.push(w.rel + ' (' + w.kind + ')');
+  for (const fam of Object.keys(TW.FAMILIES)) for (const w of TW.wanted(fam)) if (has.has(fam + '|' + w.kind) && !T[TW.keyOf(w)]) miss.push(w.rel + ' (' + w.kind + ')');
   const rows = Object.entries(T);
   let dec;
   try { dec = require('./_media_lib.js').decodeRGBA(rows.map(([k]) => abs(k.split('|')[0]))); }
   catch (e) { out.push('SKIP 9 the twins: the maps need python + Pillow to decode (' + String(e.message).slice(0, 80) + ') - ' + rows.length + ' twins not held'); return null; }
   let wire = 0, src = 0, gpu = 0, rgba = 0, worst = [99, ''], etc = 0, ua = 0;
   for (let i = 0; i < rows.length; i++) {
-    const [k, r] = rows[i], rel = k.split('|')[0], kind = k.split('|')[1], im = dec[i];
+    const [k, r] = rows[i], rel = k.split('|')[0], kind = k.split('|')[1], im = k.split('|')[2] === 'f' ? TW.flipRows(dec[i]) : dec[i];   // ('|f': a twin whose rows are turned over, PERF-MEM)
     if (!fs.existsSync(abs(r.twin))) { bad.push(r.twin + ' not on disk'); continue; }
     // the name's hash is the map's texels + role (a twin two maps of the same texels share keeps the first one's stem)
     if (!path.basename(r.twin).endsWith('.' + K.ktx2Hash(im.data, im.w, im.h, r.role, r.opts) + '.ktx2')) { bad.push(k + ': the name is not its map\'s texels + role'); continue; }
