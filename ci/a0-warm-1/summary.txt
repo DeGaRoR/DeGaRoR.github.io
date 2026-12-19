@@ -1,3 +1,4 @@
+a0-warm-1 DONE: C has 4 red rows not on M (FRAMECOST rollout:landing bufferData/updateMatrixWorld, cub and cessna); L has none not on M (12 shared FRAMECOST rows and 1 ROUNDTRIP row with higher numbers on L); LINKFRAME on L all parts 0 failed.
 job a0-warm-1 @ d8e2379224aadf97f37e39fda3b3718db42c63fc — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -313,3 +314,4 @@ GATE FRAMECOST: FAIL (13)
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 GATE ROUNDTRIP: FAIL (1)
 
+a0-warm-1 DONE
