@@ -1,5 +1,5 @@
-2026-12-19T18:19:54Z
-RUNNING: a0-lights-1 since 18:18:30Z (LINKFRAME direct, part 1 of 6: stuck). A0 has written (new week): the stop is lifted.
+2026-12-19T18:27:12Z
+RUNNING: a0-lights-1 since 18:18:30Z (LINKFRAME direct; part 1 stuck: PART stuck DONE 2 rows, 0 failed; part 2 lift since 18:26:59Z)
 QUEUE PLACES: 1 afbinv-1 / 2 afb0220-cook (cook chain + gates on the uncommitted tree; its 2 commits and new branch claude/afb0220-redo-cooked REFUSED) / 3 pilot-ow2-gates / 4 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
