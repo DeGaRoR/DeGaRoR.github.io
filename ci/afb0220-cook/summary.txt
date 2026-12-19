@@ -1,11 +1,16 @@
-job afb0220-cook @ d82dc05e1f9af696c0c149c1e81baa7c258cc4ed — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job afb0220-cook @ d82dc05e1f9af696c0c149c1e81baa7c258cc4ed — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-afb0220-cook PARTIAL. Gate run only (A0 Integration 19 Dec: only its gate run is still wanted): the cook chain was NOT run; the tree is d82dc05e1 as committed plus node tools/build.js (not committed), then the 17 gates. The job's two commits and new branch claude/afb0220-redo-cooked were not made (refused: results-only runner).
+afb0220-cook DONE: STOPPED at 2026-12-19T19:04:23Z on its owner's order (* World · airfields: the cooks are now committed, so d82dc05e1 would only show "not cooked yet" reds; replaced by afb0220-gates-2 on 13e901253). NO VERDICT for every gate.
+Gate run only (A0 Integration 19 Dec): no cooks; d82dc05e1 + node tools/build.js (build d44a7737a688, not committed). run_gates had finished 4 of its 20 jobs but prints its GATE lines only at the end, so the log holds none. The job's two commits and its new branch claude/afb0220-redo-cooked were not made.
 build: build d44a7737a688 (start 2026-12-19T18:50:50Z, end 2026-12-19T18:50:55Z rc=0); not committed.
 
 == s0_build: node flyDiy/tools/build.js 2>&1 | tail -5; cd flyDiy && git status --short | head -50 | start 2026-12-19T18:50:50Z | end 2026-12-19T18:50:55Z rc=0
+the gates' own lines:
+      NONE
+
+== s2_gates: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=AFB0220,SCENERYED,CITYCOOK,PREMCOOK,PREMRASTER,MAPBAKE,TERRAINMATCH,TAXICLEAR,RWYLIGHTS,MICRO,PAVEMENT,STRIPGROUND,LOOKS,PREMISES,CONTACT,COMMITHYGIENE,BUILT; echo "run_gates exit $?" | start 2026-12-19T18:50:57Z | end 2026-12-19T19:04:23Z rc=KILLED (stopped by this runner on its owner's order)
 the gates' own lines:
       NONE
 
@@ -13,5 +18,5 @@ the gates' own lines:
 (no gate sections: probe output, see the log)
 
 ==== s2_gates ====
-(still running)
+(no gate sections: probe output, see the log)
 

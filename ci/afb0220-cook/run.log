@@ -12,6 +12,7 @@ tools/flight_core.js (5224.1 KB), index.html (21042.2 KB), dev.html (151.6 KB), 
 ################ s2_gates ################
 start 2026-12-19T18:50:57Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=AFB0220,SCENERYED,CITYCOOK,PREMCOOK,PREMRASTER,MAPBAKE,TERRAINMATCH,TAXICLEAR,RWYLIGHTS,MICRO,PAVEMENT,STRIPGROUND,LOOKS,PREMISES,CONTACT,COMMITHYGIENE,BUILT; echo "run_gates exit $?"
+end 2026-12-19T19:04:23Z rc=KILLED (stopped by this runner on its owner's order)
 
 [run_gates] 0/20 jobs done · running AFB0220 30 s, TERRAINMATCH 30 s
 [run_gates] 0/20 jobs done · running AFB0220 60 s, TERRAINMATCH 60 s
