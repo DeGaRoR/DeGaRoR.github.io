@@ -322724,3 +322724,13 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - water.js, the user: "slower + sharper is the best". The reflection is captured at 0.8 of the screen with 4 samples (was 0.4 and none), capped at 2 million pixels (maxPx); the ripples go at 0.41 of their old speed (driftK, a new dial). With the old numbers the trees' reflection changed abruptly at every few centimetres of the eye's move.
 - The price: about 90 MB more graphics memory where reflections are on (A0's estimate). Uncapped, 0.8 cost about 12 ms more than 0.4 by the shore at 5120 x 1440 on the 3080, hence the cap.
 - The fog fixes judged on the same page are not in it: they are being reworked and come as their own hotfix.
+## ROCK-TONE-1: LIGHTER NEW STONES (19 Dec 2026, World · rocks & ground; WS-341)
+
+The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault for asking for darker rocks. Get them a little lighter please." Then, judging 0.9 live: "lighter still is the best setting for the new stones."
+
+- cover_ring.js, the new look: the stones at 0.9 of their undarkened brightness (rockTone), was 0.5. The far map's pictures of them lighten with it, as in the build the user judged.
+- GATE COVER 18c: was at most 0.6 a channel, now exactly 0.9 of the same stone undarkened, stone by stone.
+- Not in it: the dark patches under far and strip stones (claude/ready/rock-dark-1, held until the user has seen them).
+## HOTFIX 206: THE LIGHTER STONES (19 Dec 2026, World · rocks & ground, landed by A0 · Assist; on hotfix 205)
+
+- ROCK-TONE-1 above, as it came: the new stones at 0.9 of their undarkened brightness, was 0.5. The stones' marks on the ground do not change.
