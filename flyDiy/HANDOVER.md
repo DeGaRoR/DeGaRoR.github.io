@@ -322724,3 +322724,17 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - water.js, the user: "slower + sharper is the best". The reflection is captured at 0.8 of the screen with 4 samples (was 0.4 and none), capped at 2 million pixels (maxPx); the ripples go at 0.41 of their old speed (driftK, a new dial). With the old numbers the trees' reflection changed abruptly at every few centimetres of the eye's move.
 - The price: about 90 MB more graphics memory where reflections are on (A0's estimate). Uncapped, 0.8 cost about 12 ms more than 0.4 by the shore at 5120 x 1440 on the 3080, hence the cap.
 - The fog fixes judged on the same page are not in it: they are being reworked and come as their own hotfix.
+## ROCK-DARK-1: LIGHTER STONES, NO DARK PATCHES UNDER THEM (19 Dec 2026, World · rocks & ground; WS-341, R1)
+
+The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches we need to fix for the rocks ... a blended color, a much lighter color, and much less regular borders of the shape ... this same issue happens around the strips ... the size is not matching well." Then: "the rocks themselves are too dark now, and that's my fault for asking for darker rocks." Then, judging it live: "lighter still is the best setting for the new stones."
+
+- The stones (cover_ring.js, the new look): 0.9 of their undarkened brightness (rockTone), was 0.5.
+- The far stones (rock_map.js, the ground's read in render_world.js): each was its own near-black picture at full strength, one in eight, 2.8 x too wide, so clusters ran into blots. Now a soft mark with a broken edge, the ground's own brightness x0.85, 0.8 of the way (uRockTone): 12 % darker at most. One stone in two (rockFarK), 1.4 x wider. The far bushes are mixed as before. WORLD.ground.rockMap().tone({ keep, mix }) changes both live.
+- The strip stones' shade (rockPartsOf, standRocks): was a round black disc at 0.5. Now the stone's own outline at the ground, turned with it, 12 % at most; shades over one another share it.
+- GATE ROCKDARK (new): both marks at most 15 % under the ground round them, each strip shade on its own stone, four planted faults seen.
+- Rows changed, with their reason in the file: COVER 18c, was at most 0.6 a channel, now exactly 0.9 of the same stone undarkened; ROCKMAP 2 reads the thinning in force (2), was the mix's 8.
+- Not done: no before / after pictures of the marks (the user judged live, A0 stood the picture run down); no frame time measured. The ground reads the same one map as before plus a few sums; the strip shades keep their one mesh a cell.
+## HOTFIX 206: THE LIGHTER STONES (19 Dec 2026, World · rocks & ground, landed by A0 · Assist; on hotfix 205)
+
+- ROCK-DARK-1 above, as it came: the new stones at 0.9, the far stones' marks and the strip stones' shade without dark patches. GATE ROCKDARK is new.
+- ROCKMAP row 5 is a stopwatch (the mean plan of a far cell, limit 1.5 ms): the limit is unchanged.

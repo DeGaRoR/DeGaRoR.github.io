@@ -960,11 +960,15 @@ function exclRing() {
        'rocks ' + R(a) + ' -> ' + R(b) + ', plan ' + pa + ' -> ' + pb + ', sticks ' + Sx(a) + ' -> ' + Sx(b) + ', bushes ' + B(a) + ' -> ' + B(b));
     ok(B(a) > 0 && B(c) === 0 && R(c) === R(a) && Sx(c) === Sx(a), '18b sliders: bushes x0 plants no shrub, the same rocks and sticks', 'bushes ' + B(a) + ' -> ' + B(c) + ', rocks ' + R(a) + ' -> ' + R(c));
     // ROCKS-NEW (rocks-1): the clusters keep ~0.4 of the rocks (0.2 .. 0.7 here), the same sticks; the map's plan follows; every new rock
-    // half as bright (its colour at most 0.6 a channel - the classic's is 1 or the ground's chroma)
-    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf();
-    let darkOk = true; A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock' && !(q.col && Math.max(q.col[0], q.col[1], q.col[2]) <= 0.6)) darkOk = false; } finally { delete A.mix.forest.rockMap; }
+    // 0.9 as bright as itself undarkened, exactly (the user, 19 Dec: "the rocks themselves are too dark now, and that's my fault for asking for
+    // darker rocks", then, live: "lighter still is the best setting for the new stones"). Was: half as bright, at most 0.6 a channel - at 0.9 such a
+    // ceiling no longer tells a darkened stone from a classic one, so the same stones are planned at rockTone 1 and compared one by one
+    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf(), tone0 = A.CR.get().rockTone;
+    const colsOf = () => { const M = new Map(); A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock') M.set(q.p.key + '|' + q.x + '|' + q.z, q.col); } finally { delete A.mix.forest.rockMap; } return M; };
+    const c9 = colsOf(); plant({ rockTone: 1 }); const c1 = colsOf(); plant({ rockTone: tone0 });
+    const darkOk = tone0 === 0.9 && c9.size > 20 && c9.size === c1.size && [...c9].every(([k, v]) => { const u = c1.get(k); return u && v && v.every((x, i) => Math.abs(x - 0.9 * u[i]) < 1e-6); });
     ok(R(n1) / R(a) > 0.2 && R(n1) / R(a) < 0.7 && Sx(n1) === Sx(a) && Math.abs(pn / pa - R(n1) / R(a)) < 0.15 && darkOk,
-       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock half as bright',
+       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock 0.9 as bright as undarkened',
        'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
     plant({ rocksK: 1, bushes: 1, rockNew: 0 });
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
