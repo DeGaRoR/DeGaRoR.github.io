@@ -138,7 +138,13 @@ line 9 (exit 1): node tools/run_gates_long.js --no-build --jobs=1 --verbose --on
 line 10 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
   ROCKMAP              GATE ROCKMAP: PASS
 
-line 11: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
+line 11 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
+  COVERBLOCKS          GATE COVERBLOCKS: PASS
+  ACCEPT               GATE ACCEPT: PASS
+  DMGCERT              GATE DMGCERT: PASS
+  TAKEOFF              GATE TAKEOFF: FAIL
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
 line 12: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
 line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
 line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
@@ -152,4 +158,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 10 of 24; gates so far: PASS 94 / FAIL 7 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 11 of 24; gates so far: PASS 97 / FAIL 8 / NO VERDICT 0 (DERIVED rows listed apart)
