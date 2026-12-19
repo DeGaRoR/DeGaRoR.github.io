@@ -1,4 +1,4 @@
-reds-full-2: line 19/25 in 23:27:42
+reds-full-2: line 20/25 in 23:51:48
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -121,7 +121,7 @@ L16 HITBOX           FAIL
 L17 RECDIVERGE       PASS
 L18 BETA             FAIL
 L19 STRIPWORKER      FAIL
-L20 SIMWORKER-PAGE   not run yet
+L20 SIMWORKER-PAGE   PASS
 L21 SIMWORKER-PLACE  not run yet
 L22 CLOUDSOFT        not run yet
 L23 TREESHEETS       not run yet
@@ -266,5 +266,6 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
         FAIL island-outer: the hook's text moved between the step and the end (e0874268b663 (91260 chars) -> 371b607f09a2 (28277 chars)): an early link compiles another source
         FAIL premises-patch: the program key moved between the step and the end (premises-patch-materials-s2|island-twin:norock -> premises-patch-materials-s2|island-twin:gs-v2s2:norock:v2s2): an early link keys another program
         FAIL premises-patch: the hook's text moved between the step and the end (dba023aac61b (89315 chars) -> 1b49eabe601a (26332 chars)): an early link compiles another source
+== L20.log: ===== LINE 20/25 2026-12-19T23:27:46Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE -> ===== EXIT 0 2026-12-19T23:51:48Z
 
-counts so far: PASS 94 / FAIL 20 / NO VERDICT 2 / OTHER 2
+counts so far: PASS 95 / FAIL 20 / NO VERDICT 2 / OTHER 2
