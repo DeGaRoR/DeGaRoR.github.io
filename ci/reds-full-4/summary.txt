@@ -52,7 +52,23 @@ line 4 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
   WORLD                GATE WORLD: PASS
   FLOATSCLASSIC        GATE FLOATSCLASSIC: PASS
 
-line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CER
+line 5 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CERTGATES,MIXLEAD,FLOATKIT,KITHOST
+  INTROSTATE           GATE INTROSTATE: PASS
+  GROUNDQUERY          GATE GROUNDQUERY: PASS
+  SOILWET              GATE SOILWET: PASS
+  NAV                  GATE NAV: PASS
+  FITMANUAL            GATE FITMANUAL: PASS
+  SHOULDER             GATE SHOULDER: PASS
+  PARKING              GATE PARKING: PASS
+  PLAYER               GATE PLAYER: PASS
+  NODUMMY              GATE NODUMMY: FAIL
+      FAIL no reference to the retired figure outside the load migration  [tools/_cage_page5.js:3386 dumSize | tools/_cage_page5.js:3388 dumMarkers]
+  UISMOKE-PHONE        GATE UISMOKE-PHONE: PASS
+  CERTGATES            GATE CERTGATES: PASS
+  MIXLEAD              GATE MIXLEAD: PASS
+  FLOATKIT             GATE FLOATKIT: PASS
+  KITHOST              GATE KITHOST: PASS
+
 line 6: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HU
 line 7: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,S
 line 8: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
@@ -72,4 +88,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 4 of 24; gates so far: PASS 42 / FAIL 0 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 5 of 24; gates so far: PASS 55 / FAIL 1 / NO VERDICT 0 (DERIVED rows listed apart)
