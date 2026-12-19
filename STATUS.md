@@ -1,6 +1,6 @@
-2026-12-19T21:47:41Z
+2026-12-19T21:50:27Z
 RUNNING: a0-warm-1 since 20:44:02Z (b1 C: FRAMECOST FAIL (20), CABINFAR PASS, ROUNDTRIP FAIL (5); b2 L lift: 4 rows, 0 failed; b3 M ROUNDTRIP,FRAMECOST running)
-QUEUE PLACES: 1 a0-fw-1 (URGENT: after a0-warm-1's b3, before its b4-b5) / 2 a0-warm-1 b4 (LINKFRAME main, liftctl, night, oldctl), b5 / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
+QUEUE PLACES: 1 a0-water-1 (after a0-warm-1's b3, before its b4-b5; a0-fw-1 cancelled before it started) / 2 a0-warm-1 b4 (LINKFRAME main, liftctl, night, oldctl), b5 / 3 reds-40-1 (CASE A, 1bb4c5303) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master / 8 ws365-4 / 9 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -42,3 +42,4 @@ pl-gpunames-1 DROPPED ~19:4xZ by Perf Lead (to WORKER-3)
 afb0220-gates-2 DONE 19:49Z: TAXICLEAR/CONTACT/MICRO red on branch and master; CONTACT concrete band branch-only; census after pushed
 a0-last-1 DONE 20:32Z: JOINPARITY 3 FAIL on m and c (same rows); w 11 PASS + HULLWARM/PROGRAMS crash (same on m); g 3 PASS; rows not on m: none
 afb0220-gates-3 DONE 20:44Z: master TERRAINMATCH/PREMRASTER/PREMCOOK FAIL, SCENERYED PASS; branch SCENERYED FAIL(1) timing 2716>2500 ms
+a0-fw-1 CANCELLED ~21:5xZ by A0 Assist before it started (replaced by a0-water-1)
