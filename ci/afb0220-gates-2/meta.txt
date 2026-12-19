@@ -1,7 +1,7 @@
 job: afb0220-gates-2
 sha: 13e9012534e0aba67908945da42e22c38cd095bb (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [s1_gates]
 start 2026-12-19T19:04:53Z
@@ -12,6 +12,11 @@ end 2026-12-19T19:21:00Z rc=0
 start 2026-12-19T19:21:02Z
 cmd: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=2 --only=MICRO,CONTACT; echo "run_gates exit $?"
 end 2026-12-19T19:26:10Z rc=0
+
+[s2b_master_taxiclear]
+start 2026-12-19T19:26:19Z
+cmd: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR
+end 2026-12-19T19:38:42Z rc=0
 
 [build]
 no build (13e901253 is built and cooked): none run, none committed. git status in the tree before: 
