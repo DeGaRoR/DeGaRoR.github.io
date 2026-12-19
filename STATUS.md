@@ -1,6 +1,6 @@
-2026-12-19T18:50:35Z
-RUNNING: afbinv-1 since 18:38:50Z (census, node only). a0-lights-1 held after 2 of 6 parts (stuck: 0 failed; lift: 1 failed, row 12).
-QUEUE PLACES: 1 afb0220-cook (gate run only, on d82dc05e1 + build; no cooks, no commits) / 2 a0-last-1 / 3 a0-lights-1 parts liftctl, main, night, oldctl / 4 reds-40-1 / 5 reds-taxi42d-1 / 6 pilot-ow2-gates / 7 pilot-ow2-master
+2026-12-19T18:51:14Z
+RUNNING: afb0220-cook since 18:50:50Z (gate run only on d82dc05e1 + build; no cooks, no commits). a0-lights-1 held after 2 of 6 parts.
+QUEUE PLACES: 1 a0-last-1 / 2 a0-lights-1 parts liftctl, main, night, oldctl / 3 reds-40-1 / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -35,3 +35,4 @@ pilot-taxi-fix-2 DROPPED ~16:55Z by * Pilot (replaced by pilot-taxi-fix2-2)
 deform-ws189-card STOPPED 17:39Z on A0's order (c1 partial, NO VERDICT)
 DROPPED 17:39Z on A0 Integration's order (week wrap-up), never ran: deform-ws189-master, floatkit-2, planes-ws332-r1-b5, planes-ws332-r1-m5, presetnote-1, engunits-ab-2, pilot-taxi-fix2-2, pilot-taxi-live-2, draw-out-1, progsort-pics-1, treesheets-shards-1, pilot-taxi-far-fix, pilot-taxi-far-live
 a0-198is DONE 17:48Z: IMPSHARE PASS (527 s) on 3000143ba
+afbinv-1 DONE 18:50Z: census exit 0, json+err pushed beside summary
