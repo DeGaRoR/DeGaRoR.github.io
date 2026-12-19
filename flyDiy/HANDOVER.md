@@ -322719,3 +322719,8 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - Gates on this build: BOOT, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, SIMWORKER, GFX, GAUGECULL, HULLOVER, TREES, TREE, SWAY, COVER, LEAVES, SPECFIX, BUILT, COMMITHYGIENE PASS. In the cloud, on the same cabin sources over d8e237922: CABINFAR PASS; LINKFRAME's lift part PASS with light slots on top.
 - Red as on the live version: JOINPARITY 3, ROUNDTRIP 5, FRAMECOST 16.
 - GATE FRAMECOST has four new ALLOW rows, boot/rollout:landing: the cabin's 0.63 MB (Cub) and 0.77 MB (Cessna) go up behind the roll-out's screen and no longer in the first flight frames, to the byte, and that one off-screen draw walks the scene once.
+## HOTFIX 205: THE WATER, THE USER'S PICK ON A LIVE PAGE (19 Dec 2026, A0 and A0 · Assist; on hotfix 204)
+
+- water.js, the user: "slower + sharper is the best". The reflection is captured at 0.8 of the screen with 4 samples (was 0.4 and none), capped at 2 million pixels (maxPx); the ripples go at 0.41 of their old speed (driftK, a new dial). With the old numbers the trees' reflection changed abruptly at every few centimetres of the eye's move.
+- The price: about 90 MB more graphics memory where reflections are on (A0's estimate). Uncapped, 0.8 cost about 12 ms more than 0.4 by the shore at 5120 x 1440 on the 3080, hence the cap.
+- The fog fixes judged on the same page are not in it: they are being reworked and come as their own hotfix.
