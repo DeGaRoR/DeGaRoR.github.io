@@ -1,1 +1,2 @@
 self exit 0
+ab exit 1
