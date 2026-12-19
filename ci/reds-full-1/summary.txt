@@ -66,15 +66,15 @@ LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build
         FAILED CHECKS: every preset says off for all five rows (the soft bloom allowed from current up)
   STRESS           PASS       line 06: GATE STRESS: PASS
   BACKGUARD        PASS       line 06: GATE BACKGUARD: PASS
-  BAY              NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
-  BLUEPRINT        NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  BAY              PASS       line 06: GATE BAY: PASS
+  BLUEPRINT        PASS       line 06: GATE BLUEPRINT: PASS
   HYDRODYN         NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
   ECON             NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
   BIOME            NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
   CLIMATE          PASS       line 06: GATE CLIMATE: PASS
-  CREWLOAD         NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  CREWLOAD         PASS       line 06: GATE CREWLOAD: PASS
   FIN              PASS       line 06: GATE FIN: PASS
-  ENGMESH          NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  ENGMESH          PASS       line 06: GATE ENGMESH: PASS
   BATTPLACE        PASS       line 06: GATE BATTPLACE: PASS
   CLIP             PASS       line 06: GATE CLIP: PASS
   PANELGEAR        NOT RUN YET (line 07)
@@ -146,4 +146,4 @@ LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 47 / FAIL 3 / NO VERDICT 8 (DERIVED counted per aeroplane)
+SO FAR: PASS 51 / FAIL 3 / NO VERDICT 4 (DERIVED counted per aeroplane)
