@@ -780,3 +780,24 @@ total           2100.1 s
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ b2_L_lift ################
+start 2026-12-19T21:19:15Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T21:28:29Z rc=0
+
+   {"name":"the boot","screenMs":55912,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10948,"maxHeld":2,"frozenMs":18907,"frozenAfterMs":0,"frames":1196,"where":"shed"}
+   links so far 445, the lift's wait {"ms":61,"links":1,"held":0,"over":0}
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[0,0,2,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":3,"wholeAfterMs":507,"maxHeld":2,"frozenMs":0,"frozenAfterMs":0,"frames":3565,"where":"shed"}
+   {"name":"the roll-out","screenMs":18945,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":400,"frozenAfterMs":400,"frames":1172,"where":"world"}
+   the film: played, frames 660, most draws left out of one 0, the first ten 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+   {"name":"the way back","screenMs":544,"last3":[14,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":400,"frozenAfterMs":0,"frames":1186,"where":"shed"}
+   the film: null, frames 0, most draws left out of one 0, the first ten 
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 10537 to 10931 ms after the boot's lift
+   left out: open shed | editor / design aids / indicator lines / craft / LineBasicMaterial | 3 frames, 20095 to 20495 ms after the boot's lift
+  ok   11 nothing is missing when the garage's screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met  ({"name":"the boot","screenMs":55912,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10948,"maxHeld":2,"frozenMs":18907,"frozenAfterMs":0,"frames":1196,"where":"shed","ok":true}, the wait {"ms":61,"links":1,"held":0,"over":0})
+  ok   12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late  (boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial x25; open shed | editor / design aids / indicator lines / craft / LineBasicMaterial x3)
+  ok   13 the roll-out's film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)  (played, frames 660, left out 0)
+  ok   15 no draw is left out of a picture taken between two frames (the reflection cube, the floor's print)  (none)
+PART lift DONE 4 rows, 0 failed
+part exit 0 (124 = my 5400 s limit)
+
