@@ -1,0 +1,52 @@
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+[stderr]
+/workspace/wt-job-reds-full-1/flyDiy/tools/_ref_block_check.js:189
+    ok(n > 3 && same(Array.from(sl.tris), Array.from(whole.tris)) && same(Array.from(sl.parts), Array.from(whole.parts)) &&
+                                   ^
+
+TypeError: Cannot read properties of null (reading 'tris')
+    at run (/workspace/wt-job-reds-full-1/flyDiy/tools/_ref_block_check.js:189:36)
+    at Object.<anonymous> (/workspace/wt-job-reds-full-1/flyDiy/tools/_ref_block_check.js:228:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+REFBLOCK  FAIL     0.3 s
+total              0.3 s
+
+BATTERY: FAIL — never deliver red.

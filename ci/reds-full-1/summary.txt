@@ -10,6 +10,8 @@ LINE 04/26 start 19:07:18, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 04 exit 0, 24 s | 14 GATE lines
 LINE 05/26 start 19:07:45, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOOKS,BLDLIGHT,UPDATE,LAKEBED,PARTS,CGBAND,QSPARITY,RWYKIT,WORLDRENDER,STARTCHOOSER,GAMEPREM,WETFX,INTROSCENE,SCENEDETAIL
 LINE 05 exit 1, 78 s | 14 GATE lines
+LINE 03: REFBLOCK has no GATE line or a page killed: run once more ALONE, --jobs=1
+LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
 
 # one row per gate: its verdict (the table row), every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: BUILT     PASS     4.0 s
@@ -19,7 +21,7 @@ LINE 05 exit 1, 78 s | 14 GATE lines
   HANGARVIEW       PASS       line 03: HANGARVIEW PASS     0.1 s
   BEACON           PASS       line 03: BEACON    PASS     0.1 s
   GARAGEFIRST      PASS       line 03: GARAGEFIRST PASS     0.2 s
-  REFBLOCK         FAIL       line 03: REFBLOCK  FAIL     0.2 s
+  REFBLOCK         FAIL       line 03: REFBLOCK  FAIL     0.2 s | ALONE again --jobs=1: FAIL (REFBLOCK  FAIL     0.3 s)
   SCENES           FAIL       line 03: SCENES    FAIL     0.2 s
         FAIL the hull's side at the station (d 0.60) is clear of the float's collider (it starts at d 0.07) - in it at 13.5/0.05
   RAIN             PASS       line 03: RAIN      PASS     0.3 s
