@@ -8,5 +8,9 @@ start 2026-12-19T18:50:50Z
 cmd: node flyDiy/tools/build.js 2>&1 | tail -5; cd flyDiy && git status --short | head -50
 end 2026-12-19T18:50:55Z rc=0
 
+[s2_gates]
+start 2026-12-19T18:50:57Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=AFB0220,SCENERYED,CITYCOOK,PREMCOOK,PREMRASTER,MAPBAKE,TERRAINMATCH,TAXICLEAR,RWYLIGHTS,MICRO,PAVEMENT,STRIPGROUND,LOOKS,PREMISES,CONTACT,COMMITHYGIENE,BUILT; echo "run_gates exit $?"
+
 [build]
 build: build d44a7737a688 (start 2026-12-19T18:50:50Z, end 2026-12-19T18:50:55Z rc=0); not committed.

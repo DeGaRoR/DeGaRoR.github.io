@@ -9,3 +9,34 @@ tools/flight_core.js (5224.1 KB), index.html (21042.2 KB), dev.html (151.6 KB), 
  M sw.js
  M version.json
 
+################ s2_gates ################
+start 2026-12-19T18:50:57Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=AFB0220,SCENERYED,CITYCOOK,PREMCOOK,PREMRASTER,MAPBAKE,TERRAINMATCH,TAXICLEAR,RWYLIGHTS,MICRO,PAVEMENT,STRIPGROUND,LOOKS,PREMISES,CONTACT,COMMITHYGIENE,BUILT; echo "run_gates exit $?"
+
+[run_gates] 0/20 jobs done · running AFB0220 30 s, TERRAINMATCH 30 s
+[run_gates] 0/20 jobs done · running AFB0220 60 s, TERRAINMATCH 60 s
+[run_gates] 0/20 jobs done · running AFB0220 90 s, TERRAINMATCH 90 s
+[run_gates] 0/20 jobs done · running AFB0220 120 s, TERRAINMATCH 120 s
+[run_gates] 0/20 jobs done · running AFB0220 150 s, TERRAINMATCH 150 s
+[run_gates] 0/20 jobs done · running AFB0220 180 s, TERRAINMATCH 180 s
+[run_gates] 0/20 jobs done · running AFB0220 210 s, TERRAINMATCH 210 s
+[run_gates] 0/20 jobs done · running AFB0220 240 s, TERRAINMATCH 240 s
+[run_gates] 0/20 jobs done · running AFB0220 270 s, TERRAINMATCH 270 s
+[run_gates] 1/20 jobs done · running TERRAINMATCH 300 s, PREMCOOK 29 s
+[run_gates] 1/20 jobs done · running TERRAINMATCH 330 s, PREMCOOK 59 s
+[run_gates] 1/20 jobs done · running TERRAINMATCH 360 s, PREMCOOK 89 s
+[run_gates] 1/20 jobs done · running TERRAINMATCH 390 s, PREMCOOK 119 s
+[run_gates] 1/20 jobs done · running TERRAINMATCH 420 s, PREMCOOK 149 s
+[run_gates] 1/20 jobs done · running TERRAINMATCH 450 s, PREMCOOK 179 s
+[run_gates] 2/20 jobs done · running PREMCOOK 209 s, TAXICLEAR/0 10 s
+[run_gates] 2/20 jobs done · running PREMCOOK 239 s, TAXICLEAR/0 40 s
+[run_gates] 2/20 jobs done · running PREMCOOK 269 s, TAXICLEAR/0 70 s
+[run_gates] 2/20 jobs done · running PREMCOOK 299 s, TAXICLEAR/0 100 s
+[run_gates] 2/20 jobs done · running PREMCOOK 329 s, TAXICLEAR/0 130 s
+[run_gates] 2/20 jobs done · running PREMCOOK 359 s, TAXICLEAR/0 160 s
+[run_gates] 2/20 jobs done · running PREMCOOK 389 s, TAXICLEAR/0 190 s
+[run_gates] 2/20 jobs done · running PREMCOOK 419 s, TAXICLEAR/0 220 s
+[run_gates] 2/20 jobs done · running PREMCOOK 449 s, TAXICLEAR/0 250 s
+[run_gates] 2/20 jobs done · running PREMCOOK 479 s, TAXICLEAR/0 280 s
+[run_gates] 4/20 jobs done · running TAXICLEAR/1 29 s, TAXICLEAR/2 8 s
+
