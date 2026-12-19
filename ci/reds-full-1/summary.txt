@@ -42,6 +42,8 @@ LINE 19/26 start 22:57:10, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 19 exit 0, 551 s | 1 GATE lines
 LINE 20/26 start 23:06:23, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
 LINE 20 exit 0, 227 s | 1 GATE lines
+LINE 21/26 start 23:10:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+LINE 21 exit 0, 867 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -205,11 +207,11 @@ LINE 20 exit 0, 227 s | 1 GATE lines
   PARKED           PASS       line 18: GATE PARKED: PASS
   NOCONES          PASS       line 19: GATE NOCONES: PASS
   DMGCERTCOST      PASS       line 20: GATE DMGCERTCOST: PASS
-  CLOUD            NOT RUN YET (line 21)
+  CLOUD            PASS       line 21: GATE CLOUD: PASS
   BOOTLIFT         NOT RUN YET (line 22)
   WALKSKIP         NOT RUN YET (line 23)
   TOW              NOT RUN YET (line 24)
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 107 / FAIL 12 / NO VERDICT 1 (DERIVED counted per aeroplane)
+SO FAR: PASS 108 / FAIL 12 / NO VERDICT 1 (DERIVED counted per aeroplane)
