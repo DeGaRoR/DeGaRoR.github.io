@@ -112,3 +112,4 @@ PROGRAMS       NO VERDICT   ((exit code 1))
 
 counts: PASS 0, FAIL 0, NO VERDICT 2, SKIP 0, total 2
 
+a0-last-1 DONE
