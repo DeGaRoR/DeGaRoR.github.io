@@ -12,8 +12,9 @@ LINE 05/26 start 19:07:45, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 05 exit 1, 78 s | 14 GATE lines
 LINE 03: REFBLOCK has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
+LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
 
-# one row per gate: its verdict (the table row), every FAIL row word for word; NO VERDICT says why
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
   COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -21,7 +22,7 @@ LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
   BEACON           PASS       line 03: GATE BEACON: PASS
   GARAGEFIRST      PASS       line 03: GATE GARAGEFIRST: PASS
-  REFBLOCK         NO VERDICT line 03: REFBLOCK  FAIL     0.2 s NO GATE LINE in the line (table row: REFBLOCK  FAIL     0.2 s) | ALONE again --jobs=1: NO VERDICT, no GATE line (REFBLOCK  FAIL     0.3 s)
+  REFBLOCK         NO VERDICT line 03: REFBLOCK  FAIL     0.2 s NO GATE LINE in the line (table row: REFBLOCK  FAIL     0.2 s) REASON THROW: TypeError: Cannot read properties of null (reading 'tris') | ALONE again --jobs=1: NO VERDICT, no GATE line, REASON THROW: TypeError: Cannot read properties of null (reading 'tris') (REFBLOCK  FAIL     0.3 s)
   SCENES           FAIL       line 03: GATE SCENES: FAIL
         FAIL the hull's side at the station (d 0.60) is clear of the float's collider (it starts at d 0.07) - in it at 13.5/0.05
   RAIN             PASS       line 03: GATE RAIN: PASS
@@ -61,20 +62,21 @@ LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
   WETFX            PASS       line 05: GATE WETFX: PASS
   INTROSCENE       PASS       line 05: GATE INTROSCENE: PASS
   SCENEDETAIL      PASS       line 05: GATE SCENEDETAIL: PASS
-  POSTFX           NOT RUN YET (line 06)
-  STRESS           NOT RUN YET (line 06)
-  BACKGUARD        NOT RUN YET (line 06)
-  BAY              NOT RUN YET (line 06)
-  BLUEPRINT        NOT RUN YET (line 06)
-  HYDRODYN         NOT RUN YET (line 06)
-  ECON             NOT RUN YET (line 06)
-  BIOME            NOT RUN YET (line 06)
-  CLIMATE          NOT RUN YET (line 06)
-  CREWLOAD         NOT RUN YET (line 06)
-  FIN              NOT RUN YET (line 06)
-  ENGMESH          NOT RUN YET (line 06)
-  BATTPLACE        NOT RUN YET (line 06)
-  CLIP             NOT RUN YET (line 06)
+  POSTFX           FAIL       line 06: GATE POSTFX: FAIL
+        FAILED CHECKS: every preset says off for all five rows (the soft bloom allowed from current up)
+  STRESS           PASS       line 06: GATE STRESS: PASS
+  BACKGUARD        PASS       line 06: GATE BACKGUARD: PASS
+  BAY              NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  BLUEPRINT        NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  HYDRODYN         NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  ECON             NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  BIOME            NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  CLIMATE          PASS       line 06: GATE CLIMATE: PASS
+  CREWLOAD         NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  FIN              NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  ENGMESH          NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  BATTPLACE        PASS       line 06: GATE BATTPLACE: PASS
+  CLIP             NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
   PANELGEAR        NOT RUN YET (line 07)
   HEADING          NOT RUN YET (line 07)
   MATLIB           NOT RUN YET (line 07)
@@ -144,4 +146,4 @@ LINE 03 REFBLOCK alone exit 1 |  | REFBLOCK  FAIL     0.3 s
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 41 / FAIL 2 / NO VERDICT 1 (DERIVED counted per aeroplane)
+SO FAR: PASS 45 / FAIL 3 / NO VERDICT 10 (DERIVED counted per aeroplane)
