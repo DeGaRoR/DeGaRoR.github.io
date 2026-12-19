@@ -329,6 +329,12 @@ const RHO = 1.225;
 // loops; anywhere else Math.hypot is fine.
 function hyp3(x, y, z) {
   x = Math.abs(x); y = Math.abs(y); z = Math.abs(z);
+  // (WS-391: finite numbers first, with the zero carries left out - 0 + q, (q - 0) - q and q - 0 are exact: the same bits)
+  let M = x > y ? x : y; if (z > M) M = z;
+  if (M > 0 && M < Infinity && x === x && y === y && z === z) {
+    const a = x / M, b = y / M, d = z / M, q0 = a * a, q1 = b * b, s1 = q0 + q1;
+    return Math.sqrt(s1 + (d * d - ((s1 - q0) - q1))) * M;
+  }
   if (x === Infinity || y === Infinity || z === Infinity) return Infinity;
   let m = x > y ? x : y; if (z > m) m = z;
   if (m !== m || x !== x || y !== y || z !== z) return NaN;

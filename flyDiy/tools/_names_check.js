@@ -284,10 +284,13 @@ function check(F, opt) {
       ['src/core/76_pilots.js', /already at ' \+ home\)/, /already at ' \+ placeWord\(home\)/, 'the pilot\'s boat home refusal prints the id ("already at HOME")'],
       ['src/vehicle/vehicle_drive.js', /' \+ (D\.)?to(\)| \+ ')|then ' \+ to\b|, to \+ '/, /'at ' \+ placeName\(D\.to\)/, 'the car\'s line prints the place id ("at HOME")'],
       ['src/viewer/drive_mode.js', /G\.places\[id\]\.name\) \|\| id;/, /fieldName\(id\) : id\)/, 'the car\'s place falls back to the id'],
-      ['src/viewer/app.js', /\(lab \? ': ' \+ lab : ''\)/, /\^strip \(\[\\w\.\]\+\)\/, \(m, id\) => placeWord/, 'the loading screen prints the strip\'s id ("laying out the world: strip w11")'],
+      ['src/viewer/app.js', /\(lab \? ': ' \+ lab : ''\)/, /\^strip \(\[\\w\.\]\+\)\.\*\$\/, \(m, id\) => placeWord/, 'the loading screen prints the strip\'s id ("laying out the world: strip w11")'],
       ['src/viewer/app.js', /(shed\.name : P\.hangar\)|g\.name : String\(d\.here\))/, /shed\.name : playerHangarWord\(d, P\.hangar/, 'the empty stand prints a hangar id ("in HOME.2")'],
     ];
     for (const [f, bad, good, what] of SRC7) { const t = src(f); shown++; if (!t) hits.push('7 ' + f + ' is missing'); else if (bad.test(t) || !good.test(t)) hits.push('7 ' + f + ': ' + what); }
+    // the loading line, run as the page runs it on every label a strip's step gives: the name, and no builder's word behind it
+    { const m = /String\(lab\)\.replace\((\/\^strip .*?\/), \(m, id\) => placeWord\(id, world\)\)/.exec(src('src/viewer/app.js')), re = m && vm.runInNewContext(m[1]), want = C.GAME_NAMES.fields.w3;
+      for (const tail of ['', ' (coarse)', ': its geometry']) { shown++; const s = re ? ('strip w3' + tail).replace(re, (q, id) => C.placeWord(id, null)) : '(not read)'; if (s !== want) hits.push('7 the loading screen says "' + s + '" for a strip\'s step, not "' + want + '"'); } }
     // an id written straight into a line ("the story starts at HOME"), in every text of the source
     const idIn = new RegExp('(?:^|\\s)(?:at|in|to|from|on|near|over|of) (' + ids.join('|') + ')(\\.\\d+)?(?![\\w:=])');
     const noGlslComments = s => s.replace(/(^|\s)\/\/[^\n]*/g, '$1').replace(/\/\*[\s\S]*?\*\//g, ' ');   // (a shader's text carries its own comments: never shown)
@@ -363,7 +366,8 @@ if (SELF) {
     ['6 the map a name behind the table', () => only(6, check(sub('src/viewer/map_pack.js', '"name":"The Ridge"', '"name":"Ridge Strip"')))],
     ['7 the autopilot prints the field id', () => only(7, check(sub('src/core/43_pilot.js', "declared at ' + (to.name", "declared at ' + (to.id")))],
     ['7 the autopilot prints the plot id', () => only(7, check(sub('src/core/43_pilot.js', "'its own stand'", "'its own stand (' + ap.arrive.plotId + ')'")))],
-    ['7 the loading screen prints the strip id', () => only(7, check(sub('src/viewer/app.js', "String(lab).replace(/^strip ([\\w.]+)/, (m, id) => placeWord(id, world))", "lab")))],
+    ['7 the loading screen prints the strip id', () => only(7, check(sub('src/viewer/app.js', "String(lab).replace(/^strip ([\\w.]+).*$/, (m, id) => placeWord(id, world))", "lab")))],
+    ['7 the loading screen adds the builder\'s word ("Cove Land (coarse)")', () => only(7, check(sub('src/viewer/app.js', "/^strip ([\\w.]+).*$/", "/^strip ([\\w.]+)/")))],
     ['7 the empty stand prints the hangar id', () => only(7, check(sub('src/viewer/app.js', "shed.name : playerHangarWord(d, P.hangar, world))", "shed.name : P.hangar)")))],
     ['7 a fallback to the raw id', () => only(7, check(sub('src/core/75_career_wire.js', "CONTRACT_FIELDS[id].name : fieldName(id)", "CONTRACT_FIELDS[id].name : id")))],
     ['7 a job lands at the hill', () => only(7, check(F0, { core: Object.assign({}, C, { CONTRACT_TEXT: Object.assign({}, C.CONTRACT_TEXT, { 'ct.field.02.brief': { t: 'A crate waits at ' + C.GAME_NAMES.hill + '.' } }) }) }))],
