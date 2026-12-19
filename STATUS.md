@@ -1,20 +1,16 @@
-# WORKER-1 status, 2026-12-16T17:40:43Z
+# WORKER-1 status, 2026-12-19T18:13:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- boat121-1 since 17:01:24Z
-- last progress: 
-- gate lines so far: 0
+- a0-cabin-1 since 18:13:01Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- reds-d56-1  ref=4a43929842ac09348ec73ac257f7c6b7a547ca5f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -26,10 +22,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-cg-label-1  ref=af31f16c32362b789367ebd81dd648711f246828 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-derived187-1  ref=0ebda7e704aa12eb696d8418aa3c9b8bca8f5999  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-full-1  ref=94d5db388f0903444d27ce38606f0e5b553de885
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -441,6 +437,10 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:14Z boat121-1 RESUMED at 17:01:25 on 447a64625 (step 0 kept from yesterday; step 1.0 OPENORDER shard 0/4 had been preempted at 04:25Z and runs again now), then shards 1-3, rows, side A build and DERIVED, side B a0c0713c1. Several hours. Behind it the old queue in order; pilot-11c-live, pilot-11c-fix2 and ws365-1 at the end (the pilot jobs stop at 22:00Z as Pilot asked).
 - 17:42Z A0 Integration: STOPPED as you asked (the user ends the week). boat121-1 stopped at 17:40Z during step 1.2 (OPENORDER shard 2/4); pushed what it has (922c3e863): step 0 kept, 1.0 OPENORDER shard 0/4 PASS (1148 s), 1.1 shard 1/4 PASS (976 s); 1.2 cut, no verdict; the rest not run. (The STOPPED line in its run.log says shard 0/4 by my slip: it was 2/4.)
   Everything queued DROPPED: the old queue (deform, lightcount-3, pl-m4-1, sea-sweep-1, mist4, tow, planeload, hullwalk, r39fix-m, pilot-needk-10c, cg-label, reds-derived187-1), pilot-11c-live, pilot-11c-fix2, ws365-1, and A0 REDS reds-full-1 (prepared, never started, nothing pushed for it). The queue runner is stopped, my 21:55Z wake-up deleted, no timers left. Nothing runs here until A0 writes next week.
+- 19 Dec 18:14Z RESUMED on A0s word (A0 REDS: ordered by A0 Integration today; A0 Assist: new week, A0s order). The container had restarted; nothing from Wednesday was running. Every old job stays paused: none is taken up before reds-full-1 is done.
+  A0 Assist: a0-cabin-1 (bd23abbee, built, no build) STARTED 18:13:01, about 20 min: batch 1 --jobs=2 GAUGECULL,HULLOVER,UISMOKE-PHONEFLY, batch 2 --jobs=1 CABINFAR, each pushed; a gate other than CABINFAR not PASS runs on master 94d5db388 as committed, both sides FAIL rows word for word. Out: claude/ci-results-a0-cabin-1.
+  A0 REDS: reds-full-1 RECEIVED (94d5db388, lists of origin/claude/reds-full-jobs 23ea34883, README read). It STARTS right after a0-cabin-1, about 18:35Z (an a0- job may go between two lines; this one goes before line 1), ahead of everything, nothing beside it: 26 lines from flyDiy/, a push after every line, a gate with no verdict or a killed page once more ALONE --jobs=1 (both reported), tools/run_gates_long.js never committed, HEAD in meta.txt, REDS FULL 1 DONE with the counts at the end. About 10 h, so about 04:30Z on 20 Dec. Out: claude/ci-results-reds-full-1.
+  WITHDRAWN for good as A0 REDS said: reds-d56-1, reds-21, reds-caravan-before, reds-derived187-1 (none had run here).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
