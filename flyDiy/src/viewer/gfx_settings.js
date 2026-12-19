@@ -663,7 +663,16 @@
     try { const pp = W.PROFILE && W.PROFILE.get && W.PROFILE.get('preset');
           if (pp && PRESETS[pp] && !/[?&]gfx=/.test((W.location && W.location.search) || '')) { Object.assign(S, PRESETS[pp]); S.preset = pp; S.build = pp; if (!S.fpsOwn) S.fps = FPS_OF(pp);
             // WS-091 (MOBILE-LOOP 2): the profile's render scale over its preset's (profile.js 'scale'; null = the preset's)
-            const ps = W.PROFILE.get('scale'); if (ps != null && (OPTIONS.find(o => o.k === 'scale') || { steps: [] }).steps.some(t => t.v === ps)) S.scale = ps; } } catch (e) {}
+            const ps = W.PROFILE.get('scale'); if (ps != null && (OPTIONS.find(o => o.k === 'scale') || { steps: [] }).steps.some(t => t.v === ps)) S.scale = ps;
+            // PHONE-GFX (the user 19 Dec: "can't change the options anymore, like the resolution scale"): the phone's own picks, kept under their
+            // own key (save() below) and read back OVER its preset - the test flight is a reload, so a pick not read back was a pick lost.
+            // A step the menu no longer has keeps the preset's
+            S.phone = true;
+            const own = JSON.parse(W.localStorage.getItem(KEY + '.phone') || 'null');
+            if (own && typeof own === 'object') {
+              for (const o of OPTIONS) if (o.k in own && o.steps.some(t => t.v === own[o.k])) S[o.k] = own[o.k];
+              S.fpsOwn = own.fpsOwn === true; S.preset = presetOf(); if (PRESETS[S.preset]) S.build = S.preset;
+            } } } catch (e) {}
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
@@ -700,7 +709,8 @@
     return b;
   };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
-  const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  // (PHONE-GFX: on the phone profile the phone's own key - a computer that looks at ?profile=phone keeps its choice, as before)
+  const save = () => { try { W.localStorage.setItem(S.phone ? KEY + '.phone' : KEY, JSON.stringify(S)); } catch (e) {} };
   // AA-AUTO (the user 15 Dec): 'auto' is 8x up to 2560 x 1440 drawing-buffer pixels, 4x above (the scene target's samples at 5K
   // were 88 % of the frame at tw_ski); the drawing buffer from aa_resolve (app.js sizes it), else the window's x the pixel ratio
   const AA_AUTO_PX = 2560 * 1440;
@@ -1325,7 +1335,33 @@
 #gfxScreen .gsBtn[disabled]{opacity:.4;cursor:default}
 @media (max-width:760px){#gfxScreen .gsRungs{grid-template-columns:repeat(3,minmax(0,1fr))}#gfxScreen .gsCustom{grid-column:1/-1;justify-content:center;padding:6px}
   #gfxScreen .gsBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#gfxScreen .gsNav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--g-hair);padding:6px}
-  #gfxScreen .gsNav button{width:auto;white-space:nowrap}#gfxScreen .gsRow{grid-template-columns:1fr;gap:6px}#gfxScreen .gsRung small{display:none}}`;
+  #gfxScreen .gsNav button{width:auto;white-space:nowrap}#gfxScreen .gsRow{grid-template-columns:1fr;gap:6px}#gfxScreen .gsRung small{display:none}}
+/* PHONE-GFX (the user 19 Dec: "the new graphics menu does not render correctly on the phone"): on a phone's screen, upright or sideways, the
+   head, the six rungs and the foot took the whole height and the options had none. One line each; the options get the rest */
+@media (max-width:760px),(max-height:520px){
+  #gfxScreen .gsPanel{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #gfxScreen .gsHead{padding:8px 12px 6px;gap:8px}#gfxScreen .gsHead h2{font-size:16px}#gfxScreen .gsX{width:44px;height:40px}
+  #gfxScreen .gsRungs{display:flex;overflow-x:auto;gap:6px;padding:2px 12px 8px}
+  #gfxScreen .gsRung{flex:1 0 auto;min-height:40px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+  #gfxScreen .gsRung b{font-size:14px}#gfxScreen .gsRung span{margin-top:0;font-size:13px}#gfxScreen .gsRung small,#gfxScreen .gsRung i{display:none}
+  #gfxScreen .gsCustom{flex:none;padding:0 12px}
+  #gfxScreen .gsBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #gfxScreen .gsNav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--g-hair);padding:4px 8px}
+  #gfxScreen .gsNav button{width:auto;white-space:nowrap;min-height:40px;align-items:center;gap:6px}
+  #gfxScreen .gsRows{padding:4px 12px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #gfxScreen .gsSeg button{min-height:40px;min-width:52px}
+  #gfxScreen .gsFoot{padding:6px 12px;gap:8px}#gfxScreen .gsHelp,#gfxScreen .gsCaches{display:none}
+  #gfxScreen .gsFoot .gsBtn{flex:1;min-width:0;min-height:42px;padding:6px 4px;font-size:12px;letter-spacing:0;white-space:nowrap}}
+/* sideways (how the game is held): the rungs and the cross on one line, the categories down the left - the options get the height */
+@media (max-height:520px) and (min-width:560px){
+  #gfxScreen .gsPanel{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  #gfxScreen .gsHead{grid-area:1/2;padding:6px 12px 6px 0;border-bottom:1px solid var(--g-hair)}#gfxScreen .gsHead h2,#gfxScreen .gsHead .gsBtn{display:none}
+  #gfxScreen .gsRungs{grid-area:1/1;padding:6px 8px 6px 12px}
+  #gfxScreen .gsBody{grid-area:2/1/3/-1;grid-template-columns:136px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#gfxScreen .gsFoot{grid-area:3/1/4/-1}
+  #gfxScreen .gsNav{display:block;overflow:hidden auto;border-right:1px solid var(--g-hair);border-bottom:0;padding:4px 6px}
+  #gfxScreen .gsNav button{width:100%;min-height:36px;padding:6px 8px;font-size:12px;letter-spacing:0;white-space:normal}
+  #gfxScreen .gsRow{grid-template-columns:130px minmax(0,1fr);gap:10px;padding:7px 0}}
+html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxScreen :is(.gsRungs,.gsNav)::-webkit-scrollbar{display:none}`;
   const SCR = (() => {
     let root = null, P = null, cat = 'display', opts = {};
     const D = () => W.document;
@@ -1433,7 +1469,7 @@
       const showReadout = el('div', 'gsHelp', frameText());
       foot.appendChild(showReadout);
       if (W.STORAGE && !opts.noReload) {
-        const refresh = el('button', 'gsBtn', 'Refresh caches');
+        const refresh = el('button', 'gsBtn gsCaches', 'Refresh caches');
         const tip = () => { refresh.title = W.STORAGE.line(); };
         refresh.type = 'button'; refresh.onclick = () => W.STORAGE.refresh();
         tip();

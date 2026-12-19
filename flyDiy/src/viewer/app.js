@@ -3090,19 +3090,20 @@
   // controls' grp-local transforms through shadow groups; the drawn skeleton
   // under grp takes the solved joint locals, and is what `dress` reads.
   // PHONE-LIGHT (WS-391, the user 19 Dec: "maybe no interior view in that mode and no gauges drawn?"): the phone's test flight is watched from
-  // outside, so the payload it flies keeps what an outside eye sees: the cabin, its liners, the panel, the gauges and needles, the controls
-  // and their linkages go, by parked.js's own test (isInterior: the lamps too - 21 draws, and the
-  // three lights they stand in every lit program). A lined skin drew its front faces only (LINER-BACK):
-  // with the liner gone it draws both. In place: that page never comes back to its shed (PROFILE.flyEnd reloads it)
+  // outside. The first cut dropped everything marked 'inside' and went too far (the user, the same day: "seats and controls should be drawn
+  // ... and definitely the bulkheads and firewalls. The stearman for example is see-through now, open at the engine end"): a firewall, a
+  // bulkhead and a liner wear that mark too. What goes now is only what costs a program of its own and cannot be read from outside: the
+  // dials (their atlas faces and needles), the lamps (21 draws, and the three lights they stand in every lit program) and the people
+  // (?phonecrew=1 keeps them). In place: that page never comes back to its shed (PROFILE.flyEnd reloads it)
   function phoneOutsideOnly(data) {
     if (data.phoneLight) return;
-    const M = data.mats || {}, gone = k => { const m = M[k]; return !!(m && (m.inside || m.inner || m.char || m.panel || m.lamp || m.lampCup)); };
+    const M = data.mats || {}, crew = /[?&]phonecrew=1(&|$)/.test(location.search || '');
+    const gone = k => { const m = M[k]; return !!(m && ((m.char && !crew) || m.panel || m.lamp || m.lampCup)); };
     const keep = G => { const o = {}; for (const k in G) if (!gone(k)) o[k] = G[k]; return o; };
     data.groups = keep(data.groups);
-    data.parts = (data.parts || []).filter(p => p.kind !== 'gauge' && p.kind !== 'ctlMove' && p.kind !== 'ctlLink')
+    data.parts = (data.parts || []).filter(p => p.kind !== 'gauge')
       .map(p => Object.assign({}, p, { groups: keep(p.groups) })).filter(p => Object.keys(p.groups).length);
-    for (const k in M) if (M[k].sd) { M[k] = Object.assign({}, M[k]); delete M[k].sd; }
-    data.people = null;
+    if (!crew) data.people = null;
     data.phoneLight = 1;
   }
   function buildPeople(data, grp, ctlMoves) {
