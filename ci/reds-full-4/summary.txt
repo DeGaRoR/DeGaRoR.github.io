@@ -228,3 +228,4 @@ line 24 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
   IMPSHARE             GATE IMPSHARE: PASS
 
 lines done: 24 of 24; gates so far: PASS 109 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
+REDS FULL 4 DONE: PASS 109 / FAIL 14 / NO VERDICT 0
