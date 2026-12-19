@@ -1,3 +1,4 @@
+a0-water-1 DONE (2026-12-19T22:01:18Z): FRAMECOST FAIL (16) on b and on m, the same 16 rows with the same numbers; no row only on b, none only on m.
 job a0-water-1 @ 0616e7929e7acd4bb44a088f621c3ee6d5355826 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -109,3 +110,4 @@ GATE FRAMECOST: FAIL (16)
 ==== l0_build ====
 (no gate sections: probe output, see the log)
 
+a0-water-1 DONE
