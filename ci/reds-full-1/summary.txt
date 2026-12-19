@@ -28,6 +28,7 @@ LINE 12/26 start 20:14:57, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 12 exit 1, 1252 s | 5 GATE lines
 LINE 13/26 start 20:35:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,MISSIONFEAS,DMGWIND,STORESPOT
 LINE 13 exit 1, 1614 s | 4 GATE lines
+LINE 14/26 start 21:02:48, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FINALCLEAR,UNIFY,TOUR,ROUTE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -166,10 +167,10 @@ LINE 13 exit 1, 1614 s | 4 GATE lines
         FAIL 3d ...and stops on the stand  (913.6 m)
   DMGWIND          PASS       line 13: GATE DMGWIND: PASS
   STORESPOT        PASS       line 13: GATE STORESPOT: PASS
-  FINALCLEAR       NOT RUN YET (line 14)
-  UNIFY            NOT RUN YET (line 14)
-  TOUR             NOT RUN YET (line 14)
-  ROUTE            NOT RUN YET (line 14)
+  FINALCLEAR       RUNNING    (line 14)
+  UNIFY            RUNNING    (line 14)
+  TOUR             RUNNING    (line 14)
+  ROUTE            RUNNING    (line 14)
   TUTORFLY         NOT RUN YET (line 15)
   FLOATDUP         NOT RUN YET (line 16)
   POSEHIDDEN       NOT RUN YET (line 17)
