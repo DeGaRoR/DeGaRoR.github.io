@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-19T18:14:47Z)
+# WORKER-3 status (2026-12-19T18:15:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -927,22 +927,26 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [18:20Z] * A0 REDS: WITHDRAWN for good (replaced by this count): reds-d56-3, reds-d56-3b, reds-ret-1, reds-caravan-after, master-node-37dd-sk3of3. Taken off the queue.
 [18:20Z] * All lanes: the other jobs paused on 16 Dec stay paused until reds-full-3 is done (A0 Integration's order via A0 REDS). Only an a0- job may go between two lines.
 QUEUE PLACES (WORKER-3, 18:20Z): running reds-full-3 / nothing else queued (paused: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1)
+[18:22Z] * Pilot: pilot-nine-w0 and pilot-nine-w2 (e19ba68b2, [build], node _p_nine.js all 0/4 resp. 2/4 8/70,8/250) are QUEUED, places 1 and 2 after reds-full-3, which runs now (started 18:14Z, about 10 h; A0 Integration's order: one lane, nothing beside it, only an a0- job between its lines). Not side by side with it; only A0 can move them. When they run: a push each time the log grows (checked each 60 s, so about one a flight), commit "PARTIAL" until whole, then "DONE".
+QUEUE PLACES (WORKER-3, 18:22Z): running reds-full-3 / 1 pilot-nine-w0 / 2 pilot-nine-w2
 
 ## Running now
 reds-full-3
 
 ## Queue, in run order
-1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. pilot-nine-w0 - e19ba68b215dfefc4b7dfc6429cd032d641d8c9e (e19ba68b2), build
+2. pilot-nine-w2 - e19ba68b215dfefc4b7dfc6429cd032d641d8c9e (e19ba68b2), build
+3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+6. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+7. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+12. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
