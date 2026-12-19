@@ -24,9 +24,13 @@ const cj = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'clouds.j
 console.log('1. the source');
 yes(/float rpDepth\(vec3 d, vec3 dv, vec2 uv\) \{\s*if \(uRP\.x < 0\.5\) return texture\(uDepth, uv\)\.r;/.test(cj), 'RP_GLSL: rpDepth, the plain read when off');
 yes(/vec2 u = rpUv\(d, 0\.0\); if \(u\.x < 0\.0\) return zSky;/.test(cj), 'a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame\'s depth test');
-yes(/vec2 u2 = rpUv\(d \* \(dzSky\(z\) \? 1e5 : \(dzW1\(z\) - 1\.0\) \/ max\(1e-4, -dv\.z\)\) \+ uRP\.yzw, 1\.0\);/.test(cj), 'the second read: the point at that depth, moved by the eye');
+yes(/vec2 u2 = rpUv\(d \* \(dzSky\(z\) \? 1e5 : \(rpW1\(z, d, dv\) - 1\.0\) \/ max\(1e-4, -dv\.z\)\) \+ uRP\.yzw, 1\.0\);/.test(cj), 'the second read: the point at that depth, moved by the eye');
 yes(/float dz = rpDepth\(d, dv, vUv\);/.test(cj), 'the march reads its depth (tScene, the key) through rpDepth');
-yes(/float dm = dist\(rpDepth\(normalize\(mat3\(uCamMat\) \* dvP\), dvP, vUv\)\);/.test(cj), 'the composite\'s upsample weighs by the same depth');
+yes(/vec3 dW = normalize\(mat3\(uCamMat\) \* dvP\); float dm = rpW1\(rpDepth\(dW, dvP, vUv\), dW, dvP\);/.test(cj), 'the composite\'s upsample weighs by the same depth');
+// FOG-DISC, FOG-UNDER (the user's eye, 19 Dec 2026: the circle, the trees' outlines, the strip of a fast turn): the two rows above say rpW1 now, the same reads with the distance brought to this frame's axis
+yes(/float a = \(uPrevD \* vec4\(d, 0\.0\)\)\.w, b = \(uPrevD \* vec4\(uRP\.yzw, 1\.0\)\)\.w;/.test(cj), 'rpW1: last frame\'s axis distance brought to this frame\'s eye and axis');
+yes(/depthFunc: THREE\.GreaterDepth/.test(cj), 'the second quad draws exactly where the depth test refused the first');
+yes(/if \(k\.x > 2\.0 \* kc \|\| k\.x < 0\.5 \* kc\) continue;/.test(cj), 'the history\'s bounds come from this surface\'s texels alone (the white line at the old screen\'s edge)');
 yes((cj.match(/\$\{RP_GLSL\}/g) || []).length === 2, 'RP_GLSL in the march and the composite');
 yes(/uni\.uRP = uRP; uni\.uPrevD = uPrevD;/.test(cj) && /uCamMat: U\.uCamMat, uRP: uRP, uPrevD: uPrevD \}/.test(cj), 'the march and the composite share the uniforms');
 const dr = cj.slice(cj.indexOf('function draw(r, camera, target, main)'));
