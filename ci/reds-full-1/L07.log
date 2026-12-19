@@ -380,3 +380,29 @@ ok   0 the run ended well  (8 beats)
   ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
 14 checks, 0 failed
 GATE TUTORWALK: PASS
+[run_gates] 13/14 jobs done · running WEARPRICE 32 s
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 44 s
+GATE HEADING: PASS
+
+──────── summary ────────
+NACELLE   PASS    81.9 s
+DMGNOSEOVER PASS    78.7 s
+MATLIB    PASS    40.0 s
+PANELGEAR PASS    57.7 s
+BUGBATCH  PASS    42.5 s
+GEOPARITY PASS    36.0 s
+HONESTY   PASS    59.3 s
+ROUGHWHEEL PASS    68.2 s
+MUDLADDER PASS    33.3 s
+IMPHOLD   PASS     0.0 s
+HYDROTRIM PASS    87.5 s
+TUTORWALK PASS    32.3 s
+WEARPRICE PASS    48.5 s
+HEADING   PASS    43.8 s
+total            709.7 s
+wall             376.2 s  (jobs 2)
+
+BATTERY: PASS
