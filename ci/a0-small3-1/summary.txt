@@ -1,4 +1,4 @@
-a0-small3-1: batch 4 in
+DONE a0-small3-1
 a0-small3-1 (A0 Assist): b 3ec0540608f79a847e8d3323285e9c8562b27dfe (claude/a0-prep-small3), m 94d5db388f0903444d27ce38606f0e5b553de885 (master); no build; --verbose added to the run_gates batches for the rows
 verdicts from GATE lines only; a cut or a crash = NO VERDICT
 
