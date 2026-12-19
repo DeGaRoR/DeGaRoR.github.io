@@ -1,0 +1,14 @@
+job engunits-ab-3-a @ bb057c455f8b04669ed1e0a9cebc6a663f144187 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+engunits-ab-3-a PARTIAL (pushed after self, after ab, at the end). ref bb057c455 (claude/ci/engunits-ab-3; sparse checkout of flyDiy/ and ci/), master 87f68efbb; node flyDiy/tools/build.js run first, not committed. The run's out dir is under ci/engunits-ab-3-a/out/ (every log, parts.txt, base_tree.txt).
+build: build be3760d03058, build exit 0 (start 2026-12-19T22:43:08Z, end 2026-12-19T22:43:11Z rc=0); not committed.
+
+== l0_build: git rev-parse HEAD; node flyDiy/tools/build.js; echo "build exit $?"; git status --short | head -50 | start 2026-12-19T22:43:08Z | end 2026-12-19T22:43:11Z rc=0
+the gates' own lines:
+      NONE
+
+==== l0_build ====
+(no gate sections: probe output, see the log)
+
