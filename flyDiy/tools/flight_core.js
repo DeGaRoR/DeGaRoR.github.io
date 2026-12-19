@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 3709e5dd1363f31a
+// body-sha256: a222ff2cee9f1acd
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -8119,7 +8119,8 @@ function sitePattern(aero, site, opts) {
     const dir = T === 0 ? d : [-d[0], -d[1]];
     const E = [ends[T].x, ends[T].z];
     const hdg = Math.atan2(dir[1], dir[0]);
-    const hold = add('hold' + T, at(E[0], E[1], dir, GP_HOLD_IN * kIn), 'hold', { hdg });
+    // THE ORANGE POINT (27_premises runwayHoldOf): the record's own line-up at a one-way strip's closed end, else the pattern's
+    const hold = add('hold' + T, at(E[0], E[1], dir, aero.holdEnd === T && aero.holdIn > 0 ? aero.holdIn : GP_HOLD_IN * kIn), 'hold', { hdg });
     holds.push(hold);
     // the lane-and-U-turn back to this hold from anywhere on the strip
     const la = add('l' + T + 'a', at(...at(E[0], E[1], dir, 27 * kIn), n, laneSg * lane), 'taxi', { r: GP_UTURN_R });
@@ -8174,7 +8175,7 @@ function sitePattern(aero, site, opts) {
     // entry nearer the threshold than that hold holds one fillet past the entry instead (the turn onto the
     // centreline needs its radius of straight); longer strips and later entries keep hold0 to the bit
     const inEntry = along + lenR / 2, inHold = GP_HOLD_IN * kIn;
-    if (lenR < 300 && inEntry + GP_FILLET < inHold) {
+    if (lenR < 300 && inEntry + GP_FILLET < inHold && !(aero.holdEnd === 0 && aero.holdIn >= inEntry + GP_FILLET)) {   // (the orange point set further in: the line-up is there)
       const hs = add('hold0s', at(ex, ez, d, GP_FILLET), 'hold', { hdg: Math.atan2(d[1], d[0]) });
       link(c0, hs);
       routes.out[0] = [st].concat(ids, [c0, hs]);
@@ -8228,7 +8229,7 @@ function sitePattern(aero, site, opts) {
         const Pl = nodes.find(q => q.id === (ids.length ? ids[ids.length - 1] : st));
         const vx = V[0] - Pl.x, vz = V[1] - Pl.z, vl = Math.hypot(vx, vz) || 1e-9;
         const th = Math.acos(Math.max(-1, Math.min(1, (vx * dn[0] + vz * dn[1]) / vl)));
-        const sH = sV + GP_ALTI_R * Math.tan(Math.min(1.4, th / 2)) + 3;
+        const sH = Math.max(sV + GP_ALTI_R * Math.tan(Math.min(1.4, th / 2)) + 3, aero.holdEnd === Td && aero.holdIn > 0 ? aero.holdIn : 0);   // (the orange point, when it is further down)
         const tv = add('topV', V, 'taxi', { r: GP_ALTI_R });
         const th2 = add('holdT', at(Et.x, Et.z, dn, sH), 'hold', { hdg: Math.atan2(dn[1], dn[0]) });
         link(prev, tv); link(tv, th2);
@@ -8237,11 +8238,13 @@ function sitePattern(aero, site, opts) {
     }
   } else if (aero.spawn) {
     // a generated strip: the spawn identity is 35 m in from end0
+    // (ONE-WAY-OUT, 19 Dec: a one-way strip's at its closed end, the nose to the open one - spawnHdg against d is end 1's side)
+    const rev = typeof aero.spawnHdg === 'number' && CORE_MATH.cos(aero.spawnHdg) * d[0] + CORE_MATH.sin(aero.spawnHdg) * d[1] < 0, T0 = rev ? 1 : 0;
     const sp = add('spawn', [aero.spawn[0], aero.spawn[1]], 'stand',
-                   { hdg: Math.atan2(d[1], d[0]) });
-    link(sp, holds[0]);
-    routes.out[0] = [sp, holds[0]];
-    routes.out[1] = routes.back[1];
+                   { hdg: Math.atan2(d[1] * (rev ? -1 : 1), d[0] * (rev ? -1 : 1)) });
+    link(sp, holds[T0]);
+    routes.out[T0] = [sp, holds[T0]];
+    routes.out[1 - T0] = routes.back[1 - T0];
   }
   // the two approaches — the targets are siteRunway's td0/td1 (G202: one
   // keeper, and the strip's paint reads the same two). aimAP is where the
@@ -12283,6 +12286,17 @@ function flyWorld(f, F) {
   if (f.terrainOk === true) o.terrainOk = true;
   return o;
 }
+const RWY_HOLD_IN = 20;   // m: a one-way strip's start, in from its closed end (ONE-WAY-OUT)
+// THE ORANGE POINT (19 Dec 2026, the user: "a single hold short/spawn point, in orange"): `hold` on the record = metres in from the CLOSED
+// end of a one-way strip; absent = RWY_HOLD_IN where the aeroplane starts on the strip, the pattern's own line-up where it has parking.
+// -> { end, in, x, z } in the record's frame (in null: not authored), or null on a two-way strip or a lane of water
+function runwayHoldOf(r) {
+  const e = r.approach === 0 ? 1 : r.approach === 1 ? 0 : null;
+  if (e === null || runwayIsWater(r)) return null;
+  const own = typeof r.hold === 'number' && Number.isFinite(r.hold) ? Math.max(5, Math.min(r.len / 2, r.hold)) : null;
+  const E = runwayEnds(r), P = e ? E.end1 : E.end0, s = e ? -1 : 1, m = own === null ? RWY_HOLD_IN : own;
+  return { end: e, in: own, x: P[0] + s * E.d[0] * m, z: P[1] + s * E.d[1] * m };
+}
 function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   const E = runwayEnds(r);
   const c = F.toWorld(r.c[0], r.c[1]);
@@ -12304,7 +12318,11 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   const flat = (x, z) => inPoly(flatBox, x, z) || flatPolys.some(pl => inPoly(pl, x, z)) || onRoad(x, z);
   // the aeroplane is placed at the stand when the strip has one
   const S = runwaySite(r, F);
-  const spawnAt = S && S.stand ? [S.stand.x, S.stand.z] : spawn;
+  // ONE-WAY-OUT (19 Dec 2026, the user's drawing): A ONE-WAY STRIP WITH NO PARKING STARTS AT ITS CLOSED END, THE NOSE TO THE OPEN ONE - in over
+  // end 0, out over end 0, the start at end 1's side (and the other way round). It started 35 m in from end 0 whatever the way in: at eight
+  // strips landed over end 0 that is the threshold, the nose to the hill. RWY_HOLD_IN: the tail's room behind the mains
+  const outS = r.approach === 0 ? -1 : r.approach === 1 ? 1 : 0, H1 = runwayHoldOf(r), holdIn = H1 && H1.in !== null ? H1.in : RWY_HOLD_IN, oneSpawn = outS && !(S && S.stand) && r.len >= 4 * RWY_HOLD_IN;
+  const spawnAt = S && S.stand ? [S.stand.x, S.stand.z] : oneSpawn ? [c[0] - outS * dw[0] * (hl - holdIn), c[1] - outS * dw[1] * (hl - holdIn)] : spawn;
   // THE GROUND UNDER THE STAND (v9): a profiled strip's stand is not at the strip's elevation - the placer reads it
   const groundAt = (x, z) => { if (!hAt) return elev; const L = F.toLocal(x, z); return +hAt(L[0], L[1]).toFixed(2); };
   if (S && S.stand) S.stand.elev = groundAt(S.stand.x, S.stand.z);
@@ -12314,10 +12332,11 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   // user's own saved record may still carry an older one - else the record's own (a required-alone 27_ reads the record's)
   const nm = (dflt) => typeof fieldName === 'function' ? fieldName(r.id, r.name || dflt) : (r.name || dflt);
   if (runwayIsWater(r)) return { id: r.id, name: nm('sea lane'), kind: 'water', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat: () => true,
-           surface: SURFACE.WATER, look: 'none', elev, tdz, spawn, spawnElev: elev, flyIn: false, premises: true, water: true,
+           surface: SURFACE.WATER, look: 'none', elev, tdz, spawn: outS ? [c[0] - outS * dw[0] * (hl - 35), c[1] - outS * dw[1] * (hl - 35)] : spawn, spawnElev: elev,
+           ...(outS ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]), takeoffHdg: outS > 0 ? hdg : hdg + Math.PI } : {}), flyIn: false, premises: true, water: true,   // (ONE-WAY-OUT: a one-way lane as a one-way strip)
            landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null, slope: 0, disp: [0, 0], papi: [false, false], circuit: r.circuit || null };
   return { id: r.id, name: nm('strip'), kind: 'strip', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat,
-           surface: r.surface === undefined ? SURFACE.GRASS : +r.surface, look: RUNWAY_LOOKS[r.look] ? r.look : 'grass', elev, tdz, spawn: spawnAt, spawnElev, flyIn: false, premises: true,
+           surface: r.surface === undefined ? SURFACE.GRASS : +r.surface, look: RUNWAY_LOOKS[r.look] ? r.look : 'grass', elev, tdz, spawn: spawnAt, spawnElev, ...(oneSpawn ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]) } : {}), ...(H1 && H1.in !== null ? { holdEnd: H1.end, holdIn: H1.in } : {}), flyIn: false, premises: true,
            band: r.band === undefined ? null : r.band, pav: r.pav || null,   // the pavement's (v1.16): the renderer resolves them with the premises' recipe
            // the direction of travel when landing over the named end (end 0 -> end 1 is +hdg); the pilot reads it in calm air
            landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null,
@@ -12329,9 +12348,12 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
            // generic box (and stand in every rwytrees variant); null - the generic box, as before (runwayClearOf)
            treeClear: runwayClearOf(r),
            // THE WAY OUT OF A ONE-WAY STRIP (G527.3, contract v1.25): `departure` names the end the take-off leaves OVER
-           // (0|1); without it a one-way strip is left the way it is landed. East Point is landed over the sea and left
-           // back out over it - the trees close in at the other end
-           takeoffHdg: r.departure === 1 ? hdg : r.departure === 0 ? hdg + Math.PI : null,
+           // (0|1); East Point is landed over the sea and left back out over it - the trees close in at the other end.
+           // ONE-WAY-OUT (19 Dec 2026): without it a one-way strip is left BACK OUT THE WAY IT IS LANDED, never on past its closed
+           // end. It was left "the way it is landed": at Bear Hilltop the Cub rolled at the hill (a 13.6 % climb asked) and hit it
+           // 365 m on (a tester's log, 18 Dec). Surveyed on all 16: the ground past the open end is the lower one at every strip
+           // (the user, 19 Dec: "left and approached from the same end, no exception" - `approach` wins over a `departure` that says otherwise)
+           takeoffHdg: r.approach === 0 ? hdg + Math.PI : r.approach === 1 ? hdg : r.departure === 1 ? hdg : r.departure === 0 ? hdg + Math.PI : null,
            slope: +r.slope || 0, disp: r.disp || [0, 0], papi: r.papi || [true, true], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F) } : {}),
            ...(r.kit ? { kit: JSON.parse(JSON.stringify(r.kit)) } : {}) };   // (WS-138: the runway kit's switches - 25_airfield runwayKitOf)
 }
@@ -15399,7 +15421,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
-  frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
+  frameOf, runwayHoldOf, RWY_HOLD_IN, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
 if (typeof window !== 'undefined') window.PREMISES_GEN = API;
 // standalone in node (GATE PREMISES requires this file) the API is the module; inside the core
 // bundle 90_node_exports.js assigns module.exports after this line and carries PREMISES_GEN itself
@@ -29169,7 +29191,7 @@ if (typeof module !== 'undefined') {
 // so calling this unconditionally changes nothing for the home battery.
 function placeAtAerodrome(sim, a) {
   const snap = v => Math.abs(v) < 1e-9 ? 0 : v;
-  const th = Math.PI - a.hdg;
+  const th = Math.PI - (typeof a.spawnHdg === 'number' ? a.spawnHdg : a.hdg);   // ONE-WAY-OUT: a one-way strip's start faces its open end
   const c = snap(CORE_MATH.cos(th)), s = snap(CORE_MATH.sin(th));
   const sp = a.spawn || [0, 0];
   for (let i = 0; i < sim.n; i++) {
@@ -30308,7 +30330,10 @@ function makePilot(sim, def, world, opts) {
     ap.shortFld = false;
     ap.budget = Math.max(ap.budget, routeBudget(from, to));
   };
-  ap.setRoute = (from, to) => setRoute0(from, landable(from, to));
+  // ONE-WAY-OUT (19 Dec): a start on a one-way strip's own spawn (its closed end, the nose to the open one: 27_premises spawnHdg) rolls
+  // with no taxi and no plan - the roll's direction is that nose, not the strip's heading (it read 19 m of runway ahead and gave up)
+  ap.setRoute = (from, to) => { setRoute0(from, landable(from, to));
+    if (from && typeof from.spawnHdg === 'number' && ap.phase === 'ROLL') setTakeoffDir([snap(CORE_MATH.cos(from.spawnHdg)), snap(CORE_MATH.sin(from.spawnHdg))]); };
   setRoute0(world ? world.aerodromes[0] : HOMEISH, world ? world.aerodromes[0] : HOMEISH);
   let holdN = 0, planN = 0;
   // G771: `opts.atHold` = the pose ap.lineupPose() gave, the aeroplane placed on it (placeAtLineup): DEPART
@@ -30508,6 +30533,10 @@ function makePilot(sim, def, world, opts) {
   // G2450: the room a turn on the spot asks from a strip's end - the half-span + 1.5 m (the wing sweeps round the CG),
   // 6 m at least (the tail's swing behind the mains)
   const pivRoom = () => Math.max(6, ((def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : 5) + 1.5);
+  // THE ORANGE POINT (19 Dec 2026, the user's drawing; 27_premises runwayHoldOf): where a one-way strip's own point is set, the turn's spot
+  // and the line-up are THERE - never further back toward the closed end, whatever the strip behind it would add (the user placed it: flat
+  // ground, clear of the tents). `t`: the take-off direction; the point counts only for a take-off from its end. Never under the wing's own room
+  const turnIn = (from, t) => { const own = from && from.holdIn > 0 && t && (t[0] * CORE_MATH.cos(from.hdg) + t[1] * CORE_MATH.sin(from.hdg) > 0 ? 0 : 1) === from.holdEnd; return own ? Math.max(pivRoom(), from.holdIn) : pivRoom(); };
   // G1943: THE HUMAN IN THE LOOP (a profile's skill; the expert never enters it) - the reaction's delay line on the
   // stick and pedals, the ham-fist's disturbance (an Ornstein-Uhlenbeck sequence, 0.3 s, from a fixed seed: every
   // flight of a profile is the same flight, the gates stay deterministic)
@@ -31797,7 +31826,7 @@ function makePilot(sim, def, world, opts) {
       // there (LINEUP's creep, then the pivot); a tricycle has its own set-up (LINEUP, G1949: 8 m short)
       ap.pivSpot = null;
       if (!trike && (nose[0] * t[0] + nose[1] * t[1]) < -0.2 && (tightS || runAhead < need)) {
-        const spot = pivRoom(), dEnd = sPos + from.len / 2;
+        const spot = turnIn(from, t), dEnd = sPos + from.len / 2;
         if (dEnd > spot + 3) ap.pivSpot = { x: from.x - t[0] * (from.len / 2 - spot), z: from.z - t[1] * (from.len / 2 - spot), spot, from: Math.round(dEnd) };
       }
       return 'LINEUP';
@@ -31812,7 +31841,7 @@ function makePilot(sim, def, world, opts) {
     // (STRIP-LANE 2: ...and on a rough strip; over 300 m it turns where the run it needs + 30 m is ahead, not at the end:
     // w7's 1020 m at a rough strip's walking pace would outlast the taxi's own clock)
     if (!trike && onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 && (nose[0] * t[0] + nose[1] * t[1]) > 0.2) {
-      const spot = pivRoom(), sEnd = tightS ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
+      const spot = turnIn(from, t), sEnd = tightS || spot > pivRoom() ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
       if (sPos - sEnd > spot + 3) {
         ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true;
         ap.taxiTgt = [from.x + t[0] * sEnd, from.z + t[1] * sEnd];
@@ -31911,7 +31940,7 @@ function makePilot(sim, def, world, opts) {
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
       const topQ = (q, how, tD) => {
         if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
-          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
+          const spot = turnIn(from, tD), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
           if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
@@ -34091,7 +34120,7 @@ function makePilot(sim, def, world, opts) {
               const kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
               const needW = 0.85 * toRun * clamp(((vr0 - hw) / vr0) ** 2, 0.3, 4) * kS;
               // the run it will have: a taildragger on a strip under 300 m backtracks to the end first (below) - the strip behind it too
-              const behS = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + (fr.len || 0) / 2, spS = pivRoom();
+              const behS = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + (fr.len || 0) / 2, spS = turnIn(fr, tD);
               const runS = left + ((!trike && (fr.len || 1100) < 300 && behS - spS >= 20) ? behS - spS : 0);
               // (only a TAILWIND makes it a no-go here: in calm air or into wind the roll's own call judges, as before -
               // the sheet's run is a chart's, conservative against the roll it measures: GATE LINEUP's East Point skip)
@@ -34136,7 +34165,7 @@ function makePilot(sim, def, world, opts) {
           // on a strip this narrow (TAXI's pivot is a taildragger's): its hold stays the graph's - OWED
           if (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
               (ap.route.from.len || 1100) < 300 && ap.takeoffDir) {
-            const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
+            const fr = ap.route.from, tD = ap.takeoffDir, spot = turnIn(fr, tD);
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
             const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
             if ((fitTO > left || fr.altiport) && behind - spot >= (fr.altiport ? 8 : 20)) {
@@ -73613,7 +73642,9 @@ function storyFinalPose(a, o) {
   o = o || {};
   const d = o.d || 3000, gs = o.gs || 0.06, V = o.V || 22, floor = o.floor || 60, sg = o.way === -1 ? -1 : 1;
   const ux = sg * CORE_MATH.cos(a.hdg), uz = sg * CORE_MATH.sin(a.hdg);
-  const sp0 = a.spawn || [a.x || 0, a.z || 0], elev = +a.elev || 0;
+  // ONE-WAY-OUT (19 Dec): a one-way strip's start stands at its closed end (spawnHdg); the aim is still measured from the station 35 m in from end 0
+  const sp0 = typeof a.spawnHdg === 'number' && a.len > 0 ? [a.x - CORE_MATH.cos(a.hdg) * (a.len / 2 - 35), a.z - CORE_MATH.sin(a.hdg) * (a.len / 2 - 35)]
+    : a.spawn || [a.x || 0, a.z || 0], elev = +a.elev || 0;
   const sp = sg > 0 ? sp0 : [2 * (a.x || 0) - sp0[0], 2 * (a.z || 0) - sp0[1]];
   const ax = sp[0] + 60 * ux, az = sp[1] + 60 * uz;            // the aim point, 60 m in from the landing end
   const x = ax - d * ux, z = az - d * uz;
