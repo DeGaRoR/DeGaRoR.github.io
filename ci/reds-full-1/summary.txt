@@ -73,10 +73,10 @@ LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build
   BIOME            NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
   CLIMATE          PASS       line 06: GATE CLIMATE: PASS
   CREWLOAD         NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
-  FIN              NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  FIN              PASS       line 06: GATE FIN: PASS
   ENGMESH          NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
   BATTPLACE        PASS       line 06: GATE BATTPLACE: PASS
-  CLIP             NO VERDICT line 06: - NO GATE LINE in the line (table row: none: CUT, THROW, OOM or not printed) REASON no GATE line printed
+  CLIP             PASS       line 06: GATE CLIP: PASS
   PANELGEAR        NOT RUN YET (line 07)
   HEADING          NOT RUN YET (line 07)
   MATLIB           NOT RUN YET (line 07)
@@ -146,4 +146,4 @@ LINE 06/26 start 19:09:11, from flyDiy/: node tools/run_gates_long.js --no-build
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 45 / FAIL 3 / NO VERDICT 10 (DERIVED counted per aeroplane)
+SO FAR: PASS 47 / FAIL 3 / NO VERDICT 8 (DERIVED counted per aeroplane)
