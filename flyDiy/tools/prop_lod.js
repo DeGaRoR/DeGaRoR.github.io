@@ -351,6 +351,74 @@ function packParts(name, M, idx) {
 }
 
 // ---------------------------------------------------------------------------
+// THE PLAIN LEVEL (POLE-FAR, 19 Dec 2026; the AFB inventory of WS-389): the power poles' last level. The collapse cannot take
+// a pole under ~1 600 triangles: its fittings are ~400 separate little solids (bolts, insulator skirts), each stuck at a handful
+// of triangles, and 1.35 M of the AFB's 8 M triangles in a view were poles past 60 m. This level is BUILT instead, from the
+// full prop's own connected pieces: the pole a six-sided taper, every piece big enough to be seen (`min` m^2 of skin, `long` m)
+// its own box (its long sides only, the ends where it is thick), a piece of a few triangles kept as it is, the rest (bolts) left out.
+// Every corner wears the uv of the nearest vertex of the piece on that side, so the picture stays the delivered map; same
+// materials, same parts, same distance: no draw more.
+// ---------------------------------------------------------------------------
+const PLAIN = { pole_a: { pole: 'modular_electricity_poles' }, pole_b: { pole: 'modular_electricity_poles' }, pole_c: { pole: 'modular_electricity_poles' } };
+const PLAIN_LAW = { min: 0.02, long: 0.152, keep: 12, sides: 6, thick: 0.1, round: 0.2, flat: 0.03 };
+const PLAIN_FAT = 1.04;   // a six-sided prism on the corners of a circle is a little thin seen from the side: its mean outline is the circle's
+function plainMesh(M, bb, isPole, law) {
+  const L = law || PLAIN_LAW, sc = [0, 1, 2].map(a => (bb[a + 3] - bb[a]) / 65535);
+  const at = v => [0, 1, 2].map(a => bb[a] + (M.pos[v * 3 + a] + 32768) * sc[a]);
+  const pos = [], nrm = [], uv = [], idx = [];
+  const put = (p, n, t) => { for (let a = 0; a < 3; a++) pos.push(Math.max(-32768, Math.min(32767, Math.round((p[a] - bb[a]) / sc[a] - 32768)))); const l = Math.hypot(n[0], n[1], n[2]) || 1; for (let a = 0; a < 3; a++) nrm.push(Math.round(n[a] / l * 127)); uv.push(t[0], t[1]); return pos.length / 3 - 1; };
+  // the connected pieces (over positions)
+  const par = new Map(), find = a => { while (par.get(a) !== a) { par.set(a, par.get(par.get(a))); a = par.get(a); } return a; };
+  const id = v => M.pos[v * 3] + ',' + M.pos[v * 3 + 1] + ',' + M.pos[v * 3 + 2];
+  const ids = []; for (let v = 0; v < M.nv; v++) { const k = id(v); ids.push(k); if (!par.has(k)) par.set(k, k); }
+  for (let t = 0; t < M.nt; t++) { const a = find(ids[M.idx[t * 3]]); par.set(find(ids[M.idx[t * 3 + 1]]), a); par.set(find(ids[M.idx[t * 3 + 2]]), a); }
+  const pieces = new Map();
+  for (let t = 0; t < M.nt; t++) {
+    const k = find(ids[M.idx[t * 3]]); let c = pieces.get(k);
+    if (!c) pieces.set(k, c = { tris: [], verts: new Set(), lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9], area: 0 });
+    const T = [0, 1, 2].map(q => M.idx[t * 3 + q]), P = T.map(at); c.tris.push(T);
+    P.forEach((p, q) => { c.verts.add(T[q]); for (let a = 0; a < 3; a++) { c.lo[a] = Math.min(c.lo[a], p[a]); c.hi[a] = Math.max(c.hi[a], p[a]); } });
+    const u = P[1].map((x, a) => x - P[0][a]), w = P[2].map((x, a) => x - P[0][a]);
+    c.area += 0.5 * Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]);
+  }
+  // the uv at a corner of a face looking along n: the piece's nearest vertex whose own normal looks that way
+  const uvAt = (c, p, n) => { let b = -1, bd = Infinity; for (const v of c.verts) { const q = at(v), f = (M.nrm[v * 3] * n[0] + M.nrm[v * 3 + 1] * n[1] + M.nrm[v * 3 + 2] * n[2]) / 127, d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) + (f > 0.5 ? 0 : 5); if (d < bd) { bd = d; b = v; } } return [M.uv[b * 2], M.uv[b * 2 + 1]]; };
+  const quad = (c, P, N, n) => { const t = P.map(p => uvAt(c, p, n)), v = P.map((p, i) => put(p, N[i], t[i])); idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
+  // a prism up the y axis: k sides round the piece's own outline at its foot and its head, smooth, capped on top
+  const prism = (c, k) => {
+    const ring = y0 => { let lo = [1e9, 1e9], hi = [-1e9, -1e9]; for (const v of c.verts) { const p = at(v); if (Math.abs(p[1] - y0) > 0.15 * (c.hi[1] - c.lo[1])) continue; lo = [Math.min(lo[0], p[0]), Math.min(lo[1], p[2])]; hi = [Math.max(hi[0], p[0]), Math.max(hi[1], p[2])]; } return { x: (lo[0] + hi[0]) / 2, z: (lo[1] + hi[1]) / 2, rx: PLAIN_FAT * (hi[0] - lo[0]) / 2, rz: PLAIN_FAT * (hi[1] - lo[1]) / 2 }; };
+    const F = ring(c.lo[1]), H = ring(c.hi[1]), dir = i => [Math.cos(i / k * 2 * Math.PI), Math.sin(i / k * 2 * Math.PI)];
+    const on = (R, y, i) => { const d = dir(i); return [R.x + d[0] * R.rx, y, R.z + d[1] * R.rz]; };
+    for (let i = 0; i < k; i++) { const a = dir(i), b = dir(i + 1), m = dir(i + 0.5); quad(c, [on(F, c.lo[1], i), on(H, c.hi[1], i), on(H, c.hi[1], i + 1), on(F, c.lo[1], i + 1)], [[a[0], 0, a[1]], [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 0, b[1]]], [m[0], 0, m[1]]); }
+    const t = uvAt(c, [H.x, c.hi[1], H.z], [0, 1, 0]), v = []; for (let i = 0; i < k; i++) v.push(put(on(H, c.hi[1], i), [0, 1, 0], t)); for (let i = 1; i < k - 1; i++) idx.push(v[0], v[i + 1], v[i]);
+  };
+  // a box: its sides along the longest axis, its two ends only when they are thick enough to be seen
+  const box = c => {
+    const s = [0, 1, 2].map(a => c.hi[a] - c.lo[a]), long = s.indexOf(Math.max(...s));
+    for (let a = 0; a < 3; a++) { if (a === long && Math.min(s[(a + 1) % 3], s[(a + 2) % 3]) < L.thick) continue;
+      const b = (a + 1) % 3, d = (a + 2) % 3;
+      for (const sg of [1, -1]) { const n = [0, 0, 0]; n[a] = sg; const p = (x, y) => { const q = [0, 0, 0]; q[a] = sg > 0 ? c.hi[a] : c.lo[a]; q[b] = x ? c.hi[b] : c.lo[b]; q[d] = y ? c.hi[d] : c.lo[d]; return q; };
+        quad(c, sg > 0 ? [p(0, 0), p(1, 0), p(1, 1), p(0, 1)] : [p(0, 0), p(0, 1), p(1, 1), p(1, 0)], [n, n, n, n], n); } }
+  };
+  // a slanting flat strut (the crossarms' braces): one strip down its own slope, as wide as its skin says, seen from both faces
+  const strip = (c, th) => {
+    const b = (th + 1) % 3, d = (th + 2) % 3, m = [(c.lo[b] + c.hi[b]) / 2, (c.lo[d] + c.hi[d]) / 2]; let up = 0; for (const v of c.verts) { const p = at(v); up += (p[b] - m[0]) * (p[d] - m[1]); }
+    const A = [c.lo[b], up > 0 ? c.lo[d] : c.hi[d]], B = [c.hi[b], up > 0 ? c.hi[d] : c.lo[d]], l = Math.hypot(B[0] - A[0], B[1] - A[1]), w = Math.min(0.3 * l, c.area / 2 / l) / 2, e = [-(B[1] - A[1]) / l * w, (B[0] - A[0]) / l * w], y = (c.lo[th] + c.hi[th]) / 2, n = [0, 0, 0]; n[th] = 1;
+    const p = (Q, g) => { const q = [0, 0, 0]; q[th] = y; q[b] = Math.max(c.lo[b], Math.min(c.hi[b], Q[0] + g * e[0])); q[d] = Math.max(c.lo[d], Math.min(c.hi[d], Q[1] + g * e[1])); return q; };
+    quad(c, [p(A, -1), p(B, -1), p(B, 1), p(A, 1)], [n, n, n, n], n);
+  };
+  for (const c of [...pieces.values()].sort((a, b) => b.area - a.area)) {
+    const s = [0, 1, 2].map(a => c.hi[a] - c.lo[a]);
+    if (isPole) { prism(c, L.sides); continue; }
+    if (c.area < L.min || Math.max(...s) < L.long) continue;
+    if (c.tris.length <= L.keep) { for (const T of c.tris) idx.push(...T.map(v => put(at(v), [M.nrm[v * 3], M.nrm[v * 3 + 1], M.nrm[v * 3 + 2]], [M.uv[v * 2], M.uv[v * 2 + 1]]))); continue; }
+    const th = s.indexOf(Math.min(...s)); if (s[th] < L.flat && s[(th + 1) % 3] > 0.15 && s[(th + 2) % 3] > 0.15) { strip(c, th); continue; }
+    if (s[1] > 0.3 && s[0] > L.round && s[2] > L.round) prism(c, L.sides); else box(c);   // (the transformer's can is round)
+  }
+  return { nv: pos.length / 3, nt: idx.length / 3, pos: Int16Array.from(pos), nrm: Int8Array.from(nrm), uv: Float32Array.from(uv), idx: Uint32Array.from(idx) };
+}
+
+// ---------------------------------------------------------------------------
 function main(argv) {
   const report = argv.includes('--report');
   const ki = argv.indexOf('--kit');
@@ -382,7 +450,9 @@ function main(argv) {
       const t0 = Date.now();
       const parts = [], next = new Map();
       let nt = 0, note = [];
+      const plain = PLAIN[key] && li === levels.length - 1 ? PLAIN[key] : null;
       for (const [mat, M] of meshes) {
+        if (plain) { const Q = plainMesh(M, prop.bb, mat === plain.pole); next.set(mat, Q); for (const p of packParts(mat, Q, Q.idx)) parts.push(p); nt += Q.nt; continue; }
         const want = Math.max(MIN_TRIS, Math.round(target * M.nt / total));
         const src = prev ? prev.get(mat) : M;
         const D = decimate(src, prop.bb, want);
@@ -441,4 +511,4 @@ function main(argv) {
 }
 
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { decimate, mergeParts, packParts, readPart, LEVELS, levelsFor, KITS, BASE };
+module.exports = { decimate, mergeParts, packParts, readPart, LEVELS, levelsFor, KITS, BASE, PLAIN, plainMesh };
