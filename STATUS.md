@@ -1,6 +1,6 @@
-2026-12-19T22:50:56Z
-RUNNING: engunits-ab-3-a since 22:43:08Z (ref bb057c455; build be3760d03058, exit 0, not committed). PUSH 1 UP (c193fbef8, after self): 'SELF: PASS, the same plane twice is identical and 1 mm shows'. PUSH 2 UP (627de8e2a, after ab): 'ab exit 1'; ab.log last lines: 'DIFF  layout pylon on the fuselage  spec def cool' / 'DIFF  layout rear fuselage stubs  spec def cool' / 'AB: 47 of 49 identical (36 official planes + 13 engine layouts); NOT: layout pylon on the fuselage, layout rear fuselage stubs'. Now cool_head, cool_base, engunits, mountmatch
-QUEUE PLACES: 1 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 2 reds-40-1 (CASE A, 1bb4c5303) / 3 a0-small3-2 (b 312990b1d, built) / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master / 7 ws365-4 / 8 points36-2
+2026-12-19T22:56:00Z
+RUNNING: a0-warm-1 b4 liftctl since 22:55Z (LINKFRAME --part=liftctl on L 2fadc76e0; then night, oldctl, then b5 L ROUNDTRIP,FRAMECOST)
+QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 (b 312990b1d, built) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -45,3 +45,4 @@ afb0220-gates-3 DONE 20:44Z: master TERRAINMATCH/PREMRASTER/PREMCOOK FAIL, SCENE
 a0-fw-1 CANCELLED ~21:5xZ by A0 Assist before it started (replaced by a0-water-1)
 a0-water-1 DONE 22:01Z: FRAMECOST FAIL (16) on b 0616e7929 and m 87f68efbb, same 16 rows, same numbers
 a0-fog2-1 DONE 22:43Z (STOPPED after batch 1 by A0 Assist): CLOUD PASS, CLOUDSOFT PASS (SwiftShader) on d2faaceb3
+engunits-ab-3-a DONE 22:55Z (Livery, moved to front by A0): build exit 0; self PASS; ab exit 1, 47/49 identical, DIFF layout pylon on the fuselage + rear fuselage stubs; COOL x2, ENGUNITS, MOUNTMATCH PASS
