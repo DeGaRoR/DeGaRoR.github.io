@@ -8,6 +8,7 @@ LINE 03/26 start 19:07:13, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 03 exit 1, 3 s | 13 GATE lines
 LINE 04/26 start 19:07:18, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,SINKVIS,GROUNDLIB,STRUT,BUGPILL,MIRROWN,DUST,TREE,WEATHER
 LINE 04 exit 0, 24 s | 14 GATE lines
+LINE 05/26 start 19:07:45, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOOKS,BLDLIGHT,UPDATE,LAKEBED,PARTS,CGBAND,QSPARITY,RWYKIT,WORLDRENDER,STARTCHOOSER,GAMEPREM,WETFX,INTROSCENE,SCENEDETAIL
 
 # one row per gate: its verdict (the table row), every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: BUILT     PASS     4.0 s
@@ -41,20 +42,22 @@ LINE 04 exit 0, 24 s | 14 GATE lines
   DUST             PASS       line 04: DUST      PASS     6.5 s
   TREE             PASS       line 04: TREE      PASS     4.6 s
   WEATHER          PASS       line 04: WEATHER   PASS    11.0 s
-  LOOKS            NOT RUN YET (line 05)
-  BLDLIGHT         NOT RUN YET (line 05)
-  UPDATE           NOT RUN YET (line 05)
-  LAKEBED          NOT RUN YET (line 05)
-  PARTS            NOT RUN YET (line 05)
-  CGBAND           NOT RUN YET (line 05)
-  QSPARITY         NOT RUN YET (line 05)
-  RWYKIT           NOT RUN YET (line 05)
-  WORLDRENDER      NOT RUN YET (line 05)
-  STARTCHOOSER     NOT RUN YET (line 05)
-  GAMEPREM         NOT RUN YET (line 05)
-  WETFX            NOT RUN YET (line 05)
-  INTROSCENE       NOT RUN YET (line 05)
-  SCENEDETAIL      NOT RUN YET (line 05)
+  LOOKS            NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  BLDLIGHT         NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  UPDATE           NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  LAKEBED          NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  PARTS            NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+        FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+        FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+  CGBAND           NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  QSPARITY         NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  RWYKIT           NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  WORLDRENDER      NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  STARTCHOOSER     NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  GAMEPREM         NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  WETFX            NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  INTROSCENE       NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
+  SCENEDETAIL      NO VERDICT line 05: - NO VERDICT in the line (no table row: CUT, THROW, OOM or not printed)
   POSTFX           NOT RUN YET (line 06)
   STRESS           NOT RUN YET (line 06)
   BACKGUARD        NOT RUN YET (line 06)
@@ -138,4 +141,4 @@ LINE 04 exit 0, 24 s | 14 GATE lines
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 28 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 28 / FAIL 2 / NO VERDICT 14 (DERIVED counted per aeroplane)
