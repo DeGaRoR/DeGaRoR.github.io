@@ -1,0 +1,14 @@
+job a0-water-1 @ 0616e7929e7acd4bb44a088f621c3ee6d5355826 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-water-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=0616e7929 (claude/a0-water, sources: build run here, not committed); m=87f68efbb (origin/master, built, no build).
+build: build 8be902c9de5f (start 2026-12-19T21:51:41Z, end 2026-12-19T21:51:44Z rc=0); not committed. m: no build.
+
+== l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T21:51:41Z | end 2026-12-19T21:51:44Z rc=0
+the gates' own lines:
+      NONE
+
+==== l0_build ====
+(no gate sections: probe output, see the log)
+

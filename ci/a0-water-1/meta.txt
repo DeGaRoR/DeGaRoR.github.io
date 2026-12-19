@@ -1,0 +1,12 @@
+job: a0-water-1
+sha: 0616e7929e7acd4bb44a088f621c3ee6d5355826 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[l0_build]
+start 2026-12-19T21:51:41Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-19T21:51:44Z rc=0
+
+[build]
+build: build 8be902c9de5f (start 2026-12-19T21:51:41Z, end 2026-12-19T21:51:44Z rc=0); not committed. m: no build.
