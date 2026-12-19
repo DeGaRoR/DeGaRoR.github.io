@@ -1,0 +1,8 @@
+census exit 0
+-rw-r--r-- 1 root root  22065 Dec 19 18:50 afbinv_gamer.err
+-rw-r--r-- 1 root root 234392 Dec 19 18:50 afbinv_gamer.json
+  "blocks": 345,
+  "sunk": 336884,
+  "sinkDeep": 0
+ }
+}
