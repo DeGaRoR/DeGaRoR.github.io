@@ -1,3 +1,4 @@
+engunits-ab-3-a DONE: build exit 0; self PASS; ab 47 of 49 identical (DIFF: layout pylon on the fuselage, layout rear fuselage stubs); COOL PASS (head and base), ENGUNITS PASS, MOUNTMATCH PASS.
 job engunits-ab-3-a @ bb057c455f8b04669ed1e0a9cebc6a663f144187 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -31,3 +32,4 @@ the gates' own lines:
 ==== l1_run ====
 (no gate sections: probe output, see the log)
 
+engunits-ab-3-a DONE
