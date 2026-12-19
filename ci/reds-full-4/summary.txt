@@ -145,7 +145,13 @@ line 11 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
   TAKEOFF              GATE TAKEOFF: FAIL
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-line 12: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+line 12 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+  FLIGHTSCRIPT         GATE FLIGHTSCRIPT: PASS
+  PROPCLEAR            GATE PROPCLEAR: PASS
+  ULTRALIGHT           GATE ULTRALIGHT: PASS
+  WINGFLEX             GATE WINGFLEX: FAIL (1)
+      FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
 line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
 line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
 line 15: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
@@ -158,4 +164,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 11 of 24; gates so far: PASS 97 / FAIL 8 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 12 of 24; gates so far: PASS 100 / FAIL 9 / NO VERDICT 0 (DERIVED rows listed apart)
