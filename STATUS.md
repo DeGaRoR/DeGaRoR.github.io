@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-19T21:52:13Z
-RUNNING: reds-full-4 since 18:12Z (line 18 of 24 since 21:38Z; light lane closed)
+2026-12-19T21:52:15Z
+RUNNING: reds-full-4 since 18:12Z (line 19 of 24 since 21:52Z; light lane closed)
 QUEUE PLACES: 1 reds-full-4 (A0 REDS, ordered by A0 Integration 19 Dec: 123 gates on 94d5db388, about 10 h, alone, light lane closed; STARTED 2026-12-19T18:12Z; SKIPPED-BROWSER so far: PHONETAP; the page rig refuses this machine's software GPU (SwiftShader), there is no real GPU here) / 2 pilot-nine-w1 + pilot-nine-w3 (* Pilot; one build, side by side, after reds-full-4) (only an a0- job may go between two lines of reds-full-4)
 LIGHT: CLOSED for reds-full-4 (nothing beside it); nothing queued
 
