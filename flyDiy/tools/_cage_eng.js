@@ -1656,12 +1656,17 @@ function rodAxis(P, FS) {
 // it again (G2880) - superseded, their propeller check stands down
 // ENGUNITS E2: what a new engine's starting place is worked out from (_cage_parts.js nextStation, kindWhyNot): the wing's
 // semispan, the disc's radius, the body's half-width at the wing, metres; whether there is a wing, and an aft bulkhead
+// (a fin engine is hung on the one centreline fin's own truss, 61_gen_frame: twin booms and a V-tail have none)
+const finForEngine = P => !+P.boomTwin && !(+P.stCant >= 20);
 window.CAGE_UNIT_ENV = P => {
   const W0 = window.CAGE_WING, W = W0 && W0.planes ? W0.planes[W0.upper] || W0 : W0, AF = window.CAGE_GEAR && window.CAGE_GEAR.AF;
   let half = 0.55;
   try { let e = null; for (let k = 0; W && W.leAt && !e && k <= 40; k++) e = W.leAt(0.05 * k);
     if (e && AF) { const s = AF.surf(Math.min(AF.z1 - 1e-3, Math.max(AF.z0 + 1e-3, e.z)), Math.PI / 2); if (s && isFinite(s[0])) half = Math.abs(s[0]); } } catch (e) {}
-  return { semi: (W && W.semi) || 5, R: 0.5 * Math.max(0.2, +P.cw_propD || 1.5), half, wing: !!(W && W.leAt && (P.wingOn == null || +P.wingOn)),
+  // (the blades' distance ahead of the mount's face, off the engine drawn now; the booms' outer face)
+  const U = window.CAGE_ENG && window.CAGE_ENG.units && window.CAGE_ENG.units[0], TB = window.CAGE_BOOMS;
+  const len = U && U.propAt && isFinite(U.faceZ) ? Math.abs(U.propAt[2] - U.faceZ) : 0.9;
+  return { len, boom: TB && +P.boomTwin ? TB.x + (TB.r0 || 0.1) : 0, fin: finForEngine(P), semi: (W && W.semi) || 5, R: 0.5 * Math.max(0.2, +P.cw_propD || 1.5), half, wing: !!(W && W.leAt && (P.wingOn == null || +P.wingOn)),
            aft: !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P))) };
 };
 function engPlace(ctx, prev) {
@@ -1693,15 +1698,16 @@ function engPlace(ctx, prev) {
   // (ENGUNITS E2: in a free list every engine's mount rows are its unit's: PK(u), P itself otherwise)
   const FREE = !!(PTU && PTU.unitsFree && PTU.unitsFree(P)), PKS = [];
   const PK = u => { const i = (u && u.unit) || 0; return FREE ? PKS[i] || (PKS[i] = PTU.unitP(P, i)) : P; };
-  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).map(u => (u.src || {}).mount) : [mountK];
+  // (a free list says why for the engines it could not draw, not for its first ones)
+  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).filter((u, i) => !FREE || !units.some(f => (f.unit || 0) === i)).map(u => (u.src || {}).mount) : [mountK];
   const aftFace = !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P)));
   const whyLost = srcM.includes(1) && (srcM.length === 1 || !aftFace)
       ? (aftFace ? 'no aft bulkhead face' : 'an aft engine needs the pod to end at the aft bulkhead (Rod & pod, or twin booms)')
     : srcM.includes(2) ? ([0, 3].includes(Math.round(P.wgPos || 0)) ? 'no wing to sit on' : 'the over-the-wing mount needs a HIGH wing (or a parasol)')
     : srcM.includes(3) ? 'no wing to hang the nacelles on'
-    : srcM.includes(8) ? 'no fin to stand on'
+    : srcM.includes(8) ? (FREE && !finForEngine(P) ? 'the engine needs one fin on the centreline' : 'no fin to stand on')
     : 'no engine face on this body';
-  if (units.length < want) window.CAGE_ENG_LOST = { mount: mountK, want, got: units.length, why: whyLost };
+  if (units.length < want) window.CAGE_ENG_LOST = Object.assign({ mount: mountK, want, got: units.length, why: whyLost }, FREE ? { free: 1 } : {});
   if (!units.length) {
     if (stat) stat.textContent += '  ·  engine: ' + whyLost;
     return null;
@@ -2102,6 +2108,19 @@ function engPlace(ctx, prev) {
       if (RA && isFinite(u.faceZ)) {
         const miss = Math.abs(hy - RA.y(u.faceZ - hz)) - R - RA.r;
         if (miss < 0) why.push('through the rod boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
+      }
+      // ENGUNITS E2: engines placed one by one: a disc turning in another's plane within its reach (a list's presets keep
+      // their own stations, checked by their gates)
+      // ...and one turning through a twin boom (its tube from the wing to its tail end)
+      const TB = FREE && +P.boomTwin ? window.CAGE_BOOMS : null;
+      if (TB && hz < TB.zRoot && hz > TB.zTip) {
+        const by = TB.y + Math.tan((TB.incl || 0)) * (TB.zRoot - hz), miss = Math.hypot(Math.abs(hx) - TB.x, hy - by) - R - (TB.r0 || 0.1);
+        if (miss < 0) why.push('through the tail boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
+      }
+      if (FREE) for (const v of unitOut) {
+        if (v === u || !v.prop) continue;
+        const [x2, y2, z2] = v.prop.hub, d = Math.hypot(hx - x2, hy - y2);
+        if (Math.abs(hz - z2) < 0.15 && d < R + v.prop.R) { why.push('through another propeller (' + Math.round(1000 * (R + v.prop.R - d)) + ' mm too close)'); break; }
       }
       u.propFit = { ok: !why.length, why, R, hub: u.prop.hub, wingHits, bodyHits, n };
       if (why.length) {

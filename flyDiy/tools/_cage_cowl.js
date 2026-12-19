@@ -659,6 +659,7 @@ function mountFaces(mesh, FS, P) {
   // drawn fin: CAGE_FIN's mesh, cage units x FS); the plate a hand ahead of the edge, the engine forward of it. A first
   // cut: the bare engine on its mount, no cowl (the user: "don't bother with the cowls at this stage")
   if (mount === 8) {
+    if (P.unitKind === 'fin' && (+P.boomTwin || +P.stCant >= 20)) return [];   // (ENGUNITS E2: no centreline fin to hang it on; the engine layer says so)
     const CF = window.CAGE_FIN, V = CF && CF.mesh && CF.mesh.V;
     if (!V || !V.length) return [];
     let y0 = Infinity, y1 = -Infinity;

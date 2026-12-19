@@ -1592,6 +1592,7 @@ const hasUnit = (P, i) => P['eu' + (i + 1) + '_kind'] != null;
 // what each kind can be: nose, back and fin never mirrored, a wing always; the pylons either (the user, 15 Dec)
 const kindMirror = k => k === 'wing' ? [true] : k === 'pylonBody' || k === 'pylonWing' ? [false, true] : [false];
 const kindStacks = k => k === 'nose' || k === 'fin' ? ['pull'] : k === 'back' ? ['push'] : ['pull', 'push', 'both'];
+const kindStart = k => k === 'pylonBody' ? 'push' : kindStacks(k)[0];       // (behind the wing: it pushes, the Icon's)
 function freeUnit(P, i) {
   const at = r => P['eu' + (i + 1) + '_' + r], place = r => { const v = at(r); return v == null ? P[r] : v; };
   const kind = UNIT_KINDS[Math.round(+at('kind') || 0)] || 'nose', mir = kindMirror(kind), st = kindStacks(kind);
@@ -1716,17 +1717,20 @@ function unitsReconcile(P) {
   return false;
 }
 // the next free station (of the semispan) outboard of what hangs on the wing, its disc clear by 0.10 m; null = no room left
+// (`aft`: a disc turns behind the wing: on twin booms it stands outboard of them, env.boom their outer face)
 const UNIT_GAP = 0.10, UNIT_TIP = 0.95;
-function nextStation(P, env, skip) {
+function nextStation(P, env, skip, aft) {
   const E = env || {}, semi = E.semi || 5, R = E.R || 0.9, half = E.half || 0.5;
-  let x = half + R + UNIT_GAP;
+  let x = Math.max(half, aft && E.boom > 0 ? E.boom : 0) + R + UNIT_GAP;
   engUnitsOf(P).forEach((u, i) => { if (i !== skip && u.mirror && u.at && u.kind !== 'pylonBody') x = Math.max(x, u.at[u.at.length - 1] * semi + 2 * R + UNIT_GAP); });
   return x <= UNIT_TIP * semi ? Math.max(0.15, Math.round(100 * x / semi) / 100) : null;
 }
 // a unit's rows when it is added, or made another kind: the boat lab's starting placements
 function kindRows(kind, P, env, skip) {
+  // (a pylon's engine stands its disc's radius over what carries it, so the blades clear it: the boat lab's finding by hand)
+  const E = env || {}, hP = Math.round(100 * Math.max(0.45, Math.min(1.5, (E.R || 0.9) + 0.12))) / 100;
   const o = { engBlockZ: 0, engBlockY: 0, engTilt: 0, engRotate: 0, engNacOver: 0, engNacLift: kind === 'pylonWing' ? 0.30 : 0, engSparMount: 0,
-              engPylonH: 0.45, engPylonAft: 0.15, engPylonFwd: 0, engPylonForm: kind === 'pylonBody' || kind === 'pylonWing' ? 1 : 0, engPylonFair: 2, engPylonTube: 0,
+              engPylonH: hP, engPylonAft: 0.15, engPylonFwd: 0, engPylonForm: kind === 'pylonBody' || kind === 'pylonWing' ? 1 : 0, engPylonFair: 2, engPylonTube: 0,
               engFinAt: 0.55, engFinFwd: 0.30 };
   if (kind === 'wing' || kind === 'pylonWing') { const at = nextStation(P, env, skip); o.engNacAt = at == null ? 0.35 : at; o.engNacAt2 = Math.min(0.9, (at || 0.35) + 0.3); }
   return o;
@@ -1748,6 +1752,7 @@ function nextKind(P, env) {
 // why a kind cannot be picked for unit i (null = it can): one engine per end of the body, one on the fin
 function kindWhyNot(P, i, kind, env) {
   if (['nose', 'back', 'fin'].includes(kind) && engUnitsOf(P).some((u, k) => k !== i && u.kind === kind)) return 'there is already one';
+  if (kind === 'fin' && env && env.fin === false) return 'the engine needs one fin on the centreline';
   if (kind === 'back' && env && env.aft === false) return 'the body must end at the aft bulkhead (Rod & pod, or twin booms)';
   if ((kind === 'wing' || kind === 'pylonWing') && env && env.wing === false) return 'no wing';
   return null;
@@ -1760,7 +1765,7 @@ function unitAdd(P, env, pod, kind) {
   for (const k of unitKeys(P, n)) delete P[k];                              // (keys a dropped unit left)
   const rows = kindRows(kind, P, env);
   P[unitKey(n, 'kind')] = UNIT_KINDS.indexOf(kind); P[unitKey(n, 'mirror')] = kindMirror(kind)[0] ? 1 : 0;
-  P[unitKey(n, 'stack')] = UNIT_STACKS.indexOf(kindStacks(kind)[0]); P[unitKey(n, 'count')] = 1;
+  P[unitKey(n, 'stack')] = UNIT_STACKS.indexOf(kindStart(kind)); P[unitKey(n, 'count')] = 1;
   for (const r in rows) P[unitKey(n, r)] = rows[r];
   P.engMount = freeMount(P);
   seedLook(P, n, pod);
@@ -1803,12 +1808,20 @@ function unitSet(P, i, what, v, env, pod) {
     const was = engUnitsOf(P)[i], rows = kindRows(v, P, env, i);
     P[unitKey(i, 'kind')] = UNIT_KINDS.indexOf(v); P[unitKey(i, 'count')] = 1;
     const st = kindStacks(v), mi = kindMirror(v);
-    if (!st.includes(was.stack)) P[unitKey(i, 'stack')] = UNIT_STACKS.indexOf(st[0]);
+    if (!st.includes(was.stack) || v === 'pylonBody') P[unitKey(i, 'stack')] = UNIT_STACKS.indexOf(kindStart(v));
     if (!mi.includes(was.mirror)) P[unitKey(i, 'mirror')] = mi[0] ? 1 : 0;
     for (const r in rows) P[unitKey(i, r)] = rows[r];
     P.engMount = freeMount(P);
     if (i > 0 && unitOffBody(engUnitsOf(P)[i]) !== unitOffBody(was)) { unitOwn(P, i, false); seedLook(P, i, pod); }
   } else P[unitKey(i, what)] = what === 'stack' ? UNIT_STACKS.indexOf(v) : what === 'mirror' ? (v ? 1 : 0) : Math.max(1, Math.min(5, Math.round(+v || 1)));
+  if (what === 'stack' && v !== 'push' && engUnitsOf(P)[i].kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
+    const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + 0.15)) / 100;
+    if (!(+P[unitKey(i, 'engPylonAft')] >= need)) P[unitKey(i, 'engPylonAft')] = need;
+  }
+  if (what === 'stack' && v !== 'pull' && env && env.boom > 0 && engUnitsOf(P)[i].kind === 'wing') {
+    const x = (env.boom + (env.R || 0.9) + UNIT_GAP) / (env.semi || 5);
+    if (!(+P[unitKey(i, 'engNacAt')] >= x)) P[unitKey(i, 'engNacAt')] = Math.min(0.9, Math.ceil(100 * x) / 100);
+  }
   if (what === 'count' && +v > 1) {                                          // (the side's engines spaced from the disc, within the wing)
     const E = env || {}, a = +P[unitKey(i, 'engNacAt')] || 0.35;
     P[unitKey(i, 'engNacAt2')] = Math.min(0.9, Math.round(100 * (a + (v - 1) * (2 * (E.R || 0.9) + UNIT_GAP) / (E.semi || 5))) / 100);

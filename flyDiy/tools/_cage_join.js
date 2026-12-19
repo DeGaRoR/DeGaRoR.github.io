@@ -1904,7 +1904,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         const EL = window.CAGE_ENG_LOST;
         if (EL && EL.got < EL.want)
           ERRS.push('engine: ' + (EL.want - EL.got) + ' of ' + EL.want + ' not drawn — ' + EL.why +
-                    '; it flies where nothing is drawn');
+                    (EL.free ? '; it is not flown' : '; it flies where nothing is drawn'));
         const CE = window.CAGE_ENG;
         if (CE && Array.isArray(CE.units) && CE.units.length) {
           M.engUnits = CE.units.map(u =>
