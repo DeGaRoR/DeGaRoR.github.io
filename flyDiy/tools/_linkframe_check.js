@@ -49,6 +49,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const ONE = process.argv.includes('--one');
 const XQ = (process.argv.find(a => a.startsWith('--query=')) || '').slice(8);   // (a look at one more switch, e.g. --query=lightslots=0)
+const SH = require('./_shard.js');   // (A0 ASSIST 19 Dec: the whole gate passes run_gates' 1800 s cut - six shards, a part each; no --shard = every part, as before)
 const PARTS = ['main', 'night', 'lift', 'liftctl', 'stuck', 'oldctl'], PART = (process.argv.find(a => a.startsWith('--part=')) || '').slice(7);
 const on = n => PART ? PART === n : !(ONE && /ctl$|^stuck$/.test(n));
 let fails = 0;
@@ -178,7 +179,7 @@ async function nightRun() {
   if (process.argv.includes('--night')) { const N = await nightRun(); process.exit(N && N.pool ? 0 : 1); }   // (row 8's page alone: a quick look)
   if (PART && !PARTS.includes(PART)) throw new Error('no part ' + PART);
   if (!PART && !XQ) { const { spawnSync } = require('child_process'); console.log('GATE LINKFRAME');   // the driver: one process a page
-    for (const n of PARTS.filter(on)) { const r = spawnSync(process.execPath, [...process.execArgv, __filename, '--part=' + n], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'inherit'] });
+    for (const n of PARTS.filter(on)) { if (!SH.take()) continue; const r = spawnSync(process.execPath, [...process.execArgv, __filename, '--part=' + n], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'inherit'] });
       const out = String(r.stdout || ''), end = out.match(/^PART (\w+) DONE (\d+) rows, (\d+) failed$/m); process.stdout.write(out);
       if (!end || end[1] !== n || !+end[2] || +end[3] || r.status !== 0) ok(false, 'part ' + n + ' ran to its end without a failed row', 'exit ' + r.status + (r.signal ? ' ' + r.signal : '') + (r.error ? ' ' + r.error.message : '') + (end ? ', ' + end[3] + ' failed' : ', it died before its end')); }
     console.log('GATE LINKFRAME: ' + (fails ? 'FAIL' : 'PASS')); process.exit(fails ? 1 : 0); }
