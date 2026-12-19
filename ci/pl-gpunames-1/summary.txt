@@ -1,0 +1,6 @@
+job pl-gpunames-1 @ ca7fbc69290fd99fc4f283c8b3f5a0e78051415e — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+pl-gpunames-1 DONE: DROPPED by its owner (* Perf Lead, 19 Dec ~19:4xZ) before it started; it went to WORKER-3 as pl-gpunames-2. Nothing was run, so there are no files and no verdict.
+
