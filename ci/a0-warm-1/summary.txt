@@ -1,8 +1,47 @@
-job a0-warm-1 @ d8e2379224aadf97f37e39fda3b3718db42c63fc — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
+job a0-warm-1 @ d8e2379224aadf97f37e39fda3b3718db42c63fc — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-warm-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). M=d8e237922 (origin/master, built, no build); C=57f9b4316 (claude/a0-cabin-m2), L=2fadc76e0 (claude/a0-lights-m2): sources only, node tools/build.js run in each, not committed. (Two earlier sets of SHAs were replaced before anything ran on them.)
+a0-warm-1 DONE (2026-12-19T23:34:48Z). M=d8e2379224aa (origin/master then, built, no build); C=57f9b4316 (claude/a0-cabin-m2), L=2fadc76e0 (claude/a0-lights-m2): sources only, node tools/build.js run in each, not committed. (Batches 4-5 were held twice for landings: a0-water-1, then a0-fog2-1 batch 1 and engunits-ab-3-a.)
+Verdicts (GATE lines / PART lines):
+  b1 C: GATE CABINFAR: PASS, GATE ROUNDTRIP: FAIL (5), GATE FRAMECOST: FAIL (20)
+  b2 L LINKFRAME lift: PART lift DONE 4 rows, 0 failed
+  b3 M: GATE ROUNDTRIP: FAIL (5), GATE FRAMECOST: FAIL (16)
+  b4 L LINKFRAME: PART main DONE 11 rows, 0 failed | PART liftctl DONE 2 rows, 0 failed | PART night DONE 1 rows, 0 failed | PART oldctl DONE 2 rows, 0 failed
+  b5 L: GATE ROUNDTRIP: FAIL (1), GATE FRAMECOST: FAIL (13)
+RED ROWS OF C AND L NOT ON M (by name, then the rows on both whose numbers differ; ROUNDTRIP and FRAMECOST, the gates run on all three):
+  C, rows not on M (4, all FRAMECOST, the rollout ones):
+    FAIL cessna boot/rollout:landing/bytes.bufferData rose 0 -> 772836
+    FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11743
+    FAIL cub boot/rollout:landing/bytes.bufferData rose 0 -> 630592
+    FAIL cub boot/rollout:landing/three.updateMatrixWorld rose 1844 -> 11036
+  C, rows on M with other numbers: none (C's other 16 FRAMECOST rows and its 5 ROUNDTRIP rows are M's, word for word). M rows not on C: none.
+  L, rows not on M: none.
+  M rows not on L (red on M, not red on L): FRAMECOST cessna boot/garage:firstFrame/draws.total; cub boot/garage:firstFrame/bytes.uniforms; cub boot/garage:firstFrame/draws.total; ROUNDTRIP "roll-out 1 after the boot runs NO step and links nothing" (x2) and "roll-out 3 with no change runs NO step and links nothing" (x2).
+  L, rows on M with other numbers (L first, then M):
+    L: FRAMECOST | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    M: FRAMECOST | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    L: FRAMECOST | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2237492
+    M: FRAMECOST | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+    L: FRAMECOST | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    M: FRAMECOST | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    L: FRAMECOST | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 79168
+    M: FRAMECOST | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77566
+    L: FRAMECOST | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    M: FRAMECOST | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    L: FRAMECOST | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    M: FRAMECOST | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    L: FRAMECOST | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2098488
+    M: FRAMECOST | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+    L: FRAMECOST | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    M: FRAMECOST | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    L: FRAMECOST | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 70418
+    M: FRAMECOST | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68860
+    L: FRAMECOST | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    M: FRAMECOST | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    L: ROUNDTRIP | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+    M: ROUNDTRIP | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+All rows of every batch, and the "first 40 frames" lines, follow below.
 builds: C build ec91cfd7bf5d (end 2026-12-19T20:44:07Z rc=0); L build 0fbb366c31e7 (end 2026-12-19T20:44:10Z rc=0); neither committed. M: no build.
 
 == b0_build_C: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T20:44:05Z | end 2026-12-19T20:44:07Z rc=0
