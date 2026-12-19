@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-19 18:20Z
+# WORKER-2 status, 2026-12-19 18:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,8 +7,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **reds-full-2**, started 18:11Z: reds-full-2: line 5/25 in 18:17:20; reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order; verdicts from each gate's own GATE line
-- **a0-small3-1**, started 18:18Z
+- **reds-full-2**, started 18:11Z: reds-full-2: line 6/25 in 18:25:26; reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order; verdicts from each gate's own GATE line
+- **a0-small3-1**, started 18:25Z: a0-small3-1: batch 1 in; red on b: none; a0-small3-1 (A0 Assist): b 3ec0540608f79a847e8d3323285e9c8562b27dfe (claude/a0-prep-small3), m 94d5db388f0903444d27ce38606f0e5b553de885 (master); no build; --verbose added to the run_gates batches for the rows; verdicts from GATE lines only; a cut or a crash 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -474,10 +474,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19 Dec: reds-full-2 RENEWED by A0 REDS (ordered by A0 Integration today; ends the 16 Dec hold): 94d5db388 (after hotfix 203), list 23ea34883, 25 lines (123 gates + DERIVED for 11 aeroplanes). STARTED 18:11Z, alone in one lane, about 10 h. Line 2 (14 gates) all PASS. Nothing else queued. WITHDRAWN for good (none were queued here): reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, reds-derived187-2.
 - a0-small3-1 (A0 Assist) QUEUED 18:16: goes between reds-full-2's line 5 and line 6 (the count waits at its push; nothing beside), b 3ec054060 in wtfix, m 94d5db388 in wt-m133.
 - 18:20: a slip let a0-small3-1 run 1.5 min beside reds-full-2's line 6 (noted in that job's meta.txt); stopped, nothing pushed, requeued to go between line 6 and line 7. Line 5's push was lost to a missing exec bit and pushed by hand (26549aebd).
+- water-calm-1 (World · water) QUEUED 18:3x behind reds-full-2 (A0 REDS' order: everything else waits till the count is done, about 10 h from 18:11Z). Its build needs seconds; it could go between two of the count's lines only at A0's word.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | water-calm-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
