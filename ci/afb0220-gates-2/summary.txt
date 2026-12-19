@@ -1,8 +1,44 @@
-job afb0220-gates-2 @ 13e9012534e0aba67908945da42e22c38cd095bb — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job afb0220-gates-2 @ 13e9012534e0aba67908945da42e22c38cd095bb — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-afb0220-gates-2 PARTIAL (pushed after each step)
+afb0220-gates-2 DONE.
+Step 1, on 13e901253 (built and cooked, no build), --jobs=2, 19:04:53Z-19:21:00Z: GATE TAXICLEAR FAIL (4 shards: FAIL (9), FAIL (1), FAIL (1), PASS), GATE CONTACT FAIL, GATE MICRO FAIL; GATE LOOKS, RWYLIGHTS, PREMISES, PAVEMENT, STRIPGROUND PASS.
+Step 2, those three by name on master 94d5db388f0903444d27ce38606f0e5b553de885 (built, no build): CONTACT FAIL, MICRO FAIL (19:21:02Z-19:26:10Z); TAXICLEAR FAIL, same 4-shard pattern (19:26:19Z-19:38:42Z; run as a batch of its own: my step-2 pick first missed it, since one shard's PASS line hid the others' FAIL).
+  -> every red row of the branch is also red on master except one, CONTACT's "Jolene concrete band" (26 of 244668 <= 20), only on the branch. Comparison below.
+Step 3, the census on 13e901253 (no build), 19:38:47Z-19:49:23Z: exit 0; afbinv_after.json (233317 bytes) and afbinv_after.err (22046 bytes) beside this summary. Nothing committed; no OOM kill.
+== by-name comparison of the red rows (the three gates red on the branch; name = the row's text before its figures in brackets):
+rows on both sides: 19
+   [same figures] 1 chinook footprint holds its nodes
+   [same figures] 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint
+   [same figures] 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station
+   [same figures] 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station
+   [figures differ] Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)
+      branch: Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+      master: Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+   [same figures] Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)
+   [figures differ] Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)
+      branch: Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+      master: Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+   [figures differ] Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)
+      branch: Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+      master: Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+   [same figures] Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)
+   [same figures] Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)
+   [figures differ] 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few
+      branch: 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+      master: 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+   [same figures] Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+rows only on the branch 13e901253: 1
+   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (26 of 244668 <= 20)
+rows only on master 94d5db388: 0
 no build (13e901253 is built and cooked): none run, none committed. git status in the tree before: 
 
 == s1_gates: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,RWYLIGHTS,MICRO,PAVEMENT,STRIPGROUND,LOOKS,PREMISES,CONTACT; echo "run_gates exit $?" | start 2026-12-19T19:04:53Z | end 2026-12-19T19:21:00Z rc=0
