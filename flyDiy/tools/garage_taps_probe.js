@@ -91,6 +91,15 @@
     // (the rail is closed until the editor's menu opens it: a closed rail's button is clicked straight - its handler, its flyout)
     const press = async (b, w) => { if (vis(b)) return tap(b, w); const n0 = out.errs.length; b.click(); await W(w); return { covered: null, errs: out.errs.slice(n0) }; };
     for (const b of rb) { const f = b.dataset.f, r = await press(b, 1000);
+      // (graphics opens the full screen, not a flyout: WS-297 c99a4d442, 12 Dec, "retire narrow settings column" - it must come up, and its x shut it)
+      if (f === 'graphics' && window.GFX && GFX.screen) {
+        const up = GFX.screen.isOpen(), box = $('gfxScreen'), x = box && box.querySelector('.gsX');
+        check('rail graphics', up && !!box && vis(box) && box.textContent.trim().length > 0, 'no graphics screen' + (r.covered ? ', covered by ' + r.covered : '') + (r.errs.length ? ', ' + r.errs[0] : ''));
+        const rx = x ? await tap(x, 600) : null;
+        check('graphics screen shuts', !!rx && !rx.errs.length && !GFX.screen.isOpen(), rx ? 'still open' + (rx.covered ? ', covered by ' + rx.covered : '') + (rx.errs.length ? ', ' + rx.errs[0] : '') : 'no x');
+        if (GFX.screen.isOpen() && GFX.screen.close) GFX.screen.close();
+        continue;
+      }
       // (open = the editor's own state, its rail button lit by openFly; the phone's closed rail shows its flyout in the sheet)
       const open = b.classList.contains('on') && (!vis(b) || (vis(fly) && fly.textContent.trim().length > 0));
       check('rail ' + f, open, (open ? '' : 'no flyout') + (r.covered ? ', covered by ' + r.covered : '') + (r.errs.length ? ', ' + r.errs[0] : ''));
