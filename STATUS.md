@@ -1,5 +1,5 @@
-2026-12-19T19:50:24Z
-RUNNING: a0-last-1 since 19:49:30Z (batch 1 of 5: JOINPARITY on m)
+2026-12-19T19:52:10Z
+RUNNING: a0-last-1 since 19:49:27Z (batch 1 m JOINPARITY: 3 FAIL; batch 2 c JOINPARITY running)
 QUEUE PLACES: 1 a0-warm-1 (L 3cdc9e78b, C 623610725) / 2 reds-40-1 (a277826fd) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
