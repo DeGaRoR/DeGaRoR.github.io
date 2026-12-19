@@ -550,6 +550,9 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     // aeroplane landed the closed way: the C172 and the Jodel at Jolene AFB, the Cub at w4 DOWN 21 %, four at Jumbo Mine (14 of 160
     // cases, GATE ONEWAYLAND). It lands the named way and says what the go-around lacks; a strip with two ways is scored as before
     if (inWay) { if (D.reqClimb > climb) why.push('the one way in, its go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
+    // BOWL-LAND: where the approach itself is past the aeroplane's the final is the short one from inside the hills, committed: no go-around to weigh
+    // (Rufus took w11's other way for its climb-out - the way where no circle fits)
+    else if (land && reqGs > gsMax && D.reqClimb > climb) why.push('go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb, not weighed');
     else if (D.reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (D.reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
     else if (D.reqClimb > 0.5 * climb) { sc -= 100 * (D.reqClimb - 0.5 * climb) / climb; why.push('climb-out ' + (D.reqClimb * 100).toFixed(1) + '%' + (D.climbTurn ? (D.climbTurn > 0 ? ' turning right' : ' turning left') : '')); }
     if (pref) { const pl = Math.hypot(pref[0], pref[1]) || 1, p = (D.u[0] * pref[0] + D.u[1] * pref[1]) / pl; sc += 0.5 * p; if (oneWay && p < 0) { sc -= 500; why.push('one-way'); } }
@@ -1335,7 +1338,13 @@ function fleetSpots(aero, site, opts) {
     const along = as.some(a => Math.abs(a) <= R.len / 2 + margin);
     if (along && !(cs.every(c => c >= keep) || cs.every(c => c <= -keep))) return no(sp, 'runway');
     if (o.wet) { const w = C.map(q => !!o.wet(q[0], q[1])); if (water ? !w.every(Boolean) : w.some(Boolean)) return no(sp, 'water'); }
-    if (o.ground && !water) { const h = C.concat([[sp.x, sp.z]]).map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
+    // (map rev 40, 14 Dec: the box's corners alone missed a bump INSIDE it - Cabin Lake Meadow's apron:22:180, its corners 0.54 m apart on
+    //  the altiport's bumpy grass, a Cub's footprint inside it 0.81 m: GATE TAXICLEAR 10 tests every archetype footprint that fits the spot,
+    //  its corners and the mount - so does the cook now, the same points, and a spot it stands is flat for every one of them)
+    if (o.ground && !water) { const P = C.concat([[sp.x, sp.z]]);
+      for (const ft of Object.values(GP_PARKED_FOOT).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
+        for (const q of fleetSpotPts({ x: sp.x, z: sp.z, ry: sp.ry, half: ft[0], fwd: ft[1], aft: ft[2] }, 1e9)) P.push(q);
+      const h = P.map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
     const pts = fleetSpotPts(sp, F.step, true);
     for (const q of pts) { const d = Math.min(hangarD(q[0], q[1]), solid ? solid(q[0], q[1], margin + 1) : Infinity); if (d < margin) return no(sp, 'solid', d); }
     if (plotBoxes.length) for (const q of pts) { const d = plotD(q[0], q[1]); if (d < F.gap + 0.05) return no(sp, 'plot', d); }

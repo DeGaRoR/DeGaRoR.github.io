@@ -750,7 +750,7 @@ function procureUsedWords(L) {
       .concat([procureText('used.hours', { h: L.hours }), procureText('used.repair.' + L.repair)])
       .concat(L.older ? [procureText('used.older')] : []).concat(L.kg ? [procureText('used.kg', { k: L.kg })] : []),
     seller: procureText(L.seller),
-    where: procureText('used.where', { a: CONTRACT_FIELDS[L.aero] ? CONTRACT_FIELDS[L.aero].name : L.aero }),
+    where: procureText('used.where', { a: CONTRACT_FIELDS[L.aero] ? CONTRACT_FIELDS[L.aero].name : fieldName(L.aero) }),
   };
 }
 // the listing's spec: the model's, with its kilos carried (cargo.kg: fixed equipment, aboard on every flight)

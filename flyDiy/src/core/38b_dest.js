@@ -147,7 +147,7 @@ function flightToRecord(world, gear, toId, here) {
   const at = here || null;
   if (!toId || toId === 'CIRCUIT') return { to: at, circuit: true, why: '' };
   const a = L.find(x => x.id === toId);
-  if (!a || a.kind === 'meadow') return { to: at, circuit: true, why: 'no aerodrome ' + toId + ' here' };
+  if (!a || a.kind === 'meadow') return { to: at, circuit: true, why: 'no aerodrome ' + placeWord(toId, world) + ' here' };
   const A = typeof stripAllows === 'function' ? stripAllows(gear || 'wheels', a) : { ok: true, why: '' };
   if (!A.ok) return { to: at, circuit: true, why: (a.name || a.id) + ': ' + A.why };
   return { to: a, circuit: !!at && a === at, why: '' };

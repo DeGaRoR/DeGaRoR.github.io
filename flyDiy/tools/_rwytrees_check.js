@@ -143,7 +143,9 @@ console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full'
   //  four strips and areas + 3 boxes - 23, measured)
   // (AFB39, 10 Dec - the user's AFB (39) save: + the eight no-trees areas they drew by the strips, a46 a48 a50 a51 a62 a63 a71 a72, read as
   //  fans - 13; + 3 boxes, Pacific Airfield's w20 and w21 and the Glider Field w23 - 26, measured on 3c7f1b93d)
-  check(by('fan').length === 13 && by('box').length === 26 && by('shoulder').join() === '',
+  // (AFB41, 15 Dec - the user's AFB (41) save: + the two no-trees areas they drew, a73 by w16 Top of the World and a78 by w24 Deer's Bar - 15;
+  //  + 1 box, w24 Deer's Bar - 27, measured on 8ed67faef)
+  check(by('fan').length === 15 && by('box').length === 27 && by('shoulder').join() === '',
     '1 Jolene\'s runway clearances are named', 'fans ' + by('fan').join(' ') + ' | boxes ' + by('box').length + ' | shoulders ' + by('shoulder').join(' '));
   for (const v of VARIANTS) {
     const O = worlds[v].premises.overlay, off = O.rwyClearances().filter(c => c.off), kinds = [...new Set(off.map(c => c.kind))].sort().join('+') || 'none';

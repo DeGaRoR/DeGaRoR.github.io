@@ -964,15 +964,18 @@ function simHostBody(CORE, SH, port) {
       wall0 += drop / (60 * rate) * 1000; P.droppedS += drop / 60; P.guarded++;
       owed = SIM_HOST_CATCH;
     }
-    let ran = 0, maxMs = 0;
+    let ran = 0, maxMs = 0, told = 0;
     while (ran < owed) {
       const ms = stepTimed(); ran++;
       if (ms > maxMs) maxMs = ms;
       if (H.diverged()) { running = false; break; }
+      // SLOW-EVEN (WS-391): a processor that needs most of real time for a step publishes EVERY step - four at once were one new
+      // pose each 92 ms on the phone, and the ground stood still two frames in three
+      if (ran < owed && P.stepMs * 60 * rate > 900) { publish(1, ms); told++; }
     }
     const k = Math.exp(-dW);
     P.simW = P.simW * k + ran / 60 / rate; P.wallW = P.wallW * k + dW;
-    if (ran) publish(ran, maxMs, wall0 + (H.steps - step0) / (60 * rate) * 1000);   // one snapshot a turn: the newest state (G1100: stamped with when it was due)
+    if (ran) publish(ran - told, maxMs, wall0 + (H.steps - step0) / (60 * rate) * 1000);   // one snapshot a turn: the newest state (G1100: stamped with when it was due)
     if (!running) return;
     if (hold) { stalled = true; P.stalls++; P.stallAt = cut; return; }   // held: no timer until a beat
     const next = wall0 + (H.steps - step0 + 1) / (60 * rate) * 1000;

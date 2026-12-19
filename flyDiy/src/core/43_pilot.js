@@ -1440,7 +1440,7 @@ function makePilot(sim, def, world, opts) {
     try {
       const P = planArrival(a, L.u, (ap.route && ap.route.from) || a);
       const aim = wp(P.F, P.sAim, 0);
-      return { u: L.u, way: L.way, why: L.why, aim: [aim[0], aim[1]], aimY: aimAlt(), gs: ap.gs, dIaf: P.sAim - P.sIaf };
+      return { u: L.u, way: L.way, why: L.why, aim: [aim[0], aim[1]], aimY: aimAlt(), gs: ap.gs, dIaf: P.sAim - P.sIaf, bowl: P.bowl || null };
     } finally {
       for (const k of PLAN_KEYS) { if (had[k]) ap[k] = S[k]; else delete ap[k]; }
       ap.report.verdicts.length = nV;
@@ -1480,11 +1480,14 @@ function makePilot(sim, def, world, opts) {
   // GTRAM: THE ALTIPORT'S SLOPE - the grade the aeroplane lands ONTO (uphill along the landing frame,
   // read off the ground 20 m either side of the aim) and the height above that slope's line; 0 and
   // aglG on every other strip, so nothing else flies differently
+  // ...BOWL-LAND: BUT A STRIP THAT CLIMBS 10 % OR MORE AT THE AIM IS LANDED AS ONE WHATEVER ITS RECORD SAYS. Barely A (w17) is 16 % and no
+  // altiport: the Cub flared for level ground, met the slope at 4.6 m/s across it and struck its propeller
   const altiGrade = () => {
     const to = ap.route && ap.route.to;
-    if (!to || !to.altiport || !world || typeof world.terrainH !== 'function' || !ap.frame) return 0;
+    if (!to || !world || typeof world.terrainH !== 'function' || !ap.frame) return 0;
     const P1 = wp(ap.frame, ap.xAim + 20, 0), P0 = wp(ap.frame, ap.xAim - 20, 0);
-    return Math.max(0, (groundH(P1[0], P1[1]) - groundH(P0[0], P0[1])) / 40);
+    const g = Math.max(0, (groundH(P1[0], P1[1]) - groundH(P0[0], P0[1])) / 40);
+    return to.altiport || g >= (A.slopeFlare ?? 0.10) ? g : 0;
   };
   const aimAlt = () => {
     if (!world || typeof world.terrainH !== 'function' || !ap.frame) return ap.refAlt;
@@ -1847,17 +1850,60 @@ function makePilot(sim, def, world, opts) {
     if (PR) {
       const handSide = PR.hand === 'right' ? -1 : PR.hand === 'left' ? 1 : 0;
       if (handSide) {
-        if (sideForced && side !== handSide) { if (!ap.protocolSaid) { ap.protocolSaid = true; say('protocol-overridden', 'the ' + PR.hand + '-hand circuit declared at ' + (to.id || 'the strip') + ' is flown ' + (side > 0 ? 'left' : 'right') + '-hand — the terrain on that side'); } }
+        if (sideForced && side !== handSide) { if (!ap.protocolSaid) { ap.protocolSaid = true; say('protocol-overridden', 'the ' + PR.hand + '-hand circuit declared at ' + (to.name || 'the strip') + ' is flown ' + (side > 0 ? 'left' : 'right') + '-hand — the terrain on that side'); } }
         else { side = handSide; sideForced = true; }
       }
       if (PR.height > 0 && PR.height > hC) { hC = PR.height; setFinal(); }
       if (PR.join === 'downwind') join = 'downwind';
     }
     ap.plan = { F, sAim: ap.xAim, sFaf: ap.xAim - Dfaf, sIaf: ap.xAim - Diaf, W, hC, side, sideForced, join, protocol: PR };
+    // BOWL-LAND: the final through the hill is not flown - a circle down inside the bowl onto the final that clears (bowlPlan, below)
+    const BW = P3_ && !sim.hydro && !(to.fly && to.fly.appr) && !ap.report.card ? bowlPlan(F, Diaf, to) : null;
+    if (BW) {
+      ap.plan.bowl = BW; ap.plan.sIaf = ap.plan.sFaf = ap.xAim - BW.d; ap.plan.hC = hC = BW.hTop - ap.altRef;   // (over the rim beside the circle; the way there keeps its own height over the ground, legAlt)
+      if (ap.appr) ap.appr.bowl = { d: BW.d, R: Math.round(BW.R), clear: Math.round(BW.clear), top: Math.round(BW.hTop - ap.altRef) };
+    }
     // (G3914: the base ends under the slope by 8 s of it: rolled out high on a slope the aeroplane only just makes, it is never caught)
-    if (P3_) { ap.plan.gD = gDes(); ap.plan.hIaf = Math.min(hC, aimAlt() + Math.max(0, Diaf - 8 * ap.VAppr) * ap.gs - ap.altRef); }
+    if (P3_) { ap.plan.gD = gDes(); ap.plan.hIaf = BW ? BW.hJ - ap.altRef : Math.min(hC, aimAlt() + Math.max(0, Diaf - 8 * ap.VAppr) * ap.gs - ap.altRef); }
     ap.report.circuit = { hand: side > 0 ? 'left' : 'right', hC: Math.round(hC), join, declared: PR ? { hand: PR.hand || null, height: PR.height || null, join: PR.join || null } : null };
     return ap.plan;
+  };
+  // BOWL-LAND (A0 16 Dec; the user's own strip, w11: 330-450 m of hill 1.2 km out at both ends - the Cub circled down 2.6 km out and flew its
+  // 6 deg final into the hill, 1.85 km short): A STRIP IN A BOWL IS REACHED FROM INSIDE IT. Asked only when the final as planned
+  // goes into the ground or the trees: the longest final from the aim that clears them; beside it a circle tangent to the line at its
+  // start, flown down as a spiral (BOWL_G of slope) whose last turn clears the ground and the trees all round - the side, the distance
+  // and the radius (from the one this aeroplane turns at its slow approach speed, 1.25 x) that clear by the most. It arrives over the rim, circles
+  // down inside and rolls out on the short final (flyBowl, below). Null: the final is clear, or nothing fits (flown as before)
+  const BOWL_G = 0.10, BOWL_G2 = 0.10;   // the last turn's slope; the turns' above it (0.14 was more than the Cub holds at idle: 29 m/s and 100 m wide of the circle)
+  // ...SLOW AND BANKED (A0 16 Dec: 8 m over the ground at w11 on the Cessna's 250 m circle is none in wind): the circle is flown at the approach
+  // speed itself with the landing flap coming out, at 26 deg of bank (the stall 5 % up, the approach speed still 1.2 x it), on the radius that
+  // speed turns WITH THE DAY'S WIND behind it. BOWL_CL is the room asked of a circle: one with less is taken only when none has it
+  const BOWL_BANK = Math.max(bankLim, 0.45), BOWL_CL = 30;
+  const bowlPlan = (F, Diaf, to) => {
+    if (!world || typeof world.terrainH !== 'function') return null;
+    const gear = (gearH ?? restH0) || 0, hAim = aimAlt();
+    const top = (x, z) => groundH(x, z) + (world.canopyH ? world.canopyH(x, z, 8) : 0);
+    let dMax = 0, through = false;
+    for (let d = 100; d <= Diaf; d += 20) {
+      let h = -1e9; for (const c of [-12, 0, 12]) { const q = wp(F, ap.xAim - d, c); h = Math.max(h, top(q[0], q[1])); }
+      const cl = hAim - gear + d * ap.gs - h;
+      if (!through && cl >= (d < 250 ? 2 : 8)) dMax = d; else through = true;
+      if (cl < 2) break;
+      if (d + 20 > Diaf) return null;                            // the whole final is over the ground
+    }
+    const wB = windAt(to, 100), vD = ap.VAppr * ST.VapprK + Math.hypot(wB[0], wB[1]), R0 = Math.max(120, 1.1 * vD * vD / (9.81 * Math.tan(BOWL_BANK)));
+    let best = null;
+    for (let d = Math.max(200, 10 * ap.VAppr); d <= dMax; d += 25) for (let k = 0; k < 4; k++) for (const sg of [1, -1]) {
+      const R = R0 * (1 + 0.15 * k), P0 = wp(F, ap.xAim - d, 0), x0 = P0[0] - sg * R * F.uz, z0 = P0[1] + sg * R * F.ux, hJ = hAim + d * ap.gs;
+      const a0 = Math.atan2(P0[1] - z0, P0[0] - x0);
+      let cl = 1e9, rim = -1e9;
+      for (let i = 0; i < 36; i++) { const a = a0 - sg * i * Math.PI / 18;   // i x 10 deg of turn still to fly
+        for (const f of [0.85, 1, 1.15]) cl = Math.min(cl, hJ - gear + BOWL_G * R * i * Math.PI / 18 - top(x0 + R * f * CORE_MATH.cos(a), z0 + R * f * CORE_MATH.sin(a)));
+        for (const f of [1.5, 2.2, 3.2]) rim = Math.max(rim, top(x0 + R * f * CORE_MATH.cos(a), z0 + R * f * CORE_MATH.sin(a))); }
+      const v = (cl >= BOWL_CL + 2 ? 100 : 0) + Math.min(cl, BOWL_CL + 10) + 0.01 * d - 2 * k;     // over 40 m the longer final and the tighter (cheaper) circle
+      if (!best || v > best.v) best = { v, d, R, sg, x: x0, z: z0, ix: P0[0], iz: P0[1], hJ, clear: cl, hTop: Math.max(rim + 60, hJ + BOWL_G * R * 2 * Math.PI) };
+    }
+    return best && best.clear > 5 ? best : null;
   };
   const patternLegs = (P, sJoin, side) => {
     const F = P.F, c = side * P.W;
@@ -1971,7 +2017,7 @@ function makePilot(sim, def, world, opts) {
     const rOf = (Vl, climbing) => (Vl / easK + wMag) * (Vl / easK + wMag) / (9.81 * Math.tan(climbing ? bC : bankLim)) * 1.05;
     if (from) add(from[0], from[1], 0);
     for (let k = 0; k < legs.length; k++) {
-      const L = legs[k], N = legs[k + 1];
+      const L = legs[k], N = L.bowl ? null : legs[k + 1];         // (BOWL-LAND: the path ends at the circle, no corner onto the final)
       if (!L.A || !L.B) continue;
       // a leg's start that is not the previous leg's end is a corner too (the
       // crosswind leg's start, one radius ahead of the aeroplane): it fillets
@@ -1980,6 +2026,7 @@ function makePilot(sim, def, world, opts) {
       const Vc = N ? Math.min(speedOf(L), speedOf(N)) : speedOf(L);
       add(L.B[0], L.B[1], N ? rOf(Vc, k === 0 && climbMode) : 0);
       if (P3_) L.rB = N ? Math.round(rOf(Vc, k === 0 && climbMode)) : 0;   // G3914: the 3-D line's fillet, the path's own
+      if (L.bowl) break;
     }
     if (nodes.length < 2) return null;
     let len = 0; for (let k = 1; k < nodes.length; k++) len += Math.hypot(nodes[k].x - nodes[k - 1].x, nodes[k].z - nodes[k - 1].z);
@@ -2151,7 +2198,7 @@ function makePilot(sim, def, world, opts) {
     ap.path.sStop = ap.path.len;
     ap.pathI = 0; ap.pivAt = null; ap.stopAfterLineup = false; ap.taxiIn = true;
     ap.budget = Math.max(ap.budget || 0, ap.t + 120 + 2 * ap.path.len / Math.max(1, A.taxiV ?? 5));
-    say('taxi-in', 'taxiing in to ' + (ap.arrive.plotId ? 'its own stand (' + ap.arrive.plotId + ')' : 'the stand') + ', ' + Math.round(ap.path.len) + ' m');
+    say('taxi-in', 'taxiing in to ' + (ap.arrive.plotId ? 'its own stand' : 'the stand') + ', ' + Math.round(ap.path.len) + ' m');
     return true;
   };
   const planDeparture = (cg, nose) => {
@@ -3367,6 +3414,21 @@ function makePilot(sim, def, world, opts) {
           return ap.legs[0].name;
         }
       }
+      // BOWL-LAND: over the rim straight to the circle's tangent point, the circle down, the short final (flyBowl)
+      if (P.bowl) {
+        const B = P.bowl, tl = Math.hypot(vcg[0], vcg[2]), Rc = 2 * (1.05 * Math.max(V, 8)) ** 2 / (9.81 * Math.tan(bankLim));
+        const aheadB = tl > 3 ? [cg[0] + vcg[0] / tl * Rc, cg[2] + vcg[2] / tl * Rc] : [cg[0], cg[2]];
+        // to the circle's centre, the last 2 km at the pattern's speed; the leg ends 3 radii from it (below) - the circle is joined from any side,
+        // where the corner onto the final, near a reversal, has no fillet (the first flight went round the fix for 1850 s)
+        const lenB = Math.hypot(B.x - aheadB[0], B.z - aheadB[1]), kS = lenB > 3500 ? 1 - 2000 / lenB : 0, mid = [aheadB[0] + (B.x - aheadB[0]) * kS, aheadB[1] + (B.z - aheadB[1]) * kS];
+        const inB = { name: 'ENROUTE', A: kS ? mid : aheadB, B: [B.x, B.z], h: P.hC, V: 'pattern', enroute: true, bowl: B };
+        startLegs((kS ? [{ name: 'ENROUTE', A: aheadB, B: mid, h: P.hC, V: 'cruise', enroute: true }] : []).concat([inB, { name: 'FINAL', A: [B.ix, B.iz], B: wp(FL, P.sAim, 0) }]));
+        ap.budget = Math.max(ap.budget || 0, ap.t + 1.6 * lenB / Math.max(10, ap.VCruise) + 900);
+        say('bowl', 'hills stand across the final to ' + (to.name || to.id) + ' - crossing them at ' + Math.round(B.hTop - ap.altRef) + ' m, circling down inside (' + Math.round(B.R) + ' m round) to a ' + Math.round(B.d) + ' m final');
+        if (tl > 3) pathFrom = [cg[0], cg[2]];
+        ap.holdDir = climbDir;
+        return ap.legs[0].name;
+      }
       // P1: the crosswind form is the CLIMB-OUT's — the aeroplane near the
       // extended centreline; resumed anywhere else (the AP box handed back
       // over the next valley) the arrival is joined the cross-country way
@@ -3823,6 +3885,44 @@ function makePilot(sim, def, world, opts) {
     // 464 s downwind at Skyline Altiport (gave-up, a go-around). Armed by FINAL's flare guard (an approach found under
     // its strip): the free climbing turn (the heading 50 deg ahead of the track) and the arrival planned again.
     // Returns true when the orbit hands over to the final (the leg ends: the caller's own hand-over)
+    // BOWL-LAND: THE CIRCLE DOWN INSIDE THE BOWL. A spiral, not a drop: the height asked is the spiral's at the turn left to the tangent point
+    // (BOWL_G x the arc of the last turn, BOWL_G2 over the turns above it), read 4 s ahead, so every turn is over the ground the plan
+    // cleared; level until it is on the circle. At the tangent point on the line and the slope's height: the final, committed (a go-around
+    // straight ahead is the hill). Not there: another turn
+    const flyBowl = () => {
+      const B = ap.plan.bowl, vD = ap.VAppr * ST.VapprK * (B.n > 1 ? 1.1 : 1), rx0 = cg[0] - B.x, rz0 = cg[2] - B.z, rr = Math.hypot(rx0, rz0) || 1e-9;
+      const a = Math.atan2(rz0, rx0), aT = Math.atan2(B.iz - B.z, B.ix - B.x), tau = 2 * Math.PI;
+      const left = (((aT - a) * B.sg) % tau + tau) % tau;         // the turn left to the tangent point
+      const hAt = (n, l) => B.hJ + BOWL_G * B.R * (n > 0 ? tau : l) + (n > 0 ? BOWL_G2 * B.R * ((n - 1) * tau + l) : 0);
+      const on = Math.abs(rr - B.R) < 0.2 * B.R;
+      if (B.n == null) { B.hold = Math.max(cg[1], B.hTop); B.t0 = ap.t; if (on) { B.n = 0; while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++; } }
+      else if (left > B.left + 3) {                               // the tangent point passed: one turn less
+        if (B.n > 0) B.n--; else if (cg[1] > hAt(0, left)) while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++;
+      }
+      B.left = left;
+      const lead = 4 * Math.max(Vg, 8) / B.R;
+      const hT = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
+      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -Math.max(1.5, 1.4 * BOWL_G * Math.max(V, 10)), ias: B.n == null ? VTurnLeg() : vD, bank: BOWL_BANK });
+      const phA = a + B.sg * 2 * Math.max(Vg, 8) / B.R, ux = CORE_MATH.cos(phA), uz = CORE_MATH.sin(phA), kR = clamp(3 * (rr - B.R) / B.R, -1, 1);
+      // ...THE NOSE INTO THE WIND by the drift it has (the track less the nose): the circle is the TRACK's. Held by the nose alone, the 8 kt at
+      // w11 carried the Cub 44 m wide of a circle the plan had only read 18 m wide
+      const dr = Math.atan2(vcg[2], vcg[0]) - Math.atan2(nose[1], nose[0]), drift = V > 8 ? clamp(Math.atan2(Math.sin(dr), Math.cos(dr)), -0.6, 0.6) : 0;
+      SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux) - drift;
+      flapTgt = B.n != null && FS && V < 1.3 * vD ? (B.n > 1 ? (FS.to ?? 0) : Math.max(FS.to ?? 0, 0.6 * (FS.ldg ?? 1))) : 0;
+      ap.budget = Math.max(ap.budget, ap.t + 300);
+      pubH = hT; pubN = 'BOWL'; pubX = B.ix; pubZ = B.iz;
+      setStatus('circling down inside the hills to the short final', [
+        cond('height', Math.round(cg[1] - ap.altRef), Math.round(B.hJ - ap.altRef), cg[1] - B.hJ < 15, 'm'),
+        cond('turns left', Math.round(((B.n || 0) + left / tau) * 10) / 10, 0, B.n === 0 && left < 0.3, '')]);
+      const tl = Math.hypot(vcg[0], vcg[2]) || 1e-9, sx = (cg[0] - B.ix) * F.ux + (cg[2] - B.iz) * F.uz, cx = -(cg[0] - B.ix) * F.uz + (cg[2] - B.iz) * F.ux;
+      if (B.n === 0 && Math.abs(cg[1] - B.hJ) < 15 && Math.abs(sx) < 0.5 * B.R && Math.abs(cx) < 0.15 * B.R && (vcg[0] * F.ux + vcg[2] * F.uz) / tl > 0.94) {
+        B.done = true; committed = true; finalT0 = ap.t; finalLevel = null; slopeCaptured = false;
+        // the route ended at the circle: gone here. The final lets go of it only with the NOSE within 11 deg of the strip, and 8 kt across asks 14 of
+        // crab: the Cub at w11 banked back after the old route, 51 m off the line, touched 3 m off and left the strip
+        airPath = null;
+        say('bowl-final', Math.round(ap.xAim - alongOf(F, cg)) + ' m out, ' + Math.round(cg[1] - ap.altRef) + ' m over ' + (ap.route.to.name || ap.route.to.id) + ' - the short final, committed');
+      }
+    };
     const flyClimbHold = () => {
       const Hd = ap.climbHold, O = Hd.orb;
       // DESCENT D3: the same hold DOWN (Hd.down) - idle on the slow approach speed (Hd.v), the steep sink allowed, the take-off flap as drag
@@ -5242,7 +5342,8 @@ function makePilot(sim, def, world, opts) {
         if (!L || !L.A) { go(planFromHere()); break; }
         const next = ap.legs[ap.legI + 1];
         const P = ap.plan;
-        const r = navLeg(L, L.enroute ? Math.max(lookC, 300) : lookC, next);
+        const r = navLeg(L, L.enroute ? Math.max(lookC, 300) : lookC, L.bowl ? null : next);
+        if (L.bowl && Math.hypot(cg[0] - L.bowl.x, cg[2] - L.bowl.z) < 3 * L.bowl.R) r.done = true;   // BOWL-LAND: near the circle, joined from here
         let hTgt;
         if (L.enroute) {
           // cruise at the departure's circuit height (or higher for terrain),
@@ -5381,7 +5482,7 @@ function makePilot(sim, def, world, opts) {
         // Jodel's final began 270 m under the strip in the game, 8 Oct, and FINAL's slope-line flare armed 180 m under
         // it) - is not ended: the climb hold (flyClimbHold) takes the rest, and the arrival is planned again from there
         const nextL = ap.legs[ap.legI + 1];
-        if (!ap.climbHold && (r.done || r.rem < 60) && (!nextL || nextL.name === 'FINAL')) {
+        if (!ap.climbHold && !L.bowl && (r.done || r.rem < 60) && (!nextL || nextL.name === 'FINAL')) {
           const hNeed = ap.altRef + (L.h != null ? L.h : ap.hCruise);
           if (hNeed - cg[1] > 60) {
             // the orbit through the fix (L.B), tangent there to the final's course, on the side whose ground is lower
@@ -5496,6 +5597,7 @@ function makePilot(sim, def, world, opts) {
 
       case 'FINAL': {
         if (ap.climbHold) { flyClimbHold(); break; }   // G2520: the flare guard's climb hold (below)
+        if (ap.plan && ap.plan.bowl && !ap.plan.bowl.done) { flyBowl(); break; }   // BOWL-LAND
         // level at the height it has until the slope rises to meet it, then
         // GS on groundspeed feed-forward; flaps go down here; SPD on the
         // throttle at the approach speed
@@ -5511,7 +5613,7 @@ function makePilot(sim, def, world, opts) {
         // flap), and takes the final up again where the circle meets it, at the slope's height there. The high_final cases (+300 m at the
         // final, flight_script) went round once on every aeroplane before. Not within 700 m of the aim, not three times on one plan,
         // never a circle whose ground comes within 60 m of the height it ends at
-        if (P3_ && !BX.on && (ap.descHoldN || 0) < 3 && d > 700 && above - 0.5 * ST.gaHigh - (A.gsExcess ?? 0.06) * (d - 600) > 0) {
+        if (P3_ && !BX.on && !(ap.plan && ap.plan.bowl) && (ap.descHoldN || 0) < 3 && d > 700 && above - 0.5 * ST.gaHigh - (A.gsExcess ?? 0.06) * (d - 600) > 0) {
           const vD = 1.1 * ap.VAppr * ST.VapprK;
           const Rh = Math.max(250, 1.4 * vD * vD / (9.81 * Math.tan(bankLim)));
           const P0 = wp(F, sAl, 0), hFix = hGS;

@@ -1509,6 +1509,8 @@ const SPLAT_GROUND = (() => {
       rocks: v => { if (v === undefined) return !!R.knobs.rocks; const was = !!R.knobs.rocks; R.knobs.rocks = v ? 1 : 0; grow(); push();
         if (was !== !!R.knobs.rocks && api.onInspect) api.onInspect(); return !!R.knobs.rocks; },
       set: o => { for (const k in o) { if (k === 'on') R.on = o[k] ? 1 : 0; else if (k in R.knobs) R.knobs[k] = +o[k]; } push(); save(R); return api.knobs(); },
+      // WS-392: the textured ground's detail ahead (ground_v2.js uV2O), live: { on, px, k, max }
+      farDetail: o => { const v = U.uV2O && U.uV2O.value; if (!v) return null; if (o) { if (o.on !== undefined) v.x = +o.on; if (o.px !== undefined) v.y = +o.px; if (o.k !== undefined) v.z = +o.k; if (o.max !== undefined) v.w = +o.max; } return { on: v.x, px: v.y, k: v.z, max: v.w }; },
       // the sets a type blends and where its near sets give way to the far one (GRAPHICS 'ground blend', PERF 2026-09-23):
       // from / to 0 = the recipe's detailFrom / detailTo. 'lean far' pulls the fade in to 100-400 m: with one far set,
       // the screenshots at 30 / 100 / 300 m showed no difference from the recipe's 150-900 m, and 1-2 ms more came back
@@ -1528,6 +1530,7 @@ const SPLAT_GROUND = (() => {
       // asks for the arrays the first time the sets are wanted, and re-keys the host's programs (onInspect: groundSync)
       // GROUND-COST G2075: the strips (above) - strip() reads them, strip([..]) sets them and re-keys the host's programs
       strip: v => { if (v === undefined) return strips.slice(); strips = [].concat(v).filter(x => GS_OK.test(x)).sort(); if (v2Stage() >= 0) ensure(); if (api.onInspect) api.onInspect(); return strips.slice(); },
+      pools: () => v2Stage() < 0 ? !plain : !!(V2 && V2.POOLS && V2.POOLS.includes(v2Stage())),   // WS-364: does the ground drawn now paint the bog's ponds (render_world poolAt, gfx_settings)
       v2: () => v2Stage(),   // WS-216: the ground v2 stage drawn (-1: the splat) - the host splices v2Common / v2Map and keys ':v2s<N>'
       lean: () => lean,   // G2075: the lean program (one set a type compiled in) - the host keys ':lean' and defines SPLAT_ONE
       stripKey: () => (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
@@ -1548,6 +1551,7 @@ const SPLAT_GROUND = (() => {
     };
     return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
       get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
+      get v2Rough() { return V2 && V2.glslRough ? V2.glslRough(Math.max(0, v2Stage())) : ''; },   // WS-364: the open water's gloss, '' for a stage that draws no ponds
       v2Map: V2 ? V2.glslMap(0) : '' };
   }
   return { make, oneCode, oneCodeSteps };

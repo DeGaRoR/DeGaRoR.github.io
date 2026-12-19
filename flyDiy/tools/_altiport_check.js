@@ -72,17 +72,25 @@ function flyWatched(key, o) {
   }
   const TW = TR.tourWorld(C, IN, fs);
   const W = TW.W, A = id => W.aerodromes.find(q => q.id === id);
-  const a = A('HOME'), b = A('tw_ski');
+  const a = A('HOME'), b = A(o.to || 'tw_ski');
   const SG = stripGround(W, b);
   const elev = b.elev;
   if (o.doctor) b.elev -= o.doctor;                       // THE DOCTORED RECORD (job 3): the field believed 250 m low
   const H = TR.gameHost(C, W, def, a, b, {});
   const sim = H.sim, step0 = sim.step;
   const flares = [], says = [];
-  let last = null, nV = 0, finalAt = null;
+  let last = null, nV = 0, finalAt = null, across = null, touch = null;
   sim.step = dt => {
     step0(dt);
     const ap = H.ap, ph = ap.phase;
+    // THE SINK ACROSS THE SLOPE: the speed into the ground under the aeroplane (its grade along the track, 6 m either side), the last step before
+    // the wheels are down. The report's own sink is the vertical one: at w17's 16 % it said 1.6 m/s of a 4.6 m/s arrival (16 Dec)
+    if (o.across && !touch && (ph === 'FLARE' || ph === 'ROLLOUT')) {
+      if (ph === 'ROLLOUT') touch = across;
+      else { const c = sim.cgPos(), v = sim.cgVel(), h = Math.hypot(v[0], v[2]) || 1e-9, ux = v[0] / h, uz = v[2] / h;
+        const gr = (W.terrainH(c[0] + 6 * ux, c[2] + 6 * uz) - W.terrainH(c[0] - 6 * ux, c[2] - 6 * uz)) / 12;
+        across = { sink: Math.round(100 * (gr * h - v[1]) / Math.sqrt(1 + gr * gr)) / 100, grade: Math.round(1000 * gr) / 10 }; }
+    }
     if (o.committed && ph === 'FINAL') ap.gaN = Math.max(ap.gaN || 0, 2);   // G3077: the arrival's go-arounds spent (job 3)
     if (ph !== last) {
       const cg = sim.cgPos();
@@ -99,7 +107,7 @@ function flyWatched(key, o) {
   };
   const L = TR.flyLeg(C, W, sim, def, a, b, { first: true, host: H, tMax: o.tMax || 1800 });
   sim.step = step0;
-  return { L, flares, says, finalAt, SG, elev, game: H.game, damage: sim.damage ? sim.damage() : null };
+  return { L, flares, says, finalAt, touch, SG, elev, game: H.game, damage: sim.damage ? sim.damage() : null };
 }
 
 // 1 / 2 the two validated taildraggers, HOME > tw_ski
@@ -255,6 +263,19 @@ if (SHD.take()) {
     check(isFinite(run) && run <= law, tag + 'a: the flown downhill run no longer than the contract law\'s', isFinite(run) ? run.toFixed(1) + ' m vs ' + law.toFixed(1) + ' m, ratio ' + (run / flat).toFixed(3) : 'never 2.5 m up');
     check(isFinite(run) && run <= tw.len - 10, tag + 'b: the run fits the ' + tw.len + ' m strip from its top end with 10 m to spare (the pilot lines up ' + (roll ? Math.round(top - along(roll)) : '?') + ' m below the top: Pilot\'s)', isFinite(run) ? run.toFixed(1) + ' m' : '-');
   }
+}
+// 6 THE STEEP STRIPS THAT ARE NO ALTIPORT (BOWL-LAND; A0 16 Dec: "make the gate see it too: sink measured against the slope, and a propeller
+//   strike is a fail") - THE CUB, HOME > Barely A (w17, 16 %) and > Cabin Lake Meadow (w11, a bowl), the game's flight, damage ON: stopped on it
+//   with no fault (a propeller strike is one), and the sink ACROSS THE SLOPE at the touch at most ACROSS m/s
+const ACROSS = 2.5;
+for (const to of ['w17', 'w11']) {
+  if (!SHD.take()) continue;
+  const t0 = Date.now(), R = flyWatched(TR.BUILDS.cub.key, { to, across: true, capacity: 29 }), L = R.L, id = "6 the user's Cub HOME > " + to;
+  console.log('  ' + id + ': ' + TR.fmtLeg(L).trim() + ' (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
+  if (SHOW) console.log('    verdicts ' + R.says.join(' | ') + '\n    flares ' + JSON.stringify(R.flares));
+  check(L.arr.stopS != null && L.landedOn === to, id + 'a: landed and stopped on it', 'on ' + L.landedOn + ', ' + L.phases.slice(-4).join('>'));
+  check(!L.faults.length, id + 'a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip', L.faults.map(f => f.k + ': ' + f.note).join('; ') || 'none');
+  check(!!R.touch && R.touch.sink <= ACROSS, id + 'b: the sink across the slope at the touch at most ' + ACROSS + ' m/s', R.touch ? R.touch.sink + ' m/s on ' + R.touch.grade + ' %' : 'no touch');
 }
 // (the verdict line is run_gates.js's contract, `^GATE <ID>: PASS$` - a shard's tag in it never matched: G2520)
 if (SHD.tag) console.log('  (' + SHD.tag.trim() + ')');
