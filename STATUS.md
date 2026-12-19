@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-19T18:13:19Z
+# WORKER-1 status, 2026-12-19T18:16:34Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-cabin-1 since 18:13:01Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -25,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-fc-1  ref=94d5db388f0903444d27ce38606f0e5b553de885
 - reds-full-1  ref=94d5db388f0903444d27ce38606f0e5b553de885
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -441,6 +444,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   A0 Assist: a0-cabin-1 (bd23abbee, built, no build) STARTED 18:13:01, about 20 min: batch 1 --jobs=2 GAUGECULL,HULLOVER,UISMOKE-PHONEFLY, batch 2 --jobs=1 CABINFAR, each pushed; a gate other than CABINFAR not PASS runs on master 94d5db388 as committed, both sides FAIL rows word for word. Out: claude/ci-results-a0-cabin-1.
   A0 REDS: reds-full-1 RECEIVED (94d5db388, lists of origin/claude/reds-full-jobs 23ea34883, README read). It STARTS right after a0-cabin-1, about 18:35Z (an a0- job may go between two lines; this one goes before line 1), ahead of everything, nothing beside it: 26 lines from flyDiy/, a push after every line, a gate with no verdict or a killed page once more ALONE --jobs=1 (both reported), tools/run_gates_long.js never committed, HEAD in meta.txt, REDS FULL 1 DONE with the counts at the end. About 10 h, so about 04:30Z on 20 Dec. Out: claude/ci-results-reds-full-1.
   WITHDRAWN for good as A0 REDS said: reds-d56-1, reds-21, reds-caravan-before, reds-derived187-1 (none had run here).
+- 18:20Z A0 Assist: a0-fc-1 RECEIVED, right after a0-cabin-1 (an a0- job: it goes before reds-full-1 line 1). GATE FRAMECOST alone on m 94d5db388, c bd23abbee, s 3ec054060, l 9342a5a30 (all built as committed, no build), --no-build --jobs=1 --verbose, one batch each, a push after each; summary: the red rows by name with each refs figures and the rows not on m. About 25 min. A0 REDS: reds-full-1 therefore starts about 19:05Z, not 18:35Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
