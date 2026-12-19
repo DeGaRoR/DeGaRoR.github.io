@@ -1,6 +1,6 @@
-2026-12-19T20:43:32Z
-RUNNING: afb0220-gates-3 since 20:31:12Z (step 1 master: TERRAINMATCH, PREMRASTER, PREMCOOK FAIL, SCENERYED PASS; step 2 SCENERYED on 13e901253 running)
-QUEUE PLACES: 1 a0-warm-1 (M d8e237922, C 57f9b4316, L 2fadc76e0) / 2 reds-40-1: CASE A (had not started): on 1bb4c5303, build first, 23 gates in line 1 / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master
+2026-12-19T20:44:50Z
+RUNNING: a0-warm-1 since 20:44:02Z (builds C ec91cfd7bf5d, L 0fbb366c31e7, uncommitted; batch 1 of 5: C CABINFAR,ROUNDTRIP,FRAMECOST)
+QUEUE PLACES: 1 reds-40-1: CASE A (had not started): on 1bb4c5303, build first, 23 gates in line 1 / 2 reds-taxi42d-1 / 3 pilot-ow2-gates / 4 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -41,3 +41,4 @@ afb0220-cook STOPPED 19:04Z by its owner (NO VERDICT), replaced by afb0220-gates
 pl-gpunames-1 DROPPED ~19:4xZ by Perf Lead (to WORKER-3)
 afb0220-gates-2 DONE 19:49Z: TAXICLEAR/CONTACT/MICRO red on branch and master; CONTACT concrete band branch-only; census after pushed
 a0-last-1 DONE 20:32Z: JOINPARITY 3 FAIL on m and c (same rows); w 11 PASS + HULLWARM/PROGRAMS crash (same on m); g 3 PASS; rows not on m: none
+afb0220-gates-3 DONE 20:44Z: master TERRAINMATCH/PREMRASTER/PREMCOOK FAIL, SCENERYED PASS; branch SCENERYED FAIL(1) timing 2716>2500 ms
