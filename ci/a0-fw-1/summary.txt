@@ -1,0 +1,6 @@
+job a0-fw-1 @ ef5445c1113f9fd45ca55b32612648b5fdba8932 — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-fw-1 DONE: CANCELLED by A0 Assist (~21:5xZ, the fog is being reworked) before it started; replaced by a0-water-1 in the same place. Nothing was run, so there is no verdict.
+

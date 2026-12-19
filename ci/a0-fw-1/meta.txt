@@ -1,0 +1,5 @@
+job: a0-fw-1
+sha: ef5445c1113f9fd45ca55b32612648b5fdba8932 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+
