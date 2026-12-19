@@ -612,9 +612,9 @@ function stubFeet(AF, P, z) {
 // ENGUNITS E0: engineFaces runs through the engine UNIT LIST (_cage_parts.js engUnitsOf, loaded before this layer:
 // the tree and the drawing read one list) - the same faces in the same order as the old switch on engMount.
 function engineFaces(mesh, FS, P) {
-  const units = window.CAGE_PARTS.engUnitsOf(P), mount = Math.round((P && P.engMount) || 0);
+  const units = window.CAGE_PARTS.engUnitsOf(P), mount = Math.round((P && P.engMount) || 0), free = window.CAGE_PARTS.unitsFree(P);
   // a single unit drawn by the mount P names reads P itself (no copy, the old path to the byte)
-  if (units.length === 1 && units[0].src && units[0].src.mount === mount && !units[0].src.each && !units[0].src.both)
+  if (!free && units.length === 1 && units[0].src && units[0].src.mount === mount && !units[0].src.each && !units[0].src.both)
     return mountFaces(mesh, FS, P);
   // (PERF-SLIDERS: CAGE_CHAIN.over - the rows laid over P, P's own read through and not copied: the copy read every row
   // and the cowl layer re-ran on every tick of any slider on a mount 4-7 aeroplane)
@@ -626,7 +626,19 @@ function engineFaces(mesh, FS, P) {
   for (let i = 0; i < units.length; i++) {
     const u = units[i], s = u.src || {}, n0 = out.length;
     Pi = PTU.unitP(P, i, over);
-    if (s.both) {
+    if (free) {
+      // ENGUNITS E2: a free list's unit: its own rows are on Pi already; an engine a station a side, and for a push-pull
+      // the front one pulling and the rear one pushing - on the wing itself ahead of its leading edge and behind its
+      // trailing edge, on a pylon back to back on it (the tandem's gap; the pylon drawn once, under the front one)
+      const g = 0.04, onPylon = u.kind !== 'wing';
+      for (const at of (s.each ? u.at : [null])) {
+        const ex = at == null ? {} : { [s.each]: at };
+        if (!s.both) out.push(...one(s.mount, ex));
+        else for (const aim of [1, 2])
+          out.push(...one(s.mount, Object.assign({ engAim: aim }, ex)).map(f => Object.assign(f,
+            onPylon ? { face: Object.assign({}, f.face, { z: f.face.z + (aim === 1 ? g : -g) }) } : {}, aim === 2 && onPylon ? { tandemRear: true } : {})));
+      }
+    } else if (s.both) {
       // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
       // forward of the face), the rear one pushes (aft of it), a hand's gap between their plates; one pylon (the first)
       // (E1: joined in one nacelle, the gap is a row - engJoinLen, plate to plate; absent or two nacelles = 0.04 each, as ever)
@@ -1465,7 +1477,8 @@ function sectionFromFace(face) {
 // build publishes when that wing reads differently. A nose or a pusher face
 // never touches the wing and is placed once, as it always was.
 // (ENGINE-CONFIGS-2: and the three's / the four's nacelles, mounts 5 and 6)
-const onWing = P => { const m = Math.round(+(P && P.engMount) || 0); return m === 2 || m === 3 || m === 5 || m === 6; };
+const onWing = P => { if (window.CAGE_PARTS.unitsFree(P)) return window.CAGE_PARTS.unitsOnWing(P);      // (ENGUNITS E2)
+  const m = Math.round(+(P && P.engMount) || 0); return m === 2 || m === 3 || m === 5 || m === 6; };
 // ENGUNITS E1: a bare Engine 1 and a further engine in its own cowl (_cage_parts.js ownCowl; false on every build without eu<n>_own)
 const ownCowlAlone = P => !+P.cowlOn && window.CAGE_PARTS.ownCowl(P);
 const facesSig = ctx => {
@@ -1517,7 +1530,7 @@ function cowlPlace(ctx, again) {
   // (E1) ONE NACELLE JOINING BOTH (engJoin, the in-line push-pull): no tail cones, the loft between the two shells' own
   // firewall outlines instead; only with a cowl at each end
   const rearU = units.find(u => u.tandemRear), PTU = window.CAGE_PARTS;
-  const joined = !!rearU && !lone && +P.engJoin > 0 && !(rearU.unit && PTU.unitOwns(P, rearU.unit) && P[PTU.unitKey(rearU.unit, 'cowlOn')] === 0);
+  const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(rearU.unit && PTU.unitOwns(P, rearU.unit) && P[PTU.unitKey(rearU.unit, 'cowlOn')] === 0);
   const shell = (P, u0, own) => {
   LIVE_P = P;
   const station = u0.face;

@@ -2529,6 +2529,8 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     floor, ms: +(performance.now() - t0).toFixed(1) };
 }
 function* buildSteps() {
+  // (ENGUNITS E2: an engine tile was picked over a free list: the list gives way to it)
+  if (+P.engFree && window.CAGE_PARTS) window.CAGE_PARTS.unitsReconcile(P);
   // T2.1: a retired row (a preset written against the ring editor, a class
   // seed's taperW) is lifted into the frames' rows the moment it lands in P
   if (G.cageHasLegacy && G.cageHasLegacy(P)) {
@@ -2666,7 +2668,7 @@ function* buildSteps() {
     // to the wing's early readers); a nose or pusher engine keeps the plan (GATE INSTANT's rows on the Cub and the metal
     // Cessna). GATE INSTANTREL holds it (the DC-3-alike, the Super Petrel).
     const wingL = CH.layers.find(l => l.name === 'wing'), eM = Math.round(+P.engMount || 0);
-    const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && ([2, 3, 5, 6, 7].includes(eM) || (eM === 1 && +P.hangOn)) &&
+    const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && (window.CAGE_PARTS.unitsOnWing(P) || (eM === 1 && +P.hangOn)) &&
       !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE SIT TURNED UNDER A CREW THAT IS KEPT. The crew is posed under the mount as the last
     // draw stood it (the sit follows the gear), and its limbs are aimed along the WORLD's axes (_cage_crew.js solveGripJob:
@@ -3263,9 +3265,12 @@ function markRange(meta, v) {
 // ask P (when, note, follow) are answered for it. UNIT 0 is Engine 1: every read and write is P's own, as before.
 let UNIT = 0, UNIT_LOOK = null;
 const unitScope = () => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.unitOwns(P, UNIT);
-const rowKey = k => (unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
+// (ENGUNITS E2: in a free list the placement rows are the selected engine's own, Engine 1's included)
+const unitFree = () => !!window.CAGE_PARTS && window.CAGE_PARTS.unitsFree(P);
+const unitPlaced = k => (UNIT > 0 || unitFree()) && !!window.CAGE_PARTS && window.CAGE_PARTS.UNIT_PLACE_SET.has(k);
+const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
 const rowVal = k => { const r = rowKey(k); return P[r !== k && P[r] === undefined ? k : r]; };
-const rowP = () => (unitScope() ? window.CAGE_PARTS.unitP(P, UNIT) : P);
+const rowP = () => (UNIT > 0 || unitFree() ? window.CAGE_PARTS.unitRowsP(P, UNIT) : P);
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   opts = opts || {};
   const d = document.createElement('div'); d.className = 'r';
@@ -4362,7 +4367,7 @@ const renderItems = (parent, items, path) => {
       }, names, o2);
       continue;
     }
-    mkRow(parent, k, label, lo, hi, st, P[k], v => { P[rowKey(k)] = v; build(); },
+    mkRow(parent, k, label, lo, hi, st, P[k], v => { if (unitPlaced(k) && !unitFree()) window.CAGE_PARTS.unitsMake(P); P[rowKey(k)] = v; build(); },
           names, o2);
   }
 };
@@ -4427,7 +4432,7 @@ function applyRowVis() {
     // the other layouts' catalogue away.
     if (meta.kind === 'select' && o && o.optHide && meta.el) {
       let hide = null;
-      try { hide = o.optHide(P); } catch (e) {}
+      try { hide = o.optHide(PR); } catch (e) {}
       if (hide)
         Array.from(meta.el.options).forEach(op => {
           // by VALUE, not position: optOrder may have reordered the options

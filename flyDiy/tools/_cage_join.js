@@ -458,6 +458,41 @@ function cageJoinSpec(P, M, T) {
         sense: mk === 'wing' && Math.round(P.engRotate || 0)
           ? (((LAY ? wingK(i) % 2 : i) === 0) === (Math.round(P.engRotate) === 1) ? 1 : -1) : 1,
       });
+      // ENGUNITS E2: THE FREE LIST - an entry per engine the list's units DRAW, each on its own rows (Q: the unit's P, so
+      // `one`'s rows below are read off it), at the station the engine layer measured for it (u.list: the unit it belongs
+      // to; a pair port first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
+      // the spec's own stations
+      const PTF = typeof window !== 'undefined' && window.CAGE_PARTS;
+      if (PTF && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
+        const out = [], UL = PTF.engUnitsOf(P), hasNose = UL.some(u => u.kind === 'nose'), any = EU.length > 0;
+        UL.forEach((u, i) => {
+          const Q = PTF.unitP(P, i), mine = EU.filter(e => (e.list || 0) === i);
+          const mt = { 0: 'nose', 1: 'pusher', 2: 'wingTop', 3: 'wing', 8: 'fin' }[u.src.mount] || 'nose';
+          const base = { type, mount: mt, unit: i, place: { dx: 0, dy: 0 },
+            ...(Math.abs(+Q.engTilt || 0) > 0.01 ? { tilt: +Q.engTilt } : {}),
+            ...(mt === 'wingTop' ? { pylon: Math.max(0.05, +Q.engPylonH || 0.30) } : {}),
+            ...(M.engineFacts ? { custom: M.engineFacts } : {}),
+            ...(M.engineSound ? { sound: Object.assign({}, M.engineSound) } : {}),
+            ...(mt === 'wingTop' && Math.round(+Q.engPylonForm || 0) === 1 ? { pylonForm: 'blade' } : {}),
+            ...(mt === 'wing' && u.kind === 'pylonBody' ? { pylonAt: 'body' } : mt === 'wingTop' && u.kind === 'pylonBody' ? { pylonAt: 'roof' } : {}),
+            ...(mt === 'wingTop' && u.kind === 'pylonBody' && +Q.engPylonFwd ? { pylonFwd: Math.max(-0.6, Math.min(0.8, +Q.engPylonFwd)) } : {}) };
+          const entry = (e, o) => Object.assign({}, base, o,
+            e ? Object.assign({ x: e.x, y: e.y }, mt === 'nose' ? {} : { z: Math.abs(e.z) }, isFinite(e.mountX) && base.pylonAt ? { mountX: e.mountX } : {}) : {});
+          const rot = Math.round(+Q.engRotate || 0), aimOf = e => e ? (e.aft ? 'pusher' : 'puller') : (u.stack === 'push' ? 'pusher' : 'puller');
+          if (mt === 'wing') {
+            // (the layer draws a pair's two sides next to each other)
+            const pairs = []; for (let k = 0; k + 1 < mine.length; k += 2) pairs.push(mine[k]);
+            const todo = any ? pairs : Array.from({ length: Math.max(1, (PTF.unitEngines(u) / 2)) }, () => null);
+            for (const e of todo) for (const sd of [-1, 1])
+              out.push(entry(e, { aim: aimOf(e), side: sd, sense: rot ? ((sd < 0) === (rot === 1) ? 1 : -1) : 1 }));
+          } else {
+            const todo = any ? mine : Array.from({ length: PTF.unitEngines(u) }, () => null);
+            todo.forEach((e, k) => out.push(entry(e, Object.assign(mt === 'nose' || mt === 'pusher' ? {} : { aim: !e && u.stack === 'both' ? (k ? 'pusher' : 'puller') : aimOf(e) },
+              { sense: (mt === 'pusher' && hasNose) || (u.stack === 'both' && k === 1) ? -1 : 1 }))));
+          }
+        });
+        if (out.length) return out;
+      }
       const wingK = i => LAY ? LAYM.slice(0, i).filter(m => m === 'wing').length : i;
       // ENGINELESS (the LS4): the engine page's switch off (engOn 0) is a sailplane - one nose entry flagged `none`
       // (60_gen_spec GEN_NO_POWERPLANT: no mass, no power, no propeller, no tank)
@@ -1873,7 +1908,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         const CE = window.CAGE_ENG;
         if (CE && Array.isArray(CE.units) && CE.units.length) {
           M.engUnits = CE.units.map(u =>
-            (Object.assign({ x: zFw - u.at[2], y: u.at[1] - yD, z: u.at[0] }, isFinite(u.mountZ) && u.mountZ !== null ? { mountX: zFw - u.mountZ } : {})));
+            (Object.assign({ x: zFw - u.at[2], y: u.at[1] - yD, z: u.at[0] }, isFinite(u.mountZ) && u.mountZ !== null ? { mountX: zFw - u.mountZ } : {}, { list: u.list || 0, aft: !!u.aft })));
           // G477: the propeller's clearance, said where every other fit is
           // (measured now, after every layer: the wing's skin and the aft
           // skin are final here)
