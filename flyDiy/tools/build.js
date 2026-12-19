@@ -626,6 +626,7 @@ const MANIFEST = {
               'trees_pack.js', 'trees.js', 'cover_ring.js', 'ground_scar.js', 'stand_cards.js', 'rock_map.js', 'cliffs.js',
               'rwy_kit.js',   // WS-138: THE RUNWAY KIT (the sock's model and law, the merged pools) - before render_world.js, hangar.js and pattern_vis.js, which stand through it
               'imp_hold.js',   // WS-171: a species' far cards held hidden till its impostor sheet reads back good (render_world IMPA.H)
+              'render_field.js',   // WS-391: the phone's test field, the whole of its world - render_world.js hands over to it on its first line
               'render_world.js',
               'hangar_floor.js', 'hangar_walls.js',
               'hangar_sky.js', 'props.js', 'wood_tex.js', 'skin_tex.js',
