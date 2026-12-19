@@ -10,6 +10,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L4 exit 1 (18:15:57)
 ##### L5 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE (18:16:00)
 ##### L5 exit 0 (18:17:32)
+##### L6 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (18:17:35)
+##### L6 exit 0 (18:23:42)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -68,20 +70,20 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   SIMWORKER-START  | PASS
   STRIPSURF        | PASS
   HOUSE            | PASS
-  HULLOVER         | -
-  WEIGHT           | -
-  CITYHOST         | -
-  ENGDRAWN         | -
-  METKIT           | -
-  NEWPLANE         | -
-  HINGE            | -
-  DMGPOD           | -
-  BRAKEDRAW        | -
-  MAPBAKE          | -
-  DMGMEMBERS       | -
-  DMGSKINGPU       | -
-  SCENERYED        | -
-  SPECFIX          | -
+  HULLOVER         | PASS
+  WEIGHT           | PASS
+  CITYHOST         | PASS
+  ENGDRAWN         | PASS
+  METKIT           | PASS
+  NEWPLANE         | PASS
+  HINGE            | PASS
+  DMGPOD           | PASS
+  BRAKEDRAW        | PASS
+  MAPBAKE          | PASS
+  DMGMEMBERS       | PASS
+  DMGSKINGPU       | PASS
+  SCENERYED        | PASS
+  SPECFIX          | PASS
   BIPLANE          | -
   COVERGROW        | -
   DMGSKIN          | -
