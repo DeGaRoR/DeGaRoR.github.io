@@ -1,0 +1,14 @@
+job reds-40-1 @ 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+reds-40-1 PARTIAL (pushed after each line). Ref 1bb4c5303 (claude/reds-41; CASE A: replaced 65471ad24, a277826fd and 1935817d0 before any ran; line 1 has 23 gates). Its built files were not up to date: node tools/build.js run in the tree, not committed.
+build: build dd925428af09 (start 2026-12-19T23:34:55Z, end 2026-12-19T23:34:58Z rc=0); not committed.
+
+== l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T23:34:55Z | end 2026-12-19T23:34:58Z rc=0
+the gates' own lines:
+      NONE
+
+==== l0_build ====
+(no gate sections: probe output, see the log)
+
