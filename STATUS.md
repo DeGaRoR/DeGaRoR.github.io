@@ -1,6 +1,6 @@
-2026-12-19T23:14:41Z
+2026-12-19T23:23:28Z
 RUNNING: a0-warm-1 b5 since 23:14:19Z (ROUNDTRIP,FRAMECOST on L 2fadc76e0); b4 LINKFRAME all green: main 11, liftctl 2, night 1, oldctl 2 rows, 0 failed. Then a0-warm-1 DONE
-QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 (b 312990b1d, built) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2
+QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 (b 312990b1d, built) / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2 / 8 engunits-e2-1 (Livery; base = claude/engunits-e1-land tip def80c3c82b15, since def80c3c8e names no commit)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
