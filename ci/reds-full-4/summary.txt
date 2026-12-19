@@ -171,7 +171,13 @@ line 13 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
       FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
       FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 
-line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+line 14 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+  ARCHETYPES           GATE ARCHETYPES: PASS | GATE ARCHETYPES: PASS | GATE ARCHETYPES: FAIL (3) | GATE ARCHETYPES: FAIL (1)
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+      FAIL   LS4-alike: the circuit completes — capsized
+
 line 15: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 line 16: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
 line 17: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
@@ -182,4 +188,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 13 of 24; gates so far: PASS 100 / FAIL 13 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 14 of 24; gates so far: PASS 100 / FAIL 14 / NO VERDICT 0 (DERIVED rows listed apart)
