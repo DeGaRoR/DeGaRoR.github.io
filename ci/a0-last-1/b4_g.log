@@ -1,0 +1,22 @@
+=== CLOUDGHOST ===
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+15/15 checks
+GATE CLOUDGHOST: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+
+──────── summary ────────
+CLOUDGHOST PASS     0.0 s
+BOOT      PASS     0.0 s
+WORLDRENDER PASS     8.2 s
+total              8.2 s
+wall               8.3 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0

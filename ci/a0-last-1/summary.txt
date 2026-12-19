@@ -1,8 +1,9 @@
-job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-last-1 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 a0-last-1 PARTIAL (pushed after each batch). m=94d5db388 c=bd23abbee w=6d1a95589 (built, no build); g=212c5c928 sources only: node tools/build.js in its tree, not committed.
+g build: build 7fa748b4e673 (start 2026-12-19T20:30:48Z, end 2026-12-19T20:30:52Z rc=0); not committed.
 
 == b1_m_joinparity: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY; echo "run_gates exit $?" | start 2026-12-19T19:49:27Z | end 2026-12-19T19:51:50Z rc=0
 the gates' own lines:
@@ -31,6 +32,16 @@ the gates' own lines:
    GATE GAMEPREM: PASS
    GATE LINKFLEX: PASS
    GATE BUILT: PASS
+
+== b4_g_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T20:30:48Z | end 2026-12-19T20:30:52Z rc=0
+the gates' own lines:
+      NONE
+
+== b4_g: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=CLOUDGHOST,WORLDRENDER,BOOT; echo "run_gates exit $?" | start 2026-12-19T20:30:52Z | end 2026-12-19T20:31:00Z rc=0
+the gates' own lines:
+   GATE CLOUDGHOST: PASS
+   GATE BOOT: PASS
+   GATE WORLDRENDER: PASS
 
 ==== b1_m_joinparity ====
 JOINPARITY     NO VERDICT   ((exit code 1))
@@ -72,4 +83,14 @@ LINKFLEX       PASS
 BUILT          PASS
 
 counts: PASS 11, FAIL 0, NO VERDICT 2, SKIP 0, total 13
+
+==== b4_g ====
+CLOUDGHOST     PASS
+BOOT           PASS
+WORLDRENDER    PASS
+
+counts: PASS 3, FAIL 0, NO VERDICT 0, SKIP 0, total 3
+
+==== b4_g_build ====
+(no gate sections: probe output, see the log)
 

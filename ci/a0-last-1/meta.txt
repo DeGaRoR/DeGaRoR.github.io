@@ -1,7 +1,7 @@
 job: a0-last-1
 sha: 94d5db388f0903444d27ce38606f0e5b553de885 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 
 [b1_m_joinparity]
 start 2026-12-19T19:49:27Z
@@ -18,3 +18,15 @@ start 2026-12-19T19:54:19Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=BOOT,BOOTLIFT,WORLDRENDER,LIFE,GARAGEFIRST,GAMEPREM,TREE,HULLWARM,LINKFLEX,PROGRAMS,COVERBOOT,BUILT,COMMITHYGIENE; echo "run_gates exit $?"
 end 2026-12-19T20:30:46Z rc=0
 
+[b4_g]
+start 2026-12-19T20:30:52Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=CLOUDGHOST,WORLDRENDER,BOOT; echo "run_gates exit $?"
+end 2026-12-19T20:31:00Z rc=0
+
+[b4_g_build]
+start 2026-12-19T20:30:48Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-19T20:30:52Z rc=0
+
+[build]
+g build: build 7fa748b4e673 (start 2026-12-19T20:30:48Z, end 2026-12-19T20:30:52Z rc=0); not committed.

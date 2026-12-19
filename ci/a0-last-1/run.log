@@ -319,3 +319,42 @@ wall            2186.5 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ b4_g ################
+start 2026-12-19T20:30:52Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=CLOUDGHOST,WORLDRENDER,BOOT; echo "run_gates exit $?"
+end 2026-12-19T20:31:00Z rc=0
+
+=== CLOUDGHOST ===
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+15/15 checks
+GATE CLOUDGHOST: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+
+──────── summary ────────
+CLOUDGHOST PASS     0.0 s
+BOOT      PASS     0.0 s
+WORLDRENDER PASS     8.2 s
+total              8.2 s
+wall               8.3 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
+
+################ b4_g_build ################
+start 2026-12-19T20:30:48Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-19T20:30:52Z rc=0
+
+tools/flight_core.js (5224.4 KB), index.html (21094.1 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7fa748b4e673 (495 named inputs), 3105 ms
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
