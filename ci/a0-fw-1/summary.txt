@@ -4,3 +4,4 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 a0-fw-1 DONE: CANCELLED by A0 Assist (~21:5xZ, the fog is being reworked) before it started; replaced by a0-water-1 in the same place. Nothing was run, so there is no verdict.
 
+a0-fw-1 DONE
