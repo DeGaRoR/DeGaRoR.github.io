@@ -322719,3 +322719,9 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - Gates on this build: BOOT, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, SIMWORKER, GFX, GAUGECULL, HULLOVER, TREES, TREE, SWAY, COVER, LEAVES, SPECFIX, BUILT, COMMITHYGIENE PASS. In the cloud, on the same cabin sources over d8e237922: CABINFAR PASS; LINKFRAME's lift part PASS with light slots on top.
 - Red as on the live version: JOINPARITY 3, ROUNDTRIP 5, FRAMECOST 16.
 - GATE FRAMECOST has four new ALLOW rows, boot/rollout:landing: the cabin's 0.63 MB (Cub) and 0.77 MB (Cessna) go up behind the roll-out's screen and no longer in the first flight frames, to the byte, and that one off-screen draw walks the scene once.
+## HOTFIX 205: AN AEROPLANE OPENS WITH ONE MODEL, THE LABELS KEEP THEIR PROGRAM, A GRAPHICS PICK DURING THE LOADING (19 Dec 2026, A0 · Assist; on hotfix 204)
+
+- PLANE-LOAD 1 (garage.js, app.js): opening an aeroplane set the flown one up three times, each with its model, and threw the first two away. The model is built once now. GATE PLANELOAD, new: one drawn model an opening, the same aeroplane as the full way.
+- GARAGE_SPEC.listed is back on its own line: a comment had swallowed it since 3 December (the fiche's list row).
+- The CG and NP labels hand their material to the next label, so the way back to the garage no longer links the sprite's program again (GATE ROUNDTRIP back 1 / back 2 says who linked).
+- WS-365: a graphics pick made while a lifted loading's chain still runs takes that chain over under the settings screen; it fell through and linked in an open frame. GATE HWCOV 1E to 1G.
