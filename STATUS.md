@@ -1,6 +1,6 @@
-2026-12-19T21:51:52Z
-RUNNING: a0-water-1 since 21:51:40Z (b FRAMECOST, then m). a0-warm-1 held after b3 (b3 M: FRAMECOST FAIL (16), ROUNDTRIP FAIL (5))
-QUEUE PLACES: 1 a0-warm-1 b4 (LINKFRAME main, liftctl, night, oldctl), b5 / 2 reds-40-1 (CASE A, 1bb4c5303) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master / 7 ws365-4 / 8 points36-2
+2026-12-19T22:02:05Z
+RUNNING: a0-warm-1 b4 since 22:01:25Z (LINKFRAME --part=main on L 2fadc76e0; then liftctl, night, oldctl; then b5 L ROUNDTRIP,FRAMECOST)
+QUEUE PLACES: 1 reds-40-1 (CASE A, 1bb4c5303) / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-ow2-gates / 5 pilot-ow2-master / 6 ws365-4 / 7 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -43,3 +43,4 @@ afb0220-gates-2 DONE 19:49Z: TAXICLEAR/CONTACT/MICRO red on branch and master; C
 a0-last-1 DONE 20:32Z: JOINPARITY 3 FAIL on m and c (same rows); w 11 PASS + HULLWARM/PROGRAMS crash (same on m); g 3 PASS; rows not on m: none
 afb0220-gates-3 DONE 20:44Z: master TERRAINMATCH/PREMRASTER/PREMCOOK FAIL, SCENERYED PASS; branch SCENERYED FAIL(1) timing 2716>2500 ms
 a0-fw-1 CANCELLED ~21:5xZ by A0 Assist before it started (replaced by a0-water-1)
+a0-water-1 DONE 22:01Z: FRAMECOST FAIL (16) on b 0616e7929 and m 87f68efbb, same 16 rows, same numbers
