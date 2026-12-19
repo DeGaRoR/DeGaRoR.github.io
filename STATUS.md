@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-19T23:28:50Z
+# WORKER-1 status, 2026-12-19T23:53:32Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -462,6 +462,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:49Z reds-full-1: lines 15-17 done and pushed: TUTORFLY, FLOATDUP, POSEHIDDEN all PASS. SO FAR 104 PASS / 12 FAIL / 1 NO VERDICT. Line 18 PARKED running; 8 single-gate lines and the DERIVED loop left.
 - 23:10Z reds-full-1: lines 18-20 done and pushed: PARKED, NOCONES, DMGCERTCOST all PASS. SO FAR 107 PASS / 12 FAIL / 1 NO VERDICT. Line 21 CLOUD running; then BOOTLIFT, WALKSKIP, TOW, RWYTREES and the DERIVED loop.
 - 23:29Z reds-full-1: line 21 CLOUD PASS, pushed (6f4b5fe42). SO FAR 108 PASS / 12 FAIL / 1 NO VERDICT. The container restarted at about 23:26Z during line 22 (BOOTLIFT, begun 23:24Z); nothing lost: the queue RESUMED in the same worktree at 23:28Z and line 22 runs again from its start. Lines 22-26 left, then pl-mempair-a and rockdark-pair.
+- 23:54Z reds-full-1: line 22 (run again after the restart) done and pushed: BOOTLIFT FAIL (1): hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails [hard timeout], 2 virtual s). SO FAR 108 PASS / 13 FAIL / 1 NO VERDICT. Line 23 WALKSKIP running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
