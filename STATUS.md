@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-19T23:08:00Z
+2026-12-19T23:44:20Z
 RUNNING: reds-full-4 since 18:12Z (line 23 of 24 since 23:08Z; light lane closed)
-QUEUE PLACES: 1 reds-full-4 (A0 REDS, ordered by A0 Integration 19 Dec: 123 gates on 94d5db388, about 10 h, alone, light lane closed; STARTED 2026-12-19T18:12Z; SKIPPED-BROWSER so far: PHONETAP; the page rig refuses this machine's software GPU (SwiftShader), there is no real GPU here) / 2 engunits-ab-3-b (* Livery; moved ahead of pilot-nine by A0 Integration ~22:30Z: right after reds-full-4; build, Lazair stills lz_plain/lz_marks first and pushed at once, then the other stills, 28 gates --jobs=1, reds on master 87f68efbb; alone) / 3 pilot-nine-w1 + pilot-nine-w3 (* Pilot; one build, side by side, after engunits-ab-3-b) (only an a0- job may go between two lines of reds-full-4)
+QUEUE PLACES: 1 reds-full-4 (A0 REDS, ordered by A0 Integration 19 Dec: 123 gates on 94d5db388, about 10 h, alone, light lane closed; STARTED 2026-12-19T18:12Z; SKIPPED-BROWSER so far: PHONETAP; the page rig refuses this machine's software GPU (SwiftShader), there is no real GPU here) / 2 engunits-ab-3-b (* Livery; moved ahead of pilot-nine by A0 Integration ~22:30Z: right after reds-full-4; build, Lazair stills lz_plain/lz_marks first and pushed at once, then the other stills, 28 gates --jobs=1, reds on master 87f68efbb; alone) (only an a0- job may go between two lines of reds-full-4)
 LIGHT: CLOSED for reds-full-4 (nothing beside it); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -52,3 +52,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - rev40-m2 STOPPED 17:40Z on A0 Integration's ask: batch a cut mid-run (TAKEOFF FAIL, LINEUP FAIL (6), 6 gates NO VERDICT); the rest dropped; PARTIAL pushed -> claude/ci-results-rev40-m2
 - (19 Dec) the queue of 16 Dec was dropped at 17:40Z on A0 Integration's ask; nothing ran 16 Dec 17:40Z - 19 Dec 18:09Z
 - ws365-3: WITHDRAWN by its owner * World at 21:18Z before it started; nothing run, nothing pushed
+- pilot-nine-w1 + pilot-nine-w3: DROPPED by their owner * Pilot at 23:44Z before they started (the code they fly was replaced); nothing run, nothing pushed
