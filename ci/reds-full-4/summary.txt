@@ -4,7 +4,22 @@ One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL ro
 line 1 (exit 0): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
   (setup line: makes tools/run_gates_long.js, never committed)
 
-line 2: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTO
+line 2 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHBOUNDS,PROPS,SURF
+  SCENERYLIGHTS        GATE SCENERYLIGHTS: PASS
+  WORLDRAIL            GATE WORLDRAIL: PASS
+  REFLOCK              GATE REFLOCK: PASS
+  BENCHREPORT          GATE BENCHREPORT: PASS
+  HWCOV                GATE HWCOV: PASS
+  HISTORY              GATE HISTORY: PASS
+  ENERGYBASE           GATE ENERGYBASE: PASS
+  FLIGHTEVIDENCE       GATE FLIGHTEVIDENCE: PASS
+  LOADS                GATE LOADS: PASS
+  TUTORLOCK            GATE TUTORLOCK: PASS
+  STOREDRAW            GATE STOREDRAW: PASS
+  PATCHBOUNDS          GATE PATCHBOUNDS: PASS
+  PROPS                GATE PROPS: PASS
+  SURF                 GATE SURF: PASS
+
 line 3: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIER
 line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD
 line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CER
@@ -27,4 +42,4 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 23: not run yet: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 1 of 24; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0 (DERIVED rows listed apart)
+lines done: 2 of 24; gates so far: PASS 14 / FAIL 0 / NO VERDICT 0 (DERIVED rows listed apart)
