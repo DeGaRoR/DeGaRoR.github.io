@@ -6,6 +6,8 @@ LINE 02/26 start 19:07:11, from flyDiy/: node -e "const f=require('fs');const a=
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/26 start 19:07:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,TREEPACKJS,HANGARVIEW,BEACON,GARAGEFIRST,REFBLOCK,SCENES,RAIN,ENGINEDIALS,ROUTES,PILOTS,ROADLOD,REF,GEAR
 LINE 03 exit 1, 3 s | 13 GATE lines
+LINE 04/26 start 19:07:18, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,SINKVIS,GROUNDLIB,STRUT,BUGPILL,MIRROWN,DUST,TREE,WEATHER
+LINE 04 exit 0, 24 s | 14 GATE lines
 
 # one row per gate: its verdict (the table row), every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: BUILT     PASS     4.0 s
@@ -25,20 +27,20 @@ LINE 03 exit 1, 3 s | 13 GATE lines
   ROADLOD          PASS       line 03: ROADLOD   PASS     0.5 s
   REF              PASS       line 03: REF       PASS     0.6 s
   GEAR             PASS       line 03: GEAR      PASS     0.7 s
-  TARR             NOT RUN YET (line 04)
-  BOOMBOX          NOT RUN YET (line 04)
-  UILAYER          NOT RUN YET (line 04)
-  OBSTFRAME        NOT RUN YET (line 04)
-  ATMOS            NOT RUN YET (line 04)
-  MEDIA            NOT RUN YET (line 04)
-  SINKVIS          NOT RUN YET (line 04)
-  GROUNDLIB        NOT RUN YET (line 04)
-  STRUT            NOT RUN YET (line 04)
-  BUGPILL          NOT RUN YET (line 04)
-  MIRROWN          NOT RUN YET (line 04)
-  DUST             NOT RUN YET (line 04)
-  TREE             NOT RUN YET (line 04)
-  WEATHER          NOT RUN YET (line 04)
+  TARR             PASS       line 04: TARR      PASS     1.0 s
+  BOOMBOX          PASS       line 04: BOOMBOX   PASS     0.7 s
+  UILAYER          PASS       line 04: UILAYER   PASS     1.6 s
+  OBSTFRAME        PASS       line 04: OBSTFRAME PASS     1.2 s
+  ATMOS            PASS       line 04: ATMOS     PASS     1.2 s
+  MEDIA            PASS       line 04: MEDIA     PASS     1.3 s
+  SINKVIS          PASS       line 04: SINKVIS   PASS     2.0 s
+  GROUNDLIB        PASS       line 04: GROUNDLIB PASS     2.2 s
+  STRUT            PASS       line 04: STRUT     PASS     3.3 s
+  BUGPILL          PASS       line 04: BUGPILL   PASS     0.1 s
+  MIRROWN          PASS       line 04: MIRROWN   PASS    10.7 s
+  DUST             PASS       line 04: DUST      PASS     6.5 s
+  TREE             PASS       line 04: TREE      PASS     4.6 s
+  WEATHER          PASS       line 04: WEATHER   PASS    11.0 s
   LOOKS            NOT RUN YET (line 05)
   BLDLIGHT         NOT RUN YET (line 05)
   UPDATE           NOT RUN YET (line 05)
@@ -136,4 +138,4 @@ LINE 03 exit 1, 3 s | 13 GATE lines
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 14 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 28 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)
