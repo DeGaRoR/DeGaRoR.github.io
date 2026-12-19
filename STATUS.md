@@ -1,6 +1,6 @@
-2026-12-19T18:31:26Z
-RUNNING: a0-lights-1 part 2 lift since 18:26:59Z (part 1 stuck: 2 rows, 0 failed). A0 Integration's order: after lift, a0-lights-1 waits for World·airfields' two jobs.
-QUEUE PLACES: 1 afbinv-1 / 2 afb0220-cook (gate run only, on d82dc05e1 + build; no cooks, no commits) / 3 a0-lights-1 parts liftctl, main, night, oldctl / 4 pilot-ow2-gates / 5 pilot-ow2-master
+2026-12-19T18:32:10Z
+RUNNING: a0-lights-1 part 2 lift since 18:26:59Z (part 1 stuck: 2 rows, 0 failed). After lift, A0 Integration's order: World·airfields first, then A0 Assist's.
+QUEUE PLACES: 1 afbinv-1 / 2 afb0220-cook (gate run only, on d82dc05e1 + build; no cooks, no commits) / 3 a0-last-1 / 4 a0-lights-1 parts liftctl, main, night, oldctl / 5 pilot-ow2-gates / 6 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
