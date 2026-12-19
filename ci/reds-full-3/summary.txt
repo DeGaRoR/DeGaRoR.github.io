@@ -12,6 +12,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L5 exit 0 (18:17:32)
 ##### L6 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (18:17:35)
 ##### L6 exit 0 (18:23:42)
+##### L7 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT (18:23:46)
+##### L7 exit 1 (18:39:35)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -84,20 +86,20 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   DMGSKINGPU       | PASS
   SCENERYED        | PASS
   SPECFIX          | PASS
-  BIPLANE          | -
-  COVERGROW        | -
-  DMGSKIN          | -
-  AUDIOENG         | -
-  TESTFIELD        | -
-  ENGTORQUE        | -
-  DMGPLOUGH        | -
-  POD              | -
-  DMGFLOATTO       | -
-  CANDIDATES       | -
-  KTX2             | -
-  AUDIO            | -
-  OBSTACLE         | -
-  PILOTACT         | -
+  BIPLANE          | PASS
+  COVERGROW        | PASS
+  DMGSKIN          | PASS
+  AUDIOENG         | PASS
+  TESTFIELD        | PASS
+  ENGTORQUE        | FAIL (2)
+  DMGPLOUGH        | PASS
+  POD              | PASS
+  DMGFLOATTO       | PASS
+  CANDIDATES       | PASS
+  KTX2             | PASS
+  AUDIO            | PASS
+  OBSTACLE         | FAIL
+  PILOTACT         | PASS
   TRAILER          | -
   WIPLINE          | -
   DMGCOMPOSITE     | -
@@ -144,5 +146,10 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
     FAIL 5 G1125: app.js hooks the renderer's shadow pass
 --- FRAMES: FAIL (1)
   FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+--- ENGTORQUE: FAIL (2)
+  FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+  FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+--- OBSTACLE: FAIL
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 
 OOM kills since the container restart: 0
