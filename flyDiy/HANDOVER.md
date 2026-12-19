@@ -322713,3 +322713,9 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - ?recmem=1: the whole graphics memory account with who asked for each piece (window.GPU_MEM).
 - Measured by A0, RTX 3080, 1440p, Gamer: the card's frame 16.9 ms before, 16.8 after.
 - After it, the same evening (87f68efbb, the user: "gamer goes to high"): the Gamer preset's ground is 'high', from 'medium'.
+## HOTFIX 204: THE SIMPLE CABIN FROM OUTSIDE (19 Dec 2026, A0 · Assist; WS-299; on 87f68efbb, build e37796dc8f70)
+
+- For the player: seen from outside, the cabin is one simple mesh, 79 to 93 draws fewer a frame from the chase. 'Cabin from outside' on the Display page puts the full one back. The entry CABINFAR above has the rules (damage, cockpit, shed, phone).
+- Gates on this build: BOOT, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, SIMWORKER, GFX, GAUGECULL, HULLOVER, TREES, TREE, SWAY, COVER, LEAVES, SPECFIX, BUILT, COMMITHYGIENE PASS. In the cloud, on the same cabin sources over d8e237922: CABINFAR PASS; LINKFRAME's lift part PASS with light slots on top.
+- Red as on the live version: JOINPARITY 3, ROUNDTRIP 5, FRAMECOST 16.
+- GATE FRAMECOST has four new ALLOW rows, boot/rollout:landing: the cabin's 0.63 MB (Cub) and 0.77 MB (Cessna) go up behind the roll-out's screen and no longer in the first flight frames, to the byte, and that one off-screen draw walks the scene once.
