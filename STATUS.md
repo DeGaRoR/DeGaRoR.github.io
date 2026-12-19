@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-19T18:12:57Z
-RUNNING: reds-full-4 since 18:12Z (line 4 of 24 since 18:12Z; light lane closed)
+2026-12-19T18:14:27Z
+RUNNING: reds-full-4 since 18:12Z (line 5 of 24 since 18:14Z; light lane closed)
 QUEUE PLACES: 1 reds-full-4 (A0 REDS, ordered by A0 Integration 19 Dec: 123 gates on 94d5db388, about 10 h, alone, light lane closed; STARTED 2026-12-19T18:10Z) / nothing else queued (only an a0- job may go between two lines)
 LIGHT: CLOSED for reds-full-4 (nothing beside it); nothing queued
 
