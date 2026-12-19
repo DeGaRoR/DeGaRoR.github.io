@@ -1,6 +1,6 @@
-2026-12-19T18:39:21Z
+2026-12-19T18:49:26Z
 RUNNING: afbinv-1 since 18:38:50Z (census, node only). a0-lights-1 held after 2 of 6 parts (stuck: 0 failed; lift: 1 failed, row 12).
-QUEUE PLACES: 1 afb0220-cook (gate run only, on d82dc05e1 + build; no cooks, no commits) / 2 a0-last-1 / 3 a0-lights-1 parts liftctl, main, night, oldctl / 4 pilot-ow2-gates / 5 pilot-ow2-master
+QUEUE PLACES: 1 afb0220-cook (gate run only, on d82dc05e1 + build; no cooks, no commits) / 2 a0-last-1 / 3 a0-lights-1 parts liftctl, main, night, oldctl / 4 reds-40-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
