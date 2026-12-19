@@ -1,0 +1,143 @@
+reds-full-2: line 1/25 in 18:11:16
+reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
+
+line 01 (makes tools/run_gates_long.js): ===== EXIT 0 2026-12-19T18:11:16Z
+L02 PACKINPUTS       not run yet
+L02 COOKWAIT         not run yet
+L02 CUTFOLD          not run yet
+L02 STAND            not run yet
+L02 ENGID            not run yet
+L02 PACE             not run yet
+L02 LIVERYTEXT       not run yet
+L02 FLOWNBAKE        not run yet
+L02 LIFE             not run yet
+L02 CARDDRAG         not run yet
+L02 CARS             not run yet
+L02 NAVAID           not run yet
+L02 COWL             not run yet
+L02 HYPOT            not run yet
+L03 WINGSPLIT        not run yet
+L03 STARTER          not run yet
+L03 SAVE             not run yet
+L03 HANGAR           not run yet
+L03 FLIGHTREC        not run yet
+L03 SNAPSHOTS        not run yet
+L03 LIVERYSTROKE     not run yet
+L03 EDBUGS           not run yet
+L03 AERO             not run yet
+L03 SKIN             not run yet
+L03 HYDRO            not run yet
+L03 DERELICT         not run yet
+L03 SETTLE           not run yet
+L03 PROGRAMS         not run yet
+L04 WINGSMITH        not run yet
+L04 WEATHERPLAN      not run yet
+L04 DRYHULL          not run yet
+L04 WINGSTRUCT       not run yet
+L04 TREES            not run yet
+L04 KNIFE            not run yet
+L04 STORYPACK        not run yet
+L04 IDLEPROP         not run yet
+L04 VEHICLE          not run yet
+L04 SITE             not run yet
+L04 CITYCOOK         not run yet
+L04 HONEST           not run yet
+L04 HULLWARM         not run yet
+L04 EVENWAIT         not run yet
+L05 FOG              not run yet
+L05 CHARS            not run yet
+L05 RAYINDEX         not run yet
+L05 VIEW             not run yet
+L05 PATCHFAR         not run yet
+L05 PROJECTS         not run yet
+L05 ENERGY           not run yet
+L05 GRASSSIDES       not run yet
+L05 ASSETS           not run yet
+L05 LIVERY           not run yet
+L05 CREWSYM          not run yet
+L05 WINGROWS         not run yet
+L05 HUB              not run yet
+L05 CREWSEATS        not run yet
+L06 SUBSTEP          not run yet
+L06 TANKBAYS         not run yet
+L06 DMGLOOK          not run yet
+L06 SAILPLANE        not run yet
+L06 CONTRACTS        not run yet
+L06 PHONEBENCH       not run yet
+L06 TOWNKIT          not run yet
+L06 LIVERYFRAME      not run yet
+L06 WATERRAMP        not run yet
+L06 COVER            not run yet
+L06 GREENGRASS       not run yet
+L06 DMGSCUFF         not run yet
+L06 CABINLAMP        not run yet
+L06 LIVERYSET        not run yet
+L07 ONEWAYLAND       not run yet
+L07 DMGFABRIC        not run yet
+L07 SIMWORKER        not run yet
+L07 DMGINTEGRITY     not run yet
+L07 DESIGNSIM        not run yet
+L07 WILGAGEAR        not run yet
+L07 DMGFPS           not run yet
+L07 MICRO            not run yet
+L07 COOL             not run yet
+L07 REALBAND         not run yet
+L07 STICKERFIT       not run yet
+L07 STABILATOR       not run yet
+L07 DMGDAMP          not run yet
+L07 PREMRASTER       not run yet
+L08 DMGFALL          not run yet
+L08 ROLLSND          not run yet
+L08 PROCURE          not run yet
+L08 TANKMOUNT        not run yet
+L08 ENGINELESS       not run yet
+L09 GFX              not run yet
+L09 ATMO             not run yet
+L09 FMIST            not run yet
+L09 LIGHT            not run yet
+L09 ROLLANIM         not run yet
+L09 NACLAG           not run yet
+L09 CLOCKBAKE        not run yet
+L09 DMGHEAL          not run yet
+L10 SIMDIVERGE       not run yet
+L10 PATCHWORKER      not run yet
+L10 FRAMECOST        not run yet
+L11 SKISFLY          not run yet
+L11 GLIDE            not run yet
+L11 TERRAINMATCH     not run yet
+L11 DMGNOSE          not run yet
+L12 DMGCLUSTERS      not run yet
+L12 PLAN             not run yet
+L12 LINEUP           not run yet
+L12 STOL             not run yet
+L13 DMGSCAR          not run yet
+L13 RADIALDIV        not run yet
+L13 ALTIPORT         not run yet
+L13 TAXICLEAR        not run yet
+L14 RETRACT          not run yet
+L15 SIMWORKER-FLOAT  not run yet
+L16 HITBOX           not run yet
+L17 RECDIVERGE       not run yet
+L18 BETA             not run yet
+L19 STRIPWORKER      not run yet
+L20 SIMWORKER-PAGE   not run yet
+L21 SIMWORKER-PLACE  not run yet
+L22 CLOUDSOFT        not run yet
+L23 TREESHEETS       not run yet
+L24 PILOTPAGE        not run yet
+L25 DERIVED list:12  NO VERDICT (not run yet)
+L25 DERIVED list:106 NO VERDICT (not run yet)
+L25 DERIVED list:10  NO VERDICT (not run yet)
+L25 DERIVED list:9   NO VERDICT (not run yet)
+L25 DERIVED list:25  NO VERDICT (not run yet)
+L25 DERIVED list:17  NO VERDICT (not run yet)
+L25 DERIVED list:102 NO VERDICT (not run yet)
+L25 DERIVED list:50  NO VERDICT (not run yet)
+L25 DERIVED list:47  NO VERDICT (not run yet)
+L25 DERIVED list:110 NO VERDICT (not run yet)
+L25 DERIVED list:54  NO VERDICT (not run yet)
+
+
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0

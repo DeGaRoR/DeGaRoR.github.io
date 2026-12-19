@@ -1,0 +1,7 @@
+job: reds-full-2
+ref: 94d5db388f0903444d27ce38606f0e5b553de885 (wt 94d5db388f0903444d27ce38606f0e5b553de885)
+list: reds-full-2.txt from claude/reds-full-jobs 23ea3488374ade9e71213b6b18cd4253647651fe (25 lines)
+start: 2026-12-19T18:11:16Z
+node: v22.23.5; nproc 4
+each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
+tools/run_gates_long.js is made by line 1 in the worktree, never committed; it is remade on any restart
