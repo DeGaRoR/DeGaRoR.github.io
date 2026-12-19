@@ -86,6 +86,8 @@ const GATES = [
   // PHYSICS PERF (2026-09-24): hyp2 / hyp3 are Math.hypot to the bit - the solver's hot loops call
   // them, and the trajectory is the same bits only while they are; seconds
   { id: 'HYPOT', file: '_hypot_check.js', tier: 'core' },
+  // WS-391: the members' loop two at a time (WebAssembly) and the flat loop are the plain loop to the bit, flown and crashed; ~2.5 min
+  { id: 'BEAMSIMD', file: '_beamsimd_check.js', tier: 'core', wall: 150 },
   // G580: the integrator's step on the springs, the dampers it can carry - never above the old rule,
   // every cut damper overdamped, the network inside the stability margin (4 000-pass eigenvalues); ~15 s
   { id: 'SUBSTEP', file: '_substep_check.js', tier: 'core' },
