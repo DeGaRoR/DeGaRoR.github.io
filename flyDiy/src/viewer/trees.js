@@ -309,6 +309,12 @@
   const LEAF = { wrap: 0.80, sss: 1.12, sssp: 5.75, ao: 4.0 };
   const U_WRAP = { value: LEAF.wrap }, U_SSS = { value: LEAF.sss },
         U_SSSP = { value: LEAF.sssp }, U_AO = { value: LEAF.ao };
+  // BARK-FILL (the user, 19 Dec, the trunks beside the runway against the sun: "really, really black ... like they get no bounce light at
+  // all"): the bark wore the leaves' occlusion, the bake to the power 4 on the sky's light - a trunk's bake of 0.4 left it 3 % of the sky,
+  // 0 of 255 on the screen. The bark has its own: x the power of the bake on the sky's light, y the least it leaves, z a gain (the light
+  // the ground and the crowns round it send back). The leaves, the far trees' sheets (the albedo bake below) and the sun's share as before
+  const BARK = { ao: 1, least: 0.5, gain: 1.6 };
+  const U_BARK = { value: { x: BARK.ao, y: BARK.least, z: BARK.gain } };
   // THE ALBEDO PASS. An impostor must bake a G-BUFFER, not a photograph (the
   // bench's W0a.1, TREE-IMPORT.md §6 trap 0): with this at 1 the material
   // writes its surface colour and its baked AO and nothing the lights put in,
@@ -341,7 +347,7 @@
   const LEAF_GLSL = [
     LEAF_TERMS,
     // the AO, on the lighting and not on the albedo
-    'float _ao = pow(clamp(vAoV, 0.0, 1.0), uAoBake);',
+    'float _ao = uLeaf > 0.5 ? pow(clamp(vAoV, 0.0, 1.0), uAoBake) : uBark.z * max(uBark.y, pow(clamp(vAoV, 0.0, 1.0), uBark.x));',   // (BARK-FILL)
     'if (uBakeAlb > 0.5) {',
     // the mask is BINARY: the fragment passed its cutoff, so the sheet says it
     // is there in full. Written at the map's own alpha the sheet capped at
@@ -699,6 +705,11 @@
   // normal on a back face: with one shape's normal that flip would deal the specks back, so it is undone
   const U_CROWN = { value: 0 };
   const CROWN_VS = 'if (uCrownN > 0.0) { vec3 _cn = normalize(vec3(position.x, length(position.xz) * 0.55 + 0.01, position.z)); objectNormal = normalize(mix(objectNormal, _cn, uCrownN)); }';
+  // BY DAY, IN PART (the user 19 Dec: "try it for the full 3d models too. That might be the softness we've been missing all along"): a share of the
+  // crown on a card whose back face three flips - the flip must turn the card's own half and leave the crown's: the crown goes to the fragment.
+  // (undone whole over 0.5 as it was, or not at all under, the backs came out as pale blotches)
+  const CROWN_V = '{ vec3 _cv = vec3(position.x, length(position.xz) * 0.55 + 0.01, position.z);\n#ifdef USE_BATCHING\n_cv = mat3(batchingMatrix) * _cv;\n#endif\n#ifdef USE_INSTANCING\n_cv = mat3(instanceMatrix) * _cv;\n#endif\nvCrownV = normalize(normalMatrix * _cv); }';
+  const CROWN_FS = 'if (uCrownN > 0.0 && faceDirection < 0.0) { normal = normalize(normal + 2.0 * uCrownN * normalize(vCrownV)); nonPerturbedNormal = normal; }';
   const EDGE_GLSL = [
     'if (uBakeAlb > 0.5) {',
     '  diffuseColor.a = diffuseColor.a >= uCut ? 1.0 : 0.0;',
@@ -723,18 +734,18 @@
       sh.uniforms.uLeaf = mat.userData.uLeaf;
       if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
       sh.uniforms.uWrap = U_WRAP; sh.uniforms.uSSS = U_SSS;
-      sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO;
+      sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO; sh.uniforms.uBark = U_BARK;
       sh.uniforms.uBakeAlb = U_BAKEALB;
       sh.uniforms.uHue = mat.userData.uHue; sh.uniforms.uSat = mat.userData.uSat;
       sh.uniforms.uLight = mat.userData.uLight;
-      sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = U_CROWN;
+      sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = mat.userData.uCrownN || U_CROWN;   // (a bush's own, cover_ring.js: round by day too)
       sh.uniforms.uFlat = mat.userData.uFlat; sh.uniforms.uFlatMean = mat.userData.uFlatMean;
       sh.uniforms.uWind = windOf(mat);
       { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;');
         vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
         vs = declOnce(vs, SWAY_DECL);
         vs = declOnce(vs, 'varying float vAoV;');
-        if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS); }
+        if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS).replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n' + CROWN_V); vs = declOnce(vs, 'varying vec3 vCrownV;'); }
         sh.vertexShader = declOnce(vs, 'attribute float aoV;'); }
       if (mat.userData.fade) fadeInject(sh, mat.userData.fadeSet, mat);
       // A LEAF READS THE SHADOW MAP WITH FOUR TAPS, NOT SOFT. The renderer's
@@ -746,11 +757,11 @@
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
         'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb;\n' +
-        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nvarying float vAoV;\n' +
+        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
             '#include <map_fragment>\n' + TINT_LIVE + (isLeaf ? '\n' + EDGE_GLSL : ''))
-          .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (isLeaf ? 'if (uCrownN > 0.5 && faceDirection < 0.0) { normal = -normal; nonPerturbedNormal = normal; }' : ''))
+          .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (isLeaf ? CROWN_FS : ''))
           .replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\n' + LEAF_GLSL);
     };
@@ -817,6 +828,8 @@
     // the master tint over every collection, and the edge sharpen:
     // TREE_LEAF.tint({ light: 1.2 }), TREE_LEAF.sharp(0) for the plain cutoff
     master: () => Object.assign({}, MASTER),
+    // BARK-FILL (above): TREE_LEAF.bark({ ao, least, gain })
+    bark: o => { for (const k in o || {}) if (k in BARK && isFinite(+o[k])) BARK[k] = +o[k]; U_BARK.value.x = BARK.ao; U_BARK.value.y = BARK.least; U_BARK.value.z = BARK.gain; return Object.assign({}, BARK); },
     // G1975: the shade compensation (see SHADE); returns it
     shadeK: k => { if (k !== undefined && isFinite(+k) && +k > 0 && +k !== SHADE.k) { SHADE.k = +k; for (const m of HOOKED) retint(m); } return SHADE.k; },
     tint: o => { for (const k of ['hue', 'sat', 'light']) if (o[k] !== undefined) MASTER[k] = +o[k];

@@ -750,7 +750,8 @@ function exclRing() {
   CR.who(true); const A = take();
   st.out = true; CR.replant(); const Bp = take();
   st.h = 1.5; const nBox = CR.replantBox(-40, -40, 120, 40); const C = take();
-  return { A, B: Bp, C, nBox, inPoly };
+  st.h = 0; st.out = false; world.stripPlantBlocked = (x, z, reach) => Math.abs(z) < 8 + (reach || 0); CR.replant(); const D = take();   // a strip 16 m wide across it all
+  return { A, B: Bp, C, D, nBox, inPoly };
 }
 { let r = null;
   try { r = exclRing(); } catch (e) { ok(false, '15 the exclusion ring plants', (e && e.message || String(e)).slice(0, 200)); }
@@ -767,10 +768,15 @@ function exclRing() {
       '15a WS-117 A \'NO TREES\' POLYGON keeps the bushes and the fern out (the edge band\'s and the rows\'), the grass and the flowers stand where they stood, outside it nothing moves',
       'in it before ' + JSON.stringify(inA) + ', with it ' + JSON.stringify(inB) + '; grass and flowers the same ' + kept + ', outside the same ' + outside);
     const inBox = p => p.x >= -40 && p.x <= 120 && p.z >= -40 && p.z <= 40, CB = r.C.filter(inBox);   // (the cells over the box replant; the ring's others stand where they stood)
-    const dy = CB.reduce((m, p) => Math.max(m, Math.abs(p.y - 1.5)), 0);
+    const rootOf = p => p.n === 'reed_marsh' ? 1.45 : 1.5;   // (19 Dec: the fern's foot is 5 cm IN the ground, the user's ask - asked there exactly)
+    const dy = CB.reduce((m, p) => Math.max(m, Math.abs(p.y - rootOf(p))), 0);
     ok(r.nBox > 0 && CB.length > 50 && dy < 0.05 && !OUT.some(n => r.C.some(p => p.n === n && r.inPoly(p.x, p.z))),
       '15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept',
       r.nBox + ' cells replanted, ' + CB.length + ' plants over the box, the worst root ' + dy.toFixed(3) + ' m off');
+    const onA = cnt(r.A, p => Math.abs(p.z) < 8), onD = cnt(r.D, p => Math.abs(p.z) < 8), far = L => sig(L, p => Math.abs(p.z) > 12);
+    ok(Object.keys(onA).length === 4 && Object.keys(onD).length === 0 && far(r.A) === far(r.D),
+      '15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves',
+      'before ' + JSON.stringify(onA) + ', with it ' + JSON.stringify(onD));
   } }
 // 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
 // the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):

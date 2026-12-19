@@ -90,6 +90,15 @@ var COVER_RING = (() => {
   // ponds"; the south coast's drift piles dropped 9 Dec): a debris piece is kept by how near trees it lies - inside a forest (ctx.edgeD > 0)
   // all of it, fading to none 12 m out; on a ground whose code carries scattered trees (scrub 7, forest 8, old forest 13, dense scrub 14,
   // the town's wood 16) at least 0.6; elsewhere (the muskeg, the heath, the open) 0.1 - and a piece away from the trees is smaller
+  // DEBRIS-LUM (the user, 19 Dec, a log ringed in the burnt wood: "the log debris are too bright ... a quick study comparing their
+  // luminosity and adjust them"): in that picture the log stood at 0.169 linear luma, the dead trunks beside it at 0.026-0.046, the ground
+  // at 0.067. Each model's own picture, weighed by the faces that wear it (19 Dec, linear luma x the rows' `dim`), ran from 0.06 to 0.20.
+  // The wood's material takes the factor that brings its model to DEBRIS_LUM.to, keeping a quarter (pow) of how it differs from the others:
+  // just over the standing dead wood, under the ground it lies on. By the model's name; one not measured takes `other`
+  const DEBRIS_LUM = { to: 0.036, at: 0.1, pow: 0.25, other: 0.1,
+    of: { stick_04: 0.127, stick_12: 0.204, stick_01: 0.086, stick_07: 0.120, stick16: 0.125, stick05: 0.165, stick15: 0.064, stick06: 0.091,
+          Log: 0.091, dry_branches_medium_01: 0.068, dead_tree_trunk_02: 0.095, tree_stump_01: 0.093 } };
+  const debrisLum = name => { const D = DEBRIS_LUM, l = D.of[name] || D.other; return Math.min(1, D.to * Math.pow(l / D.at, D.pow) / l); };
   const DEBRIS_TREE_CODES = new Set([7, 8, 13, 14, 16]);
   const CLUSTER_M = 24;
   const clusterW = (x, z) => { const gx = Math.floor(x / CLUSTER_M), gz = Math.floor(z / CLUSTER_M); let w = 0;
@@ -498,7 +507,12 @@ var COVER_RING = (() => {
         uv.push(0, 1, 1, 1, 1, 0, 0, 0); idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
       }
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      // VOLUME NORMALS, as the shaped bushes have (shapedCards below; the user 1 Dec, and again 19 Dec: "bushes and flowers are still hard
+      // shaded"): a flower's three cards wore their own planes' normals, so one card stood lit and the next black, split where they cross.
+      // The old crown's law (trees.js CROWN_VS): out from the plant's own axis, up at its middle - two cards share it where they cross
+      const N = []; for (let i = 0; i < pos.length; i += 3) { const x = pos[i], z = pos[i + 2], y = Math.hypot(x, z) * 0.55 + 0.35 * H, l = Math.hypot(x, y, z) || 1; N.push(x / l, y / l, z / l); }
+      g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
       return g;
     }
     // THE SHAPED CARDS (MOUNTAIN-VEG, the user 15 Nov: "something between the basic cross and the full bush geometry ... a few
@@ -571,6 +585,46 @@ var COVER_RING = (() => {
       g.computeBoundingSphere();
       return g;
     }
+    // BUSH-CONTRAST (the user, 19 Dec: "boost the contrast of the base bush pictures to compensate for the very smooth look given by the
+    // shading ... The red bushes, and the new ones look quite like balls now"): the bushes' picture pushed away from its own mean lightness
+    // (x the power, 1 = as it is, 1.5 shipped - the user 19 Dec from the pictures: "taday + contrast option please. Only for the batch of these
+    // hand-drawn look bushes, not the realistic ones and the flowers"; y the mean, measured once per picture over its kept texels), before any tint; and `round`, how much of
+    // the one light over the bush the berry bushes take (the shaped cards' own is CARD_DEF.vol). One set of uniforms per picture
+    const BUSH = { contrast: 1.5, detail: 0.7, round: 1, level: 1 }, BUSH_U = [], BUSH_R = [];
+    // PICTURE-LEVEL (the user, 19 Dec: "the blueberry bush, the one in fruits and in flower, and maybe the other flowers (same batch) also seem to
+    // differ in terms of saturation/lightness. Can you also look at harmonizing those?"): measured on the pictures' GREEN texels (linear luma /
+    // saturation) - the blueberry 0.122 / 0.72, the copperbush 0.242 and 0.211 / 0.77 (twice as light), cassiope 0.117 / 0.79, bunchberry 0.168 /
+    // 0.70, fireweed 0.145-0.172 / 0.70, foam 0.186-0.195 / 0.62; the grey-red pair 0.134 and 0.161 over the whole picture. Each picture's
+    // [lightness, saturation] brings its greens to ~0.155 / 0.69, the grey-red pair to one level. `level` 0 = the pictures as they came
+    const PIC_LEVEL = { alp_vaccinium: [1.27, 0.96], alp_elliottia_low: [0.64, 0.88], alp_elliottia_tall: [0.73, 0.9], alp_cassiope: [1.32, 0.87], alp_greyred_round: [1.1, 1], alp_greyred_tall: [0.92, 1],
+      bunchberry_flower: [0.75, 0.76], bunchberry_fruit: [0.75, 0.78], fireweed_a: [0.86, 0.82], fireweed_b: [0.75, 0.8], fireweed_c: [0.89, 0.79], foamflower_a: [0.66, 0.9], foamflower_b: [0.69, 0.88] };   // batch 1 to the grass round it in the game (duller than its own pictures), 19 Dec
+    // BATCH 1 (the user, 19 Dec, on the seven flower pictures: "needs color, luminosity and saturation correction"): [green toward yellow - their
+    // leaves stand at hue 74-81 where the bushes' are at 54-66 -, the petals' light, the petals' saturation]; a petal = a texel redder or bluer than
+    // it is green, or near white. The fruit keeps its red
+    const PIC_PETAL = { bunchberry_flower: [0.2, 0.9, 1], bunchberry_fruit: [0.2, 1.2, 1.15], fireweed_a: [0.15, 0.8, 0.95], fireweed_b: [0.15, 0.75, 0.95], fireweed_c: [0.15, 0.77, 0.95], foamflower_a: [0.2, 0.9, 1], foamflower_b: [0.2, 0.9, 1] };
+    const picPetal = url => PIC_PETAL[String(url || '').replace(/^.*\//, '').replace(/\..*$/, '')] || [0, 1, 1];
+    const picLevel = url => PIC_LEVEL[String(url || '').replace(/^.*\//, '').replace(/\..*$/, '')] || [1, 1];
+    const bushHook = (m, url, bush) => {
+      const L = picLevel(url), Q = picPetal(url), pt = { value: new THREE.Vector3(0, 1, 1) }, lv = { value: new THREE.Vector2(1, 1) }; lv.set = () => { lv.value.set(1 + (L[0] - 1) * BUSH.level, 1 + (L[1] - 1) * BUSH.level); pt.value.set(Q[0] * BUSH.level, 1 + (Q[1] - 1) * BUSH.level, 1 + (Q[2] - 1) * BUSH.level); }; lv.set();
+      const u = { value: new THREE.Vector3(bush ? BUSH.contrast : 1, 0.1, bush ? BUSH.detail : 0) }; u.bush = bush; u.lv = lv; BUSH_U.push(u);
+      const read = () => { const g = m.map && m.map.image; if (!g || !g.width) return setTimeout(read, 500); measureMean(m); const t = m.userData.texMean; if (t) u.value.y = Math.max(0.005, 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2]); };
+      if (!m.userData.uFlatMean) m.userData.uFlatMean = { value: 0.5 };
+      read();
+      const prev = m.onBeforeCompile;
+      m.onBeforeCompile = sh => { if (prev) prev(sh); sh.uniforms.uBushC = u; sh.uniforms.uPicL = lv; sh.uniforms.uPicP = pt;
+        sh.fragmentShader = 'uniform vec3 uBushC, uPicP;\nuniform vec2 uPicL;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' +
+          // the detail (batch 2, the user: "needs more contrast and detail"): each texel against its own neighbourhood (the same picture three
+          // levels coarser, over its kept texels), before the contrast about the picture's mean. One fetch more, on the bushes only
+          (bush ? 'if (uBushC.z > 0.0) { vec4 nb = texture2D(map, vMapUv, 3.0); float ny = dot(nb.rgb, vec3(0.2126, 0.7152, 0.0722)), hy = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb *= pow(clamp((hy + 0.004) / (ny + 0.004), 0.25, 1.6), uBushC.z); }\n' : '') +
+          'diffuseColor.rgb *= pow(clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) / uBushC.y, 0.08, uBushC.x > 1.0 ? 2.2 : 6.0), uBushC.x - 1.0);\n' +
+          '{ vec3 q = diffuseColor.rgb; float qy = dot(q, vec3(0.2126, 0.7152, 0.0722));\n' +
+          '  float qp = clamp(max(smoothstep(0.0, 0.06, max(q.r, q.b) - q.g), smoothstep(0.3, 0.55, min(q.r, min(q.g, q.b)))), 0.0, 1.0);\n' +
+          '  q.r += max(0.0, q.g - max(q.r, q.b)) * uPicP.x;\n' +
+          '  q = mix(vec3(qy), q, uPicL.y * mix(1.0, uPicP.z, qp)) * uPicL.x * mix(1.0, uPicP.y, qp);\n' +
+          '  diffuseColor.rgb = max(vec3(0.0), q); }'); };
+      const key = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
+      m.customProgramCacheKey = () => key + (bush ? '-bushc' : '-flwc');
+    };
     const flowerMat = (url, c) => {
       let t = flowerTex.get(url);
       if (!t) { t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; flowerTex.set(url, t); }
@@ -580,7 +634,7 @@ var COVER_RING = (() => {
       // no normal override (the bench has none): upHook forced the object normal up on this
       // DoubleSide card, which three flips to (0,-1,0) on the back face - half of every flower dark
       LEAF.fadeHook(m); if (LEAF.flowerHook) LEAF.flowerHook(m);   // G2566: the flowers' colour (VEGETATION > the flowers' colour)
-      if (c && shapedOf(c)) {   // the shaped cards' normals hold on both faces (see shapedCards): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
+      {   // the cards' normals hold on both faces (see shapedCards; since 19 Dec the flowers' too): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
         const prev = m.onBeforeCompile;
         // WS-127 (the user 30 Nov: "these new ones ... are very plain ... if they start getting reflective or anything, they look real bad ...
         // maybe we can just do a pure roughness, or even delete the specular ... take a back step and ensure that ... the method itself
@@ -595,6 +649,7 @@ var COVER_RING = (() => {
         const key = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         m.customProgramCacheKey = () => key + '-shaped';
       }
+      if (!(c && shapedOf(c) && c.place.shape === 'float')) bushHook(m, url, !!(c && shapedOf(c)));   // BUSH-CONTRAST (above)
       return m;
     };
     // VEG-ROOT: a flower's cards are built at unit height, the picture's top at 0.95 (flowerCards)
@@ -637,6 +692,7 @@ var COVER_RING = (() => {
             if (rockish(c) && plain.has(q.mat.map || null)) mat = plain.get(q.mat.map || null);
             else if (rockish(c)) {                              // the leaf hook's AO attribute drew the rocks black (the bench): a plain copy
               mat = MATLIB.make(THREE, 'std', { map: q.mat.map || null, roughness: 1, metalness: 0 }, 'cover / ring / rocks');   // the ring's own: its fade (and a cut) hook it
+              if (c.kind === 'debris') mat.color.setScalar(debrisLum(e.sub.name));   // DEBRIS-LUM (above DEBRIS_TREE_CODES)
               plain.set(q.mat.map || null, mat);
               // THE SKIRT IS CUT (2026-09-22, the coast scans): a photoscanned strip carries the sand round its rocks, and
               // that skirt lay on the terrain as a pale plate wherever the ground fell away under it. A rock row's
@@ -701,6 +757,15 @@ var COVER_RING = (() => {
           T.forEach((t, i) => P.push({ key: c.name + '|tuft' + i, w: 1 / T.length, kind: 'cover', h: t.top, h0: t.top, parts: [{ geo: t.geo, mat }], size: 1, r0: 1, tris: t.tris }));
         }
       }
+      // THE FERN'S FOOT AND REACH (the user 19 Dec: "ferns hover 20-30 cm over the ground ... they should be buried 5 cm"): the scan's lowest
+      // point is a drooping frond's tip, 2 m out - its fronds leave the heart 35 cm up. The foot is the lowest point near the axis, the
+      // reach what the fronds cover; both in the model's units, push() scales them
+      if (c.kind === 'cover' && !(c.maps && c.maps.length) && !/^grass/.test(c.name)) for (const q of P) {
+        let rm = 0; for (const t of q.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) rm = Math.max(rm, Math.hypot(A.getX(i), A.getZ(i))); }
+        let ft = Infinity; for (const t of q.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) if (Math.hypot(A.getX(i), A.getZ(i)) < 0.2 * rm) ft = Math.min(ft, A.getY(i)); }
+        q.foot = isFinite(ft) ? ft : 0; q.reach = 0.85 * rm;
+      }
+      if (c.kind === 'shrub') for (const q of P) for (const t of q.parts) { const M = t.mat.userData; if (M.uBushR) continue; M.uBushR = M.uCrownN = { value: BUSH.round }; BUSH_R.push(M.uBushR); }   // the berry bushes round by day too (trees.js CROWN_VS): one light over the bush, not one per card
       for (const q of P) { q.out = outOf(c); q.sp = c.name; }   // WS-117: kept out by a 'no trees' polygon (push); its species (who)
       if (P.length) protos.set(c.name, P);   // G908: an empty set is not kept - its bins may come later (a grown tree catalogue)
       P.species = c.name;
@@ -1509,7 +1574,20 @@ var COVER_RING = (() => {
       const items = new Map();   // proto -> { pos: [], col: [] | null }
       // the instance record: x y z s yaw tx tz - tx/tz the ground's slope under a rock that `tilt`s to it (0 0 = upright)
       // (G2358: none where a crash scarred the ground - after the draws, so the cell's stream is the same either way)
-      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; } let it = items.get(p); if (!it) { it = { p, xs: [], col: col ? [] : null }; items.set(p, it); } it.xs.push(x, y, z, s, yaw, tx || 0, tz || 0); if (col) it.col.push(col[0], col[1], col[2]); };
+      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; }
+        // NO PLANT ON A STRIP (the user 19 Dec: the ferns were gone, "but I can still see small flowers/bushes. It should go through
+        // everything"): every species of this ring but the mown lawn, by its own reach; the rocks and the debris keep their own test
+        if (!LAWN && p.kind !== 'rock' && p.kind !== 'debris' && world.stripPlantBlocked) {
+          if (p.wide === undefined) { let w = 0; for (const t of p.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) w = Math.max(w, Math.hypot(A.getX(i), A.getZ(i))); } p.wide = w; }
+          if (world.stripPlantBlocked(x, z, p.wide * s)) { STAT.stripSkip = (STAT.stripSkip || 0) + 1; const nm = p.sp || 'plant', B = STAT.stripBy || (STAT.stripBy = {}); B[nm] = (B[nm] || 0) + 1; return; }
+        }
+        if (p.foot !== undefined) {   // the fern: off a strip by its own reach, its foot 5 cm in the ground, leaning with the slope (a 5 m clump)
+          const rc = p.reach * s; if (world.bushAeroBlocked && world.bushAeroBlocked(x, z, rc)) { STAT.aeroSkip = (STAT.aeroSkip || 0) + 1; return; }
+          const e = rc * 0.6, k = v => Math.max(-0.6, Math.min(0.6, v));
+          tx = k((world.terrainH(x + e, z) - world.terrainH(x - e, z)) / (2 * e)); tz = k((world.terrainH(x, z + e) - world.terrainH(x, z - e)) / (2 * e));
+          y = world.terrainH(x, z) - p.foot * s - 0.05;
+        }
+        let it = items.get(p); if (!it) { it = { p, xs: [], col: col ? [] : null }; items.set(p, it); } it.xs.push(x, y, z, s, yaw, tx || 0, tz || 0); if (col) it.col.push(col[0], col[1], col[2]); };
       // THE LAWN (a plot's, kind 1): the dry tuft short and dense - the height from the plot's rule (0.10-0.15 m),
       // LAWN_D tufts a m2 x the rule's density factor - on the lawn nodes alone, the biome's rows skip them
       if (G.lawn > 0 && !ROCKS) {
@@ -2239,6 +2317,8 @@ var COVER_RING = (() => {
         return true; },
       shapes: () => (FIELD || !pack ? [] : pack.collections).filter(shapedOf).map(c => c.name),   // the shaped species (the editor's rows; none on the grass field)
       cardLook: o => { if (o) { if (o.leaf != null) CARD_LOOK.leaf.value = +o.leaf; if (o.spec != null) CARD_LOOK.spec.value = +o.spec; } return { leaf: CARD_LOOK.leaf.value, spec: CARD_LOOK.spec.value }; },   // WS-127 (live)
+      bush: o => { if (o) { const v = CARD_DEF.vol; Object.assign(BUSH, o); for (const u of BUSH_U) { if (u.bush) { u.value.x = BUSH.contrast; u.value.z = BUSH.detail; } u.lv.set(); } for (const u of BUSH_R) u.value = BUSH.round;   // BUSH-CONTRAST: { contrast, round }, live
+        if (o.round !== undefined && o.round !== v) api.cardDef({ vol: +o.round }); } return Object.assign({}, BUSH); },
       cardDef: o => { if (o) { Object.assign(CARD_DEF, o); for (const c of (FIELD || !pack ? [] : pack.collections)) if (shapedOf(c)) protos.delete(c.name); api.replant(); }   // (WS-127: the rig's A/B - the shaped protos cut again)
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
