@@ -1,4 +1,4 @@
-a0-small3-1: batch 1 in; red on b: none
+a0-small3-1: batch 2 in
 a0-small3-1 (A0 Assist): b 3ec0540608f79a847e8d3323285e9c8562b27dfe (claude/a0-prep-small3), m 94d5db388f0903444d27ce38606f0e5b553de885 (master); no build; --verbose added to the run_gates batches for the rows
 verdicts from GATE lines only; a cut or a crash = NO VERDICT
 
@@ -7,6 +7,7 @@ HWCOV        1 PASS                     -
 GARAGEBUGS   1 PASS                     -
 GARAGEFIRST  1 PASS                     -
 PLANELISTS   1 PASS                     -
-PLANELOAD    -                          (not asked)
+PLANELOAD    1 PASS                     (not asked)
 ROUNDTRIP    -                          -
   b1.log: ===== 2026-12-19T18:25:32Z in /workspace/wtfix (3ec054060): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=HWCOV,GARAGEBUGS,GARAGEFIR -> ===== EXIT 0 2026-12-19T18:26:48Z
+  b2.log: ===== 2026-12-19T18:26:50Z in /workspace/wtfix (3ec054060): cd flyDiy && node tools/_planeload_check.js -> ===== EXIT 0 2026-12-19T18:41:28Z
