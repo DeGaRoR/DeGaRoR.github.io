@@ -1257,6 +1257,7 @@ const SPLAT_GROUND = (() => {
     const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0|v2s1|v2s2)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
     let strips = [];
     try { const m = /[?&]gstrip=([^&]*)/.exec(location.search); if (m) strips = decodeURIComponent(m[1]).split(',').filter(x => GS_OK.test(x)); } catch (e) {}
+    if (opts && opts.v2 && GS_OK.test(opts.v2) && !strips.some(x => /^v2s\d+$/.test(x))) strips = strips.concat(opts.v2).sort();   // WS-378: the GRAPHICS row's ground v2 strip, from the build on (what gfx_settings' apply would set later)
     // WS-216 GROUND v2 (ground_v2.js): the stage drawn in place of the splat's text - ?ground=v2s<N> at the load, or the strip
     // 'v2s<N>' live (the measuring rig's form, tools/perf/ground_cost.js --variants "base=;v2s0=v2s0"); -1 = the splat as it was.
     // DORMANT: on no GRAPHICS step until * Perf Lead measures it and the user sees it (WORLD.md WS-216). It needs the arrays
