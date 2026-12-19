@@ -2,7 +2,12 @@ job a0-fog2-1 @ d2faaceb383891ed2f17e887893a89f453601468 — PARTIAL: 2 batch(es
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-fog2-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=d2faaceb3 (claude/a0-fog2b, sources: build run here, not committed); m=87f68efbb (origin/master, built, no build).
+a0-fog2-1 DONE: STOPPED after batch 1 at 2026-12-19T22:43:08Z on A0 Assist's HOLD (clouds.js changes; a new SHA comes under a new job name). b=d2faaceb383891ed2f17e887893a89f453601468 (claude/a0-fog2b, build run here, not committed). Batches 2-5 not run.
+Batch 1, CLOUD,CLOUDSOFT, run_gates --no-build --jobs=1 --verbose (22:10:12Z-22:43:00Z), nothing beside it:
+  GATE CLOUD: PASS      (961.8 s)
+  GATE CLOUDSOFT: PASS  (1005.9 s)
+  So both gates run on this machine: each opened its headless Chromium (software GL, no GPU) and gave its own GATE line. No FAIL rows.
+Not run: batch 4's tools/_linkframe_check.js does not exist in d2faaceb3 (it is on claude/a0-lights-m2 2fadc76e0); a new ref needs it in its tree.
 build: build 4bbfb2900e1d (start 2026-12-19T22:10:07Z, end 2026-12-19T22:10:10Z rc=0); not committed. m: no build.
 
 == l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T22:10:07Z | end 2026-12-19T22:10:10Z rc=0
