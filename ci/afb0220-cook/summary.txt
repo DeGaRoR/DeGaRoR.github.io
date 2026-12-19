@@ -20,3 +20,4 @@ the gates' own lines:
 ==== s2_gates ====
 (no gate sections: probe output, see the log)
 
+afb0220-cook DONE (stopped, no verdict)
