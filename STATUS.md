@@ -1,5 +1,5 @@
-2026-12-19T22:44:58Z
-RUNNING: engunits-ab-3-a since 22:43:08Z (ref bb057c455; build be3760d03058, exit 0, not committed). PUSH 1 UP (c193fbef8, after self): 'self exit 0', 'SELF: PASS, the same plane twice is identical and 1 mm shows'. Part ab running; ab.log's last line at that push: 'same  #41 Super Petrel LS  612 meshes, 470215 triangles, 184 nodes'
+2026-12-19T22:50:56Z
+RUNNING: engunits-ab-3-a since 22:43:08Z (ref bb057c455; build be3760d03058, exit 0, not committed). PUSH 1 UP (c193fbef8, after self): 'SELF: PASS, the same plane twice is identical and 1 mm shows'. PUSH 2 UP (627de8e2a, after ab): 'ab exit 1'; ab.log last lines: 'DIFF  layout pylon on the fuselage  spec def cool' / 'DIFF  layout rear fuselage stubs  spec def cool' / 'AB: 47 of 49 identical (36 official planes + 13 engine layouts); NOT: layout pylon on the fuselage, layout rear fuselage stubs'. Now cool_head, cool_base, engunits, mountmatch
 QUEUE PLACES: 1 a0-warm-1 b4 liftctl,night,oldctl + b5 (main done: PART main DONE 11 rows, 0 failed) / 2 reds-40-1 (CASE A, 1bb4c5303) / 3 a0-small3-2 (b 312990b1d, built) / 4 reds-taxi42d-1 / 5 pilot-ow2-gates / 6 pilot-ow2-master / 7 ws365-4 / 8 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
