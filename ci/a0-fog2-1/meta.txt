@@ -1,0 +1,12 @@
+job: a0-fog2-1
+sha: d2faaceb383891ed2f17e887893a89f453601468 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[l0_build]
+start 2026-12-19T22:10:07Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-19T22:10:10Z rc=0
+
+[build]
+build: build 4bbfb2900e1d (start 2026-12-19T22:10:07Z, end 2026-12-19T22:10:10Z rc=0); not committed. m: no build.

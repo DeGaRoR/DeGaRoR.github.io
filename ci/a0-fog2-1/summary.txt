@@ -1,0 +1,17 @@
+job a0-fog2-1 @ d2faaceb383891ed2f17e887893a89f453601468 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-fog2-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=d2faaceb3 (claude/a0-fog2b, sources: build run here, not committed); m=87f68efbb (origin/master, built, no build).
+build: build 4bbfb2900e1d (start 2026-12-19T22:10:07Z, end 2026-12-19T22:10:10Z rc=0); not committed. m: no build.
+
+== l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-19T22:10:07Z | end 2026-12-19T22:10:10Z rc=0
+the gates' own lines:
+      NONE
+
+==== job ====
+(still running)
+
+==== l0_build ====
+(no gate sections: probe output, see the log)
+
