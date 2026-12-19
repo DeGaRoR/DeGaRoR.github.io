@@ -1,7 +1,7 @@
 job: afb0220-gates-3
 sha: 94d5db388f0903444d27ce38606f0e5b553de885 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [s1_master]
 start 2026-12-19T20:31:12Z

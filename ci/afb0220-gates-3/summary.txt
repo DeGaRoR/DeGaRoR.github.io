@@ -1,8 +1,13 @@
-job afb0220-gates-3 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job afb0220-gates-3 @ 94d5db388f0903444d27ce38606f0e5b553de885 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-afb0220-gates-3 PARTIAL (pushed after each step)
+afb0220-gates-3 DONE.
+Step 1, on master 94d5db388f0903444d27ce38606f0e5b553de885 (built, no build), --jobs=2, 20:31:12Z-20:43:13Z: GATE TERRAINMATCH: FAIL (15 rows), GATE PREMRASTER: FAIL (1 row), GATE PREMCOOK: FAIL (1 row), GATE SCENERYED: PASS. Every red row with its figures is in the step's section below.
+Step 2, on 13e901253 (built and cooked, no build), --jobs=1, 20:43:15Z-20:44:00Z: GATE SCENERYED: FAIL (1). Its one red row is marked "!" (not "FAIL"), so here it is word for word:
+  ! 20b ...and with Metlakatla put back under 2500 ms (2716 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  (the row above it: "20 EDITOR-PERF on the user's rev 26: ... compose 130 ms, with the town 2716 ms; ..."). A timing row, on this shared 4-CPU cloud box with nothing beside it.
+Nothing committed; no OOM kill.
 no build on either (master 94d5db388 built; 13e901253 built and cooked): none run, none committed. git status before: master '', 13e901253 ''
 
 == s1_master: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=2 --only=TERRAINMATCH,PREMRASTER,PREMCOOK,SCENERYED; echo "run_gates exit $?" | start 2026-12-19T20:31:12Z | end 2026-12-19T20:43:13Z rc=0
