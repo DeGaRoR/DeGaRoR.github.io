@@ -8,5 +8,9 @@ start 2026-12-19T22:43:08Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js; echo "build exit $?"; git status --short | head -50
 end 2026-12-19T22:43:11Z rc=0
 
+[l1_run]
+start 2026-12-19T22:43:14Z
+cmd: bash ci/engunits-ab/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-ab-3-a 87f68efbb54adaedd3d813ac33e9a415eb08c020; echo "run.sh exit $?"
+
 [build]
 build: build be3760d03058, build exit 0 (start 2026-12-19T22:43:08Z, end 2026-12-19T22:43:11Z rc=0); not committed.
