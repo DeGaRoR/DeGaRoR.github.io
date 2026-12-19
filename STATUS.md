@@ -1,6 +1,6 @@
-2026-12-19T21:12:42Z
+2026-12-19T21:18:26Z
 RUNNING: a0-warm-1 since 20:44:02Z (builds C ec91cfd7bf5d, L 0fbb366c31e7, uncommitted; batch 1 of 5: C CABINFAR,ROUNDTRIP,FRAMECOST)
-QUEUE PLACES: 1 reds-40-1: CASE A (had not started): on 1bb4c5303, build first, 23 gates in line 1 / 2 reds-taxi42d-1 / 3 pilot-ow2-gates / 4 pilot-ow2-master / 5 points36-2 (not started: every step on 8d8a3e090; all 9 gates exist)
+QUEUE PLACES: 1 reds-40-1: CASE A (had not started): on 1bb4c5303, build first, 23 gates in line 1 / 2 reds-taxi42d-1 / 3 pilot-ow2-gates / 4 pilot-ow2-master / 5 points36-2 (not started: every step on 7e0f68e34; all 9 gates exist)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
