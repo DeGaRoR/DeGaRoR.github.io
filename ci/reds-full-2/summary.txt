@@ -1,4 +1,4 @@
-reds-full-2: line 4/25 in 18:14:34
+reds-full-2: line 5/25 in 18:17:20
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -45,20 +45,20 @@ L04 CITYCOOK         PASS
 L04 HONEST           PASS
 L04 HULLWARM         NO VERDICT (THROW)  | alone again --jobs=1: NO VERDICT (THROW)
 L04 EVENWAIT         PASS
-L05 FOG              not run yet
-L05 CHARS            not run yet
-L05 RAYINDEX         not run yet
-L05 VIEW             not run yet
-L05 PATCHFAR         not run yet
-L05 PROJECTS         not run yet
-L05 ENERGY           not run yet
-L05 GRASSSIDES       not run yet
-L05 ASSETS           not run yet
-L05 LIVERY           not run yet
-L05 CREWSYM          not run yet
-L05 WINGROWS         not run yet
-L05 HUB              not run yet
-L05 CREWSEATS        not run yet
+L05 FOG              PASS
+L05 CHARS            PASS
+L05 RAYINDEX         PASS
+L05 VIEW             PASS
+L05 PATCHFAR         PASS
+L05 PROJECTS         PASS
+L05 ENERGY           PASS
+L05 GRASSSIDES       PASS
+L05 ASSETS           FAIL
+L05 LIVERY           PASS
+L05 CREWSYM          PASS
+L05 WINGROWS         PASS
+L05 HUB              PASS
+L05 CREWSEATS        PASS
 L06 SUBSTEP          not run yet
 L06 TANKBAYS         not run yet
 L06 DMGLOOK          not run yet
@@ -143,5 +143,8 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
 == L04.log: ===== LINE 4/25 2026-12-19T18:12:00Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HO -> ===== EXIT 1 2026-12-19T18:14:34Z
   STORYPACK FAIL rows, word for word:
         FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+== L05.log: ===== LINE 5/25 2026-12-19T18:14:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,C -> ===== EXIT 1 2026-12-19T18:17:20Z
+  ASSETS FAIL rows, word for word:
+        FAIL mats: src/viewer/render_field.js has 3 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
 
-counts so far: PASS 38 / FAIL 1 / NO VERDICT 2 / OTHER 1
+counts so far: PASS 51 / FAIL 2 / NO VERDICT 2 / OTHER 1
