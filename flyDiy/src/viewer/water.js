@@ -253,7 +253,7 @@ const WATER = (() => {
     #ifdef W_HULL
     uniform sampler2D uWHull; uniform mat4 uWHullVP; uniform vec4 uWHull4;   // G2831: the hull-only capture (x weight, y walk cap, z lod per roughness, w plane)
     #endif
-    uniform sampler2D uWMirror; uniform mat4 uWMirrorVP; uniform vec4 uWMirror4; uniform vec2 uWRes; uniform vec4 uWSky; uniform vec4 uWNight; uniform vec4 uWNight2; uniform float uWStretch; uniform vec4 uWGlint; uniform vec4 uWDisc; uniform vec2 uWStrL; uniform vec4 uWStar, uWStar2; uniform float uWMirMax; uniform vec4 uWDirN; uniform vec4 uWLampP[12]; uniform vec4 uWLampC[12]; uniform vec4 uWLampK;   // the planar mirror (G460.11): its capture's view-projection; x: the WEIGHT (G522: 1 under fadeFrom, easing to 0 at maxAgl), y: the slope's walk as a fraction of the view distance, z: the lod per roughness, w: the mirror's plane y (G460.11.9)
+    uniform sampler2D uWMirror; uniform mat4 uWMirrorVP; uniform vec4 uWMirror4; uniform vec4 uWMirS; uniform vec2 uWRes; uniform vec4 uWSky; uniform vec4 uWNight; uniform vec4 uWNight2; uniform float uWStretch; uniform vec4 uWGlint; uniform vec4 uWDisc; uniform vec2 uWStrL; uniform vec4 uWStar, uWStar2; uniform float uWMirMax; uniform vec4 uWDirN; uniform vec4 uWLampP[12]; uniform vec4 uWLampC[12]; uniform vec4 uWLampK;   // the planar mirror (G460.11): its capture's view-projection; x: the WEIGHT (G522: 1 under fadeFrom, easing to 0 at maxAgl), y: the slope's walk as a fraction of the view distance, z: the lod per roughness, w: the mirror's plane y (G460.11.9)
     vec3 wIblP;   // (G2839, debug view 14: the probe lookup itself, before the mirror's mix)
     float wIblR, wIblR0;   // (G2839, debug views 15 / 17: the lookup's roughness, the material's)
     uniform vec4 uWNear;       // ox, oz, half, on - the near patch's box (the far plane is cut out of it)
@@ -594,7 +594,11 @@ const WATER = (() => {
             // R.y near zero and h / R.y near infinity, and an uncapped walk sends the lookup past the horizon
             vec3 mEye = cameraPosition;
             vec3 wVd = normalize(vWP0 - mEye); float wPxA = 0.5 * (length(dFdx(wVd)) + length(dFdy(wVd)));   // STAR-DIRECT: the screen pixel's footprint (rad), the sky's own
-            vec3 mR = reflect(normalize(vWP0 - mEye), wNw);
+            // CALM-MIRROR (the user, 19 Dec: "super jittery ... very busy and unsettling"): uWMirS x the ripples' slope in the mirror's lookup (1 = the
+            // drawn one), y the least blur (a mip), z the blur of the slopes found within a few pixels (x the capture's texels a radian), w its cap.
+            // (1, 0, 0, _) is the lookup as it was
+            vec3 mN = uWMirS.x == 1.0 ? wNw : normalize(vec3(wNw.x * uWMirS.x, wNw.y, wNw.z * uWMirS.x));
+            vec3 mR = reflect(normalize(vWP0 - mEye), mN);
             float mH = mEye.y - uWMirror4.w, mL = max(distance(vWP0, mEye), 1.0e-3);
             float mT = mH / max(mR.y, min(mH / mL, 0.02));   // the floor never bites the FLAT ray (whose R.y is mH / mL): flat water must give back the point, at any grazing
             float mLim = uWMirror4.y * mL;
@@ -604,7 +608,9 @@ const WATER = (() => {
             if (mp.w > 0.0) {
               vec2 muv = mp.xy / mp.w * 0.5 + 0.5;
               if (muv.x > 0.0 && muv.x < 1.0 && muv.y > 0.0 && muv.y < 1.0) {
-                vec4 mr = textureLod(uWMirror, muv, material.roughness * uWMirror4.z);
+                float mLod = max(material.roughness * uWMirror4.z, uWMirS.y);
+                if (uWMirS.z > 0.0) { float mS = 2.0 * uWMirS.x * sqrt(max(wSigma2(wFp * 6.0), 0.0)) * uWMirS.z * sqrt(clamp(mH / mL, 0.0, 1.0)); mLod = max(mLod, min(uWMirS.w, log2(1.0 + mS))); }
+                vec4 mr = textureLod(uWMirror, muv, mLod);
                 // NIGHT-SHINE, THE SLOPES THE PIXEL CANNOT SHOW (the user 4 Nov: "they would really need to dance with the water"): under a pixel the ripples are a spread of slopes, and each slope
                 // sees the capture higher or lower by twice its tilt, so a far light fills a long streak (Cox-Munk; Bruneton 2010's filtered ellipse). Seven reads along the capture's vertical from the already rippled point, a Gaussian in slope,
                 // scaled by the unresolved variance: none where the ripples are drawn, whole in the far water, a per-pixel dither so the steps read as glitter and not as ghosts. Deep night only (frame()): 0 by day
@@ -825,6 +831,7 @@ const WATER = (() => {
     tier: 'full',                      // simple | full (gfx_settings); S.on is the dev kill switch (an A/B, not a tier)
     detailL: [3.2, 0.75],              // the two tile lengths (m)
     detailK: 1.0,                      // the detail band's strength
+    driftK: 1.0,                       // the tiles' speed, x the phase speed of their own length
     shoreFade: 3.0,                    // m of field the sea fades over
     lakeK: 1.2, lakeCap: 8.0,          // a lake's depth per metre of its field, and its cap
     reflKeep: 1, slant: 1,             // G794: the reflection kept whole over a thin column; the column's slanted path (0, 0 = G460's)
@@ -857,6 +864,7 @@ const WATER = (() => {
       uWStretch: { value: 0 }, uWStar: { value: new THREE.Vector4(0, 0, 0, 0) }, uWStar2: { value: new THREE.Vector4(1, 25, 0, 0) }, uWStrL: { value: new THREE.Vector2(1, 1) }, uWMirMax: { value: 1e9 }, uWDirN: { value: new THREE.Vector4(0, 150, 600, 0) },   // NIGHT-SHINE (frame())
       uWLampP: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uWLampC: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uWLampK: { value: v4(0) },   // NIGHT-SHINE: lamps()
       uWNight: { value: v4(0) }, uWNight2: { value: new THREE.Vector4(1, 150, 1500, 0) },   // (NIGHT-SUN: uWNight2 the far water's share of the sheen, from / to metres)   // NIGHT-BRIGHT: the sheen's radiance (frame())
+      uWMirS: { value: v4(1, 0, 0, 4) },   // CALM-MIRROR
       uWSky: { value: v4(1) },   // G2839 x: the probe lookup's lobe scale under the mirror's weight (MIR.skyK; 1 = the GGX lobe of the roughness)
       uWNear: { value: v4() }, uWDbg: { value: 0 }, uWLook: { value: v4(S.reflKeep, S.slant, S.lap, S.wet) },
       uWSubA: { value: arr(SUB_N) }, uWSubB: { value: arr(SUB_N) }, uWSubN: { value: 0 },   // SWIMMERS: setSubmerged()
@@ -1251,6 +1259,8 @@ const WATER = (() => {
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
+    // CALM-MIRROR: slopeK the ripples' slope in the lookup, lodMin the least blur, foot the blur by the slopes near the pixel (0 = none), footMax its cap
+    slopeK: 1, lodMin: 0, foot: 0, footMax: 4, texRad: 0,
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
@@ -1483,6 +1493,7 @@ const WATER = (() => {
       U.uWSky.value.y = MIR.skyGain > 0 ? MIR.skyGain : PROTO.ring && MIR.mode === 'auto' && !MIR.ringSky ? 1 / Math.max(0.05, (scene && scene.environmentIntensity) || 1) : 1; }   // intensity under a sky-less ring, 1 elsewhere)
     // THE RING IS AUTO (G2839): the menu's AUTO - gamer's and ultra's default - is the ring; ON is today's full mirror everywhere, never
     // fading; OFF the sky. ?wrefl=legacy brings master's old AUTO back for a rig's A/B
+    if (U) U.uWMirS.value.set(MIR.slopeK, MIR.lodMin, MIR.foot * MIR.texRad, MIR.footMax);   // CALM-MIRROR
     const RING = PROTO.ring && MIR.mode === 'auto';
     if (MIR.mode === 'off') { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } MIR.w = 0; return false; }
     const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under);
@@ -1702,6 +1713,7 @@ const WATER = (() => {
     U.uWMirror4.value.set(MIR.w, MIR.perturb, MIR.lod, waterY);   // x: the mirror's WEIGHT (G522, the altitude fade); w: the mirror's plane, which the slope's walk needs (G460.11.9)
     if (MIR.ownK < 1) U.uWMirror4.value.x = wK;   // (?mirown: coming in)
     U.uWRes.value.set(size.x, size.y);
+    MIR.texRad = h / (2 * tv * G); U.uWMirS.value.z = MIR.foot * MIR.texRad;   // CALM-MIRROR: the capture's texels a radian
     return true;
   }
   // obliqueClip(THREE, mc, waterY, RZ): mc's near plane made the water plane y = waterY (Lengyel; three's Reflector), so
@@ -2160,7 +2172,7 @@ const WATER = (() => {
     if ('mirror' in o) { const m0 = MIR.mode; MIR.mode = o.mirror === 'live' || o.mirror === 'auto' || o.mirror === 'periodic' ? o.mirror : 'off';
       if (MIR.mode === 'off' || MIR.mode !== m0) mirrorOff();   // (a change of mode starts from no capture, no plane)
       if (MIR.mode !== 'live' && MIR.mode !== 'auto') { if (timer.gl) for (const h of seen.pending) timer.gl.deleteQuery(h.q); seen.pending = []; seen.issued = {}; seen.any = {}; seen.base = seen.lastAnswered = seen.frame; seen.lastTrue = -1; } }
-    for (const k of ['displace', 'detail', 'sigma', 'foam', 'dbg', 'detailK', 'shoreFade', 'lakeK', 'lakeCap', 'foldQ', 'reflKeep', 'slant', 'lap', 'wet']) if (k in o) S[k] = o[k];
+    for (const k of ['displace', 'detail', 'sigma', 'foam', 'dbg', 'detailK', 'driftK', 'shoreFade', 'lakeK', 'lakeCap', 'foldQ', 'reflKeep', 'slant', 'lap', 'wet']) if (k in o) S[k] = o[k];
     if ('on' in o) S.on = !!o.on;
     if ('timer' in o) timer.on = !!o.timer;
     if (o.detailL) S.detailL = o.detailL.slice();
@@ -2245,7 +2257,7 @@ const WATER = (() => {
     for (let i = 0; i < trains.length; i++) { const w = trains[i]; let p = (w.om * t - w.ph) % TWO_PI; if (p < 0) p += TWO_PI; U.uWTrA.value[i].z = p; }
     // each tile scrolls along the wind at the phase speed of its own length, wrapped to its tile
     const c0 = Math.sqrt(9.81 * S.detailL[0] / TWO_PI), c1 = Math.sqrt(9.81 * S.detailL[1] / TWO_PI);
-    U.uWDrift.value.set((c0 * t) % S.detailL[0], 0, (c1 * t * 0.85) % S.detailL[1], 0.31 * S.detailL[1]);
+    U.uWDrift.value.set((c0 * S.driftK * t) % S.detailL[0], 0, (c1 * S.driftK * t * 0.85) % S.detailL[1], 0.31 * S.detailL[1]);
   }
 
   // ---- THE MIRROR: the shipped GLSL, transpiled, is the JS the buoys and the gate read -------------
