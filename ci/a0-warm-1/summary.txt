@@ -1,4 +1,4 @@
-a0-warm-1 DONE: C has 4 red rows not on M (FRAMECOST rollout:landing bufferData/updateMatrixWorld, cub and cessna); L has none not on M (12 shared FRAMECOST rows and 1 ROUNDTRIP row with higher numbers on L); LINKFRAME on L all parts 0 failed.
+a0-warm-1 DONE: C has 4 red rows not on M (FRAMECOST rollout:landing bufferData/updateMatrixWorld, cub and cessna). L has no red row not on M; of its 14 red rows, 10 FRAMECOST rows have higher numbers than on M, its ROUNDTRIP row reads MB 22 against M's 23, and 3 are the same. LINKFRAME on L: all parts 0 failed.
 job a0-warm-1 @ d8e2379224aadf97f37e39fda3b3718db42c63fc — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
