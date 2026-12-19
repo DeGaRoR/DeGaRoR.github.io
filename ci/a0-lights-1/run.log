@@ -1,3 +1,25 @@
+################ p_lift ################
+start 2026-12-19T18:26:59Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T18:38:21Z rc=0
+
+   {"name":"the boot","screenMs":54761,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10950,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed"}
+   links so far 443, the lift's wait {"ms":17,"links":0,"held":0,"over":0}
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[0,0,2,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":3,"wholeAfterMs":507,"maxHeld":2,"frozenMs":0,"frozenAfterMs":0,"frames":3565,"where":"shed"}
+   {"name":"the roll-out","screenMs":18945,"last3":[0,0,0],"first30":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":1,"wholeAfterMs":123,"maxHeld":1,"frozenMs":400,"frozenAfterMs":400,"frames":1172,"where":"world"}
+   the film: played, frames 660, most draws left out of one 0, the first ten 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+   {"name":"the way back","screenMs":544,"last3":[14,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":400,"frozenAfterMs":0,"frames":1186,"where":"shed"}
+   the film: null, frames 0, most draws left out of one 0, the first ten 
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 10538 to 10933 ms after the boot's lift
+   left out: open shed | editor / design aids / indicator lines / craft / LineBasicMaterial | 3 frames, 20097 to 20497 ms after the boot's lift
+   left out: rollout world | aircraft / instrument panel / gauge faces / cabinFar < craft / cabinFar casts | 1 frames, 99084 to 99084 ms after the boot's lift
+  ok   11 nothing is missing when the garage's screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met  ({"name":"the boot","screenMs":54761,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10950,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed","ok":true}, the wait {"ms":17,"links":0,"held":0,"over":0})
+  FAIL 12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late  (rollout world | aircraft / instrument panel / gauge faces / cabinFar < craft / cabinFar casts x1)
+  ok   13 the roll-out's film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)  (played, frames 660, left out 0)
+  ok   15 no draw is left out of a picture taken between two frames (the reflection cube, the floor's print)  (none)
+PART lift DONE 4 rows, 1 failed
+part exit 1 (124 = my 5400 s limit)
+
 ################ p_stuck ################
 start 2026-12-19T18:18:30Z
 cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=stuck; echo "part exit $? (124 = my 5400 s limit)"

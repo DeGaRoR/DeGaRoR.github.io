@@ -1,7 +1,12 @@
 job: a0-lights-1
 sha: 9342a5a30d8c1ce367d597e7496d8301d641bb17 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[p_lift]
+start 2026-12-19T18:26:59Z
+cmd: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $? (124 = my 5400 s limit)"
+end 2026-12-19T18:38:21Z rc=0
 
 [p_stuck]
 start 2026-12-19T18:18:30Z

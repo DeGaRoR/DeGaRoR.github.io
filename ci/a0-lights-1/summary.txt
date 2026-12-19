@@ -1,4 +1,4 @@
-job a0-lights-1 @ 9342a5a30d8c1ce367d597e7496d8301d641bb17 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-lights-1 @ 9342a5a30d8c1ce367d597e7496d8301d641bb17 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,14 @@ no build (claude/a0-prep-lights, already built): none run, none committed. git s
 == p_stuck: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=stuck; echo "part exit $? (124 = my 5400 s limit)" | start 2026-12-19T18:18:30Z | end 2026-12-19T18:26:56Z rc=0
 the gates' own lines:
       NONE
+
+== p_lift: cd flyDiy && timeout 5400 node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $? (124 = my 5400 s limit)" | start 2026-12-19T18:26:59Z | end 2026-12-19T18:38:21Z rc=0
+the gates' own lines:
+      NONE
+     FAIL 12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late  (rollout world | aircraft / instrument panel / gauge faces / cabinFar < craft / cabinFar casts x1)
+
+==== p_lift ====
+(no gate sections: probe output, see the log)
 
 ==== p_stuck ====
 (no gate sections: probe output, see the log)
