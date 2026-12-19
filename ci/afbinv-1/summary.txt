@@ -13,3 +13,4 @@ the gates' own lines:
 ==== s1_census ====
 (no gate sections: probe output, see the log)
 
+afbinv-1 DONE
