@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 08:16Z
+# WORKER-2 status, 2026-12-20 09:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **a0-cand1-2**, started 02:38Z: a0-cand1-2: line 23/26 in 08:03:37; a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
+- **a0-cand1-2**, started 02:38Z: a0-cand1-2: line 24/26 in 08:38:11; a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -486,12 +486,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - home30-2 (A0 Integration: b0a1fea13 built, not pushed; 23 gates --jobs=2; DRYSTRIP is no gate id on that ref) QUEUED after a0-cand1-2 and reds-ws189-1, ahead of water-calm-1, pl-mempair-b, pole-far-1. home30-1 was never in this queue.
 - 07:51 a0-roll-1 (A0 Assist) queued: runs at a0-cand1-2's next line boundary, alone (FIXEDROLL x16, f/m)
 - 08:16 a0-roll-1 DONE (ceecccc96): FIXEDROLL 32.080 in 14 of 16 runs, 64.080 in runs 15 (f) and 16 (m), both those runs ROLLANIM FAIL; probe removed in both trees; a0-cand1-2 resumed after line 23 (its START label said 22: progress is written after the paused push)
+- 09:02 home30-2 dropped (A0 Integration: superseded by home30-4); home30-tex queued in its slot (after reds-ws189-1): FRAMECOST alone on 25472b683, db1565091, f6c44ea2a, built here, push after each run
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-ws189-1 |  |
-| 2 | home30-2 |  |
+| 2 | home30-tex |  |
 | 3 | pl-mempair-b |  |
 | 4 | water-calm-1 |  |
 | 5 | pole-far-1 |  |
