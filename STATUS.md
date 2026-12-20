@@ -1,6 +1,6 @@
-2026-12-20T07:43:28Z
-RUNNING: engunits-e2-4 since 07:31Z (step 3: PARTS,GARAGEBUGS,ENGUNITS,ENGDRAWN,JOIN j1; build 654053726b0d same; AB: 49 of 49 identical, no STALE CORE, pushed)
-QUEUE PLACES: 1 engunits-e2-4 / 2 a0-cand1-5 DERIVED 2-42 / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2. A rocks & ground job still goes first, between aeroplanes.
+2026-12-20T07:50:03Z
+RUNNING: engunits-e2-4 since 07:31Z (step 3: PARTS,GARAGEBUGS,ENGUNITS,ENGDRAWN,JOIN j1; AB 49 of 49 identical, pushed)
+QUEUE PLACES: 1 engunits-e2-4 / 2 engunits-e3-1 (new, straight after: engines first) / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
