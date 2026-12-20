@@ -1,4 +1,4 @@
-job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -53,6 +53,14 @@ the gates' own lines:
 == b07_simworker: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SIMWORKER --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T16:01:37Z | end 2026-12-20T16:02:42Z rc=0
 the gates' own lines:
    GATE SIMWORKER: PASS
+
+== b08_rwytrees: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=RWYTREES --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T16:02:45Z | end 2026-12-20T16:38:40Z rc=0
+the gates' own lines:
+   GATE RWYTREES: PASS
+   GATE RWYTREES: PASS
+   GATE RWYTREES: PASS
+   GATE RWYTREES: PASS
+   GATE RWYTREES: PASS
 
 ==== b01_lawn ====
 LAWN           PASS
@@ -112,6 +120,11 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== b07_simworker ====
 SIMWORKER      PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b08_rwytrees ====
+RWYTREES       PASS   (shards: PASS / PASS / PASS / PASS / PASS)
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
