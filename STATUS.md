@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-20T14:37:36Z
+2026-12-20T14:46:56Z
 RUNNING: home30-5 since 13:34Z (line4_base since 14:37Z)
 QUEUE PLACES: 1 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 2 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
@@ -53,3 +53,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-quad-f-1 DONE reds-quad-f-1: PASS 0 / FAIL 3 / NO VERDICT 0 -> claude/ci-results-reds-quad-f-1
 13:18Z reds-quad-f-1 DONE: FAIL 3 (ENGCONFIG 4 rows, ROUTE 1 PASS/2 FAIL shards 3 rows, PILOTMATRIX 6 regressed); vs reds-quad-m-1: on both 13, only f 0, only m 3 (ENGCONFIG quad wings-level rows)
 - a0-grow-1 DONE a0-grow-1: run1_r PASS / run2_m PASS / run3_r FAIL / run4_m PASS -> claude/ci-results-a0-grow-1
+- home30-5 DONE home30-5: PASS 24 / FAIL 4 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH, FRAMECOST) -> claude/ci-results-home30-5
