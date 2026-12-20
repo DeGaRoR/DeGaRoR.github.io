@@ -272,3 +272,16 @@ CORRECTION (WORKER-3, 00:25Z): TREECRASH was misread by the summary script as NO
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 
 REDS FULL 3 DONE: PASS 106 / FAIL 17 / NO VERDICT 0 (gates by their own GATE line; a rerun's verdict counts where the first run had none; DERIVED here = the gate lines of the 11 aeroplanes' processes)
+
+CORRECTION 2 (WORKER-3, 09:00Z): PILOTMATRIX and INSTANT mark their red rows with an 'X' cell and DIFFER, not the word FAIL, so the FAIL lists above showed none for them. Their red rows, word for word:
+--- PILOTMATRIX (L20.log): the red rows (marked !, X, or DIFFER with its plane block):
+    X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+    X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+    X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 25.1
+    X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+--- INSTANT (L21.log): the red rows (marked !, X, or DIFFER with its plane block):
+  [== cub  boot spec 77322bf8524af6df  chain ok, 17 layers]
+    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (9.5 s)
+    roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.6 s)
+    noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.1 s)
+    dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (9.0 s)
