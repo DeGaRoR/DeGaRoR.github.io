@@ -1,6 +1,6 @@
-2026-12-20T12:27:50Z
-RUNNING: a0-c8-4 (42a820d79) since 11:26Z: CABINFAR x3 PASS; 960-frame copy running since 12:10Z, then the counter-test
-QUEUE PLACES: 1 a0-c8-4 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground; straight after, nothing between; pushed as each gate ends) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2. livery-10-ten-2 CANCELLED by its owner (never started).
+2026-12-20T12:31:58Z
+RUNNING: a0-c8-4 (42a820d79) since 11:26Z: CABINFAR x3 PASS; 960 frames FAIL (1, C8 cessna); counter-test running since 12:31Z
+QUEUE PLACES: 1 a0-c8-4 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground; straight after, nothing between; pushed as each gate ends) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
