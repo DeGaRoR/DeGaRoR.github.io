@@ -1,0 +1,6 @@
+job: reds-quad-f-1 (A0 REDS, sent by A0 · Assist)
+sha: fccab8e4c6b9929cc681cc4f84c67acca55eb3b6 (git rev-parse HEAD, checked against the job's ref)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU
+no build (built ref); tools/run_gates_long.js made by line 1, never committed
+start: 2026-12-20T12:48:26Z
+alone, light lane closed

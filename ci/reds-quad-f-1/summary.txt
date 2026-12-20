@@ -1,0 +1,26 @@
+RUNNING reds-quad-f-1: lines done 1 of 2; PASS 0 / FAIL 0 / NO VERDICT 0 so far
+
+reds-quad-f-1 — WORKER-4, for A0 REDS (sent by A0 · Assist): the other side of reds-quad-m-1 (master 87f68efbb). Ref fccab8e4c6b9929cc681cc4f84c67acca55eb3b6 (built, no build). Lines from flyDiy/: make tools/run_gates_long.js (3 h timer, never committed), then ENGCONFIG,ROUTE,PILOTMATRIX --jobs=2. Every FAIL row word for word; no GATE line = NO VERDICT, once more alone.
+One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
+
+line 1 (exit 0): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
+  (setup line: makes tools/run_gates_long.js, never committed)
+
+line 2: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGCONFIG,ROUTE,PILOTMATRIX
+lines done: 1 of 2; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+
+ROWS THAT DIFFER FROM reds-quad-m-1 (by name: FAIL row text before "  (", " — " or "  [", numbers as #), both directions:
+  ENGCONFIG: reds-quad-f-1 no GATE line; reds-quad-m-1 GATE ENGCONFIG: FAIL; rows on both 0
+    ONLY reds-quad-m-1  FAIL  quad level: never wings-level on the downwind
+    ONLY reds-quad-m-1  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    ONLY reds-quad-m-1  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    ONLY reds-quad-m-1  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    ONLY reds-quad-m-1  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    ONLY reds-quad-m-1  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    ONLY reds-quad-m-1  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  PILOTMATRIX: reds-quad-f-1 no GATE line; reds-quad-m-1 GATE PILOTMATRIX: FAIL (6 regressed); rows on both 0
+  ROUTE: reds-quad-f-1 no GATE line; reds-quad-m-1 GATE ROUTE: PASS | GATE ROUTE: FAIL | GATE ROUTE: FAIL; rows on both 0
+    ONLY reds-quad-m-1  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    ONLY reds-quad-m-1  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    ONLY reds-quad-m-1  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+  rows: on both 0 / only reds-quad-f-1 0 / only reds-quad-m-1 10
