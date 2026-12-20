@@ -119,7 +119,11 @@ async function page(build, mode, out) {
   // REDRAW IS LEFT OUT OF THE WINDOWS ON PURPOSE (A0): the game switches too and pays it there; it is counted apart and printed. The
   // comparison is as strict as before, and the row names the part behind each redraw. partsAt with it: the cache lists the aeroplane's
   // parts anew every cacheMaxS (2 s), and a new list has no poses yet, so that frame redraws as 'craft' though nothing moved - 8 times in
-  // 960 frames on either page, each on its own beat: a 48-frame window caught ON's and missed OFF's)
+  // 960 frames on either page, each on its own beat: a 48-frame window caught ON's and missed OFF's.
+  // WHAT 48 FRAMES DO NOT PROVE: counted over 960 frames the Cub is even and the Cessna differs, ON / OFF a window: simple 19 / 18 'craft', twice
+  // (the one more is a pilot's head), full 12 'craft' + 2 'age' / 17, twice; 66 / 70 in all, none of them named cabinFar. A0 took it as met in
+  // substance, not to the letter. The 'age' ones are read from the rule (a map 2 s old is drawn again when nothing else asked), NOT tested. No
+  // threshold changed. The counter-test: the simple cabin made to move = 12 redraws named cabinFar on ON, 0 on OFF, red on both aeroplanes)
   FP.camSettle(); await P.frames(60); const CA = W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE, SR = W.SHADOW_RATE;
   let MV = {};
   if (CA) { let mv = CA.mover, last = null, wy = CA.stat.why;   // the part behind every 'craft' redraw, by name (CACHE.mover is cleared as the map is asked for)
