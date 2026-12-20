@@ -2,3 +2,4 @@ job: a0-derived-3 (A0 Assist)
 ref: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c in /workspace/wtfix, HEAD b6bf9edd50b1bfafb62394be4d17a49adddcfe3c; node flyDiy/tools/build.js exit 0 (build 042b757f044d), uncommitted, never pushed
 planes: 11 22 4 85 23 6 13 26; two at a time (xargs -P 2), then any plane with no GATE line once more alone; nothing else on the box
 node v22.23.5; start 2026-12-20T13:42:05Z
+end 2026-12-20T14:05:41Z
