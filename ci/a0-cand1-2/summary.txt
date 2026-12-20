@@ -1,4 +1,4 @@
-a0-cand1-2: line 10/26 in 03:33:34
+a0-cand1-2: line 11/26 in 03:47:22
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -94,14 +94,14 @@ L10 ROLLSND          PASS
 L10 PROCURE          PASS
 L10 TANKMOUNT        PASS
 L10 ENGINELESS       PASS
-L11 GFX              not run yet
-L11 ATMO             not run yet
-L11 FMIST            not run yet
-L11 LIGHT            not run yet
-L11 ROLLANIM         not run yet
-L11 NACLAG           not run yet
-L11 CLOCKBAKE        not run yet
-L11 DMGHEAL          not run yet
+L11 GFX              PASS
+L11 ATMO             PASS
+L11 FMIST            PASS
+L11 LIGHT            PASS
+L11 ROLLANIM         2x 32 archetypes, the club shed; the eye planned in the works and field sheds too / FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+L11 NACLAG           PASS
+L11 CLOCKBAKE        PASS
+L11 DMGHEAL          PASS
 L12 SIMDIVERGE       not run yet
 L12 PATCHWORKER      not run yet
 L13 SKISFLY          not run yet
@@ -179,5 +179,8 @@ L26 PILOTPAGE        not run yet
   PREMRASTER FAIL rows, word for word:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 == L10.log: ===== LINE 10/26 2026-12-20T03:20:18Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS -> ===== EXIT 0 2026-12-20T03:33:34Z
+== L11.log: ===== LINE 11/26 2026-12-20T03:33:37Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,ROLLANIM,NACLAG,CLOCKBAKE,DMGHEAL -> ===== EXIT 1 2026-12-20T03:47:22Z
+  ROLLANIM FAIL rows, word for word:
+        FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
 
-counts so far: PASS 80 / FAIL 9 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 87 / FAIL 10 / NO VERDICT 0 / OTHER 1
