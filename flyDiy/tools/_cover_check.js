@@ -1116,5 +1116,15 @@ try { const M = fieldRing(), K = M.ctx.COVER_RING.KINDS, at = r => K(r, { sparse
   const g = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), b = n => (new RegExp('\\n    ' + n + ': +Object\\.assign\\([^\\n]*?cover: \'(\\w+)\'[^\\n]*?bands: \'(\\w+)\'').exec(g) || []).slice(1).join(' ');
   ok(['retro', 'current', 'gamer', 'ultra'].map(b).join(', ') === 'off mid, lean mid, full mid80, full far' && /mid: \[50, 120, 120\], mid80: \[50, 80, 120\]/.test(g) && /mid80: \[2e6, 3e6, 2e6\]/.test(g), '22c Gamer\'s trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs', ['retro', 'current', 'gamer', 'ultra'].map(n => n + ' ' + b(n)).join(', '));
 } catch (e) { ok(false, '22 the distances run', (e && e.stack || String(e)).slice(0, 300)); }
+// 23 RING-STILL (20 Dec 2026): the walk of the matrices stops at each ring's root; everything under it stands where three's own walk would put it
+try { const R = [['the instanced ring', A], ['the batched ring', Bt], ['the field', fieldRing()]], say = [], bad = [];
+  for (const [n, W] of R) { const T = W.THREE || boot().THREE, P = T.Object3D.prototype, walk = P.updateMatrixWorld, root = W.CR.root, under = []; root.traverse(o => { if (o !== root) under.push(o); });
+    const own = new Set([root, ...under]); let met = 0; P.updateMatrixWorld = function (f) { if (own.has(this)) met++; return walk.call(this, f); };
+    try { root.parent.updateMatrixWorld(true); } finally { P.updateMatrixWorld = walk; }
+    const held = under.map(o => o.matrixWorld.elements.slice()); delete root.updateMatrixWorld; root.traverse(o => { o.matrixAutoUpdate = true; }); walk.call(root, true);
+    const off = under.filter((o, i) => o.matrixWorld.elements.some((v, k) => v !== held[i][k])).length;
+    say.push(n + ' ' + under.length + ' objects, ' + met + ' walked, ' + off + ' off'); if (!under.length || met !== 0 || off) bad.push(n); }
+  ok(!bad.length, '23 the rings stand still: none of their objects is walked, and each is where the walk would put it', say.join('; '));
+} catch (e) { ok(false, '23 the rings stand still', (e && e.stack || String(e)).slice(0, 300)); }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

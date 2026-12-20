@@ -470,6 +470,10 @@ var COVER_RING = (() => {
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
+    // RING-STILL (20 Dec): three's matrix walk visits every object every frame, moved or not. Everything under this root stands at the origin for
+    // ever (the instances hold world positions), so every matrix here is the identity it was made with: the walk stops at the root. 800 m of
+    // rocks had added 64 - 77 visits a frame. (GATE COVER 23: each matrix under it against three's own walk)
+    root.matrixAutoUpdate = false; root.updateMatrixWorld = () => {};
 
     // ---- the prototypes: every species of the kinds the ring plants, built once ------
     // (debris - the logs, sticks and stumps of vegetation/branches - is the rock machinery on its own density: F.debris)
