@@ -18,6 +18,8 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
 ##### L8 exit 1 (03:03:29)
 ##### L9 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY (03:03:34)
 ##### L9 exit 0 (03:09:45)
+##### L10 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE (03:09:49)
+##### L10 exit 1 (03:18:19)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -108,14 +110,14 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
   WIPLINE          | PASS
   DMGCOMPOSITE     | PASS
   MUDFLY           | PASS
-  SPLAT            | -
-  GARAGEVIEW       | -
-  CARDS            | -
-  SHEETWORKER      | -
-  GARAGEBUGS       | -
-  DMGSETTLE        | -
-  APHONEST         | -
-  ROOMMERGE        | -
+  SPLAT            | PASS
+  GARAGEVIEW       | PASS
+  CARDS            | PASS
+  SHEETWORKER      | PASS
+  GARAGEBUGS       | PASS
+  DMGSETTLE        | FAIL
+  APHONEST         | PASS
+  ROOMMERGE        | PASS
   WETFX-PAGE       | -
   TREEHIT          | -
   GARAGETAPS       | -
@@ -151,5 +153,9 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
   FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
 --- OBSTACLE: FAIL
     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+--- DMGSETTLE: FAIL
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
 
 OOM kills since the container restart: 0
