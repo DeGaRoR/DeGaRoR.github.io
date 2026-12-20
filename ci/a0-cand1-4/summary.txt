@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 7 of 24; PASS 70 / FAIL 0 / NO VERDICT 0 so far
+RUNNING a0-cand1-4: lines done 8 of 24; PASS 82 / FAIL 2 / NO VERDICT 0 so far
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -89,7 +89,28 @@ line 7 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
   POSEBACK             GATE POSEBACK: PASS
   DASH                 GATE DASH: PASS
 
-line 8: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,S
+line 8 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
+  AIDS                 GATE AIDS: PASS
+  FLIGHTQ              GATE FLIGHTQ: FAIL (1)
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+  WHEELSIZE            GATE WHEELSIZE: PASS
+  PILOTCANFLY          GATE PILOTCANFLY: PASS
+  HOTHIGH              GATE HOTHIGH: PASS
+  PREMISES             GATE PREMISES: PASS
+  SKIS                 GATE SKIS: PASS
+  BENCH                GATE BENCH: PASS
+  SOFTGROUND           GATE SOFTGROUND: PASS
+  TAILSKIN             GATE TAILSKIN: PASS
+  WATERDAMP            GATE WATERDAMP: PASS
+  STAGES               GATE STAGES: PASS
+  FENCES               GATE FENCES: PASS
+  DMGTYRE              GATE DMGTYRE: FAIL (5)
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+
 line 9: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
 line 10: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,PHONETAP,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT
 line 11: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
@@ -106,7 +127,7 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 7 of 24; gates so far: PASS 70 / FAIL 0 / NO VERDICT 0
+lines done: 8 of 24; gates so far: PASS 82 / FAIL 2 / NO VERDICT 0
 
 RED ROWS NOT IN THE SAME GATE'S RESULT OF REDS-FULL (94d5db388; reds-full-1..4 logs; rows by name: text before "  (", " — " or "  [", numbers as #):
   none so far
