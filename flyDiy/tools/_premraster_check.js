@@ -124,5 +124,24 @@ let s = 20260926; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
       for (const f of eps) { at(p + e, q + f); at(-p - e, q + f); at(p + e, -q - f); at(-p - e, -q - f); } } });
   verdict(bad === 0 && n > 1e5 && inR > 1e4 && inM > 1e4 && boxes.length > 5, `the strips' boxes answer as the plain scan on ${n} points round ${boxes.length} strips (${inR} on a running box, ${inM} in a margin, ${bad} differ)`);
 }
+// ---- 5. shoulderAt (GRASS-ASK, 20 Dec) reads the runways' shoulders alone, not every exclude. Jolene has none today, so the gate lays its own: a gravel
+// band along each side of its longest land strip, the two overlapping a third; the answers against a plain point-in-polygon over the same record
+{
+  const rec = JSON.parse(PREM), r0 = W0.premises.overlay.runways.filter(r => !r.water && r.surface !== 4).sort((a, b) => b.len - a.len)[0], d = [C.CORE_MATH.cos(r0.hdg), C.CORE_MATH.sin(r0.hdg)];
+  const P = (u, v) => [r0.c[0] + u * d[0] - v * d[1], r0.c[1] + u * d[1] + v * d[0]], h = r0.len / 2 - 5, w = r0.wid / 2, band = (u0, u1, v0, v1) => [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)];
+  const mine = [['gate_sh_a', band(-h, h, w, w + 4)], ['gate_sh_b', band(-h, h, -w - 4, -w)], ['gate_sh_c', band(-h, h * 0.4, w + 2, w + 5)]].map(([id, poly]) => ({ id, surface: 6, poly }));
+  rec.layers = rec.layers || {}; rec.layers.surface = (rec.layers.surface || []).concat(mine);
+  const Ws = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(boot), premises: JSON.stringify(rec) }), Os = Ws.premises.overlay, Fs = Os.frame, made = Os.rwyClearances().filter(c => c.kind === 'shoulder');
+  const inP = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const polys = made.map(c => [c.runway, (Os.rec.layers.surface.find(s => s.id === c.id) || {}).poly]).filter(p => p[1]);
+  let n = 0, on = 0, bad = 0, none = 0, edge = 0;
+  const at = (lx, lz) => { const g = Fs.toWorld(lx, lz), l = Fs.toLocal(g[0], g[1]), want = (polys.find(p => inP(p[1], l[0], l[1])) || [null])[0]; n++; if (want) on++; if (Os.shoulderAt(g[0], g[1]) !== want) bad++; if (W0.premises.overlay.shoulderAt(g[0], g[1]) !== null) none++; };
+  for (let u = -h - 30; u <= h + 30; u += 2.3) for (let v = -w - 15; v <= w + 15; v += 0.7) { const q = P(u, v); at(q[0], q[1]); }
+  // (and along each shoulder's own edges and corners, from 1 m to 1e-9 m either side)
+  const eps = [-1, -1e-2, -1e-5, -1e-9, 0, 1e-9, 1e-5, 1e-2, 1];
+  for (const [, poly] of polys) for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], m = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / m, (b[1] - a[1]) / m];
+    for (const k of eps) { for (let t = 0; t <= m; t += 2) { at(a[0] + e[0] * t - e[1] * k, a[1] + e[1] * t + e[0] * k); edge++; } for (const j of eps) { at(a[0] + k, a[1] + j); edge++; } } }
+  verdict(made.length === 3 && polys.length === 3 && on > 1000 && edge > 1000 && bad === 0 && none === 0, `shoulderAt answers as the plain scan on ${n} points beside ${r0.id} (${made.length} shoulders laid, ${on} points on one, ${edge} along their edges and corners, ${bad} differ; on the record as it is ${none} points)`);
+}
 console.log('GATE PREMRASTER: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

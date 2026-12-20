@@ -3398,6 +3398,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     const sh = +sp.surface !== SURFACE.PAVED ? shoulderOf(sp.poly) : null;
     excl.push(Object.assign({ poly: sp.poly, bbox: polyBBox(sp.poly), what: ['trees', 'plots'], derived: true, surface: sp.id }, sh ? { shoulder: sh } : {}));
   }
+  const shoulders = excl.filter(e => e.shoulder);   // (GRASS-ASK, 20 Dec: shoulderAt is asked at every read of a strip's ground - the shoulders alone, not every exclude; only the loop above makes one)
   // G1091: which runway clearances the variant lifts, for TREES only (a strip's box still keeps plots and settlements
   // off): 'map' all three, 'mapx' the box alone (the shoulders and the fans stay)
   const treeOff = e => RWT !== 'today' && (e.rwy || (RWT === 'map' && (e.shoulder || e.fan)));
@@ -4145,7 +4146,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     treePaveAt: (x, z) => treePaveAt(x, z),
     shoulderAt(x, z) {
       const L = F.toLocal(x, z);
-      for (const e of excl) if (e.shoulder && inBB(e.bbox, L[0], L[1]) && inPoly(e.poly, L[0], L[1])) return e.shoulder;
+      for (const e of shoulders) if (inBB(e.bbox, L[0], L[1]) && inPoly(e.poly, L[0], L[1])) return e.shoulder;
       return null;
     },
     roadNear(x, z) { const L = F.toLocal(x, z); let d = Infinity; for (const r of roadObjs) d = Math.min(d, roadDist(r, L[0], L[1])); return d; },
