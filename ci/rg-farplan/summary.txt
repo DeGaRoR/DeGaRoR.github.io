@@ -1,0 +1,14 @@
+job rg-farplan @ f9bb7b71b0806d03a6aa82299f89b7ec167b86da — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rg-farplan PARTIAL. ref f9bb7b71b0806d03a6aa82299f89b7ec167b86da. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd from the repo root, with --verbose added so each gate's whole log is in s2_gates.log: node flyDiy/tools/run_gates.js --only=ROCKMAP,ROCKDARK,COVER,LAWN,COVERBLOCKS,COMMITHYGIENE --jobs=2 --verbose (no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). A gate killed for memory or with no GATE line runs once more alone (--jobs=1).
+build: build ba5a4817cbf9, build exit 0 (start 2026-12-20T02:47:50Z, end 2026-12-20T02:47:53Z rc=0); not committed.
+
+== s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T02:47:50Z | end 2026-12-20T02:47:53Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
