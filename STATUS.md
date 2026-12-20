@@ -1,6 +1,6 @@
-2026-12-20T03:00:27Z
-RUNNING: a0-cand1-5 L06 since 02:57:43Z (LINKFRAME borrowed, --part=lift, on RC b6bf9edd5). Then rg-veg-3, then a0-low-1, then a0-cand1-5 L07 on
-QUEUE PLACES: 1 rg-veg-3 (35a0af177; 5 batches, COVER,GFX first) / 2 a0-low-1 (f51cb1400, 7 lines) / 3 a0-cand1-5 rest (L07 LINKFRAME borrowed main, then 42 DERIVED aeroplanes) / 4 a0-small3-2 batches b-d / 5 reds-taxi42d-1 / 6 pilot-nine-gates (92a6d589d) / 7 pilot-nine-master (87f68efbb) / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2 (6a5a8c7ab)
+2026-12-20T03:07:27Z
+RUNNING: rg-veg-3 since 03:07Z (35a0af177: build, then COVER,GFX first). a0-cand1-5 L06 (LINKFRAME borrowed, lift) done: PART lift DONE 4 rows, 3 failed, the probe saw 0 frames; none of the three programs asked about is named in its log
+QUEUE PLACES: 1 a0-low-1 (f51cb1400, 7 lines) / 2 a0-cand1-5 rest (L07 LINKFRAME borrowed main, then 42 DERIVED aeroplanes) / 3 a0-small3-2 batches b-d / 4 reds-taxi42d-1 / 5 pilot-nine-gates (92a6d589d) / 6 pilot-nine-master (87f68efbb) / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2 (6a5a8c7ab)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
