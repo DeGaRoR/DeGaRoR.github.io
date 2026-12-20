@@ -744,6 +744,9 @@ function checkNoDeadEnds(P) {
   const byButton = (() => {
     const on = new Set(), A = Object.assign({}, PLANE);
     if (!P.unitAdd || !P.unitsClear || !P.unitP) return on;
+    // ...and only while the panel has the button (REDS, 20 Dec; P.editorSrc: the selftest's planted panel without it)
+    const ed = P.editorSrc != null ? P.editorSrc : require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'editor.js'), 'utf8');
+    if (!/^\s*btn\('edUnitAdd', [^\n]*PT\.unitAdd\(P,/m.test(ed)) return on;
     const n = P.engUnitsOf(A).length;
     P.unitAdd(A, { semi: 5, R: 0.9, half: 0.5 });
     if (+A.engFree === 1 && P.engUnitsOf(A).length === n + 1) {
@@ -998,6 +1001,9 @@ if (process.argv.includes('--selftest')) {
         P.partByKey.fuselage.sections.filter(x => x !== 'body');
       P.partByKey.joints.sections = P.partByKey.joints.sections.concat('body');
       return fn(P, checkZones); }],
+    ['the "Add engine" button gone from the panel',
+     fn => fn(Object.assign({}, PARTS, { editorSrc: require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'editor.js'), 'utf8')
+       .replace(/^\s*btn\('edUnitAdd'.*$/m, '') }), checkNoDeadEnds)],
   ];
   let bad = 0;
   for (const [name, run] of cases) {
