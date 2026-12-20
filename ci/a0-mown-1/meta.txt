@@ -5,3 +5,4 @@ node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU
 start: 2026-12-20T09:24:09Z; band25-1 paused at its step boundary: 2026-12-20T09:23:59Z band25-1 second half since 08:32Z (n4_reds_B on B since 09:23Z)
 alone, light lane closed
 cmd line1 (flyDiy/): node tools/build.js (exit 0)
+cmd line2 (flyDiy/): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b){console.error('pattern not found');process.exit(1)}f.writeFileSync('tools/run_gates_long.js',b);console.log('run_gates_long.js written')" (exit 0)

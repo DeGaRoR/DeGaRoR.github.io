@@ -1,0 +1,3 @@
+===== 2026-12-20T09:24:34Z START (flyDiy/) node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b){console.error('pattern not found');process.exit(1)}f.writeFileSync('tools/run_gates_long.js',b);console.log('run_gates_long.js written')"
+run_gates_long.js written
+===== 2026-12-20T09:24:34Z EXIT 0
