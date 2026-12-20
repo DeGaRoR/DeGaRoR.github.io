@@ -322767,3 +322767,12 @@ GATE ROCKMAP row 5 was red on master by itself: 1.55 and 1.63 ms a cell in two r
 - Proof: every mark's kind, place, size, turn and colour fingerprinted on master 87f68efbb and on this, 16 sets (four airfields, the new and the classic rocks, the far plan and the near ring's own stones): identical.
 - Row 5: 0.73 ms a cell on master's thinning (1180 ms for the 2 km square, master 2502 and 2626), 0.95 ms with ROCK-DARK-2's one stone in two (1.66 before). The limit is untouched.
 - For the player: the far rocks' map round a new place is planned in about half the processor time; the 1.5 ms a frame it may take is the same. No frame time measured in the game.
+
+## REALBAND IN LINE WITH THE PLANES AS THEY ARE (20 Dec 2026, REDS, A0's ruling of 16 Dec)
+
+GATE REALBAND was red on three planes whose figures moved by landed, meant changes. 13 named figures taken, nothing else; no tolerance moved.
+
+- ARCHAEOPTERYX, 10 figures: WS-134, the wing 20 cm aft (956f062df) and the mast re-fitted under it (a67f9a452).
+- FIN AREA, the C172 1.508 -> 1.487 m2 and the DC-3 9.115 -> 9.003 m2: FIN-FOLD (250905612), a folded strip was counted twice. True to the drawing, not the book: the 172R's real fin is 1.6 m2.
+- THE DC-3'S HEIGHT 5.476 -> 5.637 m: WS-237 (09634e44d), its four tail spring leaves counted. The real one stands 5.16 m: the gate now PRINTS that distance on every run (0.48 m), not red. Still to look at: the tail spring or the leg.
+- THE TOOL: `--write --only="dc3r:Sv,height;archaeo"` takes the named figures of the named planes and writes each into the history. A whole --write still works; do not use it to turn a row green without its cause.
