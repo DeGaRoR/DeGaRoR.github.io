@@ -1,5 +1,5 @@
-2026-12-20T14:07:02Z
-RUNNING: pilot-nine-gates (036d044e4) since 14:06Z: built; 18 gates one call each (ONEWAYLAND first)
+2026-12-20T14:08:55Z
+RUNNING: pilot-nine-gates (036d044e4) since 14:06Z: 18 gates one call each; 1 of 18 ended
 QUEUE PLACES: 1 pilot-nine-gates / 2 pilot-nine-master (87f68efbb, the same 18) / 3 ws365-4 / 4 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
