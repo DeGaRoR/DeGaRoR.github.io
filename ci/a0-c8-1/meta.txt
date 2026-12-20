@@ -1,7 +1,7 @@
 job: a0-c8-1
 sha: 62e4382a60f3e0fcc4b765eb047704a4ed46abea (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 
 [s0_build_c]
 start 2026-12-20T07:52:49Z
@@ -36,6 +36,15 @@ end 2026-12-20T08:39:18Z rc=0
 start 2026-12-20T08:39:20Z
 cmd: cd flyDiy && timeout 14400 node tools/_cabinfar_long.js; echo "exit $?"
 end 2026-12-20T08:57:36Z rc=0
+
+[s2_w_long_2_stopped]
+start 2026-12-20T08:57:38Z
+cmd: cd flyDiy && timeout 14400 node tools/_cabinfar_long.js; echo "exit $?"
+
+[s3_c_long_1]
+start 2026-12-20T09:16:30Z
+cmd: cd flyDiy && timeout 14400 node tools/_cabinfar_long.js; echo "exit $?"
+end 2026-12-20T09:38:47Z rc=0
 
 [build]
 builds: w build 651504854f93 (build exit 0; a0-whole-1's was 651504854f93), c build 8e45825347bb (build exit 0); not committed.

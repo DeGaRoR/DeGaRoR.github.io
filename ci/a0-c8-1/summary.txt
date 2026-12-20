@@ -1,4 +1,4 @@
-job a0-c8-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+job a0-c8-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -36,6 +36,12 @@ the gates' own lines:
    GATE CABINFAR: FAIL (2)
    FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 961.59 / 1024.59 shadow 386.00 / 386.00 redraws {"craft":16} / {"craft":15}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {"age":4,"craft":9} / {"age":5,"craft":6}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"age":1,"craft":13} / {"age":2,"craft":12}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {"age":2,"craft":12} / {"age":1,"craft":13}
    FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1050.59 / 1113.59 shadow 382.00 / 382.00 redraws {"craft":20} / {"craft":20}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":18} / {"age":1,"craft":16}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":19} / {"craft":19}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {"age":2,"craft":12} / {"age":2,"craft":14}
+
+== s3_c_long_1: cd flyDiy && timeout 14400 node tools/_cabinfar_long.js; echo "exit $?" | start 2026-12-20T09:16:30Z | end 2026-12-20T09:38:47Z rc=0
+the gates' own lines:
+   GATE CABINFAR: FAIL (2)
+   FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 930.59 / 993.59 shadow 414.00 / 414.00 redraws {"age":1,"craft":13} / {"age":1,"craft":13}, full 986.00 / 986.00 shadow 368.00 / 368.00 redraws {"age":3,"craft":10} / {"age":3,"craft":10}, simple 923.00 / 986.00 shadow 368.00 / 368.00 redraws {"age":2,"craft":11} / {"age":2,"craft":11}, full 986.00 / 986.00 shadow 368.00 / 368.00 redraws {"age":1,"craft":15} / {"age":2,"craft":12}
+   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1024.58 / 1087.58 shadow 410.00 / 410.00 redraws {"craft":19} / {"craft":20}, full 1080.00 / 1080.00 shadow 364.00 / 364.00 redraws {"age":2,"craft":13} / {"age":2,"craft":12}, simple 1017.00 / 1080.00 shadow 364.00 / 364.00 redraws {"craft":19} / {"craft":18}, full 1080.00 / 1080.00 shadow 364.00 / 364.00 redraws {"age":1,"craft":16} / {"age":1,"craft":16}
 
 ==== s0_build_c ====
 (no gate sections: probe output, see the log)
@@ -77,5 +83,11 @@ FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count
 GATE CABINFAR: FAIL (2)
 
 ==== s2_w_long_1 ====
+(no gate sections: probe output, see the log)
+
+==== s2_w_long_2_stopped ====
+(still running)
+
+==== s3_c_long_1 ====
 (no gate sections: probe output, see the log)
 
