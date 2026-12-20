@@ -6,6 +6,8 @@ LINE 02/25 start 02:25:34, from flyDiy/: node -e "const f=require('fs');const a=
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/25 start 02:25:36, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,TREEPACKJS,HANGARVIEW,BEACON,GARAGEFIRST,REFBLOCK,SCENES,RAIN,ENGINEDIALS,ROUTES,PILOTS,ROADLOD,REF,GEAR
 LINE 03 exit 0, 3 s | 14 GATE lines
+LINE 04/25 start 02:25:41, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,SINKVIS,GROUNDLIB,STRUT,BUGPILL,MIRROWN,DUST,TREE,WEATHER
+LINE 04 exit 0, 22 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -22,20 +24,20 @@ LINE 03 exit 0, 3 s | 14 GATE lines
   ROADLOD          PASS       line 03: GATE ROADLOD: PASS
   REF              PASS       line 03: GATE REF: PASS
   GEAR             PASS       line 03: GATE GEAR: PASS
-  TARR             NOT RUN YET (line 04)
-  BOOMBOX          NOT RUN YET (line 04)
-  UILAYER          NOT RUN YET (line 04)
-  OBSTFRAME        NOT RUN YET (line 04)
-  ATMOS            NOT RUN YET (line 04)
-  MEDIA            NOT RUN YET (line 04)
-  SINKVIS          NOT RUN YET (line 04)
-  GROUNDLIB        NOT RUN YET (line 04)
-  STRUT            NOT RUN YET (line 04)
-  BUGPILL          NOT RUN YET (line 04)
-  MIRROWN          NOT RUN YET (line 04)
-  DUST             NOT RUN YET (line 04)
-  TREE             NOT RUN YET (line 04)
-  WEATHER          NOT RUN YET (line 04)
+  TARR             PASS       line 04: GATE TARR: PASS
+  BOOMBOX          PASS       line 04: GATE BOOMBOX: PASS
+  UILAYER          PASS       line 04: GATE UILAYER: PASS
+  OBSTFRAME        PASS       line 04: GATE OBSTFRAME: PASS
+  ATMOS            PASS       line 04: GATE ATMOS: PASS
+  MEDIA            PASS       line 04: GATE MEDIA: PASS
+  SINKVIS          PASS       line 04: GATE SINKVIS: PASS
+  GROUNDLIB        PASS       line 04: GATE GROUNDLIB: PASS
+  STRUT            PASS       line 04: GATE STRUT: PASS
+  BUGPILL          PASS       line 04: GATE BUGPILL: PASS
+  MIRROWN          PASS       line 04: GATE MIRROWN: PASS
+  DUST             PASS       line 04: GATE DUST: PASS
+  TREE             PASS       line 04: GATE TREE: PASS
+  WEATHER          PASS       line 04: GATE WEATHER: PASS
   LOOKS            NOT RUN YET (line 05)
   BLDLIGHT         NOT RUN YET (line 05)
   UPDATE           NOT RUN YET (line 05)
@@ -135,4 +137,4 @@ LINE 03 exit 0, 3 s | 14 GATE lines
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 14 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 28 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
