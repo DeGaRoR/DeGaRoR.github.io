@@ -12,3 +12,8 @@ build exit 0
  M flyDiy/tools/flight_core.js
  M flyDiy/version.json
 
+################ l1_run ################
+start 2026-12-20T06:40:40Z
+cmd: THREE=87f68efbb54adaedd3d813ac33e9a415eb08c020 bash ci/engunits-ab/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e2-3 3871afae9b9ef27bd07c3dc54925ff077a7d5429; echo "run.sh exit $?"
+
+
