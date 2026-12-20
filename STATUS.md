@@ -1,5 +1,5 @@
-2026-12-20T07:31:25Z
-RUNNING: engunits-e2-4 since 07:31Z (at a0-cand1-5's boundary after DERIVED list:41 = PASS; build, run.sh base 3fdf520b9, then 5 gates)
+2026-12-20T07:43:28Z
+RUNNING: engunits-e2-4 since 07:31Z (step 3: PARTS,GARAGEBUGS,ENGUNITS,ENGDRAWN,JOIN j1; build 654053726b0d same; AB: 49 of 49 identical, no STALE CORE, pushed)
 QUEUE PLACES: 1 engunits-e2-4 / 2 a0-cand1-5 DERIVED 2-42 / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2. A rocks & ground job still goes first, between aeroplanes.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
