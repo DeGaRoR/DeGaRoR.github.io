@@ -1,4 +1,4 @@
-job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -13,8 +13,17 @@ the gates' own lines:
 the gates' own lines:
    GATE LAWN: PASS
 
+== b02_greengrass: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=GREENGRASS --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T15:45:27Z | end 2026-12-20T15:46:00Z rc=0
+the gates' own lines:
+   GATE GREENGRASS: PASS
+
 ==== b01_lawn ====
 LAWN           PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b02_greengrass ====
+GREENGRASS     PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
