@@ -1,4 +1,4 @@
-RUNNING a0-cand2-4: lines done 4 of 24; PASS 28 / FAIL 0 / NO VERDICT 0 so far
+RUNNING a0-cand2-4: lines done 5 of 24; PASS 42 / FAIL 0 / NO VERDICT 0 so far
 
 a0-cand2-4 — WORKER-4, release candidate a0-cand2 (first cut of hotfix 209), ordered by A0 Integration and A0 Assist. Ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1), BUILT: no build. Job list: a0-cand2-4.txt on claude/a0-cand2-jobs (dd32318f6), each line run with bash from flyDiy/, in order; rules: README.txt there. The red gates once more on the base 6167a7873 (the live release, built as it is) at the end.
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-20T18:03:38Z)
@@ -42,7 +42,22 @@ line 4 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
   PIERS                GATE PIERS: PASS
   STRIPGROUND          GATE STRIPGROUND: PASS
 
-line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD
+line 5 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD,FLOATSCLASSIC
+  RWYLIGHTS            GATE RWYLIGHTS: PASS
+  FIT                  GATE FIT: PASS
+  WATER                GATE WATER: PASS
+  MASS                 GATE MASS: PASS
+  DRAFTING             GATE DRAFTING: PASS
+  CLOCK                GATE CLOCK: PASS
+  QSCUT                GATE QSCUT: PASS
+  LEAVES               GATE LEAVES: PASS
+  DRAG                 GATE DRAG: PASS
+  SNOWMUDFX            GATE SNOWMUDFX: PASS
+  ANIMOTION            GATE ANIMOTION: PASS
+  PLANELISTS           GATE PLANELISTS: PASS
+  WORLD                GATE WORLD: PASS
+  FLOATSCLASSIC        GATE FLOATSCLASSIC: PASS
+
 line 6: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CER
 line 7: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HU
 line 8: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,S
@@ -62,6 +77,6 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 4 of 24; gates so far: PASS 28 / FAIL 0 / NO VERDICT 0
+lines done: 5 of 24; gates so far: PASS 42 / FAIL 0 / NO VERDICT 0
 
 THE RED GATES ON THE BASE 6167a7873 (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
