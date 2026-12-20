@@ -1,144 +1,94 @@
-// ab_sweep.js - THE PAIRED A/B SWEEPS (PERF-LEAD 14 Dec, A0's job 2 after Codex's studies e43239648: #3 the garage's own
-// budget, #1 the water's mirror, and the strip). Nothing without ?absweep=<garage|strip|lake>.
-//
-// Why in the page: the user runs them on the GTX 1060 and the 1660 Ti, where no rig runs. The page steps through the pairs
-// itself, the camera held still, and marks each segment in the game's own flight log ('absweep' events: start / end, the
-// condition's name); the log is saved as always (the log button) and read on the box by tools/perf/log_read.js --sweep.
-// Nothing is measured here: the frames, the GPU by pass (?recgpu=pass), the census and gpumem are the recorder's own.
-//
-// THE SWEEPS (each condition: SETTLE s to settle, then WIN s marked; every condition put back before the next one):
-//   garage  in the shed, the world ready behind it, the camera as the player left it (hands off the mouse):
-//           base | no aeroplane (the room alone) | no room (the aeroplane alone, under the same lights) | base |
-//           shadows off | the shed glass's transmission off | post off (bloom, look, lens, rays, eye) | AA off | base
-//           (no render-scale step: the garage stays at full scale, the user 30 Nov; no dynamic resolution, the user 12 Dec)
-//   strip   flying (press Go first; ABBA twice, 20 s windows): paused, the free eye at HOME - the stand (the aeroplane at the threshold, 12 m
-//           behind it, 3 m up), the runway from the threshold, a 200 m final at 60 m - each pose: base | shadows off |
-//           far strips coarse ('pavlod') | base
-//   lake    flying: paused; the nearest water within 2 km of the aeroplane (a ring search of the world's waterH), the free eye
-//           300 m short of it at 40 m, looking at it: base | mirror off
-//           (sky only) | mirror live | base  (the mirror's own switches: WS-280)
-// Each sweep ends with an 'absweep' 'done' event and a line on screen: "sweep done - save the log".
+// home_sweep.js (PERF-LEAD 19 Dec, A0: why HOME is slow). Goes in as src/viewer/ab_sweep.js of a scratch tree, ?absweep=ladder&abset=home|arms.
+// home: 6 strips x 4 poses (stand; taxi = the eye going 10 m/s down the strip; final = 60 m up, 30 m/s, the last 400 m; far = 2 km out, 250 m up,
+//       30 m/s), shadows off (a window, then 4 s with every draw timed and named: 'owners'), then shadows on. The aeroplane parked at the stand or the threshold.
+// arms: HOME, then w9, shadows off: the biggest owners of the page's draw time hidden one at a time (object layers: no walk change), twice each, bases between
 (function () {
   'use strict';
-  const W = typeof window !== 'undefined' ? window : null;
-  if (!W || !W.location) return;
-  const m = /[?&]absweep=(garage|strip|lake)\b/.exec(W.location.search || '');
-  if (!m) return;
-  const KIND = m[1], SETTLE = 4, WIN = 15;
-  const raf = () => new Promise(r => requestAnimationFrame(r));
-  const wait = s => new Promise(r => setTimeout(r, s * 1000));
-  const P = () => W.FLIGHT_PROBE || null, REC = () => W.FLIGHT_REC || null, G = () => W.GFX || null;
-  const ev = (phase, cond, extra) => { const R = REC(); if (R && R.event) R.event('absweep', null, JSON.stringify(Object.assign({ sweep: KIND, phase, cond }, extra || {}))); };
-  let banner = null;
-  const say = t => { try { if (!banner) { banner = document.createElement('div'); banner.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99999;background:rgba(20,20,20,.85);color:#fff;font:14px sans-serif;padding:6px 12px;border-radius:6px;pointer-events:none'; document.body.appendChild(banner); } banner.textContent = 'A/B sweep (' + KIND + '): ' + t; } catch (e) {} console.log('absweep: ' + t); };
-  const gset = (k, v) => { const g = G(); if (!g || !g.set) return; try { g.set(k, v); } catch (e) { console.warn('absweep: GFX.set ' + k, e); } };
-  const gget = () => { const g = G(); return g && g.get ? Object.assign({}, g.get()) : {}; };
-  // THE MENU'S OWN PATH (14 Dec: a bare GFX.set('shadows') relinked 62 programs on the next frame - a 77 s freeze no player
-  // meets): the rows go in as the menu puts them (gfx_settings.js / diag.js: GFX.set, then FLYDIY_SETTLE - G640's settings
-  // screen links them off the frame), and the sweep waits for the screen to go: its seconds are what the player waits
-  const settled = async keys => {
-    if (typeof W.FLYDIY_SETTLE === 'function' && !keys.every(k => k === 'fps')) { try { W.FLYDIY_SETTLE(keys.length === 1 ? keys[0] : 'screen'); } catch (e) { console.warn('absweep: settle', e); } }
-    const t0 = performance.now(); await raf(); await raf();
-    let still = 0, gone = t0;   // gone 8 polls in a row (rollout_perf.js's rule): a screen that has not yet come up is not a screen gone
-    for (;;) { const B = W.BOOT, idle = !B || (B.state === 'gone' && !(typeof B.busy === 'function' && B.busy()));
-      if (idle) { if (!still) gone = performance.now(); if (++still >= 8) break; } else still = 0;
-      if (performance.now() - t0 > 180000) break; await wait(0.1); }
-    return Math.round(gone - t0);
-  };
-
-  const winOf = cond => (KIND === 'strip' ? 20 : WIN);   // (the strip's windows: 20 s, ABBA x2 - see strip())
-  async function segment(cond, apply, undo) {
-    let ok = true;
-    let screenMs = null;
-    try { if (apply) { const r = await apply(); if (typeof r === 'number') screenMs = r; } } catch (e) { ok = false; console.warn('absweep: ' + cond, e); }
-    await wait(SETTLE);
-    ev('start', cond, { ok, screenMs, view: [innerWidth, innerHeight, devicePixelRatio], gfx: gget() });
-    await wait(winOf(cond));
-    ev('end', cond);
-    try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
-    await raf(); await raf();
+  const W = window, Q = W.location.search, SET = (/[?&]abset=(\w+)/.exec(Q) || [])[1] || 'home', KIND = 'ladder';
+  const raf = () => new Promise(r => requestAnimationFrame(r)), wait = s => new Promise(r => setTimeout(r, s * 1000));
+  const P = () => W.FLIGHT_PROBE, ev = (phase, cond, x) => { const R = W.FLIGHT_REC; if (R && R.event) R.event('absweep', null, JSON.stringify(Object.assign({ sweep: KIND, phase, cond }, x || {}))); };
+  const gget = () => Object.assign({}, W.GFX.get());
+  const settled = async k => { if (typeof W.FLYDIY_SETTLE === 'function') try { W.FLYDIY_SETTLE(k); } catch (e) {} const t0 = performance.now(); await raf(); await raf(); let still = 0;
+    for (;;) { const B = W.BOOT, idle = !B || (B.state === 'gone' && !(typeof B.busy === 'function' && B.busy())); still = idle ? still + 1 : 0; if (still >= 8 || performance.now() - t0 > 180000) break; await wait(0.1); } return Math.round(performance.now() - t0); };
+  const setRow = async (k, v) => { if (gget()[k] === v) return 0; W.GFX.set(k, v); return settled(k); };
+  // id, x, z, hdg, len (the record), the stand (x, z, nose hdg; null: 14 m aside of the strip, 60 m in)
+  const ST = { HOME: [-301, 221, 0.7156 + Math.PI, 2325, null], HOME13: [-301, 221, 0.7156, 2325, null], w2: [599, -130, 1.9908, 1758, null], w12: [-3868, -15815, -1.5651, 324, null], w9: [4044, -20553, -2.715, 1566, [4721.3, -20277.7, 1.474]], w3: [-811, -2397, 2.88, 543, [-702.3, -2375.5, -0.262]],
+    w20: [-8390, -19056, -2.1027, 1335, [-8427.8, -19246.4, -2.103]], w15: [782, -9000, -0.1843, 746, [804.6, -9054.3, 1.386]] };
+  const H = (x, z) => { const w = P().world(), t = w.terrainH(x, z); let s = NaN; try { s = w.waterH ? w.waterH(x, z) : NaN; } catch (e) {} return Number.isFinite(s) ? Math.max(s, t) : t; };
+  const yawOf = h => Math.atan2(Math.cos(h), -Math.sin(h)), free = (x, y, z, h, pi) => P().devFree(x, y, z, yawOf(h), pi);
+  let move = null; const tick = () => { if (move) move((performance.now() - move.t0) / 1000); requestAnimationFrame(tick); }; tick();
+  const go = f => { if (f) f.t0 = performance.now(); move = f; };
+  const nose = () => { const q = P().sim().axes()[0]; return Math.atan2(-q[2], -q[0]); };
+  const put = async (x, z, h) => { let turn = 0; try { turn = nose() - h; } catch (e) {} await P().place({ at: [x, H(x, z) + 2, z], zeroV: true, turn }); };
+  const own = o => { const u = o.userData || {}, m = [].concat(o.material)[0]; if (u.censusOwner) return String(u.censusOwner); try { const a = W.PROGRAMS && W.PROGRAMS.ownersOf && m && W.PROGRAMS.ownersOf(m); if (a && a[0]) return String(a[0]); } catch (e) {}
+    let s = '', p = o, d = 0; while (p && d++ < 4) { if (p.name) s = s ? p.name + '/' + s : p.name; p = p.parent; } return 'named ' + (s || o.type).replace(/[#_ :.-]?\d+(?=\/|$)/g, ''); };
+  // the owners of one window: every renderBufferDirect timed, by pass and owner; program changes; what the walk holds
+  async function owners(cond, secs) {
+    const R = P().renderer(), f0 = R.renderBufferDirect, r0 = R.render, sm = R.shadowMap, s0 = sm.render, M = new Map(), keys = new WeakMap(); let sh = 0, last = null, n0 = R.info.render.frame, frames = 0, live = true, rt = 0, depth = 0, st = 0, sample = null, names = new Map(), parts = [];
+    let fresh = false; const cnt = () => { if (!live) return; fresh = true; requestAnimationFrame(cnt); };
+    R.renderBufferDirect = function (c, s, g, m, o, gr) { if (fresh) { fresh = false; frames++; } const t = performance.now(), r = f0.apply(this, arguments), d = performance.now() - t; let k = keys.get(o); if (!k) keys.set(o, k = own(o));
+      const tg = R.getRenderTarget(), pn = sh ? 'shadow' : !tg ? 'screen' : (tg.texture && tg.texture.name) || tg.width + 'x' + tg.height, kk = pn + '|' + k; let e = M.get(kk); if (!e) M.set(kk, e = [0, 0, 0, 0, 0]);
+      let n = g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0; if (gr) n = Math.min(n, gr.count); if (g.drawRange) n = Math.min(n, g.drawRange.count); const inst = o.isInstancedMesh ? o.count : g.isInstancedBufferGeometry && isFinite(g.instanceCount) ? g.instanceCount : 1;
+      e[0]++; e[1] += d; if (o.isMesh) e[2] += n / 3 * inst; let pr = null; try { pr = R.properties.get(m).currentProgram; } catch (x) {} if (pr !== last) { e[3]++; last = pr; } if (inst > 1) e[4]++;
+      if (frames === 31 && !sh && parts.length < 900 && /^(town|props|terrain \/ premises|scenery)/.test(k)) { let q = null; try { if (!g.boundingSphere) g.computeBoundingSphere(); const b = (o.boundingSphere || g.boundingSphere).clone().applyMatrix4(o.matrixWorld); q = [Math.round(b.center.x), Math.round(b.center.z), Math.round(b.radius)]; } catch (x) {} let nm = [], p = o; for (let i = 0; p && i < 4; i++, p = p.parent) nm.push(p.name || p.type); parts.push([k, nm.join(' < '), m.uuid.slice(0, 6), q, Math.round(n / 3 * inst), inst]); }
+      if (frames === 30) { const q = kk + '|' + (o.name || (o.parent && o.parent.name) || '?').replace(/\d+/g, '#').slice(0, 40); names.set(q, (names.get(q) || 0) + 1); } return r; };
+    sm.render = function () { sh++; const t = performance.now(); try { return s0.apply(this, arguments); } finally { sh--; st += performance.now() - t; } };
+    R.render = function () { depth++; const t = performance.now(); try { return r0.apply(this, arguments); } finally { if (!--depth) rt += performance.now() - t; } };
+    cnt(); await wait(secs); live = false; R.renderBufferDirect = f0; sm.render = s0; R.render = r0;
+    const roots = {}; try { let S = P().model().grp; while (S && S.parent) S = S.parent; let all = 0, vis = 0, mesh = 0, auto = 0; S.traverse(o => { all++; if (o.matrixAutoUpdate) auto++; }); S.traverseVisible(o => { vis++; if (o.isMesh) mesh++; }); roots.all = all; roots.auto = auto; roots.vis = vis; roots.mesh = mesh; roots.lights = 0; S.traverseVisible(o => { if (o.isLight) roots.lights++; });
+      roots.top = S.children.map(c => { let n = 0; c.traverse(() => n++); return [c.name || c.type, n, c.visible]; }).sort((a, b) => b[1] - a[1]).slice(0, 25); } catch (e) { roots.err = String(e); }
+    const f = Math.max(1, frames); ev('owners', cond, { frames, rafShare: +((R.info.render.frame - n0) / f).toFixed(2), renderMs: +(rt / f).toFixed(2), shadowMs: +(st / f).toFixed(2), drawMs: +([...M.values()].reduce((a, e) => a + e[1], 0) / f).toFixed(2), rows: [...M].map(([k, e]) => [k, +(e[0] / f).toFixed(1), +(e[1] / f).toFixed(3), Math.round(e[2] / f), +(e[3] / f).toFixed(1), +(e[4] / f).toFixed(1)]).sort((a, b) => b[2] - a[2]).slice(0, 90), names: [...names].sort((a, b) => b[1] - a[1]).slice(0, 50), roots, parts: / \| (stand|final) \| off/.test(cond) ? parts : parts.length }); return M; }
+  async function win(cond, secs, x) { ev('start', cond, Object.assign({ view: [innerWidth, innerHeight, devicePixelRatio], shadows: gget().shadows, pace: pst() }, x || {})); await wait(secs); ev('end', cond); }
+  let home = null;
+  // A0, 20 Dec: under the 30 lock the card's time sticks near 33 ms and shows nothing. Off everywhere, but for the windows that ask whether 30 HOLDS (steady 20 off there)
+  const lock = v => { const C = W.FLYDIY_PACE; if (C && C.set) { if (C.steady) C.steady(false); C.set(v); } };
+  const pst = () => { try { const s = W.FLYDIY_PACE.state(); return { mode: s.mode, cap: s.cap, legacy: s.legacy }; } catch (e) { return null; } };
+  const poses = id => { const [x, z, h, len, s0] = ST[id], c = Math.cos(h), n = Math.sin(h), tx = x - c * len / 2, tz = z - n * len / 2, HT = H(tx, tz), s = id === 'HOME' ? home : s0 || [tx + c * 60 - n * 14, tz + n * 60 + c * 14, h];
+    const onStrip = [tx + c * 15, tz + n * 15, h];
+    const high = (px, pz, up) => Math.max(HT + up, H(px, pz) + up * 0.6);
+    return [['stand', s, () => { const C = Math.cos(s[2]), N = Math.sin(s[2]); free(s[0] - 12 * C + 1.5 * N, H(s[0], s[1]) + 3.6, s[1] - 12 * N - 1.5 * C, s[2], -0.1); }],
+      ['taxi', onStrip, t => { const d = 25 + 10 * t, X = tx + c * d, Z = tz + n * d; free(X, H(X, Z) + 3.2, Z, h, -0.06); }],
+      ['final', onStrip, t => { const d = -400 + 30 * t, X = tx + c * d, Z = tz + n * d; free(X, high(X, Z, 60), Z, h, -0.16); }],
+      ['far', onStrip, t => { const d = -2000 + 30 * t, X = tx + c * d, Z = tz + n * d; free(X, high(X, Z, 250), Z, h, -0.12); }]]; };
+  async function begin() {
+    for (;;) { const p = P(), s = p && p.sim && p.sim(); if (s && p.ap && p.ap() && !(document.getElementById('bPause') || {}).hidden && typeof p.devFree === 'function') break; await wait(1); }
+    lock('off'); const g = P().sim().cgPos(); home = [g[0], g[2], nose()]; await wait(6); const b = document.getElementById('bPause'); if (b && /pause/i.test(b.textContent)) b.click(); await wait(2);
+    try { W.DAY_CLOCK.preset('afternoon'); W.DAY_CLOCK.rate(0); } catch (e) {} const w = P().world(); ev('home', 'stand', { home: home.map(v => +v.toFixed(2)), isolated: !!W.crossOriginIsolated, gfx: gget(), runways: ((w.island && w.island.runways) || []).length, pace: W.FLYDIY_PACE && W.FLYDIY_PACE.state && W.FLYDIY_PACE.state() }); }
+  const posed = async (q, s) => { go(null); await put(...q[1]); go(q[2]); await wait(s); };
+  // the user's question (19 Dec): does Gamer hold 30 at HOME on the high ground (far1), shadows full; medium (v2c) the second arm. Far, medium, medium, far;
+  // each arm says what the ground's programs really are
+  const gstate = () => { try { const g = W.WORLD && W.WORLD.ground, sp = g && g.splat && (typeof g.splat === 'function' ? g.splat() : g.splat); return { row: gget().ground, strip: sp && sp.strip ? sp.strip() : null, plain: sp && sp.plain ? sp.plain() : null }; } catch (e) { return { row: gget().ground, err: String(e).slice(0, 80) }; } };
+  async function grounds() {
+    const ps = [...poses('HOME').slice(0, 3), ...poses('HOME13').slice(1, 3).map(q => ['13 ' + q[0], q[1], q[2]])]; await setRow('shadows', 'full'); await posed(ps[0], 34); let n = 0;
+    for (const v of ['far1', 'v2c', 'v2c', 'far1']) { n++; const ms = await setRow('ground', v); await posed(ps[0], 8);
+      for (const q of ps) { await posed(q, 3); await win('ground | ' + q[0] + ' | ' + v + ' ' + (n > 2 ? 2 : 1), 8, { settleMs: ms, ground: gstate() }); lock(30); go(q[2]); await wait(1.5); await win('ground | ' + q[0] + ' | ' + v + ' ' + (n > 2 ? 2 : 1) + ' | locked 30', 6); lock('off'); } }
+    await setRow('ground', 'far1');
   }
-  const rowPair = (k, v) => { let was; return [() => { was = gget()[k]; gset(k, v); return settled([k]); }, () => { if (was === undefined) return null; gset(k, was); return settled([k]); }]; };
-  const rowsPair = kv => { let was = {}; return [() => { const g = gget(); for (const k in kv) { was[k] = g[k]; gset(k, kv[k]); } return settled(Object.keys(kv)); },
-    () => { const ks = Object.keys(was).filter(k => was[k] !== undefined); for (const k of ks) gset(k, was[k]); return ks.length ? settled(ks) : null; }]; };
-  const capPair = n => { let was; const A = () => W.FLYDIY_AA;
-    return [async () => { was = gget().aa; gset('aa', 'msaa4'); await settled(['aa']); if (A() && A().setMsaaCap) A().setMsaaCap(n); return settled(['aa']); },
-      async () => { const g = G(), cap = g && g.budget ? g.budget().msaa : null; if (A() && A().setMsaaCap) A().setMsaaCap(cap == null ? null : cap); gset('aa', was); return settled(['aa']); }]; };
-  const visPair = list => { let hid = []; return [() => { hid = list().filter(o => o.visible); for (const o of hid) o.visible = false; }, () => { for (const o of hid) o.visible = true; hid = []; }]; };
-  const underProp = o => { for (let p = o; p; p = p.parent) if (p.name && /^~?prop:/.test(p.name)) return true; return false; };
-  const meshesOf = root => { const a = []; if (root && root.traverse) root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) a.push(o); }); return a; };
-
-  async function garage() {
-    say('waiting for the garage and the world behind it - hands off the mouse');
-    for (;;) { const L = W.FLYDIY_LAB, p = P(); if (p && p.garage && p.garage() && p.garage().room && L && L.gfS && (L.gfS.done || !L.gf)) break; await wait(1); }
-    await wait(10);
-    const g = P().garage();
-    let glass = [];
-    const T = [
-      ['base'],
-      ['no aeroplane', ...visPair(() => [g.craft])],
-      ['no room', ...visPair(() => meshesOf(g.room))],
-      // (the room's share named: its props - every mesh under a 'prop:' / '~prop:' node - and the rest, the shell: walls, roof, floor, doors, lamps' fittings)
-      ['no props', ...visPair(() => meshesOf(g.room).filter(o => underProp(o)))],
-      ['no shell', ...visPair(() => meshesOf(g.room).filter(o => !underProp(o)))],
-      ['base 2'],
-      ['shadows off', ...rowPair('shadows', 'off')],
-      ['shed glass off', () => { glass = []; if (g.room) g.room.traverse(o => { const M = o.material; if (M && M.isMeshPhysicalMaterial && M.transmission > 0) { glass.push([M, M.transmission]); M.transmission = 0; } }); }, () => { for (const [M, t] of glass) M.transmission = t; }],
-      ['post off', ...rowsPair({ bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off' })],
-      // the ladder's AA rows (A0 14 Dec): Retro's own 4 samples, the budget's cap at 2 (aa_resolve setMsaaCap, live), none
-      ['aa 4 samples', ...rowPair('aa', 'msaa4')],
-      ['aa 2 samples', ...capPair(2)],
-      ['aa off', ...rowPair('aa', 'off')],
-      ['base 3'],
-    ];
-    for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0] + ' - hands off'); await segment(T[i][0], T[i][1], T[i][2]); }
+  async function homeRun() {
+    const ORDER = (/[?&]abstrips=([\w,]+)/.exec(Q) || [])[1] ? /[?&]abstrips=([\w,]+)/.exec(Q)[1].split(',') : ['HOME', 'w12', 'w9', 'w3', 'w20', 'HOME13', 'HOME'];
+    if (ORDER.includes('HOME')) await grounds();
+    let nth = 0; for (const id of ORDER) { const tag = id + (nth++ && id === 'HOME' ? ' again' : ''), extra = id === 'HOME13' || id === 'w2', ps = extra ? poses(id).slice(1) : / again/.test(tag) ? poses(id).slice(0, 2) : poses(id);
+      const ms = await setRow('shadows', 'off'); await posed(ps[0], 4); ev('at', tag, { shadowsOffMs: ms }); await wait(34);
+      for (const q of ps) { if (q !== ps[0]) await posed(q, 7); if (q[0] !== 'stand') { go(q[2]); await wait(1); } await win(tag + ' | ' + q[0] + ' | off', 11); await owners(tag + ' | ' + q[0] + ' | off', 4); }
+      if (extra) continue; if (/again/.test(tag)) break;
+      // (two processor profiles by the rig: it starts its profiler on 'start prof' and stops on 'end')
+      if (id === 'HOME' || id === 'w12') for (const q of [ps[1], ps[2]]) { await posed(q, 4); await win('prof ' + tag + ' | ' + q[0], 9); }
+      await setRow('shadows', 'full'); for (const q of ps) { await posed(q, 6); await win(tag + ' | ' + q[0] + ' | on', 8); if (id === 'HOME' || q[0] === 'stand' || q[0] === 'final') await owners(tag + ' | ' + q[0] + ' | on', 3); } }
   }
-
-  async function flying() {
-    say('press Go and fly: the sweep starts once the aeroplane is flying');
-    for (;;) { const p = P(), s = p && p.sim && p.sim(); if (s && p.ap && p.ap() && W.FLYDIY_LAB && !(document.getElementById('bPause') || {}).hidden && typeof p.devFree === 'function') break; await wait(1); }
-    await wait(8);
-    const b = document.getElementById('bPause'); if (b && /pause/i.test(b.textContent)) b.click();
-    await wait(2);
+  const grp = k => k.split(' / ').slice(0, 2).join(' / ');
+  async function arms() {
+    await setRow('ground', 'far1'); ev('ground', 'arms', gstate());
+    { const ps = poses('HOME'); await posed(ps[0], 34); let n = 0; for (const v of ['off', 'full', 'near', 'near', 'full', 'off']) { n++; const ms = await setRow('shadows', v); for (const q of ps.slice(0, 3)) { await posed(q, 3); await win('pair | ' + q[0] + ' | shadows ' + v + ' ' + (n > 3 ? 2 : 1), 8, { settleMs: ms }); if (v !== 'off' && n < 4) await owners('pair | ' + q[0] + ' | shadows ' + v, 2); } } }
+    await setRow('shadows', 'full'); let root = P().model().grp; while (root.parent) root = root.parent;
+    const hide = g => { let L = [], k = null; const sw = () => root.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || o.layers.mask === 0) return; let q = o.__ow; if (!q) q = o.__ow = own(o); if (g(q, o)) { L.push([o, o.layers.mask]); o.layers.mask = 0; } });
+      return { on: () => { sw(); k = setInterval(sw, 1000); }, off: () => { clearInterval(k); const n = L.length; for (const [o, m] of L) o.layers.mask = m; L = []; return n; } }; };
+    for (const id of ['HOME']) { const ps = poses(id); await posed(ps[0], 34);
+      for (const pn of id === 'HOME' ? ['stand', 'taxi', 'final'] : ['stand']) { const q = ps.find(a => a[0] === pn); await posed(q, 6); const M = await owners(id + ' | ' + pn + ' | pick', 3), G = {};
+        for (const [k, e] of M) { const o = k.split('|')[1]; const a = G[grp(o)] = G[grp(o)] || [0, 0]; a[0] += e[0]; a[1] += e[1]; }
+        const top = Object.entries(G).sort((a, b) => b[1][1] - a[1][1]).slice(0, 9).map(a => a[0]); ev('pick', id + ' | ' + pn, { top, G });
+        const A = [['all above', k => top.slice(0, 9).includes(grp(k))], ...top.map(n => [n, k => grp(k) === n])];
+        let b = 0; const base = async () => { go(q[2]); await wait(2); await win(id + ' | ' + pn + ' | base ' + ++b, 7); }; await base();
+        for (const L of [A.slice(1).concat(A.slice(0, 1)), A.slice(1).reverse()]) for (let i = 0; i < L.length; i++) { const h = hide(L[i][1]); h.on(); go(q[2]); await wait(2); await win(id + ' | ' + pn + ' | no ' + L[i][0], 7); ev('hid', L[i][0], { n: h.off() }); await raf(); if (i % 2) await base(); } } }
   }
-  async function at(x, y, z, yaw, pitch) { P().devFree(x, y, z, yaw, pitch); await wait(6); }
-
-  async function strip() {
-    await flying();
-    const p = P(), ap = p.ap(), f = ap && ap.route && ap.route.from, Wd = p.world();
-    if (!f) { say('no runway known - sweep not run'); ev('done', 'no runway'); return; }
-    const len = f.len || 800, ux = Math.cos(f.hdg), uz = Math.sin(f.hdg), thx = f.x - ux * len / 2, thz = f.z - uz * len / 2, yaw = Math.atan2(ux, -uz), H = (x, z) => Wd.terrainH(x, z);
-    await p.place({ at: [thx, H(thx, thz) + 2, thz], zeroV: true }); await wait(6);
-    const poses = [['stand', thx - ux * 12, H(thx, thz) + 3, thz - uz * 12, -0.12], ['runway', thx, H(thx, thz) + 2, thz, -0.02],
-                   ['final 200 m', thx - ux * 200, H(thx - ux * 200, thz - uz * 200) + 60, thz - uz * 200, -0.25]];
-    for (const [nm, x, y, z, pi] of poses) {
-      await at(x, y, z, yaw, pi);
-      // (ABBA twice, 20 s windows - the first 3080 run read the strip at +-3 ms of noise on 15 s: each change sits between two
-      //  bases, and the pair is run twice, so a drift over the minutes shows as base 1..5 apart and log_read can pair each)
-      const T = [['base'], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'], ['far strips coarse', ...rowPair('pavlod', 'coarse')], ['base 3'],
-        ['far strips coarse 2', ...rowPair('pavlod', 'coarse')], ['base 4'], ['shadows off 2', ...rowPair('shadows', 'off')], ['base 5']];
-      for (let i = 0; i < T.length; i++) { say(nm + ' ' + (i + 1) + '/' + T.length + ' ' + T[i][0]); await segment(nm + ': ' + T[i][0], T[i][1], T[i][2]); }
-    }
-  }
-
-  async function lake() {
-    await flying();
-    const p = P(), Wd = p.world(), c = p.sim().cgPos ? p.sim().cgPos() : null;
-    let L = null;
-    if (c && Wd && Wd.waterH && Wd.terrainH) for (let r = 100; r <= 2000 && !L; r += 100) for (let k = 0; k < 32 && !L; k++) {
-      const a = k * Math.PI / 16, x = c[0] + r * Math.cos(a), z = c[2] + r * Math.sin(a), w = Wd.waterH(x, z);
-      if (Number.isFinite(w) && w > Wd.terrainH(x, z) + 0.3) L = { x, z, y: w, ux: Math.cos(a), uz: Math.sin(a) }; }
-    if (!L) { say('no water within 2 km of the aeroplane - sweep not run'); ev('done', 'no lake'); return; }
-    const x = L.x - L.ux * 300, z = L.z - L.uz * 300, yaw = Math.atan2(L.ux, -L.uz);
-    await at(x, Math.max(Wd.terrainH(x, z), L.y) + 40, z, yaw, -0.12);
-    ev('lake', 'water at', { x: Math.round(L.x), z: Math.round(L.z) });
-    const T = [['base'], ['mirror off', ...rowPair('mirror', 'off')], ['mirror live', ...rowPair('mirror', 'live')], ['base 2']];
-    for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0]); await segment('lake: ' + T[i][0], T[i][1], T[i][2]); }
-  }
-
-  const run = async () => {
-    try { ev('begin', KIND); if (KIND === 'garage') await garage(); else if (KIND === 'strip') await strip(); else await lake(); ev('done', KIND); say('sweep done - save the log (the log button) and send it'); }
-    catch (e) { ev('done', 'error: ' + String(e && e.message || e).slice(0, 160)); say('stopped by an error: ' + (e && e.message)); }
-  };
-  if (document.readyState === 'complete') run(); else W.addEventListener('load', run);
+  (async () => { try { ev('begin', KIND); await begin(); await (SET === 'arms' ? arms() : homeRun()); ev('done', KIND); } catch (e) { ev('done', 'error: ' + String(e && e.stack || e).slice(0, 400)); } })();
 })();
