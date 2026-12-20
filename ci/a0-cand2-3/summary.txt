@@ -36,6 +36,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L17 exit 0 (22:31:40)
 ##### L18 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (22:31:45)
 ##### L18 exit 0 (22:44:32)
+##### L19 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (22:44:38)
+##### L19 exit 1 (23:00:21)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -155,7 +157,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   PROFILE          | PASS
   SKIP-AMPHIB      | PASS
   SKISEL           | PASS
-  ROUNDTRIP        | -
+  ROUNDTRIP        | FAIL (5)
   SIMWORKER-EDGES  | -
   PILOTMATRIX      | -
   INSTANT          | -
@@ -189,5 +191,11 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+--- ROUNDTRIP: FAIL (5)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 OOM kills since the container restart: 0
