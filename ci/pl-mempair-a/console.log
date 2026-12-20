@@ -5,3 +5,6 @@
 [01:49:27] mem_pair_a: load http://localhost:34563/flyDiy/index.html?gfx=retro&vram=3
 [01:51:09] mem_pair_a: boot gone after 102 s
 [01:51:14] mem_pair_a: PAGE_RIG ok
+a shed MB {"texture":228,"target":191,"buffer":43} all 462 trials {"tex":null,"ktx2":{"files":200,"bytes":27148359,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":3,"skipped":0},"slots":null,"near":null}
+[01:51:50] mem_pair_a: Go pressed (1 of 8)
+[01:51:56] mem_pair_a: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
