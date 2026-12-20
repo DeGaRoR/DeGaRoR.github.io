@@ -1,4 +1,4 @@
-job engunits-e2-4 @ f221d098b5cc71c08cbd54c49fb003ca5be92fe3 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job engunits-e2-4 @ f221d098b5cc71c08cbd54c49fb003ca5be92fe3 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,9 +9,13 @@ build: build 654053726b0d, build exit 0 (start 2026-12-20T07:31:05Z, end 2026-12
 the gates' own lines:
       NONE
 
+== l1_run: unset THREE; bash ci/engunits-ab/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e2-4 3fdf520b97099175f42609bb5d12a98621bdc125; echo "run.sh exit $?" | start 2026-12-20T07:31:10Z | end 2026-12-20T07:42:58Z rc=0
+the gates' own lines:
+      NONE
+
 ==== l0_build ====
 (no gate sections: probe output, see the log)
 
 ==== l1_run ====
-(still running)
+(no gate sections: probe output, see the log)
 
