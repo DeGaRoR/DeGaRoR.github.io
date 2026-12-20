@@ -3964,6 +3964,10 @@ function applyReadouts(r) {
   const s = r && r.shake;
   if (!s) return;
   LAST_SHAKE = s;
+  // the header's weights follow every edit (app.js writes them as the flown aeroplane is built, so an engine added left
+  // them standing at the old ones until the next load)
+  for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
+    if (t && s.mass >= 5 && s.empty > 0) { const n = t.replace(/^[\d.]+ k?g all-up/, s.mass.toFixed(0) + ' kg all-up').replace(/[\d.]+ kg empty/, s.empty.toFixed(0) + ' kg empty'); if (n !== t) el.textContent = n; } }
   loadingTable();
   const f = (v, d) => (v == null || !isFinite(v)) ? '\u2014' : v.toFixed(d);
   if (balEl) {

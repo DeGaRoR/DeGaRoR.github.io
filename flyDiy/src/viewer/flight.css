@@ -315,6 +315,19 @@ body.rollShot #ctlStrip { display:none !important; }
 #ctlStrip .csCol[hidden] { display:none; }
 #ctlStrip .csBar { position:relative; width:8px; height:60px; border-radius:3px; background:rgba(0,0,0,.3); overflow:hidden; }
 #ctlStrip .csBar b { position:absolute; inset:0; background:var(--cs); transform:scaleY(0); transform-origin:center bottom; }
+/* ENGUNITS E3: the engines' own levers (app.js csEngines): the one part of the strip a hand takes hold of */
+#ctlStrip #csEng { display:flex; gap:2px; align-items:flex-end; pointer-events:auto; align-self:flex-end; }
+#ctlStrip #csEng[hidden] { display:none; }
+#ctlStrip .csLev { display:flex; flex-direction:column; gap:5px; align-items:center; padding:6px 6px 0; margin-top:-6px; cursor:ns-resize; touch-action:none; user-select:none; }
+#ctlStrip .csLev.held { cursor:default; opacity:.6; }
+#ctlStrip .csLev .csBar { width:10px; overflow:visible; }
+#ctlStrip .csLev .csBar b { opacity:.55; border-radius:3px; }
+#ctlStrip .csLev .csMark { position:absolute; left:-4px; right:-4px; bottom:0; height:2px; border-radius:1px; background:var(--cs); box-shadow:0 0 0 1px rgba(0,0,0,.4); }
+#ctlStrip .csLev:not(.held):hover .csMark { height:3px; background:#fff; }
+#ctlStrip .csLev .csLab { letter-spacing:0; font-size:10px; }
+#ctlStrip .many .csLev { padding:6px 3px 0; }
+#ctlStrip .many .csLev .csBar { width:7px; }
+#ctlStrip .many .csLev .csMark { left:-2px; right:-2px; }
 #ctlStrip .csFlapBar b { background:var(--ed-dim); transform-origin:center top; }
 #ctlStrip .csNum { font-size:11px; font-weight:500; white-space:nowrap; }
 #ctlStrip .csLamp { width:10px; height:10px; border-radius:5px; margin:25px 0; background:rgba(0,0,0,.3);

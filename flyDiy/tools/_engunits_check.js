@@ -338,7 +338,9 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(!bad.test(rd('src/viewer/app.js')) && !bad.test(rd('src/core/64c_gen_aids.js')) && z.length >= 2 && z.every(([e, v]) => Math.sign(v) === sd[e].side), '6 port is +z, as the red light says: no place names side -1 port', JSON.stringify(z)); }
   // the levers reach the aeroplane without the menu opened first, and the player's menu has the page (the copy's own click, 20 Dec)
   { const A = fs.readFileSync(path.join(T, '..', 'src/viewer/app.js'), 'utf8');
-    check(/INP\.engTouched\(\) && !Array\.isArray\(sim\.ctl\.eng\)/.test(A) && /add\(\{ k: 'engines'[^\n]*FL_BUILD\.engines\(body\)/.test(A) && !/isBound\('eng'/.test(A), '6 an engine lever under a hand makes the levers; Engines is a page of the flight menu'); }
+    check(/INP\.engTouched\(\) && !Array\.isArray\(sim\.ctl\.eng\)/.test(A) && /add\(\{ k: 'engines'[^\n]*FL_BUILD\.engines\(body\)/.test(A) && !/isBound\('eng'/.test(A), '6 an engine lever under a hand makes the levers; Engines is a page of the flight menu');
+    // E3: the levers on the screen and the menu's go through one door
+    check(/csEngines\(E, c, put\)/.test(A) && /E = engLever, lever = engLeverSet/.test(A) && /id="csEng"/.test(fs.readFileSync(path.join(T, '..', 'src/viewer/body.html'), 'utf8')), '7 a lever an engine on the flight screen, the same one as the menu\'s'); }
   // the wing engine's post (nacelle node to its foot): its section in proportion to the engine in the free list, the class's own otherwise
   const post = d => { const tg = i => d.nodes[i].tag, b = d.beams.find(b => /^ENG/.test(tg(b.a)) && /^MNT[LR]$/.test(tg(b.b)) || /^MNT[LR]$/.test(tg(b.a)) && /^ENG/.test(tg(b.b))); return b ? b.A : NaN; };
   const pN = post(d1), pO = post(C.buildGen(E([{ mount: 'wing', z: 1.8 }, { mount: 'wing', z: 1.8 }])));

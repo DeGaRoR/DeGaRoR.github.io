@@ -120,10 +120,10 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
 // Execute the viewer's actual linkage selection with the real visual filter.
 {
   const codec = R('src/core/50_model_codec.js');
-  const start = codec.indexOf('function makeLinkage('), brace = codec.indexOf('{', start);
+  const start = codec.indexOf('function makeLinkage('), brace = codec.indexOf('{', start), sideAt = codec.indexOf('function engSideLevers(');
   let end = brace + 1, depth = 1;
   for (; depth && end < codec.length; end++) { if (codec[end] === '{') depth++; if (codec[end] === '}') depth--; }
-  const makeLink = new Function(codec.slice(start,end)+'; return makeLinkage;')();
+  const makeLink = new Function(codec.slice(sideAt,start)+codec.slice(start,end)+'; return makeLinkage;')();
   const line = app.match(/const link = (catchUp[^;]+);/)[1];
   const draw = new Function('manual','catchUp','model','sim','frameDt','return '+line);
   const model = {link:makeLink(0.15)}, sim = {ctl:{de:0.4,da:-0.3,dr:0.2,thr:0.7}};
