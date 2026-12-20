@@ -1,0 +1,3 @@
+QUEUED afb-stones-1: not started yet, nothing run, no census finished (2026-12-20T19:36:21Z)
+place: after a0-cand2-2 (A0 Assist, NOW, line 13 of 25 running), reds-47-2 and reds-ws189-2 (A0's order, 20 Dec); then afb-stones-1, then pole-far-2
+runner ready: Before dce45b6dc (wtfix), After eb3025a5b (wt); census b1, a1, a2, b2, then PAVEMENT,LOOKS,COMMITHYGIENE,ROCKDARK and RWYTREES shard 0/5 on After; a push after each census
