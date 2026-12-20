@@ -1,5 +1,5 @@
-2026-12-20T13:04:18Z
-RUNNING: rg-rockgrid-1 (c2410f7ff) since 12:47Z: ROCKMAP, COVER, ROCKS, ROCKDARK PASS; FRAMECOST FAIL (16), COVERGROW FAIL (1) (both again on base at the end); COVERBLOCKS running
+2026-12-20T13:13:12Z
+RUNNING: rg-rockgrid-1 (c2410f7ff) since 12:47Z: 6 PASS (ROCKMAP, COVER, ROCKS, ROCKDARK, COVERBLOCKS, COVERIDLE); FRAMECOST FAIL (16), COVERGROW FAIL (1) (base at the end); COVERBOOT running
 QUEUE PLACES: 1 rg-rockgrid-1 / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-nine-gates + pilot-nine-master / 5 ws365-4 / 6 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
