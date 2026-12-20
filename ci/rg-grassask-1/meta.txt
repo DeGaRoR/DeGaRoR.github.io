@@ -1,7 +1,7 @@
 job: rg-grassask-1
 sha: 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
 
 [b01_lawn]
 start 2026-12-20T15:44:41Z
@@ -78,10 +78,15 @@ start 2026-12-20T17:01:29Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SIMDIVERGE --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-20T17:10:51Z rc=0
 
+[m0_base_build]
+start 2026-12-20T17:10:54Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-20T17:10:58Z rc=0
+
 [s0_build]
 start 2026-12-20T15:44:36Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
 end 2026-12-20T15:44:39Z rc=0
 
 [build]
-build branch: build 4252ca80732f, build exit 0; not committed.
+build branch: build 4252ca80732f; base: build ced0924ad1a4, build exit 0; not committed.
