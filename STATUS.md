@@ -1,6 +1,6 @@
-2026-12-20T09:52:20Z
-RUNNING: a0-c8-2 (b5ecb2cbe, CABINFAR mover) since 09:39Z
-QUEUE PLACES: 1 a0-c8-2 / 2 a0-cand1-5 DERIVED L08 rest (list:2 11 22 4 85 23 6 13 26; L09-L11 moved to WORKER-1/2) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2 / 8 livery-10-ten-2 (c8bc155f9, arrival order). engunits-e3-1 CANCELLED by its owner (nothing more pushed).
+2026-12-20T10:19:30Z
+RUNNING: a0-cand1-5 DERIVED L08 rest (b6bf9edd5; list:2 11 22 4 85 23 6 13 26, one at a time) since 10:18Z
+QUEUE PLACES: 1 a0-cand1-5 L08 rest / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-nine-gates + pilot-nine-master / 5 ws365-4 / 6 points36-2 / 7 livery-10-ten-2 (c8bc155f9, arrival order)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -67,3 +67,4 @@ engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt);
 engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
 a0-c8-1 (w 62e4382a6, c 02da6b561): DONE 09:4xZ, C8 craft sums ON=OFF at 48 frames; 960: cub 50/46 (w) 49/46 (c)
 engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or gates ran; only its 07:52Z build had run; nothing more pushed.
+a0-c8-2 (b5ecb2cbe): DONE 10:2xZ, no [FAR]/cabin part under ON in MOVERS; mover FAIL (2), gate FAIL (1, cessna C8)
