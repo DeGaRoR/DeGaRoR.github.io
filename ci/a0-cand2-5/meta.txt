@@ -1,7 +1,7 @@
 job: a0-cand2-5
 sha: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 14 batch(es) ended (auto-pushed as each ends)
 
 [L00_head]
 start 2026-12-20T18:03:13Z
@@ -62,4 +62,9 @@ end 2026-12-20T21:28:19Z rc=0
 start 2026-12-20T21:28:22Z
 cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L11.sh
 end 2026-12-20T21:30:47Z rc=0
+
+[M0_base_head]
+start 2026-12-20T21:31:42Z
+cmd: git rev-parse HEAD; test "$(git rev-parse HEAD)" = "6167a787396a760ac732577eb109f9374f5ebe45" && echo "BASE HEAD checked" || echo "BASE WRONG HEAD"; git status --short | head
+end 2026-12-20T21:31:42Z rc=0
 
