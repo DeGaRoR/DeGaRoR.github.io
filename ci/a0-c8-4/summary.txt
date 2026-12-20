@@ -1,4 +1,4 @@
-job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -26,6 +26,12 @@ the gates' own lines:
    GATE CABINFAR: FAIL (1)
    FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1039.58 / 1102.58 shadow 382.00 / 382.00 redraws {"craft":19} / {"craft":18} by {"mixamorig2:HeadTop_End < mixamorig2:Head":6,"Mesh < craft":7,"mixamorig6:HeadTop_End < mixamorig6:Head":6} / {"mixamorig6:HeadTop_End < mixamorig6:Head":6,"Mesh < craft":7,"mixamorig2:HeadTop_End < mixamorig2:Head":5}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {"age":2,"craft":12} / {"craft":17} by {"mixamorig6:HeadTop_End < mixamorig6:Head":5,"Mesh < craft":5,"mixamorig2:HeadTop_End < mixamorig2:Head":2} / {"mixamorig6:HeadTop_End < mixamorig6:Head":6,"Mesh < craft":7,"mixamorig2:HeadTop_End < mixamorig2:Head":4}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":19} / {"craft":18} by {"mixamorig2:HeadTop_End < mixamorig2:Head":5,"Mesh < craft":7,"mixamorig6:HeadTop_End < mixamorig6:Head":7} / {"mixamorig2:HeadTop_End < mixamorig2:Head":5,"Mesh < craft":7,"mixamorig6:HeadTop_End < mixamorig6:Head":6}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {"age":2,"craft":12} / {"craft":17} by {"mixamorig6:HeadTop_End < mixamorig6:Head":4,"Mesh < craft":5,"mixamorig2:HeadTop_End < mixamorig2:Head":3} / {"mixamorig6:HeadTop_End < mixamorig6:Head":5,"mixamorig2:HeadTop_End < mixamorig2:Head":5,"Mesh < craft":7}
 
+== s3_counter: cd flyDiy && sed -i '405r /tmp/claude-0/s/667929134728/scratchpad/c83_line.js' src/viewer/cabin_far.js && git diff src/viewer/cabin_far.js; node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?"; git checkout -- src/viewer/cabin_far.js; echo "file put back: diff lines $(git diff src/viewer/cabin_far.js | wc -l)" | start 2026-12-20T12:31:38Z | end 2026-12-20T12:46:56Z rc=0
+the gates' own lines:
+   GATE CABINFAR: FAIL (2)
+   FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {"craft":12} / {"craft":1} by {"cabinFar < craft":12} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {"craft":12} / {"craft":1} by {"cabinFar < craft":12} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}
+   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1031.94 / 1094.94 shadow 382.00 / 382.00 redraws {"craft":12} / {"craft":1} by {"cabinFar < craft":12} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":12} / {} by {"cabinFar < craft":12} / {}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
@@ -46,4 +52,14 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s2_long ====
 (no gate sections: probe output, see the log)
+
+==== s3_counter ====
+CABINFAR       FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- CABINFAR (FAIL): every line with FAIL, word for word ----
+FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {"craft":12} / {"craft":1} by {"cabinFar < craft":12} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {"craft":12} / {"craft":1} by {"cabinFar < craft":12} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}
+FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1031.94 / 1094.94 shadow 382.00 / 382.00 redraws {"craft":12} / {"craft":1} by {"cabinFar < craft":12} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":12} / {} by {"cabinFar < craft":12} / {}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}
+GATE CABINFAR: FAIL (2)
 
