@@ -33,13 +33,15 @@ const MANY = {
   eight: [unit('wing', { mirror: true, count: 2, at: [0.3, 0.6], src: { mount: 3, each: 'engNacAt' } }), unit('wing', { mirror: true, count: 2, at: [0.4, 0.7], src: { mount: 3, each: 'engNacAt' } })],
   twenty: Array.from({ length: 5 }, () => unit('wing', { mirror: true, count: 2, at: [0.3, 0.6], src: { mount: 3, each: 'engNacAt' } })),
   centre: Array.from({ length: 6 }, () => unit('nose', { carrier: 'direct', src: { mount: 0 } })) };
-// --worker: the cockpit drawn for each case on stdin ([{ name, over }]), with the layers FLYDIY_LAYER_OVERRIDE names
+// --worker: the cockpit drawn for each case on stdin ({ spec, cases: [{ name, over }] }), with the layers FLYDIY_LAYER_OVERRIDE names.
+// The spec is the parent's, loaded once through the game's own door (_load_build.js, GATE JOINPARITY 5): both sides draw the
+// same aeroplane, and the base's layers never touch the load
 if (process.argv.includes('--worker')) {
   const SH = require(path.join(T, '_scene_headless.js')), log = console.log; console.log = console.warn = () => {};
   const out = [];
   SH.context({ whole: true });
-  const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/cessna172r_2026-11-08.json'), 'utf8'));
-  for (const c of JSON.parse(fs.readFileSync(0, 'utf8'))) {
+  const { spec, cases } = JSON.parse(fs.readFileSync(0, 'utf8'));
+  for (const c of cases) {
     let r; try { r = SH.sceneBuild(spec, { ms: true, garage: spec, over: c.over }); } catch (e) { out.push({ name: c.name, err: String(e && e.stack || e).slice(0, 400) }); continue; }
     const W = r.W, pick = m => ({ name: m.name, drive: m.drive, law: m.law || null, k: m.k, pivot: (m.pivot || []).map(x => +(+x).toFixed(6)) });
     const crew = ((W.CAGE_CREW && W.CAGE_CREW.moving) || []).map(pick), panel = ((W.CAGE_PANEL && W.CAGE_PANEL.moving) || []).map(pick);
@@ -136,8 +138,9 @@ if (!process.argv.includes('--no-draw')) {
   const FEW = [['nose', { engMount: 0 }], ['back', { engMount: 1 }], ['pylon', Object.assign({ engMount: 2 }, PYL)], ['twin', { engMount: 3 }], ['push-pull', { engMount: 4 }], ['three', { engMount: 5 }], ['four', { engMount: 6 }],
     ['fin', { engMount: 8 }], ['tandem', Object.assign({ engMount: 7 }, PYL)], ['no engine', { engOn: 0 }], ['twin, rods', { engMount: 3, ctlThr: 1 }], ['four, quadrant', { engMount: 6, ctlThr: 2 }], ['three, quadrant', { engMount: 5, ctlThr: 2 }]].map(([name, over]) => ({ name, over }));
   const LOTS = Object.keys(MANY).flatMap(k => [0, 1, 2].map(t => ({ name: k + ' ctlThr ' + t, over: { engOn: 1, engMount: 3, engUnits: MANY[k], ctlThr: t } })));
+  const spec = require('./_load_build.js').loadValidated('metal').spec;
   const work = (cases, ov) => { const env = Object.assign({}, process.env); if (ov) env.FLYDIY_LAYER_OVERRIDE = ov; else delete env.FLYDIY_LAYER_OVERRIDE;
-    const o = execFileSync(process.execPath, [__filename, '--worker'], { input: JSON.stringify(cases), env, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }); return JSON.parse(o.slice(o.lastIndexOf('\u0001') + 1)); };
+    const o = execFileSync(process.execPath, [__filename, '--worker'], { input: JSON.stringify({ spec, cases }), env, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }); return JSON.parse(o.slice(o.lastIndexOf('\u0001') + 1)); };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engn-'));
   try {
     for (const f of DRAWN) fs.writeFileSync(path.join(dir, f), base('tools/' + f));
