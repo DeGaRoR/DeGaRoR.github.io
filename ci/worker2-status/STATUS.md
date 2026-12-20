@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 04:14Z
+# WORKER-2 status, 2026-12-20 05:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **a0-cand1-2**, started 02:38Z: a0-cand1-2: line 12/26 in 04:06:28; a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
+- **a0-cand1-2**, started 02:38Z: a0-cand1-2: line 13/26 in 04:30:12; a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -482,6 +482,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-full-2 DONE 02:38Z (3e8b7db82): REDS FULL 2 DONE  PASS 108 / FAIL 22 / NO VERDICT 2 (PROGRAMS, HULLWARM: THROW, alone too) / OTHER 2 (EDBUGS '40 rows, 0 red', ROLLANIM a note line beside its PASS). a0-cand1-2 STARTED 02:38 (build ok, FRAMECOST alone next).
 - reds-ws189-1 (A0 REDS via A0 Assist: 67af09084 = WS-189 on 94d5db388, built uncommitted; 23 gates in two lines) QUEUED right behind a0-cand1-2, ahead of water-calm-1, pl-mempair-b, pole-far-1; compared row for row with reds-full-1..4 at the end.
 - a0-cand1-f (A0 Assist: proof of two fixes, f 02da6b561 built uncommitted in wtfix, m 87f68efbb in wt-m133) QUEUED 04:14 at a0-cand1-2's next line boundary (the count waits at its push, nothing beside), then the count goes on.
+- a0-cand1-f DONE 05:02 (e3e9e8951): on f SIMDIVERGE, ASSETS, CABINFAR PASS; ROLLANIM f FAIL (64.1/64), m PASS, f PASS, m PASS (the gate prints no ok rows: no bytes on a pass, no HELD row on a pass; note.txt). a0-cand1-2 RESUMED with line 14.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -494,6 +495,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-cand1-f | 05:02 | end | DONE a0-cand1-f; a0-cand1-f (A0 Assist): f 02da6b56152af0a06f67f48c10c4642ba14f1f96 (built here, uncommitted; build exit 0), m 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built); every run --no-build --jobs=1 --verbose; verdicts from GATE lines only; step 1, on f:; step 2, ROLLANIM alone four times (f, m, f, m):; SIMDIVERGE's row "HELD: the last sound pose" (whatever its verdict), word for word:; ROLLANIM's row "no allocation a frame, THE FIXED ROLL" in every run, word for word: |
 | a0-small3-1 | 19:27 | end | DONE a0-small3-1; a0-small3-1 (A0 Assist): b 3ec0540608f79a847e8d3323285e9c8562b27dfe (claude/a0-prep-small3), m 94d5db388f0903444d27ce38606f0e5b553de885 (master); no build; --verbose added to the run_gates batches for the rows; verdicts from GATE lines only; a cut or a crash = NO VERDICT; gate         b 3ec054060                m 94d5db388; HWCOV        1 PASS                     -; GARAGEBUGS   1 PASS                     -; GARAGEFIRST  1 PASS                     -; PLANELISTS   1 PASS                     -; PLANELOAD    1 PASS                     (not asked); ROUNDTRIP    1 FAIL (6)         |
 | reds-full-2 | 02:38 | end | DONE reds-full-2; reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown); line 01 (makes tools/run_gates_long.js): ===== EXIT 0 2026-12-19T18:11:16Z; L02 PACKINPUTS       PASS; L02 COOKWAIT         PASS; L02 CUTFOLD          PASS; L02 STAND            PASS; |
 | reds-derived187-2 | 17:38 | dropped |  |
