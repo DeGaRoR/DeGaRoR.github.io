@@ -854,8 +854,30 @@ function buildPedals(g, A, P, sx, hb) {
 // a twin: wing nacelles (engMount 3) with the engine on - two throttle levers
 // ENGINE-CONFIGS-2 (G3494): ONE LEVER AN ENGINE - the push-pull's two (4), the three's three (5), the four's four (6),
 // each on its own engine's drive (thr0..thr3, makeLinkage's own keys); the first two stay the twin's, the rest follow
-const engLevers = P => (P && +P.engOn) ? ({ 3: 2, 4: 2, 5: 3, 6: 4 })[Math.round(+P.engMount || 0)] || 1 : 1;
+// ENGUNITS E3: the count is the UNIT LIST's (_cage_parts.js engineCount: the tandem's two are two levers now), never the
+// mount's. Above four engines: ONE LEVER A SIDE on the linkage's thrL / thrR (50_model_codec.js engSideLevers), one lever
+// when a side has no engine. A unit off the centreline is a mirrored one, or one that says its side
+// THE LEVERS STAND AS THE ENGINES DO, the leftmost lever the leftmost engine's (a pair is held starboard first: on the dash and
+// the wall its two levers were crossed; a three reads left, nose, right). The answer is one word, the levers' engines from the
+// left ('10' a twin, '201' a three, 'LR' the sides, '1' one lever), read as a DERIVED read (_cage_chain.js): the list reads the
+// nacelles' stations and pylons too, and a drag of those rebuilds the crew only when the number of levers moves
+const leverPlan = P => {
+  const PT = window.CAGE_PARTS;
+  if (!P || !+P.engOn || !PT || !PT.engUnitsOf) return '1';
+  const U = PT.engUnitsOf(P), n = U.reduce((k, u) => k + PT.unitEngines(u), 0);
+  if (n < 2) return '1';
+  if (n > 4) return U.some(u => u.mirror || +u.side < 0) && U.some(u => u.mirror || +u.side > 0) ? 'LR' : '1';
+  // (the frame's order: the nose first, then unit by unit, a pair starboard then port)
+  const lat = [];
+  for (const u of U.filter(u => u.kind === 'nose').concat(U.filter(u => u.kind !== 'nose'))) for (let k = 0, m = PT.unitEngines(u) / (u.mirror ? 2 : 1); k < m; k++)
+    { const at = 1 + (u.at ? +u.at[Math.min(k, u.at.length - 1)] || 0 : 0); lat.push(...(u.mirror ? [-at, at] : [0])); }
+  return lat.map((z, i) => [z, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(q => q[1]).join('');
+};
+const leverCode = P => { const CH = window.CAGE_CHAIN; return P && CH && CH.derived ? CH.derived(P, 'crew:engineLevers', leverPlan) : leverPlan(P); };
+const engLevers = P => leverCode(P).length;
 const twinEngines = P => engLevers(P) > 1;
+// (...the levers a builder made, [name, drive, dx], each on its engine's drive by where it stands: cage +x is the pilot's left)
+const onEngines = (P, list) => { const c = leverCode(P); if (c.length > 1) list.slice().sort((a, b) => b[2] - a[2]).forEach((l, i) => { l[1] = 'thr' + c[i]; }); return list; };
 const moreLevers = (P, dxOf) => { const o = []; for (let i = 2; i < engLevers(P); i++) o.push(['edCtl_throttle' + (i + 1), 'thr' + i, dxOf(i)]); return o; };
 function buildThrottleWall(g0, A, P, sx, onFace, at) {
   const g = ctlShift(g0, P, 'thrX', 'thrY', 'thrZ');
@@ -917,7 +939,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // holds the first; a single engine keeps the one lever on 'thr'
   const twin = twinEngines(P);
   const levers = twin ? [['edCtl_throttle', 'thr0', 0], ['edCtl_throttle2', 'thr1', inb * 0.028]] : [['edCtl_throttle', 'thr', 0]];
-  levers.push(...moreLevers(P, i => inb * 0.028 * i));
+  levers.push(...moreLevers(P, i => inb * 0.028 * i)); onEngines(P, levers);
   let gT = null, K = null;
   for (const [nm, drv, dx] of levers) {
     const pv = [piv[0] + dx, piv[1], piv[2]];
@@ -1016,7 +1038,7 @@ function buildThrottleDash(g0, A, P, sx) {
   // (twinEngines / thr0, thr1); a single engine keeps its one rod on 'thr'
   const inb = sx >= 0 ? -1 : 1;
   const rods = twinEngines(P) ? [['edCtl_throttle', 'thr0', 0], ['edCtl_throttle2', 'thr1', inb * 0.056]] : [['edCtl_throttle', 'thr', 0]];
-  rods.push(...moreLevers(P, i => inb * 0.056 * i));
+  rods.push(...moreLevers(P, i => inb * 0.056 * i)); onEngines(P, rods);
   let first = null;
   for (const [nm, drv, dx] of rods) {
     const xR = xT + dx;
@@ -1127,7 +1149,7 @@ function buildConsole(g0, A, P, cx, withQuadrant, box) {
   // drive (the wall lever's rule); the boss is one across the box either way
   const twin = twinEngines(P);
   const levers = twin ? [['edCtl_throttle', 'thr0', -0.012], ['edCtl_throttle2', 'thr1', 0.012]] : [['edCtl_throttle', 'thr', 0]];
-  levers.push(...moreLevers(P, i => i === 2 ? -0.034 : 0.034));   // (the three's and the four's, outside the pair)
+  levers.push(...moreLevers(P, i => i === 2 ? -0.034 : 0.034)); onEngines(P, levers);   // (the three's and the four's, outside the pair)
   const hw = twin ? 0.009 : 0.012;
   let gT = null, K = null;
   for (const [nm, drv, dx] of levers) {

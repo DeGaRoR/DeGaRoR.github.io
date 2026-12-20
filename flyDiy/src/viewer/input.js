@@ -182,7 +182,7 @@
     { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' }, sw: { on: 'avionicsOn', off: 'avionicsOff' } },
     { id: 'dimPedal', kind: 'step', ctl: null, label: 'pedal light', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyY' } },
     // HOTAS-FIX-1 (A0 3 Dec: "differential power on a twin (the DC-3's hand-taxi) can't be reached from a keyboard"):
-    // THE ENGINES' OWN LEVERS ON KEYS - engine 1 (left) 1 less / 2 more, engine 2 (right) 3 / 4, engines 3 and 4 on the
+    // THE ENGINES' OWN LEVERS ON KEYS - engine 1 (the left of a pair) 1 less / 2 more, engine 2 (the right) 3 / 4, engines 3 and 4 on the
     // numpad 2 / 3 and 8 / 9 (free in every layer: the head's keys, the radio's brackets, the dash's letters untouched).
     // A lever writes its engine only once a hand has touched it - the main throttle has every engine until then - and its
     // first key starts from where the main throttle is; a reset or a takeover gives the engines back (seed)
@@ -523,7 +523,7 @@
                                           owner: null, last: {}, fired: false, edge: {}, ramp: 0, moved: false };
     let trim = 0, trimR = 0, trimA = 0;     // G2480: the rudder's and the aileron's (+ = right)
     let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15, flapMidI = 0;   // (HOTAS-2: flapMidI the MID detent)
-    let nEng = 1;
+    let nEng = 1, engNum = null, engSides = null;   // ENGUNITS E3: the side of every engine, on an aeroplane with side levers only (50_model_codec.js engSideLevers)
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
     let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
@@ -779,6 +779,13 @@
       } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
+      // E3: ABOVE FOUR ENGINES engine 1's lever is the LEFT side's and engine 2's the RIGHT side's - the same keys, the same
+      // bindings, a player's own included; 3 and 4 move nothing there. The controls panel reads the names off ACTIONS
+      // (engNum: the number each engine is read by, a pair's left one first: 50_model_codec.js engNumbers. Lever 1 is the left engine's)
+      engNum = a && Array.isArray(a.engNum) ? a.engNum : null;
+      engSides = a && Array.isArray(a.engSides) ? a.engSides : null;
+      const SIDE_LABEL = { eng1: 'lever · left engines', eng2: 'lever · right engines', eng3: 'lever · (not on this aeroplane)', eng4: 'lever · (not on this aeroplane)' };
+      for (const q of ACTIONS) if (q.ctl === 'eng') { if (q.label0 == null) q.label0 = q.label; q.label = engSides ? SIDE_LABEL[q.id] : q.label0; }
       twLockable = !!(a && a.twLockable);
     }
 
@@ -801,7 +808,7 @@
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
-      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { S[id].owner = null; S[id].kb = 0; }   // HOTAS-FIX-1: the engines back to the main throttle
+      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { const e = engOf(c, id); S[id].owner = null; S[id].kb = clamp(fin(e && e.thr, 1), 0, 1); S[id].seeded = true; }   // HOTAS-FIX-1: the engines back to the main throttle (E2: each lever at the share the aeroplane has)
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
       abH = clamp(fin(c.airbrake, 0), 0, 1); // AIRBRAKES: the handle where the aeroplane has it
@@ -816,7 +823,7 @@
         if (a.kind !== 'axis') { s.kb = 0; s.out = 0; continue; }
         if (a.shape === 'latch') {
           const v = a.ctl === 'thr' ? clamp(fin(c.thr, 0), 0, 1)
-                  : a.ctl === 'eng' ? clamp(fin(c.eng && c.eng[a.idx] && c.eng[a.idx].thr, 1), 0, 1) : a.lo;
+                  : a.ctl === 'eng' ? clamp(fin((engOf(c, a.id) || {}).thr, 1), 0, 1) : a.lo;
           s.kb = v; s.out = v;
         } else { s.kb = 0; s.out = 0; }
       }
@@ -873,7 +880,7 @@
               const rate = want === 0 ? R.release : R.centre;
               s.kb += clamp(want - s.kb, -rate * dt, rate * dt);
             } else if (a.shape === 'latch') {
-              if (kbTouch && s.owner !== 'keyboard') s.kb = a.ctl === 'eng' && !s.owner ? fin(S.throttle.raw, fin(S.throttle.out, 0)) : fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved; HOTAS-FIX-1: an engine's untouched lever from the main throttle)
+              if (kbTouch && s.owner !== 'keyboard') s.kb = a.ctl === 'eng' && !s.owner ? (s.seeded ? fin(s.kb, 1) : 1) : fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved; ENGUNITS E2: an engine's untouched lever from ITS OWN SHARE, all of the main throttle until told otherwise - the lever is a share of it (30_solver thrEffOf), so from the throttle's value 60 % fell to 36)
               if (mx) s.kb = a.hi; else if (mn) s.kb = a.lo;
               else if (pos !== neg) s.kb = clamp(s.kb + (pos ? 1 : -1) * R.latch * (a.hi - a.lo) * dt, a.lo, a.hi);
             }
@@ -1013,9 +1020,11 @@
       if ('dump' in ctl) ctl.dump = dumpH;   // WATER TANKS: a build without water has no dump key, and gets none
       if ('airbrake' in ctl) ctl.airbrake = abH;   // AIRBRAKES: a build without brakes has no handle, and gets none
       ctl.flap = clamp(fin(flapOut, 0), 0, 1);
+      // (the levers' record is made by the page as a lever is touched: app.js, engTouched below)
       if (Array.isArray(ctl.eng))
-        for (let i = 0; i < ctl.eng.length && i < 4; i++) {
-          const id = 'eng' + (i + 1);
+        for (let i = 0; i < ctl.eng.length; i++) {
+          const id = engLeverOf(i);
+          if (!id) continue;                              // E3: a centre engine among side levers, or no lever of its own
           const list = profile.bindings[id] || [];
           if (!list.length || !ctl.eng[i]) continue;      // inert unless bound
           if (!S[id].owner) continue;                     // HOTAS-FIX-1: ...and until a hand touches it (the main throttle has it)
@@ -1042,13 +1051,27 @@
                t };
     };
     const bound = id => (profile.bindings[id] || []).slice();
+    // E3: the lever action of engine i (0 the first): its own up to the fourth; its side's above four; null = the main throttle's
+    function engLeverOf(i) { return engSides ? (engSides[i] < 0 ? 'eng1' : engSides[i] > 0 ? 'eng2' : null) : numOf(i) < 4 ? 'eng' + (numOf(i) + 1) : null; }
+    function numOf(i) { return engNum && engNum[i] != null ? engNum[i] : i; }
+    // ...and the engine's record a lever action starts from (a side's lever: its first engine)
+    function engOf(c, id) { if (!c || !Array.isArray(c.eng)) return null; for (let i = 0; i < c.eng.length; i++) if (engLeverOf(i) === id) return c.eng[i]; return null; }
+    // a side's lever let go: one of its engines was moved by itself (the levers on the screen, the engines menu)
+    function engRelease(id) { if (S[id]) { S[id].owner = null; S[id].seeded = true; } }
+    function engTouched() {
+      for (let i = 0; i < nEng; i++) { const id = engLeverOf(i); if (id && S[id] && S[id].owner && (profile.bindings[id] || []).length) return true; }
+      return false;
+    }
     const isBound = id => !!(profile.bindings[id] && profile.bindings[id].length);
+    // ENGUNITS E2: a lever's WRITER. The default keys are no controller (the menu's sliders were grey for everybody);
+    // and a hand on any engine's lever, so the page gives the aeroplane its levers (ctl.eng is null until then)
+    const onDevice = id => (profile.bindings[id] || []).some(b => b.type !== 'keys' && b.type !== 'key');
 
     return {
       ACTIONS, PREF, VERSION,
       press, releaseAll, update, write, seed, aircraft,
       listen, cancelListen, listening: () => listening ? listening.id : null,
-      unbind, setBinding, bound, isBound, profile: () => JSON.parse(JSON.stringify(profile)),
+      unbind, setBinding, bound, isBound, onDevice, engTouched, engLeverOf, engRelease, sideLevers: () => !!engSides, profile: () => JSON.parse(JSON.stringify(profile)),
       setProfile, resetDefaults, hotasPreset, exportJSON, importJSON,
       devices, state, active: () => t - touchedAt < ACTIVE_FOR,
       flown: () => t - flownAt < 0.3,   // G3325: a flight control moved in the last 0.3 s (the takeover)

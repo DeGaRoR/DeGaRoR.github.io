@@ -322781,3 +322781,44 @@ The user, 20 Dec, judging live on A0's test page (3080, Gamer, midday) with slid
 - A trap: KIND_MASTER.flower (light 0.18) is never applied at start, only when its dial moves; the flowers are their pictures as they are, and that is what was judged.
 - GATE COVER 21 and 22 (new), 8f, 8n, 8o re-pinned to the picks.
 - Not judged: dawn, night, rain, the phone, levels under Gamer, where the field ends against the far ground. Not measured on this build: frame time; whether the rocks' ring keeps up above about 65 m/s.
+
+## ENGUNITS E1 + E1m: EACH ENGINE ITS OWN COWL, AND THE ENGINES BOLTED WHERE THEY ARE DRAWN (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3, but hold 2b and 4" and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working."
+
+- E1: an engine after the first can wear its own cowl or nacelle (Engine 2's panel, "what it wears"): none, a cowl, a closed nacelle, an open one. Flat rows eu<n>_<row>; none of them = Engine 1's cowl, as before. Cooling reads each engine's own openings (62_gen_aero genCoolOpen). Two engines in line on a pylon share one joined nacelle.
+- E1m: the frame hangs an engine where its mount is DRAWN. engines[].mountX (a pylon on the fuselage, the rear stubs): the braces go to the rings round the drawn feet. A wing engine's bolts sit on the spar; a wing engine more than 15 mm ahead of its spar is joined to it by short tubes.
+- New GATE MOUNTMATCH (tools/_mountmatch_check.js): the drawn mount against the frame's nodes. ENGUNITS 4b and 4c: own cowls saved, loaded and built.
+- AGAINST MASTER 87f68efbb (WORKER-5, claude/ci-results-engunits-ab-3-a): the spec, the frame, the cooling and the drawn meshes of all 36 official planes are identical. Of the 13 engine layouts, 11 are; the pylon on the fuselage and the rear stubs change, which is E1m (no official plane has either).
+- THE LAZAIR (the user, 20 Dec: yes to the tubes): its engines stand 36 mm ahead of the wing spar, and its card now draws the short tubes between them (cage.engSparMount 1, off by default). Only the picture changes: mass 275.83 kg, the engines' places and a 60 s flight are the same numbers with and without.
+- GATES: WORKER-4 (claude/ci-results-engunits-ab-3-b, before the Lazair's row) ran 28 card gates: 21 PASS, 7 red with the same 23 FAIL rows as master 87f68efbb, none of them ours (PARTS ENGCONFIG FRAMES JOINPARITY ARCHETYPES GARAGETAPS; PHONETAP needs a real graphics card). On the final sources: see the ready's message.
+- NEXT: E2, "Add engine" (claude/engunits-e2), then the rear engine's own cowl for an in-line pair, then E3, the levers.
+
+## ENGUNITS E2: "ADD ENGINE" (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3". Before this an aeroplane had one layout out of a list of nine; now it has a list of engine units.
+
+- THE GARAGE: "Add engine" at the foot of the engines, and each unit has Duplicate and Remove. A unit is one engine or a pair, on the nose, the wing (its spar, a pylon, under or over it), the fuselage (a pylon, the rear stubs) or the fin, pulling, pushing or both (two in line). Adding one to a listed layout turns it into the same aeroplane written as a list (engFree 1, rows eu<n>_*): nothing moves.
+- A unit that cannot stand (propellers that meet, a place taken) says why in its panel and the aeroplane keeps its last good set.
+- THE SPEC: engUnitsOf(P) is the one reader. layout 'free', engines[].unit; the frame, the balance, the cooling and the cost read the engines, not the layout's name.
+- IN FLIGHT: the flight menu has an Engines page with a lever an engine, live in the air. An engine's lever is a share of the main throttle. An engine key moves it without the menu being opened first.
+- PORT AND STARBOARD: model +z is port (the red light's wing). The engines menu, the disc's label and a check's words had the two sides the other way round.
+- GATE ENGUNITS 5 and 6: units added, duplicated, removed, saved, loaded and built; listed layouts and their written-out twins are the same aeroplane.
+- GATE PARTS: the engine list is opened by a button, not a slider; the gate presses it (unitAdd, unitsClear) and holds it to the panel's own button (a planted fault in --selftest).
+- AGAINST E1 (claude/ready/engunits-2) on WORKER-5, claude/ci-results-engunits-e2-4: 49 of 49 identical, the 36 official planes and 13 engine layouts. Against master 87f68efbb: ENGCONFIG's three saved planes identical.
+- GATES: WORKER-5 ran 26 (claude/ci-results-engunits-e2-3): 22 PASS; PARTS ENGCONFIG FRAMES JOINPARITY are red with master's own rows.
+- NEXT: the rear engine's own cowl and E3, the levers (claude/engunits-e3).
+
+## ENGUNITS E2b-rear + E3: THE REAR ENGINE'S OWN COWL, AND THE LEVERS (* Livery with * Garage, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3", and 20 Dec: "ensure that all the steps are completed, and all UI available."
+
+- THE REAR COWL: the rear engine of a push-pull pair (one pod, two engines) has an entry of its own in the parts list ("the rear one"): the front one's cowl, its own, a closed or open nacelle, or none. Rows eu<n>r_<row>, look index 20 + n (_cage_parts.js REAR); absent = the front one's, as before.
+- ANY NUMBER OF ENGINES (Garage's 9453dc5bd): above four engines the cockpit has one lever a side (thrL, thrR), the keys move a side, the dials have an engine selector, and the sound plays the four nearest engines. Up to four engines nothing is drawn or heard differently. GATE ENGN.
+- ENGINES ARE COUNTED FROM THE LEFT (50_model_codec.js engNumbers). The frame holds a pair right engine first; keys, menu, levers and dials now show the left one with the lower number. Before this, keys 1 and 2 moved a twin's RIGHT engine, and its two levers on the dash and the wall were crossed.
+- LEVERS ON THE SCREEN: with two engines or more the controls strip has a lever an engine (app.js csEngines), dragged by mouse or finger, a double click = full. The menu's sliders and the keys are the same lever (engLeverSet).
+- THE HEADER'S WEIGHTS follow every edit in the garage (balanceApply): they stood still when an engine was added.
+- GATE ENGUNITS 5 reads six old layers under today's join: the join asks for unitsFree before it calls it (in the game both files come from one build: nothing changes there). The gate names the side that broke, and allows E1m's two layouts engines[].mountX and nothing else.
+- AGAINST MASTER 87f68efbb: 20 saved planes of the user's (local copies only) and the repo's 11 player planes are built the same, spec, flown definition, cooling and drawn meshes. GATE ENGUNITS 5: the 36 official planes byte-identical to its base.
+- FLOWN, the user's twin with two pairs added (six engines): on screen each lever slows its own engine and no other, and keys 1 2 / 3 4 move their own side. In node, the same straight flight three ways: the left side at 0.4 swings the nose left 11 to 13 deg in the first second, the right side the same to the right.
+- NOT DONE: E2b (engines of different types) and E4 wait on the user. The rear cowl's row and the levers have not been tried with a finger on a phone.
