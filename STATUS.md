@@ -1,6 +1,6 @@
-2026-12-20T09:41:49Z
+2026-12-20T09:52:20Z
 RUNNING: a0-c8-2 (b5ecb2cbe, CABINFAR mover) since 09:39Z
-QUEUE PLACES: 1 a0-c8-2 / 2 engunits-e3-1 / 3 a0-cand1-5 DERIVED L08 rest (list:2 11 22 4 85 23 6 13 26; L09-L11 moved to WORKER-1/2) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates + pilot-nine-master / 7 ws365-4 / 8 points36-2
+QUEUE PLACES: 1 a0-c8-2 / 2 a0-cand1-5 DERIVED L08 rest (list:2 11 22 4 85 23 6 13 26; L09-L11 moved to WORKER-1/2) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2 / 8 livery-10-ten-2 (c8bc155f9, arrival order). engunits-e3-1 CANCELLED by its owner (nothing more pushed).
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -66,3 +66,4 @@ a0-whole-1 (62e4382a6): DONE 06:xxZ, 35 PASS, 4 FAIL (FRAMECOST 16 exp, ROUNDTRI
 engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
 engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
 a0-c8-1 (w 62e4382a6, c 02da6b561): DONE 09:4xZ, C8 craft sums ON=OFF at 48 frames; 960: cub 50/46 (w) 49/46 (c)
+engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or gates ran; only its 07:52Z build had run; nothing more pushed.
