@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T02:25:07Z)
+# WORKER-3 status (2026-12-20T02:40:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -956,6 +956,8 @@ QUEUE PLACES (WORKER-3, 02:00Z): running pilot-nine13-flat / 1 pilot-nine13-gate
 [02:30Z] * Pilot: pilot-nine13-flat PUSHED 02:24Z. pilot-nine13-gate is running; pilot-nine13-before now waits behind the a0- release candidate (a0- jobs go first; about 6 h).
 QUEUE PLACES (WORKER-3, 02:30Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pilot-nine13-before
 [02:33Z] * Pilot: pilot-nine13-flat DONE (8c99196a8, both halves exit 0, 01:58-02:24Z): all 8 RESULT rows OK, breaks 0 yields 0. carbon HOME/w15/w9/w7: sink 0.68/0.62/0.61/0.62, run 110/104/114/114. stol HOME/w15/w9/w7: sink 1.63/1.62/1.59/1.62, run 84/86/100/91. Logs ci/pilot-nine13-flat/half0.log, half1.log on claude/ci-results-pilot-nine13-flat.
+[02:45Z] * World · rocks & ground: rg-veg-2 (35a0af177, [build]) QUEUED at place 3, after pilot-nine13-gate (running), A0 Assist's a0-cand1-3 (an a0- job, first, about 6 h) and * Pilot's pilot-nine13-before. Only A0 can move it. It runs as batches of 6, COVER first, a push after each batch, with --verbose added so every gate's full log is in run.log (and --jobs=2 moved before --only; nothing else changed). Note: COMMITHYGIENE runs on the built tree, uncommitted (the build is never committed here).
+QUEUE PLACES (WORKER-3, 02:45Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pilot-nine13-before / 3 rg-veg-2
 
 ## Running now
 pilot-nine13-gate
@@ -973,7 +975,8 @@ pilot-nine13-gate
 10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 12. pilot-nine13-before - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+13. rg-veg-2 - 35a0af177ae4757fb1a457eb7349da58449389cb (35a0af177), build
+14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
