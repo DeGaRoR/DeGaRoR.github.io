@@ -322882,3 +322882,15 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
   ("58 fill chunks entered the scene with trees missing from their impostor mesh"); toArray / setMatrixAt are back. The walk's figures stand;
   a whole part is 12 % shorter, not 17-26; the 1060 replay: after the reveal 186 -> 180 ms/s, the ring done at 177 s; low flight 38 -> 32 ms/s,
   the longest step 104 -> 39 ms.
+
+### TREE-ROWS (A0 20 Dec, the forest's filling, step c): no fill step walks whole rows past its deadline
+- What: a fill step was up to 8 whole rows (1280 points); over ground whose raster tiles bake on first read (1-1.6 ms a 16 m tile)
+  one row cost up to 200 ms. Now the step's one walk call (render_world.js stepWalk) stops on an 8th point past the step's deadline
+  and the next frame carries on there (cur.gz, cur.gx): the same points in the same order, so the same trees.
+- Proof: GATE TREEWALK rows 4 (every part walked in 8-point stops = walked whole, round HOME and after edits; 4b planted: a
+  resumption that skips 8 points), 5 (a step past its deadline walks at most 8 more points: 8; 5b planted, FILL.rowsFault: 1280).
+  GATE WORLDRENDER green (58 fill chunks whole).
+- The 1060 replay (flightlog 20261219T162147, K 0.91, a) vs a)+c)): after the reveal (295-475 s) the longest step 208 -> 42 ms,
+  p95 16.9 -> 13.8 ms, p99 29 -> 20, work 184 -> 171 ms/s, unready within 4 km 63 -> 59 % of the time; low flight (480-570 s)
+  longest step 161 -> 28 ms, p95 7.0 -> 6.3, frames over 6 ms 114 -> 93.
+- Not done: b) TREE-SPARE (budget from the frame's spare time) parked - in game at 5K it doubled the frames made late by the fill.

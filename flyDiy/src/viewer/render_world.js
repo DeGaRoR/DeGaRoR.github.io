@@ -6937,6 +6937,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline); } finally { world.buildReads(-1); }
         } finally { PT.on = false; PT.x = NaN; }
       }
+      // TREE-ROWS: a fill step's one walk - up to 8 rows from where the part stopped, stopping past `deadline` (GATE TREEWALK 4/5 walk
+      // through this very call; FILL.rowsFault, planted: the deadline ignored, the old whole-rows step)
+      function stepWalk(cur, deadline) {
+        const at = walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, Math.min(NG, cur.gz + 8), cur.part, cur.gx || 0, FILL.rowsFault ? Infinity : deadline);
+        cur.gz = at[0]; cur.gx = at[1];
+      }
       function walkRows(cx, cz, recs, g0, g1, part, gx0, deadline) {
         if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
         const ng = NG, spc = CH / ng;
@@ -7618,10 +7624,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           walkTest: (cx, cz, part, o) => { o = o || {}; const recs = SHAPE.list.map(() => []), cap = BIO ? BIO.edgeCap : 0;
             PT.off = o.memo === false; PT.fault = o.fault === 1 ? 1 : 0; if (BIO) { if (o.edgeCap) BIO.edgeCap = o.edgeCap; BIO.edgeFault = o.fault === 2; }
             if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear();
-            // (o.pieces, TREE-ROWS: the part walked in its smallest stops - every 8 points - as a slow step does; o.fault 3: a resumption skips 8 points)
-            try { const pt = part === 'fill' ? FILLP : BASE; if (o.pieces) { let at = [0, 0]; while (at[0] < NG) { at = walk(cx, cz, recs, at[0], NG, pt, at[1], -Infinity); if (o.fault === 3 && at[0] < NG) at = at[1] + 8 < NG ? [at[0], at[1] + 8] : [at[0] + 1, 0]; } } else walk(cx, cz, recs, 0, NG, pt); }
-            finally { PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
-            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); return out; },
+            // (o.pieces, TREE-ROWS: the part walked by the fill step's own call, stepWalk, each past its deadline - the smallest stops, every 8
+            // points; the most points one step walked comes back as out.maxPts; o.fault 3: a resumption skips 8 points; o.fault 4: FILL.rowsFault)
+            let maxPts = 0;
+            try { const pt = part === 'fill' ? FILLP : BASE;
+              if (o.pieces) { FILL.rowsFault = o.fault === 4; const cur = { c2: { cx, cz }, recs, gz: 0, gx: 0, part: pt };
+                while (cur.gz < NG) { const p0 = cur.gz * NG + cur.gx; stepWalk(cur, -Infinity); maxPts = Math.max(maxPts, Math.min(NG * NG, cur.gz * NG + cur.gx) - p0);
+                  if (o.fault === 3 && cur.gz < NG) { if (cur.gx + 8 < NG) cur.gx += 8; else { cur.gz++; cur.gx = 0; } } } }
+              else walk(cx, cz, recs, 0, NG, pt); }
+            finally { FILL.rowsFault = false; PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
+            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; return out; },
           plants: (x0, z0, x1, z1) => {
             const out = []; PROBE = out;
             try {
@@ -7858,10 +7870,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // rows: one 100+ ms frame. The same rows in the same order (walk's points do not depend on the slicing)
           // TREE-ROWS (step c): ONE walk call a step, which stops at the step's deadline on an 8th point of a row - never a whole row past it
           // (a started part always walks its next 8 points); the same rows, the same points in the same order
-          if (cur.gz < NG) {
-            const at = walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, Math.min(NG, cur.gz + 8), cur.part, cur.gx || 0, t0 + budgetMs);
-            cur.walkMs += performance.now() - t; cur.gz = at[0]; cur.gx = at[1];
-          }
+          if (cur.gz < NG) { stepWalk(cur, t0 + budgetMs); cur.walkMs += performance.now() - t; }
           const g1 = cur.gz;
           if (g1 >= NG) {
             const c2 = cur.c2, part = cur.part;

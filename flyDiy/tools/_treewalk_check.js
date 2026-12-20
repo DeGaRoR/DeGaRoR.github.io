@@ -10,6 +10,8 @@
 //   3 THE GATE SEES A FAULT: a stale point answer (3a) and the edge field reading the wrong tile (3b), each planted, change the trees
 //   4 TREE-ROWS (step c): a part walked in its smallest stops (every 8 points, as a step past its deadline does) gives the same records as
 //     walked whole, round HOME and after the edits; planted (4b): a resumption that skips 8 points is seen
+//   5 NO STEP OVERRUNS BY FAR: a fill step past its deadline walks at most 8 more points (was: up to 8 whole rows, 1280 points - up to
+//     200 ms over ground whose raster tiles bake on first read); planted (5b): the deadline ignored (FILL.rowsFault) is seen
 // Usage: node --max-old-space-size=6144 tools/_treewalk_check.js. Exit 1 on a FAIL. Ends with: GATE TREEWALK: PASS|FAIL. No --help.
 'use strict';
 let fails = 0;
@@ -33,6 +35,7 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
   const pass = (label, L, o) => { let diff = 0, n = 0; const where = [];
     for (const [cx, cz, part] of L) { const a = TF.walkTest(cx, cz, part), b = TF.walkTest(cx, cz, part, o); n += trees(a); if (!same(a, b)) { diff++; if (where.length < 4) where.push(cx + ',' + cz + ' ' + part); } }
     return { diff, n, where }; };
+  const most = (L, o) => { let m = 0; for (const [cx, cz, part] of L) m = Math.max(m, TF.walkTest(cx, cz, part, o).maxPts || 0); return m; };
   const L1 = []; for (const [cx, cz] of chunks) { L1.push([cx, cz, 'base']); L1.push([cx, cz, 'fill']); }
   const OLD = { memo: false, edgeCap: 1 };
   const r1 = pass('as shipped / the old way', L1, OLD);
@@ -53,6 +56,9 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
   const r4 = pass('in pieces', L1, { pieces: true }), r4b = pass('pieces, skipping', L2, { pieces: true, fault: 3 });
   ok(r4.diff === 0 && r4.n > 10000, '4 the same trees walked in 8-point stops as walked whole', L1.length + ' parts, ' + r4.n + ' trees, ' + r4.diff + ' differ ' + r4.where.join('; '));
   ok(r4b.diff > 0, '4b a resumption that skips 8 points (planted) changes the trees', r4b.diff + ' of ' + L2.length + ' parts differ');
+  const m5 = most(L2, { pieces: true }), m5b = most(L2.slice(0, 4), { pieces: true, fault: 4 });
+  ok(m5 > 0 && m5 <= 8, '5 a fill step past its deadline walks at most 8 more points', 'the most one step walked: ' + m5 + ' points, over ' + L2.length + ' parts');
+  ok(m5b > 8, '5b a step that ignores its deadline (planted) is seen', 'the most one step walked: ' + m5b + ' points');
   console.log(fails ? 'GATE TREEWALK: FAIL' : 'GATE TREEWALK: PASS');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('FAIL threw: ' + (e && e.stack)); console.log('GATE TREEWALK: FAIL'); process.exit(1); });
