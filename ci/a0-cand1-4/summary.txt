@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 13 of 24; PASS 103 / FAIL 6 / NO VERDICT 0 so far
+RUNNING a0-cand1-4: lines done 14 of 24; PASS 103 / FAIL 10 / NO VERDICT 0 so far
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -154,7 +154,25 @@ line 13 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
   WINGFLEX             GATE WINGFLEX: FAIL (1)
       FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
-line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+line 14 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+  TAILWHEEL            GATE TAILWHEEL: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+  DMGGEAR              GATE DMGGEAR: FAIL
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+  DESTTO               GATE DESTTO: PASS | GATE DESTTO: FAIL | GATE DESTTO: PASS
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  APSMOOTH             GATE APSMOOTH: FAIL
+      FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+      FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+      FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+      FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+      FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+
 line 15: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
 line 16: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 line 17: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
@@ -165,7 +183,7 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 13 of 24; gates so far: PASS 103 / FAIL 6 / NO VERDICT 0
+lines done: 14 of 24; gates so far: PASS 103 / FAIL 10 / NO VERDICT 0
 
 RED ROWS NOT IN THE SAME GATE'S RESULT OF REDS-FULL (94d5db388; reds-full-1..4 logs; rows by name: text before "  (", " — " or "  [", numbers as #):
   none so far
