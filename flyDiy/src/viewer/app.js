@@ -19714,10 +19714,11 @@
         d.innerHTML = '<div class="csBar"><b></b><i class="csMark"></i></div><span class="csLab">' + num + '</span>';
         const bar = d.firstChild;
         const to = e => { const r = bar.getBoundingClientRect(); engLeverSet(i, Math.max(0, Math.min(1, Math.round(50 * (r.bottom - e.clientY) / r.height) / 50))); ctlStrip(); };
+        let held1 = false;                             // (a finger a lever: two can move at once)
         if (!held) {
-          d.onpointerdown = e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); try { d.setPointerCapture(e.pointerId); } catch (x) {} CS.drag = i; to(e); };
-          d.onpointermove = e => { if (CS.drag === i) to(e); };
-          d.onpointerup = d.onpointercancel = () => { CS.drag = null; };
+          d.onpointerdown = e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); try { d.setPointerCapture(e.pointerId); } catch (x) {} held1 = true; to(e); };
+          d.onpointermove = e => { if (held1) to(e); };
+          d.onpointerup = d.onpointercancel = () => { held1 = false; };
           d.ondblclick = e => { e.stopPropagation(); engLeverSet(i, 1); ctlStrip(); };
         }
         box.appendChild(d); CS.lev.push({ i, fill: bar.children[0], mark: bar.children[1] });
