@@ -4,10 +4,20 @@ LINE 01/3 start 13:21:40, from flyDiy/: node tools/build.js   # FIRST: the ref i
 LINE 01 exit 0, 3 s | 0 GATE lines
 LINE 02/3 start 13:21:46, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 02 exit 0, 0 s | 0 GATE lines
+LINE 03/3 start 13:21:48, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSETTLE,DMGSCAR,DMGFABRIC
+LINE 03 exit 1, 1154 s | 3 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  DMGSETTLE        NOT RUN YET (line 03)
-  DMGSCAR          NOT RUN YET (line 03)
-  DMGFABRIC        NOT RUN YET (line 03)
+  DMGSETTLE        FAIL       line 03: GATE DMGSETTLE: FAIL
+        FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
+        FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  DMGSCAR          FAIL       line 03: GATE DMGSCAR: FAIL (4 of 111)
+        FAIL  2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (3, 3, 4, 3, 5, 8, 3, 5, 6, 7, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 41 (5 touchdowns): 0 % in one gouge, 0 craters on it
+        FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (4, 3, 6, 6, 4, 5, 7, 14, 4, 3, 6, 12, 5, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 71 (3 touchdowns): 33 % in one gouge, 0 craters on it
+        FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+        FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  DMGFABRIC        FAIL       line 03: GATE DMGFABRIC: FAIL
+        FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (000384a78d01)
+        FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (38b20d658ef5)
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 0 / FAIL 3 / NO VERDICT 0
