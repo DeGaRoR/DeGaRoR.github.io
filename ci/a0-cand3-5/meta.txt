@@ -23,3 +23,5 @@ start 2026-12-20T21:40:29Z
 cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c35lines/L02.sh
 end 2026-12-20T21:40:34Z rc=0
 
+HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (L00_head 2026-12-20T21:40:19Z; no restart)
+a0-cand3-5 DONE 2026-12-20T21:43:05Z

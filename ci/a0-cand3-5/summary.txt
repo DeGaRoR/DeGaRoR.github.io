@@ -1,3 +1,4 @@
+a0-cand3-5 DONE: 3 PASS / 0 FAIL / 0 NO VERDICT (ROCKDARK, COMMITHYGIENE, BUILT). No red, so no base run.
 job a0-cand3-5 @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
