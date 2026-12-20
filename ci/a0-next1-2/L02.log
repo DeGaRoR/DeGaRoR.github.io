@@ -78,3 +78,16 @@ UISMOKE   PASS   138.4 s
 total            138.4 s
 
 BATTERY: PASS
+=== STRIPINC ===
+GATE STRIPINC - build aa1e3724ac75; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 10147 ms; the full repaint 47615 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13669 ms; the full repaint 48968 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   442.9 s
+total            442.9 s
+
+BATTERY: PASS
