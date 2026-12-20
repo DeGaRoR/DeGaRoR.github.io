@@ -1,0 +1,14 @@
+job a0-grow-2b @ 0d85424cc6bb746c969509fb9f9070ae9d3b3045 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-grow-2b PARTIAL. ref 0d85424cc6bb746c969509fb9f9070ae9d3b3045 (claude/a0-rel-src, sources: node tools/build.js first, not committed, never pushed). From flyDiy/: node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose, once, alone.
+build: build aa9f56c709a0, build exit 0; not committed.
+
+== s0_build: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -20 | start 2026-12-20T14:31:47Z | end 2026-12-20T14:31:50Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
