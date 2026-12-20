@@ -109,5 +109,20 @@ let s = 20260926; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
   const tm = f => { const t0 = process.hrtime.bigint(); let a = 0; for (let x = home.x - 600; x <= home.x + 600; x += 4) for (let z = home.z - 600; z <= home.z + 600; z += 4) a += f(x, z) ? 1 : 0; return Number(process.hrtime.bigint() - t0) / 1e6; };
   console.log(`  surfaceAt ${tm(O0.surfaceAtScan).toFixed(0)} -> ${tm(O0.surfaceAt).toFixed(0)} ms, excludeAt ${tm((x, z) => O0.excludeAtScan(x, z, 'trees')).toFixed(0)} -> ${tm((x, z) => O0.excludeAt(x, z, 'trees')).toFixed(0)} ms (90 k points, 4 m round the stand)`);
 }
+// ---- 4. the strips' boxes (GRASS-ASK, 20 Dec): giveWay's two box tests reject a far strip without trig, and answer as the plain scan - round every
+// strip of the world on a 3 m grid past its margin, and along the running box's and the margin's own edges and corners, from 1 m to 1e-9 m either side
+{
+  const L = W0.aerodromes, boxes = L.filter(a => a.surface != null && a.kind !== 'meadow'), cs = boxes.map(a => [C.CORE_MATH.cos(a.hdg), C.CORE_MATH.sin(a.hdg)]);
+  const uv = (i, x, z) => { const a = boxes[i], [c, s] = cs[i]; return [Math.abs((x - a.x) * c + (z - a.z) * s), Math.abs(-(x - a.x) * s + (z - a.z) * c)]; };
+  const run = (x, z) => boxes.some((a, i) => { const q = uv(i, x, z); return q[0] <= a.len / 2 && q[1] <= a.wid / 2; });
+  const margin = (x, z) => { let m = false; for (const a of L) { if (a.surface == null) continue; if (a.kind === 'meadow') { if ((x - a.x) ** 2 + (z - a.z) ** 2 <= a.r * a.r) return false; continue; }
+    const q = uv(boxes.indexOf(a), x, z); if (q[0] <= a.len / 2 && q[1] <= a.wid / 2) return false; if (q[0] <= a.len / 2 + 20 && q[1] <= a.wid / 2 + 6) m = true; } return m; };
+  let n = 0, bad = 0, inR = 0, inM = 0; const eps = [-1, -1e-2, -1e-5, -1e-9, 0, 1e-9, 1e-5, 1e-2, 1];
+  boxes.forEach((a, i) => { const [c, s] = cs[i], at = (u, v) => { const x = a.x + u * c - v * s, z = a.z + u * s + v * c, q = W0.stripBoxAt(x, z), r = run(x, z), m = margin(x, z); n++; if (r) inR++; if (m) inM++; if (q.run !== r || q.margin !== m) bad++; };
+    for (let u = -a.len / 2 - 40; u <= a.len / 2 + 40; u += 3) for (let v = -a.wid / 2 - 20; v <= a.wid / 2 + 20; v += 3) at(u + 0.37, v + 0.61);
+    for (const [p, q] of [[a.len / 2, a.wid / 2], [a.len / 2 + 20, a.wid / 2 + 6]]) for (const e of eps) { for (let u = -p; u <= p; u += 2.5) { at(u, q + e); at(u, -q - e); } for (let v = -q; v <= q; v += 1) { at(p + e, v); at(-p - e, v); }
+      for (const f of eps) { at(p + e, q + f); at(-p - e, q + f); at(p + e, -q - f); at(-p - e, -q - f); } } });
+  verdict(bad === 0 && n > 1e5 && inR > 1e4 && inM > 1e4 && boxes.length > 5, `the strips' boxes answer as the plain scan on ${n} points round ${boxes.length} strips (${inR} on a running box, ${inM} in a margin, ${bad} differ)`);
+}
 console.log('GATE PREMRASTER: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

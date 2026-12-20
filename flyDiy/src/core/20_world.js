@@ -731,18 +731,22 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   const drawnAt = (x, z) => { const c = coverAt(x, z); return !!(c && (c.kill >= 1 || c.surf)); };
   // the point is in SOME strip box's margin AND in NO strip's declared running box (DIRT-STRIP's review: where boxes overlap or abut,
   // a point on strip B's own running box may sit in A's margin - a declared, undrawn B has no kill to save it)
+  // (GRASS-ASK, 20 Dec: regSurf's own reject for the two box tests below - past the box's corner radius no rotation brings the point inside it, so
+  //  no trig. giveWay asks them at every read of the ground, all 33 strips of Jolene each time; the same answers: GATE PREMRASTER)
+  const pastBox = (a, x, z, mu, mv) => { const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + mu, hw = a.wid / 2 + mv; return ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9); };
   const regMargin = (x, z) => {
     let inMargin = false;
     for (const a of aerodromes) {
       if (a.surface == null) continue;
       if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; if (dx * dx + dz * dz <= a.r * a.r) return false; continue; }
+      if (pastBox(a, x, z, 20, 6)) continue;
       const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
       if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return false;
       if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6) inMargin = true;
     }
     return inMargin;
   };
-  const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue;
+  const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow' || pastBox(a, x, z, 0, 0)) continue;
     const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
     if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return true; } return false; };
   // -> the island's own class where the margin / a shoulder gives way, else -1. Only a NATURAL class takes over (grass, the forest
@@ -1425,6 +1429,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     wearScales: () => ({ 20: wearScale(20), 21: wearScale(21), 22: wearScale(22) }), setWearScales: o => { wearHold = o || null; },
     wxAt: (x, z) => { const s = aeroSurfRaw(x, z); return s >= 20 && s <= 22 && typeof GROUND_WX !== 'undefined' ? GROUND_WX.state(s, soilNow()) : null; },   // a weather strip's rung here (null off one)
     get slopeMax() { return PM ? undefined : SLOPE_MAX; },   // the cone's bound (30_solver.js); none under a premises layer
+    stripBoxAt: (x, z) => ({ run: inRunBox(x, z), margin: regMargin(x, z) }),   // (GATE PREMRASTER holds both to the plain scan)
     TILE, tile, aerodromes, marginGrassAt, settlements: SET.settlements,   // marginGrassAt: GRASS-ON-GREEN (16 Nov) the margin gives way
     treesNear, canopyH,
     // G1481 (WOODLAND): whether the solver tests the woodland's cylinders (world.trees). True in a world no viewer
