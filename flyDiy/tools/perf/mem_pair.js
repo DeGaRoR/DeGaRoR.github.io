@@ -4,12 +4,13 @@
 // strip from the stand, five plots of the town, a forest's edge, rocks, the strip on the approach, and a far strip. Bytes and pictures, no milliseconds.
 //   node tools/perf/mem_pair.js --out <dir> [--q 'gfx=retro&vram=3'] [--mem 1] [--size 1920x1080] [--only a|b|a2] [--cap 1500] [--soft]
 //        [--qb 'pav36=1']  (side b's own flag, in place of --mem)  [--strips w15,w3]  (three more frames at each)
+//        [--time]  (card only: the 30 lock off, 8 s at five places, the flight log saved: read_home.js reads the windows)  [--until HH:MM]  (no page is begun that could not end)
 // --only a,a2,b: a2 is side a once more - what two loads of the SAME page differ by, so what a difference of b has to pass
 // Then: python -I tools/perf/still_diff.py <dir>/shots   (a = off, b = on)
 'use strict';
 const fs = require('fs'), path = require('path'), { HOOK } = require('./gpu_names.js');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const OUT = path.resolve(opt('out', 'mem_pair')), SOFT = argv.includes('--soft'), SH = path.join(OUT, 'shots'), ONLY = opt('only', 'a,b').split(',');
+const OUT = path.resolve(opt('out', 'mem_pair')), SOFT = argv.includes('--soft'), TIME = argv.includes('--time'), SH = path.join(OUT, 'shots'), ONLY = opt('only', 'a,b').split(',');
 fs.mkdirSync(SH, { recursive: true });
 const POSES = `(() => {
   const w = FLIGHT_PROBE.world(), O = w.premises.overlay, A = w.aerodromes.find(a => a.id === 'HOME') || w.aerodromes[0], g = FLIGHT_PROBE.sim().cgPos(), out = [];
@@ -33,12 +34,13 @@ const POSES = `(() => {
   return out; })()`;
 const ST = "({ tex: window.KTX2 && KTX2.mem || null, ktx2: window.KTX2 ? KTX2.stats() : null, slots: window.FLYDIY_FARSLOTS || null, near: (() => { try { let S = FLIGHT_PROBE.model().grp, p = null; while (S.parent) S = S.parent; S.traverse(o => { if (!p && o.name === 'premises:patch' && !o.isLOD && !o.isMesh) p = o; }); if (!p) return null; let a = 0, m = 0; for (const l of p.children) { const N = l.userData.near; if (N) { a++; if (N.g) m++; } } return { blocks: a, made: m }; } catch (e) { return String(e); } })() })";
 (async () => {
-  let code = 0;
+  let code = 0; const END = opt('until') ? (() => { const [h, m] = opt('until').split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); if (+d < Date.now() - 60000) d.setDate(d.getDate() + 1); return +d; })() : Infinity;
   for (const side of ONLY) {
-    const q = opt('q', 'gfx=retro&vram=3') + (side === 'b' ? '&' + opt('qb', 'mem=' + opt('mem', '1')) : ''), t0 = Date.now();
-    let rig = null;
+    const q = opt('q', 'gfx=retro&vram=3') + (TIME ? '&pace=1' : '') + (side[0] === 'b' ? '&' + opt('qb', 'mem=' + opt('mem', '1')) : ''), t0 = Date.now();
+    let rig = null; const left = (END - Date.now()) / 1000; if (left < +opt('need', 400)) { console.log(side, 'NOT BEGUN:', Math.round(left), 's left'); code = 2; break; }
+    if (fs.existsSync(path.join(OUT, side + '_after_tour.json')) && argv.includes('--resume')) { console.log(side, 'done already'); continue; }
     try {
-      rig = await require('../page_rig.js').start({ cap: +opt('cap', 1500), boot: +opt('boot', 900), q, size: opt('size', '1920x1080'), page: 'index.html', soft: SOFT, needGpu: !SOFT, init: HOOK, name: 'mem_pair_' + side });
+      rig = await require('../page_rig.js').start({ cap: Math.min(+opt('cap', 1500), Math.round(left)), headed: !SOFT, boot: +opt('boot', 900), q, size: opt('size', '1920x1080'), page: 'index.html', soft: SOFT, needGpu: !SOFT, init: HOOK, name: 'mem_pair_' + side });
       const dump = async n => { const d = await rig.J('Object.assign(window.__GN(), { trials: ' + ST + ' })'); fs.writeFileSync(path.join(OUT, side + '_' + n + '.json'), JSON.stringify(d));
         const M = Object.fromEntries(Object.entries(d.tot).map(e => [e[0], Math.round(e[1] / 1e6)])); console.log(side, n, 'MB', JSON.stringify(M), 'all', Object.values(M).reduce((a, b) => a + b, 0), 'trials', JSON.stringify(d.trials).slice(0, 1500)); };
       // the whole forest round the eye, before a frame is taken: past 3 km the game grows it a little a frame, so two loads differ by how long they ran
@@ -46,9 +48,11 @@ const ST = "({ tex: window.KTX2 && KTX2.mem || null, ktx2: window.KTX2 ? KTX2.st
       const shot = async n => { const p = await rig.grab(); fs.writeFileSync(path.join(SH, side + '_x_' + n + '.png'), p); };
       await rig.frames(60); await dump('shed'); try { await shot('shed'); } catch (e) { console.log(side, 'shed', String(e).slice(0, 160)); }
       await rig.fly(); await rig.frames(120); await rig.pause();
-      await rig.ev("(() => { try { DAY_CLOCK.preset('afternoon'); DAY_CLOCK.rate(0); } catch (e) {} return 1; })()"); await rig.frames(60); await dump('stand');
-      for (const p of await rig.J(POSES)) { if (p.miss) { console.log(side, p.n, 'NO SUCH STRIP'); continue; } try { await rig.eye(...p.e); await rig.frames(30); const g = await grown(p.e); if (!g.still) console.log(side, p.n, 'THE FOREST IS NOT FINISHED', JSON.stringify(g)); await rig.frames(60); await new Promise(r => setTimeout(r, 1500)); await shot(p.n); } catch (e) { console.log(side, p.n, String(e).slice(0, 160)); if (e.stop) throw e; } }
+      await rig.ev("(() => { try { DAY_CLOCK.preset('afternoon'); DAY_CLOCK.rate(0); } catch (e) {} return 1; })()"); await rig.frames(60); if (TIME) console.log(side, 'pace', JSON.stringify(await rig.J("(() => { const C = window.FLYDIY_PACE; if (C.steady) C.steady(false); C.set('off'); const s = C.state(); return { mode: s.mode, legacy: s.legacy }; })()"))); await dump('stand');
+      for (const p of await rig.J(POSES)) { if (p.miss) { console.log(side, p.n, 'NO SUCH STRIP'); continue; } try { await rig.eye(...p.e); await rig.frames(30); const g = await grown(p.e); if (!g.still) console.log(side, p.n, 'THE FOREST IS NOT FINISHED', JSON.stringify(g)); await rig.frames(60); await new Promise(r => setTimeout(r, 1500)); await shot(p.n);
+        if (TIME && /^(stand|plot1|final|low|forest)$/.test(p.n)) { const E = ph => rig.J("(() => { FLIGHT_REC.event('absweep', null, JSON.stringify({ phase: '" + ph + "', cond: '" + side + ' | ' + p.n + "' })); return 1; })()"); await rig.frames(30); await E('start'); await new Promise(r => setTimeout(r, 8000)); await E('end'); } } catch (e) { console.log(side, p.n, String(e).slice(0, 160)); if (e.stop) throw e; } }
       await dump('after_tour');
+      if (TIME) fs.writeFileSync(path.join(OUT, side + '.flightlog.json'), (await rig.J("(FLIGHT_REC.rec && typeof FLIGHT_REC.rec.logParts === 'function' ? FLIGHT_REC.rec.logParts().join('') : '')")) || '');
       console.log(side, 'errors', JSON.stringify(rig.errors || []).slice(0, 800), ((Date.now() - t0) / 1000).toFixed(0) + ' s');
     } catch (e) { code = 1; console.log(side, 'FAILED', e && e.stack); }
     if (rig) await rig.close();
