@@ -3,6 +3,7 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 a0-cand1-5 PARTIAL (auto-pushed as each batch ends; this runner's own reading follows at the end)
+build: build 042b757f044d, build exit 0 (start 2026-12-20T02:26:19Z, end 2026-12-20T02:26:22Z rc=0); not committed.
 
 == L01_build: cd flyDiy && git rev-parse HEAD; node tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T02:26:19Z | end 2026-12-20T02:26:22Z rc=0
 the gates' own lines:

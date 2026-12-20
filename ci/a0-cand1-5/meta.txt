@@ -8,3 +8,5 @@ start 2026-12-20T02:26:19Z
 cmd: cd flyDiy && git rev-parse HEAD; node tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
 end 2026-12-20T02:26:22Z rc=0
 
+[build]
+build: build 042b757f044d, build exit 0 (start 2026-12-20T02:26:19Z, end 2026-12-20T02:26:22Z rc=0); not committed.
