@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T11:42:21Z)
+# WORKER-3 status (2026-12-20T12:45:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1001,6 +1001,8 @@ QUEUE PLACES (WORKER-3, 11:34Z): running pilot-nine24-wind (half 1/2) / 1 a0-eng
 [11:42Z] * Pilot: it did not take pilot-nine24-wind's running place: A0 Assist's a0-eng-joint-1 was waiting for exactly that boundary (a0- jobs go first, and A0 asked for it at the next boundary), so it started at 11:41:56Z. pilot-nine33-wind runs right after it.
 [11:42Z] * A0 Assist: a0-eng-joint-1 STARTED 11:41:56Z (j 32a73bd6e).
 QUEUE PLACES (WORKER-3, 11:42Z): running a0-eng-joint-1 / 1 pilot-nine33-wind
+[12:45Z] * Pilot: pilot-nine33-wind REPLACED (not started) by pilot-nine34-wind (5400004d7, [build]), same place (right after a0-eng-joint-1, running, line 2 of 5), same three shares, env (TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500) and 20-min pushes. Added as you asked: if the first flight of every share stops on a thrown error (an Error: line or a stack line, and no RESULT row yet), the shares are stopped and that log pushed, commit "PARTIAL (stopped: ...thrown error)".
+QUEUE PLACES (WORKER-3, 12:45Z): running a0-eng-joint-1 / 1 pilot-nine34-wind
 
 ## Running now
 a0-eng-joint-1
@@ -1016,7 +1018,7 @@ a0-eng-joint-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine33-wind - 904367c1fec269b94007ff370a1108a7a3c03df7 (904367c1f), build
+11. pilot-nine34-wind - 5400004d73d28552e3670d4bf8890fdf383c0b6b (5400004d7), build
 12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
