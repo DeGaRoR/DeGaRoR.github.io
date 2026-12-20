@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 12 of 24; PASS 100 / FAIL 5 / NO VERDICT 0 so far
+RUNNING a0-cand1-4: lines done 13 of 24; PASS 103 / FAIL 6 / NO VERDICT 0 so far
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -147,7 +147,13 @@ line 12 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
   TAKEOFF              GATE TAKEOFF: FAIL
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+line 13 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+  FLIGHTSCRIPT         GATE FLIGHTSCRIPT: PASS
+  PROPCLEAR            GATE PROPCLEAR: PASS
+  ULTRALIGHT           GATE ULTRALIGHT: PASS
+  WINGFLEX             GATE WINGFLEX: FAIL (1)
+      FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
 line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
 line 15: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
 line 16: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
@@ -159,7 +165,7 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 12 of 24; gates so far: PASS 100 / FAIL 5 / NO VERDICT 0
+lines done: 13 of 24; gates so far: PASS 103 / FAIL 6 / NO VERDICT 0
 
 RED ROWS NOT IN THE SAME GATE'S RESULT OF REDS-FULL (94d5db388; reds-full-1..4 logs; rows by name: text before "  (", " — " or "  [", numbers as #):
   none so far
