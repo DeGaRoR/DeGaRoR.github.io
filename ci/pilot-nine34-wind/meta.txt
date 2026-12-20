@@ -8,3 +8,4 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pnine34.sh
 out: claude/ci-results-pilot-nine34-wind (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+restart: the container restarted about 15:36Z, after 15 flights (part0 7, part1 4, part2 4); those logs kept as part*_before_restart.log; the job runs again from its start at 15:37Z
