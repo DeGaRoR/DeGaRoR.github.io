@@ -1,0 +1,33 @@
+reds-ws189-1: line 1/4 in 09:21:17
+reds-ws189-1 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
+
+line 01 (node tools/build.js): ===== EXIT 0 2026-12-20T09:21:17Z
+line 02 (node -e "const f=require('fs');const a=f.readFileSync('tools): not run yet
+L03 OBSTACLE         not run yet
+L03 DMGTYRE          not run yet
+L03 DMGSCAR          not run yet
+L03 DMGGEAR          not run yet
+L03 DMGNOSE          not run yet
+L03 DMGCLUSTERS      not run yet
+L03 DMGDAMP          not run yet
+L03 DMGMEMBERS       not run yet
+L03 DMGFABRIC        not run yet
+L03 DMGWRECK         not run yet
+L03 DMGINST          not run yet
+L03 DMGCERT          not run yet
+L03 DMGLOOK          not run yet
+L03 PIERS            not run yet
+L03 FLOATS           not run yet
+L03 TAXICLEAR        not run yet
+L03 AFB0220          not run yet
+L03 SIMWORKER        not run yet
+L03 TREECRASH        not run yet
+L04 DMGSETTLE        not run yet
+L04 DMGWALL          not run yet
+L04 HITBOX           not run yet
+L04 PARKED           not run yet
+
+
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0
