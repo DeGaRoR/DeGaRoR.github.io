@@ -191,11 +191,28 @@ var COVER_RING = (() => {
   // (17 Nov, the user's review: "apply the bottom-up gradient that we have applied to everything" - on ALL the little bushes: the
   // shrub kind takes MID, the 10 Nov "bushes: none" verdict superseded)
   const ROOT_KIND = { cover: ROOT_LEVEL.low, flower: ROOT_LEVEL.low, shrub: ROOT_LEVEL.mid };
+  // THE PLANTS' LIGHT AND COLOUR (VEG-LOOK, WS-393; the user 20 Dec 2026, judged live in the game at midday on a page of sliders - the last vegetation
+  // change before the freeze). One row per plant, one number per pick, on every level that draws it; the big bushes' row is trees.js SHRUB_PICK.
+  //   round: the crown's share in the light by day (uCrownN; they had followed the TREES' 0.5 since 19 Dec); flat: the contrast (trees.js uFlat);
+  //   light / sat: x the species' own; hold: the grass keeps its own colour over the ground's [how much, green .. yellow] (trees.js GRASS_HOLD_FS);
+  //   the roots: the field's are its dials (S.root / S.rootH), the fern's a row of ROOT_LEVEL, every flower's and bush's its own plus ROOT_DEEP of the way
+  //   to [1, 1.4]; floor: how dark a root may make a texel, one for all (0.05) until now - what had held every root back.
+  // (a tuft's planted colour is divided by its picture's mean under THESE numbers, tintMean: so were the tufts the user judged, A0's reading of 02:40)
+  const PICK = { grass: { round: 1, flat: 1.05, light: 0.86, sat: 1, hold: [1, 0.43], floor: 0.003 },
+    fern: { round: 0.8, flat: 1, light: 0.89, sat: 1.2, floor: 0.0072 },
+    lily: { flat: 1.60, light: 0.28, sat: 0.55, hue: -0.04 },
+    red: { light: 1.30, deep: 0.20, floor: 0.0285 },   // the red bushes (alp_greyred) alone: 0.41 was too dark on them
+    lawn: { round: 0.5, light: 1, sat: 1 } };   // the mown cards and the other grasses: as they were (not judged)
+  const ROOT_DEEP = 0.41, PLANT_FLOOR = { value: 0.0158 };   // every flower and bush (not the water lilies: they have no root)
+  const pickOf = c => c.kind !== 'cover' || (c.maps && c.maps.length) ? null : FIELD_SPECIES.includes(c.name) ? PICK.grass : c.name === 'reed_marsh' ? PICK.fern : PICK.lawn;
+  ROOT_LEVEL.fern = [0.845, 1.183]; ROOT_SPECIES.reed_marsh = 'fern';
   const ROOT_SP = new Map();
   const rootOf = (c, kind, top) => {
     let u = ROOT_SP.get(c.name);
     if (!u) { const d = ROOT_LEVEL[ROOT_SPECIES[c.name]] || ROOT_KIND[kind], pl = c.place || {};
-      u = { value: new THREE.Vector4(pl.root != null ? +pl.root : d[0], pl.rootH != null ? +pl.rootH : d[1], 1e-3, 0), kind }; ROOT_SP.set(c.name, u); }
+      let x = pl.root != null ? +pl.root : d[0], y = pl.rootH != null ? +pl.rootH : d[1];
+      if (kind !== 'cover' && x > 0) { const p = c.name === 'alp_greyred' ? PICK.red.deep : ROOT_DEEP; x += (1 - x) * p; y += (1.4 - y) * p; }   // VEG-LOOK
+      u = { value: new THREE.Vector4(x, y, 1e-3, 0), kind }; ROOT_SP.set(c.name, u); }
     u.value.z = Math.max(u.value.z, top); return u;
   };
   // the rig's and the rail's handle: VEG_ROOT.set('grass_dry', 0.95, 1.3) (a species, a kind, or 'all'; strength null keeps it); rows() reads them
@@ -243,12 +260,19 @@ var COVER_RING = (() => {
   const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5 };
   // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
   try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
+  // VEG-FAR (WS-393, the user 20 Dec 2026, judged live on Gamer at midday; the full rung alone, the one Gamer and Ultra take): the grass to 100 m with no
+  // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
+  // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
+  // of rung puts them back
+  const ROCKS_AS = { reach: 300, near: 100, cell: 32, maxCells: 1000, aglFull: 200, aglOff: 450, aglPre: 520 };
   const DENSITY = {
     full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
-            field: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: Math.round(70 * CUT.grass), plainGreen: 0 } },
+            rocks: { reach: 800, near: 200, cell: 64, maxCells: 3000, aglFull: 536, aglOff: 1064, aglPre: 1144 }, wideSparse: 0.5,
+            field: { off: false, near: 15, reach: 100, taper: 0, aglFull: 27, aglOff: 100, aglPre: 160, tufts: Math.round(70 * CUT.grass), plainGreen: 0 } },
     lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
-            field: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
-    off:  { ring: { on: false }, field: { off: true } } };
+            rocks: ROCKS_AS,
+            field: { off: false, near: 8, reach: 50, taper: 1, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
+    off:  { ring: { on: false }, rocks: ROCKS_AS, field: { off: true } } };
   // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE"): one
   // factor per kind over the rung's own planting above (1 = the rung as the table says; 0 = none of that kind): grass (the ring's
   // grass_* cards), bushes (the shrubs, the shaped bushes - blueberry, crowberry ... - the ferns and reeds, the forest edge's shrubs),
@@ -261,8 +285,8 @@ var COVER_RING = (() => {
       : Object.assign({}, D.ring, { grass: D.ring.grass * k('grass'), flowers: D.ring.flowers * k('flowers'), debris: D.ring.debris * k('sticks'),
                                      bushes: k('bushes'), rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0, debrisNew: K && K.debrisNew ? 1 : 0, reach: Math.round(D.ring.reach * r) });
     const field = D.field.off || k('tufts') <= 0 ? { off: true }
-      : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r), sparse: Math.max(0.05, Math.min(1, k('sparse'))), clumps: k('clumps') >= 5 ? 7 : 3, wideK: k('sparse') < 1 ? 1 : Math.max(0.1, Math.min(1, k('wide'))) });   // (FIELD-WIDE: the menu's far grass; GRASS-TRIO: fewer tufts, near and far alike - then nothing is thinned again far off)
-    return { ring, field, rocks: { rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0 } };   // (rockNew: ROCKS-NEW, the rocks' old / new row)
+      : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r), sparse: Math.max(0.05, Math.min(1, k('sparse'))), clumps: k('clumps') >= 5 ? 7 : 3, wideK: k('sparse') < 1 ? D.wideSparse || 1 : Math.max(0.1, Math.min(1, k('wide'))) });   // (FIELD-WIDE: the menu's far grass; GRASS-TRIO: fewer tufts, near and far alike - then nothing is thinned again far off - but by the rung's own wideSparse)
+    return { ring, field, rocks: Object.assign({}, D.rocks, { rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0 }) };   // (rockNew: ROCKS-NEW, the rocks' old / new row)
   };
   const FIELD_ON = true;   // the grass field's default (train 43: off; train 44: on - its cost under today's on every view, G2567)
   // (the size fade's ceiling is the field's `sizeMax`: a tuft taller than the reference reaches at most sizeMax x the reach - trees.js FADE_VS uFadeSizeMax)
@@ -411,7 +435,7 @@ var COVER_RING = (() => {
           // (G2567, the box 11 Oct 11:03 TIMED, cost3/: 2 tuft shapes + the size fade capped at 1.0 + 70 tufts / m2 - the forest view
           // 2.57 -> 2.23 ms, app10 4.21 -> 2.07, app30 3.85 -> 1.03 on gamer, every view under train 43's; draws +6..+9)
           rootKey: true,           // VEG-ROOT 11 Nov (the user, "by colour per tuft"): a brown/yellow tuft HIGH, a green one this row (MID)
-          root: 0.6, rootH: 0.8,   // (VEG-ROOT 10 Nov ~21:30: the field is grass_reed, MID; 22:20 its fade to 80 %) G2571: the root gradient's strength (0 = none) and the share of the tuft's height it fades out by (VEG-ROOT 9 Nov: on, the cover's row)
+          root: 1, rootH: 1.4,   // (VEG-LOOK, the user 20 Dec: dark roots 1.00; was 0.6, 0.8)   // (VEG-ROOT 10 Nov ~21:30: the field is grass_reed, MID; 22:20 its fade to 80 %) G2571: the root gradient's strength (0 = none) and the share of the tuft's height it fades out by (VEG-ROOT 9 Nov: on, the cover's row)
           lakeMargin: 0.03,      // G2572: how far ABOVE a lake's water the ground must stand for a tuft (m; render_world okAt; the sea keeps 0.3)
           tufts: 70, cards: 3, variants: 2, block: 2, sizeFade: 1, sizeMax: 1, hRef: 0.3, blotch: 0.05, clumpM: 4, clumpAmp: 0.3, hK: 1, sigmaK: 1, tier: 1, trunc: 1, minAlb: 0.06,
           colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, mownK: 0.1, sparse: 1, clumps: 3, wideK: 1, wideD: [20, 45], tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
@@ -480,6 +504,10 @@ var COVER_RING = (() => {
       mat.onBeforeCompile = sh => { if (prev) prev(sh); const R = skinRing(); if (R) R.skin(sh); };
       mat.customProgramCacheKey = () => (key0 ? key0() : '') + (skinRing() ? '-rockskin' : '');
     }
+    // a cover material's pick, before its first compile: its own crown share, root floor and colour hold, its light and colour through retint
+    const pickOn = (mat, K) => { const U = mat.userData; if (!K || U.pick === K) return; U.pick = K;
+      if (LEAF.crownOwn) U.uCrownN = LEAF.crownOwn(K.round); if (K.floor !== undefined) U.uRootFloor = { value: K.floor };
+      if (K.hold) U.uGH = { value: new THREE.Vector2(K.hold[0], K.hold[1]) }; };
     const measureMean = mat => {   // the map's mean lightness (HSL l of the sRGB mean over the kept texels) - the bench's measureMats
       const img = mat.map && mat.map.image; if (!img || !img.width) return;
       try {
@@ -590,7 +618,7 @@ var COVER_RING = (() => {
     // (x the power, 1 = as it is, 1.5 shipped - the user 19 Dec from the pictures: "taday + contrast option please. Only for the batch of these
     // hand-drawn look bushes, not the realistic ones and the flowers"; y the mean, measured once per picture over its kept texels), before any tint; and `round`, how much of
     // the one light over the bush the berry bushes take (the shaped cards' own is CARD_DEF.vol). One set of uniforms per picture
-    const BUSH = { contrast: 1.5, detail: 0.7, round: 1, level: 1 }, BUSH_U = [], BUSH_R = [];
+    const BUSH = { contrast: 1.5, detail: 0.7, round: (LEAF.shrubPick || { round: 0.76 }).round, level: 1 }, BUSH_U = [], BUSH_R = [];
     // PICTURE-LEVEL (the user, 19 Dec: "the blueberry bush, the one in fruits and in flower, and maybe the other flowers (same batch) also seem to
     // differ in terms of saturation/lightness. Can you also look at harmonizing those?"): measured on the pictures' GREEN texels (linear luma /
     // saturation) - the blueberry 0.122 / 0.72, the copperbush 0.242 and 0.211 / 0.77 (twice as light), cassiope 0.117 / 0.79, bunchberry 0.168 /
@@ -627,13 +655,16 @@ var COVER_RING = (() => {
     };
     const flowerMat = (url, c) => {
       let t = flowerTex.get(url);
-      if (!t) { t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; flowerTex.set(url, t); }
+      if (!t) { t = new THREE.TextureLoader().load(url, q => { for (const f of (q && q.userData.onPic) || []) f(); }); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; flowerTex.set(url, t); }
       // a shaped species' own cut (the user 15 Nov: "they would all need the alpha fairly low"): its tint's alpha; a flower keeps 0.5
       const cut = c && shapedOf(c) && c.tint && c.tint.alpha > 0 ? +c.tint.alpha : 0.5;
       const m = MATLIB.make(THREE, 'cut', { map: t, alphaTest: cut, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 1, metalness: 0 }, 'cover / ring / cards (grass, flowers, shrubs)');
       // no normal override (the bench has none): upHook forced the object normal up on this
       // DoubleSide card, which three flips to (0,-1,0) on the back face - half of every flower dark
-      LEAF.fadeHook(m); if (LEAF.flowerHook) LEAF.flowerHook(m);   // G2566: the flowers' colour (VEGETATION > the flowers' colour)
+      LEAF.fadeHook(m); const red = !!(c && c.name === 'alp_greyred'); m.userData.uRootFloor = red ? { value: PICK.red.floor } : PLANT_FLOOR;
+      const lily = !!(c && shapedOf(c) && c.place.shape === 'float');   // VEG-LOOK: the water lilies' own light and colour
+      if (LEAF.flowerHook) LEAF.flowerHook(m, lily ? PICK.lily : red ? PICK.red : null);
+      if (lily && m.userData.flowerU && !m.userData.flowerU.contrast()) (t.userData.onPic || (t.userData.onPic = [])).push(m.userData.flowerU.contrast);   // G2566: the flowers' colour (VEGETATION > the flowers' colour)
       {   // the cards' normals hold on both faces (see shapedCards; since 19 Dec the flowers' too): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
         const prev = m.onBeforeCompile;
         // WS-127 (the user 30 Nov: "these new ones ... are very plain ... if they start getting reflective or anything, they look real bad ...
@@ -730,10 +761,11 @@ var COVER_RING = (() => {
               // cover dial was fitted under, so cover is given it back; the trees keep theirs.
               // (G1385: trees.js retint now applies it - COVER_BASE, the same numbers - and the grass's own master on top,
               // so a master or a species tint moved later keeps it; asked again here for a material hooked before)
-              if (c.kind === 'cover' && mat.userData.uLight && LEAF.retint) LEAF.retint(mat);
+              if (c.kind === 'cover' && mat.userData.uLight) { pickOn(mat, pickOf(c)); if (LEAF.retint) LEAF.retint(mat); }
+              if (c.kind === 'shrub') mat.userData.uRootFloor = PLANT_FLOOR;   // VEG-LOOK
               if (FIELD_SPECIES.includes(c.name)) { if (c.kind === 'cover') { mat.userData.uRoot = ROOT_U; if (!FIELD_MATS.includes(mat)) FIELD_MATS.push(mat); } }   // G2571: the reed's root gradient (trees.js fadeInject)
               else if (ROOT_KIND[c.kind]) mat.userData.uRoot = rootOf(c, c.kind, e.sub.bb ? e.sub.bb[4] : (e.sub.h || 1));   // VEG-ROOT: its kind's row, its own top
-              if (c.kind === 'cover' && mat.userData.uFlat) { mat.userData.uFlat.value = place.contrast === undefined ? 1 : place.contrast; measureMean(mat);
+              if (c.kind === 'cover' && mat.userData.uFlat) { { const K = pickOf(c); mat.userData.uFlat.value = K && K.flat !== undefined ? K.flat : place.contrast === undefined ? 1 : place.contrast; } measureMean(mat);
                 if (mat.map && !(mat.map.image && mat.map.image.width)) { const t0 = mat.map; const poll = () => { if (t0.image && t0.image.width) measureMean(mat); else setTimeout(poll, 500); }; setTimeout(poll, 500); } }
             }
             // A COVER CARRIES NO BAKED OCCLUSION - the bench forces it to 1 at load
@@ -765,7 +797,7 @@ var COVER_RING = (() => {
         let ft = Infinity; for (const t of q.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) if (Math.hypot(A.getX(i), A.getZ(i)) < 0.2 * rm) ft = Math.min(ft, A.getY(i)); }
         q.foot = isFinite(ft) ? ft : 0; q.reach = 0.85 * rm;
       }
-      if (c.kind === 'shrub') for (const q of P) for (const t of q.parts) { const M = t.mat.userData; if (M.uBushR) continue; M.uBushR = M.uCrownN = { value: BUSH.round }; BUSH_R.push(M.uBushR); }   // the berry bushes round by day too (trees.js CROWN_VS): one light over the bush, not one per card
+      if (c.kind === 'shrub') for (const q of P) for (const t of q.parts) { const M = t.mat.userData; if (!M.uBushR) M.uBushR = M.uCrownN = LEAF.crownOwn ? LEAF.crownOwn(BUSH.round) : { value: BUSH.round }; if (!BUSH_R.includes(M.uBushR)) BUSH_R.push(M.uBushR); }   // the berry bushes round by day too (trees.js CROWN_VS): one light over the bush, not one per card
       for (const q of P) { q.out = outOf(c); q.sp = c.name; }   // WS-117: kept out by a 'no trees' polygon (push); its species (who)
       if (P.length) protos.set(c.name, P);   // G908: an empty set is not kept - its bins may come later (a grown tree catalogue)
       P.species = c.name;
@@ -781,7 +813,7 @@ var COVER_RING = (() => {
     function wideOf(P) {
       const n = wideN(), W = P.wideBy || (P.wideBy = {}); if (W[n]) return W[n];
       const base = P[0].parts[0].mat, mat = LEAF.wideMat && base.userData.uCut ? LEAF.wideMat(THREE, base, n) : base;
-      if (mat !== base) { wideMats.set(n, mat); LEAF.fadeHook(mat, FSET); if (LEAF.retint) LEAF.retint(mat); mat.userData.uRoot = ROOT_U; if (!FIELD_MATS.includes(mat)) FIELD_MATS.push(mat);
+      if (mat !== base) { wideMats.set(n, mat); LEAF.fadeHook(mat, FSET); pickOn(mat, PICK.grass); if (LEAF.retint) LEAF.retint(mat); mat.userData.uRoot = ROOT_U; if (!FIELD_MATS.includes(mat)) FIELD_MATS.push(mat);
         mat.userData.uFlat.value = base.userData.uFlat.value; measureMean(mat);
         if (mat.map && !(mat.map.image && mat.map.image.width)) { const t0 = mat.map; const poll = () => { if (t0.image && t0.image.width) measureMean(mat); else setTimeout(poll, 500); }; setTimeout(poll, 500); } }
       const Q = wideTufts(THREE, P.map(p => p.h0)).map((t, i) => Object.assign({}, P[i], { key: P[i].key + '|wide' + n, parts: [{ geo: t.geo, mat }], tris: t.tris }));
@@ -2304,6 +2336,7 @@ var COVER_RING = (() => {
     const api = {
       update, root, plantNear,
       get: () => Object.assign({}, S),
+      vegPick: () => JSON.parse(JSON.stringify(Object.assign({ shrub: LEAF.shrubPick, rootDeep: ROOT_DEEP, plantFloor: PLANT_FLOOR.value }, PICK))),   // (GATE COVER 21)
       set: o => { const was = Object.assign({}, S); Object.assign(S, o || {});
         if (FIELD && (S.cards !== was.cards || S.variants !== was.variants)) protos.clear();   // the tufts are cut again
         if (FIELD && S.block !== was.block) { const nb = Math.max(1, S.block | 0); S.block = was.block; api.replant(); B = S.block = nb; }   // the old blocks emptied under the old grain, then the new one
@@ -2330,7 +2363,7 @@ var COVER_RING = (() => {
         return true; },
       shapes: () => (FIELD || !pack ? [] : pack.collections).filter(shapedOf).map(c => c.name),   // the shaped species (the editor's rows; none on the grass field)
       cardLook: o => { if (o) { if (o.leaf != null) CARD_LOOK.leaf.value = +o.leaf; if (o.spec != null) CARD_LOOK.spec.value = +o.spec; } return { leaf: CARD_LOOK.leaf.value, spec: CARD_LOOK.spec.value }; },   // WS-127 (live)
-      bush: o => { if (o) { const v = CARD_DEF.vol; Object.assign(BUSH, o); for (const u of BUSH_U) { if (u.bush) { u.value.x = BUSH.contrast; u.value.z = BUSH.detail; } u.lv.set(); } for (const u of BUSH_R) u.value = BUSH.round;   // BUSH-CONTRAST: { contrast, round }, live
+      bush: o => { if (o) { const v = CARD_DEF.vol; Object.assign(BUSH, o); for (const u of BUSH_U) { if (u.bush) { u.value.x = BUSH.contrast; u.value.z = BUSH.detail; } u.lv.set(); } for (const u of BUSH_R) u.value = u.day = BUSH.round;   // BUSH-CONTRAST: { contrast, round }, live
         if (o.round !== undefined && o.round !== v) api.cardDef({ vol: +o.round }); } return Object.assign({}, BUSH); },
       cardDef: o => { if (o) { Object.assign(CARD_DEF, o); for (const c of (FIELD || !pack ? [] : pack.collections)) if (shapedOf(c)) protos.delete(c.name); api.replant(); }   // (WS-127: the rig's A/B - the shaped protos cut again)
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
