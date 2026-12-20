@@ -231,6 +231,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   g.setAttribute('aoV', new THREE.Float32BufferAttribute(new Array(pos.length / 3).fill(0.6), 1));
   const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: THREE.DoubleSide });
+  if (opts && opts.leaf) { ctx.TREE_LEAF.hookLeaf(mat, true, { sat: 0.15, light: 2 }, 0.3, 'cover'); mat.userData.texMean = opts.leaf; mat.userData.uFlatMean.value = 0.302; }   // (21: the loader's way)
   const cols = [{ name: 'grass_reed', kind: 'cover', place: { size: 0.01, lift: 0.29 } }];
   ctx.TREE_PACK = { collections: cols };
   const treeList = () => [{ key: 'reed1', col: cols[0], sub: { bb: [-70, 0, -70, 70, 100, 70], h: 100 } }];
@@ -247,7 +248,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
     biomeAt: () => 'grassland', codeAt: (opts && opts.codeAt) || (() => 2), okAt: () => true, coverAt, groundMeanAt: () => GM.slice() });
   CR.set({ on: true, budgetMs: 1e9, blockBudget: 1e9, grow: 0, tufts: 12, reach: 60, near: 10, blotch: 0, minAlb: 0 });   // (8c the plain colour law; 8h the darkest tuft's floor)   // (the field ships off: FIELD_ON)
   for (let i = 0; i < 4; i++) CR.update();
-  return { B, THREE, R, CR, scene, camera, ctx, g, GM };
+  return { B, THREE, R, CR, scene, camera, ctx, g, GM, mat };
 }
 // 8m MOWN-K (WS-341, 15 Dec): with no lawn on the mown ground (this harness has none: ctx.lawnOn absent), the field keeps mownK
 // of its tufts there - the default 0.1 keeps 0.05 .. 0.2 of mownK 1's on the mown box (x 20..44, z -20..20, cut 1); the wild ground
@@ -1043,5 +1044,60 @@ function exclRing() {
       for (const [a, b] of [['lean', 'full'], ['full', 'lean']]) { const X = walk([a, b], { srcEdit: cutOut }), e = draws(X), n = X.CR.stat().noShape || 0;
         ok(!e && n > 0 && sig(X).none === 0 && !!same(X, b), '20g the fault put back, ' + a + ' -> ' + b + ': the guard keeps the picture, and this row sees it', e || n + ' left out; ' + same(X, b)); } }
   } catch (e) { ok(false, '20 cover-black runs', (e && e.stack || String(e)).slice(0, 300)); } }
+// 21 VEG-LOOK (WS-393, the user 20 Dec 2026, judged live on a page of sliders): each plant's light and colour as picked, by value, on the
+// uniforms its own program takes - the numbers are the user's, so each is written here again. A material's hook is run on a stub shader
+{ const near = (a, b, e) => Math.abs(a - b) <= (e || 1e-4), SRC = { vertexShader: ['color_vertex', 'begin_vertex', 'project_vertex', 'beginnormal_vertex', 'defaultnormal_vertex'].map(n => '#include <' + n + '>').join('\n'),
+    fragmentShader: ['common', 'map_fragment', 'color_fragment', 'normal_fragment_maps', 'lights_fragment_end'].map(n => '#include <' + n + '>').join('\n') };
+  const shade = m => { const sh = { uniforms: {}, vertexShader: SRC.vertexShader, fragmentShader: SRC.fragmentShader }; m.onBeforeCompile(sh, null); return { U: sh.uniforms, F: sh.fragmentShader, key: m.customProgramCacheKey() }; };
+  try {   // the field's grass
+    const TM = [0.165, 0.096, 0.03], W = fieldRing({ leaf: TM }), { U, F, key } = shade(W.mat), S = W.CR.get(), L = W.ctx.TREE_LEAF;
+    ok(near(U.uCrownN.value, 1) && near(U.uFlat.value, 1.05) && near(U.uLight.value, 2 * 1.12 * 1.3 * 0.86) && near(U.uSat.value, 0.15 * 1.58) && near(U.uRootFloor.value, 0.003) && near(U.uRoot.value.x, 1) && near(U.uRoot.value.y, 1.4) && S.root === 1 && S.rootH === 1.4,
+      '21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003', [U.uCrownN.value, U.uFlat.value, U.uLight.value.toFixed(4), U.uRoot.value.x, U.uRoot.value.y, U.uRootFloor.value].join(' '));
+    const at = F.indexOf(L.grassHoldFs), col = F.indexOf('#include <color_fragment>'), fl = F.indexOf(L.rootFloorFs);
+    ok(U.uGH && near(U.uGH.value.x, 1) && near(U.uGH.value.y, 0.43) && col >= 0 && at > col && fl > at && F.split(L.grassHoldFs).length === 2 && /-gh$/.test(key), '21b the grass holds its own colour (1.00, 0.43), once, after the ground\'s colour and before the root\'s floor, a program of its own', key);
+    // its law, the shipped line run as JS: a tuft's own lightness kept; brown all the way to the pick's green-yellow; green moved 0.35 of it; 0 = the ground's colour
+    const js = L.grassHoldFs.replace(/float /g, 'let ').replace(/vec3 /g, 'let ').replace(/vec3\(/g, 'V(').replace(/_gt \*= ([^;]+);/, '_gt = _gt.map(v => v * ($1));').replace(/diffuseColor\.(r|g|b)\b/g, (m, k) => 'diffuseColor.rgb[' + 'rgb'.indexOf(k) + ']');
+    const mixJ = (a, b, t) => (Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t), dotJ = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], ssJ = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const run = new Function('diffuseColor', 'uGH', 'V', 'mix', 'dot', 'smoothstep', 'max', js + '; return diffuseColor.rgb;'), hold = (c, x) => run({ rgb: c.slice() }, { x, y: 0.43 }, (...a) => a, mixJ, dotJ, ssJ, Math.max);
+    const lum = c => dotJ(c, [0.2126, 0.7152, 0.0722]), brown = [0.10, 0.07, 0.04], green = [0.05, 0.10, 0.03], b = hold(brown, 1), g = hold(green, 1), b0 = hold(brown, 0), T = mixJ([0.6, 1, 0.24], [1.12, 1, 0.28], 0.43), gT = T.map(v => v * lum(green) / lum(T));
+    ok(near(lum(b), lum(brown), 1e-6) && near(lum(g), lum(green), 1e-6) && near(b[0] / b[1], T[0] / T[1], 1e-6) && near(b[2] / b[1], T[2] / T[1], 1e-6) && [0, 1, 2].every(i => near(g[i], green[i] + (gT[i] - green[i]) * 0.35, 1e-6) && near(b0[i], brown[i], 1e-9)),
+      '21c ...its law: the tuft\'s lightness kept, brown ground all the way to the green-yellow, a green tuft 0.35 of it, 0 = the ground\'s colour', 'brown ' + b.map(v => v.toFixed(4)).join(' ') + ', green ' + g.map(v => v.toFixed(4)).join(' '));
+    // the planted colour's divisor: the look before the pick (contrast 0.35, brightness 1), as the tufts the user judged were planted
+    const y = lum(TM), was = TM.map(v => Math.min(1, (0.302 + (y + (v - y) * 0.15 * 1.58 - 0.302) * 0.35) * 2 * 1.12 * 1.3)), cols = []; W.CR.root.traverse(o => { if (o.isInstancedMesh && o.instanceColor) for (let i = 0; i < (o.userData.n === undefined ? o.count : o.userData.n); i++) cols.push(Array.from(o.instanceColor.array.slice(i * 3, i * 3 + 3))); });
+    ok(cols.length > 50 && cols.every(c => c.every((v, k) => Math.abs(v / (W.GM[k] / was[k] * S.match) - 1) <= S.vary + 1e-4)), '21d each tuft is planted over the look before the pick (its ground / the picture at contrast 0.35, brightness 1)', cols.length + ' tufts, divisor ' + was.map(v => v.toFixed(3)).join(' '));
+  } catch (e) { ok(false, '21a-d the grass\'s look runs', (e && e.stack || String(e)).slice(0, 300)); }
+  try {   // the others
+    const B = boot(), { THREE, ctx } = B; ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };
+    B.load(path.join('src', 'viewer', 'trees.js')); const L = ctx.TREE_LEAF, tex = () => { const t = new THREE.Texture(); t.image = { width: 4, height: 4 }; t.userData.linMean = 0.11; return t; }, M = {};
+    const leaf = (n, kind, tint, on) => M[n] = L.hookLeaf(new THREE.MeshStandardMaterial({ map: tex(), alphaTest: 0.5, side: THREE.DoubleSide }), on !== false, tint, 0.5, kind);
+    leaf('reed_marsh', 'cover', { sat: 0.725, light: 0.113 }); leaf('grass_plates', 'cover', { sat: 0.15, light: 3 }); leaf('holly', 'shrub', { light: 0.55 }); leaf('bark', 'shrub', { bark: 1 }, false);
+    const cols = [{ name: 'reed_marsh', kind: 'cover', place: { density: 0.3, contrast: 0.6, size: 1 } }, { name: 'grass_plates', kind: 'cover', place: { density: 0.3, contrast: 0.35, size: 1 } }, { name: 'holly', kind: 'shrub', place: { hMin: 0.5, hMax: 2 } },
+      { name: 'flower_foam', kind: 'cover', maps: ['foamflower_a.png'], place: { density: 0.3, size: 0.7 }, tint: {} }, { name: 'alp_vaccinium', kind: 'cover', maps: ['alp_vaccinium.png'], place: { density: 0.3, shape: 'carpet', aspect: 1.4, size: 1.4, root: 0.9, rootH: 0.9 }, tint: { alpha: 0.75 } },
+      { name: 'water_lily', kind: 'cover', maps: ['water_lily_a.png'], place: { density: 0.3, shape: 'float', aspect: 1, size: 1, root: 0, rootH: 0.5 }, tint: { alpha: 0.4 } }];
+    ctx.TREE_PACK = { collections: cols }; const geo = h => { const g = new THREE.BoxGeometry(1, h, 1); g.translate(0, h / 2, 0); return g; };
+    const mix = { species: {}, forest: { under: 40, cover: 1, reach: 220 } }; for (const c of cols) mix.species[c.name] = { proportion: 1, density: 0.3 };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 3, 0); camera.lookAt(100, 0, 40); camera.updateMatrixWorld();
+    B.load(path.join('src', 'viewer', 'cover_ring.js'));
+    const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world: { terrainH: () => 0, waterH: () => -10, island: null }, camera, LEAF: L, GF: null, biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, BIO: { mixAt: () => 'mix', mixOf: () => mix },
+      treeList: () => cols.filter(c => !c.maps).map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, 1, 0.5], h: 1 } })), treeBuild: (T, k) => { const n = k.replace(/_m$/, ''); return { parts: [{ geo: geo(1), mat: M[n] }].concat(n === 'holly' ? [{ geo: geo(0.5), mat: M.bark }] : []) }; } });
+    CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 }); for (let i = 0; i < 4; i++) CR.update();
+    CR.root.traverse(o => { const m = o.isInstancedMesh && o.material; if (!m || !m.map) return; const t = m.userData; if (t.kind === 'flower') { const n = t.flowerU ? 'water_lily' : t.uRoot && near(t.uRoot.value.x, 0.941) ? 'alp_vaccinium' : 'flower_foam'; M[n] = M[n] || m; } });
+    const all = ['reed_marsh', 'grass_plates', 'holly', 'bark', 'flower_foam', 'alp_vaccinium', 'water_lily'], miss = all.filter(n => !M[n]); if (miss.length) throw new Error('not planted: ' + miss.join(', '));
+    const R = {}; for (const n of all) R[n] = shade(M[n]).U; const v = (n, k) => R[n][k].value, say = (n, ks) => ks.map(k => +(+v(n, k)).toFixed(4)).join(' ');
+    const root = n => [v(n, 'uRoot').x, v(n, 'uRoot').y, v(n, 'uRootFloor')], is = (a, b) => a.every((x, i) => near(x, b[i], 1.1e-3 * (i === 2 ? 0.05 : 1)));
+    ok(near(v('reed_marsh', 'uCrownN'), 0.8) && near(v('reed_marsh', 'uFlat'), 1) && near(v('reed_marsh', 'uLight'), 0.113 * 1.12 * 1.3 * 0.89) && near(v('reed_marsh', 'uSat'), 0.725 * 1.58 * 1.2) && is(root('reed_marsh'), [0.845, 1.183, 0.0072]),
+      '21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072', say('reed_marsh', ['uCrownN', 'uFlat', 'uLight', 'uSat']) + '; ' + root('reed_marsh').map(x => x.toFixed(4)).join(' '));
+    ok(near(v('holly', 'uCrownN'), 0.76) && near(v('holly', 'uFlat'), 2.21) && near(v('holly', 'uFlatMean'), 0.11) && near(v('bark', 'uFlat'), 1) && !M.bark.userData.pick && near(v('holly', 'uLight') / (v('bark', 'uLight') * 0.55), 1.32) && is(root('holly'), [0.764, 1.046, 0.0158]),
+      '21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture\'s own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158', say('holly', ['uCrownN', 'uFlat', 'uFlatMean', 'uLight', 'uSat']) + '; bark light ' + say('bark', ['uLight']));
+    const P = CR.vegPick(); ok(near(P.shrub.sat, 0.9) && near(P.lily.hue, 0) && near(P.rootDeep, 0.41), '21g the big bushes\' colour x0.90; the lilies\' hue 0 until picked', JSON.stringify(P.shrub));
+    ok(is(root('flower_foam'), [0.95 + 0.05 * 0.41, 1.3 + 0.1 * 0.41, 0.0158]) && is(root('alp_vaccinium'), [0.941, 1.105, 0.0158]) && v('water_lily', 'uRoot').x === 0, '21h the flowers\' and small bushes\' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none', root('flower_foam').map(x => x.toFixed(4)).join(' ') + '; ' + root('alp_vaccinium').map(x => x.toFixed(4)).join(' '));
+    const lilyU = M.water_lily.userData.flowerU; if (!M.water_lily.map.userData.linMean) M.water_lily.map.userData.linMean = 0.2; lilyU.contrast();
+    const f = k => v('flower_foam', k), w = k => v('water_lily', k);
+    ok(f('uLight') === 1 && f('uSat') === 1 && f('uFlat') === 1 && near(w('uLight'), 0.28) && near(w('uSat'), 0.35) && near(w('uFlat'), 2.18) && near(w('uFlatMean'), 0.2) && near(w('uHue'), f('uHue')),
+      '21i the water lilies: contrast 2.18 round their own mean, brightness x0.28, colour x0.35, on uniforms of their own - the flowers\' stay as they were', ['uLight', 'uSat', 'uFlat', 'uFlatMean', 'uHue'].map(k => k + ' ' + w(k)).join(', '));
+    L.kindTint('flower', { light: 0.5 }); const fl = near(f('uLight'), 0.5) && near(w('uLight'), 0.14);
+    L.crownN(0.9, 0.9); const n1 = ['reed_marsh', 'holly', 'grass_plates'].map(n => v(n, 'uCrownN')); L.crownN(0.2, 0); const n2 = ['reed_marsh', 'holly', 'grass_plates'].map(n => v(n, 'uCrownN'));
+    ok(fl && n1.every(x => near(x, 0.9)) && near(n2[0], 0.8) && near(n2[1], 0.76) && near(n2[2], 0.5), '21j under the moon every plant\'s smoothness rises with the trees\'; by day each keeps its own whatever the trees\' is (the lawn 0.5); the flowers\' dials still move the lilies', 'moon ' + n1.join(' ') + ', day ' + n2.join(' '));
+  } catch (e) { ok(false, '21e-j the plants\' look runs', (e && e.stack || String(e)).slice(0, 400)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
