@@ -253,8 +253,11 @@ var COVER_RING = (() => {
   // faster than `speed` m/s: (the rocks' own ring only rests on the sun map's frame: since ROCK-GRID its cells
   // cost next to nothing, and at 40 % it falls behind.) Standing or taxiing, the ring fills at its full budget and is done - every frame that plants sends its batches'
   // matrices whole (the Cessna's taxi: 120 frames were not enough, 574 KB a frame against 96). ?plantcalm=0 = before
-  const CALM = { on: true, k: 0.4, far: 0.55, speed: 15, n: 0, held: 0 };
-  try { if (/[?&]plantcalm=0(?:&|$)/.test(location.search)) CALM.on = false; } catch (e) {}
+  // OFF BY DEFAULT (A0 Assist 20 Dec, A0's call): COVERGROW's rig on the game's plants at 30 fps, real clock, slow cores: the grass missing
+  // with it 4.1 / 2.8 % at 25 m/s and 34.7 / 35.9 % at 50 m/s, without it 0 / 0 and 11.8 / 11.0 %, nearly all inside 55 % of the reach (nearest
+  // gap 9 m). A fixed calm comes back with its own proof; ?plantcalm=1 = on, as shipped in the tree before this line
+  const CALM = { on: false, k: 0.4, far: 0.55, speed: 15, n: 0, held: 0 };
+  try { if (/[?&]plantcalm=1(?:&|$)/.test(location.search)) CALM.on = true; } catch (e) {}
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
