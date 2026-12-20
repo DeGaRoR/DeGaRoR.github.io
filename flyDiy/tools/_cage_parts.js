@@ -948,7 +948,7 @@ const CAGE_PARTS = [
     groups: [
       // (G2760: what the trunk leaves here is the thrust line and the mount's
       // own dials — no second 'fitted' heading under the trunk's)
-      ['thrust line & mounting', ['engOn', 'spinOn', 'engMount', 'engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engFinAt', 'engFinFwd', 'engJoin', 'engJoinLen', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair', 'engPylonTube', 'engSparMount',
+      ['thrust line & mounting', ['engOn', 'spinOn', 'engFree', 'engMount', 'engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engFinAt', 'engFinFwd', 'engJoin', 'engJoinLen', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair', 'engPylonTube', 'engSparMount',
                   'engBlockZ', 'engBlockY', 'engTilt', 'engShaftDy', 'engPower', 'engPreset', 'engY']],   // G477: the thrust line's tilt; SPIT-SHAFT: the prop shaft's offset
       // THE STAND FIRST (2026-09-03, the user: "the stand is very important for
       // engine placement"): the mount's stand-off is the engine's fore / aft seat
@@ -1544,6 +1544,7 @@ const ENG_UNITS_MAX = 10;
 function engUnitsOf(P) {
   P = P || {};
   if (Array.isArray(P.engUnits) && P.engUnits.length) return P.engUnits.slice(0, ENG_UNITS_MAX);
+  if (unitsFree(P)) { const L = []; for (let i = 0; i < ENG_UNITS_MAX && hasUnit(P, i); i++) L.push(freeUnit(P, i)); if (L.length) return L; }
   const mount = Math.round(+P.engMount || 0), aim = Math.round(+P.engAim || 0);
   const nose = () => ({ kind: 'nose', carrier: 'direct', mirror: false, stack: 'pull', count: 1, src: { mount: 0 } });
   const back = () => ({ kind: 'back', carrier: 'direct', mirror: false, stack: 'push', count: 1, src: { mount: 1 } });
@@ -1573,6 +1574,61 @@ function engUnitsOf(P) {
     default: return [nose()];
   }
 }
+// ENGUNITS E2 (the user, 15 Dec: "all those can be added together"): THE FREE LIST. 'engFree' 1 = the units are the cage's
+// own rows instead of engMount's: unit i stands at 'eu<i+1>_kind' (UNIT_KINDS' index), with _mirror, _stack (UNIT_STACKS'),
+// _count (engines a side, a wing unit's) and its own placement rows ('eu<i+1>_<row>' for UNIT_PLACE). Flat keys, as E1's. A
+// unit is drawn by the same mount bodies as before (`src`), off its own rows. engMount stays written beside the list, as
+// what the BODY needs to know (does an engine close the nose, the aft bulkhead: freeMount); a tile that writes another
+// engMount is a preset picked, and the list gives way to it (unitsReconcile). Absent = derived from engMount, to the bit.
+const UNIT_KINDS = ['nose', 'back', 'pylonBody', 'pylonWing', 'wing', 'fin'];
+const UNIT_STACKS = ['pull', 'push', 'both'];
+const UNIT_PLACE = ['engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engSparMount', 'engBlockZ', 'engBlockY',
+                    'engPylonH', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair', 'engPylonTube',
+                    'engFinAt', 'engFinFwd', 'engTilt'];
+const UNIT_HEAD = ['kind', 'mirror', 'stack', 'count'];
+const UNIT_PLACE_SET = new Set(UNIT_PLACE);
+const unitsFree = P => !!(P && +P.engFree > 0);
+const hasUnit = (P, i) => P['eu' + (i + 1) + '_kind'] != null;
+// what each kind can be: nose, back and fin never mirrored, a wing always; the pylons either (the user, 15 Dec)
+const kindMirror = k => k === 'wing' ? [true] : k === 'pylonBody' || k === 'pylonWing' ? [false, true] : [false];
+const kindStacks = k => k === 'nose' || k === 'fin' ? ['pull'] : k === 'back' ? ['push'] : ['pull', 'push', 'both'];
+const kindStart = k => k === 'pylonBody' ? 'push' : kindStacks(k)[0];       // (behind the wing: it pushes, the Icon's)
+function freeUnit(P, i) {
+  const at = r => P['eu' + (i + 1) + '_' + r], place = r => { const v = at(r); return v == null ? P[r] : v; };
+  const kind = UNIT_KINDS[Math.round(+at('kind') || 0)] || 'nose', mir = kindMirror(kind), st = kindStacks(kind);
+  const mirror = mir.length > 1 ? +at('mirror') > 0 : mir[0];
+  const want = UNIT_STACKS[Math.round(+at('stack') || 0)], stack = st.includes(want) ? want : st[0];
+  const count = kind === 'wing' ? Math.max(1, Math.min(5, Math.round(+at('count') || 1))) : 1;
+  const aim = { engAim: stack === 'push' ? 2 : 1 };
+  const u = { kind, mirror, stack, count, free: true, carrier: 'direct' };
+  if (kind === 'nose') u.src = { mount: 0 };
+  else if (kind === 'back') u.src = { mount: 1 };
+  else if (kind === 'fin') { u.src = { mount: 8 }; if (+place('engFinFwd') > 0) u.carrier = 'nacelle'; }
+  else if (kind === 'wing') {
+    // the stations of a side's engines, evenly from the inner one to the outer one
+    const a = +place('engNacAt') || 0.35, b = count > 1 ? Math.max(a + 0.10 * (count - 1), +place('engNacAt2') || 0.62) : a;
+    u.carrier = 'nacelle'; u.at = Array.from({ length: count }, (_, k) => count > 1 ? a + (b - a) * k / (count - 1) : a);
+    u.src = { mount: 3, rows: Object.assign(aim, { engNacOver: +place('engNacOver') === 1 ? 1 : 0, engNacLift: 0 }), each: 'engNacAt', both: stack === 'both' };
+  } else {
+    u.carrier = Math.round(+place('engPylonForm') || 0) === 1 || (mirror && kind === 'pylonBody') ? 'pylon' : 'pylon2';
+    if (!mirror) u.src = { mount: 2, rows: Object.assign(aim, { engPylonAt: kind === 'pylonBody' ? 1 : 0 }), both: stack === 'both' };
+    else {
+      u.at = [+place('engNacAt') || 0.35];
+      u.src = { mount: 3, rows: Object.assign(aim, kind === 'pylonBody' ? { engNacOver: 2 } : { engNacOver: 1, engNacLift: Math.max(0.05, +place('engNacLift') || 0.30) }),
+                both: stack === 'both' };
+    }
+  }
+  return u;
+}
+// the engMount a free list leaves beside itself: the ends it closes first, then what hangs on the wing
+function freeMount(P) {
+  const L = []; for (let i = 0; i < ENG_UNITS_MAX && hasUnit(P, i); i++) L.push(freeUnit(P, i).src.mount);
+  const h = m => L.includes(m);
+  return h(0) && h(1) ? 4 : h(0) ? (h(3) ? 5 : 0) : h(1) ? 1 : h(3) ? 3 : h(2) ? 2 : h(8) ? 8 : 0;
+}
+// does an engine stand on the wing (the cowl and the engine layers place those again over the wing this build draws)
+const unitsOnWing = P => unitsFree(P) ? engUnitsOf(P).some(u => u.src && (u.src.mount === 2 || u.src.mount === 3))
+                                      : [2, 3, 5, 6, 7].includes(Math.round(+(P && P.engMount) || 0));
 // the engines a unit stands for: per side x the sides x two for a push-pull
 const unitEngines = u => Math.max(1, Math.round(+u.count || 1)) * (u.mirror ? 2 : 1) * (u.stack === 'both' ? 2 : 1);
 const engineCount = P => engUnitsOf(P).reduce((n, u) => n + unitEngines(u), 0);
@@ -1605,8 +1661,16 @@ const UNIT_KEY_RE = /^eu(\d+)_(.+)$/;
 const unitLook = () => cagePartParams(partByKey.cowl);
 const unitOwns = (P, i) => i > 0 && !!(P && +P[unitKey(i, 'own')] > 0);
 function unitP(P, i, over) {
-  if (!unitOwns(P, i)) return P;
+  const free = unitsFree(P) && hasUnit(P, i), own = unitOwns(P, i);
+  if (!own && !free) return P;
   const o = {};
+  // (E2: a free list's unit, Engine 1 included, stands on its own placement rows; engMount reads as the unit's own mount)
+  if (free) {
+    for (const row of UNIT_PLACE) { const v = P[unitKey(i, row)]; if (v != null) o[row] = v; }
+    const u = freeUnit(P, i), src = u.src;
+    Object.assign(o, src.rows || {}, { engMount: src.both && src.mount === 2 ? 7 : src.mount, unitKind: u.kind, unitCount: u.count, unitMirror: u.mirror ? 1 : 0 });
+  }
+  if (!own) return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
   // (a stored null is the unit's own ABSENT: the row at its default or following, whatever Engine 1's is set to later)
   for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
   return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
@@ -1616,9 +1680,165 @@ const ownCowl = P => { for (let i = 1; i < ENG_UNITS_MAX; i++) if (unitOwns(P, i
 // "its own" starts from what is drawn now: every look row at Engine 1's value (null for one Engine 1 does not state); "same as Engine 1" drops the unit's keys
 function unitOwn(P, i, on) {
   if (!(i > 0)) return P;
-  if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && +m[1] === i + 1) delete P[k]; } return P; }
+  if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && +m[1] === i + 1 && !UNIT_HEAD.includes(m[2]) && !UNIT_PLACE_SET.has(m[2])) delete P[k]; } return P; }
   P[unitKey(i, 'own')] = 1;
   for (const row of unitLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = P[row] == null ? null : P[row];
+  return P;
+}
+
+// THE LIST, EDITED (E2). Every edit first turns a derived list into rows (unitsMake: what stands now, unit by unit, its
+// placement rows at today's values), then writes the unit's own. The station of a wing unit is spaced from the disc
+// (`env`: the wing's semispan, the disc's radius, the body's half-width, metres; _cage_eng.js CAGE_UNIT_ENV)
+function unitsMake(P) {
+  if (unitsFree(P)) return P;
+  const L = engUnitsOf(P);
+  L.forEach((u, i) => {
+    P[unitKey(i, 'kind')] = Math.max(0, UNIT_KINDS.indexOf(u.kind)); P[unitKey(i, 'mirror')] = u.mirror ? 1 : 0;
+    P[unitKey(i, 'stack')] = Math.max(0, UNIT_STACKS.indexOf(u.stack)); P[unitKey(i, 'count')] = u.count || 1;
+    for (const row of UNIT_PLACE) if (P[row] != null && row !== 'engAim') P[unitKey(i, row)] = P[row];
+    if (u.at) { P[unitKey(i, 'engNacAt')] = u.at[0]; if (u.at.length > 1) P[unitKey(i, 'engNacAt2')] = u.at[u.at.length - 1]; }
+  });
+  P.engFree = 1;
+  return P;
+}
+// what a unit's rows read for the panel: its own P; a further unit of a derived list is read as the list it would become
+const unitRowsP = (P, i, over) => unitsFree(P) || !(i > 0) ? unitP(P, i, over) : unitP(unitsMake(Object.assign({}, P)), i, over);
+const unitKeys = (P, i) => Object.keys(P).filter(k => { const m = UNIT_KEY_RE.exec(k); return m && +m[1] === i + 1; });
+// a preset picked (an engine tile): the list gives way; a unit's own look stays with it, as on a tile's unit (E1)
+function unitsClear(P) {
+  for (let i = 0; i < ENG_UNITS_MAX; i++) for (const r of UNIT_HEAD.concat(UNIT_PLACE)) delete P[unitKey(i, r)];
+  delete P.engFree;
+  for (let i = engUnitsOf(P).length; i < ENG_UNITS_MAX; i++) for (const k of unitKeys(P, i)) delete P[k];   // (a unit the preset has not)
+  return P;
+}
+// ...told by engMount: the list wrote the one that goes with it, so another value is a tile's
+function unitsReconcile(P) {
+  if (unitsFree(P) && (!hasUnit(P, 0) || Math.round(+P.engMount || 0) !== freeMount(P))) { unitsClear(P); return true; }
+  return false;
+}
+// the next free station (of the semispan) outboard of what hangs on the wing, its disc clear by 0.10 m; null = no room left
+// (`aft`: a disc turns behind the wing: on twin booms it stands outboard of them, env.boom their outer face)
+const UNIT_GAP = 0.10, UNIT_TIP = 0.95;
+function nextStation(P, env, skip, aft) {
+  const E = env || {}, semi = E.semi || 5, R = E.R || 0.9, half = E.half || 0.5;
+  let x = Math.max(half, aft && E.boom > 0 ? E.boom : 0) + R + UNIT_GAP;
+  engUnitsOf(P).forEach((u, i) => { if (i !== skip && u.mirror && u.at && u.kind !== 'pylonBody') x = Math.max(x, u.at[u.at.length - 1] * semi + 2 * R + UNIT_GAP); });
+  return x <= UNIT_TIP * semi ? Math.max(0.15, Math.round(100 * x / semi) / 100) : null;
+}
+// a unit's rows when it is added, or made another kind: the boat lab's starting placements
+function kindRows(kind, P, env, skip) {
+  // (a pylon's engine stands its disc's radius over what carries it, so the blades clear it: the boat lab's finding by hand)
+  const E = env || {}, hP = Math.round(100 * Math.max(0.45, Math.min(1.5, (E.R || 0.9) + 0.12))) / 100;
+  const o = { engBlockZ: 0, engBlockY: 0, engTilt: 0, engRotate: 0, engNacOver: 0, engNacLift: kind === 'pylonWing' ? 0.30 : 0, engSparMount: 0,
+              engPylonH: hP, engPylonAft: 0.15, engPylonFwd: 0, engPylonForm: kind === 'pylonBody' || kind === 'pylonWing' ? 1 : 0, engPylonFair: 2, engPylonTube: 0,
+              engFinAt: 0.55, engFinFwd: 0.30 };
+  if (kind === 'wing' || kind === 'pylonWing') { const at = nextStation(P, env, skip); o.engNacAt = at == null ? 0.35 : at; o.engNacAt2 = Math.min(0.9, (at || 0.35) + 0.3); }
+  return o;
+}
+// a further engine off the body starts in a nacelle of its own, sized to it (fitNose 2; `pod`: NACELLE_POD)
+function seedLook(P, i, pod) {
+  if (!(i > 0)) return;
+  const u = engUnitsOf(P)[i];
+  if (!unitOffBody(u)) return;
+  unitOwn(P, i, true);
+  const w = wearWrites(Object.assign(unitP(P, i), { cowlOn: 0 }), u, 'closed', pod);
+  for (const k in w) P[unitKey(i, k)] = w[k];
+}
+// the kind "Add engine" starts with: the wing when a pair has room, else the end of the body that has none, else a pylon
+// (the cage files share the page's global names: a plain `nextKind` was blueprint.js's, which won in the built page)
+function nextUnitKind(P, env) {
+  const K = engUnitsOf(P).map(u => u.kind);
+  return nextStation(P, env) != null && env && env.wing ? 'wing' : !K.includes('nose') ? 'nose' : !centreTaken(P, 'pylonBody') ? 'pylonBody' : null;
+}
+// (a single pylon stands on the centreline: one of them per kind, a second would stand in the first)
+const centreTaken = (P, kind) => engUnitsOf(P).some(u => u.kind === kind && !u.mirror);
+// why a kind cannot be picked for unit i (null = it can): one engine per end of the body, one on the fin
+function kindWhyNot(P, i, kind, env) {
+  if (['nose', 'back', 'fin'].includes(kind) && engUnitsOf(P).some((u, k) => k !== i && u.kind === kind)) return 'there is already one';
+  if (kind === 'fin' && env && env.fin === false) return 'the engine needs one fin on the centreline';
+  if (kind === 'back' && env && env.aft === false) return 'the body must end at the aft bulkhead (Rod & pod, or twin booms)';
+  if ((kind === 'wing' || kind === 'pylonWing') && env && env.wing === false) return 'no wing';
+  return null;
+}
+function unitAdd(P, env, pod, kind) {
+  const n = engUnitsOf(P).length;
+  if (n >= ENG_UNITS_MAX) return -1;
+  kind = kind || nextUnitKind(P, env);
+  if (!kind) return -2;
+  unitsMake(P);
+  for (const k of unitKeys(P, n)) delete P[k];                              // (keys a dropped unit left)
+  const rows = kindRows(kind, P, env);
+  P[unitKey(n, 'kind')] = UNIT_KINDS.indexOf(kind); P[unitKey(n, 'mirror')] = kindMirror(kind)[0] ? 1 : 0;
+  P[unitKey(n, 'stack')] = UNIT_STACKS.indexOf(kindStart(kind)); P[unitKey(n, 'count')] = 1;
+  for (const r in rows) P[unitKey(n, r)] = rows[r];
+  P.engMount = freeMount(P);
+  seedLook(P, n, pod);
+  return n;
+}
+function unitDuplicate(P, i, env) {
+  const L = engUnitsOf(P), n = L.length;
+  if (n >= ENG_UNITS_MAX || !L[i]) return -1;
+  const at = nextStation(P, env);
+  // (the copy of an engine with one place only - an end of the body, the fin, a centreline pylon - stands on the fuselage's
+  // pylon, or, that one taken, as a pair on the wing's)
+  const one = !L[i].mirror, pair = one ? ['nose', 'back', 'fin', 'pylonBody', 'pylonWing'].includes(L[i].kind) && centreTaken(P, 'pylonBody') : L[i].kind === 'pylonBody';
+  if ((pair || (!one && L[i].at)) && at == null) return -2;                  // (no room left on the wing)
+  unitsMake(P);
+  for (const k of unitKeys(P, n)) delete P[k];
+  for (const k of unitKeys(P, i)) P[unitKey(n, UNIT_KEY_RE.exec(k)[2])] = P[k];
+  if (L[i].mirror && L[i].at && at != null) { P[unitKey(n, 'count')] = 1; P[unitKey(n, 'engNacAt')] = at; }
+  if (pair || (one && L[i].kind !== 'wing')) {
+    const to = pair ? 'pylonWing' : 'pylonBody';
+    P[unitKey(n, 'kind')] = UNIT_KINDS.indexOf(to); P[unitKey(n, 'mirror')] = pair ? 1 : 0; P[unitKey(n, 'count')] = 1;
+    if (!pair) P[unitKey(n, 'stack')] = UNIT_STACKS.indexOf(kindStart(to));
+    const rows = kindRows(to, P, env); for (const r in rows) P[unitKey(n, r)] = rows[r];
+    if (pair) P[unitKey(n, 'engNacAt')] = at;
+  }
+  P.engMount = freeMount(P);
+  return n;
+}
+function unitRemove(P, i) {
+  const n = engUnitsOf(P).length;
+  if (n < 2 || !(i >= 0 && i < n)) return false;
+  unitsMake(P);
+  // (Engine 1 going: the next one becomes Engine 1, and Engine 1's look is the shared rows)
+  if (i === 0 && unitOwns(P, 1)) for (const row of unitLook()) { const v = P[unitKey(1, row)]; if (v === null) delete P[row]; else if (v !== undefined) P[row] = v; }
+  for (let k = i; k < n; k++) {
+    for (const q of unitKeys(P, k)) delete P[q];
+    if (k + 1 < n) for (const q of unitKeys(P, k + 1)) P[unitKey(k, UNIT_KEY_RE.exec(q)[2])] = P[q];
+  }
+  for (const row of ['own'].concat(unitLook())) delete P[unitKey(0, row)];
+  P.engMount = freeMount(P);
+  return true;
+}
+// one of the head choices set: kind / mirror / stack / count. A new kind brings its own starting placement
+function unitSet(P, i, what, v, env, pod) {
+  unitsMake(P);
+  if (what === 'kind') {
+    const was = engUnitsOf(P)[i], rows = kindRows(v, P, env, i);
+    P[unitKey(i, 'kind')] = UNIT_KINDS.indexOf(v); P[unitKey(i, 'count')] = 1;
+    const st = kindStacks(v), mi = kindMirror(v);
+    if (!st.includes(was.stack) || was.stack === kindStart(was.kind)) P[unitKey(i, 'stack')] = UNIT_STACKS.indexOf(kindStart(v));
+    if (!mi.includes(was.mirror)) P[unitKey(i, 'mirror')] = mi[0] ? 1 : 0;
+    for (const r in rows) P[unitKey(i, r)] = rows[r];
+    P.engMount = freeMount(P);
+    if (i > 0 && unitOffBody(engUnitsOf(P)[i]) !== unitOffBody(was)) { unitOwn(P, i, false); seedLook(P, i, pod); }
+  } else P[unitKey(i, what)] = what === 'stack' ? UNIT_STACKS.indexOf(v) : what === 'mirror' ? (v ? 1 : 0) : Math.max(1, Math.min(5, Math.round(+v || 1)));
+  const U = engUnitsOf(P)[i], turned = what === 'stack' || what === 'kind';
+  if (turned && U.stack !== 'push' && U.kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
+    // (and behind the disc of an engine on the back of the body, whose plane it would share)
+    const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + (engUnitsOf(P).some(u => u.kind === 'back') ? 0.50 : 0.15))) / 100;
+    if (!(+P[unitKey(i, 'engPylonAft')] >= need)) P[unitKey(i, 'engPylonAft')] = need;
+  }
+  if (turned && U.stack !== 'pull' && env && env.boom > 0 && U.kind === 'wing') {
+    const x = (env.boom + (env.R || 0.9) + UNIT_GAP) / (env.semi || 5);
+    if (!(+P[unitKey(i, 'engNacAt')] >= x)) P[unitKey(i, 'engNacAt')] = Math.min(0.9, Math.ceil(100 * x) / 100);
+  }
+  if (what === 'count' && +v > 1) {                                          // (the side's engines spaced from the disc, within the wing)
+    const E = env || {}, a = +P[unitKey(i, 'engNacAt')] || 0.35;
+    P[unitKey(i, 'engNacAt2')] = Math.min(0.9, Math.round(100 * (a + (v - 1) * (2 * (E.R || 0.9) + UNIT_GAP) / (E.semi || 5))) / 100);
+  }
+  P.engMount = freeMount(P);
   return P;
 }
 
@@ -1644,6 +1864,10 @@ function wearWrites(Q, u, kind, pod) {
 }
 // a unit's rows as a part of the column: the cowl part's table entry under the unit's key (editor.js emitPart)
 const unitPart = p => Object.assign({}, partByKey.cowl, { key: p.key, name: p.name, ofUnit: p.unit, panel: null });
+// ...and its tuning rows (E2, section 7): the placement rows, the same widgets, each shown by its own `when` on the unit's mount
+const UNIT_TUNING = ['engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair',
+                     'engPylonTube', 'engSparMount', 'engFinAt', 'engFinFwd', 'engBlockZ', 'engBlockY', 'engTilt'];
+const unitTuning = p => ({ key: p.key, name: p.name, parent: 'power', layer: 'eng', ofUnit: p.unit || 0, groups: [['7 · tuning', UNIT_TUNING]] });
 
 let unitSig = '';
 function refreshUnitParts(P) {
@@ -1677,7 +1901,9 @@ const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
               engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts,
               unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, UNIT_KEY_RE,
-              WEAR_KINDS, wearKind, wearWrites, unitOffBody };
+              WEAR_KINDS, wearKind, wearWrites, unitOffBody,
+              UNIT_KINDS, UNIT_STACKS, UNIT_PLACE, UNIT_PLACE_SET, unitsFree, kindMirror, kindStacks, kindWhyNot, freeMount, unitsOnWing,
+              unitsMake, unitRowsP, unitsClear, unitsReconcile, nextStation, unitAdd, unitDuplicate, unitRemove, unitSet, unitTuning };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.CAGE_PARTS = API;

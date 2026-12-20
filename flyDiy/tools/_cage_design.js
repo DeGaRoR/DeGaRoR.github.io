@@ -1632,7 +1632,7 @@ const DESIGN_ROWS = [
   { key: 'engMount', label: 'Engine mount', kind: 'discriminator',
     group: 'propulsion', status: 'live', twin: ['engMount'],
     // G2790: a layout (4 / 5 / 6) is the Engines row's; no mount tile is lit
-    read: P => Math.round(P.engMount) === 1 ? 'pusher'
+    read: P => +P.engFree ? null : Math.round(P.engMount) === 1 ? 'pusher'     // (ENGUNITS E2: engines placed one by one: custom)
              : Math.round(P.engMount) === 2 ? 'wingTop'
              : Math.round(P.engMount) === 8 ? 'fin'
              : Math.round(P.engMount) >= 4 ? null : 'nose',
@@ -1715,7 +1715,7 @@ const DESIGN_ROWS = [
   { key: 'engCount', label: 'Engines', kind: 'discriminator',
     group: 'propulsion', status: 'live', twin: ['engMount'],
     help: 'count and placement are one choice — a twin puts them on the wing',
-    read: P => ({ 3: 2, 4: 'pushPull', 5: 3, 6: 4, 7: 'tandem' })[Math.round(P.engMount)] || 1,
+    read: P => +P.engFree ? null : ({ 3: 2, 4: 'pushPull', 5: 3, 6: 4, 7: 'tandem' })[Math.round(P.engMount)] || 1,
     options: [
       // one engine: back to the nose unless a single mount is already chosen
       // ...AND THE COUNT DECIDES THE NOSE TOO, because a pair on the wing
