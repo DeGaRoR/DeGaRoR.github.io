@@ -5393,6 +5393,7 @@
   // recorder's 'diverged' event says what broke (endFlight). One pass over the nodes a frame; FLYDIY_NANGUARD_OFF: the old page
   const POSE_MAX = 1e7;
   const poseLast = { t: null, v: null };              // the last sound frame of the flight: its time, the CG's speed (the recorder's line)
+  let poseHeld = false;                               // this frame's pose is the held one (poseModel): the cabin's switch holds with it
   function poseSound() {
     const p = sim && sim.p;
     if (!p || window.FLYDIY_NANGUARD_OFF) return true;
@@ -5406,7 +5407,8 @@
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
-    if (!poseSound()) return;                           // POSE-HOLD
+    poseHeld = !poseSound();
+    if (poseHeld) return;                               // POSE-HOLD
     if (!inGarage && !model.restBaked) restBake();      // G2750: the first flight frame, before its pose writes
     // G179: THE POSE IS PINNED TO THE STRUCTURE. `cg` here is sim.bodyOrigin()
     // — the firewall ring, the datum the axes are already taken from — not
@@ -22283,7 +22285,7 @@
     // (PHONE-LIGHT, WS-391: not on the phone's test flight - its cabin has no dials to picture, and the simple one wears the dials' program, dropped there)
     if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
     const D = inGarage ? null : dmgNow();
-    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef);
+    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
   }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches

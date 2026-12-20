@@ -400,8 +400,9 @@
     m.cabinFar = F; S.last = F && F.info;
   }
 
-  // after the eye is placed, before the render: full = the cockpit view; D, def, toDef: the damage (hurt(), above)
-  function frame(THREE, m, full, inShed, D, def, toDef) {
+  // after the eye is placed, before the render: full = the cockpit view; D, def, toDef: the damage (hurt(), above). held: the solver broke
+  // down and the aeroplane stands at its last sound pose - its damage is not numbers then, so the cabin keeps the answer it had too
+  function frame(THREE, m, full, inShed, D, def, toDef, held) {
     if (!m || !m.grp) return;
     let F = m.cabinFar;
     const want = (S.force || S.mode) === 'simple';
@@ -410,7 +411,7 @@
       ready(THREE, m); F = m.cabinFar;
     }
     if (!F) return;
-    if (!inShed && hurt(F, D, def, toDef)) full = true;
+    if (!inShed && (held ? F.hurt : hurt(F, D, def, toDef))) full = true;
     if (F.warm < WARM && !inShed) { F.warm++; full = true; }
     show(F, want && !full && !inShed);
     if (F.simple && F.moving.length) F.poses += poseCtl(F.far[0].geometry, F.moving);
