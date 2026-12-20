@@ -322741,3 +322741,14 @@ The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault fo
 - Claimed green by claude/ready/reds-41-1 (48e96d5d6): ASSETS, PROGRAMS, HULLWARM, SHADOWSKY, NODUMMY, PODEDITOR, STRIPWORKER, RWYTREES (five shards now), REFBLOCK, SCENES, PARTS, POSTFX, FRAMES, LIGHT, GARAGETAPS, TREEHIT, HOTHIGH. Each changed row has its reason in its file; no limit moved.
 - In the game: the textured ground's program is the drawn one from the build on (WS-378, splat_ground.js, render_world.js); the phone field's materials come from MATLIB, same parameters; ?scene=dock berths 0.76 m off the float (was 0.60), clear of its mooring ball; the stock Chinook drops two rows nothing read.
 - Still red on that branch as on the live version: ARCHETYPES, ENGCONFIG.
+## ROCK-DARK-2: NO DARK PATCHES UNDER THE FAR AND THE STRIP STONES (20 Dec 2026, World · rocks & ground; WS-341, R1)
+
+The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches we need to fix for the rocks ... a blended color, a much lighter color, and much less regular borders of the shape ... this same issue happens around the strips ... the size is not matching well." Then, 20 Dec, shown these marks on the live page (the far stones on the hill, the stones beside strip w3, midday): "the stones look good I think, good for now."
+
+- On top of ROCK-TONE-1 (the stones' own 0.9).
+- The far stones (rock_map.js, the ground's read in render_world.js): each was its own near-black picture at full strength, one in eight, 2.8 x too wide, so clusters ran into blots. Now a soft mark with a broken edge, the ground's own brightness x0.85, 0.8 of the way (uRockTone): 12 % darker at most. One stone in two (rockFarK), 1.4 x wider. The far bushes are mixed as before. WORLD.ground.rockMap().tone({ keep, mix }) changes both live.
+- The strip stones' shade (rockPartsOf, standRocks): was a round black disc at 0.5. Now the stone's own outline at the ground, turned with it, 12 % at most; shades over one another share it.
+- GATE ROCKDARK (new): both marks at most 15 % under the ground round them, each strip shade on its own stone, four planted faults seen.
+- Row changed, its reason in the file: ROCKMAP 2 reads the thinning in force (2), was the mix's 8.
+- ROCKMAP 5 (a stopwatch, limit 1.5 ms): 1.66 ms here, 1.55 and 1.63 on master 87f68efbb, red on both; FAR-PLAN-1 brings it under.
+- No frame time measured. The ground reads the same one map as before plus a few sums; the strip shades keep their one mesh a cell.
