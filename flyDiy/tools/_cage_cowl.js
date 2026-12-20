@@ -1514,6 +1514,13 @@ function nacelleOfEngine(P) {
              cowlLen: Math.abs(e.z1 - e.z0) + NAC_MARGIN_L };
   } catch (err) { return null; }
 }
+// the rows of a cowl that fits the body's end `f` and keeps the front end Engine 1's nacelle has (its half-width and half-height
+// at the propeller, over the body's); FITTED: the ones the last build drew, by engine (_cage_parts.js unitOwn starts from them)
+let FITTED = {};
+function bodyFit(P, f) {
+  const NE = Math.round(+P.fitNose || 0) ? nacelleOfEngine(P) : null, k = (a, t, h) => Math.max(0.35, Math.min(1, (a * (+t || 1)) / Math.max(0.05, h)));
+  return { fitNose: 1, cw_aftMode: 0, cw_inletOn: 0, cw_taperW: k(NE ? NE.aftW : +P.cw_aftW || f.halfW, P.cw_taperW, f.halfW), cw_taperH: k(NE ? NE.aftH : +P.cw_aftH || f.halfH, P.cw_taperH, f.halfH) };
+}
 function cowlPlace(ctx, again) {
   if (CW.__eyeDet0 != null) { CW.P.detail = CW.__eyeDet0; CW.__eyeDet0 = null; }   // G3713: a thrown build's dial
   const { scene, mesh, P, stat } = ctx;
@@ -1794,6 +1801,21 @@ function cowlPlace(ctx, again) {
     // what the fit decided goes back on the unit's own rows, as syncFitted puts Engine 1's on the panel
     for (const row of PTU.unitLook()) if (PU[row] !== read[row] && PU[row] != null) P[PTU.unitKey(i, row)] = PU[row];
   }
+  // AN ENGINE ON THE BODY, IDENTICAL TO ONE OFF IT (20 Dec: a nose engine added to a wing twin): the nacelle's shell scaled to
+  // the body's end was a tunnel with the propeller inside it. It wears Engine 1's cowl FITTED to the body: the firewall's
+  // section, no tail cone, its front end the size Engine 1's is. A free list's alone: a preset's first engine is the nose's
+  const bodyShells = {};
+  FITTED = {};
+  if (!lone && PTU.unitsFree(P) && units[0].face.synthetic) for (const u of units) {
+    if (u.face.synthetic || lookOf(u) || bodyShells[u.look]) continue;
+    const fit = bodyFit(P, u.face), was = Object.assign({}, CW.P);
+    FITTED[u.look] = fit;
+    try { bodyShells[u.look] = shell(Object.assign({}, P, fit), u, u.look); }
+    finally {
+      for (const k of Object.keys(CW.P)) if (!(k in was)) delete CW.P[k];
+      Object.assign(CW.P, was); CW.__eyeDet0 = null;
+    }
+  }
   const lead = lone ? Object.values(ownShells).find(Boolean) : shell(P, units[0], 0);
   if (!lead) return null;                  // (the unit that owns a cowl is not drawn on this body)
   const { cowl, M, aps, face, mode, forEng, markScoop, XRAY, ring } = lead;
@@ -1821,10 +1843,11 @@ function cowlPlace(ctx, again) {
   units.forEach((u, k) => {
     const f = u.face;
     // E1: a unit with its own look wears its own shell (the pair's second side a clone of it), or none if its cowl is off
-    const lk = lookOf(u), own = lk && lk in ownShells ? ownShells[lk] : undefined;
+    const lk = lookOf(u), own = lk && lk in ownShells ? ownShells[lk] : bodyShells[u.look] || undefined;
     if (own === null || (lone && !own)) { unitK.push({ aft: !!u.aft, k: 1, bare: 1 }); return; }
     const c = own ? (own.used ? own.cowl.clone() : own.cowl) : k === 0 ? cowl : cowl.clone();
-    if (own) { own.used = 1; c.name = 'edCowlU' + lk; }      // (named: a click on it, and its highlight, are that engine's)
+    if (own) { own.used = 1; if (lk) c.name = 'edCowlU' + lk; }      // (named: a click on it, and its highlight, are that engine's)
+    c.userData.engLook = lk && own ? 0 : u.look || 0;                // (a shared shell: the engine it stands on, from 0)
     shells.push(c); unitK.push(Object.assign({ aft: !!u.aft, k: 1 }, own && own.open ? { own: own.open } : {}));
     // ENGINE-COOLING 3 (the user 12 Nov: "this pusher-puller inline should allow for a scoop on the aft engine as
     // well"): the aft cowl is the nose cowl turned round, so a scoop facing the flight on the nose faces the rear
@@ -1964,5 +1987,5 @@ PAGE.post = ctx => {
 
 // the engine layer reads the same nose face (G29) — one description of
 // where the firewall is, not two
-window.CAGE_NOSE = { noseFace, engineFaces };
+window.CAGE_NOSE = { noseFace, engineFaces, fitted: i => FITTED[i] || null };
 })();

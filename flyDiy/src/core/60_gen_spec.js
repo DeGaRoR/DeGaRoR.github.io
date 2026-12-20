@@ -4259,6 +4259,9 @@ const GEN_RULES = {
   mountRing: 0.40, mountCgGap: 0.10, mountFw: 0.10,
   mountTubeA: { heavy: 9.45e-5, light: 5.96e-5 }, mountTubeHeavy: 120,
   mountIsoA: 9.70e-5, mountCaseA: 4.0e-3,
+  //   mountTubeG  a nose engine on an aeroplane with several: each bearer holds this many times the engine's weight (the
+  //               worst one carries 2.7 of them as a DC-3 settles on its wheels)
+  mountTubeG: 10,
   // WING STIFFNESS CORRECTION (2026-08-11, GATE FLEX). The wing class is x19
   // softer than the structure the MASS MODEL already pays for: lin.wing
   // 0.62 kg/m over rho 7850 is 0.79 cm2 of cap, and E*A/L at a 1.7 m bay is

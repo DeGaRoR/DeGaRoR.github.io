@@ -365,8 +365,8 @@ function make(THREE) {
     // the compass's heading, north -z (AVIONICS-PFD-LAND 7 Nov: the nav angle, 0 = +x, plus 90 - the strips' numbers, the
     // PFD's heading arc, the HUD and the flight recorder; the DG and compass cards read the nav angle raw, 90 deg off them)
     raw.hdg = (navDeg(o.hdg || 0) + 90) % 360;
-    // ENGUNITS E3: the engine dials read the selector's engine (the switch row's engSel, above four engines only; else engine 1)
-    const kE = sim.eng && sim.eng.length > 4 ? clamp(Math.round(+CK.sw.engSel || 0), 0, sim.eng.length - 1) : 0, iE = sim.eng && sim.eng.length > 4 && CK.engOrder && CK.engOrder[kE] != null ? CK.engOrder[kE] : kE, EG = iE ? sim.eng[iE] : E;
+    // ENGUNITS E3: the engine dials read the selector's engine (the switch row's engSel, above four engines only; else engine 1, the one the list and the levers call so)
+    const kE = sim.eng && sim.eng.length > 4 ? clamp(Math.round(+CK.sw.engSel || 0), 0, sim.eng.length - 1) : 0, iE = sim.eng && sim.eng.length > 1 && CK.engOrder && CK.engOrder[kE] != null ? CK.engOrder[kE] : kE, EG = iE ? sim.eng[iE] : E;
     raw.rpmEng = (o.rpmEng && o.rpmEng[iE]) || 0;
     raw.nz = o.nz != null ? o.nz : 1; raw.nzMax = o.nzMax != null ? o.nzMax : 1; raw.nzMin = o.nzMin != null ? o.nzMin : 1;
     raw.oilP = EG.running ? 62 * PSI * Math.min(1, 0.5 + 0.5 * raw.rpmEng / 2000) : 0;

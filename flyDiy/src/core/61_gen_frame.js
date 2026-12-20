@@ -1088,6 +1088,19 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       const W = { noMass: true };
       const tubeA = engDryM > (R.mountTubeHeavy ?? 120) ? (R.mountTubeA ? R.mountTubeA.heavy : 9.45e-5) : (R.mountTubeA ? R.mountTubeA.light : 5.96e-5);
       const CASE = Object.assign({ A: R.mountCaseA ?? 4e-3 }, W), ISO = Object.assign({ A: R.mountIsoA ?? 9.7e-5, iso: true }, W), TUBE = Object.assign({ A: tubeA }, W);
+      // (ENGUNITS: A NOSE ENGINE BESIDE OTHERS. The 172's tube stood under a 750 kg radial on an airliner's nose, its bearers 1.6-2.3 m
+      // long: 22 kN on a tube that kinks at 4.1 as the aeroplane settled on its wheels, on the preset "Three" as on an engine
+      // added by hand. Each bearer there holds GEN_RULES.mountTubeG times the engine's weight at ITS length, in Euler's load
+      // (30_solver dmgMember's own) and in its material's: a short tube under a light engine keeps its section, to the bit. The
+      // isolators likewise. A LONE nose engine keeps the mount it had: those aeroplanes do not move)
+      const needN = EAT.length > 1 ? (R.mountTubeG || 0) * 9.81 * (engDryM + S.prop.mass) : 0, phT = GEN_MATERIALS.tubeFabric.phys, crT = GEN_CRASH.tubeFabric || {};
+      const aYield = needN > 0 && crT.cy > 0 ? needN / crT.cy : 0;
+      const tubeFor = (c, f) => {
+        if (!(needN > 0)) return TUBE;
+        const L = Math.hypot(P[c][0] - P[f][0], P[c][1] - P[f][1], P[c][2] - P[f][2]);
+        return Object.assign({}, TUBE, { A: Math.max(tubeA, aYield, Math.sqrt(8 * needN * L * L / (Math.PI * phT.E * GEN_CRASH_TUBE_DT))) });
+      };
+      if (aYield > ISO.A) ISO.A = aYield;
       // the case (rigid), the isolators, the bearers, the ring's sides
       B(EL, ER, 'fus', false, 'inner', true, CASE); B(CG, EL, 'fus', false, 'inner', true, CASE); B(CG, ER, 'fus', false, 'inner', true, CASE);
       for (const q of MRING) B(q, CG, 'fus', false, 'inner', true, ISO);
@@ -1100,7 +1113,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // the cups add under 7 % once each cup stands on three, and are not built: their weight is the cups')
       for (const [c, f] of [[RTL, F[0].TL], [RTL, F[0].BL], [RTL, F[0].TR], [RTR, F[0].TR], [RTR, F[0].BR], [RTR, F[0].TL],
                             [RBL, F[0].BL], [RBL, F[0].BR], [RBL, F[0].TL], [RBR, F[0].BR], [RBR, F[0].BL], [RBR, F[0].TR]])
-        B(c, f, 'fus', false, null, true, TUBE);
+        B(c, f, 'fus', false, null, true, tubeFor(c, f));
       pt(CG, engDryM);
       pt(EL, 0.5 * S.prop.mass);
       pt(ER, 0.5 * S.prop.mass);

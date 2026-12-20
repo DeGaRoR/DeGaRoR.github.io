@@ -1555,7 +1555,7 @@ const ENGINES_MAX = 20;
 const UNIT_KINDS = ['nose', 'back', 'pylonBody', 'pylonWing', 'wing', 'fin'];
 const UNIT_PLACE = ['engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engSparMount', 'engBlockZ', 'engBlockY',
                     'engPylonH', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair', 'engPylonTube',
-                    'engFinAt', 'engFinFwd', 'engTilt'];
+                    'engFinAt', 'engFinFwd', 'engTilt', 'engY'];
 const UNIT_PLACE_SET = new Set(UNIT_PLACE);
 const NODE_HEAD = ['kind', 'pair', 'push'];
 const unitsFree = P => !!(P && +P.engFree > 1);
@@ -1703,7 +1703,10 @@ const unitKeys = (P, i) => Object.keys(P).filter(k => { const m = UNIT_KEY_RE.ex
 function unitOwn(P, i, on) {
   if (!(i > 0)) return P;
   if (!on) { for (const k of unitKeys(P, i)) { const r = UNIT_KEY_RE.exec(k)[2]; if (!NODE_HEAD.includes(r) && !UNIT_PLACE_SET.has(r)) delete P[k]; } return P; }
-  const B = unitP(P, i);
+  // (an engine on the body that wore a nacelle's cowl: the one drawn was fitted to the body, _cage_cowl.js bodyFit)
+  const N = engNodes(P), CN = typeof window !== 'undefined' && window.CAGE_NOSE;
+  const F = CN && CN.fitted && N[i] && !unitOffBody(N[i]) && unitOffBody(N[copyOf(P, i)]) ? CN.fitted(i) : null;
+  const B = F ? Object.assign({}, unitP(P, i), F) : unitP(P, i);
   for (const row of unitLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = B[row] == null ? null : B[row];
   P[unitKey(i, 'own')] = 1;
   return P;
@@ -1796,6 +1799,9 @@ function kindWhyNot(P, i, kind, env) {
   if ((kind === 'wing' || kind === 'pylonWing') && env && env.wing === false) return 'no wing';
   return null;
 }
+// an engine on the nose stands on a flat front, the firewall: the presets write it (_cage_design.js engMount, noseFinish 0), and so
+// does an engine put there (an aerodynamic nose has no face to carry it, and it was listed and never drawn)
+const flatNose = P => { if (+P.noseFinish) P.noseFinish = 0; };
 // ADD AN ENGINE: its own mounting point, at the end of the list; on the wing it is two, a side each. The answer is the new
 // engine's index, or -1 (no more engines), -2 (no room)
 function unitAdd(P, env, pod, kind) {
@@ -1808,6 +1814,7 @@ function unitAdd(P, env, pod, kind) {
   L.push({ kind, pair: 0, push: kindStart(kind) === 'push', place, look: null });
   if (both) L.push({ kind, pair: 1, place: {}, look: null });
   listWrite(P, L);
+  if (kind === 'nose') flatNose(P);
   seedLook(P, n, pod);
   return n;
 }
@@ -1846,6 +1853,7 @@ function unitSet(P, i, what, v, env, pod) {
   listWrite(P, L);
   const U = engUnitsOf(P).find(u => u.n === l), turned = what !== 'mirror';
   if (what === 'kind' && l > 0 && unitOffBody(U) !== unitOffBody(was)) { unitOwn(P, l, false); seedLook(P, l, pod); }
+  if (what === 'kind' && v === 'nose') flatNose(P);
   if (turned && U.stack !== 'push' && U.kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
     // (and behind the disc of an engine on the back of the body, whose plane it would share)
     const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + (engUnitsOf(P).some(u => u.kind === 'back') ? 0.50 : 0.15))) / 100;
@@ -1885,7 +1893,7 @@ function wearWrites(Q, u, kind, pod) {
 // None of them claims a row: an engine's cowl shows the cowl part's rows, the same widgets, scoped to it (_cage_ui.js setUnit)
 const unitPart = p => Object.assign({}, partByKey.cowl, { key: p.key, name: p.name, ofUnit: p.unit, panel: null });
 const UNIT_TUNING = ['engNacAt', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair',
-                     'engPylonTube', 'engSparMount', 'engFinAt', 'engFinFwd', 'engBlockZ', 'engBlockY', 'engTilt'];
+                     'engPylonTube', 'engSparMount', 'engFinAt', 'engFinFwd', 'engBlockZ', 'engBlockY', 'engY', 'engTilt'];
 const unitTuning = p => ({ key: p.key, name: p.name, parent: 'power', layer: 'eng', ofUnit: p.unit || 0, groups: [['position', UNIT_TUNING]] });
 const unitPartKey = (i, what) => i > 0 ? (what || 'engine') + '#' + (i + 1) : what || 'engine';
 let unitSig = '';

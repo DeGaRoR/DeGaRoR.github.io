@@ -144,10 +144,11 @@
   const H = makeHistory({
     P: () => { const c = C(); return c && c.P; },
     view: k => k in VK(),
-    label: k => { const m = meta(k); return m && m.label ? m.label : k; },
+    // (eu<n>_<row>: engine n's own row, by its number and the row's words)
+    label: k => { const u = /^eu(\d+)_(.+)$/.exec(k), m = meta(u ? u[2] : k), w = m && m.label ? m.label : u ? u[2] : k; return u ? 'Engine ' + u[1] + ': ' + w : w; },
     fmt: (k, v) => {
       if (v === undefined || v === null) return '—';
-      const m = meta(k);
+      const m = meta(k.replace(/^eu\d+_/, ''));
       if (m && Array.isArray(m.names) && typeof v === 'number') { const off = Number.isInteger(m.lo) && m.lo < 0 ? m.lo : 0; const n = m.names[v - off]; if (n != null) return String(n); }
       if (typeof v === 'number') return num(v);
       if (typeof v === 'boolean') return v ? 'on' : 'off';
@@ -186,7 +187,7 @@
   document.addEventListener('pointerdown', arm, true);
   document.addEventListener('keydown', arm, true);
   document.addEventListener('focusin', arm, true);
-  document.addEventListener('change', e => { if (editing() && !ours(e.target)) later(null); }, true);
+  document.addEventListener('change', e => { if (editing() && !ours(e.target)) later((e.target.dataset && e.target.dataset.edit) || null); }, true);
   document.addEventListener('click', e => {
     if (!editing() || ours(e.target)) return;
     const b = e.target && e.target.closest && e.target.closest('button');

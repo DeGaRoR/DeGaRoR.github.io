@@ -673,20 +673,22 @@ function editorInit(api) {
         if (el && el.nodeType) d.appendChild(el); else { const v = document.createElement('span'); v.className = 'edUV'; v.textContent = el; d.appendChild(v); }
         box.appendChild(d); return d; };
       const note = t => { const d = document.createElement('div'); d.className = 'refNote'; d.textContent = t; box.appendChild(d); };
-      const list = (id, opts, val, on) => { const q = document.createElement('select'); q.id = id;
+      // (`data-edit`: the words the edit history names it by)
+      const wide = d => { d.classList.add('wide'); return d; };
+      const list = (id, opts, val, on, words) => { const q = document.createElement('select'); q.id = id; if (words) q.dataset.edit = words;
         for (const [v, t, why] of opts) { const o = document.createElement('option'); o.value = v; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; q.appendChild(o); }
         q.value = val; if (on) q.onchange = () => on(q.value); return q; };
-      const sw = (id, on, f) => { const q = document.createElement('input'); q.type = 'checkbox'; q.id = id; q.checked = !!on; q.onchange = () => f(q.checked); return q; };
+      const sw = (id, on, f, words) => { const q = document.createElement('input'); q.type = 'checkbox'; q.dataset.edit = p.name + ': ' + words; q.id = id; q.checked = !!on; q.onchange = () => f(q.checked); return q; };
       const btn = (id, t, f, off) => { const q = document.createElement('button'); q.type = 'button'; q.id = id; q.className = 'edUnitBtn'; q.textContent = t; q.disabled = !!off; if (off) q.title = off; q.onclick = f; return q; };
       const where = k => N[k].pair === 1 ? 'the other side of Engine ' + k : N[k].pair === 2 ? 'behind Engine ' + (N[k].lead + 1) : KIND[N[k].kind];
       const one = 'Engine ' + (PT.copyOf(P, i) + 1);
 
       if (p.key === 'power') {
         N.forEach((q, k) => { const b2 = btn('edEng' + (k + 1), 'Engine ' + (k + 1), () => select(keyOf(k))); line(where(k), b2); });
-        const kinds = () => { const en = E(); return PT.UNIT_KINDS.map(k => [k, KIND[k] + (k === 'wing' ? ' (adds two, one each side)' : ''), PT.kindWhyNot(P, -1, k, en)]); };
+        const kinds = () => { const en = E(); return PT.UNIT_KINDS.map(k => [k, KIND[k] + (k === 'wing' ? ' (adds two, one each side)' : k === 'nose' && +P.noseFinish ? ' (its front becomes flat, to carry it)' : ''), PT.kindWhyNot(P, -1, k, en)]); };
         const at = list('edUnitAt', kinds(), PT.nextUnitKind(P, E()) || 'wing');
         at.onfocus = () => { const v = at.value; kinds().forEach(([, t, why], n) => { const o = at.options[n]; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; }); at.value = v; };
-        line('mounting point of a new one', at);
+        wide(line('mounting point of a new one', at));
         const acts = document.createElement('div'); acts.className = 'edUnitAct';
         const no = () => { const why = PT.kindWhyNot(P, -1, at.value, E()); if (why) msg.textContent = 'Not there: ' + why + '.'; return !!why; };
         acts.appendChild(
@@ -697,9 +699,11 @@ function editorInit(api) {
       if (!e) return null;
       // COWL n: what it is, over the cowl's own rows (which follow, scoped to this engine)
       if (p.what === 'cowl') {
-        const Q = PT.unitP(P, i), K = PT.WEAR_KINDS.filter(([v]) => v === 'none' || v === 'cowl' || PT.unitOffBody(e));
-        line('cowl', list('edUnitWear', K.map(([v, t]) => [v, t]), PT.wearKind(Q, e), v => edit(() => { const w = PT.wearWrites(PT.unitP(P, i), e, v, pod);
-          for (const k in w) P[PT.unitKey(i, k)] = w[k]; })));
+        // (off the body it can close into a nacelle; on or off is the row below)
+        const Q = PT.unitP(P, i), K = PT.WEAR_KINDS.filter(([v]) => v !== 'none');
+        if (!PT.unitOffBody(e) || !+Q.cowlOn) return null;
+        wide(line('shape', list('edUnitWear', K.map(([v, t]) => [v, t]), PT.wearKind(Q, e), v => edit(() => { const w = PT.wearWrites(PT.unitP(P, i), e, v, pod);
+          for (const k in w) P[PT.unitKey(i, k)] = w[k]; }), p.name + ': its shape')));
         return box;
       }
       if (p.what === 'prop') { line('propeller', 'same as Engine 1'); note('An aeroplane flies one propeller for now: change it on Propeller 1 and every engine has it.'); return box; }
@@ -707,18 +711,18 @@ function editorInit(api) {
       if (e.pair) line('mounting point', where(i));
       else {
         const kinds = () => { const en = E(); return PT.UNIT_KINDS.map(k => [k, KIND[k] + (k === 'wing' ? ' (one each side)' : ''), k === e.kind ? null : PT.kindWhyNot(P, i, k, en)]); };
-        const at = list('edUnitKind', kinds(), e.kind, v => edit(() => PT.unitSet(P, i, 'kind', v, E(), pod), i));
+        const at = list('edUnitKind', kinds(), e.kind, v => edit(() => PT.unitSet(P, i, 'kind', v, E(), pod), i), p.name + ': mounting point');
         at.onfocus = () => kinds().forEach(([, t, why], n) => { const o = at.options[n]; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; });
-        line('mounting point', at);
+        wide(line('mounting point', at));
         const st = PT.kindStacks(e.kind), both = e.unit.stack === 'both', side = e.unit.mirror;
-        if (PT.kindMirror(e.kind).length > 1) line('one on each side', sw('edUnitMirror', side, v => edit(() => PT.unitSet(P, i, 'mirror', v, E(), pod), i)));
-        if (st.length > 1 && !both) line('pushes', sw('edUnitPush', e.push, v => edit(() => PT.unitSet(P, i, 'push', v, E(), pod), i)));
-        if (st.includes('both')) line(side ? 'a second one behind each, pushing' : 'a second one behind it, pushing', sw('edUnitBehind', both, v => edit(() => PT.unitSet(P, i, 'behind', v, E(), pod), i)));
+        if (PT.kindMirror(e.kind).length > 1) line('one on each side', sw('edUnitMirror', side, v => edit(() => PT.unitSet(P, i, 'mirror', v, E(), pod), i), 'one on each side'));
+        if (st.length > 1 && !both) line('pushes', sw('edUnitPush', e.push, v => edit(() => PT.unitSet(P, i, 'push', v, E(), pod), i), 'pushes'));
+        if (st.includes('both')) line(side ? 'a second one behind each, pushing' : 'a second one behind it, pushing', sw('edUnitBehind', both, v => edit(() => PT.unitSet(P, i, 'behind', v, E(), pod), i), 'a second one behind'));
       }
       if (e.pair) note(e.pair === 1 ? 'Wing engines stand in pairs: it moves with Engine ' + (e.lead + 1) + '.' : 'It moves with Engine ' + (e.lead + 1) + '.');
       if (i) {
         const own = PT.unitOwns(P, i);
-        line('identical to ' + one, sw('edUnitSame', !own, v => edit(() => { PT.unitOwn(P, i, !v); })));
+        line('identical to ' + one, sw('edUnitSame', !own, v => edit(() => { PT.unitOwn(P, i, !v); }), 'identical to ' + one));
         if (own) { line('type of engine', 'same as Engine 1'); note('Every engine of an aeroplane is the same type for now: change it on Engine 1. Its cowl is its own.'); }
       }
       if (N.length > 1) { const L = e.rear ? N.filter(q => q.lead === e.lead && q.rear).length : N.filter(q => q.lead === e.lead).length;
@@ -946,11 +950,10 @@ function editorInit(api) {
         continue;
       }
       // ENGUNITS E2: Engine 1 has the same sections, over its rows
-      // (the Powerplant: the presets, then the engines; Engine 1: its mounting point, then its rows)
+      // (the Powerplant: the engines and "Add an engine", then the presets; Engine 1: its mounting point, then its rows)
       const el = p.head && !many && window[p.head] ? window[p.head].panel(p) : null;
-      if (el && p.key !== 'power') emitEls(p, 'mounting', [el], null, true);
+      if (el) emitEls(p, p.key === 'power' ? 'engines' : 'mounting', [el], null, true);
       emitPart(p);
-      if (el && p.key === 'power') emitEls(p, 'engines', [el], null, true);
     }
     if (!(DF && DF.renderTilesFor && DF.renderTilesFor(headHost, sel, tilesPlaced)))
       headHost.remove();
@@ -3378,11 +3381,12 @@ function editorInit(api) {
   // Wings assembly carries the wing's own rows since 'Wing panels' merged
   // into it; without this an unnamed wing mesh would land on the struts)
   // ENGUNITS E1: a further engine's own meshes answer to ITS part: 'edEng#k' is the k-th drawn engine (CAGE_ENG.units[k].list,
-  // the unit it is), 'edCowlU<i>' the cowl engine i + 1 has for itself. null = Engine 1's, or the aeroplane's shared ones
-  const unitPartOf = name => {
-    const m = /^ed(?:Eng#|(CowlU))(\d+)$/.exec(name || ''), E = window.CAGE_ENG;
-    const i = !m ? 0 : m[1] ? +m[2] : ((E && E.units && E.units[+m[2]]) || {}).eng || 0;
-    const own = m && m[1] ? PT.unitPartKey(i, 'cowl') : null;
+  // the unit it is) with its 'edProp#k' and 'edSpinner#k', 'edCowlU<i>' the cowl engine i + 1 has for itself, and a shared
+  // shell says which engine it stands on (userData.engLook). null = Engine 1's
+  const unitPartOf = (name, o) => {
+    const m = /^ed(?:(Eng|Prop|Spinner)#|(CowlU))(\d+)$/.exec(name || ''), E = window.CAGE_ENG, shell = !m && o && o.userData && o.userData.engLook;
+    const i = shell || (!m ? 0 : m[2] ? +m[3] : ((E && E.units && E.units[+m[3]]) || {}).eng || 0);
+    const own = shell || (m && m[2]) ? PT.unitPartKey(i, 'cowl') : m && m[1] !== 'Eng' ? PT.unitPartKey(i, 'prop') : null;
     return i > 0 && own && PT.partByKey[own] ? own : i > 0 && PT.partByKey[PT.unitPartKey(i)] ? PT.unitPartKey(i) : null;
   };
   const layerDefault = key => {
@@ -4426,9 +4430,8 @@ function editorInit(api) {
     // if no name on the way up maps to anything.
     const ownerOf = (o, layerRoot, def) => {
       for (let p = o; p && p !== layerRoot; p = p.parent) {
-        const n = p.name || '';
-        if (!n) continue;
-        const up = unitPartOf(n);
+        const n = p.name || '', up = unitPartOf(n, p);
+        if (!n && !up) continue;
         if (up) return up;
         for (const [re, key] of HIT_NAME) if (re.test(n)) return key;
       }

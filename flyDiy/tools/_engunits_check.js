@@ -278,6 +278,18 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   check(wsame.S.length === 2 && !wsame.S.some(x => x.name) && wown.S.length === 2 && wown.S[1].name === 'edCowlU1' && !wown.S[0].name && at(wown, 0) === at(wsame, 0) && at(wown, 1) !== at(wsame, 1) && wown.S[1].at[0] < 0,
     '7 a wing pair, Engine 2 (the right one) its own: its shell changes, the left one\'s does not move', say(wown) + ' WAS ' + say(wsame));
   check(four.S.length === 4 && four.S.map(x => x.name).join() === ',,edCowlU2,edCowlU2', '7 four on the wings, Engine 3 its own: Engine 4 is identical to it, 1 and 2 share Engine 1\'s', say(four));
+  // a nose engine added to a wing twin: Engine 1's cowl, fitted to the body (it was the nacelle scaled to the fuselage, a tunnel)
+  const tri = go({ engFree: 2, engMount: 0, noseFinish: 0, cowlOn: 1, fitNose: 0, cw_aftMode: 1, eu1_kind: 4, eu1_engNacAt: 0.45, eu2_kind: 4, eu2_pair: 1, eu3_kind: 0 });
+  { const long = x => x.at[5] - x.at[2], tall = x => x.at[4] - x.at[1];
+    check(tri.eng === 3 && tri.S.length === 3 && long(tri.S[2]) < 1.1 * long(tri.S[0]) && tall(tri.S[2]) < 2.5 && !tri.S[2].name, '7 a nose engine identical to a wing engine wears its cowl fitted to the body, no longer than the nacelle', say(tri)); }
+  // a heavy nose engine beside others: its mount in proportion (the 172's tube under an R-1830 kinked as the aeroplane settled)
+  { const C = require(path.join(T, 'flight_core.js')), raw = JSON.parse(fs.readFileSync(path.join(T, '..', 'builds', 'candidates', 'dc3_2026-10.json'), 'utf8'));
+    const sp = raw.spec || raw; PT.unitsMake(sp.cage); PT.unitAdd(sp.cage, 'nose', null);
+    const three = LB.loadBuild(raw).spec, lone = JSON.parse(JSON.stringify(three)); lone.engines = lone.engines.filter(e => e.mount === 'nose'); lone.cage.engFree = 0; lone.cage.engMount = 0;
+    const tube = s => { const d = C.buildGen(JSON.parse(JSON.stringify(s))), cup = i => /^MNT[TB]/.test(d.nodes[i].tag || ''), fw = i => /^S0/.test(d.nodes[i].tag || ''); return d.beams.filter(b => (cup(b.a) && fw(b.b)) || (cup(b.b) && fw(b.a))).map(b => b.A * 1e6); };
+    const a3 = tube(three), a1 = tube(lone);
+    check(a3.length === 12 && Math.min(...a3) > 150 && Math.max(...a3) > 300, '7 a heavy nose engine beside others stands on tubes that hold it at their length (mm2)', a3.map(Math.round).join());
+    check(a1.length === 12 && Math.max(...a1) < 95, '7 ...and a lone one keeps the mount it had', a1.map(Math.round).join()); }
   if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
   try { fs.unlinkSync(probe); } catch (e) {}
 }
@@ -299,6 +311,10 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   PT.unitRemove(P, 5); check(engs(P) === '1 nose, 2 back/push<1, 3 wing*<1, 4 wing/side<3', '6 Remove on the right engine of a pair: the pair goes', engs(P));
   check(PT.kindWhyNot(P, 2, 'nose', env) && PT.kindWhyNot(P, 2, 'back', env) && !PT.kindWhyNot(P, 2, 'pylonBody', env) && PT.kindWhyNot(P, 2, 'fin', Object.assign({}, env, { fin: false })),
     '6 one engine per end of the body; none on a fin that is not there');
+  { const Q = { engOn: 1, engMount: 4, engY: 0.1 }; PT.unitsMake(Q); Q.eu2_engY = -0.2;
+    check(PT.unitP(Q, 0).engY === 0.1 && PT.unitP(Q, 1).engY === -0.2 && Q.engY === 0.1, '6 the rear engine moves up and down by itself', PT.unitP(Q, 0).engY + ' ' + PT.unitP(Q, 1).engY); }
+  { const A = { engOn: 1, engMount: 3, noseFinish: 1 }, B = { engOn: 1, engMount: 2, noseFinish: 1 }, D = { engOn: 1, engMount: 3, noseFinish: 1 }; PT.unitAdd(A, env, POD, 'nose'); PT.unitSet(B, 0, 'kind', 'nose', env, POD); PT.unitAdd(D, env, POD, 'pylonBody');
+    check(A.noseFinish === 0 && B.noseFinish === 0 && D.noseFinish === 1, '6 an engine put on an aerodynamic nose gives it the flat front the presets give it; one put elsewhere leaves the nose alone', [A, B, D].map(q => q.noseFinish).join()); }
   { const W = { engOn: 1, engMount: 3, engNacAt: 0.3, cowlOn: 1 }; PT.unitAdd(W, Object.assign({}, env, { semi: 7 }), POD, 'wing');
     check(engs(W) === '1 wing, 2 wing/side<1, 3 wing<1, 4 wing/side<3', '6 a pair added to a wing twin starts identical to Engine 1', engs(W)); }
   { const L = { engOn: 1, engMount: 0 }; let n = 0, r; while ((r = PT.unitAdd(L, Object.assign({}, env, { semi: 60 }), POD, 'wing')) > 0 && n < 40) n++;
@@ -350,7 +366,7 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     '6 the core flies a nose, a wing pair and a pylon, each on its own nodes; a second nose engine is dropped', say(d1));
   // THE ENGINE'S NUMBER: what the tree calls it, whatever the order the engines were added in (the core holds the nose first)
   { const N = require(path.join(T, '..', 'src/core/50_model_codec.js')), w = u => [{ mount: 'wing', unit: u, z: 1.8 }, { mount: 'wing', unit: u, z: 1.8 }], nose = u => ({ mount: 'nose', unit: u }), top = u => ({ mount: 'wingTop', unit: u, pylonAt: 'roof', pylon: 0.9 });
-    const at = d => N.engOrder(d.params.engines).map(i => { const z = d.nodes[d.refs.engine[i]] ? d.nodes[d.refs.engine[i]].p[2] : 0; return Math.abs(z) < 0.3 ? 'C' : z > 0 ? 'L' : 'R'; }).join('');
+    const at = d => N.engOrder(d.params.engines).map(i => { const m = d.refs.engine.filter((q, k) => d.refs.engineOf[k] === i), z = m.reduce((a, q) => a + d.nodes[q].p[2], 0) / (m.length || 1); return Math.abs(z) < 0.3 ? 'C' : z > 0 ? 'L' : 'R'; }).join('');
     const rows = [[[nose(0), ...w(1)], 'CLR'], [[...w(0), nose(1)], 'LRC'], [[top(0), ...w(1), nose(2)], 'CLRC']].map(([l, want]) => { const d = C.buildGen(E(l)), s2 = C.buildGen(d.spec || E(l)); return [at(d), want, at(s2), (d.params.engines[0] || {}).no]; });
     check(rows.every(r => r[0] === r[1] && r[2] === r[1]) && rows[0][3] === undefined && rows[1][3] === 2 && rows[2][3] === 3, '6 a nose engine added after the wing engines: the levers count as the list does, loaded again too', JSON.stringify(rows)); }
   const d2 = C.buildGen(E(Array.from({ length: 24 }, (_, k) => ({ mount: 'wing', unit: Math.min(9, k >> 1), z: 1.2 + 0.15 * (k >> 1) }))));

@@ -1324,7 +1324,7 @@ function cageHullLines(P) {
       const sA = H.sta.reduce((a, q) => (q.z < a.z ? q : a), H.sta[0]);
       const FS = (CAGE_UNIT || 1) * (P.planeScale || 1);
       const yW = rA.lv.waist ? rA.lv.waist.y : 0.5 * (rA.lv.roof.y + sA.yk);   // (the face above the gunwale - _cage_cowl)
-      disc = { hubY: 0.5 * (rA.lv.roof.y + yW) + (+P.engY || 0) / FS, R: 0.5 * (+P.cw_propD || 1.8) / FS };
+      disc = { hubY: 0.5 * (rA.lv.roof.y + yW) + (+(+P.engFree > 1 && P.eu1_engY != null ? P.eu1_engY : P.engY) || 0) / FS, R: 0.5 * (+P.cw_propD || 1.8) / FS };
     } catch (e) { disc = null; }
   }
   return cageHullTub(H, P, disc);

@@ -1635,7 +1635,7 @@ const DESIGN_ROWS = [
     read: P => +P.engFree ? null : Math.round(P.engMount) === 1 ? 'pusher'     // (ENGUNITS E2: engines placed one by one: custom)
              : Math.round(P.engMount) === 2 ? 'wingTop'
              : Math.round(P.engMount) === 8 ? 'fin'
-             : Math.round(P.engMount) >= 4 ? null : 'nose',
+             : Math.round(P.engMount) >= 3 ? null : 'nose',     // (a twin's are on the wings: the Engines row says it)
     options: [
       // 2026-09-04 (the user): "pusher configs should have no cowl by
       // default, possible to manually reactivate it" — the two pushing

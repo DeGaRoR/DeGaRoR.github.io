@@ -1864,7 +1864,7 @@ function engPlace(ctx, prev) {
   // unit's frame. null when a fitting is not behind the engine (a block slid back over the spar): nothing drawn, as before
   const sparMesh = u => {
     const f = u.face, t = (+PK(u).engTilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = u.aft ? -1 : 1;
-    const o = [(f.x || 0) + q * ax.x, f.yc + ax.y + (P.engY || 0), f.z - q * zFw];
+    const o = [(f.x || 0) + q * ax.x, f.yc + ax.y + (+PK(u).engY || 0), f.z - q * zFw];
     const L = f.spar.map(p => { const x = p[0] - o[0], y = p[1] - o[1], z = p[2] - o[2]; return [q * x, c * y + s * z, q * (c * z - s * y)]; });
     // (15 mm: a lug bolted straight to the spar. The Lazair's engines stand 36 mm ahead of theirs)
     if (L.some(p => p[2] > R.place.zAft - 0.015)) return null;
@@ -1901,7 +1901,7 @@ function engPlace(ctx, prev) {
       if (!MBare) { try { MBare = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, mount: 0, mountX: 0, fwShape: undefined })); } catch (e) { MBare = M; } }
       MU = MBare;
     } else if (!!f.synthetic !== !!face.synthetic || !!f.podSized !== !!face.podSized) {
-      try { MU = EM.engMeshBuild(Object.assign({}, spec, { fwOn: f.synthetic ? 1 : 0, fwShape: podOutline(f, P) || undefined,
+      try { MU = EM.engMeshBuild(Object.assign({}, spec, { fwOn: f.synthetic ? 1 : 0, fwShape: podOutline(f, PK(u)) || undefined,
         fwW: Math.max(0.2, Math.min(2.2, 2 * f.halfW)), fwH: Math.max(0.2, Math.min(2.2, 2 * f.halfH)) })); }
       catch (e) { MU = M; }
     }
@@ -1942,7 +1942,7 @@ function engPlace(ctx, prev) {
     const Pk = PK(u);
     ug.rotation.x = (+Pk.engTilt || 0) * Math.PI / 180;
     ug.position.set((f.x || 0) + (u.aft ? -ax.x : ax.x),
-                    f.yc + ax.y + (P.engY || 0),
+                    f.yc + ax.y + (+Pk.engY || 0),
                     u.aft ? f.z + zFw : f.z - zFw);
     if (ex > 0) {
       ng.position.z += ex * 1.5;
@@ -2156,9 +2156,11 @@ function engPlace(ctx, prev) {
         if (short > 1e-3 && !cowledPusherRow(P)) {
           const [k, lo, hi] = mountK === 1 ? ['engY', -0.5, 0.5] : mountK === 4 ? ['engBlockY', -0.6, 0.8] : [null];
           if (k) {
-            const e0 = +P[k] || 0, e1 = Math.max(lo, Math.min(hi, e0 + (below ? 1 : -1) * short));
+            // (in a free list the row is the engine's own: the one on the back)
+            const bk = PTU && PTU.unitsFree && PTU.unitsFree(P) ? PTU.engUnitsOf(P).find(q => q.kind === 'back') : null, kw = bk ? PTU.unitKey(bk.n, k) : k;
+            const e0 = +(P[kw] != null ? P[kw] : P[k]) || 0, e1 = Math.max(lo, Math.min(hi, e0 + (below ? 1 : -1) * short));
             eMove = e1 - e0; left = Math.max(0, short - Math.abs(eMove)); eRow = k;
-            P[k] = Math.round(e1 / 0.005) * 0.005;
+            P[kw] = Math.round(e1 / 0.005) * 0.005;
           }
         }
         if (Math.abs(v - (+P.rodY || 0)) > 1e-6 || eMove) {
