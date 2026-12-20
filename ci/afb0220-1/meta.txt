@@ -1,0 +1,10 @@
+job: afb0220-1 (* World · airfields, for A0 Integration; replaces what was left of band25-2)
+A sha: dce45b6dcc51fbacb615f23d5e578281468bee8b (claude/afb0220-redo-wip; checked); built and cooked, no build
+B sha: 6167a787396a760ac732577eb109f9374f5ebe45 (master; checked); no build
+every gate id of the job is in run_gates.js on A and on B (checked before the start)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU; node only
+start: 2026-12-20T16:29:13Z; alone, light lane closed
+run_gates_long.js written in /workspace/wt-afb0220-1/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+run_gates_long.js written in /workspace/wt-afb0220-1-B/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+NOTE (~18:40Z, the owner): step 2 (FRAMECOST on A and on B) DROPPED before it started: afb0220-2 (A ec535a04f, B 9e1e85e75) replaces it; steps 1 and 3 on dce45b6dc still count and run after a0-cand2-4 and pl-geom-1
+NOTE: status at ~18:40Z: nothing of afb0220-1 has a verdict yet: its first start (16:29Z) was stopped at ~16:56Z for a0-late-1 (an a0- job) 25 min into step 1a with nothing printed (stopped1_step1a_A.log); the job starts again in full (steps 1 and 3) after a0-cand2-4 (the release's full set, ahead of everything) and pl-geom-1 (pl- after the a0- jobs)

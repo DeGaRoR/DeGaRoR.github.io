@@ -1,0 +1,47 @@
+RUNNING afb0220-1 (* World · airfields, for A0 Integration): A 0 PASS / 0 FAIL / 0 NO VERDICT of 27
+WORKER-4. A = dce45b6dcc51fbacb615f23d5e578281468bee8b (claude/afb0220-redo-wip, built and cooked, no build); B = 6167a787396a760ac732577eb109f9374f5ebe45 (master, no build). Replaces what was left of band25-2.
+Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted), --no-build --verbose, node only. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers; no GATE line = NO VERDICT with the reason (run once more alone, both reported). Commands: meta.txt.
+NOTE (~18:40Z, the owner): step 2 (FRAMECOST on A and on B) DROPPED before it started: afb0220-2 (A ec535a04f, B 9e1e85e75) replaces it; steps 1 and 3 on dce45b6dc still count and run after a0-cand2-4 and pl-geom-1
+NOTE: status at ~18:40Z: nothing of afb0220-1 has a verdict yet: its first start (16:29Z) was stopped at ~16:56Z for a0-late-1 (an a0- job) 25 min into step 1a with nothing printed (stopped1_step1a_A.log); the job starts again in full (steps 1 and 3) after a0-cand2-4 (the release's full set, ahead of everything) and pl-geom-1 (pl- after the a0- jobs)
+
+1a. A, --jobs=2 (step1a_A.log):
+  RWYTREES: not run yet
+  COVER: not run yet
+  ROCKDARK: not run yet
+  ROCKMAP: not run yet
+  WORLDRENDER: not run yet
+  LAKEBED: not run yet
+  PREMISES: not run yet
+  BUILT: not run yet
+  COMMITHYGIENE: not run yet
+
+1b. A, --jobs=2 (step1b_A.log):
+  COVERGROW: not run yet
+  COVERBLOCKS: not run yet
+  GRASSSIDES: not run yet
+  GREENGRASS: not run yet
+  LAWN: not run yet
+  LOOKS: not run yet
+  PAVEMENT: not run yet
+  MATLIB: not run yet
+  ASSETS: not run yet
+  AFB0220: not run yet
+
+1c. A, --jobs=2 (step1c_A.log):
+  STRIPINC: not run yet
+  STRIPWORKER: not run yet
+  STRIPGROUND: not run yet
+  CITYCOOK: not run yet
+  MAPBAKE: not run yet
+  RWYLIGHTS: not run yet
+  CONTACT: not run yet
+  SCENERYED: not run yet
+
+2. FRAMECOST alone (--jobs=1): A (framecost_A.log), then B (framecost_B.log):
+  DROPPED before it started (the owner, ~18:40Z): afb0220-2 replaces step 2
+
+3. The gates red on A in step 1, on B (step3_B.log, --jobs=2):
+  not run yet
+
+THE REDS ON A THAT B DOES NOT HAVE (by name: the FAIL row text before "  (", " — " or "  [", numbers as #):
+  rows: on both 0 / on A only 0 / on B only 0
