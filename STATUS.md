@@ -1,6 +1,6 @@
-2026-12-20T03:30:13Z
+2026-12-20T03:31:58Z
 RUNNING: a0-low-1 since 03:3xZ (CHANGED ref f6c44ea2a, built, no build; L2 of 7: GFX,HWCOV,ROCKDARK,FLIGHTREC,WATER,SHADOWSKY,PROGRAMS,HULLWARM j2)
-QUEUE PLACES: 1 a0-low-1 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED; a rocks & ground job goes in between aeroplanes) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2
+QUEUE PLACES: 1 a0-low-1 L2 / 2 rg-veg-5 (new, rocks & ground: 913f9f24d, COVER j1; at a0-low-1's line boundary) / 3 a0-low-1 L3-L7 / 4 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 5 a0-small3-2 / 6 reds-taxi42d-1 / 7 pilot-nine-gates / 8 pilot-nine-master / 9 ws365-4 / 10 points36-2 / 11 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
