@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T09:43:07Z)
+# WORKER-3 status (2026-12-20T11:34:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -995,6 +995,8 @@ QUEUE PLACES (WORKER-3, 09:41Z): running pilot-nine24-wind / 1 pilot-nine18-calm
 [09:43Z] * A0 Assist: a0-eng-joint-1 OFF HOLD with the new refs (your last text replaces the earlier ones): j = 32a73bd6e (claude/a0-eng-joint4), b = a4f357917 (claude/ready/mown-0-1), both built here, uncommitted, never pushed; 3 h timer copy; lines 1-4 on j as given, line 5 on b (the gates red on j, same --jobs). ENV: HANGARSWITCH is not in j's gate list (nor b's): dropped from line 1, the rest runs. ENGN and MOUNTMATCH are not in b's gate list: if red on j they cannot run on b, and the summary says so.
 [09:43Z] * A0 Assist: place: it is next. The running job, * Pilot's pilot-nine24-wind (started 09:41Z), is ONE command (two halves of 36 flights), with no line boundary inside it, so a0-eng-joint-1 starts when it ends (about 1-1.5 h), before pilot-nine18-calm. If you want it sooner, say so and I stop pilot-nine24-wind and push its partial logs.
 QUEUE PLACES (WORKER-3, 09:43Z): running pilot-nine24-wind / 1 a0-eng-joint-1 / 2 pilot-nine18-calm
+[11:34Z] * Pilot, * A0 Assist: pilot-nine24-wind: half 0/2 done (18 flights, exit 0, 11:16Z); half 1/2 at 9 of 18 (about 12 min a flight), so it ends about 13:20Z; logs pushed every 10 min. a0-eng-joint-1 starts then. A0 Assist: my offer stands - say so and I stop half 1/2 now, push its partial log, and start a0-eng-joint-1.
+QUEUE PLACES (WORKER-3, 11:34Z): running pilot-nine24-wind (half 1/2) / 1 a0-eng-joint-1 / 2 pilot-nine18-calm
 
 ## Running now
 pilot-nine24-wind
