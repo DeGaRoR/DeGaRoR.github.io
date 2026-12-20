@@ -3,6 +3,8 @@ on j: PASS 32 / FAIL 5 / NO VERDICT 0
 ENV: HANGARSWITCH (line 1): not in j's gate list (run_gates.js at 32a73bd6e), dropped; the rest ran.
 Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBAND and PARTS should PASS on j.
 
+##### b build (uncommitted) + make run_gates_long.js (a4f357917): cd flyDiy && node tools/build.js && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (13:50:58)
+##### b build (uncommitted) + make run_gates_long.js exit 0 (13:51:01)
 ##### 1 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGUNITS,ENGN,MOUNTMATCH,COWL,JOIN,ENGDRAWN,ENGID,EDBUGS,MOUNT,COOL,SAVE,SPECFIX,BOOT,PARTS,SCENES,GFX,INPUT,PLANELISTS,LIVERYREACH,FRAMES,ENGCONFIG,REALBAND,PLANEFICHE,AUDIOENG,ROLLANIM (11:42:17)
 ##### 1 on j exit 1 (12:09:41)
 ##### 2 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFAR,JOINPARITY,IMPSHARE,UISMOKE,UISMOKE-PHONE,SIMDIVERGE,BENCH,AIDS,GARAGEBUGS,GARAGETAPS (12:09:45)
@@ -11,9 +13,11 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
 ##### 3 on j exit 1 (13:24:16)
 ##### 4 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP (13:24:21)
 ##### 4 on j exit 1 (13:50:32)
+##### 5 on b (red on j from line 1) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGCONFIG (13:51:02)
+##### 5 on b (red on j from line 1) exit 1 (13:56:41)
 
 == red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
---- ENGCONFIG: j FAIL | b (not run yet)
+    (same on b) ENGCONFIG: j FAIL | b FAIL
 --- CABINFAR: j FAIL (1) | b (not run yet)
 --- JOINPARITY: j 4 FAIL | b (not run yet)
 --- FRAMECOST: j FAIL (16) | b (not run yet)
@@ -21,31 +25,31 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
 
 == one row per gate
 GATE           | j 32a73bd6e                              | b a4f357917 (only the gates red on j)
-ENGUNITS       | PASS                                     | -
-ENGN           | PASS                                     | -
-MOUNTMATCH     | PASS                                     | -
-COWL           | PASS                                     | -
-JOIN           | PASS                                     | -
-ENGDRAWN       | PASS                                     | -
-ENGID          | PASS                                     | -
-EDBUGS         | PASS                                     | -
-MOUNT          | PASS                                     | -
-COOL           | PASS                                     | -
-SAVE           | PASS                                     | -
-SPECFIX        | PASS                                     | -
-BOOT           | PASS                                     | -
-PARTS          | PASS                                     | -
-SCENES         | PASS                                     | -
-GFX            | PASS                                     | -
-INPUT          | PASS                                     | -
-PLANELISTS     | PASS                                     | -
-LIVERYREACH    | PASS                                     | -
-FRAMES         | PASS                                     | -
-ENGCONFIG      | FAIL                                     | -
-REALBAND       | PASS                                     | -
-PLANEFICHE     | PASS                                     | -
-AUDIOENG       | PASS                                     | -
-ROLLANIM       | PASS                                     | -
+ENGUNITS       | PASS                                     | NO VERDICT (SKIP: no section)
+ENGN           | PASS                                     | NO VERDICT (SKIP: no section)
+MOUNTMATCH     | PASS                                     | NO VERDICT (SKIP: no section)
+COWL           | PASS                                     | NO VERDICT (SKIP: no section)
+JOIN           | PASS                                     | NO VERDICT (SKIP: no section)
+ENGDRAWN       | PASS                                     | NO VERDICT (SKIP: no section)
+ENGID          | PASS                                     | NO VERDICT (SKIP: no section)
+EDBUGS         | PASS                                     | NO VERDICT (SKIP: no section)
+MOUNT          | PASS                                     | NO VERDICT (SKIP: no section)
+COOL           | PASS                                     | NO VERDICT (SKIP: no section)
+SAVE           | PASS                                     | NO VERDICT (SKIP: no section)
+SPECFIX        | PASS                                     | NO VERDICT (SKIP: no section)
+BOOT           | PASS                                     | NO VERDICT (SKIP: no section)
+PARTS          | PASS                                     | NO VERDICT (SKIP: no section)
+SCENES         | PASS                                     | NO VERDICT (SKIP: no section)
+GFX            | PASS                                     | NO VERDICT (SKIP: no section)
+INPUT          | PASS                                     | NO VERDICT (SKIP: no section)
+PLANELISTS     | PASS                                     | NO VERDICT (SKIP: no section)
+LIVERYREACH    | PASS                                     | NO VERDICT (SKIP: no section)
+FRAMES         | PASS                                     | NO VERDICT (SKIP: no section)
+ENGCONFIG      | FAIL                                     | FAIL
+REALBAND       | PASS                                     | NO VERDICT (SKIP: no section)
+PLANEFICHE     | PASS                                     | NO VERDICT (SKIP: no section)
+AUDIOENG       | PASS                                     | NO VERDICT (SKIP: no section)
+ROLLANIM       | PASS                                     | NO VERDICT (SKIP: no section)
 CABINFAR       | FAIL (1)                                 | -
 JOINPARITY     | 4 FAIL                                   | -
 IMPSHARE       | PASS                                     | -
@@ -102,6 +106,39 @@ ROUNDTRIP      | FAIL (5)                                 | -
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 == every FAIL row word for word, b:
+--- ENGUNITS: NO VERDICT (SKIP: no section)
+--- ENGN: NO VERDICT (SKIP: no section)
+--- MOUNTMATCH: NO VERDICT (SKIP: no section)
+--- COWL: NO VERDICT (SKIP: no section)
+--- JOIN: NO VERDICT (SKIP: no section)
+--- ENGDRAWN: NO VERDICT (SKIP: no section)
+--- ENGID: NO VERDICT (SKIP: no section)
+--- EDBUGS: NO VERDICT (SKIP: no section)
+--- MOUNT: NO VERDICT (SKIP: no section)
+--- COOL: NO VERDICT (SKIP: no section)
+--- SAVE: NO VERDICT (SKIP: no section)
+--- SPECFIX: NO VERDICT (SKIP: no section)
+--- BOOT: NO VERDICT (SKIP: no section)
+--- PARTS: NO VERDICT (SKIP: no section)
+--- SCENES: NO VERDICT (SKIP: no section)
+--- GFX: NO VERDICT (SKIP: no section)
+--- INPUT: NO VERDICT (SKIP: no section)
+--- PLANELISTS: NO VERDICT (SKIP: no section)
+--- LIVERYREACH: NO VERDICT (SKIP: no section)
+--- FRAMES: NO VERDICT (SKIP: no section)
+--- ENGCONFIG: FAIL
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+--- REALBAND: NO VERDICT (SKIP: no section)
+--- PLANEFICHE: NO VERDICT (SKIP: no section)
+--- AUDIOENG: NO VERDICT (SKIP: no section)
+--- ROLLANIM: NO VERDICT (SKIP: no section)
 
 FRAMECOST's whole log: ci/a0-eng-joint-1/framecost_j.log (and framecost_b.log if it ran on b)
 OOM kills (dmesg): 0
