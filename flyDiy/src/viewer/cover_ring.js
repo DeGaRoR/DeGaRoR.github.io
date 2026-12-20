@@ -249,8 +249,10 @@ var COVER_RING = (() => {
   // PLANT-CALM (A0 20 Dec; the user: '30 FPS comfortable at home', the Cub's climb-out at 5120 x 1440): from lift-off the cover and the field planted
   // 4 + 3 ms on EVERY frame, for cells at the far edge of their rings, on top of the frame that redraws the world's sun map (5 ms, one frame in
   // three). A ring whose nearest missing cell is past `far` of its reach is calm: it plants on `k` of its budget, and not at all on a sun map's
-  // frame. The moment a gap comes nearer, the whole budget is back - a low fast pass plants as before. ?plantcalm=0 = before
-  const CALM = { on: true, k: 0.4, far: 0.55, n: 0, held: 0 };
+  // frame. The moment a gap comes nearer, the whole budget is back - a low fast pass plants as before. Only for an eye
+  // faster than `speed` m/s: standing or taxiing, the ring fills at its full budget and is done - every frame that plants sends its batches'
+  // matrices whole (the Cessna's taxi: 120 frames were not enough, 574 KB a frame against 96). ?plantcalm=0 = before
+  const CALM = { on: true, k: 0.4, far: 0.55, speed: 15, n: 0, held: 0 };
   try { if (/[?&]plantcalm=0(?:&|$)/.test(location.search)) CALM.on = false; } catch (e) {}
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
@@ -2214,7 +2216,7 @@ var COVER_RING = (() => {
         if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); }
       }
       queue.sort((a, b) => a[0] - b[0]);
-      const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
+      const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && Math.hypot(EYE.vx, EYE.vz) > CALM.speed && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
       const budget = rest ? 0 : (hidden ? S.preBudgetMs : S.budgetMs) * (calm ? CALM.k : 1); if (calm) CALM.n++; if (rest) CALM.held++;   // (PLANT-CALM)
       // THE FIELD'S TIERS (G2563): a cell is planted for the nearest the eye now is to it (3-D: across the ground to its square,
       // and the height), less 40 % - the eye may come that much closer before the cell needs its next slice; within `near`
