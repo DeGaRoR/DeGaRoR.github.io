@@ -1,0 +1,16 @@
+# JOB a0-cand3-2: ref=fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build step); PLANT-CALM off by default. Each line is run with bash from flyDiy/; every FAIL row word for word; a gate with no GATE line = NO VERDICT with its reason; then every red gate once on the base 9e1e85e75e8f72c11dd86366d66e185f70fd410f (built), HEAD checked.
+test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f066276" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAND,LIFE,CARS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,AERO,SKIN,HYDRO,SETTLE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,DRYHULL,TREES,SITE,HONEST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,PATCHFAR,ASSETS,WINGROWS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTRACTS,TOWNKIT,COVER,GREENGRASS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,MICRO,COOL,STABILATOR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE,FRAMECOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,TERRAINMATCH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSCAR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
