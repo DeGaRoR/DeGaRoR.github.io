@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 11:18Z
+# WORKER-2 status, 2026-12-20 12:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -492,13 +492,15 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:16 reds-ws189-1 line 3 STOPPED after 5 of 24 jobs (54 min, it would have held a0-derived-2 for hours): a0- first, for the release; partial kept as L03_cut1.log (pushed with the rerun); it reruns from line 3 right after a0-derived-2, home30-tex still behind it. a0-derived-2 started 10:16 (its START label says 'paused': the job was stopped, not paused)
 - 11:05 a0-derived-2 DONE (7848456d8): PASS 17 / FAIL 0 / NO VERDICT 0, every exit 0, no FAIL row, no memory kill (two at a time, 49 min). reds-ws189-1 restarted 11:05 (rerun from line 3)
 - 11:18 home30-tex dropped (A0 Integration: answered elsewhere); it had not started, nothing run or pushed. Queue after reds-ws189-1: water-calm-1, pl-mempair-b, pole-far-1
+- 12:21 a0-derived-3 (A0 Assist, for the release) queued first after reds-ws189-1 (not stopping it this time, as asked): planes 11 22 4 85 23 6 13 26 on b6bf9edd5, two at a time; then water-calm-1, pl-mempair-b, pole-far-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-mempair-b |  |
-| 2 | water-calm-1 |  |
-| 3 | pole-far-1 |  |
+| 1 | a0-derived-3 |  |
+| 2 | pl-mempair-b |  |
+| 3 | water-calm-1 |  |
+| 4 | pole-far-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
