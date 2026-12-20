@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T08:44:38Z
-RUNNING: band25-1 second half since 08:32Z (n2_stripinc_newA on A since 08:44Z)
+2026-12-20T08:45:09Z
+RUNNING: band25-1 second half since 08:33Z (n1 done 08:44Z: PREMRASTER, PREMCOOK, MICRO, SCENERYED FAIL, 7 PASS, pushed; n2 STRIPINC alone on new A since 08:44Z)
 QUEUE PLACES: 1 band25-1 (* World · airfields for WS-389; second half on the owner's new order: A changed to 3d403f4f7 (claude/afb0220-redo-wip, no build), B stays master 87f68efbb; old-A steps 1-3 kept as data, old step 4 on B stopped with no gate finished; now: 11 gates on new A, STRIPINC alone on new A (on B too if it stops), RWYTREES shard 0 on B, n1's reds on B, census B then A; alone)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
