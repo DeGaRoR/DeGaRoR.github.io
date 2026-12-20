@@ -1,4 +1,4 @@
-job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -13,9 +13,26 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== L03_gates: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKDARK,CLOUDGHOST,WATER,FMIST,COVER; echo "run_gates exit $?" | start 2026-12-20T02:26:28Z | end 2026-12-20T02:27:11Z rc=0
+the gates' own lines:
+   GATE FMIST: PASS
+   GATE CLOUDGHOST: PASS
+   GATE COVER: PASS
+   GATE WATER: PASS
+   GATE ROCKDARK: PASS
+
 ==== L01_build ====
 (no gate sections: probe output, see the log)
 
 ==== L02_long ====
 (no gate sections: probe output, see the log)
+
+==== L03_gates ====
+FMIST          PASS
+CLOUDGHOST     PASS
+COVER          PASS
+WATER          PASS
+ROCKDARK       PASS
+
+counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
