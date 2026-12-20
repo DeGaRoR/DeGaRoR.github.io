@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-20T11:19:49Z
+2026-12-20T11:20:01Z
 RUNNING: a0-tf-1 since 10:58Z (line1_r on r since 10:59Z)
 QUEUE PLACES: 1 a0-tf-1 (* A0 Assist, for the release: r 3a90d3e17 claude/a0-rel-src, built; 10 gates (DMG*, BOOT, LAWN, COVER) --jobs=2, FRAMECOST alone on m 87f68efbb and on r with every counter side by side, reds on m; 3 h timer; at the end of home30-4's last line, before everything else; alone) / 2 reds-quad-m-1 (A0 REDS via A0 · Assist: ENGCONFIG,ROUTE,PILOTMATRIX on master 87f68efbb, no build; alone; alone) / 3 reds-quad-f-1 (A0 REDS via A0 · Assist: the other side, same 3 gates on fccab8e4c, no build; rows that differ from reds-quad-m-1 both ways) / 4 home30-5 (A0 Integration: b5cc6746f claude/home30-5, build; 24 gates --jobs=2, FRAMECOST alone with every counter; the base c2410f7ff only for the reds (rg-rockgrid-1's rows if it has them on that SHA); after a0- and reds-quad-*; replaces home30-base; alone) / 5 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 6 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
@@ -7,14 +7,6 @@ LIGHT: CLOSED for band25-1 (alone); nothing queued
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- pl-housebc-3 DONE 05:5xZ: GFX FAIL (1), ASSETS FAIL (1), 10 PASS; FRAMECOST FAIL (16) = hotfix 185 rows -> claude/ci-results-pl-housebc-3
-- pl-housebc-3 DONE 05:5xZ: GFX FAIL (1), ASSETS FAIL (1), 10 PASS; FRAMECOST FAIL (16) = hotfix 185 rows -> claude/ci-results-pl-housebc-3
-- pl-foldwarm-3 DONE 06:4xZ: ROUNDTRIP CAND FAIL (4) vs BASE FAIL (5) (first-40 links 0/0/0 vs 3/0/0); BOOT, HWCOV, PROGRAMS, SHADOWSKY PASS -> claude/ci-results-pl-foldwarm-3
-- planes-ws347-tow4 DONE 07:25Z: 8 runs, GATE TOW FAIL each (ALTIPORT row), PERF rows in summary -> claude/ci-results-planes-ws347-tow4
-- pl-foldwarm-4 DONE 07:56Z: ROUNDTRIP CAND FAIL (2) / BASE FAIL (3); first-40 links CAND 0/0/0 ok, BASE 3/0/0; SHEDSHADOW 2 FAIL (CAND), 4 others PASS; FRAMECOST FAIL (16) both, same rows
-- pilot-least-h3 (light) done: finalclear|exit 1 onewayland|exit 0  -> claude/ci-results-pilot-least-h3
-- pilot-w8-live (light) done: fly_c172_w8_away|exit 0  -> claude/ci-results-pilot-w8-live
-- pilot-bowl5 (light) done: fly_c172_w11|exit 0 fly_cub_w11_day|exit 0  -> claude/ci-results-pilot-bowl5
 - edges-hand-2 DONE 08:39Z: step1 cessna SIMWORKER-EDGES FAIL (2), step2 cars_study exit 0 (study.json), step3 cub SIMWORKER-EDGES PASS -> claude/ci-results-edges-hand-2
 - edges-hand-2 DONE 08:39Z: step1 cessna SIMWORKER-EDGES FAIL (2), step2 cars_study exit 0 (study.json), step3 cub SIMWORKER-EDGES PASS -> claude/ci-results-edges-hand-2
 - pilot-bowl6 (light) done: fly_cub_w11_day|exit 0  -> claude/ci-results-pilot-bowl6
