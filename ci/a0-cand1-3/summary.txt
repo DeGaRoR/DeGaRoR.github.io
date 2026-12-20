@@ -14,6 +14,8 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
 ##### L6 exit 0 (02:43:42)
 ##### L7 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (02:43:45)
 ##### L7 exit 1 (02:49:22)
+##### L8 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT (02:49:26)
+##### L8 exit 1 (03:03:29)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -86,20 +88,20 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
   DMGSKINGPU       | PASS
   SCENERYED        | FAIL (1)
   SPECFIX          | PASS
-  BIPLANE          | -
-  COVERGROW        | -
-  DMGSKIN          | -
-  AUDIOENG         | -
-  TESTFIELD        | -
-  ENGTORQUE        | -
-  DMGPLOUGH        | -
-  POD              | -
-  DMGFLOATTO       | -
-  CANDIDATES       | -
-  KTX2             | -
-  AUDIO            | -
-  OBSTACLE         | -
-  PILOTACT         | -
+  BIPLANE          | PASS
+  COVERGROW        | PASS
+  DMGSKIN          | PASS
+  AUDIOENG         | PASS
+  TESTFIELD        | PASS
+  ENGTORQUE        | FAIL (2)
+  DMGPLOUGH        | PASS
+  POD              | PASS
+  DMGFLOATTO       | PASS
+  CANDIDATES       | PASS
+  KTX2             | PASS
+  AUDIO            | PASS
+  OBSTACLE         | FAIL
+  PILOTACT         | PASS
   TRAILER          | -
   WIPLINE          | -
   DMGCOMPOSITE     | -
@@ -142,5 +144,10 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
 
 == every FAIL row, word for word:
 --- SCENERYED: FAIL (1)
+--- ENGTORQUE: FAIL (2)
+  FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+  FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+--- OBSTACLE: FAIL
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 
 OOM kills since the container restart: 0
