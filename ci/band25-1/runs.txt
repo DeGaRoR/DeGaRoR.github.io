@@ -1,0 +1,1 @@
+step1|A|exit 1|node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAXICLEAR,STRIPWORKER,STRIPINC,MATLIB
