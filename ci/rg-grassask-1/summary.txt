@@ -1,3 +1,4 @@
+rg-grassask-1 DONE: 11 PASS / 4 FAIL / 0 NO VERDICT. Reds PREMRASTER, TERRAINMATCH, MICRO, FRAMECOST (16) are red on the base too, with the same rows word for word (none only on the branch). Flight: base and branch CSVs byte-identical (2400 lines each), control differs at line 2, Cub lifted off at 191.5 s in all three arms.
 job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 26 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
