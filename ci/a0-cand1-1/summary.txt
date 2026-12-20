@@ -10,6 +10,7 @@ LINE 04/25 start 02:25:41, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 04 exit 0, 22 s | 14 GATE lines
 LINE 05/25 start 02:26:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOOKS,BLDLIGHT,UPDATE,LAKEBED,PARTS,CGBAND,QSPARITY,RWYKIT,WORLDRENDER,STARTCHOOSER,GAMEPREM,WETFX,INTROSCENE,SCENEDETAIL
 LINE 05 exit 0, 69 s | 14 GATE lines
+LINE 06/25 start 02:27:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -54,20 +55,20 @@ LINE 05 exit 0, 69 s | 14 GATE lines
   WETFX            PASS       line 05: GATE WETFX: PASS
   INTROSCENE       PASS       line 05: GATE INTROSCENE: PASS
   SCENEDETAIL      PASS       line 05: GATE SCENEDETAIL: PASS
-  POSTFX           NOT RUN YET (line 06)
-  STRESS           NOT RUN YET (line 06)
-  BACKGUARD        NOT RUN YET (line 06)
-  BAY              NOT RUN YET (line 06)
-  BLUEPRINT        NOT RUN YET (line 06)
-  HYDRODYN         NOT RUN YET (line 06)
-  ECON             NOT RUN YET (line 06)
-  BIOME            NOT RUN YET (line 06)
-  CLIMATE          NOT RUN YET (line 06)
-  CREWLOAD         NOT RUN YET (line 06)
-  FIN              NOT RUN YET (line 06)
-  ENGMESH          NOT RUN YET (line 06)
-  BATTPLACE        NOT RUN YET (line 06)
-  CLIP             NOT RUN YET (line 06)
+  POSTFX           RUNNING    (line 06)
+  STRESS           RUNNING    (line 06)
+  BACKGUARD        RUNNING    (line 06)
+  BAY              RUNNING    (line 06)
+  BLUEPRINT        RUNNING    (line 06)
+  HYDRODYN         RUNNING    (line 06)
+  ECON             RUNNING    (line 06)
+  BIOME            RUNNING    (line 06)
+  CLIMATE          RUNNING    (line 06)
+  CREWLOAD         RUNNING    (line 06)
+  FIN              RUNNING    (line 06)
+  ENGMESH          RUNNING    (line 06)
+  BATTPLACE        RUNNING    (line 06)
+  CLIP             RUNNING    (line 06)
   PANELGEAR        NOT RUN YET (line 07)
   HEADING          NOT RUN YET (line 07)
   MATLIB           NOT RUN YET (line 07)
