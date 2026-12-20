@@ -1,4 +1,4 @@
-RELEASE CANDIDATE a0-cand2 (first cut of hotfix 209), 20 Dec 2026: every registered gate, once, on ONE commit, c30e09977978f92c3f752052bc97ac51110aabec (claude/a0-prep-next1). Ordered by A0 Integration and A0 Assist.
+RELEASE CANDIDATE a0-cand2 (first cut of hotfix 209), 20 Dec 2026: every registered gate, once, on ONE commit, 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1). Ordered by A0 Integration and A0 Assist.
 THE BUILD IS COMMITTED: do NOT build. BUILT and COMMITHYGIENE are on list 5.
 a0-cand2-N.txt is WORKER-N's list. Every line that does not start with # is one command, run with bash from flyDiy/, in the order given. The first line checks HEAD: on WRONG HEAD stop, check out the right commit, start again. Write "HEAD <sha>, checked" into meta.txt, after every restart too.
 
