@@ -1,6 +1,6 @@
-2026-12-20T00:50:47Z
-RUNNING: reds-41-1 since 00:49:3xZ (48e96d5d6: build, then GARAGETAPS --jobs=1, alone)
-QUEUE PLACES: 1 a0-small3-2 (b 312990b1d, built) / 2 reds-taxi42d-1 / 3 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 4 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
+2026-12-20T00:56:03Z
+RUNNING: a0-small3-2 since 00:55:35Z (b 312990b1d, built, no build: a _planeload_check.js; then b GARAGETAPS... no: b GARAGEBUGS alone; c ROUNDTRIP,FRAMECOST,CABINFAR; d m GARAGEBUGS if not green)
+QUEUE PLACES: 1 reds-taxi42d-1 / 2 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 3 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 4 ws365-4 / 5 points36-2 / 6 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -50,3 +50,4 @@ a0-warm-1 DONE 23:34Z: C 4 FRAMECOST rollout rows not on M; L none not on M (10 
 pilot-ow2-gates, pilot-ow2-master REPLACED ~23:4xZ by * Pilot (neither had started) with pilot-nine-gates, pilot-nine-master
 engunits-e2-1 DROPPED ~23:5xZ by its owner before it started (replaced by engunits-e2-2)
 reds-40-1 DONE 00:49Z (1bb4c5303): GARAGETAPS, ARCHETYPES (2/4 shards), ENGCONFIG, WORLDRENDER (threw) FAIL; 21 PASS; RWYTREES 5/5 shards PASS
+reds-41-1 DONE 00:55Z (48e96d5d6): GARAGETAPS PASS
