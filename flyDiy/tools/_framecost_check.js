@@ -307,8 +307,8 @@ const ALLOW = [
   // first flight frames (GATE ROUNDTRIP, first 40 frames: Cub 15 936 186 -> 15 305 594, Cessna 23 889 282 -> 23 116 446 = master's own)
   { key: 'boot/rollout:landing/bytes.bufferData', build: 'cub', upTo: 630592, why: 'the simple cabin\'s mesh goes up behind the roll-out\'s screen, not in flight', g: 'CABINFAR' },
   { key: 'boot/rollout:landing/bytes.bufferData', build: 'cessna', upTo: 772836, why: 'the simple cabin\'s mesh goes up behind the roll-out\'s screen, not in flight', g: 'CABINFAR' },
-  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cub', upTo: 11036, why: 'that one off-screen draw walks the world scene once, behind the screen', g: 'CABINFAR' },
-  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cessna', upTo: 11743, why: 'that one off-screen draw walks the world scene once, behind the screen', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cub', upTo: 11038, why: 'that one off-screen draw walks the world scene once, behind the screen; +2 the mist\'s two layers in it (cloudUnder, cloudOver)', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cessna', upTo: 11745, why: 'that one off-screen draw walks the world scene once, behind the screen; +2 the mist\'s two layers in it (cloudUnder, cloudOver)', g: 'CABINFAR' },
   { key: 'boot/rollout:landing/links', build: '*', upTo: 4, why: 'the band\'s programs linked as the cells bake, under the screen', g: 'G801' },
   //  - THE VIRTUAL CLOCK: the town step's 84 lod-1 house builds take harness time, and what the page budgets in milliseconds
   //    (the ring's planting, the forest fill, the cover's grow) lands in other frames: the rest. With 40 warm-up frames the
