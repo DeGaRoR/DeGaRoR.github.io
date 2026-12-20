@@ -78,7 +78,8 @@ const SCAR = {
   quiet: 1.0,                 // s: an event whose contacts did no work this long is sealed
   eQuiet: 2,                  // J a frame GAME: under it the contacts are at rest (a wreck lying still does ~0)
   step: 0.4,                  // m: a slide's points
-  minL: 0.3,                  // m: a shorter slide is no furrow
+  minL: 0.3,                  // m: a shorter slide is no furrow ...
+  skipN: 3, skipL: 2,         //   ... unless it is a part skipping: this many touches or more, over this far (m) (a furrow of its grazes)
   merge: 0.4,                 // m GAME: two slides closer than their half-widths + this are one strip
   wMax: 2.5, dMin: 0.005, dMax: 0.3, rMin: 0.2, rMax: 2.0,
   hSweep: 1.2, sweepStep: 1.0,
@@ -362,9 +363,12 @@ function scarSeal0(R, world, p, D, t) {
       }
       Eon += T.imp;
     }
-    if (L < SCAR.minL) return;
+    // (DMG-SETTLE-2, 20 Dec: a wing that bounces on its top grazes the ground a few centimetres at a time: 3 touches over 2.3 m
+    // slid under minL in all and left nothing. Skipping is one furrow whatever it slid; its work over minL at least)
+    const skip = s.length >= SCAR.skipN && Math.hypot(ch.last.lx - s[0].pts[0], ch.last.lz - s[0].pts[1]) >= SCAR.skipL;
+    if (L < SCAR.minL && !skip) return;
     if (P.length < 4) return;
-    const d = Math.min(SCAR.dMax, Math.max(SCAR.dMin, SCAR.kP * Wf / L / SCAR.qP / w));
+    const d = Math.min(SCAR.dMax, Math.max(SCAR.dMin, SCAR.kP * Wf / Math.max(L, SCAR.minL) / SCAR.qP / w));
     // (the path dried and simplified HERE, before the merge: a joined chain's raw path is hundreds of points, and the merge
     // tests every point of one against every leg of another)
     const Q = scarSimplify(scarDry(world, P), 0.08, SCAR.maxPts); if (Q.length < 4) return;
