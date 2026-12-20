@@ -1,12 +1,17 @@
 job: reds-40-1
 sha: 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [l0_build]
 start 2026-12-19T23:34:55Z
 cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
 end 2026-12-19T23:34:58Z rc=0
+
+[l1_gates]
+start 2026-12-19T23:35:00Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,ASSETS,PROGRAMS,HULLWARM,SHADOWSKY,NODUMMY,PODEDITOR,TESTFIELD,SPLAT,MATLIB,FRAMES,ARCHETYPES,PARTS,ENGCONFIG,REFBLOCK,SCENES,POSTFX,DRAFTING,BLUEPRINT,LIGHT,TREEHIT,GARAGETAPS; echo "run_gates exit $?"
+end 2026-12-20T00:07:18Z rc=0
 
 [build]
 build: build dd925428af09 (start 2026-12-19T23:34:55Z, end 2026-12-19T23:34:58Z rc=0); not committed.
