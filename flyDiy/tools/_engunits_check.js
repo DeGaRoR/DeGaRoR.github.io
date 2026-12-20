@@ -109,13 +109,15 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   const rows = [];
   for (const m of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
     PT.refreshUnitParts({ engOn: 1, engMount: m });
-    const U = PT.engUnitsOf({ engMount: m }), G = gen(), ks = order();
+    const U = PT.engUnitsOf({ engMount: m }), ks = order(), G = gen().filter(p => !p.rear), R = gen().filter(p => p.rear), both = U.filter(u => u.stack === 'both').length;
     const okN = G.length === U.length - 1 && G.every((p, j) => p.name === PT.unitName(U, j + 1) && PT.partByKey[p.key] === p &&
       p.parent === 'power' && !p.groups && !p.place && p.panel === 'CAGE_ENGUNIT_PANEL');
     const okAt = G.every(p => ks.indexOf(p.key) > ks.indexOf('prop') && ks.indexOf(p.key) < ks.indexOf('energy'));
     const many = PT.engineCount({ engMount: m }) > 1;
     const okE = PT.partByKey.engine.name === (many ? PT.unitName(U, 0) : eName);
-    rows.push([m, okN && okAt && okE, G.map(p => p.name).join(', ') || '-', PT.partByKey.engine.name]);
+    // (a push-pull pair's rear engine: one more part, for its cowl alone)
+    const okR = R.length === both && R.every(p => / · the rear one$/.test(p.name) && PT.partByKey[p.key] === p && !p.groups && !p.place && p.layer === 'cowl');
+    rows.push([m, okN && okAt && okE && okR, G.map(p => p.name).join(', ') || '-', PT.partByKey.engine.name]);
   }
   const bad = rows.filter(r => !r[1]);
   if (VERBOSE) for (const r of rows) console.log('     engMount ' + r[0] + ': Engine part "' + r[3] + '"; generated: ' + r[2]);
@@ -258,7 +260,7 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     '7 the rear engine in its own cowl: its shell changes, the front one\'s does not move, its openings are its own', say(tshort));
   check(tnone.S.length === 1 && at(tnone, 0) === at(tsame, 0) && u(tnone, 1).bare === 1 && !u(tnone, 0).bare, '7 a bare rear engine behind a cowled one', say(tnone));
   check(talone.S.length === 1 && talone.S[0].name === 'edCowlU' + PT.REAR && u(talone, 0).bare === 1 && !!u(talone, 1).own, '7 a cowled rear engine behind a bare one', say(talone));
-  check(tone.S.length === 2 && at(tone, 0) !== at(tone, 1) && !tone.err, '7 joined in one nacelle, the rear end its own shape', say(tone));
+  check(tone.S.length === 2 && at(tone, 0) !== at(tone, 1) && tone.err === tsame.err, '7 joined in one nacelle, the rear end its own shape, no new complaint', say(tone) + ' WAS ' + tsame.err);
   check(pods.eng === 4 && pods.S.length === 4 && pods.S.filter(x => x.name === 'edCowlU' + PT.REAR).length === 2, '7 a pair a side on the wing\'s pylons: both rear engines in the one look', pods.eng + ' ' + say(pods));
   if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
   try { fs.unlinkSync(probe); } catch (e) {}

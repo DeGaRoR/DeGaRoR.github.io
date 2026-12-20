@@ -738,6 +738,21 @@ function checkNoDeadEnds(P) {
   ok = check(DISC.size > 20, 'too few discriminators to be a real sweep',
              String(DISC.size)) && ok;
 
+  // ENGUNITS E2: A SWITCH A BUTTON TURNS. The engine list is opened by "Add engine" (_cage_parts.js unitAdd), not by a row,
+  // and left by an engine tile (unitsClear): both are done here, on this plane, and only a key they really move is excused.
+  // unitKind / unitCount are no switches but what a unit's panel is told of its unit (unitP): no row, never saved
+  const byButton = (() => {
+    const on = new Set(), A = Object.assign({}, PLANE);
+    if (!P.unitAdd || !P.unitsClear || !P.unitP) return on;
+    const n = P.engUnitsOf(A).length;
+    P.unitAdd(A, { semi: 5, R: 0.9, half: 0.5 });
+    if (+A.engFree === 1 && P.engUnitsOf(A).length === n + 1) {
+      const V = P.unitP(A, n), B = P.unitsClear(Object.assign({}, A));
+      if (!+B.engFree) on.add('engFree');
+      for (const k of ['unitKind', 'unitCount']) if (V[k] != null && A[k] === undefined && !PANELROWS.has(k)) on.add(k);
+    }
+    return on;
+  })();
   const doors = [], dead = [];
   for (const expert of [false, true]) {
     for (const S of DISC) {
@@ -761,7 +776,7 @@ function checkNoDeadEnds(P) {
             if (reach(S, St, expert)) rescued = true;
           }
         }
-        if (!rescued) dead.push(S);
+        if (!rescued && !byButton.has(S)) dead.push(S);
       }
     }
   }
