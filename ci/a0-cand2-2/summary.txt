@@ -1,4 +1,4 @@
-a0-cand2-2: line 23/25 in 22:03:32
+a0-cand2-2: line 24/25 in 22:33:35
 a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alone on the box
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -125,7 +125,7 @@ L20 STRIPWORKER      PASS
 L21 SIMWORKER-PAGE   PASS
 L22 SIMWORKER-PLACE  PASS
 L23 CLOUDSOFT        PASS
-L24 TREESHEETS       not run yet
+L24 TREESHEETS       PASS
 L25 PILOTPAGE        not run yet
 note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
@@ -243,5 +243,6 @@ note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "
 == L21.log: ===== LINE 21/25 2026-12-20T21:12:08Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE -> ===== EXIT 0 2026-12-20T21:31:00Z
 == L22.log: ===== LINE 22/25 2026-12-20T21:31:03Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE -> ===== EXIT 0 2026-12-20T21:47:31Z
 == L23.log: ===== LINE 23/25 2026-12-20T21:47:34Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT -> ===== EXIT 0 2026-12-20T22:03:32Z
+== L24.log: ===== LINE 24/25 2026-12-20T22:03:35Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS -> ===== EXIT 0 2026-12-20T22:33:35Z
 
-counts so far: PASS 105 / FAIL 16 / NO VERDICT 0
+counts so far: PASS 106 / FAIL 16 / NO VERDICT 0
