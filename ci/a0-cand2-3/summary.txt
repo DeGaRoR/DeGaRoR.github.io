@@ -34,6 +34,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L16 exit 0 (22:21:52)
 ##### L17 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB (22:21:56)
 ##### L17 exit 0 (22:31:40)
+##### L18 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (22:31:45)
+##### L18 exit 0 (22:44:32)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -152,7 +154,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   GAUGECULL        | PASS
   PROFILE          | PASS
   SKIP-AMPHIB      | PASS
-  SKISEL           | -
+  SKISEL           | PASS
   ROUNDTRIP        | -
   SIMWORKER-EDGES  | -
   PILOTMATRIX      | -
