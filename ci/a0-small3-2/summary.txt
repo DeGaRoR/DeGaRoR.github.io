@@ -1,8 +1,56 @@
-job a0-small3-2 @ 312990b1da21f4efc3d9440418fd32528b791204 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-small3-2 @ 312990b1da21f4efc3d9440418fd32528b791204 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-small3-2 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=312990b1d (claude/a0-prep-small3b, built: version.json build bb4a885381b0, no build run); m=87f68efbb (origin/master, built, no build). (The earlier b 05ced9d78 was replaced before anything ran.)
+a0-small3-2 DONE on b = 312990b1da21f4efc3d9440418fd32528b791204 (claude/a0-prep-small3b, built, no build run). Gates: PLANELOAD PASS (direct, under its 5400 s limit); GARAGEBUGS PASS (61.9 s; so not run on m); ROUNDTRIP FAIL (6) 1052.7 s; FRAMECOST FAIL (16) 353.9 s; CABINFAR PASS 766.1 s.
+b's reds not on m (m: ROUNDTRIP = a0-warm-1 b3 on d8e237922, GATE ROUNDTRIP: FAIL (5); FRAMECOST = a0-water-1 b2 on 87f68efbb, FAIL (16)), compared by row text:
+  ROUNDTRIP: ONE row only on b: "FAIL ...and the counter can see one: a bare GFX.set links in the open (the freeze), the player's ground put back  (bare 0, ground far1)". That row is not printed at all in m's ROUNDTRIP log (no such row there, ok or FAIL). The other 5 FAIL rows are on both (same text; MB 23 / 40 / 0 on b, 23 / 40 / 0 on m).
+  FRAMECOST: no row only on b: the 16 rows are word for word the same as 87f68efbb's run, numbers included (d8e237922's run differs only in two numbers: cub landing/gl.calls 68860, cessna landing/gl.calls 77566).
+FAIL rows of b, word for word:
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL ...and the counter can see one: a bare GFX.set links in the open (the freeze), the player's ground put back  (bare 0, ground far1)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+ROUNDTRIP's "first 40 frames" lines, b, word for word:
+  the first 40 frames after roll-out 1: gl.calls 380307, draws.total 44607, bytes.bufferData 15305594, bytes.bufferSubData 180761988, world.terrainH 29896, three.updateMatrixWorld 441231
+  the first 40 frames after roll-out 2: gl.calls 384185, draws.total 44828, bytes.bufferData 29530988, bytes.bufferSubData 179775784, world.terrainH 64932, three.updateMatrixWorld 442666
+  the first 40 frames after roll-out 3: gl.calls 375786, draws.total 44749, bytes.bufferSubData 171916248, world.terrainH 5381, three.updateMatrixWorld 441680
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 30 / 0 (roll-out 2: the new aeroplane's own))
+  the first 40 frames after roll-out 1: gl.calls 389151, draws.total 44712, bytes.bufferData 23116446, bytes.bufferSubData 136997964, world.terrainH 29893, three.updateMatrixWorld 464516
+  the first 40 frames after roll-out 2: gl.calls 393097, draws.total 44940, bytes.bufferData 39907600, bytes.bufferSubData 135971944, world.terrainH 64941, three.updateMatrixWorld 466088
+  the first 40 frames after roll-out 3: gl.calls 384802, draws.total 44859, bytes.bufferSubData 130393176, world.terrainH 5390, three.updateMatrixWorld 464840
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+the same lines on m (a0-warm-1 b3, d8e237922), for comparison:
+  the first 40 frames after roll-out 1: gl.calls 416135, draws.total 46938, bytes.bufferData 15305594, bytes.bufferSubData 179998788, world.terrainH 29896, three.updateMatrixWorld 441190
+  the first 40 frames after roll-out 2: gl.calls 418804, draws.total 47096, bytes.bufferData 29295084, bytes.bufferSubData 179012584, world.terrainH 64932, three.updateMatrixWorld 442624
+  the first 40 frames after roll-out 3: gl.calls 414318, draws.total 47269, bytes.bufferSubData 171084960, world.terrainH 5381, three.updateMatrixWorld 441640
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 29 / 0 (roll-out 2: the new aeroplane's own))
+  the first 40 frames after roll-out 1: gl.calls 424664, draws.total 47043, bytes.bufferData 23116446, bytes.bufferSubData 136093644, world.terrainH 29893, three.updateMatrixWorld 464475
+  the first 40 frames after roll-out 2: gl.calls 427013, draws.total 47208, bytes.bufferData 39617424, bytes.bufferSubData 135117928, world.terrainH 64941, three.updateMatrixWorld 466046
+  the first 40 frames after roll-out 3: gl.calls 422540, draws.total 47379, bytes.bufferSubData 129440808, world.terrainH 5390, three.updateMatrixWorld 464800
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 build: none run (b is built: "build":"bb4a885381b0"); m: no build.
 
 == la_b_planeload: cd flyDiy && git rev-parse HEAD && timeout 5400 node tools/_planeload_check.js; echo "planeload exit $? (124 = my 5400 s limit)" | start 2026-12-20T00:55:35Z | end 2026-12-20T01:06:41Z rc=0
@@ -58,6 +106,7 @@ the gates' own lines:
      ok   4 CONTROL the full way makes more than one  (3 3 3 2 3)
    GATE PLANELOAD: PASS
    planeload exit 0 (124 = my 5400 s limit)
+ld: GARAGEBUGS PASS on b -> not run on m
 
 ==== la_b_planeload ====
 (no gate sections: probe output, see the log)
