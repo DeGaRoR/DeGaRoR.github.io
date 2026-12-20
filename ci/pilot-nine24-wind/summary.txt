@@ -1,1 +1,5 @@
 ##### side by side: TRACE=FINAL,FLARE,ROLLOUT TMAX=1500 node --max-old-space-size=1000 flyDiy/tools/_p_nine.js all 0/2 8/70,8/250  |  TRACE=FINAL,FLARE,ROLLOUT TMAX=1500 node --max-old-space-size=1000 flyDiy/tools/_p_nine.js all 1/2 8/70,8/250 (09:41:34)
+Terminated
+##### half 0/2 exit 0 (11:16:34)
+##### half 1/2 exit 143 (11:41:43)
+##### PARTIAL: halves ended exit 0 / 143 (11:41:43)
