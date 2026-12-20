@@ -20,6 +20,8 @@ LINE 09/26 start 18:34:58, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 09 exit 1, 1136 s | 9 GATE lines
 LINE 10/26 start 18:53:56, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PAGERIG,GLLOSS,PHONEFX,LAZY,SHEDSHADOW,DMGPAGEW,DMGOCCUPANT
 LINE 10 exit 1, 1154 s | 8 GATE lines
+LINE 11/26 start 19:13:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
+LINE 11 exit 0, 398 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -134,7 +136,7 @@ LINE 10 exit 1, 1154 s | 8 GATE lines
   SHEDSHADOW       PASS       line 10: GATE SHEDSHADOW: PASS
   DMGPAGEW         PASS       line 10: GATE DMGPAGEW: PASS
   DMGOCCUPANT      PASS       line 10: GATE DMGOCCUPANT: PASS
-  GARAGEBUGS-PAGE  NOT RUN YET (line 11)
+  GARAGEBUGS-PAGE  PASS       line 11: GATE GARAGEBUGS-PAGE: PASS
   CESSNAVREF       NOT RUN YET (line 12)
   LOAD             NOT RUN YET (line 12)
   CONTACT          NOT RUN YET (line 12)
@@ -181,4 +183,4 @@ LINE 10 exit 1, 1154 s | 8 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 95 / FAIL 4 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
+SO FAR: PASS 96 / FAIL 4 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
