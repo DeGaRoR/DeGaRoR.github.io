@@ -1,4 +1,4 @@
-DONE a0-cand1-3: PASS 109 / FAIL 14 / NO VERDICT 0 (123 gates); red rows not in reds-full (94d5db388): 1, in 1 gate(s): SCENERYED (corrected 09:00Z, see CORRECTION)
+DONE a0-cand1-3: PASS 109 / FAIL 14 / NO VERDICT 0 (123 gates); red rows not in reds-full (94d5db388): 1, in 1 gate(s): SCENERYED (corrected 08:45Z, see CORRECTION)
 a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-204. ref = b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, SOURCES ONLY: the first line builds, the build stays uncommitted and is never pushed). The lines of a0-cand1-3.txt on claude/a0-cand-jobs (e2003a90f), each with bash from flyDiy/, in order, nothing beside them; a push after every line. tools/run_gates_long.js = run_gates.js with a 3 h timer (uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason, never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported.
 
 ##### L1 (build, uncommitted) (b6bf9edd5): cd flyDiy && node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted (06:02:16)
@@ -259,7 +259,7 @@ OOM kills since the container restart: 0
     (same) OPENORDER: every red row is in reds-full (FAIL (9))
     (same) DMGDETERMINISM: every red row is in reds-full (FAIL)
 
-CORRECTION (WORKER-3, 09:00Z): three gates mark their red rows without the word FAIL (SCENERYED with '!', PILOTMATRIX with an 'X' cell, INSTANT with DIFFER), so the lists above showed no rows for them and the comparison called SCENERYED '(same)'. Compared again with those marks (an X row by its cell, a DIFFER row by its preview and plane): SCENERYED is NEW (PASS in reds-full); PILOTMATRIX and INSTANT have the same red rows as in reds-full; the other 11 unchanged.
+CORRECTION (WORKER-3, 08:45Z): three gates mark their red rows without the word FAIL (SCENERYED with '!', PILOTMATRIX with an 'X' cell, INSTANT with DIFFER), so the lists above showed no rows for them and the comparison called SCENERYED '(same)'. Compared again with those marks (an X row by its cell, a DIFFER row by its preview and plane): SCENERYED is NEW (PASS in reds-full); PILOTMATRIX and INSTANT have the same red rows as in reds-full; the other 11 unchanged.
 == red rows NOT in reds-full, corrected:
 --- NEW SCENERYED:
     NEW ! 20b ...and with Metlakatla put back under 2500 ms (2504 ms, 442 plots; 3.95 s before G3081 on the flight world)
