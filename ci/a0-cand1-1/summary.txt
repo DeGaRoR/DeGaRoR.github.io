@@ -25,6 +25,7 @@ LINE 11 exit 0, 370 s | 1 GATE lines
 LINE 12/25 start 03:25:00, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
 LINE 12 exit 1, 1190 s | 5 GATE lines
 LINE 13/25 start 03:44:53, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,MISSIONFEAS,DMGWIND,STORESPOT
+LINE 13 exit 1, 1528 s | 4 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -151,10 +152,12 @@ LINE 13/25 start 03:44:53, from flyDiy/: node tools/run_gates_long.js --no-build
         FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
         FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
   ENGUNITS         PASS       line 12: GATE ENGUNITS: PASS
-  MONOWHEEL        RUNNING    (line 13)
-  MISSIONFEAS      RUNNING    (line 13)
-  DMGWIND          RUNNING    (line 13)
-  STORESPOT        RUNNING    (line 13)
+  MONOWHEEL        PASS       line 13: GATE MONOWHEEL: PASS
+  MISSIONFEAS      FAIL       line 13: GATE MISSIONFEAS: FAIL (2)
+        FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+        FAIL 3d ...and stops on the stand  (913.6 m)
+  DMGWIND          PASS       line 13: GATE DMGWIND: PASS
+  STORESPOT        PASS       line 13: GATE STORESPOT: PASS
   FINALCLEAR       NOT RUN YET (line 14)
   UNIFY            NOT RUN YET (line 14)
   TOUR             NOT RUN YET (line 14)
@@ -174,4 +177,4 @@ LINE 13/25 start 03:44:53, from flyDiy/: node tools/run_gates_long.js --no-build
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 99 / FAIL 5 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 102 / FAIL 6 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0

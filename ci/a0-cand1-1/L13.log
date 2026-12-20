@@ -113,3 +113,44 @@ REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as
   --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
   12/12 checks
 GATE DMGWIND: PASS
+[run_gates] 2/4 jobs done · running MISSIONFEAS 20 s, STORESPOT 20 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 50 s, STORESPOT 50 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 80 s, STORESPOT 80 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 110 s, STORESPOT 110 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 140 s, STORESPOT 140 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 170 s, STORESPOT 170 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 200 s, STORESPOT 200 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 230 s, STORESPOT 230 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 260 s, STORESPOT 260 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 290 s, STORESPOT 290 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 320 s, STORESPOT 320 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 350 s, STORESPOT 350 s
+[run_gates] 3/4 jobs done · running STORESPOT 380 s
+[run_gates] 3/4 jobs done · running STORESPOT 410 s
+[run_gates] 3/4 jobs done · running STORESPOT 440 s
+[run_gates] 3/4 jobs done · running STORESPOT 470 s
+[run_gates] 3/4 jobs done · running STORESPOT 500 s
+[run_gates] 3/4 jobs done · running STORESPOT 530 s
+[run_gates] 3/4 jobs done · running STORESPOT 560 s
+[run_gates] 3/4 jobs done · running STORESPOT 590 s
+[run_gates] 3/4 jobs done · running STORESPOT 620 s
+[run_gates] 3/4 jobs done · running STORESPOT 650 s
+=== STORESPOT ===
+(667 s)
+GATE STORESPOT: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+  (378 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MONOWHEEL PASS   288.8 s
+DMGWIND   PASS   562.4 s
+STORESPOT PASS   676.6 s
+MISSIONFEAS FAIL   378.4 s
+total           1906.2 s
+wall            1527.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
