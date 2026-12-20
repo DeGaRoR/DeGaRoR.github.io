@@ -1,3 +1,4 @@
+rg-rockshare-1 DONE: 8 PASS / 1 FAIL / 0 NO VERDICT; FRAMECOST (16) red on the base ab5518320 too, all 16 rows the same word for word; ROCKMAP 9a-9f all ok.
 job rg-rockshare-1 @ 48f056ff68f727b513d527d7f1873f194b41928b — PARTIAL: 13 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
