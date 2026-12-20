@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 7e59e5e0add9a795
+// body-sha256: 7a1d124ce19291c0
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -33483,6 +33483,7 @@ function makePilot(sim, def, world, opts) {
       // NINE-STRIPS (20 Dec): ON the circle is ALONG it. The Carbon Cub out of Cabin Lake Meadow (w11, 8 kt) flew through the circle's middle, crossed it
       // 45 deg outward at 31 m/s, was read as on it and came down 240 m from its middle (134 m round) into the hill beside it
       const on = Math.abs(rr - B.R) < 0.2 * B.R && Math.abs(vcg[0] * rx0 + vcg[2] * rz0) / rr < 0.42 * Math.max(Vg, 8);
+      if (B.eT == null) B.eT = clamp(SV.eTrim, -0.05, 0.05);
       if (B.n == null) { B.hold = Math.max(cg[1], B.hTop); B.t0 = ap.t; if (on) { B.n = 0; while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++; } }
       else if (left > B.left + 3) {                               // the tangent point passed: one turn less
         if (B.n > 0) B.n--; else if (cg[1] > hAt(0, left)) while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++;
@@ -33511,6 +33512,10 @@ function makePilot(sim, def, world, opts) {
       const lead1 = clamp(Vg / B.R * (Math.atan(Vg * Vg / (9.81 * B.R)) / (A.bankSlew ?? 0.18) + 3) / 2, 0.35, 0.60);
       if (B.n === 0 && Math.abs(cg[1] - B.hJ) < 15 && Math.abs(sx) < 0.65 * B.R && Math.abs(cx) < 0.22 * B.R && (vcg[0] * F.ux + vcg[2] * F.uz) / tl > CORE_MATH.cos(lead1)) {
         B.done = true; committed = true; finalT0 = ap.t; finalLevel = null; slopeCaptured = false;
+        // NINE-STRIPS (20 Dec): the course trim (39b eTrim: a standing course error, the propwash's) winds up on the circle's own heading error, to its 0.10 rad
+        // in 3 s; taken onto the 15 s of final it held the STOL Cessna 6-9 m beside Barely A Strip's line (5 m wide: 2.7 m off at the touch). Back to the
+        // straight flight's, as it was when the circle was taken up
+        SV.eTrim = B.eT;
         // the route ended at the circle: gone here. The final lets go of it only with the NOSE within 11 deg of the strip, and 8 kt across asks 14 of
         // crab: the Cub at w11 banked back after the old route, 51 m off the line, touched 3 m off and left the strip
         airPath = null;
@@ -36039,7 +36044,11 @@ function makePilot(sim, def, world, opts) {
         // wheels are back.
         if (onG === 0 && phaseT < 6 && AF.lat === 'RWY') { AF.lat = 'DECRAB'; ap.trackHold = true; }
         if (bounceOn) brakeRamp = 0;   // G3471: no brake waiting for the next contact
-        c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
+        // NINE-STRIPS (20 Dec): ...BUT NOT ON A STRIP THAT FALLS AWAY. The brakes ease off under 4 m/s so that the stop does not rock; past the crest of Top of
+        // the World (w16, 5 % down from 115 m in) that let the STOL Cessna creep on at 4 m/s, 75 m to the end and 14 m over it. Held for the grade there
+        const gFw = !sim.hydro && Vg > 0.3 ? (groundH(cg[0] + vcg[0] / Vg * 4, cg[2] + vcg[2] / Vg * 4) - groundH(cg[0] - vcg[0] / Vg * 4, cg[2] - vcg[2] / Vg * 4)) / 8 : 0;   // (over 8 m: gGrade's 80 m spans the crest)
+        const dnG = gFw < -0.015 ? Math.min(1, 0.3 - 10 * gFw) : 0;
+        c.brake = brakeRamp * Math.max(dnG, Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0)));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
         // the landing, written at the first stop (or, WS-112, where the roll goes on up a hill on power)
         const landRep = () => {
