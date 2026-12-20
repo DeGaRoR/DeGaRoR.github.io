@@ -1,0 +1,5 @@
+NINESTRIPS FAIL (GATE NINESTRIPS: FAIL (2); GATE NINESTRIPS: FAIL (1); GATE NINESTRIPS: FAIL (1))
+    FAIL stol w17 a: stopped on it, no fault  (off-strip: the landing roll left w17's box)
+    FAIL stol w17 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (2.7 m off, 0.73 m/s, 125 m in)
+    FAIL stol w16 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (-0.4 m off, 2.01 m/s, 70 m in)
+    FAIL stol w6 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (0.8 m off, 2.32 m/s, 17 m in)
