@@ -12,6 +12,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L5 exit 0 (19:27:33)
 ##### L6 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE (19:27:36)
 ##### L6 exit 0 (19:29:06)
+##### L7 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (19:29:10)
+##### L7 exit 1 (19:35:15)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -70,20 +72,20 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   SIMWORKER-START  | PASS
   STRIPSURF        | PASS
   HOUSE            | PASS
-  HULLOVER         | -
-  WEIGHT           | -
-  CITYHOST         | -
-  ENGDRAWN         | -
-  METKIT           | -
-  NEWPLANE         | -
-  HINGE            | -
-  DMGPOD           | -
-  BRAKEDRAW        | -
-  MAPBAKE          | -
-  DMGMEMBERS       | -
-  DMGSKINGPU       | -
-  SCENERYED        | -
-  SPECFIX          | -
+  HULLOVER         | PASS
+  WEIGHT           | PASS
+  CITYHOST         | PASS
+  ENGDRAWN         | PASS
+  METKIT           | PASS
+  NEWPLANE         | PASS
+  HINGE            | PASS
+  DMGPOD           | PASS
+  BRAKEDRAW        | PASS
+  MAPBAKE          | PASS
+  DMGMEMBERS       | PASS
+  DMGSKINGPU       | PASS
+  SCENERYED        | FAIL (1)
+  SPECFIX          | PASS
   BIPLANE          | -
   COVERGROW        | -
   DMGSKIN          | -
@@ -139,5 +141,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   DMGDETERMINISM   | -
 
 == every FAIL row, word for word:
+--- SCENERYED: FAIL (1)
+    ! 20b ...and with Metlakatla put back under 2500 ms (2710 ms, 442 plots; 3.95 s before G3081 on the flight world)
 
 OOM kills since the container restart: 0
