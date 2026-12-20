@@ -1,6 +1,6 @@
-2026-12-20T02:12:28Z
-RUNNING: a0-reds41-1 b2r since 02:12Z (TREEHIT,STRIPWORKER again, --jobs=1, after their OOM kill in batch 2). Batch 4: ROUNDTRIP FAIL (5), the same 5 rows as master in a0-warm-1 b3
-QUEUE PLACES: 1 a0-small3-2 batches b-d / 2 reds-taxi42d-1 (9dce0709b; build first, uncommitted) / 3 pilot-nine-gates (ref CHANGED to 92a6d589d, claude/nine-strips; it had not started) / 4 pilot-nine-master (87f68efbb, unchanged) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
+2026-12-20T02:25:54Z
+RUNNING: a0-reds41-1 b2r since 02:12Z (TREEHIT,STRIPWORKER again, --jobs=1, after their OOM kill in batch 2). Batch 4: ROUNDTRIP FAIL (5), the same 5 rows as master in a0-warm-1 b3. NOTE for a0-cand1-5: tools/_linkframe_check.js is not in b6bf9edd5 (nothing named linkframe in its tree; it is on claude/a0-lights-m2), so its two LINKFRAME lines will end 'Cannot find module' = NO VERDICT unless a new ref comes. World · rocks & ground jobs go first, at the next line boundary
+QUEUE PLACES: 1 a0-cand1-5 (b6bf9edd5, list a0-cand1-5.txt; DERIVED one aeroplane per batch) / 2 a0-small3-2 batches b-d / 3 reds-taxi42d-1 (9dce0709b; build first, uncommitted) / 4 pilot-nine-gates (92a6d589d, claude/nine-strips) / 5 pilot-nine-master (87f68efbb) / 6 ws365-4 / 7 points36-2 / 8 engunits-e2-2 (Livery, 6a5a8c7ab)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
