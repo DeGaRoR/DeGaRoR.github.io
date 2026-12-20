@@ -1259,12 +1259,13 @@ const WATER = (() => {
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
     // MIR-CULL (A0, 20 Dec; the user: '30 FPS comfortable at home'): what a capture cannot show is not drawn in it - mirrorCull, below. ?mircull=0 = before.
     // smallPx: the least radius, in the capture's pixels; thinR: the radius (m) a guard rail or a cable is judged by; culled: the last capture's [seen, flat, outside, small]
-    // MIRROR PARTS (A0, 20 Dec; the user: '30 FPS comfortable at home'): a capture is drawn over THREE frames (parts; two when the eye moves faster) - the
-    // sky, the clouds and a third of the scene in the first, the rest after - into a picture of its own that is shown when it is whole (rtB: the one on
-    // the water meanwhile). Nothing is left out of it; it is a few frames old. Only where that age cannot show: the eye moves under splitK of its
-    // distance to the water a frame (more, as the mirror's weight fades), inside the capture's guard band; the first one, a cut, a fast turn
+    // MIRROR PARTS (A0, 20 Dec; the user: '30 FPS comfortable at home'): a capture is drawn over 2 to 5 frames (`parts` the most) - the
+    // sky, the clouds and a share of the scene in the first, the rest after - into a picture of its own that is shown when it is whole (rtB: the one on
+    // the water meanwhile). Nothing is left out of it; it is a few frames old. Only where that age cannot show: a capture is replaced 2 N frames after it was
+    // begun, and over them the eye moves under splitK of its distance to the water (more, as the mirror's weight fades) - 4.5 m at 25 m, looked at
+    // side by side, held against fresh: N is the most that allows, inside the capture's guard band; the first one, a cut, a fast turn
     // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=0 = before
-    split: true, parts: 3, splitK: 0.006, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
+    split: true, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
     cull: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1562,8 +1563,8 @@ const WATER = (() => {
     const EP = MIR.eyeP || (MIR.eyeP = { x: pos.x, y: pos.y, z: pos.z, n: -1 }), step = EP.n === calls0 - 1 ? Math.hypot(pos.x - EP.x, pos.y - EP.y, pos.z - EP.z) : Infinity;
     EP.x = pos.x; EP.y = pos.y; EP.z = pos.z; EP.n = calls0;
     const turnOf = L => 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
-    const reach = MIR.splitK * Math.max(eyeAgl, MIR.waterD === Infinity ? 0 : MIR.waterD) / Math.max(0.2, wK), partsN = step * 1.5 <= reach ? Math.max(2, MIR.parts) : 2;
-    const halves = MIR.split && live && !!MIR.last && MIR.shown && step <= reach && turnOf(MIR.last) <= 0.5 * (MIR.last.margin || 0) && Math.abs(waterY - MIR.last.wy) <= 0.05;
+    const reach = MIR.splitK * Math.max(eyeAgl, MIR.waterD === Infinity ? 0 : MIR.waterD) / Math.max(0.2, wK), partsN = Math.min(MIR.parts, Math.floor(reach / Math.max(1e-6, 2 * step)));
+    const halves = MIR.split && live && !!MIR.last && MIR.shown && partsN >= 2 && turnOf(MIR.last) <= 0.5 * (MIR.last.margin || 0) && Math.abs(waterY - MIR.last.wy) <= 0.05;
     const part = MIR.part; MIR.part = null;
     if (part && halves && part.n === calls0 - 1) { mirrorSecond(renderer, scene, opts, part); if (part.rest.length) { part.n = calls0; MIR.part = part; mirrorFollow(pos); U.uWMirror4.value.x = wK; } else mirrorShow(part, pos, wK, size0(renderer)); return true; }
     if (MIR.shown && MIR.last && live) mirrorFollow(pos);
