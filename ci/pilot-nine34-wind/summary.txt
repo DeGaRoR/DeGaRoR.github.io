@@ -1,2 +1,5 @@
 ##### three shares side by side: TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500 node --max-old-space-size=3500 flyDiy/tools/_p_nine.js all {0,1,2}/3 8/70,8/250,g (14:55:29)
 ##### three shares side by side: TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500 node --max-old-space-size=3500 flyDiy/tools/_p_nine.js all {0,1,2}/3 8/70,8/250,g (15:39:25)
+Terminated
+##### share 0/3 exit 0 (16:51:31)
+##### PARTIAL: shares ended exit 0 / ? / ? (16:54:11)
