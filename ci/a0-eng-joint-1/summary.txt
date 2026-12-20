@@ -1,13 +1,17 @@
 a0-eng-joint-1 (* A0 Assist): the engines on top of the coming release. j = 32a73bd6e11273377d6a78fec8435d93e0f6c222 (claude/a0-eng-joint4: the coming release + engunits-2, -3, -4 + reds-45-1), b = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1: the coming release without them); both SOURCES ONLY, built here with node tools/build.js, uncommitted, never pushed. From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
-on j: PASS 24 / FAIL 1 / NO VERDICT 12
+on j: PASS 32 / FAIL 3 / NO VERDICT 2
 ENV: HANGARSWITCH (line 1): not in j's gate list (run_gates.js at 32a73bd6e), dropped; the rest ran.
 Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBAND and PARTS should PASS on j.
 
 ##### 1 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGUNITS,ENGN,MOUNTMATCH,COWL,JOIN,ENGDRAWN,ENGID,EDBUGS,MOUNT,COOL,SAVE,SPECFIX,BOOT,PARTS,SCENES,GFX,INPUT,PLANELISTS,LIVERYREACH,FRAMES,ENGCONFIG,REALBAND,PLANEFICHE,AUDIOENG,ROLLANIM (11:42:17)
 ##### 1 on j exit 1 (12:09:41)
+##### 2 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFAR,JOINPARITY,IMPSHARE,UISMOKE,UISMOKE-PHONE,SIMDIVERGE,BENCH,AIDS,GARAGEBUGS,GARAGETAPS (12:09:45)
+##### 2 on j exit 1 (13:16:48)
 
 == red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
 --- ENGCONFIG: j FAIL | b (not run yet)
+--- CABINFAR: j FAIL (1) | b (not run yet)
+--- JOINPARITY: j 4 FAIL | b (not run yet)
 
 == one row per gate
 GATE           | j 32a73bd6e                              | b a4f357917 (only the gates red on j)
@@ -36,16 +40,16 @@ REALBAND       | PASS                                     | -
 PLANEFICHE     | PASS                                     | -
 AUDIOENG       | PASS                                     | -
 ROLLANIM       | PASS                                     | -
-CABINFAR       | -                                        | -
-JOINPARITY     | -                                        | -
-IMPSHARE       | -                                        | -
-UISMOKE        | -                                        | -
-UISMOKE-PHONE  | -                                        | -
-SIMDIVERGE     | -                                        | -
-BENCH          | -                                        | -
-AIDS           | -                                        | -
-GARAGEBUGS     | -                                        | -
-GARAGETAPS     | -                                        | -
+CABINFAR       | FAIL (1)                                 | -
+JOINPARITY     | 4 FAIL                                   | -
+IMPSHARE       | PASS                                     | -
+UISMOKE        | PASS                                     | -
+UISMOKE-PHONE  | PASS                                     | -
+SIMDIVERGE     | PASS                                     | -
+BENCH          | PASS                                     | -
+AIDS           | PASS                                     | -
+GARAGEBUGS     | PASS                                     | -
+GARAGETAPS     | PASS                                     | -
 FRAMECOST      | -                                        | -
 ROUNDTRIP      | -                                        | -
 
@@ -59,6 +63,14 @@ ROUNDTRIP      | -                                        | -
     FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
   FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+--- CABINFAR: FAIL (1)
+  FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1095.00 / 1095.00 shadow 428.00 / 428.00 redraws {} / {}
+--- JOINPARITY: 4 FAIL
+       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  FAIL no tool flies a validated build raw: _engn_check.js
 
 == every FAIL row word for word, b:
 
