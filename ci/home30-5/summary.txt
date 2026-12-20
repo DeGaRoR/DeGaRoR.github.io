@@ -73,3 +73,5 @@ THE BASE (c2410f7ff), the gates red in 2 or 3: its rows, and the FAIL rows of ho
   TERRAINMATCH: not run on the base yet
   FRAMECOST: not run on the base yet
   rows: on both 0 / home30-5 only (the base does not have them) 0 / base only 0
+
+FRAMECOST, EVERY COUNTER: framecost_counters.txt (1792 rows: views per frame, boot steps, draws by family)
