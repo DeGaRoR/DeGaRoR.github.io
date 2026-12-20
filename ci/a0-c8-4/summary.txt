@@ -1,4 +1,4 @@
-job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -17,6 +17,10 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== s1_gate_3: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?" | start 2026-12-20T11:55:12Z | end 2026-12-20T12:10:04Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
@@ -26,6 +30,11 @@ CABINFAR       PASS
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s1_gate_2 ====
+CABINFAR       PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== s1_gate_3 ====
 CABINFAR       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
