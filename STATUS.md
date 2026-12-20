@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T09:36:23Z)
+# WORKER-3 status (2026-12-20T09:41:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -990,9 +990,11 @@ QUEUE PLACES (WORKER-3, 08:58Z): running pilot-nine13-before / 1 pilot-nine18-ga
 QUEUE PLACES (WORKER-3, 09:14Z): running pilot-nine18-gate / 1 pilot-nine18-calm / held: a0-eng-joint-1
 [09:36Z] * Pilot: pilot-nine24-wind (8233e0e48, [build], 36 flights) QUEUED after pilot-nine18-gate (running) and before pilot-nine18-calm, as you asked (your own jobs). It runs as "all 0/2 8/70,8/250" and "all 1/2 ..." side by side, with TRACE=FINAL,FLARE,ROLLOUT TMAX=1500 on both, one log each (half0.log, half1.log). A push every 10 min while the logs grow, commit "PARTIAL" until both halves end, then "DONE" (or PARTIAL with the exit codes: FAIL lines are a table here, but a half that ends non-zero is marked so).
 QUEUE PLACES (WORKER-3, 09:36Z): running pilot-nine18-gate / 1 pilot-nine24-wind / 2 pilot-nine18-calm / held: a0-eng-joint-1
+[09:41Z] * Pilot: pilot-nine18-gate DONE 09:41Z (036d044e4, built here, uncommitted): GATE NINESTRIPS PASS on all 7 shards (0/7-6/7 each PASS; 190-700 s a shard), no FAIL row. Log ci/pilot-nine18-gate/run.log. pilot-nine24-wind started next.
+QUEUE PLACES (WORKER-3, 09:41Z): running pilot-nine24-wind / 1 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
-pilot-nine18-gate
+pilot-nine24-wind
 
 ## Queue, in run order
 1. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
@@ -1006,9 +1008,8 @@ pilot-nine18-gate
 9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine24-wind - 8233e0e486e715165685a3aba2ee919c48e43ed2 (8233e0e48), build
-13. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1225,6 +1226,7 @@ pilot-nine18-gate
 | pilot-nine13-flat | 8c99196a8 | claude/ci-results-pilot-nine13-flat |
 | pilot-nine13-gate | 92a6d589d | claude/ci-results-pilot-nine13-gate |
 | pilot-nine13-before | 036d044e4 | claude/ci-results-pilot-nine13-before |
+| pilot-nine18-gate | 036d044e4 | claude/ci-results-pilot-nine18-gate |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
