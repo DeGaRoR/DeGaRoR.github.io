@@ -14,6 +14,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L6 exit 0 (19:29:06)
 ##### L7 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (19:29:10)
 ##### L7 exit 1 (19:35:15)
+##### L8 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT (19:35:19)
+##### L8 exit 1 (19:56:31)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -86,20 +88,20 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   DMGSKINGPU       | PASS
   SCENERYED        | FAIL (1)
   SPECFIX          | PASS
-  BIPLANE          | -
-  COVERGROW        | -
-  DMGSKIN          | -
-  AUDIOENG         | -
-  TESTFIELD        | -
-  ENGTORQUE        | -
-  DMGPLOUGH        | -
-  POD              | -
-  DMGFLOATTO       | -
-  CANDIDATES       | -
-  KTX2             | -
-  AUDIO            | -
-  OBSTACLE         | -
-  PILOTACT         | -
+  BIPLANE          | PASS
+  COVERGROW        | FAIL (2)
+  DMGSKIN          | PASS
+  AUDIOENG         | PASS
+  TESTFIELD        | PASS
+  ENGTORQUE        | FAIL (2)
+  DMGPLOUGH        | PASS
+  POD              | PASS
+  DMGFLOATTO       | PASS
+  CANDIDATES       | PASS
+  KTX2             | PASS
+  AUDIO            | PASS
+  OBSTACLE         | FAIL
+  PILOTACT         | PASS
   TRAILER          | -
   WIPLINE          | -
   DMGCOMPOSITE     | -
@@ -143,5 +145,13 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 == every FAIL row, word for word:
 --- SCENERYED: FAIL (1)
     ! 20b ...and with Metlakatla put back under 2500 ms (2710 ms, 442 plots; 3.95 s before G3081 on the flight world)
+--- COVERGROW: FAIL (2)
+    FAIL 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)
+    FAIL the control: with the old fault put back the grass appears whole, and not in one frame only  (3 popped, 0 frames with over 50)
+--- ENGTORQUE: FAIL (2)
+  FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+  FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+--- OBSTACLE: FAIL
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 
 OOM kills since the container restart: 0
