@@ -2731,7 +2731,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // early at 'ground programs' are the drawn ones (GATE STRIPWORKER 2c) - gfx_settings' apply finds it set and re-keys nothing
       const GV20 = { v2: 'v2s0', v2b: 'v2s1', v2c: 'v2s2' }[typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().ground : ''] || null;
       if (HOSTB) yield 'island ground: the sets';
-      SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0, v2: GV20 }) : null;
+      SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0, v2: GV20, farLight: typeof window !== 'undefined' && !!window.GFX && !!window.GFX.get && window.GFX.get().ground === 'far1' }) : null;
       // THE FINE RING (TERRAIN FOLLOW-UP 2, 2026-09-22): `side` says what a material does at the disc
       // of fine tiles round the eye - the near ring (-1) DISCARDS its fragments inside the disc's
       // radius, a fine tile (+1) discards outside it and GEOMORPHS its rim to the ring's own surface
@@ -2767,6 +2767,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const SP = SPL && !SPL.api.plain() ? SPL : null;
         // WS-216 (ground_v2.js): the GROUND v2 stage's text in the splat's place - its own helpers and call, no normal / roughness splice
         const V2T = !!(SP && SP.api.v2 && SP.api.v2() >= 0);
+        const FARL = !!(SP && !V2T && !full && SP.api.farLight && SP.api.farLight());   // FAR-LIGHT (splat_ground): past the detail fade's end, v2's light text
         if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
         // G1531: THE SAME UNIFORMS IN EVERY STATE - the splat's even when this program is plain (a program ignores what it does not
         // declare). three r186 reuses a material's CACHED program (lean again after plain) WITHOUT this hook, keeping the uniforms
@@ -2844,7 +2845,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'vec3 gClassCol(float c){ if (abs(c-10.0)<0.5) return vec3(0.06,0.20,0.06); if (abs(c-20.0)<0.5) return vec3(0.28,0.31,0.10);\n' +
             '  if (abs(c-30.0)<0.5) return vec3(0.36,0.41,0.12); if (abs(c-50.0)<0.5) return vec3(0.35,0.20,0.20); if (abs(c-60.0)<0.5) return vec3(0.28,0.25,0.22);\n' +
             '  if (abs(c-80.0)<0.5) return vec3(0.02,0.06,0.20); if (abs(c-90.0)<0.5) return vec3(0.16,0.28,0.16); if (abs(c-100.0)<0.5) return vec3(0.38,0.36,0.15); return vec3(0.2); }' : '') +
-            (SP ? (V2T ? SP.v2Common : full ? SP.glslCommonFull : SP.glslCommon) : ''))
+            (SP ? (V2T ? SP.v2Common : full ? SP.glslCommonFull : SP.glslCommon) + (FARL ? SP.farCommon : '') : ''))
           .replace('#include <map_fragment>', '#include <map_fragment>\n' +
             // the fine disc's edge: one of the two surfaces per pixel, decided before any of the ground's cost
             (sharedDisc ? 'if (uGroundDiscSide < 0.0) { if (uFine.z > 0.0 && distance(vWPi.xz, uFine.xy) < uFine.z && vRM.w < 1.5) discard; } else if (distance(vWPi.xz, uFine.xy) > uFine.z) discard;\n'
@@ -2896,7 +2897,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // GROUND-COST G2075: NOT UNDER THE APRON - where the premises patch is sunk under a pavement's opaque interior (aPav 1 on
             // the whole triangle, render_premises) the pavement drawn over it covers it whole: the splat is not computed (the stand's
             // ground was half apron - its splat shaded and painted over)
-            (SP ? '  if (!gDeep && vPav < 0.999) {\n' + (V2T ? SP.v2Map : SP.glslMap) + '  }\n' : '') +
+            (SP ? '  if (!gDeep && vPav < 0.999) {\n' + (FARL ? SP.farMap : V2T ? SP.v2Map : SP.glslMap) + '  }\n' : '') +
             // THE PLAIN GROUND'S GRAIN (G1521, POTATO-DEEP): no texture at all - two octaves of the hook's own value noise
             // over the stack's colour, each faded out where its cell is under ~2 pixels (the footprint, so it never fizzes):
             // the near ground reads as ground, not as the satellite's 30 m smear, for a handful of ALU and no sampler
