@@ -1,4 +1,4 @@
-job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -25,16 +25,19 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== L05_cabinfar: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?" | start 2026-12-20T02:27:15Z | end 2026-12-20T02:39:38Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
 == L03_again.txt:
    L03 once more alone: [] (killed for memory during the line: no)
 
-== L04_mist (no GATE line): exit codes and last lines
-   
-   Node.js v22.23.5
-   exit 1
-   Node.js v22.23.5
-   Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
-   exit 0
+== L04_mist (no GATE line): _mist_default_check.js then _mist_scope_check.js, their error or last line and exit codes:
+   5:AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+   7:  assert(load({gfx:{preset}}).C)
+   26:exit 1
+   27:Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
+   28:exit 0
 
 ==== L01_build ====
 (no gate sections: probe output, see the log)
@@ -53,4 +56,9 @@ counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
 ==== L04_mist ====
 (no gate sections: probe output, see the log)
+
+==== L05_cabinfar ====
+CABINFAR       PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
