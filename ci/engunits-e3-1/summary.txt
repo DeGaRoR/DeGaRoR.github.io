@@ -1,0 +1,14 @@
+job engunits-e3-1 @ f8cd2d40fc2a1ac9c94c625b1d9bae2fd700a401 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+engunits-e3-1 PARTIAL (ab.log pushed as soon as it ends). ref f8cd2d40f (claude/ci/engunits-e3-1; sparse flyDiy/ and ci/; source only). 1: node flyDiy/tools/build.js (not committed). 2: bash ci/engunits-ab/run.sh <out> 07b880b942bc7aa358d257f2ee7e03c74d6492da (claude/ready/engunits-3, built), THREE unset; watched for STALE CORE (stop if seen). 3: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS,ENGUNITS,ENGCONFIG,FRAMES,JOINPARITY,GEOPARITY,SKINMAT,WINGSTRUCT,CABIN,CABINLAMP,CREWLOAD.
+build: build 3dacad4cf25d, build exit 0 (start 2026-12-20T07:52:24Z, end 2026-12-20T07:52:26Z rc=0); not committed.
+
+== l0_build: git rev-parse HEAD; node flyDiy/tools/build.js; echo "build exit $?"; git status --short | head -50 | start 2026-12-20T07:52:24Z | end 2026-12-20T07:52:26Z rc=0
+the gates' own lines:
+      NONE
+
+==== l0_build ====
+(no gate sections: probe output, see the log)
+

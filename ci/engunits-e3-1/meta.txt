@@ -1,0 +1,12 @@
+job: engunits-e3-1
+sha: f8cd2d40fc2a1ac9c94c625b1d9bae2fd700a401 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[l0_build]
+start 2026-12-20T07:52:24Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js; echo "build exit $?"; git status --short | head -50
+end 2026-12-20T07:52:26Z rc=0
+
+[build]
+build: build 3dacad4cf25d, build exit 0 (start 2026-12-20T07:52:24Z, end 2026-12-20T07:52:26Z rc=0); not committed.
