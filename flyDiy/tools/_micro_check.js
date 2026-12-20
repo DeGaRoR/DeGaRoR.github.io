@@ -381,7 +381,8 @@ const W8 = world(withMicro('w7', MICRO8));
   verdict(!bad.length && new Set(Object.values(keys)).size === 3, `the detail rung: full is the shader's text byte for byte, low cuts ${CUT.low.join(', ')}, min those and pvWays, nothing else moves (the table's text ${sizes.full} / ${sizes.low} / ${sizes.min} characters), three program keys${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''} - on low / min the wheels feel what is not drawn`);
 }
 // ---- 9c. EXIT AND LEAN (PAVE-EXIT, World, 16 Dec) ---------------------------------------------------------------------
-// Two cuts of work that shows nowhere (pavement.js CUTS_DEF), constants of the program's text. Pinned: both on by default; ?pavexit=0 / ?pavlean=0
+// Three cuts of work that shows nowhere (pavement.js CUTS_DEF; the third PAVE-ONCE, Perf Lead 20 Dec: nothing read or worked out twice),
+// constants of the program's text. Pinned: all on by default; ?pavexit=0 / ?pavlean=0 / ?pavonce=0
 // take one out and nothing else of the text moves; off, the early leave is not in the program (PV_EXIT_IN 0) and no uniform is declared; the uniform
 // only under ?pavcuts=live; a program key per text (two texts under one key would draw whichever compiled first). And the early leave's own law: the
 // bound is tested with its change across the 2 x 2 quad, outside every branch, before the first texture read - a pixel that left beside one that
@@ -389,27 +390,29 @@ const W8 = world(withMicro('w7', MICRO8));
 {
   const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
   const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
-  const WANT = { '': [1, 1], '?pavexit=0': [0, 1], '?pavlean=0': [1, 0], '?pavexit=0&pavlean=0': [0, 0], '?pavcuts=live': 'live' }, bad = [], keys = new Set(), rest = { table: new Set(), strip: new Set() };
+  const WANT = { '': [1, 1, 1], '?pavexit=0': [0, 1, 1], '?pavlean=0': [1, 0, 1], '?pavonce=0': [1, 1, 0], '?pavexit=0&pavlean=0': [0, 0, 1], '?pavcuts=live': 'live' }, bad = [], keys = new Set(), rest = { table: new Set(), strip: new Set() };
   for (const [q, w] of Object.entries(WANT)) {
     delete require.cache[file]; global.location = { search: q }; const P = require(file);
     keys.add(P.tableMat(THREE).customProgramCacheKey());
     for (const [nm, hk] of [['table', P.hookT], ['strip', P.hook]]) {
       const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); const t = sh.fragmentShader;
       const d = k => { const m = new RegExp('^#define ' + k + ' (.*)$', 'gm'), a = [...t.matchAll(m)]; return a.length === 1 ? a[0][1].trim() : a.length + ' times'; };
-      const got = [d('PV_EXIT_IN'), d('PV_EXIT'), d('PV_LEAN')].join(' | '), uni = /uniform vec2 uPavCut;/.test(t), at = q || 'default';
-      const exp = w === 'live' ? '1 | (uPavCut.x > 0.5) | (uPavCut.y > 0.5)' : [w[0], !!w[0], !!w[1]].join(' | ');
+      const got = [d('PV_EXIT_IN'), d('PV_EXIT'), d('PV_LEAN'), d('PV_ONCE')].join(' | '), uni = /uniform vec3 uPavCut;/.test(t), at = q || 'default';
+      const exp = w === 'live' ? '1 | (uPavCut.x > 0.5) | (uPavCut.y > 0.5) | (uPavCut.z > 0.5)' : [w[0], !!w[0], !!w[1], !!w[2]].join(' | ');
       if (got !== exp) bad.push(at + ' (' + nm + '): ' + got); if (uni !== (w === 'live')) bad.push(at + ' (' + nm + '): the uniform ' + (uni ? 'declared' : 'missing'));
-      rest[nm].add(t.replace(/^#define PV_(EXIT_IN|EXIT|LEAN) .*$/gm, '').replace(/uniform vec2 uPavCut;\n/, ''));
+      rest[nm].add(t.replace(/^#define PV_(EXIT_IN|EXIT|LEAN|ONCE) .*$/gm, '').replace(/uniform vec3 uPavCut;\n/, ''));
       const a = t.indexOf('#if PV_EXIT_IN'), b = t.indexOf('#endif', a), blk = t.slice(a, b).replace(/\/\/.*$/gm, '');
       if (a < 0 || !/\n    out0 = most \+ 1\.5 \* fwidth\(most\) < 0\.299;/.test(blk) || /texture|pvSet\(/.test(blk)) bad.push(at + ' (' + nm + '): the early leave is not the quad law');
       // (EDGE-EXIT, 20 Dec 2026: the second leave, past the edge - its change across the quad taken outside every branch as well, its distance the edge zone's, the snow wash left out)
       if (!/\n    bool edge0 = past - 1\.5 \* fwidth\(past\) > 0\.0;\n    if \(PV_EXIT && uPavDbg < 0\.5 && sideFade && !\(cls > 5\.5 && cls < 6\.5 && uMacro\.w > 0\.0\)\) out0 = out0 \|\| edge0;/.test(blk)
         || blk.indexOf('float past = -dEb - (paved ? uEdge.x + fwm + 0.05 : max(max(uEdge.x, 0.1), 3.05 * clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0)));') < 0 || blk.indexOf('if (uSide.z > 0.0) past = min(past, -dEb - uSide.y - uEdge.x);') < 0) bad.push(at + ' (' + nm + '): the leave past the edge is not the edge zone\'s law');
+      // (PAVE-ONCE: a set kept is forgotten at every pixel's start, before its first reader; the two kept sets have no other reader)
+      { const c = t.replace(/\/\/.*$/gm, ''), z = c.indexOf('gHas1 = false; gHas4 = false;'); if (z < 0 || (c.match(/pvSet\([14], /g) || []).length !== 4 || c.search(/pvSet[14]\(uvS\)/) < z || /pvSet[14]\((?!uvS\)|vec2 uv\))/.test(c)) bad.push(at + ' (' + nm + '): a kept set is read before it is cleared, or elsewhere'); }
       if (t.indexOf('Smp base = pvSet(0, uvS);') < b) bad.push(at + ' (' + nm + '): a texture is read before the early leave');
     }
   }
   delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
-  verdict(!bad.length && keys.size === 5 && rest.table.size === 1 && rest.strip.size === 1, `exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (${rest.table.size} / ${rest.strip.size} texts without the switches), ${keys.size} program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''}`);
+  verdict(!bad.length && keys.size === 6 && rest.table.size === 1 && rest.strip.size === 1, `exit, lean and once: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (${rest.table.size} / ${rest.strip.size} texts without the switches), ${keys.size} program keys of 6, the uniform under ?pavcuts=live alone, whole quads leave or none${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''}`);
 }
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the

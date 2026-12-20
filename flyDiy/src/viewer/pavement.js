@@ -88,13 +88,18 @@ const PAVEMENT = (() => {
   // compiler folds it away and the program is the one it was; on, no test is left in it. ?pavexit=1|0 ?pavlean=1|0 choose them for a load;
   // ?pavcuts=live makes both a uniform instead (PAVEMENT.cuts(), window.PAV_CUTS), for a sweep that flips them in flight - a rig, dearer to
   // compile. GATE MICRO 9c pins the text by mode, the keys, and that off leaves no cut in it
-  const CUTS_DEF = { exit: true, lean: true };
+  const CUTS_DEF = { exit: true, lean: true, once: true };
   const CUTQ = (typeof location !== 'undefined' && location && location.search) || '', cutOf = k => { const m = new RegExp('[?&]pav' + k + '=([01])(?:&|$)').exec(CUTQ); return m ? m[1] === '1' : CUTS_DEF[k]; };
-  const CUT_LIVE = /[?&]pavcuts=live(?:&|$)/.test(CUTQ), CUT = { value: [cutOf('exit') ? 1 : 0, cutOf('lean') ? 1 : 0] };   // (the uniform's value; read by the program under ?pavcuts=live alone)
-  const CUTS_GLSL = CUT_LIVE ? 'uniform vec2 uPavCut;\n#define PV_EXIT_IN 1\n#define PV_EXIT (uPavCut.x > 0.5)\n#define PV_LEAN (uPavCut.y > 0.5)'
-    : '#define PV_EXIT_IN ' + CUT.value[0] + '\n#define PV_EXIT ' + !!CUT.value[0] + '\n#define PV_LEAN ' + !!CUT.value[1];
+  const CUT_LIVE = /[?&]pavcuts=live(?:&|$)/.test(CUTQ), CUT = { value: [cutOf('exit') ? 1 : 0, cutOf('lean') ? 1 : 0, cutOf('once') ? 1 : 0] };   // (the uniform's value; read by the program under ?pavcuts=live alone)
+  // PAVE-ONCE (A0 20 Dec 2026, Perf Lead: "what the 'min' rung still computes for a dirt or grass strip that nobody sees"; Plateau and New
+  // Community, 3-6 ms of a 31 ms frame at 5120 x 1440): NOTHING IS WORKED OUT TWICE, the picture the same. A set read at a pixel is kept for
+  // its second reader (the coarse patches and the crowns, the wheel band and the hollows, the trail's grit and dirt: up to 12 reads); a
+  // tyre's wobble is asked only where the tyre can reach; a noise whose second coordinate is a whole number reads its two corners, not four;
+  // the relief is not worked out past the distance it is drawn to. ?pavonce=0 = before. GATE MICRO 9c
+  const CUTS_GLSL = CUT_LIVE ? 'uniform vec3 uPavCut;\n#define PV_EXIT_IN 1\n#define PV_EXIT (uPavCut.x > 0.5)\n#define PV_LEAN (uPavCut.y > 0.5)\n#define PV_ONCE (uPavCut.z > 0.5)'
+    : '#define PV_EXIT_IN ' + CUT.value[0] + '\n#define PV_EXIT ' + !!CUT.value[0] + '\n#define PV_LEAN ' + !!CUT.value[1] + '\n#define PV_ONCE ' + !!CUT.value[2];
   const HEXC = { value: /[?&]pavhexcut=0(?:&|$)/.test(CUTQ) ? 0 : 0.01 };   // HEX-CUT (pvTile): the share under which a tile corner is not read; live: PAVEMENT.hexCut(v)
-  const cutsKey = () => CUT_LIVE ? ':cuts-live' : (CUT.value[0] ? ':exit' : '') + (CUT.value[1] ? ':lean' : '');
+  const cutsKey = () => (CUT_LIVE ? ':cuts-live' : (CUT.value[0] ? ':exit' : '') + (CUT.value[1] ? ':lean' : '')) + (CUT_LIVE || !CUT.value[2] ? '' : ':once');
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
   // lanes: the concrete's paving lanes; hexRot: degrees a hex tile may turn (a brushed finish is
@@ -1188,6 +1193,13 @@ Smp pvSet(int slot, vec2 uv) {
   gHexSoft = uClass.x < 1.5 ? 1.0 : 3.0;                             // loose ground: a wide, soft cell blend
   return pvTile(pvLayerOf(slot), uv / tile, slot);
 }
+// PAVE-ONCE: the damage and the tracks sets, each read once a pixel however many layers wear it (uv is uvS at every caller)
+Smp gSet1, gSet4; bool gHas1, gHas4;
+Smp pvSet1(vec2 uv) { if (!PV_ONCE) return pvSet(1, uv); if (!gHas1) { gSet1 = pvSet(1, uv); gHas1 = true; } return gSet1; }
+Smp pvSet4(vec2 uv) { if (!PV_ONCE) return pvSet(4, uv); if (!gHas4) { gSet4 = pvSet(4, uv); gHas4 = true; } return gSet4; }
+// PAVE-ONCE: pvNoise where p.y is a whole number (its upper two corners weigh 0); rounded, so a seed an ulp under its integer reads the same row
+float pvNoise1(vec2 p) { if (!PV_ONCE) return pvNoise(p); float i = floor(p.x), f = p.x - i, y = floor(p.y + 0.5); f = f * f * (3.0 - 2.0 * f);
+  return mix(pvHash(vec2(i, y)), pvHash(vec2(i + 1.0, y)), f); }
 // a box's anti-aliased coverage at p, footprint fw
 float pvBox(vec2 p, vec2 a, vec2 b, vec2 fw) {
   vec2 lo = smoothstep(a - fw, a + fw, p), hi = 1.0 - smoothstep(b - fw, b + fw, p);
@@ -1448,6 +1460,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     float cls = floor(vPavK.x + 0.5), seed = floor(vPavK.y * 37.0 + 0.5) / 37.0, halfW = vPavK.z, halfL = vPavK.w;
     vec2 P = vec2(u, v);
     gMicH = vec4(0.0);                                                  // (DIRT-STRIP) a flat strip has no holes
+    gHas1 = false; gHas4 = false;                                       // (PAVE-ONCE)
     gMicDbg = vec3(0.0);
     vec2 uvS = P + vec2(seed * 37.0, seed * 91.0);
     vec2 pdx = dFdx(P), pdy = dFdy(P);                              // one pair of derivatives for both footprints (G1047)
@@ -1579,7 +1592,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         nT.xy += ge * crack * 0.35 * nrmK;
         } }
       }
-      if (dmg > 0.004) { Smp d = pvSet(1, uvS); vec2 w2 = pvHw2(hgt, 1.0 - dmg, d.c.a, dmg, uHex.x); col = col * w2.x + d.c.rgb * w2.y * (1.0 + laneTone); nT = nT * w2.x + d.n.xyz * w2.y; rough = rough * w2.x + d.n.a * w2.y; hgt = hgt * w2.x + d.c.a * w2.y; }
+      if (dmg > 0.004) { Smp d = pvSet1(uvS); vec2 w2 = pvHw2(hgt, 1.0 - dmg, d.c.a, dmg, uHex.x); col = col * w2.x + d.c.rgb * w2.y * (1.0 + laneTone); nT = nT * w2.x + d.n.xyz * w2.y; rough = rough * w2.x + d.n.a * w2.y; hgt = hgt * w2.x + d.c.a * w2.y; }
       col *= 1.0 - crack * 0.7; rough = mix(rough, 0.97, crack);
     }
     // ---- 4b THE SOFT SURFACE (gravel, dirt, sand, grass): a second ground in patches, coarse
@@ -1596,7 +1609,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       // the coarse, stony patches: more toward the edges (the loose stuff the wheels push out), less in the wheel band
       float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;
       coarse = smoothstep(0.6, 0.82, cx) * uSoft.y * 0.7;
-      if (coarse > 0.004) { Smp d = pvSet(1, uvS); vec2 w2 = pvHw2(hgt, 1.0 - coarse, d.c.a, coarse, uHex.x * 2.5); col = col * w2.x + d.c.rgb * w2.y; nT = nT * w2.x + d.n.xyz * w2.y; rough = rough * w2.x + d.n.a * w2.y; hgt = hgt * w2.x + d.c.a * w2.y; }
+      if (coarse > 0.004) { Smp d = pvSet1(uvS); vec2 w2 = pvHw2(hgt, 1.0 - coarse, d.c.a, coarse, uHex.x * 2.5); col = col * w2.x + d.c.rgb * w2.y; nT = nT * w2.x + d.n.xyz * w2.y; rough = rough * w2.x + d.n.a * w2.y; hgt = hgt * w2.x + d.c.a * w2.y; }
       if (road && !isPoly && uRut2.z > 0.5) {
         // THE ROAD: the wheel pair about a wandering centre; a second, fainter pair where the
         // traffic went round (a 200 m noise says where); the tread set ORIENTED along the road.
@@ -1683,22 +1696,24 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           if (PV_LEAN && (v - turn < clamp(cb - 0.66, -lim, lim) - ht - 1.01 || v - turn > clamp(cb + 0.66, -lim, lim) + ht + 1.01)) continue;
           if (PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));
           float c = cb
-                  + 0.9 * (pvNoise(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)
+                  + 0.9 * (pvNoise1(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)
                   + 0.06 * (pvNoise(vec2(u / 4.0 + fk * 1.7, sd + fk + 0.25)) - 0.5);
           c = clamp(c, -lim, lim);
           c += turn;
           if (abs(v - c) > ht + 1.0) continue;
           float fresh = fk < uRoad.y ? 1.0 : 0.0, age = fresh > 0.5 ? 1.0 : mix(0.18 + 0.32 * h2.w, 0.45 + 0.35 * h2.w, min(uLookG.z, 1.0));   // (MUD: an old pass holds in mud)
-          float on = 0.55 + 0.45 * pvNoise(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0));          // heavier and lighter along it, never gone
+          float on = 0.55 + 0.45 * pvNoise1(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0));          // heavier and lighter along it, never gone
           float w = F.y * (1.0 + (1.0 - age) * 1.6);                                           // an old track is wider and softer
           float k0 = on * age * PV_THIN(2.0 * w), dk = uRut.z * w / 0.42 * (1.0 + 0.8 * uLookG.z);   // (MUD: deeper)                      // a track's relief in proportion to its width
           for (int j = 0; j < 4; j++) {
             if (j == 3) break;
             // the mains (j 0, 1), and the third wheel: a nose wheel as a main on the centre, a tail wheel faint, narrow, swivelling
             float third = j == 2 ? 1.0 : 0.0, nose = F.z;
-            float x = v - c + (j == 0 ? ht : (j == 1 ? -ht : 0.0)) + 0.05 * (pvNoise(vec2(u / 0.6 + fk, sd + float(j))) - 0.5)
-                    + third * (1.0 - nose) * 0.12 * (pvNoise(vec2(u / 3.0 + fk, sd + 9.0)) - 0.5);
-            float wj = third > 0.5 ? mix(0.045, w * 0.9, nose) : w, kj = k0 * (third > 0.5 ? mix(0.4, 0.9, nose) : 1.0);
+            float x = v - c + (j == 0 ? ht : (j == 1 ? -ht : 0.0)), wj = third > 0.5 ? mix(0.045, w * 0.9, nose) : w;
+            if (PV_ONCE && abs(x) > wj * 2.5 + 0.026 + third * 0.061) continue;                 // (the two wobbles below move it 0.025 and 0.06 at most)
+            x += 0.05 * (pvNoise1(vec2(u / 0.6 + fk, sd + float(j))) - 0.5);
+            if (!PV_ONCE || third * (1.0 - nose) > 0.0) x += third * (1.0 - nose) * 0.12 * (pvNoise1(vec2(u / 3.0 + fk, sd + 9.0)) - 0.5);
+            float kj = k0 * (third > 0.5 ? mix(0.4, 0.9, nose) : 1.0);
             if (abs(x) > wj * 2.5) continue;
             vec2 t = pvTyre(x, wj);
             rr.y += t.y * dk * kj * 0.5; rut = max(rut, t.x * kj);
@@ -1760,7 +1775,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         }
       }
       // the compacted band: the tracks set (finer, packed, a shade darker), its normal calmer
-      if (wheel > 0.004) { Smp t = pvSet(4, uvS); vec2 w2 = pvHw2(hgt, 1.0 - wheel, t.c.a, wheel, uHex.x); col = col * w2.x + t.c.rgb * w2.y * 0.92; nT = nT * w2.x + t.n.xyz * w2.y * 0.7; rough = rough * w2.x + (t.n.a - 0.06) * w2.y; hgt = hgt * w2.x + t.c.a * w2.y; }
+      if (wheel > 0.004) { Smp t = pvSet4(uvS); vec2 w2 = pvHw2(hgt, 1.0 - wheel, t.c.a, wheel, uHex.x); col = col * w2.x + t.c.rgb * w2.y * 0.92; nT = nT * w2.x + t.n.xyz * w2.y * 0.7; rough = rough * w2.x + (t.n.a - 0.06) * w2.y; hgt = hgt * w2.x + t.c.a * w2.y; }
       // the tread is the lugs' own relief (above) and a compaction of the ground they pressed: a shade
       // darker, a little smoother - never a texture of its own (an oriented, stretched set drew the hex
       // lattice as triangles and moired into a flicker, 2026-09-22)
@@ -1777,8 +1792,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (uMicro2.w > 0.5 && !grassy) {
         float fillM = uMicro.w > 0.0 ? clamp((uPavWet - 0.25) / 0.6, 0.0, 1.0) * uMicro.w : 0.0;
         gMicH = pvHoles(u, -v, halfW, 2.0 * halfL, fillM);
-        float rel = pvRelief(u, -v, halfW, 2.0 * halfL, gMicH);
-        float rs = uMicro2.x * 3.4 + 0.3 * (uMicro2.w - 1.0) + 0.4 * uMicro3.y + 0.02, rn = clamp(rel / rs, -1.5, 1.5), cueK = 1.0 - smoothstep(uDist.x, uDist.y * 0.7, dist);
+        float cueK = 1.0 - smoothstep(uDist.x, uDist.y * 0.7, dist), rel = 0.0;
+        if (!PV_ONCE || cueK > 0.0) rel = pvRelief(u, -v, halfW, 2.0 * halfL, gMicH);   // (read by rn alone, and rn x cueK)
+        float rs = uMicro2.x * 3.4 + 0.3 * (uMicro2.w - 1.0) + 0.4 * uMicro3.y + 0.02, rn = clamp(rel / rs, -1.5, 1.5);
         // THE SHAPE, READ (the user, 9 Nov 16:40: "I can't see any difference ... lightening the dry zones and the tops, and
         // darkening the bottoms, the micro valleys ... there is little pairing between topology and texture"). The height
         // alone (rn) shades the long rolls; the bumps themselves are read by their CURVATURE - the field minus the mean of
@@ -1840,8 +1856,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           gMicH.y = max(gMicH.y, tM * max(0.0, max(-wy.x, 0.0) - uMicro3.x * (1.0 - 0.35 * fillM)));
           gMicH.z = max(gMicH.z, smoothstep(0.3, 0.8, wy.y) * tM);
         }
-        if (crown > 0.02) { Smp g = pvSet(1, uvS); float gk = 0.45 * crown; vec2 w2 = pvHw2(hgt, 1.0 - gk, g.c.a, gk, uHex.x * 2.5); col = col * w2.x + g.c.rgb * w2.y; nT = nT * w2.x + g.n.xyz * w2.y; rough = rough * w2.x + g.n.a * w2.y; hgt = hgt * w2.x + g.c.a * w2.y; }
-        if (hollow > 0.02) { Smp g = pvSet(4, uvS); float gk = 0.55 * hollow; vec2 w2 = pvHw2(hgt, 1.0 - gk, g.c.a, gk, uHex.x * 2.5); col = col * w2.x + g.c.rgb * w2.y; nT = nT * w2.x + g.n.xyz * w2.y * 0.7; rough = rough * w2.x + g.n.a * w2.y; hgt = hgt * w2.x + g.c.a * w2.y; }
+        if (crown > 0.02) { Smp g = pvSet1(uvS); float gk = 0.45 * crown; vec2 w2 = pvHw2(hgt, 1.0 - gk, g.c.a, gk, uHex.x * 2.5); col = col * w2.x + g.c.rgb * w2.y; nT = nT * w2.x + g.n.xyz * w2.y; rough = rough * w2.x + g.n.a * w2.y; hgt = hgt * w2.x + g.c.a * w2.y; }
+        if (hollow > 0.02) { Smp g = pvSet4(uvS); float gk = 0.55 * hollow; vec2 w2 = pvHw2(hgt, 1.0 - gk, g.c.a, gk, uHex.x * 2.5); col = col * w2.x + g.c.rgb * w2.y; nT = nT * w2.x + g.n.xyz * w2.y * 0.7; rough = rough * w2.x + g.n.a * w2.y; hgt = hgt * w2.x + g.c.a * w2.y; }
         float lumM = dot(col, vec3(0.299, 0.587, 0.114));
         // (15 Nov, the same shot) the crowns' lift was x 1.24 + 0.02: a low sun behind turned every convex patch into a pale sheet;
         // a crown now reads by its coarse set (above) and a faint lift, no paler than the ground round it by more than ~6 %
@@ -1856,7 +1872,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         if (tW > 0.01) {
           float wetW = clamp(uPavWet, 0.0, 1.0);
           bool cartW = wy.z > 0.75 && wy.z < 1.25, horse = wy.z > 1.25 && wy.z < 1.75, pathW = wy.z > 1.75;
-          Smp tf = pvSet(4, uvS); float tk = tW * (cartW ? 0.4 : 0.75);
+          Smp tf = pvSet4(uvS); float tk = tW * (cartW ? 0.4 : 0.75);
           vec2 w2 = pvHw2(hgt, 1.0 - tk, tf.c.a, tk, uHex.x); col = col * w2.x + tf.c.rgb * w2.y; nT = nT * w2.x + tf.n.xyz * w2.y * 0.5; rough = rough * w2.x + (tf.n.a - 0.08) * w2.y; hgt = hgt * w2.x + tf.c.a * w2.y;
           col *= 1.0 - tW * (cartW ? 0.42 : (pathW ? 0.12 : 0.26)) * (1.0 + 0.5 * wetW);
           rough -= tW * (0.06 + 0.3 * wetW);
@@ -2052,7 +2068,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       col = col * w3.x + cS * w3.y + g.c.rgb * w3.z; nT = nT * w3.x + nS * w3.y + g.n.xyz * w3.z; rough = rough * w3.x + rS * w3.y + g.n.a * w3.z;
     }
     // the shoulder's paths press the ground: the tracks set, a shade darker, the trough's slope
-    if (dE < -0.5 && rut > 0.004) { Smp t = pvSet(4, uvS); float rw = rut * 0.4; col = mix(col, t.c.rgb, rw); rough = mix(rough, t.n.a - 0.1, rw); nT = mix(nT, t.n.xyz, rw * 0.5); col *= 1.0 - rut * 0.14; nT.y += -rr.y * uRut.y * 0.9 * nrmK; }
+    if (dE < -0.5 && rut > 0.004) { Smp t = pvSet4(uvS); float rw = rut * 0.4; col = mix(col, t.c.rgb, rw); rough = mix(rough, t.n.a - 0.1, rw); nT = mix(nT, t.n.xyz, rw * 0.5); col *= 1.0 - rut * 0.14; nT.y += -rr.y * uRut.y * 0.9 * nrmK; }
     // ---- 10b THE RUNWAY LOOK (G1392): the surface's and the side's own colour multipliers (brightness x a tint whose
     // mean is 1; applyOne computes them per surface type), the side's where the surface has gone; the paint keeps its own
     col *= mix(mix(vec3(uEdge2.z, uEdge2.w, uSpec.w), uWet.yzw, wPav), vec3(1.0), paint);
@@ -2192,10 +2208,10 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (soil > 0.004) {
         // the ruts IN EARTH, not paint: an absolute dark earth albedo, half the set's own contrast kept (the old per-pixel match to
         // the lawn's brightness made them pale and flat), the bare soil feathering into the plants through the 0.45 m breakup
-        Smp f = pvSet(4, uvS); float sk = soil * (1.0 - trail) * smoothstep(0.15, 0.55, soil + 0.5 * (m3 - 0.5));
+        Smp f = pvSet4(uvS); float sk = soil * (1.0 - trail) * smoothstep(0.15, 0.55, soil + 0.5 * (m3 - 0.5));
         vec3 dirt = f.c.rgb * sqrt(0.06 / max(dot(f.c.rgb, LW), 0.02)) * vec3(1.1, 0.93, 0.7);   // its lum = sqrt(0.105 x its own)
         col = mix(col, dirt, sk); nT = mix(nT, f.n.xyz, sk * 0.7); rough = mix(rough, f.n.a, sk);
-        Smp g = pvSet(1, uvS);
+        Smp g = pvSet1(uvS);
         vec3 grit = g.c.rgb * sqrt(0.07 / max(dot(g.c.rgb, LW), 0.02)) * vec3(1.08, 0.94, 0.74) * (0.88 + 0.24 * edgeN);
         grit = mix(grit, dirt, 0.5);   // packed earth with grit in it, not a gravel road
         col = mix(col, grit, trail); nT = mix(nT, g.n.xyz, trail); rough = mix(rough, g.n.a, trail);
@@ -2725,10 +2741,10 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const WET = { value: 0 };
   // PAVE-EXIT's live form (?pavcuts=live): every pavement at once, no reload, no new program. Otherwise the cuts are in the program's text: cuts() reads
   // them and says what this load has, it changes nothing
-  function cuts(o) { if (o && CUT_LIVE) { if (o.exit !== undefined) CUT.value[0] = o.exit ? 1 : 0; if (o.lean !== undefined) CUT.value[1] = o.lean ? 1 : 0; } return { exit: CUT.value[0] > 0.5, lean: CUT.value[1] > 0.5, live: CUT_LIVE }; }
+  function cuts(o) { if (o && CUT_LIVE) { if (o.exit !== undefined) CUT.value[0] = o.exit ? 1 : 0; if (o.lean !== undefined) CUT.value[1] = o.lean ? 1 : 0; if (o.once !== undefined) CUT.value[2] = o.once ? 1 : 0; } return { exit: CUT.value[0] > 0.5, lean: CUT.value[1] > 0.5, once: CUT.value[2] > 0.5, live: CUT_LIVE }; }
   // window.PAV_CUTS: the perf sweep's handle - one cut a name, set(bool); stats: the value in the uniform the drawn material holds
   if (CUT_LIVE && typeof window !== 'undefined') { const one = (k, i) => ({ set(on) { cuts({ [k]: !!on }); }, get stats() { const u = TAB.mat && TAB.mat.uniforms.uPavCut; return { on: CUT.value[i] > 0.5, uniform: u ? u.value[i] : null }; } });
-    window.PAV_CUTS = { exit: one('exit', 0), lean: one('lean', 1) }; }
+    window.PAV_CUTS = { exit: one('exit', 0), lean: one('lean', 1), once: one('once', 2) }; }
   function setSoilWet(w) { WET.value = Number.isFinite(+w) ? Math.max(0, Math.min(1, +w)) : 0; }
   // WS-141: THE SNOW COVER IS THE GROUND'S - the world look's snowline (render_world GROUND.snow, the snow layer's uGSnow), shared by
   // every pavement like the soil's water: a matched snow strip draws snow where the ground does (its law, per pixel). 1e6 = no snow
