@@ -1,7 +1,7 @@
 job: rg-grassask-1
 sha: 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 19 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 21 batch(es) ended (auto-pushed as each ends)
 
 [b01_lawn]
 start 2026-12-20T15:44:41Z
@@ -87,6 +87,16 @@ end 2026-12-20T17:13:40Z rc=0
 start 2026-12-20T17:13:44Z
 cmd: git rev-parse HEAD; cd flyDiy && node -r /tmp/claude-0/s/667929134728/scratchpad/rgga/full.js tools/pilot_trace.js cub --world jolene --stand --wind 2,2 --max 240 --csv /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/branch.csv; echo "trace exit $?"; wc -l /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/branch.csv
 end 2026-12-20T17:16:38Z rc=0
+
+[f3_control]
+start 2026-12-20T17:16:41Z
+cmd: git rev-parse HEAD; cd flyDiy && node -r /tmp/claude-0/s/667929134728/scratchpad/rgga/full.js tools/pilot_trace.js cub --world jolene --stand --wind 2,2.000000001 --max 240 --csv /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/control.csv; echo "trace exit $?"; wc -l /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/control.csv
+end 2026-12-20T17:18:59Z rc=0
+
+[f4_cmp]
+start 2026-12-20T17:18:59Z
+cmd: cd /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1; wc -l base.csv branch.csv control.csv; echo '## cmp base branch'; cmp base.csv branch.csv; echo "cmp exit $?"; echo '## cmp branch control'; cmp branch.csv control.csv; echo "cmp exit $?"; echo '## first differing line, branch vs control'; diff branch.csv control.csv | head -4; echo '## first differing line, base vs branch'; diff base.csv branch.csv | head -4; echo '## header'; head -1 branch.csv
+end 2026-12-20T17:18:59Z rc=0
 
 [m0_base_build]
 start 2026-12-20T17:10:54Z

@@ -1,4 +1,4 @@
-job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 19 batch(es) ended (auto-pushed as each ends)
+job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 21 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -121,6 +121,16 @@ the gates' own lines:
       NONE
      ! 2.4s pivot: a turn of 104 deg that the wheels (11.297960328210621 m) cannot steer on the route - turning on the spot
      ! 200.3s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.446768430772885 m/s until clear
+
+== f3_control: git rev-parse HEAD; cd flyDiy && node -r /tmp/claude-0/s/667929134728/scratchpad/rgga/full.js tools/pilot_trace.js cub --world jolene --stand --wind 2,2.000000001 --max 240 --csv /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/control.csv; echo "trace exit $?"; wc -l /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/control.csv | start 2026-12-20T17:16:41Z | end 2026-12-20T17:18:59Z rc=0
+the gates' own lines:
+      NONE
+     ! 2.4s pivot: a turn of 104 deg that the wheels (11.297960328210621 m) cannot steer on the route - turning on the spot
+     ! 200.3s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.446768430772885 m/s until clear
+
+== f4_cmp: cd /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1; wc -l base.csv branch.csv control.csv; echo '## cmp base branch'; cmp base.csv branch.csv; echo "cmp exit $?"; echo '## cmp branch control'; cmp branch.csv control.csv; echo "cmp exit $?"; echo '## first differing line, branch vs control'; diff branch.csv control.csv | head -4; echo '## first differing line, base vs branch'; diff base.csv branch.csv | head -4; echo '## header'; head -1 branch.csv | start 2026-12-20T17:18:59Z | end 2026-12-20T17:18:59Z rc=0
+the gates' own lines:
+      NONE
 
 ==== b01_lawn ====
 LAWN           PASS
@@ -246,6 +256,12 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== f2_branch ====
+(no gate sections: probe output, see the log)
+
+==== f3_control ====
+(no gate sections: probe output, see the log)
+
+==== f4_cmp ====
 (no gate sections: probe output, see the log)
 
 ==== m0_base_build ====
