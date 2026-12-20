@@ -20,3 +20,4 @@ a shed MB {"texture":228,"target":191,"buffer":43} all 462 trials {"tex":null,"k
 [15:19:44] mem_pair_a: Go pressed (2 of 8), the cover up 134 s so far
 [15:19:55] mem_pair_a: fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
 [15:20:41] mem_pair_a: flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+a stand MB {"texture":1487,"target":300,"buffer":984} all 2771 trials {"tex":null,"ktx2":{"files":444,"bytes":74112692,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":3,"skipped":0},"slots":{"on":true,"sentKB":57647.625,"grows":0,"moved":15,"writes":932},"near":{"blocks":0,"made":0}}
