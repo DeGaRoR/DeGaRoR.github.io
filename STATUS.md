@@ -1,6 +1,6 @@
-2026-12-20T04:14:22Z
-RUNNING: rg-veg-7 since 04:13Z (alone, at a0-low-1's boundary after L3; COVER,COMMITHYGIENE j2)
-QUEUE PLACES: 1 rg-veg-7 / 2 a0-low-1 L4-L7 (L1-L3 pushed; L3: COVER FAIL 1, ASSETS FAIL 1 = the known clouds.js row, 6 PASS) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2
+2026-12-20T04:15:35Z
+RUNNING: a0-low-1 since 03:3xZ (L4 FRAMECOST alone; L1-L3 pushed)
+QUEUE PLACES: 1 a0-low-1 L4-L7 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -60,3 +60,4 @@ rg-veg-3 (35a0af177): DONE 03:2xZ, 12 PASS, 3 FAIL (GFX 4, COVER 1, FRAMECOST 18
 rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, same 21d row)
 rg-veg-5 (913f9f24d): DONE 03:4xZ, COVER FAIL (1, 21d); replaced by rg-veg-6
 rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
+rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
