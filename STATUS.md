@@ -1,6 +1,6 @@
-2026-12-20T02:27:46Z
-RUNNING: a0-cand1-5 L05 CABINFAR since 02:27Z (RC b6bf9edd5). Done: L01 build exit 0; L03 ROCKDARK, CLOUDGHOST, WATER, FMIST, COVER PASS; L04 _mist_default_check exit 1 (AssertionError), _mist_scope_check exit 0. NOTE: tools/_linkframe_check.js is not in b6bf9edd5, so L06/L07 LINKFRAME will be NO VERDICT unless a new ref comes. World · rocks & ground jobs go first at the next line boundary
-QUEUE PLACES: 1 a0-small3-2 batches b-d / 2 reds-taxi42d-1 (9dce0709b; build first, uncommitted) / 3 pilot-nine-gates (92a6d589d, claude/nine-strips) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab)
+2026-12-20T02:29:18Z
+RUNNING: a0-cand1-5 L05 CABINFAR since 02:27Z (RC b6bf9edd5). Then World · rocks & ground's four jobs land before L06. NOTE: tools/_linkframe_check.js is not in b6bf9edd5, so L06/L07 LINKFRAME will be NO VERDICT unless a new ref comes
+QUEUE PLACES: 1 rg-same-a (60b1f895a) / 2 rg-same-b (3f7b643ee) / 3 rg-farplan (f9bb7b71b) / 4 rg-veg (1cad54ca7) / 5 a0-cand1-5 rest (L06 on: LINKFRAME x2, 42 DERIVED aeroplanes) / 6 a0-small3-2 batches b-d / 7 reds-taxi42d-1 / 8 pilot-nine-gates (92a6d589d) / 9 pilot-nine-master (87f68efbb) / 10 ws365-4 / 11 points36-2 / 12 engunits-e2-2 (6a5a8c7ab)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
