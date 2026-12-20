@@ -1,0 +1,5 @@
+job: a0-cand1-f (A0 Assist)
+f: 02da6b56152af0a06f67f48c10c4642ba14f1f96 (claude/a0-cand-204, sources only) in /workspace/wtfix, HEAD 02da6b56152af0a06f67f48c10c4642ba14f1f96; node flyDiy/tools/build.js exit 0 (build_f.log), uncommitted, never pushed
+m: 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built, no build) in /workspace/wt-m133, HEAD 87f68efbb54adaedd3d813ac33e9a415eb08c020
+run between two lines of a0-cand1-2 (paused, nothing beside)
+node v22.23.5; start 2026-12-20T04:30:29Z
