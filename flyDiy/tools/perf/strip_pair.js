@@ -8,6 +8,8 @@
 //        [--views low,orbit,edge]  (default: all; 'apron' is HOME's alone: round the stand)
 //        [--arms]  (on the orbit views; with --time: what each part of the program costs - the sets, the passes, the relief, the small noises - taken out one at a time by a
 //                  uniform of this rig's own; pictures of another strip, never a candidate)
+//        [--lit]  (no cut: what the surface costs against what lies in its place - 'shipped'; 'flatlit' a plain colour still lit and shadowed; 'flat' plain white unlit;
+//                  'ground' the island ground's own material on the strip's mesh; 'gone' the strip not drawn. Any build: it needs no PAV_CUTS)
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -37,6 +39,13 @@ const ARM = `(async () => { const m = PAVEMENT.tableMat(THREE), U = window.__ARM
 const READ = v => `(() => { const F = JSON.parse(FLIGHT_REC.rec.logParts().join('')), f = F.frames, E = F.events.filter(e => e[1] === 'absweep').map(e => [e[0], JSON.parse(e[3])]), out = {}, q = (a, k) => a.length ? +a[Math.floor((a.length - 1) * k)].toFixed(2) : null;
   for (const s of E) if (s[1].phase === 'start' && s[1].cond.indexOf('${v} | ') === 0) { const e = E.find(x => x[0] > s[0] && x[1].phase === 'end' && x[1].cond === s[1].cond); if (!e) continue; const g = [], d = []; for (let i = 0; i < f.t.length; i++) if (f.t[i] >= s[0] && f.t[i] <= e[0]) { if (Number.isFinite(f.gpu[i])) g.push(f.gpu[i]); d.push(f.dt[i]); }
     const c = s[1].cond.split(' | ')[1].split(' ')[0]; g.sort((a, b) => a - b); d.sort((a, b) => a - b); (out[c] = out[c] || []).push([q(g, .5), q(g, .95), q(d, .5), g.length]); } return out; })()`;
+// --lit: each stand-in material made once (PAVTEST) and kept, so a round never compiles; LIT(name) puts it on every pavement mesh
+const LITS = ['shipped', 'flatlit', 'flat', 'ground', 'gone'];
+const LITUP = `(async () => { let S = FLIGHT_PROBE.model().grp; while (S.parent) S = S.parent; const of = m => String(m && m.userData && m.userData.progOwner || ''), K = window.__LIT = { by: {}, on: 'shipped' }, wait = ms => new Promise(r => setTimeout(r, ms));
+  const before = new Map(); S.traverse(o => { if (o.isMesh) before.set(o, o.material); }); let meshes = null; const said = {};
+  for (const [n, t] of [['flat', 't3u'], ['flatlit', 't3'], ['ground', 't2b']]) { PAVTEST(t); const L = []; S.traverse(o => { if (o.isMesh && before.get(o) && o.material !== before.get(o)) L.push(o); }); if (!L.length) return 'no mesh took ' + t; K.by[n] = L[0].material; K.by[n].dispose = () => {}; if (!meshes) meshes = L; said[n] = L.length; await wait(1500); }
+  PAVTEST('t0'); await wait(300); K.m = meshes.map(o => [o, o.material]); window.LIT = n => { for (const [o, m] of K.m) { o.material = K.by[n] || m; o.layers.mask = n === 'gone' ? 0 : 1; } K.on = n; return K.m.length; };
+  return JSON.stringify(said) + ' masks ' + [...new Set(meshes.map(o => o.layers.mask))]; })()`;
 const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, z) => { let h = w.terrainH(x, z); try { const s = w.waterH(x, z); if (Number.isFinite(s)) h = Math.max(h, s); } catch (e) {} return h; };
   for (const id of ${JSON.stringify(opt('strips', 'w15,w7,HOME').split(','))}) { const B = w.aerodromes.find(a => a.id === id); if (!B) { out.push({ n: id, miss: 1 }); continue; } const c = Math.cos(B.hdg), s = Math.sin(B.hdg), L = B.len / 2;
     const P = (u, v) => [B.x + c * u - s * v, B.z + s * u + c * v], at = P(-L + 60, 0); const look = (n, a, up, b, tup) => { const ey = H(...a) + up, dx = b[0] - a[0], dz = b[1] - a[1]; out.push({ n: id + '_' + n, id, at: [at[0], H(...at) + 2, at[1]], hdg: B.hdg, e: [a[0], ey, a[1], Math.atan2(dx, -dz), Math.atan2(H(...b) + tup - ey, Math.hypot(dx, dz))] }); };
@@ -44,14 +53,15 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
   { const g = FLIGHT_PROBE.sim().cgPos(), B = w.aerodromes.find(a => a.id === 'HOME'); if (B && window.__STAND === undefined) window.__STAND = [g[0], g[2]]; const q = window.__STAND; if (q && out.some(p => p.id === 'HOME')) { const a = [q[0] - 14, q[1] - 6], b = [q[0] + 20, q[1] + 10], ey = H(...a) + 3, dx = b[0] - a[0], dz = b[1] - a[1]; out.push({ n: 'HOME_apron', id: 'HOME apron', at: [q[0], H(...q) + 2, q[1]], hdg: 0, e: [a[0], ey, a[1], Math.atan2(dx, -dz), Math.atan2(H(...b) - ey, Math.hypot(dx, dz))] }); } }
   const V = ${JSON.stringify(opt('views', '').split(',').filter(Boolean))}; return V.length ? out.filter(p => p.miss || V.includes(p.n.replace(/^.*_/, ''))) : out; })()`;
 (async () => {
-  let code = 0, rig = null; const SET = v => `(() => { PAV_CUTS.${CUT}.set(${v}); return PAV_CUTS.${CUT}.stats; })()`, ev = (ph, c) => rig.J(`(() => { FLIGHT_REC.event('absweep', null, ${JSON.stringify(JSON.stringify({ phase: ph, cond: c }))}); return 1; })()`);
+  let code = 0, rig = null; const SET = v => argv.includes('--lit') ? '1' : `(() => { PAV_CUTS.${CUT}.set(${v}); return PAV_CUTS.${CUT}.stats; })()`, ev = (ph, c) => rig.J(`(() => { FLIGHT_REC.event('absweep', null, ${JSON.stringify(JSON.stringify({ phase: ph, cond: c }))}); return 1; })()`);
   try {
-    const q = opt('q', 'gfx=gamer') + '&pavcuts=live&pave=new' + (TIME ? '&pace=1&recgpu=pass' : '');
+    const LIT = argv.includes('--lit'); const q = opt('q', 'gfx=gamer') + (LIT ? '' : '&pavcuts=live&pave=new') + (TIME ? '&pace=1&recgpu=pass' : '');
     rig = await require('../page_rig.js').start({ cap: +opt('cap', 1500), boot: +opt('boot', 900), headed: !SOFT, soft: SOFT, needGpu: !SOFT, q, size: opt('size', '5120x1440'), page: 'index.html', name: 'strip_pair' });
     await rig.fly(); await rig.frames(60); await rig.pause(); await rig.ev("(() => { try { DAY_CLOCK.preset('afternoon'); DAY_CLOCK.rate(0); } catch (e) {} return 1; })()");
     log('switch', JSON.stringify(await rig.J(SET(true))), 'pave', JSON.stringify(await rig.J("({ detail: PAVEMENT.detail ? PAVEMENT.detail() : null, gfx: GFX.get() })")).slice(0, 700));
     if (TIME) await rig.J("(() => { const C = FLYDIY_PACE; if (C.steady) C.steady(false); C.set('off'); return 1; })()");
     if (ARMS.length) { const e = await rig.J(ARM); if (e) { log('NO PARTS TIMED: an anchor is gone: ' + e); ARMS.length = 0; } await rig.frames(60); log('arms in', JSON.stringify(await rig.J('window.__ARM.value'))); }
+    if (LIT) { log('stand-ins', await rig.J(LITUP)); for (const n of LITS) { await rig.J("LIT('" + n + "')"); await rig.frames(60); if (!argv.includes('--nopics')) fs.writeFileSync(path.join(OUT, 'stand_' + n + '.png'), await rig.grab()); } await rig.J("LIT('shipped')"); }
     let last = null;
     const all = await rig.J(VIEWS); if (TIME) for (const p of all.filter(q => /_orbit$/.test(q.n) && ARMS.length)) all.push(Object.assign({}, p, { n: p.n + '_parts', parts: 1 }));   // (the parts last: the clock may cut them)
     for (const p of all) {
@@ -61,6 +71,12 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
       if (!argv.includes('--nopics') && !p.parts) { const G = {}; for (const [k, v] of [['on', true], ['off', false], ['on2', true]]) { await rig.J(SET(v)); await rig.frames(20); G[k] = await rig.grab(); }
       fs.writeFileSync(path.join(OUT, p.n + '_on.png'), G.on); fs.writeFileSync(path.join(OUT, p.n + '_off.png'), G.off);
       log(p.n, 'on/off', JSON.stringify(cmp(G.on, G.off)), '| on/on again', JSON.stringify(cmp(G.on, G.on2))); }
+      if (LIT) { const V = {}; if (!argv.includes('--nopics')) for (const n of LITS) { await rig.J("LIT('" + n + "')"); await rig.frames(20); fs.writeFileSync(path.join(OUT, p.n + '_' + n + '.png'), await rig.grab()); }
+        for (let r = 0; r < (TIME ? ROUNDS : 0); r++) for (const n of r & 1 ? LITS.slice().reverse() : LITS) { await rig.J("LIT('" + n + "')"); await sleep(900); await ev('start', p.n + ' | ' + n + ' ' + r); await sleep(SECS * 1000); await ev('end', p.n + ' | ' + n + ' ' + r); }
+        await rig.J("LIT('shipped')"); if (!TIME) { log(p.n, 'pictures'); continue; }
+        await sleep(1500); const T = await rig.J(READ(p.n)); fs.appendFileSync(path.join(OUT, 'times.jsonl'), JSON.stringify({ view: p.n, T }) + '\n');
+        const md = k => { const a = (T[k] || []).map(x => x[0]).filter(Number.isFinite).sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : NaN; };
+        log(p.n.padEnd(12), 'card ms |', LITS.map(n => n + ' ' + (T[n] || []).map(x => x[0]).join(' ')).join(' | '), '|| its surface over flatlit', (md('shipped') - md('flatlit')).toFixed(2), '| light on flat', (md('flatlit') - md('flat')).toFixed(2), '| over the ground', (md('shipped') - md('ground')).toFixed(2), '| over nothing', (md('shipped') - md('gone')).toFixed(2), '| p95 shipped', (T.shipped || []).map(x => x[1]).join(' ')); continue; }
       if (TIME) { const one = async (c, s) => { await sleep(700); await ev('start', p.n + ' | ' + c); await sleep(s * 1000); await ev('end', p.n + ' | ' + c); };
         for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { if (p.parts && v) continue; await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (p.parts) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
           if (r < 2 && !p.parts) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } }
