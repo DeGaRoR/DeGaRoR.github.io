@@ -1,8 +1,20 @@
-job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-cand2-5 PARTIAL (pushed after every line). RC 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT, no build step). List a0-cand2-5.txt on claude/a0-cand2-jobs dd32318f6, README.txt read. Every non-# line run with bash from flyDiy/, in order, one at a time, nothing beside. tools/run_gates_long.js = line 2's uncommitted copy (timeout 10800 s). No GATE line = NO VERDICT with the reason; a gate killed for memory or without a GATE line runs once more alone --jobs=1, both reported.
+a0-cand2-5 DONE 21:4xZ: 7 PASS / 1 FAIL / 3 NO VERDICT. RC 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT, no build step), list a0-cand2-5.txt on claude/a0-cand2-jobs dd32318f6, README.txt read. HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked before line 1 (no restart). Every line run with bash from flyDiy/, in order, one at a time, nothing beside. tools/run_gates_long.js = line 2's uncommitted copy. No gate had to be run again (no memory kill; every gate line printed its GATE line).
+ROWS (one per gate):
+  ROCKDARK      PASS (GATE line)
+  CABINFAR      PASS (GATE line; run alone, --jobs=1)
+  DERIVED       FAIL: 41 of 42 aeroplanes PASS, 1 FAIL: list:106 Spitfire (WIP). Its rows: "FAIL list:106 Spitfire (WIP)" / "1 aeroplanes here: 0 the same in both modes, 1 differ (list:106), 0 without a verdict" / "s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)"; the three DIFFER objects (@1, @559 edWellWing, @637) differ in "AEROSKIN_SURF":0 (on) against "AEROSKIN_SURF":1 (off). Full section: out/derived106_candidate.txt. One row per aeroplane in the DERIVED block below.
+  SMALLFAR      PASS   LIVERY10 PASS   COMMITHYGIENE PASS   COOKRETRY PASS   BUILT PASS (all GATE lines, one run, --jobs=1)
+  mist scripts  NO VERDICT (no GATE line by design): _mist_default_check.js stops on "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:", exit 1; _mist_scope_check.js "Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.", exit 0.
+  LINKFRAME lift  NO VERDICT (THROW): "Error: Cannot find module '.../flyDiy/tools/_linkframe_check.js'" (MODULE_NOT_FOUND), exit 1. tools/_linkframe_check.js is not in 9e1e85e75; run as written, nothing borrowed.
+  LINKFRAME main  NO VERDICT (THROW): the same, exit 1.
+THE BASE 6167a787396a760ac732577eb109f9374f5ebe45 (live release, built as it is, no build; HEAD checked: "BASE HEAD checked", batch M0_base_head):
+  DERIVED list:106: FAIL on the base too ("FAIL list:106 Spitfire (WIP)", "GATE DERIVED: FAIL", exit 1). Rows: candidate 22, base 22, word for word on both 19. Rows NOT word for word on the base: the time line ("(480 s, peak memory 5.2 GB)" here, "(408 s, peak memory 5.2 GB)" on the base) and the @1 pair, whose position reads "..@81692:" here and "..@84044:" on the base (the rest of the two rows as printed is the same; diff in out/derived106_diff.txt). The FAIL row, the DIFFER row (DIFFER 3, objects 750/750) and the @559 / @637 pairs are the same word for word.
+  The mist scripts (not a red gate, run for comparison): the same on the base, word for word: default AssertionError exit 1, scope passed exit 0.
+  LINKFRAME was not run on the base: NO VERDICT on the candidate (module missing), not red.
 
 == L00_head: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L00.sh | start 2026-12-20T18:03:13Z | end 2026-12-20T18:03:13Z rc=0
 the gates' own lines:
