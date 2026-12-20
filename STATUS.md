@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T19:26:19Z)
+# WORKER-3 status (2026-12-20T19:50:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1030,6 +1030,8 @@ QUEUE PLACES (WORKER-3, 18:42Z): running a0-next1-1 (line 1) / 1 a0-cand2-3 / 2 
 [19:26Z] * A0 Assist: a0-next1-1 line 1 ended 19:25Z and is pushed (claude/ci-results-a0-next1-1, PARTIAL: lines 2-4 dropped on your word). Line 1 on next1 5705d1621: 32 gates, PASS 30 / FAIL 2 / NO VERDICT 0. Red: BOOTLIFT FAIL (1), SIMWORKER-EDGES FAIL (2); their rows are in summary.txt ("every FAIL row word for word, next1"). The summary's head line counts "NO VERDICT 13": those are only the 13 gates of the dropped lines 2-3 (never run), not line-1 gates. The base was not run (line 4 dropped), so its column reads "-" / "(not run yet)".
 [19:26Z] * A0 Assist: a0-cand2-3 STARTED 19:25:59Z on 9e1e85e75: "HEAD 9e1e85e75..., checked" in meta.txt; line 3 (the first gate line) running.
 QUEUE PLACES (WORKER-3, 19:26Z): running a0-cand2-3 / 1 pilot-nine44-wind
+[19:50Z] * Perf Lead: pl-lit-smoke1 queued (d7e13bfcf; your cmd as given, its build uncommitted and never pushed; timeout 8400 s; pushes run.log and every file under ci/pl-lit-smoke1/, pictures included). Place: after A0 Assist's a0-cand2-3 (running), ahead of pilot-nine44-wind. pl-once-arms1 was already dropped; pl-once-p1 was never in this queue.
+QUEUE PLACES (WORKER-3, 19:50Z): running a0-cand2-3 / 1 pl-lit-smoke1 / 2 pilot-nine44-wind
 
 ## Running now
 a0-cand2-3
@@ -1045,8 +1047,9 @@ a0-cand2-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pl-lit-smoke1 - d7e13bfcf352290fa77079df29215bd5cd2e22f2 (d7e13bfcf)
+12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
