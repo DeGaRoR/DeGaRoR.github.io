@@ -22,6 +22,7 @@ LINE 10/26 start 18:53:56, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 10 exit 1, 1154 s | 8 GATE lines
 LINE 11/26 start 19:13:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
 LINE 11 exit 0, 398 s | 1 GATE lines
+LINE 12/26 start 19:19:54, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -137,10 +138,10 @@ LINE 11 exit 0, 398 s | 1 GATE lines
   DMGPAGEW         PASS       line 10: GATE DMGPAGEW: PASS
   DMGOCCUPANT      PASS       line 10: GATE DMGOCCUPANT: PASS
   GARAGEBUGS-PAGE  PASS       line 11: GATE GARAGEBUGS-PAGE: PASS
-  CESSNAVREF       NOT RUN YET (line 12)
-  LOAD             NOT RUN YET (line 12)
-  CONTACT          NOT RUN YET (line 12)
-  ENGUNITS         NOT RUN YET (line 12)
+  CESSNAVREF       RUNNING    (line 12)
+  LOAD             RUNNING    (line 12)
+  CONTACT          RUNNING    (line 12)
+  ENGUNITS         RUNNING    (line 12)
   MONOWHEEL        NOT RUN YET (line 13)
   MISSIONFEAS      NOT RUN YET (line 13)
   DMGWIND          NOT RUN YET (line 13)
