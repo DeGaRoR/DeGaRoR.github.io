@@ -1,7 +1,7 @@
 job: a0-reds41-1
 sha: b47b8e6ea22a9defa325da91119dae5b3998976f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 
 [b1_browser]
 start 2026-12-20T01:06:58Z
@@ -21,6 +21,7 @@ end 2026-12-20T01:56:09Z rc=0
 [b4_roundtrip]
 start 2026-12-20T01:56:11Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP; echo "run_gates exit $?"
+end 2026-12-20T02:12:11Z rc=0
 
 [l0_build]
 start 2026-12-20T01:06:52Z

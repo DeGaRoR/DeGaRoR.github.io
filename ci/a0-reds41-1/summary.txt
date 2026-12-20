@@ -1,4 +1,4 @@
-job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -33,6 +33,15 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== b4_roundtrip: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP; echo "run_gates exit $?" | start 2026-12-20T01:56:11Z | end 2026-12-20T02:12:11Z rc=0
+the gates' own lines:
+   GATE ROUNDTRIP: FAIL (5)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
 == b2_gates: RWYTREES shard lines:
    138:GATE RWYTREES - the trees by the runways (core + full)
    259:GATE RWYTREES: PASS
@@ -46,6 +55,18 @@ the gates' own lines:
 == b3_lift: PART / exit / error lines:
    6:Error: Cannot find module '/tmp/claude-0/s/667929134728/scratchpad/ar41/flyDiy/tools/_linkframe_check.js'
    19:part exit 1
+
+== b4_roundtrip: "first 40 frames" lines:
+     the first 40 frames after roll-out 1: gl.calls 380307, draws.total 44607, bytes.bufferData 15305594, bytes.bufferSubData 180761988, world.terrainH 29896, three.updateMatrixWorld 441231
+     the first 40 frames after roll-out 2: gl.calls 384185, draws.total 44828, bytes.bufferData 29530988, bytes.bufferSubData 179775784, world.terrainH 64932, three.updateMatrixWorld 442666
+     the first 40 frames after roll-out 3: gl.calls 375786, draws.total 44749, bytes.bufferSubData 171916248, world.terrainH 5381, three.updateMatrixWorld 441680
+     ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+     ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 30 / 0 (roll-out 2: the new aeroplane's own))
+     the first 40 frames after roll-out 1: gl.calls 389151, draws.total 44712, bytes.bufferData 23116446, bytes.bufferSubData 136997964, world.terrainH 29893, three.updateMatrixWorld 464516
+     the first 40 frames after roll-out 2: gl.calls 393097, draws.total 44940, bytes.bufferData 39907600, bytes.bufferSubData 135971944, world.terrainH 64941, three.updateMatrixWorld 466088
+     the first 40 frames after roll-out 3: gl.calls 384802, draws.total 44859, bytes.bufferSubData 130393176, world.terrainH 5390, three.updateMatrixWorld 464840
+     ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 ==== b1_browser ====
 ASSETS         PASS
@@ -73,7 +94,17 @@ GATE STRIPWORKER: FAIL
 (no gate sections: probe output, see the log)
 
 ==== b4_roundtrip ====
-(still running)
+ROUNDTRIP      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- ROUNDTRIP (FAIL): every line with FAIL, word for word ----
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+GATE ROUNDTRIP: FAIL (5)
 
 ==== l0_build ====
 (no gate sections: probe output, see the log)
