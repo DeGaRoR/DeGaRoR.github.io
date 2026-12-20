@@ -261,3 +261,5 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
     FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
 
 OOM kills since the container restart: 0
+
+REDS FULL 3 DONE: PASS 106 / FAIL 16 / NO VERDICT 1 (gates by their own GATE line; a rerun's verdict counts where the first run had none; DERIVED here = the gate lines of the 11 aeroplanes' processes)
