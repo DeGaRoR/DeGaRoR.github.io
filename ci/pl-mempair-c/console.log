@@ -32,3 +32,5 @@ a errors [] 2770 s
 [15:58:07] mem_pair_a2: PAGE_RIG ok
 a2 shed MB {"texture":226,"target":191,"buffer":43} all 460 trials {"tex":null,"ktx2":{"files":200,"bytes":27148359,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":3,"skipped":0},"slots":null,"near":null}
 [15:58:47] mem_pair_a2: Go pressed (1 of 8)
+[15:58:53] mem_pair_a2: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[15:59:09] mem_pair_a2: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
