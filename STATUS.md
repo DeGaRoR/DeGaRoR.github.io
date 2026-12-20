@@ -1,6 +1,6 @@
-2026-12-20T11:17:56Z
-RUNNING: a0-c8-3 (2801b2dd6) since 10:23Z: counter-test running since 11:11Z, then DONE (LAWN dropped as A0 Assist asked)
-QUEUE PLACES: 1 a0-c8-3 / 2 a0-c8-4 (42a820d79, A0 Assist: CABINFAR x3, 960 frames, counter-test) / 3 rg-rockgrid-1 (c2410f7ff, World rocks & ground; reds again on base 3a90d3e17) / 4 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26) / 5 a0-small3-2 / 6 reds-taxi42d-1 / 7 pilot-nine-gates + pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 livery-10-ten-2 (c8bc155f9, arrival order)
+2026-12-20T11:27:06Z
+RUNNING: a0-c8-4 (42a820d79) since 11:2xZ: built, CABINFAR run 1 of 3
+QUEUE PLACES: 1 a0-c8-4 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground; reds again on base 3a90d3e17) / 3 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates + pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 livery-10-ten-2 (c8bc155f9, arrival order)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -68,3 +68,4 @@ engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), 
 a0-c8-1 (w 62e4382a6, c 02da6b561): DONE 09:4xZ, C8 craft sums ON=OFF at 48 frames; 960: cub 50/46 (w) 49/46 (c)
 engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or gates ran; only its 07:52Z build had run; nothing more pushed.
 a0-c8-2 (b5ecb2cbe): DONE 10:2xZ, no [FAR]/cabin part under ON in MOVERS; mover FAIL (2), gate FAIL (1, cessna C8)
+a0-c8-3 (2801b2dd6): DONE 11:2xZ, CABINFAR x2 FAIL(1) cessna C8 w1 1/0; 960 FAIL(2); counter-test bites (cabinFar 12 ON); LAWN not run
