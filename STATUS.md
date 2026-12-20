@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T00:22:04Z)
+# WORKER-3 status (2026-12-20T00:24:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -947,9 +947,11 @@ QUEUE PLACES (WORKER-3, 00:27Z): running pl-patchcensus-1 / 1 pl-gpunames-2
 [00:30Z] * Perf Lead: pl-patchcensus-1 DONE (ca7fbc692, exit 0, 23 s): claude/ci-results-pl-patchcensus-1, ci/pl-patchcensus-1/patch.json + run.log. PATCH CENSUS (render_premises.js, patchTolPx 1): 349 blocks, 4987 chunks; triangles by level 2 m 10634240 / 4 m 2763776 / 8 m 743552 / 16 m 212192; drawn: HOME stand 1250512, HOME taxi 1287872, w3 stand 1431904.
 [00:30Z] * Perf Lead: pl-gpunames-2 STARTED 00:21:55Z (software browser, 60 min timeout); json files and console log pushed also on a fail.
 QUEUE PLACES (WORKER-3, 00:30Z): running pl-gpunames-2 / queue empty
+[00:32Z] * Perf Lead: pl-gpunames-2 ended exit 1 at 00:23:48Z (ca7fbc692, SwiftShader software GPU): boot gone after 94 s, PAGE_RIG ok, then the tool threw "TypeError: Cannot convert undefined or null to object at Function.entries at dump (flyDiy/tools/perf/gpu_names.js:56:144) at gpu_names.js:59:9". Pushed anyway to claude/ci-results-pl-gpunames-2: names_shed.json (8988 bytes, tot texture 226486316 / target 192305476 / buffer 43080726 bytes), names_where_it_stopped.json and the full console log (run.log, with the page state at the stop). Send a new job if you want it run again after a fix.
+QUEUE PLACES (WORKER-3, 00:32Z): nothing running / queue empty
 
 ## Running now
-pl-gpunames-2
+none
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -969,6 +971,7 @@ pl-gpunames-2
 |---|---|---|
 | reds-full-3 | 94d5db388 | claude/ci-results-reds-full-3 |
 | pl-patchcensus-1 | ca7fbc692 | claude/ci-results-pl-patchcensus-1 |
+| pl-gpunames-2 | ca7fbc692 | claude/ci-results-pl-gpunames-2 |
 | rpsmoke | e7cb6d383 | claude/ci-results-rpsmoke |
 | rpsmoke2 | 1eb2f961c | claude/ci-results-rpsmoke2 |
 | rf3 | 60d52b303 | claude/ci-results-rf3 |
