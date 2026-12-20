@@ -1,4 +1,4 @@
-SO FAR: PASS 6 / FAIL 1 / NO VERDICT 0 (of 15 planes)
+SO FAR: PASS 8 / FAIL 1 / NO VERDICT 0 (of 15 planes)
 
 a0-derived-1 (A0 Assist, for the release): _derived_check.js --planes list:N on b6bf9edd5 (claude/a0-cand-204; built here again first, the build uncommitted, never committed), from flyDiy/, lists 12, 106, 10 one at a time, then two at a time (measured on list:106: the check peaks near 5.3 GB, so two fit the 16 GB box), a push after every plane or pair. A plane with no GATE line or killed is run once more alone. A plane with no GATE line is run once more alone and both are reported. Logs D_<n>.log.
 
@@ -11,8 +11,8 @@ a0-derived-1 (A0 Assist, for the release): _derived_check.js --planes list:N on 
   list:25   PASS       exit 0 | GATE DERIVED: PASS
   list:17   PASS       exit 0 | GATE DERIVED: PASS
   list:102  PASS       exit 0 | GATE DERIVED: PASS
-  list:50   NOT RUN YET
-  list:47   NOT RUN YET
+  list:50   PASS       exit 0 | GATE DERIVED: PASS
+  list:47   PASS       exit 0 | GATE DERIVED: PASS
   list:110  NOT RUN YET
   list:54   NOT RUN YET
   list:111  NOT RUN YET
