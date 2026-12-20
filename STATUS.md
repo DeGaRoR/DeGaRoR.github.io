@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T19:29:00Z
+# WORKER-1 status, 2026-12-20T19:45:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -514,6 +514,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:13Z A0 Assist: a0-cand2-1 line 10 done (1154 s, --jobs=1): 7 PASS (NIGHTEXPOSURE, PAGERIG, GLLOSS, PHONEFX, SHEDSHADOW, DMGPAGEW, DMGOCCUPANT), 1 FAIL: LAZY (1): default: the door first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it - word for word as in reds-full. SO FAR 95 PASS / 4 FAIL / 0 NV. Line 11 (GARAGEBUGS-PAGE) running.
 - 19:28Z A0 Assist: JOB a0-timerows-1 received and queued right after a0-cand2-1 (its base line 26 included), before reds-47-1. Both refs present, WINCH (_winch_check.js), BENCHTIME (_benchtime_check.js), DMGLOOK (_dmg_look_check.js) on both. 5 lines: line 01 the uncommitted 3 h copy run_gates_long.js on ours and on a base worktree (no build on either side); lines 02-05 rounds ours, base, ours, base: HEAD checked against the ref before each round and written into meta.txt (WRONG HEAD stops it), then each gate alone, exactly node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=G, nothing else on the machine (the lane runs one job; no other process of mine beside it). A push after each gate to claude/ci-results-a0-timerows-1. summary.txt: per round the GATE line, every FAIL row word for word, and PASSED / NOT PASSED for every WINCH PERF the glider's frame row, every BENCHTIME the wing loading, computed row (all planes), every DMGLOOK c. the plan row with its worst plan ms. a0-cand2-1 now on line 12 of 26: SO FAR 96 PASS / 4 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY) / 0 NV.
 - 19:28Z Perf Lead: pl-once-g1 (paused, 3 of 6 checks done) moves one place: A0 Assist put a0-timerows-1 right after a0-cand2-1 and before everything else; the three checks left run right after a0-timerows-1, in the kept worktree with the same build.
+- 19:45Z A0 Assist: a0-cand2-1 line 12 done (1535 s): CESSNAVREF PASS (2 shards), LOAD PASS, ENGUNITS PASS, CONTACT FAIL (7 rows: Jolene strip gravel and grass past liftIn, apron edge 848, apron side 2164, road side 13358, grass edge 100, 02/20 band 25749 of 38764) - word for word as in reds-full. SO FAR 99 PASS / 5 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY, CONTACT) / 0 NV. Line 13 (MONOWHEEL, MISSIONFEAS, DMGWIND, STORESPOT) running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
