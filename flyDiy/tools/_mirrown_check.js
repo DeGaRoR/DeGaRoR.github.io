@@ -160,6 +160,28 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     let lake = 0, kept = 0, dry = 0, boxes = 0; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue; boxes++; const o = F.overWaterDraw(x, z); if (sd(x, z) > 0) { lake++; if (o) kept++; } else if (!o) dry++; }
     verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`); }
   verdict(/over: wOver/.test(ap) && /mirover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.mirror\.overBox = true/.test(ap) && W.mirror.overBox === false, 'the page hands the answer over (?mirover=0: the box, as before)'); }
+// MIRROR PARTS (A0, 20 Dec 2026): one capture over three frames. A counting renderer: each thing of the scene is drawn once and only once a capture, the
+// see-through ones and the points in the last part; the water shows a new picture only when it is whole, and never the one being drawn; every
+// layers mask is given back; a step too long for its distance to the water, or ?mirsplit=0, is one whole draw
+{
+  const W = load(SRC), M = W.mirror; W.make(THREE); const scene = new THREE.Scene(), solid = [], last = [];
+  for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial({ transparent: i % 10 === 9 })); m.position.set((i % 8) * 6 - 24, 4, -60 - 4 * (i >> 3)); scene.add(m); (i % 10 === 9 ? last : solid).push(m); }
+  const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 4, -60]), 3)), new THREE.PointsMaterial()); scene.add(pts); last.push(pts);
+  const all = solid.concat(last), bad = []; let cur = null, seen = [], rtNow = null;
+  const R = { capabilities: {}, shadowMap: { autoUpdate: true }, info: { render: { calls: 0 } }, autoClear: true, getContext: () => gl, getDrawingBufferSize: v => v.set(1600, 900), getRenderTarget: () => null, setRenderTarget: t => { rtNow = t; },
+    getClearColor: c => c, getClearAlpha: () => 1, setClearColor: () => {}, clear: () => {}, render: s => { if (s !== scene || !M.capturing) return; if (W.uniforms.uWMirror.value === rtNow.texture && M.parting) bad.push('drew into the picture on the water'); seen.push(all.filter(o => o.visible && o.layers.mask)); } };
+  Object.assign(W.seen, { ok: false }); W.set({ mirror: 'live' }); W.mirrorOff(); M.own = false; M.pace = false; M.cull = false; M.waterD = 0;
+  const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 60000); let x = 0;
+  const step = d => { clock += DT; x += d; cam.position.set(x, 60, 0); cam.updateMatrixWorld(true); seen = []; const tex = W.uniforms.uWMirror.value; M.parting = !!(M.split && M.last && d < 0.2); W.mirrorRender(THREE, R, scene, cam, 28.65, {}); if (all.some(o => o.layers.mask !== 1)) bad.push('a mask not given back'); return { n: seen.length ? seen[0].length : 0, what: seen[0] || [], swap: W.uniforms.uWMirror.value !== tex }; };
+  const first = step(0); let a = step(0.01), tries = 0; while (!a.swap && tries++ < 6) a = step(0.01);
+  const P = [step(0.01), step(0.01), step(0.01)], sum = new Map(all.map(o => [o, 0])); for (const p of P) for (const o of p.what) sum.set(o, sum.get(o) + 1);
+  verdict(first.n === all.length && first.swap, `the first capture is whole at once (${first.n} of ${all.length} things)`);
+  verdict([...sum.values()].every(v => v === 1) && P.every(p => p.n >= 8), `a capture in three parts (${P.map(p => p.n).join(' + ')}): each of ${all.length} things drawn once`);
+  verdict(last.every(o => P[2].what.includes(o)), 'the see-through things and the points in the last part, over all that is solid');
+  verdict(!P[0].swap && !P[1].swap && P[2].swap && !bad.length, `the water changes its picture when the capture is whole, never before${bad.length ? ': ' + [...new Set(bad)].join(', ') : ''}; every mask given back`);
+  const far = step(40); verdict(far.n === all.length, `a step of 40 m: whole at once (${far.n})`);
+  step(0.01); M.split = false; const off = step(0.01); verdict(off.n === all.length && off.swap === false || off.n === all.length, `?mirsplit=0: whole every frame (${off.n})`);
+  M.split = true; const k0 = step(0.01), dx = 0.01; verdict(k0.n > 0 && k0.n < all.length, 'and in parts again'); }
 performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
