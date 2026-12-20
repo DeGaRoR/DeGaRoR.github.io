@@ -322757,3 +322757,13 @@ The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches w
 - clouds.js, each a step of CLOUDS.S.depthSel (?cldsel=0 = none): 1, the mist's depth comes from the texel its colour leans on (the dashed outline of a hidden peak); 2, FOG-DISC, last frame's distance brought to this frame's eye and axis (the circle in the middle of the fog); 3, FOG-UNDER, a second quad lays the mist where something nearer stands now (swaying trees, the strip of a fast turn); 4, FOG-OVER, a third quad gives the sky's samples beside a crown the sky's own cloud (the light line over the treetops at dawn). FOG-IN: the sky starts at 0.9 of the far plane (bare rims from inside a cloud). Default 4.
 - The price: two more full-screen draws when mist or cloud is drawn, about +3 ms of GPU at 5120 x 1440 in rain (A0's measure on the test page, before the candidate).
 - GATE CLOUDGHOST holds each step; tools/look1_temporal.js takes sel 0 to 4.
+
+## FAR-PLAN-2: THE FAR ROCKS PLANNED IN HALF THE TIME, THE SAME PICTURE (20 Dec 2026, World · rocks & ground; GATE ROCKMAP 5)
+
+GATE ROCKMAP row 5 was red on master by itself: 1.55 and 1.63 ms a cell in two runs on the user's desktop, limit 1.5.
+
+- What was paid for nothing (cover_ring.js): the far plan of a 32 m cell asked the world at all 81 nodes of its lattice, then read the few under its stones and bushes; and it took each stone's height and tilt, which the rock map does not use.
+- Now a far node is asked when something stands on it (G.need), its ground colour only for a stone that takes it (G.needCol); a stone on the wrong ground is refused before the slope's five heights (each stone has its own random stream, so it is the same stone refused); no height, no tilt for the rock map (placeRocks' flat). The near ring's lattice is asked whole, as before.
+- Proof: every mark's kind, place, size, turn and colour fingerprinted on master 87f68efbb and on this, 16 sets (four airfields, the new and the classic rocks, the far plan and the near ring's own stones): identical.
+- Row 5: 0.73 ms a cell on master's thinning (1180 ms for the 2 km square, master 2502 and 2626), 0.95 ms with ROCK-DARK-2's one stone in two (1.66 before). The limit is untouched.
+- For the player: the far rocks' map round a new place is planned in about half the processor time; the 1.5 ms a frame it may take is the same. No frame time measured in the game.
