@@ -1,6 +1,6 @@
-2026-12-20T03:48:32Z
-RUNNING: rg-veg-6 since 03:33Z (b3 FRAMECOST alone; b1 COVER FAIL 1, b2 all 5 PASS, both pushed)
-QUEUE PLACES: 1 rg-veg-6 / 2 a0-low-1 L3-L7 (L3 runs again whole: its first try was stopped, it had started beside rg-veg-5) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2
+2026-12-20T03:54:20Z
+RUNNING: a0-low-1 since 03:3xZ (L3 again whole: COVER,COVERIDLE,COVERBOOT,LINKFLEX,UISMOKE,UISMOKE-PHONE,IMPSHARE,ASSETS j1; L1-L2 pushed)
+QUEUE PLACES: 1 a0-low-1 L3-L7 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -59,3 +59,4 @@ rg-farplan DONE 02:57Z (f9bb7b71b): ROCKMAP, ROCKDARK, COVER, LAWN, COVERBLOCKS,
 rg-veg-3 (35a0af177): DONE 03:2xZ, 12 PASS, 3 FAIL (GFX 4, COVER 1, FRAMECOST 18: 2 only here = rollout updateMatrixWorld)
 rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, same 21d row)
 rg-veg-5 (913f9f24d): DONE 03:4xZ, COVER FAIL (1, 21d); replaced by rg-veg-6
+rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
