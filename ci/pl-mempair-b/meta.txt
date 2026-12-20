@@ -1,0 +1,6 @@
+job: pl-mempair-b (* Perf Lead)
+ref: 3805172ad80ea1e8aa576555aedf1a222e35efc6 (claude/perf-mem-1, built; HEAD 3805172ad80ea1e8aa576555aedf1a222e35efc6)
+cmd (from flyDiy, capped at 6600 s outside): node tools/perf/mem_pair.js --soft --only b --size 640x360 --cap 5400 --boot 2400 --out /tmp/claude-0/s/227682572163/scratchpad/mempair
+note: --out is /tmp/claude-0/s/227682572163/scratchpad/mempair in place of /tmp/mempair (this worker writes in its scratchpad); nothing else differs
+start: 2026-12-20T14:22:53Z
+end: 2026-12-20T15:07:25Z
