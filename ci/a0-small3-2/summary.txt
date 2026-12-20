@@ -1,3 +1,4 @@
+a0-small3-2 DONE: PLANELOAD PASS, GARAGEBUGS PASS, CABINFAR PASS; ROUNDTRIP FAIL (6) with ONE row not on m ("...and the counter can see one: a bare GFX.set links in the open (the freeze)...", a row m does not print); FRAMECOST FAIL (16) = m's 16 word for word.
 job a0-small3-2 @ 312990b1da21f4efc3d9440418fd32528b791204 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
