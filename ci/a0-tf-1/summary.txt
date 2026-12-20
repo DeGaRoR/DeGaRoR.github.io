@@ -1,20 +1,20 @@
-RUNNING a0-tf-1: r 0 PASS / 0 FAIL / 0 NO VERDICT of 11
+RUNNING a0-tf-1: r 10 PASS / 0 FAIL / 0 NO VERDICT of 11
 WORKER-4, for A0 · Assist (the release). r = 3a90d3e17e8b621dace6dca352fac60c20db5244 (claude/a0-rel-src, sources; built here, never committed); m = master 87f68efbb54adaedd3d813ac33e9a415eb08c020 (built; no build).
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted). PASS/FAIL only from each gate's own GATE line; every FAIL row word for word. Commands: meta.txt.
 
 1. r, --jobs=2 (line1_r.log):
-  DMGSKINGPU: not run yet
-  DMGSKIN: not run yet
-  DMGUPLOAD: not run yet
-  DMGPAGEW: not run yet
-  DMGHEAL: not run yet
-  DMGGLASS: not run yet
-  DMGWRECK: not run yet
-  BOOT: not run yet
-  LAWN: not run yet
-  COVER: not run yet
+  DMGSKINGPU: PASS
+  DMGSKIN: PASS
+  DMGUPLOAD: PASS
+  DMGPAGEW: PASS
+  DMGHEAL: PASS
+  DMGGLASS: PASS
+  DMGWRECK: PASS
+  BOOT: PASS
+  LAWN: PASS
+  COVER: PASS
   DMGSKINGPU's TF-BOUND row(s) on r, word for word:
-      (none in the log yet)
+      ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
 
 RED ON r, RUN AGAIN ON m (--jobs=2, again_m.log): none
 

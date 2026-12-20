@@ -4,3 +4,6 @@ m sha: 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master; built, no build)
 node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU
 start: 2026-12-20T10:58:40Z; alone, light lane closed
 cmd build_r (r, flyDiy/): node tools/build.js > build_r.log 2>&1 (exit 0)
+run_gates_long.js written in /workspace/wt-a0-tf-1/flyDiy/tools (run_gates.js, 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+run_gates_long.js written in /workspace/wt-a0-tf-1-m/flyDiy/tools (run_gates.js, 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+cmd line1_r (r, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSKINGPU,DMGSKIN,DMGUPLOAD,DMGPAGEW,DMGHEAL,DMGGLASS,DMGWRECK,BOOT,LAWN,COVER > line1_r.log 2>&1 (exit 0)

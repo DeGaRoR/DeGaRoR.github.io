@@ -1,0 +1,946 @@
+===== 2026-12-20T10:59:17Z START (r flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSKINGPU,DMGSKIN,DMGUPLOAD,DMGPAGEW,DMGHEAL,DMGGLASS,DMGWRECK,BOOT,LAWN,COVER
+[run_gates] 0/12 jobs done · running DMGGLASS 30 s
+[run_gates] 0/12 jobs done · running DMGGLASS 60 s
+[run_gates] 0/12 jobs done · running DMGGLASS 90 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 19 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 49 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 79 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 109 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 139 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 169 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 199 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 229 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 259 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 289 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 319 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 349 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 379 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 409 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 439 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 469 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 499 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 529 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 559 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 589 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 619 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 650 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 680 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 710 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 740 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 770 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 800 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 830 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 860 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 890 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 920 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 950 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 980 s
+[run_gates] 1/12 jobs done · running DMGUPLOAD/0 1010 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 4 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 34 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 64 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 94 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 124 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 154 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 184 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 214 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 244 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 274 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 304 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 334 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 364 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 394 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 424 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 454 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 484 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 514 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 544 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 574 s
+[run_gates] 2/12 jobs done · running DMGUPLOAD/1 604 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 27 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 57 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 87 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 117 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 147 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 177 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 207 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 237 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 267 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 297 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 327 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 357 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 387 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 417 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 447 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 477 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 507 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 537 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 567 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 597 s
+[run_gates] 3/12 jobs done · running DMGUPLOAD/2 627 s
+[run_gates] 4/12 jobs done · running DMGHEAL 5 s
+[run_gates] 4/12 jobs done · running DMGHEAL 35 s
+[run_gates] 4/12 jobs done · running DMGHEAL 65 s
+[run_gates] 4/12 jobs done · running DMGHEAL 95 s
+[run_gates] 4/12 jobs done · running DMGHEAL 125 s
+[run_gates] 4/12 jobs done · running DMGHEAL 155 s
+[run_gates] 4/12 jobs done · running DMGHEAL 185 s
+[run_gates] 4/12 jobs done · running DMGHEAL 215 s
+[run_gates] 4/12 jobs done · running DMGHEAL 245 s
+[run_gates] 4/12 jobs done · running DMGHEAL 275 s
+[run_gates] 4/12 jobs done · running DMGHEAL 305 s
+[run_gates] 5/12 jobs done · running DMGSKIN 11 s
+[run_gates] 5/12 jobs done · running DMGSKIN 41 s
+[run_gates] 5/12 jobs done · running DMGSKIN 71 s
+[run_gates] 5/12 jobs done · running DMGSKIN 101 s
+[run_gates] 6/12 jobs done · running DMGSKINGPU 25 s
+[run_gates] 6/12 jobs done · running DMGSKINGPU 55 s
+[run_gates] 6/12 jobs done · running DMGSKINGPU 85 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 28 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 58 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 88 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 118 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 148 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 178 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 209 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 239 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 269 s
+[run_gates] 7/12 jobs done · running DMGPAGEW 299 s
+[run_gates] 8/12 jobs done · running DMGWRECK 26 s
+[run_gates] 8/12 jobs done · running DMGWRECK 56 s
+[run_gates] 8/12 jobs done · running DMGWRECK 86 s
+[run_gates] 8/12 jobs done · running DMGWRECK 116 s
+=== BOOT ===
+ok: BOOT defined, first picture on, a phase set: reading the scripts
+  ok: three steps in order, the throwing one logged and skipped, state landing
+  ok: required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  ok: second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  ok: img() dedupes a shared Image, a broken one lands as failed
+  ok: the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  ok: the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  ok: the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+  ok: a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+[stderr]
+boot: test - never landed: the forest 1/3
+boot: hard timeout
+boot: hard timeout
+=== DMGSKIN ===
+(106 s, 5 builds, damage on; TEAR 0.15)
+Cub:
+  the skin measured: 9 groups (genWing's and every member's tube), 11596 vertices, 21452 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 80 broken, 23 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 45 payloads over 300 snapshots, 212218 bytes (4716 a payload), 10.925 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.817,"mesh":"members","cage":false,"tri":2816}); the worst stretch of an edge of 2 cm or more 1.6404
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1896 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 992 of 992 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 421894 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 66.1 ms generated (whole), 17.5 ms cage (nearest nodes; 11596 vertices); 115 events, 3.23 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 11733, cage 6053; torn (stretched past TEAR): generated 10661, cage 5061; vertices on detached pieces up to 45; the drape's deepest sag 1.3 cm; the nodes' frames 0.285 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 5 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 60 payloads over 300 snapshots, 32203 bytes (537 a payload), 1.56 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.02 mm from it ({"t":2.367,"mesh":"flapL","cage":false,"tri":21}); the worst stretch of an edge of 2 cm or more 1.5438; HELD by cover ties on 214 frames, up to 1472 held triangles, their worst edge stretch 1.750
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 400 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 120018 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 7.6 ms generated (whole), 3.5 ms cage (nearest nodes; 11596 vertices); 38 events, 1.30 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1172, cage 1117; torn (stretched past TEAR): generated 896, cage 841; vertices on detached pieces up to 1072; the drape's deepest sag 17.9 cm; the nodes' frames 0.147 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 16 broken, 2 frames with a new break, the skin checked on 236 frames; pieces up to 1
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 49 payloads over 240 snapshots, 24533 bytes (501 a payload), 2.423 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.25,"mesh":"members","cage":false,"tri":3521}); the worst stretch of an edge of 2 cm or more 1.5185
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 192 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 96 of 96 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 45056 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 13.6 ms generated (whole), 4.8 ms cage (nearest nodes; 11596 vertices); 15 events, 1.33 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 514, cage 568; torn (stretched past TEAR): generated 418, cage 472; vertices on detached pieces up to 0; the drape's deepest sag 0.0 cm; the nodes' frames 0.114 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (36 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.412 us a snapshot
+Jodel:
+  the skin measured: 8 groups (genWing's and every member's tube), 12328 vertices, 22494 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, the skin checked on 222 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 18 payloads over 300 snapshots, 29438 bytes (1635 a payload), 2.939 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.333,"mesh":"members","cage":false,"tri":3820}); the worst stretch of an edge of 2 cm or more 1.6440
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 822 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 427 of 427 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 188678 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 95.4 ms generated (whole), 14.9 ms cage (nearest nodes; 12328 vertices); 19 events, 9.72 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 679, cage 803; torn (stretched past TEAR): generated 252, cage 376; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.231 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (624 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 2 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 33 payloads over 300 snapshots, 8443 bytes (256 a payload), 0.687 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":1.45,"mesh":"skin","cage":true,"tri":2658}); the worst stretch of an edge of 2 cm or more 1.5397
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 544 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 434 of 119940 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 15.9 ms generated (whole), 5.3 ms cage (nearest nodes; 12328 vertices); 13 events, 5.22 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 296, cage 516; torn (stretched past TEAR): generated 20, cage 240; vertices on detached pieces up to 1026; the drape's deepest sag 8.0 cm; the nodes' frames 0.159 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (648 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 41 payloads over 240 snapshots, 13940 bytes (340 a payload), 1.013 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.02 mm from it ({"t":2.267,"mesh":"members","cage":false,"tri":3746}); the worst stretch of an edge of 2 cm or more 1.4989
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 768 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 384 of 384 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 178944 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 6.9 ms generated (whole), 2.8 ms cage (nearest nodes; 12328 vertices); 10 events, 0.90 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 831, cage 887; torn (stretched past TEAR): generated 447, cage 503; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.124 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.944 us a snapshot
+metal Cessna:
+  the skin measured: 8 groups (genWing's and every member's tube), 11986 vertices, 21892 triangles; the wing not fabric
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, the skin checked on 223 frames; pieces up to 5
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 38 payloads over 300 snapshots, 156243 bytes (4112 a payload), 6.084 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.383,"mesh":"members","cage":false,"tri":513}); the worst stretch of an edge of 2 cm or more 1.6473; HELD by cover ties on 223 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2368 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1266 of 1266 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 892 of 545464 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 115.3 ms generated (whole), 33.0 ms cage (nearest nodes; 11986 vertices); 89 events, 2.86 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10420, cage 6339; torn (stretched past TEAR): generated 9154, cage 5073; vertices on detached pieces up to 4941; the drape's deepest sag 0.0 cm; the nodes' frames 0.268 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (616 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 33 broken, 4 frames with a new break, the skin checked on 220 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 61 payloads over 300 snapshots, 81359 bytes (1334 a payload), 4.643 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.517,"mesh":"flapR","cage":false,"tri":213}); the worst stretch of an edge of 2 cm or more 1.6338; HELD by cover ties on 215 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 904 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 607 of 607 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 252000 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 12.5 ms generated (whole), 5.1 ms cage (nearest nodes; 11986 vertices); 25 events, 1.65 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 6517, cage 6338; torn (stretched past TEAR): generated 5901, cage 5731; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.175 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (640 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 7 frames with a new break, the skin checked on 235 frames; pieces up to 3
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 46 payloads over 240 snapshots, 65510 bytes (1424 a payload), 5.031 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.3,"mesh":"members","cage":false,"tri":14014}); the worst stretch of an edge of 2 cm or more 1.5970; HELD by cover ties on 90 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 714 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 369 of 369 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 5138 of 157714 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 12.1 ms generated (whole), 4.7 ms cage (nearest nodes; 11986 vertices); 19 events, 1.52 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 5923, cage 5562; torn (stretched past TEAR): generated 5554, cage 5193; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.162 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.244 us a snapshot
+Cessna floats:
+  the skin measured: 9 groups (genWing's and every member's tube), 13236 vertices, 24228 triangles; the wing not fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 94 broken, 10 frames with a new break, the skin checked on 232 frames; pieces up to 6
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 17 payloads over 240 snapshots, 21975 bytes (1293 a payload), 4.116 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.883,"mesh":"members","cage":false,"tri":12817}); the worst stretch of an edge of 2 cm or more 1.6117; HELD by cover ties on 232 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1732 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.52 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 934 of 934 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 418130 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 58.7 ms generated (whole), 12.7 ms cage (nearest nodes; 13236 vertices); 34 events, 4.66 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 9281, cage 9475; torn (stretched past TEAR): generated 8328, cage 8541; vertices on detached pieces up to 4374; the drape's deepest sag 0.0 cm; the nodes' frames 0.268 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (72 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.444 us a snapshot
+twin floatplane:
+  the skin measured: 9 groups (genWing's and every member's tube), 12264 vertices, 22404 triangles; the wing fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 22 payloads over 240 snapshots, 20226 bytes (919 a payload), 3.936 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":false,"tri":15508}); the worst stretch of an edge of 2 cm or more 1.6212
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 416 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 208 of 208 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 97248 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 50.1 ms generated (whole), 14.8 ms cage (nearest nodes; 12264 vertices); 25 events, 4.43 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1372, cage 1878; torn (stretched past TEAR): generated 1164, cage 1670; vertices on detached pieces up to 4572; the drape's deepest sag 11.0 cm; the nodes' frames 0.218 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (45 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.412 us a snapshot
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGUPLOAD ===
+--- shard 0/3 (1036.1 s) ---
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+  metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":135,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20017,"subs":34102,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":160,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":527952,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1199 drawn buffers checked, 0 stale; the crash {"br":135,"wreck":8,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1199 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":21427,"subs":76325,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":61,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+  ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+[stderr]
+SHARD 0/3: 3 of 7 heavy jobs
+--- shard 1/3 (607.6 s) ---
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 1/3]
+  cub, THE HARD STAGING ({"id":"hard","V":30,"agl":1,"tr":0.5,"D":40}): the wreck must break up (80+ members)
+  cub: fresh - 373 drawn buffers checked, 0 stale; the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 373 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19225,"subs":31638,"contexts":3}; drawn meshes by class {"mesh":53,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":658,"worst":0,"shot":657}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub: fold buffers checked fresh 50, after 50 (by class {"mesh":323,"fold":50})
+  cub: the wreck objects at the crash {"twins":21,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub: fresh - 290 drawn buffers checked, 0 stale; the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 290 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":18322,"subs":23620,"contexts":3}; drawn meshes by class {"mesh":45,"still":1,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":658,"worst":0,"shot":657}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub DAMAGE OFF: the heal upload marking fired 0 times; 0 stale
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":239,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
+[stderr]
+SHARD 1/3: 2 of 7 heavy jobs
+--- shard 2/3 (652.3 s) ---
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 2/3]
+  cub, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  cub: fresh - 1157 drawn buffers checked, 0 stale; the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1157 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20506,"subs":66010,"contexts":3}; drawn meshes by class {"mesh":156,"still":1}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":661,"worst":0,"shot":660}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  cub: the wreck objects at the crash {"twins":42,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub FLY AGAIN after the crash (damage on): the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 7 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+  cub Fly again: the wreck objects at the crash {"twins":21,"ws":0}, after {"twins":0,"ws":0,"extra":[]}
+  ok    cub Fly again (damage on): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+[stderr]
+SHARD 2/3: 2 of 7 heavy jobs
+=== DMGSKINGPU ===
+(87 s, 5 builds, damage on; the bound: 0.1 mm, 1 deg)
+Cub:
+  the skin as the snapshot stores it: 9 groups, 64356 vertices (unwelded), 21452 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 104 broken, 18 frames with a new break, 220 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0278 mm in the world over 3217800 vertex poses on 450 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.683,"mesh":"flapR","v":695,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0028 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.35,"mesh":"members","v":9014,"lg":0.7189833007707827,"lt":0.7189833663788722}); 258300 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 162 record-events (58 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3355 torn (the CPU's full tear 3355): 0 it tore that this still draws (0 more gone here by an event instead), 3352 later (up to 4 frames), 3 earlier; the worst live edge past the bound on any frame 759.1 mm (the CPU's 119.4 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.4,"mesh":"flapL","tri":18,"excessMm":759.1,"worldCentroid":[-38.52,305.65,-0.62],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.102,"len":0.748,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":1.897,"len":1.898,"rest":0.001,"mesh":"flapR","tri":277,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 158 triangles held at once (29 before the reach fix, which drew 1898 gone against 1850 now at the end), 30 torn past HELD; the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0556 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.53 ms (666), on the read-back places 0.18 ms (657); packing the stale places 45.7 ms in all; the CPU riding (what the GPU now does) 8.04 ms a frame; the nodes' frames 0.25 ms a frame; the events 977.4 ms in all
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 54 broken, 12 frames with a new break, 219 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0746 mm in the world over 3024732 vertex poses on 423 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.767,"mesh":"skin","v":212,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":4.567,"mesh":"members","v":14930,"lg":0.9561179278526887,"lt":0.9561178185950907}); 242802 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 108 record-events (96 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3000 torn (the CPU's full tear 3001): 1 it tore that this still draws (0 more gone here by an event instead), 3000 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 476.4 mm (the CPU's 438.9 mm) [the GPU path's worst: {"frameFromFirstBreak":76,"simT":2.617,"mesh":"flapR","tri":53,"excessMm":476.4,"worldCentroid":[-69.39,300.77,-2.7],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.074,"len":0.479,"rest":0.405,"mesh":"skin","tri":5266,"noTear":false,"fabric":true,"held":true,"cov":true} (before the reach fix: {"over":5.012,"len":5.384,"rest":0.371,"mesh":"flapR","tri":55,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 1402 triangles held at once (380 before the reach fix, which drew 1368 gone against 1013 now at the end), 739 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.1493 mm; at most max(3, 1 %)): 12 exempted; 12 torn later past one period that the CPU tore within 0.2 mm of the bound (float32's reach: up to 7 frames) [{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2742,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0091,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2744,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2745,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2746,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2747,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2748,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2749,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2750,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2751,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2752,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2753,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2755,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0}]; misses (transients between the read-backs, past the bound at most 1 frames on the GPU path) [{"mesh":"ailR","t":79,"frame":253,"overFramesGpu":1}]
+    the cost (node): a check - the full tear 0.63 ms (657), on the read-back places 0.15 ms (657); packing the stale places 17.3 ms in all; the CPU riding (what the GPU now does) 7.69 ms a frame; the nodes' frames 0.18 ms a frame; the events 629.3 ms in all
+  a nose-over on a 0.35 m stump at 12 m/s: CRASHED (a gear member broke), 24 broken, 11 frames with a new break, 299 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0204 mm in the world over 3732648 vertex poses on 522 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.433,"mesh":"skin","v":1748,"ulpWorld":2.38e-7,"drawn":2}); the CPU path's own float32 storage up to 0.0005 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":7.133,"mesh":"skin","v":8205,"lg":1.002968086864606,"lt":1.0029681364919685}); 299628 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 99 record-events (47 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 141 torn (the CPU's full tear 141): 0 it tore that this still draws (0 more gone here by an event instead), 141 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 16.7 mm (the CPU's 10.5 mm) [the GPU path's worst: {"frameFromFirstBreak":175,"simT":5.933,"mesh":"ailR","tri":130,"excessMm":16.7,"worldCentroid":[-20.4,301.13,3.69],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.08,"len":0.726,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.153,"len":0.559,"rest":0.406,"mesh":"ailR","tri":93,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0407 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.62 ms (900), on the read-back places 0.15 ms (900); packing the stale places 11.3 ms in all; the CPU riding (what the GPU now does) 7.70 ms a frame; the nodes' frames 0.14 ms a frame; the events 215.4 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (a wing member broke), 69 broken, 10 frames with a new break, 239 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0147 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.533,"mesh":"members","v":3571,"ulpWorld":0.00000381,"drawn":37.4}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.433,"mesh":"ailL","v":481,"lg":0.9990420548134891,"lt":0.9990421077681579}); 247968 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 90 record-events (11 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 4375 torn (the CPU's full tear 4375): 0 it tore that this still draws (0 more gone here by an event instead), 4375 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1667.3 mm (the CPU's 548.0 mm) [the GPU path's worst: {"frameFromFirstBreak":10,"simT":0.183,"mesh":"skin","tri":1578,"excessMm":1667.3,"worldCentroid":[-6.08,-1.65,1.59],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.106,"len":0.751,"rest":0.646,"mesh":"skin","tri":5096,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":0.783,"len":0.966,"rest":0.183,"mesh":"skin","tri":5783,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 423 triangles held at once (160 before the reach fix, which drew 1847 gone against 1701 now at the end), 171 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0294 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.48 ms (720), on the read-back places 0.12 ms (720); packing the stale places 12.8 ms in all; the CPU riding (what the GPU now does) 7.60 ms a frame; the nodes' frames 0.15 ms a frame; the events 273.7 ms in all
+Jodel:
+  the skin as the snapshot stores it: 8 groups, 67482 vertices (unwelded), 22494 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, 222 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0272 mm in the world over 2631798 vertex poses on 312 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.35,"mesh":"skin","v":7460,"ulpWorld":5.96e-8,"drawn":0.9}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1.817,"mesh":"members","v":42101,"lg":0.9988333211671309,"lt":0.9988333984605046}); 134316 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 32 record-events (12 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 205 torn (the CPU's full tear 205): 0 it tore that this still draws (0 more gone here by an event instead), 205 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 103.7 mm (the CPU's 35.0 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":1.317,"mesh":"skin","tri":2472,"excessMm":103.7,"worldCentroid":[-39.03,301.54,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0544 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.81 ms (592), on the read-back places 0.20 ms (592); packing the stale places 42.2 ms in all; the CPU riding (what the GPU now does) 8.50 ms a frame; the nodes' frames 0.23 ms a frame; the events 393.4 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0068 mm in the world over 2766762 vertex poses on 328 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.3,"mesh":"members","v":42157,"ulpWorld":0.00000191,"drawn":20.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1,"mesh":"members","v":15009,"lg":0.9766206968065664,"lt":0.9766207683168208}); 141204 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 16 record-events (0 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 439 torn (the CPU's full tear 439): 0 it tore that this still draws (0 more gone here by an event instead), 439 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 128.4 mm (the CPU's 22.4 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":0.1,"mesh":"skin","tri":2476,"excessMm":128.4,"worldCentroid":[-4.09,0.31,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.069,"len":0.636,"rest":0.566,"mesh":"members","tri":3593,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.077,"len":0.118,"rest":0.041,"mesh":"skin","tri":39,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0137 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.74 ms (632), on the read-back places 0.17 ms (624); packing the stale places 6.8 ms in all; the CPU riding (what the GPU now does) 8.21 ms a frame; the nodes' frames 0.18 ms a frame; the events 48.8 ms in all
+metal Cessna:
+  the skin as the snapshot stores it: 8 groups, 65676 vertices (unwelded), 21892 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, 223 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0240 mm in the world over 3480828 vertex poses on 424 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.667,"mesh":"skin","v":7106,"ulpWorld":4.77e-7,"drawn":7.1}); the CPU path's own float32 storage up to 0.0067 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":1.8,"mesh":"members","v":33905,"lg":0.724307662040984,"lt":0.7243075322160012}); 175218 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 144 record-events (59 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 1560 torn (the CPU's full tear 1560): 0 it tore that this still draws (0 more gone here by an event instead), 1560 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1802.2 mm (the CPU's 1241.5 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.35,"mesh":"flapR","tri":1,"excessMm":1802.2,"worldCentroid":[-37.38,301.8,1.17],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.143,"len":1.718,"rest":1.575,"mesh":"members","tri":1581,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":2.882,"len":3.883,"rest":1.001,"mesh":"skin","tri":4356,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0481 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.85 ms (600), on the read-back places 0.22 ms (592); packing the stale places 39.9 ms in all; the CPU riding (what the GPU now does) 10.92 ms a frame; the nodes' frames 0.34 ms a frame; the events 665.1 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 7 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0126 mm in the world over 2955420 vertex poses on 360 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.1,"mesh":"members","v":41174,"ulpWorld":0.00000763,"drawn":68.5}); the CPU path's own float32 storage up to 0.0057 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.1,"mesh":"skin","v":1507,"lg":0.7092016126462837,"lt":0.7092016165318321}); 148770 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 56 record-events (107 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 61 torn (the CPU's full tear 61): 0 it tore that this still draws (0 more gone here by an event instead), 61 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 31.0 mm (the CPU's 30.1 mm) [the GPU path's worst: {"frameFromFirstBreak":91,"simT":1.6,"mesh":"members","tri":9176,"excessMm":31,"worldCentroid":[-44.04,3.29,-1.18],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0252 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.75 ms (632), on the read-back places 0.16 ms (624); packing the stale places 8.1 ms in all; the CPU riding (what the GPU now does) 7.61 ms a frame; the nodes' frames 0.20 ms a frame; the events 154.1 ms in all
+Cessna floats:
+  the skin as the snapshot stores it: 9 groups, 72684 vertices (unwelded), 24228 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 94 broken, 10 frames with a new break, 232 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1045 mm in the world over 3416148 vertex poses on 423 record-frames (684 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1045 mm {"t":3.85,"mesh":"skin","v":1436,"L":1.00028,"e":0.151,"bound":0.000212,"sumW1":-7.963e-8,"cg":1311.7,"sumWxCg":0.0001044}; worst {"t":3.85,"mesh":"skin","v":1436,"ulpWorld":2.38e-7,"drawn":3.8}); the CPU path's own float32 storage up to 0.0074 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":0.95,"mesh":"ailR","v":167,"lg":0.7335093283862393,"lt":0.7335093216289023}); 157920 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 90 record-events (68 skipped whole; the weights compared on places bound in both - up to 7982 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 2136 torn (the CPU's full tear 2136): 0 it tore that this still draws (0 more gone here by an event instead), 2136 later (up to 4 frames), 0 earlier; the worst live edge past the bound on any frame 195.7 mm (the CPU's 155.0 mm) [the GPU path's worst: {"frameFromFirstBreak":19,"simT":0.45,"mesh":"flapL","tri":198,"excessMm":195.7,"worldCentroid":[-1.77,-2.05,1296.72],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.08,"len":0.683,"rest":0.603,"mesh":"members","tri":1071,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.913,"len":1.083,"rest":0.17,"mesh":"skin","tri":2667,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2090 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.66 ms (702), on the read-back places 0.17 ms (693); packing the stale places 31.7 ms in all; the CPU riding (what the GPU now does) 8.77 ms a frame; the nodes' frames 0.26 ms a frame; the events 681.2 ms in all
+twin floatplane:
+  the skin as the snapshot stores it: 9 groups, 67212 vertices (unwelded), 22404 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1370 mm in the world over 2822904 vertex poses on 378 record-frames (3984 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1370 mm {"t":4,"mesh":"skin","v":7280,"L":0.99869,"e":0.063,"bound":0.000277,"sumW1":1.043e-7,"cg":1312.8,"sumWxCg":0.0001369}; worst {"t":4,"mesh":"skin","v":7280,"ulpWorld":5.96e-8,"drawn":0.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.9,"mesh":"skin","v":8702,"lg":0.9878913782052416,"lt":0.9878914235232017}); 138600 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 27 record-events (20 skipped whole; the weights compared on places bound in both - up to 7197 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 816 torn (the CPU's full tear 816): 0 it tore that this still draws (0 more gone here by an event instead), 816 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 144.7 mm (the CPU's 136.2 mm) [the GPU path's worst: {"frameFromFirstBreak":13,"simT":0.3,"mesh":"skin","tri":2620,"excessMm":144.7,"worldCentroid":[-0.89,-1.77,1293.15],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.034,"len":0.369,"rest":0.334,"mesh":"flapR","tri":377,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.141,"len":0.201,"rest":0.059,"mesh":"flapR","tri":264,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2740 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.57 ms (711), on the read-back places 0.18 ms (702); packing the stale places 22.0 ms in all; the CPU riding (what the GPU now does) 8.50 ms a frame; the nodes' frames 0.32 ms a frame; the events 420.1 ms in all
+  ok    app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+  ok    no material, program key, define or onBeforeCompile is touched by the GPU riding (app.js G1818 block, skin_gpu.js): the drawn buffers change, never a program
+  ok    skin_gpu.js makes nothing at load (no program, no GL object; node loads it bare)
+  ok    without WebGL2 the program is never made and the CPU rides (no WebGL2)
+  ok    app.js poseModel: a group the wreck rides whole skips its rig row (6 rows: rigs, struts, legs, surfaces, anchored, links) only while the page holds a break, only for an active whole-riding record with its rest normals; nothing broken: every row as the base
+  ok    sim_link.js attach mirrors the view's damage state on the page's sim (saved and given back at detach) and app.js dmgNow reads it first: under the worker the breaks reach the page (GATE DMGPAGEW flies it)
+  ok    RIDE_VS carries the mirror's steps (the 8 slots on the dominant's hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 11.9 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 303 s, 7551 MB
+  the page: {"br":103,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":11.917,"past":0,"worst":[{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.4,"len":0.049,"rest":0.03,"tri":15410},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.4,"len":0.049,"rest":0.03,"tri":418},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46,"len":0.022,"rest":0.012,"tri":1045},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.6,"len":0.031,"rest":0.018,"tri":2165},{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.1,"len":0.025,"rest":0.015,"tri":994},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-48.6,"len":0.017,"rest":0.01,"tri":922}]}
+  the cut-through at the end: {"recs":50,"copies":10948,"clipped":9392,"meshes":51,"bad":0,"built":59,"refills":510}
+  the wreck lying, the last 2 s of 7 s more: {"frames":1319,"rested":1318,"why":{"moved":1,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":16.9,"cageMax":3.7,"secs":7,"win":2}
+  ok    the worker's breaks on the page, the skin break and the debris ran there
+GATE DMGPAGEW: PASS
+=== DMGWRECK ===
+(117 s, 5 builds; CRUSH 6 cm, E_BEND 40 kJ, E_BREAK 150 kJ, the eye clear 10 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 80 broken, 69 damage payloads
+    released: blade (strike, t 1.32 s), wheel (off, t 1.42 s), pane (crushed 16 cm, t 1.42 s), cowl (crushed 34 cm, t 1.43 s); 4 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.32 s): 892 rpm, the hub at 10.00 m/s - E 32.2 kJ (spin 8.3, impact 23.9): EVERY BLADE SNAPS (at 100 % / 65 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (463a1222)
+    body blade (strike): at rest after 2.84 s, 4.24 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -105.2 cm in cabin bay 3
+    body wheel (off): at rest after 3.92 s, 21.33 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.06 s, 6.51 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -64.4 cm in cabin bay 3
+    body cowl (crushed): at rest after 3.2 s, 11.15 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0, -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -64.4 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 1.00 / 0.65
+    DMG-DRIVE nose: crush 43.7 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 29 cm clear at rest): CRUSHED - the eye -22 cm from the crushed cabin's wall: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 74 damage payloads
+    released: pane (crushed 6 cm, t 2.62 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 2.48 s): 857 rpm, the hub at 26.13 m/s - E 170.6 kJ (spin 7.6, impact 162.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a wood prop, t 2.50 s): 857 rpm, the hub at 26.14 m/s - E 170.7 kJ (spin 7.7, impact 163.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (de37a6b8)
+    body pane (crushed): at rest after 3.01 s, 1.10 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -12.7 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -12.7 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.65 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 35.0 cm on ground (prop), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (28 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (fcab59a2)
+    DMG-DRIVE nose: crush 13.3 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 16 broken, 54 damage payloads
+    released: cowl (crushed 30 cm, t 0.15 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 50.06 m/s - E 598.0 kJ (spin 0.0, impact 598.0): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (2c1f918)
+    body cowl (crushed): at rest after 3.4 s, 4.94 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -66.0 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -66.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.7 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Jodel:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 53 damage payloads
+    released: blade (strike, t 1.3 s), cowl (crushed 50 cm, t 1.32 s), pane (crushed 9 cm, t 1.35 s); 5 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.30 s): 819 rpm, the hub at 8.40 m/s - E 22.3 kJ (spin 5.8, impact 16.6): EVERY BLADE SNAPS (at 65 % / 100 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (aace311c)
+    body blade (strike): at rest after 2.6 s, 30.01 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.21 s, 37.54 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.18 s, 17.85 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1650.2 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 0.65 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 34 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 1.53 s): 763 rpm, the hub at 23.95 m/s - E 139.7 kJ (spin 5.0, impact 134.7): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (96af31d8)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.06 / 0.07, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike brush
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (62080e19)
+    DMG-DRIVE nose: crush 12.6 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 41 damage payloads
+    released: cowl (crushed 28 cm, t 0.07 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 49.90 m/s - E 584.9 kJ (spin 0.0, impact 584.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (7fb883f8)
+    body cowl (crushed): at rest after 4.1 s, 3.41 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -57.1 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -57.1 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+metal Cessna:
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 79 damage payloads
+    released: pane (crushed 6 cm, t 1.28 s), wheel (off, t 1.32 s), wheel (off, t 1.52 s), cowl (crushed 25 cm, t 2.73 s); 3 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 1.27 s): 814 rpm, the hub at 29.53 m/s - E 473.2 kJ (spin 6.8, impact 466.4): the blades bend aft and against the rotation (0.80 / 0.82 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (ca736158)
+    body pane (crushed): at rest after 3.45 s, 20.98 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 6.32 s, 54.84 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.18 s, 6.52 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 2.29 s, 0.90 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner 4.6 cm in cabin bay 1
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst 4.6 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.80 / 0.82, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on trunk (core), strike stoppage
+  ok    a trunk at 30 m/s: the prop struck the GROUND first (t 1.23 s, drawn), the nose then crushed on the trunk - no second strike on a stopped prop
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (21 cm, the bay at 118 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 33 broken, 76 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.23 s): 718 rpm, the hub at 25.06 m/s - E 341.1 kJ (spin 5.3, impact 335.8): the blades bend aft and against the rotation (0.41 / 0.50 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.25 s): 719 rpm, the hub at 25.27 m/s - E 346.9 kJ (spin 5.3, impact 341.5): the blades bend aft and against the rotation (0.77 / 0.80 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (4e200b0d)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.41 / 0.50, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.77 / 0.80, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 8 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c4fdc9a)
+    DMG-DRIVE nose: crush 23.4 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 65 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 0.03 s): 825 rpm, the hub at 50.40 m/s - E 1365.5 kJ (spin 7.0, impact 1358.5): the blades bend aft and against the rotation (0.86 / 0.81 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 0.05 s): 827 rpm, the hub at 49.38 m/s - E 1311.1 kJ (spin 7.0, impact 1304.1): the blades bend aft and against the rotation (0.86 / 0.73 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9722801)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.86 / 0.81, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.86 / 0.73, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Cessna floats:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 94 broken, 24 damage payloads
+    released: cowl (off, t 0.18 s); 3 parts stay on
+    prop strike (engine 0, water, a alu prop, t 0.13 s): 873 rpm, the hub at 41.52 m/s - E 831.1 kJ (spin 11.1, impact 819.9): the blades bend aft and against the rotation (0.54 / 0.43 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, water, a alu prop, t 0.15 s): 878 rpm, the hub at 42.15 m/s - E 856.3 kJ (spin 11.3, impact 845.0): the blades bend aft and against the rotation (0.96 / 0.75 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (8973718f)
+    body cowl (off): SUNK (out of sight) after 4 s, 25.10 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1779.3 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.54 / 0.43, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.96 / 0.75, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.7 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 4 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (ef3ca326)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+twin floatplane:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 44 damage payloads
+    released: pane (crushed 7 cm, t 0.27 s); 6 parts stay on
+    prop strike (engine 0, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.55 m/s - E 242.7 kJ (spin 6.5, impact 236.3): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+    prop strike (engine 1, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.21 m/s - E 237.6 kJ (spin 6.5, impact 231.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (4519702c)
+    body pane (crushed): SUNK (out of sight) after 0 s, 21.57 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1985.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 1)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 1): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (32672068)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+the drawn prop (synthetic, 2 blades of 0.95 m read off its vertices):
+  ok    the blade count read off the vertices: 2
+  ok    the curl keeps each blade's length (0.850 / 0.850 / 0.850 / 0.850 m)
+  ok    the tips curl aft (10.3 / 14.9 cm), the blades' inner 35 % untouched
+  ok    the spinner dented on the strike's side only (3.0 cm in; 0.00 cm behind)
+  ok    a wooden prop snaps on every blade at 25-45 % of its radius (44 / 32 %)
+  ok    an aluminium prop bends, none breaks (0.32 / 0.46 rad)
+  ok    in the water a slow wooden prop stops whole, an aluminium one bends less (0.14 / 0.17 rad)
+DMG-DRIVE's grade drawn (G1861.5):
+  ok    no strike graded: nothing drawn from DRIVE
+  ok    brush: the tips scuffed (0.06 / 0.06 rad), nothing lost, the spinner whole
+  ok    bent: curled back by the bite (biteR 0.06 -> k 0.18, 0.14 -> k 0.91)
+  ok    stoppage: a wooden prop stops whole below the separation tip speed, its tips splinter above it (91 / 89 %); an aluminium one fully curled; the spinner dented
+  ok    separation: ONE blade short by bladeLost (cut at 65 % of R), its piece a body
+  ok    seeded by the strike: the same grade at the same moment, the same picture
+  ok    under the physics worker the page's sim mirrors the breaks (dmgState) and DMG-DRIVE's grade (drv), saved and restored at detach; the prop reads the mirror first
+  ok    under the physics worker the wreck reads the worker's node velocities (vView) and engines (engView): released parts fly off, a seized prop stops
+  ok    a trunk at 30 m/s strikes a prop ON THE TRUNK and it is drawn on at least one build (cub, jodel)
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGHEAL ===
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+  crash 1 (the wing strike): {"br":43,"recs":137,"deadRecs":70,"deadTris":14955,"cutIdx":17632,"held":137,"torn":12401,"healLetGo":0}
+  the skin off: {"recs":135,"deadRecs":68,"deadTris":11777,"cutIdx":0,"held":0,"torn":0,"healLetGo":0}
+  the fresh flight, the skin on: {"over":false,"live":true,"br":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== DMGGLASS ===
+GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from the crack sheet
+  ok   S       the source: the GLSL copy = GLSL_CRACK, the hook splices / calls / scatters, the uniforms (+ tCrack, uCrackMat), the manifest (+ crack_sheet.js), app.js (+ the sheet bound once it is in)
+  ok   U       the rules: thresholds, merge, never moved, MAX, pack; the mask off the sheet (reach, reveal 141 < 463 < 675 < 736 lit, star 0.15 -> 0.44 m, the core, a hairline, the far share, the glint, two looks, sheetOf)
+  ok   K       the sheets: crack_sheet.js is this bake (sig 7fa51e5aae47b33f), acrylic 388 KB, laminated 381 KB, each the bake byte for byte
+  ok   G       the mirror: GLSL_CRACK in WebGL2 (the acrylic sheet bound, mipmapped as the page does) vs crackJS on 40000 samples - |d| > 0.05 on 0 (0.00 %, under 0.5 %), worst 0.044; the crack where JS has it 2783 / 2785
+  ok   R       the page's material (the real aeroGlass, three r186): links; programs 1 -> 1 (the sheet bound) -> 1; the stand-in texel: a mark changes 0 px; the sheet bound, no mark: 0 px; a broken member's mark brightens 4516 px (>= 2000), darkens 0; a light one 1045 px; 5 cm off the plane 0 px changed, facing away 0, cleared 0
+  ok   B       from behind (the seat's side: a flown pane's triangles all face away from the cockpit eye): aeroGlass DoubleSide (2); no mark 0 px changed against the pane hidden (0: its back faces draw nothing); a broken member's mark brightens 4429 px (>= 1000), darkens 0
+  ok   N       smooth (no flat shading on a damaged part): the crack block and GLSL_CRACK write no normal (no normal =, geometryNormal, dFdx / dFdy, faceDirection); aeroGlass flatShading false; a curved pane (12 facets, its own smooth normals) under a light near the eye: steps at facet edges 0 unmarked, 0 with a mark (1946 px marked), against 6 with flatShading forced (the control, >= 6)
+  ok   T.cub   cub: panes drawnPane/pilotWindow/windshield, 1128 points, 55 members near; taxi 0 (0 events, 10.4 s); drop 0 (0 events, 2.1 s); fly0 4 [windshield 1, windshield 1, pilotWindow 1, pilotWindow 1] (84 events, 6.0 s); fly25 4 [windshield 1, pilotWindow 1, pilotWindow 1, drawnPane 1] (48 events, 4.9 s); fly0 again the same
+         reported: noseover 0 (22 events, 4.8 s); drop6 2 [pilotWindow 0.178, pilotWindow 0.169] (19 events, 3.9 s); stump 0 (56 events, 4.5 s)
+  ok   T.jodel jodel: panes pilotWindow/windshield, 1152 points, 35 members near; taxi 0 (0 events, 21.6 s); drop 0 (0 events, 3.9 s); fly0 4 [windshield 1, windshield 1, windshield 1, windshield 1] (62 events, 10.4 s); fly25 1 [pilotWindow 0.265] (35 events, 8.3 s); fly0 again the same
+         reported: noseover 0 (19 events, 7.3 s); drop6 0 (8 events, 6.4 s); stump 0 (7 events, 9.6 s)
+  ok   T.metal metal: panes drawnPane/windshield, 3222 points, 50 members near; taxi 0 (0 events, 25.4 s); drop 0 (0 events, 4.0 s); fly0 4 [windshield 1, windshield 1, drawnPane 1, drawnPane 1] (70 events, 10.9 s); fly25 4 [windshield 1, windshield 0.165, windshield 0.157, drawnPane 0.157] (82 events, 9.6 s); fly0 again the same
+         reported: noseover 0 (1 events, 9.0 s); drop6 0 (9 events, 7.2 s); stump 0 (24 events, 8.5 s)
+DMGGLASS wall: 101 s
+GATE DMGGLASS: PASS
+[run_gates] 10/12 jobs done · running COVER 29 s, LAWN 29 s
+[run_gates] 11/12 jobs done · running COVER 59 s
+=== COVER ===
+GATE COVER
+  ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+  ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+  ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+  ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+  ok   3 the tufts draw as before  (cover 9)
+  ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+  ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+  ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+  ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+  ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+  ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+  ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+  ok   6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched  (instanced {"still":114,"sway":95,"badRigid":0,"badPlant":0,"none":0}, batched {"still":5,"sway":20,"badRigid":0,"badPlant":0,"none":0})
+  ok   6s' (the detector: a ring that does not say its rocks are rigid is caught)  (5 swaying rock / debris draws)
+  ok   7 the truncated blocks hold the same tufts as the untruncated (a permutation)  (7872 tufts)
+  ok   7 every tuft left out of a draw is one the fade collapses from this eye (the picture to the pixel)  (3468 left out of 16 meshes, 0 that would draw)
+  ok   8m MOWN-K: with no lawn, the default (0) plants no tuft on the mown ground, 0.1 keeps ~a tenth of mownK 1's, the wild ground the same; back to 0 the same planting  (default 0; mown 0 (default) -> 9935 (x1) -> 964 (0.1, x0.097) -> 0; wild 77617 -> 77617 -> 77617 -> 77617)
+  ok   8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched  (menu default 0.35; reach full 100 lean 50; rungs changed otherwise: none)
+  ok   8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader's own fade line, shares 0.35 / 0.2 / 0.1)  (mean height against today 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; kept against the share 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)
+  ok   8n FIELD-WIDE: the ring alone plants today's; at 0.35 the near ring is today's exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly  (default 1 (uniform [20,45,1] -> [20,45,0.35]); near 5229 same true; beyond 45 m shown 9774 -> 3547 (x0.363), ground covered x1.037; planted beyond 45 m 104786 -> 68995 (the tier law 69654); back at 1 same true)
+  ok   8o GRASS-TRIO: a tenth of the tufts, each a wide one, as tall and not stretched, the same share from the eye to the far ground (no step)  (wild 163703 -> 16309, width x1.000, height x1.000; the share shown at 0-20 / 20-35 / 35-50 / 50-65 m 0.101 of 1405, 0.098 of 1335, 0.103 of 1039, 0.104 of 555)
+  ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  ok   8o GRASS-TRIO: back at 1, today's planting to the tuft  (168793 / 168793)
+  ok   8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today's cards (0.17 .. 0.22 a pixel), in at most their 44 triangles  (across against up off by 0.0 %, 0.205 .. 0.205 a pixel, 36 triangles, 144 of 144 facing their normals)
+  ok   8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip  (fine 0/0, three 0/0, off 1/0, on 1/0, seven 2/0, fine 3/1 (let go: three / seven); made 3,7)
+  ok   GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump  (44/0/0 at null, 44/8/0 at 49, 44/0/8 at 49, 44/0/0 at null, 44/44/0 at 8)
+  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in 2.3 s, {"c":44,"m":44,"l":0,"d":8,"v":17.3,"h":2,"k":1,"w":1,"r":60})
+  ok   8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: none)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+  ok   8c each tuft wears the ground's drawn colour (x match over the tinted texel)  (81599 tufts)
+  ok   8h the darkest tuft: a tuft coloured by dark ground is lifted toward the floor and never past it  (ground at most 0.0577 -> 0.0705..0.0720 (floor 0.1), 81599 tufts)
+  ok   8d tiered planting: the far eye holds a prefix of the stream, the near eye only adds to it  (4873 at 60 m -> 66884 at 2 m (planted fresh from 2 m: 81599))
+  ok   8d ...and what DRAWS is the same picture as a ring planted fresh from there  (19929 drawn both ways)
+  ok   8e the field's truncation leaves out only tufts its own fade (and size fade) collapses  (12136 left out, 0 that would draw)
+  ok   8f the root gradient: the reed reads the field's uRoot (1 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID and 0.41 of the way to 1), the vertex law in the program with the field keyed by colour  (x 1 -> 0.5 -> 0.6, 9 of 9 others right, key weight 1.000)
+  ok   8g a lake-coded bank grows grass (the nearest land code), a sea-coded band none  (1167 tufts on the lake band, 0 on the sea band)
+  ok   9 FOREST-EDGE: past the outward trees (R 10 m) the bushes stand from 5 to 13 m out, the weeds from 13 to 16 m out, nothing with the band off, the cell's other species untouched  (805 bushes in x 47.0..55.0, 197 weeds in x 44.0..47.0; tufts 120344 / 120344 off)
+  ok   10a the biomes' knobs: the editor's over the shipped, back by null, the dials apart  (subH0 420 -> 300 -> 420, edgeMin 0.72)
+  ok   10b the split: the ground's live knobs reach the planters, the editor's own over them  (shipped 6, live split 12, editor 6)
+  ok   10c the edge field re-lays on a cell / tile / margin move, and only then  (cell 6: 2304 reads, d 10.00; another knob 0 reads; cell 2: 20736 reads, d 10.00)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   11 THE ALPINE GROUND: a rock row's exposed keeps its rocks on the ridge and drops most on the flat; exposed 0 keeps both alike  (exposed 0: ridge 1827, flat 1845 | exposed 0.85: ridge 1113, flat 380)
+  ok   12 THE WATER PLANTS: the lily pads stand on the lake, 1-14 m out from the drawn line within their depth, at the water's level - none on the land  (3996 pads, x 61.0..74.0, y 0.000..0.000)
+  ok   12b THE WATER PLANTS ARE DRAWN: the pad's float quad is two triangles facing the sky, with its picture's uv  (tris 2, uv 4, up true, area 1.00 m2)
+  ok   13 THE ROCKS’ OWN RING: it plants the rocks at least rockSplit m tall (no debris), the cover ring the smaller ones - together exactly the cover ring’s rocks alone  (alone 2737 | small 1411 + big 1326, twice 0, lost 0, extra 0, debris 351 / 0)
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+  ok   14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither  (rocks low 169 / high 2016 / high off 169; hit sets 76 (5134 cylinders), after replant 0, off 0)
+  ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  ok   15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 6513 plants over the box, the worst root 0.000 m off)
+  ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts  (4 species)
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1144 updates)
+  ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  ok   18b sliders: KINDS at x1 is the rung's own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off
+  ok   18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes  (rocks 7872 -> 3840, plan 1025 -> 500, sticks 4224 -> 4224, bushes 3840 -> 3840)
+  ok   18b sliders: bushes x0 plants no shrub, the same rocks and sticks  (bushes 3840 -> 0, rocks 7872 -> 7872)
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+  ok   20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it  (19776 / 7828 instances, 12 / 12 batches; moved: castMinH, castMinShrub)
+  ok   20a cover lean -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> off -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
+  ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
+  ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.9042329999938374})
+  ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
+  ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
+  ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+  ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+  ok   21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own  (fade-leaf-gh)
+  ok   21c ...its law: the tuft's lightness kept, brown ground all the way to the green-yellow, a green tuft 0.35 of it, 0 = the ground's colour  (brown 0.0672 0.0817 0.0210, green 0.0592 0.0975 0.0279)
+  ok   21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (80569 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.950..1.050)
+  ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+  ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+  ok   21g the big bushes' colour x0.90  ({"round":0.76,"flat":2.21,"light":1.32,"sat":0.9})
+  ok   21l the trees' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs  (trees 0.3449 0.3449 0.3449 0.3449, the others 0.4927 0.4927 0.4927 0.4927)
+  ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+  ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
+  ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+  ok   21j under the moon every plant's smoothness rises with the trees'; by day each keeps its own whatever the trees' is (the lawn 0.5); the flowers' dials still move the lilies  (moon 0.9 0.9 0.9, day 0.8 0.76 0.5)
+  ok   22a the full rung: grass to 100 m unthinned, half the tufts far off, the bigger rocks to 800 m  (100 0 0.5 27 100 160; 800 200 64 3000 536 1064 1144)
+  ok   22b the lean rung as it was, and a change of rung puts it back  (50 1 1 15 50 110; 300 100 32 1000 200 450 520)
+  ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+  ok   23 the rings stand still: none of their objects is walked, and each is where the walk would put it  (the instanced ring 192 objects, 0 walked, 0 off; the batched ring 41 objects, 0 walked, 0 off; the field 56 objects, 0 walked, 0 off)
+GATE COVER: PASS
+[stderr]
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 2.0 ms, the slowest 13.4 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 8.53 ms (the near grass 1.60, the lawn 6.93))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+
+──────── summary ────────
+BOOT      PASS     0.0 s
+DMGSKIN   PASS   106.0 s
+DMGUPLOAD PASS  1036.1 s  [3 shards]
+DMGSKINGPU PASS    87.0 s
+DMGPAGEW  PASS   302.6 s
+DMGWRECK  PASS   116.9 s
+DMGHEAL   PASS   324.1 s
+DMGGLASS  PASS   101.2 s
+COVER     PASS    59.6 s
+LAWN      PASS    41.6 s
+total           2175.1 s
+wall            3393.5 s  (jobs 2)
+
+BATTERY: PASS
+===== 2026-12-20T11:55:51Z EXIT 0
