@@ -1,5 +1,5 @@
-2026-12-20T08:27:02Z
-RUNNING: a0-c8-1 since 07:52Z (CABINFAR on w run 3 of 3; runs 1 and 2: FAIL 2, the same windows, craft sums ON = OFF)
+2026-12-20T08:39:45Z
+RUNNING: a0-c8-1 since 07:52Z (960-frame copy on w, run 1 of 2; CABINFAR x3 on w all FAIL 2 with the same windows, craft sums ON = OFF)
 QUEUE PLACES: 1 a0-c8-1 / 2 engunits-e3-1 / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
