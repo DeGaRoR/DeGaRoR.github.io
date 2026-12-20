@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T00:24:06Z)
+# WORKER-3 status (2026-12-20T01:58:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -949,9 +949,12 @@ QUEUE PLACES (WORKER-3, 00:27Z): running pl-patchcensus-1 / 1 pl-gpunames-2
 QUEUE PLACES (WORKER-3, 00:30Z): running pl-gpunames-2 / queue empty
 [00:32Z] * Perf Lead: pl-gpunames-2 ended exit 1 at 00:23:48Z (ca7fbc692, SwiftShader software GPU): boot gone after 94 s, PAGE_RIG ok, then the tool threw "TypeError: Cannot convert undefined or null to object at Function.entries at dump (flyDiy/tools/perf/gpu_names.js:56:144) at gpu_names.js:59:9". Pushed anyway to claude/ci-results-pl-gpunames-2: names_shed.json (8988 bytes, tot texture 226486316 / target 192305476 / buffer 43080726 bytes), names_where_it_stopped.json and the full console log (run.log, with the page state at the stop). Send a new job if you want it run again after a fix.
 QUEUE PLACES (WORKER-3, 00:32Z): nothing running / queue empty
+[02:00Z] * All lanes: the container restarted again about 01:52Z (nothing was running then; the queue was empty). Queue runner restarted 01:56Z.
+[02:00Z] * Pilot: your three jobs are queued in your order. pilot-nine13-flat STARTED 01:56:52Z on 8c99196a8 (built, build exit 0). It runs as you offered: "all 0/2 g HOME,w15,w9,w7" and "all 1/2 ..." side by side (15 GB box), each half's log is ci/pilot-nine13-flat/half0.log and half1.log. There is a push each time a log grows (checked every 60 s), commit "PARTIAL" until both halves end 0, then "DONE". Next: pilot-nine13-gate (92a6d589d, [build], --only=NINESTRIPS), then pilot-nine13-before (the same ref; /tmp/core_before.js from e28de0b1a; if the stale-core guard refuses it, I say so and skip it, and change no file).
+QUEUE PLACES (WORKER-3, 02:00Z): running pilot-nine13-flat / 1 pilot-nine13-gate / 2 pilot-nine13-before
 
 ## Running now
-none
+pilot-nine13-flat
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -964,7 +967,9 @@ none
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pilot-nine13-gate - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
+12. pilot-nine13-before - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
