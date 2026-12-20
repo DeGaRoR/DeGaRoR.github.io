@@ -1,4 +1,4 @@
-RUNNING home30-5: PASS 22 / FAIL 3 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH)
+RUNNING home30-5: PASS 24 / FAIL 3 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH)
 WORKER-4, for A0 Integration. Ref ab551832002467221bf51c06ce893311a2520d59 (claude/home30-5, sources; built here, never committed). Base c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 (built; no build), only for the gates red in 2 or 3.
 Lines from flyDiy/ (run_gates.js as sent): 2 = 25 gates --jobs=2, 2b = STRIPWORKER and PAVEXACT alone (--jobs=1; a child of each was killed for memory in home30-4), 3 = FRAMECOST alone. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word; no GATE line = NO VERDICT with the reason. Commands: meta.txt.
 NOTE: a first start at 13:19Z (build exit 0, then 2 min of line 2 with 0 of 25 gates done) was stopped by WORKER-4 at ~13:23Z so that a0-grow-1 (an a0- job, asked for before home30-5) could run alone; its logs are kept as stopped1_line1.log, stopped1_line2.log, stopped1_runs.txt and give no verdict; everything below is the second start
@@ -47,8 +47,8 @@ ONE ROW PER GATE (home30-5 | base, where the base ran):
       FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
-  STRIPWORKER    not run yet
-  PAVEXACT       not run yet
+  STRIPWORKER    PASS
+  PAVEXACT       PASS
   FRAMECOST      not run yet
 
 THE BASE (c2410f7ff), the gates red in 2 or 3: its rows, and the FAIL rows of home30-5 the base does not have (by name: the text before "  (", " — " or "  [", numbers as #):
