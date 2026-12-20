@@ -300,6 +300,10 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     '6 the core flies a nose, a wing pair and a pylon, each on its own nodes; a second nose engine is dropped', say(d1));
   const d2 = C.buildGen(E(Array.from({ length: 24 }, (_, k) => ({ mount: 'wing', unit: Math.min(9, k >> 1), z: 1.2 + 0.15 * (k >> 1) }))));
   check(d2.params.nEngines === 20, '6 twenty engines at most, never half a pair', say(d2));
+  // the side's name: model +z is port (the red light's wing), so side -1 (z < 0) is the starboard engine - the engines menu, the disc's label, the check's words
+  { const rd = f => fs.readFileSync(path.join(T, '..', f), 'utf8'), bad = /side < 0 \? '( · |the )?port/;
+    const z = d1.refs.engineOf.map((e, i) => [e, d1.nodes[d1.refs.engine[i]].p[2]]).filter(x => Math.abs(x[1]) > 1), sd = d1.params.engines;
+    check(!bad.test(rd('src/viewer/app.js')) && !bad.test(rd('src/core/64c_gen_aids.js')) && z.length >= 2 && z.every(([e, v]) => Math.sign(v) === sd[e].side), '6 port is +z, as the red light says: no place names side -1 port', JSON.stringify(z)); }
   // the wing engine's post (nacelle node to its foot): its section in proportion to the engine in the free list, the class's own otherwise
   const post = d => { const tg = i => d.nodes[i].tag, b = d.beams.find(b => /^ENG/.test(tg(b.a)) && /^MNT[LR]$/.test(tg(b.b)) || /^MNT[LR]$/.test(tg(b.a)) && /^ENG/.test(tg(b.b))); return b ? b.A : NaN; };
   const pN = post(d1), pO = post(C.buildGen(E([{ mount: 'wing', z: 1.8 }, { mount: 'wing', z: 1.8 }])));

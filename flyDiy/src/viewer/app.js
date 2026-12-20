@@ -16014,7 +16014,7 @@
         const low = at(Math.PI);
         const gy = p.ground != null ? low[1] - p.ground : p.water != null ? low[1] - p.water : null;
         if (gy != null) segB(low, [low[0], gy, low[2]], pc);
-        const sd = A.prop.length > 1 ? (p.side < 0 ? 'port ' : p.side > 0 ? 'starboard ' : '') : '';
+        const sd = A.prop.length > 1 ? (p.side < 0 ? 'starboard ' : p.side > 0 ? 'port ' : '') : '';
         label(at(0, p.R + 0.3), sd + 'prop ' + (p.discOver != null ? 'blades meet the other disc' : p.struct != null ? Math.round(p.struct * 100) + ' cm from ' + p.who.replace(/^the /, '') : 'clear of the structure'), pc,
               p.ground != null ? Math.round(p.ground * 100) + ' cm over the ground' : p.water != null ? Math.round(p.water * 100) + ' cm over the water at gross' : '');
       }
@@ -21386,7 +21386,8 @@
       const sides = (def && def.params && def.params.engines) || [];
       for (let i = 0; i < n; i++) {
         const side = (sides[i] && sides[i].side) || 0;
-        const name = n > 1 ? 'engine ' + (i + 1) + (side < 0 ? ' · port' : side > 0 ? ' · starboard' : '')
+        // (model +z is PORT - G209, the wing-tip lights: these names were the other way round)
+        const name = n > 1 ? 'engine ' + (i + 1) + (side < 0 ? ' · starboard' : side > 0 ? ' · port' : '')
                            : 'engine';
         const r = flRow(body, name);
         r.style.fontWeight = '600';
