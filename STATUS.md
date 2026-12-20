@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 10:16Z
+# WORKER-2 status, 2026-12-20 11:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,8 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **reds-ws189-1**, started 09:21Z: reds-ws189-1: line 2/4 in 09:21:20; reds-ws189-1 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order; verdicts from each gate'
-- **a0-derived-2**, started 10:16Z
+- **reds-ws189-1**, started 11:05Z: reds-ws189-1: line 2/4 in 11:05:51; reds-ws189-1 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order; verdicts from each gate'
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -491,6 +490,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:21 a0-cand1-2 DONE (3a3e00e21): PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1; L26 PILOTPAGE FAIL(4); red rows new vs reds-full in FRAMECOST, ASSETS, DMGLOOK, REALBAND, ROLLANIM, SIMDIVERGE (summary.txt). reds-ws189-1 started 09:21
 - 09:42 a0-derived-2 (A0 Assist) queued: at reds-ws189-1's next line boundary (after its line 3), 17 DERIVED planes on b6bf9edd5, two at a time; a0-cand1-2 summary: OTHER 1 = EDBUGS (PASS), note at its top (902d0ead9)
 - 10:16 reds-ws189-1 line 3 STOPPED after 5 of 24 jobs (54 min, it would have held a0-derived-2 for hours): a0- first, for the release; partial kept as L03_cut1.log (pushed with the rerun); it reruns from line 3 right after a0-derived-2, home30-tex still behind it. a0-derived-2 started 10:16 (its START label says 'paused': the job was stopped, not paused)
+- 11:05 a0-derived-2 DONE (7848456d8): PASS 17 / FAIL 0 / NO VERDICT 0, every exit 0, no FAIL row, no memory kill (two at a time, 49 min). reds-ws189-1 restarted 11:05 (rerun from line 3)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -503,6 +503,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-derived-2 | 11:05 | end | DONE a0-derived-2  PASS 17 / FAIL 0 / NO VERDICT 0; a0-derived-2 (A0 Assist): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), built here, uncommitted, never pushed; from flyDiy/: node --max-old-space-size=6144 tools/_derived_check.js --planes list:<n> (cap 2400 s), two at a time; a plane with no GATE line (or killed for memory) ran once more alone; verdicts from the GATE DERIVED lines only; per number: GATE line(s), exit code; FAIL rows: none; logs: list<n>.log (and list<n>_alone.log), build.log, meta.txt |
 | a0-roll-1 | 08:16 | end | DONE a0-roll-1  f: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1)  /  m: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1); a0-roll-1 (A0 Assist): FIXEDROLL = per (bytes/frame, the least of the five windows of THE FIXED ROLL), limit 64 (the check is per < 64); f 02da6b561 built, m 87f68efbb master built; alternating f, m, 8 each; node tools/_rollanim_check.js run directly; the 16 numbers in order:; f: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1); m: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1); each run: FIXEDROLL and GATE line ( |
 | a0-cand1-f | 05:02 | end | DONE a0-cand1-f; a0-cand1-f (A0 Assist): f 02da6b56152af0a06f67f48c10c4642ba14f1f96 (built here, uncommitted; build exit 0), m 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built); every run --no-build --jobs=1 --verbose; verdicts from GATE lines only; step 1, on f:; step 2, ROLLANIM alone four times (f, m, f, m):; SIMDIVERGE's row "HELD: the last sound pose" (whatever its verdict), word for word:; ROLLANIM's row "no allocation a frame, THE FIXED ROLL" in every run, word for word: |
 | a0-cand1-2 | 09:21 | end | DONE a0-cand1-2  PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1; OTHER 1 = EDBUGS (line 5): it printed two GATE lines and this summary counts a gate PASS only when every GATE line starts with PASS; its whole section of L05.log, word for word (it prints no ok rows):; a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order; verdicts from each gate's own GATE lines only; no GATE line = NO VERDI |
