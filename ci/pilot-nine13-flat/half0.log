@@ -50,3 +50,22 @@ END STOPPED t 246 along 317 across -0.0 V 0.0 vy 0.0 agl 1 hdg 349 pitch 10
 LEG   ok   w15 > w15              236 s | dep: turned 0 deg, roll 39.2 m in, lift-off 50.5 m | final 1364.7 m / 339.3 m, clear 15.9 m (ground) | td sink 0.62 m/s, 16.8 m/s, run 104 m, off -0.4 m | fuel 89.6 L
 LANDING {"run":104,"sink":0.62,"V":16.8,"offCentre":-0.4,"pastAim":94,"k":1,"three":false,"onStrip":true,"tdIn":213,"stopLeft":429} stopped along 317 of 746 | no stand: stops on the strip
 RESULT carbon w15 g OK | - | t 246 | sink 0.62 off -0.4 run 104 | breaks 0 yields 0
+=== carbon w9 g
+DAY {"kts":1,"dirDeg":131,"gust":0,"refH":10} mass 562.1 stand false mode undefined
+PHASE ROLL t 0 along 1457 across -0.0 V 0.0 vy -0.1 agl 1 hdg 24 pitch 10
+PHASE LIFTOFF t 7 along 1405 across 0.7 V 17.6 vy 0.2 agl 2 hdg 25 pitch 4
+PHASE CLIMB t 12 along 1283 across 1.5 V 25.2 vy 6.9 agl 17 hdg 25 pitch 12
+PHASE CROSSWIND t 33 along 731 across -0.1 V 25.2 vy 7.9 agl 185 hdg 24 pitch 15
+PHASE DOWNWIND t 65 along 501 across 702.2 V 27.0 vy -0.1 agl 336 hdg 305 pitch 0
+PHASE BASE t 117 along -728 across 888.2 V 25.4 vy -2.6 agl 250 hdg 25 pitch -6
+PHASE FINAL t 153 along -895 across 141.8 V 23.3 vy -2.3 agl 155 hdg 114 pitch -6
+PHASE FLARE t 212 along 249 across -0.0 V 20.7 vy -2.1 agl 8 hdg 204 pitch -7
+PHASE ROLLOUT t 222 along 443 across -0.4 V 17.1 vy -0.6 agl 1 hdg 205 pitch 2
+PHASE STOPPED t 237 along 556 across -0.2 V 0.4 vy 0.0 agl 1 hdg 205 pitch 9
+AFTER stop at 0.4 m/s: went on 0.0 m in 10 s, still 0.0 m/s, along 556 across -0.2 breaks +0
+LEAST take-off/circuit 235.2 t 116 along -727 across 888.3 V 25.4 vy -2.6 agl 250 hdg 25 pitch -6 over ground DOWNWIND
+LEAST base/final 32.4 t 200 along -1 across 0.3 V 20.8 vy -2.1 agl 34 hdg 205 pitch -7 over ground FINAL
+END STOPPED t 247 along 556 across -0.2 V 0.0 vy 0.0 agl 1 hdg 205 pitch 9
+LEG   ok   w9 > w9                237 s | dep: turned 0 deg, roll 109.1 m in, lift-off 51.5 m | final 901.4 m / 155.5 m, clear 36.5 m (ground) | td sink 0.61 m/s, 16.4 m/s, run 114 m, off -0.4 m | fuel 89.6 L
+LANDING {"run":114,"sink":0.61,"V":16.4,"offCentre":-0.4,"pastAim":118,"k":1,"three":false,"onStrip":true,"tdIn":442,"stopLeft":1009} stopped along 556 of 1566 | no stand: stops on the strip
+RESULT carbon w9 g OK | - | t 247 | sink 0.61 off -0.4 run 114 | breaks 0 yields 0
