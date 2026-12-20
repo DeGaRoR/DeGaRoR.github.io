@@ -1,4 +1,4 @@
-job a0-cand3-5 @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-cand3-5 @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -16,11 +16,17 @@ the gates' own lines:
 the gates' own lines:
    GATE ROCKDARK: PASS
 
+== L02_gates: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c35lines/L02.sh | start 2026-12-20T21:40:29Z | end 2026-12-20T21:40:34Z rc=0
+the gates' own lines:
+   GATE COMMITHYGIENE: PASS
+   GATE BUILT: PASS
+
 == head.txt:
    HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (L00_head, 2026-12-20T21:40:19Z)
 
 == again.txt:
    L01_rockdark once more alone: []
+   L02_gates once more alone: []
 
 ==== L00_head ====
 (no gate sections: probe output, see the log)
@@ -32,4 +38,10 @@ the gates' own lines:
 ROCKDARK       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== L02_gates ====
+COMMITHYGIENE  PASS
+BUILT          PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
 
