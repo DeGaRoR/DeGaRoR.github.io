@@ -13,6 +13,7 @@ LINE 05 exit 0, 69 s | 14 GATE lines
 LINE 06/25 start 02:27:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
 LINE 06 exit 0, 188 s | 14 GATE lines
 LINE 07/25 start 02:30:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,HEADING,MATLIB,TUTORWALK,MUDLADDER,GEOPARITY,IMPHOLD,WEARPRICE,BUGBATCH,ROUGHWHEEL,HONESTY,HYDROTRIM,DMGNOSEOVER,NACELLE
+LINE 07 exit 0, 322 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -71,20 +72,20 @@ LINE 07/25 start 02:30:27, from flyDiy/: node tools/run_gates_long.js --no-build
   ENGMESH          PASS       line 06: GATE ENGMESH: PASS
   BATTPLACE        PASS       line 06: GATE BATTPLACE: PASS
   CLIP             PASS       line 06: GATE CLIP: PASS
-  PANELGEAR        RUNNING    (line 07)
-  HEADING          RUNNING    (line 07)
-  MATLIB           RUNNING    (line 07)
-  TUTORWALK        RUNNING    (line 07)
-  MUDLADDER        RUNNING    (line 07)
-  GEOPARITY        RUNNING    (line 07)
-  IMPHOLD          RUNNING    (line 07)
-  WEARPRICE        RUNNING    (line 07)
-  BUGBATCH         RUNNING    (line 07)
-  ROUGHWHEEL       RUNNING    (line 07)
-  HONESTY          RUNNING    (line 07)
-  HYDROTRIM        RUNNING    (line 07)
-  DMGNOSEOVER      RUNNING    (line 07)
-  NACELLE          RUNNING    (line 07)
+  PANELGEAR        PASS       line 07: GATE PANELGEAR: PASS
+  HEADING          PASS       line 07: GATE HEADING: PASS
+  MATLIB           PASS       line 07: GATE MATLIB: PASS
+  TUTORWALK        PASS       line 07: GATE TUTORWALK: PASS
+  MUDLADDER        PASS       line 07: GATE MUDLADDER: PASS
+  GEOPARITY        PASS       line 07: GATE GEOPARITY: PASS
+  IMPHOLD          PASS       line 07: GATE IMPHOLD: PASS
+  WEARPRICE        PASS       line 07: GATE WEARPRICE: PASS
+  BUGBATCH         PASS       line 07: GATE BUGBATCH: PASS
+  ROUGHWHEEL       PASS       line 07: GATE ROUGHWHEEL: PASS
+  HONESTY          PASS       line 07: GATE HONESTY: PASS
+  HYDROTRIM        PASS       line 07: GATE HYDROTRIM: PASS
+  DMGNOSEOVER      PASS       line 07: GATE DMGNOSEOVER: PASS
+  NACELLE          PASS       line 07: GATE NACELLE: PASS
   PHYSPAGES        NOT RUN YET (line 08)
   SLOPE            NOT RUN YET (line 08)
   PETRELTRIM       NOT RUN YET (line 08)
@@ -142,4 +143,4 @@ LINE 07/25 start 02:30:27, from flyDiy/: node tools/run_gates_long.js --no-build
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 56 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 70 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
