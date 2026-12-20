@@ -25,3 +25,4 @@ end 2026-12-20T03:33:16Z rc=0
 
 [build]
 build: the separate first build step FAILED (exit 1, MODULE_NOT_FOUND, at 03:33:16Z): my fault, it ran while the worktree was still being checked out. Each gate batch's own build (the job's cmd has no --no-build) builds the whole tree before its gates: build bdcf03b06168, 495 named inputs, syntax OK (head of b1_cover.log). Tree checked afterwards: HEAD 9ed90ba30, only the built files changed; nothing committed.
+rg-veg-6 DONE 2026-12-20T03:54:16Z

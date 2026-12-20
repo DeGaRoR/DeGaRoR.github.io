@@ -1,3 +1,4 @@
+rg-veg-6 DONE: 5 PASS, COVER FAIL (1: the same 21d row), FRAMECOST FAIL (16, all also red on master; the 2 rollout updateMatrixWorld rows of rg-veg-3 are ALLOW here), 0 NO VERDICT.
 job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
