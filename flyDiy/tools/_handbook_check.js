@@ -38,9 +38,13 @@ if (check(m, 'tools/build.js has no MANIFEST.viewer handbook: [...] list')) {
   check(JSON.stringify(listed) === JSON.stringify(want), `build.js's handbook list is not the kit, the chapters in order, the hook:\n       listed ${listed.join(' ')}\n       want   ${want.join(' ')}`);
   for (const f of fs.readdirSync(HB).filter(f => f.endsWith('.js') && f !== 'hb_loader.js')) check(want.includes('handbook/' + f), `src/viewer/handbook/${f} is not in build.js's handbook list`);
 }
-check(/'handbook\/handbook\.css'/.test(build), "build.js's styles do not list handbook/handbook.css");
+// HANDBOOK-6: the page's styles carry handbook_page.css alone; handbook.css rides in the file (hbStyle), before its code
+check(/'handbook\/handbook_page\.css'\]/.test(build) && !/'phone\.css', 'handbook\/handbook\.css'/.test(build), "build.js's styles do not carry handbook_page.css alone (handbook.css belongs in handbook.<h8>.js)");
+check(/hbStyle: 'handbook\/handbook\.css'/.test(build) && /writeHandbook\(hbFiles, hbJs, V\.hbStyle, hbCss\)/.test(build) && /styleJs \+ texts\.join/.test(build), 'build.js does not put handbook.css into handbook.<h8>.js ahead of its code');
+{ const pg = read('src/viewer/handbook/handbook_page.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  check(!/\.hb(?!Hide\b)[-A-Za-z]|bootHbPick (?!\.hbHide)|hbLine|hbOn|@keyframes/.test(pg), 'handbook_page.css holds more than the show / hide button (the rest rides in handbook.<h8>.js)'); }
 // HANDBOOK-5: its own file, the loader alone in the page
-check(/function writeHandbook\(/.test(build) && /writeHandbook\(hbFiles, hbJs\)/.test(build), 'build.js does not write the handbook as its own file (writeHandbook: handbook.<h8>.js)');
+check(/function writeHandbook\(/.test(build) && /writeHandbook\(hbFiles, hbJs[,)]/.test(build), 'build.js does not write the handbook as its own file (writeHandbook: handbook.<h8>.js)');
 check(/hbLoader: 'handbook\/hb_loader\.js'/.test(build) && /window\.FLYDIY_HB_SRC = \$\{JSON\.stringify\(HB\.name\)\};\\n\$\{hbLoaderJs\}/.test(build), 'build.js does not inline hb_loader.js with the file\'s name ahead of it');
 check(!/\$\{hbJs\.join/.test(build), 'build.js inlines the handbook into a page again (GATE MEDIA: index.html at 7.03 MiB gzipped with it)');
 {
@@ -93,7 +97,7 @@ check(/flydiy\.hb\.off/.test(hook) && /class=\\?"hbHide\\?"/.test(hook) && /id =
 check(/handbook=0/.test(hook), 'boot_hb.js no longer stands down on ?handbook=0');
 check(/'settings'/.test(hook), 'boot_hb.js no longer closes on the settings set');
 check(!/<\/script/i.test(fs.readdirSync(HB).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(HB, f), 'utf8')).join('')), 'a handbook file holds "</script" (it is inlined in a <script>)');
-const css = read('src/viewer/handbook/handbook.css');
+const css = read('src/viewer/handbook/handbook.css') + '\n' + read('src/viewer/handbook/handbook_page.css');
 for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]*\{/g, '').match(/(^|\})\s*[^{}@]+\{/g) || []) {
   const s = sel.replace(/^\}?\s*/, '').replace(/\{$/, '').trim();
   for (const one of s.split(',').map(x => x.trim()).filter(Boolean))

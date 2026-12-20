@@ -161,9 +161,12 @@ const HNAME = HNAMES[0] || '';
 {
   const hchunk = HNAME ? read(HNAME) : '', hsrc = B.MANIFEST.viewer.handbook.map(f => read('src/viewer/' + f));
   ok(!!HNAME && sha8(hchunk) === HNAME.slice(9, 17), HNAME + ': named by its own sha256 (' + sha8(hchunk) + ')');
-  ok(hchunk.includes(hsrc.join('\n')) && hchunk.length - hsrc.join('\n').length < 900, HNAME + ' = the ' + hsrc.length + ' handbook files verbatim, in MANIFEST.viewer.handbook\'s order, under its header (' + KB(hchunk.length) + ')');
-  const sigs = ['window.HANDBOOK = HANDBOOK;', 'G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])', 'A SCREEN ALREADY UP (HANDBOOK-5'];
-  ok(!sigs.some(x => html.includes(x)), 'index.html inlines none of the handbook (' + sigs.join(' | ') + ')');
+  // HANDBOOK-6: + its sheet (MANIFEST.viewer.hbStyle) as a string, put into the page ahead of the code
+  const hcss = B.MANIFEST.viewer.hbStyle ? JSON.stringify(read('src/viewer/' + B.MANIFEST.viewer.hbStyle)).replace(/</g, '\\u003c') : '';
+  ok(hchunk.includes(hsrc.join('\n')) && hchunk.includes(hcss) && hchunk.indexOf(hcss) < hchunk.indexOf(hsrc[0]) && hchunk.length - hsrc.join('\n').length - hcss.length < 1400,
+    HNAME + ' = handbook.css (first) and the ' + hsrc.length + ' handbook files verbatim, in MANIFEST.viewer.handbook\'s order, under its header (' + KB(hchunk.length) + ')');
+  const sigs = ['window.HANDBOOK = HANDBOOK;', 'G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])', 'A SCREEN ALREADY UP (HANDBOOK-5', '@keyframes hbFade', '.hb-stage'];
+  ok(!sigs.some(x => html.includes(x)), 'index.html inlines none of the handbook, its sheet neither (' + sigs.join(' | ') + ')');
   const loader = read('src/viewer/' + B.MANIFEST.viewer.hbLoader);
   ok(html.includes('window.FLYDIY_HB_SRC = ' + JSON.stringify(HNAME) + ';\n' + loader), 'index.html inlines hb_loader.js, with this build\'s ' + HNAME + ' named ahead of it');
   ok(B.MANIFEST.viewer.handbook.every(f => dev.includes('<script src="src/viewer/' + f + '?v=')) && !dev.includes('FLYDIY_HB_SRC'), 'dev.html tags each handbook source and carries no loader');
