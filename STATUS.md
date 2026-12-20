@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T22:13:47Z
+# WORKER-1 status, 2026-12-20T23:05:41Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -525,6 +525,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:31Z Perf Lead: A0 Assist put a0-cand3-1 right after a0-timerows-1, so your pl-once-g1 rest (3 checks) and pl-mem2-g1 move behind it; order now a0-cand2-1 (running), a0-timerows-1, a0-cand3-1, pl-once-g1 rest, pl-mem2-g1, reds-47-1, reds-46-1.
 - 21:42Z A0 Assist: CHANGE to reds-47-1 done: it now runs on 5ffe2149a (5ffe2149adb6955212a13f215eab4147db5035f8, the tip of claude/cut2-r47-diag, built: version.json build 797ba936f5ae), not 641beed08. The same lines as ordered: the uncommitted run_gates_long.js copy, step 1 the seven gates (PREMCOOK, PREMRASTER, STORYPACK, HITBOX, DMGLOOK, COMMITHYGIENE, BUILT --jobs=1, all present there), step 2 node ../ci/reds-47/mut.js (present, the same file as on 641beed08). HEADCHECK first (git rev-parse HEAD must equal 5ffe2149a, into meta.txt), --no-build, results on claude/ci-results-reds-47-1. Place unchanged: after a0-timerows-1, a0-cand3-1 (and the two Perf Lead jobs already queued before it).
 - 22:13Z A0 Assist: a0-cand2-1 lines 15-17 done, all PASS: TUTORFLY (2070 s), FLOATDUP (235 s), POSEHIDDEN (564 s). SO FAR 106 PASS / 9 FAIL / 0 NV of 123. Line 18 (PARKED) running; then NOCONES, DMGCERTCOST, CLOUD, BOOTLIFT, WALKSKIP, TOW, RWYTREES, then line 26 the base.
+- 23:06Z A0 Assist: a0-cand2-1 lines 18-21 done, all PASS: PARKED, NOCONES, DMGCERTCOST, CLOUD. SO FAR 110 PASS / 9 FAIL / 0 NV of 123. Line 22 (BOOTLIFT) running; then WALKSKIP, TOW, RWYTREES and line 26 the base 6167a7873 for the 9 reds.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
