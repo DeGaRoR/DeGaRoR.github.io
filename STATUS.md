@@ -1,6 +1,6 @@
-2026-12-20T14:27:07Z
-RUNNING: pilot-nine-gates (036d044e4) since 14:06Z: TAXICLEAR running; then it pauses
-QUEUE PLACES: 1 a0-grow-2b (0d85424cc, A0 Assist, release: COVERGROW once) / 2 rg-rockshare-1 (48f056ff6, World rocks & ground: 9 gates, reds on base ab5518320) / 3 pilot-nine-gates (rest of its 18) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS). No reds-43-2 on the list.
+2026-12-20T14:32:20Z
+RUNNING: a0-grow-2b (0d85424cc) since 14:32Z: build, then COVERGROW once (j1); pilot-nine-gates paused after 4 of 18
+QUEUE PLACES: 1 a0-grow-2b / 2 rg-rockshare-1 (48f056ff6, World rocks & ground: 9 gates, reds on base ab5518320) / 3 pilot-nine-gates (14 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
