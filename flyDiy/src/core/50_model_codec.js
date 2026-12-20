@@ -270,12 +270,15 @@ function applyHinges(hb, surfaces, base, pos, ctl) {
 // One rule for the linkage, the input and the engines menu; the crew layer asks the same of the unit list
 // ENGINES ARE COUNTED FROM THE LEFT, as every aeroplane's are. The frame holds a pair starboard entry first (side -1, then
 // 1), so engNumbers(engines, n)[i] is the number (0 the first) the player reads for engine i: a pair's two trade places,
-// every other engine keeps its own. Its own inverse: engNumbers()[k] is also the engine that number k is
+// every other engine keeps its own. A nose engine added after others is first in the frame and keeps its place in the
+// garage's list in `no` (60_gen_spec.js): the ones listed before it count down one. engOrder: the engine number k is
 function engNumbers(engines, n) {
   const E = Array.isArray(engines) ? engines : [], o = Array.from({ length: n == null ? E.length : n }, (_, i) => i);
   for (let i = 0; i + 1 < o.length; i++) if (E[i] && E[i + 1] && E[i].side < 0 && E[i + 1].side > 0) { o[i] = i + 1; o[i + 1] = i; i++; }
-  return o;
+  const k = E[0] && Math.min(+E[0].no || 0, o.length - 1);
+  return k > 0 ? o.map((q, i) => i === 0 ? k : q <= k ? q - 1 : q) : o;
 }
+function engOrder(engines, n) { const o = []; engNumbers(engines, n).forEach((q, i) => { o[q] = i; }); return o; }
 function engSideLevers(engines) {
   if (!Array.isArray(engines) || engines.length <= 4) return null;
   const s = engines.map(e => -Math.sign((e && +e.side) || 0));
@@ -329,4 +332,4 @@ function makeLinkage(tau, engines) {
 
 if (typeof module !== 'undefined')
   module.exports = { decodeModel, decodeB64, defCG, makeSkinBinding, sparDeltas, linkRidesWingFlex,
-                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, engSideLevers, engNumbers };
+                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, engSideLevers, engNumbers, engOrder };

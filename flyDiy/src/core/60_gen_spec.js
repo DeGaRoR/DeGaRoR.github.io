@@ -6513,6 +6513,7 @@ function clampSpec(spec) {
     if (!(e.none === true && e === S.engines[0])) delete e.none;   // (ENGINELESS: the first entry's flag, true or absent)
     e.sense = (+e.sense === -1) ? -1 : 1;             // G194: +1 or -1, never else
     if (e.unit != null && !(Number.isInteger(e.unit) && e.unit >= 0 && e.unit < 10)) delete e.unit;   // ENGUNITS E2: the garage's engine unit
+    if (e.no != null && !(e.unit != null && Number.isInteger(e.no) && e.no > 0 && e.no < GEN_ENG_FREE_MAX)) delete e.no;   // (the number the garage calls a nose engine by, when it is not the first)
     if (e.side != null && (e.unit == null || e.mount !== 'wing' || (e.side !== -1 && e.side !== 1))) delete e.side;
     if (e.pylonForm !== 'blade') delete e.pylonForm;  // HULL-B14: 'blade' or absent (the V legs)
     if (e.pylonAt !== 'roof' || !isFinite(+e.pylonFwd) || !+e.pylonFwd) delete e.pylonFwd; else e.pylonFwd = Math.max(-0.6, Math.min(0.8, +e.pylonFwd));   // HULL-B52
@@ -7155,7 +7156,7 @@ function clampSpec(spec) {
       E.push(a, b);
     }
     const n0 = E.findIndex(e => (e.mount || 'nose') === 'nose');
-    if (n0 > 0) E.unshift(E.splice(n0, 1)[0]);
+    if (n0 > 0) { E.unshift(E.splice(n0, 1)[0]); E[0].no = n0; }      // (the number the garage calls it by: 50_model_codec.js engNumbers)
     while (E.length > GEN_ENG_FREE_MAX) E.pop();
     if (E[E.length - 1].mount === 'wing' && E[E.length - 1].side === -1) E.pop();      // (never half a pair)
     for (let i = 1; i < E.length; i++) {
@@ -7977,6 +7978,7 @@ function resolveSpec(spec) {
              // from its port entry and mirrors it
              pair: m === 'wing' ? (LAYA ? wingRank[i] >> 1 : 0) : -1,
              ...(LAYA === 'free' ? { unit: e.unit } : {}),           // ENGUNITS E2
+             ...(LAYA === 'free' && i === 0 && m === 'nose' && Number.isInteger(e.no) && e.no > 0 ? { no: e.no } : {}),
              x: e.x != null ? e.x : d.x,
              y: e.y != null ? e.y : d.y,
              z: m === 'wing' ? Math.abs(e.z != null ? e.z : d.z) : 0,

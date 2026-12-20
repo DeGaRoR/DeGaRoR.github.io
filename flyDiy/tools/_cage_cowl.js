@@ -1534,7 +1534,7 @@ function cowlPlace(ctx, again) {
   // firewall outlines instead; only with a cowl at each end
   const rearU = units.find(u => u.tandemRear), PTU = window.CAGE_PARTS;
   const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(PTU.wears(P, rearU.look || 0) && P[PTU.unitKey(PTU.wears(P, rearU.look), 'cowlOn')] === 0);
-  // the look a face wears: its unit's, or - a push-pull pair's rear engine with rows of its own - that one's (_cage_parts.js REAR)
+  // the look a face wears: its own engine's rows, or those of the engine it is identical to (_cage_parts.js wears)
   const lookOf = u => PTU.wears(P, u.look || 0);
   const shell = (P, u0, own) => {
   const inOne = joined && (!own || !!u0.tandemRear);   // (the joined nacelle is that pair's own: another engine keeps its tail cone)

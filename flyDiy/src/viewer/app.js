@@ -9880,7 +9880,7 @@
         const fromA = typeof aeroById === 'function' && fromId ? aeroById(fromId) : null;
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
-                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key, engNum: engNumbers(def.params.engines, def.params.nEngines || 1) });
+                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key, engOrder: engOrder(def.params.engines, def.params.nEngines || 1) });
         // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
         //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
         try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
@@ -19707,7 +19707,7 @@
     if (CS.engDef !== def) {
       CS.engDef = def; for (const k in CS.k) if (/^eng[FM]/.test(k)) delete CS.k[k]; box.textContent = ''; CS.lev = [];
       box.classList.toggle('many', n > 6);
-      for (const i of engNumbers(def.params.engines, n)) {
+      for (const i of engOrder(def.params.engines, n)) {
         const d = document.createElement('div'), id = INP && INP.engLeverOf(i), held = !!(id && INP.onDevice(id)), num = engNumbers(def.params.engines, n)[i] + 1;
         d.className = 'csLev' + (held ? ' held' : ''); d.dataset.eng = i;
         d.title = 'engine ' + num + engSideName(i, ', ') + (held ? ': its lever is on your controller' : ': drag its lever; a double click puts it back to full');
@@ -21428,9 +21428,9 @@
       if (!sim) { flNote(body, 'No aeroplane on the field yet.'); return; }
       const n = engN(), E = engLever, lever = engLeverSet;
       engRecord();
-      // (counted from the left: engNumbers is its own inverse, so num[k] is the engine number k is)
+      // (counted as the garage's list does: engOrder[k] is the engine number k is, num[i] engine i's number)
       const num = engNumbers(def.params.engines, n);
-      for (const i of num) {
+      for (const i of engOrder(def.params.engines, n)) {
         const name = n > 1 ? 'engine ' + (num[i] + 1) + engSideName(i, ' · ') : 'engine';
         const r = flRow(body, name);
         r.style.fontWeight = '600';

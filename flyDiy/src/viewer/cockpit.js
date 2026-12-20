@@ -83,7 +83,7 @@ function make(THREE) {
   CK.bind = (model, data, sim, spec, opts) => {
     CK.model = model; CK.sim = sim; CK.t = 0;
     opts = opts || {};
-    CK.engNum = opts.engNum || null;               // ENGUNITS E3: the engine each of the selector's positions is (engNumbers)
+    CK.engOrder = opts.engOrder || null;           // ENGUNITS E3: the engine each of the selector's positions is (50_model_codec.js engOrder)
     const L = (data && data.lights) || {};
     CK.lightOn = L.on !== false;
     // G2808 (W7): the beacon flashes at the rate the design turns its mirror (the shed's li_beaconRpm), 45 rpm unset
@@ -366,7 +366,7 @@ function make(THREE) {
     // PFD's heading arc, the HUD and the flight recorder; the DG and compass cards read the nav angle raw, 90 deg off them)
     raw.hdg = (navDeg(o.hdg || 0) + 90) % 360;
     // ENGUNITS E3: the engine dials read the selector's engine (the switch row's engSel, above four engines only; else engine 1)
-    const kE = sim.eng && sim.eng.length > 4 ? clamp(Math.round(+CK.sw.engSel || 0), 0, sim.eng.length - 1) : 0, iE = sim.eng && sim.eng.length > 4 && CK.engNum && CK.engNum[kE] != null ? CK.engNum[kE] : kE, EG = iE ? sim.eng[iE] : E;
+    const kE = sim.eng && sim.eng.length > 4 ? clamp(Math.round(+CK.sw.engSel || 0), 0, sim.eng.length - 1) : 0, iE = sim.eng && sim.eng.length > 4 && CK.engOrder && CK.engOrder[kE] != null ? CK.engOrder[kE] : kE, EG = iE ? sim.eng[iE] : E;
     raw.rpmEng = (o.rpmEng && o.rpmEng[iE]) || 0;
     raw.nz = o.nz != null ? o.nz : 1; raw.nzMax = o.nzMax != null ? o.nzMax : 1; raw.nzMin = o.nzMin != null ? o.nzMin : 1;
     raw.oilP = EG.running ? 62 * PSI * Math.min(1, 0.5 + 0.5 * raw.rpmEng / 2000) : 0;

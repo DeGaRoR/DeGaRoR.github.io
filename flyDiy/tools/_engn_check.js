@@ -26,13 +26,11 @@ const VERBOSE = process.argv.includes('--verbose');
 const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0def').slice(7);   // (master before E0 and E3)
 const DRAWN = ['_cage_crew.js', '_panel_gen.js', '_cage_panel.js'];
 const PYL = { engPylonH: 0.6 };
-const unit = (kind, o) => Object.assign({ kind, carrier: 'nacelle', mirror: false, stack: 'pull', count: 1, src: { mount: 3 } }, o);
-// (the injected layouts: E2 writes such lists; here the cockpit alone is asked - what the engine layer draws of them is E2's)
-const MANY = {
-  five: [unit('nose', { carrier: 'direct', src: { mount: 0 } }), unit('wing', { mirror: true, count: 2, at: [0.3, 0.6], src: { mount: 3, each: 'engNacAt' } })],
-  eight: [unit('wing', { mirror: true, count: 2, at: [0.3, 0.6], src: { mount: 3, each: 'engNacAt' } }), unit('wing', { mirror: true, count: 2, at: [0.4, 0.7], src: { mount: 3, each: 'engNacAt' } })],
-  twenty: Array.from({ length: 5 }, () => unit('wing', { mirror: true, count: 2, at: [0.3, 0.6], src: { mount: 3, each: 'engNacAt' } })),
-  centre: Array.from({ length: 6 }, () => unit('nose', { carrier: 'direct', src: { mount: 0 } })) };
+// (the list's own rows, an entry an engine - _cage_parts.js; here the cockpit alone is asked)
+const ENGS = L => { const o = { engFree: 2 }; L.forEach((e, i) => Object.keys(e).forEach(k => { o['eu' + (i + 1) + '_' + k] = e[k]; })); return o; };
+const WING = 4, NOSE = 0, pairs = L => L.flatMap(at => [{ kind: WING, engNacAt: at }, { kind: WING, pair: 1 }]);
+const MANY = { five: ENGS([{ kind: NOSE }].concat(pairs([0.3, 0.6]))), eight: ENGS(pairs([0.3, 0.4, 0.6, 0.7])),
+  twenty: ENGS(pairs([0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65])), centre: ENGS(Array.from({ length: 6 }, () => ({ kind: NOSE }))) };
 // --worker: the cockpit drawn for each case on stdin ({ spec, cases: [{ name, over }] }), with the layers FLYDIY_LAYER_OVERRIDE names.
 // The spec is the parent's, loaded once through the game's own door (_load_build.js, GATE JOINPARITY 5): both sides draw the
 // same aeroplane, and the base's layers never touch the load
@@ -63,7 +61,7 @@ const sidesOf = n => Array.from({ length: n }, (_, i) => ({ side: i % 2 ? 1 : -1
 // ---- 1 the linkage ----------------------------------------------------------------------------------------------
 {
   const load = src => { const i = src.indexOf('function engNumbers'), j = src.indexOf('function makeLinkage'), a = i >= 0 ? i : j, b = src.indexOf("if (typeof module", j);
-    return new Function(src.slice(a, b) + '\nreturn { makeLinkage, engSideLevers: typeof engSideLevers === "function" ? engSideLevers : null, engNumbers: typeof engNumbers === "function" ? engNumbers : null };')(); };
+    return new Function(src.slice(a, b) + '\nreturn { makeLinkage, engSideLevers: typeof engSideLevers === "function" ? engSideLevers : null, engNumbers: typeof engNumbers === "function" ? engNumbers : null, engOrder: typeof engOrder === "function" ? engOrder : null };')(); };
   const N = load(now('src/core/50_model_codec.js')), B = load(base('src/core/50_model_codec.js'));
   let bad = null;
   for (let n = 1; n <= 4; n++) { const a = N.makeLinkage(0.12, sidesOf(n)), b = B.makeLinkage(0.12);
@@ -78,6 +76,9 @@ const sidesOf = n => Array.from({ length: n }, (_, i) => ({ side: i % 2 ? 1 : -1
     '1 side levers: none up to four engines, none when a side has no engine, twenty engines have them');
   check([[2, '1,0'], [1, '0'], [4, '1,0,3,2']].every(([n, w]) => N.engNumbers(sidesOf(n)).join() === w) && N.engNumbers([{ side: 0 }].concat(sidesOf(2))).join() === '0,2,1' && N.engNumbers([{ side: 0 }, { side: 0 }]).join() === '0,1' && N.engNumbers(null, 3).join() === '0,1,2',
     '1 engines are counted from the left: a pair\'s left one first, the others as they stand');
+  { const W = sidesOf(2), nose = no => ({ side: 0, no }), L = [[[nose(2)].concat(W), '2,1,0', '2,1,0'], [[nose(2)].concat(sidesOf(4)), '2,1,0,4,3', '2,1,0,4,3'], [[nose(1), { side: 0 }].concat(W), '1,0,3,2', '1,0,3,2'], [[nose(4)].concat(sidesOf(4)), '4,1,0,3,2', '2,1,4,3,0']];
+    const bad = L.filter(([e, n, o]) => N.engNumbers(e).join() !== n || N.engOrder(e).join() !== o || N.engOrder(e).some((i, k) => N.engNumbers(e)[i] !== k)).map(([e]) => N.engNumbers(e).join() + ' / ' + N.engOrder(e).join());
+    check(!bad.length, '1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round', bad.join(' | ')); }
   N.sides = N.engSideLevers; module.exports.N = N;
 }
 
@@ -137,7 +138,7 @@ const sidesOf = n => Array.from({ length: n }, (_, i) => ({ side: i % 2 ? 1 : -1
 if (!process.argv.includes('--no-draw')) {
   const FEW = [['nose', { engMount: 0 }], ['back', { engMount: 1 }], ['pylon', Object.assign({ engMount: 2 }, PYL)], ['twin', { engMount: 3 }], ['push-pull', { engMount: 4 }], ['three', { engMount: 5 }], ['four', { engMount: 6 }],
     ['fin', { engMount: 8 }], ['tandem', Object.assign({ engMount: 7 }, PYL)], ['no engine', { engOn: 0 }], ['twin, rods', { engMount: 3, ctlThr: 1 }], ['four, quadrant', { engMount: 6, ctlThr: 2 }], ['three, quadrant', { engMount: 5, ctlThr: 2 }]].map(([name, over]) => ({ name, over }));
-  const LOTS = Object.keys(MANY).flatMap(k => [0, 1, 2].map(t => ({ name: k + ' ctlThr ' + t, over: { engOn: 1, engMount: 3, engUnits: MANY[k], ctlThr: t } })));
+  const LOTS = Object.keys(MANY).flatMap(k => [0, 1, 2].map(t => ({ name: k + ' ctlThr ' + t, over: Object.assign({ engOn: 1, engMount: 3, ctlThr: t }, MANY[k]) })));
   const spec = require('./_load_build.js').loadValidated('metal').spec;
   const work = (cases, ov) => { const env = Object.assign({}, process.env); if (ov) env.FLYDIY_LAYER_OVERRIDE = ov; else delete env.FLYDIY_LAYER_OVERRIDE;
     const o = execFileSync(process.execPath, [__filename, '--worker'], { input: JSON.stringify({ spec, cases }), env, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }); return JSON.parse(o.slice(o.lastIndexOf('\u0001') + 1)); };

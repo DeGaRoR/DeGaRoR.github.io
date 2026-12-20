@@ -2242,7 +2242,7 @@ function genParams(S, fr, strips) {
     })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by
     // its own lever and sense; the solver reads only the count)
-    engines: (S.engAt || []).map(e => ({ sense: e.sense || 1, side: e.side || 0 })),
+    engines: (S.engAt || []).map(e => Object.assign({ sense: e.sense || 1, side: e.side || 0 }, e.no ? { no: e.no } : {})),
     // THE PROP IS THE AEROPLANE'S, not the powerplant's. The solver prefers this
     // over POWERPLANTS[powerplant].prop when it is present, and a fiche never
     // sets it — so the fleet reads the registry exactly as before.

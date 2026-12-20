@@ -688,7 +688,9 @@ function editorInit(api) {
         at.onfocus = () => { const v = at.value; kinds().forEach(([, t, why], n) => { const o = at.options[n]; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; }); at.value = v; };
         line('mounting point of a new one', at);
         const acts = document.createElement('div'); acts.className = 'edUnitAct';
-        acts.appendChild(btn('edUnitAdd', 'Add an engine', () => edit(() => { const why = PT.kindWhyNot(P, -1, at.value, E()); if (why) { msg.textContent = 'Not there: ' + why + '.'; return 0; } return PT.unitAdd(P, E(), pod, at.value); }, r => r)));
+        const no = () => { const why = PT.kindWhyNot(P, -1, at.value, E()); if (why) msg.textContent = 'Not there: ' + why + '.'; return !!why; };
+        acts.appendChild(
+          btn('edUnitAdd', 'Add an engine', () => no() || edit(() => PT.unitAdd(P, E(), pod, at.value), r => r)));
         box.append(acts, msg);
         return box;
       }
@@ -3376,7 +3378,7 @@ function editorInit(api) {
   // Wings assembly carries the wing's own rows since 'Wing panels' merged
   // into it; without this an unnamed wing mesh would land on the struts)
   // ENGUNITS E1: a further engine's own meshes answer to ITS part: 'edEng#k' is the k-th drawn engine (CAGE_ENG.units[k].list,
-  // the unit it is), 'edCowlU<i>' the cowl unit i (i + REAR: a pair's rear engine) has for itself. null = Engine 1's, or the aeroplane's shared ones
+  // the unit it is), 'edCowlU<i>' the cowl engine i + 1 has for itself. null = Engine 1's, or the aeroplane's shared ones
   const unitPartOf = name => {
     const m = /^ed(?:Eng#|(CowlU))(\d+)$/.exec(name || ''), E = window.CAGE_ENG;
     const i = !m ? 0 : m[1] ? +m[2] : ((E && E.units && E.units[+m[2]]) || {}).eng || 0;
