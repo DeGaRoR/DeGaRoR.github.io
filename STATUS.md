@@ -1,6 +1,6 @@
-2026-12-20T00:56:12Z
-RUNNING: a0-small3-2 since 00:55:35Z (b 312990b1d, built, no build): a _planeload_check.js; b GARAGEBUGS alone; c ROUNDTRIP,FRAMECOST,CABINFAR; d GARAGEBUGS on m if not green on b
-QUEUE PLACES: 1 reds-taxi42d-1 / 2 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 3 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 4 ws365-4 / 5 points36-2 / 6 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
+2026-12-20T00:59:27Z
+RUNNING: a0-small3-2 batch a since 00:55:35Z (_planeload_check.js on b 312990b1d). a0-reds41-1 lands after this batch (a0-small3-2 had already started when it came, so its batches b-d go after a0-reds41-1). NOTE for a0-reds41-1: tools/_linkframe_check.js is not in b47b8e6ea; its batch 3 runs as written and reports what happens
+QUEUE PLACES: 1 a0-reds41-1 (b47b8e6ea) / 2 a0-small3-2 batches b-d / 3 reds-taxi42d-1 / 4 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 5 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 6 ws365-4 / 7 points36-2 / 8 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
