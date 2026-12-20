@@ -81,3 +81,113 @@ the sweep loaded by the rig
 870 s {"sweep":"ladder","phase":"hid","cond":"aircraft / lights","n":29}
 875 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 3","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
 885 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 3"}
+890 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no forest / impostors","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+900 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no forest / impostors"}
+900 s {"sweep":"ladder","phase":"hid","cond":"forest / impostors","n":100}
+905 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no town / houses","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+915 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no town / houses"}
+915 s {"sweep":"ladder","phase":"hid","cond":"town / houses","n":633}
+920 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 4","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+930 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 4"}
+935 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no town / derelict hangar","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+944 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no town / derelict hangar"}
+944 s {"sweep":"ladder","phase":"hid","cond":"town / derelict hangar","n":19}
+948 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no water / sea","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+958 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no water / sea"}
+958 s {"sweep":"ladder","phase":"hid","cond":"water / sea","n":3}
+963 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 5","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+972 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 5"}
+977 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no town / hangars","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+987 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no town / hangars"}
+987 s {"sweep":"ladder","phase":"hid","cond":"town / hangars","n":61}
+992 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no all above","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+996 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no all above"}
+996 s {"sweep":"ladder","phase":"hid","cond":"all above","n":3386}
+1001 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 6","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1011 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 6"}
+1015 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no town / hangars","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1025 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no town / hangars"}
+1025 s {"sweep":"ladder","phase":"hid","cond":"town / hangars","n":61}
+1031 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no water / sea","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1040 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no water / sea"}
+1040 s {"sweep":"ladder","phase":"hid","cond":"water / sea","n":3}
+1044 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 7","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1054 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 7"}
+1058 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no town / derelict hangar","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1068 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no town / derelict hangar"}
+1068 s {"sweep":"ladder","phase":"hid","cond":"town / derelict hangar","n":33}
+1073 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no town / houses","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1078 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no town / houses"}
+1078 s {"sweep":"ladder","phase":"hid","cond":"town / houses","n":633}
+1083 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 8","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1093 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 8"}
+1099 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no forest / impostors","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1108 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no forest / impostors"}
+1108 s {"sweep":"ladder","phase":"hid","cond":"forest / impostors","n":111}
+1113 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no aircraft / lights","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1123 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no aircraft / lights"}
+1123 s {"sweep":"ladder","phase":"hid","cond":"aircraft / lights","n":29}
+1128 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 9","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1137 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 9"}
+1143 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no terrain / island ground","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1152 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no terrain / island ground"}
+1152 s {"sweep":"ladder","phase":"hid","cond":"terrain / island ground","n":1149}
+1152 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no props / prop library","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1162 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no props / prop library"}
+1162 s {"sweep":"ladder","phase":"hid","cond":"props / prop library","n":1220}
+1167 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 10","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1177 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 10"}
+1181 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no aircraft / skin","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1190 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no aircraft / skin"}
+1190 s {"sweep":"ladder","phase":"hid","cond":"aircraft / skin","n":190}
+1209 s {"sweep":"ladder","phase":"owners","cond":"HOME | taxi | pick","frames":3,"rafShare":19,"renderMs":38.97,"shadowMs":4.93,"drawMs":18.9,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,1.033,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.867,30772,3,0],["640x360|props / prop library / texture array",33,0.867,28422,7,7],["640x360|water / sea / surface",4,0.867,32004,4,0],["640x
+1209 s {"sweep":"ladder","phase":"pick","cond":"HOME | taxi","top":["aircraft / skin","props / prop library","forest / impostors","terrain / island ground","water / sea","terrain / premises patch","terrain / strip stones","aircraft / lights","town / hangars"],"G":{"sky / atmosphere":[9,0.599999999627471],"forest / impostors":[284,3.9000000013038516],"sky / clouds":[9,0.6000000014901161],"aircraft / skin":[741,19.70000000204
+1215 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1228 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | base 1"}
+1232 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no aircraft / skin","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1241 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no aircraft / skin"}
+1241 s {"sweep":"ladder","phase":"hid","cond":"aircraft / skin","n":190}
+1246 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no props / prop library","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1260 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no props / prop library"}
+1260 s {"sweep":"ladder","phase":"hid","cond":"props / prop library","n":1178}
+1260 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1271 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | base 2"}
+1276 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no forest / impostors","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1286 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no forest / impostors"}
+1286 s {"sweep":"ladder","phase":"hid","cond":"forest / impostors","n":111}
+1290 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no terrain / island ground","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1299 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no terrain / island ground"}
+1299 s {"sweep":"ladder","phase":"hid","cond":"terrain / island ground","n":1143}
+1304 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 3","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1317 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | base 3"}
+1323 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no water / sea","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1329 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no water / sea"}
+1329 s {"sweep":"ladder","phase":"hid","cond":"water / sea","n":3}
+1335 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no terrain / premises patch","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1348 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no terrain / premises patch"}
+1348 s {"sweep":"ladder","phase":"hid","cond":"terrain / premises patch","n":1442}
+1354 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 4","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1364 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | base 4"}
+1369 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no terrain / strip stones","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1379 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no terrain / strip stones"}
+1379 s {"sweep":"ladder","phase":"hid","cond":"terrain / strip stones","n":217}
+1379 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no aircraft / lights","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1392 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no aircraft / lights"}
+1392 s {"sweep":"ladder","phase":"hid","cond":"aircraft / lights","n":29}
+1396 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 5","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1405 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | base 5"}
+1416 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no town / hangars","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1423 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no town / hangars"}
+1423 s {"sweep":"ladder","phase":"hid","cond":"town / hangars","n":61}
+1428 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no all above","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1437 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no all above"}
+1437 s {"sweep":"ladder","phase":"hid","cond":"all above","n":4380}
+1442 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 6","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1452 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | base 6"}
+1458 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no town / hangars","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1464 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no town / hangars"}
+1464 s {"sweep":"ladder","phase":"hid","cond":"town / hangars","n":61}
+1470 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | no aircraft / lights","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1482 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | no aircraft / lights"}
+1482 s {"sweep":"ladder","phase":"hid","cond":"aircraft / lights","n":29}
+1488 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | base 7","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
