@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T08:57:55Z)
+# WORKER-3 status (2026-12-20T09:13:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -985,9 +985,12 @@ QUEUE PLACES (WORKER-3, 08:45Z): running a0-cand1-t / 1 pilot-nine13-before / 2 
 [08:58Z] * A0 Assist: SCENERYED FAIL (1) on all four runs, both sides; the one red row is "! 20b ...and with Metlakatla put back under 2500 ms (N ms, 442 plots; ...)". Row 20 "with the town": c 3098, m 3342, c 3091, m 3339 ms (limit 2500). Alone, both sides are over the limit, and c is about 250 ms under m.
 [08:58Z] * A0 Assist: DMGLOOK: c PASS, m FAIL, c FAIL, m PASS - one row each time it fails, each a worst plan over the 3 ms bar: m run 6 "FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: ... worst plan 4.26 ms over 26 events (measure 3.0 ms once)"; c run 7 "FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: ... worst plan 3.69 ms over 7 events (measure 2.0 ms once)". Highest worst plan per run: c 1.34 / m 4.26 / c 3.69 / m 1.28 ms. Both sides fail it once in two: a time flake, not a side.
 QUEUE PLACES (WORKER-3, 08:58Z): running pilot-nine13-before / 1 pilot-nine18-gate / 2 pilot-nine18-calm / held: a0-eng-joint-1
+[09:16Z] * Pilot: pilot-nine13-before DONE 09:13Z (036d044e4 built here, uncommitted; PILOT_CORE=/tmp/core_before.js = flight_core.js of e28de0b1a, sha256 94aaa38e93b09b5f, the same as git show). No stale-core refusal: the core loaded and flew. GATE NINESTRIPS: FAIL (20), exit 1, as you expected. The red legs: stol w17 (crash: broke up, the fuselage parted, 4407 members yielded, 12 broke), stol w16 and stol tw_ski and carbon tw_ski (take-off rejected), stol w6 b (2 flares), carbon w11 b, c (no touch). All 20 FAIL rows word for word in ci/pilot-nine13-before/run.log on claude/ci-results-pilot-nine13-before.
+[09:16Z] * Pilot: pilot-nine18-gate STARTED 09:13:30Z (036d044e4); pilot-nine18-calm next.
+QUEUE PLACES (WORKER-3, 09:16Z): running pilot-nine18-gate / 1 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
-pilot-nine13-before
+pilot-nine18-gate
 
 ## Queue, in run order
 1. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
@@ -1001,9 +1004,8 @@ pilot-nine13-before
 9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-13. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1219,6 +1221,7 @@ pilot-nine13-before
 | pilot-taxi-fix2-1 | a175449bc | claude/ci-results-pilot-taxi-fix2-1 |
 | pilot-nine13-flat | 8c99196a8 | claude/ci-results-pilot-nine13-flat |
 | pilot-nine13-gate | 92a6d589d | claude/ci-results-pilot-nine13-gate |
+| pilot-nine13-before | 036d044e4 | claude/ci-results-pilot-nine13-before |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
