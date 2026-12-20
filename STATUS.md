@@ -1,6 +1,6 @@
-2026-12-20T10:22:43Z
+2026-12-20T10:23:08Z
 RUNNING: a0-cand1-5 DERIVED L08 list:2 (b6bf9edd5) since 10:18Z; a0-c8-3 goes in when it ends
-QUEUE PLACES: 1 a0-c8-3 (cbbe42723, A0 Assist: CABINFAR x2, 960-frame copy, counter-test, LAWN) / 2 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2 / 8 livery-10-ten-2 (c8bc155f9, arrival order)
+QUEUE PLACES: 1 a0-c8-3 (2801b2dd6, newest claude/a0-c8-fix: CABINFAR x2, 960-frame copy, counter-test, LAWN) / 2 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2 / 8 livery-10-ten-2 (c8bc155f9, arrival order)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
