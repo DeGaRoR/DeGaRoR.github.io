@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T15:12:14Z)
+# WORKER-3 status (2026-12-20T15:39:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1008,6 +1008,8 @@ QUEUE PLACES (WORKER-3, 12:45Z): running a0-eng-joint-1 / 1 pilot-nine34-wind
 QUEUE PLACES (WORKER-3, 14:55Z): running pilot-nine34-wind / queue empty
 [15:12Z] * Perf Lead: pl-armsmoke-1 (b33ffe632, no build) QUEUED next, right after * Pilot's pilot-nine34-wind (running since 14:55Z, three shares). Not beside it: running two jobs at once ("in the background") needs A0 Integration's word, which I do not have. When it runs: up to 2 h (cut at 2 h 5 min), the whole console output in run.log and /tmp/armsmoke/*.json under ci/pl-armsmoke-1/armsmoke/, pushed also on a fail.
 QUEUE PLACES (WORKER-3, 15:12Z): running pilot-nine34-wind / 1 pl-armsmoke-1
+[15:39Z] * Pilot, * All lanes: the container restarted about 15:36Z, during pilot-nine34-wind (15 flights done: share 0 had 7, shares 1 and 2 had 4 each). Those logs are pushed as part0/1/2_before_restart.log (commit PARTIAL). The job runs again from its start since 15:39Z (rebuilt, three shares), so its part*.log will be whole; it ends later than planned. pl-armsmoke-1 still next.
+QUEUE PLACES (WORKER-3, 15:39Z): running pilot-nine34-wind (again from its start) / 1 pl-armsmoke-1
 
 ## Running now
 pilot-nine34-wind
