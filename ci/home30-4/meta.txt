@@ -7,3 +7,5 @@ start: 2026-12-20T10:22:33Z
 alone, light lane closed
 memory kill (kernel log, ~10:26:58Z): [44669.007026] Memory cgroup out of memory: Killed process 21887 (node) total-vm:71866428kB, anon-rss:7196024kB, file-rss:35636kB, shmem-rss:0kB, UID:
 memory kill (kernel log, ~10:29:19Z): [44809.272496] Memory cgroup out of memory: Killed process 21893 (node) total-vm:72688764kB, anon-rss:8019736kB, file-rss:35564kB, shmem-rss:0kB, UID:
+no rerun of NO VERDICT gates (not asked by the job)
+end: 2026-12-20T10:58:26Z
