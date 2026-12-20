@@ -1,4 +1,4 @@
-job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,60 @@ build: build e4d1ba2c74b0 (start 2026-12-20T14:06:25Z, end 2026-12-20T14:06:29Z 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-20T14:06:25Z | end 2026-12-20T14:06:29Z rc=0
 the gates' own lines:
       NONE
+
+== g_ONEWAYLAND: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=ONEWAYLAND; echo "run_gates exit $?" | start 2026-12-20T14:06:31Z | end 2026-12-20T14:08:28Z rc=0
+the gates' own lines:
+   GATE ONEWAYLAND: FAIL (21)
+   FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+     FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+     FAIL 2 every case is answered  (7320 cases, 28 strips)
+
+==== g_ONEWAYLAND ====
+ONEWAYLAND     FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- ONEWAYLAND (FAIL): every line with FAIL, word for word ----
+FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 2 every case is answered  (7320 cases, 28 strips)
+GATE ONEWAYLAND: FAIL (21)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)

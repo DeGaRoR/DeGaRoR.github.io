@@ -1,0 +1,38 @@
+[run_gates] 0/1 jobs done · running ONEWAYLAND 30 s
+[run_gates] 0/1 jobs done · running ONEWAYLAND 60 s
+[run_gates] 0/1 jobs done · running ONEWAYLAND 90 s
+=== ONEWAYLAND ===
+FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+  FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+  FAIL 2 every case is answered  (7320 cases, 28 strips)
+  7320 of 7320 land the named way
+  no way out on the record (the pilot chooses): none
+  560 of 560 leave by the strip's own way out
+GATE ONEWAYLAND: FAIL (21)
+(exit code 1)
+
+──────── summary ────────
+ONEWAYLAND FAIL   116.3 s
+total            116.3 s
+wall             116.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
