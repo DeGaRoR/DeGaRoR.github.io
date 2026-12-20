@@ -61,3 +61,4 @@ b shed MB {"texture":213,"target":191,"buffer":43} all 447 trials {"tex":{"swapp
 [16:46:47] mem_pair_b: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
 [16:47:48] mem_pair_b: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain patch"}
 [16:48:47] mem_pair_b: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain sink"}
+[16:49:13] mem_pair_b: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Top of the World Strip"}
