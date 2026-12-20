@@ -1,8 +1,12 @@
-job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-rg-veg-3 PARTIAL (pushed after each batch). ref 35a0af177ae4757fb1a457eb7349da58449389cb. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd in batches (COVER,GFX first, as asked), each: node flyDiy/tools/run_gates.js --only=<batch> --jobs=2 --verbose (--verbose added for each gate's whole log; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). A gate killed for memory or with no GATE line runs once more alone (--jobs=1).
+rg-veg-3 DONE: 15 gates, 12 PASS, 3 FAIL (GFX, COVER, FRAMECOST), 0 NO VERDICT. No gate was killed for memory (dmesg count stayed 2, both from 01:17Z) and none ran again alone.
+ref 35a0af177ae4757fb1a457eb7349da58449389cb. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd in batches (COVER,GFX first, as asked), each: node flyDiy/tools/run_gates.js --only=<batch> --jobs=2 --verbose (--verbose added for each gate's whole log; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). FRAMECOST ran alone.
+PASS: SPECFIX MATLIB GREENGRASS LAWN TREES COVERBLOCKS COVERGROW FADES SWAY WORLDRENDER ROCKMAP ROCKDARK COMMITHYGIENE.
+FAIL: GFX (4 rows), COVER (1 row), FRAMECOST (18 rows); every row is below, word for word.
+FRAMECOST against master's table (87f68efbb, run on this machine in a0-water-1 b2, logs/a0-water-1/b2_m_framecost.log): 16 of the 18 rows are red on master too (same check names). Only here: "cub boot/rollout:landing/three.updateMatrixWorld rose 1844 -> 11105" and "cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11812". None only on master.
 build: build 2d15948af20e, build exit 0 (start 2026-12-20T03:07:15Z, end 2026-12-20T03:07:20Z rc=0); not committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:07:15Z | end 2026-12-20T03:07:20Z rc=0
