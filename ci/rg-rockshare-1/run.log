@@ -850,6 +850,19 @@ wall               2.1 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ m0_base_build ################
+start 2026-12-20T15:07:09Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-20T15:07:12Z rc=0
+
+ab551832002467221bf51c06ce893311a2520d59
+tools/flight_core.js (5226.1 KB), index.html (21181.6 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build dd9e92d78630 (495 named inputs), 2780 ms
+build exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
 ################ s0_build ################
 start 2026-12-20T14:40:58Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
