@@ -1,4 +1,4 @@
-job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 24 batch(es) ended (auto-pushed as each ends)
+job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 25 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -160,6 +160,26 @@ the gates' own lines:
      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+
+== m2_base_framecost: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=FRAMECOST --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T17:35:04Z | end 2026-12-20T17:40:52Z rc=0
+the gates' own lines:
+   GATE FRAMECOST: FAIL (16)
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 688368
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2082100
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68987
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2225372
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77765
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 ==== b01_lawn ====
 LAWN           PASS
@@ -336,6 +356,30 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 GATE TERRAINMATCH: FAIL
+
+==== m2_base_framecost ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 688368
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2082100
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68987
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2225372
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77765
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
