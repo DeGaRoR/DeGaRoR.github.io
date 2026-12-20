@@ -16,3 +16,4 @@ start of the second half: 2026-12-20T08:32:51Z
 cmd n1_newA (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMISES,PREMRASTER,PREMCOOK,CITYCOOK,MAPBAKE,LOOKS,LAKEBED,RWYLIGHTS,STRIPGROUND,MICRO,SCENERYED > n1_newA.log 2>&1 (exit 1)
 cmd n2_stripinc_newA (A, flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC > n2_stripinc_newA.log 2>&1 (exit 0)
 cmd n3_rwytrees_shard0_B (B, flyDiy/): node tools/_rwytrees_check.js --shard=0/4 > n3_rwytrees_shard0_B.log 2>&1 (exit 0)
+n1 red (from GATE lines): MICRO,PREMCOOK,PREMRASTER,SCENERYED
