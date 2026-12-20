@@ -308,6 +308,7 @@ const GUARDRAIL = (() => {
       const m = new THREE.Mesh(G.geo, material(THREE));
       m.castShadow = true; m.receiveShadow = true;
       m.name = grp.name + ':' + grp.children.length;
+      m.userData.thin = d.railH;   // what is seen of it from afar (render_premises SMALL-FAR)
       grp.add(m);
       metres += G.metres; tris += G.tris;
       // `at` is the LONGEST run's centre - a place a camera can be pointed at, not the average of
