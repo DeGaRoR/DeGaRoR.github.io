@@ -1,0 +1,26 @@
+DONE a0-roll-1  f: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1)  /  m: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1)
+a0-roll-1 (A0 Assist): FIXEDROLL = per (bytes/frame, the least of the five windows of THE FIXED ROLL), limit 64 (the check is per < 64); f 02da6b561 built, m 87f68efbb master built; alternating f, m, 8 each; node tools/_rollanim_check.js run directly
+
+the 16 numbers in order:
+  f 32.080, m 32.080, f 32.080, m 32.080, f 32.080, m 32.080, f 32.080, m 32.080, f 32.080, m 32.080, f 32.080, m 32.080, f 32.080, m 32.080, f 64.080, m 64.080
+
+f: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1)
+m: lowest 32.080, median 32.080, highest 64.080 (n=8, over 64: 1)
+
+each run: FIXEDROLL and GATE line (word for word):
+  run01_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run02_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run03_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run04_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run05_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run06_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run07_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run08_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run09_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run10_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run11_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run12_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run13_f.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run14_m.log    FIXEDROLL 32.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: PASS
+  run15_f.log    FIXEDROLL 64.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+  run16_m.log    FIXEDROLL 64.080     GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too | GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))

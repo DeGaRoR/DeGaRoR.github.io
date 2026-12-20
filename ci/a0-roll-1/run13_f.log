@@ -1,0 +1,8 @@
+===== 2026-12-20T08:13:10Z in /workspace/wtfix (02da6b561): node tools/_rollanim_check.js
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FIXEDROLL 32.080
+  941 checks
+GATE ROLLANIM: PASS
+Terminated
+===== EXIT 0 2026-12-20T08:14:01Z

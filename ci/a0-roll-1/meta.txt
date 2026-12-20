@@ -1,0 +1,34 @@
+job: a0-roll-1 (A0 Assist)
+f: 02da6b56152af0a06f67f48c10c4642ba14f1f96 in /workspace/wtfix (built by a0-cand1-f, uncommitted built files), HEAD 02da6b56152af0a06f67f48c10c4642ba14f1f96
+m: 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built) in /workspace/wt-m133, HEAD 87f68efbb54adaedd3d813ac33e9a415eb08c020
+probe (uncommitted, removed afterwards), git diff of f:
+diff --git a/flyDiy/tools/_rollanim_check.js b/flyDiy/tools/_rollanim_check.js
+index f31118e0a..6bd38f22c 100644
+--- a/flyDiy/tools/_rollanim_check.js
++++ b/flyDiy/tools/_rollanim_check.js
+@@ -551,6 +551,7 @@ async function pageCheck() {
+     drive(h, 1 / 6000, 12000);
+     let per = -1;
+     for (let k = 0; k < 5; k++) { const h0 = process.memoryUsage().heapUsed; drive(h, 1 / 60000, 3000); const v = (process.memoryUsage().heapUsed - h0) / 3000; if (v >= 0 && (per < 0 || v < per)) per = v; }   // (the least of 5 windows: robust to a loaded box, 2026-10-07)
++    console.log('  FIXEDROLL ' + per.toFixed(3));
+     check(per >= 0 && per < 64 && !h.done && h.phase === 'roll', 'G1115 no allocation a frame, THE FIXED ROLL: ' + per.toFixed(1) + ' bytes / frame (bound 64)', per.toFixed(1) + ' ' + h.phase);
+     h.cancel();
+   }
+probe diff of m:
+diff --git a/flyDiy/tools/_rollanim_check.js b/flyDiy/tools/_rollanim_check.js
+index f31118e0a..6bd38f22c 100644
+--- a/flyDiy/tools/_rollanim_check.js
++++ b/flyDiy/tools/_rollanim_check.js
+@@ -551,6 +551,7 @@ async function pageCheck() {
+     drive(h, 1 / 6000, 12000);
+     let per = -1;
+     for (let k = 0; k < 5; k++) { const h0 = process.memoryUsage().heapUsed; drive(h, 1 / 60000, 3000); const v = (process.memoryUsage().heapUsed - h0) / 3000; if (v >= 0 && (per < 0 || v < per)) per = v; }   // (the least of 5 windows: robust to a loaded box, 2026-10-07)
++    console.log('  FIXEDROLL ' + per.toFixed(3));
+     check(per >= 0 && per < 64 && !h.done && h.phase === 'roll', 'G1115 no allocation a frame, THE FIXED ROLL: ' + per.toFixed(1) + ' bytes / frame (bound 64)', per.toFixed(1) + ' ' + h.phase);
+     h.cancel();
+   }
+run between two lines of a0-cand1-2 (paused, nothing beside); each run: cd flyDiy && node tools/_rollanim_check.js (cap 900 s)
+node v22.23.5; start 2026-12-20T08:03:47Z
+probe removed in /workspace/wtfix
+probe removed in /workspace/wt-m133
+end 2026-12-20T08:16:23Z
