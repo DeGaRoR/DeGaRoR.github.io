@@ -1,6 +1,6 @@
-2026-12-20T02:38:05Z
-RUNNING: a0-cand1-5 L05 CABINFAR since 02:27Z (RC b6bf9edd5). Then World · rocks & ground's four jobs land before L06. For L06/L07 the two LINKFRAME tool files are borrowed from 2fadc76e0 (uncommitted, deleted before DERIVED), as A0 Assist asked; reported as 'LINKFRAME borrowed'
-QUEUE PLACES: 1 rg-same-a (60b1f895a) / 2 rg-same-b (3f7b643ee) / 3 rg-farplan (f9bb7b71b) / 4 rg-veg (1cad54ca7) / 5 a0-cand1-5 rest (L06-L07 LINKFRAME borrowed, then 42 DERIVED aeroplanes) / 6 a0-small3-2 batches b-d / 7 reds-taxi42d-1 / 8 pilot-nine-gates (92a6d589d) / 9 pilot-nine-master (87f68efbb) / 10 ws365-4 / 11 points36-2 / 12 engunits-e2-2 (6a5a8c7ab)
+2026-12-20T02:41:20Z
+RUNNING: rg-same-a since 02:39:5xZ (60b1f895a, _same_marks.js). a0-cand1-5 waits after L05 (CABINFAR PASS); L06 had not started (its log does not exist) and runs after rg-farplan, with the LINKFRAME files borrowed from 2fadc76e0
+QUEUE PLACES: 1 rg-same-b (3f7b643ee) / 2 rg-farplan (f9bb7b71b) / 3 a0-cand1-5 rest (L06-L07 LINKFRAME borrowed, then 42 DERIVED aeroplanes) / 4 a0-small3-2 batches b-d / 5 reds-taxi42d-1 / 6 pilot-nine-gates (92a6d589d) / 7 pilot-nine-master (87f68efbb) / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2 (6a5a8c7ab). rg-veg DROPPED by its owner
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -52,3 +52,4 @@ engunits-e2-1 DROPPED ~23:5xZ by its owner before it started (replaced by enguni
 reds-40-1 DONE 00:49Z (1bb4c5303): GARAGETAPS, ARCHETYPES (2/4 shards), ENGCONFIG, WORLDRENDER (threw) FAIL; 21 PASS; RWYTREES 5/5 shards PASS
 reds-41-1 DONE 00:55Z (48e96d5d6): GARAGETAPS PASS
 a0-reds41-1 DONE 02:26Z (b47b8e6ea): nothing new; ROUNDTRIP FAIL(5) = master; TREEHIT/STRIPWORKER PASS alone after OOM side by side; LINKFRAME no tool
+rg-veg DROPPED ~02:4xZ by World · rocks & ground before it started (WORKER-3 gets the new commit)
