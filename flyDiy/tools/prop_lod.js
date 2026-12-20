@@ -383,13 +383,17 @@ function plainMesh(M, bb, isPole, law) {
   }
   // the uv at a corner of a face looking along n: the piece's nearest vertex whose own normal looks that way
   const uvAt = (c, p, n) => { let b = -1, bd = Infinity; for (const v of c.verts) { const q = at(v), f = (M.nrm[v * 3] * n[0] + M.nrm[v * 3 + 1] * n[1] + M.nrm[v * 3 + 2] * n[2]) / 127, d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) + (f > 0.5 ? 0 : 5); if (d < bd) { bd = d; b = v; } } return [M.uv[b * 2], M.uv[b * 2 + 1]]; };
-  const quad = (c, P, N, n) => { const t = P.map(p => uvAt(c, p, n)), v = P.map((p, i) => put(p, N[i], t[i])); idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
+  // a can's face wears one patch, its own biggest triangle that way: corner by corner the uv fell on either side of the map's cuts, the face was
+  // drawn across them and the drum came out 40 % darker than its skin (A0, 20 Dec, on the pictures)
+  const patchAt = (c, n) => { let b = null, bs = 0; for (const T of c.tris) { const P = T.map(at), u = P[1].map((x, a) => x - P[0][a]), w = P[2].map((x, a) => x - P[0][a]), A = Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]), g = T.reduce((q, v) => q + M.nrm[v * 3] * n[0] + M.nrm[v * 3 + 1] * n[1] + M.nrm[v * 3 + 2] * n[2], 0) / 381; if (g > 0.5 && A * g > bs) { bs = A * g; b = T; } } return b; };
+  const uvOf = (T, p) => { let b = T[0], bd = Infinity; for (const v of T) { const q = at(v), d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); if (d < bd) { bd = d; b = v; } } return [M.uv[b * 2], M.uv[b * 2 + 1]]; };
+  const quad = (c, P, N, n, can) => { const T = can ? patchAt(c, n) : null, t = P.map(p => T ? uvOf(T, p) : uvAt(c, p, n)), v = P.map((p, i) => put(p, N[i], t[i])); idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
   // a prism up the y axis: k sides round the piece's own outline at its foot and its head, smooth, capped on top
-  const prism = (c, k) => {
+  const prism = (c, k, can) => {
     const ring = y0 => { let lo = [1e9, 1e9], hi = [-1e9, -1e9]; for (const v of c.verts) { const p = at(v); if (Math.abs(p[1] - y0) > 0.15 * (c.hi[1] - c.lo[1])) continue; lo = [Math.min(lo[0], p[0]), Math.min(lo[1], p[2])]; hi = [Math.max(hi[0], p[0]), Math.max(hi[1], p[2])]; } return { x: (lo[0] + hi[0]) / 2, z: (lo[1] + hi[1]) / 2, rx: PLAIN_FAT * (hi[0] - lo[0]) / 2, rz: PLAIN_FAT * (hi[1] - lo[1]) / 2 }; };
     const F = ring(c.lo[1]), H = ring(c.hi[1]), dir = i => [Math.cos(i / k * 2 * Math.PI), Math.sin(i / k * 2 * Math.PI)];
     const on = (R, y, i) => { const d = dir(i); return [R.x + d[0] * R.rx, y, R.z + d[1] * R.rz]; };
-    for (let i = 0; i < k; i++) { const a = dir(i), b = dir(i + 1), m = dir(i + 0.5); quad(c, [on(F, c.lo[1], i), on(H, c.hi[1], i), on(H, c.hi[1], i + 1), on(F, c.lo[1], i + 1)], [[a[0], 0, a[1]], [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 0, b[1]]], [m[0], 0, m[1]]); }
+    for (let i = 0; i < k; i++) { const a = dir(i), b = dir(i + 1), m = dir(i + 0.5); quad(c, [on(F, c.lo[1], i), on(H, c.hi[1], i), on(H, c.hi[1], i + 1), on(F, c.lo[1], i + 1)], [[a[0], 0, a[1]], [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 0, b[1]]], [m[0], 0, m[1]], can); }
     const t = uvAt(c, [H.x, c.hi[1], H.z], [0, 1, 0]), v = []; for (let i = 0; i < k; i++) v.push(put(on(H, c.hi[1], i), [0, 1, 0], t)); for (let i = 1; i < k - 1; i++) idx.push(v[0], v[i + 1], v[i]);
   };
   // a box: its sides along the longest axis, its two ends only when they are thick enough to be seen
@@ -413,7 +417,7 @@ function plainMesh(M, bb, isPole, law) {
     if (c.area < L.min || Math.max(...s) < L.long) continue;
     if (c.tris.length <= L.keep) { for (const T of c.tris) idx.push(...T.map(v => put(at(v), [M.nrm[v * 3], M.nrm[v * 3 + 1], M.nrm[v * 3 + 2]], [M.uv[v * 2], M.uv[v * 2 + 1]]))); continue; }
     const th = s.indexOf(Math.min(...s)); if (s[th] < L.flat && s[(th + 1) % 3] > 0.15 && s[(th + 2) % 3] > 0.15) { strip(c, th); continue; }
-    if (s[1] > 0.3 && s[0] > L.round && s[2] > L.round) prism(c, L.sides); else box(c);   // (the transformer's can is round)
+    if (s[1] > 0.3 && s[0] > L.round && s[2] > L.round) prism(c, L.sides, true); else box(c);   // (the transformer's can is round)
   }
   return { nv: pos.length / 3, nt: idx.length / 3, pos: Int16Array.from(pos), nrm: Int8Array.from(nrm), uv: Float32Array.from(uv), idx: Uint32Array.from(idx) };
 }
