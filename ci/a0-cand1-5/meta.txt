@@ -1,7 +1,7 @@
 job: a0-cand1-5
 sha: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 
 [L01_build]
 start 2026-12-20T02:26:19Z
@@ -32,6 +32,11 @@ end 2026-12-20T02:39:38Z rc=0
 start 2026-12-20T02:57:43Z
 cmd: cd flyDiy && ls -l tools/_linkframe_check.js; node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "exit $?"
 end 2026-12-20T03:07:05Z rc=0
+
+[L07_main]
+start 2026-12-20T07:07:45Z
+cmd: cd flyDiy && ls -l tools/_linkframe_check.js; node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo exit $?
+end 2026-12-20T07:12:50Z rc=0
 
 [build]
 build: build 042b757f044d, build exit 0 (start 2026-12-20T02:26:19Z, end 2026-12-20T02:26:22Z rc=0); not committed.

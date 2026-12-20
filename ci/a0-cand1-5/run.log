@@ -483,3 +483,32 @@ end 2026-12-20T03:07:05Z rc=0
 PART lift DONE 4 rows, 3 failed
 exit 1
 
+################ L07_main ################
+start 2026-12-20T07:07:45Z
+cmd: cd flyDiy && ls -l tools/_linkframe_check.js; node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo exit $?
+end 2026-12-20T07:12:50Z rc=0
+
+-rw-r--r-- 1 root root 28155 Dec 20 02:39 tools/_linkframe_check.js
+   {"extra":"(fixed)","second":{"ok":false,"why":"TypeError: Cannot read properties of null (reading 'traverseVisible')\n    at lights (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:102:52)\n    at fly (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:130:95)\n    at async run (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:131:16)\n    at async /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:189:13"},"plane":"Piper Cub","rendersA":38772,"rendersB":10144,"A":6,"B":0,"outA":0,"outB":0,"lights":"4,6 -> 3,6","lightsB":"3,6","views":["cockpit 3,6","exterior 3,6"],"night":{"pool":0,"why":"no world scene"},"share":"2,1 / no scene | 2,1 / no scene | 2,1 / no scene","interior":true,"st":null,"whoA":{"shed [shadow] rt 1024x1024 | char:ch20:Ch20/MeshDepthMaterial":1,"shed [shadow] rt 1024x1024 | Mesh/MeshDepthMaterial":1,"shed rt 300x150 | gview:shadow/MeshBasicMaterial":2,"shed rt 300x150 | Sprite/SpriteMaterial":2},"whoB":{},"keys":[{"mat":"MeshDepthMaterial","obj":"char:ch20:Ch20","olds":20,"diff":["34:1>0","35:4>0","36:6>0","41:1>0","43:5>0"],"len":55},{"mat":"MeshDepthMaterial","obj":"Mesh","olds":21,"diff":["5:uv>false","52:8530992>8530960"],"len":55},{"mat":"MeshBasicMaterial","obj":"gview:shadow","olds":2,"diff":["35:4>3"],"len":55},{"mat":"MeshBasicMaterial","obj":"gview:shadow","olds":3,"diff":["35:4>3"],"len":55},{"mat":"SpriteMaterial","obj":"Sprite","olds":0,"diff":"no old key","len":55},{"mat":"SpriteMaterial","obj":"Sprite","olds":0,"diff":"no old key","len":55}]}
+  ok   the Cub was opened from the garage list  (Piper Cub)
+  FAIL 1 A: no program linked inside a frame while the Cub is built and shown  (6 in frames, 0 between)
+  ok   2 B: none while the interior view comes on  (0 in frames, 0 between, view true)
+  FAIL 3 the Cub's layers were compiled as they landed on the editor's mount (between frames)  (null)
+  FAIL 4 the shed's light counts are the same before and after the plane change  (4,6 -> 3,6)
+  FAIL 5 the craft's share is 2 point + 1 spot in the shed AND the world, before the Cub, after it, in the interior view  (2,1 / no scene | 2,1 / no scene | 2,1 / no scene)
+  FAIL 6 the shed's counts do not move with the interior, cockpit or outside view  (4,6 / interior 3,6 / cockpit 3,6 / exterior 3,6)
+  FAIL 7a no aeroplane light over the share was ever drawn (the Cessna, the Cub: LSI.over)  (over null)
+  ok   7b no card can make more than 2 point + 1 spot: the aeroplane's lights are cockpit.js setupLights' and the cage's (2,1 each), no other aeroplane builder makes one (a new light = a new share: plans/LIGHT-SLOTS-STUDY.md)  (cockpit.js 2,1, _cage_light.js 2,1)
+  FAIL 10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)  (TypeError: Cannot read properties of null (reading 'traverseVisible')
+    at lights (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:102:52)
+    at fly (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:130:95)
+    at async run (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:131:16)
+    at async /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:189:13)
+  FAIL 10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had  (no second flight: TypeError: Cannot read properties of null (reading 'traverseVisible')
+    at lights (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:102:52)
+    at fly (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:130:95)
+    at async run (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:131:16)
+    at async /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js:189:13)
+PART main DONE 11 rows, 8 failed
+exit 1
+
