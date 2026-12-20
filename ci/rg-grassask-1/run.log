@@ -1712,6 +1712,24 @@ wall             562.4 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ f1_base ################
+start 2026-12-20T17:11:01Z
+cmd: git rev-parse HEAD; cd flyDiy && node -r /tmp/claude-0/s/667929134728/scratchpad/rgga/full.js tools/pilot_trace.js cub --world jolene --stand --wind 2,2 --max 240 --csv /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/base.csv; echo "trace exit $?"; wc -l /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/base.csv
+end 2026-12-20T17:13:40Z rc=0
+
+125ed0c0c0a108ca51744e549da1070bacb1448b
+Cub-alike (rule tail) HOME {"wind":{"base":[2,0,2],"gust":0,"refH":10}} · normal
+  TAXI@0 STOP@179.3 HOLD@179.7 ROLL@181.7 LIFTOFF@191.5 CLIMB@200.2
+  take-off: run 80 m, lift-off 17.3 m/s (1 lift-off, rotation 1.2 deg/s) · crosswind turn at null m
+  departure: normal · Vx 19.7 m/s · run needed 158 m of 2325
+  control reversals /min (da dr de): taxi 0 13.9 0.7 · takeoff 4 14 8 · climb 0 0 4.5
+  ! 2.4s pivot: a turn of 104 deg that the wheels (11.297960328210621 m) cannot steer on the route - turning on the spot
+  ! 200.3s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.446768430772885 m/s until clear
+  gave-up at 240 s (160 s wall)
+{"key":"cub","name":"Cub-alike","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[2,0,2],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"gave-up","phase":"CLIMB","t":240,"phases":["TAXI@0","STOP@179.3","HOLD@179.7","ROLL@181.7","LIFTOFF@191.5","CLIMB@200.2"],"goArounds":0,"verdicts":["2.4s pivot: a turn of 104 deg that the wheels (11.297960328210621 m) cannot steer on the route - turning on the spot","200.3s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.446768430772885 m/s until clear"],"slopeRoll":null,"takeoff":{"run":80,"Vlo":17.3,"lifts":1,"qMax":1.2},"climb":{"hTurn":null,"vsMean":2.89},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":6.5,"taxiIn":null,"stab":null,"landing":null,"activity":{"taxi":{"s":182,"da":0,"dr":13.9,"de":0.7},"takeoff":{"s":18,"da":4,"dr":14,"de":8},"climb":{"s":40,"da":0,"dr":0,"de":4.5}},"rollout":null,"Vs":16.3,"VsLanding":14.6,"VAppr":19,"appr":null,"dep":{"technique":"normal","Vx":19.7,"runNeed":158,"len":2325,"surface":5},"circuit":null,"mass":477,"sheet":{"Vs":16.01,"Vs0":14.59,"Vref":18.97,"Vrot":16.2,"Vx":19.66,"Vy":22.6,"Vbg":22.65,"Vms":17.22,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.11,"LDbest":9.4,"TORun":158,"LDGrun":113.72,"mass":477.8},"tecs":true,"path":true,"wall":160,"csv":"/tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/base.csv"}
+trace exit 0
+2400 /tmp/claude-0/s/667929134728/scratchpad/out/rg-grassask-1/base.csv
+
 ################ m0_base_build ################
 start 2026-12-20T17:10:54Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
