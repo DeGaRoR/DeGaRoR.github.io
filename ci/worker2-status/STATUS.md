@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 17:45Z
+# WORKER-2 status, 2026-12-20 17:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-wreckrest-2**, started 17:21Z: a0-wreckrest-2: (3) DMGSKINGPU in; a0-wreckrest-2: ref 59b585425928fff5c1300e456aa4d439d565e5db built here (build 003b722bdf59, exit 0), uncommitted, never pushed; verdicts from GATE lines only; no GATE line = NO VERDICT; the "the wreck lying" lines whole, word for word:
 - **a0-row7-1**, started 17:40Z
 
 ## Waiting beside the queue (side worktrees)
@@ -518,6 +517,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:40 a0-row7-1 (A0 Assist, NOW) started 17:40 in /workspace/wt-m133 (4fbab45ec, built; HEAD checked), beside the last light gates of a0-wreckrest-2; (1) selftest then (2) DMGPAGEW, not side by side (7.6 GB a page). a0-next1-3 now waits for it. a0-wreckrest-2 (2) SELFTEST FAIL: fault 3 (LOOSEASK) did not turn row 7 red
 - 17:44 pl-once-p1 (Perf Lead) queued after a0-wreckrest-2, a0-row7-1, a0-next1-3; ahead of reds-47-2 and reds-ws189-2: build 8c756900d, strip_pair.js (soft), partial pushes every 10 min
 - 17:45 afb-stones-1 (World · airfields, for A0 Integration) queued after reds-47-2, ahead of reds-ws189-2 (still last): census b,a,a,b on dce45b6dc / eb3025a5b, then 5 gates on After
+- 17:48 a0-wreckrest-2 DONE (311bb73cf): DMGPAGEW PASS / SELFTEST FAIL (fault 3, LOOSEASK, did not turn row 7 red) / DMGSKINGPU PASS / DMGWALL FAIL (metal nosein 15.257 %) / SKINMAT PASS, build 003b722bdf59. a0-row7-1 running (selftest)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -534,6 +534,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-wreckrest-2 | 17:47 | end | DONE a0-wreckrest-2  DMGPAGEW PASS / SELFTEST FAIL / DMGSKINGPU PASS / DMGWALL FAIL / SKINMAT PASS  (build 003b722bdf59); a0-wreckrest-2: ref 59b585425928fff5c1300e456aa4d439d565e5db built here (build 003b722bdf59, exit 0), uncommitted, never pushed; verdicts from GATE lines only; no GATE line = NO VERDICT; the "the wreck lying" lines whole, word for word: |
 | pl-homesmoke-1 | 16:23 | end | DONE pl-homesmoke-1: ===== EXIT 0 2026-12-20T16:23:53Z / DONE ladder; files: 1 json (copied from /tmp/claude-0/s/227682572163/scratchpad/homesmoke); last lines of console.log: |
 | pole-far-1 | 15:52 | end | DONE pole-far-1; pole-far-1: branch 27249c139221a8e4090496612f7c839f9a666f03, master 87f68efbb54adaedd3d813ac33e9a415eb08c020; gates with --no-build --jobs=2 (--verbose for the rows); verdicts from GATE lines only, no GATE line = NO VERDICT; gate           branch 27249c139         master 87f68efbb; ASSETBUDGET    1 PASS                   -; PROPS          1 PASS                   -; HOUSE          1 PASS                   -; GEO            1 PASS                   -; MEDIA          1 PASS                   -; LODS           1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5  |
 | a0-grow-2a | 15:19 | end | DONE a0-grow-2a  COVERGROW PASS / COVERBLOCKS PASS  (build aa9f56c709a0); a0-grow-2a (A0 Assist): ref 0d85424cc6bb746c969509fb9f9070ae9d3b3045 built here (build aa9f56c709a0, exit 0), uncommitted, never pushed; one run --jobs=2 --verbose (run.log, whole); verdicts from the GATE lines only; every row below copied as printed, no figure rounded; GATE lines, word for word:; COVERGROW: every ok/FAIL row, word for word (with any lines indented under a row):; COVERBLOCKS row 7: every ok/FAIL row, word for word (with any lines indented under a row):; every FAIL row of both, word for word:; run.log: == |
