@@ -30,6 +30,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L14 exit 1 (22:05:45)
 ##### L15 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL (22:05:50)
 ##### L15 exit 0 (22:14:41)
+##### L16 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE (22:14:46)
+##### L16 exit 0 (22:21:52)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -146,7 +148,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   WS109            | PASS (4 shards)
   TREECRASH        | FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
   GAUGECULL        | PASS
-  PROFILE          | -
+  PROFILE          | PASS
   SKIP-AMPHIB      | -
   SKISEL           | -
   ROUNDTRIP        | -
