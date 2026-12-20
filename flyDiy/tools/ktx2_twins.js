@@ -40,7 +40,18 @@ const FAMILIES = {
   scenery: { packs: 'src/scenery/scenery_packs.json', dir: 'media/tex/scenery' },   // ASSETS-OCT G2904
   cars: { packs: 'src/cars/cars_packs.json', dir: 'media/tex/cars' },              // ASSETS-OCT G2908
   camp: { packs: 'src/camp/camp_packs.json', dir: 'media/tex/camp' },              // ASSETS-OCT G3145 (the tents)
+  // PERF-MEM (19 Dec 2026): the pictures that were never given twins. `sets`: a texture library's table (its Image getters), the
+  // maps its consumers read; `flip`: their textures keep three's default flipY, so the twin's rows are turned over ('|f')
+  house: { sets: 'src/viewer/house_tex.js', name: 'HOUSE_TEX_SETS', dir: 'media/tex/house', flip: true },
+  walls: { sets: 'src/viewer/hangar_walls.js', name: 'HANGAR_WALL_SETS', dir: 'media/tex/walls', flip: true },
+  floor: { sets: 'src/viewer/hangar_floor.js', name: '({ floor: HANGAR_FLOOR_IMG })', dir: 'media/tex/floor', flip: true },
+  animals: { packs: 'src/animals/animals_packs.json', dir: 'media/tex/animals' },   // only under ?mem=tex (ktx2.js TRIAL)
+  trees: { trees: true, dir: 'media/tex/trees' },   // the OPAQUE ones: barks, logs, rocks (a leaf's mips are its own: trees.js coverageMips)
 };
+const SET_KIND = { diff: 'color', paint: 'color', nor: 'normal', rough: 'data' };
+const keyOf = x => x.rel + '|' + x.kind + (x.flip ? '|f' : '');
+// the same texels, the last row first
+const flipRows = im => { const R = im.w * 4, d = Buffer.alloc(im.data.length); for (let y = 0; y < im.h; y++) Buffer.from(im.data.buffer, im.data.byteOffset + y * R, R).copy(d, (im.h - 1 - y) * R); return { w: im.w, h: im.h, data: d }; };
 const WANT = opt('family', Object.keys(FAMILIES).join(',')).split(',').filter(f => FAMILIES[f]);
 // which slot kinds get twins (--kinds color: the colour maps only - their wire is the JPEG's; normal and data twins
 // are UASTC, 2-3x their JPEG on the wire for their quarter of the GPU memory: the user's call, HANDOVER G919)
@@ -64,6 +75,14 @@ const BAR = { psnr: 25, mean0: 1.5, meanM: 2.5, minMip: 16 };
 // every (map, kind) the family's material records read
 function wanted(fam) {
   const F = FAMILIES[fam], packs = [];
+  const sorted = out => [...out.values()].sort((a, b) => (a.rel + a.kind).localeCompare(b.rel + b.kind));
+  if (F.sets) {
+    const out = new Map(), c = { Image: class {}, FLYDIY_ASSET_BASE: '' };
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, F.sets), 'utf8') + '\nthis.S = ' + F.name + ';', c);
+    for (const k in c.S) for (const m in SET_KIND) { const im = c.S[k][m]; if (im && typeof im.src === 'string' && im.src.startsWith(F.dir + '/')) { const x = { rel: im.src, kind: SET_KIND[m], flip: !!F.flip }; out.set(keyOf(x), x); } }
+    return sorted(out);
+  }
+  if (F.trees) return sorted(treesWanted(F));
   const c = { registerPropPack: p => packs.push(p), FLYDIY_ASSET_BASE: '' };
   for (const f of JSON.parse(fs.readFileSync(path.join(ROOT, F.packs), 'utf8'))) vm.runInNewContext(fs.readFileSync(path.join(ROOT, path.dirname(F.packs), f), 'utf8'), c);
   const out = new Map();   // key 'rel|kind' -> { rel, kind }
@@ -73,6 +92,17 @@ function wanted(fam) {
     out.set(rel + '|' + KIND[slot], { rel, kind: KIND[slot] });
   }
   return [...out.values()].sort((a, b) => (a.rel + a.kind).localeCompare(b.rel + b.kind));
+}
+// the tree library's opaque materials (src/viewer/trees_pack.js) and the rocks' second pictures (trees.js ROCK_CLIFF)
+function treesWanted(F) {
+  const out = new Map(), c = {}, put = rel => { if (typeof rel === 'string' && rel.startsWith(F.dir + '/')) { const x = { rel, kind: 'color', flip: false }; out.set(keyOf(x), x); } };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'src/viewer/trees_pack.js'), 'utf8') + '\nthis.P = TREE_PACK;', c);
+  for (const file of Object.values(c.P.materials || {})) for (const M of Object.values(file)) if (!M.mode || M.mode === 'OPAQUE') put(M.base);
+  const cut = new Set(); for (const file of Object.values(c.P.materials || {})) for (const M of Object.values(file)) if (M.mode && M.mode !== 'OPAQUE') cut.add(M.base);
+  for (const [k, x] of out) if (cut.has(x.rel)) out.delete(k);   // (a picture a leaf reads too keeps its own mips)
+  const t = fs.readFileSync(path.join(ROOT, 'src/viewer/trees.js'), 'utf8'), i = t.indexOf('const ROCK_CLIFF'), blk = t.slice(i, t.indexOf('} : null;', i));
+  for (const m of blk.matchAll(/'([a-z0-9_]+_cliff\.[0-9a-f]+\.jpg)'/g)) put(F.dir + '/' + m[1]);
+  return out;
 }
 // the bar, measured on a decoded KTX2 against its source
 async function meets(bytes, rgba, w, h, srgbMip) {
@@ -85,7 +115,7 @@ async function meets(bytes, rgba, w, h, srgbMip) {
   return r;
 }
 
-if (require.main !== module) { module.exports = { FAMILIES, KIND, BAR, wanted, meets }; return; }
+if (require.main !== module) { module.exports = { FAMILIES, KIND, BAR, wanted, meets, keyOf, flipRows }; return; }
 (async () => {
   if (!K.hasEncoder()) { console.error('ktx2_twins: no basisu v' + K.BASISU_VERSION + ' (cd flyDiy && npm install)'); process.exit(1); }
   // the table as it stands (a family not asked for keeps its rows)
@@ -95,7 +125,7 @@ if (require.main !== module) { module.exports = { FAMILIES, KIND, BAR, wanted, m
   const t0 = Date.now(), stats = {};
   for (const fam of WANT) {
     const list = wanted(fam).filter(x => KINDS.includes(x.kind));
-    const dec = decodeRGBA(list.map(x => path.join(ROOT, x.rel)));
+    const dec = decodeRGBA(list.map(x => path.join(ROOT, x.rel))).map((im, i) => list[i].flip ? flipRows(im) : im);
     const S = stats[fam] = { maps: list.length, twins: 0, etc1s: 0, uastc: 0, skipped: [], encoded: 0, srcBytes: 0, bytes: 0 };
     const emitted = [];
     // ONE COPY (writeMedia's fold, G901): two maps whose texels decode the same (the pier ships a few such pairs under
@@ -104,10 +134,10 @@ if (require.main !== module) { module.exports = { FAMILIES, KIND, BAR, wanted, m
     let next = 0;
     const work = async () => {
       for (let i = next++; i < list.length; i = next++) {
-        const { rel, kind } = list[i], im = dec[i];
+        const { rel, kind, flip } = list[i], im = dec[i];
         if (im.w % 4 || im.h % 4) { S.skipped.push(rel + ' (' + im.w + 'x' + im.h + ')'); continue; }
         let alpha = false; if (kind === 'color') for (let q = 3; q < im.data.length; q += 4) if (im.data[q] !== 255) { alpha = true; break; }
-        const stem = path.basename(rel).replace(/(\.[0-9a-f]{8})?\.\w+$/, '') + (kind === 'color' ? '' : '_' + kind);
+        const stem = path.basename(rel).replace(/(\.[0-9a-f]{8})?\.\w+$/, '') + (kind === 'color' ? '' : '_' + kind) + (flip ? '_f' : '');
         let got = null;
         const cands = ROLE[kind](alpha);
         for (const cand of cands) {
@@ -123,7 +153,7 @@ if (require.main !== module) { module.exports = { FAMILIES, KIND, BAR, wanted, m
         if (got.bytes && !REPORT) { fs.mkdirSync(path.dirname(path.join(ROOT, got.trel)), { recursive: true }); if (!fs.existsSync(path.join(ROOT, got.trel))) fs.writeFileSync(path.join(ROOT, got.trel), got.bytes); }
         // the map's mean sRGB colour (every texel, straight): scenery_life's far boxes read it where they drew the image
         let mr = 0, mg = 0, mb = 0; const np = im.w * im.h; for (let q = 0; q < im.data.length; q += 4) { mr += im.data[q]; mg += im.data[q + 1]; mb += im.data[q + 2]; }
-        table[rel + '|' + kind] = { fam, twin: got.trel, role: got.cand.role, opts: got.cand.opts, codec: got.m ? got.m.codec : '?', w: im.w, h: im.h, mean: [mr, mg, mb].map(v => +(v / np).toFixed(1)) };
+        table[keyOf(list[i])] = { fam, twin: got.trel, role: got.cand.role, opts: got.cand.opts, codec: got.m ? got.m.codec : '?', w: im.w, h: im.h, mean: [mr, mg, mb].map(v => +(v / np).toFixed(1)) };
         emitted.push(got.trel); S.twins++; if (got.m && got.m.codec === 'UASTC') S.uastc++; else S.etc1s++;
         S.srcBytes += fs.statSync(path.join(ROOT, rel)).size; if (got.bytes) S.bytes += got.bytes.length;
         if ((S.twins % 25) === 0) process.stdout.write(`  ${fam}: ${S.twins} / ${list.length} (${((Date.now() - t0) / 1000).toFixed(0)} s)\n`);
