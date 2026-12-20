@@ -7,20 +7,59 @@ LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/4 start 11:13:21, from flyDiy/: mkdir -p ../ci/reds-43-1 && CHROME=/opt/pw-browsers/chromium node tools/join_parity_page.js --only metal,twinFloats --jobs 1 --out ../ci/reds-43-1/page.json   # a record, not a gate; CHROME= because the tool looks for chromium-1194 and this box has 1243
 LINE 03 exit 0, 237 s | 0 GATE lines | page.json written, 73415 bytes
 LINE 04/4 start 11:17:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,ROUNDTRIP,SIMWORKER-EDGES,GAMEPREM,FRAMECOST
+LINE 04 exit 1, 6468 s | 10 GATE lines
+LINE 04: FRAMECOST whole log -> FRAMECOST.log (446 lines)
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  INSTANT          RUNNING    (line 04)
-  HINGE            RUNNING    (line 04)
-  CLIP             RUNNING    (line 04)
-  MICRO            RUNNING    (line 04)
-  UILAYER          RUNNING    (line 04)
-  INSTANTREL       RUNNING    (line 04)
-  ROUNDTRIP        RUNNING    (line 04)
-  SIMWORKER-EDGES  RUNNING    (line 04)
-  GAMEPREM         RUNNING    (line 04)
-  FRAMECOST        RUNNING    (line 04)
+  INSTANT          PASS       line 04: GATE INSTANT: PASS
+  HINGE            PASS       line 04: GATE HINGE: PASS
+  CLIP             PASS       line 04: GATE CLIP: PASS
+  MICRO            PASS       line 04: GATE MICRO: PASS
+  UILAYER          PASS       line 04: GATE UILAYER: PASS
+  INSTANTREL       PASS       line 04: GATE INSTANTREL: PASS
+  ROUNDTRIP        FAIL       line 04: GATE ROUNDTRIP: FAIL (3)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  SIMWORKER-EDGES  PASS       line 04: GATE SIMWORKER-EDGES: PASS
+  GAMEPREM         PASS       line 04: GATE GAMEPREM: PASS
+  FRAMECOST        FAIL       line 04: GATE FRAMECOST: FAIL (16)
+        FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68860
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77566
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
-  none
+  ROUNDTRIP (not in reds-full): FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  ROUNDTRIP (not in reds-full): FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  ROUNDTRIP (not in reds-full): FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68860
+  FRAMECOST (not in reds-full): FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77566
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FRAMECOST (not in reds-full): FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 8 / FAIL 2 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 19
