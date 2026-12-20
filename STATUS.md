@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T07:09:09Z
-RUNNING: a0-cand1-4 since 02:25Z (line 24 of 24 since 06:59Z; light lane closed)
+2026-12-20T07:09:37Z
+RUNNING: band25-1 since 07:09Z (setup)
 QUEUE PLACES: 1 a0-cand1-4 (A0 · Assist, ordered by A0 Integration: release candidate a0-cand-204 on b6bf9edd5, 24 lines (build, setup, 22 gate lines), alone, light lane closed; STARTED 2026-12-20T02:25Z; SKIPPED-BROWSER so far: PHONETAP; the page rig refuses this machine's software GPU (SwiftShader) for real-GPU gates) / 2 band25-1 (* World · airfields for WS-389: 19 gates on 5da5ee51d (CONTACT, ROCKMAP dropped by the owner), reds on master 87f68efbb, framecost census B then A; no build; alone) / 3 reds-quad-m-1 (A0 REDS via A0 · Assist: ENGCONFIG,ROUTE,PILOTMATRIX on master 87f68efbb, no build; alone; alone) / 4 reds-quad-f-1 (A0 REDS via A0 · Assist: the other side, same 3 gates on fccab8e4c, no build; rows that differ from reds-quad-m-1 both ways) / 5 home30-base (A0 Integration: comparison side of WORKER-1's home30-1; build + 50 gates on f6c44ea2a; alone; A0 Integration asked for a reply when pushed: this STATUS line will say PUSHED) / 6 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries) (every other job waits behind a0-cand1-4)
 LIGHT: CLOSED for a0-cand1-4 (nothing beside it); nothing queued
 
@@ -49,3 +49,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-nine-w1 + pilot-nine-w3: DROPPED by their owner * Pilot at 23:44Z before they started (the code they fly was replaced); nothing run, nothing pushed
 - reds-full-4 DONE: REDS FULL 4 DONE: PASS 109 / FAIL 14 / NO VERDICT 0 -> claude/ci-results-reds-full-4
 - engunits-ab-3-b DONE: step 3 PASS 21 / FAIL 7; all 7 red on master too (23 rows both, 0 only branch); 2 Lazair far views cut off -> claude/ci-results-engunits-ab-3-b
+- a0-cand1-4 DONE: SS 112 / FAIL 11 / NO VERDICT 0; red rows not in reds-full (94d5db388): 0 (listed at the end) -> claude/ci-results-a0-cand1-4
