@@ -1,4 +1,4 @@
-job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -52,6 +52,10 @@ the gates' own lines:
 the gates' own lines:
    GATE DERIVED: PASS
 
+== L08_derived_002: cd flyDiy && echo "## DERIVED list:2"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:2; echo "## exit $?" | start 2026-12-20T10:18:45Z | end 2026-12-20T10:23:16Z rc=0
+the gates' own lines:
+   GATE DERIVED: PASS
+
 == L03_again.txt:
    L03 once more alone: [] (killed for memory during the line: no)
 
@@ -89,7 +93,8 @@ the gates' own lines:
    'sky / clouds / composite over': named on 0 line(s) of the log
    'terrain / rock map / map': named on 0 line(s) of the log
 
-== DERIVED: 1 of 42 aeroplanes run; per aeroplane: its exit and its GATE line
+== DERIVED: 2 of 42 aeroplanes run; per aeroplane: its exit and its GATE line
+   DERIVED list:2 | GATE DERIVED: PASS | exit 0
    DERIVED list:41 | GATE DERIVED: PASS | exit 0
 
 ==== L01_build ====
@@ -119,6 +124,9 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== L07_main ====
+(no gate sections: probe output, see the log)
+
+==== L08_derived_002 ====
 (no gate sections: probe output, see the log)
 
 ==== L08_derived_041 ====
