@@ -1,4 +1,4 @@
-job a0-c8-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-c8-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -19,6 +19,12 @@ the gates' own lines:
    FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":2} / {"craft":1}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {} / {}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":2}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {} / {}
    FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
 
+== s1_w_gate_2: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?" | start 2026-12-20T08:12:19Z | end 2026-12-20T08:26:35Z rc=0
+the gates' own lines:
+   GATE CABINFAR: FAIL (2)
+   FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":2} / {"craft":1}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {} / {}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":2}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {} / {}
+   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
+
 ==== s0_build_c ====
 (no gate sections: probe output, see the log)
 
@@ -26,6 +32,16 @@ the gates' own lines:
 (no gate sections: probe output, see the log)
 
 ==== s1_w_gate_1 ====
+CABINFAR       FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- CABINFAR (FAIL): every line with FAIL, word for word ----
+FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":2} / {"craft":1}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {} / {}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":2}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {} / {}
+FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
+GATE CABINFAR: FAIL (2)
+
+==== s1_w_gate_2 ====
 CABINFAR       FAIL   ((exit code 1))
 
 counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1

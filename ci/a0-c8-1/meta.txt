@@ -1,7 +1,7 @@
 job: a0-c8-1
 sha: 62e4382a60f3e0fcc4b765eb047704a4ed46abea (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [s0_build_c]
 start 2026-12-20T07:52:49Z
@@ -17,6 +17,11 @@ end 2026-12-20T07:52:49Z rc=0
 start 2026-12-20T07:52:54Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?"
 end 2026-12-20T08:03:41Z rc=0
+
+[s1_w_gate_2]
+start 2026-12-20T08:12:19Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?"
+end 2026-12-20T08:26:35Z rc=0
 
 [s1_w_gate_2_cut_by_restart]
 start 2026-12-20T08:03:43Z
