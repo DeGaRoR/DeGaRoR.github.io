@@ -1,3 +1,4 @@
+rg-veg-5 DONE: COVER FAIL (1: 21d, '1 materials ... planted / expected 0.950..1.050 0.950..1.050 0.951..1.051'), 0 NO VERDICT. Replaced by rg-veg-6.
 job rg-veg-5 @ 913f9f24d60370012ab6884b9b4ccad52bbac7f1 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
