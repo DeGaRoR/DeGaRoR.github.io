@@ -1,5 +1,5 @@
-2026-12-20T01:12:37Z
-RUNNING: a0-reds41-1 since 01:06:5xZ (b47b8e6ea: build done, batch 1 SPLAT,ASSETS,GARAGETAPS alone; then 2 STRIPWORKER,SCENES,TREEHIT,RWYTREES, 3 LINKFRAME lift (tool not in the tree), 4 ROUNDTRIP). a0-small3-2 batch a done: GATE PLANELOAD: PASS; its b-d after this
+2026-12-20T01:13:30Z
+RUNNING: a0-reds41-1 batch 2 since 01:13Z (STRIPWORKER,SCENES,TREEHIT,RWYTREES on b47b8e6ea; batch 1 done: ASSETS, SPLAT, GARAGETAPS PASS); then 3 LINKFRAME lift (tool not in the tree), 4 ROUNDTRIP
 QUEUE PLACES: 1 a0-small3-2 batches b-d / 2 reds-taxi42d-1 (9dce0709b; node flyDiy/tools/build.js runs first, uncommitted, as asked: it was already in its script; not run yet) / 3 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 4 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
