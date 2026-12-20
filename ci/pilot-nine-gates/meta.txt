@@ -1,0 +1,12 @@
+job: pilot-nine-gates
+sha: 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build]
+start 2026-12-20T14:06:25Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-20T14:06:29Z rc=0
+
+[build]
+build: build e4d1ba2c74b0 (start 2026-12-20T14:06:25Z, end 2026-12-20T14:06:29Z rc=0); not committed.

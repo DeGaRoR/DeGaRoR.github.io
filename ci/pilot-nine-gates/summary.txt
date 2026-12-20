@@ -1,0 +1,14 @@
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+pilot-nine-gates PARTIAL (pushed after each gate; DONE at the end). Ref 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2, node flyDiy/tools/build.js run first (job says build), not committed. Each of the 18 gates run as its own run_gates call with the job's flags (node --max-old-space-size=4096 ... --no-build --verbose --jobs=2), so each gate's result is pushed as it ends.
+build: build e4d1ba2c74b0 (start 2026-12-20T14:06:25Z, end 2026-12-20T14:06:29Z rc=0); not committed.
+
+== s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-20T14:06:25Z | end 2026-12-20T14:06:29Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
