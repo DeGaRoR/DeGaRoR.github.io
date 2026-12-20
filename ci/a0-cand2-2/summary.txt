@@ -1,4 +1,4 @@
-a0-cand2-2: line 7/25 in 18:12:30
+a0-cand2-2: line 8/25 in 18:29:35
 a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alone on the box
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -74,20 +74,20 @@ L07 GREENGRASS       PASS
 L07 DMGSCUFF         PASS
 L07 CABINLAMP        PASS
 L07 LIVERYSET        PASS
-L08 ONEWAYLAND       not run yet
-L08 DMGFABRIC        not run yet
-L08 SIMWORKER        not run yet
-L08 DMGINTEGRITY     not run yet
-L08 DESIGNSIM        not run yet
-L08 WILGAGEAR        not run yet
-L08 DMGFPS           not run yet
-L08 MICRO            not run yet
-L08 COOL             not run yet
-L08 REALBAND         not run yet
-L08 STICKERFIT       not run yet
-L08 STABILATOR       not run yet
-L08 DMGDAMP          not run yet
-L08 PREMRASTER       not run yet
+L08 ONEWAYLAND       PASS
+L08 DMGFABRIC        PASS
+L08 SIMWORKER        PASS
+L08 DMGINTEGRITY     PASS
+L08 DESIGNSIM        FAIL
+L08 WILGAGEAR        PASS
+L08 DMGFPS           PASS
+L08 MICRO            FAIL
+L08 COOL             PASS
+L08 REALBAND         FAIL
+L08 STICKERFIT       PASS
+L08 STABILATOR       PASS
+L08 DMGDAMP          FAIL (4)
+L08 PREMRASTER       FAIL
 L09 DMGFALL          not run yet
 L09 ROLLSND          not run yet
 L09 PROCURE          not run yet
@@ -137,5 +137,22 @@ L25 PILOTPAGE        not run yet
 == L07.log: ===== LINE 7/25 2026-12-20T18:07:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKBAYS,DMGLOOK,SAILPLANE,CONTRACTS,PHONEBENCH,TOWNKIT,LIVERYFRAME,WATERRAMP,COVER,GREENGRASS,DMGSCUFF,CABI -> ===== EXIT 1 2026-12-20T18:12:30Z
   DMGLOOK FAIL rows, word for word:
       FAIL metal trunk-2.5 (7 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.90 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+== L08.log: ===== LINE 8/25 2026-12-20T18:12:33Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ONEWAYLAND,DMGFABRIC,SIMWORKER,DMGINTEGRITY,DESIGNSIM,WILGAGEAR,DMGFPS,MICRO,COOL,REALBAND,STICKERFIT,STABILATOR,DMG -> ===== EXIT 1 2026-12-20T18:29:35Z
+  DESIGNSIM FAIL rows, word for word:
+        FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+        FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+  MICRO FAIL rows, word for word:
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  REALBAND FAIL rows, word for word:
+        FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+        FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+        FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  DMGDAMP FAIL rows, word for word:
+      FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  PREMRASTER FAIL rows, word for word:
+      FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 
-counts so far: PASS 67 / FAIL 2 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 76 / FAIL 7 / NO VERDICT 0 / OTHER 1
