@@ -75,9 +75,9 @@ console.log('1. G1800: sim-diverged (the numbers) vs broke-up (the structure)');
   //  rig's state, which is what the line reads - the same verdict and words, asked directly)
   const B = require(path.join(ROOT, 'src', 'viewer', 'bench.js')), LT = { poll: api => B.benchLoadVerdict(api.loadTestState()) };
   const card = LT.poll({ loadTestState: () => Object.assign({}, rig.state, { nTarget: 5.7 }) });
-  yes(card.done && card.verdict === 'SIM DIVERGED' && !card.ok && /diverged/.test(card.why) && !/member let go/.test(card.why), 'the bench card: ' + card.verdict + ' - "' + card.why + '"');
+  yes(card.done && card.verdict === 'SIM DIVERGED' && !card.ok && /diverged/.test(card.why) && !/let go/.test(card.why), 'the bench card: ' + card.verdict + ' - "' + card.why + '"');
   const card2 = LT.poll({ loadTestState: () => ({ done: true, verdict: 'BROKE UP', ultPct: 3, ultYield: 120, limitPct: 1, nTarget: 5.7, phase: 'done' }) });
-  yes(card2.verdict === 'BROKE UP' && /member let go/.test(card2.why), 'a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "' + card2.why + '"');
+  yes(card2.verdict === 'BROKE UP' && /let go/.test(card2.why), /* (RE-PINNED 21 Dec, WING-WORDS: "A part let go before the 5.7 g it must hold" / "the left engine mount let go first") */ 'a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "' + card2.why + '"');
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
