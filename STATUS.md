@@ -1,6 +1,6 @@
-2026-12-20T15:39:38Z
-RUNNING: pl-memfc-1 (Perf Lead) since 15:34Z: master FRAMECOST FAIL (16), ASSETS FAIL; run 2 on 09372b147 running
-QUEUE PLACES: 1 pl-memfc-1 / 2 rg-grassask-1 (2b87d470a, World rocks & ground: 15 gates + flight x3, base 125ed0c0c) / 3 pilot-nine-gates (13 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS)
+2026-12-20T15:45:45Z
+RUNNING: rg-grassask-1 (2b87d470a) since 15:45Z: build, 15 gates one at a time (LAWN first), base build, flight x3, reds on base 125ed0c0c
+QUEUE PLACES: 1 rg-grassask-1 / 2 pilot-nine-gates (13 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -77,3 +77,4 @@ a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDT
 reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
 a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
 rg-rockshare-1 (48f056ff6): DONE 15:1xZ, 8 PASS, FRAMECOST 16 = base ab5518320 word for word; 9a-9f ok
+pl-memfc-1 (master 87f68efbb / 09372b147): DONE 15:4xZ, same by row name; only memory lines and wall differ
