@@ -1,6 +1,6 @@
-2026-12-20T04:26:53Z
+2026-12-20T05:10:00Z
 RUNNING: a0-whole-1 since 04:20Z (L4 of 8: 12 cover gates j1 incl CABINFAR; L2 FRAMECOST FAIL 16 = master's; L3 all 18 PASS)
-QUEUE PLACES: 1 a0-whole-1 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2. A rocks & ground job still goes first, at a line boundary.
+QUEUE PLACES: 1 a0-whole-1 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref now 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-3 (replaces e2-2, which never started). A rocks & ground job still goes first, at a line boundary.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
