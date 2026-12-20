@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T15:42:20Z
-RUNNING: pl-pairtime-1 since 15:42Z (band25-2 waits between item1_A and framecost_A)
+2026-12-20T15:43:21Z
+RUNNING: pl-pairtime-1 since 15:42Z (mem_pair.js --soft --time on f7afcccfa, alone, up to 90 min; band25-2 closed DONE before it; afb0220-1 next)
 QUEUE PLACES: 1 pl-pairtime-1 (* Perf Lead: mem_pair.js --soft --time dry run on f7afcccfa, up to 90 min; let in at band25-2's next step boundary, after its item1_A; band25-2 waits) / 2 afb0220-1 (* World · airfields for A0 Integration: replaces the rest of band25-2, so in its place, before home30-6; A dce45b6dc / B master 6167a7873, 27 gates on A in 3 groups --jobs=2, FRAMECOST alone A then B + counters, reds on B) / 3 home30-6 (A0 Integration: 3ea8abacd claude/home30-6 = home30-5 + STRIP-REACH + SHADOWSKY row 4, build; 4 gates --jobs=1, 9 gates --jobs=2, FRAMECOST alone + counters vs home30-5; reds by row vs c2410f7ff; after band25-2, alone) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
