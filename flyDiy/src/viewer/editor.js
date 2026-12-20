@@ -1762,11 +1762,17 @@ function editorInit(api) {
         const shut = underShut || secShutFinish(g.part.key, g.secG || g.group);
         const exOff = g.expert && !ex;            // WEAR-TAB: an expert block, the expert rows off
         const want = (partOk && !shut && !exOff && !guideOnly) ? '' : 'none';   // REF-WIZARD 4: none in the guide's subset
-        for (const el of g.els) if (el.style.display !== want) el.style.display = want;
+        // LIVERY-10: a row its own panel does not offer (data-off: text 5-6 and sticker 3-4 on a build that wears none)
+        // stays out - this pass has the last word on display and would show it again
+        let last = null, offered = 0;
+        for (const el of g.els) {
+          const off = !!(el.dataset && el.dataset.off), w = off ? 'none' : want;
+          if (!off) { last = el; offered++; }
+          if (el.style.display !== w) el.style.display = w;
+        }
         g.head.classList.toggle('hide', !partOk || underShut || exOff || !!guideOnly);
-        secPaint(g.head, shut, g.els.length);
-        endsWith(g, (partOk && !shut && g.els.length)
-          ? g.els[g.els.length - 1] : null);
+        secPaint(g.head, shut, offered);
+        endsWith(g, (partOk && !shut) ? last : null);
         continue;
       }
       // THE RULE GOES AT THE END OF THE SECTION, never after its head (the

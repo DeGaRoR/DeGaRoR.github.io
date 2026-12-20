@@ -24,7 +24,7 @@ const ROOT = path.join(__dirname, '..');
 const rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const VERBOSE = process.argv.includes('--verbose');
 const FILE = path.join(ROOT, 'src', 'viewer', 'aeroskin.js');
-const SRC = { skin: rd('src/viewer/aeroskin.js'), ui: rd('tools/_cage_ui.js'), parked: rd('src/viewer/parked.js') };
+const SRC = { skin: rd('src/viewer/aeroskin.js'), ui: rd('tools/_cage_ui.js'), ed: rd('src/viewer/editor.js'), parked: rd('src/viewer/parked.js') };
 
 // ---- the canvas: 32 x 32 tiles of 16 px, each holding the name of what was drawn there last ----------------------------
 const PX = 512, T = 32;
@@ -150,8 +150,28 @@ function run(S, quick) {
   ok(!wrong, '7 every marking\'s part of the atlas holds its own paint, through every change of hands', wrong);
 
   // 8 the panel
-  ok(/ti <= \(A\.AERO_TXT_OFFER \|\| 6\) \|\| DEC\[q \+ 'On'\] \|\| String\(DEC\[q \+ 'Txt'\] \|\| ''\)\.trim\(\)/.test(S.ui) && /li <= \(A\.AERO_VINYL_OFFER \|\| 4\) \|\| DEC\[q \+ 'On'\]/.test(S.ui)
-     && (S.ui.match(/offer\(\); DEC_RELOAD\.push\(offer\);/g) || []).length === 2, '8 the panel shows what it offers, and what the build wears beyond it');
+  // (run, not read: the panel's own offer lines, then the editor's own pass over a Finish group, which writes every row's
+  // display last - on the card, 20 Dec, it was showing the rows the panel had just put away)
+  const cut = (t, a, b) => { const i = t.indexOf(a), j = i < 0 ? -1 : t.indexOf(b, i); return j < 0 ? '' : t.slice(i, j); };
+  const put = cut(S.ui, 'const offered = (det, yes) =>', '\n'), tx = cut(S.ui, 'const offer = () => offered(det, ti', '\n'), vn = cut(S.ui, 'const offer = () => offered(det, li', '\n');
+  const pass = cut(cut(S.ed, '  function applyVis() {', '\n  }\n'), '      if (g.finish) {', '\n      }\n');
+  if (ok(put && tx && vn && pass && (S.ui.match(/offer\(\); DEC_RELOAD\.push\(offer\);/g) || []).length === 2, '8 the panel\'s two offers and the editor\'s pass are where they were')) {
+    const el = () => ({ dataset: {}, style: { display: '' } });
+    const seen = (DEC, shut, again) => { // the rows shown for a build: text 1-6, sticker 1-4; again: the build before it, in the same rows
+      const E = { t: upto(6).map(el), v: upto(4).map(el) }, g = { finish: true, part: {}, els: E.t.concat(E.v), head: { classList: { toggle() {} } } }; let count = null, end = null;
+      for (const D of again ? [again, DEC] : [DEC]) {
+        E.t.forEach((det, k) => new Function('det', 'ti', 'q', 'A', 'DEC', put + '\n' + tx + '\noffer();')(det, k + 1, 't' + (k + 1), A, D));
+        E.v.forEach((det, k) => new Function('det', 'li', 'q', 'A', 'DEC', put + '\n' + vn + '\noffer();')(det, k + 1, 'vn' + (k + 1), A, D));
+        new Function('g', 'ex', 'partOk', 'underShut', 'guideOnly', 'secShutFinish', 'secPaint', 'endsWith', 'for (const _ of [0]) {' + pass + '\n}}')(g, false, true, false, null, () => shut, (h, s, n) => { count = n; }, (h, e) => { end = g.els.indexOf(e); });
+      }
+      return [E.t, E.v].map(L => L.map((e, k) => e.style.display === 'none' ? '' : k + 1).join('')).join('/') + ' ' + count + ' ' + end; };
+    const is = (got, want, m) => ok(got === want, '8 ' + m, got + ', not ' + want);
+    is(seen({}, false), '1234/12 6 7', 'a build without text 5-6 and sticker 3-4: four texts and two stickers on the panel, after the editor\'s pass');
+    is(seen({ t5On: 1, t5Txt: 'X', vn4On: 1 }, false), '12345/124 8 9', 'a build that wears text 5 and sticker 4 has their rows');
+    is(seen({ t6Txt: 'KEPT' }, false), '12346/12 7 7', 'a text written and switched off keeps its rows');
+    is(seen({ t5On: 1, t5Txt: 'X', vn4On: 1 }, false, {}), '12345/124 8 9', 'loaded after a build without them, they come back');
+    is(seen({}, true), '/ 6 -1', 'a folded section shows no row');
+  }
   ok(/for \(let li = 1; li <= A\.AERO_KIT_LAYERS; li\+\+\)/.test(S.ui), '8 the panel builds every layer\'s rows from the count');
   return { bad, n };
 }
@@ -172,7 +192,9 @@ const MUT = [
   ['cells without their own rect', { skin: rep('...(cell >= 0 ? { rect: aeroKitRect(page, cell) } : null),', '') }],
   ['the last pages not cut', { skin: rep('const cut = Math.max(0, Math.ceil((on.length - pool.length) / 3))', 'const cut = 0') }],
   ['the metal carrying into the switches', { skin: rep('q.one << 9) + q.metal * 0.5', 'q.one << 9) + q.metal') }],
-  ['text 5 hidden on a build that wears it', { ui: rep("ti <= (A.AERO_TXT_OFFER || 6) || DEC[q + 'On'] ||", 'ti <= (A.AERO_TXT_OFFER || 6) ||') }],
+  ['text 5 hidden on a build that wears it', { ui: rep("ti <= (A.AERO_TXT_OFFER || 6) || DEC[q + 'On'] || String(DEC[q + 'Txt'] || '').trim()", 'ti <= (A.AERO_TXT_OFFER || 6)') }],
+  ['the editor showing what the panel put away', { ed: rep("w = off ? 'none' : want", 'w = want') }],
+  ['a row put away for good', { ui: rep('delete det.dataset.off; else', '; else') }],
 ];
 for (const [name, m] of MUT) {
   let r; try { r = run(Object.assign({}, SRC, ...Object.keys(m).map(k => ({ [k]: m[k](SRC[k]) }))), true); } catch (e) { r = { bad: [/mutant not in/.test(e.message) ? '' : 'threw ' + e.message] }; if (!r.bad[0]) r.bad = []; }
