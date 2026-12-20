@@ -3,3 +3,4 @@ f: 02da6b56152af0a06f67f48c10c4642ba14f1f96 (claude/a0-cand-204, sources only) i
 m: 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built, no build) in /workspace/wt-m133, HEAD 87f68efbb54adaedd3d813ac33e9a415eb08c020
 run between two lines of a0-cand1-2 (paused, nothing beside)
 node v22.23.5; start 2026-12-20T04:30:29Z
+end 2026-12-20T05:02:39Z
