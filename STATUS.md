@@ -1,6 +1,6 @@
-2026-12-20T06:17:48Z
-RUNNING: a0-whole-1 since 04:20Z (L8 of 8: BOOTLIFT j1; L7 ROUNDTRIP FAIL 5 = the expected 5)
-QUEUE PLACES: 1 a0-whole-1 / 2 engunits-e2-3 (moved up by A0 Integration) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, at a line boundary.
+2026-12-20T06:41:25Z
+RUNNING: engunits-e2-3 since 06:41Z (8bc80ca54: build done; step 2 run.sh three/ab; then 26 gates j1)
+QUEUE PLACES: 1 engunits-e2-3 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2. A rocks & ground job still goes first, at a line boundary.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -62,3 +62,4 @@ rg-veg-5 (913f9f24d): DONE 03:4xZ, COVER FAIL (1, 21d); replaced by rg-veg-6
 rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
 rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
 a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
+a0-whole-1 (62e4382a6): DONE 06:xxZ, 35 PASS, 4 FAIL (FRAMECOST 16 exp, ROUNDTRIP 5 exp, BOOTLIFT 1 = reds-full, CABINFAR 2 NOT exp)
