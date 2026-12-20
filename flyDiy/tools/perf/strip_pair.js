@@ -47,7 +47,7 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
     await rig.fly(); await rig.frames(60); await rig.pause(); await rig.ev("(() => { try { DAY_CLOCK.preset('afternoon'); DAY_CLOCK.rate(0); } catch (e) {} return 1; })()");
     log('switch', JSON.stringify(await rig.J(SET(true))), 'pave', JSON.stringify(await rig.J("({ detail: PAVEMENT.detail ? PAVEMENT.detail() : null, gfx: GFX.get() })")).slice(0, 700));
     if (TIME) await rig.J("(() => { const C = FLYDIY_PACE; if (C.steady) C.steady(false); C.set('off'); return 1; })()");
-    if (ARMS.length) { const e = await rig.J(ARM); if (e) throw new Error('the arm has no place: ' + e); await rig.frames(60); log('arms in', JSON.stringify(await rig.J('window.__ARM.value'))); }
+    if (ARMS.length) { const e = await rig.J(ARM); if (e) { log('NO PARTS TIMED: an anchor is gone: ' + e); ARMS.length = 0; } await rig.frames(60); log('arms in', JSON.stringify(await rig.J('window.__ARM.value'))); }
     let last = null;
     for (const p of await rig.J(VIEWS)) {
       if (p.miss) { log(p.n, 'NO SUCH STRIP'); code = 3; continue; }
@@ -60,6 +60,7 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
         for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (r < 2 && /_orbit$/.test(p.n)) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
           if (r < 2) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } } }
     }
+    if (ARMS.length) log('the programs say', JSON.stringify(await rig.J("(FLIGHT_PROBE.renderer().info.programs || []).filter(p => /pavement:T/.test(String(p.cacheKey))).map(p => ({ ok: p.diagnostics ? p.diagnostics.runnable : true, log: p.diagnostics ? String(p.diagnostics.fragmentShader && p.diagnostics.fragmentShader.log || p.diagnostics.programLog).slice(0, 300) : '' }))")));
     if (TIME) { const txt = await rig.J("(FLIGHT_REC.rec && FLIGHT_REC.rec.logParts ? FLIGHT_REC.rec.logParts().join('') : '')"); fs.writeFileSync(path.join(OUT, 'strip_pair.flightlog.json'), txt);
       const F = JSON.parse(txt), f = F.frames, E = F.events.filter(e => e[1] === 'absweep').map(e => [e[0], JSON.parse(e[3])]), qn = (a, k) => { a = a.filter(Number.isFinite).sort((x, y) => x - y); return a.length ? a[Math.floor((a.length - 1) * k)] : NaN; }, T = {};
       for (const s of E) if (s[1].phase === 'start') { const e = E.find(x => x[0] > s[0] && x[1].phase === 'end' && x[1].cond === s[1].cond), [v, c] = s[1].cond.split(' | '), a = []; if (!e) continue; for (let i = 0; i < f.t.length; i++) if (f.t[i] >= s[0] && f.t[i] <= e[0]) a.push(f.gpu[i]); ((T[v] = T[v] || {})[c.split(' ')[0]] = T[v][c.split(' ')[0]] || []).push([qn(a, .5), qn(a, .95)]); }
