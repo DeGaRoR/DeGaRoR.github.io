@@ -1,5 +1,5 @@
-2026-12-20T03:18:43Z
-RUNNING: rg-veg-3 since 03:0xZ (b4 of 5: WORLDRENDER,ROCKMAP,ROCKDARK,COMMITHYGIENE; b1-b3 pushed, b3 all PASS)
+2026-12-20T03:23:53Z
+RUNNING: rg-veg-3 since 03:0xZ (b5 of 5: FRAMECOST alone; b1-b4 pushed, b3+b4 all PASS)
 QUEUE PLACES: 1 rg-veg-3 / 2 rg-veg-4 (rocks & ground: f3be09da6, COVER,GFX,COMMITHYGIENE) / 3 a0-low-1 (CHANGED: f6c44ea2a built, no build; IMPSHARE+ASSETS on line 3) / 4 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 5 a0-small3-2 / 6 reds-taxi42d-1 / 7 pilot-nine-gates / 8 pilot-nine-master / 9 ws365-4 / 10 points36-2 / 11 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
