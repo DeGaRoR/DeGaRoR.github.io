@@ -92,3 +92,4 @@ ADDITION (A0 · Assist, after DONE): LAWN alone (--jobs=1) with the corrected ch
   addition: cmd (flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAWN > addition_LAWN_fixed.log (exit 0)
   addition: cover_ring.js changed for the second run: 1	1	flyDiy/src/viewer/cover_ring.js (numstat); - ...mownK: 0, sparse: 1... + ...mownK: 0.1, sparse: 1...
   addition: cmd (flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAWN > addition_LAWN_mownK01.log (exit 1)
+  addition: cover_ring.js put back: git diff on it now empty; end 2026-12-20T09:52:14Z
