@@ -62,7 +62,7 @@ const TABLE = [
   ['terrain',     6,          6,          2,          2,          1,          1,          'the ladder, the user 9 Dec'],
   ['aa',          'off',      'msaa4',    'msaa4',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec'],
   ['density',     100,        100,        100,        128,        160,        200,        'the user 9 Dec: dense on gamer'],
-  ['bands',       'near',     'near',     'mid',      'mid',      'mid',      'far',      'the ladder, the user 9 Dec'],
+  ['bands',       'near',     'near',     'mid',      'mid',      'mid80',    'far',      'the ladder, the user 9 Dec; gamer 50 / 80 / 120 m (was 50 / 120 / 120), the user 20 Dec, live (VEG-FAR)'],
   ['shadows',     'off',      'off',      'off',      'near',    'full',    'ultra',    'the ladder, the user 9 Dec; retro off, the user 19 Dec (on for gamer and ultra, if possible current)'],
   ['canopy',      'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
   ['rails',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
@@ -147,7 +147,7 @@ console.log('GATE GFX');
   OLD_MEDIUM.cover = 'full'; OLD_MEDIUM.scenery = 'full';   // G570's rows: gamer keeps the whole of both
   OLD_MEDIUM.bloom = 'soft';   // the default look (2026-09-23): the soft bloom from 'current' up
   OLD_MEDIUM.density = 160; OLD_MEDIUM.mist = 'banks'; OLD_MEDIUM.rays = 'on';   // THE LADDER 0-5 (the user 9 Dec: "we could do dense on gamer"; the mist more generous; sun rays "if we can have them, we should")
-  OLD_MEDIUM.bands = 'mid';   // G1113 'minimum', G1114.2 'mid': gamer's trees whole to 50 m, the light rung to 120 m (TREES-NEAR, the user's call)
+  OLD_MEDIUM.bands = 'mid80';   // (VEG-FAR, the user 20 Dec, live: the half-foliage rung back from 80 m; was 'mid')   // G1113 'minimum', G1114.2 'mid': gamer's trees whole to 50 m, the light rung to 120 m (TREES-NEAR, the user's call)
   ok(G.OPTIONS.every(o => G.PRESETS.gamer[o.k] === OLD_MEDIUM[o.k]), 'USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)');
   const w2 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({ preset: 'medium' }, OLD_MEDIUM)) });
   ok(w2.GFX.get().preset === 'gamer', 'a choice saved as medium reads as gamer');
@@ -583,7 +583,13 @@ console.log('GATE GFX');
     { const W = G.PRESET_WHY || {}, words = { v2c: /near you/, lean: /with its relief/, far1: /one a terrain type past 400 m/ }, sh = { near: /near shadows/, full: /full shadows/ };
       for (const p of ['current', 'gamer']) is(p + "'s words match its rows", words[want[p]].test(W[p]) && sh[FROZEN[p].shadows].test(W[p]), true); }
     is('quick+ on gamer at pv 16', say(Object.assign(full('gamer'), { ground: 'v2b', preset: 'custom', pv: 16 })), 'custom v2b new classic auto');
-    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('high picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'gamer far1 19'); }
+    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('high picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'gamer far1 20'); }
+    // VEG-FAR (pv 20, the user 20 Dec): a player ON gamer takes the trees' lighter edge once; the old step on a custom mix, or on another preset, stays
+    { const b = o => { const g = boot({ 'flydiy.gfx': JSON.stringify(o) }).GFX.get(); return g.preset + ' ' + g.bands; };
+      is('a gamer saved on near trees at pv 19', b(Object.assign(full('gamer'), { bands: 'mid', pv: 19 })), 'gamer mid80');
+      is('near trees on a custom mix at pv 19', b(Object.assign(full('gamer'), { bands: 'mid', shadows: 'off', preset: 'custom', pv: 19 })), 'custom mid');
+      is('near trees picked since', b(Object.assign(full('gamer'), { bands: 'mid', preset: 'custom', pv: 20 })), 'custom mid');
+      is('a current saved at pv 19', b(Object.assign(full('current'), { pv: 19 })), 'current mid'); is('an ultra saved at pv 19', b(Object.assign(full('ultra'), { pv: 19 })), 'ultra far'); }
     // GAMER HIGH (pv 19, the user 19 Dec: "gamer goes to high"): a player ON gamer had medium as the default and takes high once; medium picked since, or on a mix, stays
     is('a gamer saved on medium at pv 18', say(Object.assign(full('gamer'), { ground: 'v2c', pv: 18 })), 'gamer far1 new classic auto');
     is('medium on a custom mix at pv 18', say(Object.assign(full('gamer'), { ground: 'v2c', shadows: 'off', preset: 'custom', pv: 18 })), 'custom v2c new classic auto');
