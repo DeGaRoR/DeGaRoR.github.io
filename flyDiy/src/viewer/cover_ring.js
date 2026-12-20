@@ -197,8 +197,8 @@ var COVER_RING = (() => {
   //   light / sat: x the species' own; hold: the grass keeps its own colour over the ground's [how much, green .. yellow] (trees.js GRASS_HOLD_FS);
   //   the roots: the field's are its dials (S.root / S.rootH), the fern's a row of ROOT_LEVEL, every flower's and bush's its own plus ROOT_DEEP of the way
   //   to [1, 1.4]; floor: how dark a root may make a texel, one for all (0.05) until now - what had held every root back.
-  // over: what a tuft's planted colour is divided by (tintMean) stays the look BEFORE the pick - the user judged tufts planted before the sliders moved
-  const PICK = { grass: { round: 1, flat: 1.05, light: 0.86, sat: 1, hold: [1, 0.43], floor: 0.003, over: { flat: 0.35, light: 1 } },
+  // (a tuft's planted colour is divided by its picture's mean under THESE numbers, tintMean: so were the tufts the user judged, A0's reading of 02:40)
+  const PICK = { grass: { round: 1, flat: 1.05, light: 0.86, sat: 1, hold: [1, 0.43], floor: 0.003 },
     fern: { round: 0.8, flat: 1, light: 0.89, sat: 1.2, floor: 0.0072 },
     lily: { flat: 2.18, light: 0.28, sat: 0.35, hue: 0 },   // hue: the user is still picking it (20 Dec)
     lawn: { round: 0.5, light: 1, sat: 1 } };   // the mown cards and the other grasses: as they were (not judged)
@@ -1211,14 +1211,14 @@ var COVER_RING = (() => {
     const bandNow = () => (LEAF.grow ? LEAF.grow(null, null, null)[1] : 0.25);
     // the tinted texel's mean on the CPU (trees.js TINT_GLSL on the kept texels' mean): the field's colour is the ground's OVER it,
     // so a tuft's albedo lands on the ground's own (x `match`, the level the box fits)
-    const tintMean = (mat, was) => {   // (was: the planted colour's divisor, PICK.over)
+    const tintMean = mat => {
       const U = mat.userData, c = U.texMean; if (!c || !U.uLight) return [0.4, 0.4, 0.4];
       const a = -(U.uHue ? U.uHue.value : 0) * 6.2831853, co = Math.cos(a), si = Math.sin(a);
       const c0 = [0.299 + 0.701 * co + 0.168 * si, 0.587 - 0.587 * co + 0.330 * si, 0.114 - 0.114 * co - 0.497 * si];
       const c1 = [0.299 - 0.299 * co - 0.328 * si, 0.587 + 0.413 * co + 0.035 * si, 0.114 - 0.114 * co + 0.292 * si];
       const c2 = [0.299 - 0.300 * co + 1.250 * si, 0.587 - 0.588 * co - 1.050 * si, 0.114 + 0.886 * co - 0.203 * si];
       const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], rot = [dot(c, c0), dot(c, c1), dot(c, c2)], y = 0.2126 * rot[0] + 0.7152 * rot[1] + 0.0722 * rot[2];
-      const sat = U.uSat ? U.uSat.value : 1, fl = was ? was.flat : U.uFlat ? U.uFlat.value : 1, fm = U.uFlatMean ? U.uFlatMean.value : 0.4, L = U.uLight.value * (was ? was.light / U.pick.light : 1);
+      const sat = U.uSat ? U.uSat.value : 1, fl = U.uFlat ? U.uFlat.value : 1, fm = U.uFlatMean ? U.uFlatMean.value : 0.4, L = U.uLight.value;
       return rot.map(v => Math.max(0.02, Math.min(1, (fm + ((y + (v - y) * sat) - fm) * fl) * L)));
     };
     // VEG-ROOT 12 Nov: the field key's weight - the TINTED texel mean's red-to-green (what each tuft's colour is divided by, above), so
@@ -1364,7 +1364,7 @@ var COVER_RING = (() => {
         const mat = p.parts[0].mat;
         let col;
         if (S.colour && ctx.groundMeanAt) {
-          let M = mats.get(mat); if (!M) mats.set(mat, M = tintMean(mat, mat.userData.pick && mat.userData.pick.over));
+          let M = mats.get(mat); if (!M) mats.set(mat, M = tintMean(mat));
           const g = G.colB(x, z), j = (1 + (rJ * 2 - 1) * S.vary) * S.match;
           col = [Math.min(3, g[0] / M[0] * j), Math.min(3, g[1] / M[1] * j), Math.min(3, g[2] / M[2] * j)];
           // THE DARKEST TUFT (17 Nov, the user: the dead grass "too dark and desaturated ... almost black. It's not believable"): the tuft's
