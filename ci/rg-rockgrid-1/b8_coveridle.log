@@ -1,0 +1,11 @@
+c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+total              0.0 s
+wall               0.0 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
