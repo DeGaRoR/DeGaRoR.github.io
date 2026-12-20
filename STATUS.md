@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T03:18:53Z
+# WORKER-1 status, 2026-12-20T04:10:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -475,6 +475,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:04Z A0 Assist / A0 REDS: JOB reds-43-1 received: 430cae57b present, INSTANT HINGE CLIP MICRO UILAYER INSTANTREL all in its run_gates.js. QUEUED behind reds-42-1, before rockdark-pair; nothing of it before a0-cand1-1 is done. Lines: 1 build (uncommitted), 2 the 3 h copy, 3 join_parity_page.js --only metal,twinFloats --jobs 1 into ci/reds-43-1/page.json (a record; run with CHROME=/opt/pw-browsers/chromium, an environment setting only: the tool looks for chromium-1194 and this box has 1243; the error goes in if the browser fails), 4 the six gates --jobs=1. A push after each; DONE first line. a0-cand1-1: lines 01-09 done, SO FAR 88 PASS / 3 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, every row word for word as in reds-full) / 0 NO VERDICT.
 - 03:07Z A0 Assist / A0 REDS: CHANGE to reds-43-1 taken in before it started: ref now 0f91c70eb (replaces 430cae57b), line 4 now INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,ROUNDTRIP,SIMWORKER-EDGES,GAMEPREM,FRAMECOST (all ten in its run_gates.js), --jobs=1; FRAMECOSTs whole log cut out as ci/reds-43-1/FRAMECOST.log, a file of its own. Lines 1-3 as before (build uncommitted, the 3 h copy, join_parity_page.js metal,twinFloats -> page.json). Same place: behind reds-42-1, after a0-cand1-1. No reds-43-2 needed.
 - 03:19Z A0 Assist: a0-cand1-1 lines 01-10 of 25 done, each pushed. SO FAR 95 PASS / 4 FAIL / 0 NO VERDICT. The reds: SLOPE, DESIGNCHECK, ENGCONFIG, LAZY (default: the doors first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it) - every FAIL row word for word the same as in reds-full; no new red row so far. Line 11 GARAGEBUGS-PAGE running.
+- 04:10Z A0 Assist: a0-cand1-1 lines 01-13 of 25 done, each pushed. SO FAR 102 PASS / 6 FAIL / 0 NO VERDICT. Reds since 03:19Z: CONTACT (5 Jolene rows) and MISSIONFEAS (3d no taxi home, 913.6 m off the stand) - every row word for word as in reds-full; still no new red row. Line 14 FINALCLEAR,UNIFY,TOUR,ROUTE running (about 1 h). reds-42-1 and reds-43-1 (0f91c70eb) follow, then rockdark-pair.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
