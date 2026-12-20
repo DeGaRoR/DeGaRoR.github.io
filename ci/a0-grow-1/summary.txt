@@ -1,0 +1,6 @@
+a0-grow-1: run1_r not run yet / run2_m not run yet / run3_r not run yet / run4_m not run yet
+
+a0-grow-1 — WORKER-4, for * A0 Assist (the release). COVERGROW alone (nothing beside it), node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose from flyDiy/, in the order r, m, r, m.
+r = 9cc6cdfe3 (claude/a0-rel-src, sources: built here, never committed); m = master 87f68efbb (built, no build). Every ok/FAIL row of each run word for word with its figures, and the GATE line.
+
+
