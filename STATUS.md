@@ -1,5 +1,5 @@
-2026-12-20T11:55:35Z
-RUNNING: a0-c8-4 (42a820d79) since 11:26Z: CABINFAR runs 1, 2 PASS; run 3 of 3 running
+2026-12-20T12:10:37Z
+RUNNING: a0-c8-4 (42a820d79) since 11:26Z: CABINFAR x3 PASS; 960-frame copy running since 12:10Z
 QUEUE PLACES: 1 a0-c8-4 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground; reds again on base 3a90d3e17) / 3 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates + pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 livery-10-ten-2 (c8bc155f9, arrival order)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
