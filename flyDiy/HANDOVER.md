@@ -322752,3 +322752,8 @@ The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches w
 - Row changed, its reason in the file: ROCKMAP 2 reads the thinning in force (2), was the mix's 8.
 - ROCKMAP 5 (a stopwatch, limit 1.5 ms): 1.66 ms here, 1.55 and 1.63 on master 87f68efbb, red on both; FAR-PLAN-1 brings it under.
 - No frame time measured. The ground reads the same one map as before plus a few sums; the strip shades keep their one mesh a cell.
+## THE MIST, FOUR STEPS (20 Dec 2026, A0, judged by the user on a live page; WS-304)
+
+- clouds.js, each a step of CLOUDS.S.depthSel (?cldsel=0 = none): 1, the mist's depth comes from the texel its colour leans on (the dashed outline of a hidden peak); 2, FOG-DISC, last frame's distance brought to this frame's eye and axis (the circle in the middle of the fog); 3, FOG-UNDER, a second quad lays the mist where something nearer stands now (swaying trees, the strip of a fast turn); 4, FOG-OVER, a third quad gives the sky's samples beside a crown the sky's own cloud (the light line over the treetops at dawn). FOG-IN: the sky starts at 0.9 of the far plane (bare rims from inside a cloud). Default 4.
+- The price: two more full-screen draws when mist or cloud is drawn, about +3 ms of GPU at 5120 x 1440 in rain (A0's measure on the test page, before the candidate).
+- GATE CLOUDGHOST holds each step; tools/look1_temporal.js takes sel 0 to 4.
