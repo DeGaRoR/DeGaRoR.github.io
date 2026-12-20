@@ -3194,6 +3194,19 @@ body.rollShot #ctlStrip { display:none !important; }
 #ctlStrip .csCol[hidden] { display:none; }
 #ctlStrip .csBar { position:relative; width:8px; height:60px; border-radius:3px; background:rgba(0,0,0,.3); overflow:hidden; }
 #ctlStrip .csBar b { position:absolute; inset:0; background:var(--cs); transform:scaleY(0); transform-origin:center bottom; }
+/* ENGUNITS E3: the engines' own levers (app.js csEngines): the one part of the strip a hand takes hold of */
+#ctlStrip #csEng { display:flex; gap:2px; align-items:flex-end; pointer-events:auto; align-self:flex-end; }
+#ctlStrip #csEng[hidden] { display:none; }
+#ctlStrip .csLev { display:flex; flex-direction:column; gap:5px; align-items:center; padding:6px 6px 0; margin-top:-6px; cursor:ns-resize; touch-action:none; user-select:none; }
+#ctlStrip .csLev.held { cursor:default; opacity:.6; }
+#ctlStrip .csLev .csBar { width:10px; overflow:visible; }
+#ctlStrip .csLev .csBar b { opacity:.55; border-radius:3px; }
+#ctlStrip .csLev .csMark { position:absolute; left:-4px; right:-4px; bottom:0; height:2px; border-radius:1px; background:var(--cs); box-shadow:0 0 0 1px rgba(0,0,0,.4); }
+#ctlStrip .csLev:not(.held):hover .csMark { height:3px; background:#fff; }
+#ctlStrip .csLev .csLab { letter-spacing:0; font-size:10px; }
+#ctlStrip .many .csLev { padding:6px 3px 0; }
+#ctlStrip .many .csLev .csBar { width:7px; }
+#ctlStrip .many .csLev .csMark { left:-2px; right:-2px; }
 #ctlStrip .csFlapBar b { background:var(--ed-dim); transform-origin:center top; }
 #ctlStrip .csNum { font-size:11px; font-weight:500; white-space:nowrap; }
 #ctlStrip .csLamp { width:10px; height:10px; border-radius:5px; margin:25px 0; background:rgba(0,0,0,.3);
@@ -5218,7 +5231,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='654053726b0d';window.FLYDIY_BUILD_DATE='2026-12-20T07:47:11.769Z';</script>
+<script>window.FLYDIY_BUILD='da1fe6a58035';window.FLYDIY_BUILD_DATE='2026-12-20T08:59:34.125Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -7809,6 +7822,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MENU_MUSIC
       <div class="csToe"><i><b id="csToeL"></b></i><i><b id="csToeR"></b></i></div>
     </div>
     <div class="csCol"><div class="csBar"><b id="csThr"></b></div><span class="csLab">THR</span><span class="csNum" id="csThrT">0 %</span></div>
+    <div id="csEng" hidden></div>
     <div class="csCol"><div class="csBar csFlapBar"><b id="csFlap"></b></div><span class="csLab">FLAP</span><span class="csNum" id="csFlapT">UP</span></div>
     <div class="csCol" id="csGearC" hidden><i class="csLamp" id="csGear"></i><span class="csLab">GEAR</span><span class="csNum" id="csGearT">DOWN</span></div>
   </div>
@@ -49361,7 +49375,24 @@ function applyHinges(hb, surfaces, base, pos, ctl) {
 // ~9x while tracking slewed maneuver commands with invisible lag.
 // The HUD keeps showing raw sim.ctl; physics is untouched.
 // ---------------------------------------------------------------------------
-function makeLinkage(tau) {
+// ENGUNITS E3: THE SIDE LEVERS. Up to four engines each has its own lever (thr0..thr3). Above four the cockpit has one lever a
+// side: engSideLevers(def.params.engines) gives every engine's lever (-1 the LEFT one's, 1 the RIGHT one's, 0 centre: the
+// main throttle's alone; an entry's own `side` is the sign of its z, and +z is PORT - G209, the red light's wing), or null when the engines keep their own levers - four or fewer, or a side with none (a lever that moves nothing).
+// One rule for the linkage, the input and the engines menu; the crew layer asks the same of the unit list
+// ENGINES ARE COUNTED FROM THE LEFT, as every aeroplane's are. The frame holds a pair starboard entry first (side -1, then
+// 1), so engNumbers(engines, n)[i] is the number (0 the first) the player reads for engine i: a pair's two trade places,
+// every other engine keeps its own. Its own inverse: engNumbers()[k] is also the engine that number k is
+function engNumbers(engines, n) {
+  const E = Array.isArray(engines) ? engines : [], o = Array.from({ length: n == null ? E.length : n }, (_, i) => i);
+  for (let i = 0; i + 1 < o.length; i++) if (E[i] && E[i + 1] && E[i].side < 0 && E[i + 1].side > 0) { o[i] = i + 1; o[i + 1] = i; i++; }
+  return o;
+}
+function engSideLevers(engines) {
+  if (!Array.isArray(engines) || engines.length <= 4) return null;
+  const s = engines.map(e => -Math.sign((e && +e.side) || 0));
+  return s.includes(-1) && s.includes(1) ? s : null;
+}
+function makeLinkage(tau, engines) {
   // `thr` rides too (live crew): the throttle lever in the cockpit, and the
   // hand on it, lag the way the stick does
   // G318: the brake (a pull), the trim wheel and the fuel selector ride too —
@@ -49371,9 +49402,18 @@ function makeLinkage(tau) {
   // throttle times ctl.eng[i]'s lever, G194's per-engine record; the pilot's
   // throttle alone when there is no record), for a twin's double throttle
   const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake'];   // (AIRBRAKES: the plates, the blue handle)
+  // E3: ...and thrL / thrR, a side's lever: the mean of its engines' levers. On an aeroplane with side levers only
+  const SIDES = engSideLevers(engines);
+  if (SIDES) KEYS.push('thrL', 'thrR');
+  const sideThr = (ctl, sd) => {
+    let t = 0, n = 0;
+    for (let i = 0; i < SIDES.length; i++) if (SIDES[i] === sd) { const e = ctl.eng && ctl.eng[i]; t += e ? (e.on ? +e.thr : 0) : 1; n++; }
+    return (ctl.thr || 0) * t / n;
+  };
   const s1 = {}, s2 = {};
   for (const k of KEYS) { s1[k] = 0; s2[k] = 0; }
   const read = (ctl, k) => {
+    if (SIDES && (k === 'thrL' || k === 'thrR')) return sideThr(ctl, k === 'thrL' ? -1 : 1);
     if (k.length === 4 && k.lastIndexOf('thr', 0) === 0) {
       const i = +k[3], e = ctl.eng && ctl.eng[i];
       return (ctl.thr || 0) * (e ? (e.on ? +e.thr : 0) : 1);
@@ -49400,7 +49440,7 @@ function makeLinkage(tau) {
 
 if (typeof module !== 'undefined')
   module.exports = { decodeModel, decodeB64, defCG, makeSkinBinding, sparDeltas, linkRidesWingFlex,
-                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage };
+                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, engSideLevers, engNumbers };
 // prop_codec.js — decode baked HANGAR PROP payloads (see tools/prop_prep.py).
 // Pure JS, no three.js: the same code runs in the artifact and in the node gate.
 //
@@ -77725,7 +77765,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='3d1e7c7f13be';window.FLYDIY_BUILD='654053726b0d';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='f060380c36f3';window.FLYDIY_BUILD='da1fe6a58035';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -79625,11 +79665,23 @@ function unitName(units, i) {
 // unitP is a unit's effective P: the shared rows with its own laid over (CAGE_CHAIN.over, so the chain records the rows
 // read and not a copy of all); with no own look it is P itself. UNIT_LOOK: the rows a unit may own - the cowl's part
 // (its size, shape, inlets, scoop, tail cone). The engine's type and its propeller stay the aeroplane's (E4 is held).
-const unitKey = (i, row) => 'eu' + (i + 1) + '_' + row;
-const UNIT_KEY_RE = /^eu(\d+)_(.+)$/;
+// THE REAR ENGINE OF A PUSH-PULL PAIR (stack 'both': one unit, two engines back to back) may wear a look of its own too:
+// its rows are 'eu2r_<row>', and everywhere an index names a look, unit i's rear one is i + REAR. A row it does not carry
+// reads the front engine's; no key = the pair shares one cowl, as before.
+const REAR = 20;
+const unitBase = i => i >= REAR ? i - REAR : i;
+const unitTag = i => (unitBase(i) + 1) + (i >= REAR ? 'r' : '');
+const unitKey = (i, row) => 'eu' + unitTag(i) + '_' + row;
+const UNIT_KEY_RE = /^eu(\d+r?)_(.+)$/;
 const unitLook = () => cagePartParams(partByKey.cowl);
 const unitOwns = (P, i) => i > 0 && !!(P && +P[unitKey(i, 'own')] > 0);
 function unitP(P, i, over) {
+  if (i >= REAR) {                         // (the rear engine: the front one's rows, its own laid over)
+    const B = unitP(P, i - REAR, over), o = {};
+    if (!unitOwns(P, i)) return B;
+    for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
+    return (over || ((p, x) => Object.assign({}, p, x)))(B, o);
+  }
   const free = unitsFree(P) && hasUnit(P, i), own = unitOwns(P, i);
   if (!own && !free) return P;
   const o = {};
@@ -79645,13 +79697,21 @@ function unitP(P, i, over) {
   return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
 }
 // a further unit in a cowl of its own (its own look, its cowl on: Engine 1's when it does not say)
-const ownCowl = P => { for (let i = 1; i < ENG_UNITS_MAX; i++) if (unitOwns(P, i) && +unitP(P, i).cowlOn) return true; return false; };
+const ownCowl = P => {
+  for (let i = 1; i < ENG_UNITS_MAX; i++) if (unitOwns(P, i) && +unitP(P, i).cowlOn) return true;
+  for (let i = 0; i < ENG_UNITS_MAX; i++) if (unitOwns(P, i + REAR) && hasRear(P, i) && +unitP(P, i + REAR).cowlOn) return true;
+  return false;
+};
+const hasRear = (P, i) => { const u = engUnitsOf(P)[i]; return !!u && u.stack === 'both'; };
+// the rear engine's rows go with it (the pair made a single engine, the unit gone)
+const rearTidy = P => { for (let i = 0; i < ENG_UNITS_MAX; i++) { const L = unitKeys(P, i + REAR); if (L.length && !hasRear(P, i)) for (const k of L) delete P[k]; } };
 // "its own" starts from what is drawn now: every look row at Engine 1's value (null for one Engine 1 does not state); "same as Engine 1" drops the unit's keys
 function unitOwn(P, i, on) {
   if (!(i > 0)) return P;
-  if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && +m[1] === i + 1 && !UNIT_HEAD.includes(m[2]) && !UNIT_PLACE_SET.has(m[2])) delete P[k]; } return P; }
+  if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && m[1] === unitTag(i) && !UNIT_HEAD.includes(m[2]) && !UNIT_PLACE_SET.has(m[2])) delete P[k]; } return P; }
+  const B = i >= REAR ? unitP(P, i - REAR) : P;                             // (a rear engine starts from the front one's)
   P[unitKey(i, 'own')] = 1;
-  for (const row of unitLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = P[row] == null ? null : P[row];
+  for (const row of unitLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = B[row] == null ? null : B[row];
   return P;
 }
 
@@ -79672,12 +79732,13 @@ function unitsMake(P) {
 }
 // what a unit's rows read for the panel: its own P; a further unit of a derived list is read as the list it would become
 const unitRowsP = (P, i, over) => unitsFree(P) || !(i > 0) ? unitP(P, i, over) : unitP(unitsMake(Object.assign({}, P)), i, over);
-const unitKeys = (P, i) => Object.keys(P).filter(k => { const m = UNIT_KEY_RE.exec(k); return m && +m[1] === i + 1; });
+const unitKeys = (P, i) => Object.keys(P).filter(k => { const m = UNIT_KEY_RE.exec(k); return m && m[1] === unitTag(i); });
 // a preset picked (an engine tile): the list gives way; a unit's own look stays with it, as on a tile's unit (E1)
 function unitsClear(P) {
   for (let i = 0; i < ENG_UNITS_MAX; i++) for (const r of UNIT_HEAD.concat(UNIT_PLACE)) delete P[unitKey(i, r)];
   delete P.engFree;
   for (let i = engUnitsOf(P).length; i < ENG_UNITS_MAX; i++) for (const k of unitKeys(P, i)) delete P[k];   // (a unit the preset has not)
+  rearTidy(P);
   return P;
 }
 // ...told by engMount: the list wrote the one that goes with it, so another value is a tile's
@@ -79735,7 +79796,7 @@ function unitAdd(P, env, pod, kind) {
   kind = kind || nextUnitKind(P, env);
   if (!kind) return -2;
   unitsMake(P);
-  for (const k of unitKeys(P, n)) delete P[k];                              // (keys a dropped unit left)
+  for (const k of unitKeys(P, n).concat(unitKeys(P, n + REAR))) delete P[k];   // (keys a dropped unit left)
   const rows = kindRows(kind, P, env);
   P[unitKey(n, 'kind')] = UNIT_KINDS.indexOf(kind); P[unitKey(n, 'mirror')] = kindMirror(kind)[0] ? 1 : 0;
   P[unitKey(n, 'stack')] = UNIT_STACKS.indexOf(kindStart(kind)); P[unitKey(n, 'count')] = 1;
@@ -79753,8 +79814,10 @@ function unitDuplicate(P, i, env) {
   const one = !L[i].mirror, pair = one ? ['nose', 'back', 'fin', 'pylonBody', 'pylonWing'].includes(L[i].kind) && centreTaken(P, 'pylonBody') : L[i].kind === 'pylonBody';
   if ((pair || (!one && L[i].at)) && at == null) return -2;                  // (no room left on the wing)
   unitsMake(P);
-  for (const k of unitKeys(P, n)) delete P[k];
-  for (const k of unitKeys(P, i)) P[unitKey(n, UNIT_KEY_RE.exec(k)[2])] = P[k];
+  for (const q of [0, REAR]) {
+    for (const k of unitKeys(P, n + q)) delete P[k];
+    for (const k of unitKeys(P, i + q)) P[unitKey(n + q, UNIT_KEY_RE.exec(k)[2])] = P[k];
+  }
   if (L[i].mirror && L[i].at && at != null) { P[unitKey(n, 'count')] = 1; P[unitKey(n, 'engNacAt')] = at; }
   if (pair || (one && L[i].kind !== 'wing')) {
     const to = pair ? 'pylonWing' : 'pylonBody';
@@ -79764,6 +79827,7 @@ function unitDuplicate(P, i, env) {
     if (pair) P[unitKey(n, 'engNacAt')] = at;
   }
   P.engMount = freeMount(P);
+  rearTidy(P);
   return n;
 }
 function unitRemove(P, i) {
@@ -79772,9 +79836,9 @@ function unitRemove(P, i) {
   unitsMake(P);
   // (Engine 1 going: the next one becomes Engine 1, and Engine 1's look is the shared rows)
   if (i === 0 && unitOwns(P, 1)) for (const row of unitLook()) { const v = P[unitKey(1, row)]; if (v === null) delete P[row]; else if (v !== undefined) P[row] = v; }
-  for (let k = i; k < n; k++) {
-    for (const q of unitKeys(P, k)) delete P[q];
-    if (k + 1 < n) for (const q of unitKeys(P, k + 1)) P[unitKey(k, UNIT_KEY_RE.exec(q)[2])] = P[q];
+  for (const r of [0, REAR]) for (let k = i; k < n; k++) {
+    for (const q of unitKeys(P, k + r)) delete P[q];
+    if (k + 1 < n) for (const q of unitKeys(P, k + 1 + r)) P[unitKey(k + r, UNIT_KEY_RE.exec(q)[2])] = P[q];
   }
   for (const row of ['own'].concat(unitLook())) delete P[unitKey(0, row)];
   P.engMount = freeMount(P);
@@ -79794,6 +79858,7 @@ function unitSet(P, i, what, v, env, pod) {
     if (i > 0 && unitOffBody(engUnitsOf(P)[i]) !== unitOffBody(was)) { unitOwn(P, i, false); seedLook(P, i, pod); }
   } else P[unitKey(i, what)] = what === 'stack' ? UNIT_STACKS.indexOf(v) : what === 'mirror' ? (v ? 1 : 0) : Math.max(1, Math.min(5, Math.round(+v || 1)));
   const U = engUnitsOf(P)[i], turned = what === 'stack' || what === 'kind';
+  if (turned) rearTidy(P);
   if (turned && U.stack !== 'push' && U.kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
     // (and behind the disc of an engine on the back of the body, whose plane it would share)
     const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + (engUnitsOf(P).some(u => u.kind === 'back') ? 0.50 : 0.15))) / 100;
@@ -79838,6 +79903,7 @@ const UNIT_TUNING = ['engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRo
                      'engPylonTube', 'engSparMount', 'engFinAt', 'engFinFwd', 'engBlockZ', 'engBlockY', 'engTilt'];
 const unitTuning = p => ({ key: p.key, name: p.name, parent: 'power', layer: 'eng', ofUnit: p.unit || 0, groups: [['7 · tuning', UNIT_TUNING]] });
 
+const unitPartKey = i => 'engine#' + unitTag(i);
 let unitSig = '';
 function refreshUnitParts(P) {
   const units = P && +P.engOn ? engUnitsOf(P) : [];
@@ -79851,16 +79917,18 @@ function refreshUnitParts(P) {
   if (E && E.name0 == null) E.name0 = E.name;
   const many = units.reduce((n, u) => n + unitEngines(u), 0) > 1;
   if (E) E.name = many ? unitName(units, 0) : E.name0;
-  if (units.length < 2) return sig;
+  if (units.length < 2 && !units.some(u => u.stack === 'both')) return sig;
   // after unit 1's own rows (the engine, the cowl and what hangs under them: the propeller), before the fuel
   const ofUnit1 = p => { for (let a = p; a; a = a.parent ? partByKey[a.parent] : null) if (a.key === 'engine' || a.key === 'cowl') return true; return false; };
   let at = 0;
   CAGE_PARTS.forEach((p, i) => { if (ofUnit1(p)) at = i + 1; });
-  units.slice(1).forEach((u, j) => {
-    const p = { key: 'engine#' + (j + 2), name: unitName(units, j + 1), parent: 'power', layer: 'eng',
-                when: Q => +Q.engOn, generated: true, unit: j + 1, panel: 'CAGE_ENGUNIT_PANEL' };
-    CAGE_PARTS.splice(at + j, 0, p);
-    partByKey[p.key] = p;
+  const add = p => { CAGE_PARTS.splice(at++, 0, p); partByKey[p.key] = p; };
+  units.forEach((u, i) => {
+    const part = o => Object.assign({ parent: 'power', layer: 'eng', when: Q => +Q.engOn, generated: true, panel: 'CAGE_ENGUNIT_PANEL' }, o);
+    if (i) add(part({ key: unitPartKey(i), name: unitName(units, i), unit: i }));
+    // (a push-pull pair's rear engine: what it wears, its one section)
+    if (u.stack === 'both') add(part({ key: unitPartKey(i + REAR), name: unitName(units, i).split(' · ')[0] + ' · the rear one' + (unitEngines(u) > 2 ? 's' : ''),
+                                       layer: 'cowl', unit: i + REAR, rear: true }));
   });
   return sig;
 }
@@ -79869,7 +79937,7 @@ const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
               engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts,
-              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, UNIT_KEY_RE,
+              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, UNIT_KEY_RE, REAR, unitBase, unitPartKey,
               WEAR_KINDS, wearKind, wearWrites, unitOffBody,
               UNIT_KINDS, UNIT_STACKS, UNIT_PLACE, UNIT_PLACE_SET, unitsFree, kindMirror, kindStacks, kindWhyNot, freeMount, unitsOnWing,
               unitsMake, unitRowsP, unitsClear, unitsReconcile, nextStation, unitAdd, unitDuplicate, unitRemove, unitSet, unitTuning };
@@ -104147,7 +104215,7 @@ function cageFromSpec(spec) {
     for (const k in c) {
       if (k in CAGE_VIEW_KEYS) continue;          // an older file may carry one
       if (c[k] !== undefined && c[k] !== null) P[k] = c[k];
-      else if (c[k] === null && (CAGE_FOLLOW_NULL.has(k) || /^eu\d+_/.test(k))) P[k] = null;   // (ENGUNITS E1: a unit's own absent row)   // WS-011: a follow row whose default is a number
+      else if (c[k] === null && (CAGE_FOLLOW_NULL.has(k) || /^eu\d+r?_/.test(k))) P[k] = null;   // (ENGUNITS E1: a unit's own absent row)   // WS-011: a follow row whose default is a number
     }
   // G180 MIGRATIONS, at the one door a saved cage comes through. (1) The
   // TANDEM layout is retired: every bay seats the cockpit's row now, so a
@@ -110149,8 +110217,30 @@ function buildPedals(g, A, P, sx, hb) {
 // a twin: wing nacelles (engMount 3) with the engine on - two throttle levers
 // ENGINE-CONFIGS-2 (G3494): ONE LEVER AN ENGINE - the push-pull's two (4), the three's three (5), the four's four (6),
 // each on its own engine's drive (thr0..thr3, makeLinkage's own keys); the first two stay the twin's, the rest follow
-const engLevers = P => (P && +P.engOn) ? ({ 3: 2, 4: 2, 5: 3, 6: 4 })[Math.round(+P.engMount || 0)] || 1 : 1;
+// ENGUNITS E3: the count is the UNIT LIST's (_cage_parts.js engineCount: the tandem's two are two levers now), never the
+// mount's. Above four engines: ONE LEVER A SIDE on the linkage's thrL / thrR (50_model_codec.js engSideLevers), one lever
+// when a side has no engine. A unit off the centreline is a mirrored one, or one that says its side
+// THE LEVERS STAND AS THE ENGINES DO, the leftmost lever the leftmost engine's (a pair is held starboard first: on the dash and
+// the wall its two levers were crossed; a three reads left, nose, right). The answer is one word, the levers' engines from the
+// left ('10' a twin, '201' a three, 'LR' the sides, '1' one lever), read as a DERIVED read (_cage_chain.js): the list reads the
+// nacelles' stations and pylons too, and a drag of those rebuilds the crew only when the number of levers moves
+const leverPlan = P => {
+  const PT = window.CAGE_PARTS;
+  if (!P || !+P.engOn || !PT || !PT.engUnitsOf) return '1';
+  const U = PT.engUnitsOf(P), n = U.reduce((k, u) => k + PT.unitEngines(u), 0);
+  if (n < 2) return '1';
+  if (n > 4) return U.some(u => u.mirror || +u.side < 0) && U.some(u => u.mirror || +u.side > 0) ? 'LR' : '1';
+  // (the frame's order: the nose first, then unit by unit, a pair starboard then port)
+  const lat = [];
+  for (const u of U.filter(u => u.kind === 'nose').concat(U.filter(u => u.kind !== 'nose'))) for (let k = 0, m = PT.unitEngines(u) / (u.mirror ? 2 : 1); k < m; k++)
+    { const at = 1 + (u.at ? +u.at[Math.min(k, u.at.length - 1)] || 0 : 0); lat.push(...(u.mirror ? [-at, at] : [0])); }
+  return lat.map((z, i) => [z, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(q => q[1]).join('');
+};
+const leverCode = P => { const CH = window.CAGE_CHAIN; return P && CH && CH.derived ? CH.derived(P, 'crew:engineLevers', leverPlan) : leverPlan(P); };
+const engLevers = P => leverCode(P).length;
 const twinEngines = P => engLevers(P) > 1;
+// (...the levers a builder made, [name, drive, dx], each on its engine's drive by where it stands: cage +x is the pilot's left)
+const onEngines = (P, list) => { const c = leverCode(P); if (c.length > 1) list.slice().sort((a, b) => b[2] - a[2]).forEach((l, i) => { l[1] = 'thr' + c[i]; }); return list; };
 const moreLevers = (P, dxOf) => { const o = []; for (let i = 2; i < engLevers(P); i++) o.push(['edCtl_throttle' + (i + 1), 'thr' + i, dxOf(i)]); return o; };
 function buildThrottleWall(g0, A, P, sx, onFace, at) {
   const g = ctlShift(g0, P, 'thrX', 'thrY', 'thrZ');
@@ -110212,7 +110302,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // holds the first; a single engine keeps the one lever on 'thr'
   const twin = twinEngines(P);
   const levers = twin ? [['edCtl_throttle', 'thr0', 0], ['edCtl_throttle2', 'thr1', inb * 0.028]] : [['edCtl_throttle', 'thr', 0]];
-  levers.push(...moreLevers(P, i => inb * 0.028 * i));
+  levers.push(...moreLevers(P, i => inb * 0.028 * i)); onEngines(P, levers);
   let gT = null, K = null;
   for (const [nm, drv, dx] of levers) {
     const pv = [piv[0] + dx, piv[1], piv[2]];
@@ -110311,7 +110401,7 @@ function buildThrottleDash(g0, A, P, sx) {
   // (twinEngines / thr0, thr1); a single engine keeps its one rod on 'thr'
   const inb = sx >= 0 ? -1 : 1;
   const rods = twinEngines(P) ? [['edCtl_throttle', 'thr0', 0], ['edCtl_throttle2', 'thr1', inb * 0.056]] : [['edCtl_throttle', 'thr', 0]];
-  rods.push(...moreLevers(P, i => inb * 0.056 * i));
+  rods.push(...moreLevers(P, i => inb * 0.056 * i)); onEngines(P, rods);
   let first = null;
   for (const [nm, drv, dx] of rods) {
     const xR = xT + dx;
@@ -110422,7 +110512,7 @@ function buildConsole(g0, A, P, cx, withQuadrant, box) {
   // drive (the wall lever's rule); the boss is one across the box either way
   const twin = twinEngines(P);
   const levers = twin ? [['edCtl_throttle', 'thr0', -0.012], ['edCtl_throttle2', 'thr1', 0.012]] : [['edCtl_throttle', 'thr', 0]];
-  levers.push(...moreLevers(P, i => i === 2 ? -0.034 : 0.034));   // (the three's and the four's, outside the pair)
+  levers.push(...moreLevers(P, i => i === 2 ? -0.034 : 0.034)); onEngines(P, levers);   // (the three's and the four's, outside the pair)
   const hw = twin ? 0.009 : 0.012;
   let gT = null, K = null;
   for (const [nm, drv, dx] of levers) {
@@ -114003,7 +114093,7 @@ function placeGear(A, o, L) {
   const boxes = [];
   for (const d of L.dials) if (!d.coaming) boxes.push({ circle: true, cx: d.cx, cy: d.cy, r: d.r + 0.006 });
   for (const s of L.switches) {
-    const hw = s.kind === 'key' ? 0.022 : 0.013;
+    const hw = s.kind === 'key' ? 0.022 : s.kind === 'select' ? 0.018 : 0.013;
     boxes.push({ x0: s.x - hw, x1: s.x + hw, y0: s.y - (s.kind === 'flap' ? 0.024 : 0.016), y1: s.y + (s.kind === 'flap' ? 0.046 : 0.032) });
   }
   for (const k of KO) boxes.push({ x0: k.x0 - 0.004, x1: k.x1 + 0.004, y0: k.y0 - 0.004, y1: k.y1 + 0.004 });
@@ -114076,7 +114166,7 @@ function placeExtras(A, o, L) {
   const boxes = [];
   for (const d of L.dials) if (!d.coaming) boxes.push({ circle: true, cx: d.cx, cy: d.cy, r: d.r + 0.006 });
   for (const s of L.switches) {
-    const hw = s.kind === 'key' ? 0.022 : s.kind === 'flap' ? 0.013 : 0.013;
+    const hw = s.kind === 'key' ? 0.022 : s.kind === 'select' ? 0.018 : 0.013;
     boxes.push({ x0: s.x - hw, x1: s.x + hw, y0: s.y - (s.kind === 'flap' ? 0.024 : 0.016),
                  y1: s.y + (s.kind === 'flap' ? 0.046 : 0.032) });
   }
@@ -114323,6 +114413,8 @@ function layoutCore(A, o, flexRow, glass) {
   // interaction"): a hand-propped fuel engine (o.handProp, the panel layer's: no starter fitted) draws no key - the
   // magnetos stand live as the flight binds them (cockpit.js CK.key 'both'); a pack's POWER key stays
   if (!o.handProp || o.energyKind === 'battery') sw.push({ k: 'key', kind: 'key', power: o.energyKind === 'battery' });
+  // ENGUNITS E3: ABOVE FOUR ENGINES the one set of engine dials reads the engine this selector points at (o.engSel: how many)
+  if (o.engSel > 4) sw.push({ k: 'engSel', kind: 'select', n: o.engSel });
   if (o.elec && o.elec.hasBus) {
     sw.push({ k: 'master', kind: 'rocker' });
     if (o.elec.altA) sw.push({ k: 'alt', kind: 'rocker' });
@@ -116666,6 +116758,41 @@ function knobAt(parent, x, y, z, key, v) {
   g.rotation.z = clockRad(-135 + 270 * (v || 0));   // the editor's pose
   return g;
 }
+// ENGUNITS E3: THE ENGINE SELECTOR - a ridged knob with a pointer over one position an engine, -135 to +135 degrees, engine 1
+// first. Its numbers are silk-screened on the plate as strokes (no canvas, no tape, nothing that changes in flight: the
+// simplified cabin refreshes only the parts of kind 'gauge', and this knob is one); past ten engines every second one
+const SEL_SPAN = 270;
+const engSelCount = P => { const PT = window.CAGE_PARTS; return P && +P.engOn && PT && PT.engineCount ? PT.engineCount(P) : 0; };
+const engSelOf = P => { const CH = window.CAGE_CHAIN; return P && CH && CH.derived ? CH.derived(P, 'panel:engineCount', engSelCount) : engSelCount(P); };
+const SEG7 = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+function digitsInto(bag, str, cx, cy, h) {
+  const K = KIT(), w = h * 0.55, t = h * 0.085, adv = w + h * 0.3, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
+  [...str].forEach((ch, i) => {
+    const x = cx - (i - (str.length - 1) / 2) * adv;                 // (cage +x is the pilot's left: the text runs toward -x)
+    const L = x + w / 2, R = x - w / 2;
+    const S = { a: [x, cy + h / 2, 1], g: [x, cy, 1], d: [x, cy - h / 2, 1], f: [L, cy + h / 4, 0], b: [R, cy + h / 4, 0], e: [L, cy - h / 4, 0], c: [R, cy - h / 4, 0] };
+    for (const s of SEG7[+ch]) { const q = S[s]; K.boxIn(bag, [q[0], q[1], -0.0003], q[2] ? [w / 2 + t, t, 0.0003] : [t, h / 4 + t, 0.0003], X, Y, Z); }
+  });
+}
+function selectorAt(parent, n, pitch) {
+  const K = KIT(), ink = K.Bag(), step = SEL_SPAN / (n - 1), rT = 0.0115, rN = Math.max(0.0145, Math.min(0.0165, (pitch || 0.04) - 0.0115));
+  for (let i = 0; i < n; i++) {
+    const a = clockRad(-SEL_SPAN / 2 + step * i), rd = [-Math.sin(a), Math.cos(a), 0], tg = [Math.cos(a), Math.sin(a), 0];
+    K.boxIn(ink, [rd[0] * rT, rd[1] * rT, -0.0003], [0.0008, 0.0003, 0.0003], rd, tg, [0, 0, 1]);
+    if (n <= 10 || i % 2 === 0) digitsInto(ink, String(i + 1), rd[0] * rN, rd[1] * rN, n <= 10 ? 0.0028 : 0.0022);
+  }
+  ink.mesh(parent, matFor('needle'));
+  const g = gaugeAt(parent, 'edGauge_engSel', [0, 0, -0.0005], [0, 0, 1], 'engSel', 'engSel', { k: step * Math.PI / 180, sgn: 1 });
+  const body = K.Bag(), p = K.Bag();
+  K.sweep(body, [[0, 0, 0], [0, 0, -0.0105], [0, 0, -0.012]],
+    t => ridgedSect(0.0085 - 0.0015 * Math.min(1, t / 0.875) - (t > 0.9 ? 0.0012 : 0), 14, 0.045, 42), true, [0, 1, 0]);
+  body.mesh(g, matFor('knob'));
+  K.boxIn(p, [0, 0.0040, -0.0122], [0.0007, 0.0030, 0.0004], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+  K.boxIn(p, [0, 0.0076, -0.0062], [0.0007, 0.0004, 0.0055], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+  p.mesh(g, matFor('needle'));
+  g.rotation.z = clockRad(-SEL_SPAN / 2);                            // the editor's pose: engine 1
+  return g;
+}
 // the button's cap: the light layer's cup material (an emissive the flight
 // drives per switch through its lamp records), keyed by the switch
 // (G311, the user: "the lit buttons should only be lit in the on position,
@@ -117327,6 +117454,9 @@ function build(parent, A, P, pilotX) {
     // G2802 / G2803: the breaker row and the GPS unit, placed in what the dials and switches left free
     breakers: (R.breakers || []).map(b => b.key),
     screens: gpsScreens(R),
+    // ENGUNITS E3: the engine selector, above four engines only (the key absent on every other build). Off the unit list, as a
+    // derived read: the crew's levers' rule (_cage_crew.js leverPlan)
+    ...(engSelOf(P) > 4 ? { engSel: engSelOf(P) } : {}),
     // GEAR-LEVER: the selector and its lamps, a retracting gear's only (the key absent on every other build)
     ...(gearLeverOf(P) ? { gearLever: gearLeverOf(P) } : {}),
   });
@@ -117679,6 +117809,7 @@ function build(parent, A, P, pilotX) {
       const m = sb.mesh(sg, 'edGauge_ao'); if (m) m.renderOrder = 2;
     }
     if (s.kind === 'key') keyAt(sg, 0, 0, 0, 'both');
+    else if (s.kind === 'select') selectorAt(sg, s.n, s.pitch);   // E3
     else if (s.kind === 'flap') flapAt(sg, 0, 0, 0);
     else if (s.kind === 'rocker') rockerAt(sg, 0, 0, 0, s.k, +P[{ alt: 'swAlt', avionics: 'swAvionics' }[s.k] || 'swMaster'] > 0.5);
     else if (s.kind === 'toggle') toggleAt(sg, 0, 0, 0, s.k, +P['li_' + s.k] > 0.5);
@@ -134126,7 +134257,7 @@ function engineFaces(mesh, FS, P) {
         if (!s.both) out.push(...one(s.mount, ex));
         else for (const aim of [1, 2])
           out.push(...one(s.mount, Object.assign({ engAim: aim }, ex)).map(f => Object.assign(f,
-            onPylon ? { face: Object.assign({}, f.face, { z: f.face.z + (aim === 1 ? g : -g) }) } : {}, aim === 2 && onPylon ? { tandemRear: true } : {})));
+            onPylon ? { face: Object.assign({}, f.face, { z: f.face.z + (aim === 1 ? g : -g) }) } : {}, aim === 2 && onPylon ? { tandemRear: true } : {}, aim === 2 ? { look: PTU.REAR + i } : {})));
       }
     } else if (s.both) {
       // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
@@ -134134,7 +134265,7 @@ function engineFaces(mesh, FS, P) {
       // (E1: joined in one nacelle, the gap is a row - engJoinLen, plate to plate; absent or two nacelles = 0.04 each, as ever)
       const g = +P.engJoin > 0 && +P.engJoinLen > 0.08 ? Math.min(2, +P.engJoinLen) / 2 : 0.04;
       out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + g }) })),
-               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - g }), tandemRear: true })));
+               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - g }), tandemRear: true, look: PTU.REAR + i })));
     } else if (s.each) {
       // the four: one wing unit, a station per engine a side (inner, outer), each drawn as the pair at that station
       for (const at of u.at) out.push(...one(s.mount, { [s.each]: at }));
@@ -135021,8 +135152,11 @@ function cowlPlace(ctx, again) {
   // (E1) ONE NACELLE JOINING BOTH (engJoin, the in-line push-pull): no tail cones, the loft between the two shells' own
   // firewall outlines instead; only with a cowl at each end
   const rearU = units.find(u => u.tandemRear), PTU = window.CAGE_PARTS;
-  const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(rearU.unit && PTU.unitOwns(P, rearU.unit) && P[PTU.unitKey(rearU.unit, 'cowlOn')] === 0);
+  const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(rearU.look && PTU.unitOwns(P, rearU.look) && P[PTU.unitKey(rearU.look, 'cowlOn')] === 0);
+  // the look a face wears: its unit's, or - a push-pull pair's rear engine with rows of its own - that one's (_cage_parts.js REAR)
+  const lookOf = u => u.look && PTU.unitOwns(P, u.look) ? u.look : u.unit || 0;
   const shell = (P, u0, own) => {
+  const inOne = joined && (!own || !!u0.tandemRear);   // (the joined nacelle is that pair's own: another engine keeps its tail cone)
   LIVE_P = P;
   const station = u0.face;
   // SIZE from the cap, SHAPE from the first dense slice behind it (a
@@ -135127,8 +135261,8 @@ function cowlPlace(ctx, again) {
   // not end at z = 0 at all — it carries on aft — so a folded edge there
   // would be a rolled hem in the middle of a continuous surface, and the
   // skin's aft row would stand off the cone by the lip's own lap.
-  if (joined && CW.P.inletOn) CW.P.inletOn = 0;   // (no tail cone, so no inlet in one: nothing opens to the air there)
-  const nacelle = station.synthetic && (joined || Math.round(CW.P.aftMode) === 1);
+  if (inOne && CW.P.inletOn) CW.P.inletOn = 0;   // (no tail cone, so no inlet in one: nothing opens to the air there)
+  const nacelle = station.synthetic && (inOne || Math.round(CW.P.aftMode) === 1);
   // HULL-B34: A FIN NACELLE CROSSES ITS FIN - its tail cone runs from the engine's face back past the fin's trailing
   // edge at that height (0.25 beyond), whatever the row says
   if (nacelle && face.fin && isFinite(face.fin.zTE)) CW.P.tailLen = Math.max(0.4, face.z - face.fin.zTE + 0.25);
@@ -135247,7 +135381,7 @@ function cowlPlace(ctx, again) {
   // THE NACELLE TAIL CONE (2026-09-04): on a face that is not the body's,
   // `aftMode` 1 closes the shell on the bench's own tail cone — the pylon
   // scenery off, the cone in the cowl's skin
-  if (station.synthetic && !joined && Math.round(CW.P.aftMode) === 1) {
+  if (station.synthetic && !inOne && Math.round(CW.P.aftMode) === 1) {
     CW.P.pylon = 0;
     CW.buildAft(cowl, M);
   }
@@ -135259,12 +135393,12 @@ function cowlPlace(ctx, again) {
   // both put a grey blob between the cage's nose and the cowl. Same move the
   // gear layer makes with `stubAirframe`: the stub exists so the module can be
   // developed alone, and integration is exactly the moment it goes away.
-  return { cowl, M, aps, open, face, mode, forEng, markScoop, XRAY, ring: joined && CW.fireRing ? CW.fireRing(96) : null };
+  return { cowl, M, aps, open, face, mode, forEng, markScoop, XRAY, ring: inOne && CW.fireRing ? CW.fireRing(96) : null };
   };
   const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
   const ownShells = {};
   for (const u of units) {
-    const i = u.unit || 0;
+    const i = lookOf(u);
     if (!i || i in ownShells || !PTU.unitOwns(P, i)) continue;
     const PU = PTU.unitP(P, i, over);
     if (!+PU.cowlOn) { ownShells[i] = null; continue; }      // (its own look, and no cowl in it)
@@ -135306,10 +135440,10 @@ function cowlPlace(ctx, again) {
   units.forEach((u, k) => {
     const f = u.face;
     // E1: a unit with its own look wears its own shell (the pair's second side a clone of it), or none if its cowl is off
-    const own = u.unit && u.unit in ownShells ? ownShells[u.unit] : undefined;
+    const lk = lookOf(u), own = lk && lk in ownShells ? ownShells[lk] : undefined;
     if (own === null || (lone && !own)) { unitK.push({ aft: !!u.aft, k: 1, bare: 1 }); return; }
     const c = own ? (own.used ? own.cowl.clone() : own.cowl) : k === 0 ? cowl : cowl.clone();
-    if (own) { own.used = 1; c.name = 'edCowlU' + u.unit; }      // (named: a click on it, and its highlight, are that engine's)
+    if (own) { own.used = 1; c.name = 'edCowlU' + lk; }      // (named: a click on it, and its highlight, are that engine's)
     shells.push(c); unitK.push(Object.assign({ aft: !!u.aft, k: 1 }, own && own.open ? { own: own.open } : {}));
     // ENGINE-COOLING 3 (the user 12 Nov: "this pusher-puller inline should allow for a scoop on the aft engine as
     // well"): the aft cowl is the nose cowl turned round, so a scoop facing the flight on the nose faces the rear
@@ -135361,7 +135495,7 @@ function cowlPlace(ctx, again) {
     // (E1) the joining nacelle, in the front unit's frame: its firewall outline carried to the rear shell's, which stands
     // turned round (x mirrored: the same azimuth from the other side)
     if (joined && k === 0 && ring) {
-      const rs = (rearU.unit && ownShells[rearU.unit]) ? ownShells[rearU.unit].ring : ring, R = rearU.face;
+      const rs = (ownShells[lookOf(rearU)] || {}).ring || ring, R = rearU.face;
       const zB = (R.z - (R.seat || 0) - ((R.synthetic ? (P.cowlGap || 0) : 0))) - ug.position.z, yB = R.yc - f.yc, n = ring.length, rings = [];
       for (let i = 0; i <= 12; i++) {
         const t = i / 12, e = t * t * (3 - 2 * t);
@@ -160274,7 +160408,7 @@ function balanceCompute(job, core) {
   let cx = 0, cy = 0, mm = 0;
   for (const n of def.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; }
   return { kind: 'balance', cgX: sh.cgX, npX: sh.npX, staticMargin: sh.staticMargin,
-           cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, gearX, ms: Date.now() - t0,
+           cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, empty: sh.empty, gearX, ms: Date.now() - t0,
            cgMX: mm > 0 ? cx / mm : null, cgMY: mm > 0 ? cy / mm : null };
 }
 // ONE JOB IN FLIGHT (2026-09-11): a job is ~1 s in the worker and boot
@@ -160285,6 +160419,10 @@ let balSeq = 0, balSeen = 0, balErr = null, balBusy = false, balPending = false,
 function balanceApply(r) {
   if (!r || r.gearX == null) return;
   LAST_BAL = r;
+  // ENGUNITS E3: the header's weights follow every edit (app.js writes them as the flown aeroplane is built, so an engine added left
+  // them standing at the old ones until the next load)
+  for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
+    if (t && r.mass >= 5 && r.empty > 0) { const n = t.replace(/^[\d.]+ k?g all-up/, r.mass.toFixed(0) + ' kg all-up').replace(/[\d.]+ kg empty/, r.empty.toFixed(0) + ' kg empty'); if (n !== t) el.textContent = n; } }
   // G396: THE CG HANDSHAKE, LIVE. Publish the model-frame CG for the float
   // layer; when the floats are on and the CG has moved more than 2 cm from
   // what the step was placed off, build once more — the step follows the
@@ -163800,10 +163938,10 @@ function cageJoinSpec(P, M, T) {
       });
       // ENGUNITS E2: THE FREE LIST - an entry per engine the list's units DRAW, each on its own rows (Q: the unit's P, so
       // `one`'s rows below are read off it), at the station the engine layer measured for it (u.list: the unit it belongs
-      // to; a pair port first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
+      // to; a pair starboard first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
       // the spec's own stations
       const PTF = typeof window !== 'undefined' && window.CAGE_PARTS;
-      if (PTF && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
+      if (PTF && PTF.unitsFree && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
         const out = [], UL = PTF.engUnitsOf(P), hasNose = UL.some(u => u.kind === 'nose'), any = EU.length > 0;
         UL.forEach((u, i) => {
           const Q = PTF.unitP(P, i), mine = EU.filter(e => (e.list || 0) === i);
@@ -171455,7 +171593,7 @@ const unitScope = () => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.uni
 // (ENGUNITS E2: in a free list the placement rows are the selected engine's own, Engine 1's included)
 const unitFree = () => !!window.CAGE_PARTS && window.CAGE_PARTS.unitsFree(P);
 const unitPlaced = k => (UNIT > 0 || unitFree()) && !!window.CAGE_PARTS && window.CAGE_PARTS.UNIT_PLACE_SET.has(k);
-const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
+const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(window.CAGE_PARTS.unitBase(UNIT), k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
 const rowVal = k => { const r = rowKey(k); return P[r !== k && P[r] === undefined ? k : r]; };
 const rowP = () => (UNIT > 0 || unitFree() ? window.CAGE_PARTS.unitRowsP(P, UNIT) : P);
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
@@ -252543,7 +252681,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' }, sw: { on: 'avionicsOn', off: 'avionicsOff' } },
     { id: 'dimPedal', kind: 'step', ctl: null, label: 'pedal light', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyY' } },
     // HOTAS-FIX-1 (A0 3 Dec: "differential power on a twin (the DC-3's hand-taxi) can't be reached from a keyboard"):
-    // THE ENGINES' OWN LEVERS ON KEYS - engine 1 (left) 1 less / 2 more, engine 2 (right) 3 / 4, engines 3 and 4 on the
+    // THE ENGINES' OWN LEVERS ON KEYS - engine 1 (the left of a pair) 1 less / 2 more, engine 2 (the right) 3 / 4, engines 3 and 4 on the
     // numpad 2 / 3 and 8 / 9 (free in every layer: the head's keys, the radio's brackets, the dash's letters untouched).
     // A lever writes its engine only once a hand has touched it - the main throttle has every engine until then - and its
     // first key starts from where the main throttle is; a reset or a takeover gives the engines back (seed)
@@ -252884,7 +253022,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
                                           owner: null, last: {}, fired: false, edge: {}, ramp: 0, moved: false };
     let trim = 0, trimR = 0, trimA = 0;     // G2480: the rudder's and the aileron's (+ = right)
     let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15, flapMidI = 0;   // (HOTAS-2: flapMidI the MID detent)
-    let nEng = 1;
+    let nEng = 1, engNum = null, engSides = null;   // ENGUNITS E3: the side of every engine, on an aeroplane with side levers only (50_model_codec.js engSideLevers)
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
     let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
@@ -253140,6 +253278,13 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
+      // E3: ABOVE FOUR ENGINES engine 1's lever is the LEFT side's and engine 2's the RIGHT side's - the same keys, the same
+      // bindings, a player's own included; 3 and 4 move nothing there. The controls panel reads the names off ACTIONS
+      // (engNum: the number each engine is read by, a pair's left one first: 50_model_codec.js engNumbers. Lever 1 is the left engine's)
+      engNum = a && Array.isArray(a.engNum) ? a.engNum : null;
+      engSides = a && Array.isArray(a.engSides) ? a.engSides : null;
+      const SIDE_LABEL = { eng1: 'lever · left engines', eng2: 'lever · right engines', eng3: 'lever · (not on this aeroplane)', eng4: 'lever · (not on this aeroplane)' };
+      for (const q of ACTIONS) if (q.ctl === 'eng') { if (q.label0 == null) q.label0 = q.label; q.label = engSides ? SIDE_LABEL[q.id] : q.label0; }
       twLockable = !!(a && a.twLockable);
     }
 
@@ -253162,7 +253307,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
-      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { const e = c.eng && c.eng[BY_ID[id].idx]; S[id].owner = null; S[id].kb = clamp(fin(e && e.thr, 1), 0, 1); S[id].seeded = true; }   // HOTAS-FIX-1: the engines back to the main throttle (E2: each lever at the share the aeroplane has)
+      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { const e = engOf(c, id); S[id].owner = null; S[id].kb = clamp(fin(e && e.thr, 1), 0, 1); S[id].seeded = true; }   // HOTAS-FIX-1: the engines back to the main throttle (E2: each lever at the share the aeroplane has)
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
       abH = clamp(fin(c.airbrake, 0), 0, 1); // AIRBRAKES: the handle where the aeroplane has it
@@ -253177,7 +253322,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
         if (a.kind !== 'axis') { s.kb = 0; s.out = 0; continue; }
         if (a.shape === 'latch') {
           const v = a.ctl === 'thr' ? clamp(fin(c.thr, 0), 0, 1)
-                  : a.ctl === 'eng' ? clamp(fin(c.eng && c.eng[a.idx] && c.eng[a.idx].thr, 1), 0, 1) : a.lo;
+                  : a.ctl === 'eng' ? clamp(fin((engOf(c, a.id) || {}).thr, 1), 0, 1) : a.lo;
           s.kb = v; s.out = v;
         } else { s.kb = 0; s.out = 0; }
       }
@@ -253374,9 +253519,11 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       if ('dump' in ctl) ctl.dump = dumpH;   // WATER TANKS: a build without water has no dump key, and gets none
       if ('airbrake' in ctl) ctl.airbrake = abH;   // AIRBRAKES: a build without brakes has no handle, and gets none
       ctl.flap = clamp(fin(flapOut, 0), 0, 1);
+      // (the levers' record is made by the page as a lever is touched: app.js, engTouched below)
       if (Array.isArray(ctl.eng))
-        for (let i = 0; i < ctl.eng.length && i < 4; i++) {
-          const id = 'eng' + (i + 1);
+        for (let i = 0; i < ctl.eng.length; i++) {
+          const id = engLeverOf(i);
+          if (!id) continue;                              // E3: a centre engine among side levers, or no lever of its own
           const list = profile.bindings[id] || [];
           if (!list.length || !ctl.eng[i]) continue;      // inert unless bound
           if (!S[id].owner) continue;                     // HOTAS-FIX-1: ...and until a hand touches it (the main throttle has it)
@@ -253403,17 +253550,27 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
                t };
     };
     const bound = id => (profile.bindings[id] || []).slice();
+    // E3: the lever action of engine i (0 the first): its own up to the fourth; its side's above four; null = the main throttle's
+    function engLeverOf(i) { return engSides ? (engSides[i] < 0 ? 'eng1' : engSides[i] > 0 ? 'eng2' : null) : numOf(i) < 4 ? 'eng' + (numOf(i) + 1) : null; }
+    function numOf(i) { return engNum && engNum[i] != null ? engNum[i] : i; }
+    // ...and the engine's record a lever action starts from (a side's lever: its first engine)
+    function engOf(c, id) { if (!c || !Array.isArray(c.eng)) return null; for (let i = 0; i < c.eng.length; i++) if (engLeverOf(i) === id) return c.eng[i]; return null; }
+    // a side's lever let go: one of its engines was moved by itself (the levers on the screen, the engines menu)
+    function engRelease(id) { if (S[id]) { S[id].owner = null; S[id].seeded = true; } }
+    function engTouched() {
+      for (let i = 0; i < nEng; i++) { const id = engLeverOf(i); if (id && S[id] && S[id].owner && (profile.bindings[id] || []).length) return true; }
+      return false;
+    }
     const isBound = id => !!(profile.bindings[id] && profile.bindings[id].length);
     // ENGUNITS E2: a lever's WRITER. The default keys are no controller (the menu's sliders were grey for everybody);
     // and a hand on any engine's lever, so the page gives the aeroplane its levers (ctl.eng is null until then)
     const onDevice = id => (profile.bindings[id] || []).some(b => b.type !== 'keys' && b.type !== 'key');
-    const engTouched = () => ACTIONS.some(a => a.ctl === 'eng' && a.idx < nEng && S[a.id].owner);
 
     return {
       ACTIONS, PREF, VERSION,
       press, releaseAll, update, write, seed, aircraft,
       listen, cancelListen, listening: () => listening ? listening.id : null,
-      unbind, setBinding, bound, isBound, onDevice, engTouched, profile: () => JSON.parse(JSON.stringify(profile)),
+      unbind, setBinding, bound, isBound, onDevice, engTouched, engLeverOf, engRelease, sideLevers: () => !!engSides, profile: () => JSON.parse(JSON.stringify(profile)),
       setProfile, resetDefaults, hotasPreset, exportJSON, importJSON,
       devices, state, active: () => t - touchedAt < ACTIVE_FOR,
       flown: () => t - flownAt < 0.3,   // G3325: a flight control moved in the last 0.3 s (the takeover)
@@ -256138,7 +256295,7 @@ function editorInit(api) {
   // until the units get their own (E1); a section says where its rows are meanwhile.
   window.CAGE_ENGUNIT_PANEL = {
     panel(p) {
-      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], i = p ? p.unit || 0 : -1, u = units[i];
+      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], i = p ? p.unit || 0 : -1, rear = !!(p && p.rear), u = units[rear ? PT.unitBase(i) : i];
       if (!u) return null;
       const KIND = { nose: 'nose', back: 'back (the aft bulkhead)', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
                      wing: 'wing', fin: 'fin' };
@@ -256158,7 +256315,8 @@ function editorInit(api) {
       const MIR = { 0: 'simple', 1: 'mirror (one each side)' }, STK = { pull: 'puller', push: 'pusher', both: 'both (push-pull, in line)' };
       const per = Math.max(1, Math.round(+u.count || 1));
       const one = PT.partByKey.engine ? PT.partByKey.engine.name.split(' · ')[0] : 'Engine 1';
-      const S = [
+      // (a push-pull pair's rear engine: what it wears is all that can be its own)
+      const S = rear ? [['what the rear ' + (PT.unitEngines(u) > 2 ? 'engines wear' : 'engine wears'), null]] : [
         ['mounting point', pickOf('edUnitKind', kinds(), u.kind,
           v => edit(() => PT.unitSet(P, i, 'kind', v, E(), pod), i))],
         ['simple or mirror', mir.length > 1 ? pickOf('edUnitMirror', [['0', MIR[0]], ['1', MIR[1]]], u.mirror ? '1' : '0', v => edit(() => PT.unitSet(P, i, 'mirror', v === '1', E(), pod), i)) : MIR[u.mirror ? 1 : 0]],
@@ -256175,7 +256333,7 @@ function editorInit(api) {
       document.querySelectorAll('.edUnitPanel[data-unit="' + i + '"]').forEach(e => e.remove());   // (the one drawn before, parked: never shown again)
       S.forEach(([h, v], n) => {
         const hd = document.createElement('div'); hd.className = 'edUnitH';
-        hd.textContent = (n + 1) + ' · ' + h;
+        hd.textContent = (rear ? '' : (n + 1) + ' · ') + h;
         hd.style.cssText = 'opacity:.6;font-size:.85em;margin:.6em 0 .15em;text-transform:lowercase';
         const vl = document.createElement('div'); vl.className = 'edUnitV';
         if (v && v.nodeType) vl.appendChild(v);
@@ -256185,9 +256343,9 @@ function editorInit(api) {
           // ENGUNITS E1: ITS OWN COWL, OR ENGINE 1'S. "Its own" starts from the cowl it wears now (PT.unitOwn), then every
           // cowl row below is this engine's; back to the same drops them. Engine 1 bare: the same is none, its own starts with
           // the cowl on (the rows Engine 1's would have)
-          const own = PT.unitOwns(P, p.unit), off = !+P.cowlOn;
+          const own = PT.unitOwns(P, p.unit), off = !+(rear ? PT.unitP(P, PT.unitBase(i)) : P).cowlOn, as = rear ? 'the front one' : one;
           const pick = document.createElement('select'); pick.id = 'edUnitOwn'; pick.style.width = '100%';
-          [['0', off ? 'no cowl, as ' + one : 'the same cowl as ' + one], ['1', 'its own cowl']].forEach(([val, t]) => {
+          [['0', off ? 'no cowl, as ' + as : 'the same cowl as ' + as], ['1', 'its own cowl']].forEach(([val, t]) => {
             const o = document.createElement('option'); o.value = val; o.textContent = t; pick.appendChild(o); });
           pick.value = own ? '1' : '0';
           pick.onchange = () => { touched = true; PT.unitOwn(P, p.unit, pick.value === '1');
@@ -256209,6 +256367,7 @@ function editorInit(api) {
         }
         box.append(hd, vl);
       });
+      if (rear) return box;
       // ADD / DUPLICATE / REMOVE (the user: "Add engine" appends a unit with default rows; Remove and Duplicate act on the
       // selected one). What could not be done is said under them
       const row = document.createElement('div'); row.className = 'edUnitAct'; row.style.cssText = 'display:flex;gap:.4em;margin-top:1em;flex-wrap:wrap';
@@ -256235,7 +256394,7 @@ function editorInit(api) {
     const sig = PT.refreshUnitParts(CU.P);
     if (!sig || !(PT.engineCount(CU.P) > 1)) return '';
     // ENGUNITS E1: ...and the look of the unit on screen, its own or Engine 1's, and what it wears
-    const p = PT.partByKey[sel], P = CU.P, u = p && p.unit ? PT.engUnitsOf(P)[p.unit] : null;
+    const p = PT.partByKey[sel], P = CU.P, u = p && p.unit ? PT.engUnitsOf(P)[PT.unitBase(p.unit)] : null;
     return sig + (u ? '|' + [PT.unitOwns(P, p.unit) ? 1 : 0, +P.cowlOn ? 1 : 0, PT.wearKind(PT.unitP(P, p.unit), u)].join() : '');
   };
   const unitSync = () => {                 // true = the panel was drawn again (and the caller is done)
@@ -256433,7 +256592,7 @@ function editorInit(api) {
         // ENGUNITS E1: an engine unit with its own cowl, selected by itself, shows the cowl part's rows under its
         // sections - the same widgets, scoped to the unit (_cage_ui.js setUnit)
         // (ENGUNITS E2: its tuning rows first - the user's seventh section - then the look's)
-        if (p.unit && !many) emitPart(PT.unitTuning(p));
+        if (p.unit && !many && !p.rear) emitPart(PT.unitTuning(p));
         if (p.unit && !many && CU.unit === p.unit) emitPart(PT.unitPart(p));
         continue;
       }
@@ -258867,11 +259026,11 @@ function editorInit(api) {
   // Wings assembly carries the wing's own rows since 'Wing panels' merged
   // into it; without this an unnamed wing mesh would land on the struts)
   // ENGUNITS E1: a further engine's own meshes answer to ITS part: 'edEng#k' is the k-th drawn engine (CAGE_ENG.units[k].list,
-  // the unit it is), 'edCowlU<i>' the cowl unit i has for itself. null = Engine 1's, or the aeroplane's shared ones
+  // the unit it is), 'edCowlU<i>' the cowl unit i (i + REAR: a pair's rear engine) has for itself. null = Engine 1's, or the aeroplane's shared ones
   const unitPartOf = name => {
     const m = /^ed(?:Eng#|(CowlU))(\d+)$/.exec(name || ''), E = window.CAGE_ENG;
     const i = !m ? 0 : m[1] ? +m[2] : ((E && E.units && E.units[+m[2]]) || {}).list || 0;
-    return i > 0 && PT.partByKey['engine#' + (i + 1)] ? 'engine#' + (i + 1) : null;
+    return i > 0 && PT.partByKey[PT.unitPartKey(i)] ? PT.unitPartKey(i) : null;
   };
   const layerDefault = key => {
     for (const p of PT.CAGE_PARTS)
@@ -261523,6 +261682,7 @@ function make(THREE) {
   CK.bind = (model, data, sim, spec, opts) => {
     CK.model = model; CK.sim = sim; CK.t = 0;
     opts = opts || {};
+    CK.engNum = opts.engNum || null;               // ENGUNITS E3: the engine each of the selector's positions is (engNumbers)
     const L = (data && data.lights) || {};
     CK.lightOn = L.on !== false;
     // G2808 (W7): the beacon flashes at the rate the design turns its mirror (the shed's li_beaconRpm), 45 rpm unset
@@ -261533,6 +261693,7 @@ function make(THREE) {
     CK.sw.sw_master = 1; CK.sw.sw_alt = 1; CK.key = 'both'; CK.sw.key = 3;
     // G318: the avionics master on, the fuel selector on BOTH, the brake off
     CK.sw.sw_avionics = 1; CK.sw.fuel = 3; CK.park = false;
+    CK.sw.engSel = 0;                              // ENGUNITS E3: the engine dials on engine 1
     // G2814: each GPS display's power button ON in flight (in the shed the panel stands OFF: the button out)
     CK.sw.sw_gps = 1; CK.sw.sw_gps2 = 1;
     // the registration on the dash's blank tape, from the spec
@@ -261603,7 +261764,7 @@ function make(THREE) {
     if (!model || !model.gauges || !THREE.SphereGeometry) return;
     const padMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad');  // pre-ok: colorWrite false
     for (const g of model.gauges) {
-      if (!/^(switch|knob|key|flap|ski|gpskey|gear)$/.test(g.c.law) || !g.obj.add) continue;
+      if (!/^(switch|knob|key|engSel|flap|ski|gpskey|gear)$/.test(g.c.law) || !g.obj.add) continue;
       const pad = new THREE.Mesh(new THREE.SphereGeometry(g.c.padR || (g.c.law === 'key' ? 0.022 : g.c.law === 'flap' || g.c.law === 'ski' ? 0.024 : 0.016), 8, 6), padMat);
       if (g.c.law === 'flap' || g.c.law === 'ski') pad.position.set(0, -0.012, -0.030);   // G335: on the knob, not the buried pivot (SKIS: the selector's too)
       // GEAR-LEVER: on the wheel-shaped knob as drawn (the selector down: 70 mm out from a pivot 30 mm in the dash, turned
@@ -261803,21 +261964,23 @@ function make(THREE) {
     // the compass's heading, north -z (AVIONICS-PFD-LAND 7 Nov: the nav angle, 0 = +x, plus 90 - the strips' numbers, the
     // PFD's heading arc, the HUD and the flight recorder; the DG and compass cards read the nav angle raw, 90 deg off them)
     raw.hdg = (navDeg(o.hdg || 0) + 90) % 360;
-    raw.rpmEng = (o.rpmEng && o.rpmEng[0]) || 0;
+    // ENGUNITS E3: the engine dials read the selector's engine (the switch row's engSel, above four engines only; else engine 1)
+    const kE = sim.eng && sim.eng.length > 4 ? clamp(Math.round(+CK.sw.engSel || 0), 0, sim.eng.length - 1) : 0, iE = sim.eng && sim.eng.length > 4 && CK.engNum && CK.engNum[kE] != null ? CK.engNum[kE] : kE, EG = iE ? sim.eng[iE] : E;
+    raw.rpmEng = (o.rpmEng && o.rpmEng[iE]) || 0;
     raw.nz = o.nz != null ? o.nz : 1; raw.nzMax = o.nzMax != null ? o.nzMax : 1; raw.nzMin = o.nzMin != null ? o.nzMin : 1;
-    raw.oilP = E.running ? 62 * PSI * Math.min(1, 0.5 + 0.5 * raw.rpmEng / 2000) : 0;
+    raw.oilP = EG.running ? 62 * PSI * Math.min(1, 0.5 + 0.5 * raw.rpmEng / 2000) : 0;
     // ENGINE-COOLING: the oil temperature from the cooling air (display only: nothing flies differently for it yet - the
     // power pull-back over the red line waits for the user's ruling on the proposed cooling rows). The needle's own lag
     // (LAG.oilT) is the oil's warming; an unmeasured cowl reads the 82 C it always did
     let oilNow = 82;
-    if (E.running && CK.coolS && sim.probeAir) {
+    if (EG.running && CK.coolS && sim.probeAir) {
       try {
         const A = sim.probeAir();
         const G = genCoolOilC(CK.coolS, { air: A.air, h: A.h, pFrac: Math.max(0.1, +(sim.ctl && sim.ctl.thr) || 0), Veas: ias, ground: ias < 15 });
         if (G && isFinite(G.oilC)) oilNow = G.oilC;
       } catch (e) {}
     }
-    raw.oilT = E.running ? oilNow : Math.max(15, (CK.readings.oilT || 15));
+    raw.oilT = EG.running ? oilNow : Math.max(15, (CK.readings.oilT || 15));
     // THE FUEL / CHARGE GAUGE (A3): the fraction of the DESIGN capacity
     // aboard - a pack's state of charge (`soc`; `frac` stays 1 on a battery
     // build, which is why a charge gauge reading it sat on F for ever), a
@@ -261983,6 +262146,7 @@ function make(THREE) {
         case 'switch': { const v = +CK.sw[drv] || 0; a1 = (c.k != null ? c.k : 0.42) * (v > 0.5 ? 1 : -1); break; }   // G371: k 0 = a push-pull
         case 'knob': { const v = clamp(+CK.sw[drv] || 0, 0, 1); a1 = (-135 + 270 * v) * D2R; break; }
         case 'key': { a1 = (c.k || Math.PI / 6) * clamp(+CK.sw.key || 0, 0, 4); break; }
+        case 'engSel': { a1 = -135 * D2R + (c.k || 0) * Math.max(0, Math.round(+CK.sw.engSel || 0)); break; }   // E3: engine 1 at the left end
         // G335: the dash flap switch follows the flap COMMAND (the linkage's
         // own number on ctl — the AP's or the hand's)
         case 'flap': { const sm = CK.sim; a1 = (c.k || 0.75) * clamp(sm && sm.ctl ? +sm.ctl.flap || 0 : 0, 0, 1); break; }
@@ -262089,6 +262253,7 @@ function make(THREE) {
     }
     return null;
   };
+  const engSelN = c => Math.max(1, Math.round(270 * D2R / (c.k || 1)) + 1);   // E3: the selector's positions, off its step
   // returns true when it took the click
   CK.click = (g, button) => {
     if (!g || !g.c) return false;
@@ -262131,6 +262296,7 @@ function make(THREE) {
       did = true;
     }
     else if (c.law === 'knob') { const v = +CK.sw[drv] || 0; CK.sw[drv] = button === 2 ? (v <= 0 ? 1 : Math.max(0, v - 0.25)) : (v >= 1 ? 0 : Math.min(1, v + 0.25)); CK.handSw[drv] = true; did = true; }
+    else if (c.law === 'engSel') { const n = engSelN(c); CK.sw.engSel = (Math.round(+CK.sw.engSel || 0) + (button === 2 ? n - 1 : 1)) % n; did = true; }   // E3
     else if (c.law === 'key') {
       let i = clamp(Math.round(+CK.sw.key || 0), 0, 4);
       // G442.1: a pack's POWER key has two positions - OFF, and ON over the
@@ -262166,6 +262332,7 @@ function make(THREE) {
       CK.grab = { g, y0: y, v0, moved: false };
       return true;
     }
+    if (g.c.law === 'engSel') { CK.grab = { g, y0: y, v0: Math.round(+CK.sw.engSel || 0), moved: false }; return true; }   // E3
     if (!/^(knob|key)$/.test(g.c.law)) return false;
     CK.grab = { g, y0: y, v0: g.c.law === 'key' ? clamp(Math.round(+CK.sw.key || 0), 0, 4) : (+CK.sw[g.c.drive] || 0), moved: false };
     return true;
@@ -262196,6 +262363,7 @@ function make(THREE) {
         for (let k = st.flapI; k > want; k--) I6.fire('flapUp');
       }
     }
+    else if (G.g.c.law === 'engSel') CK.sw.engSel = clamp(Math.round(G.v0 + dy / 28), 0, engSelN(G.g.c) - 1);   // E3
     else if (G.g.c.law === 'knob') { CK.sw[G.g.c.drive] = clamp(G.v0 + dy * 0.005, 0, 1); CK.glow(0); }
     else {
       let st = clamp(Math.round(G.v0 + dy / 28), 0, 4);
@@ -263753,7 +263921,7 @@ const ROLLANIM = (() => {
     const P_ = def.params, reg = typeof POWERPLANTS !== 'undefined' ? POWERPLANTS : {}, PP = reg[P_.powerplant] || {};
     const EN = P_.engine || PP.engine, PR = P_.prop || PP.prop;
     if (!EN || !(EN.rpm > 0) || !PR || P_.nEngines === 0) return Object.assign(none, { why: 'no engine' });
-    const n = Math.min(4, sim.eng.length, P_.nEngines || sim.eng.length);
+    const n = Math.min(sim.eng.length, P_.nEngines || sim.eng.length), nWave = Math.min(4, n);   // ENGUNITS E3: any number - the first four one after the other, the rest each with one of them
     const fam = EN.family || 'four', kind = fam === 'electric' ? 2 : fam === 'turbine' ? 1 : 0;
     let starter = true;
     try { if (typeof genSystemsResolve === 'function' && def.spec) { const f = genSystemsResolve(def.spec); if (f && f.starter === false) starter = false; } } catch (e) {}
@@ -263768,11 +263936,11 @@ const ROLLANIM = (() => {
       try { cfg = ESN && def.spec ? ESN.engineSoundConfig(def.spec, k, reg) : null; } catch (e) { cfg = null; }
       const pist = !!(cfg && cfg.piston);
       const crank = method === 'starter' ? S.crankS : 0;
-      const last = k === n - 1;
-      engines.push({ k, kind: ['piston', 'turbine', 'electric'][kind], method, tGo: t, tCatch: t + crank,
+      const last = k === nWave - 1, tk = k < 4 ? t : engines[k % 4].tGo;
+      engines.push({ k, kind: ['piston', 'turbine', 'electric'][kind], method, tGo: tk, tCatch: tk + crank,
         crankRpm: pist && cfg.crankRpm > 0 ? cfg.crankRpm : 250, idleEng: pist && cfg.idleRpm > 0 ? cfg.idleRpm : nIdle * gear,
         cpr: pist && cfg.firingPerRev > 0 ? cfg.firingPerRev : 2, gear, nIdle, nFull });
-      t += crank + (kind === 2 ? S.spinS : last ? S.catchCheck : S.catchNext);
+      if (k < 4) t += crank + (kind === 2 ? S.spinS : last ? S.catchCheck : S.catchNext);
     }
     return { T: t, n, engines, EN, PR, kind, method, gear, nIdle, nFull, starter, why: '' };
   }
@@ -264607,6 +264775,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ROLLANIM;
 var AUDIO_PARAMS = (function () {
   'use strict';
   const AP_MAX_ENG = 4;
+  // ENGUNITS E3: FOUR VOICES, THE NEAREST FOUR ENGINES. The block keeps its four engine slots; out.slot[i] is the engine slot i
+  // carries: itself on up to four engines (never moved: the block is as it was), the nearest four to the listener above. An
+  // engine outside takes the farthest slot's place only when it is clearly nearer (AP_SLOT_K on the squared distance, about a
+  // sixth nearer), one a look, AP_SLOT_HZ looks a second: two equal engines never trade places
+  const AP_SLOT_K = 0.7, AP_SLOT_HZ = 4;
+  function nearestSlots(slot, d2, n, all) {
+    for (let g = all ? n : 1; g > 0; g--) {
+      let far = 0, near = -1;
+      for (let k = 1; k < slot.length; k++) if (d2[slot[k]] > d2[slot[far]]) far = k;
+      for (let e = 0; e < n; e++) { let held = false; for (let k = 0; k < slot.length; k++) if (slot[k] === e) held = true;
+        if (!held && (near < 0 || d2[e] < d2[near])) near = e; }
+      if (near < 0 || !(d2[near] < AP_SLOT_K * d2[slot[far]])) return;
+      slot[far] = near;
+    }
+  }
   const AP_CONTACT_HZ = 30;
   const AP_AGL_HZ = 2;   // G1672: two terrain samples twice a second (a sample returns a boxed double: rare on purpose)
   // the scalars, in block order (append only: a source may hold an index)
@@ -264663,6 +264846,7 @@ var AUDIO_PARAMS = (function () {
     // clk[1]: the seconds since the height above ground was last read (G1672)
     // dmgS: the worker's last 'yields:dents' string read (G1740: parsed only when it changes)
     const out = { block, I, s: block.subarray(0, NS), def: null, nE: 0, clk: new Float64Array(2), dmgS: null,
+                  slot: Int32Array.of(0, 1, 2, 3), nAll: 0, engNode: null, engD2: null, slotClk: new Float64Array(1),   // E3
                   // the stall's per-def constants: clean, landing-flap, the landing notch, the polar's dAStall (G1630)
                   stall: new Float64Array(4) };
     AP_ENGINE.forEach((k, j) => { out[k] = block.subarray(NS + j * AP_MAX_ENG, NS + (j + 1) * AP_MAX_ENG); });
@@ -264696,6 +264880,15 @@ var AUDIO_PARAMS = (function () {
     const ses = Array.isArray(spec.engines) ? spec.engines : [];
     const nE = Math.max(0, Math.min(AP_MAX_ENG, (def && def.params && def.params.nEngines) || (ses.length || 1)));
     const fam = EN.family || 'four';
+    // E3: every slot its own engine again; above four, a node of each engine's mount to measure from
+    const nAll = Math.max(nE, (def && def.params && def.params.nEngines) || ses.length || 1), RF = (def && def.refs) || {};
+    for (let i = 0; i < AP_MAX_ENG; i++) out.slot[i] = i;
+    out.nAll = nAll; out.engNode = null; out.slotClk[0] = -1;
+    if (nAll > AP_MAX_ENG && Array.isArray(RF.engine) && Array.isArray(RF.engineOf)) {
+      const nd = new Int32Array(nAll).fill(-1);
+      for (let j = 0; j < RF.engine.length; j++) { const e = RF.engineOf[j] | 0; if (e < nAll && nd[e] < 0) nd[e] = RF.engine[j]; }
+      if (nd.indexOf(-1) < 0) { out.engNode = nd; out.engD2 = new Float64Array(nAll); }
+    }
     for (let i = 0; i < AP_MAX_ENG; i++) {
       if (i >= nE) { for (const k of AP_ENGINE) out[k][i] = 0; continue; }
       const se = ses[i] || ses[0] || null, sd = (se && se.sound) || null;
@@ -264725,6 +264918,17 @@ var AUDIO_PARAMS = (function () {
   }
 
   const num = (x, d) => (typeof x === 'number' && x === x ? x : d);
+  // E3: the slots' look (above four engines only; the first after a new aeroplane settles them all)
+  function pickSlots(sim, cam, out, dt) {
+    const c = out.slotClk, first = c[0] < 0;
+    if (!first) { c[0] += num(dt, 0); if (c[0] < 1 / AP_SLOT_HZ) return; }
+    const p = sim && sim.p, lp = cam && cam.p;
+    if (!p || !cam || cam.inGarage) return;
+    c[0] = 0;
+    const x = lp ? +lp[0] : num(cam.x, 0), y = lp ? +lp[1] : num(cam.y, 0), z = lp ? +lp[2] : num(cam.z, 0), nd = out.engNode, d = out.engD2;
+    for (let e = 0; e < nd.length; e++) { const j = nd[e] * 3, dx = p[j] - x, dy = p[j + 1] - y, dz = p[j + 2] - z; d[e] = dx * dx + dy * dy + dz * dz; }
+    nearestSlots(out.slot, d, nd.length, first);
+  }
   function surfAt(world, sim, node) {
     if (node < 0 || !world || typeof world.surface !== 'function' || !sim.p) return -1;
     // whole metres (int32: passed as small integers - a double argument to a call is a fresh box), finer than a surface
@@ -264763,20 +264967,22 @@ var AUDIO_PARAMS = (function () {
     s[I.aStall] = st[0] <= 0 ? 0 : st[2] > 0 ? st[0] + (st[1] - st[0]) * Math.min(1, fl / st[2]) : st[0] - st[3] * fl;
     // the engines: the solver's own numbers, then the voices' frequencies off them
     const rpmA = o.rpm, rpmEA = o.rpmEng, TP = o.thrustPer, E = sim && sim.eng, L = ctl.eng, V = s[I.V];
+    if (out.engNode) pickSlots(sim, cam, out, dt);
     for (let i = 0; i < nE; i++) {
+      const n = out.slot[i];   // (E3: the engine this slot carries - i itself on up to four)
       // array reads with a unary plus (see thrustPer below): a hole reads NaN, never a boxed undefined
-      const rp0 = rpmA ? +rpmA[i] : 0, rp = rp0 === rp0 ? rp0 : 0;
-      const re0 = rpmEA ? +rpmEA[i] : rp * out.gear[i], re = re0 === re0 ? re0 : rp * out.gear[i];
+      const rp0 = rpmA ? +rpmA[n] : 0, rp = rp0 === rp0 ? rp0 : 0;
+      const re0 = rpmEA ? +rpmEA[n] : rp * out.gear[i], re = re0 === re0 ? re0 : rp * out.gear[i];
       out.rpm[i] = rp; out.rpmEng[i] = re;
-      const le = L && L[i];
+      const le = L && L[n];
       out.thr[i] = Math.max(0, Math.min(1, thr * (le ? (le.on ? +le.thr : 0) : 1)));
-      const e = E && E[i];
+      const e = E && E[n];
       out.running[i] = e ? (e.running ? 1 : 0) : 1;
       out.crank[i] = e ? num(e.crank, 0) : 0;
       out.key[i] = e && AP_KEY[e.key] != null ? AP_KEY[e.key] : AP_KEY.both;
       // (+x: the solver's thrustPer is a HOLEY double array - `Ti.length = nE` - and a plain read merges with
       // undefined, which boxes; the unary plus keeps the load a float64, a hole reading NaN -> 0)
-      const tp = TP ? +TP[i] : 0;
+      const tp = TP ? +TP[n] : 0;
       out.thrustPer[i] = tp === tp ? tp : 0;
       out.fireHz[i] = re / 60 * (out.twoStroke[i] ? out.cyl[i] : out.cyl[i] / 2);
       out.bpfHz[i] = rp / 60 * out.blades[i];
@@ -264837,7 +265043,7 @@ var AUDIO_PARAMS = (function () {
     return out;
   }
 
-  return { audioParams, audioParamsBlock, audioResolve, AP_SCALARS, AP_ENGINE, AP_MAX_ENG, AP_CAM, AP_KEY, AP_FAMILY,
+  return { audioParams, audioParamsBlock, audioResolve, AP_SCALARS, AP_ENGINE, AP_MAX_ENG, nearestSlots, AP_CAM, AP_KEY, AP_FAMILY,
            AP_FALLBACK, AP_CONTACT_HZ, AP_AGL_HZ, I };
 })();
 if (typeof window !== 'undefined') window.AUDIO_PARAMS = AUDIO_PARAMS;
@@ -265951,7 +266157,7 @@ if (typeof module !== 'undefined' && module.exports) {
     def = P.def;
     const ES = W.ENGINE_SOUND, spec = def && def.spec;
     if (!ES || !spec || !ready) return;
-    const kN = ES.engineSoundCountGain(ES.engineSoundPistonCount(spec));   // N engines: each -10 log10(N) dB (SND-ENGINE-2)
+    const kN = ES.engineSoundCountGain(Math.min(MAX, ES.engineSoundPistonCount(spec)));   // N engines: each -10 log10(N) dB (SND-ENGINE-2)
     for (let i = 0; i < Math.min(MAX, P.nE); i++) {
       let cfg;
       try { cfg = ES.engineSoundConfig(spec, i); } catch (e) { console.warn('flyDiy audio: engine ' + i + ' has no voice', e); continue; }
@@ -269562,6 +269768,7 @@ var AUDIO_SPACE = (function () {
 
   let G = null;                               // the graph on the current context
   let def = null, cab = null, refD = 12, sideDone = 0, exits = 0;
+  let engLists = null; const slotWas = new Int32Array(4);   // E3: the engine each of the four groups stands at
   const grpNodes = new Array(NG).fill(null);  // per group: Int32Array of the solver's node indices
   let noseN = null, tailN = null;
   // the frame's typed state
@@ -269726,15 +269933,17 @@ var AUDIO_SPACE = (function () {
     const R = (d && d.refs) || {}, P = (d && d.params) || {};
     const avgOf = a => (a && a.length ? Int32Array.from(a.filter(x => x >= 0)) : null);
     noseN = avgOf(R.noseFrame); tailN = avgOf(R.tailMid);
-    const nE = Math.max(0, Math.min(4, P.nEngines || 1));
-    for (let i = 0; i < 4; i++) {
+    const nAll = Math.max(0, P.nEngines || 1), nE = Math.min(4, nAll);
+    engLists = nAll > 4 ? [] : null;   // ENGUNITS E3: every engine's nodes, for the slots that change engine (audio_params.js)
+    for (let i = 0; i < Math.max(4, nAll); i++) {
       let list = null;
-      if (i < nE && R.engine && R.engine.length) {
+      if (i < nAll && R.engine && R.engine.length) {
         const eo = R.engineOf || R.engine.map(() => 0), sel = [];
         for (let j = 0; j < R.engine.length; j++) if ((eo[j] | 0) === i) sel.push(R.engine[j]);
         if (sel.length) list = Int32Array.from(sel);
       }
-      grpNodes[i] = list || (i < nE ? noseN : null);
+      if (engLists) engLists.push(list || noseN);
+      if (i < 4) { grpNodes[i] = list || (i < nE ? noseN : null); slotWas[i] = i; }
     }
     grpNodes[GAF] = avgOf(R.origin) || noseN;
     refD = Math.max(6, Math.min(20, +P.viewDist || 12));
@@ -269852,6 +270061,8 @@ var AUDIO_SPACE = (function () {
       FWD[0] = fx / fl; FWD[1] = fy / fl; FWD[2] = fz / fl;
       if (!sideDone && G) sides(p);
     }
+    // E3: a slot given to another engine: its group stands there now, its past forgotten (no doppler across the jump)
+    if (engLists && P && P.slot) for (let k = 0; k < 4; k++) if (P.slot[k] !== slotWas[k]) { slotWas[k] = P.slot[k]; grpNodes[k] = engLists[slotWas[k]] || noseN; SC.ringReset(rings[k]); }
     let lagT = 0, haveMain = 0;
     for (let gi = 0; gi < NG; gi++) {
       const gr = G.groups[gi], list = grpNodes[gi];
@@ -281703,7 +281914,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
         // applySkinVis
         cover: data.cover || null,
         nodeBody: new Float32Array(curDef.nodes.length * 3),
-        surfaces: data.surfaces, link: makeLinkage(LINK_TAU) });
+        surfaces: data.surfaces, link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });
       if (texs.paint) m.texImg = texs.paint.image;
       return m;
     }
@@ -282041,7 +282252,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
                         surfaces: data.surfaces,
-                        link: makeLinkage(LINK_TAU) });  // visual linkage lag (SKIN-PROC)
+                        link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });  // visual linkage lag (SKIN-PROC)
     // G266.1: THE TAIL GAP — the drawn stab (the snapshot's tailRef, in the
     // vertex frame) against the frame's stab nodes, both in the rest body
     // frame: what poseModel draws minus what the solver flies. Posted on
@@ -286726,7 +286937,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, engNum: engNumbers(def.params.engines, def.params.nEngines || 1), engSides: engSideLevers(def.params.engines), twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -286790,7 +287001,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
         const fromA = typeof aeroById === 'function' && fromId ? aeroById(fromId) : null;
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
-                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key });
+                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key, engNum: engNumbers(def.params.engines, def.params.nEngines || 1) });
         // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
         //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
         try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
@@ -296595,6 +296806,52 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   // Called from hud() (every 0.1 s, 10 Hz); every live mark moves by its transform alone and a text or a class is
   // written only when it changes - no layout, no new render pass. Graphics > interface > controls strip hides it.
   const CS = { el: null, E: null, k: {}, trail: [], ap: null };
+  // ENGUNITS E3: AN ENGINE'S OWN LEVER, one door for the engines menu and the levers on the screen. Read and written LIVE: the
+  // physics worker's snapshot may put another array there. A key's lever is the same lever (INP's), and above four engines,
+  // where the keys move a whole side, one engine moved by itself lets that side's lever go
+  const engN = () => (def && def.params && def.params.nEngines) || 1;
+  const engRecord = () => { if (!Array.isArray(sim.ctl.eng) || sim.ctl.eng.length !== engN()) sim.ctl.eng = Array.from({ length: engN() }, () => ({ on: 1, thr: 1 })); };
+  const engLever = i => (sim.ctl.eng && sim.ctl.eng[i]) || { on: 1, thr: 1 };
+  const engLeverSet = (i, v) => { engRecord(); sim.ctl.eng[i].thr = v;
+    const id = INP && INP.engLeverOf(i);
+    if (id && !INP.onDevice(id)) { if (INP.sideLevers()) INP.engRelease(id); else INP.setAxis(id, v); } };
+  // (model +z is PORT - G209, the wing-tip lights)
+  const engSideName = (i, pre) => { const e = (def.params.engines || [])[i], s = (e && e.side) || 0; return s < 0 ? pre + 'right' : s > 0 ? pre + 'left' : ''; };
+  // THE ENGINES' LEVERS ON THE SCREEN (the user, 15 Dec, E3: "all UI available"): on the controls strip of an aeroplane with
+  // more than one engine, a small lever an engine, from the left. The line is the lever, the fill the power it gives (the
+  // throttle times it). Dragged by the mouse or a finger as the aeroplane flies, the autopilot's too; a double click = full
+  function csEngines(E, c, put) {
+    const n = engN(), on = n > 1 && n <= 20, box = E.eng;
+    if (!box) return;
+    if (box.hidden === on) box.hidden = !on;
+    if (!on) return;
+    if (CS.engDef !== def) {
+      CS.engDef = def; for (const k in CS.k) if (/^eng[FM]/.test(k)) delete CS.k[k]; box.textContent = ''; CS.lev = [];
+      box.classList.toggle('many', n > 6);
+      for (const i of engNumbers(def.params.engines, n)) {
+        const d = document.createElement('div'), id = INP && INP.engLeverOf(i), held = !!(id && INP.onDevice(id)), num = engNumbers(def.params.engines, n)[i] + 1;
+        d.className = 'csLev' + (held ? ' held' : ''); d.dataset.eng = i;
+        d.title = 'engine ' + num + engSideName(i, ', ') + (held ? ': its lever is on your controller' : ': drag its lever; a double click puts it back to full');
+        d.innerHTML = '<div class="csBar"><b></b><i class="csMark"></i></div><span class="csLab">' + num + '</span>';
+        const bar = d.firstChild;
+        const to = e => { const r = bar.getBoundingClientRect(); engLeverSet(i, Math.max(0, Math.min(1, Math.round(50 * (r.bottom - e.clientY) / r.height) / 50))); ctlStrip(); };
+        let held1 = false;                             // (a finger a lever: two can move at once)
+        if (!held) {
+          d.onpointerdown = e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); try { d.setPointerCapture(e.pointerId); } catch (x) {} held1 = true; to(e); };
+          d.onpointermove = e => { if (held1) to(e); };
+          d.onpointerup = d.onpointercancel = () => { held1 = false; };
+          d.ondblclick = e => { e.stopPropagation(); engLeverSet(i, 1); ctlStrip(); };
+        }
+        box.appendChild(d); CS.lev.push({ i, fill: bar.children[0], mark: bar.children[1] });
+      }
+    }
+    const th = Math.max(0, Math.min(1, +c.thr || 0));
+    for (const L of CS.lev) {
+      const e = engLever(L.i), v = Math.max(0, Math.min(1, +e.thr || 0));
+      put('engF' + L.i, L.fill, 'scaleY(' + (e.on ? th * v : 0).toFixed(3) + ')');
+      put('engM' + L.i, L.mark, 'translateY(' + (-58 * v).toFixed(1) + 'px)');
+    }
+  }
   function ctlStrip() {
     const el = CS.el || (CS.el = $('ctlStrip'));
     if (!el) return;
@@ -296604,7 +296861,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     if (!on) { CS.trail.length = 0; return; }
     const E = CS.E || (CS.E = { tag: $('csTag'), trimT: $('csTrimT'), trim: $('csTrim'), dot: $('csDot'), tr: el.querySelectorAll('.csTr'),
       rud: $('csRud'), toeL: $('csToeL'), toeR: $('csToeR'), thr: $('csThr'), thrT: $('csThrT'), flap: $('csFlap'), flapT: $('csFlapT'),
-      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT') });
+      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT'), eng: $('csEng') });
     const c = sim.ctl, o = sim.out || {}, K = CS.k;
     const cl = (v, a, b) => Math.max(a, Math.min(b, +v || 0));
     const put = (key, node, v) => { if (node && K[key] !== v) { K[key] = v; node.style.transform = v; } };
@@ -296634,6 +296891,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     const th = cl(c.thr, 0, 1);
     put('thr', E.thr, 'scaleY(' + th.toFixed(3) + ')');
     txt('thrT', E.thrT, Math.round(th * 100) + ' %');
+    csEngines(E, c, put);
     const fl = cl(c.flap, 0, 1);
     put('flap', E.flap, 'scaleY(' + fl.toFixed(3) + ')');
     txt('flapT', E.flapT, fl < 0.02 ? 'UP' : fl > 0.98 ? 'FULL' : Math.round(fl * 100) + ' %');
@@ -298289,19 +298547,12 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     },
     engines(body) {
       if (!sim) { flNote(body, 'No aeroplane on the field yet.'); return; }
-      const n = (def && def.params && def.params.nEngines) || 1;
-      if (!sim.ctl.eng || sim.ctl.eng.length !== n)
-        sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
-      // (read and written LIVE: the physics worker's snapshot may put another array there. A key's lever is the same lever: INP's)
-      const E = i => (sim.ctl.eng && sim.ctl.eng[i]) || { on: 1, thr: 1 };
-      const lever = (i, v) => { if (!Array.isArray(sim.ctl.eng)) sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
-        if (sim.ctl.eng[i]) sim.ctl.eng[i].thr = v; if (INP && i < 4 && !INP.onDevice('eng' + (i + 1))) INP.setAxis('eng' + (i + 1), v); };
-      const sides = (def && def.params && def.params.engines) || [];
-      for (let i = 0; i < n; i++) {
-        const side = (sides[i] && sides[i].side) || 0;
-        // (model +z is PORT - G209, the wing-tip lights: these names were the other way round)
-        const name = n > 1 ? 'engine ' + (i + 1) + (side < 0 ? ' · starboard' : side > 0 ? ' · port' : '')
-                           : 'engine';
+      const n = engN(), E = engLever, lever = engLeverSet;
+      engRecord();
+      // (counted from the left: engNumbers is its own inverse, so num[k] is the engine number k is)
+      const num = engNumbers(def.params.engines, n);
+      for (const i of num) {
+        const name = n > 1 ? 'engine ' + (num[i] + 1) + engSideName(i, ' · ') : 'engine';
         const r = flRow(body, name);
         r.style.fontWeight = '600';
         // G441 (A4): the running/cut pills are gone - the KEY on the dash is the
@@ -298312,7 +298563,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
                 v => lever(i, v / 100), v => v.toFixed(0) + ' %');
         // G200: a lever bound to a controller has ONE writer, and it is not
         // this slider — it goes grey and says whose it is
-        if (INP && i < 4 && INP.onDevice('eng' + (i + 1))) {
+        if (INP && INP.engLeverOf(i) && INP.onDevice(INP.engLeverOf(i))) {
           lv.classList.add('off');
           const ri = lv.querySelector('input'); if (ri) ri.disabled = true;
           lv.title = 'bound to a controller — see controls';
