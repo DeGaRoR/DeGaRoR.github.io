@@ -9,3 +9,4 @@ a shed MB {"texture":228,"target":191,"buffer":43} all 462 trials {"tex":null,"k
 [01:51:50] mem_pair_a: Go pressed (1 of 8)
 [01:51:56] mem_pair_a: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
 [01:52:13] mem_pair_a: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[01:53:32] mem_pair_a: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
