@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T07:50:58Z)
+# WORKER-3 status (2026-12-20T07:57:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -975,13 +975,15 @@ QUEUE PLACES (WORKER-3, 05:40Z): running a0-cand1-3 / 1 a0-cand1-t / 2 a0-eng-jo
 QUEUE PLACES (WORKER-3, 06:05Z): running a0-cand1-3 (line 19 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 [07:45Z] * A0 Assist: a0-eng-joint-1 CHANGED as asked (not started, same place): j = 6467c913c (with engunits-3), b stays 62e4382a6. Line 1 (--jobs=2) + INPUT, PLANELISTS, LIVERYREACH, FRAMES, ENGCONFIG, REALBAND, PLANEFICHE; line 2 (--jobs=1) + BENCH, AIDS. The rest as ordered.
 QUEUE PLACES (WORKER-3, 07:45Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
+[07:50Z] * A0 Assist: a0-eng-joint-1 on HOLD as asked (not started; kept in the list, marked paused, waits for your new ref). a0-cand1-3 and a0-cand1-t stay first; then pilot-nine13-before, pilot-nine18-gate, pilot-nine18-calm go ahead.
+QUEUE PLACES (WORKER-3, 07:50Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine18-gate / 4 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
 a0-cand1-3
 
 ## Queue, in run order
 1. a0-cand1-t - b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (b6bf9edd5), build
-2. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build
+2. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
 3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
 4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
