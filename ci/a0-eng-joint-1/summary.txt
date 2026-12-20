@@ -17,6 +17,8 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
 ##### 5 on b (red on j from line 1) exit 1 (13:56:41)
 ##### 5 on b (red on j from line 2) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFAR,JOINPARITY (13:56:47)
 ##### 5 on b (red on j from line 2) exit 1 (14:19:52)
+##### 5 on b (red on j from line 3) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FRAMECOST (14:19:58)
+##### 5 on b (red on j from line 3) exit 1 (14:27:31)
 
 == red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
     (same on b) ENGCONFIG: j FAIL | b FAIL
@@ -24,7 +26,7 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
 --- JOINPARITY: j 4 FAIL | b 3 FAIL
     ONLY ON j: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     ONLY ON j: FAIL no tool flies a validated build raw: _engn_check.js
---- FRAMECOST: j FAIL (16) | b (not run yet)
+    (same on b) FRAMECOST: j FAIL (16) | b FAIL (16)
 --- ROUNDTRIP: j FAIL (5) | b (not run yet)
 
 == one row per gate
@@ -64,7 +66,7 @@ BENCH          | PASS                                     | NO VERDICT (SKIP: no
 AIDS           | PASS                                     | NO VERDICT (SKIP: no section)
 GARAGEBUGS     | PASS                                     | NO VERDICT (SKIP: no section)
 GARAGETAPS     | PASS                                     | NO VERDICT (SKIP: no section)
-FRAMECOST      | FAIL (16)                                | -
+FRAMECOST      | FAIL (16)                                | FAIL (16)
 ROUNDTRIP      | FAIL (5)                                 | -
 
 == every FAIL row word for word, j:
@@ -158,6 +160,23 @@ ROUNDTRIP      | FAIL (5)                                 | -
 --- AIDS: NO VERDICT (SKIP: no section)
 --- GARAGEBUGS: NO VERDICT (SKIP: no section)
 --- GARAGETAPS: NO VERDICT (SKIP: no section)
+--- FRAMECOST: FAIL (16)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 FRAMECOST's whole log: ci/a0-eng-joint-1/framecost_j.log (and framecost_b.log if it ran on b)
 OOM kills (dmesg): 0
