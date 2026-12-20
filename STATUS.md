@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T18:35:06Z
+# WORKER-1 status, 2026-12-20T18:54:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -509,6 +509,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:07Z A0 Assist: a0-cand2-1 STARTED 18:06:53Z. HEADCHECK 9e1e85e75 = the ref; line 01 HEAD checked, written into meta.txt; line 02 run_gates_long.js made; line 03 done in 2 s, 14 of 14 PASS (BOOT, TREEPACKJS, HANGARVIEW, BEACON, GARAGEFIRST, REFBLOCK, SCENES, RAIN, ENGINEDIALS, ROUTES, PILOTS, ROADLOD, REF, GEAR: quick node checks, each printed its own checks and GATE line). Line 04 running.
 - 18:20Z A0 Assist: a0-cand2-1 lines 01-07 done: SO FAR 70 PASS / 0 FAIL / 0 NO VERDICT of 123 (lines 03-07, five lists of 14, every gate PASS on its own GATE line). Line 08 (PHYSPAGES ... UISMOKE) running; pushed after each line to claude/ci-results-a0-cand2-1.
 - 18:35Z A0 Assist: a0-cand2-1 line 08 done (877 s): 13 PASS, 1 FAIL: SLOPE (3): FAIL 1 the free roll on ~9 % grass: a 0.465 m/s2, the law 0.505 (-7.8 %); FAIL 2 pushed uphill at 4.4 m/s: -1.687 m/s2, the law -1.604 (5.1 %); FAIL 3 parked on 3.0 % no brake: 3.22 cm in 2-10 s. SO FAR 83 PASS / 1 FAIL / 0 NV. SLOPE goes to the base at the end. Line 09 running.
+- 18:54Z A0 Assist: a0-cand2-1 line 09 done (1136 s): 5 PASS (BEAMSIMD, DMGHULL, LIGHTWING, PILOT 3 shards, AFB0220), 2 FAIL: DESIGNCHECK (200 N sideways at the post: 4.1 mm against the drawn carbon shell 1.8 mm) and ENGCONFIG (quad level and quad cut 0 / cut 2 never wings-level on the downwind; pushpull, trimotor, four: the game load is the saved aeroplane false; the cards DIFFER from the saved files). Both word for word as in reds-full. SO FAR 88 PASS / 3 FAIL / 0 NV. Line 10 (NIGHTEXPOSURE ... DMGOCCUPANT, --jobs=1) running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
