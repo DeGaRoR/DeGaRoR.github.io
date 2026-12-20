@@ -1,0 +1,10 @@
+job: pilot-nine24-wind
+ref: 8233e0e486e715165685a3aba2ee919c48e43ed2
+sha: 8233e0e486e715165685a3aba2ee919c48e43ed2
+start: 2026-12-20T09:41:31Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pnine24.sh
+out: claude/ci-results-pilot-nine24-wind (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
