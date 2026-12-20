@@ -1,7 +1,7 @@
 job: a0-low-1
 sha: f6c44ea2adabceea77757a24276741a6c5e1cf50 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [L1_long]
 start 2026-12-20T03:29:42Z
@@ -12,6 +12,15 @@ end 2026-12-20T03:29:43Z rc=0
 start 2026-12-20T03:29:45Z
 cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,HWCOV,ROCKDARK,FLIGHTREC,WATER,SHADOWSKY,PROGRAMS,HULLWARM; echo "run_gates exit $?"
 end 2026-12-20T03:29:54Z rc=0
+
+[L3_cover]
+start 2026-12-20T03:53:47Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER,COVERIDLE,COVERBOOT,LINKFLEX,UISMOKE,UISMOKE-PHONE,IMPSHARE,ASSETS; echo "run_gates exit $?"
+end 2026-12-20T04:13:52Z rc=0
+
+[L3_cover_stopped]
+start 2026-12-20T03:29:56Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER,COVERIDLE,COVERBOOT,LINKFLEX,UISMOKE,UISMOKE-PHONE,IMPSHARE,ASSETS; echo "run_gates exit $?"
 
 [build]
 build: none run (built ref: "build":"a1082448a81e"); not committed.
