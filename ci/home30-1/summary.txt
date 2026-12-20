@@ -1,18 +1,19 @@
 home30-1 (A0 Integration): 50 gates on 2df445df5 (claude/home30-1, built here first, the build uncommitted), A0s ten first (line 1), the other forty (line 2), in progress. Logs L<NN>.log per line.
 
 LINE 01/2 start 08:09:23, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=SPLAT,COVER,FRAMECOST,PAVEMENT,MICRO,PREMISES,PATCHFAR,WATER,MIRROWN,ASSETS   # A0's ten first
+LINE 01 exit 1, 507 s | 10 GATE lines
 
 # one line a gate: its verdict from its own GATE line, then every FAIL row word for word joined by ||; NO VERDICT says why
-  SPLAT            RUNNING    (line 01)
-  COVER            RUNNING    (line 01)
-  FRAMECOST        RUNNING    (line 01)
-  PAVEMENT         RUNNING    (line 01)
-  MICRO            RUNNING    (line 01)
-  PREMISES         RUNNING    (line 01)
-  PATCHFAR         RUNNING    (line 01)
-  WATER            RUNNING    (line 01)
-  MIRROWN          RUNNING    (line 01)
-  ASSETS           RUNNING    (line 01)
+  SPLAT            PASS       line 01: GATE SPLAT: PASS
+  COVER            FAIL       line 01: GATE COVER: FAIL (1) || FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (80569 tufts, divisor 0.277 0.234 0.193)
+  FRAMECOST        FAIL       line 01: GATE FRAMECOST: FAIL (19) || FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252 || FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180 || FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654 || FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608 || FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752 || FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189 || FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864 || FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602 || FAIL cub boot/rollout:landing/three.updateMatrixWorld rose 1844 -> 11106 || FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 99217200 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) || FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840 || FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489 || FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608 || FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476 || FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169 || FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570 || FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107 || FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962 || FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11813
+  PAVEMENT         FAIL       line 01: GATE PAVEMENT: FAIL || FAIL the table text declares 7 uniforms, all on the one material (uPavA uPavN uPavOn uPavDbg uPavWet uPavHexC uPavT) || FAIL the twin is the shader's: pvTile's lattice, weights, hash, turn and offset are in the GLSL as the twin reads them - LOST: Smp s1 = pvFetch(layer, R1 * st + r1 * 7.3,
+  MICRO            FAIL       line 01: GATE MICRO: FAIL || FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  PREMISES         PASS       line 01: GATE PREMISES: PASS
+  PATCHFAR         PASS       line 01: GATE PATCHFAR: PASS
+  WATER            PASS       line 01: GATE WATER: PASS
+  MIRROWN          PASS       line 01: GATE MIRROWN: PASS
+  ASSETS           FAIL       line 01: GATE ASSETS: FAIL || FAIL mats: src/viewer/clouds.js has 9 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
   GROUNDLIB        NOT RUN YET (line 02)
   COVERGROW        NOT RUN YET (line 02)
   COVERBLOCKS      NOT RUN YET (line 02)
@@ -54,4 +55,4 @@ LINE 01/2 start 08:09:23, from flyDiy/: node tools/run_gates.js --no-build --job
   BOOT             NOT RUN YET (line 02)
   UISMOKE          NOT RUN YET (line 02)
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 5 / FAIL 5 / NO VERDICT 0

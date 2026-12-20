@@ -8,3 +8,4 @@ HEAD 2df445df508c665fccb67e84a90c21c918b02ac3
   uncommitted (the build, never committed):  M flyDiy/sw.js
   uncommitted (the build, never committed):  M flyDiy/version.json
 LINE 01/2 start 08:09:23, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=SPLAT,COVER,FRAMECOST,PAVEMENT,MICRO,PREMISES,PATCHFAR,WATER,MIRROWN,ASSETS   # A0's ten first
+LINE 01 exit 1, 507 s | 10 GATE lines
