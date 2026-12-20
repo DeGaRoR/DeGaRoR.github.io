@@ -1,0 +1,20 @@
+job a0-small3-2 @ 312990b1da21f4efc3d9440418fd32528b791204 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-small3-2 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=312990b1d (claude/a0-prep-small3b, built: version.json build bb4a885381b0, no build run); m=87f68efbb (origin/master, built, no build). (The earlier b 05ced9d78 was replaced before anything ran.)
+build: none run (b is built: "build":"bb4a885381b0"); m: no build.
+
+== la_b_planeload: cd flyDiy && git rev-parse HEAD && timeout 5400 node tools/_planeload_check.js; echo "planeload exit $? (124 = my 5400 s limit)" | start 2026-12-20T00:55:35Z | end 2026-12-20T01:06:41Z rc=0
+the gates' own lines:
+   GATE PLANELOAD: PASS
+
+== la_b_planeload: last lines
+     ok   3 opening 5, 41 Super Petrel LS: the same aeroplane as the full way  (605.3 kg, 1356893 vertices)
+     ok   4 CONTROL the full way makes more than one  (3 3 3 2 3)
+   GATE PLANELOAD: PASS
+   planeload exit 0 (124 = my 5400 s limit)
+
+==== la_b_planeload ====
+(no gate sections: probe output, see the log)
+

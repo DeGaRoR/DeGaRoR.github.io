@@ -1,0 +1,14 @@
+312990b1da21f4efc3d9440418fd32528b791204
+GATE PLANELOAD
+  ok   0 both sequences opened every aeroplane  (5 and 5 of 5)
+  ok   0b no error thrown on the page  (none)
+  ok   1 every opening ends with its own drawn model on the stand  (1 Piper Cub: 285 meshes, 25 PA-18 on floats: 271 meshes, 1 Piper Cub: 290 meshes, 1 Piper Cub: 290 meshes, 41 Super Petrel LS: 339 meshes)
+  ok   2 one drawn model an opening  (1 1 1 1 1)
+  ok   3 opening 1, 1 Piper Cub: the same aeroplane as the full way  (477.3 kg, 1084670 vertices)
+  ok   3 opening 2, 25 PA-18 on floats: the same aeroplane as the full way  (753.3 kg, 1022246 vertices)
+  ok   3 opening 3, 1 Piper Cub: the same aeroplane as the full way  (477.3 kg, 1092722 vertices)
+  ok   3 opening 4, 1 Piper Cub: the same aeroplane as the full way  (477.3 kg, 1092722 vertices)
+  ok   3 opening 5, 41 Super Petrel LS: the same aeroplane as the full way  (605.3 kg, 1356893 vertices)
+  ok   4 CONTROL the full way makes more than one  (3 3 3 2 3)
+GATE PLANELOAD: PASS
+planeload exit 0 (124 = my 5400 s limit)

@@ -1,0 +1,12 @@
+job: a0-small3-2
+sha: 312990b1da21f4efc3d9440418fd32528b791204 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[la_b_planeload]
+start 2026-12-20T00:55:35Z
+cmd: cd flyDiy && git rev-parse HEAD && timeout 5400 node tools/_planeload_check.js; echo "planeload exit $? (124 = my 5400 s limit)"
+end 2026-12-20T01:06:41Z rc=0
+
+[build]
+build: none run (b is built: "build":"bb4a885381b0"); m: no build.
