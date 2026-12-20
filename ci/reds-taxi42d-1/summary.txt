@@ -1,0 +1,14 @@
+job reds-taxi42d-1 @ 9dce0709b288ce7216caf91c3811e2e12eaf4af8 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+reds-taxi42d-1 PARTIAL
+build: build 4c051e431158 (start 2026-12-20T14:03:10Z, end 2026-12-20T14:03:28Z rc=0); not committed.
+
+== s0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-20T14:03:10Z | end 2026-12-20T14:03:28Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+

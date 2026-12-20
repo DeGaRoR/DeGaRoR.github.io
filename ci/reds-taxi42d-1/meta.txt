@@ -1,0 +1,12 @@
+job: reds-taxi42d-1
+sha: 9dce0709b288ce7216caf91c3811e2e12eaf4af8 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build]
+start 2026-12-20T14:03:10Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-20T14:03:28Z rc=0
+
+[build]
+build: build 4c051e431158 (start 2026-12-20T14:03:10Z, end 2026-12-20T14:03:28Z rc=0); not committed.
