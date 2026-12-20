@@ -1,8 +1,18 @@
-job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-whole-1 PARTIAL (pushed after every line; DONE goes on this line when all is in). ref 62e4382a6 (claude/a0-whole-src, sources only: build run here first, not committed). From flyDiy/, one lane, the lines in the order asked; long gates not cut (tools/run_gates_long.js = run_gates.js with the 1800 s cut raised to 10800 s). A gate killed for memory or with no GATE line runs once more alone (--jobs=1). FRAMECOST's whole log is a file of its own: ci/a0-whole-1/out/framecost.log. Red rows compared with reds-full (94d5db388) at DONE.
+a0-whole-1 DONE: 8 lines, 39 gates: 35 PASS, 4 FAIL (FRAMECOST, CABINFAR, ROUNDTRIP, BOOTLIFT), 0 NO VERDICT. No process killed for memory (dmesg count stayed 2, both from 01:17Z); no gate ran again alone.
+ref 62e4382a60f3e0fcc4b765eb047704a4ed46abea (claude/a0-whole-src, sources). From flyDiy/: node tools/build.js first (build 651504854f93, exit 0, not committed), then the lines in the order asked with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s), one lane, a push after every line. FRAMECOST's whole log: ci/a0-whole-1/out/framecost.log.
+PASS: line 3 all 18 (GFX HWCOV ROCKDARK CLOUDGHOST FLIGHTREC WATER SHADOWSKY PROGRAMS HULLWARM SPECFIX MATLIB GREENGRASS TREES SWAY FADES LAWN WORLDRENDER IMPHOLD); line 4: COVER COVERBLOCKS COVERGROW COVERIDLE COVERBOOT ROCKMAP WALKSKIP LINKFLEX IMPSHARE ASSETS SIMDIVERGE; line 5 all 5 (BOOT UISMOKE UISMOKE-PHONE UISMOKE-PHONEFLY SIMWORKER); line 6 TREESHEETS.
+Red rows (all word for word below) against reds-full (94d5db388):
+- FRAMECOST (line 2): FAIL (16), the expected 16: the same check names as master's table (87f68efbb, a0-water-1 here) and as reds-full (reds-full-2/L10.log); none only here. 4 numbers read a few units higher than reds-full and equal to master's (cub landing bytes.uniforms 2075752 vs 2075744, gl.calls 68864 vs 68858; cessna landing bytes.uniforms 2214476 vs 2214468, gl.calls 77570 vs 77564). The two rollout three.updateMatrixWorld rows are not red: ALLOW at cub 1844 -> 10658, cessna 2425 -> 11365.
+- CABINFAR (line 4): FAIL (2), rows "C8 cub_2026-09-20_corrected ..." and "C8 cessna172r_2026-11-08 ...". NOT EXPECTED. reds-full did not run CABINFAR (no CABINFAR line in reds-full-1..4), so it can't say. On this machine CABINFAR PASSED in a0-cand1-5 line 5 (RC b6bf9edd5, 743 s).
+- ROUNDTRIP (line 7): FAIL (5), the expected 5: word for word the same rows as reds-full (reds-full-3/L18.log).
+- BOOTLIFT (line 8): FAIL (1), "hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)": word for word the row reds-full has (reds-full-1/L22.log).
+Graphics memory / MB rows with their numbers (more are listed below, word for word):
+- ROUNDTRIP: "the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers": ok once (MB 15 / 30 / 0), FAIL once (MB 23 / 40 / 0).
+- TREESHEETS (2006.3 s, past the usual 1800 s cut, run whole under run_gates_long): "T4 15 living models and 4 dead ones: 34 sheets at the most, every mix reached (363 MB at 1024, the pair)" ok.
 build: build 651504854f93, build exit 0, run_gates_long exit 0 (start 2026-12-20T04:19:57Z, end 2026-12-20T04:20:01Z rc=0); not committed.
 
 == L1_build: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; ls -l tools/run_gates_long.js; git status --short | head -30 | start 2026-12-20T04:19:57Z | end 2026-12-20T04:20:01Z rc=0
