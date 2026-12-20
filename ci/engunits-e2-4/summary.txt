@@ -1,3 +1,4 @@
+engunits-e2-4 DONE: AB: 49 of 49 identical, no STALE CORE; gates 3 PASS, PARTS FAIL (switch row gone; 2 rows, the root row reads 1677 vs 1700 against master's 1676 vs 1699), ENGUNITS FAIL (1: row 5, PTF.unitsFree is not a function on #1 #2 #8).
 job engunits-e2-4 @ f221d098b5cc71c08cbd54c49fb003ca5be92fe3 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
