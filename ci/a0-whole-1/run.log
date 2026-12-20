@@ -1523,3 +1523,329 @@ wall             108.9 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ L4_cover ################
+start 2026-12-20T04:26:39Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,COVERBOOT,ROCKMAP,WALKSKIP,LINKFLEX,IMPSHARE,ASSETS,SIMDIVERGE,CABINFAR; echo "run_gates exit $?"
+end 2026-12-20T05:24:29Z rc=0
+
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== COVER ===
+GATE COVER
+  ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+  ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+  ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+  ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+  ok   3 the tufts draw as before  (cover 9)
+  ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+  ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+  ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+  ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+  ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+  ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+  ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+  ok   6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched  (instanced {"still":114,"sway":95,"badRigid":0,"badPlant":0,"none":0}, batched {"still":5,"sway":20,"badRigid":0,"badPlant":0,"none":0})
+  ok   6s' (the detector: a ring that does not say its rocks are rigid is caught)  (5 swaying rock / debris draws)
+  ok   7 the truncated blocks hold the same tufts as the untruncated (a permutation)  (7872 tufts)
+  ok   7 every tuft left out of a draw is one the fade collapses from this eye (the picture to the pixel)  (3468 left out of 16 meshes, 0 that would draw)
+  ok   8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1's tufts on the mown ground, the wild ground the same; back to 0.1 the same planting  (default 0.1; mown 9935 (x1) -> 964 (default, x0.097) -> 964; wild 77617 -> 77617 -> 77617)
+  ok   8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched  (menu default 0.35; reach full 100 lean 50; rungs changed otherwise: none)
+  ok   8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader's own fade line, shares 0.35 / 0.2 / 0.1)  (mean height against today 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; kept against the share 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)
+  ok   8n FIELD-WIDE: the ring alone plants today's; at 0.35 the near ring is today's exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly  (default 1 (uniform [20,45,1] -> [20,45,0.35]); near 5229 same true; beyond 45 m shown 9774 -> 3547 (x0.363), ground covered x1.037; planted beyond 45 m 104786 -> 68995 (the tier law 69654); back at 1 same true)
+  ok   8o GRASS-TRIO: a tenth of the tufts, each a wide one, as tall and not stretched, the same share from the eye to the far ground (no step)  (wild 163703 -> 16309, width x1.000, height x1.000; the share shown at 0-20 / 20-35 / 35-50 / 50-65 m 0.101 of 1405, 0.098 of 1335, 0.103 of 1039, 0.104 of 555)
+  ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  ok   8o GRASS-TRIO: back at 1, today's planting to the tuft  (168793 / 168793)
+  ok   8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today's cards (0.17 .. 0.22 a pixel), in at most their 44 triangles  (across against up off by 0.0 %, 0.205 .. 0.205 a pixel, 36 triangles, 144 of 144 facing their normals)
+  ok   8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip  (fine 0/0, three 0/0, off 1/0, on 1/0, seven 2/0, fine 3/1 (let go: three / seven); made 3,7)
+  ok   GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump  (44/0/0 at null, 44/8/0 at 49, 44/0/8 at 49, 44/0/0 at null, 44/44/0 at 8)
+  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in 2.3 s, {"c":44,"m":44,"l":0,"d":8,"v":16.4,"h":2,"k":1,"w":1,"r":60})
+  ok   8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: none)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+  ok   8c each tuft wears the ground's drawn colour (x match over the tinted texel)  (81599 tufts)
+  ok   8h the darkest tuft: a tuft coloured by dark ground is lifted toward the floor and never past it  (ground at most 0.0577 -> 0.0705..0.0720 (floor 0.1), 81599 tufts)
+  ok   8d tiered planting: the far eye holds a prefix of the stream, the near eye only adds to it  (4873 at 60 m -> 66884 at 2 m (planted fresh from 2 m: 81599))
+  ok   8d ...and what DRAWS is the same picture as a ring planted fresh from there  (19929 drawn both ways)
+  ok   8e the field's truncation leaves out only tufts its own fade (and size fade) collapses  (12136 left out, 0 that would draw)
+  ok   8f the root gradient: the reed reads the field's uRoot (1 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID and 0.41 of the way to 1), the vertex law in the program with the field keyed by colour  (x 1 -> 0.5 -> 0.6, 9 of 9 others right, key weight 1.000)
+  ok   8g a lake-coded bank grows grass (the nearest land code), a sea-coded band none  (1298 tufts on the lake band, 0 on the sea band)
+  ok   9 FOREST-EDGE: past the outward trees (R 10 m) the bushes stand from 5 to 13 m out, the weeds from 13 to 16 m out, nothing with the band off, the cell's other species untouched  (805 bushes in x 47.0..55.0, 197 weeds in x 44.0..47.0; tufts 120344 / 120344 off)
+  ok   10a the biomes' knobs: the editor's over the shipped, back by null, the dials apart  (subH0 420 -> 300 -> 420, edgeMin 0.72)
+  ok   10b the split: the ground's live knobs reach the planters, the editor's own over them  (shipped 6, live split 12, editor 6)
+  ok   10c the edge field re-lays on a cell / tile / margin move, and only then  (cell 6: 2304 reads, d 10.00; another knob 0 reads; cell 2: 20736 reads, d 10.00)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   11 THE ALPINE GROUND: a rock row's exposed keeps its rocks on the ridge and drops most on the flat; exposed 0 keeps both alike  (exposed 0: ridge 1827, flat 1845 | exposed 0.85: ridge 1113, flat 380)
+  ok   12 THE WATER PLANTS: the lily pads stand on the lake, 1-14 m out from the drawn line within their depth, at the water's level - none on the land  (3996 pads, x 61.0..74.0, y 0.000..0.000)
+  ok   12b THE WATER PLANTS ARE DRAWN: the pad's float quad is two triangles facing the sky, with its picture's uv  (tris 2, uv 4, up true, area 1.00 m2)
+  ok   13 THE ROCKS’ OWN RING: it plants the rocks at least rockSplit m tall (no debris), the cover ring the smaller ones - together exactly the cover ring’s rocks alone  (alone 2737 | small 1411 + big 1326, twice 0, lost 0, extra 0, debris 351 / 0)
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+  ok   14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither  (rocks low 169 / high 2016 / high off 169; hit sets 76 (5134 cylinders), after replant 0, off 0)
+  ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  ok   15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 6513 plants over the box, the worst root 0.000 m off)
+  ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts  (4 species)
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1200 updates)
+  ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  ok   18b sliders: KINDS at x1 is the rung's own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off
+  ok   18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes  (rocks 7872 -> 3840, plan 1025 -> 500, sticks 4224 -> 4224, bushes 3840 -> 3840)
+  ok   18b sliders: bushes x0 plants no shrub, the same rocks and sticks  (bushes 3840 -> 0, rocks 7872 -> 7872)
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+  ok   20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it  (19776 / 7828 instances, 12 / 12 batches; moved: castMinH, castMinShrub)
+  ok   20a cover lean -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> off -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
+  ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
+  ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.6874169999937294})
+  ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
+  ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
+  ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+  ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+  ok   21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own  (fade-leaf-gh)
+  ok   21c ...its law: the tuft's lightness kept, brown ground all the way to the green-yellow, a green tuft 0.35 of it, 0 = the ground's colour  (brown 0.0672 0.0817 0.0210, green 0.0592 0.0975 0.0279)
+  ok   21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.950..1.050)
+  ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+  ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+  ok   21g the big bushes' colour x0.90  ({"round":0.76,"flat":2.21,"light":1.32,"sat":0.9})
+  ok   21l the trees' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs  (trees 0.3449 0.3449 0.3449 0.3449, the others 0.4927 0.4927 0.4927 0.4927)
+  ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+  ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
+  ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+  ok   21j under the moon every plant's smoothness rises with the trees'; by day each keeps its own whatever the trees' is (the lawn 0.5); the flowers' dials still move the lilies  (moon 0.9 0.9 0.9, day 0.8 0.76 0.5)
+  ok   22a the full rung: grass to 100 m unthinned, half the tufts far off, the bigger rocks to 800 m  (100 0 0.5 27 100 160; 800 200 64 3000 536 1064 1144)
+  ok   22b the lean rung as it was, and a change of rung puts it back  (50 1 1 15 50 110; 300 100 32 1000 200 450 520)
+  ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+  ok   23 the rings stand still: none of their objects is walked, and each is where the walk would put it  (the instanced ring 192 objects, 0 walked, 0 off; the batched ring 41 objects, 0 walked, 0 off; the field 56 objects, 0 walked, 0 off)
+GATE COVER: PASS
+[stderr]
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+=== COVERGROW ===
+GATE COVERGROW
+  ok   25 m/s: the field's planting does run late here  (506 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+GATE COVERGROW: PASS
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 4019507, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 3974616, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 3980539, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (173.9..192.6 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 1773273, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 330410, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows  (shown 21563, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows  (shown 58695, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows  (shown 906038, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (166 MB at first, at most 148)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/3 0/0/2)
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1023 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s: the field's planting does run late here  (506 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (90749 drawn, 0 without, 120 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (276 of 90749)
+GATE COVERBLOCKS: PASS
+=== CABINFAR ===
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+-- cub_2026-09-20_corrected: chase main ON 1041 / OFF 1104, shadow 217.25 / 217.25; {"simple":true,"hurt":null,"poses":46,"draws":1,"tris":26464,"verts":14744,"controls":["stick","pedalR","pedalL","throttle"],"fixed":["flap","trim","doorL","doorR"],"ctlVerts":2837,"seatTris":1816,"backTris":5488,"live":105,"dash":true,"onDash":158,"furniture":27,"gone":175,"colours":15,"ms":0}
+ok   C1 cub_2026-09-20_corrected the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 104, of them the gauge cull's already 41, so OFF - ON 63; simple cabin 1 draws, shadow 217.25 / 217.25
+ok   C2 cub_2026-09-20_corrected no program ON that OFF does not hold | 581 / 581
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 1241 / 1241; 5 frames main 1258.8 / 1258.8
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C5 cub_2026-09-20_corrected the glass mark put on while simple: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=1.6747268253774172e-18,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2700 the same blocks
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 104 (was 104), culled in OFF 41 (was 41)
+ok   C16 cub_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 1017.00 / 1017.00; 41 / 41, draws 1017.00 / 1017.00; after the crash (member 193 broken) culled 41
+FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":2} / {"craft":1}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {} / {}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":2}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {} / {}
+ok   C9 cub_2026-09-20_corrected a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 158 objects on it, seats 1816 triangles, controls stick pedalR pedalL throttle (2837 vertices), made in 0 ms
+ok   C15 cub_2026-09-20_corrected every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: doorL doorR; at rest: flap trim doorL doorR, back triangles 5488
+ok   C10 cub_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.48],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C13 cub_2026-09-20_corrected the controls move in the one mesh, and are written only when they moved | {"n":4,"before":0.00161,"moved":0.089,"after":0,"wrote":4,"again":0}
+ok   C11 cub_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":301,"changes":1,"start":true,"br":126,"hurt":"member 193 broken","sS":"23666:9688","end":false,"secs":5.02,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9516:1479","end":false,"secs":["wings","bracing"],"torn":610,"fuselageBroken":0}
+ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1871:0","end":false,"secs":["gear","wings"],"torn":124,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: chase main ON 1044 / OFF 1107, shadow 212.25 / 212.25; {"simple":true,"hurt":null,"poses":77,"draws":1,"tris":31462,"verts":18252,"controls":["yoke","pedalR","pedalL","yoke#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim"],"ctlVerts":4098,"seatTris":4968,"backTris":4470,"live":123,"dash":true,"onDash":231,"furniture":34,"gone":227,"colours":14,"ms":0}
+ok   C1 cessna172r_2026-11-08 the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 122, of them the gauge cull's already 59, so OFF - ON 63; simple cabin 1 draws, shadow 212.25 / 212.25
+ok   C2 cessna172r_2026-11-08 no program ON that OFF does not hold | 586 / 586
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 1287 / 1287; 5 frames main 1297.2 / 1297.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C5 cessna172r_2026-11-08 the glass mark put on while simple: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.7918710359426987e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2345 the same blocks
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 122 (was 122), culled in OFF 59 (was 59)
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 1106.00 / 1106.00; 59 / 59, draws 1106.00 / 1106.00; after the crash (member 210 broken) culled 59
+FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
+ok   C9 cessna172r_2026-11-08 a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 231 objects on it, seats 4968 triangles, controls yoke pedalR pedalL yoke#2 pedalR#2 pedalL#2 throttle (4098 vertices), made in 0 ms
+ok   C15 cessna172r_2026-11-08 every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: none; at rest: trim, back triangles 4470
+ok   C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+ok   C13 cessna172r_2026-11-08 the controls move in the one mesh, and are written only when they moved | {"n":7,"before":0.00102,"moved":0.039,"after":0,"wrote":7,"again":0}
+ok   C11 cessna172r_2026-11-08 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cessna172r_2026-11-08 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":145,"hurt":"member 210 broken","sS":"25037:8803","end":false,"secs":5,"culled":59}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":4,"hurt":"member 219 broken","sS":"1861:11","end":false,"secs":["wings","bracing"],"torn":1829,"fuselageBroken":0}
+ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":151,"changes":1,"start":true,"br":6,"hurt":"32 triangles torn","sS":"5264:0","end":false,"secs":["gear"],"torn":69,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: FAIL (2)
+(exit code 1)
+=== ASSETS ===
+1851 images under media/ (10 in assets/, not gated), census 21534 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    167 JPEG normal maps (allowed 167)
+  MATS      170 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (21.8 s)
+GATE ASSETS: PASS
+=== WALKSKIP ===
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   1a  ?mwfix=1 turns the switch on
+  ok   1b  the garage: 2419 objects drawn from, stops 0
+  ok   2  HOME: 236 stops, 6462 objects under them, 3032 visited of 10328, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10341 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":461}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":461}
+  ok   3c  on again: 236 stops, 6462 objects under them, 3083 visited of 10379, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 236 stops, 6477 objects under them, 3818 visited of 11143, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 236 stops, 6477 objects under them, 3507 visited of 10790, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 10 frames
+  ok   5c  after: 236 stops, 6478 objects under them, 3500 visited of 10791, wrong 0, elsewhere 0
+  ok   6  a wing torn off (27 breaks): wrong or stray stops on any frame 0; after 236 stops, 6478 objects under them, 3474 visited of 10765, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2435 objects drawn from, stops 0
+  ok   7c  out again: 236 stops, 6478 objects under them, 3460 visited of 10751, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 236 stops, 6478 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 24976 inst, 203 live cells; rocks' ring 1152 inst, 579 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1314 live cells, 28439 map rocks of 56124 ring rocks, K seen 2/1 (subalpine 2, scree 1), stray 0, size off 0; thinned cells keep 28205 of 55890 (1.01 x 1/2)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.67 ms (max 2.7), total 1079 ms, instances 66428]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59848, renders 3, sprites 45, last plan 0.01 ms]
+ok   7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed  [{"asleep":true,"planned":0,"renders":0,"rect":0,"warm":null}]
+ok   7b ...the row back on (live, no reload): the map plans, renders and is read again  [{"asleep":false,"planned":4489,"renders":1,"rect":1,"warm":true}]
+GATE ROCKMAP: PASS
+=== IMPSHARE ===
+ok   1 shared while the sheet waits for its verdict: hidden with it
+  ok   2 the verdict shows both rows, each at its own size (5, 7)
+  ok   3 shared after the verdict: shown; the uniforms name the sheets (row 2 -> 0, row 3 -> 2)
+  ok   4 a bad sheet hides both, the good retry shows both
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:45051/flyDiy/index.html?gfx=potato
+  .    boot gone after 78 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground fields"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Deer's Bar"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 0 to build"}
+  .    fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+  .    Go pressed (2 of 8), the cover up 108 s so far
+  .    fly check after press 2: sim t 0.09999999999999952 -> 0.15000000000000077, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.2]; in the chase frame true {"x":0,"y":0,"z":0.0261,"front":true,"dist":19.15}
+  info 36 rows, 32 sheets, 32 layers held at 512 px; shared: dead_conifer|Coniferous Dead Tree_13/snag; dead_conifer|Coniferous Dead Tree 2_14/snag; dead_deciduous|DeciduousDead1_29/snag; dead_deciduous|DeciduousDead2_28/snag
+  ok   5 4 series draw a sheet already baked, all of them the dead species' stand and snag
+  ok   6 no empty layer held (32 held, 32 used)
+  ok   7 every row names its sheet and keeps its own size and cut (0 / 0 wrong)
+  info dead_conifer|Coniferous Dead Tree_13/snag: colour 0 bytes differ of 25356 drawn, normals 0 of 18865
+  info dead_conifer|Coniferous Dead Tree 2_14/snag: colour 0 bytes differ of 36836 drawn, normals 0 of 27281
+  info dead_deciduous|DeciduousDead1_29/snag: colour 0 bytes differ of 68632 drawn, normals 0 of 63576
+  info dead_deciduous|DeciduousDead2_28/snag: colour 0 bytes differ of 10348 drawn, normals 0 of 7682
+  ok   8 baked afresh, all 4 are the sheets they draw, byte for byte, in both maps
+  ok   9 no page exception (0)
+  .    485 s
+GATE IMPSHARE: PASS
+=== LINKFLEX ===
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+  PASS the T-RUEX is rolled out with its drawn links  [8 link rigs]
+  PASS the rule names the wing's rods (ail / flap / brk)  [ailR flapR ailL flapL rud rud elevR elevL]
+  PASS 1 every wing rod has a flex binding  [ailR:792 flapR:792 ailL:792 flapL:792]
+    controls at the reference {"da":0,"flap":0}, now {"da":0.0076,"flap":0}
+    ailR: the aileron by the horn moved 6.7 cm, the rod's end 6.7 cm, apart 0.00 cm
+    flapR: the aileron by the horn moved 0.2 cm, the rod's end 0.2 cm, apart 0.03 cm
+    ailL: the aileron by the horn moved 6.8 cm, the rod's end 6.8 cm, apart 0.00 cm
+    flapL: the aileron by the horn moved 0.2 cm, the rod's end 0.2 cm, apart 0.03 cm
+  PASS 2 the wing bent: each aileron by its rod's horn moved >= 2 cm (the flaps sit inboard, by the strut)  [ailR 6.7 flapR 0.2 ailL 6.8 flapL 0.2]
+  PASS 3 every rod's horn end moved with its surface, within 1 cm  [ailR 0.00 cm flapR 0.03 cm ailL 0.00 cm flapL 0.03 cm]
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+COVER     PASS    47.5 s
+COVERGROW PASS   134.2 s
+COVERBLOCKS PASS   454.1 s
+CABINFAR  FAIL   812.1 s
+ASSETS    PASS    21.8 s
+WALKSKIP  PASS   280.9 s
+SIMDIVERGE PASS   457.8 s
+COVERBOOT PASS   216.2 s
+ROCKMAP   PASS   285.8 s
+IMPSHARE  PASS   485.3 s
+LINKFLEX  PASS   274.0 s
+total           3469.7 s
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
+
