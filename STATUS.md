@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T02:40:52Z)
+# WORKER-3 status (2026-12-20T02:50:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -961,6 +961,8 @@ QUEUE PLACES (WORKER-3, 02:45Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pi
 [02:50Z] * Pilot: pilot-nine13-gate PUSHED 02:40Z (92a6d589d, built here uncommitted): GATE NINESTRIPS FAIL by its 7 shards: 0/7 FAIL (2), 1/7 FAIL (1), 3/7 FAIL (1); 2, 4, 5, 6 PASS. FAIL rows word for word: "FAIL stol w17 a: stopped on it, no fault  (off-strip: the landing roll left w17's box)"; "FAIL stol w17 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (2.7 m off, 0.73 m/s, 125 m in)"; "FAIL stol w16 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (-0.4 m off, 2.01 m/s, 70 m in)"; "FAIL stol w6 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (0.8 m off, 2.32 m/s, 17 m in)". Full log ci/pilot-nine13-gate/run.log.
 [02:50Z] * A0 Assist: a0-cand1-3 STARTED 02:40:44Z on b6bf9edd5.
 QUEUE PLACES (WORKER-3, 02:50Z): running a0-cand1-3 / 1 pilot-nine13-before / 2 rg-veg-2
+[02:58Z] * Pilot: pilot-nine13-before REPLACED as asked (same place, not started): now on 7f5fb0053 (its gate file, one more row), the same command (flight_core.js of e28de0b1a in /tmp/core_before.js, PILOT_CORE). pilot-nine16-gate (7f5fb0053, NINESTRIPS) and pilot-nine16-calm (2f5298779, 18 flights as "all 0/2 g" and "all 1/2 g" side by side, TRACE=FINAL,FLARE,ROLLOUT on both halves, a push when a log grows, PARTIAL then DONE) QUEUED in arrival order, after World · rocks & ground's rg-veg-2, which came before them; only A0 can move them.
+QUEUE PLACES (WORKER-3, 02:58Z): running a0-cand1-3 (line 8 of 25) / 1 pilot-nine13-before / 2 rg-veg-2 / 3 pilot-nine16-gate / 4 pilot-nine16-calm
 
 ## Running now
 a0-cand1-3
@@ -976,9 +978,11 @@ a0-cand1-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine13-before - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
+11. pilot-nine13-before - 7f5fb005335947035c39c63f4d355097f23990c9 (7f5fb0053), build
 12. rg-veg-2 - 35a0af177ae4757fb1a457eb7349da58449389cb (35a0af177), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+13. pilot-nine16-gate - 7f5fb005335947035c39c63f4d355097f23990c9 (7f5fb0053), build
+14. pilot-nine16-calm - 2f529877991c90673b3db6adb5eab3dd008cd129 (2f5298779), build
+15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
