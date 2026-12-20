@@ -6,3 +6,11 @@ nproc: 4
 node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/cand3.sh
 out: claude/ci-results-a0-cand1-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+restart: container restarted ~06:00Z during L19; resumed 06:02:14 after the last pushed line (L18), build and run_gates_long.js made again
+job: a0-cand1-3
+ref: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c
+sha: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c
+start: 2026-12-20T06:02:16Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/cand3.sh

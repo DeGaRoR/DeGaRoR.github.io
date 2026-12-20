@@ -1,9 +1,9 @@
 a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-204. ref = b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, SOURCES ONLY: the first line builds, the build stays uncommitted and is never pushed). The lines of a0-cand1-3.txt on claude/a0-cand-jobs (e2003a90f), each with bash from flyDiy/, in order, nothing beside them; a push after every line. tools/run_gates_long.js = run_gates.js with a 3 h timer (uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason, never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported.
 
-##### L1 (build, uncommitted) (b6bf9edd5): cd flyDiy && node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted (02:40:56)
-##### L1 (build, uncommitted) exit 0 (02:40:58)
-##### L2 (make run_gates_long.js) (b6bf9edd5): cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (02:40:58)
-##### L2 (make run_gates_long.js) exit 0 (02:40:58)
+##### L1 (build, uncommitted) (b6bf9edd5): cd flyDiy && node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted (06:02:16)
+##### L1 (build, uncommitted) exit 0 (06:02:23)
+##### L2 (make run_gates_long.js) (b6bf9edd5): cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (06:02:23)
+##### L2 (make run_gates_long.js) exit 0 (06:02:23)
 ##### L3 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH (02:40:58)
 ##### L3 exit 0 (02:40:59)
 ##### L4 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST (02:41:02)
@@ -36,6 +36,7 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
 ##### L17 exit 0 (05:38:11)
 ##### L18 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (05:38:16)
 ##### L18 exit 0 (05:51:22)
+##### L19 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (05:51:27)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -155,7 +156,7 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
   PROFILE          | PASS
   SKIP-AMPHIB      | PASS
   SKISEL           | PASS
-  ROUNDTRIP        | -
+  ROUNDTRIP        | (running)
   SIMWORKER-EDGES  | -
   PILOTMATRIX      | -
   INSTANT          | -
