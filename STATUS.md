@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 14:22Z
+# WORKER-2 status, 2026-12-20 14:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -498,11 +498,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:42 reds-ws189-1 DONE (a9e3d6f80): PASS 12 / FAIL 11 / NO VERDICT 0; vs reds-full only DMGLOOK (NEW metal trunk-0/2.5, GONE jodel trunk-0/2.5) and HITBOX (GONE arch:jodel e) differ; line 3's stopped first run in L03_cut1.log. a0-derived-3 started 13:42
 - 14:06 a0-derived-3 DONE (12477620e): PASS 8 / FAIL 0 / NO VERDICT 0, every exit 0, no FAIL row, no memory kill. a0-c8-5 started 14:05
 - 14:22 a0-c8-5 DONE (b850cdadc): CABINFAR PASS, build aa9f56c709a0; no FAIL row. pl-mempair-b started 14:22, then pole-far-1
+- 14:26 a0-grow-2a (A0 Assist, release) queued after pl-mempair-b (running), before pole-far-1: build 0d85424cc, COVERGROW+COVERBLOCKS once --jobs=2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pole-far-1 |  |
+| 1 | a0-grow-2a |  |
+| 2 | pole-far-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
