@@ -1,3 +1,4 @@
+reds-41-1 DONE: GATE GARAGETAPS: PASS (350 s), no FAIL row.
 job reds-41-1 @ 48e96d5d6a0b56d8f675a6b9bdf833841dde0cf3 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -15,3 +16,4 @@ GARAGETAPS     PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
+reds-41-1 DONE
