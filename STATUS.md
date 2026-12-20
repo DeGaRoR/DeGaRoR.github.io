@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 15:52Z
+# WORKER-2 status, 2026-12-20 15:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -505,11 +505,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:25 the container restarted ~15:24: pole-far-1 (5 min into step 1) was cut, its partial kept as b_cut1.log; restarted from the start; pl-homesmoke-1 behind it
 - 15:35 reds-47-2 (A0 REDS via A0 Assist) queued after pl-homesmoke-1; any a0-/pl-/home30- job (also later ones) goes first, also between its steps; bis.sh run as a copy with its worktree in the scratchpad (not /tmp/bis47), removed afterwards
 - 15:52 pole-far-1 DONE (bdcdca112): 13 of 16 PASS on the branch; OBSTACLE, ASSETS, COMMITHYGIENE FAIL on both branch and master, same rows word for word (NEW 0); census before/after exit 0 (580 s / 575 s). pl-homesmoke-1 next, then reds-47-2
+- 15:56 a0-handbook4-1 (A0 Assist) queued after pl-homesmoke-1 (running), ahead of reds-47-2 (not started yet): e62f40879 = handbook-4 tip (checked again at start), base 088dd1e3b = home30-8 tip
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-47-2 |  |
+| 2 | a0-handbook4-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
