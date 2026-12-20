@@ -1,4 +1,4 @@
-job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -27,6 +27,13 @@ the gates' own lines:
    GATE MATLIB: PASS
    GATE SPECFIX: PASS
 
+== b3_coverblocks_covergrow_fades_sway: node flyDiy/tools/run_gates.js --only=COVERBLOCKS,COVERGROW,FADES,SWAY --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:10:21Z | end 2026-12-20T03:18:18Z rc=0
+the gates' own lines:
+   GATE SWAY: PASS
+   GATE COVERGROW: PASS
+   GATE COVERBLOCKS: PASS
+   GATE FADES: PASS
+
 ==== b1_cover_gfx ====
 GFX            FAIL   ((exit code 1))
 COVER          FAIL   ((exit code 1))
@@ -52,6 +59,14 @@ MATLIB         PASS
 SPECFIX        PASS
 
 counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
+
+==== b3_coverblocks_covergrow_fades_sway ====
+SWAY           PASS
+COVERGROW      PASS
+COVERBLOCKS    PASS
+FADES          PASS
+
+counts: PASS 4, FAIL 0, NO VERDICT 0, SKIP 0, total 4
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
