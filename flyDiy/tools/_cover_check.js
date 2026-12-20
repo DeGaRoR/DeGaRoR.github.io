@@ -251,19 +251,20 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
   return { B, THREE, R, CR, scene, camera, ctx, g, GM, mat };
 }
 // 8m MOWN-K (WS-341, 15 Dec): with no lawn on the mown ground (this harness has none: ctx.lawnOn absent), the field keeps mownK
-// of its tufts there - the default 0.1 keeps 0.05 .. 0.2 of mownK 1's on the mown box (x 20..44, z -20..20, cut 1); the wild ground
-// round it the same at both; back to 0.1 the planting is the default's exactly
+// of its tufts there. The default is 0 since 20 Dec (the user: "the small grass around the strip in the current view looks really useless.
+// Either we get rid of it altogether, or we increase the size at least by 2"): NONE on the mown box (x 20..44, z -20..20, cut 1); 0.1 (the
+// default until then) keeps 0.05 .. 0.2 of mownK 1's; the wild ground round it the same at all three; back to 0 the planting is the default's exactly
 { try {
     const M = fieldRing(), count = () => { let inC = 0, outC = 0; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
       M.CR.root.traverse(o => { if (!o.isInstancedMesh) return; const k = o.userData.n === undefined ? o.count : o.userData.n;
         for (let i = 0; i < k; i++) { o.getMatrixAt(i, M4); P.setFromMatrixPosition(M4); if (P.x > 21 && P.x < 43 && P.z > -19 && P.z < 19) inC++; else if (P.x < 18 || P.x > 46 || Math.abs(P.z) > 22) outC++; } });
       return [inC, outC]; };
     const replant = o => { M.CR.set(o); for (let i = 0; i < 6; i++) M.CR.update(); return count(); };
-    const d1 = M.CR.get().mownK, a01 = count(), a1 = replant({ mownK: 1 }), b1 = replant({ mownK: 0.1 });
+    const d1 = M.CR.get().mownK, a0 = count(), a1 = replant({ mownK: 1 }), a01 = replant({ mownK: 0.1 }), b1 = replant({ mownK: 0 });
     const k = a01[0] / Math.max(1, a1[0]);
-    ok(d1 === 0.1 && a1[0] > 50 && k > 0.05 && k < 0.2 && Math.abs(a01[1] - a1[1]) <= a1[1] * 0.02 && b1[0] === a01[0] && b1[1] === a01[1],
-       '8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1\'s tufts on the mown ground, the wild ground the same; back to 0.1 the same planting',
-       'default ' + d1 + '; mown ' + a1[0] + ' (x1) -> ' + a01[0] + ' (default, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
+    ok(d1 === 0 && a0[0] === 0 && a1[0] > 50 && k > 0.05 && k < 0.2 && Math.abs(a0[1] - a1[1]) <= a1[1] * 0.02 && Math.abs(a01[1] - a1[1]) <= a1[1] * 0.02 && b1[0] === a0[0] && b1[1] === a0[1],
+       '8m MOWN-K: with no lawn, the default (0) plants no tuft on the mown ground, 0.1 keeps ~a tenth of mownK 1\'s, the wild ground the same; back to 0 the same planting',
+       'default ' + d1 + '; mown ' + a0[0] + ' (default) -> ' + a1[0] + ' (x1) -> ' + a01[0] + ' (0.1, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a0[1] + ' -> ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
   } catch (e) { ok(false, '8m MOWN-K runs', (e && e.message || String(e)).slice(0, 200)); } }
 // 8n FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider ... without looking more bare"): wideK 0.35 over [20, 45] m. (a) the RING's own default
 // is 1 and the shader's uniform says so (until 15 Dec also the menu's; now the menu's 'far grass' ships at 0.35 - the user, 15 Dec: "yes, 35%
@@ -274,7 +275,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
 // planting is today's exactly (each arm a whole replant at the game's reach). The game's near 15 / reach 90 (DENSITY.full's field), not the harness's 10 / 60
 { try {
     const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90; const settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().building) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
-    M.CR.set({ near, reach }); M.CR.replant(); settle();   // (near / reach are live fade dials: no replant of their own)
+    M.CR.set({ near, reach, mownK: 0.1 }); M.CR.replant(); settle();   // (mownK 0.1: (c) needs grass on the mown ground - the default plants none since 20 Dec, 8m)   // (near / reach are live fade dials: no replant of their own)
     const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
     const wAt = (d, k) => 1 - (1 - k) * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (d - 20) / 25)));
     const recs = () => { const o = []; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
@@ -320,7 +321,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
 // (f) the wide card: its picture at one scale across and up, the scale of the model's own cards, no more triangles than they have, lit the right way out
 { try {
     const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90, settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().tierUp) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
-    M.CR.set({ near, reach }); M.CR.replant(); settle();
+    M.CR.set({ near, reach, mownK: 0.1 }); M.CR.replant(); settle();   // (mownK 0.1: (c) needs grass on the mown ground - the default plants none since 20 Dec, 8m)
     const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
     const recs = () => { const o = []; M.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const a = m.instanceMatrix.array, R = m.geometry.attributes.aRand.array, wide = m.geometry.index.count === 108 ? 1 : 0;
       for (let i = 0; i < m.userData.n; i++) { const e = i * 16; o.push({ x: a[e + 12], z: a[e + 14], h: Math.hypot(a[e + 4], a[e + 5], a[e + 6]), w: Math.hypot(a[e], a[e + 1], a[e + 2]) / Math.hypot(a[e + 4], a[e + 5], a[e + 6]), r: R[i], wide }); } }); return o; };

@@ -1517,7 +1517,7 @@ const SPLAT_GROUND = (() => {
       // the screenshots at 30 / 100 / 300 m showed no difference from the recipe's 150-900 m, and 1-2 ms more came back
       blend: (near, far, from, to) => { U.uSNearN.value = near; U.uSFarN.value = far; BLEND.from = from || 0; BLEND.to = to || 0; if (v2Fill) v2Fill();   // (S0.1: v2's table follows the blend's depth)
         { const l = near < 1.5 && far < 1.5; if (l !== lean) { lean = l; if (api.onInspect) api.onInspect(); } }   // (G2075: the lean program re-keys)
-        const K = R.knobs; U.uSDist.value.x = BLEND.from || K.detailFrom; U.uSDist.value.y = BLEND.to || K.detailTo; return [near, far, U.uSDist.value.x, U.uSDist.value.y]; },
+        const K = R.knobs; U.uSDist.value.x = BLEND.from || K.detailFrom; U.uSDist.value.y = BLEND.to || K.detailTo; if (api.farRow) api.farRow(near > 1.5 && far < 1.5 && !!to); return [near, far, U.uSDist.value.x, U.uSDist.value.y]; },
       code: i => R.codes[i] ? JSON.parse(JSON.stringify(R.codes[i])) : null,
       trond: () => trondKeys(),
       rockBlend: () => [U.uTrS.value.w, U.uTrW.value.x, U.uTrW.value.y, U.uTrW.value.z, U.uTrW.value.w],   // the value match, the film's hue and amount (the rail's note, the ring's boulders)   // R1's four sets: slab, face, micro (+ the boulders), green
@@ -1534,7 +1534,7 @@ const SPLAT_GROUND = (() => {
       pools: () => v2Stage() < 0 ? !plain : !!(V2 && V2.POOLS && V2.POOLS.includes(v2Stage())),   // WS-364: does the ground drawn now paint the bog's ponds (render_world poolAt, gfx_settings)
       v2: () => v2Stage(),   // WS-216: the ground v2 stage drawn (-1: the splat) - the host splices v2Common / v2Map and keys ':v2s<N>'
       lean: () => lean,   // G2075: the lean program (one set a type compiled in) - the host keys ':lean' and defines SPLAT_ONE
-      stripKey: () => (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
+      stripKey: () => (api.farLight && api.farLight() ? ':farl' : '') + (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
       stripDefs: () => strips.map(x => '#define GS_' + x.toUpperCase() + ' 1\n').join('') + (R.knobs.rocks || strips.includes('notrond') ? '' : '#define GS_NOTROND 1\n'),
       plain: v => { if (v === undefined) return plain && v2Stage() < 0; v = !!v; if (v === plain) return plain; plain = v; if (!plain) ensure(); if (api.onInspect) api.onInspect(); return plain; },
       onInspect: null,                        // the host's re-key (render_world groundSync)
@@ -1550,7 +1550,25 @@ const SPLAT_GROUND = (() => {
       export: () => JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade }),
       state: () => JSON.parse(JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade, on: R.on })),
     };
-    return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
+    // FAR-LIGHT (the user, 20 Dec: '30 FPS comfortable at home'): THE FAR GROUND IN THE LIGHT TEXT. The pixel past U.uV2F metres is drawn
+    // by ground v2's stage 2 (ground_v2.js: the same colour tables, under this very blend) and the splat's text is not run for it; nearer,
+    // the splat as it was. Only where the row gives the far tier ONE set (the 'high' step: past its fade's end the two are the same sets) -
+    // 'highest' keeps its own far tier, the lower steps are not this text. uSDist.y (the fade's end) is the line. ?farlight=0 = before
+    // The stage's common is written to stand ALONE: here the names the splat already declares, and ground_fields' text, are left out of it
+    const FARL = { on: true, stage: 2, row: !!(opts && opts.farLight) };   // row: the GRAPHICS row asks one far set inside a fade of its own (known before the first link: opts)
+    try { FARL.on = !/[?&]farlight=0(&|$)/.test(location.search); } catch (e) {}
+    let farText = null;
+    const farCommon = () => { if (farText !== null) return farText; if (!V2) return (farText = '');
+      const have = new Set(), UNI = /^([ \t]*uniform\s+(?:highp\s+)?\w+\s+)([^;]+);/gm, nameOf = x => x.trim().replace(/\[.*$/, '');
+      glslCommon(false).replace(UNI, (m, t, l) => { for (const x of l.split(',')) have.add(nameOf(x)); return m; });
+      return (farText = V2.glslCommon(FARL.stage, G).split(G.glsl).join('').replace(UNI, (m, t, l) => { const k = l.split(',').filter(x => !have.has(nameOf(x))); return k.length ? t + k.map(x => x.trim()).join(', ') + ';' : ''; })
+        + '\n  uniform float uV2F;   // FAR-LIGHT: from how far (m) the light text draws\n'); };
+    const farMap = () => V2 ? '\n  if (distance(vWPi, cameraPosition) >= uV2F) {' + V2.glslMap(FARL.stage) + '    gSN = vec3(0.0); gSRough = mix(1.0, gV2poolR, gV2pool);\n  } else {' + glslMap() + '  }\n' : glslMap();
+    api.farLight = v => { if (v !== undefined) { FARL.on = !!v; if (api.onInspect) api.onInspect(); } return !!(V2 && FARL.on && !plain && !lean && v2Stage() < 0 && FARL.row); };
+    api.farRow = v => { FARL.row = v; U.uV2F.value = U.uV2F.pin || U.uSDist.value.y; if (api.onInspect) api.onInspect(); };
+    api.farLightAt = m => { if (m !== undefined) { U.uV2F.pin = m === null ? 0 : +m; U.uV2F.value = U.uV2F.pin || U.uSDist.value.y; } return U.uV2F.value; };
+    U.uV2F = { value: U.uSDist.value.y };
+    return { uniforms: U, get farCommon() { return farCommon(); }, get farMap() { return farMap(); }, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
       get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
       get v2Rough() { return V2 && V2.glslRough ? V2.glslRough(Math.max(0, v2Stage())) : ''; },   // WS-364: the open water's gloss, '' for a stage that draws no ponds
       v2Map: V2 ? V2.glslMap(0) : '' };
