@@ -1,4 +1,4 @@
-job a0-low-1 @ f6c44ea2adabceea77757a24276741a6c5e1cf50 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-low-1 @ f6c44ea2adabceea77757a24276741a6c5e1cf50 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -37,6 +37,28 @@ the gates' own lines:
      FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
      FAIL mats: src/viewer/clouds.js has 9 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
 
+== L4_framecost: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST; echo "run_gates exit $?" | start 2026-12-20T04:15:00Z | end 2026-12-20T04:19:45Z rc=0
+the gates' own lines:
+   GATE FRAMECOST: FAIL (18)
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+     FAIL cub boot/rollout:landing/three.updateMatrixWorld rose 1844 -> 11105
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+     FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11812
+
 == oom.txt:
    L3_cover first try stopped by me after ~2.5 min (it had started beside rocks & ground's rg-veg-5, which the order forbids); L3 runs again whole after rg-veg-5 and rg-veg-6. Its partial log is L3_cover_stopped.log (no verdict taken from it).
 
@@ -59,6 +81,8 @@ the gates' own lines:
    L2_gates:399:  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
    L2_gates:400:  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
    L2_gates:401:  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
+   L4_framecost:13:       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+   L4_framecost:27:       crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
 
 ==== L1_long ====
 (no gate sections: probe output, see the log)
@@ -104,4 +128,30 @@ GATE ASSETS: FAIL
 
 ==== L3_cover_stopped ====
 (still running)
+
+==== L4_framecost ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cub boot/rollout:landing/three.updateMatrixWorld rose 1844 -> 11105
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11812
+GATE FRAMECOST: FAIL (18)
 
