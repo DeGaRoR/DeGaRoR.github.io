@@ -1,0 +1,66 @@
+a0-eng-joint-1 (* A0 Assist): the engines on top of the coming release. j = 32a73bd6e11273377d6a78fec8435d93e0f6c222 (claude/a0-eng-joint4: the coming release + engunits-2, -3, -4 + reds-45-1), b = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1: the coming release without them); both SOURCES ONLY, built here with node tools/build.js, uncommitted, never pushed. From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
+on j: PASS 24 / FAIL 1 / NO VERDICT 12
+ENV: HANGARSWITCH (line 1): not in j's gate list (run_gates.js at 32a73bd6e), dropped; the rest ran.
+Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBAND and PARTS should PASS on j.
+
+##### 1 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGUNITS,ENGN,MOUNTMATCH,COWL,JOIN,ENGDRAWN,ENGID,EDBUGS,MOUNT,COOL,SAVE,SPECFIX,BOOT,PARTS,SCENES,GFX,INPUT,PLANELISTS,LIVERYREACH,FRAMES,ENGCONFIG,REALBAND,PLANEFICHE,AUDIOENG,ROLLANIM (11:42:17)
+##### 1 on j exit 1 (12:09:41)
+
+== red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
+--- ENGCONFIG: j FAIL | b (not run yet)
+
+== one row per gate
+GATE           | j 32a73bd6e                              | b a4f357917 (only the gates red on j)
+ENGUNITS       | PASS                                     | -
+ENGN           | PASS                                     | -
+MOUNTMATCH     | PASS                                     | -
+COWL           | PASS                                     | -
+JOIN           | PASS                                     | -
+ENGDRAWN       | PASS                                     | -
+ENGID          | PASS                                     | -
+EDBUGS         | PASS                                     | -
+MOUNT          | PASS                                     | -
+COOL           | PASS                                     | -
+SAVE           | PASS                                     | -
+SPECFIX        | PASS                                     | -
+BOOT           | PASS                                     | -
+PARTS          | PASS                                     | -
+SCENES         | PASS                                     | -
+GFX            | PASS                                     | -
+INPUT          | PASS                                     | -
+PLANELISTS     | PASS                                     | -
+LIVERYREACH    | PASS                                     | -
+FRAMES         | PASS                                     | -
+ENGCONFIG      | FAIL                                     | -
+REALBAND       | PASS                                     | -
+PLANEFICHE     | PASS                                     | -
+AUDIOENG       | PASS                                     | -
+ROLLANIM       | PASS                                     | -
+CABINFAR       | -                                        | -
+JOINPARITY     | -                                        | -
+IMPSHARE       | -                                        | -
+UISMOKE        | -                                        | -
+UISMOKE-PHONE  | -                                        | -
+SIMDIVERGE     | -                                        | -
+BENCH          | -                                        | -
+AIDS           | -                                        | -
+GARAGEBUGS     | -                                        | -
+GARAGETAPS     | -                                        | -
+FRAMECOST      | -                                        | -
+ROUNDTRIP      | -                                        | -
+
+== every FAIL row word for word, j:
+--- ENGCONFIG: FAIL
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+
+== every FAIL row word for word, b:
+
+FRAMECOST's whole log: ci/a0-eng-joint-1/framecost_j.log (and framecost_b.log if it ran on b)
+OOM kills (dmesg): 0
