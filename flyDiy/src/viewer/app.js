@@ -235,7 +235,7 @@
   const solidSort = (() => {
     let eye = null, v = null;
     const prep = s => {   // (a render item is pooled: read once a frame, per object)
-      const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere);
+      const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || new THREE.Vector3();
       s.sfF = renderer.info.render.frame; s.sfO = o;
       s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
       if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
@@ -244,7 +244,7 @@
       const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);
       return s.groupOrder - t.groupOrder || s.sfK - t.sfK || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
     };
-    sort.eye = p => { eye = p; v = v || p.clone(); };
+    sort.eye = p => { eye = p; };
     return sort;
   })();
   if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
