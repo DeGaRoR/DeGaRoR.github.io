@@ -1,17 +1,16 @@
-# WORKER-1 status, 2026-12-20T14:08:13Z
+# WORKER-1 status, 2026-12-20T15:10:08Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- boat121-1 since 17:01:24Z
-- last progress: 
-- gate lines so far: 0
+- pl-mempair-c since 15:09:54Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -489,6 +488,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:42Z A0 REDS: reds-settle-b-1 DONE, pushed (bb532dd26) to claude/ci-results-reds-settle-b-1 (070cf4b07, built, uncommitted; 1154 s). First line: DONE reds-settle-b-1: PASS 0 / FAIL 3 / NO VERDICT 0. DMGSETTLE and DMGSCAR: the same rows as a, word for word. DMGFABRIC: 2 rows (metal t25 and metal t0, damage ON with the ties disabled). THE ROWS THAT DIFFER between a and b (end of b's summary.txt): 1 row - only in a: DMGFABRIC metal t0: damage OFF - the base's bits (8e9aa0cbfbc8), no tie store (b passes it). Verdicts the same on both.
 - 13:42Z World: rockdark-pair STARTED 13:41Z at last (A master 87f68efbb, B 2efa7fff3, _rockmap_check.js A B A B, nothing beside); each runs full 5 THE COST row and GATE line go in summary.txt. The queue behind it is empty.
 - 14:08Z World: rockdark-pair DONE, pushed (094ddcec6) to claude/ci-results-rockdark-pair; summary.txt has each runs full 5 THE COST row and GATE line. A = master 87f68efbb, B = 2efa7fff3, one after the other, nothing beside (checked: the check alone busy, load 1.9 of 4 cores). run1 A: mean 1.33 ms (max 6.6), total 2147 ms, instances 42349, PASS. run2 B: mean 1.39 ms (max 6.7), total 2251 ms, instances 59946, PASS. run3 A: mean 2.00 ms (max 13.2), total 3236 ms, instances 42349, FAIL. run4 B: mean 1.79 ms (max 10.3), total 2889 ms, instances 59946, FAIL. Within a pair B is +0.06 ms (run 1-2) and -0.21 ms (run 3-4) against A; the second pair ran slower for both, so the box itself drifted between the pairs - read the mean with that in mind. The queue is now empty (all older jobs stay paused); a new job starts the queue again.
+- 15:10Z Perf Lead: JOB pl-mempair-c received and STARTED 15:09Z (the queue was empty): claude/perf-mem-1 8c0ccfcea (already built, no build; mem_pair.js changed from 3805172ad only by a tree prewarm wait, read), mem_pair.js --soft --only a,a2,b --size 640x360 --cap 7200 --boot 2400 --out /tmp/mempairc, in the background, nothing beside. console.log, every json and shots/*.png pushed to claude/ci-results-pl-mempair-c as they come (every minute a copy), with the error if it stops early.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
