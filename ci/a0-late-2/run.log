@@ -1,3 +1,43 @@
+################ L1 ################
+start 2026-12-20T17:43:41Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=AA,ACCEPT,AIDS,ARCHETYPES,ASSETBUDGET,BACKGUARD,BENCH,BENCHREPORT,CERTGATES,CITYHOST,CLOUD,CLOUDSOFT,CONTACT,CREWSEATS,CUTFOLD,DEPOSITCOST,DMGFALL,DMGFPS,DMGINST,DMGOCCUPANT,DMGPOD,DMGWALL,DRYHULL,ECON,EVENWAIT,FARSLOTS,FLOATDUP,FLOATLETTERS,FLOATSCLASSIC-WATER,FMIST; echo "run_gates exit $?"
+end 2026-12-20T18:01:28Z KILLED by WORKER-5 (owner's STOP)
+
+[run_gates] 0/33 jobs done · running CLOUDSOFT 30 s, ARCHETYPES/0 30 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 60 s, ARCHETYPES/0 60 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 90 s, ARCHETYPES/0 90 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 120 s, ARCHETYPES/0 120 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 150 s, ARCHETYPES/0 150 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 180 s, ARCHETYPES/0 180 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 210 s, ARCHETYPES/0 210 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 240 s, ARCHETYPES/0 240 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 270 s, ARCHETYPES/0 270 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 300 s, ARCHETYPES/0 300 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 330 s, ARCHETYPES/0 330 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 360 s, ARCHETYPES/0 360 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 390 s, ARCHETYPES/0 390 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 420 s, ARCHETYPES/0 420 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 450 s, ARCHETYPES/0 450 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 480 s, ARCHETYPES/0 480 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 510 s, ARCHETYPES/0 510 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 540 s, ARCHETYPES/0 540 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 570 s, ARCHETYPES/0 570 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 600 s, ARCHETYPES/0 600 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 631 s, ARCHETYPES/0 631 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 661 s, ARCHETYPES/0 661 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 691 s, ARCHETYPES/0 691 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 721 s, ARCHETYPES/0 721 s
+[run_gates] 0/33 jobs done · running CLOUDSOFT 751 s, ARCHETYPES/0 751 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 781 s, ARCHETYPES/1 7 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 811 s, ARCHETYPES/1 37 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 841 s, ARCHETYPES/1 67 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 871 s, ARCHETYPES/1 97 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 901 s, ARCHETYPES/1 127 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 931 s, ARCHETYPES/1 157 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 961 s, ARCHETYPES/1 187 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 991 s, ARCHETYPES/1 217 s
+[run_gates] 1/33 jobs done · running CLOUDSOFT 1021 s, ARCHETYPES/1 247 s
+
 ################ s0_build ################
 start 2026-12-20T17:43:35Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "long copy exit $?"; git status --short | head -20
