@@ -274,3 +274,20 @@ PASS strip reach: 121036 triangles left out over 14 grids, none that reaches ins
 GATE PAVEMENT: FAIL
 EXIT 1
 === _pavexact_check.js
+GATE PAVEXACT - build 5524edfbfca4; old: polygon bound false, height reuse false | new: true, true
+  family           meshes    vertices   triangles   digest old         digest new
+  far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+  pave                 16      697569     1352440   335f5fc6fdba6e0e   335f5fc6fdba6e0e
+  pavement             56     2004425     2142351   7fb7234a9934aa35   7fb7234a9934aa35
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7236397    13212208   a5649bfb9e1b0eb1   a5649bfb9e1b0eb1
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+  road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
+  the world step by family, node ms (old -> new): strips 48147 -> 42258, patch 26637 -> 31654, roads 22038 -> 25172, paved 8162 -> 6123, other 21750 -> 20315
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17618866,"enabled":false} / {"checks":17618811,"rejected":12717270,"exact":4901596,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 738 -> 794, during the strips 738 -> 794, typed arrays 2943 -> 2959
+GATE PAVEXACT: PASS
+EXIT 0
+=== _pavement_noise_cache_check.js
+=== CMD exit=137 2026-12-20T18:06:50Z
+PAUSED here by the runner (2026-12-20T18:06:50Z) after _pavexact_check.js: A0 Assist's a0-cand2-1 goes first; the three checks left (_pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) run after it, in this same worktree and run.log (the noise_cache header above, if any, was cut at once, before it ran)
