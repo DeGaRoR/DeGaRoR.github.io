@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T17:16:35Z)
+# WORKER-3 status (2026-12-20T17:36:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1017,9 +1017,11 @@ QUEUE PLACES (WORKER-3, 15:50Z): running pilot-nine34-wind (rerun from start sin
 QUEUE PLACES (WORKER-3, 16:54Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-nine43-wind
 [17:16Z] * Pilot: pilot-nine43-wind had not started: withdrawn, nothing ran. pilot-nine44-wind (da9d0ca2c, build, same three shares, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine44-wind) takes its place.
 QUEUE PLACES (WORKER-3, 17:16Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-nine44-wind
+[17:36Z] * Perf Lead: pl-armsmoke-1 DONE, exit 0 (17:36Z; sweep_smoke ladder ran to "DONE ladder", page errors []). Pushed to claude/ci-results-pl-armsmoke-1: run.log (the whole console), summary.txt, armsmoke/log.flightlog.json (the only json /tmp/armsmoke held).
+QUEUE PLACES (WORKER-3, 17:36Z): running a0-next1-1 (since 17:36Z) / 1 pilot-nine44-wind
 
 ## Running now
-pl-armsmoke-1
+a0-next1-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1032,9 +1034,8 @@ pl-armsmoke-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. a0-next1-1 - 5705d1621acadb4f34855c0c46838ed65e4a5a90 (5705d1621), build
-12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1255,6 +1256,7 @@ pl-armsmoke-1
 | pilot-nine18-gate | 036d044e4 | claude/ci-results-pilot-nine18-gate |
 | pilot-nine24-wind | 8233e0e48 | claude/ci-results-pilot-nine24-wind |
 | pilot-nine34-wind | 5400004d7 | claude/ci-results-pilot-nine34-wind |
+| pl-armsmoke-1 | b33ffe632 | claude/ci-results-pl-armsmoke-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
