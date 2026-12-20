@@ -8914,6 +8914,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const L = pm.userData.stripLod = { a, sd, near: pm.geometry, raw: raw || null, far: null, no: false, up: false }, p = L.near.attributes.position, cb = p.onUploadCallback;
     p.onUploadCallback = function () { L.up = true; if (cb) cb.call(this); };
     STRIPLOD.meshes.add(pm);
+    try { L.grid = PAV.stripNear && !(typeof window !== 'undefined' && window.FLYDIY_STRIPNEAR && !window.FLYDIY_STRIPNEAR.on) ? PAV.stripNear(THREE, pm.geometry, sd) : null; } catch (e) { L.grid = null; STRIPLOD.err = String(e && e.message || e); }   // STRIP-NEAR-LOD (pavement.js)
     // THE DEFAULT since AFB39 (A0 12 Dec, the user told: map rev 39 sent ~250 MB more to the card; ?pavlazy=0 = the old way): a strip
     // further than 'auto' from the stand as it is stood starts coarse, its refined form waits in the page's memory and goes to the GPU
     // the first time the strip is near (one upload then: its cost measured, A0's limit 50 ms)
@@ -8921,7 +8922,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       let at = null; try { at = window.FLYDIY_TOWN_AT ? window.FLYDIY_TOWN_AT() : null; } catch (e) { at = null; }
       if (at && isFinite(at[0]) && isFinite(at[2]) && stripBoxDist(a, at[0], at[2]) > STRIPLOD.auto) { L.far = stripLodCoarse(L); if (L.far) { pm.geometry = L.far; STRIPLOD.coarse++; } else L.no = true; }
     }
+    if (pm.geometry === L.near) stripNearAt(L, camera.position);
   };
+  // STRIP-NEAR-LOD (pavement.js): the near form's triangles by the eye's distance - before it is first drawn (its whole index, 16 MB on
+  // Plateau, is never sent), then a strip every few frames; the menu's 'full' keeps the whole grid
+  const stripNearAt = (L, eye) => { if (!L.grid || !eye) return false; const H = (renderer && renderer.domElement && renderer.domElement.height) || 1080;
+    return PAV.stripNearTick(L.grid, eye.x, eye.y, eye.z, H / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)), typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().pavlod === 'full'); };
+  let stripNearF = 0, stripNearK = 0;
+  function stripNearApply(eye) { if (!STRIPLOD || ++stripNearF % 4) return; const A = [...STRIPLOD.meshes]; for (let n = 0; n < A.length; n++) { const pm = A[stripNearK++ % A.length], L = pm.userData.stripLod; if (L && pm.parent && pm.geometry === L.near && stripNearAt(L, eye)) return; } }
   const stripLodUp = L => L.up || (L.up = L.near.attributes.position.array.length < L.near.attributes.position.count * 3);   // (its arrays given back after the upload: assets.js)
   const stripLodCoarse = L => {
     const g = L.raw || PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near; L.raw = null;
@@ -8955,7 +8963,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const d = on ? stripBoxDist(L.a, eye.x, eye.z) : 0, isFar = pm.geometry === L.far && !!L.far;
       const want = on && (isFar ? d > STRIPLOD.far - STRIPLOD.hyst : d > STRIPLOD.far);
       if (want && !isFar && !L.no && (STRIPLOD.lazy || stripLodUp(L))) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
-      else if (!want && isFar) { pm.geometry = L.near; STRIPLOD.swaps++; }
+      else if (!want && isFar) { pm.geometry = L.near; stripNearAt(L, eye); STRIPLOD.swaps++; }
       if (pm.geometry === L.far && L.far) n++;
     }
     STRIPLOD.coarse = n;
@@ -9801,6 +9809,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
     try { if (PAV && PAV.roadLodTick) { const pm = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().pavlod : 'full', RL = PAV.ROADLOD;
       PAV.roadLodTick(camera.position, pm === 'coarse' || (pm === 'auto' && isFinite(RL.auto)), pm === 'auto' ? RL.auto * ((STRIPLOD && STRIPLOD.k) || 1) : RL.near); } } catch (e) { PAV.ROADLOD.err = String(e && e.message || e); PAV.ROADLOD.set.forEach(L => { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); }); PAV.ROADLOD.set.clear(); }   // ROAD-FAR-LOD
+    try { stripNearApply(camera.position); } catch (e) { if (STRIPLOD) STRIPLOD.err = String(e && e.message || e); }
     try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)
     if (rigCur.manual) return;                                                          // the hand-placed sun: the LIGHT stops following the almanac; the weather does not
     // A clock cut (Codex, NIGHTVISIBILITY) or a P switch (G2620, the pre-exposure) must not fade yesterday's cube under

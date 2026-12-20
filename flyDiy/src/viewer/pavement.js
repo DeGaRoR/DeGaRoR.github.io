@@ -560,6 +560,73 @@ const PAVEMENT = (() => {
     return g;
   }
 
+  // ---- STRIP-NEAR-LOD (A0, the user 20 Dec 2026: "apply the same method to plateau strip"): A STRIP'S TRIANGLES WHERE THEY CAN BE SEEN -----
+  // A refined strip is a grid of stations (u) by rows (v), down to 5 cm across for its ruts and drawn whole at any distance under
+  // STRIPLOD.auto: Plateau's is 1.36 M triangles, most smaller than a pixel - 7 to 9 ms of a 41 ms frame at its take-off (3080,
+  // 5120x1440). The vertices stay; only the INDEX is composed. Pieces of CH stations, each on the coarsest of LV grids (every 2nd,
+  // 4th, 8th, 16th station and row, the unrefined form's own always kept) whose HEIGHT ERROR - measured off the vertices as the strip is
+  // stood - is under `px` pixels at the piece's distance from the eye. Two pieces on different grids share the finer one's
+  // vertices along their edge (a fan), so no seam opens. The wheels read terrainH, never a mesh. ?stripnear=0 = before.
+  const STRIPNEAR = { on: !(typeof location !== 'undefined' && /[?&]stripnear=0(?:&|$)/.test(location.search || '')), px: 0.35, CH: 64, LV: 5, hyst: 0.2, room: 900000, min: 60000, tris: 0, composed: 0, ms: 0 };
+  if (typeof window !== 'undefined') window.FLYDIY_STRIPNEAR = STRIPNEAR;
+  // g: a refined strip (stripGeometry's grid, its arrays still here); o: its options. null when it is small or a station is not there
+  function stripNear(THREE, g, o) {
+    const P = g.userData.pav, nV = P.rows, nU = P.cols, p = g.attributes.position.array, pv = g.attributes.aPav.array;
+    if (!g.index || (nV - 1) * (nU - 1) * 2 < STRIPNEAR.min || p.length < nV * nU * 3) return null;
+    const S = stripStations(o), pick = (A, n, at) => { const r = []; let i = 0; for (const a of A) { const f = Math.fround(a); while (i < n && at(i) !== f) i++; if (i === n) return null; r.push(i++); } return r; };
+    const I = pick(S.U, nU, i => pv[i * nV * 4]), J = pick(S.V, nV, j => pv[j * 4 + 1]); if (!I || !J) return null;
+    const sets = (pin, n) => { const r = []; for (let l = 0; l < STRIPNEAR.LV; l++) { const k = new Uint8Array(n), s = 1 << l, a = []; for (const q of pin) k[q] = 1; for (let i = 0; i < n; i += s) k[i] = 1; k[n - 1] = 1; for (let i = 0; i < n; i++) if (k[i]) a.push(i); r.push(Uint32Array.from(a)); } return r; };
+    const R = sets(J, nV), C = sets(I, nU), ch = [];
+    for (let i0 = 0; i0 < nU - 1; i0 += STRIPNEAR.CH) { const i1 = Math.min(nU - 1, i0 + STRIPNEAR.CH), c = { i0, i1, u0: pv[i0 * nV * 4], u1: pv[i1 * nV * 4], y0: Infinity, y1: -Infinity, e: new Float32Array(STRIPNEAR.LV), a: [], l: 0 };
+      for (let l = 0; l < STRIPNEAR.LV; l++) { const L = C[l]; let a = 0; while (L[a] < i0) a++; let b = a; while (L[b] < i1) b++; c.a.push([a, b]); }
+      for (const j of J) for (const i of [i0, i1]) { const y = p[(i * nV + j) * 3 + 1]; c.y0 = Math.min(c.y0, y); c.y1 = Math.max(c.y1, y); }
+      // the height error of grid l: what grid l - 1's vertices stand off grid l's two triangles a cell, over what l - 1 already missed
+      for (let l = 1; l < STRIPNEAR.LV; l++) { const U = C[l], V = R[l], u = C[l - 1], v = R[l - 1]; let m = 0, s = c.a[l - 1][0];
+        for (let a = c.a[l][0]; a < c.a[l][1]; a++) { const i = U[a], e = U[a + 1]; while (u[s] < i) s++; let t = 0;
+          for (let b = 0; b < V.length - 1; b++) { const j = V[b], f = V[b + 1], A = p[(i * nV + j) * 3 + 1], B = p[(e * nV + j) * 3 + 1], A1 = p[(i * nV + f) * 3 + 1], B1 = p[(e * nV + f) * 3 + 1];
+            const v0 = pv[j * 4 + 1], dv = pv[f * 4 + 1] - v0, x0 = pv[i * nV * 4], dx = pv[e * nV * 4] - x0; while (v[t] < j) t++;
+            for (let q = s; u[q] <= e; q++) { const x = (pv[u[q] * nV * 4] - x0) / dx; for (let r = t; r < v.length && v[r] <= f; r++) { const z = (pv[v[r] * 4 + 1] - v0) / dv;
+              const h = x + z <= 1 ? A + (B - A) * x + (A1 - A) * z : B1 + (A1 - B1) * (1 - x) + (B - B1) * (1 - z), d = Math.abs(p[(u[q] * nV + v[r]) * 3 + 1] - h); if (d > m) m = d; } if (q + 1 >= u.length) break; } } }
+        c.e[l] = c.e[l - 1] + m; }
+      ch.push(c); }
+    const F = P.frame, full = (nV - 1) * (nU - 1) * 6, L = { THREE, g, R, C, ch, nV, F, full, cap: Math.min(full, STRIPNEAR.room), attr: null, key: '', count: full, was: g.index };
+    return L;
+  }
+  // the pieces' grids for an eye at (x, y, z), ppr pixels a radian; true when one changed
+  function stripNearPick(L, x, y, z, ppr, px) {
+    const F = L.F, dx = x - F.cx, dz = z - F.cz, u = dx * F.T[0] + dz * F.T[1] + F.halfL, w = Math.max(0, Math.abs(dx * F.N[0] + dz * F.N[1]) - F.halfW); let ch = false;
+    for (const c of L.ch) { const a = Math.max(c.u0 - u, u - c.u1, 0), h = Math.max(c.y0 - y, y - c.y1, 0), k = px * Math.sqrt(a * a + h * h + w * w) / ppr; let l = 0;
+      while (l < STRIPNEAR.LV - 1 && c.e[l + 1] < k * (l + 1 > c.l ? 1 - STRIPNEAR.hyst : 1)) l++;
+      if (l !== c.l) { c.l = l; ch = true; } }
+    return ch;
+  }
+  // the index of the pieces as they stand, into O (null: counted only); returns its length
+  function stripNearIndex(L, O) {
+    const nV = L.nV; let n = 0;
+    for (let k = 0; k < L.ch.length; k++) { const c = L.ch[k], l = c.l, U = L.C[l], V = L.R[l], lp = k ? L.ch[k - 1].l : l, ln = k + 1 < L.ch.length ? L.ch[k + 1].l : l, a0 = c.a[l][0], a1 = c.a[l][1];
+      const fp = lp < l ? L.R[lp] : null, fn = ln < l ? L.R[ln] : null; let s = 0, t = 0;
+      if (!O) { n += (a1 - a0) * (V.length - 1) * 6 + (fp ? (fp.length - V.length) * 3 : 0) + (fn ? (fn.length - V.length) * 3 : 0); continue; }
+      for (let a = a0; a < a1; a++) { const i = U[a] * nV, e = U[a + 1] * nV, P = fp && a === a0 ? fp : null, N = fn && a === a1 - 1 ? fn : null;
+        for (let b = 0; b < V.length - 1; b++) { const j = V[b], f = V[b + 1];
+          // (i, j) (e, j) (i, f) then (i, f) (e, j) (e, f); an edge that meets a finer piece is a fan over its rows
+          if (N) { while (N[t] < j) t++; for (; N[t] < f; t++) { O[n++] = i + j; O[n++] = e + N[t]; O[n++] = e + N[t + 1]; } }
+          if (P) { while (P[s] < j) s++; const x = N ? e + f : e + j; for (; P[s] < f; s++) { O[n++] = x; O[n++] = i + P[s + 1]; O[n++] = i + P[s]; } if (!N) { O[n++] = e + j; O[n++] = e + f; O[n++] = i + f; } }
+          else if (N) { O[n++] = i + j; O[n++] = e + f; O[n++] = i + f; }
+          else { O[n++] = i + j; O[n++] = e + j; O[n++] = i + f; O[n++] = i + f; O[n++] = e + j; O[n++] = e + f; } } } }
+    return n;
+  }
+  // asked every few frames for the strip near the eye: the index composed again when a piece's grid changed (or `all`: the whole grid back)
+  function stripNearTick(L, x, y, z, ppr, whole) {
+    const all = !STRIPNEAR.on || !!whole; let px = STRIPNEAR.px, ch = !L.attr && !all;
+    if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
+    ch = stripNearPick(L, x, y, z, ppr, px) || ch || L.whole; if (!ch) return false;
+    const t0 = performance.now(); let n = stripNearIndex(L, null);
+    while (n > L.cap) { px *= 1.5; stripNearPick(L, x, y, z, ppr, px); n = stripNearIndex(L, null); }
+    if (!L.attr) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(L.cap), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); }
+    else if (L.attr.addUpdateRange) L.attr.addUpdateRange(0, n);
+    stripNearIndex(L, L.attr.array); L.attr.needsUpdate = true; if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, n); L.whole = false; L.count = n; L.was = null;   // (the whole grid is made again when asked)
+    STRIPNEAR.tris = n / 3; STRIPNEAR.composed++; STRIPNEAR.ms = Math.max(STRIPNEAR.ms, performance.now() - t0); return true;
+  }
   // PERF-WORLDBUILD (22 Nov 2026): A STRIP'S GEOMETRY ACROSS A THREAD. The strips were 11.9 s of the world step on the main
   // thread (node), one task a strip, the dearest 4.7 s. stripGeometry is a pure function of its options and of the composed
   // ground (heightAt, liftAt), and the house worker holds that ground bit for bit (GATE HOUSEWORKER): it builds the strip
@@ -3232,7 +3299,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
