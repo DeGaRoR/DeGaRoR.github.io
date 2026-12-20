@@ -1,4 +1,4 @@
-RUNNING a0-late-1: lines done 2 of 5; PASS 0 / FAIL 0 / NO VERDICT 0 so far
+RUNNING a0-late-1: lines done 3 of 5; PASS 25 / FAIL 5 / NO VERDICT 0 so far
 
 a0-late-1 — WORKER-4, for * A0 Assist (the live release's late changes: every red matters). Ref 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 (claude/a0-next1, sources: built here, never committed). Lines from flyDiy/: build, make tools/run_gates_long.js (3 h timer, never committed), then 3 lines of gates --no-build --verbose --jobs=2. No base run (A0 Assist compares). Every FAIL row word for word; no GATE line = NO VERDICT with the reason, once more alone.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -9,7 +9,47 @@ line 1 (exit 0): node tools/build.js
 line 2 (exit 0): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
   (setup line: makes tools/run_gates_long.js, never committed)
 
-line 3: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANIMALS,ATMO,BENCHTIME,CARDDRAG,CARDS,CGBAND,CLIMATE,CLOUDGHOST,COMPSTEPS,CONTRACTS,CTXRESTORE
+line 3 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANIMALS,ATMO,BENCHTIME,CARDDRAG,CARDS,CGBAND,CLIMATE,CLOUDGHOST,COMPSTEPS,CONTRACTS,CTXRESTORE,DEFAULT,DESTTO,DMGCERTCOST,DMGLOOK,DMGS
+  ANIMALS              GATE ANIMALS: PASS
+  ATMO                 GATE ATMO: PASS
+  BENCHTIME            GATE BENCHTIME: FAIL
+      FAIL   cessna172r_2026-11-08: the wing loading, computed, in 8234 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  CARDDRAG             GATE CARDDRAG: PASS
+  CARDS                GATE CARDS: PASS
+  CGBAND               GATE CGBAND: PASS
+  CLIMATE              GATE CLIMATE: PASS
+  CLOUDGHOST           GATE CLOUDGHOST: PASS
+  COMPSTEPS            GATE COMPSTEPS: PASS
+  CONTRACTS            GATE CONTRACTS: PASS
+  CTXRESTORE           GATE CTXRESTORE: PASS
+  DEFAULT              GATE DEFAULT: PASS
+  DESTTO               GATE DESTTO: PASS | GATE DESTTO: FAIL | GATE DESTTO: PASS
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  DMGCERTCOST          GATE DMGCERTCOST: PASS
+  DMGLOOK              GATE DMGLOOK: FAIL
+      FAIL cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.95 ms over 26 events (measure 9.4 ms once); stations {"whole":3,"unparted":6,"station":57}
+      FAIL jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.62 ms over 4 events (measure 1.1 ms once); stations {"whole":16,"unparted":6,"station":4}
+  DMGSCAR              GATE DMGSCAR: FAIL (2 of 111)
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  DMGSCUFF             GATE DMGSCUFF: PASS
+  DMGSETTLE            GATE DMGSETTLE: FAIL
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  DRIVE-TRIP           GATE DRIVE-TRIP: PASS
+  DUST                 GATE DUST: PASS
+  ENERGY               GATE ENERGY: PASS
+  ENGINELESS           GATE ENGINELESS: PASS
+  FADES                GATE FADES: PASS
+  FLEET                GATE FLEET: PASS
+  FLOATSCLASSIC        GATE FLOATSCLASSIC: PASS
+  FLOWNBAKE            GATE FLOWNBAKE: PASS
+  FOG                  GATE FOG: PASS
+  FREIGHT              GATE FREIGHT: PASS
+  GARAGEFIRST          GATE GARAGEFIRST: PASS
+  GARAGEVIEW           GATE GARAGEVIEW: PASS
+
 line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GLLOSS,GROUNDBOX,HANGARVIEW,HINGE,IMPSHARE,INPUT,INTROSCENE,LAKEBED,LIGHT,LINKFLEX,LIVER
 line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,SCENERYED,SCENES,SHEETWORKER,SITE,SKIS,SKISFLY,SNOWMUDFX,STAGES,STAND,STORAGE,STORESPOT,S
-lines done: 2 of 5; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+lines done: 3 of 5; gates so far: PASS 25 / FAIL 5 / NO VERDICT 0
