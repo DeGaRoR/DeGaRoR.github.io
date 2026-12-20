@@ -20,6 +20,8 @@
 //   9. never in drawn water: a pond across the mown strip plants no card in it (A0 17 Nov, LOOKS 5)
 //  11. CRASH-GRASS: a crash's marks take the near grass and the lawn out of the torn ground and nowhere else, a cell planted later leaves
 //      it bare, a second event adds to it without replanting, and the reset gives back the same plants; the page cuts every ring
+//  12. GRASS-ASK: the land test asked only where its answer counts plants every card and tuft as it stood, number for number (the lawn's beside a
+//      killed point included), for fewer points asked
 //   node tools/_lawn_check.js   -> "GATE LAWN: PASS|FAIL"
 'use strict';
 const path = require('path');
@@ -64,7 +66,7 @@ function rings(o) {
   const coverAt = coverOf(o);
   let lawn = null;
   const base = { scene: new THREE.Scene(), world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null, biomeAt: () => 'grassland', codeAt: () => 2,
-    okAt: () => true, coverAt, groundMeanAt: () => GRASS.slice() };
+    okAt: o.okAt || (() => true), coverAt: o.cover || coverAt, groundMeanAt: () => GRASS.slice() };
   const field = ctx.COVER_RING.make(THREE, Object.assign({}, base, { layer: 'grass', lawnOn: () => !!(lawn && lawn.get().on && !lawn.get().off), lawnTall: () => (lawn ? +lawn.get().tallCards || 0 : 0) }));
   lawn = ctx.COVER_RING.make(THREE, Object.assign({}, base, { scene: new THREE.Scene(), layer: 'lawn' }));
   const common = { budgetMs: 1e9, blockBudget: 1e9, grow: 0, reach: 60, near: 10, tier: 0 };
@@ -189,5 +191,17 @@ if (A) {
   const rd = f => require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', f), 'utf8'), A1 = rd('app.js'), W1 = rd('render_world.js');
   ok(/COVER_RING\.scarAll\(\[coverRing, grassField, lawnField\], prims\)/.test(W1) && /TREE_FILL\.scar\(D\.scar\)/.test(A1) && /TREE_FILL\.scar\(null\)/.test(A1), '11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset'); }
 
+// GRASS-ASK (20 Dec): THE LAND TEST IS ASKED ONLY WHERE ITS ANSWER COUNTS (cover_ring subGridNow), and nothing that stands changes: the field's and
+// the lawn's instances read back off their meshes, number for number, against every point asked (askAll) - on a ground with a killed band between
+// two lawns (the lawn's cards stand beside a killed point: its own edge), a grass strip's surface, a plot of 'none', and land refused in patches
+{ const cover = (x, z) => x > -3 && x < 0 ? { kill: 1, cut: 0 } : x >= 14 && x < 19 ? { kill: 0, cut: 1, surf: 1 } : x <= -20 ? { kill: 0, cut: 1, kind: 'none' } : x >= -18 && x <= 24 ? { kill: 0, cut: 1 } : null;
+  let asked = 0; const okAt = (x, z) => { asked++; return Math.sin(x * 1.3) * Math.cos(z * 1.7) > -0.6; };
+  const all = R => { const L = []; R.root.traverse(m => { if (!m.isInstancedMesh || !m.count) return; const a = m.instanceMatrix.array, c = m.instanceColor && m.instanceColor.array;
+    for (let i = 0; i < m.count; i++) L.push(Array.from(a.subarray(i * 16, i * 16 + 16)).concat(c ? Array.from(c.subarray(i * 3, i * 3 + 3)) : []).join()); }); return L.sort(); };
+  const at = (askAll, lawnOn) => { asked = 0; const r = run({ okAt, cover, lawnOn, field: { askAll, stripDens: 1, mownK: 1 }, lawn: { askAll, dens: 60, stripDens: 1 } }); return r && { f: all(r.field), l: all(r.lawn), asked, edge: r.lp.filter(p => p[0] > -1 && p[0] < -0.5).length }; };
+  for (const on of [true, false]) { const a = at(1, on), b = at(0, on), R = on ? 'the lawn' : 'the field', k = on ? 'l' : 'f';
+    const same = !!a && !!b && a[k].length === b[k].length && a[k].every((v, i) => v === b[k][i]);
+    ok(same && b[k].length > 500 && (!on || b.edge > 20), (on ? '12a ' : '12b ') + R + ', the land asked only where the answer counts: every instance the one planted with every point asked', b ? b[k].length + ' against ' + a[k].length + (on ? ', ' + b.edge + ' of them by a killed point' : '') : 'no run');
+    ok(!!a && !!b && b.asked < a.asked * 0.9, (on ? '12c' : '12d') + ' ...and fewer points asked', b ? b.asked + ' of ' + a.asked : ''); } }
 console.log('GATE LAWN: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
