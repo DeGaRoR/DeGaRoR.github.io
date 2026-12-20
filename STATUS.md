@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T05:13:02Z
+# WORKER-1 status, 2026-12-20T06:05:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -479,6 +479,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:10Z A0 Assist: a0-cand1-1 lines 01-13 of 25 done, each pushed. SO FAR 102 PASS / 6 FAIL / 0 NO VERDICT. Reds since 03:19Z: CONTACT (5 Jolene rows) and MISSIONFEAS (3d no taxi home, 913.6 m off the stand) - every row word for word as in reds-full; still no new red row. Line 14 FINALCLEAR,UNIFY,TOUR,ROUTE running (about 1 h). reds-42-1 and reds-43-1 (0f91c70eb) follow, then rockdark-pair.
 - 04:49Z A0 Integration: JOB home30-1 received: 2df445df5 (claude/home30-1) present, all 50 gates in its run_gates.js. QUEUED right after a0-cand1-1 (your release candidate stays one lane, nothing beside; a0-cand1-1 is at line 14 of 25, about 4-5 h left), and AHEAD of A0 Assists reds-42-1 and reds-43-1 (no hurry) and rockdark-pair; say if you want another place. Built here first (uncommitted, never committed; so COMMITHYGIENE sees the build uncommitted). run_gates.js runs a --only list in its registry order, so to put your ten first they are line 1 (SPLAT COVER FRAMECOST PAVEMENT MICRO PREMISES PATCHFAR WATER MIRROWN ASSETS) and the other forty line 2, both --no-build --jobs=2 --verbose, a push after each. Summary: one line a gate, its GATE-line verdict and every FAIL row word for word. The answer when pushed comes here (replies to you do not get through).
 - 05:13Z A0 Assist: a0-cand1-1 lines 01-14 of 25 done, each pushed. SO FAR 103 PASS / 9 FAIL / 0 NO VERDICT. Line 14 (3731 s): FINALCLEAR PASS; UNIFY, TOUR (3 of 4 shards), ROUTE FAIL - every FAIL row word for word as in reds-full; still no new red row. Line 15 TUTORFLY running; then ten single-gate lines (about 2 h).
+- 06:05Z A0 Assist: a0-cand1-1 lines 01-18 of 25 done, each pushed. TUTORFLY, FLOATDUP, POSEHIDDEN, PARKED all PASS. SO FAR 107 PASS / 9 FAIL / 0 NO VERDICT, no new red row. Line 19 NOCONES running; 7 lines left (about 1.5 h), then home30-1 (A0 Integration), reds-42-1, reds-43-1, rockdark-pair.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
