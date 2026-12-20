@@ -1,4 +1,4 @@
-job a0-c8-2 @ b5ecb2cbe7945d5b37eec3249d13955b7f5d084f — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-c8-2 @ b5ecb2cbe7945d5b37eec3249d13955b7f5d084f — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,6 +9,15 @@ build: build ca8971b17494, build exit 0 (start 2026-12-20T09:39:41Z, end 2026-12
 the gates' own lines:
       NONE
 
+== s1_mover: cd flyDiy && timeout 14400 node tools/_cabinfar_mover.js; echo "exit $?" | start 2026-12-20T09:39:46Z | end 2026-12-20T10:02:54Z rc=0
+the gates' own lines:
+   GATE CABINFAR: FAIL (2)
+   FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 948.59 / 1011.59 shadow 386.00 / 386.00 redraws {"craft":16} / {"craft":16}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {"age":5,"craft":6} / {"age":5,"craft":5}, simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {"age":1,"craft":13} / {"age":1,"craft":12}, full 1004.00 / 1004.00 shadow 432.00 / 432.00 redraws {"age":2,"craft":12} / {"age":2,"craft":11}
+   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1039.59 / 1102.59 shadow 382.00 / 382.00 redraws {"craft":20} / {"craft":19}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {"age":1,"craft":16} / {"craft":17}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":20} / {"craft":18}, full 1095.00 / 1095.00 shadow 428.00 / 428.00 redraws {"age":2,"craft":12} / {"age":2,"craft":14}
+
 ==== s0_build ====
+(no gate sections: probe output, see the log)
+
+==== s1_mover ====
 (no gate sections: probe output, see the log)
 
