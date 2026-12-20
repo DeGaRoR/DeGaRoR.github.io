@@ -2316,7 +2316,7 @@ var COVER_RING = (() => {
     function gapLog(t) {
       if (t - gapT < 1000 || !S.on || S.off || !pack || !BIO || !root.visible) return;
       gapT = t; const FR = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (!FR || !FR.event) return;
-      const G = gaps(); if (G.v > 1 || G.m || G.l) FR.event('grass', null, null, G);
+      const G = gaps(); if (G.v > 1 || G.m || G.l) FR.event('grass', null, G);   // (the door is event(kind, ms, detail): the recorder puts the time in itself)
     }
     function update() {
       const t0 = performance.now(), b0 = STAT.built; STAT.plantMs = 0; STAT.blockMs = 0; STAT.blockN = 0;
