@@ -48,7 +48,11 @@ const KTX2 = (() => {
   const dim = (w, sk) => ((sk === undefined ? skip() : sk) && w >= SKIP_MIN ? w >> 1 : w);
   const EXTS = ['EXT_texture_compression_bptc', 'WEBGL_compressed_texture_s3tc', 'WEBGL_compressed_texture_astc', 'WEBGL_compressed_texture_etc'];
   let loader = null, pending = null;
+  // the families that have twins but are only a trial (PERF-MEM, ?mem=tex): the prop loader asks the table for every picture, so a new family would
+  // go live by its rows alone
+  const TRIAL = ['animals'];
   function off(family) {
+    if (family && TRIAL.includes(family) && !(typeof MEM_TRIAL === 'function' && MEM_TRIAL('tex'))) return 'a trial (?mem=tex)';
     if (typeof window === 'undefined') return 'no window';
     const q = (typeof location !== 'undefined' && location.search) || '';
     if (/[?&]ktx2=0(?:&|$)/.test(q)) return 'ktx2=0';
@@ -112,7 +116,7 @@ const KTX2 = (() => {
   // not kept: the next ask tries again.
   const LOADS = new Map();
   function load(url, family, sk0) {   // (sk0: the caller's own skip - PERF-MEM's swaps keep the picture's size on every preset)
-    const sk = sk0 === undefined ? skip() : sk0, key = sk ? url + '|skip' : url;   // (G1230: a budget changed in flight transcodes anew at its own size)
+    const sk = sk0 !== undefined ? sk0 : TRIAL.includes(family) ? 0 : skip(), key = sk ? url + '|skip' : url;   // (G1230: a budget changed in flight transcodes anew at its own size)
     let p = LOADS.get(key);
     if (p) return p;
     p = (typeof ASSET_FETCH === 'function' ? ASSET_FETCH(url) : Promise.reject(new Error('ktx2: no ASSET_FETCH'))).then(b => parse(b, family, sk));
@@ -141,7 +145,7 @@ if (typeof window !== 'undefined') window.TEX_IMAGE = TEX_IMAGE;
 (() => {
   if (typeof window === 'undefined' || typeof THREE === 'undefined' || !THREE.Texture || !THREE.Source || typeof MEM_TRIAL !== 'function' || typeof HTMLImageElement === 'undefined') return;
   const twins = MEM_TRIAL('tex'), share = twins || MEM_TRIAL('share'); if (!share) return;
-  const FAMS = ['house', 'walls', 'floor', 'trees'];
+  const FAMS = ['house', 'walls', 'floor', 'trees', 'animals'];
   const P = THREE.Texture.prototype, D = Object.getOwnPropertyDescriptor(P, 'needsUpdate');
   const S = { swapped: 0, wereRaw: 0, waiting: 0, failed: 0, shared: 0, savedMB: 0, off: null, raw: {} };   // (raw: the pictures of 512 and over that stay raw, MB a piece)
   window.KTX2.mem = S;

@@ -45,6 +45,7 @@ const FAMILIES = {
   house: { sets: 'src/viewer/house_tex.js', name: 'HOUSE_TEX_SETS', dir: 'media/tex/house', flip: true },
   walls: { sets: 'src/viewer/hangar_walls.js', name: 'HANGAR_WALL_SETS', dir: 'media/tex/walls', flip: true },
   floor: { sets: 'src/viewer/hangar_floor.js', name: '({ floor: HANGAR_FLOOR_IMG })', dir: 'media/tex/floor', flip: true },
+  animals: { packs: 'src/animals/animals_packs.json', dir: 'media/tex/animals' },   // only under ?mem=tex (ktx2.js TRIAL)
   trees: { trees: true, dir: 'media/tex/trees' },   // the OPAQUE ones: barks, logs, rocks (a leaf's mips are its own: trees.js coverageMips)
 };
 const SET_KIND = { diff: 'color', paint: 'color', nor: 'normal', rough: 'data' };

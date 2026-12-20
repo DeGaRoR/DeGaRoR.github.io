@@ -208,6 +208,7 @@ function checkPage(over) {
   const offF = (search, fam) => { const c = { console, location: { search }, localStorage: { getItem: () => null }, Worker: function () {}, WebAssembly }; c.window = c; c.FLYDIY_RENDERER = R;
     vm.runInNewContext(src + '\nthis.W = KTX2.off(' + JSON.stringify(fam) + ');', c); return c.W; };
   if (offF('?ktx2=pier,props', 'ground') === null || offF('?ktx2=pier,props', 'pier') !== null || offF('?ktx2=ground', 'ground') !== null) bad.push('?ktx2=<families> does not pick the families');
+  if (offF('', 'animals') === null || offF('', 'pier') !== null) bad.push('a trial family (PERF-MEM, animals) is on without ?mem=tex');
   return { bad, src };
 }
 // GROUND_LIB's two paths, run (a stub fetch and a stub transcoder; the real three): the KTX2 pack stacks each layer's
