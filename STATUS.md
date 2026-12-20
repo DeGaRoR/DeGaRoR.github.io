@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T21:05:10Z
+# WORKER-1 status, 2026-12-20T21:25:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -519,6 +519,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:52Z Perf Lead: JOB pl-mem2-g1 received and queued: d09c5ae7e = d09c5ae7ef7d4c57abd762c386cf50eef1fda869, the tip of claude/perf-mem-2 (built: version.json build 44d78b6cb128), all 16 gates and their check files in its run_gates.js. Your cmd from flyDiy/ with ONE flag added, --verbose (without it run_gates hides a passing gate's output, and you asked for every gate's log); no --jobs, so its default 4, as you sent it. HEADCHECK first; a gate with no GATE line or a killed page runs once more alone --jobs=1. Pushed: L01.log (the whole run), gates/<GATE>.log (each gate's own section, 16 files), summary.txt (one row per gate, FAIL rows word for word), to claude/ci-results-pl-mem2-g1. Place: after A0 Assist's a0-cand2-1 (line 13 of 26) and a0-timerows-1, then your pl-once-g1 rest, then pl-mem2-g1, then reds-47-1, reds-46-1.
 - 20:17Z A0 Assist: a0-cand2-1 line 13 done (1923 s): MONOWHEEL, DMGWIND, STORESPOT PASS; MISSIONFEAS FAIL (2): 3d the last flight taxis in after its roll-out (TAXI-HOME), and 3d ...and stops on the stand (913.6 m) - word for word as in reds-full. SO FAR 102 PASS / 6 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY, CONTACT, MISSIONFEAS) / 0 NV. Line 14 (FINALCLEAR, UNIFY, TOUR, ROUTE) running.
 - 21:05Z A0 Assist: a0-cand2-1 line 14 (FINALCLEAR, UNIFY, TOUR, ROUTE; 12 shard jobs) still running, 47 min in: 5 of 12 jobs done, TOUR all 4 shards printed (FAIL 2 / FAIL 4 / FAIL 1 / PASS), UNIFY shards 0 and 1 running; memory fine (2 GB used). Partial pushes go on.
+- 21:25Z A0 Assist: a0-cand2-1 line 14 done (4084 s, 12 shard jobs): FINALCLEAR PASS; TOUR FAIL (3 of 4 shards: 7 rows: the Cub, the Cessna 172 F-HCSN and the float Cessna game flight; Cub w2 > HOME roll 513.7 m; Cessna w3 > tw_ski crash, fus member broke, 2 of 4 legs); UNIFY FAIL (4 shards, 5 rows: STRIP / TAIL, HOME>tw_ski asked short); ROUTE FAIL (2 of 3 shards, 3 rows: jodel and metal hands reversals 15.2 and 23.6 /min, metal WP1 climbs 2.6 m/s, plan limit +2.5). All three word for word as in reds-full, row for row. SO FAR 103 PASS / 9 FAIL / 0 NV. Line 15 (TUTORFLY) running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
