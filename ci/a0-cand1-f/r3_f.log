@@ -1,0 +1,14 @@
+===== 2026-12-20T05:01:06Z in /workspace/wtfix (02da6b561): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROLLANIM
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    45.0 s
+total             45.0 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-20T05:01:51Z
