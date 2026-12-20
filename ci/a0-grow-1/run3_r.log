@@ -1,0 +1,17 @@
+===== 2026-12-20T13:30:01Z START (r flyDiy/ of 9cc6cdfe3) node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose
+=== COVERGROW ===
+GATE COVERGROW
+  FAIL 25 m/s: the field's planting does run late here  (71 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+GATE COVERGROW: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+COVERGROW FAIL   164.5 s
+total            164.5 s
+
+BATTERY: FAIL — never deliver red.
+===== 2026-12-20T13:32:45Z EXIT 1

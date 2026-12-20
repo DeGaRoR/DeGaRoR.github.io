@@ -6,3 +6,4 @@ start: 2026-12-20T13:24:58Z; alone (nothing beside it), light lane closed
 cmd build_r (r, flyDiy/): node tools/build.js > build_r.log 2>&1 (exit 0)
 cmd run1_r (r, flyDiy/): node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose > run1_r.log 2>&1 (exit 0)
 cmd run2_m (m, flyDiy/): node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose > run2_m.log 2>&1 (exit 0)
+cmd run3_r (r, flyDiy/): node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose > run3_r.log 2>&1 (exit 1)
