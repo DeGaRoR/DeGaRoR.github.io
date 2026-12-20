@@ -1,6 +1,6 @@
-2026-12-20T06:48:56Z
-RUNNING: engunits-e2-3 since 06:40Z (step 3: 26 gates j1). NOTE for its owner: step 2 ab = NO VERDICT, the base 3871afae9 is not built (STALE CORE on all 49; see its summary)
-QUEUE PLACES: 1 engunits-e2-3 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2. A rocks & ground job still goes first, at a line boundary.
+2026-12-20T07:08:37Z
+RUNNING: a0-cand1-5 since 07:08Z again (L07 LINKFRAME borrowed, main; then 42 DERIVED aeroplanes, one per line)
+QUEUE PLACES: 1 a0-cand1-5 / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-nine-gates (ref 036d044e4) / 5 pilot-nine-master / 6 ws365-4 / 7 points36-2. A rocks & ground job still goes first, between aeroplanes.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -63,3 +63,4 @@ rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, a
 rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
 a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
 a0-whole-1 (62e4382a6): DONE 06:xxZ, 35 PASS, 4 FAIL (FRAMECOST 16 exp, ROUNDTRIP 5 exp, BOOTLIFT 1 = reds-full, CABINFAR 2 NOT exp)
+engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
