@@ -238,6 +238,7 @@ const GATES = [
   // drops to the main thread (181 did, at every start at another strip). The page's, the link's and the host's own text
   { id: 'SIMWORKER-START', file: '_simworker_start_check.js', tier: 'core', wall: 45 },
   { id: 'ONEWAYLAND', file: '_onewayland_check.js', tier: 'core', wall: 60 },
+  { id: 'NINESTRIPS', file: '_ninestrips_check.js', tier: 'core', shards: 7, timeout: 3600_000, wall: 900 },   // WS-366: the Carbon Cub and the STOL Cessna off and back onto the steep one-way strips, one flight per fix, no fault, first approach
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
