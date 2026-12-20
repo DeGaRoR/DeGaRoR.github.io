@@ -1,3 +1,6 @@
 line 1|exit 0|2026-12-20T16:55:33Z
 line 2|exit 0|2026-12-20T16:55:37Z
 line 3|exit 1|2026-12-20T17:48:11Z
+line 4|stopped (dropped)|2026-12-20T18:01:28Z
+line 5|dropped|2026-12-20T18:01:28Z
+DONE

@@ -1,6 +1,8 @@
-RUNNING a0-late-1: lines done 3 of 5; PASS 25 / FAIL 5 / NO VERDICT 0 so far
+DONE (STOPPED after line 3) a0-late-1: line 3: PASS 25 / FAIL 5 / NO VERDICT 0
 
 a0-late-1 — WORKER-4, for * A0 Assist (the live release's late changes: every red matters). Ref 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 (claude/a0-next1, sources: built here, never committed). Lines from flyDiy/: build, make tools/run_gates_long.js (3 h timer, never committed), then 3 lines of gates --no-build --verbose --jobs=2. No base run (A0 Assist compares). Every FAIL row word for word; no GATE line = NO VERDICT with the reason, once more alone.
+NOTE: a memory kill (cgroup OOM) at 17:52:40Z during line 4: the kernel killed chrome pid 10249 (anon-rss 5.9 GB), a process of the browser IMPSHARE runs (_impshare_check.js pid 10128 -> chrome 10160), while ROUNDTRIP's child (pid 10148) held ~7.6 GB beside it (--jobs=2); read IMPSHARE's verdict with this in mind (a gate without a GATE line is run once more alone at the end)
+NOTE: STOPPED at ~18:01Z at A0 Assist's word: a0-cand2-4 (the full set of tonight's release) goes ahead of everything and covers it. Line 3's verdicts are whole; line 4 was stopped about 30 min in (0 of 33 jobs ended; its partial log is stopped_line04.log, no verdict from it); line 5 and the reruns are dropped
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
 
 line 1 (exit 0): node tools/build.js
@@ -50,6 +52,6 @@ line 3 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
   GARAGEFIRST          GATE GARAGEFIRST: PASS
   GARAGEVIEW           GATE GARAGEVIEW: PASS
 
-line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GLLOSS,GROUNDBOX,HANGARVIEW,HINGE,IMPSHARE,INPUT,INTROSCENE,LAKEBED,LIGHT,LINKFLEX,LIVER
-line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,SCENERYED,SCENES,SHEETWORKER,SITE,SKIS,SKISFLY,SNOWMUDFX,STAGES,STAND,STORAGE,STORESPOT,S
+line 4: DROPPED (a0-late-1 stopped at A0 Assist's word for a0-cand2-4): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GLLOSS,GROUNDBOX,HANGARVIEW,HINGE,IMPSHARE,INPUT,INTROSCENE,LAKEBED,LIGHT,LINKFLEX,LIVER
+line 5: DROPPED (a0-late-1 stopped at A0 Assist's word for a0-cand2-4): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,SCENERYED,SCENES,SHEETWORKER,SITE,SKIS,SKISFLY,SNOWMUDFX,STAGES,STAND,STORAGE,STORESPOT,S
 lines done: 3 of 5; gates so far: PASS 25 / FAIL 5 / NO VERDICT 0

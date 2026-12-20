@@ -1,0 +1,26 @@
+===== 2026-12-20T17:48:15Z START line 4 (flyDiy/, bash): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GLLOSS,GROUNDBOX,HANGARVIEW,HINGE,IMPSHARE,INPUT,INTROSCENE,LAKEBED,LIGHT,LINKFLEX,LIVERYFRAME,MATLIB,MISSIONLIVE,NIGHTEXPOSURE,PANEL,PARTS,PERFBENCH,PILOTS,PLANEFICHE,POD,PODEDITOR,POSEBACK,RAIN,RETRACT,ROLLANIM,ROLLSND,ROUNDTRIP,ROUTES,RWYKIT
+[run_gates] 0/33 jobs done · running IMPSHARE 30 s, ROUNDTRIP 30 s
+[run_gates] 0/33 jobs done · running IMPSHARE 60 s, ROUNDTRIP 60 s
+[run_gates] 0/33 jobs done · running IMPSHARE 90 s, ROUNDTRIP 90 s
+[run_gates] 0/33 jobs done · running IMPSHARE 120 s, ROUNDTRIP 120 s
+[run_gates] 0/33 jobs done · running IMPSHARE 150 s, ROUNDTRIP 150 s
+[run_gates] 0/33 jobs done · running IMPSHARE 180 s, ROUNDTRIP 180 s
+[run_gates] 0/33 jobs done · running IMPSHARE 210 s, ROUNDTRIP 210 s
+[run_gates] 0/33 jobs done · running IMPSHARE 240 s, ROUNDTRIP 240 s
+[run_gates] 0/33 jobs done · running IMPSHARE 270 s, ROUNDTRIP 270 s
+[run_gates] 0/33 jobs done · running IMPSHARE 300 s, ROUNDTRIP 300 s
+[run_gates] 0/33 jobs done · running IMPSHARE 330 s, ROUNDTRIP 330 s
+[run_gates] 0/33 jobs done · running IMPSHARE 360 s, ROUNDTRIP 360 s
+[run_gates] 0/33 jobs done · running IMPSHARE 390 s, ROUNDTRIP 390 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 420 s, RETRACT 6 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 450 s, RETRACT 36 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 480 s, RETRACT 66 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 510 s, RETRACT 96 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 540 s, RETRACT 126 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 571 s, RETRACT 156 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 601 s, RETRACT 186 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 631 s, RETRACT 216 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 661 s, RETRACT 246 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 691 s, RETRACT 276 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 721 s, RETRACT 306 s
+[run_gates] 1/33 jobs done · running ROUNDTRIP 751 s, RETRACT 336 s
