@@ -443,10 +443,11 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       let others = 0, othersOk = 0; Bt.R.render(Bt.scene, Bt.camera);
       Bt.CR.root.traverse(o => { if (!(o.isInstancedMesh || o.isBatchedMesh) || !o.material || !o.material.userData.fade || o.userData.coverKind === 'cover') return;
         const p = Bt.R.properties.get(o.material); others++; const k = o.userData.coverKind, u = p && p.uniforms && p.uniforms.uRoot;
-        if (u && u !== a0 && ((k === 'rock' || k === 'debris') ? u.value.x === 0 : k === 'shrub' ? Math.abs(u.value.x - 0.6) < 1e-6 : true)) othersOk++; });   // (17 Nov: the bushes MID)
+        if (u && u !== a0 && ((k === 'rock' || k === 'debris') ? u.value.x === 0 : k === 'shrub' ? Math.abs(u.value.x - 0.764) < 1e-6 : true)) othersOk++; });   // (17 Nov: the bushes MID)
       const fsOk = Fd.B.links.some(l => l.fs && l.fs.indexOf('diffuseColor.rgb *= min(vRoot, 1.0);') >= 0 && l.vs && l.vs.indexOf('vRoot = 1.0 - uRoot.x + uRoot.x * position.y') >= 0 && l.vs.indexOf('if (uRoot.w > 0.0) { float _rk = smoothstep(') > l.vs.indexOf('vRoot = 1.0 - uRoot.x + uRoot.x * position.y'));   // (12 Nov: the key AFTER the law, or the law overwrites it)
-      ok(a0 && Math.abs(x0 - 0.6) < 1e-6 && x1 === 0.5 && Math.abs(x2 - 0.6) < 1e-6 && others > 0 && othersOk === others && fsOk && kwOk,
-         '8f the root gradient: the reed reads the field\'s uRoot (0.6 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID since the 17 Nov review), the vertex law in the program with the field keyed by colour',
+      // (VEG-LOOK: the field ships 1, was 0.6, and the bushes' MID goes 0.41 of the way to 1, 0.764 - the user's picks of 20 Dec, live)
+      ok(a0 && Math.abs(x0 - 1) < 1e-6 && x1 === 0.5 && Math.abs(x2 - 0.6) < 1e-6 && others > 0 && othersOk === others && fsOk && kwOk,
+         '8f the root gradient: the reed reads the field\'s uRoot (1 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID and 0.41 of the way to 1), the vertex law in the program with the field keyed by colour',
          'x ' + [x0, x1, x2].join(' -> ') + ', ' + othersOk + ' of ' + others + ' others right, key weight ' + (+kw).toFixed(3)); }
   }
 }
@@ -1065,6 +1066,7 @@ function exclRing() {
     ok(near(lum(b), lum(brown), 1e-6) && near(lum(g), lum(green), 1e-6) && near(b[0] / b[1], T[0] / T[1], 1e-6) && near(b[2] / b[1], T[2] / T[1], 1e-6) && [0, 1, 2].every(i => near(g[i], green[i] + (gT[i] - green[i]) * 0.35, 1e-6) && near(b0[i], brown[i], 1e-9)),
       '21c ...its law: the tuft\'s lightness kept, brown ground all the way to the green-yellow, a green tuft 0.35 of it, 0 = the ground\'s colour', 'brown ' + b.map(v => v.toFixed(4)).join(' ') + ', green ' + g.map(v => v.toFixed(4)).join(' '));
     // the planted colour's divisor: the picture's mean under the pick itself, as the tufts the user judged were planted (a divisor left at the old look plants them at a third)
+    W.mat.userData.uHue.value = 0; W.CR.replant(); for (let i = 0; i < 4; i++) W.CR.update();   // (the trees' own hue, which every leaf rides, out of the sum)
     const y = lum(TM), div = TM.map(v => Math.max(0.02, Math.min(1, (0.302 + (y + (v - y) * 0.15 * 1.58 - 0.302) * 1.05) * 2 * 1.12 * 1.3 * 0.86))), cols = []; W.CR.root.traverse(o => { if (o.isInstancedMesh && o.instanceColor) for (let i = 0; i < (o.userData.n === undefined ? o.count : o.userData.n); i++) cols.push(Array.from(o.instanceColor.array.slice(i * 3, i * 3 + 3))); });
     ok(cols.length > 50 && cols.every(c => c.every((v, k) => Math.abs(v / (W.GM[k] / div[k] * S.match) - 1) <= S.vary + 1e-4)), '21d each tuft is planted over the picked look (its ground / the picture\'s mean at contrast 1.05, brightness x0.86)', cols.length + ' tufts, divisor ' + div.map(v => v.toFixed(3)).join(' '));
   } catch (e) { ok(false, '21a-d the grass\'s look runs', (e && e.stack || String(e)).slice(0, 300)); }
