@@ -709,7 +709,8 @@ function makeSim(def, world) {
   // to the bit. The push at that point is shared by the three nodes u is read off (its virtual work: momentum kept, and
   // turning the panel over costs what lifting it does). SUH the height in use: 0 on every other node, and for good (to the
   // reset) once no station of its own piece is left to read u off
-  const SUN = ((def.parts && def.parts.dmg && def.parts.dmg.top) || []).filter(T => T[3].length);
+  // (parts.dmg is the damage layer's: with it off the ground is met as it always was, to the bit - GATE DMGFABRIC)
+  const SUN = ((DMG_ON && def.parts && def.parts.dmg && def.parts.dmg.top) || []).filter(T => T[3].length);
   const SUH = new Float64Array(n), SUC = new Int32Array(n), SUQ = new Int32Array(n), SUG = new Float64Array(n);
   const _su = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // u, the two ways c and s, 1 / |c x s| signed
   function supRefs(fd) {
@@ -4990,6 +4991,7 @@ function makeSim(def, world) {
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
+      const topX = top > 0 ? SUH[i] * _su[0] : 0, topZ = top > 0 ? SUH[i] * _su[2] : 0;   // the scar lies where the top touches, not under the spar
       if (top > 0 && Fn > 0) supPush(i, Fn, snx, sny, snz);
       if (flat) {
       f[i3+1] += Fn;
@@ -5124,12 +5126,12 @@ function makeSim(def, world) {
           f[i3] -= kf*vx; f[i3+2] -= kf*vz;
           if (!flat) { f[i3+1] -= kf * vy; cIy -= kf * vy * dt; }
           cIx -= kf * vx * dt; cIz -= kf * vz * dt;
-          if (SCR !== null) scarHit(SCR, i, p[i3], p[i3+2], Fn, v[i3+1], kf * sp * sp, dt);   // G2357: the contact, read (DMG-SCAR)
+          if (SCR !== null) scarHit(SCR, i, top > 0 ? p[i3] + topX : p[i3], top > 0 ? p[i3+2] + topZ : p[i3+2], Fn, v[i3+1], kf * sp * sp, dt);   // G2357: the contact, read (DMG-SCAR)
           if (PODS !== null && PODS[i] >= 0) { const P4 = DMG.pod, k = PODS[i]; P4.slide[k] += sp * dt; P4.work[k] += kf * sp * sp * dt; P4.n++;
             if (Fn > P4.fnPeak[k]) P4.fnPeak[k] = Fn; if (P4.tFirst < 0) P4.tFirst = simT; }   // G3463: the pod's scrape, read
           if (DMG_ON && sp > 0.05) scuffAdd(i, kf * sp * sp * dt, vx / sp, 0, vz / sp, 0, -1, 0,   // G2001: the slide's work
             SCUFF_SOFT[world && world.surface ? world.surface(p[i3], p[i3+2]) : 0] === 1);
-        } else if (SCR !== null) scarHit(SCR, i, p[i3], p[i3+2], Fn, v[i3+1], 0, dt);
+        } else if (SCR !== null) scarHit(SCR, i, top > 0 ? p[i3] + topX : p[i3], top > 0 ? p[i3+2] + topZ : p[i3+2], Fn, v[i3+1], 0, dt);
       }
     }
     // THE WATER (H1): every wet panel of every float, onto the frame
@@ -5573,6 +5575,7 @@ function makeSim(def, world) {
            guard: () => VG, fault: () => VG.fault,
            // G1820: the strips as the aero pass flies them (dead, and each one's weights: the build's or a split's)
            damageStrips: () => ({ dead: stripDead, w: SW }),
+           contactOff: i => (SUH[i] !== 0 && supDrop(i) > 0 ? [SUH[i] * _su[0], SUH[i] * _su[2]] : null),   // and how far beside the node it touches (x, z)
            contactTop: i => (SUH[i] !== 0 ? supDrop(i) : 0),   // DMG-SETTLE-2: how far under a node its wing's top is (m; 0 right way up) - the gates' reader
            // G1822: the SUPPORT limiters ({ a, b, k, c, L0, path }; closed while their nodes are nearer than L0)
            damageSupp: () => SUP,
