@@ -1,4 +1,4 @@
-a0-wreckrest-2: (3) DMGWALL in
+a0-wreckrest-2: (3) SKINMAT in
 a0-wreckrest-2: ref 59b585425928fff5c1300e456aa4d439d565e5db built here (build 003b722bdf59, exit 0), uncommitted, never pushed; verdicts from GATE lines only; no GATE line = NO VERDICT
 
 == (1) (from /workspace/wt) node flyDiy/tools/run_gates.js --no-build --only=DMGPAGEW --jobs=1 --verbose -> ===== EXIT 0 2026-12-20T17:25:07Z
@@ -40,6 +40,13 @@ a0-wreckrest-2: ref 59b585425928fff5c1300e456aa4d439d565e5db built here (build 0
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
     DMGWALL   FAIL   503.6 s
     BATTERY: FAIL — never deliver red.
+
+== (3_SKINMAT) (from /workspace/wt) node flyDiy/tools/run_gates.js --no-build --only=SKINMAT --jobs=1 --verbose -> ===== EXIT 0 2026-12-20T17:47:47Z
+  GATE lines:
+    GATE SKINMAT: PASS
+  row 7's numbers (asked / open) from each "the wreck lying" line:
+  every line with FAIL, word for word:
+    none
 
 the "the wreck lying" lines whole, word for word:
   (1)   the wreck lying, the last 2 s of 7 s more: {"frames":1319,"rested":1318,"why":{"moved":1,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":16.9,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0}
