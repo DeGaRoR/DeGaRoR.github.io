@@ -247,6 +247,19 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
                 cooling: { face: 0, scoop: 0, exit: 0, gills: 0, nacInlet: 0, headsOut: 0.1, headsAll: 0.1, units: [{ bare: 1 }, { own: { face: 0.02, exit: 0.03 } }] } };
     check(CO(E, 0).kind === 'bare' && CO(E, 1).kind !== 'bare' && CO(E, 1).inA > 0, '4c ...and cools the cowled one through its own openings', CO(E, 0).kind + ' ' + CO(E, 1).kind);
   }
+  // 7 (the rear engine of a push-pull pair, its own cowl): both engines in line on one pylon
+  const t = rows => go(Object.assign({ engMount: 7, engPylonAt: 0, cowlOn: 1 }, rows));
+  const tsame = t({}), tshort = t({ eu1r_own: 1, eu1r_fitNose: 0, eu1r_cw_cowlLen: 0.35 }), tnone = t({ eu1r_own: 1, eu1r_cowlOn: 0 }),
+        talone = t({ cowlOn: 0, eu1r_own: 1, eu1r_cowlOn: 1 }), tone = t({ engJoin: 1, eu1r_own: 1, eu1r_fitNose: 0, eu1r_cw_cowlLen: 0.35 }),
+        pods = t({ engFree: 1, engMount: 3, eu1_kind: 3, eu1_mirror: 1, eu1_stack: 2, eu1_count: 1, eu1_engNacAt: 0.45, eu1_engNacLift: 0.3, eu1_engPylonForm: 1, eu1r_own: 1, eu1r_fitNose: 0, eu1r_cw_cowlLen: 0.35 });
+  check([tsame, tshort, tnone, talone, tone].every(r => !/not drawn/.test(r.err) && r.eng === 2), '7 the pair has both its engines drawn, whatever the rear one wears', [tsame, tshort, tnone, talone, tone].map(r => r.eng + ' ' + r.err).join(' | '));
+  check(tsame.S.length === 2 && !tsame.S.some(x => x.name) && !u(tsame, 1).own, '7 one cowl for the pair: two shells, neither its own', say(tsame));
+  check(tshort.S.length === 2 && tshort.S[1].name === 'edCowlU' + PT.REAR && at(tshort, 0) === at(tsame, 0) && at(tshort, 1) !== at(tsame, 1) && !!u(tshort, 1).own && !u(tshort, 0).own,
+    '7 the rear engine in its own cowl: its shell changes, the front one\'s does not move, its openings are its own', say(tshort));
+  check(tnone.S.length === 1 && at(tnone, 0) === at(tsame, 0) && u(tnone, 1).bare === 1 && !u(tnone, 0).bare, '7 a bare rear engine behind a cowled one', say(tnone));
+  check(talone.S.length === 1 && talone.S[0].name === 'edCowlU' + PT.REAR && u(talone, 0).bare === 1 && !!u(talone, 1).own, '7 a cowled rear engine behind a bare one', say(talone));
+  check(tone.S.length === 2 && at(tone, 0) !== at(tone, 1) && !tone.err, '7 joined in one nacelle, the rear end its own shape', say(tone));
+  check(pods.eng === 4 && pods.S.length === 4 && pods.S.filter(x => x.name === 'edCowlU' + PT.REAR).length === 2, '7 a pair a side on the wing\'s pylons: both rear engines in the one look', pods.eng + ' ' + say(pods));
   if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
   try { fs.unlinkSync(probe); } catch (e) {}
 }
@@ -280,6 +293,25 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(PT.engUnitsOf(Q)[2].stack === 'pull', '6 a pylon pusher moved to the wing starts as the wing does, pulling', names(Q));
     PT.unitSet(Q, 2, 'kind', 'pylonBody', e2, POD); PT.unitSet(Q, 2, 'stack', 'both', e2, POD); PT.unitSet(Q, 2, 'kind', 'wing', e2, POD); const u = PT.engUnitsOf(Q)[2];
     check(u.stack === 'both' && u.at[0] * env.semi >= 1.37 + env.R, '6 a push-pull moved to the wing stands outboard of the booms', names(Q) + ' ' + u.at); }
+  // 7 the rear engine's own rows: they start from the front one's, are saved, and go where their unit goes
+  { const Q = { engOn: 1, engMount: 0, cowlOn: 1, cw_cowlLen: 0.6 }, R = PT.REAR, rk = X => Object.keys(X).filter(k => /^eu\d+r_/.test(k));
+    PT.unitAdd(Q, env, POD, 'pylonBody'); PT.unitSet(Q, 1, 'stack', 'both', env, POD); Q.eu2_cw_cowlLen = 0.81;
+    PT.unitOwn(Q, 1 + R, true);
+    check(Q.eu2r_own === 1 && Q.eu2r_cw_cowlLen === 0.81 && PT.unitP(Q, 1 + R).engMount === PT.unitP(Q, 1).engMount, '7 its own cowl starts from the front engine\'s, on the same mount', rk(Q).length + ' rows');
+    Q.eu2r_cw_cowlLen = 0.44;
+    check(PT.unitP(Q, 1 + R).cw_cowlLen === 0.44 && PT.unitP(Q, 1).cw_cowlLen === 0.81 && PT.unitP(Q, 0).cw_cowlLen === 0.6, '7 each of the three engines reads its own row');
+    PT.refreshUnitParts(Q);
+    check(PT.partByKey['engine#2r'] && PT.partByKey['engine#2r'].unit === 1 + R && PT.partByKey['engine#2r'].name === 'Engines 2-3 · the rear one' && !PT.partByKey['engine#1r'], '7 the tree has the rear engine under its name', (PT.partByKey['engine#2r'] || {}).name);
+    const G1 = require(path.join(T, '_cage_gen.js')), B = G1.cageFromSpec({ cage: JSON.parse(JSON.stringify(G1.cageToSpec(Q))) });
+    check(B.eu2r_cw_cowlLen === 0.44 && rk(B).length === rk(Q).length, '7 saved and loaded: every one of its rows, the absent ones too', rk(B).length + ' of ' + rk(Q).length);
+    const D = Object.assign({}, Q), n = PT.unitDuplicate(D, 1, env);
+    check(n === 2 && D.eu2r_cw_cowlLen === 0.44 && (PT.engUnitsOf(D)[2].stack === 'both' ? D.eu3r_cw_cowlLen === 0.44 : !rk(D).some(k => /^eu3r/.test(k))), '7 duplicated: the copy has its rear engine\'s cowl too', names(D));
+    PT.unitRemove(D, 0); check(D.eu1r_cw_cowlLen === 0.44 && D.cw_cowlLen === 0.81, '7 the engine before it removed: the rear cowl moves up with its unit', names(D));
+    PT.unitSet(Q, 1, 'stack', 'push', env, POD); check(!rk(Q).length, '7 a single engine again: no rear row left', rk(Q).join(' '));
+    PT.refreshUnitParts(Q); check(!PT.partByKey['engine#2r'], '7 ...and none in the tree');
+    const L = { engOn: 1, engMount: 7, cowlOn: 1 }; PT.unitOwn(L, R, true); PT.refreshUnitParts(L);
+    check(PT.partByKey['engine#1r'] && L.eu1r_own === 1 && PT.unitOwns(L, R), '7 the pair tile (one unit, two engines): its rear engine is in the tree');
+    PT.unitOwn(L, R, false); check(!rk(L).length, '7 "the same as the front one" leaves no key'); PT.refreshUnitParts({ engOn: 1, engMount: 0 }); }
   const G = require(path.join(T, '_cage_gen.js')), back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
   check(names(back) === names(P), '6 saved and loaded: the same engines', names(back));
   const Q2 = PT.unitP(P, 2), Q0 = PT.unitP(P, 0);
