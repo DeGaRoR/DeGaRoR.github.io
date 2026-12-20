@@ -28,3 +28,5 @@ a errors [] 2770 s
   if (window.__GN || typeof WebGL2RenderingContext === 'undefined') return;
   const P = WebGL2RenderingContext.
 [15:56:23] mem_pair_a2: load http://localhost:35363/flyDiy/index.html?gfx=retro&vram=3
+[15:58:02] mem_pair_a2: boot gone after 99 s
+[15:58:07] mem_pair_a2: PAGE_RIG ok
