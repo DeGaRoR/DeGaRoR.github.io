@@ -1,5 +1,5 @@
 /* 04 - Engine cooling. Two chapters: climbs need big inlets; hot air needs to get out.
-   Numbers (genCooling / genCoolRows and the fiche's own cases, genFichePages: cub_handbook.json through the page's join, so
+   Numbers (genCooling / genCoolRows and the fiche's own cases, genFichePages: the handbook Cub (CLAIMS.md) through the page's join, so
    spec.cooling is measured off the drawn cowl):
    04A - the six inlet rows (cw_apW, apH, pairW, pairH, scoopW, scoopH: the cowl's 'inlets' group) scaled together:
      as built (face 0.057 m2): hot climb (38 C, full power at the best climb speed, FAR 23.1043) 2.08 x the air it needs,
@@ -22,9 +22,9 @@ const EXIT_DEF = { icon: 'dot', color: '#e9e2d4', key: 'exit', def: 'the opening
 const OIL_DEF = { icon: 'dot', color: '#ea6a4a', key: 'oil', def: 'the engine\'s temperature gauge; the red end is too hot' };
 const CGP4 = '29.6% 58%';
 const DIAL = T => +((T - 20) / 120).toFixed(3);   // C -> 0..1 of the dial
-const PICS_4A = { images: { cub: 'cub_whole.webp', big: 'cub_inlet_big.webp', small: 'cub_inlet_small.webp' },
+const PICS_4A = { images: { cub: 'cub_side.webp', big: 'cub_inlet_big.webp', small: 'cub_inlet_small.webp' },
   planes: { cub: { img: 'cub' }, insBig: { img: 'big' }, insSmall: { img: 'small' }, swap: { w: 260, h: 260, img: 'big', fade: 'small' } } };
-const PICS_4B = { images: { cub: 'cub_whole.webp', big: 'nose_exit_big.webp', small: 'nose_exit_small.webp' },
+const PICS_4B = { images: { cub: 'cub_side.webp', big: 'nose_exit_big.webp', small: 'nose_exit_small.webp' },
   planes: { cub: { img: 'cub' }, insBig: { img: 'big' }, insSmall: { img: 'small' }, swap: { w: 700, h: 440, img: 'big', fade: 'small' } } };
 // the garage: the cause, big, cross-fading (scene: 'face' a square close-up, 'cut' the fiche's nose cut)
 const SWAP = (scene, from, to, name) => ({ kind: 'fix', dur: 6, scene, plane: 'swap', fade: from === 'big' ? 0 : 1, verdictAt: 3.6, name,

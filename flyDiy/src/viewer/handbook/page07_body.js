@@ -2,7 +2,7 @@
    The garage's own words (tools/_cage_parts.js, the Parts tree): Fuselage > Nose · deck, Cabin, Passenger bay, Taper section,
    Boom > Tail cone. The sections are the editor's own click zones (tools/_cage_gen.js cageBodyZones, CAGE_ZONE_RINGS):
    nose = firewall -> the windscreen's foot; cabin = the windscreen's foot -> its pillar; passenger bay -> its pillar;
-   taper; boom -> the tail post; tail cone -> the end. Read off cub_handbook.json through the join, in world metres:
+   taper; boom -> the tail post; tail cone -> the end. Read off the handbook Cub (CLAIMS.md) through the join, in world metres:
      one bay:       nose 2.624..2.298 | cabin ..1.240 | bay ..-0.006 | boom ..-2.715 | tail cone ..-2.830
      two bays:      the second bay -0.006..-1.251 (1.245 m: the bay's length and its pillar); the boom and the cone move aft
      + taper (0.78): taper -1.251..-1.710; the boom and the cone 0.46 m further aft
@@ -30,7 +30,7 @@ const UP7 = t => [[0, 0], [t, 0], [t + 0.4, 1]];
 const SWAP7 = (a, ka, b, kb) => Object.fromEntries([...ka.map(k => [a + '.' + k, [[0, 1], [1.0, 1], [1.35, 0]]]), ...kb.map(k => [b + '.' + k, [[0, 0], [2.65, 0], [3.0, 1]]])]);
 const PAGE07A = { num: '07', short: 'Body', title: 'A body is a row of sections',
   picture: { w: 1300, le: 0, xle: 0, ppm: 142.45 },
-  images: { one: 'body_j.webp', oneM: 'body_j_m.webp', two: 'body_pax2.webp', twoM: 'body_pax2_m.webp', tap: 'body_p2t.webp', tapM: 'body_p2t_m.webp' },
+  images: { one: 'body_j_y.webp', oneM: 'body_j_m.webp', two: 'body_pax2_y.webp', twoM: 'body_pax2_m.webp', tap: 'body_p2t_y.webp', tapM: 'body_p2t_m.webp' },
   planes: { body: { zl: ZL7 } },
   legend: [
     { icon: 'sw', color: '#7fd6a8', key: 'nose', def: 'from the engine\'s firewall to the windscreen' },
@@ -53,7 +53,7 @@ const PAGE07A = { num: '07', short: 'Body', title: 'A body is a row of sections'
    keel height, waist height, half width, roof half-width. The frames ahead and aft take values DERIVED from it (measured: the keel
    moves the windscreen's foot and the cabin rings, the passenger and the boom rings stay; tools/ref_match/rings.js) - never
    "copied". The section is cut at z 1.5 m (world), in the cabin, where the body takes the reference section; the side views share
-   07A's fixed frame, the cut at 26.1 % of the picture. Cards (through the join, from cub_handbook.json): keel = keelY -1.15;
+   07A's fixed frame, the cut at 26.1 % of the picture. Cards (through the join, from the handbook Cub (CLAIMS.md)): keel = keelY -1.15;
    kr = keelY -1.15 + roofHalfW 0.25; waist = waistY 0.4 (+ the registration's regC 0.15 -> -0.1: it sits 'metres above the waist',
    and at 0.15 over a raised waist it runs off the top of the boom; under the band it stays whole); wlow = waistY -0.25.
    Measured in the sections: above the waist the sides lean in to the roof, below it they drop straight to the keel's
@@ -79,7 +79,7 @@ const REF7 = (i, n, hi) => { const v = SEC7[n];
 const K7B = ['roof', 'waist', 'keel', 'half', 'rhalf'];
 const PAGE07B = { num: '07', short: 'Body', title: 'One section shapes the whole body',
   picture: { w: 1300, le: 0, xle: 0, ppm: 142.45 },
-  images: { j: 'body_j.webp', keel: 'body_keel.webp', kr: 'body_kr.webp' },
+  images: { j: 'body_j_y.webp', keel: 'body_keel_y.webp', kr: 'body_kr_y.webp' },
   planes: { sec: { sec: { vb: [700, 500], layers: [REF7(0, 'j'), REF7(1, 'keel', 'keel'), REF7(2, 'kr', 'rhalf')], side: ['j', 'keel', 'kr'], cut: 26.1 } } },
   legend: [
     { icon: 'dash', color: AMB, key: 'the cut', def: 'the cabin, where the body takes the reference section' },
@@ -105,7 +105,7 @@ const K7C = ['waist', 'wide', 'band'];
 const NOTE7 = n => [{ key: 'band', x: 62, y: SEC7[n].band, label: 'waist band', dn: 1 }];
 const PAGE07C = { num: '07', short: 'Body', title: 'The waist is where the body is widest',
   picture: { w: 1300, le: 0, xle: 0, ppm: 142.45 },
-  images: { j: 'body_j.webp', waist: 'body_waist.webp', wlow: 'body_wlow.webp' },
+  images: { j: 'body_j_y.webp', waist: 'body_waist_y.webp', wlow: 'body_wlow_y.webp' },
   planes: { sec: { sec: { vb: [700, 500], layers: [WST7(0, 'j'), WST7(1, 'waist'), WST7(2, 'wlow')], side: ['j', 'waist', 'wlow'], cut: 26.1, notes: [NOTE7('j'), NOTE7('waist'), NOTE7('wlow')] } } },
   legend: [
     { icon: 'dash', color: AMB, key: 'waist height', def: 'where the sides stop leaning in' },
@@ -135,7 +135,7 @@ const L7D_NB = [['nose', [10.66, 17.37], 66.2], ['cabin', [17.37, 28.96], 68.8],
 const ZL7D = [{ img: 'one', mask: 'oneM', zones: Z7(L7D_J, 1) }, { img: 'nose', mask: 'noseM', zones: Z7(L7D_N, 1) }, { img: 'nb', mask: 'nbM', zones: Z7(L7D_NB, 1) }];
 const PAGE07D = { num: '07', short: 'Body', title: 'Each section sets its own length',
   picture: { w: 1300, le: 0, xle: 0, ppm: 142.45 },
-  images: { one: 'body_j.webp', oneM: 'body_j_m.webp', nose: 'body_noseL.webp', noseM: 'body_noseL_m.webp', nb: 'body_nb.webp', nbM: 'body_nb_m.webp' },
+  images: { one: 'body_j_y.webp', oneM: 'body_j_m.webp', nose: 'body_noseL_y.webp', noseM: 'body_noseL_m.webp', nb: 'body_nb_y.webp', nbM: 'body_nb_m.webp' },
   planes: { body: { zl: ZL7D } },
   legend: [
     { icon: 'sw', color: '#7fd6a8', key: 'nose length', def: 'longer: the engine sits further forward' },
@@ -168,7 +168,7 @@ const ZL7E = [{ img: 'one', mask: 'oneM', zones: F7L(63.9) }, { img: 'pb', mask:
 const K7E = ['ws', 'cab', 'pax', 'tail'];
 const PAGE07E = { num: '07', short: 'Body', title: 'Each frame follows, until you untick it',
   picture: { w: 1300, le: 0, xle: 0, ppm: 142.45 },
-  images: { one: 'body_j.webp', oneM: 'body_j_m.webp', pb: 'body_paxB.webp', pbM: 'body_paxB_m.webp', pbt: 'body_pbt.webp', pbtM: 'body_pbt_m.webp' },
+  images: { one: 'body_j_y.webp', oneM: 'body_j_m.webp', pb: 'body_paxB_y.webp', pbM: 'body_paxB_m.webp', pbt: 'body_pbt_y.webp', pbtM: 'body_pbt_m.webp' },
   planes: { body: { zl: ZL7E } },
   legend: [
     { icon: 'sw', color: '#8fd3ff', key: 'frame', def: 'the body\'s shape where two sections meet; its pillar is the short band of skin there' },

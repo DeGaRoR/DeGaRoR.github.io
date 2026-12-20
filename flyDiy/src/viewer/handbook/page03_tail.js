@@ -12,10 +12,10 @@
       half the area: flare 1.35 x Vs FAIL (full up elevator cannot reach the stall: it lands fast), elevator -0.004 FAIL.
       The nose-low touchdown, the bounce and the nose-over are the handbook's picture of a landing that cannot flare (FAA
       AFH, landing: a nose-low touchdown on the main wheels bounces; porpoising ends in a prop strike), not a simulated outcome.
-   The card: cub_handbook.json (the corrected official Cub, wingtip coloured, throttle moved in) - the only Cub of the
+   The card: the handbook Cub (the corrected official Cub, wingtip coloured, throttle moved in) - the only Cub of the
    handbook. Pictures: its profile; the same card with the boom 1 m shorter (fuselage.tailArm, cage.boomLen, tail.hX and
    tail.vX each -1 m) rendered by plane_shot and set at the same scale (220 px/m in the raw profiles) on the wheel line
-   and the propeller tip (cub_short.webp); and its top view sliced twice (the boom between the wing and the tail scales; the tailplane's
+   and the propeller tip (cub_side_short.webp); and its top view sliced twice (the boom between the wing and the tail scales; the tailplane's
    panels scale and its tips move). */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@ const NOSE_OVER = (a, th0 = 0) => { const P = [], Tp = [];
 const CGP = '29.6% 58%';                        // the flight pivot: the Cub's centre of gravity on the profile
 const TOP = { img: 'top', w: 1000, h: 647, c: 500, ppm: 93.37 };
 const PICS = { picture: { w: 1551, le: 378, xle: 0.285, ppm: 216 }, wheels: '20.6% 96.6%',
-  images: { side: 'cub_whole.webp', short: 'cub_short.webp', top: 'cub_top.webp' },
+  images: { side: 'cub_side.webp', short: 'cub_side_short.webp', top: 'cub_top.webp' },
   planes: { cub: { img: 'side' }, cubShort: { img: 'short' },
             cubTopBoom: { top: { ...TOP, len: { band: [330, 505], markRow: 585, markX: [1.55, 1.95] },
                                  marks: [{ len: 0, kind: 'good' }, { len: -1, kind: 'bad' }] } },
@@ -79,7 +79,7 @@ const PAGE03B = { num: '03', short: 'Tail', title: 'Flares need a big tailplane'
     STAB(2.0, 2.84, 'Grow the tailplane') ] };
 /* 03C - Crosswinds need a big fin. Seen from above: a wind across the runway; the plane crabs into it on the approach, and
    the rudder (the fin's hinged part) swings the nose straight just before the wheels touch.
-   Numbers (genDesignCheck, cub_handbook.json, cage.finHeight and cage.finChord x 0.5 through the page's own join: the fin and
+   Numbers (genDesignCheck, the handbook Cub (CLAIMS.md), cage.finHeight and cage.finChord x 0.5 through the page's own join: the fin and
    its rudder a quarter of the area): as built, full rudder holds a 13.6 kt crosswind (pass; the rule asks 6.2 kt, FAR 23.233);
    the small fin holds 9.0 kt (pass) and fails the tail volume (Vv 0.007, fail < 0.012: 'the fin is too small or too close').
    Fin x 0.7: 12.6 kt; x 0.35: 10.3 kt; x 0.12 (the full fin cut to an eighth): 4.6 kt (warn). The page's wind is one the big fin
@@ -90,7 +90,7 @@ const PAGE03B = { num: '03', short: 'Tail', title: 'Flares need a big tailplane'
    keyed and cut: the fin scales about its root); three pictures. */
 const SIDE_F = { img: 'nofin', fin: { img: 'fin', origin: '90.59% 71.91%' } };
 const PICS_F = { picture: PICS.picture, wheels: PICS.wheels,
-  images: { top: 'cub_top.webp', nofin: 'cub_nofin.webp', fin: 'cub_fin.webp' },
+  images: { top: 'cub_top.webp', nofin: 'cub_side_nofin.webp', fin: 'cub_side_fin.webp' },
   planes: { top: { img: 'top' }, finned: { ...SIDE_F, crop: [60, 22, 100, 86], pw: 1551, ph: 591 },
             finGarage: { ...SIDE_F, ticks: [{ x: [99.5, 104], y: 33.84, kind: 'good' }, { x: [99.5, 104], y: 52.88, kind: 'bad' }] } } };
 const FIN_DEF = { icon: 'dot', color: '#e9e2d4', key: 'fin', def: 'the upright surface at the tail; its hinged part, the rudder, swings the nose left and right' };
