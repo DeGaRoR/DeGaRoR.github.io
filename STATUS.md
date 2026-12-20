@@ -1,6 +1,6 @@
-2026-12-20T14:32:20Z
-RUNNING: a0-grow-2b (0d85424cc) since 14:32Z: build, then COVERGROW once (j1); pilot-nine-gates paused after 4 of 18
-QUEUE PLACES: 1 a0-grow-2b / 2 rg-rockshare-1 (48f056ff6, World rocks & ground: 9 gates, reds on base ab5518320) / 3 pilot-nine-gates (14 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS)
+2026-12-20T14:41:40Z
+RUNNING: rg-rockshare-1 (48f056ff6) since 14:41Z: built; ROCKMAP running; 9 gates one at a time
+QUEUE PLACES: 1 rg-rockshare-1 / 2 pilot-nine-gates (14 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -75,3 +75,4 @@ a0-c8-4 (42a820d79): DONE 12:5xZ, CABINFAR x3 PASS; 960 FAIL(1) cessna; counter-
 rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
 a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
 reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
+a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
