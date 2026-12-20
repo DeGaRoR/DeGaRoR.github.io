@@ -1,3 +1,7 @@
 three exit 0
 self exit 0
 ab exit 1
+cool_head exit 0
+cool_base exit 1
+engunits exit 0
+mountmatch exit 0
