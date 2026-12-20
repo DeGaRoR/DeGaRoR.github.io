@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 17:40Z
+# WORKER-2 status, 2026-12-20 17:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -516,6 +516,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:17 reds-ws189-1 is VOID: ws189.sh fetched 67af09084 but never checked it out, so both of its starts ran on b6bf9edd5 (the tree a0-cand1-2 left); its meta.txt shows it. My error. reds-ws189-2 queued at the END (behind a0-wreckrest-2, a0-next1-3, a0-cand2-2 when it comes, reds-47-2): the 4 lines whole, fresh, with checkout + HEAD check.
 - 17:21 a0-handbook4-1 STOPPED by Assist in line 3 (base run); lines 1-2 pushed, line 3 marked stopped (8623489b7). a0-wreckrest-2 started 17:21, HEAD checked; step 3 split to one gate a run, push after every gate
 - 17:40 a0-row7-1 (A0 Assist, NOW) started 17:40 in /workspace/wt-m133 (4fbab45ec, built; HEAD checked), beside the last light gates of a0-wreckrest-2; (1) selftest then (2) DMGPAGEW, not side by side (7.6 GB a page). a0-next1-3 now waits for it. a0-wreckrest-2 (2) SELFTEST FAIL: fault 3 (LOOSEASK) did not turn row 7 red
+- 17:44 pl-once-p1 (Perf Lead) queued after a0-wreckrest-2, a0-row7-1, a0-next1-3; ahead of reds-47-2 and reds-ws189-2: build 8c756900d, strip_pair.js (soft), partial pushes every 10 min
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -526,6 +527,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 4 | q_230_a0-row7-1.sh |  |
 | 5 | reds-47-2 |  |
 | 6 | a0-next1-3 |  |
+| 7 | pl-once-p1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
