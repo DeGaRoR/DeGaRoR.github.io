@@ -1,4 +1,4 @@
-job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,15 @@ build: build aa9f56c709a0, build exit 0; not committed.
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T12:47:06Z | end 2026-12-20T12:47:09Z rc=0
 the gates' own lines:
       NONE
+
+== b1_rockmap: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=ROCKMAP --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T12:47:12Z | end 2026-12-20T12:53:28Z rc=0
+the gates' own lines:
+   GATE ROCKMAP: PASS
+
+==== b1_rockmap ====
+ROCKMAP        PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
