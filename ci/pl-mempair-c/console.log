@@ -43,3 +43,4 @@ a2 shed MB {"texture":226,"target":191,"buffer":43} all 460 trials {"tex":null,"
 [16:06:08] mem_pair_a2: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
 [16:06:12] mem_pair_a2: Go pressed (2 of 8), the cover up 128 s so far
 [16:06:23] mem_pair_a2: fly check after press 2: sim t 0.15000000000000077 -> 0.2000000000000036, body fl2 mode-fly
+[16:07:10] mem_pair_a2: flying; the aircraft (cgPos) at [-152.14,31.73,618.17]; in the chase frame true {"x":0,"y":0,"z":0.0264,"front":true,"dist":18.93}
