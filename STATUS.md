@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 16:55Z
+# WORKER-2 status, 2026-12-20 17:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -509,12 +509,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:24 pl-homesmoke-1 DONE (ada46b8aa): exit 0, the sweep ended 'done' (ladder) in 1606 s, page errors [], log.flightlog.json + full console pushed. a0-handbook4-1 next, then reds-47-2
 - 16:33 a0-wreckrest-1 (A0 Integration, tonight's cut) queued next after a0-handbook4-1 (running), ahead of reds-47-2: build 0338e8606, (1) DMGPAGEW, (2) its --selftest, (3) DMGSKINGPU,DMGWALL,SKINMAT
 - 16:55 a0-next1-3 (A0 Assist) queued after a0-wreckrest-1 (A0 Integration asked for 'next' first, tonight's cut), ahead of reds-47-2: build bf6a1bb64; FRAMECOST also on base 6167a7873 (no earlier log of it here). a0-handbook4-1 line 2: UISMOKE, UISMOKE-PHONE PASS
+- 17:02 a0-wreckrest-1 DROPPED before it ran (A0 Integration: its fix was in the wrong place); a0-wreckrest-2 (59b585425, same three runs) in its slot, next after a0-handbook4-1, ahead of a0-next1-3 (agreed with A0 Assist, 20:00 cut); its waiter keeps the old file name q_227_a0-wreckrest-1.sh so the jobs behind keep waiting
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-47-2 |  |
-| 2 | a0-wreckrest-1 |  |
+| 2 | a0-wreckrest-2 |  |
 | 3 | a0-next1-3 |  |
 
 ## Ended since 06:40Z, newest first
