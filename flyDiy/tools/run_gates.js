@@ -791,6 +791,9 @@ const GATES = [
   // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
   // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 64
   { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
+  // TEN LAYERS (LIVERY-10, 16 Dec): 22 slots of three vec4, where layers 6-10 are drawn (a page the aeroplane leaves unused, cut
+  // in four when they run out) over every combination, nothing dropped, the packing, a page changing hands; eleven mutants
+  { id: 'LIVERY10', file: '_livery10_check.js', tier: 'core', wall: 30 },
   // THE WEATHERING (G345): the module's GLSL rules, its tables, its load order
   { id: 'WEATHER', file: '_weather_check.js', tier: 'core' },
   // THE SURFACE FIELD (G66): the coordinate AEROSKIN tiles and structures on
