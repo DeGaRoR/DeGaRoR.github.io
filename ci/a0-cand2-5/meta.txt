@@ -78,3 +78,6 @@ start 2026-12-20T21:38:36Z
 cmd: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"
 end 2026-12-20T21:38:36Z rc=0
 
+HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head 2026-12-20T18:03:13Z; no restart)
+base HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (M0_base_head)
+a0-cand2-5 DONE 2026-12-20T21:39:25Z

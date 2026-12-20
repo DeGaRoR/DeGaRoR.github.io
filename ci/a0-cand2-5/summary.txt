@@ -1,3 +1,4 @@
+a0-cand2-5 DONE: 7 PASS / 1 FAIL / 3 NO VERDICT. FAIL: DERIVED list:106 Spitfire (WIP), 41 of 42 aeroplanes PASS; red on the base 6167a7873 too, the same rows but the time line and the @1 position (@81692 here, @84044 on the base). NO VERDICT: the mist scripts (no GATE line; default exit 1, as on the base), LINKFRAME lift and main (THROW: tools/_linkframe_check.js not in 9e1e85e75).
 job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
