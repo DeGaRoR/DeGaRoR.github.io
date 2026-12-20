@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T08:33:05Z
-RUNNING: band25-1 second half since 08:32Z (n1_newA on A since 08:33Z)
-QUEUE PLACES: 1 band25-1 (* World · airfields for WS-389: 19 gates on 5da5ee51d (CONTACT, ROCKMAP dropped by the owner; STRIPINC killed for memory in step 1 beside STRIPWORKER: once more alone after the steps), reds on master 87f68efbb, framecost census B then A; no build; alone) / 2 reds-quad-m-1 (A0 REDS via A0 · Assist: ENGCONFIG,ROUTE,PILOTMATRIX on master 87f68efbb, no build; alone; alone) / 3 reds-quad-f-1 (A0 REDS via A0 · Assist: the other side, same 3 gates on fccab8e4c, no build; rows that differ from reds-quad-m-1 both ways) / 4 home30-base (A0 Integration: base side of home30-4 (was home30-3); build + home30-3's 24 gates on f6c44ea2a (list replaced 07:20Z; DRYSTRIP dropped: no such gate on either ref); alone) / 5 home30-4 (A0 Integration: home30-3 + one commit (water.js, _mirrown_check.js); home30-3 SKIPPED, it had not started; build + the same 24 gates on db1565091, full log of each red gate, rows that differ from home30-base; alone; reply asked when pushed: this line will say PUSHED) / 6 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+2026-12-20T08:34:42Z
+RUNNING: band25-1 second half since 08:33Z (n1 on new A since 08:33Z)
+QUEUE PLACES: 1 band25-1 (* World · airfields for WS-389; second half on the owner's new order: A changed to 3d403f4f7 (claude/afb0220-redo-wip, no build), B stays master 87f68efbb; old-A steps 1-3 kept as data, old step 4 on B stopped with no gate finished; now: 11 gates on new A, STRIPINC alone on new A (on B too if it stops), RWYTREES shard 0 on B, n1's reds on B, census B then A; alone)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
