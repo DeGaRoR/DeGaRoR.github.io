@@ -1,4 +1,4 @@
-job rg-farplan @ f9bb7b71b0806d03a6aa82299f89b7ec167b86da — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-farplan @ f9bb7b71b0806d03a6aa82299f89b7ec167b86da — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,6 +9,25 @@ build: build ba5a4817cbf9, build exit 0 (start 2026-12-20T02:47:50Z, end 2026-12
 the gates' own lines:
       NONE
 
+== s2_gates: node flyDiy/tools/run_gates.js --only=ROCKMAP,ROCKDARK,COVER,LAWN,COVERBLOCKS,COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T02:47:55Z | end 2026-12-20T02:57:35Z rc=0
+the gates' own lines:
+   GATE COVER: PASS
+   GATE COVERBLOCKS: PASS
+   GATE LAWN: PASS
+   GATE COMMITHYGIENE: PASS
+   GATE ROCKMAP: PASS
+   GATE ROCKDARK: PASS
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
+
+==== s2_gates ====
+COVER          PASS
+COVERBLOCKS    PASS
+LAWN           PASS
+COMMITHYGIENE  PASS
+ROCKMAP        PASS
+ROCKDARK       PASS
+
+counts: PASS 6, FAIL 0, NO VERDICT 0, SKIP 0, total 6
 
