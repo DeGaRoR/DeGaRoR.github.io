@@ -1,0 +1,6 @@
+job: a0-grow-2a (A0 Assist)
+ref: 0d85424cc6bb746c969509fb9f9070ae9d3b3045 (claude/a0-rel-src, sources only) in /workspace/wt, HEAD 0d85424cc6bb746c969509fb9f9070ae9d3b3045
+build: cd flyDiy && node tools/build.js exit 0, build aa9f56c709a0 (build.log); uncommitted, never pushed
+run: cd flyDiy && node tools/run_gates.js --no-build --only=COVERGROW,COVERBLOCKS --jobs=2 --verbose, once, nothing else on the box (cap 3600 s)
+node v22.23.5; start 2026-12-20T15:07:43Z
+end 2026-12-20T15:19:28Z

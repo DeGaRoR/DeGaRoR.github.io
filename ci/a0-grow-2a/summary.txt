@@ -1,0 +1,36 @@
+DONE a0-grow-2a  COVERGROW PASS / COVERBLOCKS PASS  (build aa9f56c709a0)
+a0-grow-2a (A0 Assist): ref 0d85424cc6bb746c969509fb9f9070ae9d3b3045 built here (build aa9f56c709a0, exit 0), uncommitted, never pushed; one run --jobs=2 --verbose (run.log, whole); verdicts from the GATE lines only; every row below copied as printed, no figure rounded
+
+GATE lines, word for word:
+  GATE COVERGROW
+  GATE COVERGROW: PASS
+  GATE COVERBLOCKS
+  GATE COVERBLOCKS: PASS
+
+COVERGROW: every ok/FAIL row, word for word (with any lines indented under a row):
+    ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+    ok   25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+    ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+    ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (58901 popped, 14 frames with over 50)
+
+COVERBLOCKS row 7: every ok/FAIL row, word for word (with any lines indented under a row):
+    ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   7 25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+    ok   7 25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+    ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   7 ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   7 ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+
+every FAIL row of both, word for word:
+  none
+
+run.log: ===== 2026-12-20T15:07:43Z: cd flyDiy && node tools/run_gates.js --no-build --only=COVERGROW,COVERBLOCKS --jobs=2 --verb -> ===== EXIT 0 2026-12-20T15:19:28Z
