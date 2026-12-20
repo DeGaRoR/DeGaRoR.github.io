@@ -322698,3 +322698,14 @@ The user, 15 Dec: "I greenlight E0,1,2,3, but hold 2b and 4" and "the cub, Jodel
 - THE LAZAIR (the user, 20 Dec: yes to the tubes): its engines stand 36 mm ahead of the wing spar, and its card now draws the short tubes between them (cage.engSparMount 1, off by default). Only the picture changes: mass 275.83 kg, the engines' places and a 60 s flight are the same numbers with and without.
 - GATES: WORKER-4 (claude/ci-results-engunits-ab-3-b, before the Lazair's row) ran 28 card gates: 21 PASS, 7 red with the same 23 FAIL rows as master 87f68efbb, none of them ours (PARTS ENGCONFIG FRAMES JOINPARITY ARCHETYPES GARAGETAPS; PHONETAP needs a real graphics card). On the final sources: see the ready's message.
 - NEXT: E2, "Add engine" (claude/engunits-e2), then the rear engine's own cowl for an in-line pair, then E3, the levers.
+
+## ENGUNITS E2: "ADD ENGINE" (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3". Before this an aeroplane had one layout out of a list of nine; now it has a list of engine units.
+
+- THE GARAGE: "Add engine" at the foot of the engines, and each unit has Duplicate and Remove. A unit is one engine or a pair, on the nose, the wing (its spar, a pylon, under or over it), the fuselage (a pylon, the rear stubs) or the fin, pulling, pushing or both (two in line). Adding one to a listed layout turns it into the same aeroplane written as a list (engFree 1, rows eu<n>_*): nothing moves.
+- A unit that cannot stand (propellers that meet, a place taken) says why in its panel and the aeroplane keeps its last good set.
+- THE SPEC: engUnitsOf(P) is the one reader. layout 'free', engines[].unit; the frame, the balance, the cooling and the cost read the engines, not the layout's name.
+- IN FLIGHT: the flight menu has an Engines page with a lever an engine, live in the air. An engine's lever is a share of the main throttle. An engine key moves it without the menu being opened first.
+- PORT AND STARBOARD: model +z is port (the red light's wing). The engines menu, the disc's label and a check's words had the two sides the other way round.
+- GATE ENGUNITS 5 and 6: units added, duplicated, removed, saved, loaded and built; listed layouts and their written-out twins are the same aeroplane.
