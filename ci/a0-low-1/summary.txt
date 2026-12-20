@@ -1,3 +1,4 @@
+a0-low-1 DONE (lines 1-4; 5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX 4 rows, COVER 1, ASSETS 1 = the known clouds.js row, FRAMECOST 18 = master's 16 + the 2 known rollout rows), 0 NO VERDICT. Not in reds-full: GFX's 4, COVER's 1, ASSETS' clouds.js row, FRAMECOST's 2 rollout rows.
 job a0-low-1 @ f6c44ea2adabceea77757a24276741a6c5e1cf50 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
