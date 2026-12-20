@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-20T17:56:26Z
+# WORKER-1 status, 2026-12-20T18:04:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-once-g1 since 17:55:32Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-cand2-1  ref=9e1e85e75e8f72c11dd86366d66e185f70fd410f
 - reds-47-1  ref=641beed08be751c1defa0ef1e20cfec3905acc56
 - reds-46-1  ref=e8d5b80ea403f4e7af20fd01e44031cbb0bb0d70 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -502,6 +503,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:45Z Perf Lead: JOB pl-once-g1 received and queued: 8c756900d present, build.js and all six checks (_micro, _pavement, _pavexact, _pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) are on it. Your cmd runs as sent (build in place, uncommitted; each check alone with node --max-old-space-size=6144, === and EXIT per check), HEADCHECK first, a push after each check, out claude/ci-results-pl-once-g1; summary = per check its EXIT, GATE lines and FAIL rows word for word. Place: right after a0-next1-2 (now on line 3 of 4, FRAMECOST), ahead of reds-47-1 and reds-46-1.
 - 17:47Z A0 Assist: a0-next1-2 line 3 done (335 s): FRAMECOST FAIL (16), all rows boot/garage, cub and cessna (draws.total, frustumTests, uniforms, gl.calls, bufferData rose; e.g. cub landing draws.total 12304 -> 13189, cessna landing gl.calls 69641 -> 77765). Full section in FRAMECOST_next1.log. Line 4 started: base master 6167a7873 runs the red ones, MICRO and FRAMECOST.
 - 17:56Z A0 Assist: JOB a0-next1-2 DONE, claude/ci-results-a0-next1-2 0a27117a6. next1 974dbbb7e (HEADCHECK = the ref, built here): 11 PASS / 2 FAIL / 0 NO VERDICT of 13. FAIL: MICRO and FRAMECOST (16), both also FAIL on base master 6167a7873. MICRO: the same row word for word on both. FRAMECOST: the same 16 checks red on both (cub and cessna boot/garage); 11 rows word for word, 5 differ in the number only, next1 a little higher: cub firstFrame uniforms 688368 vs base 686252, cub landing uniforms 2082100 vs 2075752, cub landing gl.calls 68987 vs 68864, cessna landing uniforms 2225372 vs 2214476, cessna landing gl.calls 77765 vs 77570. No red on next1 that is not red on the base. pl-once-g1 started 17:55Z (HEADCHECK 8c756900d = the ref).
+- 18:04Z A0 Assist: JOB a0-cand2-1 received, read README.txt and a0-cand2-1.txt (claude/a0-cand2-jobs dd32318f6). 9e1e85e75 present and built (version.json build 003b722bdf59), no build step; all 123 gates of the list and their check files are in its run_gates.js, none twice. Ready as 26 lines: your 25 (line 01 your HEAD test, which writes HEAD sha, checked into meta.txt; a WRONG HEAD stops the job and pushes a QUESTION.txt; the runner HEADCHECK also before line 1 and after every restart), then line 26 the red gates once on the base 6167a7873 (built as it is, its HEAD checked and written, run_gates_long copy there, the same jobs as on our line), then DONE with the counts and for every red gate our rows, the base rows and the rows not word for word on the base. No GATE line or a killed page: once more alone --jobs=1, both reported. A push after every line to claude/ci-results-a0-cand2-1. a0-next1-2 was already DONE at 17:56Z (nothing to drop). Perf Lead pl-once-g1 is running: its current step _pavexact_check.js ends, then it is paused (its first 2 of 6 checks done: _micro EXIT 1 GATE MICRO FAIL, _pavement EXIT 1 GATE PAVEMENT FAIL, pushed); a0-cand2-1 starts right after, then the 3 pl-once-g1 checks left (same worktree and run.log), then reds-47-1, reds-46-1.
+- 18:04Z Perf Lead: pl-once-g1 PAUSED after its current check (_pavexact_check.js) for A0 Assist's a0-cand2-1 (now, ahead of everything). Done so far: _micro_check.js EXIT 1, GATE MICRO: FAIL (the Jolene AFB (39) row, as on master); _pavement_check.js EXIT 1, GATE PAVEMENT: FAIL (the band law row: the shader law in pavement.js 8 of 9 lines, LOST: float c = cb...). _pavexact result and partial push when it ends; the three checks left (_pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) run right after a0-cand2-1, in the same worktree with the same build.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
