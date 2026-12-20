@@ -1,0 +1,14 @@
+pl-patchcensus-1 (* Perf Lead): cd flyDiy && node tools/patch_census.js --json ../ci/pl-patchcensus-1/patch.json
+exit 0
+files pushed:
+  ids.txt
+  patch.json
+
+last lines of the console log:
+  ##### cd flyDiy && node tools/patch_census.js --json ../ci/pl-patchcensus-1/patch.json (00:21:20, timeout 1800s)
+  PATCH CENSUS (src/viewer/render_premises.js, patchTolPx 1): 349 blocks, 4987 chunks, built in 14690 ms
+    triangles by level (every block): 2 m 10634240, 4 m 2763776, 8 m 743552, 16 m 212192; the 2 m level 10634240
+    HOME stand   the patch drawn: 1250512 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 7 / 11 / 311)
+    HOME taxi    the patch drawn: 1287872 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 9 / 11 / 309)
+    w3 stand     the patch drawn: 1431904 triangles (blocks at 2 / 4 / 8 / 16 m: 22 / 11 / 19 / 297)
+  ##### exit 0 (00:21:43)
