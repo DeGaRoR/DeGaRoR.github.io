@@ -13,3 +13,8 @@ start: 2026-12-20T11:05:44Z
 node: v22.23.5; nproc 4
 each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
 line 1 builds in the worktree (uncommitted, never pushed); line 2 makes tools/run_gates_long.js (never committed); both are redone on any restart
+reds-full-1: 687d1ec8b, 28 logs
+reds-full-2: 3e8b7db82, 27 logs
+reds-full-3: 589e765ba, 26 logs
+reds-full-4: 594eb7945, 25 logs
+end: 2026-12-20T13:41:51Z

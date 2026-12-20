@@ -1,4 +1,4 @@
-reds-ws189-1: line 4/4 in 13:41:46
+DONE reds-ws189-1  PASS 12 / FAIL 11 / NO VERDICT 0
 reds-ws189-1 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -85,3 +85,12 @@ L04 PARKED           PASS
         FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 
 counts so far: PASS 12 / FAIL 11 / NO VERDICT 0
+
+rows that differ from the same gate in reds-full (94d5db388; the logs of claude/ci-results-reds-full-1..4), word for word: NEW = only here, GONE = only in reds-full
+  DMGLOOK:
+      NEW  FAIL metal trunk-0 (14 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.19 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+      NEW  FAIL metal trunk-2.5 (9 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.39 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}
+      GONE FAIL jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 12.72 ms over 4 events (measure 2.0 ms once); stations {"whole":16,"unparted":6,"station":4}
+      GONE FAIL jodel trunk-2.5 (9 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.01 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+  HITBOX:
+      GONE FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (160 ms against 120 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
