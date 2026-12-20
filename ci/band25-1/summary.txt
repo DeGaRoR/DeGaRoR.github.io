@@ -1,4 +1,4 @@
-RUNNING band25-1 (WS-389, for * World · airfields). PASS/FAIL only from each gate's own GATE line; FAIL rows copied word for word.
+DONE band25-1 (WS-389, for * World · airfields). PASS/FAIL only from each gate's own GATE line; FAIL rows copied word for word.
 A (first half, steps 1-3) = 5da5ee51d; A (second half, the owner's new order) = 3d403f4f7daca670ff7096d38048636dbcb4d926 (claude/afb0220-redo-wip, built and cooked, no build); B = master 87f68efbb54adaedd3d813ac33e9a415eb08c020. Logs and commands: meta.txt, runs.txt.
 
 PART 1 - the old A 5da5ee51d, steps 1-3 (kept as data; not rerun on the owner's word)
@@ -128,5 +128,7 @@ PART 4 - FAIL rows by name (text before "  (", " — " or "  [", numbers as #)
   rows: on both 5 / only newA 0 / only oldA 0
 
 PART 5 - the census (cub, 6 frames; eyes file tools/perf/eyes_afb_vs_strips.json from the new A, copied into B's tree)
-  B: not run yet
-  A: not run yet
+  B (master): exit 0; census_B.json 234435 bytes, parses as JSON, top keys ['build', 'health', 'release', 'ktx2', 'crew', 'frames', 'warm', 'views', 'eyes', 'craft', 'detail', 'settled']; census_B.err 22065 bytes
+  A (new A): exit 0; census_A.json 233345 bytes, parses as JSON, top keys ['build', 'health', 'release', 'ktx2', 'crew', 'frames', 'warm', 'views', 'eyes', 'craft', 'detail', 'settled']; census_A.err 22047 bytes
+
+band25-1 DONE
