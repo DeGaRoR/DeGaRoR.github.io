@@ -1,4 +1,4 @@
-pole-far-1: step 2 in
+pole-far-1: census before in
 pole-far-1: branch 27249c139221a8e4090496612f7c839f9a666f03, master 87f68efbb54adaedd3d813ac33e9a415eb08c020; gates with --no-build --jobs=2 (--verbose for the rows); verdicts from GATE lines only, no GATE line = NO VERDICT
 
 gate           branch 27249c139         master 87f68efbb
@@ -46,5 +46,6 @@ COMMITHYGIENE  1 FAIL                   1 FAIL
     COMMITHYGIENE: 1 FAIL row(s) now, 1 in the reference; the same word for word: 1; NEW 0; GONE 0
 
 census (FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=3 FRAMECOST_EYES=eyes.json node --max-old-space-size=6000 tools/_framecost_check.js --census cub --frames 6), alone, before = master, after = branch:
+  pole_before.json 234435 bytes, pole_before.err 942 lines, exit 0 in 580 s
 
 notes:
