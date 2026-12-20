@@ -1,6 +1,6 @@
-2026-12-20T07:50:03Z
-RUNNING: engunits-e2-4 since 07:31Z (step 3: PARTS,GARAGEBUGS,ENGUNITS,ENGDRAWN,JOIN j1; AB 49 of 49 identical, pushed)
-QUEUE PLACES: 1 engunits-e2-4 / 2 engunits-e3-1 (new, straight after: engines first) / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
+2026-12-20T07:53:11Z
+RUNNING: a0-c8-1 since 07:53Z (builds w and c; then CABINFAR x3 on w, the 960-frame copy x2 on w, x1 on c)
+QUEUE PLACES: 1 a0-c8-1 / 2 engunits-e3-1 / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -64,3 +64,4 @@ rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
 a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
 a0-whole-1 (62e4382a6): DONE 06:xxZ, 35 PASS, 4 FAIL (FRAMECOST 16 exp, ROUNDTRIP 5 exp, BOOTLIFT 1 = reds-full, CABINFAR 2 NOT exp)
 engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
+engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
