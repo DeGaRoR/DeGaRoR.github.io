@@ -37,3 +37,4 @@ a2 shed MB {"texture":226,"target":191,"buffer":43} all 460 trials {"tex":null,"
 [16:00:29] mem_pair_a2: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
 [16:00:49] mem_pair_a2: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
 [16:01:43] mem_pair_a2: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain patch"}
+[16:02:22] mem_pair_a2: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield"}
