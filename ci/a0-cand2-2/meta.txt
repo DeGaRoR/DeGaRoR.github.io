@@ -1,0 +1,8 @@
+job: a0-cand2-2
+ref: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build step) in /workspace/wt
+list: a0-cand2-2.txt from dd32318f6 (25 lines); README.txt beside it
+start: 2026-12-20T18:03:52Z
+node: v22.23.5; nproc 4
+each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
+one lane: both worktree locks held for the whole job, nothing else runs; line 2 makes tools/run_gates_long.js (never committed), redone on any restart
+HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (/workspace/wt)
