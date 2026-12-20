@@ -6988,7 +6988,15 @@
     if (inhOn) for (const s2 of model.linkRigs || []) if (s2.pin) groups.push([s2, null, s2.posAttr, s2.base, null, false, 'link']);
     wsWreck(D, K, o);                                     // WING-STRUCTURE: the wing's inside, at its first broken member
     for (const s2 of model.wsRigs || []) groups.push([s2, null, s2.posAttr, s2.base, null, false]);
-    for (let i = groups.length - 1; i >= 0; i--) if (groups[i][0].wreckGone) groups.splice(i, 1);   // (a part gone loose: DMG-D4b's debris)
+    // (a part gone loose: DMG-D4b's debris. WRECK-REST, 20 Dec: ITS OPEN TEAR SAMPLE GOES WITH IT - no frame visits the part
+    // again, so nothing answered the sample nor timed it out, and the rest return (no sample in flight) was never taken: the
+    // whole wreck posed again every frame, 44 ms each, for as long as it lay there - a Cessna off the end of Plateau, nine
+    // parts. window.FLYDIY_REST_LOOSEASK = true: as before - GATE DMGPAGEW's selftest)
+    for (let i = groups.length - 1; i >= 0; i--) if (groups[i][0].wreckGone) {
+      const R = groups[i][0].brkR;
+      if (R && R.tearAsk != null && window.FLYDIY_REST_LOOSEASK !== true) { R.tearAsk = null; R.heldAsk = undefined; R.askState = null; }
+      groups.splice(i, 1);
+    }
     if (K.inhOn != null && K.inhOn !== inhOn) brkInhReset(groups);   // (?wallbind flipped: every record made again)
     K.inhOn = inhOn;
     // (train 41: the reach fix's A/B - window.FLYDIY_SKIN_REACHCOPIES = true judges FABRIC's held covering at the copy corners
