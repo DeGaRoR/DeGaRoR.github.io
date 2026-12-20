@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T18:03:38Z
-RUNNING: a0-cand2-4 since 18:03Z (line 1 of 24 since 18:03Z; light lane closed)
+2026-12-20T18:03:42Z
+RUNNING: a0-cand2-4 since 18:03Z (line 2 of 24 since 18:03Z; light lane closed)
 QUEUE PLACES: 1 afb0220-1 (* World · airfields for A0 Integration; a first start 16:29Z was stopped ~16:56Z for a0-late-1 whose ref came at 16:54Z, a0- first; starts again in full after it: A dce45b6dc / B master 6167a7873, 27 gates on A in 3 groups, FRAMECOST A then B + counters, reds on B) / 2 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
