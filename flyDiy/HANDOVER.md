@@ -322686,3 +322686,97 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
 - GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
 - Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
+## CABINFAR: THE CABIN DRAWN SIMPLE FROM OUTSIDE (16 Dec 2026, * Planes · fleet fixes, WS-299; on hotfix 195)
+
+- For the player: from any view but the cockpit the aeroplane's cabin is one simple mesh in one draw. The full cabin stays built and posed, only hidden, and is back on the cockpit's first frame, in the hangar, and as soon as the cabin is hurt. The option is in the graphics settings; ?cabinfar=0 turns it off. New file src/viewer/cabin_far.js; its header says what the mesh holds and when it gives way.
+- Draws from the chase, today (the gauge cull included) to simple, counted in node at 1600 x 900 by tools/cabin_draws.js on 442f28fc5 (the same one mesh): Cub 1168 to 1084 (-84), C172 1179 to 1087 (-92), Jodel 1172 to 1079 (-93), PC-6 1146 to 1067 (-79), Beaver 1157 to 1071 (-86); 39 to 49 material changes fewer. GATE CABINFAR reads 63 to 70: its canvas is node's 300 x 150, where the gauge cull has already hidden 41 to 59 gauges. Shadow draws and programs unchanged. NOT MEASURED: milliseconds on a real PC.
+- THE DAMAGE RULE. The simple cabin goes, once, and stays gone until the repair, when any of these is true: a triangle is torn out of one of the cabin's own meshes, whatever broke (skin_break.js's own count, read as it moves); a member is broken in the fuselage round the cabin, or anywhere else the cabin's parts are tied to, the gear apart; one of those fuselage nodes is on a loose piece; a lasting bend there of 3 cm or more. A firm landing that breaks nothing never switches it.
+- Why the tear count: the first rule counted fuselage members only. In the stills of 16 Dec a C172 in a tree had its sill torn and its panel split, and the simple cabin stood there whole. A 7 m/s drop then showed a list of members is not enough: 6 gear members broken and nothing else, 99 cabin triangles gone.
+- GATE CABINFAR, new: C17 (each dial is seen on the simple dash), C18 (a tree 2.5 m to the side at 7 m/s), C19 (a drop, harder until something breaks). C18 and C19 read the tears off the meshes, not through the rule. With the old rule planted the C172 fails C10, C18 and C19 and nothing else. PASS on the C172, Cub, Jodel, Beaver and PC-6 (C19 breaks the first four at 7 m/s, the PC-6 at 10: at 7 nothing breaks on it and the simple cabin stays).
+- Seen in the game, RTX 3080, 1600 x 900, pairs on one held frame: by day the same from 1 m to the chase; at night, close, the panel is a little lighter than the full one. After a tree strike the two pictures match.
+- What is different on purpose: needles stay where they were, lit lamps do not glow, parts under 4 cm are gone (the C172's white tape on the dash among them), the seats are the low level (the user, 15 Dec: "the seats get a low LOD"; on the C172 its top has a corner at 1 m).
+- Found, not fixed here: the Cub's throttle plate and its nine stops stand 2 to 3 mm out through the left door, on live too; with the simple cabin the stops are gone and the plate stays. A PC-6 standing still takes permanent sets within seconds of the roll-out (* Deform has it); C5 reads its mark as it goes on for that reason.
+- Gates: on hotfix 195 (37bd50b09): GFX, GAUGECULL, HULLOVER, BOOT, UISMOKE, BUILT, COMMITHYGIENE PASS (cabinfar-18, build df35b2168619); CABINFAR on the C172 PASS (cabinfar-19). On hotfix 192 (7d3b6f16d, cabinfar-14 and -15): CABINFAR on the five planes, GAUGECULL, JOIN, PROGRAMS, DASH, PANEL, GFX, UISMOKE, BOOT, COOL, DMGINST, BUILT, COMMITHYGIENE PASS; FRAMECOST (16 rows) and JOINPARITY (3 rows) FAIL, the same rows and numbers as plain 192.
+- ON THE PHONE'S TEST FLIGHT (WS-391) THE SIMPLE CABIN STAYS OFF (A0 · Assist, at the merge of 19 Dec): its cabin has no dials to picture since PHONE-LIGHT 2, and the simple one wears the dials' own program, which that flight drops. The phone draws what the user saw on 19 Dec.
+- The default: the user's yes of 16 Dec 20:39 ("totally OK, can't see the difference").
+- AT THE ROLL-OUT (A0 · Assist, 19 Dec; app.js cabinWarm): the simple mesh wears a new copy of the dials' material, so the link guard left its first draw out while the whole cabin was already hidden: one frame with no cabin (GATE LINKFRAME 12 on the light-slots branch). It is compiled behind the roll-out's screen now, and one triangle of it drawn off screen: its 0.6 MB of buffers no longer go up in the first flight frames (GATE ROUNDTRIP, first plane: 15.3 to 15.9 MB without this).
+- The option sits on the Display page of the graphics menu (MENU-SPLIT, 19 Dec).
+## HOTFIX 203: THE LOOKS OF 19 DECEMBER (19 Dec 2026, A0; WS-392, WS-393, WS-397; on d8e237922, build 27a4a3128462; entry written by A0 · Assist from the commits)
+
+- Vegetation, final (VEG-FINAL, WS-393): no plant on a strip, ferns in the ground, one round light on flowers, bushes and trees (half on the 3D trees, a quarter on the far ones), far trees matched with a dark foot. The windsock stands on its own ground.
+- The Chinook STOL's tail wheel (TAIL-STRUT, WS-397): the garage writes some gear rows only when chosen and the merge kept the old ones for ever, so a tail wheel put back from the oleo strut to the leaf spring flew on the rigid strut. genSpecMerge drops the rows the new gear doesn't state; clampSpec repairs a saved plane whose cage doesn't draw the strut. GATE SPECFIX: two round trips more; LEAVES row 4.
+- The textured ground looking ahead (FAR-DETAIL, WS-392): past the distance where a tile gets small the same texture goes on at 4 x its size, then 16 x. Live dial: WORLD.ground.splat().farDetail({ on, px, k, max }).
+- Five grounds: lowest, low, medium, high, highest (plain, quick+, textured, lean far, full); lean and quick left the menu, a saved one moves once (pv 18).
+- Shadows by preset: off on retro, near on current, full on gamer and ultra.
+- The trees' far shade thins out over its outer part: no square line that moves with the aeroplane (FAR-EDGE). Fallen logs and sticks at one lightness (DEBRIS-LUM), a trunk against the sun keeps its sky light (BARK-FILL), more contrast in the hand-drawn bushes (BUSH-CONTRAST), the flowers' and bushes' pictures at one lightness and saturation (PICTURE-LEVEL).
+- The graphics screen (MENU-SPLIT): 'Ground & forest' (24 rows) is Ground & runways, Trees, Grass, Plants & rocks. GATE GFX: no page over nine rows; far trees moved from Display to Trees.
+- ?recmem=1: the whole graphics memory account with who asked for each piece (window.GPU_MEM).
+- Measured by A0, RTX 3080, 1440p, Gamer: the card's frame 16.9 ms before, 16.8 after.
+- After it, the same evening (87f68efbb, the user: "gamer goes to high"): the Gamer preset's ground is 'high', from 'medium'.
+## HOTFIX 204: THE SIMPLE CABIN FROM OUTSIDE (19 Dec 2026, A0 · Assist; WS-299; on 87f68efbb, build e37796dc8f70)
+
+- For the player: seen from outside, the cabin is one simple mesh, 79 to 93 draws fewer a frame from the chase. 'Cabin from outside' on the Display page puts the full one back. The entry CABINFAR above has the rules (damage, cockpit, shed, phone).
+- Gates on this build: BOOT, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, SIMWORKER, GFX, GAUGECULL, HULLOVER, TREES, TREE, SWAY, COVER, LEAVES, SPECFIX, BUILT, COMMITHYGIENE PASS. In the cloud, on the same cabin sources over d8e237922: CABINFAR PASS; LINKFRAME's lift part PASS with light slots on top.
+- Red as on the live version: JOINPARITY 3, ROUNDTRIP 5, FRAMECOST 16.
+- GATE FRAMECOST has four new ALLOW rows, boot/rollout:landing: the cabin's 0.63 MB (Cub) and 0.77 MB (Cessna) go up behind the roll-out's screen and no longer in the first flight frames, to the byte, and that one off-screen draw walks the scene once.
+## HOTFIX 205: THE WATER, THE USER'S PICK ON A LIVE PAGE (19 Dec 2026, A0 and A0 · Assist; on hotfix 204)
+
+- water.js, the user: "slower + sharper is the best". The reflection is captured at 0.8 of the screen with 4 samples (was 0.4 and none), capped at 2 million pixels (maxPx); the ripples go at 0.41 of their old speed (driftK, a new dial). With the old numbers the trees' reflection changed abruptly at every few centimetres of the eye's move.
+- The price: about 90 MB more graphics memory where reflections are on (A0's estimate). Uncapped, 0.8 cost about 12 ms more than 0.4 by the shore at 5120 x 1440 on the 3080, hence the cap.
+- The fog fixes judged on the same page are not in it: they are being reworked and come as their own hotfix.
+## ROCK-TONE-1: LIGHTER NEW STONES (19 Dec 2026, World · rocks & ground; WS-341)
+
+The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault for asking for darker rocks. Get them a little lighter please." Then, judging 0.9 live: "lighter still is the best setting for the new stones."
+
+- cover_ring.js, the new look: the stones at 0.9 of their undarkened brightness (rockTone), was 0.5. The far map's pictures of them lighten with it. The far marks' own change (rock-dark-1) is not in this commit and was on the page the user judged.
+- GATE COVER 18c: was at most 0.6 a channel, now exactly 0.9 of the same stone undarkened, stone by stone.
+- Not in it: the dark patches under far and strip stones (claude/ready/rock-dark-1, held until the user has seen them).
+## HOTFIX 206: THE LIGHTER STONES (19 Dec 2026, World · rocks & ground, landed by A0 · Assist; on hotfix 205)
+
+- ROCK-TONE-1 above, as it came: the new stones at 0.9 of their undarkened brightness, was 0.5. The stones' marks on the ground do not change.
+- Gates on build 13864b44a80c: COVER (18c: exactly 0.9), MATLIB, SPECFIX, GFX, BOOT, SIMWORKER, UISMOKE, UISMOKE-PHONE, BUILT, COMMITHYGIENE PASS; FRAMECOST 16 red rows, the live version's own, same numbers.
+- GATE WORLDRENDER crashed on the live version since VEG-FINAL (a2b66ea82): its stand-in for three.js had no Vector2. Added; it passes. No check in it changed.
+## HOTFIX 207: SEVENTEEN RED GATES REPAIRED (20 Dec 2026, A0 REDS, landed by A0 · Assist; on hotfix 206)
+
+- Claimed green by claude/ready/reds-41-1 (48e96d5d6): ASSETS, PROGRAMS, HULLWARM, SHADOWSKY, NODUMMY, PODEDITOR, STRIPWORKER, RWYTREES (five shards now), REFBLOCK, SCENES, PARTS, POSTFX, FRAMES, LIGHT, GARAGETAPS, TREEHIT, HOTHIGH. Each changed row has its reason in its file; no limit moved.
+- In the game: the textured ground's program is the drawn one from the build on (WS-378, splat_ground.js, render_world.js); the phone field's materials come from MATLIB, same parameters; ?scene=dock berths 0.76 m off the float (was 0.60), clear of its mooring ball; the stock Chinook drops two rows nothing read.
+- Still red on that branch as on the live version: ARCHETYPES, ENGCONFIG.
+## ROCK-DARK-2: NO DARK PATCHES UNDER THE FAR AND THE STRIP STONES (20 Dec 2026, World · rocks & ground; WS-341, R1)
+
+The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches we need to fix for the rocks ... a blended color, a much lighter color, and much less regular borders of the shape ... this same issue happens around the strips ... the size is not matching well." Then, 20 Dec, shown these marks on the live page (the far stones on the hill, the stones beside strip w3, midday): "the stones look good I think, good for now."
+
+- On top of ROCK-TONE-1 (the stones' own 0.9).
+- The far stones (rock_map.js, the ground's read in render_world.js): each was its own near-black picture at full strength, one in eight, 2.8 x too wide, so clusters ran into blots. Now a soft mark with a broken edge, the ground's own brightness x0.85, 0.8 of the way (uRockTone): 12 % darker at most. One stone in two (rockFarK), 1.4 x wider. The far bushes are mixed as before. WORLD.ground.rockMap().tone({ keep, mix }) changes both live.
+- The strip stones' shade (rockPartsOf, standRocks): was a round black disc at 0.5. Now the stone's own outline at the ground, turned with it, 12 % at most; shades over one another share it.
+- GATE ROCKDARK (new): both marks at most 15 % under the ground round them, each strip shade on its own stone, four planted faults seen.
+- Row changed, its reason in the file: ROCKMAP 2 reads the thinning in force (2), was the mix's 8.
+- ROCKMAP 5 (a stopwatch, limit 1.5 ms): 1.66 ms here, 1.55 and 1.63 on master 87f68efbb, red on both; FAR-PLAN-1 brings it under.
+- No frame time measured. The ground reads the same one map as before plus a few sums; the strip shades keep their one mesh a cell.
+## THE MIST, FOUR STEPS (20 Dec 2026, A0, judged by the user on a live page; WS-304)
+
+- clouds.js, each a step of CLOUDS.S.depthSel (?cldsel=0 = none): 1, the mist's depth comes from the texel its colour leans on (the dashed outline of a hidden peak); 2, FOG-DISC, last frame's distance brought to this frame's eye and axis (the circle in the middle of the fog); 3, FOG-UNDER, a second quad lays the mist where something nearer stands now (swaying trees, the strip of a fast turn); 4, FOG-OVER, a third quad gives the sky's samples beside a crown the sky's own cloud (the light line over the treetops at dawn). FOG-IN: the sky starts at 0.9 of the far plane (bare rims from inside a cloud). Default 4.
+- The price: two more full-screen draws when mist or cloud is drawn, about +3 ms of GPU at 5120 x 1440 in rain (A0's measure on the test page, before the candidate).
+- GATE CLOUDGHOST holds each step; tools/look1_temporal.js takes sel 0 to 4.
+
+## FAR-PLAN-2: THE FAR ROCKS PLANNED IN HALF THE TIME, THE SAME PICTURE (20 Dec 2026, World · rocks & ground; GATE ROCKMAP 5)
+
+GATE ROCKMAP row 5 was red on master by itself: 1.55 and 1.63 ms a cell in two runs on the user's desktop, limit 1.5.
+
+- What was paid for nothing (cover_ring.js): the far plan of a 32 m cell asked the world at all 81 nodes of its lattice, then read the few under its stones and bushes; and it took each stone's height and tilt, which the rock map does not use.
+- Now a far node is asked when something stands on it (G.need), its ground colour only for a stone that takes it (G.needCol); a stone on the wrong ground is refused before the slope's five heights (each stone has its own random stream, so it is the same stone refused); no height, no tilt for the rock map (placeRocks' flat). The near ring's lattice is asked whole, as before.
+- Proof: every mark's kind, place, size, turn and colour fingerprinted on master 87f68efbb and on this, 16 sets (four airfields, the new and the classic rocks, the far plan and the near ring's own stones): identical.
+- Row 5: 0.73 ms a cell on master's thinning (1180 ms for the 2 km square, master 2502 and 2626), 0.95 ms with ROCK-DARK-2's one stone in two (1.66 before). The limit is untouched.
+- For the player: the far rocks' map round a new place is planned in about half the processor time; the 1.5 ms a frame it may take is the same. No frame time measured in the game.
+
+## REDS-43: RED CHECKS, THE BATCH AFTER HOTFIX 204 (20 Dec 2026, A0 REDS; GATES INSTANT SIMWORKER-EDGES MICRO BOOTLIFT ROUNDTRIP TOUR ALTIPORT)
+
+In the game:
+- The editor's aeroplane follows the floor a commit moves (WS-260b, Garage's claude/ci/instant-sit-4): GATE INSTANT green.
+- The old hangar's step ('restore', 4981a7434, 13 Nov) runs inside the one loading (app.js bootTripStep 'world'), not in the first roll-out. GATE ROUNDTRIP's row for it is green. STILL RED there: roll-out 3 links 1 program (the shadow program of compileCraftShed, A0's) and the Cessna 172 uploads 22 MB in the first 40 frames after roll-out 1 (limit 16; the Cub is inside). Not traced.
+
+The checks:
+- SIMWORKER-EDGES: World's EDGES-HAND. The script steers clear of the parked cars (its 5 s with nothing held ran through them); stricter, rows HAND and AIR added.
+- MICRO: today's map lists are read from the save and its manifest.
+- BOOTLIFT 'hard': the timeout is 1.5 virtual s and the row counts the watchdog's looks past it. At 1 ms its last resort (five times it) was past at the first look, so any chain over 2 s was lifted. A watchdog made blind turns it red.
+- TOUR, ALTIPORT: the game's day is read from DAY_CLOCK, not 8 kt / 250 deg (1 kt / 131 deg since the user's 4 Dec default). The flights are unchanged; both gates stay red on the pilot's own rows.
+- tools/_mist_default_check.js (on no list): potato and retro have clouds since 4 Dec and take the cloud pass, laptop alone keeps the veil.

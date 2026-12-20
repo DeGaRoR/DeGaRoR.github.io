@@ -404,7 +404,7 @@ var COVER_RING = (() => {
     const FSET = (FIELD || ROCKS) && LEAF.fadeSet ? LEAF.fadeSet() : null;
     const S = ROCKS
       ? { on: true, cell: 32, reach: 380, near: 140, taper: 0.5, aglFull: 200, aglOff: 450, aglPre: 520, preBudgetMs: 1, density: 2, shrubs: 0, rocks: 1, rockSplit: 0.45,
-          rockSkin: 1, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
+          rockSkin: 1, rockTone: 0.9, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
       : FIELD
       ? { on: true, cell: 16, reach: 90, near: 15, taper: 1, aglFull: 27, aglOff: 90, density: 1, shrubs: 0, rocks: 0, budgetMs: 3, maxCells: 1400, blockBudget: 4, debrisKinds: 4, castMinH: 99, batch: false,
           aglPre: 150, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 60,
@@ -421,7 +421,7 @@ var COVER_RING = (() => {
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
-      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
+      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.9, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
         debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers,   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
@@ -855,7 +855,9 @@ var COVER_RING = (() => {
       const kill = new Float32Array(N * N), boost = new Float32Array(N * N), kind = new Uint8Array(N * N), lawnH = new Float32Array(N * N), lawnD = new Float32Array(N * N), cls = new Uint8Array(N * N);
       const cut = new Float32Array(N * N), surf = new Uint8Array(N * N), tall = new Float32Array(N * N);   // G2565: the premises' cut grass (the 'sides' law)
       const shore = new Uint8Array(N * N); let nShore = 0, byset = null;   // G3430: the lake shore's band (the cover ring's; the grass field has none)
-      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      // FAR-PLAN (ROCKMAP 5, 20 Dec): the rock map's plan read some of a cell's 81 nodes and paid for all of them. Far, a node is asked when
+      // something stands on it (G.need), its ground colour only for a stone that takes it (G.needCol); the ring's own cells ask every node as before
+      const node = (i, j) => {
         const x = x0 + i * SG, z = z0 + j * SG, k = j * N + i, r = hsh(Math.round(x * 3.7), Math.round(z * 5.3));
         let cd = ctx.codeAt ? ctx.codeAt(x, z, r) : -1;
         // THE LAKE'S 10 m CELLS (G2572): the island's type grid marks a cell LAKE (1) though its edge is dry bank - no mix, no grass
@@ -878,6 +880,7 @@ var COVER_RING = (() => {
         // ctx.groundMeanAt) - except ON a grass pavement, which draws its own (cv.col: the class's set as graded)
         // (G3430) A SHORE node on the lake's 10 m cells (code 1) takes the colour of the land round it, as the grass field's code
         // does above (G2572): the lake code's colour is black, and 30 of 76 lake-shore ferns stood black in the Mon 20:20 still
+        if (far && !FIELD && !(cv && cv.col)) { had[k] = 1; return; }   // (its colour: needCol)
         let cdC = cd;
         if (shore[k] && cd === 1 && ctx.codeAt) {
           find2: for (const rr of [6, 12]) for (let a = 0; a < 8; a++) { const c2 = ctx.codeAt(x + Math.cos(a * 0.7854) * rr, z + Math.sin(a * 0.7854) * rr, r); if (c2 >= 2) { cdC = c2; break find2; } }
@@ -890,10 +893,18 @@ var COVER_RING = (() => {
           if (!own && !g && cd >= 0 && S.green > 0 && !S.plainGreen) { const q = ctx.groundMeanAt(x, z, cd, true); if (q) (byset || (byset = new Map())).set(k, q); } }
         else c = (cv && cv.col) ? cv.col : (cdC >= 0 ? colAt(x, z, cdC) : null) || imageryAt(x, z);
         if (c) { col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2]; } else { col[k * 3] = 0.3; col[k * 3 + 1] = 0.3; col[k * 3 + 2] = 0.15; }
-      }
+        if (far) had[k] = 2;
+      };
+      const had = far ? new Uint8Array(N * N) : null;   // far: 0 not asked, 1 asked without its colour, 2 whole
+      if (!far || FIELD) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) node(i, j);
       const at = (x, z) => Math.round((z - z0) / SG) * N + Math.round((x - x0) / SG);
       let bmax = 0, lawn = 0, paved = false; for (let k = 0; k < N * N; k++) { if (boost[k] > bmax) bmax = boost[k]; if (kind[k] === 1) lawn++; if (kill[k] > 0 || cut[k] > 0 || boost[k] > 0 || kind[k]) paved = true; }
       const G = { N, mix, code, ok, col, kill, boost, kind, cls, lawnH, lawnD, at, bmax, lawn, bush, cut, surf, tall, shore, nShore };
+      if (far && !FIELD) {
+        G.need = k => { if (!had[k]) node(k % N, (k / N) | 0); };
+        G.needCol = k => { G.need(k); if (had[k] === 2) return; had[k] = 2; const x = x0 + (k % N) * SG, z = z0 + ((k / N) | 0) * SG;
+          const c = (code[k] >= 0 ? colAt(x, z, code[k]) : null) || imageryAt(x, z) || [0.3, 0.3, 0.15]; col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2]; };
+      }
       if (FIELD) {
         // GRASS ON GREEN (15 Nov): each node's greenness, from the colour the field already reads (the ground as drawn); none on
         // mud or snow (SNOW-MUD's surfaces, by name - absent before it lands) whatever the colour says
@@ -944,7 +955,7 @@ var COVER_RING = (() => {
     // one stream ran through the cell and a rock refused or kept moved every rock after it, so the map's cheaper lattice could not
     // plant the ring's rocks. Now a rock is the same wherever it is read from; `K` (the rock map's rockMapK) tests only every K-th
     // candidate - the rest never cost a test. The ring's rocks were re-drawn once by this (the same rules, the same density)
-    function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K) {
+    function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K, flat) {   // (flat: FAR-PLAN, the reader takes no height and no tilt - rockPlan's)
       const place = c.place || {};
       const P = protosOf(c); if (!P.length) return 0;
       const per = ((c.kind === 'debris' ? F.debris : F.rocks) || 0) / 1000 * S.rocks * (row.proportion === undefined ? 1 : row.proportion) * (c.kind === 'debris' ? dialK('debris') : dialK('rocksK'));   // (density-1: the debris's cut; COVER-SLIDERS: the rocks' own dial, rocksK - the same on the rocks' ring and in rockPlan, so the rock map's sprites follow)
@@ -958,7 +969,7 @@ var COVER_RING = (() => {
       const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
       const vary = place.vary === undefined ? 0.05 : place.vary;
       const n = Math.round(perA * C * C); let made = 0;
-      const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, 50 % darker
+      const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, darker (rockTone)
       const NEWD = c.kind === 'debris' && S.debrisNew > 0 && !!ctx.edgeD;   // DEBRIS-NEW (above DEBRIS_TREE_CODES): by the trees (inert without the edge field)
       for (let i = 0; i < n; i++) {
         if (K > 1 && i % K) continue;
@@ -985,6 +996,10 @@ var COVER_RING = (() => {
         // DECIDED HERE, not below: the hollow test reads it, and a `const` further down put that read in its
         // temporal dead zone - every row carrying `hollow` threw and its cell lost all its debris (2026-09-22)
         const floats = row.pool > 0 && Rq() < row.pool;
+        // (FAR-PLAN: the node's refusals asked here, before the heights below - each rock has its own stream, so one refused now or after the
+        //  slope's test is the same rock refused)
+        const gk = G.at(x, z); if (G.need) G.need(gk);
+        if (G.mix[gk] !== centreMix || (!floats && !G.ok[gk])) continue;
         // THE HOLLOWS (the same: "probably in packs in depressions"): `hollow` keeps a piece by how much the ground
         // DISHES under it - the Laplacian over its own footprint (the mean of four neighbours minus the centre,
         // positive in a dish) in centimetres per metre; 0 keeps everything, 1 keeps only a real hollow
@@ -1002,8 +1017,6 @@ var COVER_RING = (() => {
           const L = Math.max(smooth(0.05, 0.6, -lap), smooth(0.25, 0.7, sl));
           if (Rq() > (1 - exposedA) + exposedA * L) continue;
         }
-        const gk = G.at(x, z);
-        if (G.mix[gk] !== centreMix) continue;
         let tw = 1;
         if (NEWD) { const d = +ctx.edgeD(x, z); tw = Math.max(d > 0 ? 1 : 1 - smooth(0, 12, -d), DEBRIS_TREE_CODES.has(G.code[gk]) ? 0.6 : 0); if (Rq() > 0.1 + 0.9 * tw) continue; }
         // NOTHING LIES ON A PAVEMENT (2026-09-22; G502's rule, kept whole, asked PER PIECE). A log has no
@@ -1022,9 +1035,8 @@ var COVER_RING = (() => {
             if (Rq() > 1 - cv.kill) continue;
           } }
         if (floats) { if (!(ctx.poolAt && ctx.poolAt(x, z) > 0.6)) continue; }
-        else if (!G.ok[gk]) continue;
         const p = draw(P, r2);
-        const y = world.terrainH(x, z);
+        const y = flat ? 0 : world.terrainH(x, z);
         const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar)) * (NEW ? 0.7 + 0.6 * cw : 1) * (NEWD ? 0.6 + 0.4 * tw : 1);
         const yaw = r3 * Math.PI * 2;
         // a rock's row may say how deep it sits (`bury`, a fraction of its height; the shore's lie deeper)
@@ -1038,6 +1050,7 @@ var COVER_RING = (() => {
         // species in the dead trunks' family. It multiplies AFTER the tint (which turns hue, not level).
         const dim = row.dim === undefined ? 1 : row.dim;
         if (row.tint > 0) {
+          if (G.needCol) G.needCol(gk);
           // the rock takes the ground's colour at its foot, by `tint` (0 = the pack's pale grey as it is, 1 = the
           // tufts' rule): the free_rock pack is one pale texture and read as gravel thrown on the dark foreshore -
           // the ground's CHROMA (its colour at full brightness), not its value: a straight multiply by a dark
@@ -1047,11 +1060,11 @@ var COVER_RING = (() => {
           col = [(1 + (g[0] / gm - 1) * row.tint) * j, (1 + (g[1] / gm - 1) * row.tint) * j, (1 + (g[2] / gm - 1) * row.tint) * j];
         }
         if (dim !== 1) { if (!col) col = [1, 1, 1]; col = [col[0] * dim, col[1] * dim, col[2] * dim]; }
-        if (NEW) { if (!col) col = [1, 1, 1]; col = [col[0] * 0.5, col[1] * 0.5, col[2] * 0.5]; }   // (ROCKS-NEW: 50 % darker - the rock skin's tone and the rock map's sprite read it)
+        if (NEW) { if (!col) col = [1, 1, 1]; const k = S.rockTone; col = [col[0] * k, col[1] * k, col[2] * k]; }   // (ROCKS-NEW: 50 % darker on 8 Dec; the user, 19 Dec: "the rocks themselves are too dark now ... a little lighter please", then, judging 0.9 live: "lighter still is the best setting for the new stones")
         // `tilt`: the rock leans to the ground's slope over its OWN footprint (a 10 m strip read at +-1.5 m stood on
         // the wrong plane and showed its skirt as a plate), scaled by the row's tilt (1 = the ground's own)
         let tx = 0, tz = 0;
-        if (row.tilt > 0 && !floats) { const rr = Math.max(1.5, 0.45 * p.r0 * s); tx = (world.terrainH(x + rr, z) - world.terrainH(x - rr, z)) / (2 * rr) * row.tilt; tz = (world.terrainH(x, z + rr) - world.terrainH(x, z - rr)) / (2 * rr) * row.tilt; }
+        if (row.tilt > 0 && !floats && !flat) { const rr = Math.max(1.5, 0.45 * p.r0 * s); tx = (world.terrainH(x + rr, z) - world.terrainH(x - rr, z)) / (2 * rr) * row.tilt; tz = (world.terrainH(x, z + rr) - world.terrainH(x, z - rr)) / (2 * rr) * row.tilt; }
         emit(p, x, yy, z, s, yaw, col, tx, tz); made++;
       }
       return made;
@@ -1078,11 +1091,14 @@ var COVER_RING = (() => {
       if (!F.rockMap) return null;
       // (a thinned mix reads the far lattice; a mix that keeps every rock - the coast's - reads the ring's own 4 m one, so its map is
       //  exactly the ring's rocks, as before the sleep)
-      const RK = ref ? 1 : Math.max(1, Math.round(+F.rockMapK || 1)), RS = Math.sqrt(RK);
+      // (ROCK-DARK, 19 Dec: "the size is not matching": K 8 drew one stone in eight 2.8 x too wide, and the new look's clusters ran into one
+      //  blot. The new look plants ~0.4 of the classic stones and refuses the rest before any test: rockFarK 2 keeps one in two, 1.4 x wider (all of them: 83 800
+      //  marks in the 2 km square round mt_strip, over GATE ROCKMAP's 80 000; one in two 60 000))
+      const RK = ref ? 1 : Math.max(1, Math.round(S.rockNew > 0 ? Math.min(+S.rockFarK || 1, +F.rockMapK || 1) : +F.rockMapK || 1)), RS = Math.sqrt(RK);
       const G = ref ? subGrid(x0, z0, C) : subGrid(x0, z0, C, true, RK > 1 ? S.farGrid : SG0);
       const out = [];
       for (const c of speciesOf()) { if (!rockish(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
-        placeRocks(c, row, F, G, centreMix, cx, cz, C, (p, x, y, z, s, yaw, col) => out.push({ p, x, z, s: s * RS, yaw, col }), RK); }
+        placeRocks(c, row, F, G, centreMix, cx, cz, C, (p, x, y, z, s, yaw, col) => out.push({ p, x, z, s: s * RS, yaw, col }), RK, true); }
       // THE BUSHES' FAR TIER (17 Nov, the user: "Bushes should almost be visible as far as the trees"): the shaped cards of the mix
       // on the same beds the ring plants them (bedKeep), their own stream, farK as one sprite sqrt(farK) wider, their own colour
       if (S.farBush > 0 && !ref) for (const c of speciesOf()) { if (!shapedOf(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
@@ -1093,7 +1109,7 @@ var COVER_RING = (() => {
         const Rq = rng((((hsh(cx + 7, cz - 7) * 4294967295) >>> 0) ^ sSeed ^ 0x5eed) >>> 0), mu = place.mul || [1, 1, 1];
         for (let i = 0; i < n; i++) { const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
           if (patch && !(bedKeep(x, z, patch, sSeed % 1000, bedFrac) >= r1)) continue;
-          const gk = G.at(x, z); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || (bushOff ? bushOff(x, z) : G.bush[gk])) continue;   // (WS-139: the strip's outline asked at the sprite, not its node)
+          const gk = G.at(x, z); if (G.need) G.need(gk); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || (bushOff ? bushOff(x, z) : G.bush[gk])) continue;   // (WS-139: the strip's outline asked at the sprite, not its node)
           out.push({ p: draw(P, r2), x, z, s: (place.size || 1) * Math.sqrt(K) * (0.85 + 0.3 * r3), yaw: r3 * 6.2831853, col: mu }); }
       }
       return out;
@@ -2294,7 +2310,7 @@ var COVER_RING = (() => {
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'mownK', 'sparse', 'clumps', 'wideK', 'wideD', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
-                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
+                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'rockTone', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)
         if (wideMats.size) wideFree(S.on && !S.off && S.sparse < 1 ? wideN() : 0);

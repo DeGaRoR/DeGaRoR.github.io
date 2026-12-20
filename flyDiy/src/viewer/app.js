@@ -5393,6 +5393,7 @@
   // recorder's 'diverged' event says what broke (endFlight). One pass over the nodes a frame; FLYDIY_NANGUARD_OFF: the old page
   const POSE_MAX = 1e7;
   const poseLast = { t: null, v: null };              // the last sound frame of the flight: its time, the CG's speed (the recorder's line)
+  let poseHeld = false;                               // this frame's pose is the held one (poseModel): the cabin's switch holds with it
   function poseSound() {
     const p = sim && sim.p;
     if (!p || window.FLYDIY_NANGUARD_OFF) return true;
@@ -5406,7 +5407,8 @@
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
-    if (!poseSound()) return;                           // POSE-HOLD
+    poseHeld = !poseSound();
+    if (poseHeld) return;                               // POSE-HOLD
     if (!inGarage && !model.restBaked) restBake();      // G2750: the first flight frame, before its pose writes
     // G179: THE POSE IS PINNED TO THE STRUCTURE. `cg` here is sim.bodyOrigin()
     // — the firewall ring, the datum the axes are already taken from — not
@@ -9838,6 +9840,7 @@
     buildShadowProxy();
     curKey = key;
     if (model) {
+      if (window.CABIN_FAR) CABIN_FAR.drop(model);
       craft.remove(model.grp);
       // G2400 (FREIGHT-STRAP): the strapped load's group is not the model's to give back (fsSync hangs it on the new one)
       try { if (FST.flight && FST.flight.parent) FST.flight.parent.remove(FST.flight); } catch (e) {}
@@ -17064,7 +17067,7 @@
     }
     const trip = tripOpen('rollout');
     tripSync = null;                   // this trip's export, read once by the aircraft's keys
-    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { tripClose(trip); reveal(); }); };
+    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { cabinReady(); tripClose(trip); reveal(); }); };   // (the screen still up: no frame is drawn before it lifts)
     const anim = () => { if (sync) rollAnim(trip, toWorld); else toWorld(); };
     if (sync && window.CAGE_UI) tripPhase(trip, 'craft', anim); else anim();
   }
@@ -22277,6 +22280,28 @@
     return FL_REVEAL_K;
   }
   const flUp = new THREE.Vector3();
+  // CABIN-FAR (WS-299, the user 15 Dec): outside the cockpit view the cabin is drawn simplified (src/viewer/cabin_far.js:
+  // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
+  // in the shed, and from a broken or lastingly bent member round the cabin until the repair. No gauge is drawn then; GAUGECULL, below, works whenever the whole cabin is the one drawn outside.
+  const cabinToDef = v => wreckToDef()(v);
+  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); } }   // made under the roll-out's screen (~0.15 s)
+  // (A0 ASSIST, 19 Dec, GATE LINKFRAME 12: its material is a new copy of the dials', so the link guard left its first draw out - and the
+  // whole cabin was hidden that same frame: one frame of flight with no cabin at all. Compiled here, still under the screen, the craft in
+  // the world as the frame will find it; the program is the dials' own, already linked.
+  // Then one triangle of it drawn off screen: its 0.6 MB of buffers and its picture go up here, not in the flight - GATE ROUNDTRIP's
+  // 'no background loading in flight': 15.3 -> 15.9 MB on the first plane. Compiled first, or the guard would leave this draw out too)
+  function cabinWarm() {
+    const F = model.cabinFar; if (!F || typeof PROG_WARM === 'undefined' || typeof renderer.compileAsync !== 'function') return;
+    try { const G = new THREE.Group(); for (const o of F.far) G.add(PROG_WARM.standIn(o, o.material));
+      const T = aa && aa.target ? aa.target() : null; craftInWorldNow(() => compilePass(G, T, scene)).catch(() => {});
+      warmDrawSliced(scene, T, null, F.far, craftInWorldNow); } catch (e) { console.warn('cabin far warm:', e && e.message); }
+  }
+  function cabinFar() {
+    // (PHONE-LIGHT, WS-391: not on the phone's test flight - its cabin has no dials to picture, and the simple one wears the dials' program, dropped there)
+    if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
+    const D = inGarage ? null : dmgNow();
+    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
+  }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
   // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
@@ -22325,6 +22350,7 @@
   function gaugeShowAll(m) { for (const g of m.gauges) if (g.gcHid) { g.obj.visible = true; g.gcHid = false; } GAUGE_CULL.last = null; }
   function gaugeCull() {
     const m = model; if (!m || !m.gauges || !m.gauges.length || !m.grp) return;
+    if (m.cabinFar && m.cabinFar.simple) return;   // CABIN-FAR draws no gauge at all; the frame the whole cabin is back, this decides again
     if (GAUGE_CULL.model !== m) gaugeCullPrep(m);
     if (!GAUGE_CULL.on || inGarage || cam.mode === 'cockpit' || !camera.isPerspectiveCamera) { if (GAUGE_CULL.last !== 'all') { gaugeShowAll(m); GAUGE_CULL.last = 'all'; } return; }
     m.grp.updateWorldMatrix(true, false);
@@ -24309,6 +24335,7 @@
     placeCamera();
     if (typeof ROLLANIM !== 'undefined') ROLLANIM.camera();   // B10: the shot's eye over the orbit's
     if (CAREER_DEV && introAt) storyIntroPlace();             // G3380: the opening's eye over the orbit's
+    cabinFar();                                               // CABIN-FAR: the eye is placed, the render is next
     gaugeCull();                                              // WS-299 GAUGECULL: the eye is placed, the render is next
     // (The part callout used to be re-projected here every other frame. It is
     // gone — it sat on the one thing it was naming — and the frame loop got
