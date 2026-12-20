@@ -322781,3 +322781,16 @@ The user, 20 Dec, judging live on A0's test page (3080, Gamer, midday) with slid
 - A trap: KIND_MASTER.flower (light 0.18) is never applied at start, only when its dial moves; the flowers are their pictures as they are, and that is what was judged.
 - GATE COVER 21 and 22 (new), 8f, 8n, 8o re-pinned to the picks.
 - Not judged: dawn, night, rain, the phone, levels under Gamer, where the field ends against the far ground. Not measured on this build: frame time; whether the rocks' ring keeps up above about 65 m/s.
+
+## ROCK-GRID + RING-STILL: THE ROCKS TO 800 m KEEP UP IN FLIGHT (20 Dec 2026, World · rocks & ground; WS-393; GATE ROCKMAP 8, GATE COVER 23)
+
+With the rocks' ring at 800 m (VEG-FAR above) its planting fell behind a 55 m/s pass over HOME: 185 to 262 cells of 64 m still waiting at its end (the user's 3080). The user's 800 m stays; a cell is made cheap instead.
+
+- What was paid for nothing (cover_ring.js subGridNow): a cell of the rocks' ring asked the world at all 289 nodes of its 4 m lattice and stood about two rocks on it. Now a node is asked when a stone stands on it (G.need, FAR-PLAN's rule), whole, its colour with it: 8 to 20 nodes a cell. The dial everyNode 1, or ?rockgrid=0, asks every node as before. nodeAt (the instrument) asks its own node.
+- Proof: every rock value for value (shape, place, size, turn, lean, colour) with every node asked: 3567 cells, 16193 rocks at eleven airfields, none differs. GATE ROCKMAP 8a and 8b (new) hold it round six airfields: 7744 rocks, at most 40 nodes a cell; red with the old way put back, red with a wrong node filled.
+- In node a HOME cell went from 6.45 to 0.34 ms. Cells near and far cost the same; nearly every cell planted on the pass was seen, so choosing cells by distance or direction would have saved little and lost rocks.
+- On the card (5120x1440, gamer, 55 m/s, one page, new / old / new): waiting cells at the end 0 / 205 / 0; processor 26.5 / 27.1 / 26.2 ms a frame, the cover slot 8.1 / 8.7 / 8.0. One switch each way: the ms is near the noise, the queue is not.
+- RING-STILL (GATE COVER 23): the plants', the grass's and the rocks' objects never move, so three's matrix walk stops at each ring's root. Not timed by itself.
+- The release candidate (aa9f56c709a0) against master (c9c01f78bd3c), two loads each, settled passes, median ms of processor: flying 26.5 and 30.4 against 24.4 and 28.0; standing 18.2 and 19.7 against 14.6 and 17.9; late frames (over 40 ms) in 20 s 32 and 61 against 29 and 45. Both hold a 33.3 ms median frame; the graphics time sits at the frame limit and ranks nothing. Card memory about +1070 MiB (the far trees' 2048 px sheets). One load of each build ran about 4 ms slower than the other, cause unknown: compared pair by pair the candidate costs about 2 ms more in flight.
+- TF-BOUND (3a90d3e17), counted on the same loads: no transform feedback error in six loads of the candidate, 3 in 6 before it.
+- Open: the first pass after a load can still fall behind (402 cells once in two loads, 301 late frames; master did the like, 335, on another load). The rings share 6 ms a frame and the rocks come last, a likely reason, not tested. Not measured: above 55 m/s, other cards.
