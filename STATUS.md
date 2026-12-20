@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 17:02Z
+# WORKER-2 status, 2026-12-20 17:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -510,13 +510,16 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:33 a0-wreckrest-1 (A0 Integration, tonight's cut) queued next after a0-handbook4-1 (running), ahead of reds-47-2: build 0338e8606, (1) DMGPAGEW, (2) its --selftest, (3) DMGSKINGPU,DMGWALL,SKINMAT
 - 16:55 a0-next1-3 (A0 Assist) queued after a0-wreckrest-1 (A0 Integration asked for 'next' first, tonight's cut), ahead of reds-47-2: build bf6a1bb64; FRAMECOST also on base 6167a7873 (no earlier log of it here). a0-handbook4-1 line 2: UISMOKE, UISMOKE-PHONE PASS
 - 17:02 a0-wreckrest-1 DROPPED before it ran (A0 Integration: its fix was in the wrong place); a0-wreckrest-2 (59b585425, same three runs) in its slot, next after a0-handbook4-1, ahead of a0-next1-3 (agreed with A0 Assist, 20:00 cut); its waiter keeps the old file name q_227_a0-wreckrest-1.sh so the jobs behind keep waiting
+- 17:17 RULE (A0 Assist, from now on): after checkout, git rev-parse HEAD must equal the job's ref before line 1 (also after restarts, also base worktrees), written to meta.txt as "HEAD <sha>, checked"; else stop and say so. Added to every queued job (hchk.sh).
+- 17:17 reds-ws189-1 is VOID: ws189.sh fetched 67af09084 but never checked it out, so both of its starts ran on b6bf9edd5 (the tree a0-cand1-2 left); its meta.txt shows it. My error. reds-ws189-2 queued at the END (behind a0-wreckrest-2, a0-next1-3, a0-cand2-2 when it comes, reds-47-2): the 4 lines whole, fresh, with checkout + HEAD check.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | reds-47-2 |  |
-| 2 | a0-wreckrest-2 |  |
-| 3 | a0-next1-3 |  |
+| 1 | a0-cand2-2 |  |
+| 2 | reds-47-2 |  |
+| 3 | a0-wreckrest-2 |  |
+| 4 | a0-next1-3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
