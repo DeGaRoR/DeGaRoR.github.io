@@ -1,4 +1,4 @@
-job rg-veg-7 @ 73220248fdf9857f323c1742801a35101e23c82a — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-veg-7 @ 73220248fdf9857f323c1742801a35101e23c82a — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,17 @@ build: build bdcf03b06168, build exit 0 (start 2026-12-20T04:13:59Z, end 2026-12
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T04:13:59Z | end 2026-12-20T04:14:02Z rc=0
 the gates' own lines:
       NONE
+
+== b1_cover_commithygiene: node flyDiy/tools/run_gates.js --only=COVER,COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T04:14:04Z | end 2026-12-20T04:14:55Z rc=0
+the gates' own lines:
+   GATE COVER: PASS
+   GATE COMMITHYGIENE: PASS
+
+==== b1_cover_commithygiene ====
+COVER          PASS
+COMMITHYGIENE  PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
