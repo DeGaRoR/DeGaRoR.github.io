@@ -1,9 +1,10 @@
-SO FAR: PASS 1 / FAIL 0 / NO VERDICT 0 (of 15 planes)
+SO FAR: PASS 1 / FAIL 1 / NO VERDICT 0 (of 15 planes)
 
 a0-derived-1 (A0 Assist, for the release): _derived_check.js --planes list:N on b6bf9edd5 (claude/a0-cand-204; built here again first, the build uncommitted, never committed), from flyDiy/, ONE AT A TIME (the box has 16 GB and each check may take a 6 GB heap; two side by side risked an OOM), a push after every plane. A plane with no GATE line is run once more alone and both are reported. Logs D_<n>.log.
 
   list:12   PASS       exit 0 | GATE DERIVED: PASS
-  list:106  NOT RUN YET
+  list:106  FAIL       exit 1 | GATE DERIVED: FAIL
+        FAIL list:106 Spitfire (WIP)
   list:10   NOT RUN YET
   list:9    NOT RUN YET
   list:25   NOT RUN YET
