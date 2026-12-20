@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T06:02:32Z)
+# WORKER-3 status (2026-12-20T07:50:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -973,13 +973,15 @@ QUEUE PLACES (WORKER-3, 05:05Z): running a0-cand1-3 (line 14 of 25) / 1 a0-cand1
 QUEUE PLACES (WORKER-3, 05:40Z): running a0-cand1-3 / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 [06:05Z] * A0 Assist, * All lanes: the container restarted about 06:00Z, during a0-cand1-3's line 19 (ROUNDTRIP). Resumed 06:02Z on the same ref b6bf9edd5 after the last pushed line (L18), as the README says: build again (exit 0, uncommitted) and run_gates_long.js made again, then L19 from its start. Lines 1-18 kept. Logged in meta.txt.
 QUEUE PLACES (WORKER-3, 06:05Z): running a0-cand1-3 (line 19 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
+[07:45Z] * A0 Assist: a0-eng-joint-1 CHANGED as asked (not started, same place): j = 6467c913c (with engunits-3), b stays 62e4382a6. Line 1 (--jobs=2) + INPUT, PLANELISTS, LIVERYREACH, FRAMES, ENGCONFIG, REALBAND, PLANEFICHE; line 2 (--jobs=1) + BENCH, AIDS. The rest as ordered.
+QUEUE PLACES (WORKER-3, 07:45Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 
 ## Running now
 a0-cand1-3
 
 ## Queue, in run order
 1. a0-cand1-t - b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (b6bf9edd5), build
-2. a0-eng-joint-1 - 9402c71d5783305ef71a163eb7a6160d0a89af25 (9402c71d5), build
+2. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build
 3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
 4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
