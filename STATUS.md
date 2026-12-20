@@ -1,6 +1,6 @@
-2026-12-20T16:56:10Z
-RUNNING: rg-grassask-1 (2b87d470a) since 15:45Z: 15 gates, then base build, flight x3, reds on base
-QUEUE PLACES: 1 rg-grassask-1 / 2 a0-late-2 (6f2ea7d22, A0 Assist; ref arrived 16:55Z, tree verified, next) / 3 pilot-nine-gates (13 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS) / 8 rg-grass130-1 (7c115e1e2, World rocks & ground, jumps no one)
+2026-12-20T17:42:35Z
+RUNNING: pilot-nine-gates (036d044e4) gate 6 of 18, FINALCLEAR, since 17:41Z; a0-late-2 goes in at the gate boundary right after it
+QUEUE PLACES: 1 a0-late-2 (6f2ea7d22, A0 Assist; tree verified, starts after FINALCLEAR) / 2 pilot-nine-gates (12 of 18 left after FINALCLEAR) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS) / 7 rg-grass130-1 (7c115e1e2, World rocks & ground, jumps no one)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -78,3 +78,4 @@ reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdma
 a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
 rg-rockshare-1 (48f056ff6): DONE 15:1xZ, 8 PASS, FRAMECOST 16 = base ab5518320 word for word; 9a-9f ok
 pl-memfc-1 (master 87f68efbb / 09372b147): DONE 15:4xZ, same by row name; only memory lines and wall differ
+rg-grassask-1 DONE 17:42Z (2b87d470a vs 125ed0c0c): 11 PASS/4 FAIL, reds same on base, flight base=branch byte-identical
