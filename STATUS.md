@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T18:38:31Z
-RUNNING: a0-cand2-4 since 18:03Z (line 9 of 24 since 18:28Z; light lane closed)
+2026-12-20T18:49:11Z
+RUNNING: a0-cand2-4 since 18:03Z (line 10 of 24 since 18:49Z; light lane closed)
 QUEUE PLACES: 1 pl-geom-1 (* Perf Lead: geom_list.js --soft on e1a1f0111, cap 7200 s; pl- after the a0- jobs, so after a0-cand2-4, before afb0220-1) / 2 afb0220-1 (* World · airfields for A0 Integration: steps 1 (27 gates on A dce45b6dc in 3 groups) and 3 (its reds on B master 6167a7873); step 2 FRAMECOST DROPPED (afb0220-2 replaces it); stopped once at 16:56Z for an a0- job, starts again after a0-cand2-4 and pl-geom-1) / 3 afb0220-2 (* World · airfields for A0 Integration: FRAMECOST alone on A ec535a04f then B 9e1e85e75 + counters; 28 gates on A --jobs=2 (none needs a browser by its own file); reds on B; after afb0220-1) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
