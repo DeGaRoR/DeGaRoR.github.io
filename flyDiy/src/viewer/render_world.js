@@ -6758,6 +6758,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // low flight, the ring whole, they bought nothing (p95 9 -> 13 ms). Moving (over paceStillMps in the last paceStillS) = budgetMs a frame
       FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
       FILL.pace = !(typeof location !== 'undefined' && /[?&]treepace=0(?:&|$)/.test(location.search || ''));   // ?treepace=0: the old per-frame budget (the A/B)
+      FILL.calm = !(typeof location !== 'undefined' && /[?&]plantcalm=0(?:&|$)/.test(location.search || '')); FILL.calmMs = 0.5;   // PLANT-CALM (cover_ring.js; fillUpdate)
       FILL.urgentR = FILL.urgentR || 1200; // ...within this of the eye (the roll-out waits for 1.5 km: never at the reveal)
       // STALE, NOT EVICTED (G2931): an edit (a vegetation polygon, a mix dial, the density, a species' size) used to evict
       // every chunk - the trees went at once and grew back over minutes. Now a built part carries the generation it was
@@ -7673,7 +7674,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (cg && paceCg && t > paceLast && Math.hypot(cg[0] - paceCg[0], cg[2] - paceCg[1]) * 1000 > FILL.paceStillMps * (t - paceLast)) paceMoved = t;
         if (cg) paceCg = [cg[0], cg[2]];
         paceK = FILL.pace && paceLast && t - paceMoved > FILL.paceStillS * 1000 ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
-        const paced = paceMs = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        const full = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
+        const paced = paceMs = FILL.calm && paceK === 1 && SHADOW_RATE.due() ? Math.min(full, FILL.calmMs) : full;
         fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
         rdyFrame(eye);
         LAT.frame++;
@@ -9633,6 +9636,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   //  the world's shadows are re-drawn 10 times a second instead of 15: a third fewer frames carry the forest's shadow draws. ?shrate=2 the old cadence)
   const SHADOW_RATE = { every: (typeof location !== 'undefined' && /[?&]shrate=(\d)(&|$)/.exec(location.search || '') || [])[1] | 0 || 3, n: 0 };   // the big sun map's cadence (worldUpdate, PERF 2026-09-23)
   const groundAt = (x, z) => world.terrainH(x, z);   // G1080: the ground under the drawn aeroplane (shadow_near.js follow)
+  // due(): this frame's worldUpdate will redraw the big sun map (asked before it counts; false where no such map is drawn: PLANT-CALM)
+  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0;
   if (typeof window !== 'undefined') window.SHADOW_RATE = SHADOW_RATE;
   const WARM_SUN = C(0xffa652);
   let dayVer = -1, dayEl = NaN, dayAz = NaN;
