@@ -113,12 +113,28 @@ async function page(build, mode, out) {
   // shadow pass is compared on ONE frame a window with every sun map drawn - the near map asked for, the far map's cadence
   // at 1: how OFTEN the near map is redrawn over 48 frames differed by one either way between the two pages, so it is
   // judged by its reasons (shadow_near CACHE.stat.whys, printed): none may be the aeroplane's own that OFF does not have
+  // (20 Dec: BOTH PAGES DRAW THE NEAR MAP ON THE FRAME BEFORE A WINDOW. A switch simple / full hides some parts and shows others, so
+  // the near map is drawn again at it - on the ON page alone; its next redraws (the pilots' heads, the aeroplane's other parts creeping
+  // past the cache's limit) then fell on other frames than OFF's: 2 against 1 in one window, 1 against 2 in the next. THE SWITCH'S OWN
+  // REDRAW IS LEFT OUT OF THE WINDOWS ON PURPOSE (A0): the game switches too and pays it there; it is counted apart and printed. The
+  // comparison is as strict as before, and the row names the part behind each redraw. partsAt with it: the cache lists the aeroplane's
+  // parts anew every cacheMaxS (2 s), and a new list has no poses yet, so that frame redraws as 'craft' though nothing moved - 8 times in
+  // 960 frames on either page, each on its own beat: a 48-frame window caught ON's and missed OFF's.
+  // WHAT 48 FRAMES DO NOT PROVE: counted over 960 frames the Cub is even and the Cessna differs, ON / OFF a window: simple 19 / 18 'craft', twice
+  // (the one more is a pilot's head), full 12 'craft' + 2 'age' / 17, twice; 66 / 70 in all, none of them named cabinFar. A0 took it as met in
+  // substance, not to the letter. The 'age' ones are read from the rule (a map 2 s old is drawn again when nothing else asked), NOT tested. No
+  // threshold changed. The counter-test: the simple cabin made to move = 12 redraws named cabinFar on ON, 0 on OFF, red on both aeroplanes)
   FP.camSettle(); await P.frames(60); const CA = W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE, SR = W.SHADOW_RATE;
+  let MV = {};
+  if (CA) { let mv = CA.mover, last = null, wy = CA.stat.why;   // the part behind every 'craft' redraw, by name (CACHE.mover is cleared as the map is asked for)
+    const nm = o => { const a = []; for (let p = o; p && a.length < 2; p = p.parent) if (p.name || p.type !== 'Group') a.push(p.name || p.type); return a.join(' < ') || '?'; };
+    Object.defineProperty(CA, 'mover', { configurable: true, get: () => mv, set: v => { mv = v; if (v) last = v; } });
+    Object.defineProperty(CA.stat, 'why', { configurable: true, get: () => wy, set: w => { wy = w; if (w === 'craft') { const k = nm(last); MV[k] = (MV[k] || 0) + 1; } } }); }
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled();
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; const s0 = CA ? CA.stat.drawn : 0; await P.frames(2); const sw = CA ? CA.stat.drawn - s0 : 0; await P.frames(6); if (CA) { CA.at = CA.partsAt = -1e9; await P.frames(1); } MV = {}; const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled(), movers = MV; MV = {};
     if (CA) for (const k in CA.stat.whys) if (CA.stat.whys[k] !== (w0[k] || 0)) why[k] = CA.stat.whys[k] - (w0[k] || 0);
     const every = SR && SR.every; if (SR) SR.every = 1; if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every;
-    rec.held.push({ f, main: c.main, culled: cut, shadow: one.shadow, cast: one.cast, why, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
+    rec.held.push({ f, main: c.main, culled: cut, shadow: one.shadow, cast: one.cast, why, movers, sw, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
   if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
   rec.heldOk = (await hold(false)) && rec.heldOk;
   // the doors' handles this card has as controls (the Cessna's have none: its doors are not the player's)
@@ -216,9 +232,10 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C6 ' + tag, o.back1.main + o.back1.culled - a.back1.main === save && a.farBack === 1, 'the first chase frame after the cockpit is simple again', 'OFF + its culled gauges - ON ' + (o.back1.main + o.back1.culled - a.back1.main) + ' (was ' + save + '), culled in OFF ' + o.back1.culled + ' (was ' + o.chase.culled + ')');
     { const H = a.held || [], G = o.held || [];
       const ok = a.heldOk && o.heldOk && H.length === 4 && G.length === 4 && H.every((h, i) => h.asked && G[i].asked && h.shadow > 0 && h.shadow === G[i].shadow && (h.why.craft || 0) <= (G[i].why.craft || 0) && (h.f === 'full' ? h.far === 0 && h.main === G[i].main : h.far === 1 && Math.abs(G[i].main + G[i].culled - h.main - save) < 1e-6));   // (means over 48 frames: one draw in one frame is 0.02, a rounding of the sum 1e-13)
+      console.log('   the switch before each window: near redraws in its 2 frames ON ' + H.map(h => h.sw).join(' ') + ' / OFF ' + G.map(h => h.sw).join(' ') + ' (the first window follows no switch)');
       const fu = H.filter(h => h.f === 'full'), gu = G.filter(h => h.f === 'full');
       check('C16 ' + tag, fu.length === 2 && gu.length === 2 && fu.every((h, i) => h.culled > 0 && h.culled === gu[i].culled && h.main === gu[i].main) && !!a.crash && !!a.crash.hurt && a.crash.culled > 0, 'the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin', a.dmgError || 'option off: culled ' + fu.map((h, i) => h.culled + ' / ' + (gu[i] ? gu[i].culled : '-') + ', draws ' + h.main.toFixed(2) + ' / ' + (gu[i] ? gu[i].main.toFixed(2) : '-')).join('; ') + '; after the crash (' + (a.crash && a.crash.hurt) + ') culled ' + (a.crash && a.crash.culled));
-      check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, over 48 frames each, twice; a frame with every sun map drawn has OFF\'s shadow draws, and the aeroplane asks for no redraw OFF does not', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-') + ' redraws ' + JSON.stringify(h.why) + ' / ' + JSON.stringify(G[i] ? G[i].why : null) + (h.asked ? '' : ' NOT DRAWN')).join(', ')); }
+      check('C8 ' + tag, !!ok, 'the option on a held world: full draws OFF\'s count, simple saves the chase\'s, over 48 frames each, twice; a frame with every sun map drawn has OFF\'s shadow draws, and the aeroplane asks for no redraw OFF does not', H.map((h, i) => h.f + ' ' + h.main.toFixed(2) + ' / ' + (G[i] ? G[i].main.toFixed(2) : '-') + ' shadow ' + h.shadow.toFixed(2) + ' / ' + (G[i] ? G[i].shadow.toFixed(2) : '-') + ' redraws ' + JSON.stringify(h.why) + ' / ' + JSON.stringify(G[i] ? G[i].why : null) + ' by ' + JSON.stringify(h.movers) + ' / ' + JSON.stringify(G[i] ? G[i].movers : null) + (h.asked ? '' : ' NOT DRAWN')).join(', ')); }
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && /pedal/.test(I.controls) && /throttle/.test(I.controls) && /stick|yoke|wheel/i.test(I.controls), 'a dash picture, the low seats, the pedals, the throttle and the stick or yoke', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, controls ' + (I.controls || []).join(' ') + ' (' + I.ctlVerts + ' vertices), made in ' + I.ms + ' ms');
     doorCards += (a.doors || []).length ? 1 : 0;
     check('C15 ' + tag, Array.isArray(a.doors) && a.doors.every(d => (I.fixed || []).includes(d)) && I.backTris > 0, 'every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors\' gaps)', 'the card\'s: ' + ((a.doors || []).join(' ') || 'none') + '; at rest: ' + (I.fixed || []).join(' ') + ', back triangles ' + I.backTris);
