@@ -1,7 +1,7 @@
 job: rg-grassask-1
 sha: 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 
 [b01_lawn]
 start 2026-12-20T15:44:41Z
@@ -27,6 +27,11 @@ end 2026-12-20T15:57:56Z rc=0
 start 2026-12-20T15:57:59Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=MICRO --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-20T16:00:18Z rc=0
+
+[b06_premises]
+start 2026-12-20T16:00:21Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=PREMISES --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T16:01:35Z rc=0
 
 [s0_build]
 start 2026-12-20T15:44:36Z
