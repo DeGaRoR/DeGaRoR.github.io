@@ -1,4 +1,4 @@
-job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -21,6 +21,21 @@ the gates' own lines:
    GATE WATER: PASS
    GATE ROCKDARK: PASS
 
+== L04_mist: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?" | start 2026-12-20T02:27:13Z | end 2026-12-20T02:27:13Z rc=0
+the gates' own lines:
+      NONE
+
+== L03_again.txt:
+   L03 once more alone: [] (killed for memory during the line: no)
+
+== L04_mist (no GATE line): exit codes and last lines
+   
+   Node.js v22.23.5
+   exit 1
+   Node.js v22.23.5
+   Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
+   exit 0
+
 ==== L01_build ====
 (no gate sections: probe output, see the log)
 
@@ -35,4 +50,7 @@ WATER          PASS
 ROCKDARK       PASS
 
 counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
+
+==== L04_mist ====
+(no gate sections: probe output, see the log)
 

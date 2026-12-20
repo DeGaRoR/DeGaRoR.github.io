@@ -373,3 +373,37 @@ wall              42.9 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ L04_mist ################
+start 2026-12-20T02:27:13Z
+cmd: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"
+end 2026-12-20T02:27:13Z rc=0
+
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(load({gfx:{preset}}).C)
+
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_mist_default_check.js:5:49)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+exit 1
+Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
+exit 0
+

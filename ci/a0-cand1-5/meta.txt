@@ -1,7 +1,7 @@
 job: a0-cand1-5
 sha: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [L01_build]
 start 2026-12-20T02:26:19Z
@@ -17,6 +17,11 @@ end 2026-12-20T02:26:26Z rc=0
 start 2026-12-20T02:26:28Z
 cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKDARK,CLOUDGHOST,WATER,FMIST,COVER; echo "run_gates exit $?"
 end 2026-12-20T02:27:11Z rc=0
+
+[L04_mist]
+start 2026-12-20T02:27:13Z
+cmd: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"
+end 2026-12-20T02:27:13Z rc=0
 
 [build]
 build: build 042b757f044d, build exit 0 (start 2026-12-20T02:26:19Z, end 2026-12-20T02:26:22Z rc=0); not committed.
