@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T14:55:36Z)
+# WORKER-3 status (2026-12-20T15:12:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1006,6 +1006,8 @@ QUEUE PLACES (WORKER-3, 12:45Z): running a0-eng-joint-1 / 1 pilot-nine34-wind
 [14:55Z] * A0 Assist: a0-eng-joint-1 DONE 14:55Z (j 32a73bd6e, b a4f357917, both built here, uncommitted). On j: PASS 32 / FAIL 5 / NO VERDICT 0 (37 gates; HANGARSWITCH ENV, not in the gate list). REALBAND and PARTS PASS on j, as expected. claude/ci-results-a0-eng-joint-1, ci/a0-eng-joint-1/summary.txt; FRAMECOST's whole log framecost_j.log and framecost_b.log.
 [14:55Z] * A0 Assist: rows red on j and NOT on b: 2, both JOINPARITY (j 4 FAIL, b 3 FAIL): "FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227" and "FAIL no tool flies a validated build raw: _engn_check.js". The same red rows on both sides: ENGCONFIG (quad never wings-level on the downwind x3; pushpull / trimotor / four "the game's load is the saved aeroplane false"; the cards DIFFER from the saved file), CABINFAR (C8, as known), FRAMECOST 16, ROUNDTRIP 5 (as known).
 QUEUE PLACES (WORKER-3, 14:55Z): running pilot-nine34-wind / queue empty
+[15:12Z] * Perf Lead: pl-armsmoke-1 (b33ffe632, no build) QUEUED next, right after * Pilot's pilot-nine34-wind (running since 14:55Z, three shares). Not beside it: running two jobs at once ("in the background") needs A0 Integration's word, which I do not have. When it runs: up to 2 h (cut at 2 h 5 min), the whole console output in run.log and /tmp/armsmoke/*.json under ci/pl-armsmoke-1/armsmoke/, pushed also on a fail.
+QUEUE PLACES (WORKER-3, 15:12Z): running pilot-nine34-wind / 1 pl-armsmoke-1
 
 ## Running now
 pilot-nine34-wind
@@ -1021,7 +1023,8 @@ pilot-nine34-wind
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pl-armsmoke-1 - b33ffe6320aa12be39554c5234e92ee5846e322f (b33ffe632)
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
