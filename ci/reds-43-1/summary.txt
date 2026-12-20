@@ -4,6 +4,8 @@ LINE 01/4 start 11:13:12, from flyDiy/: node tools/build.js   # FIRST: the ref i
 LINE 01 exit 0, 3 s | 0 GATE lines
 LINE 02/4 start 11:13:19, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 02 exit 0, 0 s | 0 GATE lines
+LINE 03/4 start 11:13:21, from flyDiy/: mkdir -p ../ci/reds-43-1 && CHROME=/opt/pw-browsers/chromium node tools/join_parity_page.js --only metal,twinFloats --jobs 1 --out ../ci/reds-43-1/page.json   # a record, not a gate; CHROME= because the tool looks for chromium-1194 and this box has 1243
+LINE 03 exit 0, 237 s | 0 GATE lines | page.json written, 73415 bytes
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   INSTANT          NOT RUN YET (line 04)
