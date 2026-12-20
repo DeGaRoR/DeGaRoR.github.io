@@ -3532,6 +3532,35 @@ function make(THREE, scene, world, rec0, opts) {
              tableMs: KT.tableMs, packMs: KT.packMs, hostMs: KT.hostMs, pack: KT.man ? { src: KT.man.pack.src, bytes: KT.man.pack.bytes } : null,
              host: H ? Object.assign({}, H.stats, { draws: H.drawsNow(), rungs: H.rungs(), lookCount: H.lookCount() }) : null };
   }
+  // ---- SMALL-FAR (A0, the user 20 Dec 2026: '30 FPS comfortable at home'): WHAT IS TOO SMALL TO BE SEEN IS NOT DRAWN ---------------
+  // HOME's climb-out at 5120 x 1440 drew 60-80 things a view that no pixel shows: 44 guard rails, every one over 2 km away (one mesh a
+  // run, a beam of 0.31 m = 0.25 px), 20 house trims, 8 yard props, 7 tram parts. Hidden, five views differ from themselves no more than
+  // twice running does (moving trees, clouds), and the frame's CPU is 1-2 ms shorter (the 90th of a hundred 5). THE LAW: past `near` metres a
+  // mesh whose whole size is under `px` pixels goes; a guard rail, long and thin, by its beam: under `thin` of a pixel. Back `hyst` sooner
+  // than it goes, so nothing blinks. One of its four groups every 7th frame (each looked at again within a second at 30), all of them at once
+  // when the view narrows (a zoom). It is the mesh's LAYER that is emptied, never `visible`, which the detail cuts, the far town and
+  // the menu own. Nothing that moves by itself but the trams (their matrices are kept). ?smallfar=0 = drawn as before.
+  const SMALLF = { on: !!o.game && !(typeof location !== 'undefined' && /[?&]smallfar=0(?:&|$)/.test(location.search || '')), px: 8, thin: 0.35, near: 600, hyst: 0.2, at: 0, K: 0, hidden: 0, groups: ['roads', 'houses', 'lots', 'tram'] };
+  let SMALLV = null;
+  function smallOne(m, e, K) {
+    if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.isBatchedMesh) return;
+    const g = m.geometry; if (!g) return; if (!g.boundingSphere) g.computeBoundingSphere();
+    const u = m.userData, was = u.smallFar === 1, M = m.matrixWorld.elements, b = g.boundingSphere;
+    const k = Math.sqrt(Math.max(M[0] * M[0] + M[1] * M[1] + M[2] * M[2], M[4] * M[4] + M[5] * M[5] + M[6] * M[6], M[8] * M[8] + M[9] * M[9] + M[10] * M[10])), r = b.radius * k;
+    SMALLV.copy(b.center).applyMatrix4(m.matrixWorld);
+    const d = Math.max(1, Math.hypot(SMALLV.x - e.x, SMALLV.y - e.y, SMALLV.z - e.z) - r), h = was ? 1 + SMALLF.hyst : 1;
+    const gone = SMALLF.on && d * h > SMALLF.near && (u.thin > 0 ? u.thin * K / d < SMALLF.thin * h : 2 * r * K / d < SMALLF.px * h);
+    if (gone === was) return;
+    if (gone) { u.smallFar = 1; u.smallMask = m.layers.mask; m.layers.mask = 0; SMALLF.hidden++; } else { u.smallFar = 0; m.layers.mask = u.smallMask || 1; SMALLF.hidden--; }
+  }
+  function smallFarTick(e, K, all) {
+    if (!SMALLF.on && !SMALLF.hidden) return;
+    if (!SMALLV) SMALLV = new THREE.Vector3();
+    const each = m => smallOne(m, e, K);
+    if (all || !SMALLF.on || K > SMALLF.K * 1.1) { SMALLF.K = K; for (const n of SMALLF.groups) G[n].traverse(each); return; }
+    SMALLF.K = Math.min(SMALLF.K, K); SMALLF.at = (SMALLF.at + 1) % SMALLF.groups.length;
+    G[SMALLF.groups[SMALLF.at]].traverseVisible(each);
+  }
   // ---- THE TOWN METER AND THE NEAR RING (G3415-G3416, CITY-B; futureDesigns/CITY-2.0-PLAN-2026-10-20.md) ---------------
   // The user, 18 Oct: "Even when the town is only a few boxes, it impacts frame evenness like crazy." At 6.4 km Metlakatla ON
   // was +16 draws and +4 ms of loop: per-object CPU, the town's ticks over every plot. THE METER: every town-owned tick of
@@ -3628,6 +3657,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
+    if ((SMALLF.on || SMALLF.hidden) && freezeTick % 7 === 3 && o.eye && o.focalPx) { const e = o.eye(); if (e) smallFarTick(e, o.focalPx()); }   // SMALL-FAR
     if (PWR && PWR.cull && freezeTick % 20 === 0 && o.eye) { const e = o.eye(); if (e) stats.cables = PWR.cull(e); }
     TM.ms[TMI.pwr] += tmNow() - t;
   }
@@ -5478,6 +5508,7 @@ function make(THREE, scene, world, rec0, opts) {
   const R = {
     root, groups: G, stats,
     lotsNear,   // G3210: the lots' cells drawn near the eye only (render_world, every 10 frames)
+    smallFar: SMALLF, smallFarTick,   // SMALL-FAR
     townMeter, townFrame: new Float64Array(3), town: TM,   // G3415: the town meter (render_world reads it once a frame; [ms, items, KB] of the last frame; TM.parts / TM.lastParts by part)
     ring: () => ({ houses: HR.ring ? Object.assign({}, HR.ring.stats) : null, cells: HRC.ring ? Object.assign({}, HRC.ring.stats) : null, lots: LOTR.ring ? Object.assign({}, LOTR.ring.stats) : null, unsettled: HR.unsettled.size, on: RING_ON }),   // G3416: the near rings
     rebuild, rebuildSteps, preview, previewEnd, editEnd, step, dispose, ghost, ghostModel, hit, handles, pickHandle, scaleHandles, heightAt, tick, trams: () => Array.from(TRAMS.keys()),
