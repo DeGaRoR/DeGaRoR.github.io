@@ -1493,6 +1493,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       }
     }
     out0 = most + 1.5 * fwidth(most) < 0.299;                                                         // (soil starts at 0.3)
+    // EDGE-EXIT (A0, 20 Dec 2026): PAST ITS EDGE A FADING SURFACE LEAVES TOO - every road, apron and strip, not the grass strip alone. Over
+    // half of an asphalt road's ribbon lies more than 2 m past its edge, where its colour is 0 by the edge zone's own two lines (wPav, sideA
+    // below): stripReach's distance, per pixel. Everything after them multiplies, but the snow strip's own wash, which is left out
+    float past = -dEb - (paved ? uEdge.x + fwm + 0.05 : max(max(uEdge.x, 0.1), 3.05 * clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0)));
+    if (uSide.z > 0.0) past = min(past, -dEb - uSide.y - uEdge.x);
+    bool edge0 = past - 1.5 * fwidth(past) > 0.0;
+    if (PV_EXIT && uPavDbg < 0.5 && sideFade && !(cls > 5.5 && cls < 6.5 && uMacro.w > 0.0)) out0 = out0 || edge0;
     if (out0) { diffuseColor = vec4(0.0); gPavR = 1.0; gPavN = vec3(0.0, 1.0, 0.0); gPavA = 0.0; gPavDbg = vec3(0.0); discard; }
 #endif
     if (!out0) {
