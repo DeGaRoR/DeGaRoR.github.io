@@ -1093,6 +1093,7 @@
       try { if (W.GFX && W.GFX.get) H.gfx = W.GFX.get(); } catch (e) {}
       // VRAM-3b: the far trees' cards this load builds (px), the row and the card's memory by its name (GB) - the 1024 / 512 choice
       try { if (W.GFX && W.GFX.budget) { const b = W.GFX.budget(); H.farTrees = { px: 8 * (b.impTile > 0 ? b.impTile : 128), row: b.farTrees || null, cardGB: b.card || null }; } } catch (e) {}
+      try { if (W.GFX && W.GFX.mem) H.litePics = { on: W.MEM_TRIAL ? !!W.MEM_TRIAL('tex') : null, row: W.GFX.get().litePics || null }; } catch (e) {}   // MEM-PRESETS: did this load take the lighter pictures
       // WS-402: the island's files as the server gave them - asked, refused once, asked again, never came, and the prepared ground's cells
       // this load did without (worked out in the game) - for the page and its two workers
       try { const M = W.FLYDIY_SIMW && W.FLYDIY_SIMW.state ? W.FLYDIY_SIMW.state() : null, K = W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : null;

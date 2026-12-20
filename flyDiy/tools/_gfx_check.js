@@ -86,12 +86,13 @@ const TABLE = [
   // ...and what an 'auto' row resolves to on each (the rows below are in no preset's own list)
   ['(frame rate)', 30,        30,         30,         30,         30,         'auto',     'G1295'],
   ['(road and runway detail)', 'min', 'min', 'min',   'min',      'min',      'full',     'the user 16 Dec: minimal up to gamer, full on ultra'],
+  ['(lighter pictures)', false, true,     true,       false,      false,      false,      'the user 20 Dec: yes for Laptop and Retro, the others after a look at them (MEM-PRESETS)'],
   ['(strip bump detail)', 'x4', 'x4',     'x4',       'x2',       'x1',       'x1',       'WS-298'],
   ['(far rocks and mud)', 'plain', 'plain', 'lean',   'lean',     'full',     'full',     'current and gamer as before 16 Dec; retro: A0 16 Dec, the user still to confirm it on the pictures'],
 ], TIERS = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];
 // the rows no preset sets: one default for everyone
 const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
-  rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', debrisLook: 'classic', lakeReach: 'near', covReach: 1, town: 'all', ctlstrip: 'on', evenwait: 'off',
+  rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', litePics: 'auto', debrisLook: 'classic', lakeReach: 'near', covReach: 1, town: 'all', ctlstrip: 'on', evenwait: 'off',
   cabinOut: 'simple' };   // WS-299, the user 15 Dec: "it gets a graphics option"; their yes: 16 Dec 20:39, "totally OK, can't see the difference"
 const FROZEN = {}; TIERS.forEach((p, i) => { const r = FROZEN[p] = {}; for (const row of TABLE) if (row[0][0] !== '(') r[row[0]] = row[i + 1]; });
 
@@ -547,7 +548,7 @@ console.log('GATE GFX');
   const G = boot({}).GFX;
   { const off = [], say = v => JSON.stringify(v);
     for (const p of TIERS) { const R = G.PRESETS[p] || {}; for (const k of new Set(Object.keys(R).concat(Object.keys(FROZEN[p])))) if (R[k] !== FROZEN[p][k]) off.push(p + ' ' + k + ' is ' + say(R[k]) + ', the table says ' + say(FROZEN[p][k])); }
-    const wR = boot({}), real = { '(frame rate)': p => wR.GFX.set('preset', p).fps, '(road and runway detail)': p => G.pavdetail().of[p], '(strip bump detail)': p => G.bumps().of[p],
+    const wR = boot({}), real = { '(frame rate)': p => wR.GFX.set('preset', p).fps, '(road and runway detail)': p => G.pavdetail().of[p], '(strip bump detail)': p => G.bumps().of[p], '(lighter pictures)': p => !!G.memOf()[p],
       '(far rocks and mud)': p => { wR.GFX.set('preset', p); return wR.GFX.groundTier ? wR.GFX.groundTier() : 'none'; } };
     for (const row of TABLE) if (row[0][0] === '(') TIERS.forEach((p, i) => { const v = real[row[0]](p); if (v !== row[i + 1]) off.push(p + ' ' + row[0] + ' is ' + say(v) + ', the table says ' + say(row[i + 1])); });
     const free = G.OPTIONS.filter(o => o.free && !/^cov[A-Z]/.test(o.k) && o.k !== 'fps' && o.k !== 'steady'), dft = o => o.def !== undefined ? o.def : o.steps[0].v;
@@ -734,6 +735,12 @@ console.log('GATE GFX');
   ok(/window\.GFX\.townAll \? window\.GFX\.townAll\(\)/.test(wb) && /if \(gb === 'potato' \|\| gb === 'laptop'\) townOn = false;/.test(bj),
      "the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')");
   // VRAM-3b (the user 14 Dec): the far trees' row reloads when it differs from what this load's forest was built with (budget()'s first call, at boot)
+  // MEM-PRESETS (20 Dec): a load takes the savings by its preset, a pick wins, a custom mix follows its build; the row reloads once, ?mem= never
+  { const at = (preset, pick, search, build) => { const n = { reloads: 0 }, w = makeWindow({ 'flydiy.gfx': JSON.stringify(Object.assign({}, G.PRESETS[build || preset], build ? { scale: 0.85, build } : {}, { preset, pv: 99 }, pick ? { litePics: pick } : {})) });
+      w.location = { search: search || '', reload: () => { n.reloads++; } }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w)); return { on: () => w.GFX.mem(), set: v => w.GFX.set('litePics', v), n }; };
+    const by = TIERS.map(p => at(p).on()).join(), own = [at('retro', 'off').on(), at('gamer', 'on').on()].join(), mix = [at('custom', null, '', 'retro').on(), at('custom', null, '', 'gamer').on()].join(), a = at('gamer'), r = at('gamer', null, '?mem=0');
+    a.set('off'); const same = a.n.reloads; a.set('on'); r.set('on');
+    ok(by === 'false,true,true,false,false,false' && own === 'false,true' && mix === 'true,false' && same === 0 && a.n.reloads === 1 && r.n.reloads === 0, 'MEM-PRESETS: lighter pictures by the preset (' + by + '), a pick wins (' + own + '), a custom mix follows its build (' + mix + '); the same choice never reloads (' + same + '), a new one once (' + a.n.reloads + '), under ?mem= never (' + r.n.reloads + ')'); }
   { const hf = hook(''); hf.w.GFX.budget(); hf.w.GFX.set('farTrees', '512'); const hn = hook(''); hn.w.GFX.set('farTrees', 'auto'); const ho = hook(''); ho.w.GFX.set('farTrees', '1024');
     ok(hf.calls.reload === 1 && hn.calls.reload === 0 && ho.calls.reload === 1, `VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: ${hf.calls.reload}, 1024: ${ho.calls.reload}), not the same (auto: ${hn.calls.reload})`); }
 }

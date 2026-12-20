@@ -217,7 +217,7 @@ function checkPage(over) {
       const mem = (search, build, name) => { const c = { location: { search } }; c.window = build === null ? {} : { GFX: { mem: () => !!vm.runInNewContext('(' + of + ')')[build] } }; vm.runInNewContext(law + '\nthis.Z = MEM_TRIAL(' + JSON.stringify(name) + ');', c); return c.Z; };
       for (const p of ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra']) { const want = p === 'potato' || p === 'retro';
         if (mem('', p, 'tex') !== want) bad.push('memory savings on ' + p + ': ' + !want); if (mem('?mem=0', p, 'tex')) bad.push('?mem=0 ignored on ' + p); if (!mem('?mem=index,tex', p, 'tex') || mem('?mem=index', p, 'tex')) bad.push('?mem=<names> does not pick on ' + p); }
-      if (mem('', null, 'tex')) bad.push('memory savings on without GFX'); if (!/BOOT_MEM = !!MEM_OF\[S\.build\]/.test(gj)) bad.push('the load does not fix its memory choice'); } }
+      if (mem('', null, 'tex')) bad.push('memory savings on without GFX'); if (!/BOOT_MEM = memRung\(\)/.test(gj)) bad.push('the load does not fix its memory choice'); } }
   return { bad, src };
 }
 // GROUND_LIB's two paths, run (a stub fetch and a stub transcoder; the real three): the KTX2 pack stacks each layer's
