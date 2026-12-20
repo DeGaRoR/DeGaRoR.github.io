@@ -8,6 +8,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L3 exit 0 (19:26:13)
 ##### L4 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST (19:26:16)
 ##### L4 exit 0 (19:26:25)
+##### L5 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER (19:26:28)
+##### L5 exit 0 (19:27:33)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -38,20 +40,20 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   GEO              | PASS
   BUILD            | PASS
   DEPOSITCOST      | PASS
-  FARSLOTS         | -
-  LIVERYSTICKERS   | -
-  DEFAULT          | -
-  PWA              | -
-  MISSIONS         | -
-  MUDCOAT          | -
-  FRAMES           | -
-  SPITFIX          | -
-  GFXLOOK          | -
-  PRICE            | -
-  NAMES            | -
-  PLANEFICHE       | -
-  SPAWNSEAT        | -
-  WINDRASTER       | -
+  FARSLOTS         | PASS
+  LIVERYSTICKERS   | PASS
+  DEFAULT          | PASS
+  PWA              | PASS
+  MISSIONS         | PASS
+  MUDCOAT          | PASS
+  FRAMES           | PASS
+  SPITFIX          | PASS
+  GFXLOOK          | PASS
+  PRICE            | PASS
+  NAMES            | PASS
+  PLANEFICHE       | PASS
+  SPAWNSEAT        | PASS
+  WINDRASTER       | PASS
   AA               | -
   CLOUDGHOST       | -
   CABIN            | -
