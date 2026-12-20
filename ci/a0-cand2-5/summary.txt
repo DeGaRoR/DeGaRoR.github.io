@@ -1,4 +1,4 @@
-job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -60,6 +60,20 @@ the gates' own lines:
    GATE DERIVED: PASS
      FAIL list:106 Spitfire (WIP)
 
+== L09_derived: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L09.sh | start 2026-12-20T20:08:59Z | end 2026-12-20T20:52:34Z rc=0
+the gates' own lines:
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+
 == head.txt:
    HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head, 2026-12-20T18:03:13Z)
 
@@ -111,6 +125,17 @@ the gates' own lines:
    DERIVED list:47 | GATE DERIVED: PASS | exit 0
    DERIVED list:110 | GATE DERIVED: PASS | exit 0
    DERIVED list:54 | GATE DERIVED: PASS | exit 0
+   DERIVED list:111 | GATE DERIVED: PASS | exit 0
+   DERIVED list:97 | GATE DERIVED: PASS | exit 0
+   DERIVED list:107 | GATE DERIVED: PASS | exit 0
+   DERIVED list:58 | GATE DERIVED: PASS | exit 0
+   DERIVED list:18 | GATE DERIVED: PASS | exit 0
+   DERIVED list:104 | GATE DERIVED: PASS | exit 0
+   DERIVED list:27 | GATE DERIVED: PASS | exit 0
+   DERIVED list:57 | GATE DERIVED: PASS | exit 0
+   DERIVED list:105 | GATE DERIVED: PASS | exit 0
+   DERIVED list:21 | GATE DERIVED: PASS | exit 0
+   DERIVED list:24 | GATE DERIVED: PASS | exit 0
 
 ==== L00_head ====
 (no gate sections: probe output, see the log)
@@ -141,5 +166,8 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== L08_derived ====
+(no gate sections: probe output, see the log)
+
+==== L09_derived ====
 (no gate sections: probe output, see the log)
 
