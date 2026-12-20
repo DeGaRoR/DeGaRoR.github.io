@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 1 of 24; PASS 0 / FAIL 0 / NO VERDICT 0 so far
+RUNNING a0-cand1-4: lines done 2 of 24; PASS 0 / FAIL 0 / NO VERDICT 0 so far
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -6,7 +6,9 @@ One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL ro
 line 1 (exit 0): node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted
   (build line: node tools/build.js; the build is never committed) ===== 2026-12-20T02:25:50Z START line 1 (flyDiy/, bash): node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted tools/flight_core.js (5226.1 KB), index.html (21125.6 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, 
 
-line 2: not run yet: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces
+line 2 (exit 0): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
+  (setup line: makes tools/run_gates_long.js, never committed)
+
 line 3: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTO
 line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIER
 line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD
@@ -29,7 +31,7 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 1 of 24; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+lines done: 2 of 24; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
 
 RED ROWS NOT IN THE SAME GATE'S RESULT OF REDS-FULL (94d5db388; reds-full-1..4 logs; rows by name: text before "  (", " — " or "  [", numbers as #):
   none so far
