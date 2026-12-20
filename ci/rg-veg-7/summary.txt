@@ -1,8 +1,10 @@
-job rg-veg-7 @ 73220248fdf9857f323c1742801a35101e23c82a — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job rg-veg-7 @ 73220248fdf9857f323c1742801a35101e23c82a — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-rg-veg-7 PARTIAL. ref 73220248fdf9857f323c1742801a35101e23c82a. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd: node flyDiy/tools/run_gates.js --only=COVER,COMMITHYGIENE --jobs=2 --verbose (--verbose added; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). Run at a0-low-1's line boundary, nothing beside it.
+rg-veg-7 DONE: COVER PASS (47.7 s), COMMITHYGIENE PASS (1.7 s), 0 FAIL, 0 NO VERDICT. No process killed for memory; nothing ran beside it.
+ref 73220248fdf9857f323c1742801a35101e23c82a. build: node flyDiy/tools/build.js first (build bdcf03b06168, exit 0, not committed); then the job's cmd: node flyDiy/tools/run_gates.js --only=COVER,COMMITHYGIENE --jobs=2 --verbose (--verbose added; nothing committed).
+COVER's row 21d is ok now: "21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.950..1.050)".
 build: build bdcf03b06168, build exit 0 (start 2026-12-20T04:13:59Z, end 2026-12-20T04:14:02Z rc=0); not committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T04:13:59Z | end 2026-12-20T04:14:02Z rc=0

@@ -1,7 +1,7 @@
 job: rg-veg-7
 sha: 73220248fdf9857f323c1742801a35101e23c82a (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [b1_cover_commithygiene]
 start 2026-12-20T04:14:04Z
