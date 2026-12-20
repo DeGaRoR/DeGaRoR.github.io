@@ -1,3 +1,4 @@
+a0-reds41-1 DONE: no red row new against reds-40-1, reds-41-1 and a0-warm-1 b3. SPLAT, ASSETS, GARAGETAPS, SCENES, RWYTREES (5 shards) PASS; TREEHIT, STRIPWORKER PASS alone (OOM-killed side by side under --jobs=2 = NO VERDICT there); ROUNDTRIP FAIL (5), the same rows as master; LINKFRAME lift NO VERDICT (no tool in the tree).
 job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -127,3 +128,4 @@ GATE ROUNDTRIP: FAIL (5)
 ==== l0_build ====
 (no gate sections: probe output, see the log)
 
+a0-reds41-1 DONE
