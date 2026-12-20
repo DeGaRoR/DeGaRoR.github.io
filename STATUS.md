@@ -1,5 +1,5 @@
-2026-12-19T23:57:46Z
-RUNNING: reds-40-1 since 23:34:5xZ (CASE A, 1bb4c5303; build done, l1 23 gates --jobs=2 since 23:35:00Z; then l2 STRIPWORKER,WORLDRENDER, l3 _rwytrees shards 0-4)
+2026-12-20T00:07:31Z
+RUNNING: reds-40-1 l2 since 00:07:2xZ (STRIPWORKER,WORLDRENDER --jobs=1 on 1bb4c5303; l1 done: 20 PASS, GARAGETAPS/ARCHETYPES/ENGCONFIG FAIL in the table; then l3 _rwytrees shards 0-4)
 QUEUE PLACES: 1 a0-small3-2 (b 312990b1d, built) / 2 reds-taxi42d-1 / 3 pilot-nine-gates (2e6d05d51; replaces pilot-ow2-gates, which never started) / 4 pilot-nine-master (87f68efbb; replaces pilot-ow2-master, never started) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
