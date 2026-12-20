@@ -5,7 +5,7 @@
 //     -> one line per chapter and screen size, "HB FIT: PASS|FAIL"
 //
 // The game's own loading screen, not a preview: the #boot markup of src/viewer/body.html, the game's style.css and
-// phone.css, handbook/handbook.css, boot.js and the handbook's files in build.js's MANIFEST.viewer.handbook order, on
+// phone.css, handbook/handbook_page.css + handbook.css (HANDBOOK-6: the file's sheet, here from source), boot.js and the handbook's files in build.js's MANIFEST.viewer.handbook order, on
 // a page of its own (a temporary file, <base> at flyDiy/, so media/handbook/ resolves as on the site). Each chapter
 // is opened by hand (BOOT.hb.open) and its loop is stepped every --step s; at every sample, every piece of text (the
 // eyebrow, the title, the legend, the hand icon, the stamps, the verdicts, the notes, the loading panel, the picker)
@@ -39,7 +39,7 @@ function mockPage() {
   if (i0 < 0 || i1 < 0) throw new Error('hb_fit: no #boot / BOOT slot in body.html');
   const boot = body.slice(i0, i1).replace(/__GAME_NAME__/g, 'Wingsmith').replace('<!--__SHOTS_SLOT__-->', '');
   const base = 'file://' + ROOT.split(path.sep).join('/') + '/';
-  const css = ['src/viewer/style.css', 'src/viewer/phone.css', 'src/viewer/handbook/handbook.css'].map(f => `<link rel="stylesheet" href="${f}">`).join('\n');
+  const css = ['src/viewer/style.css', 'src/viewer/phone.css', 'src/viewer/handbook/handbook_page.css', 'src/viewer/handbook/handbook.css']   // HANDBOOK-6: the page's and the file's (here from source).map(f => `<link rel="stylesheet" href="${f}">`).join('\n');
   const js = ['src/viewer/boot.js', ...hbFiles().map(f => 'src/viewer/' + f)].map(f => `<script src="${f}"></script>`).join('\n');
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="${base}">\n${css}\n<script>if (/phone=1/.test(location.hash)) document.documentElement.classList.add('phone');</script></head><body>

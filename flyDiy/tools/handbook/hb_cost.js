@@ -21,7 +21,7 @@ const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length % 
   if (!name) throw new Error('no handbook.<h8>.js (node tools/build.js)');
   const body = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'body.html'), 'utf8');
   const boot = body.slice(body.indexOf('<div id="boot"'), body.indexOf('<!--__BOOT_SLOT__-->')).replace(/__GAME_NAME__/g, 'Wingsmith').replace('<!--__SHOTS_SLOT__-->', '');
-  const css = ['src/viewer/style.css', 'src/viewer/phone.css', 'src/viewer/handbook/handbook.css'].map(f => `<link rel="stylesheet" href="${f}">`).join('\n');
+  const css = ['src/viewer/style.css', 'src/viewer/phone.css', 'src/viewer/handbook/handbook_page.css']   // HANDBOOK-6: the sheet comes with the file.map(f => `<link rel="stylesheet" href="${f}">`).join('\n');
   const page = `<!doctype html><html><head><meta charset="utf-8">${css}</head><body>${boot}<script src="src/viewer/boot.js"></script></body></html>`;
   const server = http.createServer((q, r) => {
     const u = decodeURIComponent(q.url.split('?')[0]);

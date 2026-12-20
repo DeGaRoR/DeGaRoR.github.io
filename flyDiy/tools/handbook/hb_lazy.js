@@ -20,6 +20,9 @@
 //   L5 missing (404) and L6 offline (dropped): the normal screen stays, no page error, nothing waits
 //   L7 hidden (flydiy.hb.off = '1'): NO REQUEST in 4 s; 'show lessons' shown on the normal screen; pressed: one request,
 //      the lesson joins, flydiy.hb.off cleared
+//   L8 (HANDBOOK-6: the sheet rides in the file, the page keeps handbook_page.css alone) THE FILE MISSING, NO HANDBOOK
+//      STYLE CHANGES THE NORMAL LOADING SCREEN: every element of #boot (box and computed look) as on the same page with
+//      no handbook at all (no page sheet, no loader), at 1280x720 and a phone held sideways (844x390, html.phone)
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..');
@@ -34,8 +37,14 @@ function mock() {
   const body = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'body.html'), 'utf8');
   const i0 = body.indexOf('<div id="boot"'), i1 = body.indexOf('<!--__BOOT_SLOT__-->');
   const boot = body.slice(i0, i1).replace(/__GAME_NAME__/g, 'Wingsmith').replace('<!--__SHOTS_SLOT__-->', '');
-  const css = ['src/viewer/style.css', 'src/viewer/phone.css', 'src/viewer/handbook/handbook.css'].map(f => `<link rel="stylesheet" href="${f}">`).join('\n');
-  return { name: m[1], page: `<!doctype html><html><head><meta charset="utf-8">${css}</head><body>${boot}
+  // the shipped page's sheets: the game's, and the handbook's page part alone (HANDBOOK-6: handbook.css comes with the file)
+  const css0 = ['src/viewer/style.css', 'src/viewer/phone.css'].map(f => `<link rel="stylesheet" href="${f}">`).join('\n');
+  const css = css0 + '\n<link rel="stylesheet" href="src/viewer/handbook/handbook_page.css">';
+  const phone = `<script>if (/phone=1/.test(location.search)) document.documentElement.classList.add('phone');</script>`;
+  return { name: m[1], bare: `<!doctype html><html><head><meta charset="utf-8">${css0}${phone}</head><body>${boot}
+<script src="src/viewer/boot.js"></script>
+<script>BOOT.phase('garage', 'opening the shed');</script>
+</body></html>`, page: `<!doctype html><html><head><meta charset="utf-8">${css}${phone}</head><body>${boot}
 <script src="src/viewer/boot.js"></script>
 ${m[0]}
 <script>window.__next = performance.now(); document.addEventListener('DOMContentLoaded', () => { window.__dcl = performance.now(); }); BOOT.phase('garage', 'opening the shed');</script>
@@ -49,6 +58,7 @@ ${m[0]}
   const server = http.createServer((q, r) => {
     const u = decodeURIComponent(q.url.split('?')[0]);
     if (u === '/__hb.html') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(M.page); }
+    if (u === '/__bare.html') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(M.bare); }
     const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     const ext = path.extname(f); r.writeHead(200, { 'content-type': { '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2' }[ext] || 'application/octet-stream' });
     fs.createReadStream(f).pipe(r);
@@ -104,6 +114,21 @@ ${m[0]}
       ok(r.reqs.length === 0 && a.stub && a.show && !a.hbOn && a.why, `L7 hidden: NO REQUEST in 4 s (${r.reqs.length}), 'show lessons' on the normal screen (${JSON.stringify({ stub: a.stub, show: a.show, why: a.why })})`);
       await r.p.click('#bootHbShow'); const s = await r.until(s => s.cur, 10000);
       ok(r.reqs.length === 1 && !!s.cur && s.off === null && !s.show && !r.errs.length, `L7 'show lessons' pressed: one request, the lesson ${s.cur} joins, flydiy.hb.off cleared (${s.off}) ${r.errs.join(' | ')}`); await r.ctx.close(); }
+    // L8: the file missing - the normal screen as with no handbook at all (a width the script sets inline or scales, the bar's creeping
+    // fill, reads 'js': it moves with the clock, not the style)
+    const look = () => [...document.querySelectorAll('#boot, #boot *')].filter(e => !e.closest('#bootHb') && e.id !== 'bootHbShow').map(e => {
+      const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+      return (e.id || e.tagName + '.' + e.className) + ' ' + [r.left, r.top, (e.style.width || e.style.transform) ? 'js' : r.width, r.height].map(v => typeof v === 'number' ? Math.round(v) : v).join(',') + ' ' +
+        ['display', 'visibility', 'opacity', 'color', 'background-color', 'font-size', 'flex-direction', 'z-index'].map(k => c.getPropertyValue(k)).join('|'); });
+    for (const [w, h, q] of [[1280, 720, ''], [844, 390, '?phone=1']]) {
+      const snap = async (url, route) => { const ctx = await b.newContext({ viewport: { width: w, height: h } }); if (route) await ctx.route('**/' + M.name, rt => rt.fulfill({ status: 404, body: '' }));
+        const p = await ctx.newPage(); await p.goto(url + q, { waitUntil: 'load' }); await sleep(1500);
+        await p.evaluate(() => { document.getAnimations().forEach(a => a.pause()); window.BOOT.phase('garage', 'opening the shed'); });
+        const v = await p.evaluate(look); await ctx.close(); return v; };
+      const bare = await snap(URL0.replace('__hb.html', '__bare.html'), false), miss = await snap(URL0, true);
+      const diff = bare.map((x, i) => x === miss[i] ? null : x + '  ->  ' + miss[i]).filter(Boolean);
+      ok(bare.length > 10 && bare.length === miss.length && !diff.length, `L8 ${w}x${h}${q ? ' (phone)' : ''}: the file missing, the normal loading screen is the page's without any handbook (${bare.length} elements${diff.length ? '; ' + diff.length + ' differ: ' + diff.slice(0, 3).join(' | ') : ''})`);
+    }
   } catch (e) { ok(false, 'hb_lazy threw: ' + (e && e.stack || e)); }
   await b.close(); server.close();
   console.log(`HB LAZY: ${fails ? 'FAIL' : 'PASS'}`);

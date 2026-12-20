@@ -501,7 +501,7 @@ const MANIFEST = {
     // (profile.js sets it on the phone profile only - on the desktop not one of its selectors matches)
     // ...and handbook/handbook.css (BUILDERS-HANDBOOK-1): the builder's handbook on the loading screen, its classes all .hb-*
     // and its game rules under #boot / #bootHb
-    styles: ['style.css', 'editor.css', 'flight.css', 'controls.css', 'bench.css', 'blueprint.css', 'phone.css', 'handbook/handbook.css'],
+    styles: ['style.css', 'editor.css', 'flight.css', 'controls.css', 'bench.css', 'blueprint.css', 'phone.css', 'handbook/handbook_page.css'],
     body: 'body.html',
     // THE LOADING SCREEN (LOADING S1, 2026-09-14): boot.js fills the BOOT slot
     // of body.html - a plain script in BOTH pages (inlined here, a src ref in
@@ -520,6 +520,10 @@ const MANIFEST = {
     // after boot.js: no request while the lessons are hidden); a tag each in dev.html, as before.
     // Its pictures are media/handbook/, fetched only for the chapter on screen (GATE MEDIA reads the pages as manifests)
     hbLoader: 'handbook/hb_loader.js',
+    // HANDBOOK-6 (20 Dec, A0: index.html nearly full): the handbook's sheet rides in handbook.<h8>.js (put into the page by
+    // the file before a chapter is drawn); the styles above carry handbook_page.css alone ('show lessons' / 'hide
+    // lessons'); dev.html links this one after the styles, as before
+    hbStyle: 'handbook/handbook.css',
     handbook: ['handbook/handbook.js', 'handbook/page01_balance.js', 'handbook/page02_wing.js', 'handbook/page03_tail.js',
       'handbook/page04_cooling.js', 'handbook/page05_materials.js', 'handbook/page06_wheels.js', 'handbook/page07_body.js',
       'handbook/page08_fin.js', 'handbook/page09_pilot.js', 'handbook/boot_hb.js'],
@@ -1069,11 +1073,15 @@ function writeRouteDraw() {
 // (sw.js's cache-first rule rests on it), any other handbook.*.js in the output folder a superseded build's and swept.
 // The kit, the chapters and the hook, in MANIFEST.viewer.handbook's order, each checked; run by hb_loader.js's async tag.
 const HB_RE = /^handbook\.[0-9a-f]{8}\.js$/;
-function writeHandbook(files, texts) {
-  const text = `// GENERATED FILE - DO NOT EDIT. Built from src/viewer/${files.join(', src/viewer/')} by tools/build.js (HANDBOOK-5).\n`
+// HANDBOOK-6: and its sheet (MANIFEST.viewer.hbStyle), first, as a <style id="hbStyle"> the file puts into the page
+// before any of its code runs - so no chapter is ever drawn unstyled, and a page without the file has none of it
+function writeHandbook(files, texts, cssName, cssText) {
+  const styleJs = cssText ? `(function () { try { var d = document; if (!d || !d.createElement || d.getElementById('hbStyle')) return; var s = d.createElement('style'); s.id = 'hbStyle';\n`
+    + `  s.textContent = ${JSON.stringify(cssText).replace(/</g, '\\u003c')};\n  (d.head || d.documentElement).appendChild(s); } catch (e) {} })();\n` : '';
+  const text = `// GENERATED FILE - DO NOT EDIT. Built from src/viewer/${(cssText ? [cssName] : []).concat(files).join(', src/viewer/')} by tools/build.js (HANDBOOK-5/6).\n`
     + `// The builder's handbook on the loading screen: asked for by the page's hb_loader.js with an async tag (never while the\n`
-    + `// lessons are hidden); it registers window.HANDBOOK, window.HANDBOOK_PAGES and BOOT.hb, and joins a loading screen already up.\n`
-    + texts.join('\n') + `\n//# sourceURL=handbook.js\n`;
+    + `// lessons are hidden); it puts its sheet into the page, registers window.HANDBOOK, window.HANDBOOK_PAGES and BOOT.hb, and joins a loading screen already up.\n`
+    + styleJs + texts.join('\n') + `\n//# sourceURL=handbook.js\n`;
   syntaxCheck('handbook.<h8>.js', text, { served: true });
   const name = `handbook.${sha(text).slice(0, 8)}.js`;
   for (const f of fs.readdirSync(OUT)) if (HB_RE.test(f) && f !== name) fs.unlinkSync(path.join(OUT, f));
@@ -1128,7 +1136,9 @@ function buildViewer(core) {
   const hbFiles = (V.handbook || []).filter(f => fs.existsSync(path.join(VIEW_DIR, f)));
   const hbJs = hbFiles.map(f => { const t = read(path.join(VIEW_DIR, f)); syntaxCheck(f, t); return t; });
   // HANDBOOK-5: they go to their own file; the page carries the loader alone (and the file's name)
-  const HB = hbJs.length ? writeHandbook(hbFiles, hbJs) : null;
+  const hbCss = V.hbStyle && fs.existsSync(path.join(VIEW_DIR, V.hbStyle)) ? read(path.join(VIEW_DIR, V.hbStyle)) : '';
+  if (/url\(/.test(hbCss)) { console.error('BUILD FAILED: ' + V.hbStyle + ' names a url() (it rides in handbook.<h8>.js, not through inlineFonts)'); process.exit(1); }
+  const HB = hbJs.length ? writeHandbook(hbFiles, hbJs, V.hbStyle, hbCss) : null;
   const hbLoaderJs = HB && V.hbLoader ? read(path.join(VIEW_DIR, V.hbLoader)) : '';
   if (hbLoaderJs) syntaxCheck(V.hbLoader, hbLoaderJs);
   const welcomeJs = V.welcome && fs.existsSync(path.join(VIEW_DIR, V.welcome)) ? read(path.join(VIEW_DIR, V.welcome)) : '';
@@ -1869,7 +1879,7 @@ window.FLYDIY_BOOT.then(function () {
   // HANDBOOK-5: the page carries none of the handbook (the kit's export, a chapter's push, the hook's join) and its loader
   // names this build's handbook.<h8>.js
   if (LAST.hb) {
-    for (const sig of ['window.HANDBOOK = HANDBOOK;', 'G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])', 'A SCREEN ALREADY UP (HANDBOOK-5'])
+    for (const sig of ['window.HANDBOOK = HANDBOOK;', 'G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])', 'A SCREEN ALREADY UP (HANDBOOK-5', '@keyframes hbFade', '.hb-stage'])
       if (art.includes(sig)) { console.error(`POST-BUILD ASSERTION FAILED: index.html inlines the handbook (${sig})`); process.exit(1); }
     if (!art.includes('window.FLYDIY_HB_SRC = ' + JSON.stringify(LAST.hb) + ';')) { console.error('POST-BUILD ASSERTION FAILED: the handbook loader does not name ' + LAST.hb); process.exit(1); }
   }
@@ -1877,7 +1887,7 @@ window.FLYDIY_BOOT.then(function () {
 
   // --- dev page: refs only; JS/CSS edits need just a browser refresh ---
   let dev = shell;
-  dev = fill(dev, 'STYLE', V.styles.map(f =>
+  dev = fill(dev, 'STYLE', V.styles.concat(V.hbStyle ? [V.hbStyle] : []).map(f =>
     `<link rel="stylesheet" href="src/viewer/${f}${ver(path.join(VIEW_DIR, f))}">`)
     .join('\n'));
   dev = fill(dev, 'BODY', bodyDev);
