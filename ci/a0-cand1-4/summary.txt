@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 22 of 24; PASS 110 / FAIL 11 / NO VERDICT 0 so far
+RUNNING a0-cand1-4: lines done 23 of 24; PASS 111 / FAIL 11 / NO VERDICT 0 so far
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -201,9 +201,11 @@ line 21 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
 line 22 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
   DMGUPLOAD            GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS
 
-line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+line 23 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+  SOFTGPU              GATE SOFTGPU: PASS
+
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 22 of 24; gates so far: PASS 110 / FAIL 11 / NO VERDICT 0
+lines done: 23 of 24; gates so far: PASS 111 / FAIL 11 / NO VERDICT 0
 
 RED ROWS NOT IN THE SAME GATE'S RESULT OF REDS-FULL (94d5db388; reds-full-1..4 logs; rows by name: text before "  (", " — " or "  [", numbers as #):
   none so far
