@@ -1,4 +1,4 @@
-job engunits-e2-4 @ f221d098b5cc71c08cbd54c49fb003ca5be92fe3 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job engunits-e2-4 @ f221d098b5cc71c08cbd54c49fb003ca5be92fe3 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -13,9 +13,38 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== l2_gates: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PARTS,GARAGEBUGS,ENGUNITS,ENGDRAWN,JOIN; echo "run_gates exit $?" | start 2026-12-20T07:43:05Z | end 2026-12-20T07:52:14Z rc=0
+the gates' own lines:
+   GATE GARAGEBUGS: PASS
+   GATE JOIN: PASS
+   GATE PARTS: FAIL
+   GATE ENGUNITS: FAIL (1)
+   GATE ENGDRAWN: PASS
+     FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+     FAIL selecting the root does not show every row the editor renders — 1677 vs 1700
+   FAIL 5 every card and layout loads through the game's chain, both sides  <- #1 Piper Cub: _load_build: the page chain failed (exit 1): TypeError: PTF.unitsFree is not a function |     at _cage_join.js:466:22 |     at cageJoinSpec (_cage_join.js:504:7) |     at Object.export (_cage_join.js: | #2 Jodel D112: _load_build: the page chain failed (exit 1): TypeError: PTF.unitsFree is not a function |     at _cage_join.js:466:22 |     at cageJoinSpec (_cage_join.js:504:7) |     at Object.export (_cage_join.js: | #8 Chinook: _load_build: the page chain failed (exit 1): TypeError: PTF.unitsFree is not a function |     at _cage_join.js:466:22 |     at cageJoinSpec (_cage_join.js:504:7) |     at Object.export (_cage_join.js:
+
 ==== l0_build ====
 (no gate sections: probe output, see the log)
 
 ==== l1_run ====
 (no gate sections: probe output, see the log)
+
+==== l2_gates ====
+GARAGEBUGS     PASS
+JOIN           PASS
+PARTS          FAIL   ((exit code 1))
+ENGUNITS       FAIL   ((exit code 1))
+ENGDRAWN       PASS
+
+counts: PASS 3, FAIL 2, NO VERDICT 0, SKIP 0, total 5
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1677 vs 1700
+GATE PARTS: FAIL
+
+---- ENGUNITS (FAIL): every line with FAIL, word for word ----
+FAIL 5 every card and layout loads through the game's chain, both sides  <- #1 Piper Cub: _load_build: the page chain failed (exit 1): TypeError: PTF.unitsFree is not a function |     at _cage_join.js:466:22 |     at cageJoinSpec (_cage_join.js:504:7) |     at Object.export (_cage_join.js: | #2 Jodel D112: _load_build: the page chain failed (exit 1): TypeError: PTF.unitsFree is not a function |     at _cage_join.js:466:22 |     at cageJoinSpec (_cage_join.js:504:7) |     at Object.export (_cage_join.js: | #8 Chinook: _load_build: the page chain failed (exit 1): TypeError: PTF.unitsFree is not a function |     at _cage_join.js:466:22 |     at cageJoinSpec (_cage_join.js:504:7) |     at Object.export (_cage_join.js:
+GATE ENGUNITS: FAIL (1)
 
