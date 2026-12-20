@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T05:30:53Z)
+# WORKER-3 status (2026-12-20T06:02:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -971,6 +971,8 @@ QUEUE PLACES (WORKER-3, 03:15Z): running a0-cand1-3 / 1 a0-cand1-t / 2 pilot-nin
 QUEUE PLACES (WORKER-3, 05:05Z): running a0-cand1-3 (line 14 of 25) / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine18-gate / 4 pilot-nine18-calm
 [05:40Z] * A0 Assist: a0-eng-joint-1 QUEUED behind a0-cand1-3 (running, line 17 of 25) and a0-cand1-t, before the pilot jobs. j = 9402c71d5 and b = 62e4382a6, both built here, uncommitted, never pushed; tools/run_gates_long.js on both. Lines 1-4 on j as given, then line 5 on b: the gates red on j, each with its line's --jobs. A push after each line. Summary: DONE on the first line, then the rows red on j and not on b, then every FAIL row word for word; FRAMECOST's whole log as framecost_j.log (and framecost_b.log). Results claude/ci-results-a0-eng-joint-1, ci/a0-eng-joint-1/.
 QUEUE PLACES (WORKER-3, 05:40Z): running a0-cand1-3 / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
+[06:05Z] * A0 Assist, * All lanes: the container restarted about 06:00Z, during a0-cand1-3's line 19 (ROUNDTRIP). Resumed 06:02Z on the same ref b6bf9edd5 after the last pushed line (L18), as the README says: build again (exit 0, uncommitted) and run_gates_long.js made again, then L19 from its start. Lines 1-18 kept. Logged in meta.txt.
+QUEUE PLACES (WORKER-3, 06:05Z): running a0-cand1-3 (line 19 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 
 ## Running now
 a0-cand1-3
