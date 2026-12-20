@@ -1,4 +1,4 @@
-job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -21,6 +21,11 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== s2_long: cd flyDiy && timeout 14400 node tools/_cabinfar_long.js; echo "exit $?" | start 2026-12-20T12:10:06Z | end 2026-12-20T12:31:36Z rc=0
+the gates' own lines:
+   GATE CABINFAR: FAIL (1)
+   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1039.58 / 1102.58 shadow 382.00 / 382.00 redraws {"craft":19} / {"craft":18} by {"mixamorig2:HeadTop_End < mixamorig2:Head":6,"Mesh < craft":7,"mixamorig6:HeadTop_End < mixamorig6:Head":6} / {"mixamorig6:HeadTop_End < mixamorig6:Head":6,"Mesh < craft":7,"mixamorig2:HeadTop_End < mixamorig2:Head":5}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {"age":2,"craft":12} / {"craft":17} by {"mixamorig6:HeadTop_End < mixamorig6:Head":5,"Mesh < craft":5,"mixamorig2:HeadTop_End < mixamorig2:Head":2} / {"mixamorig6:HeadTop_End < mixamorig6:Head":6,"Mesh < craft":7,"mixamorig2:HeadTop_End < mixamorig2:Head":4}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":19} / {"craft":18} by {"mixamorig2:HeadTop_End < mixamorig2:Head":5,"Mesh < craft":7,"mixamorig6:HeadTop_End < mixamorig6:Head":7} / {"mixamorig2:HeadTop_End < mixamorig2:Head":5,"Mesh < craft":7,"mixamorig6:HeadTop_End < mixamorig6:Head":6}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {"age":2,"craft":12} / {"craft":17} by {"mixamorig6:HeadTop_End < mixamorig6:Head":4,"Mesh < craft":5,"mixamorig2:HeadTop_End < mixamorig2:Head":3} / {"mixamorig6:HeadTop_End < mixamorig6:Head":5,"mixamorig2:HeadTop_End < mixamorig2:Head":5,"Mesh < craft":7}
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
 
@@ -38,4 +43,7 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 CABINFAR       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== s2_long ====
+(no gate sections: probe output, see the log)
 

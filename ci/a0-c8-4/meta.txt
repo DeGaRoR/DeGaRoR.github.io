@@ -1,7 +1,7 @@
 job: a0-c8-4
 sha: 42a820d791142b166622575dd70a36efbc3266e0 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-20T11:26:35Z
@@ -22,6 +22,11 @@ end 2026-12-20T11:55:10Z rc=0
 start 2026-12-20T11:55:12Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?"
 end 2026-12-20T12:10:04Z rc=0
+
+[s2_long]
+start 2026-12-20T12:10:06Z
+cmd: cd flyDiy && timeout 14400 node tools/_cabinfar_long.js; echo "exit $?"
+end 2026-12-20T12:31:36Z rc=0
 
 [build]
 build h: build aa9f56c709a0 (build exit 0); not committed.
