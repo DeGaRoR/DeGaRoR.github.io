@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T13:34:23Z
-RUNNING: home30-5 since 13:34Z (line2 since 13:34Z)
-QUEUE PLACES: 1 a0-grow-1 (* A0 Assist, release: COVERGROW alone r 9cc6cdfe3 (build) / m 87f68efbb, order r, m, r, m; ~15 min) / 2 home30-5 (A0 Integration; a first start 13:19Z stopped ~13:23Z for a0-grow-1, starts again after it: ab5518320 claude/home30-5 (changed ~11:25Z from b5cc6746f), build; 25 gates --jobs=2 (+UISMOKE, ASSETS, TERRAINMATCH), STRIPWORKER and PAVEXACT alone, FRAMECOST alone with every counter; the base c2410f7ff only for the reds; after a0- and reds-quad-*; alone) / 3 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+2026-12-20T13:34:39Z
+RUNNING: home30-5 since 13:34Z (second start; line2, 25 gates)
+QUEUE PLACES: 1 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 2 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
