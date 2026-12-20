@@ -1,4 +1,4 @@
-job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -14,6 +14,14 @@ the gates' own lines:
    GATE COVER: FAIL (1)
      FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.951..1.051)
 
+== b2_coverblocks_covergrow_lawn_fades_walkski: node flyDiy/tools/run_gates.js --only=COVERBLOCKS,COVERGROW,LAWN,FADES,WALKSKIP --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:34:14Z | end 2026-12-20T03:48:09Z rc=0
+the gates' own lines:
+   GATE COVERGROW: PASS
+   GATE COVERBLOCKS: PASS
+   GATE LAWN: PASS
+   GATE FADES: PASS
+   GATE WALKSKIP: PASS
+
 ==== b1_cover ====
 COVER          FAIL   ((exit code 1))
 
@@ -22,6 +30,15 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 ---- COVER (FAIL): every line with FAIL, word for word ----
   FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.951..1.051)
 GATE COVER: FAIL (1)
+
+==== b2_coverblocks_covergrow_lawn_fades_walkski ====
+COVERGROW      PASS
+COVERBLOCKS    PASS
+LAWN           PASS
+FADES          PASS
+WALKSKIP       PASS
+
+counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
