@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T02:26:10Z
-RUNNING: a0-cand1-4 since 02:25Z (line 4 of 24 since 02:26Z; light lane closed)
+2026-12-20T02:26:30Z
+RUNNING: a0-cand1-4 since 02:25Z (line 5 of 24 since 02:26Z; light lane closed)
 QUEUE PLACES: 1 a0-cand1-4 (A0 · Assist, ordered by A0 Integration: release candidate a0-cand-204 on b6bf9edd5, 24 lines (build, setup, 22 gate lines), alone, light lane closed; STARTED 2026-12-20T02:25Z; SKIPPED-BROWSER so far: none; the page rig refuses this machine's software GPU (SwiftShader) for real-GPU gates) (every other job waits behind it)
 LIGHT: CLOSED for a0-cand1-4 (nothing beside it); nothing queued
 
