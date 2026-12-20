@@ -1,5 +1,5 @@
-2026-12-20T14:41:40Z
-RUNNING: rg-rockshare-1 (48f056ff6) since 14:41Z: built; ROCKMAP running; 9 gates one at a time
+2026-12-20T14:47:11Z
+RUNNING: rg-rockshare-1 (48f056ff6) since 14:41Z: ROCKMAP PASS (9a-9f ok); COVER running
 QUEUE PLACES: 1 rg-rockshare-1 / 2 pilot-nine-gates (14 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
