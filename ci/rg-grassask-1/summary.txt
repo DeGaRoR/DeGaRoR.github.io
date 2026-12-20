@@ -1,0 +1,14 @@
+job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rg-grassask-1 PARTIAL (pushed as each part ends). Branch claude/grass-ask-1 = 2b87d470a3a959c7da5a7940b13ad635dbb5ea04, base claude/home30-7 = 125ed0c0c0a108ca51744e549da1070bacb1448b, both built here (node flyDiy/tools/build.js), not committed. 1: 15 gates one at a time, --no-build --jobs=2 --verbose, in the order asked; a gate killed for memory or with no GATE line once more alone (--jobs=1). 2: the flight (full.js outside the repo: Number.prototype.toFixed = function () { return String(+this); };) node -r full.js tools/pilot_trace.js cub --world jolene --stand --wind 2,2 --max 240 --csv <arm>.csv, arms base, branch, control (branch, --wind 2,2.000000001); CSVs in ci/rg-grassask-1/out/. 3: any red gate again on the base.
+build branch: build 4252ca80732f, build exit 0; not committed.
+
+== s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T15:44:36Z | end 2026-12-20T15:44:39Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
