@@ -1,6 +1,6 @@
-2026-12-20T08:58:07Z
-RUNNING: a0-c8-1 since 07:52Z (960-frame copy on w, run 2 of 2; run 1 done in 18 min)
-QUEUE PLACES: 1 a0-c8-1 / 2 engunits-e3-1 / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
+2026-12-20T09:16:12Z
+RUNNING: a0-c8-1 since 07:52Z (960-frame copy on c, the last run; the second on w dropped as asked)
+QUEUE PLACES: 1 a0-c8-1 / 2 a0-c8-2 (new, A0 Assist: mover tool + CABINFAR on b5ecb2cbe) / 3 engunits-e3-1 / 4 a0-cand1-5 DERIVED 2-42 / 5 a0-small3-2 / 6 reds-taxi42d-1 / 7 pilot-nine-gates (ref 036d044e4) / 8 pilot-nine-master / 9 ws365-4 / 10 points36-2. A rocks & ground job still goes first, between lines.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
