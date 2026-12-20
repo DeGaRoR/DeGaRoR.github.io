@@ -1,4 +1,4 @@
-job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 14 batch(es) ended (auto-pushed as each ends)
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -98,6 +98,11 @@ the gates' own lines:
 == M0_base_head: git rev-parse HEAD; test "$(git rev-parse HEAD)" = "6167a787396a760ac732577eb109f9374f5ebe45" && echo "BASE HEAD checked" || echo "BASE WRONG HEAD"; git status --short | head | start 2026-12-20T21:31:42Z | end 2026-12-20T21:31:42Z rc=0
 the gates' own lines:
       NONE
+
+== M1_base_derived106: cd flyDiy && echo '## DERIVED list:106'; node --max-old-space-size=6144 tools/_derived_check.js --planes list:106; echo "## exit $?" | start 2026-12-20T21:31:45Z | end 2026-12-20T21:38:33Z rc=0
+the gates' own lines:
+   GATE DERIVED: FAIL
+     FAIL list:106 Spitfire (WIP)
 
 == head.txt:
    HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head, 2026-12-20T18:03:13Z)
@@ -220,5 +225,8 @@ BUILT          PASS
 counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
 ==== M0_base_head ====
+(no gate sections: probe output, see the log)
+
+==== M1_base_derived106 ====
 (no gate sections: probe output, see the log)
 
