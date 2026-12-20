@@ -28,6 +28,8 @@ LINE 13/26 start 19:45:31, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 13 exit 1, 1923 s | 4 GATE lines
 LINE 14/26 start 20:17:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FINALCLEAR,UNIFY,TOUR,ROUTE
 LINE 14 exit 1, 4084 s | 12 GATE lines
+LINE 15/26 start 21:25:44, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY
+LINE 15 exit 0, 2070 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -179,7 +181,7 @@ LINE 14 exit 1, 4084 s | 12 GATE lines
         FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
         FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
         FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
-  TUTORFLY         NOT RUN YET (line 15)
+  TUTORFLY         PASS       line 15: GATE TUTORFLY: PASS
   FLOATDUP         NOT RUN YET (line 16)
   POSEHIDDEN       NOT RUN YET (line 17)
   PARKED           NOT RUN YET (line 18)
@@ -242,4 +244,4 @@ LINE 14 exit 1, 4084 s | 12 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 103 / FAIL 9 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
+SO FAR: PASS 104 / FAIL 9 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
