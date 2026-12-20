@@ -1,0 +1,35 @@
+RUNNING band25-2 (* World · airfields, for A0 Integration): A 4 PASS / 2 FAIL / 0 NO VERDICT of 8
+NOTE (15:34Z, * World · airfields): band25-2 is cut short: afb0220-1 (bafc3371f's branch merged with master 6167a7873, SHA to come) replaces what is left. In item1_A, 9 of 13 jobs ended (TAXICLEAR shards 0-3, STRIPWORKER, COVER, GRASSSIDES, GREENGRASS, SCENERYED); RWYTREES shard 0/4 is running and is let finish; RWYTREES shards 1-3 are not to run (run_gates starts them as shard 0 ends; WORKER-4 kills each at once, so they show as NO VERDICT, killed on purpose); framecost_A, framecost_B (master, not started: dropped) and item3_B are dropped
+WORKER-4. A = bafc3371f82c4678fb835b67e296d886ffa015e3 (claude/afb0220-redo-wip, built and cooked, no build; = 3d403f4f7 + flyDiy/tools/fixtures/scenery_ship_afb41.json); B = master 87f68efbb54adaedd3d813ac33e9a415eb08c020 (no build).
+Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted). PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers. Commands: meta.txt.
+
+1. A, --jobs=2 (item1_A.log):
+  TAXICLEAR: FAIL  ([0/4] GATE TAXICLEAR: FAIL (9) | [1/4] GATE TAXICLEAR: FAIL (1) | [2/4] GATE TAXICLEAR: FAIL (1) | [3/4] GATE TAXICLEAR: PASS)
+      FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+      FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+      FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  STRIPWORKER: PASS
+  COVER: PASS
+  GRASSSIDES: PASS
+  GREENGRASS: PASS
+  RWYTREES: not in the log
+  SCENERYED: FAIL  (GATE SCENERYED: FAIL (1))
+      ! 20b ...and with Metlakatla put back under 2500 ms (3619 ms, 442 plots; 3.95 s before G3081 on the flight world)
+
+2. FRAMECOST alone (--jobs=1): A (framecost_A.log) and B (framecost_B.log):
+ A:
+  A: not run yet
+ B:
+  B: not run yet
+
+3. Reds on A that band25-1's logs do not already show on B (band25-1: n4_reds_B.log = MICRO,PREMCOOK,PREMRASTER,SCENERYED on B; n3 = RWYTREES shard 0 only on B):
+
+band25-1's census (3d403f4f7 and B): in claude/ci-results-band25-1 (ci/band25-1/census_A.json, census_B.json); the game code is the same as bafc3371f's.
