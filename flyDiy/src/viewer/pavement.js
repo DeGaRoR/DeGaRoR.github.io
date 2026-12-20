@@ -93,6 +93,7 @@ const PAVEMENT = (() => {
   const CUT_LIVE = /[?&]pavcuts=live(?:&|$)/.test(CUTQ), CUT = { value: [cutOf('exit') ? 1 : 0, cutOf('lean') ? 1 : 0] };   // (the uniform's value; read by the program under ?pavcuts=live alone)
   const CUTS_GLSL = CUT_LIVE ? 'uniform vec2 uPavCut;\n#define PV_EXIT_IN 1\n#define PV_EXIT (uPavCut.x > 0.5)\n#define PV_LEAN (uPavCut.y > 0.5)'
     : '#define PV_EXIT_IN ' + CUT.value[0] + '\n#define PV_EXIT ' + !!CUT.value[0] + '\n#define PV_LEAN ' + !!CUT.value[1];
+  const HEXC = { value: /[?&]pavhexcut=0(?:&|$)/.test(CUTQ) ? 0 : 0.01 };   // HEX-CUT (pvTile): the share under which a tile corner is not read; live: PAVEMENT.hexCut(v)
   const cutsKey = () => CUT_LIVE ? ':cuts-live' : (CUT.value[0] ? ':exit' : '') + (CUT.value[1] ? ':lean' : '');
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
@@ -984,7 +985,7 @@ varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; v
   GLSL.common = `
 precision highp sampler2DArray;
 uniform highp sampler2DArray uPavA, uPavN;
-uniform float uPavOn, uPavDbg, uPavWet;
+uniform float uPavOn, uPavDbg, uPavWet, uPavHexC;
 ${CUTS_GLSL}
 uniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG, uSnow;
 uniform vec4 uLayer, uLayer2, uTile, uTile2, uHex, uMacro, uLane, uLane2, uCrack, uPatch, uMoss, uStain, uWet, uMark, uPaint0, uPaint1, uRubber, uRubber2, uRut, uRut2, uRoad, uEdge, uEdge2, uDist, uSpec, uClass, uSoft, uSoft2;
@@ -1052,14 +1053,18 @@ Smp pvTile(float layer, vec2 st, int slot) {
   vec2 r1 = pvHash2(v1), r2 = pvHash2(v2), r3 = pvHash2(v3);
   float a1 = (r1.x - 0.5) * 2.0 * gRot, a2 = (r2.x - 0.5) * 2.0 * gRot, a3 = (r3.x - 0.5) * 2.0 * gRot;
   mat2 R1 = mat2(cos(a1), sin(a1), -sin(a1), cos(a1)), R2 = mat2(cos(a2), sin(a2), -sin(a2), cos(a2)), R3 = mat2(cos(a3), sin(a3), -sin(a3), cos(a3));
-  Smp s1 = pvFetch(layer, R1 * st + r1 * 7.3, vec2(cos(a1), sin(a1)), slot);
-  Smp s2v = pvFetch(layer, R2 * st + r2 * 7.3, vec2(cos(a2), sin(a2)), slot);
-  Smp s3 = pvFetch(layer, R3 * st + r3 * 7.3, vec2(cos(a3), sin(a3)), slot);
+  Smp s1, s2v, s3; s1.c = vec4(0.0); s1.n = vec4(0.0); s2v = s1; s3 = s1;
   // Mikkelsen's contrast ramp for every set - the weights sharpened and renormalised, no height
   // selection: a height blend picks the highest of the three samples and that favours the intact,
   // lighter aggregate over the pits, so the near composite ran 17-29 % brighter than the texture's
   // own mean (what the far tier is); the ramp has no such bias, and no cell border becomes a seam
   vec3 hw = pow(w, vec3(3.0)) / max(dot(pow(w, vec3(3.0)), vec3(1.0)), 1e-5);
+  // HEX-CUT (the user, 20 Dec: '30 FPS comfortable at home'): a corner worth under uPavHexC of the mix (1 %) is not read - half the surface has
+  // one. Taken off all three and the rest made whole again, so it leaves at 0 and no line is drawn where it does. 0 = the three, always
+  hw = max(hw - uPavHexC, vec3(0.0)); hw /= max(hw.x + hw.y + hw.z, 1e-5);
+  if (hw.x > 0.0) s1 = pvFetch(layer, R1 * st + r1 * 7.3, vec2(cos(a1), sin(a1)), slot);
+  if (hw.y > 0.0) s2v = pvFetch(layer, R2 * st + r2 * 7.3, vec2(cos(a2), sin(a2)), slot);
+  if (hw.z > 0.0) s3 = pvFetch(layer, R3 * st + r3 * 7.3, vec2(cos(a3), sin(a3)), slot);
   Smp o; o.c = s1.c * hw.x + s2v.c * hw.y + s3.c * hw.z; o.n = s1.n * hw.x + s2v.n * hw.y + s3.n * hw.z;
   // the far tier's plain fetch comes in over a band, not at one distance (G662: a hard step at 900 m swept
   // down the runway as the camera moved)
@@ -2583,7 +2588,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const L = SHARED;
     const m = pavMat(THREE);
     m.name = 'pavement';
-    m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
+    m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
     m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
@@ -2816,7 +2821,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (let i = 0; i < NMARK; i++) { const r = marks.rects[i]; mR.push(new THREE.Vector4(r ? r[0] : 0, r ? r[1] : 0, r ? r[2] : 0, r ? r[3] : 0)); mK.push(new THREE.Vector4(r ? r[4] : 0, r ? r[5] : 0, r ? r[6] : 0, r ? r[7] : 0)); }
     const sg = [], sk = [];
     for (let i = 0; i < NSEG; i++) { const s = marks.segs[i]; sg.push(new THREE.Vector4(s ? s[0] : 0, s ? s[1] : 0, s ? s[2] : 0, s ? s[3] : 0)); sk.push(new THREE.Vector4(s ? s[4] : 0, s ? s[5] : 0, 0, 0)); }
-    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
+    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
       uLayer: v4(), uLayer2: v4(), uTile: v4(), uTile2: v4(), uClass: v4(), uHex: v4(), uMacro: v4(), uLane: v4(), uLane2: v4(), uCrack: v4(), uPatch: v4(),
       uMoss: v4(), uStain: v4(), uWet: v4(), uMark: v4(), uPaint0: { value: new THREE.Vector4(0.62, 0.60, 0.55, 1) }, uPaint1: { value: new THREE.Vector4(0.70, 0.54, 0.14, 1) },
       uRubber: v4(), uRubber2: v4(), uRut: v4(), uRut2: v4(), uRoad: v4(), uEdge: v4(), uEdge2: v4(), uDist: v4(), uSpec: v4(), uSoft: v4(), uSoft2: v4(),
@@ -3128,8 +3133,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // stood as the pavement mesh's own child: taken away with it, freed with its geometry. renderOrder -0.9: after what stands
   // in front of the ground (-1), before the ground (-0.4 .. -0.1, render_world ORDER_NOTE)
   function underStand(THREE, mesh, G) {
-    if (!G) return null;
-    if (!UNDER.mat) UNDER.mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'pavement / runways and aprons / depth under them' }, colorWrite: false });   // pre-ok: colorWrite false, depth only
+    if (!G || typeof MATLIB === 'undefined') return null;   // (a bench without the material library: no depth copy, the picture is the same)
+    if (!UNDER.mat) UNDER.mat = MATLIB.make(THREE, 'basic', { colorWrite: false }, 'pavement / runways and aprons / depth under them');   // pre-ok: colorWrite false, depth only
     const m = new THREE.Mesh(G, UNDER.mat); m.name = 'pavement:under'; m.renderOrder = -0.9; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; m.visible = UNDER.on; m.raycast = () => {};
     m.userData.paveUnder = true; mesh.add(m); UNDER.meshes.add(m); UNDER.tris += G.index.count / 3;
     mesh.geometry.addEventListener('dispose', () => { if (UNDER.meshes.delete(m)) { UNDER.tris -= G.index.count / 3; G.dispose(); } if (m.parent) m.parent.remove(m); });
@@ -3226,7 +3231,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (on) ROADLOD.dist = D;
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
-  const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
+  const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
     UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
