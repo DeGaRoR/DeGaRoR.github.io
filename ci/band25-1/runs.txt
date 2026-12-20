@@ -2,3 +2,4 @@ step1|A|exit 1|node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAXI
 step2|A|exit 1|node tools/run_gates.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,COVER,GRASSSIDES,GREENGRASS,RWYTREES
 step3|A|exit 1|node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMISES,PREMRASTER,PREMCOOK,CITYCOOK,MAPBAKE,LOOKS,RWYLIGHTS,STRIPGROUND,MICRO,SCENERYED
 n1_newA|A|exit 1|node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMISES,PREMRASTER,PREMCOOK,CITYCOOK,MAPBAKE,LOOKS,LAKEBED,RWYLIGHTS,STRIPGROUND,MICRO,SCENERYED
+n2_stripinc_newA|A|exit 0|node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC

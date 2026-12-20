@@ -1,1 +1,15 @@
 ===== 2026-12-20T08:44:40Z START (A flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC
+=== STRIPINC ===
+GATE STRIPINC - build b0bc40ada619; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 8524 ms; the full repaint 45843 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 11019 ms; the full repaint 43742 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   413.2 s
+total            413.2 s
+
+BATTERY: PASS
+===== 2026-12-20T08:51:33Z EXIT 0
