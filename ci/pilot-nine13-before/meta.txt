@@ -8,3 +8,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: git show e28de0b1a:flyDiy/tools/flight_core.js > /tmp/core_before.js && PILOT_CORE=/tmp/core_before.js node --max-old-space-size=4096 flyDiy/tools/_ninestrips_check.js
 out: claude/ci-results-pilot-nine13-before (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 1
+end: 2026-12-20T09:13:24Z
