@@ -96,6 +96,7 @@
         { v: 'near', label: 'impostors', why: 'the full tree to 10 m, its light rung to 30 m, pictures of trees beyond - in flight nearly every tree is a picture (2 triangles), which is what buys the density' },
         { v: 'minimum', label: 'close trees', why: 'the full tree to 30 m, its light rung to 60 m, pictures beyond: the trees by the aeroplane whole, the rest pictures - the cheaper step toward near trees' },
         { v: 'mid',  label: 'near trees', why: 'the full tree to 50 m, its light rung to 120 m, pictures beyond: the trees round the aeroplane and a close camera are whole trees, the stands you fly over pictures' },
+        { v: 'mid80', label: 'near trees, light edge', why: 'the full tree to 50 m, its light rung to 80 m, its half-foliage rung to 120 m, pictures beyond: as near trees, for fewer triangles in a forest' },
         { v: 'far',  label: 'real trees', why: 'real trees to 270 m (the bands before 2026-09-21); the frame is 1.3-2x dearer in a dense stand' } ] },
     { k: 'shadows', label: 'shadows', steps: [
         { v: 'off',   label: 'off', why: 'no shadow at all' },
@@ -257,7 +258,7 @@
         { v: 'auto', label: 'auto', why: 'the forest detail edges come in only where the trees around you would go past the budget (a dense forest edge, a wide screen); everywhere else the forest detail row is drawn as set' },
         { v: 'off', label: 'off', why: 'the forest detail row is drawn as set everywhere, however many trees stand near you (a dense forest edge on the far row can cost the frame several times over)' } ] },
     { k: 'cover', label: 'ground cover', steps: [
-        { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
+        { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm; the bigger rocks to 800 m, the grass to 100 m' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
         { v: 'off',  label: 'off', why: 'no ground cover (the ground and the forest as they are)' } ] },
     // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE, so I can
@@ -316,15 +317,24 @@
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // CABIN-FAR (WS-299, the user 15 Dec: "it gets a graphics option"): cabin_far.js, live, no reload; ?cabinfar= a rig over the row
+    { k: 'cabinOut', label: 'cabin from outside', free: true, def: 'simple', steps: [
+        { v: 'simple', label: 'simple', why: 'outside the cockpit view the instruments are one picture on the dash, the seats are simpler and only the stick or yoke, the pedals and the throttle move' },
+        { v: 'full', label: 'full', why: 'the whole cabin, every instrument, switch and lever, from outside too' } ] },
     // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
     // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
     // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
     // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
     // the preset's own on potato / laptop; the player's pick always wins
+    // FAR-TREES-2K (the user, 20 Dec, sizes switched live in one page: "double looks best, add it to the menu, and make it default from current
+    // onwards"): 1536 and 2048, auto = 2048 on current / gamer / ultra. Measured at 5120 x 1440 on the 3080: no GPU or CPU time (the mips are the
+    // same), memory 2 arrays x 34 sheets on gamer: 1024 0.38 GB, 1536 0.86 GB, 2048 1.52 GB
     { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
-        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
-        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
-        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
+        { v: 'auto', label: 'auto', why: '2048 px cards from current up, 1024 on retro; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards: ~1.1 GB less graphics memory than 2048, the nearest pictures blockier - RELOADS the page' },
+        { v: '1536', label: '1536', why: 'between the two: ~0.5 GB more graphics memory than 1024 - RELOADS the page' },
+        { v: '2048', label: '2048', why: 'the sharpest far trees: ~1.1 GB more graphics memory than 1024, the same speed - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: the least graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -380,6 +390,11 @@
         // "If it ever gets good enough, it becomes default again"
         { v: 'auto',     label: 'auto', why: 'the reflection over the water, captured every frame; it switches off over land and fades out from 500 to 900 m up (the default on gamer and ultra)' },
         { v: 'live',     label: 'on', why: 'the reflection captured every frame wherever you are - never switched by the game (a second scene draw at 0.4 of the frame each way)' } ] },
+    // LAKE-REACH (the user, 20 Dec, of the lake's mirror gone by 105 m from its shore instead of 150: "105 m ok for now. Have an option in the UI"):
+    // how far from a lake's shore its mirror is still captured (water.js MIR.lakeIn); live, the sea's and the bays' own law untouched
+    { k: 'lakeReach', label: 'lake reflections', free: true, def: 'near', steps: [
+        { v: 'near', label: 'near', why: 'the shore and the trees reflected in a lake until 105 m from it, then the sky alone (the default: a pond far behind you costs nothing)' },
+        { v: 'far',  label: 'far', why: 'until 150 m from the lake: a second, smaller picture of the world is drawn for longer as you fly away from it' } ] },
     // (NO-SKY, the user 12 Dec: the 'lighting' row - sunset / afternoon, the alps bench's sky - RETIRED: "very old sandbox,
     //  to be properly retired"; an island boots in its own rig, anywhere else the world's golden hour)
     // THE COLOUR ROWS (W0.5a, the user: "can we play with that with sliders?").
@@ -413,19 +428,19 @@
   ];
   const TONE = { aces: 'ACESFilmicToneMapping', agx: 'AgXToneMapping', neutral: 'NeutralToneMapping',
                  reinhard: 'ReinhardToneMapping', cineon: 'CineonToneMapping', linear: 'LinearToneMapping' };
-  const BANDS = { near: [10, 30, 30], minimum: [30, 60, 60], mid: [50, 120, 120], far: [60, 270, 270] };   // 2026-09-21 impostor-first: L0 to 10 m, L1 to 30 m, pictures beyond; 'far' is W0c.32's near (L1 to 270)
+  const BANDS = { near: [10, 30, 30], minimum: [30, 60, 60], mid: [50, 120, 120], mid80: [50, 80, 120], far: [60, 270, 270] };   // (mid80: the user 20 Dec, live on Gamer - the half-foliage rung back from 80 m; Gamer's, 'mid' stays Retro's and Current's)   // 2026-09-21 impostor-first: L0 to 10 m, L1 to 30 m, pictures beyond; 'far' is W0c.32's near (L1 to 270)
   // THE DITHER WINDOW PER STEP (G1110): the metres about each edge where both representations are drawn through
   // complementary screen-door stipples. 30 m about a 30 m edge (the impostor-first bands) stippled every tree from
   // 15 to 45 m - and the L0/L1 window (-5..25 m) overlapped it: the "dotted transition sprite" the user saw in almost
   // every view. 12 m keeps the seam (the partition refreshes every window/3 m, render_world lodMove) and shows it
   // only on the trees that really stand at an edge.
-  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };
+  const FADE = { near: 12, minimum: 15, mid: 12, mid80: 12, far: 30 };
   // TREE-CAP (A0 15 Dec, the user's 5K log): the most triangles each near rung may carry around the eye - L0, L1, and the
   // last rung before the impostors - past which render_world pulls that rung's edge in (TREE_LOD.cap; 0 = no cap). The
   // rows' edges stay the most a tree gets. 'far' at a forest-edge strip (-1614, -7910), density 128, node census: 18.3 M
   // dealt -> 8.2 M, the edges 60/270/270 -> 60/147/193 (never under the 'mid' row's 50/120/120 there); 'mid' only bites
   // past its own worst seen (HOME taxi at density 160: 1.82 / 2.66 M); near / minimum: none
-  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
+  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], mid80: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
   const SHADOWS = { off: { on: false, map: 1024, far: false }, near: { on: true, map: 2048, far: false, world: false },   // near: map 2048 = the craft's 1024 (G655)
                     full: { on: true, map: 2048, far: true }, ultra: { on: true, map: 4096, far: true } };
 
@@ -474,7 +489,7 @@
     //  terrain type near you, the bog's ponds drawn since WS-364, the full shadows kept; the ground's relief is not drawn. 3080, 5K, Plateau Wild Strip's
     //  approach at 60 m: 25.2 ms a frame against lean's 31.1)
     // (high again - the user, 19 Dec: "gamer goes to high": +4.3 ms of card at 1440p on a 3080 over medium, three places at home)
-    gamer:   Object.assign({ ground: 'far1',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    gamer:   Object.assign({ ground: 'far1',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid80',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -533,9 +548,9 @@
     // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
     // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
     retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
-    gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
-    ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256, shedGlass: false },   // (impTile 256: FAR-TREES-2K, the user 20 Dec)
+    gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
+    ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
   };
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
@@ -562,7 +577,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 19, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 20, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (20: VEG-FAR, gamer's tree edges; 17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -652,6 +667,8 @@
       }
       // pv 18 -> 19 (the user, 19 Dec: "gamer goes to high"): a player ON gamer had medium as the default, not a pick - takes high once
       if (v && !(v.pv >= 19)) { if (v.preset === 'gamer') v.ground = PRESETS.gamer.ground; v.pv = 19; }
+      // pv 19 -> 20 (VEG-FAR, the user 20 Dec): a player ON gamer had 'near trees' as the default, not a pick - takes its lighter edge once
+      if (v && !(v.pv >= 20)) { if (v.preset === 'gamer') v.bands = PRESETS.gamer.bands; v.pv = 20; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -718,6 +735,8 @@
     const gb = cardGB(), ft = S.farTrees || 'auto';
     if (gb > 0 && gb <= 3) b.card = gb;
     if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '2048') b.impTile = 256;
+    else if (ft === '1536') b.impTile = 192;
     else if (ft === '1024') b.impTile = 128;
     else if (ft === '512') b.impTile = 64;
     b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
@@ -758,6 +777,7 @@
   const LAWN_OF = { ultra: 'D', gamer: 'off', current: 'off', retro: 'off', potato: 'off', laptop: 'off' };
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
+    if (W.CABIN_FAR) W.CABIN_FAR.S.mode = S.cabinOut === 'full' ? 'full' : 'simple';   // CABIN-FAR: read each frame
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
     if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
     if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.evenWait === 'function' && applied.evenwait !== S.evenwait) { if (S.evenwait === 'on' || applied.evenwait !== undefined) W.FLYDIY_PACE.evenWait(S.evenwait === 'on'); applied.evenwait = S.evenwait; }   // EVEN-WAIT: an untouched 'off' leaves ?evenwait=1 alone
@@ -891,6 +911,7 @@
     if (W.GUARDRAIL && applied.rails !== S.rails) { W.GUARDRAIL.setOn(S.rails !== 'off'); applied.rails = S.rails; }
     if (W.POWERLINE && applied.poles !== S.poles) { W.POWERLINE.setOn(S.poles !== 'off'); applied.poles = S.poles; }
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
+    if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
     if (AA && AA.setLinear && applied.compositing !== S.compositing) {
@@ -998,10 +1019,10 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
-    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
+    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
@@ -1267,13 +1288,13 @@
   const SCREEN = [
     // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options in the graphics menu"): 'Ground & forest' had grown to 24
     // rows, so it is four pages of nine rows at most; GATE GFX holds the count
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut'] },
     { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps'] },
     { k: 'trees',   label: 'Trees', rows: ['density', 'bands', 'treecap', 'farTrees', 'canopy', 'sway'] },
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
     { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
-    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
+    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },

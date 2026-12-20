@@ -768,6 +768,24 @@ async function checkGPU() {
     let v3 = null; try { v3 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s2', { plain: true }); }
     catch (e) { verdict(false, 'v2 stage 2: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
     if (v0 && v3) checkV2(v3, v0, false, 2); }
+  // FAR-LIGHT + SET-SKIP (the user, 20 Dec: '30 FPS comfortable at home'): the 'high' step's far pixels by the v2 text inside the splat's own program
+  console.log('3c. THE FAR GROUND IN THE LIGHT TEXT (splat_ground.js farCommon / farMap), AND THE SETS THAT CANNOT SHOW');
+  try {
+    const on = spliceOf(G, splatSrc, G.RECIPE.library, '', { farLight: true }), off = spliceOf(G, splatSrc, G.RECIPE.library, '?farlight=0', { farLight: true }), dry = spliceOf(G, splatSrc, G.RECIPE.library, '');
+    verdict(on.api.farLight() && /^:farl/.test(on.api.stripKey()) && !off.api.farLight() && !/farl/.test(off.api.stripKey()) && !dry.api.farLight(), 'far light: on for the row that asks one far set inside its own fade, keyed :farl; ?farlight=0 and every other row: the splat as it was');
+    on.api.blend(3, 1, 100, 400); const hi = [on.api.farLight(), on.api.farLightAt()]; on.api.blend(3, 3, 0, 0); const full = on.api.farLight(); on.api.blend(3, 3, 100, 400); const med = on.api.farLight(); on.api.blend(1, 1, 100, 400); const ln = on.api.farLight(); on.api.blend(3, 1, 100, 400);
+    verdict(hi[0] && hi[1] === 400 && !full && !med && !ln && on.api.farLight(), 'far light: high (3 sets near, 1 far, 100-400 m) draws it from the fade\'s end (400 m); highest, medium\'s blend and lean never do');
+    const text = on.glslCommon + on.farCommon, decl = [], fns = [];
+    for (const m of text.matchAll(/^\s*uniform\s+(?:highp\s+|mediump\s+)?\w+\s+([^;]+);/gm)) for (const nm of m[1].split(',')) decl.push(nm.trim().replace(/\[.*$/, ''));
+    for (const m of text.matchAll(/^\s*(?:void|int|float|bool|vec[234]|Smp)\s+(\w+)\(([^)]*)\)\s*\{/gm)) fns.push(m[1] + '(' + m[2].split(',').map(q => q.trim().split(/\s+/).slice(0, -1).join(' ')).join(',') + ')');
+    const twice = L => L.filter((x, i) => L.indexOf(x) !== i), miss = decl.filter(n => !(n in on.uniforms));
+    verdict(decl.length > 40 && !twice(decl).length && !twice(fns).length && !miss.length, 'far light: one program - no uniform and no function declared twice, every uniform in the ground\'s one object (' + decl.length + ' uniforms, ' + fns.length + ' functions' + (twice(decl).length ? ', twice: ' + twice(decl).join(' ') : '') + (twice(fns).length ? ', twice: ' + twice(fns).join(' ') : '') + (miss.length ? ', missing ' + miss.join(' ') : '') + ')');
+    verdict(/if \(distance\(vWPi, cameraPosition\) >= uV2F\) \{[\s\S]*v2Ground\([\s\S]*gSN = vec3\(0\.0\); gSRough = [\s\S]*\} else \{[\s\S]*sSplat\(/.test(on.farMap) && !/v2Ground/.test(on.glslMap), 'far light: past the line v2Ground and no relief, inside it the splat whole');
+    const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
+    verdict(/FARL = !!\(SP && !V2T && !full && /.test(rw) && /FARL \? SP\.farCommon : ''/.test(rw) && /FARL \? SP\.farMap : V2T \? SP\.v2Map : SP\.glslMap/.test(rw), 'render_world splices it, never in an inspection program');
+    const K = on.uniforms.uSSkip.value, depth = on.uniforms.uSHex.value.x;
+    verdict(K >= 0.8 && K <= 1 && depth <= 0.05 && /a\.c = vec4\(0\.0, 0\.0, 0\.0, -9\.0\)/.test(on.glslCommon) && (on.glslCommon.match(/\.(?:x|y|z) > top\)/g) || []).length === 3, 'set skip: a set is left out only past ' + K + ' of the mask\'s lead (>= 0.8: the sets\' heights would have to differ by more; blend depth ' + depth + ')');
+  } catch (e) { verdict(false, 'far light: ' + e.message); }
   if (process.argv.includes('--gpu')) { console.log('4. --gpu: the census and the fxc probe (Chrome)'); await checkGPU(); }
   else console.log('4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)');
   console.log(`GATE SPLAT: ${fails ? 'FAIL' : 'PASS'}`);
