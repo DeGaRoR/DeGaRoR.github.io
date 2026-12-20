@@ -1,0 +1,40 @@
+################ s1_same_marks ################
+start 2026-12-20T02:43:49Z
+cmd: git rev-parse HEAD; node --max-old-space-size=6144 flyDiy/tools/_same_marks.js; echo "same_marks exit $?"
+end 2026-12-20T02:47:48Z rc=0
+
+3f7b643ee148b58466fde053938373ca3b70a0e8
+SAME look 1 mt_strip far 0fcf8a372da7fcb1 cells 1614 marks 59946
+TIME look 1 mt_strip far 0.94 ms
+SAME look 1 mt_strip ring 66c6ef311989dcb4 cells 283 marks 6224
+TIME look 1 mt_strip ring 1.53 ms
+SAME look 1 tw_ski far f6d7d480e4957b4e cells 994 marks 42669
+TIME look 1 tw_ski far 1.00 ms
+SAME look 1 tw_ski ring fa5074dc700d9774 cells 738 marks 29056
+TIME look 1 tw_ski ring 1.64 ms
+SAME look 1 nv_strip far da2c7f0c48c8a182 cells 118 marks 2554
+TIME look 1 nv_strip far 0.69 ms
+SAME look 1 nv_strip ring 43e8564642b46046 cells 30 marks 344
+TIME look 1 nv_strip ring 1.03 ms
+SAME look 1 HOME far 63b4a9ac8e0ba1f0 cells 0 marks 0
+TIME look 1 HOME far 0.00 ms
+SAME look 1 HOME ring 9d7d61d657f299b8 cells 0 marks 0
+TIME look 1 HOME ring 0.00 ms
+SAME look 0 mt_strip far a2d206071182e06a cells 1630 marks 55485
+TIME look 0 mt_strip far 0.83 ms
+SAME look 0 mt_strip ring e1f595b34bc2f60c cells 291 marks 19497
+TIME look 0 mt_strip ring 1.60 ms
+SAME look 0 tw_ski far 9be9aa9ca40f329f cells 995 marks 38552
+TIME look 0 tw_ski far 0.93 ms
+SAME look 0 tw_ski ring 04ce7286cc09487c cells 740 marks 88680
+TIME look 0 tw_ski ring 1.94 ms
+SAME look 0 nv_strip far 767b9e24709e3b03 cells 118 marks 7679
+TIME look 0 nv_strip far 0.98 ms
+SAME look 0 nv_strip ring 28e6ce8dc6c1bc57 cells 30 marks 914
+TIME look 0 nv_strip ring 1.10 ms
+SAME look 0 HOME far a587211598054ee1 cells 1 marks 2
+TIME look 0 HOME far 0.58 ms
+SAME look 0 HOME ring 9d7d61d657f299b8 cells 0 marks 0
+TIME look 0 HOME ring 0.00 ms
+same_marks exit 0
+

@@ -1,0 +1,12 @@
+job: rg-same-b
+sha: 3f7b643ee148b58466fde053938373ca3b70a0e8 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[s1_same_marks]
+start 2026-12-20T02:43:49Z
+cmd: git rev-parse HEAD; node --max-old-space-size=6144 flyDiy/tools/_same_marks.js; echo "same_marks exit $?"
+end 2026-12-20T02:47:48Z rc=0
+
+[build]
+no build (none run, none committed)
