@@ -3,3 +3,4 @@ line2|exit 1|2026-12-20T14:06:12Z
 line2b|exit 0|2026-12-20T14:26:08Z
 line3|exit 1|2026-12-20T14:31:44Z
 line3_json|exit 1|2026-12-20T14:37:18Z
+line4_base|exit 1|2026-12-20T14:46:46Z

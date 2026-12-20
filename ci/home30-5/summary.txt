@@ -20,20 +20,20 @@ ONE ROW PER GATE (home30-5 | base, where the base ran):
   PATCHFAR       PASS
   PAVEMENT       PASS
   STRIPINC       PASS
-  PATCHWORKER    FAIL  (GATE PATCHWORKER: FAIL)   | base: -
+  PATCHWORKER    FAIL  (GATE PATCHWORKER: FAIL)   | base: PASS
       FAIL the inline child: exit null
   PREMISES       PASS
   ROADLOD        PASS
   GROUNDLIB      PASS
   WORLDRENDER    PASS
   PROGRAMS       PASS
-  SHADOWSKY      FAIL  (GATE SHADOWSKY: FAIL (1))   | base: -
+  SHADOWSKY      FAIL  (GATE SHADOWSKY: FAIL (1))   | base: PASS
       FAIL 4 water: the capture has a guard band; a turn re-captures only near its edge
   GFX            PASS
   COMMITHYGIENE  PASS
   UISMOKE        PASS
   ASSETS         PASS
-  TERRAINMATCH   FAIL  (GATE TERRAINMATCH: FAIL)   | base: -
+  TERRAINMATCH   FAIL  (GATE TERRAINMATCH: FAIL)   | base: FAIL
       FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
       FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
       FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
@@ -70,10 +70,12 @@ ONE ROW PER GATE (home30-5 | base, where the base ran):
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 THE BASE (c2410f7ff), the gates red in 2 or 3: its rows, and the FAIL rows of home30-5 the base does not have (by name: the text before "  (", " — " or "  [", numbers as #):
-  PATCHWORKER: not run on the base yet
-  SHADOWSKY: not run on the base yet
-  TERRAINMATCH: not run on the base yet
+  PATCHWORKER: home30-5 FAIL, base PASS (GATE PATCHWORKER: PASS); rows on both 0
+    NOT ON THE BASE  FAIL the inline child: exit null
+  SHADOWSKY: home30-5 FAIL, base PASS (GATE SHADOWSKY: PASS); rows on both 0
+    NOT ON THE BASE  FAIL 4 water: the capture has a guard band; a turn re-captures only near its edge
+  TERRAINMATCH: home30-5 FAIL, base FAIL (GATE TERRAINMATCH: FAIL); rows on both 15
   FRAMECOST: home30-5 FAIL, base FAIL (GATE FRAMECOST: FAIL (16)); rows on both 16
-  rows: on both 16 / home30-5 only (the base does not have them) 0 / base only 0
+  rows: on both 31 / home30-5 only (the base does not have them) 2 / base only 0
 
 FRAMECOST, EVERY COUNTER: framecost_counters.txt (1792 rows: views per frame, boot steps, draws by family)
