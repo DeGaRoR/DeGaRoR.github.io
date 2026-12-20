@@ -1,0 +1,8 @@
+job: a0-cand1-3
+ref: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c
+sha: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c
+start: 2026-12-20T02:40:56Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/cand3.sh
+out: claude/ci-results-a0-cand1-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
