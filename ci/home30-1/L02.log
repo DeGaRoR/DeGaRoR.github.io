@@ -584,3 +584,18 @@ GATE PROGRAMS
   ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
 GATE PROGRAMS: PASS
 [run_gates] 23/40 jobs done · running COVERGROW 12 s, COVERBLOCKS 7 s
+[run_gates] 23/40 jobs done · running COVERGROW 42 s, COVERBLOCKS 37 s
+[run_gates] 23/40 jobs done · running COVERGROW 72 s, COVERBLOCKS 67 s
+[run_gates] 23/40 jobs done · running COVERGROW 102 s, COVERBLOCKS 97 s
+[run_gates] 23/40 jobs done · running COVERGROW 132 s, COVERBLOCKS 127 s
+[run_gates] 23/40 jobs done · running COVERGROW 162 s, COVERBLOCKS 157 s
+[run_gates] 23/40 jobs done · running COVERGROW 192 s, COVERBLOCKS 187 s
+=== COVERGROW ===
+GATE COVERGROW
+  ok   25 m/s: the field's planting does run late here  (712 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+GATE COVERGROW: PASS
+[run_gates] 26/40 jobs done · running COVERBLOCKS 217 s, GREENGRASS 10 s
