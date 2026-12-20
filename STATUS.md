@@ -1,5 +1,5 @@
-2026-12-20T02:26:47Z
-RUNNING: a0-cand1-5 since 02:26Z (RC b6bf9edd5; L01 build, L02 run_gates_long.js done; L03 ROCKDARK,CLOUDGHOST,WATER,FMIST,COVER running). NOTE: tools/_linkframe_check.js is not in b6bf9edd5, so its LINKFRAME lines (L06, L07) will be NO VERDICT unless a new ref comes. World · rocks & ground jobs go first at the next line boundary
+2026-12-20T02:27:46Z
+RUNNING: a0-cand1-5 L05 CABINFAR since 02:27Z (RC b6bf9edd5). Done: L01 build exit 0; L03 ROCKDARK, CLOUDGHOST, WATER, FMIST, COVER PASS; L04 _mist_default_check exit 1 (AssertionError), _mist_scope_check exit 0. NOTE: tools/_linkframe_check.js is not in b6bf9edd5, so L06/L07 LINKFRAME will be NO VERDICT unless a new ref comes. World · rocks & ground jobs go first at the next line boundary
 QUEUE PLACES: 1 a0-small3-2 batches b-d / 2 reds-taxi42d-1 (9dce0709b; build first, uncommitted) / 3 pilot-nine-gates (92a6d589d, claude/nine-strips) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
