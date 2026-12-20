@@ -1,6 +1,6 @@
-2026-12-20T21:31:01Z
-RUNNING: a0-cand2-5 (9e1e85e75, A0 Assist release candidate) since 18:03Z: DERIVED lines (9-11 of 12). So far: ROCKDARK PASS, CABINFAR PASS, mist default exit 1 / scope exit 0, LINKFRAME lift and main NO VERDICT (THROW: _linkframe_check.js is not in 9e1e85e75), DERIVED 10 of 42 PASS
-QUEUE PLACES: 1 a0-cand2-5 (running; then its reds on base 6167a7873) / 2 a0-cand3-5 (fcc24a5eb, A0 Assist; tree verified) / 3 pilot-nine-gates (12 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS) / 8 rg-grasslog-1 (78591a99d + parent af6a2fe50, World rocks & ground) / 9 rg-grass130-1 (7c115e1e2, World rocks & ground)
+2026-12-20T21:32:03Z
+RUNNING: a0-cand2-5 (9e1e85e75) since 18:03Z: all 12 lines done; now its red (DERIVED list:106 Spitfire WIP) once on the base 6167a7873
+QUEUE PLACES: 1 a0-cand2-5 (base part) / 2 a0-cand3-5 (fcc24a5eb, A0 Assist; tree verified) / 3 pilot-nine-gates (12 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS) / 8 rg-grasslog-1 (78591a99d + parent af6a2fe50, World rocks & ground) / 9 rg-grass130-1 (7c115e1e2, World rocks & ground)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
