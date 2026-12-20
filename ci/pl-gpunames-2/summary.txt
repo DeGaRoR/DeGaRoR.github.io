@@ -1,0 +1,23 @@
+pl-gpunames-2 (* Perf Lead): node flyDiy/tools/perf/gpu_names.js --soft --size 960x540 --q "gfx=retro&vram=3&nolimit=1" --cap 3300 --out ci/pl-gpunames-2
+exit 1
+files pushed:
+  names_where_it_stopped.json
+  names_shed.json
+  ids.txt
+
+last lines of the console log:
+      inGarage: true,
+      running: true
+    },
+    uiHolds: [],
+    visibility: 'visible',
+    rafPerS: 3,
+    rafByName: { tick: 12, loop: 4 },
+    rendererFramesPerS: 24,
+    aaRenderPerS: 4,
+    simT: -1,
+    url: 'http://localhost:35533/flyDiy/index.html?gfx=retro&vram=3&nolimit=1',
+    errors: [],
+    ageS: 102
+  }
+  ##### exit 1 (00:23:48)
