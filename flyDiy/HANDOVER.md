@@ -322861,3 +322861,20 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
+
+## TREE-WALK (World · rocks & ground, 20 Dec 2026; A0's forest-filling job, step a of three)
+- WHAT: the fill's walk (render_world.js walkRows) asks one point once. PT keeps the last point's runway clearance, ground class, height and
+  8 m slope while walk() runs (forestHere / openHere / polyGround / codeAt / subAt / the walk read them through aeroAt, groundAtPt, heightAt,
+  slopeAt; outside a walk the world is asked as before). prefOf looks a subject's row up once. The forest edge's tiles (28c_biomes edgeField)
+  stay: oldest quarter out past B.edgeCap = 2048 (~19 MB at the shipped 6 m cell; the store was emptied whole at 512, ~4.7 MB), the last tile
+  at hand. The build copies each matrix straight into its buffers (was four toArray calls).
+- PROOF: node, whole rings, every part's records hashed as doubles: HOME, Plateau and HOME with three edits (a biome code's mix swapped, a
+  'no trees' square, a vegetation polygon by the strip) identical to the bit, 1192 parts, plus 60 parts' built buffers. The walk 25-30 % shorter
+  (HOME 31.9 -> 23.8 s, Plateau 57.7 -> 40.7 s in node). The 1060's log (l2u5, 19 Dec, retro) replayed through the fill, the old code's K for
+  both: after the reveal 186 -> 169 ms of work a second, the ring done at 166 s where it was not done in the 180 s, low flight 38 -> 29 ms/s.
+- GATE TREEWALK (new): 24 parts round HOME and 18 after the same edits, as shipped against the old way (TREE_FILL.walkTest memo false, an edge
+  store of one tile); planted faults (a stale point answer, the wrong edge tile) must change the trees.
+- TRAP: _page_node's performance.now is a virtual clock (10 us a call): STAT.walkMs in a node page counts calls, not time. Time with
+  process.hrtime around the call.
+- NEXT (A0's order): b) the pace follows the frame's spare time with a floor, on top of claude/a0-cand3-src (PLANT-CALM off by default);
+  c) the long rows (rasters baked on first read) and the first build slice split. Scratch: scratchpad proof2.js, rp/ (World's replay, hooked).
