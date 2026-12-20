@@ -1,3 +1,4 @@
+rg-same-a DONE: _same_marks.js ran to the end ("same_marks exit 0", 02:39:47Z-02:43:47Z): 16 SAME and 16 TIME lines, whole output in s1_same_marks.log. Not a gate: no verdict.
 job rg-same-a @ 60b1f895a1acc37b1de080eb54a4ede524a4af66 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -47,3 +48,4 @@ the gates' own lines:
 ==== s1_same_marks ====
 (no gate sections: probe output, see the log)
 
+rg-same-a DONE
