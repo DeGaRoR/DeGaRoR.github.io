@@ -17,6 +17,7 @@ LINE 07 exit 0, 322 s | 14 GATE lines
 LINE 08/25 start 02:35:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHYSPAGES,SLOPE,PETRELTRIM,VILLAGE,INPUT,SEAPLANE,NEWPLANE-BUILDS,PILLAR,DMGWRECK,HANDLE,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
 LINE 08 exit 1, 703 s | 14 GATE lines
 LINE 09/25 start 02:47:38, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BEAMSIMD,DMGHULL,LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220
+LINE 09 exit 1, 934 s | 9 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -106,13 +107,22 @@ LINE 09/25 start 02:47:38, from flyDiy/: node tools/run_gates_long.js --no-build
   GE               PASS       line 08: GATE GE: PASS
   UISMOKE-PHONEFLY PASS       line 08: GATE UISMOKE-PHONEFLY: PASS
   UISMOKE          PASS       line 08: GATE UISMOKE: PASS
-  BEAMSIMD         RUNNING    (line 09)
-  DMGHULL          RUNNING    (line 09)
-  LIGHTWING        RUNNING    (line 09)
-  DESIGNCHECK      RUNNING    (line 09)
-  PILOT            RUNNING    (line 09)
-  ENGCONFIG        RUNNING    (line 09)
-  AFB0220          RUNNING    (line 09)
+  BEAMSIMD         PASS       line 09: GATE BEAMSIMD: PASS
+  DMGHULL          PASS       line 09: GATE DMGHULL: PASS
+  LIGHTWING        PASS       line 09: GATE LIGHTWING: PASS
+  DESIGNCHECK      FAIL       line 09: GATE DESIGNCHECK: FAIL
+        FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  PILOT            PASS       line 09: GATE PILOT: PASS (3 GATE lines, one per shard)
+  ENGCONFIG        FAIL       line 09: GATE ENGCONFIG: FAIL
+        FAIL  quad level: never wings-level on the downwind
+        FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+        FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+        FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+        FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+        FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+        FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+        FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  AFB0220          PASS       line 09: GATE AFB0220: PASS
   NIGHTEXPOSURE    NOT RUN YET (line 10)
   PAGERIG          NOT RUN YET (line 10)
   GLLOSS           NOT RUN YET (line 10)
@@ -149,4 +159,4 @@ LINE 09/25 start 02:47:38, from flyDiy/: node tools/run_gates_long.js --no-build
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 83 / FAIL 1 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 88 / FAIL 3 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
