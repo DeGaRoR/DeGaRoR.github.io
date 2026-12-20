@@ -1696,7 +1696,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           if (PV_LEAN && (v - turn < clamp(cb - 0.66, -lim, lim) - ht - 1.01 || v - turn > clamp(cb + 0.66, -lim, lim) + ht + 1.01)) continue;
           if (PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));
           float c = cb
-                  + 0.9 * (pvNoise1(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)
+                  + 0.9 * (pvNoise(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)
                   + 0.06 * (pvNoise(vec2(u / 4.0 + fk * 1.7, sd + fk + 0.25)) - 0.5);
           c = clamp(c, -lim, lim);
           c += turn;
