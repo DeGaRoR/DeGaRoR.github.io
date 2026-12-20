@@ -4,10 +4,11 @@ LINE 01/3 start 09:13:19, from flyDiy/: node tools/build.js   # FIRST: the ref i
 LINE 01 exit 0, 3 s | 0 GATE lines
 LINE 02/3 start 09:13:25, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 02 exit 0, 0 s | 0 GATE lines
+LINE 03/3 start 09:13:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOUR,ALTIPORT
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  TOUR             NOT RUN YET (line 03)
-  ALTIPORT         NOT RUN YET (line 03)
+  TOUR             RUNNING    (line 03)
+  ALTIPORT         RUNNING    (line 03)
 
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
