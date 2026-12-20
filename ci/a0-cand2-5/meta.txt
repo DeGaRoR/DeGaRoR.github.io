@@ -1,7 +1,7 @@
 job: a0-cand2-5
 sha: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
 
 [L00_head]
 start 2026-12-20T18:03:13Z
@@ -72,4 +72,9 @@ end 2026-12-20T21:31:42Z rc=0
 start 2026-12-20T21:31:45Z
 cmd: cd flyDiy && echo '## DERIVED list:106'; node --max-old-space-size=6144 tools/_derived_check.js --planes list:106; echo "## exit $?"
 end 2026-12-20T21:38:33Z rc=0
+
+[M2_base_mist]
+start 2026-12-20T21:38:36Z
+cmd: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"
+end 2026-12-20T21:38:36Z rc=0
 

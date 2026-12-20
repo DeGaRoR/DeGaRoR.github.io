@@ -1,4 +1,4 @@
-job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -103,6 +103,10 @@ the gates' own lines:
 the gates' own lines:
    GATE DERIVED: FAIL
      FAIL list:106 Spitfire (WIP)
+
+== M2_base_mist: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?" | start 2026-12-20T21:38:36Z | end 2026-12-20T21:38:36Z rc=0
+the gates' own lines:
+      NONE
 
 == head.txt:
    HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head, 2026-12-20T18:03:13Z)
@@ -228,5 +232,8 @@ counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 (no gate sections: probe output, see the log)
 
 ==== M1_base_derived106 ====
+(no gate sections: probe output, see the log)
+
+==== M2_base_mist ====
 (no gate sections: probe output, see the log)
 
