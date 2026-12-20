@@ -1,4 +1,4 @@
-a0-cand1-2: line 26/26 in 09:21:04
+DONE a0-cand1-2  PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -263,3 +263,24 @@ L26 PILOTPAGE        FAIL (4)
       FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
 
 counts so far: PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1
+
+red rows NOT in the same gate's result of reds-full (94d5db388; this worker's reds-full-2 ran the same gates), word for word:
+  FRAMECOST:
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+        FAIL cub boot/rollout:landing/three.updateMatrixWorld rose 1844 -> 11038
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+        FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11745
+  ASSETS:
+        FAIL mats: src/viewer/clouds.js has 9 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+  DMGLOOK:
+      FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.85 ms over 26 events (measure 10.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+      FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.86 ms over 7 events (measure 2.1 ms once); stations {"whole":2,"unparted":2,"station":6}
+      FAIL jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.58 ms over 4 events (measure 1.3 ms once); stations {"whole":16,"unparted":6,"station":4}
+  REALBAND:
+        FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  ROLLANIM:
+        FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+  SIMDIVERGE:
+      FAIL HELD: the last sound pose, whole: the place and every part within 5 cm, as many meshes shown - {"sound":false,"d":0,"parts":{"max":0,"name":null,"n":460,"lost":0},"shown":[156,219],"after":2}

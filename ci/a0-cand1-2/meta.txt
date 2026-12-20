@@ -5,3 +5,4 @@ start: 2026-12-20T02:38:41Z
 node: v22.23.5; nproc 4
 each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
 line 1 builds in the worktree (uncommitted, never pushed); line 2 makes tools/run_gates_long.js (never committed); both are redone on any restart
+end: 2026-12-20T09:21:07Z
