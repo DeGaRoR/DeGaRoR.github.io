@@ -1,0 +1,13 @@
+job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-cand1-5 PARTIAL (auto-pushed as each batch ends; this runner's own reading follows at the end)
+
+== L01_build: cd flyDiy && git rev-parse HEAD; node tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T02:26:19Z | end 2026-12-20T02:26:22Z rc=0
+the gates' own lines:
+      NONE
+
+==== L01_build ====
+(no gate sections: probe output, see the log)
+
