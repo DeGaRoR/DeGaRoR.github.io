@@ -2,3 +2,5 @@ build|===== build exit 0
 step2a_stills_lazair|exit 0|(repo root) bash /workspace/engunits-stills.sh /workspace/out-engunits-ab-3-b/ci/engunits-ab-3-b/stills lazair
 step2b_stills_rest|exit 0|(repo root) bash /workspace/engunits-stills.sh /workspace/out-engunits-ab-3-b/ci/engunits-ab-3-b/stills rest
 step3_gates|exit 1|(flyDiy/) node tools/run_gates.js --no-build --verbose --jobs=1 --only=COWL,ENGID,ENGDRAWN,JOIN,EDBUGS,PARTS,DESIGN,NACLAG,ENGCONFIG,FRAMES,JOINPARITY,GEOPARITY,SPECFIX,MOUNT,WINGSTRUCT,CARDS,ARCHETYPES,GARAGEBUGS,HISTORY,SAVE,BENCH,UISMOKE,PHONETAP,GARAGETAPS,GARAGEFIRST,SKINMAT,LIVERYREACH,BUILT
+step4_master|exit 1|(master flyDiy/) node tools/run_gates.js --no-build --verbose --jobs=1 --only=ARCHETYPES,ENGCONFIG,FRAMES,GARAGETAPS,JOINPARITY,PARTS,PHONETAP
+DONE
