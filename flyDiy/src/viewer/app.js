@@ -21382,7 +21382,10 @@
       const n = (def && def.params && def.params.nEngines) || 1;
       if (!sim.ctl.eng || sim.ctl.eng.length !== n)
         sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
-      const E = sim.ctl.eng;
+      // (read and written LIVE: the physics worker's snapshot may put another array there. A key's lever is the same lever: INP's)
+      const E = i => (sim.ctl.eng && sim.ctl.eng[i]) || { on: 1, thr: 1 };
+      const lever = (i, v) => { if (!Array.isArray(sim.ctl.eng)) sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
+        if (sim.ctl.eng[i]) sim.ctl.eng[i].thr = v; if (INP && i < 4 && !INP.onDevice('eng' + (i + 1))) INP.setAxis('eng' + (i + 1), v); };
       const sides = (def && def.params && def.params.engines) || [];
       for (let i = 0; i < n; i++) {
         const side = (sides[i] && sides[i].side) || 0;
@@ -21395,11 +21398,11 @@
         // switch (the user: "the option for cutting engines is actually the key
         // on the dashboard, so it can disappear from the left menu"); a cut
         // engine still reads as such in the thrust line below
-        const lv = flRange(body, 'lever', 0, 100, 5, () => E[i].thr * 100,
-                v => { E[i].thr = v / 100; }, v => v.toFixed(0) + ' %');
+        const lv = flRange(body, 'lever', 0, 100, 5, () => E(i).thr * 100,
+                v => lever(i, v / 100), v => v.toFixed(0) + ' %');
         // G200: a lever bound to a controller has ONE writer, and it is not
         // this slider — it goes grey and says whose it is
-        if (INP && INP.isBound('eng' + (i + 1))) {
+        if (INP && i < 4 && INP.onDevice('eng' + (i + 1))) {
           lv.classList.add('off');
           const ri = lv.querySelector('input'); if (ri) ri.disabled = true;
           lv.title = 'bound to a controller — see controls';
@@ -21410,7 +21413,7 @@
         live.appendChild(v);
       }
       flPills(body, [{ label: 'sync levers', value: 1 }], () => false,
-              () => { for (const e of E) { e.on = 1; e.thr = 1; } flRender(); });
+              () => { for (let i = 0; i < n; i++) { lever(i, 1); if (sim.ctl.eng[i]) sim.ctl.eng[i].on = 1; } flRender(); });
       flNote(body, 'The levers scale the pilot’s own throttle: the pilot keeps ' +
                    'one throttle and does not know you touched these — cut one ' +
                    'engine of a pair and the good one carries the yaw. Restart ' +
@@ -23113,6 +23116,7 @@
     window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); restartFlight(); }, before: 'contracts' });   // WS-087
     if (window.DRIVE) window.DRIVE.menu();   // TOW-LAUNCH: the menu's Drive row
     window.FLYDIY_MENU.add({ k: 'camera', label: 'Camera', when: () => !inGarage, page: pg(['camera']), before: 'graphics' });
+    window.FLYDIY_MENU.add({ k: 'engines', label: 'Engines', when: () => !inGarage && !!(def && def.params && def.params.nEngines > 1), page: pg(['engines']), before: 'graphics' });   // ENGUNITS E2: a lever per engine, in the player's own menu
     window.FLYDIY_MENU.add({ k: 'display', label: 'Display', when: () => !inGarage, page: pg(['instruments', 'map', 'trace', 'screen']), before: 'graphics' });
     window.FLYDIY_MENU.add({ k: 'log', label: 'Export my log', sec: '', when: () => !!(window.FLIGHT_REC && window.FLIGHT_REC.save),
       act: () => { try { window.FLIGHT_REC.save(); } catch (e) { console.warn('flyDiy: the log -', e && e.message); } }, before: 'main' });
@@ -24036,6 +24040,10 @@
     // toggle says so, a press gives it back
     // (after a hand-back the takeover is re-armed only once the controls have been let go - a key or a stick still held
     // as the aeroplane is handed back does not take it again: GATE UISMOKE's toe brake, released after setManual(false))
+    // ENGUNITS E2: AN ENGINE'S OWN LEVER UNDER A HAND - the aeroplane gets its levers (they are null, every engine on the main
+    // throttle, until then: only the menu's engines page made them, so the keys did nothing before it was opened once)
+    if (INP && INP.engTouched && manual && !inGarage && sim && def && def.params.nEngines > 1 && INP.engTouched() && !Array.isArray(sim.ctl.eng))
+      sim.ctl.eng = Array.from({ length: def.params.nEngines }, () => ({ on: 1, thr: 1 }));
     if (INP && INP.flown) {
       if (!INP.flown()) apTakeArmed = true;
       else if (!manual && apTakeArmed && !inGarage && started && FL.ready) setManual(true, 'takeover');
