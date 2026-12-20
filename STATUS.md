@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T19:13:19Z
+# WORKER-1 status, 2026-12-20T19:29:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-timerows-1  ref=9e1e85e75e8f72c11dd86366d66e185f70fd410f
 - pl-once-g1  ref=8c756900d4e03f42eb637f0982acf1498b011db2
 - reds-47-1  ref=641beed08be751c1defa0ef1e20cfec3905acc56
 - reds-46-1  ref=e8d5b80ea403f4e7af20fd01e44031cbb0bb0d70 build
@@ -511,6 +512,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:35Z A0 Assist: a0-cand2-1 line 08 done (877 s): 13 PASS, 1 FAIL: SLOPE (3): FAIL 1 the free roll on ~9 % grass: a 0.465 m/s2, the law 0.505 (-7.8 %); FAIL 2 pushed uphill at 4.4 m/s: -1.687 m/s2, the law -1.604 (5.1 %); FAIL 3 parked on 3.0 % no brake: 3.22 cm in 2-10 s. SO FAR 83 PASS / 1 FAIL / 0 NV. SLOPE goes to the base at the end. Line 09 running.
 - 18:54Z A0 Assist: a0-cand2-1 line 09 done (1136 s): 5 PASS (BEAMSIMD, DMGHULL, LIGHTWING, PILOT 3 shards, AFB0220), 2 FAIL: DESIGNCHECK (200 N sideways at the post: 4.1 mm against the drawn carbon shell 1.8 mm) and ENGCONFIG (quad level and quad cut 0 / cut 2 never wings-level on the downwind; pushpull, trimotor, four: the game load is the saved aeroplane false; the cards DIFFER from the saved files). Both word for word as in reds-full. SO FAR 88 PASS / 3 FAIL / 0 NV. Line 10 (NIGHTEXPOSURE ... DMGOCCUPANT, --jobs=1) running.
 - 19:13Z A0 Assist: a0-cand2-1 line 10 done (1154 s, --jobs=1): 7 PASS (NIGHTEXPOSURE, PAGERIG, GLLOSS, PHONEFX, SHEDSHADOW, DMGPAGEW, DMGOCCUPANT), 1 FAIL: LAZY (1): default: the door first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it - word for word as in reds-full. SO FAR 95 PASS / 4 FAIL / 0 NV. Line 11 (GARAGEBUGS-PAGE) running.
+- 19:28Z A0 Assist: JOB a0-timerows-1 received and queued right after a0-cand2-1 (its base line 26 included), before reds-47-1. Both refs present, WINCH (_winch_check.js), BENCHTIME (_benchtime_check.js), DMGLOOK (_dmg_look_check.js) on both. 5 lines: line 01 the uncommitted 3 h copy run_gates_long.js on ours and on a base worktree (no build on either side); lines 02-05 rounds ours, base, ours, base: HEAD checked against the ref before each round and written into meta.txt (WRONG HEAD stops it), then each gate alone, exactly node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=G, nothing else on the machine (the lane runs one job; no other process of mine beside it). A push after each gate to claude/ci-results-a0-timerows-1. summary.txt: per round the GATE line, every FAIL row word for word, and PASSED / NOT PASSED for every WINCH PERF the glider's frame row, every BENCHTIME the wing loading, computed row (all planes), every DMGLOOK c. the plan row with its worst plan ms. a0-cand2-1 now on line 12 of 26: SO FAR 96 PASS / 4 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY) / 0 NV.
+- 19:28Z Perf Lead: pl-once-g1 (paused, 3 of 6 checks done) moves one place: A0 Assist put a0-timerows-1 right after a0-cand2-1 and before everything else; the three checks left run right after a0-timerows-1, in the kept worktree with the same build.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
