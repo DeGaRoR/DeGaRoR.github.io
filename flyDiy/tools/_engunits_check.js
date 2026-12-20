@@ -19,9 +19,9 @@
 //   4 NEVER WRITTEN: no code writes a cage's engUnits (a static scan), and no card's spec carries one
 //   5 THE OFFICIAL CARDS, A/B (the user's condition, ~1-3 min): every official plane (builds/lists/official_planes.json)
 //     and a set of engine layouts on the Cessna floats (every engMount and its variants) through THE GAME'S LOAD CHAIN
-//     (_load_build.js) with this tree's layers, against the same with E0's three layers (_cage_cowl.js, _cage_eng.js,
-//     _cage_parts.js) read at the BASE (master before E0, c1d0e0def; --base= to move it, with a written reason, when
-//     a later change to those three files lands): the spec the game flies is byte-identical, every card. The errors
+//     (_load_build.js) with this tree's layers, against the same with the layers the units changed (_cage_cowl.js,
+//     _cage_eng.js, _cage_parts.js, and since E1 _cage_gen.js and _cowl_gen.js) read at the BASE (master before E0,
+//     c1d0e0def; --base= to move it, with a written reason, when a later change to those files lands): the spec the game flies is byte-identical, every card. The errors
 //     may differ only by the two reasons E0 fixed. --no-ab skips it (a dev loop; the battery never passes it).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
@@ -29,7 +29,9 @@ const { execFileSync } = require('child_process');
 const T = __dirname, ROOT = path.join(T, '..'), REPO = path.join(ROOT, '..');
 const VERBOSE = process.argv.includes('--verbose'), NO_AB = process.argv.includes('--no-ab');
 const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0def').slice(7);
-const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_cage_parts.js'];
+// (E1 added the last two: it changed the sheet's spec door and the cowl's generator as well. The join and the core are not
+// read through the override: their A/B is two whole trees, ENGUNITS E1 in HANDOVER.md)
+const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_eng_mesh.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
 // --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
 if (process.argv.includes('--worker')) {
   const job = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -185,6 +187,68 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   check(!hits.length, '4 no code writes a cage\'s engUnits in E0 (static scan of tools, src/viewer, src/core)', hits.slice(0, 3).join(' | '));
 }
 
+// ---- 4b (E1) a unit's own cowl: flat eu2_* keys, absent = Engine 1's ---------------------------------------------------
+{
+  const G = require(path.join(T, '_cage_gen.js')), LOOK = PT.unitLook();
+  const P0 = { engOn: 1, engMount: 4, cowlOn: 1, fitNose: 1, cw_cowlLen: 0.6, cw_aftW: 0.4, engY: 0.1 };
+  check(LOOK.length > 100 && LOOK.includes('cowlOn') && LOOK.includes('cw_cowlLen') && !LOOK.includes('engY') && !LOOK.includes('cw_propD'),
+    "4b a unit's look is the cowl part's rows, not the engine's nor the propeller's (" + LOOK.length + ' rows)');
+  check(PT.unitP(P0, 1) === P0 && PT.unitP(P0, 0) === P0 && !PT.unitOwns(P0, 1), '4b with no own look a unit reads P itself');
+  const P = Object.assign({}, P0); PT.unitOwn(P, 1, true);
+  const Q = PT.unitP(P, 1);
+  check(PT.unitOwns(P, 1) && LOOK.every(k => Q[k] === P0[k]) && Q.engY === 0.1, '4b "its own" starts at what Engine 1 wears, row for row');
+  P.eu2_cw_cowlLen = 0.3; P.cw_aftW = 0.9; P.cw_waistF = 0.2;
+  const Q2 = PT.unitP(P, 1);
+  check(Q2.cw_cowlLen === 0.3 && P.cw_cowlLen === 0.6 && Q2.cw_aftW === 0.4 && Q2.cw_waistF === undefined,
+    '4b its rows move alone, and stay when Engine 1\'s move (a row Engine 1 did not state too)');
+  const back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
+  const Q3 = PT.unitP(back, 1);
+  check(PT.unitOwns(back, 1) && LOOK.every(k => Q3[k] === Q2[k]), '4b saved and loaded: the same rows (the absent ones absent)',
+    LOOK.filter(k => Q3[k] !== Q2[k]).slice(0, 5).join(' '));
+  { const w = { kind: 'pylonWing' }, n = { kind: 'nose' }, go = (Q, u, k) => Object.assign({}, Q, PT.wearWrites(Q, u, k, { cw_lidLen: 0.05 }));
+    const all = ['none', 'cowl', 'closed', 'open'], Q0 = { cowlOn: 1, cw_aftMode: 0, cw_lidLen: 0.2 };
+    check(all.every(a => all.every(b => PT.wearKind(go(go(Q0, w, a), w, b), w) === b)), '4b what it wears: every choice reads back as itself, from every other');
+    check(go(Q0, w, 'closed').cw_lidLen === 0.05 && go(Object.assign(go(Q0, w, 'closed'), { cw_lidLen: 0.3 }), w, 'open').cw_lidLen === 0.3,
+      '4b a nacelle starts from the pod shape, and opening it keeps the shape the player gave it');
+    check(PT.wearKind(go(Q0, n, 'cowl'), n) === 'cowl' && PT.wearKind(Object.assign({}, Q0, { cw_aftMode: 1 }), n) === 'cowl', '4b on the body there is a cowl or none'); }
+  PT.unitOwn(P, 1, false);
+  check(!Object.keys(P).some(k => PT.UNIT_KEY_RE.test(k)), '4b "the same as Engine 1" leaves no key behind');
+  const plain = G.cageToSpec(Object.assign(G.cageDefaults ? G.cageDefaults() : {}, P0));
+  check(!Object.keys(plain).some(k => PT.UNIT_KEY_RE.test(k)), '4b a build whose units share the cowl saves no unit key');
+}
+
+// ---- 4c (E1) ...and as the game builds it: a push-pull through the load chain (one build each, cached by content) --------
+{
+  const probe = path.join(os.tmpdir(), 'engunits_probe_' + process.pid + '.js'), was = process.env.FLYDIY_JOIN_PROBE;
+  fs.writeFileSync(probe, `var B=new THREE.Box3(),s=window.CAGE_COWL_SHELLS||[];window.__scene.updateMatrixWorld(true);
+    return {eng:((window.CAGE_ENG||{}).units||[]).length,S:s.map(function(c){B.setFromObject(c);var r=function(v){return Math.round(v*1e4)/1e4};return {name:c.name,at:[B.min.x,B.min.y,B.min.z,B.max.x,B.max.y,B.max.z].map(r)}})};`);
+  process.env.FLYDIY_JOIN_PROBE = probe;
+  const LB = require(path.join(T, '_load_build.js'));
+  const go = rows => {
+    const j = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'test_copies', 'build_v10_engcfg_pushpull_2026-10-22.json'), 'utf8')), sp = j.spec || j;   // (the push-pull starter: twin booms, so the rear engine has its bulkhead)
+    sp.cage = Object.assign({}, sp.cage, { engMount: 4, cowlOn: 1 }, rows);
+    try { const r = LB.loadBuild(j); return { S: (r.probe || {}).S || [], eng: (r.probe || {}).eng, c: r.spec.cooling || {}, err: (r.errors || []).join(' | ') }; } catch (e) { return { S: [], c: {}, err: String(e.message || e).slice(0, 200) }; }
+  };
+  const same = go({}), short = go({ eu2_own: 1, eu2_fitNose: 0, eu2_cw_cowlLen: 0.35 }), none = go({ eu2_own: 1, eu2_cowlOn: 0 }),
+        alone = go({ cowlOn: 0, eu2_own: 1, eu2_cowlOn: 1 }), bare = go({ cowlOn: 0 });
+  const u = (r, i) => ((r.c.units || [])[i] || {}), at = (r, i) => JSON.stringify((r.S[i] || {}).at), say = r => r.S.map(x => (x.name || 'shared') + ' ' + x.at).join(' ; ') + ' / ' + JSON.stringify(r.c.units) + ' ' + r.err;
+  check([same, short, none, alone, bare].every(r => !/not drawn/.test(r.err) && r.eng === 2), '4c every one of them has both its engines drawn', [same, short, none, alone, bare].map(r => r.eng + ' ' + r.err).join(' | '));
+  check(same.S.length === 2 && !same.S.some(x => x.name) && !u(same, 1).own, '4c one cowl for both engines: two shells, neither its own', say(same));
+  check(short.S.length === 2 && short.S[1].name === 'edCowlU1' && at(short, 0) === at(same, 0) && at(short, 1) !== at(same, 1) && !!u(short, 1).own,
+    '4c Engine 2 in its own cowl: its shell changes, Engine 1\'s does not move, its openings are its own', say(short));
+  check(none.S.length === 1 && at(none, 0) === at(same, 0) && u(none, 1).bare === 1 && !u(none, 0).bare, '4c Engine 2 bare beside a cowled Engine 1', say(none));
+  check(alone.S.length === 1 && alone.S[0].name === 'edCowlU1' && u(alone, 0).bare === 1 && !!u(alone, 1).own, '4c Engine 2 cowled beside a bare Engine 1', say(alone));
+  check(bare.S.length === 0 && !bare.c.units, '4c neither: no shell', say(bare));
+  const CO = require(path.join(T, 'flight_core.js')).genCoolOpen;
+  if (check(typeof CO === 'function', '4c the core says which way an engine is cooled (genCoolOpen)')) {
+    const E = { engines: [{}, {}], engAt: [{ mount: 'nose' }, { mount: 'pusher', pushes: true }], cage: { cowlOn: 0 },
+                cooling: { face: 0, scoop: 0, exit: 0, gills: 0, nacInlet: 0, headsOut: 0.1, headsAll: 0.1, units: [{ bare: 1 }, { own: { face: 0.02, exit: 0.03 } }] } };
+    check(CO(E, 0).kind === 'bare' && CO(E, 1).kind !== 'bare' && CO(E, 1).inA > 0, '4c ...and cools the cowled one through its own openings', CO(E, 0).kind + ' ' + CO(E, 1).kind);
+  }
+  if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
+  try { fs.unlinkSync(probe); } catch (e) {}
+}
+
 // ---- 5 the official cards, A/B ------------------------------------------------------------------------------------
 (async () => {
 if (NO_AB) console.log('SKIP 5 the official cards A/B (--no-ab)');
@@ -209,7 +273,7 @@ else {
     sp.cage = Object.assign({}, sp.cage, cage);
     return j;
   })() }));
-  // the base copies of E0's three layers
+  // the base copies of the layers the units changed
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engunits_base_'));
   let baseOk = true;
   for (const f of E0_LAYERS) {

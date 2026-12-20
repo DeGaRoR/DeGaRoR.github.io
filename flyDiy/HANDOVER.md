@@ -322781,3 +322781,15 @@ The user, 20 Dec, judging live on A0's test page (3080, Gamer, midday) with slid
 - A trap: KIND_MASTER.flower (light 0.18) is never applied at start, only when its dial moves; the flowers are their pictures as they are, and that is what was judged.
 - GATE COVER 21 and 22 (new), 8f, 8n, 8o re-pinned to the picks.
 - Not judged: dawn, night, rain, the phone, levels under Gamer, where the field ends against the far ground. Not measured on this build: frame time; whether the rocks' ring keeps up above about 65 m/s.
+
+## ENGUNITS E1 + E1m: EACH ENGINE ITS OWN COWL, AND THE ENGINES BOLTED WHERE THEY ARE DRAWN (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3, but hold 2b and 4" and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working."
+
+- E1: an engine after the first can wear its own cowl or nacelle (Engine 2's panel, "what it wears"): none, a cowl, a closed nacelle, an open one. Flat rows eu<n>_<row>; none of them = Engine 1's cowl, as before. Cooling reads each engine's own openings (62_gen_aero genCoolOpen). Two engines in line on a pylon share one joined nacelle.
+- E1m: the frame hangs an engine where its mount is DRAWN. engines[].mountX (a pylon on the fuselage, the rear stubs): the braces go to the rings round the drawn feet. A wing engine's bolts sit on the spar; a wing engine more than 15 mm ahead of its spar is joined to it by short tubes.
+- New GATE MOUNTMATCH (tools/_mountmatch_check.js): the drawn mount against the frame's nodes. ENGUNITS 4b and 4c: own cowls saved, loaded and built.
+- AGAINST MASTER 87f68efbb (WORKER-5, claude/ci-results-engunits-ab-3-a): the spec, the frame, the cooling and the drawn meshes of all 36 official planes are identical. Of the 13 engine layouts, 11 are; the pylon on the fuselage and the rear stubs change, which is E1m (no official plane has either).
+- THE LAZAIR (the user, 20 Dec: yes to the tubes): its engines stand 36 mm ahead of the wing spar, and its card now draws the short tubes between them (cage.engSparMount 1, off by default). Only the picture changes: mass 275.83 kg, the engines' places and a 60 s flight are the same numbers with and without.
+- GATES: WORKER-4 (claude/ci-results-engunits-ab-3-b, before the Lazair's row) ran 28 card gates: 21 PASS, 7 red with the same 23 FAIL rows as master 87f68efbb, none of them ours (PARTS ENGCONFIG FRAMES JOINPARITY ARCHETYPES GARAGETAPS; PHONETAP needs a real graphics card). On the final sources: see the ready's message.
+- NEXT: E2, "Add engine" (claude/engunits-e2), then the rear engine's own cowl for an in-line pair, then E3, the levers.

@@ -450,6 +450,9 @@ function cageJoinSpec(P, M, T) {
         ...(mk === 'wing' && Math.round(+P.engNacOver || 0) === 2 ? { pylonAt: 'body' } : {}),
         // HULL-B17: the pylon on the fuselage behind the cabin (engPylonAt 1) - absent on the wing
         ...(mk === 'wingTop' && Math.round(+P.engPylonAt || 0) === 1 ? { pylonAt: 'roof' } : {}),
+        // ENGUNITS E1m: where that pylon, or the rear stub, is DRAWN on the body (the engine layer's mountZ): the frame braces
+        // the engine to the rings round it. Measured like x; absent on every other mount
+        ...(EU[i] && isFinite(EU[i].mountX) && ((mk === 'wingTop' && Math.round(+P.engPylonAt || 0) === 1) || (mk === 'wing' && Math.round(+P.engNacOver || 0) === 2)) ? { mountX: EU[i].mountX } : {}),
         // HULL-B52: the roof pylon's feet that far forward of the engine (m; the frame stands it on the rings there)
         ...(mk === 'wingTop' && Math.round(+P.engPylonAt || 0) === 1 && +P.engPylonFwd ? { pylonFwd: Math.max(-0.6, Math.min(0.8, +P.engPylonFwd)) } : {}),
         sense: mk === 'wing' && Math.round(P.engRotate || 0)
@@ -826,7 +829,9 @@ function cageJoinSpec(P, M, T) {
     if (co && typeof co === 'object')
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
-                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
+                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0,
+                         ...(u.bare ? { bare: 1 } : u.own ? { own: { face: +u.own.face || 0, scoop: +u.own.scoop || 0, scoopAlt: +u.own.scoopAlt || 0, scoopRev: u.own.scoopRev ? 1 : 0,
+                           nacInlet: +u.own.nacInlet || 0, exit: +u.own.exit || 0, gills: +u.own.gills || 0 } } : {}) })) : null }, heads);   // (ENGUNITS E1)
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
   }
@@ -1868,7 +1873,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         const CE = window.CAGE_ENG;
         if (CE && Array.isArray(CE.units) && CE.units.length) {
           M.engUnits = CE.units.map(u =>
-            ({ x: zFw - u.at[2], y: u.at[1] - yD, z: u.at[0] }));
+            (Object.assign({ x: zFw - u.at[2], y: u.at[1] - yD, z: u.at[0] }, isFinite(u.mountZ) && u.mountZ !== null ? { mountX: zFw - u.mountZ } : {})));
           // G477: the propeller's clearance, said where every other fit is
           // (measured now, after every layer: the wing's skin and the aft
           // skin are final here)
