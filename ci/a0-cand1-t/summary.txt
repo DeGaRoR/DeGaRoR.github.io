@@ -12,6 +12,8 @@ a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing else on
 ##### run 5 c DMGLOOK exit 0 (08:53:03)
 ##### run 6 m DMGLOOK (87f68efbb): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGLOOK (08:53:05)
 ##### run 6 m DMGLOOK exit 1 (08:54:30)
+##### run 7 c DMGLOOK (b6bf9edd5): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGLOOK (08:54:32)
+##### run 7 c DMGLOOK exit 1 (08:55:44)
 
 --- run 1: SCENERYED on c: GATE SCENERYED: FAIL (1)
     row 20 'with the town': with the town 3098 ms (limit 2500 ms)
@@ -26,5 +28,8 @@ a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing else on
 --- run 6: DMGLOOK on m: GATE DMGLOOK: FAIL
     worst plan: worst plan 4.26 ms;worst plan 0.19 ms;worst plan 0.08 ms;worst plan 0.76 ms;worst plan 0.23 ms;worst plan 0.13 ms;worst plan 0.83 ms;worst plan 0.15 ms;worst plan 0.08 ms
     FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.26 ms over 26 events (measure 3.0 ms once); stations {"whole":3,"unparted":6,"station":57}
+--- run 7: DMGLOOK on c: GATE DMGLOOK: FAIL
+    worst plan: worst plan 1.04 ms;worst plan 3.69 ms;worst plan 0.38 ms;worst plan 0.91 ms;worst plan 0.22 ms;worst plan 0.19 ms;worst plan 1.01 ms;worst plan 0.15 ms;worst plan 0.17 ms
+    FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.69 ms over 7 events (measure 2.0 ms once); stations {"whole":2,"unparted":2,"station":6}
 
 OOM kills (dmesg): 0
