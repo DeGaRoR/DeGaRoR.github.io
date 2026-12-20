@@ -1,7 +1,7 @@
 job: engunits-e2-3
 sha: 8bc80ca5476d2c00f2f7a74254c356350f01e098 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [l0_build]
 start 2026-12-20T06:40:35Z
