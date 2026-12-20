@@ -322827,5 +322827,11 @@ HOME30 (claude/home30-7), the user: "30 FPS comfortable at home". 3080, Gamer, 5
 - Times, measured on the claude/live-look-1 builds and NOT on this tree: late frames over 40 ms in taxi, take-off and climb from HOME, the Cub 13.1 to 3.3 %, the Cessna 4.6 to 2.6 %. STRIP-REACH at Plateau, lock off: 1.2 ms of 28.4 (spread 0.35).
 - NOT tested: this tree on a card, hotfix 208 and home30 together, GTX 1060 and 1660 Ti, the phone, Retro's look.
 
-Hotfix 208's entry says 435 gates pass on b6bf9edd5; it was 436 (EDBUGS counted).
+Hotfix 208's entry says 435 gates pass on b6bf9edd5; it was 436 (EDBUGS counted). It also says nothing red on the release alone is left unexplained: wrong. SKINMAT was red on 208 alone. The whole set ran on b6bf9edd5, before the held-pose commit 02da6b561 pushed a line out of that check's reach, and SKINMAT was not run again. The game's order is right; REDS-48 below repairs the check. Lesson: whatever joins after the whole set needs every gate that READS the changed files, or the whole set again.
 
+## REDS-48: GATE SKINMAT reads the order of the bake and the pose, not a distance (20 Dec 2026, REDS, for A0)
+
+- SKINMAT went red on hotfix 208 (6167a7873): "the flown model never bakes its rest place before its first flight pose". The order in the game is right. The check wanted `restBake()` within 300 characters of poseModel's head, and POSE-HOLD's two lines (02da6b561, the simple cabin holds with the held pose) pushed it further.
+- tools/test_skinmat.js now RUNS app.js's own poseModel and craftInWorld on stand-ins, up to the first thing that happens to the flown model: its rest place baked, or anything of it written. The bake must come first in the first flight frame and under the roll-out's screen; a held frame (a solver that broke down) touches nothing.
+- The reader proves itself in every run: in the garage, and with the bake taken out, it must see the pose's first write.
+- Planted in app.js, each red: the bake after the matrix write, no bake, a write before the bake, the bake in the garage only, the held frame's return gone, craftInWorld posing first. 900 more characters and a plain line before the bake: green. ~3 s as before. Nothing of the game changed.

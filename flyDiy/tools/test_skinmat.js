@@ -1180,9 +1180,41 @@ if (process.argv.includes('--selftest')) {
         'rest: the rest place is baked in buildModel again - every garage change pays a copy of every skin vertex');
   check(/function restBake\(\) \{\s*if \(!model \|\| model\.restBaked \|\| !model\.grp\) return;\s*model\.restBaked = true;\s*if \(window\.AEROSKIN && window\.AEROSKIN\.aeroRestBake\) window\.AEROSKIN\.aeroRestBake\(THREE, model\.grp\);/.test(APP),
         'rest: the bake is not once per model (model.restBaked)');
-  check(/function poseModel\(catchUp\) \{[\s\S]{0,300}if \(!inGarage && !model\.restBaked\) restBake\(\);/.test(APP) &&
-        /model\.grp\.visible = true; restBake\(\); if \(!craftGrpVis\[1\]/.test(APP),
-        'rest: the flown model never bakes its rest place before its first flight pose (poseModel head, craftInWorld under the screen)');
+  // THE BAKE COMES BEFORE THE FIRST POSE WRITE - the ORDER, run (REDS, 20 Dec 2026, for A0; was "restBake within 300 characters of
+  // poseModel's head", which POSE-HOLD's two lines pushed out of reach with the order still right). app.js's own functions run on
+  // stand-ins until the first thing that happens to the flown model: its rest place baked, or anything of it written
+  {
+    const fnSrc = name => { const i = APP.indexOf('\n  function ' + name + '('), j = APP.indexOf('\n  }\n', i); return i < 0 || j < 0 ? null : APP.slice(i, j + 4); };
+    const STOP = {};
+    const first = (call, o) => {                       // -> 'bake' | 'write <what>' | 'pose' | 'none' (it came back) | 'threw ...'
+      let ev = 'none', left = 2e5; const hit = e => { ev = e; throw STOP; }, tick = () => { if (--left < 0) throw new Error('no end'); };
+      // anything the functions read that is not the model: callable, readable, 0 as a number, four long as a list
+      const any = new Proxy(function () {}, { get: (_, k) => { tick(); return k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? function* () { for (let q = 0; q < 4; q++) yield 0; } : any; },
+        set: () => true, has: () => true, apply: () => { tick(); return any; }, construct: () => any });
+      // the model: a set, or a call that is not a plain read, is a write
+      const wr = path => new Proxy(function () {}, { get: (_, k) => k === Symbol.toPrimitive ? () => 0 : wr(path + '.' + String(k)), set: (_, k) => hit('write ' + path + '.' + String(k)),
+        apply: () => /\.(get\w*|traverse\w*|clone|is\w+)$/.test(path) ? any : hit('write ' + path + '()') });
+      const own = Object.assign({ gen: true, grp: wr('model.grp') }, o.model);
+      const model = new Proxy(own, { set: (t, k, v) => { if (k === 'restBaked') { t[k] = v; return true; } return hit('write model.' + String(k)); } });
+      const V = Object.assign({ model, skinMode: 0, inGarage: false, poseHeld: false, POSE_MAX: 1e7, poseLast: {}, THREE: any, craftAway: 0, craftHome: null, craftGrpVis: null,
+        sim: new Proxy({ p: o.p || [0, 1, 2], t: 1, cgVel: () => [30, 0, 0] }, { get: (t, k) => k in t ? t[k] : any }),
+        window: { AEROSKIN: { aeroRestBake: () => hit('bake') } } }, o.scope);
+      const S = new Proxy(V, { has: (_, k) => typeof k === 'string' && !(k in globalThis) || k in V, get: (t, k) => {
+        if (k === Symbol.unscopables) return undefined; if (k in t) return t[k];
+        const src = o.cut && k === call ? o.cut(fnSrc(k)) : fnSrc(k); return (t[k] = src ? new Function('S', 'with (S) { ' + src + '\nreturn ' + k + '; }')(S) : any); } });
+      try { S[call](...(o.args || [])); } catch (e) { if (e !== STOP) ev = 'threw ' + (e && e.message); }
+      return ev;
+    };
+    const fly = first('poseModel', {});
+    check(fly === 'bake', 'rest: the flown model is written before its rest place is baked (poseModel, the first flight frame)', fly);
+    const held = first('poseModel', { p: [0, NaN, 2] });
+    check(held === 'none', 'rest: a held frame (the solver broke down) touches the flown model', held);
+    const lent = { visible: false }, world = first('craftInWorld', { args: [() => {}], model: { grp: lent }, scope: { inGarage: true, WF: {}, gfLive: () => false, poseModel: () => { throw new Error('posed first'); } } });
+    check(world === 'bake' && lent.visible === true, 'rest: the craft is posed in the world, under the roll-out\'s screen, before its rest place is baked (craftInWorld)', world);
+    // ...and the reader is not blind: in the garage nothing is baked and the pose's first write is seen; nor with the bake taken out of the flight frame
+    const shed = first('poseModel', { scope: { inGarage: true } }), none = first('poseModel', { cut: t => t.replace(/restBake\(\)/g, '0') });
+    check(/^write model\.grp/.test(shed) && /^write model\.grp/.test(none), 'rest: the order\'s reader does not see a pose write (garage / no bake)', shed + ' / ' + none);
+  }
   {
     // run, not pattern-matched: the bake copies the built place with w 2, only on an aeroskin mesh, once
     const attr = (array, itemSize) => ({ array, itemSize, count: array.length / itemSize });
