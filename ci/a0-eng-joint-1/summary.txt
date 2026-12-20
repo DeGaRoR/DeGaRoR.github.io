@@ -115,26 +115,6 @@ ROUNDTRIP      | FAIL (5)                                 | FAIL (5)
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 == every FAIL row word for word, b:
---- ENGUNITS: NO VERDICT (SKIP: no section)
---- ENGN: NO VERDICT (SKIP: no section)
---- MOUNTMATCH: NO VERDICT (SKIP: no section)
---- COWL: NO VERDICT (SKIP: no section)
---- JOIN: NO VERDICT (SKIP: no section)
---- ENGDRAWN: NO VERDICT (SKIP: no section)
---- ENGID: NO VERDICT (SKIP: no section)
---- EDBUGS: NO VERDICT (SKIP: no section)
---- MOUNT: NO VERDICT (SKIP: no section)
---- COOL: NO VERDICT (SKIP: no section)
---- SAVE: NO VERDICT (SKIP: no section)
---- SPECFIX: NO VERDICT (SKIP: no section)
---- BOOT: NO VERDICT (SKIP: no section)
---- PARTS: NO VERDICT (SKIP: no section)
---- SCENES: NO VERDICT (SKIP: no section)
---- GFX: NO VERDICT (SKIP: no section)
---- INPUT: NO VERDICT (SKIP: no section)
---- PLANELISTS: NO VERDICT (SKIP: no section)
---- LIVERYREACH: NO VERDICT (SKIP: no section)
---- FRAMES: NO VERDICT (SKIP: no section)
 --- ENGCONFIG: FAIL
     FAIL  quad level: never wings-level on the downwind
     FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
@@ -144,10 +124,6 @@ ROUNDTRIP      | FAIL (5)                                 | FAIL (5)
     FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
   FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
---- REALBAND: NO VERDICT (SKIP: no section)
---- PLANEFICHE: NO VERDICT (SKIP: no section)
---- AUDIOENG: NO VERDICT (SKIP: no section)
---- ROLLANIM: NO VERDICT (SKIP: no section)
 --- CABINFAR: FAIL (1)
   FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1095.00 / 1095.00 shadow 428.00 / 428.00 redraws {} / {}
 --- JOINPARITY: 3 FAIL
@@ -155,14 +131,6 @@ ROUNDTRIP      | FAIL (5)                                 | FAIL (5)
   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
---- IMPSHARE: NO VERDICT (SKIP: no section)
---- UISMOKE: NO VERDICT (SKIP: no section)
---- UISMOKE-PHONE: NO VERDICT (SKIP: no section)
---- SIMDIVERGE: NO VERDICT (SKIP: no section)
---- BENCH: NO VERDICT (SKIP: no section)
---- AIDS: NO VERDICT (SKIP: no section)
---- GARAGEBUGS: NO VERDICT (SKIP: no section)
---- GARAGETAPS: NO VERDICT (SKIP: no section)
 --- FRAMECOST: FAIL (16)
     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
