@@ -1,0 +1,14 @@
+job rg-veg-5 @ 913f9f24d60370012ab6884b9b4ccad52bbac7f1 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rg-veg-5 PARTIAL. ref 913f9f24d60370012ab6884b9b4ccad52bbac7f1. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd: node flyDiy/tools/run_gates.js --only=COVER --jobs=1 --verbose (--verbose added for the gate's whole log; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). Run at a0-low-1's line boundary, nothing beside it.
+build: , build exit 1 (start 2026-12-20T03:31:56Z, end 2026-12-20T03:31:56Z rc=0); not committed.
+
+== s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:31:56Z | end 2026-12-20T03:31:56Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+

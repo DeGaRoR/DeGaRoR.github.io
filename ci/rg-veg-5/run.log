@@ -1,0 +1,43 @@
+################ s0_build ################
+start 2026-12-20T03:31:56Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-20T03:31:56Z rc=0
+
+913f9f24d60370012ab6884b9b4ccad52bbac7f1
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.23.5
+build exit 1
+D  .claude/launch.json
+D  .claude/settings.json
+D  .claude/skills/workbench-box/SKILL.md
+D  .claude/skills/workbench-commit/SKILL.md
+D  .claude/skills/workbench-gates/SKILL.md
+D  .claude/skills/workbench-page-rig/SKILL.md
+D  .claude/skills/workbench-phone/SKILL.md
+D  .claude/skills/workbench-quick-render/SKILL.md
+D  .gitattributes
+D  .github/workflows/pages-restart.yml
+D  .github/workflows/pages.yml
+D  .gitignore
+D  .nojekyll
+D  ArduinoSketches/IoTproject/IoTproject.ino
+D  ArduinoSketches/IoTproject_v2/IoTproject_v2.ino
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_BusIO_Register.cpp
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_BusIO_Register.h
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_GenericDevice.cpp
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_GenericDevice.h
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_I2CDevice.cpp
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_I2CDevice.h
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_I2CRegister.h
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_SPIDevice.cpp
+D  ArduinoSketches/libraries/Adafruit_BusIO/Adafruit_SPIDevice.h
+D  ArduinoSketches/libraries/Adafruit_BusIO/CMakeLists.txt
+D  ArduinoSketches/libraries/Adafruit_BusIO/LICENSE
+D  ArduinoSketches/libraries/Adafruit_BusIO/README.md
+D  ArduinoSketches/libraries/Adafruit_BusIO/component.mk
+D  ArduinoSketches/libraries/Adafruit_BusIO/examples/genericdevice_uartregtest/genericdevice_uartregtest.ino
+D  ArduinoSketches/libraries/Adafruit_BusIO/examples/genericdevice_uarttest/genericdevice_uarttest.ino
+
