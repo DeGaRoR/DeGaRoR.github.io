@@ -1,0 +1,1606 @@
+a0-tf-1: every numeric counter of every view (per frame medians) and boot step, m (master) against r, from census_m.json / census_r.json (each written by the gate itself with --json, in a second run of FRAMECOST per side: framecost_json_m.log, framecost_json_r.log); UP = r above m
+build   counter                                                              m              r
+cub     craftsh/draws                                                                  94             94
+cub     craftsh/draws.fold                                                              4              4
+cub     craftsh/draws.own                                                              90             90
+cub     craftsh/owner.aircraft / instrument panel / gauge faces                         -              2
+cub     craftsh/owner.aircraft / instrument panel / label tapes                         2              -
+cub     craftsh/owner.aircraft / lights / reflector cup and socket                      2              2
+cub     craftsh/owner.aircraft / model / body groups                                    2              2
+cub     craftsh/owner.aircraft / skin / cabin liner (fabric)                            2              2
+cub     craftsh/owner.aircraft / skin / structure (fabric) + scuff                     18             18
+cub     craftsh/owner.aircraft / skin / surface (bareAlu) + scuff                      16             16
+cub     craftsh/owner.aircraft / skin / surface (rubber) + scuff                        6              6
+cub     craftsh/owner.aircraft / skin / surface (steelTube) + scuff                    40             40
+cub     craftsh/owner.aircraft / skin / surface (trim) + scuff                          2              2
+cub     craftsh/owner.shadow fold                                                       4              4
+cub     craftsh/pass.sunNear:0                                                         47             47
+cub     craftsh/pass.sunNear:1                                                         47             47
+cub     stand/bytes.bufferSubData                                                   15296          15296
+cub     stand/bytes.texSubImage2D                                                   61356          72828  UP
+cub     stand/bytes.uniforms                                                       399954         336566
+cub     stand/cb.onAfterRender                                                          2              2
+cub     stand/cb.onBeforeRender                                                         4              4
+cub     stand/draws.main                                                             1030            985
+cub     stand/draws.other                                                              17             17
+cub     stand/draws.total                                                            1070           1048
+cub     stand/gl.bindBuffer                                                            13             13
+cub     stand/gl.bindFramebuffer                                                       27             28  UP
+cub     stand/gl.bindTexture                                                          718            686
+cub     stand/gl.bindVertexArray                                                     1055           1033
+cub     stand/gl.blitFramebuffer                                                        1              1
+cub     stand/gl.bufferSubData                                                         13             13
+cub     stand/gl.calls                                                               8814         8086.5
+cub     stand/gl.generateMipmap                                                         1              1
+cub     stand/gl.texSubImage2D                                                         47             48  UP
+cub     stand/gl.uniform1f                                                          498.5            435
+cub     stand/gl.uniform1fv                                                            24             24
+cub     stand/gl.uniform1i                                                              2              2
+cub     stand/gl.uniform1iv                                                             6              6
+cub     stand/gl.uniform2f                                                            144            104
+cub     stand/gl.uniform3f                                                          261.5          235.5
+cub     stand/gl.uniform3fv                                                             2              -
+cub     stand/gl.uniform4f                                                            190            133
+cub     stand/gl.uniform4fv                                                          2236           1835
+cub     stand/gl.uniformMatrix3fv                                                     116            106
+cub     stand/gl.uniformMatrix4fv                                                    1040          960.5
+cub     stand/gl.useProgram                                                         169.5            171  UP
+cub     stand/grow.texSubImage2D                                                 14319872       15940432  UP
+cub     stand/programs                                                               98.5            100  UP
+cub     stand/three.frustumTests                                                     1382           1395  UP
+cub     stand/three.renders                                                            18             18
+cub     stand/three.updateMatrix                                                     4105           4008
+cub     stand/three.updateMatrixWorld                                             10419.5          10013
+cub     stand/tris.main                                                          18937518       18776468
+cub     stand/tris.other                                                               34             34
+cub     stand/world.terrainH                                                        135.5            135
+cub     taxi/bytes.bufferSubData                                                    15296          15296
+cub     taxi/bytes.texSubImage2D                                                    80524          87192  UP
+cub     taxi/bytes.uniforms                                                        433108         370056
+cub     taxi/cb.onAfterRender                                                           2              2
+cub     taxi/cb.onBeforeRender                                                          4              4
+cub     taxi/draws.main                                                              1097           1045
+cub     taxi/draws.other                                                               16             16
+cub     taxi/draws.total                                                             1135           1083
+cub     taxi/gl.bindBuffer                                                             13             13
+cub     taxi/gl.bindFramebuffer                                                        25             25
+cub     taxi/gl.bindTexture                                                           870            845
+cub     taxi/gl.bindVertexArray                                                      1125           1072
+cub     taxi/gl.blitFramebuffer                                                         1              1
+cub     taxi/gl.bufferSubData                                                          13             13
+cub     taxi/gl.calls                                                                9708           8914
+cub     taxi/gl.generateMipmap                                                          1              1
+cub     taxi/gl.texSubImage2D                                                          54             54
+cub     taxi/gl.uniform1f                                                             630            569
+cub     taxi/gl.uniform1fv                                                             24             24
+cub     taxi/gl.uniform1i                                                               4              4
+cub     taxi/gl.uniform1iv                                                              6              6
+cub     taxi/gl.uniform2f                                                             201            161
+cub     taxi/gl.uniform3f                                                             159            133
+cub     taxi/gl.uniform3fv                                                              2              -
+cub     taxi/gl.uniform4f                                                             190            133
+cub     taxi/gl.uniform4fv                                                           2344           1955
+cub     taxi/gl.uniformMatrix3fv                                                      306            296
+cub     taxi/gl.uniformMatrix4fv                                                     1209           1106
+cub     taxi/gl.useProgram                                                          167.5          175.5  UP
+cub     taxi/grow.texSubImage2D                                                  43830420       54137288  UP
+cub     taxi/programs                                                                83.5           84.5  UP
+cub     taxi/three.frustumTests                                                      1378           1382  UP
+cub     taxi/three.renders                                                             17             17
+cub     taxi/three.updateMatrix                                                      4471           4375
+cub     taxi/three.updateMatrixWorld                                              10814.5        10442.5
+cub     taxi/tris.main                                                           18933806       17989898
+cub     taxi/tris.other                                                                32             32
+cub     taxi/world.terrainH                                                         138.5            138
+cub     boot/garage:aircraft/draws.total                                                0              0
+cub     boot/garage:aircraft/gl.calls                                                   0              0
+cub     boot/garage:aircraft/io.c2d.getImageData                                        3              3
+cub     boot/garage:aircraft/io.c2d.putImageData                                        3              3
+cub     boot/garage:aircraft/io.c2d.readBytes                                    12582912       12582912
+cub     boot/garage:aircraft/wallMs                                                  1944           2021  UP
+cub     boot/garage:aircraft/world.grHeight                                           505            505
+cub     boot/garage:aircraft/world.terrainH                                          2952           2952
+cub     boot/garage:bake/bytes.bufferData                                            9504           9504
+cub     boot/garage:bake/bytes.uniforms                                               440            440
+cub     boot/garage:bake/draws.other                                                   21             21
+cub     boot/garage:bake/draws.total                                                   21             21
+cub     boot/garage:bake/gl.bindBuffer                                                 44             44
+cub     boot/garage:bake/gl.bindFramebuffer                                            57             57
+cub     boot/garage:bake/gl.bindTexture                                                27             27
+cub     boot/garage:bake/gl.bindVertexArray                                            11             11
+cub     boot/garage:bake/gl.bufferData                                                 22             22
+cub     boot/garage:bake/gl.calls                                                    1761           1760
+cub     boot/garage:bake/gl.drawBuffers                                                 3              3
+cub     boot/garage:bake/gl.texImage2D                                                  8              8
+cub     boot/garage:bake/gl.uniform1f                                                  32             32
+cub     boot/garage:bake/gl.uniform1i                                                   2              2
+cub     boot/garage:bake/gl.uniform3f                                                   1              1
+cub     boot/garage:bake/gl.uniformMatrix3fv                                            1              1
+cub     boot/garage:bake/gl.uniformMatrix4fv                                            4              4
+cub     boot/garage:bake/gl.useProgram                                                  2              2
+cub     boot/garage:bake/links                                                        113            113
+cub     boot/garage:bake/three.frustumTests                                            21             21
+cub     boot/garage:bake/three.renders                                                 21             21
+cub     boot/garage:bake/three.updateMatrix                                            42             42
+cub     boot/garage:bake/three.updateMatrixWorld                                       42             42
+cub     boot/garage:bake/tris.other                                                   252            252
+cub     boot/garage:bake/wallMs                                                       654            564
+cub     boot/garage:compile/bytes.bufferData                                      1686848        1686848
+cub     boot/garage:compile/bytes.compressedTexSubImage2D                         9181248        9181248
+cub     boot/garage:compile/bytes.compressedTexSubImage3D                         1835456        1835456
+cub     boot/garage:compile/bytes.texSubImage2D                                  26099712       26099712
+cub     boot/garage:compile/bytes.texSubImage3D                                    786432         786432
+cub     boot/garage:compile/bytes.uniforms                                         990868         990868
+cub     boot/garage:compile/draws.other                                               949            949
+cub     boot/garage:compile/draws.shadow                                             5418           5418
+cub     boot/garage:compile/draws.total                                              6367           6367
+cub     boot/garage:compile/gl.bindBuffer                                            1969           1969
+cub     boot/garage:compile/gl.bindFramebuffer                                        158            158
+cub     boot/garage:compile/gl.bindTexture                                            703            703
+cub     boot/garage:compile/gl.bindVertexArray                                       4947           4947
+cub     boot/garage:compile/gl.bufferData                                             405            405
+cub     boot/garage:compile/gl.calls                                                38215          38215
+cub     boot/garage:compile/gl.compressedTexSubImage2D                                276            276
+cub     boot/garage:compile/gl.compressedTexSubImage3D                                 83             83
+cub     boot/garage:compile/gl.drawBuffers                                             16             16
+cub     boot/garage:compile/gl.generateMipmap                                          21             21
+cub     boot/garage:compile/gl.texImage2D                                              10             10
+cub     boot/garage:compile/gl.texImage3D                                               1              1
+cub     boot/garage:compile/gl.texStorage2D                                            54             54
+cub     boot/garage:compile/gl.texStorage3D                                            10             10
+cub     boot/garage:compile/gl.texSubImage2D                                           21             21
+cub     boot/garage:compile/gl.texSubImage3D                                            1              1
+cub     boot/garage:compile/gl.uniform1f                                              757            757
+cub     boot/garage:compile/gl.uniform1i                                              118            118
+cub     boot/garage:compile/gl.uniform1iv                                              24             24
+cub     boot/garage:compile/gl.uniform2f                                               73             73
+cub     boot/garage:compile/gl.uniform2fv                                              16             16
+cub     boot/garage:compile/gl.uniform3f                                              952            952
+cub     boot/garage:compile/gl.uniform3fv                                              12             12
+cub     boot/garage:compile/gl.uniform4f                                               10             10
+cub     boot/garage:compile/gl.uniform4fv                                             837            837
+cub     boot/garage:compile/gl.uniformMatrix3fv                                      3376           3376
+cub     boot/garage:compile/gl.uniformMatrix4fv                                     10152          10152
+cub     boot/garage:compile/gl.useProgram                                             301            301
+cub     boot/garage:compile/links                                                      64             64
+cub     boot/garage:compile/three.frustumTests                                      11006          11006
+cub     boot/garage:compile/three.renders                                              75             75
+cub     boot/garage:compile/three.updateMatrix                                      16779          16779
+cub     boot/garage:compile/three.updateMatrixWorld                                 17115          17115
+cub     boot/garage:compile/tris.other                                            3171279        3171279
+cub     boot/garage:compile/tris.shadow                                          24480222       24480222
+cub     boot/garage:compile/wallMs                                                    560            592  UP
+cub     boot/garage:craft/bytes.uniforms                                           201868         201868
+cub     boot/garage:craft/cb.onBeforeRender                                             4              4
+cub     boot/garage:craft/draws.other                                                 113            113
+cub     boot/garage:craft/draws.total                                                 113            113
+cub     boot/garage:craft/gl.bindBuffer                                                36             36
+cub     boot/garage:craft/gl.bindFramebuffer                                           40             40
+cub     boot/garage:craft/gl.bindTexture                                               94             94
+cub     boot/garage:craft/gl.bindVertexArray                                          113            113
+cub     boot/garage:craft/gl.blitFramebuffer                                            4              4
+cub     boot/garage:craft/gl.calls                                                   2704           2704
+cub     boot/garage:craft/gl.uniform1f                                                189            189
+cub     boot/garage:craft/gl.uniform2f                                                 78             78
+cub     boot/garage:craft/gl.uniform3f                                                 90             90
+cub     boot/garage:craft/gl.uniform4f                                                132            132
+cub     boot/garage:craft/gl.uniform4fv                                              1502           1502
+cub     boot/garage:craft/gl.uniformMatrix3fv                                           4              4
+cub     boot/garage:craft/gl.uniformMatrix4fv                                          88             88
+cub     boot/garage:craft/gl.useProgram                                                12             12
+cub     boot/garage:craft/links                                                         7              7
+cub     boot/garage:craft/three.renders                                                 4              4
+cub     boot/garage:craft/three.updateMatrix                                        19381          18985
+cub     boot/garage:craft/three.updateMatrixWorld                                   42071          40531
+cub     boot/garage:craft/tris.other                                                  113            113
+cub     boot/garage:craft/wallMs                                                      258            548  UP
+cub     boot/garage:craft/world.grHeight                                                2              2
+cub     boot/garage:craft/world.terrainH                                               27             27
+cub     boot/garage:editor/bytes.bufferData                                      23117604       23117604
+cub     boot/garage:editor/bytes.uniforms                                           32304          32304
+cub     boot/garage:editor/draws.other                                                240            240
+cub     boot/garage:editor/draws.total                                                240            240
+cub     boot/garage:editor/gl.bindBuffer                                              513            513
+cub     boot/garage:editor/gl.bindFramebuffer                                          10             10
+cub     boot/garage:editor/gl.bindTexture                                               6              6
+cub     boot/garage:editor/gl.bindVertexArray                                         142            142
+cub     boot/garage:editor/gl.bufferData                                              281            281
+cub     boot/garage:editor/gl.calls                                                  2483           2483
+cub     boot/garage:editor/gl.uniform1f                                                 4              4
+cub     boot/garage:editor/gl.uniform3f                                                 1              1
+cub     boot/garage:editor/gl.uniformMatrix3fv                                        157            157
+cub     boot/garage:editor/gl.uniformMatrix4fv                                        416            416
+cub     boot/garage:editor/gl.useProgram                                                2              2
+cub     boot/garage:editor/three.frustumTests                                         225            225
+cub     boot/garage:editor/three.renders                                                8              8
+cub     boot/garage:editor/three.updateMatrix                                        2540           2540
+cub     boot/garage:editor/three.updateMatrixWorld                                   2516           2516
+cub     boot/garage:editor/tris.other                                             1279426        1279426
+cub     boot/garage:editor/wallMs                                                     700            487
+cub     boot/garage:firstFrame/bytes.bufferData                                  13135484       13135484
+cub     boot/garage:firstFrame/bytes.texSubImage2D                                   6404           6404
+cub     boot/garage:firstFrame/bytes.uniforms                                      686252         686252
+cub     boot/garage:firstFrame/cb.onBeforeRender                                        2              2
+cub     boot/garage:firstFrame/draws.other                                            820            820
+cub     boot/garage:firstFrame/draws.shadow                                          3360           3360
+cub     boot/garage:firstFrame/draws.total                                           4180           4180
+cub     boot/garage:firstFrame/gl.bindBuffer                                         7193           7193
+cub     boot/garage:firstFrame/gl.bindFramebuffer                                      59             59
+cub     boot/garage:firstFrame/gl.bindTexture                                         457            457
+cub     boot/garage:firstFrame/gl.bindVertexArray                                    3624           3624
+cub     boot/garage:firstFrame/gl.blitFramebuffer                                       3              3
+cub     boot/garage:firstFrame/gl.bufferData                                         2030           2030
+cub     boot/garage:firstFrame/gl.calls                                             43006          43006
+cub     boot/garage:firstFrame/gl.drawBuffers                                           6              6
+cub     boot/garage:firstFrame/gl.generateMipmap                                        3              3
+cub     boot/garage:firstFrame/gl.renderbufferStorageMultisample                        2              2
+cub     boot/garage:firstFrame/gl.texImage2D                                            6              6
+cub     boot/garage:firstFrame/gl.texStorage2D                                          2              2
+cub     boot/garage:firstFrame/gl.texSubImage2D                                         2              2
+cub     boot/garage:firstFrame/gl.uniform1f                                          2900           2900
+cub     boot/garage:firstFrame/gl.uniform1i                                           373            373
+cub     boot/garage:firstFrame/gl.uniform1iv                                           74             74
+cub     boot/garage:firstFrame/gl.uniform2f                                           390            390
+cub     boot/garage:firstFrame/gl.uniform2fv                                           38             38
+cub     boot/garage:firstFrame/gl.uniform3f                                          1415           1415
+cub     boot/garage:firstFrame/gl.uniform3fv                                           37             37
+cub     boot/garage:firstFrame/gl.uniform4f                                           323            323
+cub     boot/garage:firstFrame/gl.uniform4fv                                         1949           1949
+cub     boot/garage:firstFrame/gl.uniformMatrix3fv                                    888            888
+cub     boot/garage:firstFrame/gl.uniformMatrix4fv                                   4434           4434
+cub     boot/garage:firstFrame/gl.useProgram                                          162            162
+cub     boot/garage:firstFrame/three.frustumTests                                    4654           4654
+cub     boot/garage:firstFrame/three.renders                                           20             20
+cub     boot/garage:firstFrame/three.updateMatrix                                    2531           2531
+cub     boot/garage:firstFrame/three.updateMatrixWorld                               2548           2548
+cub     boot/garage:firstFrame/tris.other                                          958773         958773
+cub     boot/garage:firstFrame/tris.shadow                                        4759199        4759199
+cub     boot/garage:firstFrame/wallMs                                                 235            223
+cub     boot/garage:firstFrame/world.terrainH                                           3              3
+cub     boot/garage:frames/bytes.bufferData                                     628935412      631508774  UP
+cub     boot/garage:frames/bytes.bufferSubData                                    4970624        4969984
+cub     boot/garage:frames/bytes.texSubImage2D                                    1277028        1491908  UP
+cub     boot/garage:frames/bytes.uniforms                                         2734204        2760872  UP
+cub     boot/garage:frames/cb.onAfterRender                                            12             12
+cub     boot/garage:frames/cb.onBeforeRender                                           32             32
+cub     boot/garage:frames/draws.other                                               5492           5618  UP
+cub     boot/garage:frames/draws.shadow                                              3759           3809  UP
+cub     boot/garage:frames/draws.total                                               9251           9427  UP
+cub     boot/garage:frames/gl.bindBuffer                                            19499          19934  UP
+cub     boot/garage:frames/gl.bindFramebuffer                                         265            265
+cub     boot/garage:frames/gl.bindTexture                                            5728           5839  UP
+cub     boot/garage:frames/gl.bindVertexArray                                        9124           9298  UP
+cub     boot/garage:frames/gl.blitFramebuffer                                          14             14
+cub     boot/garage:frames/gl.bufferData                                             5825           5918  UP
+cub     boot/garage:frames/gl.bufferSubData                                           148            147
+cub     boot/garage:frames/gl.calls                                                138561         141835  UP
+cub     boot/garage:frames/gl.drawBuffers                                               5              5
+cub     boot/garage:frames/gl.texImage2D                                                6              6
+cub     boot/garage:frames/gl.texStorage2D                                            120            120
+cub     boot/garage:frames/gl.texSubImage2D                                           415            415
+cub     boot/garage:frames/gl.uniform1f                                              5566           5937  UP
+cub     boot/garage:frames/gl.uniform1fv                                              132            132
+cub     boot/garage:frames/gl.uniform1i                                               683            689  UP
+cub     boot/garage:frames/gl.uniform1iv                                              105            106  UP
+cub     boot/garage:frames/gl.uniform2f                                              1140           1146  UP
+cub     boot/garage:frames/gl.uniform2fv                                               87             88  UP
+cub     boot/garage:frames/gl.uniform3f                                              5135           5194  UP
+cub     boot/garage:frames/gl.uniform3fv                                               91             82
+cub     boot/garage:frames/gl.uniform4f                                              1421           1418
+cub     boot/garage:frames/gl.uniform4fv                                            14223          14347  UP
+cub     boot/garage:frames/gl.uniformMatrix3fv                                       1988           1996  UP
+cub     boot/garage:frames/gl.uniformMatrix4fv                                       8609           8684  UP
+cub     boot/garage:frames/gl.useProgram                                             1283           1395  UP
+cub     boot/garage:frames/links                                                        7              7
+cub     boot/garage:frames/three.frustumTests                                        9580           9752  UP
+cub     boot/garage:frames/three.renders                                              140            140
+cub     boot/garage:frames/three.updateMatrix                                       39979          38694
+cub     boot/garage:frames/three.updateMatrixWorld                                 140105         134837
+cub     boot/garage:frames/tris.other                                            89669250       88694048
+cub     boot/garage:frames/tris.shadow                                           35538848       35866660  UP
+cub     boot/garage:frames/wallMs                                                    1953           2519  UP
+cub     boot/garage:frames/world.grHeight                                           24265          23908
+cub     boot/garage:frames/world.terrainH                                           18720          18900  UP
+cub     boot/garage:garage/bytes.bufferData                                       1109044        1109044
+cub     boot/garage:garage/bytes.uniforms                                           16420          16420
+cub     boot/garage:garage/draws.other                                                175            175
+cub     boot/garage:garage/draws.total                                                175            175
+cub     boot/garage:garage/gl.bindBuffer                                              458            458
+cub     boot/garage:garage/gl.bindFramebuffer                                          32             32
+cub     boot/garage:garage/gl.bindTexture                                              18             18
+cub     boot/garage:garage/gl.bindVertexArray                                         116            116
+cub     boot/garage:garage/gl.bufferData                                              229            229
+cub     boot/garage:garage/gl.calls                                                  2080           2080
+cub     boot/garage:garage/gl.drawBuffers                                               5              5
+cub     boot/garage:garage/gl.texImage2D                                                4              4
+cub     boot/garage:garage/gl.uniform1f                                                 7              7
+cub     boot/garage:garage/gl.uniform1i                                                 2              2
+cub     boot/garage:garage/gl.uniform3f                                                 4              4
+cub     boot/garage:garage/gl.uniformMatrix3fv                                         36             36
+cub     boot/garage:garage/gl.uniformMatrix4fv                                        235            235
+cub     boot/garage:garage/gl.useProgram                                                6              6
+cub     boot/garage:garage/io.c2d.getImageData                                          4              4
+cub     boot/garage:garage/io.c2d.putImageData                                         15             15
+cub     boot/garage:garage/io.c2d.readBytes                                       2621440        2621440
+cub     boot/garage:garage/io.fetchBytes                                         34916270       34916270
+cub     boot/garage:garage/io.fetches                                                 316            316
+cub     boot/garage:garage/io.imgBytes                                            8239894        8239894
+cub     boot/garage:garage/io.imgLoads                                                 60             60
+cub     boot/garage:garage/links                                                        2              2
+cub     boot/garage:garage/three.frustumTests                                         124            124
+cub     boot/garage:garage/three.renders                                               13             13
+cub     boot/garage:garage/three.updateMatrix                                        3313           3313
+cub     boot/garage:garage/three.updateMatrixWorld                                   3235           3235
+cub     boot/garage:garage/tris.other                                              107592         107592
+cub     boot/garage:garage/wallMs                                                    1142           1353  UP
+cub     boot/garage:images/bytes.texSubImage2D                                      24576          30720  UP
+cub     boot/garage:images/bytes.uniforms                                             128           3840  UP
+cub     boot/garage:images/draws.other                                                  3             49  UP
+cub     boot/garage:images/draws.total                                                  3             49  UP
+cub     boot/garage:images/gl.bindFramebuffer                                           9             11  UP
+cub     boot/garage:images/gl.bindTexture                                               6              8  UP
+cub     boot/garage:images/gl.bindVertexArray                                           3             49  UP
+cub     boot/garage:images/gl.calls                                                    71            241  UP
+cub     boot/garage:images/gl.texStorage2D                                              1              1
+cub     boot/garage:images/gl.texSubImage2D                                             1              2  UP
+cub     boot/garage:images/gl.uniform4fv                                                2              2
+cub     boot/garage:images/gl.uniformMatrix4fv                                          -             58
+cub     boot/garage:images/gl.useProgram                                                3              4  UP
+cub     boot/garage:images/io.imgBytes                                             166722         166722
+cub     boot/garage:images/io.imgLoads                                                  2              2
+cub     boot/garage:images/three.renders                                                3              4  UP
+cub     boot/garage:images/three.updateMatrix                                        1356           1558  UP
+cub     boot/garage:images/three.updateMatrixWorld                                    265            466  UP
+cub     boot/garage:images/tris.other                                                   6         679790  UP
+cub     boot/garage:images/wallMs                                                     967            620
+cub     boot/garage:images/world.grHeight                                              12             12
+cub     boot/garage:images/world.terrainH                                              21             22  UP
+cub     boot/garage:landing/bytes.bufferData                                       196608         196608
+cub     boot/garage:landing/bytes.bufferSubData                                      1920           1920
+cub     boot/garage:landing/bytes.texSubImage2D                                     19200          19200
+cub     boot/garage:landing/bytes.uniforms                                        2075752        2075752
+cub     boot/garage:landing/cb.onBeforeRender                                           6              6
+cub     boot/garage:landing/draws.other                                              3109           3109
+cub     boot/garage:landing/draws.shadow                                            10080          10080
+cub     boot/garage:landing/draws.total                                             13189          13189
+cub     boot/garage:landing/gl.bindBuffer                                            2799           2799
+cub     boot/garage:landing/gl.bindFramebuffer                                        198            198
+cub     boot/garage:landing/gl.bindTexture                                           1884           1884
+cub     boot/garage:landing/gl.bindVertexArray                                      11395          11395
+cub     boot/garage:landing/gl.blitFramebuffer                                          9              9
+cub     boot/garage:landing/gl.bufferData                                               3              3
+cub     boot/garage:landing/gl.bufferSubData                                            6              6
+cub     boot/garage:landing/gl.calls                                                68864          68864
+cub     boot/garage:landing/gl.drawBuffers                                              6              6
+cub     boot/garage:landing/gl.generateMipmap                                           6              6
+cub     boot/garage:landing/gl.readPixels                                               6              6
+cub     boot/garage:landing/gl.texImage2D                                               6              6
+cub     boot/garage:landing/gl.texSubImage2D                                            3              3
+cub     boot/garage:landing/gl.uniform1f                                             1264           1264
+cub     boot/garage:landing/gl.uniform1i                                              160            160
+cub     boot/garage:landing/gl.uniform2f                                              418            418
+cub     boot/garage:landing/gl.uniform2fv                                               3              3
+cub     boot/garage:landing/gl.uniform3f                                             1309           1309
+cub     boot/garage:landing/gl.uniform4f                                              556            556
+cub     boot/garage:landing/gl.uniform4fv                                            5729           5729
+cub     boot/garage:landing/gl.uniformMatrix3fv                                      4205           4205
+cub     boot/garage:landing/gl.uniformMatrix4fv                                     14079          14079
+cub     boot/garage:landing/gl.useProgram                                            1009           1009
+cub     boot/garage:landing/three.frustumTests                                      14602          14602
+cub     boot/garage:landing/three.renders                                             453            453
+cub     boot/garage:landing/three.updateMatrix                                      10480          10480
+cub     boot/garage:landing/three.updateMatrixWorld                                  9565           9565
+cub     boot/garage:landing/tris.other                                            7194929        7194929
+cub     boot/garage:landing/tris.shadow                                          14277597       14277597
+cub     boot/garage:landing/wallMs                                                    181            325  UP
+cub     boot/garage:landing/world.grHeight                                              1              1
+cub     boot/garage:parked/draws.total                                                  0              0
+cub     boot/garage:parked/gl.calls                                                     0              0
+cub     boot/garage:parked/wallMs                                                       0              0
+cub     boot/garage:parking/bytes.bufferData                                       262144         262144
+cub     boot/garage:parking/bytes.uniforms                                          90628          90628
+cub     boot/garage:parking/draws.other                                               524            524
+cub     boot/garage:parking/draws.total                                               524            524
+cub     boot/garage:parking/gl.bindBuffer                                              16             16
+cub     boot/garage:parking/gl.bindFramebuffer                                        100            100
+cub     boot/garage:parking/gl.bindTexture                                             48             48
+cub     boot/garage:parking/gl.bindVertexArray                                         20             20
+cub     boot/garage:parking/gl.bufferData                                               4              4
+cub     boot/garage:parking/gl.calls                                                 4698           4698
+cub     boot/garage:parking/gl.drawBuffers                                              8              8
+cub     boot/garage:parking/gl.readPixels                                               8              8
+cub     boot/garage:parking/gl.texImage2D                                               8              8
+cub     boot/garage:parking/gl.uniform1f                                                1              1
+cub     boot/garage:parking/gl.uniform3f                                              512            512
+cub     boot/garage:parking/gl.uniformMatrix3fv                                       512            512
+cub     boot/garage:parking/gl.uniformMatrix4fv                                      1032           1032
+cub     boot/garage:parking/gl.useProgram                                              20             20
+cub     boot/garage:parking/io.fetchBytes                                        11514378       11514378
+cub     boot/garage:parking/io.fetches                                                  4              4
+cub     boot/garage:parking/io.imgBytes                                            653134         653134
+cub     boot/garage:parking/io.imgLoads                                                 7              7
+cub     boot/garage:parking/io.worker.messages                                         92             92
+cub     boot/garage:parking/three.frustumTests                                        512            512
+cub     boot/garage:parking/three.renders                                             524            524
+cub     boot/garage:parking/three.updateMatrix                                       6466           6466
+cub     boot/garage:parking/three.updateMatrixWorld                                  4580           4580
+cub     boot/garage:parking/tris.other                                               7576           7576
+cub     boot/garage:parking/wallMs                                                   1255           1354  UP
+cub     boot/garage:recheck/bytes.uniforms                                          14084          14084
+cub     boot/garage:recheck/draws.other                                               221            221
+cub     boot/garage:recheck/draws.shadow                                             1326           1326
+cub     boot/garage:recheck/draws.total                                              1547           1547
+cub     boot/garage:recheck/gl.bindBuffer                                             978            978
+cub     boot/garage:recheck/gl.bindFramebuffer                                         98             98
+cub     boot/garage:recheck/gl.bindTexture                                             44             44
+cub     boot/garage:recheck/gl.bindVertexArray                                       1372           1372
+cub     boot/garage:recheck/gl.blitFramebuffer                                          6              6
+cub     boot/garage:recheck/gl.calls                                                 6727           6727
+cub     boot/garage:recheck/gl.drawBuffers                                              6              6
+cub     boot/garage:recheck/gl.texImage2D                                               6              6
+cub     boot/garage:recheck/gl.texStorage2D                                             6              6
+cub     boot/garage:recheck/gl.uniform1f                                                3              3
+cub     boot/garage:recheck/gl.uniform1i                                                2              2
+cub     boot/garage:recheck/gl.uniform2fv                                               1              1
+cub     boot/garage:recheck/gl.uniform3f                                               45             45
+cub     boot/garage:recheck/gl.uniform4fv                                               7              7
+cub     boot/garage:recheck/gl.uniformMatrix3fv                                       159            159
+cub     boot/garage:recheck/gl.uniformMatrix4fv                                       102            102
+cub     boot/garage:recheck/gl.useProgram                                              59             59
+cub     boot/garage:recheck/three.renders                                               6              6
+cub     boot/garage:recheck/three.updateMatrix                                      18230          18230
+cub     boot/garage:recheck/three.updateMatrixWorld                                 17379          17379
+cub     boot/garage:recheck/tris.other                                                221            221
+cub     boot/garage:recheck/tris.shadow                                              1326           1326
+cub     boot/garage:recheck/wallMs                                                     60            111  UP
+cub     boot/garage:recheck/world.terrainH                                              6              6
+cub     boot/garage:restore/draws.total                                                 0              0
+cub     boot/garage:restore/gl.calls                                                    0              0
+cub     boot/garage:restore/io.c2d.drawImage                                            1              1
+cub     boot/garage:restore/three.updateMatrix                                       1405           1405
+cub     boot/garage:restore/three.updateMatrixWorld                                   703            703
+cub     boot/garage:restore/wallMs                                                      8              6
+cub     boot/garage:ring/bytes.uniforms                                             32240          32240
+cub     boot/garage:ring/draws.other                                                  240            240
+cub     boot/garage:ring/draws.total                                                  240            240
+cub     boot/garage:ring/gl.bindFramebuffer                                            10             10
+cub     boot/garage:ring/gl.bindTexture                                                 6              6
+cub     boot/garage:ring/gl.bindVertexArray                                           142            142
+cub     boot/garage:ring/gl.calls                                                    1005           1005
+cub     boot/garage:ring/gl.uniform1f                                                   4              4
+cub     boot/garage:ring/gl.uniform3f                                                   1              1
+cub     boot/garage:ring/gl.uniformMatrix3fv                                          157            157
+cub     boot/garage:ring/gl.uniformMatrix4fv                                          415            415
+cub     boot/garage:ring/gl.useProgram                                                  2              2
+cub     boot/garage:ring/three.frustumTests                                           225            225
+cub     boot/garage:ring/three.renders                                                  8              8
+cub     boot/garage:ring/three.updateMatrix                                          8110           8110
+cub     boot/garage:ring/three.updateMatrixWorld                                     6730           6730
+cub     boot/garage:ring/tris.other                                               1279426        1279426
+cub     boot/garage:ring/wallMs                                                      5344           5918  UP
+cub     boot/garage:ring/world.grHeight                                            809612         809612
+cub     boot/garage:ring/world.terrainH                                           1477082        1477082
+cub     boot/garage:scripts/bytes.texImage2D                                           28             28
+cub     boot/garage:scripts/bytes.texImage3D                                            8              8
+cub     boot/garage:scripts/draws.total                                                 0              0
+cub     boot/garage:scripts/gl.bindTexture                                              4              4
+cub     boot/garage:scripts/gl.calls                                                   39             39
+cub     boot/garage:scripts/gl.texImage2D                                               7              7
+cub     boot/garage:scripts/gl.texImage3D                                               2              2
+cub     boot/garage:scripts/io.fetchBytes                                       142019198      142019198
+cub     boot/garage:scripts/io.fetches                                                799            799
+cub     boot/garage:scripts/io.imgBytes                                           2400921        2400921
+cub     boot/garage:scripts/io.imgLoads                                                 6              6
+cub     boot/garage:scripts/wallMs                                                  10107          10948  UP
+cub     boot/garage:scripts/world.grHeight                                           2712           2712
+cub     boot/garage:scripts/world.terrainH                                           2953           2953
+cub     boot/garage:seed/draws.total                                                    0              0
+cub     boot/garage:seed/gl.calls                                                       0              0
+cub     boot/garage:seed/io.c2d.drawImage                                              29             29
+cub     boot/garage:seed/io.c2d.putImageData                                            7              7
+cub     boot/garage:seed/io.fetchBytes                                            1250797        1250797
+cub     boot/garage:seed/io.fetches                                                     3              3
+cub     boot/garage:seed/io.imgBytes                                               379739         379739
+cub     boot/garage:seed/io.imgLoads                                                    4              4
+cub     boot/garage:seed/three.updateMatrix                                         32166          32166
+cub     boot/garage:seed/three.updateMatrixWorld                                    27310          27310
+cub     boot/garage:seed/wallMs                                                      3752           3421
+cub     boot/garage:settle/bytes.bufferData                                      27194656       27194656
+cub     boot/garage:settle/bytes.texSubImage2D                                   76201996       76165132
+cub     boot/garage:settle/bytes.uniforms                                          576660         551700
+cub     boot/garage:settle/draws.other                                               7510           7206
+cub     boot/garage:settle/draws.total                                               7510           7206
+cub     boot/garage:settle/gl.bindBuffer                                              839            839
+cub     boot/garage:settle/gl.bindFramebuffer                                        2581           2534
+cub     boot/garage:settle/gl.bindTexture                                            1979           2005  UP
+cub     boot/garage:settle/gl.bindVertexArray                                        7403           7099
+cub     boot/garage:settle/gl.bufferData                                              315            315
+cub     boot/garage:settle/gl.calls                                                 51093          49675
+cub     boot/garage:settle/gl.drawBuffers                                               4              4
+cub     boot/garage:settle/gl.generateMipmap                                           84             84
+cub     boot/garage:settle/gl.texImage2D                                                4              4
+cub     boot/garage:settle/gl.texStorage2D                                             35             35
+cub     boot/garage:settle/gl.texSubImage2D                                           164            158
+cub     boot/garage:settle/gl.uniform1f                                                58             58
+cub     boot/garage:settle/gl.uniform1i                                                12             12
+cub     boot/garage:settle/gl.uniform3f                                                19             19
+cub     boot/garage:settle/gl.uniform4f                                                 6              6
+cub     boot/garage:settle/gl.uniform4fv                                             1066           1024
+cub     boot/garage:settle/gl.uniformMatrix3fv                                        186            186
+cub     boot/garage:settle/gl.uniformMatrix4fv                                       7810           7462
+cub     boot/garage:settle/gl.useProgram                                             1576           1542
+cub     boot/garage:settle/house.build0                                                 2              2
+cub     boot/garage:settle/house.build1                                                 2              2
+cub     boot/garage:settle/house.ms0                                                  160            194  UP
+cub     boot/garage:settle/house.ms1                                                   28             41  UP
+cub     boot/garage:settle/house.tris0                                              34664          34664
+cub     boot/garage:settle/house.tris1                                               2936           2936
+cub     boot/garage:settle/io.c2d.drawImage                                           606            620  UP
+cub     boot/garage:settle/io.c2d.getImageData                                        606            620  UP
+cub     boot/garage:settle/io.c2d.readBytes                                     628916480      629145856  UP
+cub     boot/garage:settle/io.fetchBytes                                          8077129        8077129
+cub     boot/garage:settle/io.fetches                                                  65             65
+cub     boot/garage:settle/io.imgBytes                                           12009505       12009505
+cub     boot/garage:settle/io.imgLoads                                                 37             37
+cub     boot/garage:settle/io.worker.messages                                         124            124
+cub     boot/garage:settle/links                                                       25             25
+cub     boot/garage:settle/three.frustumTests                                         308            308
+cub     boot/garage:settle/three.renders                                             1609           1575
+cub     boot/garage:settle/three.updateMatrix                                       76752          75389
+cub     boot/garage:settle/three.updateMatrixWorld                                  39478          38165
+cub     boot/garage:settle/tris.other                                            87036160       82957400
+cub     boot/garage:settle/wallMs                                                   42296          53682  UP
+cub     boot/garage:settle/world.grHeight                                        11554442       11776679  UP
+cub     boot/garage:settle/world.terrainH                                        12201244       12992767  UP
+cub     boot/garage:snapshot/draws.total                                                0              0
+cub     boot/garage:snapshot/gl.bindFramebuffer                                        14             14
+cub     boot/garage:snapshot/gl.bindTexture                                             2              2
+cub     boot/garage:snapshot/gl.calls                                                1058           1080  UP
+cub     boot/garage:snapshot/gl.drawBuffers                                             1              1
+cub     boot/garage:snapshot/gl.texImage2D                                              1              1
+cub     boot/garage:snapshot/links                                                     92             94  UP
+cub     boot/garage:snapshot/three.updateMatrix                                      3640           3646  UP
+cub     boot/garage:snapshot/three.updateMatrixWorld                                 3510           3516  UP
+cub     boot/garage:snapshot/wallMs                                                  1811           2275  UP
+cub     boot/garage:spec/bytes.bufferData                                        54821922       54821922
+cub     boot/garage:spec/bytes.compressedTexSubImage2D                            2796256        2796256
+cub     boot/garage:spec/bytes.texSubImage2D                                    132624392      132624392
+cub     boot/garage:spec/bytes.uniforms                                            594460         594460
+cub     boot/garage:spec/cb.onBeforeRender                                             11             11
+cub     boot/garage:spec/draws.other                                                  652            652
+cub     boot/garage:spec/draws.total                                                  652            652
+cub     boot/garage:spec/gl.bindBuffer                                               3237           3237
+cub     boot/garage:spec/gl.bindFramebuffer                                            97             97
+cub     boot/garage:spec/gl.bindTexture                                               371            371
+cub     boot/garage:spec/gl.bindVertexArray                                           554            554
+cub     boot/garage:spec/gl.blitFramebuffer                                            11             11
+cub     boot/garage:spec/gl.bufferData                                               1635           1635
+cub     boot/garage:spec/gl.calls                                                   21822          21822
+cub     boot/garage:spec/gl.compressedTexSubImage2D                                    22             22
+cub     boot/garage:spec/gl.generateMipmap                                             35             35
+cub     boot/garage:spec/gl.texStorage2D                                               40             40
+cub     boot/garage:spec/gl.texSubImage2D                                              37             37
+cub     boot/garage:spec/gl.uniform1f                                                1123           1123
+cub     boot/garage:spec/gl.uniform1i                                                 173            173
+cub     boot/garage:spec/gl.uniform1iv                                                 18             18
+cub     boot/garage:spec/gl.uniform2f                                                 288            288
+cub     boot/garage:spec/gl.uniform2fv                                                 20             20
+cub     boot/garage:spec/gl.uniform3f                                                 543            543
+cub     boot/garage:spec/gl.uniform3fv                                                 18             18
+cub     boot/garage:spec/gl.uniform4f                                                 592            592
+cub     boot/garage:spec/gl.uniform4fv                                               3956           3956
+cub     boot/garage:spec/gl.uniformMatrix3fv                                          208            208
+cub     boot/garage:spec/gl.uniformMatrix4fv                                          789            789
+cub     boot/garage:spec/gl.useProgram                                                 78             78
+cub     boot/garage:spec/io.imgBytes                                                22326          22326
+cub     boot/garage:spec/io.imgLoads                                                    1              1
+cub     boot/garage:spec/links                                                        187            187
+cub     boot/garage:spec/three.frustumTests                                           225            225
+cub     boot/garage:spec/three.renders                                                 19             19
+cub     boot/garage:spec/three.updateMatrix                                         61211          60210
+cub     boot/garage:spec/three.updateMatrixWorld                                   118975         114828
+cub     boot/garage:spec/tris.other                                               1279838        1279838
+cub     boot/garage:spec/wallMs                                                      2933           3914  UP
+cub     boot/garage:spec/world.grHeight                                              2717           2717
+cub     boot/garage:spec/world.terrainH                                              2979           2979
+cub     boot/garage:town/bytes.uniforms                                             32156          32156
+cub     boot/garage:town/draws.other                                                  238            238
+cub     boot/garage:town/draws.total                                                  238            238
+cub     boot/garage:town/gl.bindBuffer                                                 64             64
+cub     boot/garage:town/gl.bindFramebuffer                                            16             16
+cub     boot/garage:town/gl.bindTexture                                                 7              7
+cub     boot/garage:town/gl.bindVertexArray                                           142            142
+cub     boot/garage:town/gl.calls                                                    1850           1872  UP
+cub     boot/garage:town/gl.drawBuffers                                                 1              1
+cub     boot/garage:town/gl.renderbufferStorageMultisample                              2              2
+cub     boot/garage:town/gl.texImage2D                                                  1              1
+cub     boot/garage:town/gl.texStorage2D                                                1              1
+cub     boot/garage:town/gl.uniform1f                                                   2              2
+cub     boot/garage:town/gl.uniformMatrix3fv                                          157            157
+cub     boot/garage:town/gl.uniformMatrix4fv                                          414            414
+cub     boot/garage:town/gl.useProgram                                                  2              2
+cub     boot/garage:town/house.build0                                                  32             32
+cub     boot/garage:town/house.build1                                                  43             43
+cub     boot/garage:town/house.ms0                                                   1308           1669  UP
+cub     boot/garage:town/house.ms1                                                    332            349  UP
+cub     boot/garage:town/house.tris0                                               390364         390364
+cub     boot/garage:town/house.tris1                                                38864          38864
+cub     boot/garage:town/io.fetchBytes                                           17032541       17032541
+cub     boot/garage:town/io.fetches                                                   164            164
+cub     boot/garage:town/io.imgBytes                                              7436177        7436177
+cub     boot/garage:town/io.imgLoads                                                   54             54
+cub     boot/garage:town/io.worker.messages                                           484            484
+cub     boot/garage:town/links                                                         58             60  UP
+cub     boot/garage:town/three.frustumTests                                           223            223
+cub     boot/garage:town/three.renders                                                  5              5
+cub     boot/garage:town/three.updateMatrix                                         14017          14017
+cub     boot/garage:town/three.updateMatrixWorld                                     7390           7390
+cub     boot/garage:town/tris.other                                               1279422        1279422
+cub     boot/garage:town/wallMs                                                      7690           8958  UP
+cub     boot/garage:town/world.grHeight                                            304879         319856  UP
+cub     boot/garage:town/world.terrainH                                            293612         293612
+cub     boot/garage:treeBins/draws.total                                                0              0
+cub     boot/garage:treeBins/gl.calls                                                   0              0
+cub     boot/garage:treeBins/io.fetchBytes                                        7653846        7653846
+cub     boot/garage:treeBins/io.fetches                                                37             37
+cub     boot/garage:treeBins/wallMs                                                   127             84
+cub     boot/garage:trees/draws.total                                                   0              0
+cub     boot/garage:trees/gl.calls                                                      0              0
+cub     boot/garage:trees/wallMs                                                        0              0
+cub     boot/garage:upload/bytes.compressedTexSubImage2D                          4893728        4893728
+cub     boot/garage:upload/bytes.compressedTexSubImage3D                        145675648      145675648
+cub     boot/garage:upload/bytes.texSubImage2D                                  498340836      498334692
+cub     boot/garage:upload/bytes.texSubImage3D                                   81788928       81788928
+cub     boot/garage:upload/draws.total                                                  0              0
+cub     boot/garage:upload/gl.bindTexture                                             846            846
+cub     boot/garage:upload/gl.calls                                                  3775           3770
+cub     boot/garage:upload/gl.compressedTexSubImage2D                                 140            140
+cub     boot/garage:upload/gl.compressedTexSubImage3D                                 171            171
+cub     boot/garage:upload/gl.generateMipmap                                          234            234
+cub     boot/garage:upload/gl.texStorage2D                                            271            271
+cub     boot/garage:upload/gl.texStorage3D                                             19             19
+cub     boot/garage:upload/gl.texSubImage2D                                           308            307
+cub     boot/garage:upload/gl.texSubImage3D                                             2              2
+cub     boot/garage:upload/wallMs                                                     258            394  UP
+cub     boot/garage:world/bytes.bufferData                                      413677916      413677916
+cub     boot/garage:world/bytes.texSubImage2D                                   355684692      355684692
+cub     boot/garage:world/bytes.uniforms                                          1205256        1205256
+cub     boot/garage:world/draws.other                                                8686           8686
+cub     boot/garage:world/draws.total                                                8686           8686
+cub     boot/garage:world/gl.bindBuffer                                             14185          14185
+cub     boot/garage:world/gl.bindFramebuffer                                         1041           1041
+cub     boot/garage:world/gl.bindTexture                                             4936           4936
+cub     boot/garage:world/gl.bindVertexArray                                         6048           6048
+cub     boot/garage:world/gl.bufferData                                              7696           7696
+cub     boot/garage:world/gl.calls                                                 117623         117623
+cub     boot/garage:world/gl.drawBuffers                                               84             84
+cub     boot/garage:world/gl.generateMipmap                                            54             54
+cub     boot/garage:world/gl.readPixels                                                72             72
+cub     boot/garage:world/gl.texImage2D                                                84             84
+cub     boot/garage:world/gl.texStorage2D                                              77             77
+cub     boot/garage:world/gl.texStorage3D                                               4              4
+cub     boot/garage:world/gl.texSubImage2D                                            187            187
+cub     boot/garage:world/gl.uniform1f                                                191            191
+cub     boot/garage:world/gl.uniform1i                                                 46             46
+cub     boot/garage:world/gl.uniform2f                                                  1              1
+cub     boot/garage:world/gl.uniform2fv                                                 1              1
+cub     boot/garage:world/gl.uniform3f                                               6564           6564
+cub     boot/garage:world/gl.uniform3fv                                                 2              2
+cub     boot/garage:world/gl.uniform4f                                                 14             14
+cub     boot/garage:world/gl.uniform4fv                                                66             66
+cub     boot/garage:world/gl.uniformMatrix3fv                                        6735           6735
+cub     boot/garage:world/gl.uniformMatrix4fv                                       13686          13686
+cub     boot/garage:world/gl.useProgram                                              4042           4042
+cub     boot/garage:world/house.build0                                                  6              6
+cub     boot/garage:world/house.ms0                                                  1122            886
+cub     boot/garage:world/house.tris0                                              234374         234374
+cub     boot/garage:world/io.c2d.drawImage                                             51             51
+cub     boot/garage:world/io.c2d.getImageData                                          18             18
+cub     boot/garage:world/io.c2d.putImageData                                           5              5
+cub     boot/garage:world/io.c2d.readBytes                                       50876416       50876416
+cub     boot/garage:world/io.fetchBytes                                          34050839       34050839
+cub     boot/garage:world/io.fetches                                                  276            276
+cub     boot/garage:world/io.imgBytes                                            26872165       26872165
+cub     boot/garage:world/io.imgLoads                                                  89             89
+cub     boot/garage:world/io.worker.messages                                          192            192
+cub     boot/garage:world/links                                                        18             18
+cub     boot/garage:world/three.frustumTests                                         7087           7087
+cub     boot/garage:world/three.renders                                              4799           4799
+cub     boot/garage:world/three.updateMatrix                                       345981         345981
+cub     boot/garage:world/three.updateMatrixWorld                                   98595          98595
+cub     boot/garage:world/tris.other                                             25299860       25299860
+cub     boot/garage:world/wallMs                                                   128251         125254
+cub     boot/garage:world/world.grHeight                                         20165244       20166469  UP
+cub     boot/garage:world/world.terrainH                                          9123626        9123626
+cub     boot/garage:worldCompile/bytes.uniforms                                       128            128
+cub     boot/garage:worldCompile/draws.other                                            3              3
+cub     boot/garage:worldCompile/draws.total                                            3              3
+cub     boot/garage:worldCompile/gl.bindFramebuffer                                    15             15
+cub     boot/garage:worldCompile/gl.bindTexture                                         4              4
+cub     boot/garage:worldCompile/gl.bindVertexArray                                     3              3
+cub     boot/garage:worldCompile/gl.calls                                             110            111  UP
+cub     boot/garage:worldCompile/gl.uniform4fv                                          2              2
+cub     boot/garage:worldCompile/gl.useProgram                                          3              3
+cub     boot/garage:worldCompile/links                                                  3              3
+cub     boot/garage:worldCompile/three.renders                                          3              3
+cub     boot/garage:worldCompile/three.updateMatrix                                   951            951
+cub     boot/garage:worldCompile/three.updateMatrixWorld                              265            265
+cub     boot/garage:worldCompile/tris.other                                             6              6
+cub     boot/garage:worldCompile/wallMs                                               236            193
+cub     boot/garage:worldCompile/world.grHeight                                        10             10
+cub     boot/garage:worldCompile/world.terrainH                                        21             21
+cub     boot/rollout:click/bytes.bufferData                                       6712980        6712980
+cub     boot/rollout:click/bytes.bufferSubData                                  790366224      790366224
+cub     boot/rollout:click/bytes.texSubImage2D                                    4224000        4224000
+cub     boot/rollout:click/bytes.uniforms                                       353607344      353607344
+cub     boot/rollout:click/draws.other                                             372174         372174
+cub     boot/rollout:click/draws.shadow                                            604337         604337
+cub     boot/rollout:click/draws.total                                             976511         976511
+cub     boot/rollout:click/gl.bindBuffer                                            17706          17706
+cub     boot/rollout:click/gl.bindFramebuffer                                       30244          30244
+cub     boot/rollout:click/gl.bindTexture                                          313884         313884
+cub     boot/rollout:click/gl.bindVertexArray                                      935924         935924
+cub     boot/rollout:click/gl.blitFramebuffer                                        2052           2052
+cub     boot/rollout:click/gl.bufferData                                              128            128
+cub     boot/rollout:click/gl.bufferSubData                                         13644          13644
+cub     boot/rollout:click/gl.calls                                               6783523        6783523
+cub     boot/rollout:click/gl.drawBuffers                                             220            220
+cub     boot/rollout:click/gl.generateMipmap                                         1988           1988
+cub     boot/rollout:click/gl.readPixels                                              202            202
+cub     boot/rollout:click/gl.texImage2D                                              219            219
+cub     boot/rollout:click/gl.texImage3D                                                1              1
+cub     boot/rollout:click/gl.texStorage2D                                              6              6
+cub     boot/rollout:click/gl.texSubImage2D                                           660            660
+cub     boot/rollout:click/gl.uniform1f                                            288872         288872
+cub     boot/rollout:click/gl.uniform1i                                              9688           9688
+cub     boot/rollout:click/gl.uniform1iv                                               98             98
+cub     boot/rollout:click/gl.uniform2f                                            101316         101316
+cub     boot/rollout:click/gl.uniform2fv                                               46             46
+cub     boot/rollout:click/gl.uniform3f                                            214370         214370
+cub     boot/rollout:click/gl.uniform3fv                                               49             49
+cub     boot/rollout:click/gl.uniform4f                                            149372         149372
+cub     boot/rollout:click/gl.uniform4fv                                          1649073        1649073
+cub     boot/rollout:click/gl.uniformMatrix3fv                                     224757         224757
+cub     boot/rollout:click/gl.uniformMatrix4fv                                    1194299        1194299
+cub     boot/rollout:click/gl.useProgram                                           130042         130042
+cub     boot/rollout:click/io.c2d.drawImage                                             1              1
+cub     boot/rollout:click/links                                                        1              1
+cub     boot/rollout:click/three.frustumTests                                      272533         272533
+cub     boot/rollout:click/three.renders                                            23325          23325
+cub     boot/rollout:click/three.updateMatrix                                     2553018        2553018
+cub     boot/rollout:click/three.updateMatrixWorld                                1972273        1972273
+cub     boot/rollout:click/tris.other                                           712784995      712784995
+cub     boot/rollout:click/tris.shadow                                          926678279      926678279
+cub     boot/rollout:click/wallMs                                                   43154          39791
+cub     boot/rollout:click/world.grHeight                                            2252           2249
+cub     boot/rollout:click/world.terrainH                                            5458           5486  UP
+cub     boot/rollout:landing/bytes.bufferData                                           -         630592
+cub     boot/rollout:landing/bytes.texSubImage2D                                     6144        2103296  UP
+cub     boot/rollout:landing/bytes.uniforms                                          3856           4564  UP
+cub     boot/rollout:landing/cb.onBeforeRender                                          -              1
+cub     boot/rollout:landing/draws.other                                               47             48  UP
+cub     boot/rollout:landing/draws.total                                               47             48  UP
+cub     boot/rollout:landing/gl.bindBuffer                                              -              8
+cub     boot/rollout:landing/gl.bindFramebuffer                                         7             16  UP
+cub     boot/rollout:landing/gl.bindTexture                                             9             15  UP
+cub     boot/rollout:landing/gl.bindVertexArray                                        47             48  UP
+cub     boot/rollout:landing/gl.blitFramebuffer                                         -              1
+cub     boot/rollout:landing/gl.bufferData                                              -              4
+cub     boot/rollout:landing/gl.calls                                                 362            417  UP
+cub     boot/rollout:landing/gl.generateMipmap                                          2              3  UP
+cub     boot/rollout:landing/gl.texStorage2D                                            -              1
+cub     boot/rollout:landing/gl.texSubImage2D                                           1              2  UP
+cub     boot/rollout:landing/gl.uniform1f                                               2              2
+cub     boot/rollout:landing/gl.uniform3f                                               3             11  UP
+cub     boot/rollout:landing/gl.uniform4fv                                              2              4  UP
+cub     boot/rollout:landing/gl.uniformMatrix3fv                                        1              2  UP
+cub     boot/rollout:landing/gl.uniformMatrix4fv                                       57             61  UP
+cub     boot/rollout:landing/gl.useProgram                                              4              5  UP
+cub     boot/rollout:landing/io.c2d.drawImage                                           -              6
+cub     boot/rollout:landing/io.c2d.getImageData                                        -              6
+cub     boot/rollout:landing/io.c2d.readBytes                                           -        7962624
+cub     boot/rollout:landing/io.imgBytes                                           397459         397459
+cub     boot/rollout:landing/io.imgLoads                                                1              1
+cub     boot/rollout:landing/three.renders                                              4              5  UP
+cub     boot/rollout:landing/three.updateMatrix                                      1941           4578  UP
+cub     boot/rollout:landing/three.updateMatrixWorld                                 1087          10658  UP
+cub     boot/rollout:landing/tris.other                                            668572         668573  UP
+cub     boot/rollout:landing/wallMs                                                   481            744  UP
+cub     boot/rollout:landing/world.grHeight                                         20538          22396  UP
+cub     boot/rollout:landing/world.terrainH                                         51747          58343  UP
+cub     boot/rollout:restore/draws.total                                                0              0
+cub     boot/rollout:restore/gl.bindTexture                                           116            116
+cub     boot/rollout:restore/gl.calls                                                 116            116
+cub     boot/rollout:restore/wallMs                                                    12              9
+cessna  craftsh/draws                                                                  90             90
+cessna  craftsh/draws.fold                                                              6              6
+cessna  craftsh/draws.own                                                              84             84
+cessna  craftsh/owner.aircraft / instrument panel / gauge faces                         -              2
+cessna  craftsh/owner.aircraft / instrument panel / label tapes                         2              -
+cessna  craftsh/owner.aircraft / lights / reflector cup and socket                      2              2
+cessna  craftsh/owner.aircraft / model / body groups                                    2              2
+cessna  craftsh/owner.aircraft / skin / structure (alclad) + scuff                     16             16
+cessna  craftsh/owner.aircraft / skin / surface (alclad) + scuff                        4              4
+cessna  craftsh/owner.aircraft / skin / surface (bareAlu) + scuff                      14             14
+cessna  craftsh/owner.aircraft / skin / surface (rubber) + scuff                        2              2
+cessna  craftsh/owner.aircraft / skin / surface (steelTube) + scuff                    36             36
+cessna  craftsh/owner.aircraft / skin / surface (trim) + scuff                          6              6
+cessna  craftsh/owner.shadow fold                                                       6              6
+cessna  craftsh/pass.sunNear:0                                                         45             45
+cessna  craftsh/pass.sunNear:1                                                         45             45
+cessna  stand/bytes.bufferSubData                                                   15296          15296
+cessna  stand/bytes.texSubImage2D                                                   67756          84252  UP
+cessna  stand/bytes.uniforms                                                       419210         354018
+cessna  stand/cb.onAfterRender                                                          2              2
+cessna  stand/cb.onBeforeRender                                                         4              4
+cessna  stand/draws.main                                                             1036            991
+cessna  stand/draws.other                                                              17             17
+cessna  stand/draws.total                                                            1076           1031
+cessna  stand/gl.bindBuffer                                                            13             13
+cessna  stand/gl.bindFramebuffer                                                       27             27
+cessna  stand/gl.bindTexture                                                          723            690
+cessna  stand/gl.bindVertexArray                                                     1061           1016
+cessna  stand/gl.blitFramebuffer                                                        1              1
+cessna  stand/gl.bufferSubData                                                         13             13
+cessna  stand/gl.calls                                                               9087         8166.5
+cessna  stand/gl.generateMipmap                                                         1              1
+cessna  stand/gl.texSubImage2D                                                         48             48
+cessna  stand/gl.uniform1f                                                          541.5          473.5
+cessna  stand/gl.uniform1fv                                                            24             24
+cessna  stand/gl.uniform1i                                                              2              2
+cessna  stand/gl.uniform1iv                                                             6              6
+cessna  stand/gl.uniform2f                                                            154            114
+cessna  stand/gl.uniform3f                                                            264            239
+cessna  stand/gl.uniform3fv                                                             2              -
+cessna  stand/gl.uniform4f                                                            209            149
+cessna  stand/gl.uniform4fv                                                          2364           1979
+cessna  stand/gl.uniformMatrix3fv                                                     131            112
+cessna  stand/gl.uniformMatrix4fv                                                    1061            947
+cessna  stand/gl.useProgram                                                         174.5          175.5  UP
+cessna  stand/grow.texSubImage2D                                                 15104768       18588080  UP
+cessna  stand/programs                                                               99.5          100.5  UP
+cessna  stand/three.frustumTests                                                     1379           1392  UP
+cessna  stand/three.renders                                                            18             18
+cessna  stand/three.updateMatrix                                                     5478           5381
+cessna  stand/three.updateMatrixWorld                                             10998.5        10587.5
+cessna  stand/tris.main                                                          19073839       18865576
+cessna  stand/tris.other                                                               34             34
+cessna  stand/world.terrainH                                                        135.5            135
+cessna  taxi/bytes.bufferSubData                                                    15296          15296
+cessna  taxi/bytes.texSubImage2D                                                    89484          93592  UP
+cessna  taxi/bytes.uniforms                                                        453820         390324
+cessna  taxi/cb.onAfterRender                                                           2              2
+cessna  taxi/cb.onBeforeRender                                                          4              4
+cessna  taxi/draws.main                                                              1104           1052
+cessna  taxi/draws.other                                                               16             16
+cessna  taxi/draws.total                                                             1164           1090
+cessna  taxi/gl.bindBuffer                                                             13             13
+cessna  taxi/gl.bindFramebuffer                                                        26             25
+cessna  taxi/gl.bindTexture                                                           867            841
+cessna  taxi/gl.bindVertexArray                                                      1154           1079
+cessna  taxi/gl.blitFramebuffer                                                         1              1
+cessna  taxi/gl.bufferSubData                                                          13             13
+cessna  taxi/gl.calls                                                             10054.5           9151
+cessna  taxi/gl.generateMipmap                                                          1              1
+cessna  taxi/gl.texSubImage2D                                                          56             55
+cessna  taxi/gl.uniform1f                                                             667            603
+cessna  taxi/gl.uniform1fv                                                             24             24
+cessna  taxi/gl.uniform1i                                                               4              4
+cessna  taxi/gl.uniform1iv                                                              6              6
+cessna  taxi/gl.uniform2f                                                             211            171
+cessna  taxi/gl.uniform3f                                                             157            132
+cessna  taxi/gl.uniform3fv                                                              2              -
+cessna  taxi/gl.uniform4f                                                             209            149
+cessna  taxi/gl.uniform4fv                                                           2468           2095
+cessna  taxi/gl.uniformMatrix3fv                                                      325            304
+cessna  taxi/gl.uniformMatrix4fv                                                     1262           1124
+cessna  taxi/gl.useProgram                                                            172          178.5  UP
+cessna  taxi/grow.texSubImage2D                                                  44464276       62612936  UP
+cessna  taxi/programs                                                                  85           85.5  UP
+cessna  taxi/three.frustumTests                                                      1380           1384  UP
+cessna  taxi/three.renders                                                             17             17
+cessna  taxi/three.updateMatrix                                                      5844           5749
+cessna  taxi/three.updateMatrixWorld                                                11394        11021.5
+cessna  taxi/tris.main                                                           19059418       18083108
+cessna  taxi/tris.other                                                                32             32
+cessna  taxi/world.terrainH                                                         138.5            138
+cessna  boot/garage:aircraft/draws.total                                                0              0
+cessna  boot/garage:aircraft/gl.calls                                                   0              0
+cessna  boot/garage:aircraft/io.c2d.getImageData                                        7              7
+cessna  boot/garage:aircraft/io.c2d.putImageData                                        7              7
+cessna  boot/garage:aircraft/io.c2d.readBytes                                    29360128       29360128
+cessna  boot/garage:aircraft/wallMs                                                  4819           5658  UP
+cessna  boot/garage:aircraft/world.grHeight                                           526            526
+cessna  boot/garage:aircraft/world.terrainH                                          2972           2972
+cessna  boot/garage:bake/bytes.bufferData                                            9504           9504
+cessna  boot/garage:bake/bytes.uniforms                                               440            440
+cessna  boot/garage:bake/draws.other                                                   21             21
+cessna  boot/garage:bake/draws.total                                                   21             21
+cessna  boot/garage:bake/gl.bindBuffer                                                 44             44
+cessna  boot/garage:bake/gl.bindFramebuffer                                            57             57
+cessna  boot/garage:bake/gl.bindTexture                                                27             27
+cessna  boot/garage:bake/gl.bindVertexArray                                            11             11
+cessna  boot/garage:bake/gl.bufferData                                                 22             22
+cessna  boot/garage:bake/gl.calls                                                    1794           1793
+cessna  boot/garage:bake/gl.drawBuffers                                                 3              3
+cessna  boot/garage:bake/gl.texImage2D                                                  8              8
+cessna  boot/garage:bake/gl.uniform1f                                                  32             32
+cessna  boot/garage:bake/gl.uniform1i                                                   2              2
+cessna  boot/garage:bake/gl.uniform3f                                                   1              1
+cessna  boot/garage:bake/gl.uniformMatrix3fv                                            1              1
+cessna  boot/garage:bake/gl.uniformMatrix4fv                                            4              4
+cessna  boot/garage:bake/gl.useProgram                                                  2              2
+cessna  boot/garage:bake/links                                                        116            116
+cessna  boot/garage:bake/three.frustumTests                                            21             21
+cessna  boot/garage:bake/three.renders                                                 21             21
+cessna  boot/garage:bake/three.updateMatrix                                            42             42
+cessna  boot/garage:bake/three.updateMatrixWorld                                       42             42
+cessna  boot/garage:bake/tris.other                                                   252            252
+cessna  boot/garage:bake/wallMs                                                       699            539
+cessna  boot/garage:compile/bytes.bufferData                                      1686848        1686848
+cessna  boot/garage:compile/bytes.compressedTexSubImage2D                         9181248        9181248
+cessna  boot/garage:compile/bytes.compressedTexSubImage3D                         1835456        1835456
+cessna  boot/garage:compile/bytes.texSubImage2D                                  31408132       31408132
+cessna  boot/garage:compile/bytes.texSubImage3D                                    786432         786432
+cessna  boot/garage:compile/bytes.uniforms                                         990868         990868
+cessna  boot/garage:compile/draws.other                                               949            949
+cessna  boot/garage:compile/draws.shadow                                             5418           5418
+cessna  boot/garage:compile/draws.total                                              6367           6367
+cessna  boot/garage:compile/gl.bindBuffer                                            1969           1969
+cessna  boot/garage:compile/gl.bindFramebuffer                                        158            158
+cessna  boot/garage:compile/gl.bindTexture                                            705            705
+cessna  boot/garage:compile/gl.bindVertexArray                                       4947           4947
+cessna  boot/garage:compile/gl.bufferData                                             405            405
+cessna  boot/garage:compile/gl.calls                                                38304          38304
+cessna  boot/garage:compile/gl.compressedTexSubImage2D                                276            276
+cessna  boot/garage:compile/gl.compressedTexSubImage3D                                 83             83
+cessna  boot/garage:compile/gl.drawBuffers                                             16             16
+cessna  boot/garage:compile/gl.generateMipmap                                          27             27
+cessna  boot/garage:compile/gl.texImage2D                                              10             10
+cessna  boot/garage:compile/gl.texImage3D                                               1              1
+cessna  boot/garage:compile/gl.texStorage2D                                            61             61
+cessna  boot/garage:compile/gl.texStorage3D                                            10             10
+cessna  boot/garage:compile/gl.texSubImage2D                                           28             28
+cessna  boot/garage:compile/gl.texSubImage3D                                            1              1
+cessna  boot/garage:compile/gl.uniform1f                                              757            757
+cessna  boot/garage:compile/gl.uniform1i                                              118            118
+cessna  boot/garage:compile/gl.uniform1iv                                              24             24
+cessna  boot/garage:compile/gl.uniform2f                                               73             73
+cessna  boot/garage:compile/gl.uniform2fv                                              16             16
+cessna  boot/garage:compile/gl.uniform3f                                              952            952
+cessna  boot/garage:compile/gl.uniform3fv                                              12             12
+cessna  boot/garage:compile/gl.uniform4f                                               10             10
+cessna  boot/garage:compile/gl.uniform4fv                                             837            837
+cessna  boot/garage:compile/gl.uniformMatrix3fv                                      3376           3376
+cessna  boot/garage:compile/gl.uniformMatrix4fv                                     10152          10152
+cessna  boot/garage:compile/gl.useProgram                                             301            301
+cessna  boot/garage:compile/links                                                      66             66
+cessna  boot/garage:compile/three.frustumTests                                      11006          11006
+cessna  boot/garage:compile/three.renders                                              75             75
+cessna  boot/garage:compile/three.updateMatrix                                      19418          19418
+cessna  boot/garage:compile/three.updateMatrixWorld                                 19838          19838
+cessna  boot/garage:compile/tris.other                                            3171279        3171279
+cessna  boot/garage:compile/tris.shadow                                          24480222       24480222
+cessna  boot/garage:compile/wallMs                                                    641            588
+cessna  boot/garage:craft/bytes.uniforms                                           221004         221004
+cessna  boot/garage:craft/cb.onBeforeRender                                             4              4
+cessna  boot/garage:craft/draws.other                                                 115            115
+cessna  boot/garage:craft/draws.total                                                 115            115
+cessna  boot/garage:craft/gl.bindBuffer                                                27             27
+cessna  boot/garage:craft/gl.bindFramebuffer                                           40             40
+cessna  boot/garage:craft/gl.bindTexture                                               97             97
+cessna  boot/garage:craft/gl.bindVertexArray                                          115            115
+cessna  boot/garage:craft/gl.blitFramebuffer                                            4              4
+cessna  boot/garage:craft/gl.calls                                                   2926           2926
+cessna  boot/garage:craft/gl.uniform1f                                                242            242
+cessna  boot/garage:craft/gl.uniform2f                                                 90             90
+cessna  boot/garage:craft/gl.uniform3f                                                 95             95
+cessna  boot/garage:craft/gl.uniform4f                                                149            149
+cessna  boot/garage:craft/gl.uniform4fv                                              1642           1642
+cessna  boot/garage:craft/gl.uniformMatrix3fv                                           4              4
+cessna  boot/garage:craft/gl.uniformMatrix4fv                                          95             95
+cessna  boot/garage:craft/gl.useProgram                                                13             13
+cessna  boot/garage:craft/links                                                         7              7
+cessna  boot/garage:craft/three.renders                                                 4              4
+cessna  boot/garage:craft/three.updateMatrix                                        27643          27247
+cessna  boot/garage:craft/three.updateMatrixWorld                                   45010          43470
+cessna  boot/garage:craft/tris.other                                                  115            115
+cessna  boot/garage:craft/wallMs                                                      599            369
+cessna  boot/garage:craft/world.grHeight                                                3              3
+cessna  boot/garage:craft/world.terrainH                                               27             27
+cessna  boot/garage:editor/bytes.bufferData                                      23117604       23117604
+cessna  boot/garage:editor/bytes.uniforms                                           32304          32304
+cessna  boot/garage:editor/draws.other                                                240            240
+cessna  boot/garage:editor/draws.total                                                240            240
+cessna  boot/garage:editor/gl.bindBuffer                                              513            513
+cessna  boot/garage:editor/gl.bindFramebuffer                                          10             10
+cessna  boot/garage:editor/gl.bindTexture                                               6              6
+cessna  boot/garage:editor/gl.bindVertexArray                                         142            142
+cessna  boot/garage:editor/gl.bufferData                                              281            281
+cessna  boot/garage:editor/gl.calls                                                  2483           2483
+cessna  boot/garage:editor/gl.uniform1f                                                 4              4
+cessna  boot/garage:editor/gl.uniform3f                                                 1              1
+cessna  boot/garage:editor/gl.uniformMatrix3fv                                        157            157
+cessna  boot/garage:editor/gl.uniformMatrix4fv                                        416            416
+cessna  boot/garage:editor/gl.useProgram                                                2              2
+cessna  boot/garage:editor/three.frustumTests                                         225            225
+cessna  boot/garage:editor/three.renders                                                8              8
+cessna  boot/garage:editor/three.updateMatrix                                        2540           2540
+cessna  boot/garage:editor/three.updateMatrixWorld                                   2516           2516
+cessna  boot/garage:editor/tris.other                                             1279426        1279426
+cessna  boot/garage:editor/wallMs                                                     623            489
+cessna  boot/garage:firstFrame/bytes.bufferData                                  15710002       15710002
+cessna  boot/garage:firstFrame/bytes.texSubImage2D                                  12804          12804
+cessna  boot/garage:firstFrame/bytes.uniforms                                      732360         732360
+cessna  boot/garage:firstFrame/cb.onBeforeRender                                        2              2
+cessna  boot/garage:firstFrame/draws.other                                            956            956
+cessna  boot/garage:firstFrame/draws.shadow                                          3884           3884
+cessna  boot/garage:firstFrame/draws.total                                           4840           4840
+cessna  boot/garage:firstFrame/gl.bindBuffer                                         8786           8786
+cessna  boot/garage:firstFrame/gl.bindFramebuffer                                      59             59
+cessna  boot/garage:firstFrame/gl.bindTexture                                         518            518
+cessna  boot/garage:firstFrame/gl.bindVertexArray                                    4419           4419
+cessna  boot/garage:firstFrame/gl.blitFramebuffer                                       3              3
+cessna  boot/garage:firstFrame/gl.bufferData                                         2524           2524
+cessna  boot/garage:firstFrame/gl.calls                                             49894          49894
+cessna  boot/garage:firstFrame/gl.drawBuffers                                           6              6
+cessna  boot/garage:firstFrame/gl.generateMipmap                                        3              3
+cessna  boot/garage:firstFrame/gl.renderbufferStorageMultisample                        2              2
+cessna  boot/garage:firstFrame/gl.texImage2D                                            6              6
+cessna  boot/garage:firstFrame/gl.texStorage2D                                          3              3
+cessna  boot/garage:firstFrame/gl.texSubImage2D                                         3              3
+cessna  boot/garage:firstFrame/gl.uniform1f                                          3016           3016
+cessna  boot/garage:firstFrame/gl.uniform1i                                           377            377
+cessna  boot/garage:firstFrame/gl.uniform1iv                                           76             76
+cessna  boot/garage:firstFrame/gl.uniform2f                                           413            413
+cessna  boot/garage:firstFrame/gl.uniform2fv                                           39             39
+cessna  boot/garage:firstFrame/gl.uniform3f                                          1457           1457
+cessna  boot/garage:firstFrame/gl.uniform3fv                                           38             38
+cessna  boot/garage:firstFrame/gl.uniform4f                                           363            363
+cessna  boot/garage:firstFrame/gl.uniform4fv                                         2066           2066
+cessna  boot/garage:firstFrame/gl.uniformMatrix3fv                                    860            860
+cessna  boot/garage:firstFrame/gl.uniformMatrix4fv                                   4857           4857
+cessna  boot/garage:firstFrame/gl.useProgram                                          180            180
+cessna  boot/garage:firstFrame/three.frustumTests                                    5489           5489
+cessna  boot/garage:firstFrame/three.renders                                           20             20
+cessna  boot/garage:firstFrame/three.updateMatrix                                    2920           2920
+cessna  boot/garage:firstFrame/three.updateMatrixWorld                               2947           2947
+cessna  boot/garage:firstFrame/tris.other                                         1116750        1116750
+cessna  boot/garage:firstFrame/tris.shadow                                        4981009        4981009
+cessna  boot/garage:firstFrame/wallMs                                                 308            249
+cessna  boot/garage:firstFrame/world.terrainH                                           3              3
+cessna  boot/garage:frames/bytes.bufferData                                     631620628      634193990  UP
+cessna  boot/garage:frames/bytes.bufferSubData                                    3776828        3776188
+cessna  boot/garage:frames/bytes.texSubImage2D                                    1315428        1530308  UP
+cessna  boot/garage:frames/bytes.uniforms                                         2885112        2911768  UP
+cessna  boot/garage:frames/cb.onAfterRender                                            12             12
+cessna  boot/garage:frames/cb.onBeforeRender                                           32             32
+cessna  boot/garage:frames/draws.other                                               5641           5767  UP
+cessna  boot/garage:frames/draws.shadow                                              3992           4042  UP
+cessna  boot/garage:frames/draws.total                                               9633           9809  UP
+cessna  boot/garage:frames/gl.bindBuffer                                            19775          20210  UP
+cessna  boot/garage:frames/gl.bindFramebuffer                                         265            265
+cessna  boot/garage:frames/gl.bindTexture                                            5695           5806  UP
+cessna  boot/garage:frames/gl.bindVertexArray                                        9506           9680  UP
+cessna  boot/garage:frames/gl.blitFramebuffer                                          14             14
+cessna  boot/garage:frames/gl.bufferData                                             5843           5936  UP
+cessna  boot/garage:frames/gl.bufferSubData                                           147            146
+cessna  boot/garage:frames/gl.calls                                                142025         145301  UP
+cessna  boot/garage:frames/gl.drawBuffers                                               5              5
+cessna  boot/garage:frames/gl.texImage2D                                                6              6
+cessna  boot/garage:frames/gl.texStorage2D                                            121            121
+cessna  boot/garage:frames/gl.texSubImage2D                                           421            421
+cessna  boot/garage:frames/gl.uniform1f                                              5822           6193  UP
+cessna  boot/garage:frames/gl.uniform1fv                                              132            132
+cessna  boot/garage:frames/gl.uniform1i                                               691            697  UP
+cessna  boot/garage:frames/gl.uniform1iv                                              106            107  UP
+cessna  boot/garage:frames/gl.uniform2f                                              1204           1210  UP
+cessna  boot/garage:frames/gl.uniform2fv                                               88             89  UP
+cessna  boot/garage:frames/gl.uniform3f                                              5121           5179  UP
+cessna  boot/garage:frames/gl.uniform3fv                                               92             83
+cessna  boot/garage:frames/gl.uniform4f                                              1536           1533
+cessna  boot/garage:frames/gl.uniform4fv                                            15010          15134  UP
+cessna  boot/garage:frames/gl.uniformMatrix3fv                                       2182           2190  UP
+cessna  boot/garage:frames/gl.uniformMatrix4fv                                       9194           9269  UP
+cessna  boot/garage:frames/gl.useProgram                                             1302           1415  UP
+cessna  boot/garage:frames/links                                                        7              7
+cessna  boot/garage:frames/three.frustumTests                                        9580           9752  UP
+cessna  boot/garage:frames/three.renders                                              140            140
+cessna  boot/garage:frames/three.updateMatrix                                       42483          41198
+cessna  boot/garage:frames/three.updateMatrixWorld                                 142185         136917
+cessna  boot/garage:frames/tris.other                                            90454435       89484229
+cessna  boot/garage:frames/tris.shadow                                           36222409       36550221  UP
+cessna  boot/garage:frames/wallMs                                                    3227           2514
+cessna  boot/garage:frames/world.grHeight                                           23974          25803  UP
+cessna  boot/garage:frames/world.terrainH                                           17922          19496  UP
+cessna  boot/garage:garage/bytes.bufferData                                       1109044        1109044
+cessna  boot/garage:garage/bytes.uniforms                                           16420          16420
+cessna  boot/garage:garage/draws.other                                                175            175
+cessna  boot/garage:garage/draws.total                                                175            175
+cessna  boot/garage:garage/gl.bindBuffer                                              458            458
+cessna  boot/garage:garage/gl.bindFramebuffer                                          32             32
+cessna  boot/garage:garage/gl.bindTexture                                              18             18
+cessna  boot/garage:garage/gl.bindVertexArray                                         116            116
+cessna  boot/garage:garage/gl.bufferData                                              229            229
+cessna  boot/garage:garage/gl.calls                                                  2080           2080
+cessna  boot/garage:garage/gl.drawBuffers                                               5              5
+cessna  boot/garage:garage/gl.texImage2D                                                4              4
+cessna  boot/garage:garage/gl.uniform1f                                                 7              7
+cessna  boot/garage:garage/gl.uniform1i                                                 2              2
+cessna  boot/garage:garage/gl.uniform3f                                                 4              4
+cessna  boot/garage:garage/gl.uniformMatrix3fv                                         36             36
+cessna  boot/garage:garage/gl.uniformMatrix4fv                                        235            235
+cessna  boot/garage:garage/gl.useProgram                                                6              6
+cessna  boot/garage:garage/io.c2d.getImageData                                          4              4
+cessna  boot/garage:garage/io.c2d.putImageData                                         15             15
+cessna  boot/garage:garage/io.c2d.readBytes                                       2621440        2621440
+cessna  boot/garage:garage/io.fetchBytes                                         34916270       34916270
+cessna  boot/garage:garage/io.fetches                                                 316            316
+cessna  boot/garage:garage/io.imgBytes                                            8239894        8239894
+cessna  boot/garage:garage/io.imgLoads                                                 60             60
+cessna  boot/garage:garage/links                                                        2              2
+cessna  boot/garage:garage/three.frustumTests                                         124            124
+cessna  boot/garage:garage/three.renders                                               13             13
+cessna  boot/garage:garage/three.updateMatrix                                        3313           3313
+cessna  boot/garage:garage/three.updateMatrixWorld                                   3235           3235
+cessna  boot/garage:garage/tris.other                                              107592         107592
+cessna  boot/garage:garage/wallMs                                                    1387           1540  UP
+cessna  boot/garage:images/bytes.texSubImage2D                                          -           6144
+cessna  boot/garage:images/bytes.uniforms                                             128           3840  UP
+cessna  boot/garage:images/draws.other                                                  3             49  UP
+cessna  boot/garage:images/draws.total                                                  3             49  UP
+cessna  boot/garage:images/gl.bindFramebuffer                                           9             11  UP
+cessna  boot/garage:images/gl.bindTexture                                               4              6  UP
+cessna  boot/garage:images/gl.bindVertexArray                                           3             49  UP
+cessna  boot/garage:images/gl.calls                                                    61            231  UP
+cessna  boot/garage:images/gl.texSubImage2D                                             -              1
+cessna  boot/garage:images/gl.uniform4fv                                                2              2
+cessna  boot/garage:images/gl.uniformMatrix4fv                                          -             58
+cessna  boot/garage:images/gl.useProgram                                                3              4  UP
+cessna  boot/garage:images/io.imgBytes                                             166722         166722
+cessna  boot/garage:images/io.imgLoads                                                  2              2
+cessna  boot/garage:images/three.renders                                                3              4  UP
+cessna  boot/garage:images/three.updateMatrix                                        2340           2542  UP
+cessna  boot/garage:images/three.updateMatrixWorld                                    534            735  UP
+cessna  boot/garage:images/tris.other                                                   6         679790  UP
+cessna  boot/garage:images/wallMs                                                     922            393
+cessna  boot/garage:images/world.grHeight                                              12             12
+cessna  boot/garage:images/world.terrainH                                              21             22  UP
+cessna  boot/garage:landing/bytes.bufferData                                       196608         196608
+cessna  boot/garage:landing/bytes.bufferSubData                                      1920           1920
+cessna  boot/garage:landing/bytes.texSubImage2D                                     38400          38400
+cessna  boot/garage:landing/bytes.uniforms                                        2214476        2214476
+cessna  boot/garage:landing/cb.onBeforeRender                                           6              6
+cessna  boot/garage:landing/draws.other                                              3517           3517
+cessna  boot/garage:landing/draws.shadow                                            11652          11652
+cessna  boot/garage:landing/draws.total                                             15169          15169
+cessna  boot/garage:landing/gl.bindBuffer                                            3434           3434
+cessna  boot/garage:landing/gl.bindFramebuffer                                        198            198
+cessna  boot/garage:landing/gl.bindTexture                                           2067           2067
+cessna  boot/garage:landing/gl.bindVertexArray                                      13780          13780
+cessna  boot/garage:landing/gl.blitFramebuffer                                          9              9
+cessna  boot/garage:landing/gl.bufferData                                               3              3
+cessna  boot/garage:landing/gl.bufferSubData                                            6              6
+cessna  boot/garage:landing/gl.calls                                                77570          77570
+cessna  boot/garage:landing/gl.drawBuffers                                              6              6
+cessna  boot/garage:landing/gl.generateMipmap                                           6              6
+cessna  boot/garage:landing/gl.readPixels                                               6              6
+cessna  boot/garage:landing/gl.texImage2D                                               6              6
+cessna  boot/garage:landing/gl.texSubImage2D                                            6              6
+cessna  boot/garage:landing/gl.uniform1f                                             1441           1441
+cessna  boot/garage:landing/gl.uniform1i                                              142            142
+cessna  boot/garage:landing/gl.uniform2f                                              475            475
+cessna  boot/garage:landing/gl.uniform2fv                                               3              3
+cessna  boot/garage:landing/gl.uniform3f                                             1345           1345
+cessna  boot/garage:landing/gl.uniform4f                                              706            706
+cessna  boot/garage:landing/gl.uniform4fv                                            6077           6077
+cessna  boot/garage:landing/gl.uniformMatrix3fv                                      4209           4209
+cessna  boot/garage:landing/gl.uniformMatrix4fv                                     15331          15331
+cessna  boot/garage:landing/gl.useProgram                                            1063           1063
+cessna  boot/garage:landing/three.frustumTests                                      17107          17107
+cessna  boot/garage:landing/three.renders                                             453            453
+cessna  boot/garage:landing/three.updateMatrix                                      12808          12808
+cessna  boot/garage:landing/three.updateMatrixWorld                                 11293          11293
+cessna  boot/garage:landing/tris.other                                            7668860        7668860
+cessna  boot/garage:landing/tris.shadow                                          14943027       14943027
+cessna  boot/garage:landing/wallMs                                                    497            228
+cessna  boot/garage:landing/world.grHeight                                              1              1
+cessna  boot/garage:parked/draws.total                                                  0              0
+cessna  boot/garage:parked/gl.calls                                                     0              0
+cessna  boot/garage:parked/wallMs                                                       0              1  UP
+cessna  boot/garage:parking/bytes.bufferData                                       262144         262144
+cessna  boot/garage:parking/bytes.uniforms                                          90628          90628
+cessna  boot/garage:parking/draws.other                                               524            524
+cessna  boot/garage:parking/draws.total                                               524            524
+cessna  boot/garage:parking/gl.bindBuffer                                              16             16
+cessna  boot/garage:parking/gl.bindFramebuffer                                        100            100
+cessna  boot/garage:parking/gl.bindTexture                                             48             48
+cessna  boot/garage:parking/gl.bindVertexArray                                         20             20
+cessna  boot/garage:parking/gl.bufferData                                               4              4
+cessna  boot/garage:parking/gl.calls                                                 4698           4698
+cessna  boot/garage:parking/gl.drawBuffers                                              8              8
+cessna  boot/garage:parking/gl.readPixels                                               8              8
+cessna  boot/garage:parking/gl.texImage2D                                               8              8
+cessna  boot/garage:parking/gl.uniform1f                                                1              1
+cessna  boot/garage:parking/gl.uniform3f                                              512            512
+cessna  boot/garage:parking/gl.uniformMatrix3fv                                       512            512
+cessna  boot/garage:parking/gl.uniformMatrix4fv                                      1032           1032
+cessna  boot/garage:parking/gl.useProgram                                              20             20
+cessna  boot/garage:parking/io.fetchBytes                                        11514378       11514378
+cessna  boot/garage:parking/io.fetches                                                  4              4
+cessna  boot/garage:parking/io.worker.messages                                        100            100
+cessna  boot/garage:parking/three.frustumTests                                        512            512
+cessna  boot/garage:parking/three.renders                                             524            524
+cessna  boot/garage:parking/three.updateMatrix                                       6764           6764
+cessna  boot/garage:parking/three.updateMatrixWorld                                  3606           3606
+cessna  boot/garage:parking/tris.other                                               7576           7576
+cessna  boot/garage:parking/wallMs                                                   1156           1103
+cessna  boot/garage:recheck/bytes.uniforms                                          15052          15052
+cessna  boot/garage:recheck/draws.other                                               226            226
+cessna  boot/garage:recheck/draws.shadow                                             1356           1356
+cessna  boot/garage:recheck/draws.total                                              1582           1582
+cessna  boot/garage:recheck/gl.bindBuffer                                             998            998
+cessna  boot/garage:recheck/gl.bindFramebuffer                                         98             98
+cessna  boot/garage:recheck/gl.bindTexture                                             45             45
+cessna  boot/garage:recheck/gl.bindVertexArray                                       1407           1407
+cessna  boot/garage:recheck/gl.blitFramebuffer                                          6              6
+cessna  boot/garage:recheck/gl.calls                                                 6873           6873
+cessna  boot/garage:recheck/gl.drawBuffers                                              6              6
+cessna  boot/garage:recheck/gl.texImage2D                                               6              6
+cessna  boot/garage:recheck/gl.texStorage2D                                             6              6
+cessna  boot/garage:recheck/gl.uniform1f                                                3              3
+cessna  boot/garage:recheck/gl.uniform1i                                                2              2
+cessna  boot/garage:recheck/gl.uniform2fv                                               1              1
+cessna  boot/garage:recheck/gl.uniform3f                                               51             51
+cessna  boot/garage:recheck/gl.uniform4fv                                               7              7
+cessna  boot/garage:recheck/gl.uniformMatrix3fv                                       159            159
+cessna  boot/garage:recheck/gl.uniformMatrix4fv                                       116            116
+cessna  boot/garage:recheck/gl.useProgram                                              59             59
+cessna  boot/garage:recheck/three.renders                                               6              6
+cessna  boot/garage:recheck/three.updateMatrix                                      23001          23001
+cessna  boot/garage:recheck/three.updateMatrixWorld                                 21033          21033
+cessna  boot/garage:recheck/tris.other                                                226            226
+cessna  boot/garage:recheck/tris.shadow                                              1356           1356
+cessna  boot/garage:recheck/wallMs                                                    149             74
+cessna  boot/garage:recheck/world.terrainH                                              6              6
+cessna  boot/garage:restore/draws.total                                                 0              0
+cessna  boot/garage:restore/gl.calls                                                    0              0
+cessna  boot/garage:restore/three.updateMatrix                                       1923           1923
+cessna  boot/garage:restore/three.updateMatrixWorld                                   962            962
+cessna  boot/garage:restore/wallMs                                                     14              7
+cessna  boot/garage:ring/draws.total                                                    0              0
+cessna  boot/garage:ring/gl.calls                                                       0              0
+cessna  boot/garage:ring/three.updateMatrix                                          1335           1335
+cessna  boot/garage:ring/wallMs                                                      4203           4529  UP
+cessna  boot/garage:ring/world.grHeight                                            806897         806897
+cessna  boot/garage:ring/world.terrainH                                           1474130        1474130
+cessna  boot/garage:scripts/bytes.texImage2D                                           28             28
+cessna  boot/garage:scripts/bytes.texImage3D                                            8              8
+cessna  boot/garage:scripts/draws.total                                                 0              0
+cessna  boot/garage:scripts/gl.bindTexture                                              4              4
+cessna  boot/garage:scripts/gl.calls                                                   39             39
+cessna  boot/garage:scripts/gl.texImage2D                                               7              7
+cessna  boot/garage:scripts/gl.texImage3D                                               2              2
+cessna  boot/garage:scripts/io.fetchBytes                                       142019198      142019198
+cessna  boot/garage:scripts/io.fetches                                                799            799
+cessna  boot/garage:scripts/io.imgBytes                                           2400921        2400921
+cessna  boot/garage:scripts/io.imgLoads                                                 6              6
+cessna  boot/garage:scripts/wallMs                                                   9850          11177  UP
+cessna  boot/garage:scripts/world.grHeight                                           2712           2712
+cessna  boot/garage:scripts/world.terrainH                                           2953           2953
+cessna  boot/garage:seed/draws.total                                                    0              0
+cessna  boot/garage:seed/gl.calls                                                       0              0
+cessna  boot/garage:seed/io.c2d.drawImage                                              41             41
+cessna  boot/garage:seed/io.c2d.putImageData                                            6              6
+cessna  boot/garage:seed/io.fetchBytes                                            2584623        2584623
+cessna  boot/garage:seed/io.fetches                                                     4              4
+cessna  boot/garage:seed/io.imgBytes                                               929255         929255
+cessna  boot/garage:seed/io.imgLoads                                                    9              9
+cessna  boot/garage:seed/three.updateMatrix                                         39693          39693
+cessna  boot/garage:seed/three.updateMatrixWorld                                    31598          31598
+cessna  boot/garage:seed/wallMs                                                      4452           4143
+cessna  boot/garage:settle/bytes.bufferData                                      27194656       27194656
+cessna  boot/garage:settle/bytes.texSubImage2D                                   76201996       76165132
+cessna  boot/garage:settle/bytes.uniforms                                          576660         551700
+cessna  boot/garage:settle/draws.other                                               7509           7205
+cessna  boot/garage:settle/draws.total                                               7509           7205
+cessna  boot/garage:settle/gl.bindBuffer                                              839            839
+cessna  boot/garage:settle/gl.bindFramebuffer                                        2579           2532
+cessna  boot/garage:settle/gl.bindTexture                                            1975           2001  UP
+cessna  boot/garage:settle/gl.bindVertexArray                                        7402           7098
+cessna  boot/garage:settle/gl.bufferData                                              315            315
+cessna  boot/garage:settle/gl.calls                                                 51072          49654
+cessna  boot/garage:settle/gl.drawBuffers                                               4              4
+cessna  boot/garage:settle/gl.generateMipmap                                           84             84
+cessna  boot/garage:settle/gl.texImage2D                                                4              4
+cessna  boot/garage:settle/gl.texStorage2D                                             35             35
+cessna  boot/garage:settle/gl.texSubImage2D                                           164            158
+cessna  boot/garage:settle/gl.uniform1f                                                58             58
+cessna  boot/garage:settle/gl.uniform1i                                                12             12
+cessna  boot/garage:settle/gl.uniform3f                                                19             19
+cessna  boot/garage:settle/gl.uniform4f                                                 6              6
+cessna  boot/garage:settle/gl.uniform4fv                                             1066           1024
+cessna  boot/garage:settle/gl.uniformMatrix3fv                                        186            186
+cessna  boot/garage:settle/gl.uniformMatrix4fv                                       7810           7462
+cessna  boot/garage:settle/gl.useProgram                                             1575           1541
+cessna  boot/garage:settle/house.build0                                                 2              2
+cessna  boot/garage:settle/house.build1                                                 2              2
+cessna  boot/garage:settle/house.ms0                                                  258            256
+cessna  boot/garage:settle/house.ms1                                                   47             41
+cessna  boot/garage:settle/house.tris0                                              34664          34664
+cessna  boot/garage:settle/house.tris1                                               2936           2936
+cessna  boot/garage:settle/io.c2d.drawImage                                           606            620  UP
+cessna  boot/garage:settle/io.c2d.getImageData                                        606            620  UP
+cessna  boot/garage:settle/io.c2d.readBytes                                     628916480      629145856  UP
+cessna  boot/garage:settle/io.fetchBytes                                          8077129        8077129
+cessna  boot/garage:settle/io.fetches                                                  65             65
+cessna  boot/garage:settle/io.imgBytes                                           12009505       12009505
+cessna  boot/garage:settle/io.imgLoads                                                 37             37
+cessna  boot/garage:settle/io.worker.messages                                         124            124
+cessna  boot/garage:settle/links                                                       25             25
+cessna  boot/garage:settle/three.frustumTests                                         308            308
+cessna  boot/garage:settle/three.renders                                             1608           1574
+cessna  boot/garage:settle/three.updateMatrix                                       78044          76681
+cessna  boot/garage:settle/three.updateMatrixWorld                                  40770          39457
+cessna  boot/garage:settle/tris.other                                            87036158       82957398
+cessna  boot/garage:settle/wallMs                                                   45832          55269  UP
+cessna  boot/garage:settle/world.grHeight                                        11554441       11776683  UP
+cessna  boot/garage:settle/world.terrainH                                        12201244       12992767  UP
+cessna  boot/garage:snapshot/draws.total                                                0              0
+cessna  boot/garage:snapshot/gl.bindFramebuffer                                        14             14
+cessna  boot/garage:snapshot/gl.bindTexture                                             2              2
+cessna  boot/garage:snapshot/gl.calls                                                1047           1069  UP
+cessna  boot/garage:snapshot/gl.drawBuffers                                             1              1
+cessna  boot/garage:snapshot/gl.texImage2D                                              1              1
+cessna  boot/garage:snapshot/links                                                     91             93  UP
+cessna  boot/garage:snapshot/three.updateMatrix                                      5066           5082  UP
+cessna  boot/garage:snapshot/three.updateMatrixWorld                                 4805           4821  UP
+cessna  boot/garage:snapshot/wallMs                                                  3473           3393
+cessna  boot/garage:spec/bytes.bufferData                                        65847468       65847468
+cessna  boot/garage:spec/bytes.compressedTexSubImage2D                            8388768        8388768
+cessna  boot/garage:spec/bytes.texSubImage2D                                    123353604      123353604
+cessna  boot/garage:spec/bytes.uniforms                                            633756         633756
+cessna  boot/garage:spec/cb.onBeforeRender                                             12             12
+cessna  boot/garage:spec/draws.other                                                  680            680
+cessna  boot/garage:spec/draws.total                                                  680            680
+cessna  boot/garage:spec/gl.bindBuffer                                               3533           3533
+cessna  boot/garage:spec/gl.bindFramebuffer                                           102            102
+cessna  boot/garage:spec/gl.bindTexture                                               366            366
+cessna  boot/garage:spec/gl.bindVertexArray                                           582            582
+cessna  boot/garage:spec/gl.blitFramebuffer                                            12             12
+cessna  boot/garage:spec/gl.bufferData                                               1790           1790
+cessna  boot/garage:spec/gl.calls                                                   23317          23317
+cessna  boot/garage:spec/gl.compressedTexSubImage2D                                    66             66
+cessna  boot/garage:spec/gl.generateMipmap                                             25             25
+cessna  boot/garage:spec/gl.texStorage2D                                               33             33
+cessna  boot/garage:spec/gl.texSubImage2D                                              26             26
+cessna  boot/garage:spec/gl.uniform1f                                                1253           1253
+cessna  boot/garage:spec/gl.uniform1i                                                 184            184
+cessna  boot/garage:spec/gl.uniform1iv                                                 19             19
+cessna  boot/garage:spec/gl.uniform2f                                                 311            311
+cessna  boot/garage:spec/gl.uniform2fv                                                 21             21
+cessna  boot/garage:spec/gl.uniform3f                                                 569            569
+cessna  boot/garage:spec/gl.uniform3fv                                                 19             19
+cessna  boot/garage:spec/gl.uniform4f                                                 649            649
+cessna  boot/garage:spec/gl.uniform4fv                                               4233           4233
+cessna  boot/garage:spec/gl.uniformMatrix3fv                                          208            208
+cessna  boot/garage:spec/gl.uniformMatrix4fv                                          812            812
+cessna  boot/garage:spec/gl.useProgram                                                 85             85
+cessna  boot/garage:spec/links                                                        192            192
+cessna  boot/garage:spec/three.frustumTests                                           225            225
+cessna  boot/garage:spec/three.renders                                                 20             20
+cessna  boot/garage:spec/three.updateMatrix                                         74521          73429
+cessna  boot/garage:spec/three.updateMatrixWorld                                   134632         130108
+cessna  boot/garage:spec/tris.other                                               1279866        1279866
+cessna  boot/garage:spec/wallMs                                                      5367           5548  UP
+cessna  boot/garage:spec/world.grHeight                                              2738           2738
+cessna  boot/garage:spec/world.terrainH                                              2999           2999
+cessna  boot/garage:town/bytes.uniforms                                             32156          32156
+cessna  boot/garage:town/draws.other                                                  238            238
+cessna  boot/garage:town/draws.total                                                  238            238
+cessna  boot/garage:town/gl.bindBuffer                                                 64             64
+cessna  boot/garage:town/gl.bindFramebuffer                                            16             16
+cessna  boot/garage:town/gl.bindTexture                                                 7              7
+cessna  boot/garage:town/gl.bindVertexArray                                           142            142
+cessna  boot/garage:town/gl.calls                                                    1850           1872  UP
+cessna  boot/garage:town/gl.drawBuffers                                                 1              1
+cessna  boot/garage:town/gl.renderbufferStorageMultisample                              2              2
+cessna  boot/garage:town/gl.texImage2D                                                  1              1
+cessna  boot/garage:town/gl.texStorage2D                                                1              1
+cessna  boot/garage:town/gl.uniform1f                                                   2              2
+cessna  boot/garage:town/gl.uniformMatrix3fv                                          157            157
+cessna  boot/garage:town/gl.uniformMatrix4fv                                          414            414
+cessna  boot/garage:town/gl.useProgram                                                  2              2
+cessna  boot/garage:town/house.build0                                                  32             32
+cessna  boot/garage:town/house.build1                                                  43             43
+cessna  boot/garage:town/house.ms0                                                   1538           1787  UP
+cessna  boot/garage:town/house.ms1                                                    339            384  UP
+cessna  boot/garage:town/house.tris0                                               390364         390364
+cessna  boot/garage:town/house.tris1                                                38864          38864
+cessna  boot/garage:town/io.fetchBytes                                           17032541       17032541
+cessna  boot/garage:town/io.fetches                                                   164            164
+cessna  boot/garage:town/io.imgBytes                                              7436177        7436177
+cessna  boot/garage:town/io.imgLoads                                                   54             54
+cessna  boot/garage:town/io.worker.messages                                           484            484
+cessna  boot/garage:town/links                                                         58             60  UP
+cessna  boot/garage:town/three.frustumTests                                           223            223
+cessna  boot/garage:town/three.renders                                                  5              5
+cessna  boot/garage:town/three.updateMatrix                                         23029          23029
+cessna  boot/garage:town/three.updateMatrixWorld                                    12030          12030
+cessna  boot/garage:town/tris.other                                               1279422        1279422
+cessna  boot/garage:town/wallMs                                                      8625          10180  UP
+cessna  boot/garage:town/world.grHeight                                            304879         319856  UP
+cessna  boot/garage:town/world.terrainH                                            293612         293612
+cessna  boot/garage:treeBins/draws.total                                                0              0
+cessna  boot/garage:treeBins/gl.calls                                                   0              0
+cessna  boot/garage:treeBins/io.fetchBytes                                        7653846        7653846
+cessna  boot/garage:treeBins/io.fetches                                                37             37
+cessna  boot/garage:treeBins/wallMs                                                    81             74
+cessna  boot/garage:trees/draws.total                                                   0              0
+cessna  boot/garage:trees/gl.calls                                                      0              0
+cessna  boot/garage:trees/wallMs                                                        1              1
+cessna  boot/garage:upload/bytes.compressedTexSubImage2D                          4893728        4893728
+cessna  boot/garage:upload/bytes.compressedTexSubImage3D                        145675648      145675648
+cessna  boot/garage:upload/bytes.texSubImage2D                                  498340836      498334692
+cessna  boot/garage:upload/bytes.texSubImage3D                                   81788928       81788928
+cessna  boot/garage:upload/draws.total                                                  0              0
+cessna  boot/garage:upload/gl.bindTexture                                             846            846
+cessna  boot/garage:upload/gl.calls                                                  3776           3771
+cessna  boot/garage:upload/gl.compressedTexSubImage2D                                 140            140
+cessna  boot/garage:upload/gl.compressedTexSubImage3D                                 171            171
+cessna  boot/garage:upload/gl.generateMipmap                                          234            234
+cessna  boot/garage:upload/gl.texStorage2D                                            271            271
+cessna  boot/garage:upload/gl.texStorage3D                                             19             19
+cessna  boot/garage:upload/gl.texSubImage2D                                           308            307
+cessna  boot/garage:upload/gl.texSubImage3D                                             2              2
+cessna  boot/garage:upload/wallMs                                                     192            390  UP
+cessna  boot/garage:world/bytes.bufferData                                      413677916      413677916
+cessna  boot/garage:world/bytes.texSubImage2D                                   355684692      355684692
+cessna  boot/garage:world/bytes.uniforms                                          1205256        1205256
+cessna  boot/garage:world/draws.other                                                8686           8686
+cessna  boot/garage:world/draws.total                                                8686           8686
+cessna  boot/garage:world/gl.bindBuffer                                             14185          14185
+cessna  boot/garage:world/gl.bindFramebuffer                                         1041           1041
+cessna  boot/garage:world/gl.bindTexture                                             4936           4936
+cessna  boot/garage:world/gl.bindVertexArray                                         6048           6048
+cessna  boot/garage:world/gl.bufferData                                              7696           7696
+cessna  boot/garage:world/gl.calls                                                 117623         117623
+cessna  boot/garage:world/gl.drawBuffers                                               84             84
+cessna  boot/garage:world/gl.generateMipmap                                            54             54
+cessna  boot/garage:world/gl.readPixels                                                72             72
+cessna  boot/garage:world/gl.texImage2D                                                84             84
+cessna  boot/garage:world/gl.texStorage2D                                              77             77
+cessna  boot/garage:world/gl.texStorage3D                                               4              4
+cessna  boot/garage:world/gl.texSubImage2D                                            187            187
+cessna  boot/garage:world/gl.uniform1f                                                191            191
+cessna  boot/garage:world/gl.uniform1i                                                 46             46
+cessna  boot/garage:world/gl.uniform2f                                                  1              1
+cessna  boot/garage:world/gl.uniform2fv                                                 1              1
+cessna  boot/garage:world/gl.uniform3f                                               6564           6564
+cessna  boot/garage:world/gl.uniform3fv                                                 2              2
+cessna  boot/garage:world/gl.uniform4f                                                 14             14
+cessna  boot/garage:world/gl.uniform4fv                                                66             66
+cessna  boot/garage:world/gl.uniformMatrix3fv                                        6735           6735
+cessna  boot/garage:world/gl.uniformMatrix4fv                                       13686          13686
+cessna  boot/garage:world/gl.useProgram                                              4042           4042
+cessna  boot/garage:world/house.build0                                                  6              6
+cessna  boot/garage:world/house.ms0                                                   930           1132  UP
+cessna  boot/garage:world/house.tris0                                              234374         234374
+cessna  boot/garage:world/io.c2d.drawImage                                             51             51
+cessna  boot/garage:world/io.c2d.getImageData                                          18             18
+cessna  boot/garage:world/io.c2d.putImageData                                           5              5
+cessna  boot/garage:world/io.c2d.readBytes                                       50876416       50876416
+cessna  boot/garage:world/io.fetchBytes                                          37532914       37532914
+cessna  boot/garage:world/io.fetches                                                  280            280
+cessna  boot/garage:world/io.imgBytes                                            26872165       26872165
+cessna  boot/garage:world/io.imgLoads                                                  89             89
+cessna  boot/garage:world/io.worker.messages                                          192            192
+cessna  boot/garage:world/links                                                        18             18
+cessna  boot/garage:world/three.frustumTests                                         7087           7087
+cessna  boot/garage:world/three.renders                                              4799           4799
+cessna  boot/garage:world/three.updateMatrix                                       583538         583538
+cessna  boot/garage:world/three.updateMatrixWorld                                  120904         120904
+cessna  boot/garage:world/tris.other                                             25299860       25299860
+cessna  boot/garage:world/wallMs                                                   137562         137714  UP
+cessna  boot/garage:world/world.grHeight                                         20165244       20166469  UP
+cessna  boot/garage:world/world.terrainH                                          9123626        9123626
+cessna  boot/garage:worldCompile/bytes.uniforms                                       128            128
+cessna  boot/garage:worldCompile/draws.other                                            3              3
+cessna  boot/garage:worldCompile/draws.total                                            3              3
+cessna  boot/garage:worldCompile/gl.bindFramebuffer                                    15             15
+cessna  boot/garage:worldCompile/gl.bindTexture                                         4              4
+cessna  boot/garage:worldCompile/gl.bindVertexArray                                     3              3
+cessna  boot/garage:worldCompile/gl.calls                                              99            100  UP
+cessna  boot/garage:worldCompile/gl.uniform4fv                                          2              2
+cessna  boot/garage:worldCompile/gl.useProgram                                          3              3
+cessna  boot/garage:worldCompile/links                                                  2              2
+cessna  boot/garage:worldCompile/three.renders                                          3              3
+cessna  boot/garage:worldCompile/three.updateMatrix                                  1817           1817
+cessna  boot/garage:worldCompile/three.updateMatrixWorld                              534            534
+cessna  boot/garage:worldCompile/tris.other                                             6              6
+cessna  boot/garage:worldCompile/wallMs                                               148            314  UP
+cessna  boot/garage:worldCompile/world.grHeight                                        10             10
+cessna  boot/garage:worldCompile/world.terrainH                                        21             21
+cessna  boot/rollout:click/bytes.bufferData                                       6712980        6712980
+cessna  boot/rollout:click/bytes.bufferSubData                                  579888296      579888296
+cessna  boot/rollout:click/bytes.texSubImage2D                                    8627200        8627200
+cessna  boot/rollout:click/bytes.uniforms                                       390913160      390913160
+cessna  boot/rollout:click/draws.other                                             418035         418035
+cessna  boot/rollout:click/draws.shadow                                            668273         668273
+cessna  boot/rollout:click/draws.total                                            1086308        1086308
+cessna  boot/rollout:click/gl.bindBuffer                                            17862          17862
+cessna  boot/rollout:click/gl.bindFramebuffer                                       30818          30818
+cessna  boot/rollout:click/gl.bindTexture                                          337020         337020
+cessna  boot/rollout:click/gl.bindVertexArray                                     1042952        1042952
+cessna  boot/rollout:click/gl.blitFramebuffer                                        2094           2094
+cessna  boot/rollout:click/gl.bufferData                                              128            128
+cessna  boot/rollout:click/gl.bufferSubData                                         13486          13486
+cessna  boot/rollout:click/gl.calls                                               7511183        7511183
+cessna  boot/rollout:click/gl.drawBuffers                                             220            220
+cessna  boot/rollout:click/gl.generateMipmap                                         2030           2030
+cessna  boot/rollout:click/gl.readPixels                                              202            202
+cessna  boot/rollout:click/gl.texImage2D                                              219            219
+cessna  boot/rollout:click/gl.texImage3D                                                1              1
+cessna  boot/rollout:click/gl.texStorage2D                                              6              6
+cessna  boot/rollout:click/gl.texSubImage2D                                          1348           1348
+cessna  boot/rollout:click/gl.uniform1f                                            330028         330028
+cessna  boot/rollout:click/gl.uniform1i                                              9896           9896
+cessna  boot/rollout:click/gl.uniform1iv                                              100            100
+cessna  boot/rollout:click/gl.uniform2f                                            112903         112903
+cessna  boot/rollout:click/gl.uniform2fv                                               47             47
+cessna  boot/rollout:click/gl.uniform3f                                            221577         221577
+cessna  boot/rollout:click/gl.uniform3fv                                               50             50
+cessna  boot/rollout:click/gl.uniform4f                                            164696         164696
+cessna  boot/rollout:click/gl.uniform4fv                                          1797193        1797193
+cessna  boot/rollout:click/gl.uniformMatrix3fv                                     246713         246713
+cessna  boot/rollout:click/gl.uniformMatrix4fv                                    1371805        1371805
+cessna  boot/rollout:click/gl.useProgram                                           145686         145686
+cessna  boot/rollout:click/io.c2d.drawImage                                             1              1
+cessna  boot/rollout:click/links                                                        1              1
+cessna  boot/rollout:click/three.frustumTests                                      277983         277983
+cessna  boot/rollout:click/three.renders                                            23535          23535
+cessna  boot/rollout:click/three.updateMatrix                                     3710639        3710639
+cessna  boot/rollout:click/three.updateMatrixWorld                                2580591        2580591
+cessna  boot/rollout:click/tris.other                                           856381605      856381605
+cessna  boot/rollout:click/tris.shadow                                         1043824625     1043824625
+cessna  boot/rollout:click/wallMs                                                   63946          66713  UP
+cessna  boot/rollout:click/world.grHeight                                            2258           2310  UP
+cessna  boot/rollout:click/world.terrainH                                            5528           5558  UP
+cessna  boot/rollout:landing/bytes.bufferData                                           -         772836
+cessna  boot/rollout:landing/bytes.texSubImage2D                                     6144        2103296  UP
+cessna  boot/rollout:landing/bytes.uniforms                                          3856           4564  UP
+cessna  boot/rollout:landing/cb.onBeforeRender                                          -              1
+cessna  boot/rollout:landing/draws.other                                               47             48  UP
+cessna  boot/rollout:landing/draws.total                                               47             48  UP
+cessna  boot/rollout:landing/gl.bindBuffer                                              -              8
+cessna  boot/rollout:landing/gl.bindFramebuffer                                         7             16  UP
+cessna  boot/rollout:landing/gl.bindTexture                                             9             15  UP
+cessna  boot/rollout:landing/gl.bindVertexArray                                        47             48  UP
+cessna  boot/rollout:landing/gl.blitFramebuffer                                         -              1
+cessna  boot/rollout:landing/gl.bufferData                                              -              4
+cessna  boot/rollout:landing/gl.calls                                                 362            417  UP
+cessna  boot/rollout:landing/gl.generateMipmap                                          2              3  UP
+cessna  boot/rollout:landing/gl.texStorage2D                                            -              1
+cessna  boot/rollout:landing/gl.texSubImage2D                                           1              2  UP
+cessna  boot/rollout:landing/gl.uniform1f                                               2              2
+cessna  boot/rollout:landing/gl.uniform3f                                               3             11  UP
+cessna  boot/rollout:landing/gl.uniform4fv                                              2              4  UP
+cessna  boot/rollout:landing/gl.uniformMatrix3fv                                        1              2  UP
+cessna  boot/rollout:landing/gl.uniformMatrix4fv                                       57             61  UP
+cessna  boot/rollout:landing/gl.useProgram                                              4              5  UP
+cessna  boot/rollout:landing/io.c2d.drawImage                                           -              6
+cessna  boot/rollout:landing/io.c2d.getImageData                                        -              6
+cessna  boot/rollout:landing/io.c2d.readBytes                                           -        7880704
+cessna  boot/rollout:landing/io.imgBytes                                           397459         397459
+cessna  boot/rollout:landing/io.imgLoads                                                1              1
+cessna  boot/rollout:landing/three.renders                                              4              5  UP
+cessna  boot/rollout:landing/three.updateMatrix                                      3315           6070  UP
+cessna  boot/rollout:landing/three.updateMatrixWorld                                 1664          11365  UP
+cessna  boot/rollout:landing/tris.other                                            668572         668573  UP
+cessna  boot/rollout:landing/wallMs                                                   340            854  UP
+cessna  boot/rollout:landing/world.grHeight                                         20847          22424  UP
+cessna  boot/rollout:landing/world.terrainH                                         52545          58343  UP
+cessna  boot/rollout:restore/draws.total                                                0              0
+cessna  boot/rollout:restore/gl.bindTexture                                           116            116
+cessna  boot/rollout:restore/gl.calls                                                 116            116
+cessna  boot/rollout:restore/wallMs                                                     8             10  UP

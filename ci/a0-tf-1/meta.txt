@@ -11,3 +11,4 @@ cmd framecost_m (m, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 -
 cmd framecost_r (r, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_r.log 2>&1 (exit 1)
 framecost_json_m / framecost_json_r: a second run of FRAMECOST per side, as run_gates runs it (node _framecost_check.js from flyDiy/tools, run_gates' cwd, no argv, same env) plus the gate's own --json <file>, for every counter (the printed table shows only its standing rows and what moved); its GATE line is data, the verdicts are framecost_m/framecost_r's
 cmd framecost_json_m (m, flyDiy/tools/): node _framecost_check.js --json /workspace/out-a0-tf-1/ci/a0-tf-1/census_m.json > framecost_json_m.log 2>&1 (exit 1)
+cmd framecost_json_r (r, flyDiy/tools/): node _framecost_check.js --json /workspace/out-a0-tf-1/ci/a0-tf-1/census_r.json > framecost_json_r.log 2>&1 (exit 1)
