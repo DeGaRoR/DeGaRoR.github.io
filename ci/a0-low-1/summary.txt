@@ -2,7 +2,16 @@ job a0-low-1 @ f6c44ea2adabceea77757a24276741a6c5e1cf50 — PARTIAL: 4 batch(es)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-low-1 PARTIAL (pushed after every line; DONE goes on this line when all is in). ref f6c44ea2a (claude/a0-prep-cand1: the same sources as f51cb1400, built; no build run). Line 3 has IMPSHARE and ASSETS too (A0 Assist's change). A gate killed for memory or with no GATE line runs once more alone (--jobs=1). Red rows compared with reds-full (94d5db388) and FRAMECOST with master's table at DONE.
+a0-low-1 DONE (cut short, as A0 Assist asked: a0-whole-1 replaces the rest). Ran lines 1-4: 17 gates, 13 PASS, 4 FAIL (GFX, COVER, ASSETS, FRAMECOST), 0 NO VERDICT. Left out, not run: line 5 TREESHEETS, line 6 ROUNDTRIP, line 7 BOOTLIFT.
+ref f6c44ea2adabceea77757a24276741a6c5e1cf50 (claude/a0-prep-cand1, built: no build run; version.json build a1082448a81e). From flyDiy/, one lane, node tools/run_gates_long.js --no-build --verbose (run_gates.js with the 1800 s cut raised to 10800 s). No process killed for memory; no gate ran again alone.
+Line 3's first try was stopped by me after ~2.5 min (it had started beside rocks & ground's rg-veg-5); line 3 then ran again whole and alone; no verdict comes from the stopped try (L3_cover_stopped.log).
+PASS: HWCOV ROCKDARK FLIGHTREC WATER SHADOWSKY PROGRAMS HULLWARM (line 2); COVERIDLE COVERBOOT LINKFLEX UISMOKE UISMOKE-PHONE IMPSHARE (line 3).
+Red rows against reds-full (94d5db388, branches claude/ci-results-reds-full-1..4):
+- GFX FAIL, 4 rows (word for word below): NOT in reds-full (GFX PASS there; L09.log has the same checks "ok"). Note from my own logs: rocks & ground changed only tools/_gfx_check.js in f3be09da6 and GFX passed there (rg-veg-4).
+- COVER FAIL (1), row "21d each tuft is planted over the picked look ... (81599 tufts, divisor 0.277 0.234 0.193)": NOT in reds-full (COVER PASS there). It is the check row rocks & ground corrected later; COVER passed on 73220248f (rg-veg-7).
+- ASSETS FAIL, row "mats: src/viewer/clouds.js has 9 (allowed 7) ...": the row you know of; NOT in reds-full (reds-full's ASSETS red row is "mats: src/viewer/render_field.js has 3 (allowed 0)", which is not red here). No other ASSETS row.
+- FRAMECOST FAIL (18): 16 rows are master's table (87f68efbb, a0-water-1 b2 here) and reds-full's (L10.log), the same check names; 4 of them read a few units higher than reds-full (cub landing bytes.uniforms 2075752 vs 2075744, gl.calls 68864 vs 68858; cessna landing bytes.uniforms 2214476 vs 2214468, gl.calls 77570 vs 77564) and equal master's. The other 2 are the two you know: cub and cessna boot/rollout:landing/three.updateMatrixWorld (1844 -> 11105, 2425 -> 11812). No other row that master's table doesn't have.
+Graphics memory / MB rows: listed below with their numbers (all "ok"; FRAMECOST's crew rows 2.7 MiB and 8.0 MiB are reported, not checked).
 build: none run (built ref: "build":"a1082448a81e"); not committed.
 
 == L1_long: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; ls -l tools/run_gates_long.js; git status --short | head -30 | start 2026-12-20T03:29:42Z | end 2026-12-20T03:29:43Z rc=0
