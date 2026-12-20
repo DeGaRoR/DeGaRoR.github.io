@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-20T01:28:00Z
-RUNNING: engunits-ab-3-b since 00:00Z (step4_master since 01:28Z)
-QUEUE PLACES: 1 engunits-ab-3-b (* Livery; moved ahead of pilot-nine by A0 Integration ~22:30Z: right after reds-full-4; build, Lazair stills lz_plain/lz_marks first and pushed at once, then the other stills, 28 gates --jobs=1, reds on master 87f68efbb; alone)
-LIGHT: CLOSED for engunits-ab-3-b (alone); nothing queued
+2026-12-20T02:25:34Z
+RUNNING: a0-cand1-4 since 02:25Z (setup; light lane closed)
+QUEUE PLACES: 1 a0-cand1-4 (A0 · Assist, ordered by A0 Integration: release candidate a0-cand-204 on b6bf9edd5, 24 lines (build, setup, 22 gate lines), alone, light lane closed; STARTED 2026-12-20T02:25Z; SKIPPED-BROWSER so far: none; the page rig refuses this machine's software GPU (SwiftShader) for real-GPU gates) (every other job waits behind it)
+LIGHT: CLOSED for a0-cand1-4 (nothing beside it); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -54,3 +54,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws365-3: WITHDRAWN by its owner * World at 21:18Z before it started; nothing run, nothing pushed
 - pilot-nine-w1 + pilot-nine-w3: DROPPED by their owner * Pilot at 23:44Z before they started (the code they fly was replaced); nothing run, nothing pushed
 - reds-full-4 DONE: REDS FULL 4 DONE: PASS 109 / FAIL 14 / NO VERDICT 0 -> claude/ci-results-reds-full-4
+- engunits-ab-3-b DONE: step 3 PASS 21 / FAIL 7; all 7 red on master too (23 rows both, 0 only branch); 2 Lazair far views cut off -> claude/ci-results-engunits-ab-3-b
