@@ -1,8 +1,34 @@
-job rg-rockshare-1 @ 48f056ff68f727b513d527d7f1873f194b41928b — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
+job rg-rockshare-1 @ 48f056ff68f727b513d527d7f1873f194b41928b — PARTIAL: 13 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-rg-rockshare-1 PARTIAL (pushed after each gate; order ROCKMAP, COVER, COVERGROW, COVERBLOCKS, COVERIDLE, COVERBOOT, ROCKS, FRAMECOST, COMMITHYGIENE, as asked). ref claude/rock-share-1 = 48f056ff68f727b513d527d7f1873f194b41928b, built here first (not committed); gates with node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<gate>; FRAMECOST alone. A gate killed for memory or with no GATE line runs once more alone (--jobs=1). Any red gate: the same gate on the base ab5518320 (claude/home30-5) (built here too, not committed).
+rg-rockshare-1 DONE on claude/rock-share-1 = 48f056ff68f727b513d527d7f1873f194b41928b (build 41c461a16162; nothing ever ran on 2d4c6cb17), base ab551832002467221bf51c06ce893311a2520d59 claude/home30-5 (build dd9e92d78630); both built here, not committed.
+All 9 gates ran, one at a time, in the order asked (--no-build --jobs=2 --verbose), pushed as each ended; none skipped, every one printed its GATE line:
+  ROCKMAP PASS (348 s) | COVER PASS (54 s) | COVERGROW PASS (144 s) | COVERBLOCKS PASS (480 s) | COVERIDLE PASS (0.0 s: it prints its GATE line and no row; the same 0.0 s in rg-rockgrid-1) | COVERBOOT PASS (226 s) | ROCKS PASS (14 s) | FRAMECOST FAIL (16) (277 s) | COMMITHYGIENE PASS (2 s)
+Red on the base: FRAMECOST: branch FAIL (16), base FAIL (16) (274 s): ALL 16 rows the same on both, word for word, numbers included; no row on one side only:
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 688368
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2082100
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68987
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2225372
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77765
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+ROCKMAP rows 9a to 9f, word for word (all six ok):
+  ok   9a THE ROCKS ARE NOT STARVED: 20 s at 55 m/s over HOME with the frame's ledger spent before their turn on every frame, no cell of theirs missing inside 300 m  [0 of 600 frames with a cell missing inside 300 m, at most 220 missing in all, 280 waiting at the end, 125 planted (at least 69), 400 frames on the share, 22 clock calls a cell]
+  ok   9b ...and nothing planted on a frame that draws the sun map (one in three)  [0 of 200]
+  ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.43, most 1.05 ms]
+  ok   9d THE SAME FLIGHT SPOILED IS SEEN: without the share rocks are missing inside 300 m  [259 of 600 frames with a cell missing inside 300 m, at most 354 missing in all, 414 waiting at the end, 0 planted]
+  ok   9e ...without the sun map's rule something is planted on its frames  [148 of 200]
+  ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.47 ms]
 build: build 41c461a16162, build exit 0; not committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T14:40:58Z | end 2026-12-20T14:41:00Z rc=0
