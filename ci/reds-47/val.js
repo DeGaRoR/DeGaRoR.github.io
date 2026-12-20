@@ -1,0 +1,2 @@
+const path=require('path');const LB=require(path.resolve('tools/_load_build.js'));const g=(k,f)=>{try{const s=LB.loadValidated(k).spec;return f(s)}catch(e){return 'ERR '+String(e.message).slice(0,80)}};
+console.log('VAL '+JSON.stringify({Sv:g('metal',s=>s.tail.Sv),rud:g('metal',s=>s.controls.rudder.chord),yt1:g('twinFloats',s=>s.fuselage.profile[1].yt),w2:g('twinFloats',s=>s.fuselage.profile[2].w)}));
