@@ -53,16 +53,17 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
     if (TIME) await rig.J("(() => { const C = FLYDIY_PACE; if (C.steady) C.steady(false); C.set('off'); return 1; })()");
     if (ARMS.length) { const e = await rig.J(ARM); if (e) { log('NO PARTS TIMED: an anchor is gone: ' + e); ARMS.length = 0; } await rig.frames(60); log('arms in', JSON.stringify(await rig.J('window.__ARM.value'))); }
     let last = null;
-    for (const p of await rig.J(VIEWS)) {
+    const all = await rig.J(VIEWS); if (TIME) for (const p of all.filter(q => /_orbit$/.test(q.n) && ARMS.length)) all.push(Object.assign({}, p, { n: p.n + '_parts', parts: 1 }));   // (the parts last: the clock may cut them)
+    for (const p of all) {
       if (p.miss) { log(p.n, 'NO SUCH STRIP'); code = 3; continue; }
       if (p.id !== last) { await rig.J(`(async () => { await FLIGHT_PROBE.place({ at: ${JSON.stringify(p.at)}, zeroV: true }); return 1; })()`); last = p.id; await rig.eye(...p.e); await sleep(SOFT ? 20000 : 9000); }
       await rig.eye(...p.e); await rig.frames(60);
-      if (!argv.includes('--nopics')) { const G = {}; for (const [k, v] of [['on', true], ['off', false], ['on2', true]]) { await rig.J(SET(v)); await rig.frames(20); G[k] = await rig.grab(); }
+      if (!argv.includes('--nopics') && !p.parts) { const G = {}; for (const [k, v] of [['on', true], ['off', false], ['on2', true]]) { await rig.J(SET(v)); await rig.frames(20); G[k] = await rig.grab(); }
       fs.writeFileSync(path.join(OUT, p.n + '_on.png'), G.on); fs.writeFileSync(path.join(OUT, p.n + '_off.png'), G.off);
       log(p.n, 'on/off', JSON.stringify(cmp(G.on, G.off)), '| on/on again', JSON.stringify(cmp(G.on, G.on2))); }
       if (TIME) { const one = async (c, s) => { await sleep(700); await ev('start', p.n + ' | ' + c); await sleep(s * 1000); await ev('end', p.n + ' | ' + c); };
-        for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (r < 2 && /_orbit$/.test(p.n)) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
-          if (r < 2) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } }
+        for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { if (p.parts && v) continue; await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (p.parts) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
+          if (r < 2 && !p.parts) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } }
         await sleep(1500); const T = await rig.J(READ(p.n)); fs.appendFileSync(path.join(OUT, 'times.jsonl'), JSON.stringify({ view: p.n, T }) + '\n');
         const m = k => (T[k] || []).map(x => x[0]).join(' '), md = k => { const a = (T[k] || []).map(x => x[0]).filter(Number.isFinite).sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : NaN; };
         log(p.n.padEnd(12), 'card ms | off', m('off'), '| on', m('on'), '| white', m('white'), '|| off - on', (md('off') - md('on')).toFixed(2), '| whole program', (md('off') - md('white')).toFixed(2), '|', ARMS.map(a => a + ' ' + (md('off') - md('-' + a)).toFixed(2)).join(' '), '| p95 off', (T.off || []).map(x => x[1]).join(' '), 'on', (T.on || []).map(x => x[1]).join(' '), '| frames a window', (T.on || []).map(x => x[3]).join(' ')); }
