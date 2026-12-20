@@ -380,7 +380,8 @@ function scarSeal0(R, world, p, D, t) {
   // wider than it is long (G2378: two short scrapes side by side stay two, not a 2.5 m blot)
   G.sort((a, b) => b.L - a.L);
   const acc = [];
-  for (const g of G) {
+  for (let gi = 0; gi < G.length; gi++) {
+    const g = G[gi];
     let into = null, far = 0;
     for (const h of acc) {
       const lim = (h.w + g.w) / 2 + SCAR.merge; let inside = 0, dmx = 0;
@@ -388,7 +389,20 @@ function scarSeal0(R, world, p, D, t) {
       for (let j = 0; j < g.p.length; j += 2) { const dd = scarSegD(h.p, g.p[j], g.p[j + 1]); if (dd <= lim) { inside++; if (dd > dmx) dmx = dd; } }
       if (inside >= 0.8 * g.p.length / 2 && 2 * dmx + g.w <= Math.max(h.w, h.L)) { into = h; far = dmx; break; }
     }
-    if (into) { into.w = Math.min(SCAR.wMax, Math.max(into.w, 2 * far + g.w)); into.d = Math.max(into.d, g.d); into.E += g.E; into.n += g.n; join(g.ci, into.ci); }
+    if (into) {
+      // (DMG-SETTLE-2, 20 Dec: the strip is the longer one's path. An end of this furrow that runs on past it, skipL or more,
+      // stays a furrow of its own with its share of the work: the Jodel's wing left 8 m of its first skips with no mark)
+      const N = g.p.length / 2, lim = (into.w + g.w) / 2 + SCAR.merge, on = j => scarSegD(into.p, g.p[j * 2], g.p[j * 2 + 1]) <= lim;
+      let a = 0, b = N - 1; while (a < b && !on(a)) a++; while (b > a && !on(b)) b--;
+      const plen = (u, v) => { let l = 0; for (let j = u; j < v; j++) l += Math.hypot(g.p[j * 2 + 2] - g.p[j * 2], g.p[j * 2 + 3] - g.p[j * 2 + 1]); return l; }, whole = plen(0, N - 1);
+      let E = g.E;
+      for (const [u, v] of [[0, a], [b, N - 1]]) {
+        const l = plen(u, v); if (v <= u || l < SCAR.skipL) continue;
+        const q = g.p.slice(u * 2, v * 2 + 2), xs = q.filter((_, j) => j % 2 === 0), zs = q.filter((_, j) => j % 2 === 1), e = g.E * l / whole;
+        G.push({ p: q, w: g.w, d: g.d, E: e, L: l, n: 1, ci: g.ci, b: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }); E -= e;
+      }
+      into.w = Math.min(SCAR.wMax, Math.max(into.w, 2 * far + g.w)); into.d = Math.max(into.d, g.d); into.E += E; into.n += g.n; join(g.ci, into.ci);
+    }
     else acc.push(g);
   }
   for (const g of acc) {

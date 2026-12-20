@@ -734,6 +734,15 @@ function makeSim(def, world) {
     o[0] = x * g; o[1] = y * g; o[2] = z * g; o[3] = cx; o[4] = cy; o[5] = cz; o[6] = sx; o[7] = sy; o[8] = sz; o[9] = g;
     return -SUH[i] * o[1];
   }
+  // the top's point's own speed along the ground's normal, over the node's: the panel turning over it (supPush's shares, read
+  // the other way). The ground's damper reads the point that touches, or a panel rocking on its top is pushed and never damped
+  function supVel(i, nx, ny, nz) {
+    const o = _su, w = nx * o[0] + ny * o[1] + nz * o[2], k = SUH[i] * o[9];
+    const qx = k * (nx - w * o[0]), qy = k * (ny - w * o[1]), qz = k * (nz - w * o[2]);
+    const i3 = i*3, c3 = SUC[i]*3, s3 = SUQ[i]*3;
+    return (o[7] * qz - o[8] * qy) * (v[c3] - v[i3]) + (o[8] * qx - o[6] * qz) * (v[c3+1] - v[i3+1]) + (o[6] * qy - o[7] * qx) * (v[c3+2] - v[i3+2])
+         + (qy * o[5] - qz * o[4]) * (v[s3] - v[i3]) + (qz * o[3] - qx * o[5]) * (v[s3+1] - v[i3+1]) + (qx * o[4] - qy * o[3]) * (v[s3+2] - v[i3+2]);
+  }
   // the push Fn along the ground's normal at the top's point, less the share f[i] already took whole: onto c, s and back off i
   function supPush(i, Fn, nx, ny, nz) {
     const o = _su, w = nx * o[0] + ny * o[1] + nz * o[2], k = Fn * SUH[i] * o[9];
@@ -4988,6 +4997,7 @@ function makeSim(def, world) {
       const flat = sny === 1;
       let Fn = FnT !== null ? FnT : KGn[i] * pen - CGn[i] * v[i3+1];
       if (!flat) Fn = KGn[i] * pen - CGn[i] * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
+      if (top > 0) Fn -= CGn[i] * supVel(i, snx, sny, snz);   // DMG-SETTLE-2: the damper at the point that touches
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
