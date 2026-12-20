@@ -1,0 +1,10 @@
+job: a0-cand2-5
+sha: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[L00_head]
+start 2026-12-20T18:03:13Z
+cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L00.sh
+end 2026-12-20T18:03:13Z rc=0
+

@@ -1,0 +1,16 @@
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-cand2-5 PARTIAL (pushed after every line). RC 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT, no build step). List a0-cand2-5.txt on claude/a0-cand2-jobs dd32318f6, README.txt read. Every non-# line run with bash from flyDiy/, in order, one at a time, nothing beside. tools/run_gates_long.js = line 2's uncommitted copy (timeout 10800 s). No GATE line = NO VERDICT with the reason; a gate killed for memory or without a GATE line runs once more alone --jobs=1, both reported.
+
+== L00_head: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L00.sh | start 2026-12-20T18:03:13Z | end 2026-12-20T18:03:13Z rc=0
+the gates' own lines:
+      NONE
+
+== head.txt:
+   HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head, 2026-12-20T18:03:13Z)
+
+==== L00_head ====
+(no gate sections: probe output, see the log)
+
