@@ -1,4 +1,4 @@
-job rg-veg-4 @ f3be09da63249d3f97a46ed282349eb1f9f7d293 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-veg-4 @ f3be09da63249d3f97a46ed282349eb1f9f7d293 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,24 @@ build: build 2d15948af20e, build exit 0 (start 2026-12-20T03:28:31Z, end 2026-12
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:28:31Z | end 2026-12-20T03:28:35Z rc=0
 the gates' own lines:
       NONE
+
+== b1_cover_gfx_commithygiene: node flyDiy/tools/run_gates.js --only=COVER,GFX,COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:28:37Z | end 2026-12-20T03:29:29Z rc=0
+the gates' own lines:
+   GATE GFX: PASS
+   GATE COVER: FAIL (1)
+   GATE COMMITHYGIENE: PASS
+     FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
+
+==== b1_cover_gfx_commithygiene ====
+GFX            PASS
+COVER          FAIL   ((exit code 1))
+COMMITHYGIENE  PASS
+
+counts: PASS 2, FAIL 1, NO VERDICT 0, SKIP 0, total 3
+
+---- COVER (FAIL): every line with FAIL, word for word ----
+  FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
+GATE COVER: FAIL (1)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
