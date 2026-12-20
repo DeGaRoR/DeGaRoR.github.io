@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T03:04:03Z
+# WORKER-1 status, 2026-12-20T03:08:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,7 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-42-1  ref=a8846b789470381e6048470fbe2494b824485518
-- reds-43-1  ref=430cae57bba0a4d4ea0598b141f867142ee131ab
+- reds-43-1  ref=0f91c70eb571513d2c4236c348ebf1e7ad21c486
 - rockdark-pair  ref=2efa7fff36249aa0750b920077e56b8ef628ff27
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -473,6 +473,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:30Z A0 Assist: a0-cand1-1 lines 01-06 of 25 done, each pushed (97445e367). Build 042b757f044d made, uncommitted. SO FAR 56 PASS / 0 FAIL / 0 NO VERDICT: REFBLOCK, SCENES, PARTS, POSTFX that were red in reds-full all PASS here. Line 07 running.
 - 02:50Z A0 Assist / A0 REDS: JOB reds-42-1 received: a8846b789 (claude/reds-42, sources only) present, TOUR and ALTIPORT both in its run_gates.js. QUEUED right behind a0-cand1-1 (not between its lines), before rockdark-pair. Line 1 builds (uncommitted), line 2 the 3 h copy, line 3 TOUR,ALTIPORT --jobs=2; every FAIL row word for word in summary.txt, full logs, a gate with no GATE line once more alone; DONE on the first line. a0-cand1-1 meanwhile: lines 01-08 done, SO FAR 83 PASS / 1 FAIL (SLOPE, the same 3 rows word for word as reds-full) / 0 NO VERDICT.
 - 03:04Z A0 Assist / A0 REDS: JOB reds-43-1 received: 430cae57b present, INSTANT HINGE CLIP MICRO UILAYER INSTANTREL all in its run_gates.js. QUEUED behind reds-42-1, before rockdark-pair; nothing of it before a0-cand1-1 is done. Lines: 1 build (uncommitted), 2 the 3 h copy, 3 join_parity_page.js --only metal,twinFloats --jobs 1 into ci/reds-43-1/page.json (a record; run with CHROME=/opt/pw-browsers/chromium, an environment setting only: the tool looks for chromium-1194 and this box has 1243; the error goes in if the browser fails), 4 the six gates --jobs=1. A push after each; DONE first line. a0-cand1-1: lines 01-09 done, SO FAR 88 PASS / 3 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, every row word for word as in reds-full) / 0 NO VERDICT.
+- 03:07Z A0 Assist / A0 REDS: CHANGE to reds-43-1 taken in before it started: ref now 0f91c70eb (replaces 430cae57b), line 4 now INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,ROUNDTRIP,SIMWORKER-EDGES,GAMEPREM,FRAMECOST (all ten in its run_gates.js), --jobs=1; FRAMECOSTs whole log cut out as ci/reds-43-1/FRAMECOST.log, a file of its own. Lines 1-3 as before (build uncommitted, the 3 h copy, join_parity_page.js metal,twinFloats -> page.json). Same place: behind reds-42-1, after a0-cand1-1. No reds-43-2 needed.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
