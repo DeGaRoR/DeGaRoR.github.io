@@ -6,3 +6,6 @@ node: v22.23.5; nproc 4
 each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
 one lane: both worktree locks held for the whole job, nothing else runs; line 2 makes tools/run_gates_long.js (never committed), redone on any restart
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (/workspace/wt)
+lines end: 2026-12-20T22:44:17Z
+HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (/workspace/wtfix)
+base: 6167a787396a760ac732577eb109f9374f5ebe45 (origin/master, built as it is, no build) in /workspace/wtfix; red gates run once there, grouped as in their own line, with tools/run_gates_long.js; logs B<NN>.log
