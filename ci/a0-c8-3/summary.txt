@@ -1,3 +1,4 @@
+a0-c8-3 DONE: CABINFAR x2 FAIL (1) (C8 cessna, window 1 simple, craft 1/0 by Mesh < craft); 960 frames FAIL (2) (gaps of 1-2 redraws); counter-test FAIL (2) with "cabinFar < craft":12 under ON in every simple window (the row bites); LAWN not run (A0 Assist: DONE after the running line).
 job a0-c8-3 @ 2801b2dd62c98f29a1d9f9a7295acc087aa2dd75 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
