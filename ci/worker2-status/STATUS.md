@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 09:42Z
+# WORKER-2 status, 2026-12-20 10:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **reds-ws189-1**, started 09:21Z: reds-ws189-1: line 2/4 in 09:21:20; reds-ws189-1 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order; verdicts from each gate'
+- **a0-derived-2**, started 10:16Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -489,6 +490,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:02 home30-2 dropped (A0 Integration: superseded by home30-4); home30-tex queued in its slot (after reds-ws189-1): FRAMECOST alone on 25472b683, db1565091, f6c44ea2a, built here, push after each run
 - 09:21 a0-cand1-2 DONE (3a3e00e21): PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1; L26 PILOTPAGE FAIL(4); red rows new vs reds-full in FRAMECOST, ASSETS, DMGLOOK, REALBAND, ROLLANIM, SIMDIVERGE (summary.txt). reds-ws189-1 started 09:21
 - 09:42 a0-derived-2 (A0 Assist) queued: at reds-ws189-1's next line boundary (after its line 3), 17 DERIVED planes on b6bf9edd5, two at a time; a0-cand1-2 summary: OTHER 1 = EDBUGS (PASS), note at its top (902d0ead9)
+- 10:16 reds-ws189-1 line 3 STOPPED after 5 of 24 jobs (54 min, it would have held a0-derived-2 for hours): a0- first, for the release; partial kept as L03_cut1.log (pushed with the rerun); it reruns from line 3 right after a0-derived-2, home30-tex still behind it. a0-derived-2 started 10:16 (its START label says 'paused': the job was stopped, not paused)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
