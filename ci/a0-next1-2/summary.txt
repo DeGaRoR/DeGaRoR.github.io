@@ -1,18 +1,20 @@
 a0-next1-2 (A0 Assist): on next1 974dbbb7e (claude/a0-next1, built here, the build uncommitted), the reds then once more on the base master 6167a7873, in progress. Logs L<NN>.log per line, B.log on the base.
 
 LINE 01/4 start 17:29:09, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT,MICRO,GFX,WATER,MIRROWN,PROGRAMS,WORLDRENDER,ROADLOD,ASSETS,COMMITHYGIENE
+LINE 01 exit 1, 146 s | 10 GATE lines
 
 # one row per gate: next1 | base (where it ran: the gates red on next1); the verdict from the gate's own GATE line, then every FAIL row word for word (n = next1, b = base)
-  PAVEMENT       next1 RUNNING    | base -          line 01: 
-  MICRO          next1 RUNNING    | base -          line 01: 
-  GFX            next1 RUNNING    | base -          line 01: 
-  WATER          next1 RUNNING    | base -          line 01: 
-  MIRROWN        next1 RUNNING    | base -          line 01: 
-  PROGRAMS       next1 RUNNING    | base -          line 01: 
-  WORLDRENDER    next1 RUNNING    | base -          line 01: 
-  ROADLOD        next1 RUNNING    | base -          line 01: 
-  ASSETS         next1 RUNNING    | base -          line 01: 
-  COMMITHYGIENE  next1 RUNNING    | base -          line 01: 
+  PAVEMENT       next1 PASS       | base -          line 01: GATE PAVEMENT: PASS
+  MICRO          next1 FAIL       | base -          line 01: GATE MICRO: FAIL
+        n FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  GFX            next1 PASS       | base -          line 01: GATE GFX: PASS
+  WATER          next1 PASS       | base -          line 01: GATE WATER: PASS
+  MIRROWN        next1 PASS       | base -          line 01: GATE MIRROWN: PASS
+  PROGRAMS       next1 PASS       | base -          line 01: GATE PROGRAMS: PASS
+  WORLDRENDER    next1 PASS       | base -          line 01: GATE WORLDRENDER: PASS
+  ROADLOD        next1 PASS       | base -          line 01: GATE ROADLOD: PASS
+  ASSETS         next1 PASS       | base -          line 01: GATE ASSETS: PASS
+  COMMITHYGIENE  next1 PASS       | base -          line 01: GATE COMMITHYGIENE: PASS
   UISMOKE        next1 NOT RUN YET | base -          line 02: 
   STRIPINC       next1 NOT RUN YET | base -          line 02: 
   FRAMECOST      next1 NOT RUN YET | base -          line 03: 
@@ -26,4 +28,4 @@ LINE 01/4 start 17:29:09, from flyDiy/: node tools/run_gates.js --no-build --job
 # FRAMECOST, every row with its numbers, base 6167a7873 (FRAMECOST_base.log):
   (not run)
 
-SO FAR: next1 PASS 0 / FAIL 0 / NO VERDICT 0 (13 gates) | rows on next1 only (not word for word on the base): 0 (the base not run yet)
+SO FAR: next1 PASS 9 / FAIL 1 / NO VERDICT 0 (13 gates) | rows on next1 only (not word for word on the base): 0 (the base not run yet)
