@@ -1,0 +1,7 @@
+job: engunits-ab-3-b (sent by session 'Build livery stroke shapes + finish LIVERY-10', for * Livery)
+sha: bb057c455f8b04669ed1e0a9cebc6a663f144187 (claude/ci/engunits-ab-3; git rev-parse HEAD, checked against the job's SHA)
+master for step 4: 87f68efbb54adaedd3d813ac33e9a415eb08c020 (clean checkout, its own built files, no build)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU (software GPU, SwiftShader)
+start: 2026-12-20T00:00:52Z
+alone, light lane closed
+cmd 1: (repo root) node flyDiy/tools/build.js > build.log
