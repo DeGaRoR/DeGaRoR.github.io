@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T15:40:38Z
-RUNNING: band25-2 since 14:47Z (CUT SHORT at the owner's ask ~15:34Z: item1_A 9 of 13 jobs ended and pushed; RWYTREES/0 running, let finish; RWYTREES shards 1-3, framecost_A, framecost_B and item3_B dropped; afb0220-1 replaces the rest)
+2026-12-20T15:42:20Z
+RUNNING: pl-pairtime-1 since 15:42Z (band25-2 waits between item1_A and framecost_A)
 QUEUE PLACES: 1 pl-pairtime-1 (* Perf Lead: mem_pair.js --soft --time dry run on f7afcccfa, up to 90 min; let in at band25-2's next step boundary, after its item1_A; band25-2 waits) / 2 afb0220-1 (* World · airfields for A0 Integration: replaces the rest of band25-2, so in its place, before home30-6; A dce45b6dc / B master 6167a7873, 27 gates on A in 3 groups --jobs=2, FRAMECOST alone A then B + counters, reds on B) / 3 home30-6 (A0 Integration: 3ea8abacd claude/home30-6 = home30-5 + STRIP-REACH + SHADOWSKY row 4, build; 4 gates --jobs=1, 9 gates --jobs=2, FRAMECOST alone + counters vs home30-5; reds by row vs c2410f7ff; after band25-2, alone) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
@@ -48,3 +48,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 13:18Z reds-quad-f-1 DONE: FAIL 3 (ENGCONFIG 4 rows, ROUTE 1 PASS/2 FAIL shards 3 rows, PILOTMATRIX 6 regressed); vs reds-quad-m-1: on both 13, only f 0, only m 3 (ENGCONFIG quad wings-level rows)
 - a0-grow-1 DONE a0-grow-1: run1_r PASS / run2_m PASS / run3_r FAIL / run4_m PASS -> claude/ci-results-a0-grow-1
 - home30-5 DONE home30-5: PASS 24 / FAIL 4 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH, FRAMECOST) -> claude/ci-results-home30-5
+- band25-2 DONE band25-2 (* World · airfields, for A0 Integration): A 4 PASS / 2 FAIL / 1 NO VERDICT of 8 (cut short: afb0220-1 replaces the rest) -> claude/ci-results-band25-2
