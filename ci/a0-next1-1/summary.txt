@@ -1,3 +1,4 @@
+PARTIAL a0-next1-1: line 1 only (on next1); lines 2, 3 and 4 dropped on A0 Assist's word (19:25Z): a0-cand2-3 runs now. Line 1's rows below are whole.
 a0-next1-1 (* A0 Assist). next1 = 5705d1621acadb4f34855c0c46838ed65e4a5a90 (claude/a0-prep-next1, SOURCES: built here with node tools/build.js, uncommitted, never pushed); base = master 6167a787396a760ac732577eb109f9374f5ebe45 (built, no build). Lines 2 and 3 ran ALONE (nothing else on the machine). From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
 on next1: PASS 30 / FAIL 2 / NO VERDICT 13
 ENV: all the gates are in next1's gate list
