@@ -322861,3 +322861,9 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
+
+## RUNGATES: run_gates.js starts nothing it wasn't asked for (20 Dec 2026, A0 Assist)
+
+- `--help`, `--list` and a mistyped flag used to be ignored, and the whole battery started, without a CPU token: six accidents between 7 Oct and 20 Dec, the last one mine. Now a flag it doesn't know is refused (exit 2) before the build, and require() of the file throws.
+- `--help` prints the flags, `--list` every gate's name, tier and file. Both run nothing.
+- GATE RUNGATES runs a copy whose build call is an exit, so the gate can't start the battery either; without the check the copy lets `--help` through. The flags in use (--only, --all, --jobs=N, --verbose, --no-build) are as before.

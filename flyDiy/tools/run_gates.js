@@ -10,6 +10,10 @@
 //        --all            the full tier too (the delivery verdict)
 //        --jobs=N         gates in parallel (default 4, env GATES_JOBS; 1 = the
 //                         old sequential run, byte for byte)
+//        --list           the gates' names, tier and file; runs nothing
+//        --help           these flags; runs nothing
+// ANYTHING ELSE IS REFUSED (exit 2) before the build, and so is require() of this file: --help, --list and a mistyped flag used
+// to be ignored, and the whole battery started beside someone's timed run (six times by 20 Dec 2026). GATE RUNGATES.
 //
 // THE POOL (2026-09-14, the gate rationalization). The battery ran one gate
 // at a time on a 24-thread machine and the core tier measured 2 h 15 min under
@@ -1722,9 +1726,26 @@ const GATES = [
   // drawn route's drawing (route_draw.<h8>.js) the same - not in the page, the door's first demand fetches it, an armed
   // route's boot runs it before app.js (and offline from the worker's cache)
   { id: 'LAZY', file: '_lazy_check.js', tier: 'core', wall: 360 },
+  // this file's own flags: --help and --list run nothing, a wrong flag and a require() are refused before the build
+  { id: 'RUNGATES', file: '_rungates_check.js', tier: 'core', wall: 3 },
 ];
 
 const args = process.argv.slice(2);
+const USAGE = `run_gates.js: rebuilds, then runs the core gates.
+  --only=ID[,ID]   these gates alone, any tier
+  --all            the full tier too
+  --jobs=N         N gates in parallel (default 4, env GATES_JOBS)
+  --verbose        full output for passing gates too
+  --no-build       skip the rebuild
+  --list           the gates' names, tier and file; runs nothing
+  --help           this text; runs nothing`;
+if (require.main !== module) throw new Error('run_gates.js is a program, not a module: nothing was started. The names: node run_gates.js --list; the syntax: node --check');
+{
+  const bad = args.filter(a => !/^(--only=[^=]+|--jobs=[1-9]\d*|--verbose|--no-build|--all|--list|--help)$/.test(a));
+  if (bad.length) { console.error('run_gates: not a flag of mine: ' + bad.join(' ') + ' - nothing was started\n' + USAGE); process.exit(2); }
+  if (args.includes('--help')) { console.log(USAGE); process.exit(0); }
+  if (args.includes('--list')) { for (const g of GATES) console.log(g.id.padEnd(22) + (g.tier || '').padEnd(6) + g.file); process.exit(0); }
+}
 const onlyArg = args.find(a => a.startsWith('--only='));
 const only = onlyArg ? onlyArg.slice(7).toUpperCase().split(',').filter(Boolean) : null;
 const verbose = args.includes('--verbose');
