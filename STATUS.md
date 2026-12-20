@@ -1,6 +1,6 @@
-2026-12-20T03:34:05Z
-RUNNING: rg-veg-6 since 03:33Z (b1 COVER; then COVERBLOCKS,COVERGROW,LAWN,FADES,WALKSKIP; then FRAMECOST alone)
-QUEUE PLACES: 1 rg-veg-6 (rocks & ground, in place of rg-veg-5) / 2 a0-low-1 L3-L7 (L3 runs again whole: its first try was stopped, it had started beside rg-veg-5) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2
+2026-12-20T03:48:32Z
+RUNNING: rg-veg-6 since 03:33Z (b3 FRAMECOST alone; b1 COVER FAIL 1, b2 all 5 PASS, both pushed)
+QUEUE PLACES: 1 rg-veg-6 / 2 a0-low-1 L3-L7 (L3 runs again whole: its first try was stopped, it had started beside rg-veg-5) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
