@@ -19,6 +19,7 @@ LINE 08 exit 1, 703 s | 14 GATE lines
 LINE 09/25 start 02:47:38, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BEAMSIMD,DMGHULL,LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220
 LINE 09 exit 1, 934 s | 9 GATE lines
 LINE 10/25 start 03:03:14, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PAGERIG,GLLOSS,PHONEFX,LAZY,SHEDSHADOW,DMGPAGEW,DMGOCCUPANT
+LINE 10 exit 1, 931 s | 8 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -124,14 +125,15 @@ LINE 10/25 start 03:03:14, from flyDiy/: node tools/run_gates_long.js --no-build
         FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
   AFB0220          PASS       line 09: GATE AFB0220: PASS
-  NIGHTEXPOSURE    RUNNING    (line 10)
-  PAGERIG          RUNNING    (line 10)
-  GLLOSS           RUNNING    (line 10)
-  PHONEFX          RUNNING    (line 10)
-  LAZY             RUNNING    (line 10)
-  SHEDSHADOW       RUNNING    (line 10)
-  DMGPAGEW         RUNNING    (line 10)
-  DMGOCCUPANT      RUNNING    (line 10)
+  NIGHTEXPOSURE    PASS       line 10: GATE NIGHTEXPOSURE: PASS
+  PAGERIG          PASS       line 10: GATE PAGERIG: PASS
+  GLLOSS           PASS       line 10: GATE GLLOSS: PASS
+  PHONEFX          PASS       line 10: GATE PHONEFX: PASS
+  LAZY             FAIL       line 10: GATE LAZY: FAIL (1)
+        FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  SHEDSHADOW       PASS       line 10: GATE SHEDSHADOW: PASS
+  DMGPAGEW         PASS       line 10: GATE DMGPAGEW: PASS
+  DMGOCCUPANT      PASS       line 10: GATE DMGOCCUPANT: PASS
   GARAGEBUGS-PAGE  NOT RUN YET (line 11)
   CESSNAVREF       NOT RUN YET (line 12)
   LOAD             NOT RUN YET (line 12)
@@ -160,4 +162,4 @@ LINE 10/25 start 03:03:14, from flyDiy/: node tools/run_gates_long.js --no-build
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 88 / FAIL 3 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 95 / FAIL 4 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
