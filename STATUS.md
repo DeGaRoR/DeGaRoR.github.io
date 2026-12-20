@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 15:35Z
+# WORKER-2 status, 2026-12-20 15:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **pole-far-1**, started 15:25Z: pole-far-1: step 2 in; pole-far-1: branch 27249c139221a8e4090496612f7c839f9a666f03, master 87f68efbb54adaedd3d813ac33e9a415eb08c020; gates with --no-build --jobs=2 (--verbose for the rows); verdicts from GATE lines only, no GATE line = NO VERDICT; gate           branch 27249c139         master 87f68
+- **pl-homesmoke-1**, started 15:52Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -504,16 +504,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:19 a0-grow-2a DONE (48f5214f4): COVERGROW PASS / COVERBLOCKS PASS, build aa9f56c709a0 (the same id as a0-c8-5's: see git diff), no FAIL row. pole-far-1 next, then pl-homesmoke-1
 - 15:25 the container restarted ~15:24: pole-far-1 (5 min into step 1) was cut, its partial kept as b_cut1.log; restarted from the start; pl-homesmoke-1 behind it
 - 15:35 reds-47-2 (A0 REDS via A0 Assist) queued after pl-homesmoke-1; any a0-/pl-/home30- job (also later ones) goes first, also between its steps; bis.sh run as a copy with its worktree in the scratchpad (not /tmp/bis47), removed afterwards
+- 15:52 pole-far-1 DONE (bdcdca112): 13 of 16 PASS on the branch; OBSTACLE, ASSETS, COMMITHYGIENE FAIL on both branch and master, same rows word for word (NEW 0); census before/after exit 0 (580 s / 575 s). pl-homesmoke-1 next, then reds-47-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-homesmoke-1 |  |
-| 2 | reds-47-2 |  |
+| 1 | reds-47-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pole-far-1 | 15:52 | end | DONE pole-far-1; pole-far-1: branch 27249c139221a8e4090496612f7c839f9a666f03, master 87f68efbb54adaedd3d813ac33e9a415eb08c020; gates with --no-build --jobs=2 (--verbose for the rows); verdicts from GATE lines only, no GATE line = NO VERDICT; gate           branch 27249c139         master 87f68efbb; ASSETBUDGET    1 PASS                   -; PROPS          1 PASS                   -; HOUSE          1 PASS                   -; GEO            1 PASS                   -; MEDIA          1 PASS                   -; LODS           1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5  |
 | a0-grow-2a | 15:19 | end | DONE a0-grow-2a  COVERGROW PASS / COVERBLOCKS PASS  (build aa9f56c709a0); a0-grow-2a (A0 Assist): ref 0d85424cc6bb746c969509fb9f9070ae9d3b3045 built here (build aa9f56c709a0, exit 0), uncommitted, never pushed; one run --jobs=2 --verbose (run.log, whole); verdicts from the GATE lines only; every row below copied as printed, no figure rounded; GATE lines, word for word:; COVERGROW: every ok/FAIL row, word for word (with any lines indented under a row):; COVERBLOCKS row 7: every ok/FAIL row, word for word (with any lines indented under a row):; every FAIL row of both, word for word:; run.log: == |
 | pl-mempair-b | 15:07 | end | DONE pl-mempair-b; files: 3 json, 12 png (copied from /tmp/claude-0/s/227682572163/scratchpad/mempair); b errors [] 2670 s |
 | a0-c8-5 | 14:22 | end | DONE a0-c8-5  CABINFAR PASS  (build aa9f56c709a0); a0-c8-5 (A0 Assist): ref 9cc6cdfe3c2093bd7d3b53283956ac67f0020c4d built here (build aa9f56c709a0, exit 0), uncommitted, never pushed; CABINFAR once alone --jobs=1 --verbose (run.log, whole); verdict from the GATE line only; GATE line(s), word for word:; C8 rows, word for word:; "the switch before each window" lines, word for word:; FAIL rows, word for word:; run.log: ===== 2026-12-20T14:06:01Z: cd flyDiy && node tools/run_gates.js --no-build --only=CABINFAR --jobs=1 --verbose -> ===== EXIT 0 2026-12-20T14:22:41Z |
