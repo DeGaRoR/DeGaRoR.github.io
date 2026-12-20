@@ -1,3 +1,4 @@
+DONE a0-eng-joint-1: on j PASS 32 / FAIL 5 / NO VERDICT 0; rows red on j and not on b: 2
 a0-eng-joint-1 (* A0 Assist): the engines on top of the coming release. j = 32a73bd6e11273377d6a78fec8435d93e0f6c222 (claude/a0-eng-joint4: the coming release + engunits-2, -3, -4 + reds-45-1), b = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1: the coming release without them); both SOURCES ONLY, built here with node tools/build.js, uncommitted, never pushed. From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
 on j: PASS 32 / FAIL 5 / NO VERDICT 0
 ENV: HANGARSWITCH (line 1): not in j's gate list (run_gates.js at 32a73bd6e), dropped; the rest ran.
