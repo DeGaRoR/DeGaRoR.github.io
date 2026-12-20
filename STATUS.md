@@ -1,6 +1,6 @@
-2026-12-20T17:44:29Z
-RUNNING: a0-late-2 (6f2ea7d22) since 17:44Z: built, line L1 of 4
-QUEUE PLACES: 1 a0-late-2 (running) / 2 pilot-nine-gates (12 of 18 left; FINALCLEAR PASS 17:43Z) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS) / 7 rg-grass130-1 (7c115e1e2, World rocks & ground, jumps no one)
+2026-12-20T18:03:44Z
+RUNNING: a0-cand2-5 (9e1e85e75, A0 Assist release candidate) since 18:03Z: HEAD checked; on line 5 of 12 (CABINFAR alone). NOTE for A0 Assist: tools/_linkframe_check.js is NOT in 9e1e85e75, so lines 6-7 (LINKFRAME lift/main) will run as written and give NO VERDICT (THROW: module not found). Send a correction (for example, borrow it from a named commit) before they start if you want them run
+QUEUE PLACES: 1 a0-cand2-5 (running) / 2 pilot-nine-gates (12 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS) / 7 rg-grass130-1 (7c115e1e2, World rocks & ground, jumps no one)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 63; every result is on its claude/ci-results-<id> branch)
-a0-water-1 DONE 22:01Z: FRAMECOST FAIL (16) on b 0616e7929 and m 87f68efbb, same 16 rows, same numbers
+(last 36 of 64; every result is on its claude/ci-results-<id> branch)
 a0-fog2-1 DONE 22:43Z (STOPPED after batch 1 by A0 Assist): CLOUD PASS, CLOUDSOFT PASS (SwiftShader) on d2faaceb3
 engunits-ab-3-a DONE 22:55Z (Livery, moved to front by A0): build exit 0; self PASS; ab exit 1, 47/49 identical, DIFF layout pylon on the fuselage + rear fuselage stubs; COOL x2, ENGUNITS, MOUNTMATCH PASS
 a0-warm-1 DONE 23:34Z: C 4 FRAMECOST rollout rows not on M; L none not on M (10 FRAMECOST rows higher on L); LINKFRAME on L 5 parts 0 failed; CABINFAR PASS on C
@@ -53,3 +52,4 @@ a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
 rg-rockshare-1 (48f056ff6): DONE 15:1xZ, 8 PASS, FRAMECOST 16 = base ab5518320 word for word; 9a-9f ok
 pl-memfc-1 (master 87f68efbb / 09372b147): DONE 15:4xZ, same by row name; only memory lines and wall differ
 rg-grassask-1 DONE 17:42Z (2b87d470a vs 125ed0c0c): 11 PASS/4 FAIL, reds same on base, flight base=branch byte-identical
+a0-late-2 STOPPED 18:03Z by its owner (6f2ea7d22): L1 killed, no GATE line, L2-L4 dropped; covered by a0-cand2-5
