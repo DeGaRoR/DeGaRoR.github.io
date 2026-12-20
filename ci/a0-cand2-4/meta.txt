@@ -1,0 +1,9 @@
+job: a0-cand2-4 (release candidate a0-cand2, first cut of hotfix 209; sent by * A0 Assist, ordered by A0 Integration and A0 Assist)
+sha: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1; git rev-parse HEAD, checked against the job's ref)
+list: a0-cand2-4.txt on origin/claude/a0-cand2-jobs dd32318f6 (copied here); rules: README.txt there (copied here)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (software GPU, SwiftShader)
+BUILT: no build; tools/run_gates_long.js made by line 2, never committed
+start: 2026-12-20T18:03:38Z
+light lane closed for the whole job; nothing beside it
+red gates = a gate whose final verdict is FAIL (a NO VERDICT is neither PASS nor FAIL); they run once more on the base 6167a787396a760ac732577eb109f9374f5ebe45 at the end
+HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-20T18:03:38Z)

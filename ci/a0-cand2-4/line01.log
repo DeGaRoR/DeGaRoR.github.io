@@ -1,0 +1,3 @@
+===== 2026-12-20T18:03:40Z START line 1 (flyDiy/, bash): test "$(git rev-parse HEAD)" = "9e1e85e75e8f72c11dd86366d66e185f70fd410f" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+HEAD checked
+===== 2026-12-20T18:03:40Z EXIT 0
