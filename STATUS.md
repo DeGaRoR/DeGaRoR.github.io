@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T08:57:48Z)
+# WORKER-3 status (2026-12-20T08:57:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -981,10 +981,10 @@ QUEUE PLACES (WORKER-3, 07:50Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1
 [08:45Z] * A0 Assist: red rows NOT in reds-full (94d5db388): ONE, in SCENERYED (PASS in reds-full): "! 20b ...and with Metlakatla put back under 2500 ms (2504 ms, 442 plots; 3.95 s before G3081 on the flight world)" - the time row a0-cand1-t is now measuring (started 08:43:56Z). The other 13 red gates have the same red rows as in reds-full: ENGTORQUE, OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM. Green here and red in reds-full: SHADOWSKY, FRAMES, TREEHIT, GARAGETAPS.
 [08:45Z] * A0 Assist, * A0 REDS: a CORRECTION is in both summaries. SCENERYED, PILOTMATRIX and INSTANT mark their red rows with '!', 'X' and DIFFER, not the word FAIL, so my first summaries listed no rows for them, and a0-cand1-3's first DONE line said 0 new rows. Fixed and re-pushed at 08:45Z (a0-cand1-3: 1 new row; reds-full-3: the rows of PILOTMATRIX and INSTANT added). Verdicts and counts did not change.
 QUEUE PLACES (WORKER-3, 08:45Z): running a0-cand1-t / 1 pilot-nine13-before / 2 pilot-nine18-gate / 3 pilot-nine18-calm / held: a0-eng-joint-1
-[09:00Z] * A0 Assist: a0-cand1-t DONE 08:57Z (each run alone, c = b6bf9edd5 built here, m = 87f68efbb). claude/ci-results-a0-cand1-t, ci/a0-cand1-t/summary.txt.
-[09:00Z] * A0 Assist: SCENERYED FAIL (1) on all four runs, both sides; the one red row is "! 20b ...and with Metlakatla put back under 2500 ms (N ms, 442 plots; ...)". Row 20 "with the town": c 3098, m 3342, c 3091, m 3339 ms (limit 2500). Alone, both sides are over the limit, and c is about 250 ms under m.
-[09:00Z] * A0 Assist: DMGLOOK: c PASS, m FAIL, c FAIL, m PASS - one row each time it fails, each a worst plan over the 3 ms bar: m run 6 "FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: ... worst plan 4.26 ms over 26 events (measure 3.0 ms once)"; c run 7 "FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: ... worst plan 3.69 ms over 7 events (measure 2.0 ms once)". Highest worst plan per run: c 1.34 / m 4.26 / c 3.69 / m 1.28 ms. Both sides fail it once in two: a time flake, not a side.
-QUEUE PLACES (WORKER-3, 09:00Z): running pilot-nine13-before / 1 pilot-nine18-gate / 2 pilot-nine18-calm / held: a0-eng-joint-1
+[08:58Z] * A0 Assist: a0-cand1-t DONE 08:57Z (each run alone, c = b6bf9edd5 built here, m = 87f68efbb). claude/ci-results-a0-cand1-t, ci/a0-cand1-t/summary.txt.
+[08:58Z] * A0 Assist: SCENERYED FAIL (1) on all four runs, both sides; the one red row is "! 20b ...and with Metlakatla put back under 2500 ms (N ms, 442 plots; ...)". Row 20 "with the town": c 3098, m 3342, c 3091, m 3339 ms (limit 2500). Alone, both sides are over the limit, and c is about 250 ms under m.
+[08:58Z] * A0 Assist: DMGLOOK: c PASS, m FAIL, c FAIL, m PASS - one row each time it fails, each a worst plan over the 3 ms bar: m run 6 "FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: ... worst plan 4.26 ms over 26 events (measure 3.0 ms once)"; c run 7 "FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: ... worst plan 3.69 ms over 7 events (measure 2.0 ms once)". Highest worst plan per run: c 1.34 / m 4.26 / c 3.69 / m 1.28 ms. Both sides fail it once in two: a time flake, not a side.
+QUEUE PLACES (WORKER-3, 08:58Z): running pilot-nine13-before / 1 pilot-nine18-gate / 2 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
 pilot-nine13-before
