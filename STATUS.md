@@ -1,5 +1,5 @@
-2026-12-20T06:41:25Z
-RUNNING: engunits-e2-3 since 06:41Z (8bc80ca54: build done; step 2 run.sh three/ab; then 26 gates j1)
+2026-12-20T06:48:56Z
+RUNNING: engunits-e2-3 since 06:40Z (step 3: 26 gates j1). NOTE for its owner: step 2 ab = NO VERDICT, the base 3871afae9 is not built (STALE CORE on all 49; see its summary)
 QUEUE PLACES: 1 engunits-e2-3 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2. A rocks & ground job still goes first, at a line boundary.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
