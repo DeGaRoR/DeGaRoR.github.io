@@ -23,6 +23,7 @@ LINE 10 exit 1, 931 s | 8 GATE lines
 LINE 11/25 start 03:18:47, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
 LINE 11 exit 0, 370 s | 1 GATE lines
 LINE 12/25 start 03:25:00, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
+LINE 12 exit 1, 1190 s | 5 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -138,10 +139,17 @@ LINE 12/25 start 03:25:00, from flyDiy/: node tools/run_gates_long.js --no-build
   DMGPAGEW         PASS       line 10: GATE DMGPAGEW: PASS
   DMGOCCUPANT      PASS       line 10: GATE DMGOCCUPANT: PASS
   GARAGEBUGS-PAGE  PASS       line 11: GATE GARAGEBUGS-PAGE: PASS
-  CESSNAVREF       RUNNING    (line 12)
-  LOAD             RUNNING    (line 12)
-  CONTACT          RUNNING    (line 12)
-  ENGUNITS         RUNNING    (line 12)
+  CESSNAVREF       PASS       line 12: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
+  LOAD             PASS       line 12: GATE LOAD: PASS
+  CONTACT          FAIL       line 12: GATE CONTACT: FAIL
+        FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+        FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+        FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+        FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+        FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+        FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+        FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ENGUNITS         PASS       line 12: GATE ENGUNITS: PASS
   MONOWHEEL        NOT RUN YET (line 13)
   MISSIONFEAS      NOT RUN YET (line 13)
   DMGWIND          NOT RUN YET (line 13)
@@ -165,4 +173,4 @@ LINE 12/25 start 03:25:00, from flyDiy/: node tools/run_gates_long.js --no-build
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 96 / FAIL 4 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 99 / FAIL 5 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
