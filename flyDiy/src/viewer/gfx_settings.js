@@ -326,10 +326,15 @@
     // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
     // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
     // the preset's own on potato / laptop; the player's pick always wins
+    // FAR-TREES-2K (the user, 20 Dec, sizes switched live in one page: "double looks best, add it to the menu, and make it default from current
+    // onwards"): 1536 and 2048, auto = 2048 on current / gamer / ultra. Measured at 5120 x 1440 on the 3080: no GPU or CPU time (the mips are the
+    // same), memory 2 arrays x 34 sheets on gamer: 1024 0.38 GB, 1536 0.86 GB, 2048 1.52 GB
     { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
-        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
-        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
-        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
+        { v: 'auto', label: 'auto', why: '2048 px cards from current up, 1024 on retro; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards: ~1.1 GB less graphics memory than 2048, the nearest pictures blockier - RELOADS the page' },
+        { v: '1536', label: '1536', why: 'between the two: ~0.5 GB more graphics memory than 1024 - RELOADS the page' },
+        { v: '2048', label: '2048', why: 'the sharpest far trees: ~1.1 GB more graphics memory than 1024, the same speed - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: the least graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -538,9 +543,9 @@
     // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
     // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
     retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
-    gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
-    ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256, shedGlass: false },   // (impTile 256: FAR-TREES-2K, the user 20 Dec)
+    gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
+    ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
   };
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
@@ -725,6 +730,8 @@
     const gb = cardGB(), ft = S.farTrees || 'auto';
     if (gb > 0 && gb <= 3) b.card = gb;
     if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '2048') b.impTile = 256;
+    else if (ft === '1536') b.impTile = 192;
     else if (ft === '1024') b.impTile = 128;
     else if (ft === '512') b.impTile = 64;
     b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
