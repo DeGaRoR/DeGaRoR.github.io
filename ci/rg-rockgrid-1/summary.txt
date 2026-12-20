@@ -1,3 +1,4 @@
+rg-rockgrid-1 DONE: 8 PASS / 2 FAIL / 0 NO VERDICT; both reds are red on the base 3a90d3e17 too: COVERGROW the same row (9 plants late here, 64 on the base), FRAMECOST the same 16 rows word for word. ROCKMAP 8a and 8b ok.
 job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
