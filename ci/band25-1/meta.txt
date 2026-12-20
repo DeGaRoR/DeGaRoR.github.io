@@ -8,3 +8,9 @@ alone, light lane closed
 cmd step1 (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAXICLEAR,STRIPWORKER,STRIPINC,MATLIB > step1.log 2>&1 (exit 1)
 cmd step2 (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,COVER,GRASSSIDES,GREENGRASS,RWYTREES > step2.log 2>&1 (exit 1)
 cmd step3 (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMISES,PREMRASTER,PREMCOOK,CITYCOOK,MAPBAKE,LOOKS,RWYLIGHTS,STRIPGROUND,MICRO,SCENERYED > step3.log 2>&1 (exit 1)
+failed in steps 1-3 (from GATE lines): MICRO,PREMCOOK,PREMRASTER,RWYTREES,SCENERYED,TAXICLEAR,TERRAINMATCH
+
+== second half (owner's new order ~08:35Z): new A = 3d403f4f7daca670ff7096d38048636dbcb4d926 (claude/afb0220-redo-wip; built and cooked, no build); B = 87f68efbb54adaedd3d813ac33e9a415eb08c020
+old A's step 3 had finished (kept: step3.log); the old step 4 on B was stopped at 08:33Z with no gate finished (step4_oldplan_stopped.log); the old plan's STRIPINC rerun on the old A was dropped
+start of the second half: 2026-12-20T08:32:51Z
+cmd n1_newA (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMISES,PREMRASTER,PREMCOOK,CITYCOOK,MAPBAKE,LOOKS,LAKEBED,RWYLIGHTS,STRIPGROUND,MICRO,SCENERYED > n1_newA.log 2>&1 (exit 1)
