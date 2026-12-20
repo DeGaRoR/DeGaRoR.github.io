@@ -404,6 +404,9 @@
   // 1 by the ring, the trees' elsewhere); flat: the contrast, round the picture's OWN linear mean (pickShrub measures it; until the picture is there, 1);
   // light / sat: x the species' own, after the masters (retint)
   const SHRUB_PICK = { round: 0.76, flat: 2.21, light: 1.32, sat: 0.9 }, NO_PICK = { light: 1, sat: 1 };
+  // THE TREES' BRIGHTNESS (VEG-LOOK; the user 20 Dec, on the same page): x 0.70 over MASTER on the trees, living and dead, leaves and bark - their far pictures
+  // read the same number (uLight). Not on the bushes, the stones, the logs or the cliffs, which ride MASTER too and were judged where they are
+  const TREE_LIGHT = 0.70, treeLight = kind => (!kind || kind === 'tree' || kind === 'dead' ? TREE_LIGHT : 1);
   const KIND_MASTER = { cover: { hue: 0, sat: 1, light: 1.3 }, shrub: { hue: -0.055, sat: 1, light: 1 }, flower: { hue: -0.04, sat: 0.96, light: 0.18 } };   // G2939: the user's look, 12 Oct; the shrubs' hue and the flowers' colour, the user's look of 24 Oct (WORLD-LOOK colours: bugReports/flydiy-world-look-2026-10-241657.json, kindTint)
   // THE FLOWERS' COLOUR (GRASS-DENSE G2566, the user 9-10 Oct: colour options for the flowers, "they stand out"): a flower is its
   // picture (no tint of its own, the ring's 'cut' material), so its kind master is a hook of its own - TINT_GLSL after the map with
@@ -815,7 +818,7 @@
     }
     mat.userData.uSat.value = leaf ? (t.sat === undefined ? 1 : t.sat) * MASTER.sat * (K ? K.sat : 1) * P.sat : 1;
     mat.userData.uLight.value = (leaf ? (t.light === undefined ? 1 : t.light)
-                                      : (t.bark === undefined ? 1 : t.bark)) * MASTER.light * (K ? K.light : 1) * SHADE.k * P.light;
+                                      : (t.bark === undefined ? 1 : t.bark)) * MASTER.light * treeLight(kind) * (K ? K.light : 1) * SHADE.k * P.light;
   }
   // the sway's uniform, for the climate's link to fill (K4)
   if (typeof window !== 'undefined') window.TREE_WIND = U_WIND;
