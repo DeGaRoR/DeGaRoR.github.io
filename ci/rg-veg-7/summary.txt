@@ -1,3 +1,4 @@
+rg-veg-7 DONE: COVER PASS, COMMITHYGIENE PASS, 0 NO VERDICT.
 job rg-veg-7 @ 73220248fdf9857f323c1742801a35101e23c82a — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
