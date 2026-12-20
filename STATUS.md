@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T20:31:56Z)
+# WORKER-3 status (2026-12-20T21:02:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1034,6 +1034,8 @@ QUEUE PLACES (WORKER-3, 19:26Z): running a0-cand2-3 / 1 pilot-nine44-wind
 QUEUE PLACES (WORKER-3, 19:50Z): running a0-cand2-3 / 1 pl-lit-smoke1 / 2 pilot-nine44-wind
 [20:31Z] * Pilot: pilot-nine44-wind had not started: withdrawn, nothing ran. pilot-nine48-wind (7ed2a4549, build, the same command: three shares side by side, _p_nine.js all i/3 8/70,8/250,g, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine48-wind) takes its place: 2nd, behind A0 Assist's a0-cand2-3 (running, line 11) and Perf Lead's pl-lit-smoke1.
 QUEUE PLACES (WORKER-3, 20:31Z): running a0-cand2-3 / 1 pl-lit-smoke1 / 2 pilot-nine48-wind
+[21:02Z] * Perf Lead: pl-lit-smoke1 had not started: dropped, nothing ran.
+QUEUE PLACES (WORKER-3, 21:02Z): running a0-cand2-3 / 1 pilot-nine48-wind
 
 ## Running now
 a0-cand2-3
@@ -1049,9 +1051,8 @@ a0-cand2-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pl-lit-smoke1 - d7e13bfcf352290fa77079df29215bd5cd2e22f2 (d7e13bfcf)
-12. pilot-nine48-wind - 7ed2a4549c2125de62adb1984660d18ffc6ed828 (7ed2a4549), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pilot-nine48-wind - 7ed2a4549c2125de62adb1984660d18ffc6ed828 (7ed2a4549), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
