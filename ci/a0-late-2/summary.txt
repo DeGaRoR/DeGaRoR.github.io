@@ -1,3 +1,4 @@
+a0-late-2 DONE (STOPPED by its owner): 0 PASS / 0 FAIL / every gate of L1 NO VERDICT (killed at the owner's stop); L2-L4 dropped. Covered by a0-cand2-5.
 job a0-late-2 @ 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
