@@ -6,3 +6,4 @@ sources only: line 1 builds (never committed); tools/run_gates_long.js made by l
 start: 2026-12-20T02:25:48Z
 light lane closed for the whole job; nothing beside it
 comparison: red rows vs reds-full-1..4 logs (claude/ci-results-reds-full-N, ref 94d5db388)
+end: 2026-12-20T07:09:07Z

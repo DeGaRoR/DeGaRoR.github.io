@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 24 of 24; PASS 112 / FAIL 11 / NO VERDICT 0 so far
+DONE a0-cand1-4: PASS 112 / FAIL 11 / NO VERDICT 0; red rows not in reds-full (94d5db388): 0 (listed at the end)
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
