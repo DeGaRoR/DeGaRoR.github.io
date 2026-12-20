@@ -1,0 +1,31 @@
+##### rm -rf /tmp/armsmoke; cd flyDiy && node tools/perf/sweep_smoke.js /tmp/armsmoke "gfx=potato&abset=arms" 7200; rc=$?; mkdir -p ../ci/pl-armsmoke-1/armsmoke; cp /tmp/armsmoke/*.json ../ci/pl-armsmoke-1/armsmoke/ 2>/dev/null; exit $rc (16:56:01, timeout 7500s)
+[16:56:02] sweep_smoke: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[16:56:02] sweep_smoke: load http://localhost:41599/flyDiy/index.html?absweep=ladder&treepace=0&pace=1&gfx=potato&abset=arms
+[16:57:29] sweep_smoke: boot gone after 88 s
+[16:57:31] sweep_smoke: PAGE_RIG ok
+[16:57:36] sweep_smoke: Go pressed (1 of 8)
+[16:57:42] sweep_smoke: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[16:57:59] sweep_smoke: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[16:58:15] sweep_smoke: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+[16:58:31] sweep_smoke: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: paved: its geometry"}
+[16:58:48] sweep_smoke: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 8 / 147"}
+[16:59:41] sweep_smoke: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"first light 289 / 289"}
+[17:00:23] sweep_smoke: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+[17:00:25] sweep_smoke: Go pressed (2 of 8), the cover up 88 s so far
+[17:00:36] sweep_smoke: fly check after press 2: sim t 2.4499999999998554 -> 3.2000000000002724, body fl2 mode-fly
+[17:01:13] sweep_smoke: flying; the aircraft (cgPos) at [-147.1,31.73,616.94]; in the chase frame true {"x":-0.0242,"y":0.0106,"z":0.0285,"front":true,"dist":17.53}
+flying
+the sweep loaded by the rig
+5 s {"sweep":"ladder","phase":"begin","cond":"ladder"}
+14 s {"sweep":"ladder","phase":"home","cond":"stand","home":[-144.04,619.2,0.43],"isolated":false,"gfx":{"preset":"potato","build":"potato","pv":18,"fps":30,"fpsOwn":false,"steady":"on","ground":"plain","scale":1,"cover":"off","scenery":"low","drawDist":"vis","terrain":6,"aa":"msaa4","density":100,"bands":"near","shadows":"off","canopy":"off","rails":"off","poles":"off","glare":"off","sway":"off","mist":"on","clouds":"hal
+64 s {"sweep":"ladder","phase":"ground","cond":"arms","row":"far1","strip":[],"plain":false}
+107 s {"sweep":"ladder","phase":"start","cond":"pair | stand | shadows off 1","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0}
+118 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows off 1"}
+122 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows off 1","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0}
+132 s {"sweep":"ladder","phase":"end","cond":"pair | taxi | shadows off 1"}
+142 s {"sweep":"ladder","phase":"start","cond":"pair | final | shadows off 1","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0}
+151 s {"sweep":"ladder","phase":"end","cond":"pair | final | shadows off 1"}
+262 s {"sweep":"ladder","phase":"start","cond":"pair | stand | shadows full 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":101682}
+274 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows full 1"}
+279 s {"sweep":"ladder","phase":"owners","cond":"pair | stand | shadows full","frames":2,"rafShare":18.5,"renderMs":33.3,"shadowMs":5.15,"drawMs":17.25,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,1.15,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.85,30772,3,0],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0.7,58046,2,0],["640x360|props / prop library / texture a
+285 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows full 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":101682}

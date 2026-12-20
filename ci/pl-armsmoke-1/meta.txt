@@ -1,0 +1,8 @@
+job: pl-armsmoke-1
+ref: b33ffe6320aa12be39554c5234e92ee5846e322f
+sha: b33ffe6320aa12be39554c5234e92ee5846e322f
+start: 2026-12-20T16:56:01Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plwrap.sh pl-armsmoke-1 7500 'rm -rf /tmp/armsmoke; cd flyDiy && node tools/perf/sweep_smoke.js /tmp/armsmoke "gfx=potato&abset=arms" 7200; rc=$?; mkdir -p ../ci/pl-armsmoke-1/armsmoke; cp /tmp/armsmoke/*.json ../ci/pl-armsmoke-1/armsmoke/ 2>/dev/null; exit $rc'
+out: claude/ci-results-pl-armsmoke-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
