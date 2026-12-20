@@ -1,4 +1,4 @@
-job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -49,6 +49,10 @@ the gates' own lines:
 the gates' own lines:
    GATE COVERGROW: FAIL (1)
      FAIL 25 m/s: the field's planting does run late here  (9 plants)
+
+== b7_coverblocks: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERBLOCKS --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T13:03:55Z | end 2026-12-20T13:12:49Z rc=0
+the gates' own lines:
+   GATE COVERBLOCKS: PASS
 
 ==== b1_rockmap ====
 ROCKMAP        PASS
@@ -102,6 +106,11 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 ---- COVERGROW (FAIL): every line with FAIL, word for word ----
   FAIL 25 m/s: the field's planting does run late here  (9 plants)
 GATE COVERGROW: FAIL (1)
+
+==== b7_coverblocks ====
+COVERBLOCKS    PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
