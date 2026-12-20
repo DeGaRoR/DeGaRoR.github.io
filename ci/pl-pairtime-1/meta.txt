@@ -1,0 +1,5 @@
+job: pl-pairtime-1 (* Perf Lead): a dry run of a measuring script on the software browser
+sha: f7afcccface221dc71bdfbc5eaf2da3a5c14b8ec (claude/perf-mem-1; git rev-parse HEAD, checked against the job's ref); built, no build
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU (software browser, Chromium from /opt/pw-browsers)
+start: 2026-12-20T15:42:20Z; alone (band25-2 held between two steps, nothing else running), light lane closed
+cmd (from flyDiy/): node tools/perf/mem_pair.js --soft --time --only b2 --size 640x360 --cap 5400 --boot 2400 --out /tmp/pairtime > run.log 2>&1, under timeout 6000 s (the job's 90 min + 10)
