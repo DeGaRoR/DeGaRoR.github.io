@@ -48,6 +48,8 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
 ##### L22 exit 1 (23:21:51)
 ##### L23 (94d5db388): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM (23:21:56)
 ##### L23 exit 1 (23:36:49)
+##### L24 (94d5db388): cd flyDiy && for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt (23:36:55)
+##### L24 exit 0 (00:20:46)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -174,6 +176,17 @@ reds-full-3 (* A0 REDS, ordered by A0 Integration). ref = 94d5db388f0903444d27ce
   OPENORDER        | FAIL (9)
   DMGDETERMINISM   | FAIL
   DERIVED (11 of 42 aeroplanes, a process each) - a row per aeroplane:
+  list:111 Risen: ok
+  list:97 LS4-alike: ok
+  list:107 Chinook STOL: ok
+  list:58 PC-6 on Wiplines: ok
+  list:18 mosquito: ok
+  list:104 Lazair: ok
+  list:27 Ultralight twin on floats: ok
+  list:57 PC-6 Turbo Porter: ok
+  list:105 Mini-Max: ok
+  list:21 pusherLight: ok
+  list:24 Pawnee: ok
 
 == every FAIL row, word for word:
 --- SHADOWSKY: FAIL (1)
