@@ -1,0 +1,13 @@
+reds-42-1 (A0 REDS, sent by A0 Assist): TOUR and ALTIPORT on a8846b789 (claude/reds-42, sources only; line 1 builds, the build stays uncommitted), in progress. Logs L<NN>.log per line.
+
+LINE 01/3 start 09:13:19, from flyDiy/: node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted
+LINE 01 exit 0, 3 s | 0 GATE lines
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  TOUR             NOT RUN YET (line 03)
+  ALTIPORT         NOT RUN YET (line 03)
+
+# red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
+  none
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
