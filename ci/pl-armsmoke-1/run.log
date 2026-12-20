@@ -294,3 +294,11 @@ the sweep loaded by the rig
 2086 s {"sweep":"ladder","phase":"end","cond":"HOME | final | no props / prop library"}
 2086 s {"sweep":"ladder","phase":"hid","cond":"props / prop library","n":1178}
 2091 s {"sweep":"ladder","phase":"start","cond":"HOME | final | base 10","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+2101 s {"sweep":"ladder","phase":"end","cond":"HOME | final | base 10"}
+2106 s {"sweep":"ladder","phase":"start","cond":"HOME | final | no aircraft / skin","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+2116 s {"sweep":"ladder","phase":"end","cond":"HOME | final | no aircraft / skin"}
+2116 s {"sweep":"ladder","phase":"hid","cond":"aircraft / skin","n":190}
+2116 s {"sweep":"ladder","phase":"done","cond":"ladder"}
+DONE ladder
+page errors []
+##### exit 0 (17:36:36)
