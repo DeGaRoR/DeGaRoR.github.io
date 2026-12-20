@@ -23,3 +23,6 @@ LINE 03 exit 1, 335 s | 1 GATE lines
 LINE 04/4 start 17:46:59: the base master 6167a7873 (built as committed, no build), the gates red on next1: MICRO,FRAMECOST
 LINE 04 base: node tools/run_gates.js --no-build --jobs=2 --verbose --only=MICRO
 LINE 04 base exit 1 | 1 GATE lines
+LINE 04 base: node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+LINE 04 base FRAMECOST exit 1 | GATE FRAMECOST: FAIL (16)
+LINE 04 exit 0, 490 s | base done
