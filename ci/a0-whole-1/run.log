@@ -1,0 +1,16 @@
+################ L1_build ################
+start 2026-12-20T04:19:57Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; ls -l tools/run_gates_long.js; git status --short | head -30
+end 2026-12-20T04:20:01Z rc=0
+
+62e4382a60f3e0fcc4b765eb047704a4ed46abea
+tools/flight_core.js (5226.1 KB), index.html (21138.9 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 651504854f93 (495 named inputs), 3505 ms
+build exit 0
+run_gates_long exit 0
+-rw-r--r-- 1 root root 189193 Dec 20 04:20 tools/run_gates_long.js
+ M dev.html
+ M index.html
+ M sw.js
+ M version.json
+?? tools/run_gates_long.js
+
