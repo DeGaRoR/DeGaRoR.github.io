@@ -1,0 +1,3 @@
+lz exit 0
+st_lz_plain exit 6
+st_lz_marks exit 0

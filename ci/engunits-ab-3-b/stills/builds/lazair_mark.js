@@ -1,0 +1,12 @@
+(async () => { const M = {"spar":[[[0.28065989267611013,0.5457234306075681,2.076414295],[2.053773261784073,0.6231392321865105,2.076414295],[2.9403299463380552,0.6618471329759815,2.076414295],[3.8268866308920364,0.7550279953257012,2.076414295],[5.6,0.941389720025141,2.076414295]],[[-0.28065989267611013,0.5457234306075681,2.076414295],[-2.053773261784073,0.6231392321865105,2.076414295],[-2.9403299463380552,0.6618471329759815,2.076414295],[-3.8268866308920364,0.7550279953257012,2.076414295],[-5.6,0.941389720025141,2.076414295]]],"bolts":[[0.73,0.6311473769618832,2.087847424445635],[0.95,0.639274856089139,2.087847424445635],[0.73,0.5353881611290288,2.087847424445635],[0.95,0.54560324872743,2.087847424445635],[-0.95,0.639274856089139,2.087847424445635],[-0.73,0.6311473769618804,2.087847424445635],[-0.95,0.54560324872743,2.087847424445635],[-0.73,0.5353881611290173,2.087847424445635]]};
+  const c = document.getElementById('xray'); if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event('change')); }
+  await new Promise(r => setTimeout(r, 15000));
+  let g = null; window.CAGE_UI_SCENE.traverse(o => { if (!g && o.name === 'cageLayer:eng') g = o; }); if (!g) return { err: 'no engine layer' };
+  const G = new THREE.Group(); G.name = 'e1mMarks';
+  const mat = k => new THREE.MeshBasicMaterial({ color: k, depthTest: false, depthWrite: false, transparent: true, toneMapped: false });
+  const ball = (p, r, k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), mat(k)); m.position.fromArray(p); m.renderOrder = 999; G.add(m); };
+  const line = (a, b, r, k) => { const A = new THREE.Vector3().fromArray(a), B = new THREE.Vector3().fromArray(b), d = B.clone().sub(A), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), mat(k));
+    m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.renderOrder = 998; G.add(m); };
+  for (const s of M.spar) { for (const p of s) ball(p, 0.014, 0xff2020); for (let i = 0; i + 1 < s.length; i++) line(s[i], s[i + 1], 0.004, 0xff2020); }
+  for (const p of M.bolts) ball(p, 0.008, 0xffd000);
+  g.parent.add(G); return { xray: !!(window.CAGE_VIEW && CAGE_VIEW.xray), marks: G.children.length, mounts: (window.CAGE_ENG && CAGE_ENG.mounts || []).length }; })()
