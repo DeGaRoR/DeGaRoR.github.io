@@ -20,6 +20,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L9 exit 0 (20:02:57)
 ##### L10 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE (20:03:01)
 ##### L10 exit 1 (20:12:04)
+##### L11 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL (20:12:08)
+##### L11 exit 1 (20:42:10)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -118,12 +120,12 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   DMGSETTLE        | FAIL
   APHONEST         | PASS
   ROOMMERGE        | PASS
-  WETFX-PAGE       | -
-  TREEHIT          | -
-  GARAGETAPS       | -
-  CTXRESTORE       | -
-  COMPSTEPS        | -
-  DMGWALL          | -
+  WETFX-PAGE       | PASS
+  TREEHIT          | PASS
+  GARAGETAPS       | PASS
+  CTXRESTORE       | PASS
+  COMPSTEPS        | PASS
+  DMGWALL          | FAIL
   FREIGHT          | -
   SOAR             | -
   SNOWFLY          | -
@@ -161,5 +163,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
     FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
     FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+--- DMGWALL: FAIL
+    FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+    FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 
 OOM kills since the container restart: 0
