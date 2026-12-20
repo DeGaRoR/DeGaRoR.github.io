@@ -6989,6 +6989,15 @@
     wsWreck(D, K, o);                                     // WING-STRUCTURE: the wing's inside, at its first broken member
     for (const s2 of model.wsRigs || []) groups.push([s2, null, s2.posAttr, s2.base, null, false]);
     for (let i = groups.length - 1; i >= 0; i--) if (groups[i][0].wreckGone) groups.splice(i, 1);   // (a part gone loose: DMG-D4b's debris)
+    // WRECK-REST (20 Dec): A TEAR SAMPLE NO FRAME WILL READ IS LET GO. The records are read group by group below; one whose part
+    // left the groups (wreckHide takes a loose part off its list) or that is not active is never visited, so its open sample was
+    // neither answered nor timed out, and the rest return above (no sample in flight) was never taken: the whole wreck posed
+    // again every frame, 44 ms each, for as long as it lay there (a Cessna in the trees off Plateau, nine parts).
+    // window.FLYDIY_REST_LOOSEASK = true: as before - GATE DMGPAGEW's selftest
+    if (window.FLYDIY_REST_LOOSEASK !== true && BRK.recs.some(R => R.tearAsk != null)) {
+      const read = new Set(); for (const g of groups) if (g[0].brkR && g[0].brkR.active) read.add(g[0].brkR);
+      for (const R of BRK.recs) if (R.tearAsk != null && !read.has(R)) { R.tearAsk = null; R.heldAsk = undefined; R.askState = null; }
+    }
     if (K.inhOn != null && K.inhOn !== inhOn) brkInhReset(groups);   // (?wallbind flipped: every record made again)
     K.inhOn = inhOn;
     // (train 41: the reach fix's A/B - window.FLYDIY_SKIN_REACHCOPIES = true judges FABRIC's held covering at the copy corners
