@@ -1254,6 +1254,9 @@ const WATER = (() => {
     // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
+    // MIR-CULL (A0, 20 Dec; the user: '30 FPS comfortable at home'): what a capture cannot show is not drawn in it - mirrorCull, below. ?mircull=0 = before.
+    // smallPx: the least radius, in the capture's pixels; thinR: the radius (m) a guard rail or a cable is judged by; culled: the last capture's [seen, flat, outside, small]
+    cull: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
@@ -1266,6 +1269,7 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
+    MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S);
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
@@ -1693,8 +1697,11 @@ const WATER = (() => {
         if (rows < h) { MIR.rt.scissor.set(0, 0, w, rows); MIR.rt.scissorTest = true; renderer.setRenderTarget(MIR.rt); sc = true; MIR.rows = rows / h; }   // (the TARGET's scissor: three applies it on binding)
       }
     }
+    const cullBox = MIR.cull ? mirrorCull(scene, camera, mc, waterY, G, h) : null;
+    if (cullBox && !sc) { const px = v => Math.max(0, Math.min(1, (v + 1) / 2)), sx = Math.floor(px(cullBox[0]) * w), sy = Math.floor(px(cullBox[1]) * h);
+      MIR.rt.scissor.set(sx, sy, Math.max(1, Math.ceil(px(cullBox[2]) * w) - sx), Math.max(1, Math.ceil(px(cullBox[3]) * h) - sy)); MIR.rt.scissorTest = true; renderer.setRenderTarget(MIR.rt); sc = true; }
     MIR.capturing = true;
-    try { renderer.render(scene, mc); } finally { MIR.capturing = false; for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    try { renderer.render(scene, mc); } finally { MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
@@ -1709,6 +1716,51 @@ const WATER = (() => {
     U.uWRes.value.set(size.x, size.y);
     return true;
   }
+  // MIR-CULL (A0, 20 Dec 2026; the Cub's climb-out of HOME at 5120 x 1440: 920 draws and 20 M triangles a capture, 17 ms of submission and 12 ms of
+  // GPU, for a pond in a corner of the picture). Three things a capture cannot show are left out of it, for that draw alone:
+  //   OUTSIDE - a lake's capture is read inside the lakes' own rectangles on the screen (+ the ripples' walk: the ring's 0.12 of the frame, the same
+  //     angle across): what stands outside the cone of that rectangle is culled by its sphere, and the target's scissor is that rectangle. Lakes
+  //     only, their levels within the shader's 3 m of the plane; a river or the sea on the plane = the whole frame, as before
+  //   FLAT - a pavement, a paved or merged road, its depth skin: the mirrored eye is UNDER the plane and looks up, it never sees the top of a level slab
+  //   SMALL - a thing under smallPx of the capture's pixels in radius (a guard rail, a cable: by thinR, not by its chunk's sphere)
+  // By the layers mask, not `visible`: a mesh's children keep their own say. mirrorUncull gives every mask back (the capture's finally)
+  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/;
+  // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
+  function lakesRect(camera, quads, T) {
+    const A = camera.projectionMatrix.elements, B = camera.matrixWorldInverse.elements, V = [];
+    for (let c = 0; c < 4; c++) for (const q of [0, 1, 3]) V.push(A[q] * B[c * 4] + A[4 + q] * B[c * 4 + 1] + A[8 + q] * B[c * 4 + 2] + A[12 + q] * B[c * 4 + 3]);   // (x, y, w) by column
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const SIDE = [p => p[2] - 0.2, p => p[2] + p[0], p => p[2] - p[0], p => p[2] + p[1], p => p[2] - p[1]];
+    for (const q of quads) { if (Math.abs(q.y - T) >= OWN_M) continue;
+      let a = [[q.x0, q.z0], [q.x1, q.z0], [q.x1, q.z1], [q.x0, q.z1]].map(([x, z]) => [0, 1, 2].map(r => V[r] * x + V[3 + r] * q.y + V[6 + r] * z + V[9 + r]));
+      for (const f of SIDE) { const b = [];   // (clipped to the frame, the near side first)
+        for (let i = 0; i < a.length; i++) { const p = a[i], n = a[(i + 1) % a.length], d = f(p), e = f(n); if (d >= 0) b.push(p); if ((d >= 0) !== (e >= 0)) { const t = d / (d - e); b.push([p[0] + (n[0] - p[0]) * t, p[1] + (n[1] - p[1]) * t, p[2] + (n[2] - p[2]) * t]); } }
+        a = b; if (!a.length) break; }
+      for (const p of a) { const x = p[0] / p[2], y = p[1] / p[2]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+    return x1 >= x0 ? [x0, y0, x1, y1] : null;
+  }
+  function mirrorCull(scene, camera, mc, waterY, G, h) {
+    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = 0; CULLED.length = 0;
+    const lakesOnly = OWN.quads && Math.abs(waterY - MIR.seaY) >= OWN_M && !(MIR.own ? seen.mask & 8 : true);   // (the bodies seen: none of them a river's)
+    let R = lakesOnly ? lakesRect(camera, OWN.quads, waterY) : null, L = null;
+    if (R) { const mx = 0.12 / Math.max(1, camera.aspect) + 0.02; R = [(R[0] - mx) / G, (R[1] - 0.12) / G, (R[2] + mx) / G, (R[3] + 0.12) / G];   // the capture's NDC is the frame's / G
+      const A = mc.projectionMatrix.elements, B = mc.matrixWorldInverse.elements, at = (r, c) => A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
+      const plane = (r, s, k) => { const p = [0, 1, 2, 3].map(c => s * (at(r, c) - k * at(3, c))), l = Math.hypot(p[0], p[1], p[2]) || 1; return p.map(v => v / l); };
+      L = [plane(0, 1, R[0]), plane(0, -1, R[2]), plane(1, 1, R[1]), plane(1, -1, R[3])]; }
+    const e0 = mc.matrixWorld.elements, cx = e0[12], cy = e0[13], cz = e0[14], foc = h / 2 / Math.tan(Math.PI / 360 * mc.fov), out = (o, k) => { CULLED.push(o, o.layers.mask); o.layers.mask = 0; N[k]++; };
+    scene.traverseVisible(o => { if (!o.isMesh || !o.layers.mask) return; N[0]++;
+      if (MIR_FLAT.test(o.name)) return out(o, 1);
+      if (!o.frustumCulled) return;
+      const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
+      const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
+      const r = s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
+      if (L) for (const p of L) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -r) return out(o, 2);
+      const d = Math.hypot(x - cx, y - cy, z - cz), thin = MIR_THIN.test(o.name);
+      if ((thin ? MIR.thinR : r) * foc < MIR.smallPx * Math.max(0.1, thin ? d - r : d)) out(o, 3); });
+    MIR.cullMs = performance.now() - t0;
+    return R;
+  }
+  function mirrorUncull() { for (let i = 0; i < CULLED.length; i += 2) CULLED[i].layers.mask = CULLED[i + 1]; CULLED.length = 0; }
   // obliqueClip(THREE, mc, waterY, RZ): mc's near plane made the water plane y = waterY (Lengyel; three's Reflector), so
   // nothing under the water is captured. (G650) Lengyel's form is for OpenGL's [-1, 1] clip: under the reversed buffer the
   // matrix is first made the OpenGL one (the same frustum, reversedDepth false), bent, then taken to reversed [0, 1]
@@ -2295,7 +2347,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds, lakesRect, mirrorCull, mirrorUncull,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
