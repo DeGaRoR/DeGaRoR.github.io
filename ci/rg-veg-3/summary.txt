@@ -1,4 +1,4 @@
-job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -34,6 +34,13 @@ the gates' own lines:
    GATE COVERBLOCKS: PASS
    GATE FADES: PASS
 
+== b4_worldrender_rockmap_rockdark_commithygie: node flyDiy/tools/run_gates.js --only=WORLDRENDER,ROCKMAP,ROCKDARK,COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:18:20Z | end 2026-12-20T03:23:30Z rc=0
+the gates' own lines:
+   GATE WORLDRENDER: PASS
+   GATE COMMITHYGIENE: PASS
+   GATE ROCKMAP: PASS
+   GATE ROCKDARK: PASS
+
 ==== b1_cover_gfx ====
 GFX            FAIL   ((exit code 1))
 COVER          FAIL   ((exit code 1))
@@ -65,6 +72,14 @@ SWAY           PASS
 COVERGROW      PASS
 COVERBLOCKS    PASS
 FADES          PASS
+
+counts: PASS 4, FAIL 0, NO VERDICT 0, SKIP 0, total 4
+
+==== b4_worldrender_rockmap_rockdark_commithygie ====
+WORLDRENDER    PASS
+COMMITHYGIENE  PASS
+ROCKMAP        PASS
+ROCKDARK       PASS
 
 counts: PASS 4, FAIL 0, NO VERDICT 0, SKIP 0, total 4
 

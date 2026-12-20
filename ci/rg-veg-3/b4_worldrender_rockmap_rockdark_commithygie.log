@@ -1,0 +1,69 @@
+tools/flight_core.js (5226.1 KB), index.html (21137.7 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2d15948af20e (495 named inputs), 2927 ms
+[run_gates] 0/4 jobs done · running ROCKMAP 30 s
+[run_gates] 0/4 jobs done · running ROCKMAP 60 s
+[run_gates] 0/4 jobs done · running ROCKMAP 90 s
+[run_gates] 0/4 jobs done · running ROCKMAP 120 s
+[run_gates] 0/4 jobs done · running ROCKMAP 150 s
+[run_gates] 0/4 jobs done · running ROCKMAP 180 s
+[run_gates] 0/4 jobs done · running ROCKMAP 210 s
+[run_gates] 0/4 jobs done · running ROCKMAP 240 s
+[run_gates] 0/4 jobs done · running ROCKMAP 270 s
+[run_gates] 1/4 jobs done · running WORLDRENDER 0 s, ROCKDARK 0 s
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+the ring planted: 125 frames, 58 fill chunks entered the scene, 0 of them not whole
+tree meshes: 282 chunks | trunks 1600 cones 20993 blobs 64324
+cull check: 172234 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/188 chunks on (furthest 1448 m) | impostor 90/94 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 151 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 12 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3354 m (dense band 2500 m), near parts' worst wait 7 frames / 29 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== COMMITHYGIENE ===
+note: 71 commit(s) since origin/master (merge-base 87f68efbb)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1314 live cells, 28439 map rocks of 56124 ring rocks, K seen 2/1 (subalpine 2, scree 1), stray 0, size off 0; thinned cells keep 28205 of 55890 (1.01 x 1/2)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.91 ms (max 5.5), total 1472 ms, instances 66428]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59848, renders 3, sprites 45, last plan 0.01 ms]
+ok   7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed  [{"asleep":true,"planned":0,"renders":0,"rect":0,"warm":null}]
+ok   7b ...the row back on (live, no reload): the map plans, renders and is read again  [{"asleep":false,"planned":4489,"renders":1,"rect":1,"warm":true}]
+GATE ROCKMAP: PASS
+=== ROCKDARK ===
+ok   1 the ground's read of the far stones is the one this gate computes
+  ok   1 a far stone is drawn as the grey mark, not as its picture, and the read knows it  (grey 0.220,0.200,0.175, known 1.000)
+  ok   1 its outline is broken by a noise fixed to the ground
+  ok   1 the ground gets the strength rock_map.js sets  (brightness x0.85, 0.8 of the way)
+  ok   1 a far stone's mark is at most 15 % darker than the ground round it, on any ground  (the most 12.0 % on dark forest)
+  ok   2 a bush's sprite is mixed as before
+  ok   3 every strip stone has its shade  (1820 shades, 1820 stones)
+  ok   3 the ground under a strip's stones is at most 15 % darker, shades over one another counted  (the most 12.0 %, 39500 points under two or more)
+  ok   4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
+  ok   SELF-TEST the far tone at half the ground's brightness is seen  (40.0 %)
+  ok   SELF-TEST the old 0.5 shade is seen  (the most 50.0 %, size to x1.35)
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     7.0 s
+COMMITHYGIENE PASS     1.7 s
+ROCKMAP   PASS   300.2 s
+ROCKDARK  PASS     3.0 s
+total            311.9 s
+wall             307.2 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0

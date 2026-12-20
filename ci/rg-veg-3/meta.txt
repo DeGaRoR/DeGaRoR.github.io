@@ -1,7 +1,7 @@
 job: rg-veg-3
 sha: 35a0af177ae4757fb1a457eb7349da58449389cb (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 
 [b1_cover_gfx]
 start 2026-12-20T03:07:22Z
@@ -17,6 +17,11 @@ end 2026-12-20T03:10:19Z rc=0
 start 2026-12-20T03:10:21Z
 cmd: node flyDiy/tools/run_gates.js --only=COVERBLOCKS,COVERGROW,FADES,SWAY --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-20T03:18:18Z rc=0
+
+[b4_worldrender_rockmap_rockdark_commithygie]
+start 2026-12-20T03:18:20Z
+cmd: node flyDiy/tools/run_gates.js --only=WORLDRENDER,ROCKMAP,ROCKDARK,COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T03:23:30Z rc=0
 
 [s0_build]
 start 2026-12-20T03:07:15Z
