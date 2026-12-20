@@ -1,3 +1,4 @@
+a0-c8-2 DONE: no [FAR] name and no cabin part under ON in any of the 8 MOVERS lines; mover run CABINFAR FAIL (2) (C8 cub, cessna), gate run FAIL (1) (C8 cessna only); no tool error.
 job a0-c8-2 @ b5ecb2cbe7945d5b37eec3249d13955b7f5d084f — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
