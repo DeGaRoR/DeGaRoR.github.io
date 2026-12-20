@@ -24659,7 +24659,12 @@
   // B9 (G1021): the table's three - the snapshot (G680: its builds a task each), C4a's bake, the spec applied - so the
   // boot commits the aeroplane exactly as a roll-out does, and records the build it committed (the first roll-out skips them)
   const bootTrip = tripOpen('boot');
-  const bootTripStep = id => { const s = TRIP_BY[id]; bootStep(s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
+  // ('restore', the old hangar's step, 4981a7434, came after the boot's list and was never in it: the first roll-out of every
+  //  session ran it - GATE ROUNDTRIP's 'roll-out 1 after the boot runs NO step'. It runs in the world's own boot step, right after
+  //  the world stands: a hangar whose key did not change is left alone (setPlayerSheds); 'restore' is the certificate's boot step)
+  const bootTripStep = id => { const s = TRIP_BY[id]; bootStep(s.id, s.label, s.w, () => { const r = tripRun(s, bootTrip);
+    if (id !== 'world') return r;
+    return r && typeof r.then === 'function' ? r.then(() => tripRun(TRIP_BY.restore, bootTrip)) : tripRun(TRIP_BY.restore, bootTrip); }); };
   // B9 (G1020): THE WORLD, IN THE ONE LOADING - its build, the town and its parked aeroplanes, the forest ring, the world
   // at rest round the stand - BEFORE the build is committed: the parked aeroplanes' captures put the player's build back
   // through the editor, and the build's export moves after them; committed first, the first roll-out found it changed
