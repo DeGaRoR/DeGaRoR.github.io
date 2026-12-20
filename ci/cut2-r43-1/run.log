@@ -1,0 +1,8 @@
+################ s0_head ################
+start 2026-12-20T21:44:50Z
+cmd: git rev-parse HEAD; test "$(git rev-parse HEAD)" = "5e1038d94a7477f0b67606eb90f715c8185619a5" && echo "HEAD checked" || echo "WRONG HEAD"; git status --short | head
+end 2026-12-20T21:44:50Z rc=0
+
+5e1038d94a7477f0b67606eb90f715c8185619a5
+HEAD checked
+

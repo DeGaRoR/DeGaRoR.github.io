@@ -1,0 +1,16 @@
+job cut2-r43-1 @ 5e1038d94a7477f0b67606eb90f715c8185619a5 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cut2-r43-1 PARTIAL (pushed after every part). ref 5e1038d94a7477f0b67606eb90f715c8185619a5 (claude/cut2-r43, built: --no-build, no build here). HEAD checked first (s0_head). tools/run_gates_long.js = the uncommitted copy of run_gates.js with the gate timeout 1800 s -> 10800 s (s1_long), never committed. (1) cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,SIMWORKER-EDGES,GAMEPREM,BOOTLIFT,ROUNDTRIP,TOUR,ALTIPORT,FRAMECOST; a gate killed for memory or with no GATE line runs once more alone (--jobs=1). (2) cd flyDiy && node tools/_mist_default_check.js (no GATE line: its exit and last lines).
+
+== s0_head: git rev-parse HEAD; test "$(git rev-parse HEAD)" = "5e1038d94a7477f0b67606eb90f715c8185619a5" && echo "HEAD checked" || echo "WRONG HEAD"; git status --short | head | start 2026-12-20T21:44:50Z | end 2026-12-20T21:44:50Z rc=0
+the gates' own lines:
+      NONE
+
+== head.txt:
+   HEAD 5e1038d94a7477f0b67606eb90f715c8185619a5, checked (s0_head, 2026-12-20T21:44:50Z)
+
+==== s0_head ====
+(no gate sections: probe output, see the log)
+
