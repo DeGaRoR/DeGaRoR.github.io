@@ -6,18 +6,19 @@ LINE 02/4 start 11:13:19, from flyDiy/: node -e "const f=require('fs');const a=f
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/4 start 11:13:21, from flyDiy/: mkdir -p ../ci/reds-43-1 && CHROME=/opt/pw-browsers/chromium node tools/join_parity_page.js --only metal,twinFloats --jobs 1 --out ../ci/reds-43-1/page.json   # a record, not a gate; CHROME= because the tool looks for chromium-1194 and this box has 1243
 LINE 03 exit 0, 237 s | 0 GATE lines | page.json written, 73415 bytes
+LINE 04/4 start 11:17:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,ROUNDTRIP,SIMWORKER-EDGES,GAMEPREM,FRAMECOST
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  INSTANT          NOT RUN YET (line 04)
-  HINGE            NOT RUN YET (line 04)
-  CLIP             NOT RUN YET (line 04)
-  MICRO            NOT RUN YET (line 04)
-  UILAYER          NOT RUN YET (line 04)
-  INSTANTREL       NOT RUN YET (line 04)
-  ROUNDTRIP        NOT RUN YET (line 04)
-  SIMWORKER-EDGES  NOT RUN YET (line 04)
-  GAMEPREM         NOT RUN YET (line 04)
-  FRAMECOST        NOT RUN YET (line 04)
+  INSTANT          RUNNING    (line 04)
+  HINGE            RUNNING    (line 04)
+  CLIP             RUNNING    (line 04)
+  MICRO            RUNNING    (line 04)
+  UILAYER          RUNNING    (line 04)
+  INSTANTREL       RUNNING    (line 04)
+  ROUNDTRIP        RUNNING    (line 04)
+  SIMWORKER-EDGES  RUNNING    (line 04)
+  GAMEPREM         RUNNING    (line 04)
+  FRAMECOST        RUNNING    (line 04)
 
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
