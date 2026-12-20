@@ -1,1 +1,5 @@
 item1_A|A|exit 1|2026-12-20T15:42:10Z
+framecost_A|A|dropped (afb0220-1 replaces it)|2026-12-20T15:42:12Z
+framecost_B|B|dropped (not started)|2026-12-20T15:42:12Z
+item3_B|B|dropped|2026-12-20T15:42:12Z
+DONE
