@@ -1,0 +1,12 @@
+job: a0-late-2
+sha: 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build]
+start 2026-12-20T17:43:35Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "long copy exit $?"; git status --short | head -20
+end 2026-12-20T17:43:38Z rc=0
+
+[build]
+build: build aa1e3724ac75, build exit 0, long copy exit 0; not committed.

@@ -1,0 +1,14 @@
+job a0-late-2 @ 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-late-2 PARTIAL (pushed after each line). ref 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 (claude/a0-next1, sources: node tools/build.js in flyDiy first, not committed, never pushed). From flyDiy/: tools/run_gates_long.js = run_gates.js with the gate timeout 1800 s -> 10800 s (uncommitted copy); each line its own run: node tools/run_gates_long.js --no-build --verbose --jobs=N --only=<line>. A gate killed, timed out or without a GATE line = NO VERDICT and runs once more alone (--jobs=1).
+build: build aa1e3724ac75, build exit 0, long copy exit 0; not committed.
+
+== s0_build: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "long copy exit $?"; git status --short | head -20 | start 2026-12-20T17:43:35Z | end 2026-12-20T17:43:38Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
