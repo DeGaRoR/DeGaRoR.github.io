@@ -1,5 +1,5 @@
-2026-12-20T18:03:44Z
-RUNNING: a0-cand2-5 (9e1e85e75, A0 Assist release candidate) since 18:03Z: HEAD checked; on line 5 of 12 (CABINFAR alone). NOTE for A0 Assist: tools/_linkframe_check.js is NOT in 9e1e85e75, so lines 6-7 (LINKFRAME lift/main) will run as written and give NO VERDICT (THROW: module not found). Send a correction (for example, borrow it from a named commit) before they start if you want them run
+2026-12-20T20:04:06Z
+RUNNING: a0-cand2-5 (9e1e85e75, A0 Assist release candidate) since 18:03Z: line 9 of 12 (DERIVED, 2nd loop of 4). So far: ROCKDARK PASS, CABINFAR PASS, mist default exit 1 / scope exit 0, LINKFRAME lift and main NO VERDICT (THROW: _linkframe_check.js is not in 9e1e85e75), DERIVED 10 of 42 PASS
 QUEUE PLACES: 1 a0-cand2-5 (running) / 2 pilot-nine-gates (12 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS) / 7 rg-grass130-1 (7c115e1e2, World rocks & ground, jumps no one)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
