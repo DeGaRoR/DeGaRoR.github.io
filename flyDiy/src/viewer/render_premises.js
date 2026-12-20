@@ -1609,7 +1609,7 @@ function make(THREE, scene, world, rec0, opts) {
         const marks = RS.marks === 'none' ? { rects: [], segs: [], wid: rd.w } : PAV.roadMarks(pr.length, rd.w, RS.cls, RS.recipe);
         if (RS.marks === 'edges') marks.rects = marks.rects.filter(r => !(r[5] > 0)); else if (RS.marks === 'centre') marks.rects = marks.rects.filter(r => r[5] > 0);
         const rb = geo.boundingSphere, rKeep = rb ? stripBoxesNear(rb.center.x - rb.radius, rb.center.z - rb.radius, rb.center.x + rb.radius, rb.center.z + rb.radius, null) : [];
-        const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, road: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep: rKeep, fadeA: rd.fadeA, fadeB: rd.fadeB, side: !!(rd.sided || rd.taxiway), geo });   // G981: the junctions; G980: a taxiway's sides; G925: a row of the table
+        const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, road: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep: rKeep, fadeA: rd.fadeA, fadeB: rd.fadeB, side: !!(rd.sided || rd.taxiway), geo, under: RSP.refine ? RSP.sinkD0 : null });   // G981: the junctions; G980: a taxiway's sides; G925: a row of the table
         const m = new THREE.Mesh(geo, mat); m.renderOrder = 3; m.receiveShadow = true; m.name = 'road:' + rd.id;   // culled by its own sphere (G663) m.userData.premId = rd.id;
         G.roads.add(m);
         // (PERF-WORLDBUILD, 23 Nov 2026: under a host's budget the rail and the line are steps of their own - the rail's plan
@@ -1671,6 +1671,7 @@ function make(THREE, scene, world, rec0, opts) {
         m.renderOrder = c.order; m.receiveShadow = true; m.name = k + ':merged'; m.userData.pavMerged = true;
         if (o.game && k === 'road' && PAV.roadLod) PAV.roadLod(THREE, c.geo);   // ROAD-FAR-LOD: the far roads' coarse rows (pavement.js)
         G.roads.add(m); made.push(m);
+        if (o.game && PAV.underMerged) yield* PAV.underMerged(THREE, m);   // PAVE-UNDER: the ground under the solid aprons and taxiways is not shaded
       }
       for (const m of list) { G.roads.remove(m); m.geometry.dispose(); }
       if (!part && RC.on && o.editing && o.editing()) PC.merged[k] = { ids: list.map(m => (m.name || '').replace(/^(road|pave):/, '')).sort().join(','), meshes: made };   // (G3101)
@@ -1705,7 +1706,7 @@ function make(THREE, scene, world, rec0, opts) {
         stats.marks = (stats.marks || 0) + AM.rects.length + AM.segs.length;
       }
       const bs = geo.boundingSphere, keep = bs ? stripBoxesNear(bs.center.x - bs.radius, bs.center.z - bs.radius, bs.center.x + bs.radius, bs.center.z + bs.radius, null) : [];
-      const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, poly: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep, geo });   // G925: a row of the table
+      const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, poly: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep, geo, under: PSP.refine ? PSP.sinkD0 : null });   // G925: a row of the table; PAVE-UNDER
       const m = new THREE.Mesh(geo, mat); m.renderOrder = 2 + (pp.z || 0) * 0.01; m.receiveShadow = true; m.name = 'pave:' + pp.id; m.userData.premId = pp.id;
       G.roads.add(m);
       { const F = !part && PC.map.get(pp.id); if (F) { F.mesh = m; F.row = geo.userData.pavRow || null; } }   // (G3101: filed for the next rebuild)

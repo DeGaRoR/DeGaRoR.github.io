@@ -2859,6 +2859,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(n).fill(m.row), 1));
       g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
       g.userData.pavRow = m;
+      if (o.under !== undefined && o.under !== null && isFinite(o.under)) m.under = { d0: o.under, from: Math.max(SINK.liftIn, o.under + 0.3), a: +o.fadeA > 0 ? +o.fadeA : -Infinity, b: +o.fadeB || 0, len: 2 * m.pk[3] };   // PAVE-UNDER
       if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
       MATS.push(m); TAB.parts.add(m);
       applyOne(THREE, m);
@@ -3095,6 +3096,57 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const p of list) delete p.g.userData.pavRow;   // the rows are the merged geometries' now
     return out;
   }
+  // ---- PAVE-UNDER (A0, the user 20 Dec 2026: "clear next priority, the 30 FPS comfortable at home"): THE GROUND UNDER A SOLID
+  // PAVEMENT IS NOT SHADED -----------------------------------------------------------------------------------------
+  // The pavement is transparent (its sides fade) and writes no depth, so the ground - the dearest pixels of the frame - was shaded
+  // whole under every runway and apron and then painted over. Where the pavement is solid for sure (opaqueDepth, the law the ground is
+  // SUNK by) a depth-only copy of its inside is drawn before the ground, half-way down between the two (sinkAt / 2): the ground there
+  // fails the depth test and the pavement passes it. Nothing is drawn that was not drawn; where the ground should stray over the copy
+  // it is shaded, as before. The 3080 at 5120x1440, HOME: along 02/20 37.3 -> 28.5 ms, the stand 31.8 -> 23.0 (the trial).
+  // A strip's copy comes off its COARSE form (02/20 refined is 1.5 M triangles), past the depth where the ground is ~60 cm down; an
+  // apron's or a taxiway's off its own vertices. A road far from any runway has none (o.under, the builders'). ?paveunder=0 = before.
+  const UNDER = { on: !(typeof location !== 'undefined' && /[?&]paveunder=0(?:&|$)/.test(location.search || '')), mat: null, meshes: new Set(), tris: 0, share: 0.5, stripIn: 2, slice: 200000 };
+  if (typeof window !== 'undefined') window.FLYDIY_PAVEUNDER = UNDER;
+  UNDER.set = b => { UNDER.on = !!b; for (const m of UNDER.meshes) { if (!m.parent) UNDER.meshes.delete(m); else m.visible = UNDER.on; } return UNDER.on; };
+  // the copy of g's solid inside: of(v) -> { d0, from, a, b } of a vertex's pavement (d0 the depth it is solid from, `from` the least
+  // depth copied, a / b the road's faded ends in metres, len its length) or null for none
+  function* underSteps(THREE, g, of) {
+    const A = g.attributes.aPav, P = g.attributes.position, I = g.index && g.index.array; if (!A || !P || !I || !P.array || !A.array) return null;
+    const pa = A.array, pp = P.array, map = new Int32Array(P.count).fill(-1), pos = [], idx = [];
+    const take = v => { if (map[v] !== -1) return map[v]; const Q = of(v), dE = pa[v * 4 + 2], u = pa[v * 4];
+      if (!Q || !(dE >= Q.from) || u < Q.a || (Q.b > 0 && u > Q.len - Q.b)) return (map[v] = -2);
+      map[v] = pos.length / 3; pos.push(pp[v * 3], pp[v * 3 + 1] - UNDER.share * sinkAt(dE, Q.d0), pp[v * 3 + 2]); return map[v]; };
+    for (let t = 0; t < I.length; t += 3) {
+      const a = take(I[t]), b = take(I[t + 1]), c = take(I[t + 2]); if (a >= 0 && b >= 0 && c >= 0) idx.push(a, b, c);
+      if (t && t % (UNDER.slice * 3) === 0) yield 'pavement:under';
+    }
+    if (!idx.length) return null;
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+    G.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1)); G.computeBoundingSphere();
+    return G;
+  }
+  // stood as the pavement mesh's own child: taken away with it, freed with its geometry. renderOrder -0.9: after what stands
+  // in front of the ground (-1), before the ground (-0.4 .. -0.1, render_world ORDER_NOTE)
+  function underStand(THREE, mesh, G) {
+    if (!G) return null;
+    if (!UNDER.mat) UNDER.mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'pavement / runways and aprons / depth under them' }, colorWrite: false });   // pre-ok: colorWrite false, depth only
+    const m = new THREE.Mesh(G, UNDER.mat); m.name = 'pavement:under'; m.renderOrder = -0.9; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; m.visible = UNDER.on; m.raycast = () => {};
+    m.userData.paveUnder = true; mesh.add(m); UNDER.meshes.add(m); UNDER.tris += G.index.count / 3;
+    mesh.geometry.addEventListener('dispose', () => { if (UNDER.meshes.delete(m)) { UNDER.tris -= G.index.count / 3; G.dispose(); } if (m.parent) m.parent.remove(m); });
+    return m;
+  }
+  // a strip: g its geometry with the coarse rows (stripCoarse, or the strip itself while it stands coarse), d0 its opaqueDepth
+  function underStrip(THREE, mesh, g, d0) {
+    if (!UNDER.on || !g || d0 === null || d0 === undefined || !isFinite(d0)) return null;
+    const Q = { d0, from: d0 + UNDER.stripIn, a: -Infinity, b: 0, len: 0 }, it = underSteps(THREE, g, () => Q); let r; do r = it.next(); while (!r.done);
+    return underStand(THREE, mesh, r.value);
+  }
+  // a merged mesh (mergeSteps): each vertex by its row - the part's own under depth (make's o.under)
+  function* underMerged(THREE, mesh) {
+    const g = mesh.geometry, rows = g.userData.pavRows, id = g.attributes.aPavId; if (!UNDER.on || !rows || !id) return null;
+    const by = new Map(); for (const R of rows) if (R.under) by.set(R.row, R.under); if (!by.size) return null;
+    const ia = id.array; return underStand(THREE, mesh, yield* underSteps(THREE, g, v => by.get(ia[v]) || null));
+  }
   // ---- ROAD-FAR-LOD (A0, the user 10 Dec: "our runways are super laggy"): THE FAR ROADS' COARSE ROWS -----------
   // Jolene's roads are ONE merged mesh (the 25 km island road's box meets every other's): 4.2 M triangles, ~40 rows across
   // every 3 m, never culled - 3.1 ms of a 23 ms frame at the home stand (3080, 2560x1440). The mesh, its vertices, its one draw
@@ -3175,7 +3227,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
