@@ -1,6 +1,6 @@
-2026-12-20T14:08:55Z
-RUNNING: pilot-nine-gates (036d044e4) since 14:06Z: 18 gates one call each; 1 of 18 ended
-QUEUE PLACES: 1 pilot-nine-gates / 2 pilot-nine-master (87f68efbb, the same 18) / 3 ws365-4 / 4 points36-2
+2026-12-20T14:24:46Z
+RUNNING: pilot-nine-gates (036d044e4) since 14:06Z: TAXICLEAR running; then it pauses for rg-rockshare-1
+QUEUE PLACES: 1 rg-rockshare-1 (2d4c6cb17, World rocks & ground: 9 gates, reds on base ab5518320) / 2 pilot-nine-gates (rest of its 18) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
