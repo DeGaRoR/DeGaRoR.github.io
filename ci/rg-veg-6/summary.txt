@@ -1,13 +1,27 @@
-job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 rg-veg-6 PARTIAL (pushed after each batch, COVER first, as asked). ref 9ed90ba306b52711479331495113f2084c226414. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd in batches, each: node flyDiy/tools/run_gates.js --only=<batch> --jobs=2 --verbose (--verbose added for each gate's whole log; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). FRAMECOST runs alone. A gate killed for memory or with no GATE line runs once more alone (--jobs=1).
-build: , build exit 1 (start 2026-12-20T03:33:16Z, end 2026-12-20T03:33:16Z rc=0); not committed.
+build: the separate first build step FAILED (exit 1, MODULE_NOT_FOUND, at 03:33:16Z): my fault, it ran while the worktree was still being checked out. Each gate batch's own build (the job's cmd has no --no-build) builds the whole tree before its gates: build bdcf03b06168, 495 named inputs, syntax OK (head of b1_cover.log). Tree checked afterwards: HEAD 9ed90ba30, only the built files changed; nothing committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:33:16Z | end 2026-12-20T03:33:16Z rc=0
 the gates' own lines:
       NONE
+
+== b1_cover: node flyDiy/tools/run_gates.js --only=COVER --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:33:19Z | end 2026-12-20T03:34:12Z rc=0
+the gates' own lines:
+   GATE COVER: FAIL (1)
+     FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.951..1.051)
+
+==== b1_cover ====
+COVER          FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- COVER (FAIL): every line with FAIL, word for word ----
+  FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.951..1.051)
+GATE COVER: FAIL (1)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)

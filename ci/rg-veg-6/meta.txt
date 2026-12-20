@@ -1,7 +1,12 @@
 job: rg-veg-6
 sha: 9ed90ba306b52711479331495113f2084c226414 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[b1_cover]
+start 2026-12-20T03:33:19Z
+cmd: node flyDiy/tools/run_gates.js --only=COVER --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T03:34:12Z rc=0
 
 [s0_build]
 start 2026-12-20T03:33:16Z
@@ -9,4 +14,4 @@ cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build 
 end 2026-12-20T03:33:16Z rc=0
 
 [build]
-build: , build exit 1 (start 2026-12-20T03:33:16Z, end 2026-12-20T03:33:16Z rc=0); not committed.
+build: the separate first build step FAILED (exit 1, MODULE_NOT_FOUND, at 03:33:16Z): my fault, it ran while the worktree was still being checked out. Each gate batch's own build (the job's cmd has no --no-build) builds the whole tree before its gates: build bdcf03b06168, 495 named inputs, syntax OK (head of b1_cover.log). Tree checked afterwards: HEAD 9ed90ba30, only the built files changed; nothing committed.
