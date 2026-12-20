@@ -9,7 +9,7 @@
 //     names), and every string of the island record (tools/fixtures/island_jolene.json: the runways, sites, roads,
 //     junctions - what the scenery editor and the composed world show);
 //   2 THE BUILT PAGE: the string literals of index.html's inline scripts and of the chunks written beside it
-//     (career_core.<h8>.js, route_draw.<h8>.js), and index.html's markup text outside them;
+//     (career_core.<h8>.js, route_draw.<h8>.js, handbook.<h8>.js), and index.html's markup text outside them;
 //   3 THE TEXT TABLES, evaluated (tools/flight_core.js): GAME_NAMES (src/core/01_names.js, THE ONE TABLE), the contract
 //     fields and every CONTRACT_TEXT line, the plot words (BASE_OFFERS), the beacons (NAV_FIXES), the story's beats and
 //     Tim's lines, the pilots' text; the loading screen's cards (BOOT_CARDS over the table, as the BOOT block runs
@@ -116,7 +116,7 @@ function inputs() {
   const scriptFile = vc && vc.script && vc.script.file;
   if (scriptFile && fs.existsSync(path.join(ROOT, scriptFile))) add(path.join(ROOT, scriptFile));
   add(path.join(ROOT, 'index.html'));
-  for (const f of fs.readdirSync(ROOT)) if (/^(career_core|route_draw)\.[0-9a-f]{8}\.js$/.test(f)) F['@built/' + f] = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const f of fs.readdirSync(ROOT)) if (/^(career_core|route_draw|handbook)\.[0-9a-f]{8}\.js$/.test(f)) F['@built/' + f] = fs.readFileSync(path.join(ROOT, f), 'utf8');
   return F;
 }
 

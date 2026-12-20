@@ -1,12 +1,19 @@
 #!/usr/bin/env node
 // _handbook_check.js - GATE HANDBOOK: THE BUILDER'S HANDBOOK ON THE LOADING SCREEN (BUILDERS-HANDBOOK-1, 2026-12-16)
 //
-//   node tools/_handbook_check.js           the static checks (~1 s)
+//   node tools/_handbook_check.js           the static checks (~1 s) + tools/handbook/hb_lazy.js (~25 s: the handbook's
+//                                           own file in a browser - late, missing, offline, hidden = no request)
+//   node tools/_handbook_check.js --no-browser   the static checks alone
 //   node tools/_handbook_check.js --fit     + tools/handbook/hb_fit.js: every chapter in the game's loading screen at a
 //                                           desktop, an upright phone and a sideways phone, nothing touching (minutes)
 //
 // The handbook: src/viewer/handbook/ (the kit handbook.js, the chapters page*.js, the boot hook boot_hb.js, handbook.css),
-// inlined by tools/build.js after boot.js, its pictures in media/handbook/ (named bare; boot_hb.js prefixes the dir).
+// written by tools/build.js beside the page as handbook.<h8>.js (HANDBOOK-5: GATE MEDIA's 7 MiB), asked for by the page's
+// hb_loader.js (inlined after boot.js) with an async tag, its pictures in media/handbook/ (named bare; boot_hb.js
+// prefixes the dir). HANDBOOK-5 rows: the build writes the file and inlines the loader alone; the loader asks by an async
+// tag, never while the lessons are hidden, and stands down on ?handbook=0; the hook joins a screen already up; then in a
+// browser (hb_lazy.js, the built index.html's own loader block): on time, late, late after the loading, late on the
+// settings screen, missing, offline, hidden (no request until 'show lessons').
 // Checks: the build lists every file of the directory in order (the kit, the chapters, the hook) and the stylesheet; the
 // chapters load in node and register unique ids NN + letter, with a header, a title without digits (principles, not
 // numbers), a legend and steps of positive length; every picture a chapter names is in media/handbook/ and every file
@@ -29,10 +36,19 @@ if (check(m, 'tools/build.js has no MANIFEST.viewer handbook: [...] list')) {
   const pages = fs.readdirSync(HB).filter(f => /^page\d.*\.js$/.test(f)).sort();
   const want = ['handbook/handbook.js', ...pages.map(f => 'handbook/' + f), 'handbook/boot_hb.js'];
   check(JSON.stringify(listed) === JSON.stringify(want), `build.js's handbook list is not the kit, the chapters in order, the hook:\n       listed ${listed.join(' ')}\n       want   ${want.join(' ')}`);
-  for (const f of fs.readdirSync(HB).filter(f => f.endsWith('.js'))) check(want.includes('handbook/' + f), `src/viewer/handbook/${f} is not in build.js's handbook list`);
+  for (const f of fs.readdirSync(HB).filter(f => f.endsWith('.js') && f !== 'hb_loader.js')) check(want.includes('handbook/' + f), `src/viewer/handbook/${f} is not in build.js's handbook list`);
 }
 check(/'handbook\/handbook\.css'/.test(build), "build.js's styles do not list handbook/handbook.css");
-check(/hbJs\.join/.test(build), 'build.js does not inline the handbook (hbJs) into index.html');
+// HANDBOOK-5: its own file, the loader alone in the page
+check(/function writeHandbook\(/.test(build) && /writeHandbook\(hbFiles, hbJs\)/.test(build), 'build.js does not write the handbook as its own file (writeHandbook: handbook.<h8>.js)');
+check(/hbLoader: 'handbook\/hb_loader\.js'/.test(build) && /window\.FLYDIY_HB_SRC = \$\{JSON\.stringify\(HB\.name\)\};\\n\$\{hbLoaderJs\}/.test(build), 'build.js does not inline hb_loader.js with the file\'s name ahead of it');
+check(!/\$\{hbJs\.join/.test(build), 'build.js inlines the handbook into a page again (GATE MEDIA: index.html at 7.03 MiB gzipped with it)');
+{
+  const ld = read('src/viewer/handbook/hb_loader.js');
+  check(/s\.async = true/.test(ld) && /if \(!hid\) \{ load\(\); return; \}/.test(ld), 'hb_loader.js: not an async tag, or the request no longer waits on the lessons being shown');
+  check(/handbook=0/.test(ld) && /id = 'bootHbShow'/.test(ld) && /if \(!v\) load\(\)/.test(ld), 'hb_loader.js: ?handbook=0, the \'show lessons\' button or its request is gone');
+  check(!/\bawait\b|\.then\(function \(\) \{ *BOOT|whenReady|B\._hold/.test(ld), 'hb_loader.js: something in the boot waits on the handbook');
+}
 
 // 2. the chapters load and register
 global.window = global;
@@ -93,6 +109,12 @@ for (const f of present) { const n = fs.statSync(path.join(MEDIA, f)).size; chec
 for (const p of pages) { const kb = [...new Set(Object.values(p.images || {}))].reduce((a, f) => a + (present.includes(f) ? fs.statSync(path.join(MEDIA, f)).size : 0), 0) / 1024; check(kb <= 150, `${p.id}: its pictures weigh ${kb.toFixed(0)} KB (150 at most: it is fetched while the game loads)`); }
 
 console.log(`  ${pages.length} chapters (${[...ids].join(' ')}), ${named.size} pictures`);
+// HANDBOOK-5: the hook joins a screen already up, and the file in a browser
+check(/A SCREEN ALREADY UP \(HANDBOOK-5/.test(hook) && /B\.state !== 'gone'/.test(hook) && /let back = \$\('bootHbShow'\)/.test(hook), 'boot_hb.js no longer joins a screen already up (its file arrives when it arrives) or makes a second \'show lessons\'');
+if (!process.argv.includes('--no-browser') && !fails) {
+  const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'handbook', 'hb_lazy.js')], { stdio: 'inherit' });
+  check(r.status === 0, 'hb_lazy: the handbook\'s file holds the boot up, shows where it must not, or is asked for while hidden (see above)');
+}
 if (process.argv.includes('--fit') && !fails) {
   const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'handbook', 'hb_fit.js'), '--gate', '--step=1'], { stdio: 'inherit' });
   check(r.status === 0, 'hb_fit: a chapter does not fit the loading screen (see above)');

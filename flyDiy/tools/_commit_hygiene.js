@@ -79,9 +79,9 @@ for (const f of changed) {
 {
   const ih = blob(head, 'flyDiy/index.html');
   if (ih) {
-    const names = [...new Set((ih.toString('utf8').match(/(career_core|route_draw)\.[0-9a-f]+\.js/g) || []))];
+    const names = [...new Set((ih.toString('utf8').match(/(career_core|route_draw|handbook)\.[0-9a-f]+\.js/g) || []))];
     const tree = new Set(git(['ls-tree', '--name-only', head, 'flyDiy/']).split('\n').map(s => s.replace(/^flyDiy\//, '')));
-    for (const n of names) if (!tree.has(n)) bad.push('flyDiy/index.html names ' + n + ', which the tree does not have  -> git add -A -- \'flyDiy/career_core.*.js\' \'flyDiy/route_draw.*.js\' in the (built) commit');
+    for (const n of names) if (!tree.has(n)) bad.push('flyDiy/index.html names ' + n + ', which the tree does not have  -> git add -A -- \'flyDiy/career_core.*.js\' \'flyDiy/route_draw.*.js\' \'flyDiy/handbook.*.js\' in the (built) commit');
   }
 }
 

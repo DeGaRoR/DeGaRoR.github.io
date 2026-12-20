@@ -322828,3 +322828,10 @@ HOME30 (claude/home30-7), the user: "30 FPS comfortable at home". 3080, Gamer, 5
 
 Hotfix 208's entry says 435 gates pass on b6bf9edd5; it was 436 (EDBUGS counted).
 
+
+## HANDBOOK-5 (20 Dec 2026, Builder's handbook): THE LESSONS IN THEIR OWN FILE (index.html back under 7 MiB)
+
+- A0: index.html was 7.03 MiB gzipped with the handbook inline, against GATE MEDIA's 7 (the limit stays). The kit, the 30 chapters and boot_hb.js are now handbook.<h8>.js beside the page (build.js writeHandbook, the route drawing's rules: sw.js HB_KEEP cache-first, swept when superseded; handbookNames beside routeDrawNames). index.html carries hb_loader.js alone (+ handbook.css): an async tag at once, NO request while the lessons are hidden (flydiy.hb.off) until 'show lessons' or the menu's row. boot_hb.js joins a loading screen already up, or does nothing. dev.html keeps its tags.
+- index.html 6.99 MiB gzipped (6.98 with no handbook at all; 9.8 KB of room). The file: 153 KB, 45 KB gzipped.
+- The user's condition ("only if we confirm they don't make the loadings longer"): tools/handbook/hb_loadtime.js, 9 alternated pairs of real sandbox boots (SwiftShader): loading over at a median 81.3 s lessons on, 86.4 s hidden; not longer within the ~10 s noise. hb_cost.js: the file evaluated in 10 ms, a chapter drawn and laid out in ~6 ms. A GPU run on the box: hb_loadtime.js --gpu.
+- GATE HANDBOOK + hb_lazy.js (late, late after the loading, late on settings, missing, offline, hidden = no request); GATE LAZY H1-H4; BUILT, COMMITHYGIENE, NAMES and MEDIA name the file beside route_draw. LAZY's 'the door's first demand fetched route_draw once' row is red on the base e62f40879 too (not this change).
