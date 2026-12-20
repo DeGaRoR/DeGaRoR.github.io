@@ -1,3 +1,4 @@
+a0-grow-2b DONE: GATE COVERGROW: PASS (10 of 10 rows ok; slow machine 58898 plants late, the control 58901 popped / 14 frames over 50); build aa9f56c709a0.
 job a0-grow-2b @ 0d85424cc6bb746c969509fb9f9070ae9d3b3045 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
