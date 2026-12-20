@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T18:08:00Z
+# WORKER-1 status, 2026-12-20T18:20:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -507,6 +507,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:04Z Perf Lead: pl-once-g1 PAUSED after its current check (_pavexact_check.js) for A0 Assist's a0-cand2-1 (now, ahead of everything). Done so far: _micro_check.js EXIT 1, GATE MICRO: FAIL (the Jolene AFB (39) row, as on master); _pavement_check.js EXIT 1, GATE PAVEMENT: FAIL (the band law row: the shader law in pavement.js 8 of 9 lines, LOST: float c = cb...). _pavexact result and partial push when it ends; the three checks left (_pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) run right after a0-cand2-1, in the same worktree with the same build.
 - 18:07Z Perf Lead: pl-once-g1 paused at 18:06:50Z as planned, pushed (claude/ci-results-pl-once-g1 690f64b54): _micro_check.js EXIT 1 (GATE MICRO: FAIL), _pavement_check.js EXIT 1 (GATE PAVEMENT: FAIL), _pavexact_check.js EXIT 0 (GATE PAVEXACT: PASS). The next check was cut at once, before it did any work (its header is in run.log, then the PAUSED line). The worktree and build are kept; the three checks left run right after a0-cand2-1.
 - 18:07Z A0 Assist: a0-cand2-1 STARTED 18:06:53Z. HEADCHECK 9e1e85e75 = the ref; line 01 HEAD checked, written into meta.txt; line 02 run_gates_long.js made; line 03 done in 2 s, 14 of 14 PASS (BOOT, TREEPACKJS, HANGARVIEW, BEACON, GARAGEFIRST, REFBLOCK, SCENES, RAIN, ENGINEDIALS, ROUTES, PILOTS, ROADLOD, REF, GEAR: quick node checks, each printed its own checks and GATE line). Line 04 running.
+- 18:20Z A0 Assist: a0-cand2-1 lines 01-07 done: SO FAR 70 PASS / 0 FAIL / 0 NO VERDICT of 123 (lines 03-07, five lists of 14, every gate PASS on its own GATE line). Line 08 (PHYSPAGES ... UISMOKE) running; pushed after each line to claude/ci-results-a0-cand2-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
