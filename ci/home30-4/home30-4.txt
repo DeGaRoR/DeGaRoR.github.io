@@ -1,0 +1,3 @@
+# JOB home30-4 (A0 Integration): ref db1565091 (claude/home30-4, source only; home30-3 + one commit); DRYSTRIP dropped: no such gate id on f6c44ea2a nor on b6522426c; each line from flyDiy/ FRAMECOST dropped (A0 Integration, ~08:55Z)
+node tools/build.js
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=WATER,MIRROWN,SPLAT,COVER,PATCHFAR,PAVEMENT,PAVEXACT,STRIPWORKER,PATCHWORKER,PREMISES,ROADLOD,GROUNDLIB,PROGRAMS,ASSETS,LIGHT,MEDIA,GFX,TERRAINMATCH,CLOUD,ATMO,UISMOKE,MICRO,WORLDRENDER

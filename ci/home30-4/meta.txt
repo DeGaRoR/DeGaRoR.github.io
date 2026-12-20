@@ -1,0 +1,7 @@
+job: home30-4 (A0 Integration; home30-3 + one commit; home30-3 skipped, not started)
+sha: db156509143b2b9ec02fa47f322ae97e624d26f7 (claude/home30-4; git rev-parse HEAD, checked against the job's ref)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU
+line 1 builds (cd flyDiy && node tools/build.js), never committed
+list: as sent, DRYSTRIP dropped: no such gate id on db1565091 nor on f6c44ea2a (run_gates exits 2 on an unknown id); FRAMECOST dropped (A0 Integration ~08:55Z; WORKER-2 runs its tables as home30-tex); order changed by A0 Integration ~08:55Z: right after band25-1; the base side home30-base runs later and carries the comparison
+start: 2026-12-20T10:22:33Z
+alone, light lane closed
