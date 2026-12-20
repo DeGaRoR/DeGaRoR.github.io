@@ -1,0 +1,30 @@
+===== 2026-12-20T22:51:00Z START line 23 (flyDiy/, bash): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+=== SOFTGPU ===
+[0.5s] nav http://127.0.0.1:41117/flyDiy/index.html?day=afternoon
+[6.1s] warn flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily
+[78.7s] garage ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) tier software
+[80.3s] roll out
+[145.8s] warn audio voice: playing past the 6 MB budget
+[261.4s] stand {"kind":"rollout","anim":"timeout","ms":32132}
+[281.7s] still /tmp/softgpu_stand.jpg {"w":960,"h":540,"clearShare":0.012397762345679013,"topShare":0.07809027777777777,"colours":1206,"lowerMean":86.1,"lowerSd":16.8} {"calls":1,"triangles":2,"programs":444,"textures":474,"geometries":3113}
+[296.6s] aero {"mean":5.21,"share":0.0643}
+  SOFTGPU {"t":{"garage":77.2,"stand":260.1,"view":267,"still":278.6,"total":296.6},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","soft":{"tier":"software","gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","forced":false,"preset":"potato"},"info":{"calls":1,"triangles":2,"programs":444,"textures":474,"geometries":3113},"picture":{"w":960,"h":540,"clearShare":0.012397762345679013,"topShare":0.07809027777777777,"colours":1206,"lowerMean":86.1,"lowerSd":16.8},"aero":{"mean":5.21,"share":0.0643},"trip":{"kind":"rollout","anim":"timeout","ms":32132}}
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 77.2 s)
+  ok   the roll-out reached the stand (260.1 s, trip {"kind":"rollout","anim":"timeout","ms":32132})
+  ok   the still is not the clear colour (1.2 % of the pixels are)
+  ok   nor one flat colour (the most common is 7.8 %, 1206 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.8)
+  ok   the frame drew the world (1130 draw calls in the scene pass, 13780018 triangles)
+  ok   the aeroplane is in it: hidden, 6.43 % of the pixels change (mean 5.21)
+  ok   no page error
+  the still: /tmp/softgpu_stand.jpg (296.6 s in all)
+GATE SOFTGPU: PASS
+
+──────── summary ────────
+SOFTGPU   PASS   297.1 s
+total            297.1 s
+
+BATTERY: PASS
+===== 2026-12-20T22:55:57Z EXIT 0
