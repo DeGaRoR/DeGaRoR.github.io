@@ -1,4 +1,4 @@
-job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,33 @@ build: build 2d15948af20e, build exit 0 (start 2026-12-20T03:07:15Z, end 2026-12
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:07:15Z | end 2026-12-20T03:07:20Z rc=0
 the gates' own lines:
       NONE
+
+== b1_cover_gfx: node flyDiy/tools/run_gates.js --only=COVER,GFX --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:07:22Z | end 2026-12-20T03:08:14Z rc=0
+the gates' own lines:
+   GATE GFX: FAIL
+   GATE COVER: FAIL (1)
+     FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+     FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 19 rows of the player’s own) BUT gamer bands is "mid80", the table says "mid"
+     FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT every row of a gamer saved at pv 16: bandsgamer, not gamer | high picked in the menu, next load: gamer far1 20, not gamer far1 19
+     FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+     FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
+
+==== b1_cover_gfx ====
+GFX            FAIL   ((exit code 1))
+COVER          FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 2, NO VERDICT 0, SKIP 0, total 2
+
+---- GFX (FAIL): every line with FAIL, word for word ----
+  FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 19 rows of the player’s own) BUT gamer bands is "mid80", the table says "mid"
+  FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT every row of a gamer saved at pv 16: bandsgamer, not gamer | high picked in the menu, next load: gamer far1 20, not gamer far1 19
+  FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+GATE GFX: FAIL
+
+---- COVER (FAIL): every line with FAIL, word for word ----
+  FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
+GATE COVER: FAIL (1)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
