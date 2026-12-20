@@ -1,6 +1,6 @@
-2026-12-20T13:20:46Z
-RUNNING: rg-rockgrid-1 (c2410f7ff) since 12:47Z: 8 PASS, FRAMECOST FAIL (16), COVERGROW FAIL (1); base: COVERGROW FAIL (1, same row), FRAMECOST running
-QUEUE PLACES: 1 rg-rockgrid-1 / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-nine-gates + pilot-nine-master / 5 ws365-4 / 6 points36-2
+2026-12-20T13:26:41Z
+RUNNING: a0-small3-2 (312990b1d) since 13:26Z: GARAGEBUGS on b, then ROUNDTRIP, FRAMECOST, CABINFAR
+QUEUE PLACES: 1 a0-small3-2 / 2 reds-taxi42d-1 / 3 pilot-nine-gates + pilot-nine-master / 4 ws365-4 / 5 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -72,3 +72,4 @@ a0-c8-3 (2801b2dd6): DONE 11:2xZ, CABINFAR x2 FAIL(1) cessna C8 w1 1/0; 960 FAIL
 a0-cand1-5 (b6bf9edd5): DONE 12:2xZ, 8 PASS / 0 FAIL / 1 NV (mist); DERIVED 41, 2 PASS; 8 planes -> a0-derived-3
 livery-10-ten-2 (c8bc155f9): CANCELLED by its owner before it started; nothing run or pushed.
 a0-c8-4 (42a820d79): DONE 12:5xZ, CABINFAR x3 PASS; 960 FAIL(1) cessna; counter-test bites
+rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
