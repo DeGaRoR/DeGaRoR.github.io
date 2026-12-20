@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 15:07Z
+# WORKER-2 status, 2026-12-20 15:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -500,11 +500,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:22 a0-c8-5 DONE (b850cdadc): CABINFAR PASS, build aa9f56c709a0; no FAIL row. pl-mempair-b started 14:22, then pole-far-1
 - 14:26 a0-grow-2a (A0 Assist, release) queued after pl-mempair-b (running), before pole-far-1: build 0d85424cc, COVERGROW+COVERBLOCKS once --jobs=2
 - 15:07 pl-mempair-b DONE (3c8bdd428): b errors [] in 2670 s, 3 json + 12 png pushed. a0-grow-2a started 15:07, then pole-far-1
+- 15:12 pl-homesmoke-1 (Perf Lead) queued last, after a0-grow-2a (running) and pole-far-1: sweep_smoke.js on b33ffe632, out dir in scratchpad, pushed as soon as it ends
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pole-far-1 |  |
+| 2 | pl-homesmoke-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
