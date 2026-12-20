@@ -23116,7 +23116,7 @@
     window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); restartFlight(); }, before: 'contracts' });   // WS-087
     if (window.DRIVE) window.DRIVE.menu();   // TOW-LAUNCH: the menu's Drive row
     window.FLYDIY_MENU.add({ k: 'camera', label: 'Camera', when: () => !inGarage, page: pg(['camera']), before: 'graphics' });
-    window.FLYDIY_MENU.add({ k: 'engines', label: 'Engines', when: () => !inGarage && !!(def && def.params && def.params.nEngines > 1), page: pg(['engines']), before: 'graphics' });   // ENGUNITS E2: a lever per engine, in the player's own menu
+    window.FLYDIY_MENU.add({ k: 'engines', label: 'Engines', when: () => !inGarage && !!(def && def.params && def.params.nEngines > 1), page: body => { flShown.add('engines'); FL_BUILD.engines(body); }, before: 'graphics' });   // ENGUNITS E2: a lever per engine, in the player's own menu (no section round it: those open folded)
     window.FLYDIY_MENU.add({ k: 'display', label: 'Display', when: () => !inGarage, page: pg(['instruments', 'map', 'trace', 'screen']), before: 'graphics' });
     window.FLYDIY_MENU.add({ k: 'log', label: 'Export my log', sec: '', when: () => !!(window.FLIGHT_REC && window.FLIGHT_REC.save),
       act: () => { try { window.FLIGHT_REC.save(); } catch (e) { console.warn('flyDiy: the log -', e && e.message); } }, before: 'main' });
