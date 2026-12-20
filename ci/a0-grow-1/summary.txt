@@ -1,4 +1,4 @@
-a0-grow-1: run1_r PASS / run2_m PASS / run3_r FAIL / run4_m PASS
+DONE a0-grow-1: run1_r PASS / run2_m PASS / run3_r FAIL / run4_m PASS
 
 a0-grow-1 — WORKER-4, for * A0 Assist (the release). COVERGROW alone (nothing beside it), node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose from flyDiy/, in the order r, m, r, m.
 r = 9cc6cdfe3 (claude/a0-rel-src, sources: built here, never committed); m = master 87f68efbb (built, no build). Every ok/FAIL row of each run word for word with its figures, and the GATE line.
