@@ -1,4 +1,4 @@
-reds-full-2: line 25/25 in 02:38:24
+DONE reds-full-2
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -281,3 +281,4 @@ L25 DERIVED list:54  PASS
         FAIL list:106 Spitfire (WIP)
 
 counts so far: PASS 108 / FAIL 22 / NO VERDICT 2 / OTHER 2
+REDS FULL 2 DONE  PASS 108 / FAIL 22 / NO VERDICT 2 / OTHER 2
