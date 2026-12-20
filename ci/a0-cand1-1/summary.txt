@@ -8,6 +8,7 @@ LINE 03/25 start 02:25:36, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 03 exit 0, 3 s | 14 GATE lines
 LINE 04/25 start 02:25:41, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,SINKVIS,GROUNDLIB,STRUT,BUGPILL,MIRROWN,DUST,TREE,WEATHER
 LINE 04 exit 0, 22 s | 14 GATE lines
+LINE 05/25 start 02:26:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOOKS,BLDLIGHT,UPDATE,LAKEBED,PARTS,CGBAND,QSPARITY,RWYKIT,WORLDRENDER,STARTCHOOSER,GAMEPREM,WETFX,INTROSCENE,SCENEDETAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -38,20 +39,20 @@ LINE 04 exit 0, 22 s | 14 GATE lines
   DUST             PASS       line 04: GATE DUST: PASS
   TREE             PASS       line 04: GATE TREE: PASS
   WEATHER          PASS       line 04: GATE WEATHER: PASS
-  LOOKS            NOT RUN YET (line 05)
-  BLDLIGHT         NOT RUN YET (line 05)
-  UPDATE           NOT RUN YET (line 05)
-  LAKEBED          NOT RUN YET (line 05)
-  PARTS            NOT RUN YET (line 05)
-  CGBAND           NOT RUN YET (line 05)
-  QSPARITY         NOT RUN YET (line 05)
-  RWYKIT           NOT RUN YET (line 05)
-  WORLDRENDER      NOT RUN YET (line 05)
-  STARTCHOOSER     NOT RUN YET (line 05)
-  GAMEPREM         NOT RUN YET (line 05)
-  WETFX            NOT RUN YET (line 05)
-  INTROSCENE       NOT RUN YET (line 05)
-  SCENEDETAIL      NOT RUN YET (line 05)
+  LOOKS            RUNNING    (line 05)
+  BLDLIGHT         RUNNING    (line 05)
+  UPDATE           RUNNING    (line 05)
+  LAKEBED          RUNNING    (line 05)
+  PARTS            RUNNING    (line 05)
+  CGBAND           RUNNING    (line 05)
+  QSPARITY         RUNNING    (line 05)
+  RWYKIT           RUNNING    (line 05)
+  WORLDRENDER      RUNNING    (line 05)
+  STARTCHOOSER     RUNNING    (line 05)
+  GAMEPREM         RUNNING    (line 05)
+  WETFX            RUNNING    (line 05)
+  INTROSCENE       RUNNING    (line 05)
+  SCENEDETAIL      RUNNING    (line 05)
   POSTFX           NOT RUN YET (line 06)
   STRESS           NOT RUN YET (line 06)
   BACKGUARD        NOT RUN YET (line 06)
