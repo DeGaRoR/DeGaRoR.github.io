@@ -44,6 +44,8 @@ LINE 21/25 start 06:19:00, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 21 exit 0, 1135 s | 1 GATE lines
 LINE 22/25 start 06:37:58, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 LINE 22 exit 1, 1781 s | 1 GATE lines
+LINE 23/25 start 07:07:41, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+LINE 23 exit 0, 336 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -204,11 +206,11 @@ LINE 22 exit 1, 1781 s | 1 GATE lines
   CLOUD            PASS       line 21: GATE CLOUD: PASS
   BOOTLIFT         FAIL       line 22: GATE BOOTLIFT: FAIL (1)
         FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
-  WALKSKIP         NOT RUN YET (line 23)
+  WALKSKIP         PASS       line 23: GATE WALKSKIP: PASS
   TOW              NOT RUN YET (line 24)
   RWYTREES         NOT RUN YET (line 25)
 
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 110 / FAIL 10 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 111 / FAIL 10 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
