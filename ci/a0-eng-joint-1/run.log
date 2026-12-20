@@ -1,0 +1,40 @@
+DONE a0-eng-joint-1: on j PASS 32 / FAIL 5 / NO VERDICT 0; rows red on j and not on b: 2
+a0-eng-joint-1 (* A0 Assist): the engines on top of the coming release. j = 32a73bd6e11273377d6a78fec8435d93e0f6c222 (claude/a0-eng-joint4: the coming release + engunits-2, -3, -4 + reds-45-1), b = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1: the coming release without them); both SOURCES ONLY, built here with node tools/build.js, uncommitted, never pushed. From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
+on j: PASS 32 / FAIL 5 / NO VERDICT 0
+ENV: HANGARSWITCH (line 1): not in j's gate list (run_gates.js at 32a73bd6e), dropped; the rest ran.
+Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBAND and PARTS should PASS on j.
+
+##### b build (uncommitted) + make run_gates_long.js (a4f357917): cd flyDiy && node tools/build.js && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (13:50:58)
+##### b build (uncommitted) + make run_gates_long.js exit 0 (13:51:01)
+##### 1 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGUNITS,ENGN,MOUNTMATCH,COWL,JOIN,ENGDRAWN,ENGID,EDBUGS,MOUNT,COOL,SAVE,SPECFIX,BOOT,PARTS,SCENES,GFX,INPUT,PLANELISTS,LIVERYREACH,FRAMES,ENGCONFIG,REALBAND,PLANEFICHE,AUDIOENG,ROLLANIM (11:42:17)
+##### 1 on j exit 1 (12:09:41)
+##### 2 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFAR,JOINPARITY,IMPSHARE,UISMOKE,UISMOKE-PHONE,SIMDIVERGE,BENCH,AIDS,GARAGEBUGS,GARAGETAPS (12:09:45)
+##### 2 on j exit 1 (13:16:48)
+##### 3 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FRAMECOST (13:16:52)
+##### 3 on j exit 1 (13:24:16)
+##### 4 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP (13:24:21)
+##### 4 on j exit 1 (13:50:32)
+##### 5 on b (red on j from line 1) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGCONFIG (13:51:02)
+##### 5 on b (red on j from line 1) exit 1 (13:56:41)
+##### 5 on b (red on j from line 2) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFAR,JOINPARITY (13:56:47)
+##### 5 on b (red on j from line 2) exit 1 (14:19:52)
+##### 5 on b (red on j from line 3) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FRAMECOST (14:19:58)
+##### 5 on b (red on j from line 3) exit 1 (14:27:31)
+##### 5 on b (red on j from line 4) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP (14:27:36)
+##### 5 on b (red on j from line 4) exit 1 (14:54:32)
+
+== red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
+    (same on b) ENGCONFIG: j FAIL | b FAIL
+    (same on b) CABINFAR: j FAIL (1) | b FAIL (1)
+--- JOINPARITY: j 4 FAIL | b 3 FAIL
+    ONLY ON j: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    ONLY ON j: FAIL no tool flies a validated build raw: _engn_check.js
+    (same on b) FRAMECOST: j FAIL (16) | b FAIL (16)
+    (same on b) ROUNDTRIP: j FAIL (5) | b FAIL (5)
+
+== one row per gate
+GATE           | j 32a73bd6e                              | b a4f357917 (only the gates red on j)
+ENGUNITS       | PASS                                     | NO VERDICT (SKIP: no section)
+ENGN           | PASS                                     | NO VERDICT (SKIP: no section)
+MOUNTMATCH     | PASS                                     | NO VERDICT (SKIP: no section)
+COWL           | PASS                                     | NO VERDICT (SKIP: no section)
