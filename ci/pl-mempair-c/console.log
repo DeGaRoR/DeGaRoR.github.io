@@ -45,3 +45,10 @@ a2 shed MB {"texture":226,"target":191,"buffer":43} all 460 trials {"tex":null,"
 [16:06:23] mem_pair_a2: fly check after press 2: sim t 0.15000000000000077 -> 0.2000000000000036, body fl2 mode-fly
 [16:07:10] mem_pair_a2: flying; the aircraft (cgPos) at [-152.14,31.73,618.17]; in the chase frame true {"x":0,"y":0,"z":0.0264,"front":true,"dist":18.93}
 a2 stand MB {"texture":1487,"target":300,"buffer":984} all 2771 trials {"tex":null,"ktx2":{"files":444,"bytes":74112692,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":3,"skipped":0},"slots":{"on":true,"sentKB":57647.625,"grows":0,"moved":15,"writes":932},"near":{"blocks":0,"made":0}}
+a2 after_tour MB {"texture":1528,"target":300,"buffer":1171} all 2999 trials {"tex":null,"ktx2":{"files":553,"bytes":95992301,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":3,"skipped":0},"slots":{"on":true,"sentKB":103349.0625,"grows":4,"moved":128,"writes":1754},"near":{"blocks":0,"made":0}}
+a2 errors [] 2775 s
+[16:42:40] mem_pair_b: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[16:42:40] mem_pair_b: INIT script before the load: (() => {
+  if (window.__GN || typeof WebGL2RenderingContext === 'undefined') return;
+  const P = WebGL2RenderingContext.
+[16:42:40] mem_pair_b: load http://localhost:37391/flyDiy/index.html?gfx=retro&vram=3&mem=1
