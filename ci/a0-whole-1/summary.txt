@@ -1,4 +1,4 @@
-job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -66,6 +66,14 @@ the gates' own lines:
    GATE LINKFLEX: PASS
    FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":2} / {"craft":1}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {} / {}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":2}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {} / {}
    FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
+
+== L5_boot: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,SIMWORKER; echo "run_gates exit $?" | start 2026-12-20T05:24:31Z | end 2026-12-20T05:28:33Z rc=0
+the gates' own lines:
+   GATE UISMOKE: PASS
+   GATE UISMOKE-PHONE: PASS
+   GATE UISMOKE-PHONEFLY: PASS
+   GATE BOOT: PASS
+   GATE SIMWORKER: PASS
 
 ==== L1_build ====
 (no gate sections: probe output, see the log)
@@ -136,4 +144,13 @@ counts: PASS 11, FAIL 1, NO VERDICT 0, SKIP 0, total 12
 FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":2} / {"craft":1}, full 1017.00 / 1017.00 shadow 386.00 / 386.00 redraws {} / {}, simple 954.00 / 1017.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":2}, full 1017.00 / 1017.00 shadow 432.00 / 432.00 redraws {} / {}
 FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
 GATE CABINFAR: FAIL (2)
+
+==== L5_boot ====
+UISMOKE        PASS
+UISMOKE-PHONE  PASS
+UISMOKE-PHONEFLY PASS
+BOOT           PASS
+SIMWORKER      PASS
+
+counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
