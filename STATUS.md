@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T15:12:49Z
+2026-12-20T15:14:43Z
 RUNNING: band25-2 since 14:47Z (item1_A, 7 gates on A bafc3371f)
-QUEUE PLACES: 1 pl-pairtime-1 (* Perf Lead: mem_pair.js --soft --time dry run on f7afcccfa, up to 90 min; let in at band25-2's next step boundary, after its item1_A; band25-2 waits) / 2 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+QUEUE PLACES: 1 pl-pairtime-1 (* Perf Lead: mem_pair.js --soft --time dry run on f7afcccfa, up to 90 min; let in at band25-2's next step boundary, after its item1_A; band25-2 waits) / 2 home30-6 (A0 Integration: 3ea8abacd claude/home30-6 = home30-5 + STRIP-REACH + SHADOWSKY row 4, build; 4 gates --jobs=1, 9 gates --jobs=2, FRAMECOST alone + counters vs home30-5; reds by row vs c2410f7ff; after band25-2, alone) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
