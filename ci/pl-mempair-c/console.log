@@ -1,0 +1,7 @@
+[15:10:11] mem_pair_a: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[15:10:11] mem_pair_a: INIT script before the load: (() => {
+  if (window.__GN || typeof WebGL2RenderingContext === 'undefined') return;
+  const P = WebGL2RenderingContext.
+[15:10:11] mem_pair_a: load http://localhost:44815/flyDiy/index.html?gfx=retro&vram=3
+[15:11:51] mem_pair_a: boot gone after 99 s
+[15:11:58] mem_pair_a: PAGE_RIG ok
