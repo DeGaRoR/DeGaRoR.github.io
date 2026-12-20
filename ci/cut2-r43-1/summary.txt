@@ -1,4 +1,4 @@
-job cut2-r43-1 @ 5e1038d94a7477f0b67606eb90f715c8185619a5 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job cut2-r43-1 @ 5e1038d94a7477f0b67606eb90f715c8185619a5 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,9 +8,16 @@ cut2-r43-1 PARTIAL (pushed after every part). ref 5e1038d94a7477f0b67606eb90f715
 the gates' own lines:
       NONE
 
+== s1_long: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "long copy exit $?"; git status --short | start 2026-12-20T21:44:52Z | end 2026-12-20T21:44:52Z rc=0
+the gates' own lines:
+      NONE
+
 == head.txt:
    HEAD 5e1038d94a7477f0b67606eb90f715c8185619a5, checked (s0_head, 2026-12-20T21:44:50Z)
 
 ==== s0_head ====
+(no gate sections: probe output, see the log)
+
+==== s1_long ====
 (no gate sections: probe output, see the log)
 

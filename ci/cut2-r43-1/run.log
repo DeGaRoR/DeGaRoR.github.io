@@ -6,3 +6,11 @@ end 2026-12-20T21:44:50Z rc=0
 5e1038d94a7477f0b67606eb90f715c8185619a5
 HEAD checked
 
+################ s1_long ################
+start 2026-12-20T21:44:52Z
+cmd: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "long copy exit $?"; git status --short
+end 2026-12-20T21:44:52Z rc=0
+
+long copy exit 0
+?? tools/run_gates_long.js
+
