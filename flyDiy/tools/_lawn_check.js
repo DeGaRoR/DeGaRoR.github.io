@@ -110,9 +110,14 @@ if (A) {
     const key = p => p[0].toFixed(4) + ',' + p[1].toFixed(4);
     const wOn = A.fp.filter(p => p[0] > 24).map(key).sort(), wOff = Off.fp.filter(p => p[0] > 24).map(key).sort();
     ok(wOn.length > 100 && wOn.join('|') === wOff.join('|'), '4b the wild meadow\'s tufts are the same point for point, lawn on or off', wOn.length + ' vs ' + wOff.length);
-    // 5 the lawn off: the field keeps the cut ground's tufts (today's), and the lawn plants nothing
-    ok(Off.fp.filter(p => p[0] >= 0 && p[0] <= 20).length > 100 && Off.lp.length === 0, '5 the lawn off: the cut ground keeps the field\'s tufts, the lawn plants none',
-      Off.fp.filter(p => p[0] >= 0 && p[0] <= 20).length + ' tufts, ' + Off.lp.length + ' cards');
+    // 5 the lawn off: NEITHER plants on the cut ground by default (RE-PINNED 20 Dec, the field's mownK 0.1 -> 0; the user: "really useless.
+    // Either we get rid of it altogether, or we increase the size at least by 2"); with mownK 0.1 asked for, the field's tufts are there
+    // (what this row asked of the default until then), and the wild meadow is the same at both
+    const onCut = R => R.fp.filter(p => p[0] >= 0 && p[0] <= 20).length, Off1 = run({ lawnOn: false, field: { mownK: 0.1 } });
+    const w1 = Off1 ? Off1.fp.filter(p => p[0] > 24).map(key).sort() : [];
+    ok(!!Off1 && onCut(Off) === 0 && Off.lp.length === 0 && onCut(Off1) > 100 && Off1.lp.length === 0 && w1.join('|') === wOff.join('|'),
+      '5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field\'s tufts are there, the wild meadow the same',
+      onCut(Off) + ' tufts, ' + Off.lp.length + ' cards; mownK 0.1: ' + (Off1 ? onCut(Off1) : '-') + ' tufts');
   }
   // 7 the instrument
   const at = A.lawn.fieldAt(10, 8), aw = A.lawn.fieldAt(40, 8), ak = A.lawn.fieldAt(-1.5, 8);

@@ -263,9 +263,11 @@ function warmThenFrame(useOld) {
     sitePattern: () => pattern, patternPath: () => ({ pts: [{ x: 0, z: 0, hdg: 0 }, { x: 5, z: 0, hdg: 0 }] }) });
   const counts = [];
   if (start >= 0 && end > start) {
-    vm.runInContext('let patVis = null, patVisOld = null, patVisK = -1, patLegsRef = null; const patOnGet = () => ({ graph: true });\n' + app.slice(start, end), ctx);
+    vm.runInContext('let patVis = null, patVisOld = null, patVisK = -1, patLegsRef = null; let PHONE_FLY = false; const patOnGet = () => ({ graph: true });\n' + app.slice(start, end), ctx);   // (PHONE_FLY: every page but WS-391's bare phone field, which draws no ribbon - the row below)
     for (let i = 0; i < 4; i++) { ctx.patternVisFor({ id: 'HOME', elev: 0 }, null); R.compile(scene, camera); counts.push(B.links.length); }
     ok(counts[0] > 0 && counts.every(n => n === counts[0]), '5 pattern overlay rebuilds retain their warmed programs', counts.join(' / '));
+    { vm.runInContext('PHONE_FLY = true;', ctx); const n0 = B.links.length; let threw = null; try { ctx.patternVisFor({ id: 'HOME', elev: 0 }, null); R.compile(scene, camera); } catch (e) { threw = e; }
+      vm.runInContext('PHONE_FLY = false;', ctx); ok(!threw && B.links.length === n0, '5 the phone\'s bare field (WS-391) asks for no ribbon and links nothing', threw ? String(threw.message) : (B.links.length - n0) + ' links'); }
     vm.runInContext('patVis.dispose(); patVis = null; if (patVisOld) { patVisOld.dispose(); patVisOld = null; }', ctx);
     ctx.patternVisFor({ id: 'HOME', elev: 0 }, null); R.compile(scene, camera);
     ok(B.links.length > counts[0], '5 control: releasing every pattern holder makes the same programs link again', B.links.length - counts[0]);
