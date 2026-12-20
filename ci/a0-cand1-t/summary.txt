@@ -8,6 +8,8 @@ a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing else on
 ##### run 3 c SCENERYED exit 1 (08:50:10)
 ##### run 4 m SCENERYED (87f68efbb): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=SCENERYED (08:50:12)
 ##### run 4 m SCENERYED exit 1 (08:51:35)
+##### run 5 c DMGLOOK (b6bf9edd5): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGLOOK (08:51:38)
+##### run 5 c DMGLOOK exit 0 (08:53:03)
 
 --- run 1: SCENERYED on c: GATE SCENERYED: FAIL (1)
     row 20 'with the town': with the town 3098 ms (limit 2500 ms)
@@ -17,5 +19,7 @@ a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing else on
     row 20 'with the town': with the town 3091 ms (limit 2500 ms)
 --- run 4: SCENERYED on m: GATE SCENERYED: FAIL (1)
     row 20 'with the town': with the town 3339 ms (limit 2500 ms)
+--- run 5: DMGLOOK on c: GATE DMGLOOK: PASS
+    worst plan: worst plan 1.34 ms;worst plan 0.21 ms;worst plan 0.11 ms;worst plan 0.77 ms;worst plan 0.92 ms;worst plan 0.15 ms;worst plan 1.18 ms;worst plan 0.19 ms;worst plan 0.06 ms
 
 OOM kills (dmesg): 0
