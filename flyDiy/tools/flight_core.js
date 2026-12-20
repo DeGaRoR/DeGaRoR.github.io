@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 21039855322a46b2
+// body-sha256: 7e59e5e0add9a795
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -30513,7 +30513,7 @@ function makePilot(sim, def, world, opts) {
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
   let finalLevel = null;
-  let flThr0 = 0, flWI = 0, flDI = 0, flSI = 0;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
+  let flThr0 = 0, flWI = 0, flDI = 0, flSI = 0, flAF = 0;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
   let flDbg = null;
   let flThPk = 0, flI = 0, flCap = 0, flTau = 3.2, flVsF = 0, tdThree = false, altG = 0, flH0 = 1;   // altG: GTRAM, the altiport's grade at the aim; flH0: STOL-PILOT, the flare's entry height
   // G381.1: the power assist on the approach (see apply)
@@ -33204,7 +33204,11 @@ function makePilot(sim, def, world, opts) {
       const gH = d => groundH(cg[0] + ux * d, cg[2] + uz * d), h0 = gH(0);
       // the steepest 10 m on the way up, and whether full power could start the aeroplane up it from a standstill (static
       // T/W over that grade and 4 % of rolling drag, with a 15 % margin): if not, the top is reached only on the landing's speed
-      const withG = r => { let g = 0; for (let d = 0; d < r.d; d += 5) g = Math.max(g, (gH(d + 5) - gH(d - 5)) / 10); r.gMax = g; r.steep = g + 0.04 > 0.85 * T0W * Math.min(1, GP.cap); return r; };
+      // NINE-STRIPS (20 Dec): ...AND ON A GENTLE HILL (under 10 %) 10 m SHORT OF THE STRIP'S END, the nose and its turn inside it: the Carbon Cub rolled up
+      // Cabin Lake Meadow (4 %) to 8 m from the end, its propeller in the shed there
+      const withG = r => { let g = 0; for (let d = 0; d < r.d; d += 5) g = Math.max(g, (gH(d + 5) - gH(d - 5)) / 10); r.gMax = g;
+        if (g < 0.10 && r.d > rem - 10) { r.d = Math.max(5, rem - 10); r.x = cg[0] + ux * r.d; r.z = cg[2] + uz * r.d; r.hTop = gH(r.d); }
+        r.steep = g + 0.04 > 0.85 * T0W * Math.min(1, GP.cap); return r; };
       for (let d = 10; d <= rem - 3; d += 5)
         if (Math.abs((gH(d + 10) - gH(d - 10)) / 20) < 0.02 && gH(d) > h0 + 1) return withG({ x: cg[0] + ux * d, z: cg[2] + uz * d, ux, uz, d, hTop: gH(d), t0: ap.t, climb: true });
       if (rem > 15 && gH(rem - 5) > h0 + 2) return withG({ x: cg[0] + ux * (rem - 5), z: cg[2] + uz * (rem - 5), ux, uz, d: rem - 5, hTop: gH(rem - 5), t0: ap.t, climb: true });
@@ -33476,14 +33480,17 @@ function makePilot(sim, def, world, opts) {
       const a = Math.atan2(rz0, rx0), aT = Math.atan2(B.iz - B.z, B.ix - B.x), tau = 2 * Math.PI;
       const left = (((aT - a) * B.sg) % tau + tau) % tau;         // the turn left to the tangent point
       const hAt = (n, l) => B.hJ + BOWL_G * B.R * (n > 0 ? tau : l) + (n > 0 ? BOWL_G2 * B.R * ((n - 1) * tau + l) : 0);
-      const on = Math.abs(rr - B.R) < 0.2 * B.R;
+      // NINE-STRIPS (20 Dec): ON the circle is ALONG it. The Carbon Cub out of Cabin Lake Meadow (w11, 8 kt) flew through the circle's middle, crossed it
+      // 45 deg outward at 31 m/s, was read as on it and came down 240 m from its middle (134 m round) into the hill beside it
+      const on = Math.abs(rr - B.R) < 0.2 * B.R && Math.abs(vcg[0] * rx0 + vcg[2] * rz0) / rr < 0.42 * Math.max(Vg, 8);
       if (B.n == null) { B.hold = Math.max(cg[1], B.hTop); B.t0 = ap.t; if (on) { B.n = 0; while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++; } }
       else if (left > B.left + 3) {                               // the tangent point passed: one turn less
         if (B.n > 0) B.n--; else if (cg[1] > hAt(0, left)) while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++;
       }
       B.left = left;
       const lead = 4 * Math.max(Vg, 8) / B.R;
-      const hT = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
+      const hC = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
+      const hT = B.n != null && rr > 1.25 * B.R ? Math.max(hC, cg[1]) : hC;   // (and wide of it no lower: the plan's clearance is measured to 1.15 R)
       engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -Math.max(1.5, 1.4 * BOWL_G * Math.max(V, 10)), ias: B.n == null && rr > 2 * B.R ? VTurnLeg() : vD, bank: B.n > 1 ? Math.max(BOWL_BANK, 0.52) : BOWL_BANK });
       // NINE-STRIPS (19 Dec): THE CIRCLE'S BANK IS FED FORWARD (atan V2 / gR), the heading law only keeps it on the circle. Asked of the heading's error alone
       // it took 38 deg of error for the bank: the STOL Cessna at Barely A Strip flew a square 90 m wide of the circle, lost its turn and came round again
@@ -35556,7 +35563,7 @@ function makePilot(sim, def, world, opts) {
           // The roll-out's held attitude (min(the touch's, flCap)) follows it
           if (sim.hydro && typeof hydroHeel === 'function') flCap = Math.min(A.thMax, th + hydroHeel(sim.hydro, sim.p) - (A.heelMargin ?? 0.0175));
           if (altG > 0) flCap += Math.atan(altG);   // GTRAM: the attitude on the slope is the slope's more
-          flI = 0; flVsF = vcg[1]; flH0 = Math.max(0.5, aglG); flDI = 0; flSI = 0;
+          flI = 0; flVsF = vcg[1]; flAF = 0; flH0 = Math.max(0.5, aglG); flDI = 0; flSI = 0;
         }
         break;
       }
@@ -35630,7 +35637,8 @@ function makePilot(sim, def, world, opts) {
           // three-point attitude on a taildragger (+2 deg), thMax on a
           // tricycle. The old ramp reached 5.8 deg of its 11 in 3 s and
           // touched at 1.37 Vs, 1.1 m/s.
-          flVsF += 0.5 * (vcg[1] - flVsF);
+          const flVs0 = flVsF; flVsF += 0.5 * (vcg[1] - flVsF);
+          flAF += clamp(dt / 0.3, 0, 1) * ((flVsF - flVs0) / Math.max(1e-4, dt) - flAF);   // NINE-STRIPS: the sink's own rate, 0.3 s (the slope flare's power leads it)
           // the sink asked for: the hold-off's 0.35 m/s, easing to 0.7 as the
           // speed nears Vs — the C172 held off to 0.99 Vs and mushed on at
           // 1.5 m/s with the elevator on its stop; a firm arrival at 1.1 Vs
@@ -35675,7 +35683,10 @@ function makePilot(sim, def, world, opts) {
           // and 24 deg, drifted 7 m on the torque and touched beside the strip. Over the strip the height is the
           // wheels' and the rise the ground's 0.5-1.5 s ahead, and the power flies the sink, as on the flat (below)
           const slopeStol = altG > 0 && !upF, onSlope = slopeStol && left < to.len;
-          const gSl = onSlope ? clamp((groundH(cg[0] + ux * tSl * Vh, cg[2] + uz * tSl * Vh) - groundH(cg[0] + ux * 0.5 * Vh, cg[2] + uz * 0.5 * Vh)) / Math.max(1, (tSl - 0.5) * Vh), 0, A.altiGradeMax ?? 0.6) : altG;
+          // (...and in the last 2.5 m the ground UNDER THE WHEELS as well, the steeper of the two: at Skyline the strip eases 10 m on from where it is 13 %
+          // - read ahead only, the STOL Cessna's 1.3 m/s was 2.5 onto the slope, its tail yielding)
+          const gUn = onSlope && aglG < 2.5 ? (groundH(cg[0] + ux * 0.6 * Vh, cg[2] + uz * 0.6 * Vh) - gH0) / Math.max(1, 0.6 * Vh) : 0;
+          const gSl = onSlope ? clamp(Math.max(gUn, (groundH(cg[0] + ux * tSl * Vh, cg[2] + uz * tSl * Vh) - groundH(cg[0] + ux * 0.5 * Vh, cg[2] + uz * 0.5 * Vh)) / Math.max(1, (tSl - 0.5) * Vh)), 0, A.altiGradeMax ?? 0.6) : altG;
           // ...AND THE BANK ASKED IS THE BANK FLOWN, WHATEVER THE POWER'S TORQUE: the roll law has no integral, and the flare's power left the wings 3-5 deg
           // off what the centreline asked (the STOL Cessna 7 m off the side at Skyline, 10 m at Barely A Strip). The standing difference is trimmed out;
           // the centreline stays the track law's (a PI on the drift over it swung a wing that rolls 8 deg/s 5 m each way)
@@ -35773,12 +35784,14 @@ function makePilot(sim, def, world, opts) {
             // (a high thrust line's power never under the approach's: ballooned to 5.9 m by an 8-11 deg overshoot, the Chinook
             // Student's throttle trimmed to 0 on the climb, the speed bled 20 -> 15 m/s and it fell in at 3.0 m/s, 30 Nov)
             const thLo = (highThrust && !ap.stolFld && !ap.feelFld) ? (A.flareHiFloorK ?? 1) * flThr0 : 0;
-            flWI = clamp(flWI + (A.flareStolI ?? 0.10) * eS * dt, thLo - flThr0, 0.4);
+            // NINE-STRIPS (20 Dec): onto a slope the trim winds off no more than 0.25. The STOL Cessna at Skyline floated up 2 m/s over the steepening ground,
+            // the trim ran to the stop (0.65 -> 0.11 of power) and the sink it then had came back too late: 2.5 m/s onto the slope, its tail yielding
+            flWI = clamp(flWI + (A.flareStolI ?? 0.10) * eS * dt, slopeStol ? Math.max(thLo - flThr0, -0.25) : thLo - flThr0, 0.4);
             // THE FEEL ARRIVAL's power is capped at the approach's + feelThrUp (0.1): traced 9 Nov, the STOL flare's +0.4 brought
             // the Carbon Cub SS's throttle from 0 to 0.56 at 14.5 m/s and the torque rolled the slow wing 26 deg against the
             // ailerons' stop - the ground loop the old record read as a 20 m stop
             const thrUp = slopeStol ? 0.4 : (ap.feelFld && !ap.stolFld) ? (A.feelThrUp ?? 0.1) : (!ap.stolFld && highThrust) ? (A.flareHiThrUp ?? 0.15) : 0.4;
-            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * eS + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
+            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * (eS + (slopeStol ? clamp(-0.7 * flAF, 0, 1.5) : 0)) + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
           }
           else engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'IDLE', { pitch: thC, bank: 0.10, idle: A.flareThr ?? 0 });
         }
