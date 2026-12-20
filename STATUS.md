@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T03:07:46Z)
+# WORKER-3 status (2026-12-20T05:09:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -967,6 +967,8 @@ QUEUE PLACES (WORKER-3, 02:58Z): running a0-cand1-3 (line 8 of 25) / 1 pilot-nin
 QUEUE PLACES (WORKER-3, 03:05Z): running a0-cand1-3 / 1 pilot-nine13-before / 2 pilot-nine16-gate / 3 pilot-nine16-calm
 [03:15Z] * A0 Assist: a0-cand1-t QUEUED right behind a0-cand1-3 (running, line 9 of 25), before the pilot jobs. c = b6bf9edd5 (built first, uncommitted), m = 87f68efbb (master, built, no build). Each run alone (20 s with no node first, nothing else on the machine): SCENERYED c, m, c, m, then DMGLOOK c, m, c, m, each node tools/run_gates.js --no-build --jobs=1 --verbose --only=<G>. A push after every run; per run the GATE line, every FAIL row, SCENERYED's row-20 "with the town N ms" (limit 2500), DMGLOOK's "worst plan N ms". DONE on the summary's first line. Results claude/ci-results-a0-cand1-t, ci/a0-cand1-t/.
 QUEUE PLACES (WORKER-3, 03:15Z): running a0-cand1-3 / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine16-gate / 4 pilot-nine16-calm
+[05:05Z] * Pilot: replaced as asked, same places, none started: pilot-nine16-gate -> pilot-nine18-gate (036d044e4, NINESTRIPS); pilot-nine16-calm -> pilot-nine18-calm (6df5b486e, 18 flights as 0/2 and 1/2 side by side, TRACE=FINAL,FLARE,ROLLOUT on both); pilot-nine13-before now on 036d044e4 (its gate file; flight_core.js of e28de0b1a). The old ones will not run.
+QUEUE PLACES (WORKER-3, 05:05Z): running a0-cand1-3 (line 14 of 25) / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine18-gate / 4 pilot-nine18-calm
 
 ## Running now
 a0-cand1-3
@@ -983,9 +985,9 @@ a0-cand1-3
 9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine13-before - 7f5fb005335947035c39c63f4d355097f23990c9 (7f5fb0053), build
-13. pilot-nine16-gate - 7f5fb005335947035c39c63f4d355097f23990c9 (7f5fb0053), build
-14. pilot-nine16-calm - 2f529877991c90673b3db6adb5eab3dd008cd129 (2f5298779), build
+12. pilot-nine13-before - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+13. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+14. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
 15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
