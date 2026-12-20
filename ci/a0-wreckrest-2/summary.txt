@@ -1,4 +1,4 @@
-a0-wreckrest-2: (3) SKINMAT in
+DONE a0-wreckrest-2  DMGPAGEW PASS / SELFTEST FAIL / DMGSKINGPU PASS / DMGWALL FAIL / SKINMAT PASS  (build 003b722bdf59)
 a0-wreckrest-2: ref 59b585425928fff5c1300e456aa4d439d565e5db built here (build 003b722bdf59, exit 0), uncommitted, never pushed; verdicts from GATE lines only; no GATE line = NO VERDICT
 
 == (1) (from /workspace/wt) node flyDiy/tools/run_gates.js --no-build --only=DMGPAGEW --jobs=1 --verbose -> ===== EXIT 0 2026-12-20T17:25:07Z

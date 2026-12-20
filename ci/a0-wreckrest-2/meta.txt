@@ -6,3 +6,4 @@ from the repo's top folder (/workspace/wt), each capped at 3600 s, nothing else 
   (3) as three runs, one gate each, a push after each (A0 Assist: a push after every gate): node flyDiy/tools/run_gates.js --no-build --only=<G> --jobs=1 --verbose for DMGSKINGPU, DMGWALL, SKINMAT -> s3_<G>.log
 node v22.23.5; start 2026-12-20T17:21:08Z
 HEAD 59b585425928fff5c1300e456aa4d439d565e5db, checked (/workspace/wt)
+end 2026-12-20T17:47:50Z
