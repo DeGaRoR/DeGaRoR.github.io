@@ -9,6 +9,7 @@ LINE 03 exit 0, 3 s | 14 GATE lines
 LINE 04/25 start 02:25:41, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,SINKVIS,GROUNDLIB,STRUT,BUGPILL,MIRROWN,DUST,TREE,WEATHER
 LINE 04 exit 0, 22 s | 14 GATE lines
 LINE 05/25 start 02:26:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOOKS,BLDLIGHT,UPDATE,LAKEBED,PARTS,CGBAND,QSPARITY,RWYKIT,WORLDRENDER,STARTCHOOSER,GAMEPREM,WETFX,INTROSCENE,SCENEDETAIL
+LINE 05 exit 0, 69 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -39,20 +40,20 @@ LINE 05/25 start 02:26:05, from flyDiy/: node tools/run_gates_long.js --no-build
   DUST             PASS       line 04: GATE DUST: PASS
   TREE             PASS       line 04: GATE TREE: PASS
   WEATHER          PASS       line 04: GATE WEATHER: PASS
-  LOOKS            RUNNING    (line 05)
-  BLDLIGHT         RUNNING    (line 05)
-  UPDATE           RUNNING    (line 05)
-  LAKEBED          RUNNING    (line 05)
-  PARTS            RUNNING    (line 05)
-  CGBAND           RUNNING    (line 05)
-  QSPARITY         RUNNING    (line 05)
-  RWYKIT           RUNNING    (line 05)
-  WORLDRENDER      RUNNING    (line 05)
-  STARTCHOOSER     RUNNING    (line 05)
-  GAMEPREM         RUNNING    (line 05)
-  WETFX            RUNNING    (line 05)
-  INTROSCENE       RUNNING    (line 05)
-  SCENEDETAIL      RUNNING    (line 05)
+  LOOKS            PASS       line 05: GATE LOOKS: PASS
+  BLDLIGHT         PASS       line 05: GATE BLDLIGHT: PASS
+  UPDATE           PASS       line 05: GATE UPDATE: PASS
+  LAKEBED          PASS       line 05: GATE LAKEBED: PASS
+  PARTS            PASS       line 05: GATE PARTS: PASS
+  CGBAND           PASS       line 05: GATE CGBAND: PASS
+  QSPARITY         PASS       line 05: GATE QSPARITY: PASS
+  RWYKIT           PASS       line 05: GATE RWYKIT: PASS
+  WORLDRENDER      PASS       line 05: GATE WORLDRENDER: PASS
+  STARTCHOOSER     PASS       line 05: GATE STARTCHOOSER: PASS
+  GAMEPREM         PASS       line 05: GATE GAMEPREM: PASS
+  WETFX            PASS       line 05: GATE WETFX: PASS
+  INTROSCENE       PASS       line 05: GATE INTROSCENE: PASS
+  SCENEDETAIL      PASS       line 05: GATE SCENEDETAIL: PASS
   POSTFX           NOT RUN YET (line 06)
   STRESS           NOT RUN YET (line 06)
   BACKGUARD        NOT RUN YET (line 06)
@@ -138,4 +139,4 @@ LINE 05/25 start 02:26:05, from flyDiy/: node tools/run_gates_long.js --no-build
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 28 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 42 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
