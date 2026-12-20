@@ -1,0 +1,14 @@
+job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rg-veg-3 PARTIAL (pushed after each batch). ref 35a0af177ae4757fb1a457eb7349da58449389cb. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd in batches (COVER,GFX first, as asked), each: node flyDiy/tools/run_gates.js --only=<batch> --jobs=2 --verbose (--verbose added for each gate's whole log; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). A gate killed for memory or with no GATE line runs once more alone (--jobs=1).
+build: build 2d15948af20e, build exit 0 (start 2026-12-20T03:07:15Z, end 2026-12-20T03:07:20Z rc=0); not committed.
+
+== s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:07:15Z | end 2026-12-20T03:07:20Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
