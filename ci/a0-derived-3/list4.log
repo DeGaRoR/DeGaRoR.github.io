@@ -1,0 +1,2 @@
+## DERIVED list:4 2026-12-20T13:47:04Z: cd flyDiy && node --max-old-space-size=6144 tools/_derived_check.js --planes list:4
+  GATE DERIVED: 1 aeroplanes, a process each

@@ -1,0 +1,17 @@
+a0-derived-3: 3 of 8 planes in so far: PASS 3 / FAIL 0 / NO VERDICT 0
+a0-derived-3 (A0 Assist): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), built here, uncommitted, never pushed; from flyDiy/: node --max-old-space-size=6144 tools/_derived_check.js --planes list:<n> (cap 2400 s), two at a time; a plane with no GATE line (or killed for memory) ran once more alone
+verdicts from the GATE DERIVED lines only; per number: GATE line(s), exit code
+
+  list:11   GATE DERIVED: PASS  exit 0
+  list:22   GATE DERIVED: PASS  exit 0
+  list:4    running
+  list:85   GATE DERIVED: PASS  exit 0
+  list:23   running
+  list:6    not run yet
+  list:13   not run yet
+  list:26   not run yet
+
+FAIL rows: none
+
+
+logs: list<n>.log (and list<n>_alone.log), build.log, meta.txt
