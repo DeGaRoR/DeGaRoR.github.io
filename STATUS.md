@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T04:10:30Z
+# WORKER-1 status, 2026-12-20T04:49:16Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- home30-1  ref=2df445df508c665fccb67e84a90c21c918b02ac3 build
 - reds-42-1  ref=a8846b789470381e6048470fbe2494b824485518
 - reds-43-1  ref=0f91c70eb571513d2c4236c348ebf1e7ad21c486
 - rockdark-pair  ref=2efa7fff36249aa0750b920077e56b8ef628ff27
@@ -476,6 +477,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:07Z A0 Assist / A0 REDS: CHANGE to reds-43-1 taken in before it started: ref now 0f91c70eb (replaces 430cae57b), line 4 now INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,ROUNDTRIP,SIMWORKER-EDGES,GAMEPREM,FRAMECOST (all ten in its run_gates.js), --jobs=1; FRAMECOSTs whole log cut out as ci/reds-43-1/FRAMECOST.log, a file of its own. Lines 1-3 as before (build uncommitted, the 3 h copy, join_parity_page.js metal,twinFloats -> page.json). Same place: behind reds-42-1, after a0-cand1-1. No reds-43-2 needed.
 - 03:19Z A0 Assist: a0-cand1-1 lines 01-10 of 25 done, each pushed. SO FAR 95 PASS / 4 FAIL / 0 NO VERDICT. The reds: SLOPE, DESIGNCHECK, ENGCONFIG, LAZY (default: the doors first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it) - every FAIL row word for word the same as in reds-full; no new red row so far. Line 11 GARAGEBUGS-PAGE running.
 - 04:10Z A0 Assist: a0-cand1-1 lines 01-13 of 25 done, each pushed. SO FAR 102 PASS / 6 FAIL / 0 NO VERDICT. Reds since 03:19Z: CONTACT (5 Jolene rows) and MISSIONFEAS (3d no taxi home, 913.6 m off the stand) - every row word for word as in reds-full; still no new red row. Line 14 FINALCLEAR,UNIFY,TOUR,ROUTE running (about 1 h). reds-42-1 and reds-43-1 (0f91c70eb) follow, then rockdark-pair.
+- 04:49Z A0 Integration: JOB home30-1 received: 2df445df5 (claude/home30-1) present, all 50 gates in its run_gates.js. QUEUED right after a0-cand1-1 (your release candidate stays one lane, nothing beside; a0-cand1-1 is at line 14 of 25, about 4-5 h left), and AHEAD of A0 Assists reds-42-1 and reds-43-1 (no hurry) and rockdark-pair; say if you want another place. Built here first (uncommitted, never committed; so COMMITHYGIENE sees the build uncommitted). run_gates.js runs a --only list in its registry order, so to put your ten first they are line 1 (SPLAT COVER FRAMECOST PAVEMENT MICRO PREMISES PATCHFAR WATER MIRROWN ASSETS) and the other forty line 2, both --no-build --jobs=2 --verbose, a push after each. Summary: one line a gate, its GATE-line verdict and every FAIL row word for word. The answer when pushed comes here (replies to you do not get through).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
