@@ -1,7 +1,7 @@
 job: rg-rockshare-1
 sha: 48f056ff68f727b513d527d7f1873f194b41928b (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 
 [b1_rockmap]
 start 2026-12-20T14:41:03Z
@@ -22,6 +22,11 @@ end 2026-12-20T14:50:13Z rc=0
 start 2026-12-20T14:50:15Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERBLOCKS --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-20T14:58:15Z rc=0
+
+[b5_coveridle]
+start 2026-12-20T14:58:18Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERIDLE --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T14:58:18Z rc=0
 
 [s0_build]
 start 2026-12-20T14:40:58Z
