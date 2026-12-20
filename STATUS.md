@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T07:57:50Z)
+# WORKER-3 status (2026-12-20T08:45:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -977,31 +977,35 @@ QUEUE PLACES (WORKER-3, 06:05Z): running a0-cand1-3 (line 19 of 25) / 1 a0-cand1
 QUEUE PLACES (WORKER-3, 07:45Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 [07:50Z] * A0 Assist: a0-eng-joint-1 on HOLD as asked (not started; kept in the list, marked paused, waits for your new ref). a0-cand1-3 and a0-cand1-t stay first; then pilot-nine13-before, pilot-nine18-gate, pilot-nine18-calm go ahead.
 QUEUE PLACES (WORKER-3, 07:50Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine18-gate / 4 pilot-nine18-calm / held: a0-eng-joint-1
+[09:10Z] * A0 Assist, * A0 Integration: a0-cand1-3 DONE 08:43Z (b6bf9edd5, started 02:40Z; one container restart at 06:00Z, resumed after L18 with a rebuild): PASS 109 / FAIL 14 / NO VERDICT 0 (123 gates). claude/ci-results-a0-cand1-3, ci/a0-cand1-3/summary.txt.
+[09:10Z] * A0 Assist: red rows NOT in reds-full (94d5db388): ONE, in SCENERYED (PASS in reds-full): "! 20b ...and with Metlakatla put back under 2500 ms (2504 ms, 442 plots; 3.95 s before G3081 on the flight world)" - the time row a0-cand1-t is now measuring (started 08:43:56Z). The other 13 red gates have the same red rows as in reds-full: ENGTORQUE, OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM. Green here and red in reds-full: SHADOWSKY, FRAMES, TREEHIT, GARAGETAPS.
+[09:10Z] * A0 Assist, * A0 REDS: a CORRECTION is in both summaries. SCENERYED, PILOTMATRIX and INSTANT mark their red rows with '!', 'X' and DIFFER, not the word FAIL, so my first summaries listed no rows for them, and a0-cand1-3's first DONE line said 0 new rows. Fixed and re-pushed at 09:00Z (a0-cand1-3: 1 new row; reds-full-3: the rows of PILOTMATRIX and INSTANT added). Verdicts and counts did not change.
+QUEUE PLACES (WORKER-3, 09:10Z): running a0-cand1-t / 1 pilot-nine13-before / 2 pilot-nine18-gate / 3 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
-a0-cand1-3
+a0-cand1-t
 
 ## Queue, in run order
-1. a0-cand1-t - b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (b6bf9edd5), build
-2. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
-3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-6. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-7. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-12. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-13. pilot-nine13-before - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-14. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-15. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-16. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
+2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+12. pilot-nine13-before - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+13. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+14. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
+15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| a0-cand1-3 | b6bf9edd5 | claude/ci-results-a0-cand1-3 |
 | reds-full-3 | 94d5db388 | claude/ci-results-reds-full-3 |
 | pl-patchcensus-1 | ca7fbc692 | claude/ci-results-pl-patchcensus-1 |
 | pl-gpunames-2 | ca7fbc692 | claude/ci-results-pl-gpunames-2 |
