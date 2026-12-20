@@ -1,7 +1,7 @@
 job: rg-rockgrid-1
 sha: c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 
 [b1_rockmap]
 start 2026-12-20T12:47:12Z
@@ -22,6 +22,11 @@ end 2026-12-20T13:00:23Z rc=0
 start 2026-12-20T13:00:25Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=ROCKS --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-20T13:00:41Z rc=0
+
+[b5_rockdark]
+start 2026-12-20T13:00:44Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=ROCKDARK --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T13:00:49Z rc=0
 
 [s0_build]
 start 2026-12-20T12:47:06Z
