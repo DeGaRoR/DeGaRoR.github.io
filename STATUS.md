@@ -1,6 +1,6 @@
-2026-12-20T22:05:29Z
-RUNNING: cut2-r43-1 (5e1038d94, A0 Assist) since 21:44Z: HEAD checked; 13 gates with --jobs=1, then _mist_default_check.js
-QUEUE PLACES: 1 cut2-r43-1 (running; replaces reds-43-3, CANCELLED by A0 Assist, never started) / 2 pilot-nine-gates (12 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 rg-grasslog-1 (78591a99d + parent af6a2fe50) / 7 rg-grass130-1 (7c115e1e2) / 8 rg-treewalk-2 (b280efcf1, the new head, base fcc24a5eb; nothing had run on 5ea0c63b9)
+2026-12-20T23:36:44Z
+RUNNING: cut2-r43-1 since 21:44Z
+QUEUE PLACES: 1 cut2-r43-1 (running) / 2 pilot-nine-gates / 3 pilot-nine-master / 4 ws365-4 / 5 points36-2 / 6 rg-grasslog-1 / 7 rg-grass130-1 / 8 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 9 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
