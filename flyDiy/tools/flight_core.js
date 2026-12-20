@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: ea7daad8996024c8
+// body-sha256: 3d1e7c7f13be095f
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -43729,8 +43729,15 @@ const GEN_ENG_LAYOUTS = {
 };
 // the layout key of an engine list, or null for every list the clamp keeps
 // to one mount / the classic pair (the pre-G2790 path, byte for byte)
+// ENGUNITS E2 (the user, 15 Dec: "all those can be added together"): 'free' - the garage's own list, any mounts in any
+// number (GEN_ENG_FREE_MAX entries), every entry carrying the index of its engine unit (`unit`, the garage's order) and a
+// wing engine its `side` (-1 port, +1 starboard; the pair's two entries next to each other, port first). No entry
+// without `unit` reads as before: the exact lists above, the pair, the single mount
+const GEN_ENG_FREE_MAX = 20;
+const genEngIsFree = E => Array.isArray(E) && E.length > 0 && E.every(e => e && Number.isInteger(e.unit));
 function genEngLayoutOf(E) {
   if (!Array.isArray(E)) return null;
+  if (genEngIsFree(E)) return 'free';
   for (const k in GEN_ENG_LAYOUTS) {
     const m = GEN_ENG_LAYOUTS[k].mounts;
     if (E.length === m.length && m.every((x, i) => E[i] && E[i].mount === x)) return k;
@@ -43998,9 +44005,12 @@ function clampSpec(spec) {
   for (const e of S.engines) {
     if (!(e.none === true && e === S.engines[0])) delete e.none;   // (ENGINELESS: the first entry's flag, true or absent)
     e.sense = (+e.sense === -1) ? -1 : 1;             // G194: +1 or -1, never else
+    if (e.unit != null && !(Number.isInteger(e.unit) && e.unit >= 0 && e.unit < 10)) delete e.unit;   // ENGUNITS E2: the garage's engine unit
+    if (e.side != null && (e.unit == null || e.mount !== 'wing' || (e.side !== -1 && e.side !== 1))) delete e.side;
     if (e.pylonForm !== 'blade') delete e.pylonForm;  // HULL-B14: 'blade' or absent (the V legs)
     if (e.pylonAt !== 'roof' || !isFinite(+e.pylonFwd) || !+e.pylonFwd) delete e.pylonFwd; else e.pylonFwd = Math.max(-0.6, Math.min(0.8, +e.pylonFwd));   // HULL-B52
     if (e.pylonAt !== 'roof' && e.pylonAt !== 'body') delete e.pylonAt;   // HULL-B17: 'roof' (behind the cabin); HULL-B30: 'body' (a wing pair on the rear fuselage); absent (the wing)
+    if (!e.pylonAt || e.mountX == null || !isFinite(+e.mountX)) delete e.mountX; else e.mountX = genClamp(+e.mountX, -5, 25);   // ENGUNITS E1m: where the drawn mount stands on the body (its feet's middle, x aft); absent = the engine's own station, as before
     // G477 (the Chinook): THE THRUST LINE'S TILT, degrees, downthrust
     // positive (the prop axis points down at the front). A high pusher's
     // line of action runs above the CG and its thrust pitches the nose
@@ -44616,7 +44626,37 @@ function clampSpec(spec) {
   // entry 2k of the wing entries), every entry flies entry 0's engine, and
   // a push-pull's rear prop is the front one's mirror hand.
   const LAY = genEngLayoutOf(S.engines);
-  if (LAY) {
+  if (LAY === 'free') {
+    // ENGUNITS E2: a free list, each entry where it says. Held here: at most one engine on the nose, on the aft bulkhead and
+    // on the fin (the first of each); a wing engine with no partner gets one; the nose entry first (the frame's firewall
+    // pair, the spec's own nose station); one engine type; a pair one station; hands as the entries say
+    const one = new Set(), L = [];
+    for (const e of S.engines) {
+      const m = e.mount || 'nose';
+      if (m !== 'wing' && m !== 'wingTop') { if (one.has(m)) continue; one.add(m); }
+      L.push(e);
+    }
+    const E = [];
+    for (let i = 0; i < L.length; i++) {
+      const a = L[i];
+      if (a.mount !== 'wing') { E.push(a); continue; }
+      let b = L[i + 1];
+      if (b && b.mount === 'wing' && b.unit === a.unit) i++; else b = genClone(a);
+      b.x = a.x; b.y = a.y; b.z = a.z; b.pylon = a.pylon; b.tilt = a.tilt;
+      for (const k of ['aim', 'pylonAt', 'mountX']) if (a[k] != null) b[k] = a[k]; else delete b[k];
+      a.side = -1; b.side = 1;
+      E.push(a, b);
+    }
+    const n0 = E.findIndex(e => (e.mount || 'nose') === 'nose');
+    if (n0 > 0) E.unshift(E.splice(n0, 1)[0]);
+    while (E.length > GEN_ENG_FREE_MAX) E.pop();
+    if (E[E.length - 1].mount === 'wing' && E[E.length - 1].side === -1) E.pop();      // (never half a pair)
+    for (let i = 1; i < E.length; i++) {
+      E[i].type = E[0].type;
+      if (E[0].custom) E[i].custom = genClone(E[0].custom); else delete E[i].custom;
+    }
+    S.engines = E;
+  } else if (LAY) {
     const E = S.engines, e0 = E[0];
     for (let i = 1; i < E.length; i++) {
       E[i].type = e0.type;
@@ -44637,7 +44677,8 @@ function clampSpec(spec) {
     if (LAY === 'pushPull') E[1].sense = -E[0].sense;
     // the tandem's pair: one pylon (the front entry's height), the front pulling, the rear pushing, opposite hands
     if (LAY === 'tandem') { E[1].pylon = E[0].pylon; E[0].aim = 'puller'; E[1].aim = 'pusher'; E[1].sense = -E[0].sense;
-      if (E[0].pylonForm) E[1].pylonForm = E[0].pylonForm; else delete E[1].pylonForm; }
+      if (E[0].pylonForm) E[1].pylonForm = E[0].pylonForm; else delete E[1].pylonForm;
+      if (E[0].mountX != null && E[1].pylonAt) E[1].mountX = E[0].mountX; }
   } else if (Array.isArray(S.engines) && S.engines.length) {
     const pair = S.engines[0].mount === 'wing';
     S.engines = S.engines.slice(0, pair ? 2 : 1);
@@ -45408,7 +45449,7 @@ function resolveSpec(spec) {
   S.engAt = S.engines.map((e, i) => {
     const m = e.mount || 'nose';
     const nacAt = LAYA && m === 'wing'
-      ? GEN_ENG_LAYOUTS[LAYA].nacAt[wingRank[i] >> 1] : 0.35;
+      ? (LAYA === 'free' ? Math.min(0.9, 0.35 + 0.2 * (wingRank[i] >> 1)) : GEN_ENG_LAYOUTS[LAYA].nacAt[wingRank[i] >> 1]) : 0.35;
     const semi = 0.5 * w.span, zR = S.cab.halfW;
     const wingY = S.wing.position === 'low' ? 0.22 * S.cab.h
                 : S.wing.position === 'mid' ? 0.55 * S.cab.h : S.cab.h + 0.01;
@@ -45428,6 +45469,7 @@ function resolveSpec(spec) {
              // G2790: which wing pair (0 inner) — the frame builds a pair
              // from its port entry and mirrors it
              pair: m === 'wing' ? (LAYA ? wingRank[i] >> 1 : 0) : -1,
+             ...(LAYA === 'free' ? { unit: e.unit } : {}),           // ENGUNITS E2
              x: e.x != null ? e.x : d.x,
              y: e.y != null ? e.y : d.y,
              z: m === 'wing' ? Math.abs(e.z != null ? e.z : d.z) : 0,
@@ -45440,6 +45482,7 @@ function resolveSpec(spec) {
              ...(e.pylonAt === 'roof' && m === 'wingTop' ? { pylonAt: 'roof' } : {}),
              ...(e.pylonAt === 'roof' && m === 'wingTop' && +e.pylonFwd ? { pylonFwd: +e.pylonFwd } : {}),   // (HULL-B52)
              ...(e.pylonAt === 'body' && m === 'wing' ? { pylonAt: 'body' } : {}),   // (HULL-B30: a pair on the rear fuselage)
+             ...(e.mountX != null && (e.pylonAt === 'roof' ? m === 'wingTop' : e.pylonAt === 'body' && m === 'wing') ? { mountX: +e.mountX } : {}),   // (ENGUNITS E1m)
              pushes: m === 'pusher' ? true : m === 'nose' ? false
                    : e.aim ? e.aim === 'pusher' : m === 'wingTop' };
   });
@@ -47351,7 +47394,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   const dmgCovered = !(S.fuselage && S.fuselage.covering === 'open');
   const dmgGlazed = dmgCovered && !(S.cab && S.cab.glazing === 'none');
   // the part a node belongs to, and the part's rank: the higher rank is the child of a joint (it comes off)
-  const dmgLay = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'tandem';
+  const dmgLay = S.engLayout === 'free' || S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'tandem';
   const dmgPart = i => {
     const t = nodes[i].tag || '', z = P[i][2], sd = z < 0 ? 'L' : 'R';
     if (t === 'WF' || t === 'WR' || t === 'WB' || t === 'WB2') return { p: 'wing' + (nodes[i].plane || 0) + sd, r: 1, base: 'wing' + (nodes[i].plane || 0), wing: true };
@@ -47365,10 +47408,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       if (dmgLay) {
         let best = null, bd = Infinity;
         for (const e of S.engAt) {
-          const ez = e.mount === 'wing' ? (z < 0 ? -e.z : e.z) : 0, d = Math.hypot(P[i][0] - e.x, z - ez);
+          const ez = e.mount === 'wing' ? (z < 0 ? -e.z : e.z) : 0, d = Math.hypot(P[i][0] - e.x, z - ez, S.engLayout === 'free' ? P[i][1] - e.y : 0);
           if (d < bd) { bd = d; best = e; }
         }
         const pp = !best || best.mount === 'nose' ? 'eng' : best.mount === 'pusher' ? 'engAft'
+          : S.engLayout === 'free' && best.mount !== 'wing' ? 'engU' + best.unit          // (ENGUNITS E2: a pylon's, the fin's)
           : 'eng' + sd + (best.pair > 0 ? best.pair + 1 : '');
         return { p: pp, r: 3.5, base: 'eng' };
       }
@@ -49141,7 +49185,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // is engine 1, the Trimotor's nacelles 1 and 2, the quad's 0..3) — the
   // solver's per-engine thrust then makes a cut engine a real couple. The
   // single mounts and the classic pair run exactly the old loop.
-  const LAYF = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'tandem';
+  const LAYF = S.engLayout === 'free' || S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'tandem';
   const engCowl = [];                    // G2790: [nodeA, nodeB] per off-nose engine of a layout
   if (!noseEng || LAYF) {
     sec('engines');
@@ -49233,17 +49277,22 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       } else if (e.mount === 'wingTop') {
         const [WL, WR] = NM(e.x, e.y, 0.35 * cab.halfW, 'ENG');
         const rg = F[iRing(e.x)];
+        let cgRing = rg;                                 // (the ring the engine's weight is tied to)
         BM(WL, WR);
         if (e.pylonAt === 'roof') {
           // HULL-B17: ON THE FUSELAGE BEHIND THE CABIN - the pylon stands on the roof of the two rings either side of the
           // engine's station (the nearest and the next one forward), its legs to their top corners, crossed; a blade
           // stands on a narrow root fitting between them on the centreline. No member reaches the wing
           // (HULL-B52: pylonFwd - the pylon's station that far forward of the engine's, x aft)
-          const xPy = e.x - (+e.pylonFwd || 0);
+          // (ENGUNITS E1m, the user: each engine well anchored, and the drawn mount the same: the rings round the DRAWN feet
+          // - an engine's flange stands half a metre and more from its mount's plate, so its own station named the wrong
+          // pair; a spec without the measured station is braced as it was)
+          const xPy = e.mountX != null ? e.mountX : e.x - (+e.pylonFwd || 0);
           const iA = iRing(xPy);
           let iB = Math.max(0, Math.min(F.length - 1, iA + (ST[iA].x > xPy ? -1 : 1)));
           if (iB === iA) iB = Math.max(0, iA - 1);
           const rA = F[iA], rB = F[iB];
+          if (e.mountX != null) cgRing = rA;
           if (e.pylonForm === 'blade') {
             const BLADE_ROOT = 0.06;
             const [BAL, BAR] = NM(ST[iA].x, Math.max(P[rA.TL][1], P[rA.TR][1]), BLADE_ROOT, 'PYB'), [BBL, BBR] = NM(ST[iB].x, Math.max(P[rB.TL][1], P[rB.TR][1]), BLADE_ROOT, 'PYB');
@@ -49277,7 +49326,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           BM(n, wf[q].F[0]);                             // cross-brace
           BM(n, rg['T' + o]);                            // pylon leg, roof
         }
-        hangEngine(e, [WL, WR], e.pylonAt === 'roof' ? [rg.TL, rg.TR] : [wf.L.F[0], wf.R.F[0], wf.L.R[0], wf.R.R[0]], 0,
+        hangEngine(e, [WL, WR], e.pylonAt === 'roof' ? [cgRing.TL, cgRing.TR] : [wf.L.F[0], wf.R.F[0], wf.L.R[0], wf.R.R[0]], 0,
                    engDryM, S.prop.mass);
         engNodes.push(WL, WR); engIdx.push(iE, iE);   // (HULL-B15: a tandem's two entries, 0 and 1; a single mount 0)
         if (LAYF) engCowl.push([WL, WR]);
@@ -49304,8 +49353,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         // two fuselage rings either side of its station, their side corners top and bottom - a pyramid off the body's
         // side, no member to the wing (the drawing's stub pylon, _cage_eng.js)
         if (e.pylonAt === 'body') {
-          const iA = iRing(e.x);
-          let iB = Math.max(0, Math.min(F.length - 1, iA + (ST[iA].x > e.x ? -1 : 1)));
+          const xSt = e.mountX != null ? e.mountX : e.x, iA = iRing(xSt);       // (ENGUNITS E1m: the stub's drawn station)
+          let iB = Math.max(0, Math.min(F.length - 1, iA + (ST[iA].x > xSt ? -1 : 1)));
           if (iB === iA) iB = Math.max(0, iA - 1);
           const rA = F[iA], rB = F[iB];
           for (const [n, o] of [[NL, 'L'], [NR, 'R']]) {
@@ -49329,7 +49378,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           ? NM(xFoot, ySp + (above ? -depth : depth), e.z, 'MNT') : null;
         // G3501: the bearer's section factor (1 = today's members)
         const mSide = engDryM + S.prop.mass;
-        const bearA = (R.mountHeavyKg > 0 && mSide > R.mountHeavyKg) ? mSide / (R.mountRefKg || 59) : 1;
+        // (ENGUNITS E2: an engine placed by itself - the free list - has its bearer in proportion from the reference up: a 160 kg
+        // engine hung on the 59 kg one's tubes broke two of them as the aeroplane settled on its wheels. The fixed layouts
+        // keep the rule they were built by)
+        const bearA = (R.mountHeavyKg > 0 && mSide > (LAYF && S.engLayout === 'free' ? (R.mountRefKg || 59) : R.mountHeavyKg)) ? mSide / (R.mountRefKg || 59) : 1;
         for (const [n, o, ft] of [[NL, 'L', feet && feet[0]],
                                   [NR, 'R', feet && feet[1]]]) {
           const W = wf[o];
@@ -52363,18 +52415,19 @@ function genStrips(S, fr) {
   // strip sits in), the pusher of a push-pull blows on nothing ahead of it;
   // the tail flies in the centreline wake whenever there is one (a nose or
   // a pusher), between the nacelles' wakes not at all.
-  const LAYS = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad';
+  // (ENGUNITS E2: a free list by the same laws, every disc it has; a pylon's over the body blows on the tail as it does alone)
+  const LAYS = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'free';
   let wingWashL = wingWash, cWashL = null;
   if (LAYS) {
     const nose = S.engAt.some(e => e.mount === 'nose');
-    const nacZ = S.engAt.filter(e => e.mount === 'wing' && e.side < 0 && !e.pushes).map(e => e.z);
+    const nacZ = S.engAt.filter(e => e.mount === 'wing' && e.side < 0 && !e.pushes && e.pylonAt !== 'body').map(e => e.z);
     wingWashL = z => {
       let w = nose ? washAt(z) : 0;
       for (const zn of nacZ) { const u = (Math.abs(z) - zn) / Reff; w = Math.max(w, 1 - u * u); }
       return Math.max(0, w);
     };
     cWashL = nose ? 1 : 0;
-    tailWash = S.engAt.some(e => e.mount === 'nose' || e.mount === 'pusher') ? 1 : 0;
+    tailWash = S.engAt.some(e => e.mount === 'nose' || e.mount === 'pusher' || (S.engLayout === 'free' && e.mount === 'wingTop')) ? 1 : 0;
   }
   // c/4 between the spars: weight the front spar by how far the quarter chord
   // sits from the rear one
@@ -52656,7 +52709,7 @@ function genStrips(S, fr) {
 // so every other def's strips are the objects they were.
 function genStripsLayout(S, fr, strips) {
   const LAY = S.engLayout;
-  if (!(LAY === 'pushPull' || LAY === 'tri' || LAY === 'quad')) return strips;
+  if (!(LAY === 'pushPull' || LAY === 'tri' || LAY === 'quad' || LAY === 'free')) return strips;
   const R = GEN_RULES, PP = S.pplant || POWERPLANTS[S.engine];
   const Reff = ((S.prop && S.prop.D ? S.prop.D : PP.prop.D) / 2) * R.washSpread;
   const N = fr.nodes, zOf = st => {
@@ -52666,8 +52719,11 @@ function genStripsLayout(S, fr, strips) {
   };
   const iNose = S.engAt.findIndex(e => e.mount === 'nose');
   const nac = [];
-  S.engAt.forEach((e, i) => { if (e.mount === 'wing' && !e.pushes) nac.push({ i, z: e.z, side: e.side }); });
-  const tailE = LAY === 'pushPull' ? -2 : iNose;
+  S.engAt.forEach((e, i) => { if (e.mount === 'wing' && !e.pushes && e.pylonAt !== 'body') nac.push({ i, z: e.z, side: e.side }); });
+  // (E2: the tail of a free list: the nose and the aft disc in series when it has both, else the one centreline disc it has)
+  const iAft = S.engAt.findIndex(e => e.mount === 'pusher'), iTop = S.engAt.findIndex(e => e.mount === 'wingTop');
+  const series = LAY === 'pushPull' || (LAY === 'free' && iNose >= 0 && iAft >= 0);
+  const tailE = series ? -2 : LAY === 'free' && iNose < 0 ? (iAft >= 0 ? iAft : iTop) : iNose;
   for (const st of strips) {
     if (st.kind === 'wing') {
       const z = zOf(st), az = Math.abs(z), sd = z < 0 ? -1 : 1;
@@ -52679,7 +52735,7 @@ function genStripsLayout(S, fr, strips) {
       }
       st.washE = best;
     } else {
-      if (st.kind === 'fin' && LAY === 'pushPull' && Math.abs(zOf(st)) > Reff) st.wash = 0;
+      if (st.kind === 'fin' && series && Math.abs(zOf(st)) > Reff) st.wash = 0;
       st.washE = st.wash > 0 ? tailE : -1;
     }
   }
@@ -52895,15 +52951,18 @@ function genCoolOpen(S, k) {
   const mouth = genRadMouth(W0r, H0r);
   const radA = rm === 1 ? 2 * mouth : rm === 2 ? mouth + genRadMouth(oilK * W0r, oilK * H0r) : 0;
   const parts = [];
-  const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
+  const C0 = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
   const n = v => Math.max(0, +v || 0);
+  // ENGUNITS E1: an engine with ITS OWN cowl brings its own openings (units[k].own), one whose own choice is no cowl is
+  // bare (units[k].bare); neither (every build before) is the aeroplane's one cowl, as below
+  const U = (C0 && Array.isArray(C0.units) && C0.units[ki]) || {}, C = C0 && U.own ? Object.assign({}, C0, U.own) : C0;
   // the heads in the wind: measured against the drawn skin when the join could (headsOut / headsAll), else the
   // generator's own reach against its cowl loft (genHeadsFrontal)
-  if (!cowlOn) return { kind: 'bare', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, radA: radA / nEng, exitSized: true, parts,
+  if (U.bare || (!cowlOn && !U.own)) return { kind: 'bare', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, radA: radA / nEng, exitSized: true, parts,
                         bareA: C && C.headsAll != null ? n(C.headsAll) : genHeadsFrontal(S) };
   if (!C) return { kind: 'legacy', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, bareA: 0, radA: radA / nEng, exitSized: true, parts };
   // this engine's unit: its cowl's area factor (a clone scaled to another kind of face) and its scoop turned on its own
-  const U = (Array.isArray(C.units) && C.units[ki]) || {}, kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
+  const kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
   let inA = 0, outA = 0;
   const put = (A, faces, what) => { if (!(A > 0)) return; parts.push({ what, A, faces }); if (faces === 'fwd') inA += A; else outA += A; };
   put(kf * n(C.face), pushes ? 'aft' : 'fwd', 'the cowl\'s front openings');
@@ -57289,7 +57348,7 @@ function genShakedown(def, opts) {
       out.engLayout = S.engLayout;
       out.propBoomClear = tb ? t.boomX - Math.max(0.04, t.boomR || 0.09) - S.propR : null;
       out.propStabClear = (tb && pu && t.hX != null) ? t.hX - pu.x : null;
-    } else if (S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'tandem') out.engLayout = S.engLayout;
+    } else if (S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'tandem' || S.engLayout === 'free') out.engLayout = S.engLayout;
     out.nEngines = S.engines.length;
     // The two halves of the split suspension height, as BUILT rather than as
     // asked for: legDrop is the knob, but gear.y can be bound by prop clearance
@@ -59020,7 +59079,7 @@ function genDesignAids(def, bal, opts) {
     });
     // EVERY DISC IS JUDGED (LAZAIR-TWIN: the row read disc 0 alone); the row says the worst one's case, naming its side
     const R2c = v => Math.ceil(v * 100 - 1e-9) / 100;
-    const sideName = p => p.side < 0 ? 'the port disc' : p.side > 0 ? 'the starboard disc' : 'the disc';
+    const sideName = p => p.side < 0 ? 'the starboard disc' : p.side > 0 ? 'the port disc' : 'the disc';   // (+z is port: G209)
     const cm = v => Math.round(v * 100) + ' cm';
     const judge = p => {
       const gV = p.ground != null ? p.ground : p.water, gLim = p.ground != null ? GEN_AIDS.propGround : GEN_AIDS.propWater;
