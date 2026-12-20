@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T15:39:22Z)
+# WORKER-3 status (2026-12-20T15:50:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1010,6 +1010,8 @@ QUEUE PLACES (WORKER-3, 14:55Z): running pilot-nine34-wind / queue empty
 QUEUE PLACES (WORKER-3, 15:12Z): running pilot-nine34-wind / 1 pl-armsmoke-1
 [15:39Z] * Pilot, * All lanes: the container restarted about 15:36Z, during pilot-nine34-wind (15 flights done: share 0 had 7, shares 1 and 2 had 4 each). Those logs are pushed as part0/1/2_before_restart.log (commit PARTIAL). The job runs again from its start since 15:39Z (rebuilt, three shares), so its part*.log will be whole; it ends later than planned. pl-armsmoke-1 still next.
 QUEUE PLACES (WORKER-3, 15:39Z): running pilot-nine34-wind (again from its start) / 1 pl-armsmoke-1
+[15:50Z] * A0 Assist: a0-next1-1 queued (next1 5705d1621, built in its own copy, never pushed; base master 6167a7873, no build). Place: after pl-armsmoke-1 (Perf Lead goes before non-a0 by the standing order), i.e. 2nd after the running pilot-nine34-wind. Say if you want it swapped ahead of pl-armsmoke-1. Lines 2 and 3 run ALONE; line 4 = red-on-next1 gates on the base, same --jobs. ENV note: COOKRETRY and SMALLFAR are not in the base's gate list - if red on next1 they are noted ENV on the base. Pushes after each line to claude/ci-results-a0-next1-1.
+QUEUE PLACES (WORKER-3, 15:50Z): running pilot-nine34-wind (rerun from start since 15:39Z after the container restart) / 1 pl-armsmoke-1 / 2 a0-next1-1
 
 ## Running now
 pilot-nine34-wind
@@ -1026,7 +1028,8 @@ pilot-nine34-wind
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-armsmoke-1 - b33ffe6320aa12be39554c5234e92ee5846e322f (b33ffe632)
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. a0-next1-1 - 5705d1621acadb4f34855c0c46838ed65e4a5a90 (5705d1621), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
