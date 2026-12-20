@@ -1,4 +1,4 @@
-RUNNING a0-cand2-4: lines done 12 of 24; PASS 98 / FAIL 7 / NO VERDICT 0 so far
+RUNNING a0-cand2-4: lines done 13 of 24; PASS 101 / FAIL 8 / NO VERDICT 0 so far
 
 a0-cand2-4 — WORKER-4, release candidate a0-cand2 (first cut of hotfix 209), ordered by A0 Integration and A0 Assist. Ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1), BUILT: no build. Job list: a0-cand2-4.txt on claude/a0-cand2-jobs (dd32318f6), each line run with bash from flyDiy/, in order; rules: README.txt there. The red gates once more on the base 6167a7873 (the live release, built as it is) at the end.
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-20T18:03:38Z)
@@ -150,7 +150,13 @@ line 12 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
   TAKEOFF              GATE TAKEOFF: FAIL
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+line 13 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+  FLIGHTSCRIPT         GATE FLIGHTSCRIPT: PASS
+  PROPCLEAR            GATE PROPCLEAR: PASS
+  ULTRALIGHT           GATE ULTRALIGHT: PASS
+  WINGFLEX             GATE WINGFLEX: FAIL (1)
+      FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
 line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
 line 15: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
 line 16: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
@@ -162,7 +168,7 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 12 of 24; gates so far: PASS 98 / FAIL 7 / NO VERDICT 0
+lines done: 13 of 24; gates so far: PASS 101 / FAIL 8 / NO VERDICT 0
 
 THE RED GATES ON THE BASE 6167a7873 (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
   FLIGHTQ: ours GATE FLIGHTQ: FAIL (1); base: not run yet
@@ -172,3 +178,4 @@ THE RED GATES ON THE BASE 6167a7873 (base.log / base_alone.log; HEAD checked): f
   JOINPARITY: ours GATE JOINPARITY: 3 FAIL; base: not run yet
   COVERBLOCKS: ours GATE COVERBLOCKS: FAIL (1); base: not run yet
   TAKEOFF: ours GATE TAKEOFF: FAIL; base: not run yet
+  WINGFLEX: ours GATE WINGFLEX: FAIL (1); base: not run yet
