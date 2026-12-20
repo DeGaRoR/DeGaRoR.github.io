@@ -1,4 +1,4 @@
-RUNNING a0-mown-1: n 7 PASS / 1 FAIL / 0 NO VERDICT of 9 (red: LAWN); b not rerun (a0-whole-1)
+RUNNING a0-mown-1: n 7 PASS / 2 FAIL / 0 NO VERDICT of 9 (red: LAWN, FRAMECOST); b not rerun (a0-whole-1)
 WORKER-4, for A0 · Assist (the release). n = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1, sources; built here, never committed); b = 62e4382a60f3e0fcc4b765eb047704a4ed46abea, NOT rerun: its verdicts and rows are read from claude/ci-results-a0-whole-1 (2eaf1e76a; L2_framecost.log, L3_gates.log, L4_cover.log, by WORKER-5).
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s): 3 = --jobs=2 the 8 gates, 4 = --jobs=1 FRAMECOST. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word.
 
@@ -12,8 +12,72 @@ VERDICTS (n | b in a0-whole-1):
   FADES: n PASS | b PASS
   WORLDRENDER: n PASS | b PASS
   ROCKMAP: n PASS | b PASS
-  FRAMECOST: n not in the log | b FAIL  (GATE FRAMECOST: FAIL (16))
+  FRAMECOST: n FAIL  (GATE FRAMECOST: FAIL (16)) | b FAIL  (GATE FRAMECOST: FAIL (16))
+      n: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      n: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      n: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      n: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      n: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+      n: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      n: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+      n: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      n: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      n: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      n: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      n: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+      n: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      n: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+      n: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      n: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 RED ON n AND GREEN ON b (run again on both): LAWN
   LAWN again on n (alone, --jobs=1, again_LAWN_n.log): not run yet
   LAWN again on b (alone, --jobs=1, again_LAWN_b.log): not run yet
+
+FRAMECOST FAIL rows by name (text before " rose ", "  (" or " — ", numbers as #): on both 16, only n 0, only b 0
+
+FRAMECOST FIGURES (the gate's printed table, "now" column; n here, b from a0-whole-1 L2_framecost.log; UP = n above b):
+  build   counter                                          n           b
+  cub     stand/bytes.bufferSubData                          15296       15296
+  cub     stand/bytes.texSubImage2D                          72828       72828
+  cub     stand/bytes.uniforms                              336566      336566
+  cub     stand/draws.main                                     985         996
+  cub     stand/draws.other                                     17          17
+  cub     stand/draws.total                                   1048        1059
+  cub     stand/three.updateMatrixWorld                      10013       10013
+  cub     stand/tris.main                                 18776468    18840968
+  cub     taxi/bytes.bufferSubData                           15296       15296
+  cub     taxi/bytes.texSubImage2D                           87192       87192
+  cub     taxi/bytes.uniforms                               370056      370056
+  cub     taxi/draws.main                                     1045        1073
+  cub     taxi/draws.other                                      16          16
+  cub     taxi/draws.total                                    1083        1111
+  cub     taxi/three.updateMatrixWorld                     10442.5     10442.5
+  cub     taxi/tris.main                                  17989898    18521230
+  cessna  stand/bytes.bufferSubData                          15296       15296
+  cessna  stand/bytes.texSubImage2D                          84252       84252
+  cessna  stand/bytes.uniforms                              354018      354018
+  cessna  stand/draws.main                                     991        1004
+  cessna  stand/draws.other                                     17          17
+  cessna  stand/draws.total                                   1031        1044
+  cessna  stand/three.updateMatrixWorld                    10587.5     10587.5
+  cessna  stand/tris.main                                 18865576    18929548
+  cessna  taxi/bytes.bufferSubData                           15296       15296
+  cessna  taxi/bytes.texSubImage2D                           93592       93592
+  cessna  taxi/bytes.uniforms                               390324      391494
+  cessna  taxi/draws.main                                     1052        1080
+  cessna  taxi/draws.other                                      16          16
+  cessna  taxi/draws.total                                    1090        1118
+  cessna  taxi/three.updateMatrixWorld                     11021.5     11021.5
+  cessna  taxi/tris.main                                  18083108    18614440
+  ("instance bytes": the table has no counter by that name; the bytes.* rows above are every byte counter it prints: bufferSubData = the instance/attribute updates, bufferData, uniforms, texSubImage2D)
+
+EVERY PRINTED ROW THAT WENT UP, n against b (any view or boot step; rows printed on both sides): 8
+  cessna  boot/garage:settle/three.updateMatrixWorld                   39437 -> 39457
+  cessna  boot/garage:settle/world.grHeight                            11776578 -> 11776683
+  cessna  boot/rollout:click/world.grHeight                            2307 -> 2310
+  cessna  taxi/grow.texSubImage2D                                      60328272 -> 62612936
+  cub     boot/garage:settle/three.updateMatrixWorld                   38145 -> 38165
+  cub     boot/garage:settle/world.grHeight                            11776582 -> 11776679
+  cub     boot/rollout:click/world.grHeight                            2244 -> 2249
+  cub     taxi/grow.texSubImage2D                                      50493808 -> 54137288

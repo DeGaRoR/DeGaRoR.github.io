@@ -7,3 +7,4 @@ alone, light lane closed
 cmd line1 (flyDiy/): node tools/build.js (exit 0)
 cmd line2 (flyDiy/): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b){console.error('pattern not found');process.exit(1)}f.writeFileSync('tools/run_gates_long.js',b);console.log('run_gates_long.js written')" (exit 0)
 cmd line3 (flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVER,GREENGRASS,COVERBLOCKS,COVERGROW,LAWN,FADES,WORLDRENDER,ROCKMAP (exit 1)
+cmd line4 (flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST (exit 1)
