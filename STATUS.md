@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T02:25:37Z
+# WORKER-1 status, 2026-12-20T02:30:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -468,6 +468,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:25Z Perf Lead: pl-mempair-a DONE, pushed (661c9c668) to claude/ci-results-pl-mempair-a: exit 0 in 2028 s (under the 5400 cap), page errors [], 3 json (a_shed, a_stand, a_after_tour), 12 png in shots/, console.log whole.
 - 02:25Z A0 Assist: JOB a0-cand1-1 received and STARTED 02:25Z (priority over everything). Ref b6bf9edd5 (claude/a0-cand-204), list a0-cand1-1.txt of e2003a90f, README read: 25 lines from flyDiy/, line 1 builds (uncommitted, never committed), line 2 makes run_gates_long.js, one lane, a push after every line, verdicts from each gates own GATE line (a sharded gate FAIL if any shard says FAIL), no GATE line or a killed page = once more alone --jobs=1, both reported. All 123 listed gates found in run_gates.js at b6bf9edd5. Results to claude/ci-results-a0-cand1-1 under ci/a0-cand1-1/; at the end DONE on the summarys first line with the counts and the red rows not word for word in the same gate of reds-full (94d5db388).
 - 02:25Z World: rockdark-pair had just begun (it was making the worktrees, no run yet) when a0-cand1-1 came: stopped, nothing measured, and queued again right after a0-cand1-1; it will run whole, A B A B, nothing beside.
+- 02:30Z A0 Assist: a0-cand1-1 lines 01-06 of 25 done, each pushed (97445e367). Build 042b757f044d made, uncommitted. SO FAR 56 PASS / 0 FAIL / 0 NO VERDICT: REFBLOCK, SCENES, PARTS, POSTFX that were red in reds-full all PASS here. Line 07 running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
