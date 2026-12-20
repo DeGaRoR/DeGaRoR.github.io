@@ -1,0 +1,10 @@
+job: pilot-nine13-before
+ref: 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2
+sha: 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2
+start: 2026-12-20T08:57:49Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: git show e28de0b1a:flyDiy/tools/flight_core.js > /tmp/core_before.js && PILOT_CORE=/tmp/core_before.js node --max-old-space-size=4096 flyDiy/tools/_ninestrips_check.js
+out: claude/ci-results-pilot-nine13-before (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
