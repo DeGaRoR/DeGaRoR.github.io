@@ -250,7 +250,8 @@ function makeServos(sim, def, opts) {
     if (vPrev !== null) S.accF += dt / G.accS * ((V - vPrev) / dt - S.accF);
     vPrev = V;
     S.th = th; S.ph = ph; S.e = e; S.eA = eA; S.beta = beta; S.V = V; S.Vg = Vg; S.vy = vy; S.onG = onG;
-    S.deFloor = 0; S.phBias = 0;
+    S.deFloor = 0; S.phBias = 0; S.trimS = 1;   // trimS: 43's, the course trim's gain (a short final after a circle)
+   
   };
 
   // ---- pitch ----------------------------------------------------------------
@@ -398,7 +399,7 @@ function makeServos(sim, def, opts) {
     if (bl == null) bl = g('bankLim');
     const eA = S.eA, dt = S.dt, o = S.out || {};
     if (FT.trimCalm || Math.abs(o.windX || 0) + Math.abs(o.windZ || 0) > G.windArm) {
-      if (Math.abs(eA) < G.trimWin) S.eTrim = clamp(S.eTrim + G.trimK * eA * dt, -G.trimMax, G.trimMax);
+      if (Math.abs(eA) < G.trimWin) S.eTrim = clamp(S.eTrim + G.trimK * (S.trimS || 1) * eA * dt, -G.trimMax, G.trimMax);
       else S.eTrim -= G.trimBleed * S.eTrim * dt;
     }
     const phC = clamp(g('hdgP') * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
