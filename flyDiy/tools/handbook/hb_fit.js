@@ -122,6 +122,7 @@ function addStrips(S) {
       const errs = []; p.on('pageerror', e => errs.push(e.message));
       await p.goto('file://' + file + '#ch=' + pg.id + (kind === 'desktop' ? '' : '&phone=1'));
       await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
+      await p.waitForFunction(id => window.BOOT && BOOT.hb && BOOT.hb.current() === id, pg.id, { timeout: 8000 }).catch(() => {});   // the chapter shows when its pictures are in (HANDBOOK-2)
       const up = await p.evaluate(() => (window.BOOT && BOOT.hb && BOOT.hb.current()) || null);
       const hits = new Map();
       if (errs.length || up !== pg.id) { hits.set('not shown: ' + (errs.join('; ') || 'current ' + up), [0]); }

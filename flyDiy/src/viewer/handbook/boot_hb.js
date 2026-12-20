@@ -16,8 +16,8 @@
 //   - while a chapter shows, #boot carries .hbOn: the progress is ONE line (the user, 16 Dec: "keep only the global
 //     bar, not the detailed bars. Ensure you keep showing progress when loading, feedback about activity is
 //     important, but in a single line") - handbook.css hides #bootWhy, #bootTick, the shaders' block and the card.
-// The pictures are media/handbook/<name>.webp (the pages name them bare); only the shown chapter's are fetched,
-// when it is drawn. Not on the settings screen (a few seconds, the pictures of the scene stay).
+// The pictures are media/handbook/<name>.webp (the pages name them bare): the shown chapter's, loaded and decoded before
+// it shows (prepare), and the next one's behind it. A changed picture takes a NEW NAME (sw.js keeps media/ by name). Not on the settings screen (a few seconds, the pictures of the scene stay).
 // Off with ?handbook=0 (and in GATE UISMOKE's vm, which has no #bootHb).
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
 
   host.innerHTML = '<div class="bootHbPage"></div><div id="bootHbPick"><button type="button" class="hbPrev" aria-label="previous chapter">&#8249;</button>' +
     '<span class="hbWhich"><span class="hbTopic"></span><span class="hbN"></span></span><button type="button" class="hbNext" aria-label="next chapter">&#8250;</button></div>';
-  const pageEl = host.firstElementChild, topic = host.querySelector('.hbTopic'), count = host.querySelector('.hbN');
+  let pageEl = host.firstElementChild; const topic = host.querySelector('.hbTopic'), count = host.querySelector('.hbN');
   let cur = -1, shownAt = 0, manual = false;
 
   // the chapter on screen long enough (or picked by hand) is seen
@@ -49,27 +49,87 @@
     if (!pool.length) { try { if (store) store.setItem(SKEY, '[]'); } catch (e) {} pool = PAGES.map((p, i) => i).filter(i => i !== cur); }
     return pool.length ? pool[Math.floor(Math.random() * pool.length)] : 0;
   }
-  function open(i, byHand) {
-    settle();
-    cur = ((i % PAGES.length) + PAGES.length) % PAGES.length; manual = !!byHand; shownAt = now();
-    const p = PAGES[cur], im = {};
+  const wrap = i => ((i % PAGES.length) + PAGES.length) % PAGES.length;
+
+  // A CHAPTER IS BUILT OUTSIDE THE PAGE AND SHOWN WHOLE (HANDBOOK-2, the user, 18 Dec: "the picture of the plane is not yet
+  // loaded when the animation beginning, with an empty plane"): render() into an element that is not in the document (its
+  // ids and keyframes are the same from one chapter to the next, so two never stand in the page together), every picture
+  // of it loaded and decoded, and only then does it take the page's place: its animations start at that moment, at 0.
+  const isIn = m => m.complete && m.naturalWidth > 0;
+  const loaded = m => (m.decode ? m.decode().then(() => true, () => isIn(m)) : new Promise(r => { if (isIn(m)) r(true); else { m.onload = () => r(true); m.onerror = () => r(false); } }));
+  function prepare(i, low) {
+    const p = PAGES[i], im = {}, el = doc.createElement('div'), c = { i, el, ready: false, dead: false };
+    el.className = 'bootHbPage';
     for (const k in (p.images || {})) im[k] = BASE + p.images[k];
-    try { K.render(pageEl, Object.assign({}, p, { images: im })); }
-    catch (e) { if (typeof console !== 'undefined') console.error('handbook ' + p.id + ':', e); close(); return; }
+    // each file once, first and by itself: the masks are css (no <img> of their own), and the priority is said here
+    const first = Object.keys(im).map(k => { const m = new W.Image(); m.decoding = 'async'; try { m.fetchPriority = low ? 'low' : 'high'; } catch (e) {} m.src = im[k]; return m; });
+    c.keep = first;
+    c.done = Promise.all(first.map(loaded)).then(ok => {
+      if (ok.some(x => !x)) throw new Error('a picture did not load');
+      K.render(el, Object.assign({}, p, { images: im }));
+      const all = Array.from(el.querySelectorAll('img'));
+      all.forEach(m => { m.decoding = 'sync'; });   // painted with the rest of the chapter, never a frame later
+      return Promise.all(all.map(loaded));
+    }).then(ok => { if (ok.some(x => !x)) throw new Error('a picture did not load'); c.ready = true; return c; })
+      .catch(e => { c.dead = true; if (typeof console !== 'undefined') console.warn('handbook ' + p.id + ': ' + (e && e.message)); return c; });
+    return c;
+  }
+  let up = false, want = null, next = null, tries = 0, nextT = 0, upAt = 0;
+  // FROM THE PICTURE TO THE PICTURE WITH A CHAPTER OVER IT (the user, 19 Dec: "first show the normal image, as before, waiting
+  // for everything to have loaded, then transition into it, ensuring that the background picture is the same"): the loading
+  // picture first, on its own for PIC_MS at least; the carousel stands still from then on (boot.js _cardHold), so the picture the chapter
+  // fades in over is the one that was there; handbook.css fades the dark and the chapter in (.hbIn)
+  const PIC_MS = 1500, PIC_MAX = 6000;
+  const pic = () => { const f = B._shotWant, m = f && f.firstElementChild; return m && m.getAttribute && m.getAttribute('src') ? m : null; };
+  function pictureFirst() {
+    const t0 = now();
+    return new Promise(res => { (function look() {
+      if (!up) return res();
+      const m = pic(), t = now();
+      if (t - upAt >= PIC_MS && (!m || isIn(m) || t - t0 > PIC_MAX)) { B._cardHold = true; return res(); }
+      setTimeout(look, 100);
+    })(); });
+  }
+  function show(c, byHand) {
+    settle();
+    want = null; tries = 0; cur = c.i; manual = !!byHand; shownAt = now();
+    c.el.classList.add(host.hidden ? 'hbIn' : 'hbSwap');
+    pageEl.replaceWith(c.el); pageEl = c.el;
+    const p = PAGES[cur];
     topic.textContent = p.num + ' \u00b7 ' + p.short; count.textContent = (cur + 1) + ' / ' + PAGES.length;
     host.hidden = false; boot.classList.add('hbOn');
     if (byHand) markSeen(p.id);
+    // the one after it, ahead of time (low priority, two or three small files): the next screen, or the picker's next
+    clearTimeout(nextT); nextT = setTimeout(() => { if (!next) next = prepare(byHand ? wrap(cur + 1) : pick(), true); }, 1500);
+  }
+  // until the chapter is whole the screen stays as it is: the loading picture, or the chapter before it
+  function open(i, byHand) {
+    i = wrap(i);
+    if (!up) { up = true; upAt = now(); boot.classList.add('hbLine'); }
+    const c = next && next.i === i && !next.dead ? next : prepare(i, false);
+    next = null; want = c;
+    const over = host.hidden ? Promise.all([c.done, pictureFirst()]) : c.done;   // a chapter after another one: at once
+    if (c.ready && !host.hidden) { show(c, byHand); return; }
+    over.then(() => {
+      if (want !== c || !up) return;   // another chapter was asked for, or the screen has lifted
+      if (c.ready) show(c, byHand);
+      else if (++tries < 3) open(pick(), false);   // a picture is missing: another chapter, never this one without its plane
+      else { want = null; B._cardHold = false; boot.classList.remove('hbLine'); }   // none to be had: the loading screen as it was
+    });
   }
   function close() {
-    settle();
-    pageEl.innerHTML = ''; host.hidden = true; boot.classList.remove('hbOn');
+    settle(); up = false; want = null; cur = host.hidden ? cur : -1; clearTimeout(nextT);
+    pageEl.innerHTML = ''; host.hidden = true; boot.classList.remove('hbOn', 'hbLine'); B._cardHold = false;
   }
-  host.querySelector('.hbPrev').addEventListener('click', () => open(cur - 1, true));
-  host.querySelector('.hbNext').addEventListener('click', () => open(cur + 1, true));
+  const step = d => open((want ? want.i : cur) + d, true);
+  host.querySelector('.hbPrev').addEventListener('click', () => step(-1));
+  host.querySelector('.hbNext').addEventListener('click', () => step(1));
 
-  B.onShow = set => { if (set === 'settings') close(); else open(pick(), false); };
+  // the chapter made ready under the last screen, if there is one
+  const deal = () => open(next && !next.dead ? next.i : pick(), false);
+  B.onShow = set => { if (set === 'settings') close(); else deal(); };
   B.onHide = () => close();
-  B.hb = { open, close, pages: PAGES, current: () => (host.hidden ? null : PAGES[cur].id) };
+  B.hb = { open, close, prepare, pages: PAGES, current: () => (host.hidden || cur < 0 ? null : PAGES[cur].id) };
   // the page's first screen is up already (boot.js dealt it as it ran)
-  if (!boot.hidden && !boot.classList.contains('gone')) open(pick(), false);
+  if (!boot.hidden && !boot.classList.contains('gone')) deal();
 })();

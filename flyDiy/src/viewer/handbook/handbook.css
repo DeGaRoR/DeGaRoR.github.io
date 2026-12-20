@@ -249,16 +249,21 @@
 #bootHb { position:absolute; inset:0; pointer-events:none; }
 #bootHb[hidden] { display:none; }
 #bootHb .bootHbPage { position:absolute; inset:0; }
-/* the pictures of the shed and the island dim behind a chapter */
-#boot.hbOn #bootVeil { background:linear-gradient(180deg, rgba(20,18,16,.74) 0%, rgba(18,16,14,.84) 60%, rgba(14,12,10,.93) 100%); }
+/* the loading picture stays, the same one, and dims as the chapter fades in over it (boot_hb.js pictureFirst) */
+#bootHb::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,18,16,.80) 0%, rgba(18,16,14,.84) 60%, rgba(14,12,10,.90) 100%); animation:hbFade 1.4s ease both; }
+#bootHb .bootHbPage.hbIn { animation:hbFade 1s ease .5s both; }
+#bootHb .bootHbPage.hbSwap { animation:hbFade .25s ease both; }
+#boot.hbOn #bootShots figcaption { display:none; }
+#bootHbPick { animation:hbFade 1s ease .5s both; }
+@keyframes hbFade { from { opacity:0; } to { opacity:1; } }
 /* THE PROGRESS IS ONE LINE (the user, 16 Dec): the brand, the step, the global bar and its per cent; not the step's
    words, not the assets' ticker, not the shaders' own bar (the compile still moves the global one: boot.js sub) */
-#boot.hbOn :is(#bootWhy, #bootTick, #bootShader, #bootCard) { display:none !important; }
-#boot.hbOn #bootPanel { flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px; }
-#boot.hbOn #bootPhase { min-height:0; }
-#boot.hbOn #bootBar { width:180px; }
-#boot.hbOn #bootMusic { margin-top:0; }
-#boot.hbOn #bootPanel > :is(#bootNote, #bootRoute) { flex-basis:100%; }
+#boot.hbLine :is(#bootWhy, #bootTick, #bootShader, #bootCard) { display:none !important; }
+#boot.hbLine #bootPanel { flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+#boot.hbLine #bootPhase { min-height:0; }
+#boot.hbLine #bootBar { width:180px; }
+#boot.hbLine #bootMusic { margin-top:0; }
+#boot.hbLine #bootPanel > :is(#bootNote, #bootRoute) { flex-basis:100%; }
 /* the picker: the chapter before / after, bottom right, a finger's size */
 #bootHbPick { position:absolute; right:32px; bottom:22px; pointer-events:auto; display:flex; align-items:center; gap:10px;
   font:500 12px/1 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing:.04em; color:#c0b8ac; white-space:nowrap; }
@@ -274,8 +279,8 @@ html:not(.phone) #boot.hbOn:has(#bootRoute:not([hidden])) #bootHb .hb { padding-
 @media (max-width:900px) {
   #bootHbPick { right:16px; bottom:12px; gap:6px; }
   #bootHbPick .hbTopic { display:none; }
-  #boot.hbOn #bootPanel { width:calc(100% - 32px - 168px); }
-  #boot.hbOn #bootBar { flex:1; min-width:60px; }
+  #boot.hbLine #bootPanel { width:calc(100% - 32px - 168px); }
+  #boot.hbLine #bootBar { flex:1; min-width:60px; }
 }
 /* a phone held sideways (phone.css WS-097: the panel is a column on the side away from the aeroplane): the chapter in
    a short wide screen - the furniture smaller, the picker on the panel's other side */
@@ -287,6 +292,13 @@ html:not(.phone) #boot.hbOn:has(#bootRoute:not([hidden])) #bootHb .hb { padding-
   #bootHb :is(.hb-snote, .hb-zlab) b { font-size:10px; }
   #bootHb .hb-snote.z1-le:not(.l):not(.r):not(.dn) b { transform:translateX(-80%); }   /* 08C: the longer leading edge's label clears the fin */
   #bootHb .hb-foot { height:40px; gap:2px; padding-top:2px; }
-  #boot.hbOn #bootPanel { width:min(340px, 42%); }
+  #boot.hbLine #bootPanel { width:min(340px, 42%); }
   html.phone #boot[data-fside="r"] #bootHbPick { right:auto; left:calc(16px + env(safe-area-inset-left)); }
+}
+/* a phone, either way up (19 Dec): with a chapter on, the brand and the build's number leave - they pushed the panel up
+   into the legend - the bar takes the panel's width, and the bug pill waits (it stood on the bar) */
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) {
+  #boot.hbOn :is(#bootBrand, #bootBuild) { display:none; }
+  #boot.hbLine #bootMeter { flex:1 1 100%; min-width:0; }
+  body:has(#boot.hbOn) #bugPill { visibility:hidden; }
 }

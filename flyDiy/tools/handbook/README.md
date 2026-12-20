@@ -18,8 +18,8 @@ and can page with the picker at the bottom right. `?handbook=0` turns it off.
 - `tools/build.js` inlines the handbook after boot.js (MANIFEST.viewer.handbook: the kit, the chapters in order, the hook).
 - here: `hb_fit.js` (every chapter in the real loading screen at 13 sizes, nothing touching), `strips.json` +
   `mkstrips.py` (the planes' outlines for hb_fit), `key_shot.py` (a garage render to a keyed picture), `CLAIMS.md`
-  (every chapter's claim against the code and a handbook), `cub_handbook.json` (the corrected official Cub the numbers
-  were measured on) and `cub_floats.json` + `hold_de.js` (chapter 12A measured).
+  (every chapter's claim against the code and a handbook), the numbers were measured on the official
+  Cub (CLAIMS.md), `cub_floats_rows.json` (that Cub's floats, as rows) + `hold_de.js` (chapter 12A measured).
 - GATE HANDBOOK: `tools/_handbook_check.js` (static; `--fit` runs hb_fit).
 
 ## Rules
