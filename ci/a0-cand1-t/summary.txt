@@ -1,4 +1,4 @@
-a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing else on the machine; 20 s with no node process before each), order c, m, c, m. c = b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (sources only, built here, uncommitted, never pushed), m = 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built, no build). Each: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=<GATE>.
+DONE a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing else on the machine; 20 s with no node process before each), order c, m, c, m. c = b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (sources only, built here, uncommitted, never pushed), m = 87f68efbb54adaedd3d813ac33e9a415eb08c020 (master, built, no build). Each: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=<GATE>.
 
 ##### run 1 c SCENERYED (b6bf9edd5): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=SCENERYED (08:45:57)
 ##### run 1 c SCENERYED exit 1 (08:47:18)
