@@ -1,7 +1,7 @@
 job: a0-whole-1
 sha: 62e4382a60f3e0fcc4b765eb047704a4ed46abea (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [L1_build]
 start 2026-12-20T04:19:57Z
@@ -12,6 +12,11 @@ end 2026-12-20T04:20:01Z rc=0
 start 2026-12-20T04:20:03Z
 cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST; echo "run_gates exit $?"
 end 2026-12-20T04:24:46Z rc=0
+
+[L3_gates]
+start 2026-12-20T04:24:48Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,HWCOV,ROCKDARK,CLOUDGHOST,FLIGHTREC,WATER,SHADOWSKY,PROGRAMS,HULLWARM,SPECFIX,MATLIB,GREENGRASS,TREES,SWAY,FADES,LAWN,WORLDRENDER,IMPHOLD; echo "run_gates exit $?"
+end 2026-12-20T04:26:37Z rc=0
 
 [build]
 build: build 651504854f93, build exit 0, run_gates_long exit 0 (start 2026-12-20T04:19:57Z, end 2026-12-20T04:20:01Z rc=0); not committed.

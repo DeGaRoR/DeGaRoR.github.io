@@ -1,4 +1,4 @@
-job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -29,6 +29,27 @@ the gates' own lines:
      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
+== L3_gates: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,HWCOV,ROCKDARK,CLOUDGHOST,FLIGHTREC,WATER,SHADOWSKY,PROGRAMS,HULLWARM,SPECFIX,MATLIB,GREENGRASS,TREES,SWAY,FADES,LAWN,WORLDRENDER,IMPHOLD; echo "run_gates exit $?" | start 2026-12-20T04:24:48Z | end 2026-12-20T04:26:37Z rc=0
+the gates' own lines:
+   GATE HULLWARM: PASS
+   GATE FLIGHTREC: PASS
+   GATE CLOUDGHOST: PASS
+   GATE SWAY: PASS
+   GATE HWCOV: PASS
+   GATE WORLDRENDER: PASS
+   GATE TREES: PASS
+   GATE GFX: PASS
+   GATE PROGRAMS: PASS
+   GATE GREENGRASS: PASS
+   GATE LAWN: PASS
+   GATE FADES: PASS
+   GATE SHADOWSKY: PASS
+   GATE MATLIB: PASS
+   GATE SPECFIX: PASS
+   GATE WATER: PASS
+   GATE ROCKDARK: PASS
+   GATE IMPHOLD: PASS
+
 ==== L1_build ====
 (no gate sections: probe output, see the log)
 
@@ -55,4 +76,26 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (16)
+
+==== L3_gates ====
+HULLWARM       PASS
+FLIGHTREC      PASS
+CLOUDGHOST     PASS
+SWAY           PASS
+HWCOV          PASS
+WORLDRENDER    PASS
+TREES          PASS
+GFX            PASS
+PROGRAMS       PASS
+GREENGRASS     PASS
+LAWN           PASS
+FADES          PASS
+SHADOWSKY      PASS
+MATLIB         PASS
+SPECFIX        PASS
+WATER          PASS
+ROCKDARK       PASS
+IMPHOLD        PASS
+
+counts: PASS 18, FAIL 0, NO VERDICT 0, SKIP 0, total 18
 
