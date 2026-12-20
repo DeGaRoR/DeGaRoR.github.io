@@ -274,7 +274,7 @@ const SIM_LINK = (() => {
       if (!m) return;
       if (m.kind === 'error') { fail('host', m.error); if (flight && !flight.view) dropFlight('the host threw while making the flight'); return; }
       if (m.kind === 'state') { st.host = m; return; }
-      if (m.kind === 'world') { st.worldMs = m.ms; if (m.boot) { st.bootFetchMs = m.boot.fetchMs != null ? m.boot.fetchMs : null; st.bootBytes = m.boot.bytes; st.cookedCells = m.boot.cooked || 0; } return; }
+      if (m.kind === 'world') { st.worldMs = m.ms; if (m.boot) { st.bootFetchMs = m.boot.fetchMs != null ? m.boot.fetchMs : null; st.bootBytes = m.boot.bytes; st.cookedCells = m.boot.cooked || 0; if (m.boot.fetched) st.fetched = m.boot.fetched; } return; }
       if (m.kind === 'probe') { st.probe = m; return; }
       // G1096: a rig's placement done in the worker (its snapshot came just before): mirrored now - a paused page
       // runs no frame to do it - and the rig's promise answered
@@ -394,7 +394,7 @@ const SIM_LINK = (() => {
       // centre, the instruments and every page reader of the sim held the start while the drawn Cub flew away. The token
       // ties a ready to its init; the old one's snapshots then find no view and are released, as a gone flight's are
       if (m.tok !== flight.tok) { st.staleReady = (st.staleReady || 0) + 1; return; }
-      st.initMs = m.initMs; if (m.boot) { st.bootFetchMs = m.boot.fetchMs != null ? m.boot.fetchMs : null; st.bootBytes = m.boot.bytes; st.cookedCells = m.boot.cooked || 0; }
+      st.initMs = m.initMs; if (m.boot) { st.bootFetchMs = m.boot.fetchMs != null ? m.boot.fetchMs : null; st.bootBytes = m.boot.bytes; st.cookedCells = m.boot.cooked || 0; if (m.boot.fetched) st.fetched = m.boot.fetched; }
       flight.ready = m; flight.epoch = m.epoch;
       // G1166b: ?starvex=0 - a starved frame draws the newest snapshot (the old jump), for an A/B
       const sx = (() => { try { return !/[?&]starvex=0(&|$)/.test(location.search || ''); } catch (e) { return true; } })();

@@ -25,9 +25,14 @@
 //     last REST_WIN s the break path's clock (FLYDIY_DMG_PROF): brkCage took its rest return on at least half the frames,
 //     and never was it held by a record's pending binding (why.bind 0: under the inherited binding nothing empties
 //     R.pending - the bug).
+//   7 (WRECK-REST, 20 Dec - a Cessna off the end of Plateau: 44 ms a frame for minutes, nine loose parts each holding an open tear
+//     sample no frame visits) NO LOOSE PART HOLDS THE REST: a tear sample opened on EVERY record as the lying starts; over the last
+//     REST_WIN s none is open (why.tear 0). The records still on the wreck time theirs out, a loose part's goes with it: one gear leg
+//     is taken off the aeroplane's list then, as wreckHide does (this crash loses none by itself).
 // NEGATIVE-VERIFIED (--selftest): the mirror's dmgState removed from the page's sim once the flight is live (the bug as it
 // was): 2 and 3 must go red. --selftest also flies window.FLYDIY_REST_PENDWORK = true (the rest test as it was: a pending
-// binding holds it under the inherited binding too): 6 must go red.
+// binding holds it under the inherited binding too): 6 must go red; and window.FLYDIY_REST_LOOSEASK = true (a loose part keeps
+// its open sample, as before): 7 must go red.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const { spawnSync } = require('child_process');
@@ -67,6 +72,7 @@ async function child() {
   R.mirrored = typeof sim.dmgState === 'function';
   // the bug as it was (selftest): the page's sim without the mirror's damage state
   if (fault === 'pendwork') W.FLYDIY_REST_PENDWORK = true;
+  if (fault === 'looseask') W.FLYDIY_REST_LOOSEASK = true;
   if (fault === 'nodmg') Object.defineProperty(sim, 'dmgState', { configurable: true, enumerable: true, writable: true, value: undefined });
   // the crash (tools/dmg_skingpu_box.js pageFlown's): 4 m up, 30 m/s along the heading, placed through the worker
   const [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, V = 30, D = 40;
@@ -95,11 +101,18 @@ async function child() {
   R.t.crash = Date.now() - t1;
   // 6 the wreck lying: REST s more, the clock read over the last REST_WIN s
   { const t2 = Date.now(), tR = sim.t; let reset = false, fr = 0;
+    const RE = W.FLYDIY_SKINBREAK_RECS, recsNow = () => (typeof RE === 'function' ? RE() : RE) || [];
+    let asked = 0; for (const r of recsNow()) { r.tearAsk = sim.t; r.tearAskMs = W.performance.now(); r.heldAsk = undefined; r.askState = null; asked++; }   // (7: one open on every record)
+    // (7: AND ONE LEG GONE LOOSE, 20 Dec, A0 Assist: in this crash every record keeps its group, so each sample is timed out and the
+    // old fault stayed green. A gear leg with a record is taken off model.stretchRigs, as app.js wreckHide does when the debris takes it; by hand: wreckHide is not on window, so a change in it is not seen here)
+    const M = FP.model ? FP.model() : null, leg = M && (M.stretchRigs || []).find(r => r.brkR && r.brkR.tearAsk != null && recsNow().indexOf(r.brkR) >= 0), legR = leg ? leg.brkR : null;
+    if (leg) { leg.wreckGone = true; M.stretchRigs = M.stretchRigs.filter(r => r !== leg); }
     for (let f = 0; f < REST * 60 + 1200 && sim.t - tR < REST; f++) {
       if (!reset && sim.t - tR >= REST - REST_WIN && W.FLYDIY_DMG_PROF) { W.FLYDIY_DMG_PROF(true); reset = true; fr = 0; }
       await P.frames(1); if (reset) fr++; }
     const pr = W.FLYDIY_DMG_PROF ? W.FLYDIY_DMG_PROF() : null;
-    R.rest = pr ? { frames: fr, rested: pr.rested, why: pr.why, cageMs: pr.sumMs[2], cageMax: pr.maxMs[2], secs: REST, win: REST_WIN } : null;
+    R.rest = pr ? { frames: fr, rested: pr.rested, why: pr.why, cageMs: pr.sumMs[2], cageMax: pr.maxMs[2], secs: REST, win: REST_WIN, asked, open: recsNow().filter(r => r.tearAsk != null).length,
+      loose: legR ? 1 : 0, looseHeld: legR && recsNow().indexOf(legR) >= 0 ? 1 : 0, looseOpen: legR && legR.tearAsk != null ? 1 : 0 } : null;
     R.t.rest = Date.now() - t2; }
   // (train 41, A0: THE SHEET - at the crash's end, every riding record's longest drawn live edge past 1.5 x its rest + 5 cm)
   R.sheet = W.FLYDIY_SKIN_LONGEST ? W.FLYDIY_SKIN_LONGEST() : null;
@@ -162,6 +175,9 @@ function judge(R, say) {
   if (!R.rest) bad('the break path\'s clock (FLYDIY_DMG_PROF) is not on the page');
   else {
     if (R.rest.why && R.rest.why.bind > 0) bad('THE WRECK AT REST RE-POSED FOR A PENDING BINDING: why.bind ' + R.rest.why.bind + ' of ' + R.rest.frames + ' frames (nothing under the inherited binding empties R.pending)');
+    if (!(R.rest.asked > 0)) bad('row 7 opened no tear sample: no record on the page (' + R.rest.asked + ')');
+    if (!(R.rest.loose > 0 && R.rest.looseHeld > 0)) bad('row 7 has no loose part: no gear leg with a record to take off (loose ' + R.rest.loose + ', its record still held ' + R.rest.looseHeld + ')');
+    if (R.rest.why && R.rest.why.tear > 0) bad('THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear ' + R.rest.why.tear + ' of ' + R.rest.frames + ' frames, ' + R.rest.open + ' of ' + R.rest.asked + ' samples still open (a loose part\'s goes with it: app.js brkCage)');
     if (!(R.rest.rested >= 0.5 * R.rest.frames)) bad('THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage\'s rest return ' + R.rest.rested + ' of ' + R.rest.frames + ' frames (wants half or more); why ' + JSON.stringify(R.rest.why));
   }
   // 4 errors
@@ -182,7 +198,12 @@ function parent() {
     const f2 = judge(R2, say);
     const red2 = f2.some(m => /RE-POSED FOR A PENDING BINDING|NOT DRAWN AS IT STANDS/.test(m));
     say('  ' + (red2 ? 'ok  ' : 'FAIL') + '  the fault turned row 6 red' + (f2.length ? ': ' + f2.join(' | ') : ''));
-    const red = red1 && red2;
+    say('DMGPAGEW selftest 3: a loose part keeping its open tear sample (FLYDIY_REST_LOOSEASK = true, as before) must turn row 7 red');
+    const R3 = runChild({ fault: 'looseask', secs, rest });
+    const f3 = judge(R3, say);
+    const red3 = !!(R3.rest && R3.rest.looseOpen) && f3.some(m => /FOR AN OPEN TEAR SAMPLE/.test(m)) && !f3.some(m => /no loose part/.test(m));
+    say('  ' + (red3 ? 'ok  ' : 'FAIL') + '  the fault turned row 7 red' + (f3.length ? ': ' + f3.join(' | ') : ''));
+    const red = red1 && red2 && red3;
     console.log('GATE DMGPAGEW-SELFTEST: ' + (red ? 'PASS' : 'FAIL'));
     process.exit(red ? 0 : 1);
   }

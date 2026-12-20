@@ -18,6 +18,11 @@
 //   8 THE ROCKS' RING ASKS THE GROUND UNDER ITS STONES ONLY (ROCK-GRID, 20 Dec; the 55 m/s pass at HOME left 254 of its cells waiting): the ring
 //     as it ships against every node asked (the dial everyNode), round six airfields of different ground - 8a every rock the same, value for value
 //     (shape, place, size, turn, lean, colour, fade draw); 8b at most 40 of a 64 m cell's 289 nodes asked, round each of them
+//   9 THE ROCKS ARE NOT STARVED (ROCK-SHARE, 20 Dec; the first pass after a load left 402 of their cells waiting): the rocks' ring alone flown over
+//     HOME, 20 s at 55 m/s and 62 m up, 30 frames a second, the frame's ledger already spent by the other rings on EVERY frame, on a clock of the
+//     gate's own (so many us a call: a cell costs 1 ms, three times what it costs in node; no machine's speed in it) - 9a no cell of it missing
+//     inside 300 m on any frame; 9b nothing planted on a frame that draws the sun map (one in three); 9c a frame's cost is the
+//     share (0.5 ms) and the cell it had started; 9d, 9e, 9f the same flight spoiled three ways (no share, no sun map's rule, four times the share) is seen
 // Usage: node --max-old-space-size=6144 tools/_rockmap_check.js. Exit 1 on a FAIL. Ends with: GATE ROCKMAP: PASS|FAIL. No --help.
 'use strict';
 const path = require('path');
@@ -124,6 +129,39 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
       RL.set(dials); RL.replant(); }
     ok(!!RL && !bad.length && total > 500, "8a THE ROCKS' RING, ITS GROUND ASKED UNDER THE STONES ONLY: every rock the one planted with every node asked, value for value, round six airfields", bad.length ? bad.join('; ') : total + ' rocks');
     ok(!!RL && rows.length === 6 && worst > 0 && worst <= 40 && control > 280, '8b ...and at most 40 nodes a cell asked round each (all of them: ' + control.toFixed(0) + ')', rows.join('; ')); }
+  // 9 - THE LIMITS COME FROM THE RULE, none from a run: SH the share asked of the rocks (0.5 ms a frame, A0's), CELL = 1 the clock's own unit
+  // (a cell's mean cost round HOME is made 1 ms). A frame may end the cell it had started when the share ran out, so ANY frame: SH + CELL. The sun map's
+  // frames plant nothing, two in three are left, so the MEAN: (SH + CELL) x 2/3. And a flight must have planted the cells that stand inside 300 m at
+  // its end: they lay past the ring's 800 m at its start (it flies 1100 m), so fewer than pi 300^2 / cell^2 planted = it measured nothing
+  { const RL = W.TREE_FILL.rockLayer ? W.TREE_FILL.rockLayer() : null, CRG = W.COVER_RING, a = strip('HOME'), cam = W.FLIGHT_PROBE.camera ? W.FLIGHT_PROBE.camera() : null, SR = W.SHADOW_RATE, clk = P.clock;
+    const SH = 0.5, CELL = 1, NEAR = 300, ANY = SH + CELL, MEAN = ANY * 2 / 3;
+    let R = null, calls = 0, need = 0; const why = !RL ? 'no rock layer' : !CRG.LEDGER ? 'no ledger to spend' : !a ? 'no HOME' : !cam ? 'no camera' : !SR ? 'no SHADOW_RATE' : !clk ? 'no clock' : '';
+    if (!why) { const dials = RL.get(), step0 = clk.step, due0 = SR.due, tl0 = W.document.timeline, pos0 = cam.position.clone(), V = 55, FM = 1000 / 30, N = 600, C9 = dials.cell, R9 = dials.reach, U = V * N * FM / 2000;
+      const dx = Math.cos(a.hdg), dz = Math.sin(a.hdg), y = Wd.terrainH(a.x, a.z) + 62; let t = clk.t + 60000, n = 0, due = false; need = Math.floor(Math.PI * NEAR * NEAR / (C9 * C9));
+      SR.due = () => due; W.document.timeline = { get currentTime() { return n; } };
+      // one frame: the eye there, the clock at its start, the ledger spent (or not), the rocks' update alone
+      const frame = (u, spent) => { n++; t += FM; clk.t = Math.max(clk.t, t); t = clk.t; due = n % 3 === 0; cam.position.set(a.x + dx * u, y, a.z + dz * u); CRG.LEDGER.at = n; CRG.LEDGER.spent = spent ? CRG.LEDGER_MS : 0; RL.update(); return RL.stat(); };
+      // a flight: the ring full at its start, then 600 frames; blind: the rings cannot see the sun map's cadence (sunMapFrame reads window's)
+      const fly = (shareMs, blind) => { RL.set({ shareMs }); RL.replant(); if (blind) W.SHADOW_RATE = undefined;
+        try { for (let i = 0; i < 4; i++) { clk.step = 1e-7; RL.plantNear(a.x - dx * U, y, a.z - dz * U, R9 + C9, 1e9); frame(-U, false); }
+          clk.step = CELL / Math.max(1, calls); let near = 0, worst = 0, onSun = 0, ms = 0, most = 0; const first = RL.stat();
+          for (let i = 0; i < N; i++) { const before = RL.stat(), st = frame(-U + V * i * FM / 1000, true), g = RL.gaps();
+            if (g.m && g.d !== null && g.d < NEAR) near++; worst = Math.max(worst, g.m); if (due && (st.nodes !== before.nodes || st.built !== before.built)) onSun++; ms += st.plantMs; most = Math.max(most, st.plantMs); }
+          const end = RL.stat(); return { near, worst, onSun, ms: ms / N, most, queued: end.queued, built: end.built - first.built, shared: (end.shared || 0) - (first.shared || 0) };
+        } finally { W.SHADOW_RATE = SR; } };
+      try { RL.set({ on: true, maxCells: 99999 }); RL.replant();
+        // what a cell costs on the gate's clock: the calls it makes, then the step that makes it CELL
+        clk.step = 1e-5; RL.plantNear(a.x, y, a.z, R9 + C9 * 2, 1e9); RL.replant(); const c0 = clk.t, b = RL.plantNear(a.x, y, a.z, 400, 1e9).built; calls = (clk.t - c0) / 1e-5 / Math.max(1, b);
+        R = { as: fly(dials.shareMs), none: fly(0), big: fly(SH * 4), blind: fly(dials.shareMs, true) };
+      } finally { SR.due = due0; if (tl0 === undefined) delete W.document.timeline; else W.document.timeline = tl0; clk.step = step0; cam.position.copy(pos0); CRG.LEDGER.at = null; CRG.LEDGER.spent = 0; RL.set(dials); RL.replant(); } }
+    const r = R && R.as, full = q => !!q && q.built >= need, A = q => full(q) && q.near === 0, B9 = q => full(q) && q.onSun === 0, C = q => full(q) && q.ms <= MEAN && q.most <= ANY;
+    const fA = q => q.near + ' of 600 frames with a cell missing inside 300 m, at most ' + q.worst + ' missing in all, ' + q.queued + ' waiting at the end, ' + q.built + ' planted', fC = q => 'mean ' + q.ms.toFixed(2) + ', most ' + q.most.toFixed(2) + ' ms';
+    ok(A(r), "9a THE ROCKS ARE NOT STARVED: 20 s at 55 m/s over HOME with the frame's ledger spent before their turn on every frame, no cell of theirs missing inside 300 m", r ? fA(r) + ' (at least ' + need + '), ' + r.shared + ' frames on the share, ' + calls.toFixed(0) + ' clock calls a cell' : why);
+    ok(B9(r), '9b ...and nothing planted on a frame that draws the sun map (one in three)', r ? r.onSun + ' of 200' : why);
+    ok(C(r), '9c ...for at most the share and the cell it had started: ' + ANY + ' ms on any frame, ' + MEAN.toFixed(2) + ' on the mean (a cell = 1 ms)', r ? fC(r) : why);
+    ok(!!R && R.none.near > 0, '9d THE SAME FLIGHT SPOILED IS SEEN: without the share rocks are missing inside 300 m', R ? fA(R.none) : why);
+    ok(!!R && R.blind.onSun > 0, "9e ...without the sun map's rule something is planted on its frames", R ? R.blind.onSun + ' of 200' : why);
+    ok(!!R && full(R.big) && !C(R.big), '9f ...with a share four times too big it costs more than 9c allows', R ? fC(R.big) : why); }
   const cerr2 = cerr.filter(x => !/sheet EMPTY/.test(x)); if (cerr2.length) console.log('page console: ' + cerr2.slice(0, 5).map(x => x.slice(0, 300)).join(' | '));
   const errs = P.errors.filter(x => !/sheet EMPTY/.test(x)); if (errs.length) console.log('page errors: ' + errs.slice(0, 3).join(' | '));
   console.log('GATE ROCKMAP: ' + (fails ? 'FAIL' : 'PASS'));

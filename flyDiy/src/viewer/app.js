@@ -224,6 +224,30 @@
       (typeof location !== 'undefined' && /[?&]keepframe=1(&|$)/.test(location.search || '')) ? { preserveDrawingBuffer: true } : {},
       RZ ? { reversedDepthBuffer: true } : { logarithmicDepthBuffer: true }));
   const TSL_ON = !!renderer.isWebGPURenderer;
+  // SOLID-FIRST (A0, 20 Dec 2026; the user: '30 FPS comfortable at home'): ORDER_NOTE's rule (render_world.js) for everything nobody gave an
+  // order. The trees, the cover and the aeroplane say renderOrder -1 (occluders before the ground); the houses, the hangars, the props, the
+  // stones and the runway's fixtures stood at the default 0, after it: every ground pixel behind them was shaded first (HOME looking north,
+  // 5120 x 1440: 38.8 -> 35.2 ms of GPU). An opaque thing at 0 that tests and writes the depth sorts with the occluders; what lies ON the
+  // ground (a polygon offset, no depth write, transparent) and whatever asked for an order of its own stay where they were. Inside a material
+  // the nearest first, by the distance to its sphere: three's z is the mesh's ORIGIN, which is the world's for every merged mesh.
+  // The depth test decides the picture, not the order: the same pixels. ?solidfirst=0 = before.
+  const SOLID_FIRST = !(typeof location !== 'undefined' && /[?&]solidfirst=0(&|$)/.test(location.search || ''));
+  const solidSort = (() => {
+    let eye = null, v = null;
+    const prep = s => {   // (a render item is pooled: read once a frame, per object)
+      const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
+      s.sfF = renderer.info.render.frame; s.sfO = o;
+      s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
+      if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
+    };
+    const sort = (s, t) => {
+      const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);
+      return s.groupOrder - t.groupOrder || s.sfK - t.sfK || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
+    };
+    sort.eye = p => { eye = p; };
+    return sort;
+  })();
+  if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
   if (typeof window !== 'undefined') { window.FLYDIY_TSL_ON = TSL_ON; window.FLYDIY_RENDERER = renderer; }   // the graphics menu's tone/exposure rows drive it
   // THE PERF LAB'S SWITCHES (PERF-LEAD, 22 Nov 2026). Each is OPT-IN by the URL and changes nothing without it: one
   // question each for a same-build A/B on the box (tools/perf/load_matrix.sh), not features.
@@ -443,6 +467,7 @@
   // fog wall; an island shows its whole geometry - the far mesh is the asset at
   // eps 4 - and the logarithmic depth buffer makes 100 km free
   const camera = new THREE.PerspectiveCamera(46, 1, 0.5, (typeof window !== 'undefined' && window.ISLAND_BOOT) ? 100000 : 7000);
+  solidSort.eye(camera.position); if (SOLID_FIRST && !TSL_ON && renderer.setOpaqueSort) renderer.setOpaqueSort(solidSort);   // SOLID-FIRST, above
   // G1370 (UI-LAYER): the eye is the ONE camera that sees the in-world helpers (ui_layer.js) - the mirror, the probes
   // and the bakers are born blind to them; photo mode (shotSet) takes the layer off again
   const UIL = (typeof UI_LAYER !== 'undefined') ? UI_LAYER : null;
@@ -6964,6 +6989,15 @@
     wsWreck(D, K, o);                                     // WING-STRUCTURE: the wing's inside, at its first broken member
     for (const s2 of model.wsRigs || []) groups.push([s2, null, s2.posAttr, s2.base, null, false]);
     for (let i = groups.length - 1; i >= 0; i--) if (groups[i][0].wreckGone) groups.splice(i, 1);   // (a part gone loose: DMG-D4b's debris)
+    // WRECK-REST (20 Dec): A TEAR SAMPLE NO FRAME WILL READ IS LET GO. The records are read group by group below; one whose part
+    // left the groups (wreckHide takes a loose part off its list) or that is not active is never visited, so its open sample was
+    // neither answered nor timed out, and the rest return above (no sample in flight) was never taken: the whole wreck posed
+    // again every frame, 44 ms each, for as long as it lay there (a Cessna in the trees off Plateau, nine parts).
+    // window.FLYDIY_REST_LOOSEASK = true: as before - GATE DMGPAGEW's selftest
+    if (window.FLYDIY_REST_LOOSEASK !== true && BRK.recs.some(R => R.tearAsk != null)) {
+      const read = new Set(); for (const g of groups) if (g[0].brkR && g[0].brkR.active) read.add(g[0].brkR);
+      for (const R of BRK.recs) if (R.tearAsk != null && !read.has(R)) { R.tearAsk = null; R.heldAsk = undefined; R.askState = null; }
+    }
     if (K.inhOn != null && K.inhOn !== inhOn) brkInhReset(groups);   // (?wallbind flipped: every record made again)
     K.inhOn = inhOn;
     // (train 41: the reach fix's A/B - window.FLYDIY_SKIN_REACHCOPIES = true judges FABRIC's held covering at the copy corners
