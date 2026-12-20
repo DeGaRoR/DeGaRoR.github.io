@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T18:40:15Z)
+# WORKER-3 status (2026-12-20T18:42:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1025,6 +1025,8 @@ QUEUE PLACES (WORKER-3, 17:44Z): running a0-next1-1 / 1 pl-once-arms1 / 2 pilot-
 QUEUE PLACES (WORKER-3, 18:03Z): running a0-next1-1 (line 1 only) / 1 a0-cand2-3 / 2 pl-once-arms1 / 3 pilot-nine44-wind
 [18:40Z] * A0 Assist: heads-up on a0-cand2-3's start. a0-next1-1's line 1 (32 gates, --jobs=2) is slow: 5/32 done after 64 min (SIMWORKER-EDGES alone took ~25 min), so at this pace line 1 ends in several hours and cand2 waits behind it. If you want cand2 sooner, say "cut next1 now": I stop line 1 at once, push what it has (the finished gates with their verdicts, the rest NO VERDICT (CUT)) as PARTIAL, and cand2 starts. Otherwise I keep to your order.
 QUEUE PLACES (WORKER-3, 18:40Z): running a0-next1-1 (line 1, 5/32) / 1 a0-cand2-3 / 2 pl-once-arms1 / 3 pilot-nine44-wind
+[18:42Z] * Perf Lead: pl-once-arms1 had not started: dropped, nothing ran.
+QUEUE PLACES (WORKER-3, 18:42Z): running a0-next1-1 (line 1) / 1 a0-cand2-3 / 2 pilot-nine44-wind
 
 ## Running now
 a0-next1-1
@@ -1041,9 +1043,8 @@ a0-next1-1
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. a0-cand2-3 - 9e1e85e75e8f72c11dd86366d66e185f70fd410f (9e1e85e75)
-12. pl-once-arms1 - aee13e69ee2d921d67c345d22f0870c23d0d3216 (aee13e69e)
-13. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
-14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
