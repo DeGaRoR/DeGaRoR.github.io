@@ -1,4 +1,4 @@
-job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -48,6 +48,10 @@ the gates' own lines:
      FAIL 10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)  (TypeError: Cannot read properties of null (reading 'traverseVisible')
      FAIL 10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had  (no second flight: TypeError: Cannot read properties of null (reading 'traverseVisible')
 
+== L08_derived_041: cd flyDiy && echo "## DERIVED list:41"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:41; echo "## exit $?" | start 2026-12-20T07:12:53Z | end 2026-12-20T07:29:33Z rc=0
+the gates' own lines:
+   GATE DERIVED: PASS
+
 == L03_again.txt:
    L03 once more alone: [] (killed for memory during the line: no)
 
@@ -57,6 +61,12 @@ the gates' own lines:
    -rw-r--r-- 1 root root 28155 Dec 20 02:39 /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js
    ed54eda778b673b7460b147b0e54838dca6389aa  /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js
    40650531d46eb42cd894d000f7b0ea2b46b9c413  /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_lift_probe.js
+   deleted 2026-12-20T07:12:53Z, before the DERIVED lines: ls: cannot access '/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js': No such file or directory ls: cannot access '/tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_lift_probe.js': No such file or directory 
+    M flyDiy/dev.html
+    M flyDiy/index.html
+    M flyDiy/sw.js
+    M flyDiy/version.json
+   ?? flyDiy/tools/run_gates_long.js
 
 == L04_mist (no GATE line): _mist_default_check.js then _mist_scope_check.js, their error or last line and exit codes:
    5:AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
@@ -78,6 +88,9 @@ the gates' own lines:
    'sky / clouds / composite under': named on 0 line(s) of the log
    'sky / clouds / composite over': named on 0 line(s) of the log
    'terrain / rock map / map': named on 0 line(s) of the log
+
+== DERIVED: 1 of 42 aeroplanes run; per aeroplane: its exit and its GATE line
+   DERIVED list:41 | GATE DERIVED: PASS | exit 0
 
 ==== L01_build ====
 (no gate sections: probe output, see the log)
@@ -106,5 +119,8 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== L07_main ====
+(no gate sections: probe output, see the log)
+
+==== L08_derived_041 ====
 (no gate sections: probe output, see the log)
 
