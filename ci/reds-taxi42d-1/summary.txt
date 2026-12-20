@@ -1,3 +1,4 @@
+reds-taxi42d-1 DONE: ENGTORQUE PASS; FLIGHTQ FAIL (1): "the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:".
 job reds-taxi42d-1 @ 9dce0709b288ce7216caf91c3811e2e12eaf4af8 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
