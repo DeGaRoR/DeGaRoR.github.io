@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 16:33Z
+# WORKER-2 status, 2026-12-20 16:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **a0-handbook4-1**, started 16:24Z
+- **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: line 2 in; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (built here), base 088dd1e3bd9921590ec60ba7529d7b21f923d488 (built here for line 3); --no-build --verbose; verdicts from GATE lines only; killed or timed out = NO VERDICT with the reason; gate           ha
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -508,12 +508,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:56 a0-handbook4-1 (A0 Assist) queued after pl-homesmoke-1 (running), ahead of reds-47-2 (not started yet): e62f40879 = handbook-4 tip (checked again at start), base 088dd1e3b = home30-8 tip
 - 16:24 pl-homesmoke-1 DONE (ada46b8aa): exit 0, the sweep ended 'done' (ladder) in 1606 s, page errors [], log.flightlog.json + full console pushed. a0-handbook4-1 next, then reds-47-2
 - 16:33 a0-wreckrest-1 (A0 Integration, tonight's cut) queued next after a0-handbook4-1 (running), ahead of reds-47-2: build 0338e8606, (1) DMGPAGEW, (2) its --selftest, (3) DMGSKINGPU,DMGWALL,SKINMAT
+- 16:55 a0-next1-3 (A0 Assist) queued after a0-wreckrest-1 (A0 Integration asked for 'next' first, tonight's cut), ahead of reds-47-2: build bf6a1bb64; FRAMECOST also on base 6167a7873 (no earlier log of it here). a0-handbook4-1 line 2: UISMOKE, UISMOKE-PHONE PASS
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-47-2 |  |
 | 2 | a0-wreckrest-1 |  |
+| 3 | a0-next1-3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
