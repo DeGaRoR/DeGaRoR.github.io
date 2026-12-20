@@ -5,3 +5,9 @@ end 2026-12-20T21:40:19Z rc=0
 
 HEAD checked
 
+################ L00b_long ################
+start 2026-12-20T21:40:21Z
+cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c35lines/long.sh
+end 2026-12-20T21:40:21Z rc=0
+
+

@@ -1,4 +1,4 @@
-job a0-cand3-5 @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-cand3-5 @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,9 +8,16 @@ a0-cand3-5 PARTIAL (pushed after every line). RC fcc24a5eba02551db751006e5fe9c87
 the gates' own lines:
       NONE
 
+== L00b_long: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c35lines/long.sh | start 2026-12-20T21:40:21Z | end 2026-12-20T21:40:21Z rc=0
+the gates' own lines:
+      NONE
+
 == head.txt:
    HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (L00_head, 2026-12-20T21:40:19Z)
 
 ==== L00_head ====
+(no gate sections: probe output, see the log)
+
+==== L00b_long ====
 (no gate sections: probe output, see the log)
 
