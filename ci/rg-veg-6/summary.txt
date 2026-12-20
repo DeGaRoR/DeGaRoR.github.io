@@ -1,8 +1,11 @@
-job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job rg-veg-6 @ 9ed90ba306b52711479331495113f2084c226414 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-rg-veg-6 PARTIAL (pushed after each batch, COVER first, as asked). ref 9ed90ba306b52711479331495113f2084c226414. build: node flyDiy/tools/build.js run first (not committed); then the job's cmd in batches, each: node flyDiy/tools/run_gates.js --only=<batch> --jobs=2 --verbose (--verbose added for each gate's whole log; no --no-build in the job's cmd, so run_gates builds again itself; nothing committed). FRAMECOST runs alone. A gate killed for memory or with no GATE line runs once more alone (--jobs=1).
+rg-veg-6 DONE: 7 gates, 5 PASS (COVERBLOCKS, COVERGROW, LAWN, FADES, WALKSKIP), 2 FAIL (COVER 1 row, FRAMECOST 16 rows), 0 NO VERDICT. No process killed for memory; none ran again alone.
+ref 9ed90ba306b52711479331495113f2084c226414. Batches (pushed after each, COVER first): COVER | COVERBLOCKS,COVERGROW,LAWN,FADES,WALKSKIP | FRAMECOST alone; each: node flyDiy/tools/run_gates.js --only=<batch> --jobs=2 --verbose (--verbose added; no --no-build, so each batch built the tree itself; nothing committed).
+COVER: FAIL (1), the same 21d row as rg-veg-5, word for word (below).
+FRAMECOST: FAIL (16). All 16 rows are red on master's table too (87f68efbb, a0-water-1 b2 on this machine), the same check names; none only here, none only on master. The two rows that were red only in rg-veg-3 are not red here: boot/rollout:landing/three.updateMatrixWorld reads cub 1844 -> 10658 (rg-veg-3: 11105) and cessna 2425 -> 11365 (rg-veg-3: 11812), both marked ALLOW in the table (lines 249 and 449 of b3_framecost.log).
 build: the separate first build step FAILED (exit 1, MODULE_NOT_FOUND, at 03:33:16Z): my fault, it ran while the worktree was still being checked out. Each gate batch's own build (the job's cmd has no --no-build) builds the whole tree before its gates: build bdcf03b06168, 495 named inputs, syntax OK (head of b1_cover.log). Tree checked afterwards: HEAD 9ed90ba30, only the built files changed; nothing committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:33:16Z | end 2026-12-20T03:33:16Z rc=0
