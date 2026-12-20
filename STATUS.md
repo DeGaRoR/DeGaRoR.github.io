@@ -1,6 +1,6 @@
-2026-12-20T07:13:09Z
-RUNNING: a0-cand1-5 since 07:3xZ again (DERIVED 1 of 42: list:41; L07 LINKFRAME borrowed main: 11 rows, 8 failed, pushed)
-QUEUE PLACES: 1 a0-cand1-5 / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-nine-gates (ref 036d044e4) / 5 pilot-nine-master / 6 ws365-4 / 7 points36-2. A rocks & ground job still goes first, between aeroplanes.
+2026-12-20T07:24:24Z
+RUNNING: a0-cand1-5 since 07:3xZ again (DERIVED 1 of 42: list:41)
+QUEUE PLACES: 1 a0-cand1-5 DERIVED list:41 / 2 engunits-e2-4 (new, at the next aeroplane boundary: engines are A0 Integration's priority) / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between aeroplanes.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
