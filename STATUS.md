@@ -1,6 +1,6 @@
-2026-12-20T10:37:40Z
+2026-12-20T10:49:28Z
 RUNNING: a0-c8-3 (2801b2dd6) since 10:23Z: CABINFAR run 1 FAIL (1, C8 cessna), run 2 of 2 running
-QUEUE PLACES: 1 a0-c8-3 / 2 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26; list:2 PASS) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2 / 8 livery-10-ten-2 (c8bc155f9, arrival order)
+QUEUE PLACES: 1 a0-c8-3 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground: ROCKMAP, COVER, FRAMECOST, then 7 more; reds again on base 3a90d3e17) / 3 a0-cand1-5 L08 rest (list:11 22 4 85 23 6 13 26) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates + pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 livery-10-ten-2 (c8bc155f9, arrival order)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
