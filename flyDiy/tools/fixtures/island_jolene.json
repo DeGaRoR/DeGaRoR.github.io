@@ -17169,7 +17169,9 @@
     "look": "gravel",
     "band": 12,
     "pav": {
-     "wet": 0
+     "wet": 0,
+     "stoneW": 25,
+     "stoneThin": 2
     },
     "crossfall": 0,
     "disp": [
@@ -17234,7 +17236,9 @@
     "band": 40,
     "pav": {
      "rubberK": 0,
-     "laneW": 6.1
+     "laneW": 6.1,
+     "stoneW": 25,
+     "stoneThin": 2
     },
     "crossfall": 0,
     "disp": [

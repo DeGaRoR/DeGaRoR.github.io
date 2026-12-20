@@ -983,7 +983,9 @@ console.log('15. THE BORDER STONES, THEIR OWN WIDTH (WS-389) - a strip with its 
   // (c) the page hands it stoneW, or the band without one
   const J = PG.unwrap(require('./fixtures/island_jolene.json')).rec, who = J.layers.runways.filter(r => r.pav && (r.pav.stoneThin !== undefined || r.pav.stoneW !== undefined)).map(r => r.id);
   const w2 = J.layers.runways.find(r => r.id === 'w2'), RS2 = P.resolve(w2, J, PG.RUNWAY_LOOKS[w2.look]);
-  verdict(who.join() === 'w2' && w2.band === 1.5 && RS2.recipe.stoneW === 25 && RS2.recipe.stoneThin === 2 && P.RECIPE.stoneW === 0 && P.RECIPE.stoneThin === 0, 'only 02/20 carries them (' + who.join(', ') + ': band ' + w2.band + ' m, stones to ' + RS2.recipe.stoneW + ' m, stoneThin ' + RS2.recipe.stoneThin + '); every other strip resolves them to 0');
+  // (13/31 and 02R/20L since: the user 20 Dec, the same fall-off there)
+  const same = ['HOME', 'xw_rough'].every(id => { const r = J.layers.runways.find(q => q.id === id), R = P.resolve(r, J, PG.RUNWAY_LOOKS[r.look]).recipe; return R.stoneW === 25 && R.stoneThin === 2; });
+  verdict(who.slice().sort().join() === 'HOME,w2,xw_rough' && same && w2.band === 1.5 && RS2.recipe.stoneW === 25 && RS2.recipe.stoneThin === 2 && P.RECIPE.stoneW === 0 && P.RECIPE.stoneThin === 0, 'only 02/20, 13/31 and 02R/20L carry them (' + who.join(', ') + '; 02/20: band ' + w2.band + ' m, stones to ' + RS2.recipe.stoneW + ' m, stoneThin ' + RS2.recipe.stoneThin + '); every other strip resolves them to 0');
   const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8'), head = 'const standRocks = (field, o, keep) => {', i0 = rw.indexOf(head), i1 = rw.indexOf('const mtx = new THREE.Matrix4()', i0);
   const len = 1800, wid = 15, plant = (band, thin) => new Function('field', 'o', 'world', 'STRIP_MICRO', 'rockPartsOf', 'waterDrawY', rw.slice(i0 + head.length, i1) + '\nreturn rows;')(
     { at: (x, z) => ({ dEdge: -Math.hypot(Math.max(-x, x - len, 0), Math.max(Math.abs(z) - wid / 2, 0)) || 1 }) }, { id: 'T', seed: 37, len, wid, band, thin, toWorld: (u, v) => [u, v] }, { terrainH: () => 0 }, undefined, () => ({ length: 19 }), () => null);

@@ -240,8 +240,9 @@ LANE_C = P((LANE_U0 + LANE_U1) / 2, LANE_V)
 # after two passes), then held. Its falloff 6 m stops 2.25 m short of the band's centreline (10 m moved the band too)
 LANE_PROFILE = [[0, -1.085], [0.25, -0.936], [0.5, -0.804], [0.75, -0.699], [1, -0.615]]
 RUNWAYS = [{'id': PREFIX + 'rough', 'name': 'Jolene AFB 02R/20L', 'c': list(LANE_C), 'hdg': HDG, 'len': LANE_U1 - LANE_U0, 'wid': LANE_W,
-            'surface': 6, 'look': 'gravel', 'band': 12, 'pav': {'wet': 0}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
+            'surface': 6, 'look': 'gravel', 'band': 12, 'pav': {'wet': 0, 'stoneW': 25, 'stoneThin': 2}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
             'falloff': 6, 'site': None, 'pattern': None, 'profile': LANE_PROFILE, 'approach': 1,
+            # stoneW 25, stoneThin 2: its border stones as 02/20's (the user, 20 Dec: the same fall-off, if it costs no frame rate)
             # band 12 (grass to 12 m off its edge, was 1.5) and approach 1 (landed over end 1): the user's AFB (39) save, 12 Dec
             'clear': {'side': 3, 'beyond': 10, 'taper': 0, 'bushes': True},
             # unmaintained: no windsock on its mast (the user's toppled one), no tie-down spots (the fleet's cook put them on the
