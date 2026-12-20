@@ -1,5 +1,5 @@
-2026-12-20T13:26:41Z
-RUNNING: a0-small3-2 (312990b1d) since 13:26Z: GARAGEBUGS on b, then ROUNDTRIP, FRAMECOST, CABINFAR
+2026-12-20T13:27:11Z
+RUNNING: a0-small3-2 (312990b1d) since 13:26Z: GARAGEBUGS PASS on b; ROUNDTRIP, FRAMECOST, CABINFAR (j1) running since 13:27Z
 QUEUE PLACES: 1 a0-small3-2 / 2 reds-taxi42d-1 / 3 pilot-nine-gates + pilot-nine-master / 4 ws365-4 / 5 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
