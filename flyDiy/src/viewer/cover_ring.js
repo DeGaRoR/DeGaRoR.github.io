@@ -275,11 +275,13 @@ var COVER_RING = (() => {
   // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
   // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
   // of rung puts them back
+  // GRASS-130 (20 Dec, the user at Plateau: "In this big open space, the grass disappears real quick"): the full rung's grass whole to 40 m and gone at 130
+  // (was 15 / 100); its taper, its height fade, its tufts and the lean rung as they were
   const ROCKS_AS = { reach: 300, near: 100, cell: 32, maxCells: 1000, aglFull: 200, aglOff: 450, aglPre: 520 };
   const DENSITY = {
     full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
             rocks: { reach: 800, near: 200, cell: 64, maxCells: 3000, aglFull: 536, aglOff: 1064, aglPre: 1144 }, wideSparse: 0.5,
-            field: { off: false, near: 15, reach: 100, taper: 0, aglFull: 27, aglOff: 100, aglPre: 160, tufts: Math.round(70 * CUT.grass), plainGreen: 0 } },
+            field: { off: false, near: 40, reach: 130, taper: 0, aglFull: 27, aglOff: 100, aglPre: 160, tufts: Math.round(70 * CUT.grass), plainGreen: 0 } },
     lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
             rocks: ROCKS_AS,
             field: { off: false, near: 8, reach: 50, taper: 1, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
