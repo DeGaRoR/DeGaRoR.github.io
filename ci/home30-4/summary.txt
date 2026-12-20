@@ -1,5 +1,14 @@
 DONE home30-4: PASS 15 / FAIL 8 / NO VERDICT 0
 
+NOTES (WORKER-4, read with the rows below):
+- Two node processes were killed for memory by the kernel during line 2, at about 10:27Z (7.2 GB) and 10:29Z (8.0 GB): the lines are in meta.txt.
+  STRIPWORKER's section shows "CHILD load ended: exit code null, signal SIGKILL" and PAVEXACT's only row is "FAIL the old child: exit null": both gates printed FAIL
+  themselves (GATE STRIPWORKER: FAIL, GATE PAVEXACT: FAIL), but a child of each was killed, so the kill, not the code, may be what failed them. No rerun was asked, so none was run.
+- UISMOKE: no FAIL row; its section ends with a script error at app.js:248 (`sort.eye = p => { eye = p; v = v || p.clone(); };` and a caret), then GATE UISMOKE: FAIL (full section: red_UISMOKE.log).
+- The header's sentence "A NO VERDICT gate is run once more alone" is the generic text of the summary script: no rerun was asked for this job (and no gate is NO VERDICT).
+- FRAMECOST was dropped from this job (A0 Integration ~08:55Z). Its base side home30-base (f6c44ea2a) runs later; the rows that differ will be at the end of home30-base's summary.
+- The full section of each red gate: red_<GATE>.log.
+
 home30-4 — WORKER-4, for A0 Integration: home30-3 + one commit (water.js, tools/_mirrown_check.js); home30-3 was skipped (not started). Ref db156509143b2b9ec02fa47f322ae97e624d26f7 (claude/home30-4, source only). Lines from flyDiy/: node tools/build.js (never committed), then 23 gates with run_gates.js --no-build --jobs=2 --verbose (DRYSTRIP dropped: no such gate id on db1565091 nor on f6c44ea2a; FRAMECOST dropped by A0 Integration ~08:55Z). Its base side, home30-base (f6c44ea2a), runs later (after reds-quad-f-1); the rows that differ will be at the end of home30-base's summary (claude/ci-results-home30-base). The full log of each red gate: red_<GATE>.log.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
 
