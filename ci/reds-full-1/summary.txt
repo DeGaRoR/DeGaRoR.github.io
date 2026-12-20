@@ -49,6 +49,8 @@ LINE 22/26 start 23:28:18, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 22 exit 1, 1505 s | 1 GATE lines
 LINE 23/26 start 23:53:26, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
 LINE 23 exit 0, 272 s | 1 GATE lines
+LINE 24/26 start 23:58:00, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+LINE 24 exit 1, 911 s | 3 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -216,8 +218,9 @@ LINE 23 exit 0, 272 s | 1 GATE lines
   BOOTLIFT         FAIL       line 22: GATE BOOTLIFT: FAIL (1)
         FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
   WALKSKIP         PASS       line 23: GATE WALKSKIP: PASS
-  TOW              NOT RUN YET (line 24)
+  TOW              FAIL       line 24: GATE TOW: FAIL (3 GATE lines, one per shard)
+        FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
   RWYTREES         NOT RUN YET (line 25)
   DERIVED          NOT RUN YET (line 26)
 
-SO FAR: PASS 109 / FAIL 13 / NO VERDICT 1 (DERIVED counted per aeroplane)
+SO FAR: PASS 109 / FAIL 14 / NO VERDICT 1 (DERIVED counted per aeroplane)
