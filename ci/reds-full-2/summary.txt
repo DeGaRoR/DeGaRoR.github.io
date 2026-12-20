@@ -1,4 +1,4 @@
-reds-full-2: line 22/25 in 00:30:58
+reds-full-2: line 23/25 in 01:20:05
 reds-full-2 (A0 REDS, ordered by A0 Integration): ref 94d5db388f0903444d27ce38606f0e5b553de885 (after hotfix 203, built, no build); list reds-full-2.txt from claude/reds-full-jobs 23ea34883, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -124,7 +124,7 @@ L19 STRIPWORKER      FAIL
 L20 SIMWORKER-PAGE   PASS
 L21 SIMWORKER-PLACE  PASS
 L22 CLOUDSOFT        PASS
-L23 TREESHEETS       not run yet
+L23 TREESHEETS       PASS
 L24 PILOTPAGE        not run yet
 L25 DERIVED list:12  NO VERDICT (not run yet)
 L25 DERIVED list:106 NO VERDICT (not run yet)
@@ -269,5 +269,6 @@ L25 DERIVED list:54  NO VERDICT (not run yet)
 == L20.log: ===== LINE 20/25 2026-12-19T23:27:46Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE -> ===== EXIT 0 2026-12-19T23:51:48Z
 == L21.log: ===== LINE 21/25 2026-12-19T23:51:51Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE -> ===== EXIT 0 2026-12-20T00:11:59Z
 == L22.log: ===== LINE 22/25 2026-12-20T00:12:02Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT -> ===== EXIT 0 2026-12-20T00:30:58Z
+== L23.log: ===== LINE 23/25 2026-12-20T00:31:01Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS -> ===== EXIT 0 2026-12-20T01:20:05Z
 
-counts so far: PASS 97 / FAIL 20 / NO VERDICT 2 / OTHER 2
+counts so far: PASS 98 / FAIL 20 / NO VERDICT 2 / OTHER 2
