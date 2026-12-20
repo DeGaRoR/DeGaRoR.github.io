@@ -5,7 +5,8 @@
 //   --time    (the card only) the 30 lock off, rounds of on / off (the order turned each round) and once a round the pavement plain white (PAVTEST t3u:
 //             what its whole program costs there); the card's time by the flight log (?recgpu=pass), read by the script's own table
 //   node tools/perf/strip_pair.js --out <dir> [--cut once] [--strips w15,w7,HOME] [--size 5120x1440] [--q gfx=gamer] [--time] [--rounds 4] [--secs 3] [--soft] [--cap 1500]
-//        [--arms]  (with --time: what each part of the program costs - the sets, the passes, the relief, the small noises - taken out one at a time by a
+//        [--views low,orbit,edge]  (default: all; 'apron' is HOME's alone: round the stand)
+//        [--arms]  (on the orbit views; with --time: what each part of the program costs - the sets, the passes, the relief, the small noises - taken out one at a time by a
 //                  uniform of this rig's own; pictures of another strip, never a candidate)
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
@@ -36,7 +37,8 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
   for (const id of ${JSON.stringify(opt('strips', 'w15,w7,HOME').split(','))}) { const B = w.aerodromes.find(a => a.id === id); if (!B) { out.push({ n: id, miss: 1 }); continue; } const c = Math.cos(B.hdg), s = Math.sin(B.hdg), L = B.len / 2;
     const P = (u, v) => [B.x + c * u - s * v, B.z + s * u + c * v], at = P(-L + 60, 0); const look = (n, a, up, b, tup) => { const ey = H(...a) + up, dx = b[0] - a[0], dz = b[1] - a[1]; out.push({ n: id + '_' + n, id, at: [at[0], H(...at) + 2, at[1]], hdg: B.hdg, e: [a[0], ey, a[1], Math.atan2(dx, -dz), Math.atan2(H(...b) + tup - ey, Math.hypot(dx, dz))] }); };
     look('low', P(-L + 40, 0), 2, P(50, 0), 0); look('orbit', P(-L + 52, 14), 4, P(-L + 66, 0), 1); look('orbit2', P(-L + 120, -10), 6, P(-L + 60, 2), 1); look('down', P(-L + 80, 0), 12, P(-L + 92, 1), 0); look('edge', P(0, B.wid / 2 + 5), 1.8, P(18, 0), 0); look('final', P(-L - 250, 0), 30, P(-L + 60, 0), 0); }
-  return out; })()`;
+  { const g = FLIGHT_PROBE.sim().cgPos(), B = w.aerodromes.find(a => a.id === 'HOME'); if (B && window.__STAND === undefined) window.__STAND = [g[0], g[2]]; const q = window.__STAND; if (q && out.some(p => p.id === 'HOME')) { const a = [q[0] - 14, q[1] - 6], b = [q[0] + 20, q[1] + 10], ey = H(...a) + 3, dx = b[0] - a[0], dz = b[1] - a[1]; out.push({ n: 'HOME_apron', id: 'HOME apron', at: [q[0], H(...q) + 2, q[1]], hdg: 0, e: [a[0], ey, a[1], Math.atan2(dx, -dz), Math.atan2(H(...b) - ey, Math.hypot(dx, dz))] }); } }
+  const V = ${JSON.stringify(opt('views', '').split(',').filter(Boolean))}; return V.length ? out.filter(p => p.miss || V.includes(p.n.replace(/^.*_/, ''))) : out; })()`;
 (async () => {
   let code = 0, rig = null; const SET = v => `(() => { PAV_CUTS.${CUT}.set(${v}); return PAV_CUTS.${CUT}.stats; })()`, ev = (ph, c) => rig.J(`(() => { FLIGHT_REC.event('absweep', null, ${JSON.stringify(JSON.stringify({ phase: ph, cond: c }))}); return 1; })()`);
   try {
@@ -55,7 +57,7 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
       fs.writeFileSync(path.join(OUT, p.n + '_on.png'), G.on); fs.writeFileSync(path.join(OUT, p.n + '_off.png'), G.off);
       log(p.n, 'on/off', JSON.stringify(cmp(G.on, G.off)), '| on/on again', JSON.stringify(cmp(G.on, G.on2)));
       if (TIME) { const one = async (c, s) => { await sleep(700); await ev('start', p.n + ' | ' + c); await sleep(s * 1000); await ev('end', p.n + ' | ' + c); };
-        for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (r < 2) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
+        for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (r < 2 && /_orbit$/.test(p.n)) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
           if (r < 2) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } } }
     }
     if (TIME) { const txt = await rig.J("(FLIGHT_REC.rec && FLIGHT_REC.rec.logParts ? FLIGHT_REC.rec.logParts().join('') : '')"); fs.writeFileSync(path.join(OUT, 'strip_pair.flightlog.json'), txt);
