@@ -14,6 +14,7 @@ LINE 06/26 start 18:09:12, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 06 exit 0, 233 s | 14 GATE lines
 LINE 07/26 start 18:13:08, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,HEADING,MATLIB,TUTORWALK,MUDLADDER,GEOPARITY,IMPHOLD,WEARPRICE,BUGBATCH,ROUGHWHEEL,HONESTY,HYDROTRIM,DMGNOSEOVER,NACELLE
 LINE 07 exit 0, 427 s | 14 GATE lines
+LINE 08/26 start 18:20:18, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHYSPAGES,SLOPE,PETRELTRIM,VILLAGE,INPUT,SEAPLANE,NEWPLANE-BUILDS,PILLAR,DMGWRECK,HANDLE,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -86,20 +87,20 @@ LINE 07 exit 0, 427 s | 14 GATE lines
   HYDROTRIM        PASS       line 07: GATE HYDROTRIM: PASS
   DMGNOSEOVER      PASS       line 07: GATE DMGNOSEOVER: PASS
   NACELLE          PASS       line 07: GATE NACELLE: PASS
-  PHYSPAGES        NOT RUN YET (line 08)
-  SLOPE            NOT RUN YET (line 08)
-  PETRELTRIM       NOT RUN YET (line 08)
-  VILLAGE          NOT RUN YET (line 08)
-  INPUT            NOT RUN YET (line 08)
-  SEAPLANE         NOT RUN YET (line 08)
-  NEWPLANE-BUILDS  NOT RUN YET (line 08)
-  PILLAR           NOT RUN YET (line 08)
-  DMGWRECK         NOT RUN YET (line 08)
-  HANDLE           NOT RUN YET (line 08)
-  DRIVE-TRIP       NOT RUN YET (line 08)
-  GE               NOT RUN YET (line 08)
-  UISMOKE-PHONEFLY NOT RUN YET (line 08)
-  UISMOKE          NOT RUN YET (line 08)
+  PHYSPAGES        RUNNING    (line 08)
+  SLOPE            RUNNING    (line 08)
+  PETRELTRIM       RUNNING    (line 08)
+  VILLAGE          RUNNING    (line 08)
+  INPUT            RUNNING    (line 08)
+  SEAPLANE         RUNNING    (line 08)
+  NEWPLANE-BUILDS  RUNNING    (line 08)
+  PILLAR           RUNNING    (line 08)
+  DMGWRECK         RUNNING    (line 08)
+  HANDLE           RUNNING    (line 08)
+  DRIVE-TRIP       RUNNING    (line 08)
+  GE               RUNNING    (line 08)
+  UISMOKE-PHONEFLY RUNNING    (line 08)
+  UISMOKE          RUNNING    (line 08)
   BEAMSIMD         NOT RUN YET (line 09)
   DMGHULL          NOT RUN YET (line 09)
   LIGHTWING        NOT RUN YET (line 09)
