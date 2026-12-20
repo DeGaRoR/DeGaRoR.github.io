@@ -1,4 +1,4 @@
-job pl-memfc-1 @ 09372b147584e6908189b81fce559754c56e5c85 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job pl-memfc-1 @ 09372b147584e6908189b81fce559754c56e5c85 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -25,6 +25,57 @@ the gates' own lines:
      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
      FAIL mats: src/viewer/render_field.js has 3 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+
+== branch: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST,ASSETS; echo "run_gates exit $?" | start 2026-12-20T15:39:20Z | end 2026-12-20T15:44:27Z rc=0
+the gates' own lines:
+   GATE FRAMECOST: FAIL (16)
+   GATE ASSETS: FAIL
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+     FAIL mats: src/viewer/render_field.js has 3 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+
+==== branch ====
+FRAMECOST      FAIL   ((exit code 1))
+ASSETS         FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 2, NO VERDICT 0, SKIP 0, total 2
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
+
+---- ASSETS (FAIL): every line with FAIL, word for word ----
+  FAIL mats: src/viewer/render_field.js has 3 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+GATE ASSETS: FAIL
 
 ==== master ====
 FRAMECOST      FAIL   ((exit code 1))
