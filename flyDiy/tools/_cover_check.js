@@ -367,6 +367,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
   } catch (e) { ok(false, '8o GRASS-TRIO runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
   try { Fd = fieldRing(); } catch (e) { ok(false, '8 the field plants', (e && e.message || String(e)).slice(0, 200)); }
+  if (Fd) { Fd.CR.set({ mownK: 0.1 }); Fd.CR.replant(); let k = 0; do { Fd.CR.update(); k++; } while ((Fd.CR.stat().pending || Fd.CR.stat().queued || Fd.CR.stat().tierUp) && k < 5000); Fd.CR.update(); }   // (8b reads the cut grass: a tenth of it asked for - the default plants none since 20 Dec, 8m)
   if (Fd) {
     const meshes = []; Fd.CR.root.traverse(o => { if (o.isInstancedMesh) meshes.push(o); });
     const geos = [...new Set(meshes.map(m => m.geometry.index))];

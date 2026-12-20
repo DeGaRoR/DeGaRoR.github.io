@@ -3250,7 +3250,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // was the order the materials were made in - the ground's first. Every ground pixel was shaded (the splat,
     // the stack, the cascades) and then painted over by the trees, cards, tufts and the aeroplane in front of
     // it. The occluders now say renderOrder -1 (impostors, rungs, the cover ring, the stand cards, the craft),
-    // the ground -0.4 .. -0.1 nearest first (the fine tiles, the premises patch, this ring, the far terrain) -
+    // the ground -0.4 .. -0.1 nearest first (the premises patch - over the fine tiles, PATCH-FIRST - the fine tiles, this ring, the far terrain) -
     // all before anything left at 0 (the roads, the decals, whatever lies ON the ground), as it was.
     ground.renderOrder = -0.2;
     ground.receiveShadow = true;

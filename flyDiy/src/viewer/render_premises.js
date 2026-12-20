@@ -778,6 +778,11 @@ function make(THREE, scene, world, rec0, opts) {
   // GTX 660 taxi paid ~6 ms a million triangles and the patch was the taxi's largest owner (780 k of 4.1 M at tolPx 1)
   // (G3088) the far merges: the blocks' coarsest levels kept by block key (src), the super-cells' merged meshes (cells);
   // ?patchfar=0 the blocks alone, as before
+  // PATCH-FIRST (the user, 20 Dec: '30 FPS comfortable at home'): THE PATCH BEFORE THE FINE TILES IT LIES ON. Both cover the same ground - at HOME
+  // 52 % of the screen - and the tiles were drawn first (-0.4, then the patch at -0.3): every near ground pixel was shaded whole twice, the first time
+  // to be painted over. First, the patch's depth turns the tiles' pixels away before they are shaded: 3.0-4.6 ms at 5120 x 1440 on a 3080 (the strip,
+  // the hangar, east, the stand), the same picture (the depth test settles who shows, not the order). ?patchfirst=0: -0.3, as before
+  const PATCH_ORDER = typeof location !== 'undefined' && /[?&]patchfirst=0(&|$)/.test(location.search || '') ? -0.3 : -0.42;
   const FAR = { on: !(typeof location !== 'undefined' && /[?&]patchfar=0(&|$)/.test(location.search || '')), src: new Map(), cells: new Map(), group: null, n: 0 };
   const PL = { res: [2, 4, 8, 16], block: 8, focal: 1160, minQuads: 25, skirt: [0.5, 1, 2, 3],
                tolPx: (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function' && window.GFX.budget().patchTolPx > 1) ? window.GFX.budget().patchTolPx : 1 };
@@ -1204,7 +1209,7 @@ function make(THREE, scene, world, rec0, opts) {
         const mesh = new THREE.Mesh(g, matOwn(B.k));
         // (G3088) the coarsest level's arrays, kept for its super-cell's far merge (before the upload releases them)
         if (FAR.on && L === PL.res.length - 1) FAR.src.set(bk, { k: B.k, mat: mesh.material, pos: pos.subarray(0, v * 3), nrm: nrm.subarray(0, v * 3), uv: uv.subarray(0, v * 2), pav: pav ? pav.subarray(0, v) : null, idx: idx.slice(), lp: [cx, lod.position.y, cz], d });
-        mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = -0.3;   // the ground, after the occluders (render_world.js ORDER_NOTE)
+        mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER;   // the ground, after the occluders (render_world.js ORDER_NOTE)
         mesh.matrixAutoUpdate = false;
         lod.addLevel(mesh, d);
         if (L === 0) tris0 += idx.length / 3;
@@ -1264,7 +1269,7 @@ function make(THREE, scene, world, rec0, opts) {
       g.setIndex(new THREE.BufferAttribute(A.idx, 1)); g.computeBoundingSphere();
       if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(g, true);
       const mesh = new THREE.Mesh(g, mem[0][1].mat);
-      mesh.receiveShadow = true; mesh.name = 'premises:patchfar'; mesh.renderOrder = -0.3; mesh.visible = false;
+      mesh.receiveShadow = true; mesh.name = 'premises:patchfar'; mesh.renderOrder = PATCH_ORDER; mesh.visible = false;
       mesh.position.set(origin[0], origin[1], origin[2]); mesh.updateMatrix(); mesh.matrixAutoUpdate = false;
       FAR.group.add(mesh); THREE.Object3D.prototype.updateMatrixWorld.call(mesh, true); mesh.matrixWorldAutoUpdate = false;
       const need = mem.map(x => { const q = x[1]; W.set(q.lp[0], q.lp[1], q.lp[2]).applyMatrix4(patch.matrixWorld); return [W.x, W.y, W.z, q.d]; });
