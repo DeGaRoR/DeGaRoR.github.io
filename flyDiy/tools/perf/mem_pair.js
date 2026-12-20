@@ -41,11 +41,13 @@ const ST = "({ tex: window.KTX2 && KTX2.mem || null, ktx2: window.KTX2 ? KTX2.st
       rig = await require('../page_rig.js').start({ cap: +opt('cap', 1500), boot: +opt('boot', 900), q, size: opt('size', '1920x1080'), page: 'index.html', soft: SOFT, needGpu: !SOFT, init: HOOK, name: 'mem_pair_' + side });
       const dump = async n => { const d = await rig.J('Object.assign(window.__GN(), { trials: ' + ST + ' })'); fs.writeFileSync(path.join(OUT, side + '_' + n + '.json'), JSON.stringify(d));
         const M = Object.fromEntries(Object.entries(d.tot).map(e => [e[0], Math.round(e[1] / 1e6)])); console.log(side, n, 'MB', JSON.stringify(M), 'all', Object.values(M).reduce((a, b) => a + b, 0), 'trials', JSON.stringify(d.trials).slice(0, 1500)); };
+      // the whole forest round the eye, before a frame is taken: past 3 km the game grows it a little a frame, so two loads differ by how long they ran
+      const grown = async e => { let r = null; for (let k = 0; k < 300; k++) { r = await rig.J('(() => { if (!window.TREE_FILL || !TREE_FILL.prewarm) return { still: true, none: true }; const r = TREE_FILL.prewarm([' + e.slice(0, 3).join(',') + '], { budgetMs: 400 }); return { still: !r.busy && r.trees !== "pending", base: r.base, fill: r.fill, queued: r.queued, trees: r.trees }; })()'); if (r.still) break; await rig.frames(1); } return r; };
       const shot = async n => { const p = await rig.grab(); fs.writeFileSync(path.join(SH, side + '_x_' + n + '.png'), p); };
       await rig.frames(60); await dump('shed'); try { await shot('shed'); } catch (e) { console.log(side, 'shed', String(e).slice(0, 160)); }
       await rig.fly(); await rig.frames(120); await rig.pause();
       await rig.ev("(() => { try { DAY_CLOCK.preset('afternoon'); DAY_CLOCK.rate(0); } catch (e) {} return 1; })()"); await rig.frames(60); await dump('stand');
-      for (const p of await rig.J(POSES)) { if (p.miss) { console.log(side, p.n, 'NO SUCH STRIP'); continue; } try { await rig.eye(...p.e); await rig.frames(90); await new Promise(r => setTimeout(r, 1500)); await shot(p.n); } catch (e) { console.log(side, p.n, String(e).slice(0, 160)); if (e.stop) throw e; } }
+      for (const p of await rig.J(POSES)) { if (p.miss) { console.log(side, p.n, 'NO SUCH STRIP'); continue; } try { await rig.eye(...p.e); await rig.frames(30); const g = await grown(p.e); if (!g.still) console.log(side, p.n, 'THE FOREST IS NOT FINISHED', JSON.stringify(g)); await rig.frames(60); await new Promise(r => setTimeout(r, 1500)); await shot(p.n); } catch (e) { console.log(side, p.n, String(e).slice(0, 160)); if (e.stop) throw e; } }
       await dump('after_tour');
       console.log(side, 'errors', JSON.stringify(rig.errors || []).slice(0, 800), ((Date.now() - t0) / 1000).toFixed(0) + ' s');
     } catch (e) { code = 1; console.log(side, 'FAILED', e && e.stack); }
