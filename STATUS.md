@@ -1,5 +1,5 @@
-2026-12-20T01:53:00Z
-RUNNING: a0-reds41-1 batch 2 since 01:13Z (STRIPWORKER,SCENES,TREEHIT,RWYTREES on b47b8e6ea; batch 1 done: ASSETS, SPLAT, GARAGETAPS PASS); then 3 LINKFRAME lift (tool not in the tree), 4 ROUNDTRIP
+2026-12-20T01:57:00Z
+RUNNING: a0-reds41-1 batch 4 since 01:56Z (ROUNDTRIP on b47b8e6ea). Batch 2: RWYTREES (5 shards) and SCENES PASS; TREEHIT and STRIPWORKER were OOM-killed side by side (NO VERDICT), so they run again one at a time after batch 4. Batch 3: no _linkframe_check.js in the tree (NO VERDICT)
 QUEUE PLACES: 1 a0-small3-2 batches b-d / 2 reds-taxi42d-1 (9dce0709b; build first, uncommitted) / 3 pilot-nine-gates (ref CHANGED to 92a6d589d, claude/nine-strips; it had not started) / 4 pilot-nine-master (87f68efbb, unchanged) / 5 ws365-4 / 6 points36-2 / 7 engunits-e2-2 (Livery, 6a5a8c7ab; replaces engunits-e2-1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
