@@ -1,4 +1,4 @@
-a0-cand2-2: line 9/25 in 18:38:11
+a0-cand2-2: line 10/25 in 18:47:07
 a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alone on the box
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -93,14 +93,14 @@ L09 ROLLSND          PASS
 L09 PROCURE          PASS
 L09 TANKMOUNT        PASS
 L09 ENGINELESS       PASS
-L10 GFX              not run yet
-L10 ATMO             not run yet
-L10 FMIST            not run yet
-L10 LIGHT            not run yet
-L10 ROLLANIM         not run yet
-L10 NACLAG           not run yet
-L10 CLOCKBAKE        not run yet
-L10 DMGHEAL          not run yet
+L10 GFX              PASS
+L10 ATMO             PASS
+L10 FMIST            PASS
+L10 LIGHT            PASS
+L10 ROLLANIM         2x 32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS
+L10 NACLAG           PASS
+L10 CLOCKBAKE        PASS
+L10 DMGHEAL          PASS
 L11 SIMDIVERGE       not run yet
 L11 PATCHWORKER      not run yet
 L11 FRAMECOST        not run yet
@@ -155,5 +155,6 @@ L25 PILOTPAGE        not run yet
   PREMRASTER FAIL rows, word for word:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 == L09.log: ===== LINE 9/25 2026-12-20T18:29:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS -> ===== EXIT 0 2026-12-20T18:38:11Z
+== L10.log: ===== LINE 10/25 2026-12-20T18:38:13Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,ROLLANIM,NACLAG,CLOCKBAKE,DMGHEAL -> ===== EXIT 0 2026-12-20T18:47:07Z
 
-counts so far: PASS 81 / FAIL 7 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 88 / FAIL 7 / NO VERDICT 0 / OTHER 2
