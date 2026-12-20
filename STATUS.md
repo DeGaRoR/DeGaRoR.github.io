@@ -1,6 +1,6 @@
-2026-12-20T08:04:15Z
-RUNNING: a0-c8-1 since 08:1xZ (CABINFAR on w, run 2 of 3; run 1: FAIL 2, craft sums ON = OFF for both aeroplanes)
-QUEUE PLACES: 1 a0-c8-1 / 2 engunits-e3-1 / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
+2026-12-20T08:13:14Z
+RUNNING: a0-c8-1 since 07:52Z (CABINFAR on w, run 2 of 3 again: the container restarted at ~08:10Z and cut run 2; every queued job restarted, nothing lost but run 2)
+QUEUE PLACES: 1 a0-c8-1 / 2 engunits-e3-1 (its build already ran, alone, at 07:52Z) / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between lines.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
