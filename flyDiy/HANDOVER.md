@@ -322686,3 +322686,13 @@ The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-s
 - welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
 - GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
 - Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
+
+## QUAD-L1: THE FOUR-ENGINE PLANE NO LONGER S-TURNS ON THE DOWNWIND (20 Dec 2026, REDS, reviewed by * Pilot)
+
+GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit for the whole downwind, engine out or not.
+
+- CAUSE: the path-following law (43_pilot.js pathFollow, L1) looked 4 s ahead for every plane, a period of 17.8 s. Four engines out on the wing make a slow roll: 6.15 s to reverse the bank, too close to that period.
+- FIX: l1T, the look-ahead in seconds of ground speed: max(4.0, 3.5 bank reversals a period). A plane that reverses its bank in 5.06 s or less keeps 4.0 exactly: every file in builds/ and tools/fixtures/. Two flown planes change: the four-engine one, and the sesqui as the game joins it (5.37 s, 4.23).
+- THE SESQUI, w2 > w2, expert, calm and 8 kt / 250, with and without: 4 of 4 completed, the same within noise (bank reversals on final 6 -> 5 and 2 -> 0; the touchdown sink within 0.01 m/s). Flown WITHOUT its taxi.
+- NOT FIXED HERE: the joined sesqui under autopilot is STUCK AT HOME'S STAND, on master too (its log: "pivot: a turn of 36 deg the wheels (11.3 m) cannot steer"; full throttle, V 0 for 560 s). Open, * Pilot's.
+- ENGCONFIG stays red on its 4 saved-plane rows (the cards differ from the saved files): one --write after Planes' fuel fix.
