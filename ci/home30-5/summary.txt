@@ -1,1 +1,37 @@
-NOTE: first start (13:19Z) stopped at ~13:23Z by WORKER-4 for a0-grow-1 (a0- first); its logs are kept as stopped1_*; no verdict from it; home30-5 starts again after a0-grow-1
+RUNNING home30-5: PASS 0 / FAIL 0 / NO VERDICT 0 of 28
+WORKER-4, for A0 Integration. Ref ab551832002467221bf51c06ce893311a2520d59 (claude/home30-5, sources; built here, never committed). Base c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 (built; no build), only for the gates red in 2 or 3.
+Lines from flyDiy/ (run_gates.js as sent): 2 = 25 gates --jobs=2, 2b = STRIPWORKER and PAVEXACT alone (--jobs=1; a child of each was killed for memory in home30-4), 3 = FRAMECOST alone. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word; no GATE line = NO VERDICT with the reason. Commands: meta.txt.
+NOTE: a first start at 13:19Z (build exit 0, then 2 min of line 2 with 0 of 25 gates done) was stopped by WORKER-4 at ~13:23Z so that a0-grow-1 (an a0- job, asked for before home30-5) could run alone; its logs are kept as stopped1_line1.log, stopped1_line2.log, stopped1_runs.txt and give no verdict; everything below is the second start
+
+ONE ROW PER GATE (home30-5 | base, where the base ran):
+  SMALLFAR       not run yet
+  WATER          not run yet
+  MIRROWN        not run yet
+  SPLAT          not run yet
+  COVER          not run yet
+  COVERGROW      not run yet
+  COVERBLOCKS    not run yet
+  COVERIDLE      not run yet
+  COVERBOOT      not run yet
+  ROCKMAP        not run yet
+  PATCHFAR       not run yet
+  PAVEMENT       not run yet
+  STRIPINC       not run yet
+  PATCHWORKER    not run yet
+  PREMISES       not run yet
+  ROADLOD        not run yet
+  GROUNDLIB      not run yet
+  WORLDRENDER    not run yet
+  PROGRAMS       not run yet
+  SHADOWSKY      not run yet
+  GFX            not run yet
+  COMMITHYGIENE  not run yet
+  UISMOKE        not run yet
+  ASSETS         not run yet
+  TERRAINMATCH   not run yet
+  STRIPWORKER    not run yet
+  PAVEXACT       not run yet
+  FRAMECOST      not run yet
+
+THE BASE (c2410f7ff), the gates red in 2 or 3: its rows, and the FAIL rows of home30-5 the base does not have (by name: the text before "  (", " — " or "  [", numbers as #):
+  rows: on both 0 / home30-5 only (the base does not have them) 0 / base only 0

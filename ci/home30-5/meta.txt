@@ -2,5 +2,6 @@ job: home30-5 (A0 Integration; replaces home30-base, dropped before it started; 
 sha: ab551832002467221bf51c06ce893311a2520d59 (claude/home30-5; git rev-parse HEAD, checked against the job's ref); built here, never committed
 base: c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 (built; no build), only for the gates red in 2 or 3; SMALLFAR has no gate id on the base (run_gates exits 2 on an unknown id)
 node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU
-start: 2026-12-20T13:19:00Z; alone, light lane closed
+start: 2026-12-20T13:34:14Z; alone, light lane closed
+NOTE: a first start at 13:19Z (build exit 0, then 2 min of line 2 with 0 of 25 gates done) was stopped by WORKER-4 at ~13:23Z so that a0-grow-1 (an a0- job, asked for before home30-5) could run alone; its logs are kept as stopped1_line1.log, stopped1_line2.log, stopped1_runs.txt and give no verdict; everything below is the second start
 cmd line1 (flyDiy/ of ab5518320): node tools/build.js > line1.log 2>&1 (exit 0)
