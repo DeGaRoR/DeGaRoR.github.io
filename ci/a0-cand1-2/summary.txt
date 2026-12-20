@@ -1,4 +1,4 @@
-a0-cand1-2: line 9/26 in 03:20:15
+a0-cand1-2: line 10/26 in 03:33:34
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -89,11 +89,11 @@ L09 STICKERFIT       PASS
 L09 STABILATOR       PASS
 L09 DMGDAMP          FAIL (4)
 L09 PREMRASTER       FAIL
-L10 DMGFALL          not run yet
-L10 ROLLSND          not run yet
-L10 PROCURE          not run yet
-L10 TANKMOUNT        not run yet
-L10 ENGINELESS       not run yet
+L10 DMGFALL          PASS
+L10 ROLLSND          PASS
+L10 PROCURE          PASS
+L10 TANKMOUNT        PASS
+L10 ENGINELESS       PASS
 L11 GFX              not run yet
 L11 ATMO             not run yet
 L11 FMIST            not run yet
@@ -178,5 +178,6 @@ L26 PILOTPAGE        not run yet
       FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
   PREMRASTER FAIL rows, word for word:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+== L10.log: ===== LINE 10/26 2026-12-20T03:20:18Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS -> ===== EXIT 0 2026-12-20T03:33:34Z
 
-counts so far: PASS 75 / FAIL 9 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 80 / FAIL 9 / NO VERDICT 0 / OTHER 1
