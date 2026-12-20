@@ -1,0 +1,71 @@
+a0-next1-1 (* A0 Assist). next1 = 5705d1621acadb4f34855c0c46838ed65e4a5a90 (claude/a0-prep-next1, SOURCES: built here with node tools/build.js, uncommitted, never pushed); base = master 6167a787396a760ac732577eb109f9374f5ebe45 (built, no build). Lines 2 and 3 ran ALONE (nothing else on the machine). From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
+on next1: PASS 30 / FAIL 2 / NO VERDICT 13
+ENV: all the gates are in next1's gate list
+Line 4 = every gate red on next1, once on the base with its line's --jobs.
+
+##### 1 on next1 (shared) (5705d1621): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=COOKRETRY,SMALLFAR,WATER,MIRROWN,SPLAT,COVER,COVERIDLE,COVERBOOT,ROCKMAP,PATCHFAR,PAVEMENT,PREMISES,ROADLOD,GROUNDLIB,WORLDRENDER,PROGRAMS,SHADOWSKY,GFX,ASSETS,MEDIA,METKIT,BOOT,BOOTLIFT,FLIGHTREC,RECDIVERGE,HOUSEWORKER,SIMWORKER-START,SIMWORKER-EDGES,SIMWORKER-PLACE,SIMWORKER-FLOAT,SIMDIVERGE,GRASSSIDES (17:37:03)
+##### 1 on next1 (shared) exit 1 (19:25:45)
+
+== FAIL rows on next1 only (not on the base) (rows compared word for word, a trailing '(N s)' time left out):
+--- BOOTLIFT: next1 FAIL (1) | base (not run yet)
+--- SIMWORKER-EDGES: next1 FAIL (2) | base (not run yet)
+
+== one row per gate
+GATE           | next1 5705d1621                          | base 6167a7873 (only the gates red on next1)
+COOKRETRY      | PASS                                     | -
+SMALLFAR       | PASS                                     | -
+WATER          | PASS                                     | -
+MIRROWN        | PASS                                     | -
+SPLAT          | PASS                                     | -
+COVER          | PASS                                     | -
+COVERIDLE      | PASS                                     | -
+COVERBOOT      | PASS                                     | -
+ROCKMAP        | PASS                                     | -
+PATCHFAR       | PASS                                     | -
+PAVEMENT       | PASS                                     | -
+PREMISES       | PASS                                     | -
+ROADLOD        | PASS                                     | -
+GROUNDLIB      | PASS                                     | -
+WORLDRENDER    | PASS                                     | -
+PROGRAMS       | PASS                                     | -
+SHADOWSKY      | PASS                                     | -
+GFX            | PASS                                     | -
+ASSETS         | PASS                                     | -
+MEDIA          | PASS                                     | -
+METKIT         | PASS                                     | -
+BOOT           | PASS                                     | -
+BOOTLIFT       | FAIL (1)                                 | -
+FLIGHTREC      | PASS                                     | -
+RECDIVERGE     | PASS                                     | -
+HOUSEWORKER    | PASS                                     | -
+SIMWORKER-START | PASS                                     | -
+SIMWORKER-EDGES | FAIL (2)                                 | -
+SIMWORKER-PLACE | PASS                                     | -
+SIMWORKER-FLOAT | PASS                                     | -
+SIMDIVERGE     | PASS                                     | -
+GRASSSIDES     | PASS                                     | -
+STRIPINC       | -                                        | -
+PATCHWORKER    | -                                        | -
+STRIPWORKER    | -                                        | -
+PAVEXACT       | -                                        | -
+COVERGROW      | -                                        | -
+COVERBLOCKS    | -                                        | -
+PREMCOOK       | -                                        | -
+PREMRASTER     | -                                        | -
+SIMWORKER      | -                                        | -
+SIMWORKER-PAGE | -                                        | -
+UISMOKE        | -                                        | -
+TERRAINMATCH   | -                                        | -
+FRAMECOST      | -                                        | -
+
+== every FAIL row word for word, next1:
+--- BOOTLIFT: FAIL (1)
+    FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+--- SIMWORKER-EDGES: FAIL (2)
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+
+== every FAIL row word for word, base:
+
+== FRAMECOST, every row of both sides, numbers included (whole logs: framecost_next1.log, framecost_base.log):
+OOM kills (dmesg): 0
