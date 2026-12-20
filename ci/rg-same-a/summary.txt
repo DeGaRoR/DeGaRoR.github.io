@@ -1,0 +1,49 @@
+job rg-same-a @ 60b1f895a1acc37b1de080eb54a4ede524a4af66 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rg-same-a PARTIAL. ref 60b1f895a1acc37b1de080eb54a4ede524a4af66, no build (none asked), cmd from the repo root: node --max-old-space-size=6144 flyDiy/tools/_same_marks.js; its whole output is the log s1_same_marks.log (every SAME and TIME line also copied below).
+no build (none run, none committed)
+
+== s1_same_marks: git rev-parse HEAD; node --max-old-space-size=6144 flyDiy/tools/_same_marks.js; echo "same_marks exit $?" | start 2026-12-20T02:39:47Z | end 2026-12-20T02:43:47Z rc=0
+the gates' own lines:
+      NONE
+
+== s1_same_marks: every SAME / TIME line and the exit:
+   2:SAME look 1 mt_strip far 0fcf8a372da7fcb1 cells 1614 marks 59946
+   3:TIME look 1 mt_strip far 1.54 ms
+   4:SAME look 1 mt_strip ring 66c6ef311989dcb4 cells 283 marks 6224
+   5:TIME look 1 mt_strip ring 1.59 ms
+   6:SAME look 1 tw_ski far f6d7d480e4957b4e cells 994 marks 42669
+   7:TIME look 1 tw_ski far 1.85 ms
+   8:SAME look 1 tw_ski ring fa5074dc700d9774 cells 738 marks 29056
+   9:TIME look 1 tw_ski ring 1.55 ms
+   10:SAME look 1 nv_strip far da2c7f0c48c8a182 cells 118 marks 2554
+   11:TIME look 1 nv_strip far 1.27 ms
+   12:SAME look 1 nv_strip ring 43e8564642b46046 cells 30 marks 344
+   13:TIME look 1 nv_strip ring 1.05 ms
+   14:SAME look 1 HOME far 63b4a9ac8e0ba1f0 cells 0 marks 0
+   15:TIME look 1 HOME far 0.00 ms
+   16:SAME look 1 HOME ring 9d7d61d657f299b8 cells 0 marks 0
+   17:TIME look 1 HOME ring 0.00 ms
+   18:SAME look 0 mt_strip far a2d206071182e06a cells 1630 marks 55485
+   19:TIME look 0 mt_strip far 1.53 ms
+   20:SAME look 0 mt_strip ring e1f595b34bc2f60c cells 291 marks 19497
+   21:TIME look 0 mt_strip ring 1.61 ms
+   22:SAME look 0 tw_ski far 9be9aa9ca40f329f cells 995 marks 38552
+   23:TIME look 0 tw_ski far 1.60 ms
+   24:SAME look 0 tw_ski ring 04ce7286cc09487c cells 740 marks 88680
+   25:TIME look 0 tw_ski ring 1.96 ms
+   26:SAME look 0 nv_strip far 767b9e24709e3b03 cells 118 marks 7679
+   27:TIME look 0 nv_strip far 1.36 ms
+   28:SAME look 0 nv_strip ring 28e6ce8dc6c1bc57 cells 30 marks 914
+   29:TIME look 0 nv_strip ring 0.97 ms
+   30:SAME look 0 HOME far a587211598054ee1 cells 1 marks 2
+   31:TIME look 0 HOME far 1.70 ms
+   32:SAME look 0 HOME ring 9d7d61d657f299b8 cells 0 marks 0
+   33:TIME look 0 HOME ring 0.00 ms
+   34:same_marks exit 0
+
+==== s1_same_marks ====
+(no gate sections: probe output, see the log)
+
