@@ -1,7 +1,7 @@
 job: reds-40-1
 sha: 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [l0_build]
 start 2026-12-19T23:34:55Z
@@ -17,6 +17,11 @@ end 2026-12-20T00:07:18Z rc=0
 start 2026-12-20T00:07:20Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPWORKER,WORLDRENDER; echo "run_gates exit $?"
 end 2026-12-20T00:16:36Z rc=0
+
+[l3_rwytrees_shard0]
+start 2026-12-20T00:16:38Z
+cmd: cd flyDiy && s=$(date +%s); node tools/_rwytrees_check.js --shard=0/5; e=$?; echo "shard 0/5 exit $e, $(( $(date +%s) - s )) s"
+end 2026-12-20T00:19:06Z rc=0
 
 [build]
 build: build dd925428af09 (start 2026-12-19T23:34:55Z, end 2026-12-19T23:34:58Z rc=0); not committed.
