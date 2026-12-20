@@ -1,5 +1,5 @@
-2026-12-20T15:34:38Z
-RUNNING: pl-memfc-1 (Perf Lead) since 15:34Z: run 1 master 87f68efbb (FRAMECOST,ASSETS j1); pilot-nine-gates paused after 5 of 18
+2026-12-20T15:39:38Z
+RUNNING: pl-memfc-1 (Perf Lead) since 15:34Z: master FRAMECOST FAIL (16), ASSETS FAIL; run 2 on 09372b147 running
 QUEUE PLACES: 1 pl-memfc-1 / 2 rg-grassask-1 (2b87d470a, World rocks & ground: 15 gates + flight x3, base 125ed0c0c) / 3 pilot-nine-gates (13 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
