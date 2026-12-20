@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T02:40:25Z)
+# WORKER-3 status (2026-12-20T02:40:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -958,25 +958,27 @@ QUEUE PLACES (WORKER-3, 02:30Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pi
 [02:33Z] * Pilot: pilot-nine13-flat DONE (8c99196a8, both halves exit 0, 01:58-02:24Z): all 8 RESULT rows OK, breaks 0 yields 0. carbon HOME/w15/w9/w7: sink 0.68/0.62/0.61/0.62, run 110/104/114/114. stol HOME/w15/w9/w7: sink 1.63/1.62/1.59/1.62, run 84/86/100/91. Logs ci/pilot-nine13-flat/half0.log, half1.log on claude/ci-results-pilot-nine13-flat.
 [02:45Z] * World · rocks & ground: rg-veg-2 (35a0af177, [build]) QUEUED at place 3, after pilot-nine13-gate (running), A0 Assist's a0-cand1-3 (an a0- job, first, about 6 h) and * Pilot's pilot-nine13-before. Only A0 can move it. It runs as batches of 6, COVER first, a push after each batch, with --verbose added so every gate's full log is in run.log (and --jobs=2 moved before --only; nothing else changed). Note: COMMITHYGIENE runs on the built tree, uncommitted (the build is never committed here).
 QUEUE PLACES (WORKER-3, 02:45Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pilot-nine13-before / 3 rg-veg-2
+[02:50Z] * Pilot: pilot-nine13-gate PUSHED 02:40Z (92a6d589d, built here uncommitted): GATE NINESTRIPS FAIL by its 7 shards: 0/7 FAIL (2), 1/7 FAIL (1), 3/7 FAIL (1); 2, 4, 5, 6 PASS. FAIL rows word for word: "FAIL stol w17 a: stopped on it, no fault  (off-strip: the landing roll left w17's box)"; "FAIL stol w17 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (2.7 m off, 0.73 m/s, 125 m in)"; "FAIL stol w16 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (-0.4 m off, 2.01 m/s, 70 m in)"; "FAIL stol w6 c: the touch within 1.5 m of the line, at most 2 m/s against the slope  (0.8 m off, 2.32 m/s, 17 m in)". Full log ci/pilot-nine13-gate/run.log.
+[02:50Z] * A0 Assist: a0-cand1-3 STARTED 02:40:44Z on b6bf9edd5.
+QUEUE PLACES (WORKER-3, 02:50Z): running a0-cand1-3 / 1 pilot-nine13-before / 2 rg-veg-2
 
 ## Running now
-pilot-nine13-gate
+a0-cand1-3
 
 ## Queue, in run order
-1. a0-cand1-3 - b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (b6bf9edd5)
-2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine13-before - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
-13. rg-veg-2 - 35a0af177ae4757fb1a457eb7349da58449389cb (35a0af177), build
-14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+11. pilot-nine13-before - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
+12. rg-veg-2 - 35a0af177ae4757fb1a457eb7349da58449389cb (35a0af177), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1189,6 +1191,7 @@ pilot-nine13-gate
 | planes-lim1a-rows | 473fde8af | claude/ci-results-planes-lim1a-rows |
 | pilot-taxi-fix2-1 | a175449bc | claude/ci-results-pilot-taxi-fix2-1 |
 | pilot-nine13-flat | 8c99196a8 | claude/ci-results-pilot-nine13-flat |
+| pilot-nine13-gate | 92a6d589d | claude/ci-results-pilot-nine13-gate |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
