@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 16:24Z
+# WORKER-2 status, 2026-12-20 16:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -507,11 +507,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:52 pole-far-1 DONE (bdcdca112): 13 of 16 PASS on the branch; OBSTACLE, ASSETS, COMMITHYGIENE FAIL on both branch and master, same rows word for word (NEW 0); census before/after exit 0 (580 s / 575 s). pl-homesmoke-1 next, then reds-47-2
 - 15:56 a0-handbook4-1 (A0 Assist) queued after pl-homesmoke-1 (running), ahead of reds-47-2 (not started yet): e62f40879 = handbook-4 tip (checked again at start), base 088dd1e3b = home30-8 tip
 - 16:24 pl-homesmoke-1 DONE (ada46b8aa): exit 0, the sweep ended 'done' (ladder) in 1606 s, page errors [], log.flightlog.json + full console pushed. a0-handbook4-1 next, then reds-47-2
+- 16:33 a0-wreckrest-1 (A0 Integration, tonight's cut) queued next after a0-handbook4-1 (running), ahead of reds-47-2: build 0338e8606, (1) DMGPAGEW, (2) its --selftest, (3) DMGSKINGPU,DMGWALL,SKINMAT
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-47-2 |  |
+| 2 | a0-wreckrest-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
