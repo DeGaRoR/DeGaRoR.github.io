@@ -1,0 +1,6 @@
+job: a0-row7-1 (A0 Assist)
+ref: 4fbab45ec1b8026928eaf41eed6a6454a7e0b796 (claude/a0-prep-next1, built, no build) in /workspace/wt-m133
+from the repo's top folder (/workspace/wt-m133), each capped at 3600 s: (1) node flyDiy/tools/_dmg_page_worker_check.js --selftest -> s1.log, then (2) node flyDiy/tools/run_gates.js --no-build --only=DMGPAGEW --jobs=1 --verbose -> s2.log
+not side by side: one DMGPAGEW page took 7.6 GB in a0-wreckrest-2, two would not fit in 16 GB; (1) ran beside the last light gates of a0-wreckrest-2 (DMGWALL, SKINMAT: under 0.5 GB a process)
+node v22.23.5; start 2026-12-20T17:40:15Z
+HEAD 4fbab45ec1b8026928eaf41eed6a6454a7e0b796, checked (/workspace/wt-m133)
