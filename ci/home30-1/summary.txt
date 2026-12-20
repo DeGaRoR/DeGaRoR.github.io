@@ -6,6 +6,8 @@ LINE 02/2 start 08:17:53, from flyDiy/: node tools/run_gates.js --no-build --job
 LINE 02 exit 1, 2411 s | 39 GATE lines
 LINE 02: PAVEXACT has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 02 PAVEXACT alone exit 0 | GATE PAVEXACT: PASS | PAVEXACT  PASS   478.3 s
+LINE 02: STRIPINC has no GATE line or a page killed: run once more ALONE, --jobs=1
+LINE 02 STRIPINC alone exit 0 | GATE STRIPINC: PASS | STRIPINC  PASS   409.8 s
 
 # one line a gate: its verdict from its own GATE line, then every FAIL row word for word joined by ||; NO VERDICT says why
   SPLAT            PASS       line 01: GATE SPLAT: PASS
@@ -32,7 +34,7 @@ LINE 02 PAVEXACT alone exit 0 | GATE PAVEXACT: PASS | PAVEXACT  PASS   478.3 s
   PAVEXACT         PASS       line 02: GATE PAVEXACT: FAIL (a page was killed: exit null/SIGKILL in its log) | ALONE again --jobs=1: GATE PAVEXACT: PASS (PAVEXACT  PASS   478.3 s)
   ROADLOD          PASS       line 02: GATE ROADLOD: PASS
   STRIPWORKER      PASS       line 02: GATE STRIPWORKER: PASS
-  STRIPINC         NO VERDICT line 02: STRIPINC  FAIL   330.5 s NO GATE LINE in the line (table row: STRIPINC  FAIL   330.5 s) REASON no GATE line printed
+  STRIPINC         PASS       line 02: STRIPINC  FAIL   330.5 s NO GATE LINE in the line (table row: STRIPINC  FAIL   330.5 s) REASON no GATE line printed | ALONE again --jobs=1: GATE STRIPINC: PASS (STRIPINC  PASS   409.8 s)
   PATCHWORKER      PASS       line 02: GATE PATCHWORKER: PASS
   PATCHBOUNDS      PASS       line 02: GATE PATCHBOUNDS: PASS
   CONTACT          FAIL       line 02: GATE CONTACT: FAIL || FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm) || FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm) || FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749) || FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977) || FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301) || FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20) || FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
@@ -59,4 +61,4 @@ LINE 02 PAVEXACT alone exit 0 | GATE PAVEXACT: PASS | PAVEXACT  PASS   478.3 s
   BOOT             PASS       line 02: GATE BOOT: PASS
   UISMOKE          PASS       line 02: GATE UISMOKE: PASS
 
-SO FAR: PASS 38 / FAIL 11 / NO VERDICT 1
+SO FAR: PASS 39 / FAIL 11 / NO VERDICT 0
