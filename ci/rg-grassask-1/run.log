@@ -1032,6 +1032,33 @@ wall              52.3 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ b10_covergrow ################
+start 2026-12-20T16:39:38Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERGROW --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T16:42:03Z rc=0
+
+2b87d470a3a959c7da5a7940b13ad635dbb5ea04
+[run_gates] 0/1 jobs done · running COVERGROW 30 s
+[run_gates] 0/1 jobs done · running COVERGROW 60 s
+[run_gates] 0/1 jobs done · running COVERGROW 90 s
+[run_gates] 0/1 jobs done · running COVERGROW 120 s
+=== COVERGROW ===
+GATE COVERGROW
+  ok   25 m/s: the field's planting does run late here  (712 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+GATE COVERGROW: PASS
+
+──────── summary ────────
+COVERGROW PASS   144.6 s
+total            144.6 s
+wall             144.6 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
+
 ################ s0_build ################
 start 2026-12-20T15:44:36Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
