@@ -1,4 +1,4 @@
-job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -41,6 +41,11 @@ the gates' own lines:
      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== b2r_pages_j1: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREEHIT,STRIPWORKER; echo "run_gates exit $?" | start 2026-12-20T02:12:21Z | end 2026-12-20T02:26:03Z rc=0
+the gates' own lines:
+   GATE TREEHIT: PASS
+   GATE STRIPWORKER: PASS
 
 == b2_gates: RWYTREES shard lines:
    138:GATE RWYTREES - the trees by the runways (core + full)
@@ -89,6 +94,12 @@ GATE TREEHIT: FAIL
 
 ---- STRIPWORKER (FAIL): every line with FAIL, word for word ----
 GATE STRIPWORKER: FAIL
+
+==== b2r_pages_j1 ====
+TREEHIT        PASS
+STRIPWORKER    PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
 
 ==== b3_lift ====
 (no gate sections: probe output, see the log)
