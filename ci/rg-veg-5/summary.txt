@@ -1,4 +1,4 @@
-job rg-veg-5 @ 913f9f24d60370012ab6884b9b4ccad52bbac7f1 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-veg-5 @ 913f9f24d60370012ab6884b9b4ccad52bbac7f1 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,20 @@ build: , build exit 1 (start 2026-12-20T03:31:56Z, end 2026-12-20T03:31:56Z rc=0
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-20T03:31:56Z | end 2026-12-20T03:31:56Z rc=0
 the gates' own lines:
       NONE
+
+== b1_cover: node flyDiy/tools/run_gates.js --only=COVER --jobs=1 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:31:59Z | end 2026-12-20T03:32:52Z rc=0
+the gates' own lines:
+   GATE COVER: FAIL (1)
+     FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.951..1.051)
+
+==== b1_cover ====
+COVER          FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- COVER (FAIL): every line with FAIL, word for word ----
+  FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.951..1.051)
+GATE COVER: FAIL (1)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)

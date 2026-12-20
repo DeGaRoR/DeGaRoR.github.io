@@ -1,7 +1,12 @@
 job: rg-veg-5
 sha: 913f9f24d60370012ab6884b9b4ccad52bbac7f1 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[b1_cover]
+start 2026-12-20T03:31:59Z
+cmd: node flyDiy/tools/run_gates.js --only=COVER --jobs=1 --verbose; echo "run_gates exit $?"
+end 2026-12-20T03:32:52Z rc=0
 
 [s0_build]
 start 2026-12-20T03:31:56Z
