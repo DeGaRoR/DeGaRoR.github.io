@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T15:43:21Z
+2026-12-20T15:47:34Z
 RUNNING: pl-pairtime-1 since 15:42Z (mem_pair.js --soft --time on f7afcccfa, alone, up to 90 min; band25-2 closed DONE before it; afb0220-1 next)
-QUEUE PLACES: 1 pl-pairtime-1 (* Perf Lead: mem_pair.js --soft --time dry run on f7afcccfa, up to 90 min; let in at band25-2's next step boundary, after its item1_A; band25-2 waits) / 2 afb0220-1 (* World · airfields for A0 Integration: replaces the rest of band25-2, so in its place, before home30-6; A dce45b6dc / B master 6167a7873, 27 gates on A in 3 groups --jobs=2, FRAMECOST alone A then B + counters, reds on B) / 3 home30-6 (A0 Integration: 3ea8abacd claude/home30-6 = home30-5 + STRIP-REACH + SHADOWSKY row 4, build; 4 gates --jobs=1, 9 gates --jobs=2, FRAMECOST alone + counters vs home30-5; reds by row vs c2410f7ff; after band25-2, alone) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+QUEUE PLACES: 1 pl-pairtime-1 (* Perf Lead: mem_pair.js --soft --time dry run on f7afcccfa, up to 90 min; let in at band25-2's next step boundary, after its item1_A; band25-2 waits) / 2 afb0220-1 (* World · airfields for A0 Integration: replaces the rest of band25-2, so in its place, before home30-6; A dce45b6dc / B master 6167a7873, 27 gates on A in 3 groups --jobs=2, FRAMECOST alone A then B + counters, reds on B) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -49,3 +49,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - a0-grow-1 DONE a0-grow-1: run1_r PASS / run2_m PASS / run3_r FAIL / run4_m PASS -> claude/ci-results-a0-grow-1
 - home30-5 DONE home30-5: PASS 24 / FAIL 4 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH, FRAMECOST) -> claude/ci-results-home30-5
 - band25-2 DONE band25-2 (* World · airfields, for A0 Integration): A 4 PASS / 2 FAIL / 1 NO VERDICT of 8 (cut short: afb0220-1 replaces the rest) -> claude/ci-results-band25-2
+- home30-6 DROPPED before it started (A0 Assist on A0 Integration's word ~15:50Z: WORKER-3's a0-next1-1 covers the same gates on 5705d1621); nothing run, no results branch
