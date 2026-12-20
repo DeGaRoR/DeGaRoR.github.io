@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T12:45:45Z)
+# WORKER-3 status (2026-12-20T14:55:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1003,9 +1003,12 @@ QUEUE PLACES (WORKER-3, 11:34Z): running pilot-nine24-wind (half 1/2) / 1 a0-eng
 QUEUE PLACES (WORKER-3, 11:42Z): running a0-eng-joint-1 / 1 pilot-nine33-wind
 [12:45Z] * Pilot: pilot-nine33-wind REPLACED (not started) by pilot-nine34-wind (5400004d7, [build]), same place (right after a0-eng-joint-1, running, line 2 of 5), same three shares, env (TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500) and 20-min pushes. Added as you asked: if the first flight of every share stops on a thrown error (an Error: line or a stack line, and no RESULT row yet), the shares are stopped and that log pushed, commit "PARTIAL (stopped: ...thrown error)".
 QUEUE PLACES (WORKER-3, 12:45Z): running a0-eng-joint-1 / 1 pilot-nine34-wind
+[14:55Z] * A0 Assist: a0-eng-joint-1 DONE 14:55Z (j 32a73bd6e, b a4f357917, both built here, uncommitted). On j: PASS 32 / FAIL 5 / NO VERDICT 0 (37 gates; HANGARSWITCH ENV, not in the gate list). REALBAND and PARTS PASS on j, as expected. claude/ci-results-a0-eng-joint-1, ci/a0-eng-joint-1/summary.txt; FRAMECOST's whole log framecost_j.log and framecost_b.log.
+[14:55Z] * A0 Assist: rows red on j and NOT on b: 2, both JOINPARITY (j 4 FAIL, b 3 FAIL): "FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227" and "FAIL no tool flies a validated build raw: _engn_check.js". The same red rows on both sides: ENGCONFIG (quad never wings-level on the downwind x3; pushpull / trimotor / four "the game's load is the saved aeroplane false"; the cards DIFFER from the saved file), CABINFAR (C8, as known), FRAMECOST 16, ROUNDTRIP 5 (as known).
+QUEUE PLACES (WORKER-3, 14:55Z): running pilot-nine34-wind / queue empty
 
 ## Running now
-a0-eng-joint-1
+pilot-nine34-wind
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1018,14 +1021,14 @@ a0-eng-joint-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine34-wind - 5400004d73d28552e3670d4bf8890fdf383c0b6b (5400004d7), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
 | a0-cand1-3 | b6bf9edd5 | claude/ci-results-a0-cand1-3 |
 | a0-cand1-t | b6bf9edd5 | claude/ci-results-a0-cand1-t |
+| a0-eng-joint-1 | 32a73bd6e | claude/ci-results-a0-eng-joint-1 |
 | reds-full-3 | 94d5db388 | claude/ci-results-reds-full-3 |
 | pl-patchcensus-1 | ca7fbc692 | claude/ci-results-pl-patchcensus-1 |
 | pl-gpunames-2 | ca7fbc692 | claude/ci-results-pl-gpunames-2 |
