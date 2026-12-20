@@ -1,4 +1,4 @@
-DONE a0-mown-1: n 7 PASS / 2 FAIL / 0 NO VERDICT of 9 (red: LAWN, FRAMECOST); b not rerun (a0-whole-1)
+RUNNING a0-mown-1 (addition): n 7 PASS / 2 FAIL / 0 NO VERDICT of 9 (red: LAWN, FRAMECOST); b not rerun (a0-whole-1)
 WORKER-4, for A0 · Assist (the release). n = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1, sources; built here, never committed); b = 62e4382a60f3e0fcc4b765eb047704a4ed46abea, NOT rerun: its verdicts and rows are read from claude/ci-results-a0-whole-1 (2eaf1e76a; L2_framecost.log, L3_gates.log, L4_cover.log, by WORKER-5).
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s): 3 = --jobs=2 the 8 gates, 4 = --jobs=1 FRAMECOST. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word.
 
@@ -82,3 +82,10 @@ EVERY PRINTED ROW THAT WENT UP, n against b (any view or boot step; rows printed
   cub     boot/garage:settle/world.grHeight                            11776582 -> 11776679
   cub     boot/rollout:click/world.grHeight                            2244 -> 2249
   cub     taxi/grow.texSubImage2D                                      50493808 -> 54137288
+
+ADDITION (A0 · Assist, after DONE): LAWN alone (--jobs=1) with the corrected check b4361ccfb2c4712ca5f02b10868b07b8b7862358 (claude/a0-mown2 = a4f357917 + flyDiy/tools/_lawn_check.js); LAWN reads src/ through vm (tools/_fake_gl.js), so no build was needed for either run
+  the corrected check (flyDiy/tools/_lawn_check.js from b4361ccfb) on the built n tree, mownK as shipped (0) (addition_LAWN_fixed.log): PASS
+      row 5: ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  the same, with cover_ring.js's default line set to mownK 0.1 (put back after the run) (addition_LAWN_mownK01.log): not run yet
+  addition: start 2026-12-20T09:50:21Z (band25-1 paused: 2026-12-20T09:50:14Z band25-1 second half since 08:32Z (resumed 09:49Z after a0-mown-1; n4 reds on B since 09:49Z)); the n tree made again at a4f3579176b2ad8765a9ef811aa425fcd552895a (removed when the job ended) and built again (node tools/build.js exit 0, never committed); flyDiy/tools/_lawn_check.js checked out from b4361ccfb2c4712ca5f02b10868b07b8b7862358: blob 82a721abd155, b4361ccfb2c4712ca5f02b10868b07b8b7862358's 82a721abd155; git diff --stat against b4361ccfb2c4712ca5f02b10868b07b8b7862358:
+  addition: cmd (flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAWN > addition_LAWN_fixed.log (exit 0)
