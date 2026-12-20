@@ -293,9 +293,10 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       farLaw = A.filter(r => dist(r) > 45).reduce((t, r) => t + wAt(0.6 * Math.max(0, dist(r) - 11), 0.35), 0);
     // the menu's default on each rung that has tufts: the share 0.35, the reach / near / height cut / tufts of the rung's own row, exactly
     const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldWide'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN;
+    // (VEG-FAR: full's reach 90 -> 100, the user's pick of 20 Dec, live)
     const DN = M.ctx.COVER_RING.DENSITY, bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = M.ctx.COVER_RING.KINDS(r, { wide: md }).field, D = DN[r].field;
       return F.wideK !== md || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
-    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 90 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
+    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 100 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
        'menu default ' + md + '; reach full ' + DN.full.field.reach + ' lean ' + DN.lean.field.reach + '; rungs changed otherwise: ' + (bad.join(', ') || 'none'));
     // the height: the shader's own line, read out of trees.js and run - of the tufts kept at the share w, the mean size is the one at w = 1, at any w
     // (the distance's share _fk 0.8: the field's at 21 m, where the thinning begins - near 15, reach 90; 0.4 at 35 m, 0.1 at 55 m)
@@ -335,7 +336,8 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       '8o GRASS-TRIO: the mown ground keeps today\'s count of today\'s tufts, as tall (never a tenth of a tenth)', 'mown ' + Am.length + ' -> ' + Bm.length + ', width x' + mean(Bm, 'w').toFixed(3) + ', height x' + (mean(Bm, 'h') / mean(Am, 'h')).toFixed(3));
     ok(JSON.stringify(C) === JSON.stringify(A), '8o GRASS-TRIO: back at 1, today\'s planting to the tuft', A.length + ' / ' + C.length);
     const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldSparse'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN, mc = +(/k: 'fieldClumps'[^\n]*? def: (\d+),/.exec(gs) || [])[1], DN = M.ctx.COVER_RING.DENSITY, KN = M.ctx.COVER_RING.KINDS;
-    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== 1 || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
+    // (VEG-FAR: a sparse field was never thinned again far off; on the full rung it is, by half - the user judged the two together, 20 Dec)
+    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== (r === 'full' ? 0.5 : 1) || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
     const WT = M.ctx.COVER_RING.wideTufts(M.THREE, [104, 103, 100, 110]); let sk = 0, sLo = 1e9, sHi = 0, up = 0, inStrip = 0, nT = 0;
     for (const t of WT) { const g = t.geo, P = g.attributes.position, U = g.attributes.uv, N = g.attributes.normal, ix = g.index.array, v = (A, i, n) => Array.from({ length: n }, (_, q) => A.array[i * n + q]);
       for (let i = 0; i < P.count; i += 12) { const du = Math.abs(U.array[(i + 3) * 2] - U.array[i * 2]) * 2048, dv = (U.array[(i + 8) * 2 + 1] - U.array[i * 2 + 1]) * 1024, p0 = v(P, i, 3), p3 = v(P, i + 3, 3), p4 = v(P, i + 4, 3), p8 = v(P, i + 8, 3), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -1101,5 +1103,13 @@ function exclRing() {
     L.crownN(0.9, 0.9); const n1 = ['reed_marsh', 'holly', 'grass_plates'].map(n => v(n, 'uCrownN')); L.crownN(0.2, 0); const n2 = ['reed_marsh', 'holly', 'grass_plates'].map(n => v(n, 'uCrownN'));
     ok(fl && n1.every(x => near(x, 0.9)) && near(n2[0], 0.8) && near(n2[1], 0.76) && near(n2[2], 0.5), '21j under the moon every plant\'s smoothness rises with the trees\'; by day each keeps its own whatever the trees\' is (the lawn 0.5); the flowers\' dials still move the lilies', 'moon ' + n1.join(' ') + ', day ' + n2.join(' '));
   } catch (e) { ok(false, '21e-j the plants\' look runs', (e && e.stack || String(e)).slice(0, 400)); } }
+// 22 VEG-FAR (the user 20 Dec 2026, live on Gamer): how far the grass, the bigger rocks and the 3D trees stand - Gamer and Ultra's rung, and no other
+try { const M = fieldRing(), K = M.ctx.COVER_RING.KINDS, at = r => K(r, { sparse: 0.1, wide: 0.35, rockNew: true }), F = at('full'), L = at('lean'), O = at('off'), pick = (o, ks) => ks.map(k => o[k]).join(' ');
+  const fk = ['reach', 'taper', 'wideK', 'aglFull', 'aglOff', 'aglPre'], rk = ['reach', 'near', 'cell', 'maxCells', 'aglFull', 'aglOff', 'aglPre'];
+  ok(pick(F.field, fk) === '100 0 0.5 27 100 160' && pick(F.rocks, rk) === '800 200 64 3000 536 1064 1144', '22a the full rung: grass to 100 m unthinned, half the tufts far off, the bigger rocks to 800 m', pick(F.field, fk) + '; ' + pick(F.rocks, rk));
+  ok(pick(L.field, fk) === '50 1 1 15 50 110' && pick(L.rocks, rk) === '300 100 32 1000 200 450 520' && pick(O.rocks, rk) === pick(L.rocks, rk), '22b the lean rung as it was, and a change of rung puts it back', pick(L.field, fk) + '; ' + pick(L.rocks, rk));
+  const g = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), b = n => (new RegExp('\\n    ' + n + ': +Object\\.assign\\([^\\n]*?cover: \'(\\w+)\'[^\\n]*?bands: \'(\\w+)\'').exec(g) || []).slice(1).join(' ');
+  ok(['retro', 'current', 'gamer', 'ultra'].map(b).join(', ') === 'off mid, lean mid, full mid80, full far' && /mid: \[50, 120, 120\], mid80: \[50, 80, 120\]/.test(g) && /mid80: \[2e6, 3e6, 2e6\]/.test(g), '22c Gamer\'s trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs', ['retro', 'current', 'gamer', 'ultra'].map(n => n + ' ' + b(n)).join(', '));
+} catch (e) { ok(false, '22 the distances run', (e && e.stack || String(e)).slice(0, 300)); }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
