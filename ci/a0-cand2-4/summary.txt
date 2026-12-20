@@ -1,4 +1,4 @@
-RUNNING a0-cand2-4: lines done 8 of 24; PASS 82 / FAIL 2 / NO VERDICT 0 so far
+RUNNING a0-cand2-4: lines done 9 of 24; PASS 89 / FAIL 3 / NO VERDICT 0 so far
 
 a0-cand2-4 — WORKER-4, release candidate a0-cand2 (first cut of hotfix 209), ordered by A0 Integration and A0 Assist. Ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1), BUILT: no build. Job list: a0-cand2-4.txt on claude/a0-cand2-jobs (dd32318f6), each line run with bash from flyDiy/, in order; rules: README.txt there. The red gates once more on the base 6167a7873 (the live release, built as it is) at the end.
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-20T18:03:38Z)
@@ -112,7 +112,17 @@ line 8 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
       FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
       FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 
-line 9: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+line 9 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+  BOATLAB              GATE BOATLAB: PASS
+  GPSFACE              GATE GPSFACE: PASS
+  WATERTANK            GATE WATERTANK: PASS
+  WINCH                GATE WINCH: FAIL
+      FAIL PERF      the glider's frame 3.113 ms without the line, 5.102 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+  FLEX                 GATE FLEX: PASS | GATE FLEX: PASS | GATE FLEX: PASS
+  DMGINST              GATE DMGINST: PASS
+  RODROW               GATE RODROW: PASS
+  JOIN                 GATE JOIN: PASS
+
 line 10: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,PHONETAP,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT
 line 11: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
 line 12: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
@@ -128,8 +138,9 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 8 of 24; gates so far: PASS 82 / FAIL 2 / NO VERDICT 0
+lines done: 9 of 24; gates so far: PASS 89 / FAIL 3 / NO VERDICT 0
 
 THE RED GATES ON THE BASE 6167a7873 (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
   FLIGHTQ: ours GATE FLIGHTQ: FAIL (1); base: not run yet
   DMGTYRE: ours GATE DMGTYRE: FAIL (5); base: not run yet
+  WINCH: ours GATE WINCH: FAIL; base: not run yet
