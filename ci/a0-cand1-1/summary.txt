@@ -16,6 +16,7 @@ LINE 07/25 start 02:30:27, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 07 exit 0, 322 s | 14 GATE lines
 LINE 08/25 start 02:35:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHYSPAGES,SLOPE,PETRELTRIM,VILLAGE,INPUT,SEAPLANE,NEWPLANE-BUILDS,PILLAR,DMGWRECK,HANDLE,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
 LINE 08 exit 1, 703 s | 14 GATE lines
+LINE 09/25 start 02:47:38, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BEAMSIMD,DMGHULL,LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -105,13 +106,13 @@ LINE 08 exit 1, 703 s | 14 GATE lines
   GE               PASS       line 08: GATE GE: PASS
   UISMOKE-PHONEFLY PASS       line 08: GATE UISMOKE-PHONEFLY: PASS
   UISMOKE          PASS       line 08: GATE UISMOKE: PASS
-  BEAMSIMD         NOT RUN YET (line 09)
-  DMGHULL          NOT RUN YET (line 09)
-  LIGHTWING        NOT RUN YET (line 09)
-  DESIGNCHECK      NOT RUN YET (line 09)
-  PILOT            NOT RUN YET (line 09)
-  ENGCONFIG        NOT RUN YET (line 09)
-  AFB0220          NOT RUN YET (line 09)
+  BEAMSIMD         RUNNING    (line 09)
+  DMGHULL          RUNNING    (line 09)
+  LIGHTWING        RUNNING    (line 09)
+  DESIGNCHECK      RUNNING    (line 09)
+  PILOT            RUNNING    (line 09)
+  ENGCONFIG        RUNNING    (line 09)
+  AFB0220          RUNNING    (line 09)
   NIGHTEXPOSURE    NOT RUN YET (line 10)
   PAGERIG          NOT RUN YET (line 10)
   GLLOSS           NOT RUN YET (line 10)
