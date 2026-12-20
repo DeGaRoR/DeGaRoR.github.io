@@ -5,3 +5,4 @@ no build (built ref); tools/run_gates_long.js made by line 1, never committed
 start: 2026-12-20T12:19:39Z
 alone, light lane closed
 end: 2026-12-20T12:48:08Z
+summary rewritten 12:49Z: the first summary left out PILOTMATRIX's six rows (they start with REGRESSED, not FAIL); they are copied word for word now
