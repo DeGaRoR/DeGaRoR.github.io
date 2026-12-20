@@ -2,9 +2,16 @@ job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 6 batch(
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-reds41-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=b47b8e6ea (claude/a0-reds41, sources: build run here, not committed). Comparison against reds-40-1 (1bb4c5303), reds-41-1 (48e96d5d6) and a0-warm-1 b3 (master d8e237922) comes with DONE.
-NOTE on batch 2: TREEHIT and STRIPWORKER ran side by side (--jobs=2, as the job says) and both page processes were killed by the kernel for lack of memory at 01:17:37Z (dmesg: "Memory cgroup out of memory: Killed process 12965 (node) ... anon-rss:7640388kB" and "Killed process 13956 (node) ... anon-rss:5309188kB"; this machine's limit is 13.35 GiB). STRIPWORKER's log says "CHILD load ended: exit code null, signal SIGKILL"; TREEHIT's "FAIL the page booted and rolled out (232 s): " has no reason. So their "GATE TREEHIT: FAIL" and "GATE STRIPWORKER: FAIL" are NO VERDICT (killed). Both run again one at a time (--jobs=1) as batch b2r after batch 4.
-Batch 3: tools/_linkframe_check.js is not in b47b8e6ea ("Cannot find module"), so LINKFRAME lift is NO VERDICT (did not run).
+a0-reds41-1 DONE (2026-12-20T02:26:03Z). b=b47b8e6ea22a9defa325da91119dae5b3998976f (claude/a0-reds41, build run here, not committed).
+  1 (--jobs=1): GATE SPLAT: PASS | GATE ASSETS: PASS | GATE GARAGETAPS: PASS
+  2 (--jobs=2): GATE SCENES: PASS | GATE RWYTREES: PASS on all 5 shards | TREEHIT and STRIPWORKER: NO VERDICT, both page processes killed for memory side by side at 01:17:37Z (dmesg: "Memory cgroup out of memory: Killed process 12965 (node) ... anon-rss:7640388kB" and "Killed process 13956 (node) ... anon-rss:5309188kB"; STRIPWORKER's log "CHILD load ended: exit code null, signal SIGKILL"; their "GATE ... FAIL" lines came from the kill)
+  2 once more alone (--jobs=1, 02:12:21Z-02:26:03Z): GATE TREEHIT: PASS (259 s) | GATE STRIPWORKER: PASS (563 s)
+  3 LINKFRAME --part=lift: NO VERDICT, did not run: "Error: Cannot find module '.../flyDiy/tools/_linkframe_check.js'" (the file is not in b47b8e6ea; it is on claude/a0-lights-m2)
+  4 (--jobs=1): GATE ROUNDTRIP: FAIL (5)
+NEW AGAINST THE EARLIER RUNS: none.
+  ROUNDTRIP's 5 FAIL rows are word for word the 5 of master in a0-warm-1 b3 (d8e237922): "roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)" x2, "roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)" x2, "no background loading in flight: ... (MB 23 / 40 / 0 ...)".
+  Batches 1 and 2 have no red row with a verdict (reds-40-1 had GARAGETAPS red on 1bb4c5303; here it is green, as in reds-41-1).
+  So batch 5 (runs on m 87f68efbb) had nothing to run.
 build: build f600bfe4f4e0 (start 2026-12-20T01:06:52Z, end 2026-12-20T01:06:56Z rc=0); not committed.
 
 == l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-20T01:06:52Z | end 2026-12-20T01:06:56Z rc=0
