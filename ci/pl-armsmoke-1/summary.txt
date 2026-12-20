@@ -29,3 +29,55 @@ the sweep loaded by the rig
 274 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows full 1"}
 279 s {"sweep":"ladder","phase":"owners","cond":"pair | stand | shadows full","frames":2,"rafShare":18.5,"renderMs":33.3,"shadowMs":5.15,"drawMs":17.25,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,1.15,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.85,30772,3,0],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0.7,58046,2,0],["640x360|props / prop library / texture a
 285 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows full 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":101682}
+298 s {"sweep":"ladder","phase":"end","cond":"pair | taxi | shadows full 1"}
+303 s {"sweep":"ladder","phase":"owners","cond":"pair | taxi | shadows full","frames":2,"rafShare":18.5,"renderMs":27.5,"shadowMs":1.8,"drawMs":12.3,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,1.05,88328,1,0],["640x360|props / prop library / texture array",40,0.75,29585,8,7],["640x360|terrain / premises patch / ground",36,0.55,218720,3,0],["640x360|forest / impostors / cards",37,0.5,190229,1,37],["640
+315 s {"sweep":"ladder","phase":"start","cond":"pair | final | shadows full 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":101682}
+326 s {"sweep":"ladder","phase":"end","cond":"pair | final | shadows full 1"}
+334 s {"sweep":"ladder","phase":"owners","cond":"pair | final | shadows full","frames":2,"rafShare":19,"renderMs":26.6,"shadowMs":2.75,"drawMs":14.15,"rows":[["640x360|props / prop library / texture array",42.5,1.05,29984,8,7],["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.7,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.6,30772,3,0],["2048x2048|forest / impostors / shadow depth",44,0.
+373 s {"sweep":"ladder","phase":"start","cond":"pair | stand | shadows near 1","view":[640,360,1],"shadows":"near","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38657}
+383 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows near 1"}
+388 s {"sweep":"ladder","phase":"owners","cond":"pair | stand | shadows near","frames":3,"rafShare":18,"renderMs":17.5,"shadowMs":0.5,"drawMs":7.87,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.633,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.433,30772,3,0],["640x360|town / derelict hangar / finish slots",14,0.433,112506,9,0],["640x360|water / sea / surface",4,0.367,32004,4,
+397 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows near 1","view":[640,360,1],"shadows":"near","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38657}
+406 s {"sweep":"ladder","phase":"end","cond":"pair | taxi | shadows near 1"}
+411 s {"sweep":"ladder","phase":"owners","cond":"pair | taxi | shadows near","frames":3,"rafShare":18,"renderMs":19.9,"shadowMs":1.27,"drawMs":9.73,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.6,88328,1,0],["640x360|props / prop library / texture array",44,0.567,30271,8,7],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.467,30772,3,0],["640x360|terrain / island ground / ring (coarse)",85
+418 s {"sweep":"ladder","phase":"start","cond":"pair | final | shadows near 1","view":[640,360,1],"shadows":"near","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38657}
+430 s {"sweep":"ladder","phase":"end","cond":"pair | final | shadows near 1"}
+436 s {"sweep":"ladder","phase":"owners","cond":"pair | final | shadows near","frames":3,"rafShare":18,"renderMs":25.97,"shadowMs":1.67,"drawMs":13.6,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,1.033,88328,1,0],["640x360|props / prop library / texture array",40.7,0.933,29593,8,6.7],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.567,30772,3,0],["640x360|aircraft / skin / surface (steelTub
+442 s {"sweep":"ladder","phase":"start","cond":"pair | stand | shadows near 2","view":[640,360,1],"shadows":"near","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0}
+455 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows near 2"}
+460 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows near 2","view":[640,360,1],"shadows":"near","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0}
+470 s {"sweep":"ladder","phase":"end","cond":"pair | taxi | shadows near 2"}
+476 s {"sweep":"ladder","phase":"start","cond":"pair | final | shadows near 2","view":[640,360,1],"shadows":"near","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0}
+493 s {"sweep":"ladder","phase":"end","cond":"pair | final | shadows near 2"}
+547 s {"sweep":"ladder","phase":"start","cond":"pair | stand | shadows full 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":49843}
+557 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows full 2"}
+568 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows full 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":49843}
+577 s {"sweep":"ladder","phase":"end","cond":"pair | taxi | shadows full 2"}
+587 s {"sweep":"ladder","phase":"start","cond":"pair | final | shadows full 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":49843}
+599 s {"sweep":"ladder","phase":"end","cond":"pair | final | shadows full 2"}
+636 s {"sweep":"ladder","phase":"start","cond":"pair | stand | shadows off 2","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":34384}
+646 s {"sweep":"ladder","phase":"end","cond":"pair | stand | shadows off 2"}
+655 s {"sweep":"ladder","phase":"start","cond":"pair | taxi | shadows off 2","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":34384}
+665 s {"sweep":"ladder","phase":"end","cond":"pair | taxi | shadows off 2"}
+670 s {"sweep":"ladder","phase":"start","cond":"pair | final | shadows off 2","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":34384}
+680 s {"sweep":"ladder","phase":"end","cond":"pair | final | shadows off 2"}
+784 s {"sweep":"ladder","phase":"owners","cond":"HOME | stand | pick","frames":3,"rafShare":18.33,"renderMs":25.97,"shadowMs":4.9,"drawMs":11.77,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.733,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.633,30772,3,0],["640x360|props / prop library / texture array",26,0.467,40052,6,8],["640x360|town / derelict hangar / finish slots",14,0.
+784 s {"sweep":"ladder","phase":"pick","cond":"HOME | stand","top":["aircraft / skin","props / prop library","terrain / island ground","aircraft / lights","forest / impostors","town / houses","town / derelict hangar","water / sea","town / hangars"],"G":{"sky / atmosphere":[9,0.3999999985098839],"sky / clouds":[9,0.39999999944120646],"town / hangars":[114,1.0000000009313226],"town / houses":[49,1.400000000372529],"aircraft 
+789 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+803 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 1"}
+808 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no aircraft / skin","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+817 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no aircraft / skin"}
+817 s {"sweep":"ladder","phase":"hid","cond":"aircraft / skin","n":190}
+822 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no props / prop library","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+831 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no props / prop library"}
+831 s {"sweep":"ladder","phase":"hid","cond":"props / prop library","n":1220}
+837 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+847 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 2"}
+851 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no terrain / island ground","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+861 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no terrain / island ground"}
+861 s {"sweep":"ladder","phase":"hid","cond":"terrain / island ground","n":1149}
+861 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | no aircraft / lights","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+870 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | no aircraft / lights"}
+870 s {"sweep":"ladder","phase":"hid","cond":"aircraft / lights","n":29}
+875 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | base 3","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+885 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | base 3"}
