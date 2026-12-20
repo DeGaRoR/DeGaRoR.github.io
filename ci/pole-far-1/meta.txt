@@ -4,3 +4,4 @@ master: 87f68efbb54adaedd3d813ac33e9a415eb08c020 in /workspace/wt-m133, HEAD 87f
 no build; --verbose added to the gate runs for the rows
 eyes: eyes.json = git show 13e9012534e0aba67908945da42e22c38cd095bb:flyDiy/tools/perf/eyes_afb_vs_strips.json (kept here in place of /tmp/eyes.json)
 start: 2026-12-20T15:26:25Z
+end 2026-12-20T15:52:19Z
