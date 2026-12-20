@@ -322835,3 +322835,19 @@ Hotfix 208's entry says 435 gates pass on b6bf9edd5; it was 436 (EDBUGS counted)
 - tools/test_skinmat.js now RUNS app.js's own poseModel and craftInWorld on stand-ins, up to the first thing that happens to the flown model: its rest place baked, or anything of it written. The bake must come first in the first flight frame and under the roll-out's screen; a held frame (a solver that broke down) touches nothing.
 - The reader proves itself in every run: in the garage, and with the bake taken out, it must see the pose's first write.
 - Planted in app.js, each red: the bake after the matrix write, no bake, a write before the bake, the bake in the garage only, the held frame's return gone, craftInWorld posing first. 900 more characters and a plain line before the bake: green. ~3 s as before. Nothing of the game changed.
+
+## LIVERY-10: TEN LIVERY LAYERS (* Livery, 20 Dec 2026)
+
+The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slots if required."
+
+- TEN LAYERS (AERO_KIT_LAYERS, rows m6* to m10*), absent = off: a saved plane draws as before. The panel offers four texts and two stickers (were six and four); a plane that wears text 5-6 or sticker 3-4 still shows, edits and draws them.
+- 22 MARKING SLOTS IN LESS SPACE THAN 15 (aeroskin.js AERO_MAXD): a slot is three vec4, not five - its switches and its metal share one float (aeroDecPack / aeroDecUnpack, the shader unpacks with the same shifts). 66 vectors for 75, so every skin shader has nine rows fewer. The loop still stops at the slots the plane uses (uDecN).
+- NO BIGGER ATLAS: layers 6-10 take the pages this plane leaves unused (aeroKitPlaces); when they run out the last ones are cut in four cells, so a layer is drawn smaller, never dropped. Layers 1-5 alone sit where they always did.
+- A PAGE CHANGES HANDS (aeroPageClaim): the painter that takes a page drops the others' memory of it, or a text switched back on would keep the layer's paint under its letters.
+- A ROW THE PANEL DOES NOT OFFER says so in data-off; the editor's applyVis, which writes every Finish row's display last, reads it. Without that the two texts and two stickers were listed greyed on every plane (seen on the card; the gate had read the line and not run it).
+- GATE LIVERY10 (new): 28 checks and 13 mutants; the panel's offer and the editor's pass are run, not read. tools/uniform_count.js (new) counts the skin's uniform rows by stage, page in node.
+- SLOTS, rows in the heaviest fragment shader, five layers (10 Dec's master) then ten: phone garage 144, 135; phone in flight 174, 165; laptop garage 292, 283; gamer 317, 308.
+- THE SAME CESSNA, engunits-4 against this, RTX 3080, laptop preset, 2560x1440, A B B A. Picture: no pixel of the aeroplane differs more than between two runs of one version. The aeroplane's own GPU time (the card's timer round the draw, 560 draws, median): 2.50, 3.14, 2.53, 2.49 ms; in the 3.14 run the empty shed was slow too, so no clear cost, a few tenths not excluded. First garage load with shaders the driver has never seen: 69.2, 69.4, 66.9, 68.9 s, the same.
+- LAYERS COST WHEN WORN: that Cessna with ten layers (11 slots) +0.35 and +0.70 ms; with all the panel offers (19 slots) +0.70 ms (3.16 against 2.46 in one page, the whole scene's quartiles 5.4 and 8.4). A first reading of 6.96 ms came from a page that had stopped giving frames (whole scene 6.6 and 14.2) and is not believed.
+- NOT DONE: no figure on a GTX 1060, where a fully dressed plane seen close matters most. The new rows have not been tried with a finger on a phone.
+- ON MASTER 6167a7873 WITHOUT THE ENGINE WORK (livery-10-2, A0: the user asked for the ten layers today): the same source change; the figures above were read on engunits-4 against engunits-4 with this, and were not read again here.
