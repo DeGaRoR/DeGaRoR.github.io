@@ -2522,6 +2522,9 @@ function makePilot(sim, def, world, opts) {
     let tx = ap.targetDir[0], tz = ap.targetDir[2];
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
+              // NINE-STRIPS (20 Dec): the short final after the circle (16 s of it) closes on its line 6.5 s ahead: at the long final's look (263 m for the STOL
+              // Cessna, 11 s) it was still 1.3 m off Barely A Strip's line, 5 m wide, at the touch
+              : (ap.phase === 'FINAL' || ap.phase === 'FLARE') && ap.plan && ap.plan.bowl && ap.plan.bowl.done ? Math.min(lookA, Math.max(80, 6.5 * Math.hypot(vcg[0], vcg[2])))
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
               : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
@@ -5662,6 +5665,9 @@ function makePilot(sim, def, world, opts) {
       case 'FINAL': {
         if (ap.climbHold) { flyClimbHold(); break; }   // G2520: the flare guard's climb hold (below)
         if (ap.plan && ap.plan.bowl && !ap.plan.bowl.done) { flyBowl(); break; }   // BOWL-LAND
+        // (NINE-STRIPS: the course trim stays the straight flight's until the roll out of the circle is over - wings within 3 deg, the track within 3 of the
+        // line's: it wound up again on the roll-out itself)
+        if (ap.plan && ap.plan.bowl && !ap.plan.bowl.lvl) { if (Math.abs(ph) < 0.05 && Math.abs(SV.eA) < 0.05) ap.plan.bowl.lvl = true; else SV.eTrim = ap.plan.bowl.eT || 0; }
         // level at the height it has until the slope rises to meet it, then
         // GS on groundspeed feed-forward; flaps go down here; SPD on the
         // throttle at the approach speed
@@ -6442,6 +6448,11 @@ function makePilot(sim, def, world, opts) {
         // aeroplane is walking (0.5 Vs), the nose held off by the elevator
         // laws above (full up on a taildragger; a trike derotates late)
         const tq = ap.appr ? ap.appr.technique : 'normal';
+        // NINE-STRIPS (20 Dec): THE NOSE-OVER IS READ AGAINST THE GROUND. Past the crest of Top of the World (w16, 4 % down from 115 m in, 17 at its end) the
+        // nose lies 3 deg under its level rest because the strip does: the guards below took it for the aeroplane going over, let the brakes off, and the STOL
+        // Cessna crept on at 4 m/s, 75 m to the end and 14 m over it. Only a ground that falls (gFw over 8 m: gGrade's 80 m spans the crest)
+        const gFw = !sim.hydro && Vg > 0.3 ? (groundH(cg[0] + vcg[0] / Vg * 4, cg[2] + vcg[2] / Vg * 4) - groundH(cg[0] - vcg[0] / Vg * 4, cg[2] - vcg[2] / Vg * 4)) / 8 : 0;
+        const thG = th - Math.atan(Math.min(0, gFw));
         if (tq === 'soft') { if (Vg < 0.5 * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : (A.VRot || 18) / 0.99)) brakeRamp = Math.min(brakeRamp + 0.5 * A.brakeRampRate * dt, 0.5 * A.brakeMax); }
         else if (tq === 'short' && feelOn() && feelS) {
           // THE FEEL STOP, THE BRAKES (the user): "you touch very nicely, you start braking ... almost immediately" but
@@ -6453,7 +6464,7 @@ function makePilot(sim, def, world, opts) {
           const WCf = typeof sim.wheelContacts === 'function' ? sim.wheelContacts() : null;
           const thR = thRest != null ? thRest : A.liftoffTh;
           const up = !!(WCf && !WCf.tw && onG >= 1 && phaseT > 0.5);
-          feelS.light = up || th < thR - (A.feelTh ?? 0.009);
+          feelS.light = up || thG < thR - (A.feelTh ?? 0.009);
           const bMax = A.brakeFeelMax ?? 1.0;
           const bT = Vg < (A.feelVend ?? 2.0) ? (A.brakeFeelEnd ?? 0.5)      // the last metres: a little again
                    : Vg < feelS.Vmt ? (A.brakeFeelMt ?? 0.45)                  // the mass transfer: eased, softly
@@ -6469,7 +6480,7 @@ function makePilot(sim, def, world, opts) {
           // under +2.1 deg). The limit is the TAIL: the moment a taildragger's tailwheel leaves the ground (or a
           // tricycle's nose pitches 3 deg under its rest) the brake comes off at once and winds back slowly
           const WCb = typeof sim.wheelContacts === 'function' ? sim.wheelContacts() : null;
-          const tailRising = trike ? (thRest != null && th < thRest - 0.05) : !!(WCb && !WCb.tw && onG >= 1 && phaseT > 0.5);
+          const tailRising = trike ? (thRest != null && thG < thRest - 0.05) : !!(WCb && !WCb.tw && onG >= 1 && phaseT > 0.5);
           if (tailRising) brakeRamp = Math.max(0, brakeRamp - 3.0 * dt);
           // STOL-PILOT: on a STOL landing the brakes come on at once (brakeStolRate 1.0 /s: the limit in a second, the
           // tail's guard above still lets them off): the flaps going up (the roll-out's default) put the weight on the wheels
@@ -6489,9 +6500,7 @@ function makePilot(sim, def, world, opts) {
         // wheels are back.
         if (onG === 0 && phaseT < 6 && AF.lat === 'RWY') { AF.lat = 'DECRAB'; ap.trackHold = true; }
         if (bounceOn) brakeRamp = 0;   // G3471: no brake waiting for the next contact
-        // NINE-STRIPS (20 Dec): ...BUT NOT ON A STRIP THAT FALLS AWAY. The brakes ease off under 4 m/s so that the stop does not rock; past the crest of Top of
-        // the World (w16, 5 % down from 115 m in) that let the STOL Cessna creep on at 4 m/s, 75 m to the end and 14 m over it. Held for the grade there
-        const gFw = !sim.hydro && Vg > 0.3 ? (groundH(cg[0] + vcg[0] / Vg * 4, cg[2] + vcg[2] / Vg * 4) - groundH(cg[0] - vcg[0] / Vg * 4, cg[2] - vcg[2] / Vg * 4)) / 8 : 0;   // (over 8 m: gGrade's 80 m spans the crest)
+        // NINE-STRIPS (20 Dec): ...nor do the brakes ease off under 4 m/s (so that the stop does not rock) where the ground falls: held for its grade
         const dnG = gFw < -0.015 ? Math.min(1, 0.3 - 10 * gFw) : 0;
         c.brake = brakeRamp * Math.max(dnG, Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0)));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
@@ -6582,7 +6591,7 @@ function makePilot(sim, def, world, opts) {
       ap.report.trimDe = Math.round(trimAcc.de / trimAcc.n * 1000) / 1000;
     }
     SV.endStep();
-    ap.dbg = { e, th, ph, q, beta, V, alt: cg[1], z: sCr, s: sAl, agl, aglG, grade: gGrade, thRest, flCap, tecs: AF.vert === 'TECS' ? tecsDbg : null, fl: ap.phase === 'FLARE' ? flDbg : null,
+    ap.dbg = { e, th, ph, eA: SV.eA, eT: SV.eTrim, phC: SV.phCA, q, beta, V, alt: cg[1], z: sCr, s: sAl, agl, aglG, grade: gGrade, thRest, flCap, tecs: AF.vert === 'TECS' ? tecsDbg : null, fl: ap.phase === 'FLARE' ? flDbg : null,
                xt: taxiXT, sRem: taxiSRem, tailUp: tailUpNow, piv: piv ? piv.hdg : null, pivN: pivN,
                kap: AF.lat === 'PATH' && pathDbg ? pathDbg.kap : 0 };   // P1.F: the path's curvature under the aeroplane (a fillet is not a wander — the matrix reads it)
     // the measurements a panel reads (ap.instruments), SI
