@@ -1,6 +1,6 @@
-2026-12-20T04:17:11Z
-RUNNING: a0-low-1 since 03:3xZ (L4 FRAMECOST alone; L1-L3 pushed; L5-L7 left out: replaced by a0-whole-1)
-QUEUE PLACES: 1 a0-low-1 L4, then its DONE / 2 a0-whole-1 (new, A0 Assist: 62e4382a6 sources, build, 8 lines; tree made) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2. A rocks & ground job still goes first, at a line boundary.
+2026-12-20T04:20:52Z
+RUNNING: a0-whole-1 since 04:20Z (62e4382a6, built here; L2 FRAMECOST j1 of 8 lines)
+QUEUE PLACES: 1 a0-whole-1 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2. A rocks & ground job still goes first, at a line boundary.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -61,3 +61,4 @@ rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, 
 rg-veg-5 (913f9f24d): DONE 03:4xZ, COVER FAIL (1, 21d); replaced by rg-veg-6
 rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
 rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
+a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
