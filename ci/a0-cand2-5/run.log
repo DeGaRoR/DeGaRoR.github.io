@@ -5,3 +5,9 @@ end 2026-12-20T18:03:13Z rc=0
 
 HEAD checked
 
+################ L01_long ################
+start 2026-12-20T18:03:16Z
+cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L01.sh
+end 2026-12-20T18:03:16Z rc=0
+
+
