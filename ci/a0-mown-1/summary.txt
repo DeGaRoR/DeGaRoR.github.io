@@ -1,0 +1,16 @@
+RUNNING a0-mown-1: n 0 PASS / 0 FAIL / 0 NO VERDICT of 9; b not rerun (a0-whole-1)
+WORKER-4, for A0 · Assist (the release). n = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1, sources; built here, never committed); b = 62e4382a60f3e0fcc4b765eb047704a4ed46abea, NOT rerun: its verdicts and rows are read from claude/ci-results-a0-whole-1 (2eaf1e76a; L2_framecost.log, L3_gates.log, L4_cover.log, by WORKER-5).
+Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s): 3 = --jobs=2 the 8 gates, 4 = --jobs=1 FRAMECOST. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word.
+
+VERDICTS (n | b in a0-whole-1):
+  COVER: n not in the log | b PASS
+  GREENGRASS: n not in the log | b PASS
+  COVERBLOCKS: n not in the log | b PASS
+  COVERGROW: n not in the log | b PASS
+  LAWN: n not in the log | b PASS
+  FADES: n not in the log | b PASS
+  WORLDRENDER: n not in the log | b PASS
+  ROCKMAP: n not in the log | b PASS
+  FRAMECOST: n not in the log | b FAIL  (GATE FRAMECOST: FAIL (16))
+
+RED ON n AND GREEN ON b (run again on both): none
