@@ -322736,3 +322736,8 @@ The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault fo
 - ROCK-TONE-1 above, as it came: the new stones at 0.9 of their undarkened brightness, was 0.5. The stones' marks on the ground do not change.
 - Gates on build 13864b44a80c: COVER (18c: exactly 0.9), MATLIB, SPECFIX, GFX, BOOT, SIMWORKER, UISMOKE, UISMOKE-PHONE, BUILT, COMMITHYGIENE PASS; FRAMECOST 16 red rows, the live version's own, same numbers.
 - GATE WORLDRENDER crashed on the live version since VEG-FINAL (a2b66ea82): its stand-in for three.js had no Vector2. Added; it passes. No check in it changed.
+## HOTFIX 207: SEVENTEEN RED GATES REPAIRED (20 Dec 2026, A0 REDS, landed by A0 · Assist; on hotfix 206)
+
+- Claimed green by claude/ready/reds-41-1 (48e96d5d6): ASSETS, PROGRAMS, HULLWARM, SHADOWSKY, NODUMMY, PODEDITOR, STRIPWORKER, RWYTREES (five shards now), REFBLOCK, SCENES, PARTS, POSTFX, FRAMES, LIGHT, GARAGETAPS, TREEHIT, HOTHIGH. Each changed row has its reason in its file; no limit moved.
+- In the game: the textured ground's program is the drawn one from the build on (WS-378, splat_ground.js, render_world.js); the phone field's materials come from MATLIB, same parameters; ?scene=dock berths 0.76 m off the float (was 0.60), clear of its mooring ball; the stock Chinook drops two rows nothing read.
+- Still red on that branch as on the live version: ARCHETYPES, ENGCONFIG.
