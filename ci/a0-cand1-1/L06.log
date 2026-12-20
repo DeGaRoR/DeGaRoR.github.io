@@ -350,3 +350,74 @@ GATE BACKGUARD
   ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
 GATE BACKGUARD: PASS
 [run_gates] 6/14 jobs done · running CLIP 18 s, FIN 15 s
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298103 queries — 5578 ms (build 3145, trees 150)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356644 queries — 4226 ms (build 2345, trees 83)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4316 ms (build 1820, trees 114)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299384 queries — 3263 ms (build 1791, trees 66)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322800 queries — 3514 ms (build 1957, trees 66)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4898 ms (build 2460, trees 109)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 25795 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== FIN ===
+ref 29 v / 18 q · gen 29 v / 18 q
+vertex maxDev 0.00e+0 (in file order)
+faces matched, materials 100%
+
+cub ref 23 v / 14 q · gen 23 v / 14 q
+cub vertex maxDev 4.25e-7 (NN), faces + materials matched
+template keel(zH1) -0.063774 -> offKeel measured 0.020407 / fiche 0.020407
+  sketch root A sits -0.4 mm off the template deck (absorbed by deck mode)
+  sketch root B sits 15.2 mm off the template deck (absorbed by deck mode)
+  sketch root C sits 9.0 mm off the template deck (absorbed by deck mode)
+  deck mode dorsal 0 keel 0: boundary strayed 3.72 mm from the skin in-body, projected to 0 (7/13 verts)
+  deck mode dorsal 0 keel 1: boundary strayed 2.15 mm from the skin in-body, projected to 0 (6/13 verts)
+  deck mode dorsal 1 keel 0: boundary strayed 3.72 mm from the skin in-body, projected to 0 (15/21 verts)
+  deck mode dorsal 1 keel 1: boundary strayed 0.39 mm from the skin in-body, projected to 0 (14/21 verts)
+health: 96 cases (dorsal x root x keel x crease x corners+rows x horn x deck), L2 each
+root economy: cage 29v/18q -> 23v/13q · single-creased root within 19.9 mm (surface, L2) of the guard pair
+corner sharpness: weight 3 pins the tip to 0.0e+0, weight 0 eases it 78 mm
+root freedoms: front column moves, keel-off baseY lifts the strand TE end 0.300
+rebase: template cap dz -1.0e-6, short-body TE lands at -3.360624
+cut cub mode 1: hinge z -4.1654 row y 1.4679 · fin 64 q / rudder 80 q · slot loss 0.0458
+cut cub mode 2: hinge z -4.1654 row y 1.4679 · fin 48 q / rudder 112 q · slot loss 0.0427
+solid cub mode 0: 706 v / 704 q · |x|max 0.060 · aft 0.017 · rim faces 508
+solid cub mode 2: 708 v / 704 q · |x|max 0.060 · aft 0.017 · rim faces 408
+edge sections: 4 -> 64 rim faces, 8 -> 128
+forced volume flip: 96 rim faces, 0 inverted, 0 out of register
+stab cant 0.6 rad: rotation residue 2.22e-16, cant 0 identical
+stab (cub defaults, hinge cut): 580 v / 576 q per side · mirrored, closed, root at x 0.05
+measure (sketch, L2): area 3.2801 proper 2.8115 dorsal 0.2800 keel 0.1886 · span 2.039 chord mean 1.379 root 0.369 box 3.978 · rudder 29.4 % (hinge) 44.1 % (horn)
+measure (cub stab panel, L2): area 1.8567 span 1.427 chord mean 1.301 root 0.376 · elevator 41.5 %
+macro tier: identity exact, height/chord/tip/sweep/hinge do what they say, 30 range ends, none clamped on the sketch, 1 named on the Cub
+straight fin: LE dev 4.3e-7, top dev 2.7e-3, 24 keys
+measure: tail_measure_2026-09-07_boot.json (dev.html boot build 2026-09-07 (the page as it opened; hinge cuts, stab on the keel), L2) reproduced headless, worst 0.0e+0 at -
+measure: tail_measure_2026-09-07_horn.json (dev.html 2026-09-07, horn balance on fin and stab (finCut 2, stCut 2), T-tail seat (stMount 2), L2) reproduced headless, worst 0.0e+0 at -
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+[run_gates] 10/14 jobs done · running ENGMESH 28 s, HYDRODYN 11 s
