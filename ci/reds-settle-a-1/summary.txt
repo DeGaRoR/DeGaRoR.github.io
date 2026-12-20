@@ -1,0 +1,11 @@
+reds-settle-a-1 (A0 REDS, sent by A0 Assist): DMGSETTLE, DMGSCAR, DMGFABRIC on 772f05494 (sources only; line 1 builds, the build stays uncommitted), in progress. Logs L<NN>.log per line.
+
+LINE 01/3 start 13:05:33, from flyDiy/: node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted
+LINE 01 exit 0, 3 s | 0 GATE lines
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  DMGSETTLE        NOT RUN YET (line 03)
+  DMGSCAR          NOT RUN YET (line 03)
+  DMGFABRIC        NOT RUN YET (line 03)
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
