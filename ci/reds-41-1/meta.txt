@@ -1,0 +1,12 @@
+job: reds-41-1
+sha: 48e96d5d6a0b56d8f675a6b9bdf833841dde0cf3 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[l1_garagetaps]
+start 2026-12-20T00:49:37Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGETAPS; echo "exit $?"; git status --short | head -20
+end 2026-12-20T00:55:30Z rc=0
+
+[build]
+build: build dd925428af09; not committed.
