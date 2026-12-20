@@ -1,0 +1,16 @@
+===== 2026-12-20T13:32:50Z START (m flyDiy/ of 87f68efbb) node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose
+=== COVERGROW ===
+GATE COVERGROW
+  ok   25 m/s: the field's planting does run late here  (122785 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+GATE COVERGROW: PASS
+
+──────── summary ────────
+COVERGROW PASS    61.9 s
+total             61.9 s
+
+BATTERY: PASS
+===== 2026-12-20T13:33:52Z EXIT 0
