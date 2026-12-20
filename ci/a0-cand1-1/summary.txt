@@ -24,6 +24,7 @@ LINE 11/25 start 03:18:47, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 11 exit 0, 370 s | 1 GATE lines
 LINE 12/25 start 03:25:00, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
 LINE 12 exit 1, 1190 s | 5 GATE lines
+LINE 13/25 start 03:44:53, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,MISSIONFEAS,DMGWIND,STORESPOT
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -150,10 +151,10 @@ LINE 12 exit 1, 1190 s | 5 GATE lines
         FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
         FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
   ENGUNITS         PASS       line 12: GATE ENGUNITS: PASS
-  MONOWHEEL        NOT RUN YET (line 13)
-  MISSIONFEAS      NOT RUN YET (line 13)
-  DMGWIND          NOT RUN YET (line 13)
-  STORESPOT        NOT RUN YET (line 13)
+  MONOWHEEL        RUNNING    (line 13)
+  MISSIONFEAS      RUNNING    (line 13)
+  DMGWIND          RUNNING    (line 13)
+  STORESPOT        RUNNING    (line 13)
   FINALCLEAR       NOT RUN YET (line 14)
   UNIFY            NOT RUN YET (line 14)
   TOUR             NOT RUN YET (line 14)
