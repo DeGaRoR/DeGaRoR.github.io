@@ -37,3 +37,10 @@ DONE a0-cand1-t (* A0 Assist): SCENERYED and DMGLOOK, each run alone (nothing el
     worst plan: worst plan 1.28 ms;worst plan 0.15 ms;worst plan 0.08 ms;worst plan 0.91 ms;worst plan 0.38 ms;worst plan 0.13 ms;worst plan 1.24 ms;worst plan 0.19 ms;worst plan 0.21 ms
 
 OOM kills (dmesg): 0
+
+ADDED (WORKER-3, 08:57Z): SCENERYED's red row is marked '!' (not the word FAIL), so the run blocks above miss it. Word for word, per run:
+  r1_c_SCENERYED: ! 20b ...and with Metlakatla put back under 2500 ms (3098 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  r2_m_SCENERYED: ! 20b ...and with Metlakatla put back under 2500 ms (3342 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  r3_c_SCENERYED: ! 20b ...and with Metlakatla put back under 2500 ms (3091 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  r4_m_SCENERYED: ! 20b ...and with Metlakatla put back under 2500 ms (3339 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  DMGLOOK: no '!' rows; its red rows (FAIL) are above.
