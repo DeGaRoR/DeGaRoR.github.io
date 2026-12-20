@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T00:00:05Z
-RUNNING: engunits-ab-3-b since 23:59Z (setup + build)
+2026-12-20T00:00:57Z
+RUNNING: engunits-ab-3-b since 00:00Z (step2a_stills_lazair since 00:00Z)
 QUEUE PLACES: 1 engunits-ab-3-b (* Livery; moved ahead of pilot-nine by A0 Integration ~22:30Z: right after reds-full-4; build, Lazair stills lz_plain/lz_marks first and pushed at once, then the other stills, 28 gates --jobs=1, reds on master 87f68efbb; alone)
 LIGHT: CLOSED for engunits-ab-3-b (alone); nothing queued
 
