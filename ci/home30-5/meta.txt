@@ -16,3 +16,4 @@ base rows: taken from claude/ci-results-rg-rockgrid-1 (722cd2a9bcde661bd054d0081
 base sha: c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 (checked; built, no build)
 NOTE: base rows from rg-rockgrid-1: only its b3_framecost.log is a run on c2410f7ff (its first line, git rev-parse HEAD, prints c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805; WORKER-5 ran build.js on it first, uncommitted, and ran FRAMECOST with --jobs=2, one job, so nothing beside it). Its m2_base_framecost.log is a run on 3a90d3e17 (its own 'base', not this job's) and its run.log holds both: WORKER-4 renamed those two notbase_rg-rockgrid-1_*.log (kept as data, not used for the base). The driver had picked all three because the job's meta.txt names c2410f7ff; the base FRAMECOST is b3's alone
 cmd line4_base (flyDiy/ of c2410f7ff): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,TERRAINMATCH,SHADOWSKY > line4_base.log 2>&1 (exit 1)
+end: 2026-12-20T14:46:48Z

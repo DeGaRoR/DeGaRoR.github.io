@@ -1,4 +1,4 @@
-RUNNING home30-5: PASS 24 / FAIL 4 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH, FRAMECOST)
+DONE home30-5: PASS 24 / FAIL 4 / NO VERDICT 0 of 28 (red: PATCHWORKER, SHADOWSKY, TERRAINMATCH, FRAMECOST)
 WORKER-4, for A0 Integration. Ref ab551832002467221bf51c06ce893311a2520d59 (claude/home30-5, sources; built here, never committed). Base c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 (built; no build), only for the gates red in 2 or 3.
 Lines from flyDiy/ (run_gates.js as sent): 2 = 25 gates --jobs=2, 2b = STRIPWORKER and PAVEXACT alone (--jobs=1; a child of each was killed for memory in home30-4), 3 = FRAMECOST alone. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word; no GATE line = NO VERDICT with the reason. Commands: meta.txt.
 NOTE: a first start at 13:19Z (build exit 0, then 2 min of line 2 with 0 of 25 gates done) was stopped by WORKER-4 at ~13:23Z so that a0-grow-1 (an a0- job, asked for before home30-5) could run alone; its logs are kept as stopped1_line1.log, stopped1_line2.log, stopped1_runs.txt and give no verdict; everything below is the second start
