@@ -1,0 +1,1 @@
+note (WORKER-2): on f, SIMDIVERGE printed only 'GATE SIMDIVERGE: PASS' and its stderr progress ([A] garage up ... [B] rolled out); it prints no ok rows, so there is no "HELD: the last sound pose" row to give when it passes (s1_f.log lines 56-70, whole). On the candidate b6bf9edd5 it printed that row only as a FAIL (a0-cand1-2 L12.log line 18).
