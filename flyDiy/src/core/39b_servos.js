@@ -592,10 +592,10 @@ function makeServos(sim, def, opts) {
     if ((c.thr || 0) > 0.3) { if (!hold) S.gI = clamp(S.gI + g('steerI') * e * S.dt, -g('steerIMax'), g('steerIMax')); }
     else S.gI -= S.gI * Math.min(1, S.dt / 1.0);
     S.drTrim = clamp(-S.gI, -g('drTrimMax'), g('drTrimMax'));
-    // NINE-STRIPS (20 Dec): THE ROLL-OUT'S RUDDER LEADS THE WIND (S.rollToe, 43's: a strip under 8 m wide). In the flare the propeller's yaw stood against the wind's on
+    // NINE-STRIPS (20 Dec): THE ROLL-OUT'S RUDDER LEADS THE WIND (S.rollToe, 43's: a strip under 25 m wide). In the flare the propeller's yaw stood against the wind's on
     // the fin; the power cut at the touch left the fin alone, and the Carbon Cub swung 13 deg into an 8 kt crosswind with the rudder coming after the nose. The slip
     // in the air (S.beta) asks its rudder at once, 2.2 rad of it a rad, none by 6 m/s. A taildragger's only: a tricycle's rudder steers its nosewheel, and the lead turned the STOL Cessna off the strip
-    const drW = S.rollToe && !trike ? clamp(2.2 * S.beta, -0.5, 0.5) * clamp(((S.Vg ?? V) - 6) / 4, 0, 1) : 0;
+    const drW = (S.rollToe || S.rollLead) && !trike ? clamp(2.2 * S.beta, -0.5, 0.5) * clamp(((S.Vg ?? V) - 6) / 4, 0, 1) : 0;
     c.dr = clamp(-kP * e - kD * S.eR - S.gI + drW, -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the

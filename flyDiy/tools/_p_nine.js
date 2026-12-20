@@ -16,7 +16,7 @@ console.log('DAY '+JSON.stringify(H.game.day&&H.game.day.wind)+' mass '+H.game.m
 const R=C.siteRunway(S),al=c=>(c[0]-R.end0.x)*R.dx+(c[2]-R.end0.z)*R.dz,ac=c=>(c[0]-R.cx)*R.nx+(c[2]-R.cz)*R.nz;
 let outAc=99;const TR=process.env.TRACE?process.env.TRACE.split(','):null;let ph='',nv=0,t=0,n=0,landed=false,air=false,last=null,minA={c:1e9},minB={c:1e9},br=0,ti=null,apO=null;const st0=H.step;
 H.step=function(){const z=st0.apply(H,arguments),sim=H.sim,ap=H.ap;t+=1/60;n++;const c=sim.cgPos(),v=sim.cgVel(),D=sim.damage?sim.damage():{},ax=sim.axes()[0],hd=Math.atan2(-ax[2],-ax[0]),q=ap.dbg||{};if(ap!==apO){apO=ap;nv=0;}
- const pl=' t '+t.toFixed(0)+' along '+al(c).toFixed(0)+' across '+ac(c).toFixed(1)+' V '+Math.hypot(v[0],v[2]).toFixed(1)+' vy '+v[1].toFixed(1)+' agl '+(c[1]-W.terrainH(c[0],c[2])).toFixed(0)+' hdg '+(((hd*57.3)%360+360)%360).toFixed(0)+' pitch '+((q.th||0)*57.3).toFixed(0);
+ const pl=' t '+t.toFixed(0)+' along '+al(c).toFixed(0)+' across '+ac(c).toFixed(1)+' V '+Math.hypot(v[0],v[2]).toFixed(1)+' air '+((H.sim.out&&H.sim.out.V)||0).toFixed(1)+' vy '+v[1].toFixed(1)+' agl '+(c[1]-W.terrainH(c[0],c[2])).toFixed(0)+' hdg '+(((hd*57.3)%360+360)%360).toFixed(0)+' pitch '+((q.th||0)*57.3).toFixed(0);
  if(ap.phase!==ph){ph=ap.phase;console.log('PHASE '+ph+pl);if(ph==='ROLLOUT')landed=true;if(landed&&ph==='TAXI')ti=1;}
  const V=ap.report.verdicts||[];for(;nv<V.length;nv++)console.log('SAID'+pl+' | '+V[nv].code+': '+String(V[nv].note).slice(0,260));nv=Math.min(nv,V.length);
  if(!air&&ph==='ROLL'&&outAc===99&&(al(c)<-1||al(c)>S.len+1))outAc=ac(c);
