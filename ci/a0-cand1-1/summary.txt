@@ -12,6 +12,7 @@ LINE 05/25 start 02:26:05, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 05 exit 0, 69 s | 14 GATE lines
 LINE 06/25 start 02:27:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
 LINE 06 exit 0, 188 s | 14 GATE lines
+LINE 07/25 start 02:30:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,HEADING,MATLIB,TUTORWALK,MUDLADDER,GEOPARITY,IMPHOLD,WEARPRICE,BUGBATCH,ROUGHWHEEL,HONESTY,HYDROTRIM,DMGNOSEOVER,NACELLE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -70,20 +71,20 @@ LINE 06 exit 0, 188 s | 14 GATE lines
   ENGMESH          PASS       line 06: GATE ENGMESH: PASS
   BATTPLACE        PASS       line 06: GATE BATTPLACE: PASS
   CLIP             PASS       line 06: GATE CLIP: PASS
-  PANELGEAR        NOT RUN YET (line 07)
-  HEADING          NOT RUN YET (line 07)
-  MATLIB           NOT RUN YET (line 07)
-  TUTORWALK        NOT RUN YET (line 07)
-  MUDLADDER        NOT RUN YET (line 07)
-  GEOPARITY        NOT RUN YET (line 07)
-  IMPHOLD          NOT RUN YET (line 07)
-  WEARPRICE        NOT RUN YET (line 07)
-  BUGBATCH         NOT RUN YET (line 07)
-  ROUGHWHEEL       NOT RUN YET (line 07)
-  HONESTY          NOT RUN YET (line 07)
-  HYDROTRIM        NOT RUN YET (line 07)
-  DMGNOSEOVER      NOT RUN YET (line 07)
-  NACELLE          NOT RUN YET (line 07)
+  PANELGEAR        RUNNING    (line 07)
+  HEADING          RUNNING    (line 07)
+  MATLIB           RUNNING    (line 07)
+  TUTORWALK        RUNNING    (line 07)
+  MUDLADDER        RUNNING    (line 07)
+  GEOPARITY        RUNNING    (line 07)
+  IMPHOLD          RUNNING    (line 07)
+  WEARPRICE        RUNNING    (line 07)
+  BUGBATCH         RUNNING    (line 07)
+  ROUGHWHEEL       RUNNING    (line 07)
+  HONESTY          RUNNING    (line 07)
+  HYDROTRIM        RUNNING    (line 07)
+  DMGNOSEOVER      RUNNING    (line 07)
+  NACELLE          RUNNING    (line 07)
   PHYSPAGES        NOT RUN YET (line 08)
   SLOPE            NOT RUN YET (line 08)
   PETRELTRIM       NOT RUN YET (line 08)
