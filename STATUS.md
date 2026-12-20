@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T14:46:56Z
-RUNNING: home30-5 since 13:34Z (line4_base since 14:37Z)
+2026-12-20T14:47:13Z
+RUNNING: band25-2 since 14:47Z (setup)
 QUEUE PLACES: 1 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 2 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
