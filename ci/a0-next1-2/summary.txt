@@ -1,5 +1,17 @@
-a0-next1-2 (A0 Assist): on next1 974dbbb7e (claude/a0-next1, built here, the build uncommitted), the reds then once more on the base master 6167a7873, in progress. Logs L<NN>.log per line, B.log on the base.
+DONE a0-next1-2: next1 PASS 11 / FAIL 2 / NO VERDICT 0 (13 gates) | rows on next1 only (not word for word on the base): 5
+  FRAMECOST: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 688368
+  FRAMECOST: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2082100
+  FRAMECOST: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68987
+  FRAMECOST: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2225372
+  FRAMECOST: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77765
 
+a0-next1-2 (A0 Assist): next1 = 974dbbb7e (claude/a0-next1), built here first (node tools/build.js in flyDiy, uncommitted, never committed); base = master 6167a7873 (built as committed, no build). run_gates.js --no-build --verbose from flyDiy/: line 1 ten gates --jobs=2, line 2 UISMOKE then STRIPINC --jobs=1, line 3 FRAMECOST alone --jobs=1, line 4 the gates red on next1 once more on the base (FRAMECOST alone there too). A gate with no GATE line or killed on next1 is run once more ALONE and both are reported; NO VERDICT says why. Full logs: L01-L03.log (next1), B.log and B_FRAMECOST.log (base), FRAMECOST_next1.log and FRAMECOST_base.log (its whole section each).
+
+=== build exit=0
+  uncommitted (the build, never committed):  M flyDiy/dev.html
+  uncommitted (the build, never committed):  M flyDiy/index.html
+  uncommitted (the build, never committed):  M flyDiy/sw.js
+  uncommitted (the build, never committed):  M flyDiy/version.json
 LINE 01/4 start 17:29:09, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT,MICRO,GFX,WATER,MIRROWN,PROGRAMS,WORLDRENDER,ROADLOD,ASSETS,COMMITHYGIENE
 LINE 01 exit 1, 146 s | 10 GATE lines
 LINE 02/4 start 17:31:37, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE; node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC
@@ -993,4 +1005,4 @@ total            356.8 s
 
 BATTERY: FAIL — never deliver red.
 
-SO FAR: next1 PASS 11 / FAIL 2 / NO VERDICT 0 (13 gates) | rows on next1 only (not word for word on the base): 5
+DONE a0-next1-2: next1 PASS 11 / FAIL 2 / NO VERDICT 0 (13 gates) | rows on next1 only (not word for word on the base): 5
