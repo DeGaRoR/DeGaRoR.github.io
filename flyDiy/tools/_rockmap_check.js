@@ -40,7 +40,9 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
       '1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame',
       g ? 'on ' + g.on + ', px ' + g.px + ', atlas ' + g.atlasPx + ', budget ' + g.budgetMs : 'no rock map in this page: ' + why); }
   const C = 32, strip = id => Wd.aerodromes.find(a => a.id === id);
-  const K = m => { const F = BIO.mixes[m] && BIO.mixes[m].forest; return F && F.rockMapK ? F.rockMapK : 1; };
+  // (ROCK-DARK, 19 Dec: the new rock look thins by the ring's own rockFarK, 2, where the mix says 8 - one stone in eight, 2.8 x too wide, ran its
+  //  clusters into the dark blots the user circled. The number held to here is the one in force, exactly: was the mix's alone)
+  const CG = cov.get(), K = m => { const F = BIO.mixes[m] && BIO.mixes[m].forest, k = F && F.rockMapK ? F.rockMapK : 1; return CG.rockNew > 0 ? Math.min(k, CG.rockFarK || 1) : k; };
   const cellsRound = (a, half) => { const out = [], n = Math.ceil(half / C), cx = Math.floor(a.x / C), cz = Math.floor(a.z / C);
     for (let dz = -n; dz <= n; dz++) for (let dx = -n; dx <= n; dx++) out.push([cx + dx, cz + dz]); return out; };
   const key = r => r.p.key + '|' + r.x.toFixed(3) + '|' + r.z.toFixed(3);
