@@ -7165,16 +7165,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             if (SH.white) { const k = treeVary(r[o], r[o + 2]); c3.setRGB(k, k, k); }
             else c3.copy(SPC[sp][0]).lerp(SPC[sp][1], w * 0.85);
             const j = P.at++;
-            // TREE-WALK: the matrix's 16 numbers copied straight into each buffer that holds it (the record, the rungs' first parts,
-            // the merged impostor) - what toArray / setMatrixAt wrote, a third of the build in their calls
-            { const e = m4.elements, a0 = rec.mats, o0 = i * 16, a1 = MI.instanceMatrix.array, o1 = J * 16;
-              for (let k = 0; k < 16; k++) { const v = e[k]; a0[o0 + k] = v; a1[o1 + k] = v; }
-              for (const mm of P.one) { const a2 = mm.instanceMatrix.array, o2 = j * 16; for (let k = 0; k < 16; k++) a2[o2 + k] = e[k]; mm.setColorAt(j, c3); } }
-            rec.pos[i * 3] = r[o]; rec.pos[i * 3 + 1] = r[o + 1]; rec.pos[i * 3 + 2] = r[o + 2];
-            // (the matrix is written to the rungs too, although the partition will
+            m4.toArray(rec.mats, i * 16);
+            rec.pos[i * 3] = r[o]; rec.pos[i * 3 + 1] = r[o + 1]; rec.pos[i * 3 + 2] = r[o + 2];   // (TREE-WALK: no array made a tree)
+            // the matrix is written here too, although the partition will
             // overwrite it: the capacity slot then holds a real tree, which is
-            // what GATE WORLDRENDER's cull-sphere check reads)
-            MI.setColorAt(J, c3); MIL[J++] = lay[si];
+            // what GATE WORLDRENDER's cull-sphere check reads (setMatrixAt kept: the gate's stand-in sees only that door)
+            for (const mm of P.one) { mm.setMatrixAt(j, m4); mm.setColorAt(j, c3); }
+            MI.setMatrixAt(J, m4); MI.setColorAt(J, c3); MIL[J++] = lay[si];
             const bb = BB[si]; if (pv.x < bb[0]) bb[0] = pv.x; if (pv.y < bb[1]) bb[1] = pv.y; if (pv.z < bb[2]) bb[2] = pv.z;
             if (pv.x > bb[3]) bb[3] = pv.x; if (pv.y > bb[4]) bb[4] = pv.y; if (pv.z > bb[5]) bb[5] = pv.z; bb[6] = Math.max(bb[6], sv.x, sv.y);
           }

@@ -322878,3 +322878,7 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
   process.hrtime around the call.
 - NEXT (A0's order): b) the pace follows the frame's spare time with a floor, on top of claude/a0-cand3-src (PLANT-CALM off by default);
   c) the long rows (rasters baked on first read) and the first build slice split. Scratch: scratchpad proof2.js, rp/ (World's replay, hooked).
+- CORRECTION (same night): the build's straight matrix copy is withdrawn - GATE WORLDRENDER's stand-in InstancedMesh sees only setMatrixAt
+  ("58 fill chunks entered the scene with trees missing from their impostor mesh"); toArray / setMatrixAt are back. The walk's figures stand;
+  a whole part is 12 % shorter, not 17-26; the 1060 replay: after the reveal 186 -> 180 ms/s, the ring done at 177 s; low flight 38 -> 32 ms/s,
+  the longest step 104 -> 39 ms.
