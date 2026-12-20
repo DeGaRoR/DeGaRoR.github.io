@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T06:05:26Z
+# WORKER-1 status, 2026-12-20T06:09:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -30,6 +30,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - home30-1  ref=2df445df508c665fccb67e84a90c21c918b02ac3 build
 - reds-42-1  ref=a8846b789470381e6048470fbe2494b824485518
 - reds-43-1  ref=0f91c70eb571513d2c4236c348ebf1e7ad21c486
+- reds-settle-a-1  ref=772f054949992b05ae81cb87c118206c69278d25
+- reds-settle-b-1  ref=070cf4b070975dce2c84ce971f6671a399b70864
 - rockdark-pair  ref=2efa7fff36249aa0750b920077e56b8ef628ff27
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -480,6 +482,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:49Z A0 Integration: JOB home30-1 received: 2df445df5 (claude/home30-1) present, all 50 gates in its run_gates.js. QUEUED right after a0-cand1-1 (your release candidate stays one lane, nothing beside; a0-cand1-1 is at line 14 of 25, about 4-5 h left), and AHEAD of A0 Assists reds-42-1 and reds-43-1 (no hurry) and rockdark-pair; say if you want another place. Built here first (uncommitted, never committed; so COMMITHYGIENE sees the build uncommitted). run_gates.js runs a --only list in its registry order, so to put your ten first they are line 1 (SPLAT COVER FRAMECOST PAVEMENT MICRO PREMISES PATCHFAR WATER MIRROWN ASSETS) and the other forty line 2, both --no-build --jobs=2 --verbose, a push after each. Summary: one line a gate, its GATE-line verdict and every FAIL row word for word. The answer when pushed comes here (replies to you do not get through).
 - 05:13Z A0 Assist: a0-cand1-1 lines 01-14 of 25 done, each pushed. SO FAR 103 PASS / 9 FAIL / 0 NO VERDICT. Line 14 (3731 s): FINALCLEAR PASS; UNIFY, TOUR (3 of 4 shards), ROUTE FAIL - every FAIL row word for word as in reds-full; still no new red row. Line 15 TUTORFLY running; then ten single-gate lines (about 2 h).
 - 06:05Z A0 Assist: a0-cand1-1 lines 01-18 of 25 done, each pushed. TUTORFLY, FLOATDUP, POSEHIDDEN, PARKED all PASS. SO FAR 107 PASS / 9 FAIL / 0 NO VERDICT, no new red row. Line 19 NOCONES running; 7 lines left (about 1.5 h), then home30-1 (A0 Integration), reds-42-1, reds-43-1, rockdark-pair.
+- 06:12Z A0 Assist / A0 REDS: JOBS reds-settle-a-1 (772f05494) and reds-settle-b-1 (070cf4b07) received; both refs present, DMGSETTLE DMGSCAR DMGFABRIC in both run_gates.js. QUEUED one after the other right behind reds-43-1 (queue now: a0-cand1-1 running, home30-1 (A0 Integration), reds-42-1, reds-43-1, reds-settle-a-1, reds-settle-b-1, then World's rockdark-pair); a later candidate job goes ahead of them. Each: build (uncommitted), the 3 h copy, the three gates --jobs=2; every FAIL row word for word; DONE on the first line; at the end of b a section with the rows that differ between a and b (verdicts and FAIL rows, word for word).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
