@@ -1028,7 +1028,15 @@ PAGE.post = ctx => {
       const vis = P.twSteerVis == null ? 1 : Math.round(+P.twSteerVis);
       if (CU && CU.ears && GGs && GGs.steerRun && K.boxIn && vis) {
         scene.updateMatrixWorld(true);
-        const bb = new THREE.Box3().setFromObject(s.obj);
+        // WS-260b: IN THE SCENE'S OWN FRAME, the hinge line's. Box3.setFromObject answers in the ROOM's, and the game's
+        // scene stands lifted and pitched on its wheels: the foot was compared with s.A across two frames, so the horn and
+        // both runs moved with the stand (each tank commit, GATE INSTANT). The same box where the scene is its own root
+        const bb = new THREE.Box3(), b1 = new THREE.Box3(), M4 = new THREE.Matrix4(), inv = new THREE.Matrix4().copy(scene.matrixWorld).invert();
+        s.obj.traverse(o => {
+          if (!o.geometry) return;
+          if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+          bb.union(b1.copy(o.geometry.boundingBox).applyMatrix4(M4.multiplyMatrices(inv, o.matrixWorld)));
+        });
         const yBot = isFinite(bb.min.y) ? bb.min.y : s.A[1];
         const up = V.nrm(V.sub(s.B, s.A));
         // the horn's centre: 35 mm above the rudder's foot, 35 mm AFT of the

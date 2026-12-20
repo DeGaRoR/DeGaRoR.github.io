@@ -322861,3 +322861,15 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
+## REDS-43: RED CHECKS, THE BATCH AFTER HOTFIX 204 (20 Dec 2026, A0 REDS; GATES INSTANT SIMWORKER-EDGES MICRO BOOTLIFT ROUNDTRIP TOUR ALTIPORT)
+
+In the game:
+- The editor's aeroplane follows the floor a commit moves (WS-260b, Garage's claude/ci/instant-sit-4): GATE INSTANT green.
+- The old hangar's step ('restore', 4981a7434, 13 Nov) runs inside the one loading (app.js bootTripStep 'world'), not in the first roll-out. GATE ROUNDTRIP's row for it is green. STILL RED there: roll-out 3 links 1 program (the shadow program of compileCraftShed, A0's) and the Cessna 172 uploads 22 MB in the first 40 frames after roll-out 1 (limit 16; the Cub is inside). Not traced.
+
+The checks:
+- SIMWORKER-EDGES: World's EDGES-HAND. The script steers clear of the parked cars (its 5 s with nothing held ran through them); stricter, rows HAND and AIR added.
+- MICRO: today's map lists are read from the save and its manifest.
+- BOOTLIFT 'hard': the timeout is 1.5 virtual s and the row counts the watchdog's looks past it. At 1 ms its last resort (five times it) was past at the first look, so any chain over 2 s was lifted. A watchdog made blind turns it red.
+- TOUR, ALTIPORT: the game's day is read from DAY_CLOCK, not 8 kt / 250 deg (1 kt / 131 deg since the user's 4 Dec default). The flights are unchanged; both gates stay red on the pilot's own rows.
+- tools/_mist_default_check.js (on no list): potato and retro have clouds since 4 Dec and take the cloud pass, laptop alone keeps the veil.

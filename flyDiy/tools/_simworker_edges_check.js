@@ -20,7 +20,12 @@
 //             started by the roll-out's own callback;
 //   pause     #bPause (the worker's clock stops), 30 frames, #bPause again;
 //   manual    the hand on (FLIGHT_PROBE.setManual(true): INP.seed reads the levers the pilot left), 300 steps of the
-//             hand's neutral, the hand off (ap.reEngage with resyncPhase);
+//             hand, the hand off (ap.reEngage with resyncPhase). THE HAND STOPS THE AEROPLANE (16 Dec 2026): on the taxi it
+//             holds the brakes (KeyB) and shuts the throttle (End), the keys a player has. It held nothing before, and the
+//             Cessna ran on with the pilot's last throttle: 14 to 39 km/h in those 5 seconds, off the taxi route and through
+//             the user's parked cars (its left wheel through one, its tail broken on the next, 21.08 s): "the flight ended
+//             before it (crashed)". The crash was the script's: this gate is about who is flying and the two physics
+//             agreeing to the bit, never about crossing a car park. HAND (below) proves the hand and the hand-back;
 //   edit      THE WORLD EDITOR'S EDIT, as the editor makes it (the sim held, running = false): the premises record's
 //             first object moved 4 m, R.setRecord + R.rebuild(null) - the page world recomposed (world.premises.set),
 //             its houses and props re-registered (hitAdd / remove); simw: the worker's world probed against the page's
@@ -28,7 +33,11 @@
 //   flyon     Fly on's chain (FLIGHT_PROBE.nextLeg = app.js nextLeg: a fresh pilot departing from here, NO reset);
 //   skip      #bSkip - the skip to line-up (placeLinedUp: two resets, the pose asked of a pilot on the stand, the
 //             engine running, the pilot handed the HOLD) - a new flight;
-//   manualAir the hand on and off again 300 steps later (the take-off's roll and climb: manualEnding's air state);
+//   manualAir the hand on and off again 300 steps later (manualEnding's air state). IN THE AIR, on the aeroplane's own word and not at a fixed step: once every node has
+//             stood 0.5 m clear of the ground for 2 s (AIR_FOR), from step 2800 on. At a fixed 2800 the Cessna was still in
+//             its take-off roll (16 Dec 2026): let go there with nobody steering it left the strip and capsized, and the
+//             events after it never ran. The inline run finds the step, the worker's run takes the same one (--air), the
+//             events after it keep their distances; the AIR row says both were flying. --plant=airhand: the red case;
 //   scenery   SCENERY.enter() (the solver held, started = false), 30 frames, SCENERY.leave(), #bGo (the start);
 //   restart   #bReset (fullReset: a new flight on the stand, held) then #bGo;
 //   shed      #bHangar2 (the trip back: enterGarage, the reset), 60 frames of the shed - THE CONTROL SWEEP (sim.ctl's
@@ -43,6 +52,8 @@
 //     INLINE's at that step of that flight;
 //   3 every event fired at the same session step in both runs, and did what it does in both (the skip took, Fly on made
 //     a new pilot, the phase after the hand, the ending's outcome);
+//     HAND: with the hand's brakes on and its throttle shut the aeroplane slowed (under a quarter of its speed); the pilot
+//     got it back and went on along its route (by the edit 5 s later: taxiing, 5 m further, within 3 m of it, no damage);
 //   4 the shed's control sweep: the levers the stand wrote, frame by frame, equal in both runs - and under simw no
 //     command posted in the shed (the page's own sim, not stepping) and FLYDIY_SIMW not live there;
 //   5 the page stepped NO solver during the simw flights (the flights' sims: makeSim's step wrapped), strays 0, every
@@ -68,6 +79,9 @@ const SCRIPT = [
   ['pause', 600], ['manual', 900], ['manualOff', 1200], ['edit', 1500], ['flyon', 1650], ['skip', 1800],
   ['manualAir', 2800], ['manualAirOff', 3100], ['scenery', 3400], ['restart', 3700], ['shed', 4000], ['diverge', 4600], ['end', 4800],
 ];
+
+// the hands-off stretch in the air and what follows it: 2800 is the earliest, AIR_MAX the steps it may wait beyond that
+const AIR_AT = 2800, AIR_FOR = 120, AIR_MAX = 3000;
 
 // ============================================================ THE CHILD: one page, one mode
 async function child() {
@@ -186,6 +200,11 @@ async function child() {
   });
   const until = async (cond, maxFrames) => { for (let i = 0; i < maxFrames && !cond(); i++) await P.frames(1); return cond(); };
   const ev = (name, extra) => { const e = Object.assign({ name, at: sess(), flight: R.flights.length - 1, phase: FP.ap().phase, over: FP.over() }, extra || {}); R.events.push(e); return e; };
+  // THE HAND ON THE TAXI: the player's own keys (input.js: KeyB the brakes, End the throttle shut), and what the aeroplane does
+  const hand = on => { const I = FP.input(); I.press('End', on); I.press('KeyB', on); };
+  const state = () => { const s = FP.sim(), cg = s.cgPos(), D = FP.damage && FP.damage(), Q = FP.ap().path && FP.ap().path.pts; let off = null;   // (off: the CG off the drawn taxi route, m)
+    if (Q && Q.length > 1) { off = 1e9; const X = q => Array.isArray(q) ? q : [q.x, q.z]; for (let i = 1; i < Q.length; i++) { const a = X(Q[i - 1]), b = X(Q[i]), ux = b[0] - a[0], uz = b[1] - a[1], h = Math.max(0, Math.min(1, ((cg[0] - a[0]) * ux + (cg[2] - a[1]) * uz) / (ux * ux + uz * uz || 1))); off = Math.min(off, Math.hypot(a[0] + ux * h - cg[0], a[1] + uz * h - cg[2])); } off = +off.toFixed(2); }
+    return { off, v: +Math.hypot(...s.cgVel()).toFixed(3), x: +cg[0].toFixed(2), z: +cg[2].toFixed(2), thr: +(+s.ctl.thr).toFixed(3), brake: +(+s.ctl.brake).toFixed(3), phase: FP.ap().phase, broke: !!(D && (D.crashed || D.breaks)) }; };
   const cmdCount = () => { let n = 0; for (const w of P.workers()) n += w.posted || 0; return n; };
   // WHY A FLIGHT ENDED EARLY, in the row itself: the damage's own words, where and when, and what the last edit moved
   const why = () => { try { const D = FP.damage && FP.damage(), cg = FP.sim().cgPos(), E = R.events.filter(e => e.object).pop();
@@ -205,7 +224,19 @@ async function child() {
     if (c0) G.computeBoundingSphere = function () { const r = c0.apply(this, arguments);
       if (R.nan.length < 4 && this.boundingSphere && Number.isNaN(this.boundingSphere.radius)) R.nan.push((this.name || this.type || '?') + ' ' + (this.attributes.position ? this.attributes.position.count : 0) + ' vertices < ' + (new Error().stack || '').split('\n').slice(2, 6).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).join(' < '));
       return r; }; }
-  for (const [name, at] of script) {
+  // airborne: the lowest node's height over the ground, and the session step since which it has stood 0.5 m clear
+  const agl = () => { const s = FP.sim(), w = FP.world(); let m = Infinity; for (let i = 0; i < s.p.length; i += 3) m = Math.min(m, s.p[i + 1] - w.terrainH(s.p[i], s.p[i + 2])); return m; };
+  let later = 0, upSince = null;
+  const airAt = arg('air', '') ? +arg('air') : null;
+  for (const [name, at0] of script) {
+    if (name === 'manualAir') {
+      const flown = await until(() => { if (FP.over()) return true; const s = sess(); if (airAt != null) return s >= airAt; if (s < AIR_AT - AIR_FOR) return false;
+        if (!(agl() > 0.5)) upSince = null; else if (upSince == null) upSince = s;
+        return s >= AIR_AT && upSince != null && s - upSince >= AIR_FOR || s > AIR_AT + AIR_MAX; }, 20000);
+      R.airAt = sess(); later = R.airAt - AIR_AT;
+      if (!flown || (airAt == null && later > AIR_MAX)) { R.errors.push('event manualAir: not airborne by step ' + R.airAt + ', phase ' + FP.ap().phase); break; }
+    }
+    const at = at0 + (at0 >= AIR_AT ? later : 0);
     const ok = await until(() => sess() >= at || FP.over(), 20000);
     await P.settleWorkers();   // the worker's answer to the last frame landed, as it has in a browser long before a click
     if (!ok) { R.errors.push('event ' + name + ': the session never reached step ' + at + ' (at ' + sess() + ')'); break; }
@@ -220,14 +251,16 @@ async function child() {
       if (SW) { e.pauseSteps = [k0, SW.state().lastStep]; e.workerRunning = SW.state().view && SW.state().view.running; }
       $('bPause').click();
     } else if (name === 'manual' || name === 'manualAir') {
-      FP.setManual(true); ev(name, { manual: FP.manual() });
+      if (name === 'manualAir' && arg('plant') === 'airhand' && mode === 'simw') await P.frames(1);   // (the planted fault: the worker's hand a frame late)
+      FP.setManual(true); const e = ev(name, { manual: FP.manual() }); e.st = state(); if (name === 'manual') hand(true); else e.st.agl = +agl().toFixed(2);
     } else if (name === 'manualOff' || name === 'manualAirOff') {
-      FP.setManual(false); ev(name, { manual: FP.manual(), phaseAfter: FP.ap().phase });
+      const st = state(); if (name === 'manualOff') hand(false); else st.agl = +agl().toFixed(2);
+      FP.setManual(false); const e = ev(name, { manual: FP.manual(), phaseAfter: FP.ap().phase }); e.st = st;
     } else if (name === 'edit') {
       // as the editor does: the sim held (running = false) while the world recomposes, then the flight resumes
       $('bPause').click();
       const PR = W.WORLD && W.WORLD.premisesStart ? W.WORLD.premisesStart() : null;
-      const e = ev('edit');
+      const e = ev('edit'); e.st = state();
       if (!PR) { e.skipped = 'no premises renderer'; }
       else {
         const WP = FP.world().premises, F = WP.overlay && WP.overlay.frame;
@@ -323,6 +356,8 @@ function runChild(mode, build, extra) {
   const out = path.join(os.tmpdir(), 'simwedges_' + process.pid + '_' + build + '_' + mode + '.json');
   const a = [__filename, '--child=' + mode, '--build=' + build, '--out=' + out];
   if (extra.only) a.push('--only=' + extra.only);
+  if (extra.air != null) a.push('--air=' + extra.air);
+  if (arg('plant', '')) a.push('--plant=' + arg('plant'));
   const w0 = Date.now();
   const r = spawnSync(process.execPath, ['--max-old-space-size=6000'].concat(a), { stdio: ['ignore', 'inherit', 'inherit'], timeout: 3 * 3600 * 1000 });
   if (r.status !== 0 || !fs.existsSync(out)) return { failed: 'child ' + mode + ' ' + build + ' exit ' + r.status + (r.signal ? ' ' + r.signal : '') };
@@ -385,6 +420,19 @@ function compare(A, B, say) {
   }
   const want = { flyon: e => e.newPilot === true, skip: e => e.disabled === false, diverged: e => e.outcome === 'sim-diverged' };
   for (const e of A.events) if (want[e.name] && !want[e.name](e)) bad('event ' + e.name + ' did not do its thing: ' + JSON.stringify(e));
+  // HAND: the hand acts, and the pilot has the aeroplane back (each run on its own)
+  for (const X of [A, B]) { const on = X.events.find(e => e.name === 'manual'), off = X.events.find(e => e.name === 'manualOff'), ed = X.events.find(e => e.name === 'edit');
+    if (!on || !off || !on.st || !off.st) continue;
+    say('  ' + X.mode + ' the hand: ' + on.st.v + ' -> ' + off.st.v + ' m/s, throttle ' + off.st.thr + ', brakes ' + off.st.brake + (ed && ed.st ? '; the pilot 5 s later: ' + ed.st.phase + ', ' + ed.st.v + ' m/s, ' + Math.hypot(ed.st.x - off.st.x, ed.st.z - off.st.z).toFixed(1) + ' m on, ' + ed.st.off + ' m off its route' : ''));
+    if (!(on.st.v > 1)) bad(X.mode + ' HAND: the aeroplane was not taxiing when the hand took it (' + on.st.v + ' m/s)');
+    if (!(off.st.thr === 0 && off.st.brake > 0.9)) bad(X.mode + ' HAND: the keys never reached the aeroplane (throttle ' + off.st.thr + ', brakes ' + off.st.brake + ')');
+    if (!(off.st.v < 0.25 * on.st.v)) bad(X.mode + ' HAND: the brakes did not slow it (' + on.st.v + ' -> ' + off.st.v + ' m/s)');
+    if (ed && ed.st && !(ed.st.phase === 'TAXI' && ed.st.v > 0.5 && !ed.st.broke && Math.hypot(ed.st.x - off.st.x, ed.st.z - off.st.z) > 5 && ed.st.off != null && ed.st.off < 3)) bad(X.mode + ' HAND: the pilot did not go on with its route: ' + JSON.stringify(ed.st)); }
+  // AIR: the hands-off stretch of the air is flown (each run on its own): clear of the ground when let go and when taken back
+  for (const X of [A, B]) { const on = X.events.find(e => e.name === 'manualAir'), off = X.events.find(e => e.name === 'manualAirOff');
+    if (!on || !off) continue;
+    say('  ' + X.mode + ' hands off in the air: step ' + on.at + ' (' + (on.at - AIR_AT) + ' after ' + AIR_AT + '), ' + on.phase + ', ' + on.st.agl + ' m up, ' + on.st.v + ' m/s -> ' + off.st.agl + ' m, ' + off.st.v + ' m/s, then ' + off.phaseAfter);
+    if (!(on.st.agl > 0.5 && off.st.agl > 0.5 && !off.st.broke)) bad(X.mode + ' AIR: not flying through the hands-off stretch: ' + JSON.stringify([on.st, off.st])); }
   // 4 the shed's sweep
   if (A.sweep.length || B.sweep.length) {
     const same = A.sweep.length === B.sweep.length && A.sweep.every((x, i) => x === B.sweep[i]);
@@ -469,7 +517,7 @@ function main() {
   const all = {};
   for (const b of builds) {
     say('== ' + b + ': the edges, inline vs ?simw=1 (lockstep, ' + RATE + 'x)' + (only ? ' - only ' + only : ''));
-    const A = runChild('inline', b, { only }), B = runChild('simw', b, { only });
+    const A = runChild('inline', b, { only }), B = runChild('simw', b, { only, air: A.airAt });
     all[b] = { inline: A, simw: B };
     const r = compare(A, B, say);
     for (const f of r.fails) say('  FAIL ' + f);
