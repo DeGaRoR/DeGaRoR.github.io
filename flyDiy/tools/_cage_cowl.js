@@ -615,7 +615,7 @@ function engineFaces(mesh, FS, P) {
   const units = window.CAGE_PARTS.engUnitsOf(P), mount = Math.round((P && P.engMount) || 0), free = window.CAGE_PARTS.unitsFree(P);
   // a single unit drawn by the mount P names reads P itself (no copy, the old path to the byte)
   if (!free && units.length === 1 && units[0].src && units[0].src.mount === mount && !units[0].src.each && !units[0].src.both)
-    return mountFaces(mesh, FS, P);
+    return mountFaces(mesh, FS, P).map((f, k) => k ? Object.assign(f, { look: k }) : f);   // (`look`: the engine it is, from 0)
   // (PERF-SLIDERS: CAGE_CHAIN.over - the rows laid over P, P's own read through and not copied: the copy read every row
   // and the cowl layer re-ran on every tick of any slider on a mount 4-7 aeroplane)
   const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
@@ -625,7 +625,7 @@ function engineFaces(mesh, FS, P) {
   const out = [];
   for (let i = 0; i < units.length; i++) {
     const u = units[i], s = u.src || {}, n0 = out.length;
-    Pi = PTU.unitP(P, i, over);
+    Pi = PTU.unitP(P, u.n, over);
     if (free) {
       // ENGUNITS E2: a free list's unit: its own rows are on Pi already; an engine a station a side, and for a push-pull
       // the front one pulling and the rear one pushing - on the wing itself ahead of its leading edge and behind its
@@ -636,7 +636,7 @@ function engineFaces(mesh, FS, P) {
         if (!s.both) out.push(...one(s.mount, ex));
         else for (const aim of [1, 2])
           out.push(...one(s.mount, Object.assign({ engAim: aim }, ex)).map(f => Object.assign(f,
-            onPylon ? { face: Object.assign({}, f.face, { z: f.face.z + (aim === 1 ? g : -g) }) } : {}, aim === 2 && onPylon ? { tandemRear: true } : {}, aim === 2 ? { look: PTU.REAR + i } : {})));
+            onPylon ? { face: Object.assign({}, f.face, { z: f.face.z + (aim === 1 ? g : -g) }) } : {}, aim === 2 && onPylon ? { tandemRear: true } : {})));
       }
     } else if (s.both) {
       // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
@@ -644,12 +644,14 @@ function engineFaces(mesh, FS, P) {
       // (E1: joined in one nacelle, the gap is a row - engJoinLen, plate to plate; absent or two nacelles = 0.04 each, as ever)
       const g = +P.engJoin > 0 && +P.engJoinLen > 0.08 ? Math.min(2, +P.engJoinLen) / 2 : 0.04;
       out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + g }) })),
-               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - g }), tandemRear: true, look: PTU.REAR + i })));
+               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - g }), tandemRear: true })));
     } else if (s.each) {
       // the four: one wing unit, a station per engine a side (inner, outer), each drawn as the pair at that station
       for (const at of u.at) out.push(...one(s.mount, { [s.each]: at }));
     } else out.push(...one(s.mount));
-    if (i > 0) for (let k = n0; k < out.length; k++) out[k].unit = i;   // (E1: the list's unit a face is; absent = unit 1)
+    // (`unit`: the first engine of the mounting point the face is on, `look`: the engine it is, both from 0; absent = Engine 1.
+    // The faces of a mounting point come as its engines stand in the list: left, right, behind left, behind right)
+    for (let k = n0; k < out.length; k++) { if (u.n) out[k].unit = u.n; if (u.n + k - n0) out[k].look = u.n + k - n0; }
   }
   return out;
 }
@@ -1531,9 +1533,9 @@ function cowlPlace(ctx, again) {
   // (E1) ONE NACELLE JOINING BOTH (engJoin, the in-line push-pull): no tail cones, the loft between the two shells' own
   // firewall outlines instead; only with a cowl at each end
   const rearU = units.find(u => u.tandemRear), PTU = window.CAGE_PARTS;
-  const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(rearU.look && PTU.unitOwns(P, rearU.look) && P[PTU.unitKey(rearU.look, 'cowlOn')] === 0);
+  const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(PTU.wears(P, rearU.look || 0) && P[PTU.unitKey(PTU.wears(P, rearU.look), 'cowlOn')] === 0);
   // the look a face wears: its unit's, or - a push-pull pair's rear engine with rows of its own - that one's (_cage_parts.js REAR)
-  const lookOf = u => u.look && PTU.unitOwns(P, u.look) ? u.look : u.unit || 0;
+  const lookOf = u => PTU.wears(P, u.look || 0);
   const shell = (P, u0, own) => {
   const inOne = joined && (!own || !!u0.tandemRear);   // (the joined nacelle is that pair's own: another engine keeps its tail cone)
   LIVE_P = P;

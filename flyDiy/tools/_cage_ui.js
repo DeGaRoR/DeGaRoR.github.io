@@ -3268,7 +3268,7 @@ const unitScope = () => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.uni
 // (ENGUNITS E2: in a free list the placement rows are the selected engine's own, Engine 1's included)
 const unitFree = () => !!window.CAGE_PARTS && window.CAGE_PARTS.unitsFree(P);
 const unitPlaced = k => (UNIT > 0 || unitFree()) && !!window.CAGE_PARTS && window.CAGE_PARTS.UNIT_PLACE_SET.has(k);
-const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(window.CAGE_PARTS.unitBase(UNIT), k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
+const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(window.CAGE_PARTS.leadOf(P, UNIT), k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
 const rowVal = k => { const r = rowKey(k); return P[r !== k && P[r] === undefined ? k : r]; };
 const rowP = () => (UNIT > 0 || unitFree() ? window.CAGE_PARTS.unitRowsP(P, UNIT) : P);
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {

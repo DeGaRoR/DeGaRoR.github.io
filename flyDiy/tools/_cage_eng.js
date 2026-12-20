@@ -748,7 +748,7 @@ const ENG_ITEMS = [
        return PRESET_NAMES.map(n => (n !== CUSTOM_ENGINE && presetArch(n) !== archOf(P)) ||
                                     (!lab && SEA_LAB_PRESETS.includes(n) && n !== cur)); } }],
   // ENGUNITS E2: the free list, a switch no panel draws (_cage_parts.js unitsFree); absent = the engines are engMount's
-  ['engFree', 'engines placed one by one', 0, 1, 1, null, { absent: 0, when: () => false }],
+  ['engFree', 'engines placed one by one', 0, 2, 1, null, { absent: 0, when: () => false }],
   ['engMount',  'mount', 0, 8, 1,
    ['nose', 'pusher (aft bulkhead)', 'over the wing (high wing)',
     'wing nacelles (twin)', 'nose + pusher (push-pull)',
@@ -756,7 +756,7 @@ const ENG_ITEMS = [
     'push-pull on one pylon (tandem)', 'on the fin'],
    // SEA-OFF (SEAPLANES-LAND 8 Nov): the tandem (7) and the fin (8) stand behind the lab switch (_cage_gear.js
    // RETRACT_LAB), shown on a build that holds them
-   { when: P => +P.engOn && !+P.engFree,                                    // (E2: a free list's engines say their own)
+   { when: P => +P.engOn,
      optHide: P => { let lab = true; try { lab = !window.CAGE_RETRACT_LAB || !!window.CAGE_RETRACT_LAB(); } catch (e) {}
        return [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => i >= 7 && !lab && Math.round(+P.engMount || 0) !== i); } }],
   ['engAim',    'faces', 0, 2, 1, ['as the mount', 'puller', 'pusher'],
@@ -1699,7 +1699,7 @@ function engPlace(ctx, prev) {
   const FREE = !!(PTU && PTU.unitsFree && PTU.unitsFree(P)), PKS = [];
   const PK = u => { const i = (u && u.unit) || 0; return FREE ? PKS[i] || (PKS[i] = PTU.unitP(P, i)) : P; };
   // (a free list says why for the engines it could not draw, not for its first ones)
-  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).filter((u, i) => !FREE || !units.some(f => (f.unit || 0) === i)).map(u => (u.src || {}).mount) : [mountK];
+  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).filter(u => !FREE || !units.some(f => (f.unit || 0) === u.n)).map(u => (u.src || {}).mount) : [mountK];
   const aftFace = !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P)));
   const whyLost = srcM.includes(1) && (srcM.length === 1 || !aftFace)
       ? (aftFace ? 'no aft bulkhead face' : 'an aft engine needs the pod to end at the aft bulkhead (Rod & pod, or twin booms)')
@@ -2039,7 +2039,7 @@ function engPlace(ctx, prev) {
     // tilt (ug.rotation), in the same frame - the aids draw the disc square to it
     let propAxis = null;
     if (pg) { const av = new THREE.Vector3(0, 0, 1).applyQuaternion(ug.quaternion); propAxis = [av.x, av.y, av.z]; }
-    unitOut.push({ kind: u.kind, aft: !!u.aft, list: u.unit || 0,
+    unitOut.push({ kind: u.kind, aft: !!u.aft, list: u.unit || 0, eng: u.look || 0,
                    mountZ: f.aftRoof && f.foot ? 0.5 * (f.foot.zF + f.foot.zR) : f.side ? f.side.z : null,   // (E1m: where a pylon or a stub stands on the body)
                    exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
                    at: [ug.position.x, ug.position.y, ug.position.z],

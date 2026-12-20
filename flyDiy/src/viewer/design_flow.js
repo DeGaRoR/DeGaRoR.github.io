@@ -118,9 +118,9 @@ const DESIGN_PART = {
   // G2820: the STOL wing (G2821: 'wingPanel' merged into 'wings' by G2760)
   wgSlat: ['wings'], wgVG: ['wings'], wgFence: ['wings'],
   wgCuff: ['wings'], wgDroop: ['wingCtl', 'wings'], wgFowlerGrow: ['wingCtl', 'wings'],
-  engFamily: ['power', 'engine'],
-  engMount: ['engine', 'power', 'cowl'], engCount: ['power', 'engine'],
-  prop: ['prop', 'power'],
+  engFamily: ['engine'],
+  engMount: ['power'], engCount: ['power'],   // (the presets are the Powerplant's: the user, 20 Dec)
+  prop: ['prop'],
   empennage: ['tail', 'fin', 'stab'],
   finArch: ['tail', 'fin', 'stab'],
   gearLayout: ['gear', 'mains', 'third'], retract: ['gear'],

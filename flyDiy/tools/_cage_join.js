@@ -466,7 +466,7 @@ function cageJoinSpec(P, M, T) {
       if (PTF && PTF.unitsFree && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
         const out = [], UL = PTF.engUnitsOf(P), hasNose = UL.some(u => u.kind === 'nose'), any = EU.length > 0;
         UL.forEach((u, i) => {
-          const Q = PTF.unitP(P, i), mine = EU.filter(e => (e.list || 0) === i);
+          const Q = PTF.unitP(P, u.n), mine = EU.filter(e => (e.list || 0) === u.n);
           const mt = { 0: 'nose', 1: 'pusher', 2: 'wingTop', 3: 'wing', 8: 'fin' }[u.src.mount] || 'nose';
           const base = { type, mount: mt, unit: i, place: { dx: 0, dy: 0 },
             ...(Math.abs(+Q.engTilt || 0) > 0.01 ? { tilt: +Q.engTilt } : {}),
