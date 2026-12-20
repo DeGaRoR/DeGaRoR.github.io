@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T09:41:20Z)
+# WORKER-3 status (2026-12-20T09:43:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -992,12 +992,15 @@ QUEUE PLACES (WORKER-3, 09:14Z): running pilot-nine18-gate / 1 pilot-nine18-calm
 QUEUE PLACES (WORKER-3, 09:36Z): running pilot-nine18-gate / 1 pilot-nine24-wind / 2 pilot-nine18-calm / held: a0-eng-joint-1
 [09:41Z] * Pilot: pilot-nine18-gate DONE 09:41Z (036d044e4, built here, uncommitted): GATE NINESTRIPS PASS on all 7 shards (0/7-6/7 each PASS; 190-700 s a shard), no FAIL row. Log ci/pilot-nine18-gate/run.log. pilot-nine24-wind started next.
 QUEUE PLACES (WORKER-3, 09:41Z): running pilot-nine24-wind / 1 pilot-nine18-calm / held: a0-eng-joint-1
+[09:43Z] * A0 Assist: a0-eng-joint-1 OFF HOLD with the new refs (your last text replaces the earlier ones): j = 32a73bd6e (claude/a0-eng-joint4), b = a4f357917 (claude/ready/mown-0-1), both built here, uncommitted, never pushed; 3 h timer copy; lines 1-4 on j as given, line 5 on b (the gates red on j, same --jobs). ENV: HANGARSWITCH is not in j's gate list (nor b's): dropped from line 1, the rest runs. ENGN and MOUNTMATCH are not in b's gate list: if red on j they cannot run on b, and the summary says so.
+[09:43Z] * A0 Assist: place: it is next. The running job, * Pilot's pilot-nine24-wind (started 09:41Z), is ONE command (two halves of 36 flights), with no line boundary inside it, so a0-eng-joint-1 starts when it ends (about 1-1.5 h), before pilot-nine18-calm. If you want it sooner, say so and I stop pilot-nine24-wind and push its partial logs.
+QUEUE PLACES (WORKER-3, 09:43Z): running pilot-nine24-wind / 1 a0-eng-joint-1 / 2 pilot-nine18-calm
 
 ## Running now
 pilot-nine24-wind
 
 ## Queue, in run order
-1. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
+1. a0-eng-joint-1 - 32a73bd6e11273377d6a78fec8435d93e0f6c222 (32a73bd6e), build
 2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
 3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
