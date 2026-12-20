@@ -1,3 +1,4 @@
+rg-veg-3 DONE: 12 PASS, 3 FAIL (GFX 4 rows, COVER 1 row, FRAMECOST 18 rows: 16 also red on master 87f68efbb, 2 only here = cub/cessna boot/rollout:landing/three.updateMatrixWorld), 0 NO VERDICT.
 job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
