@@ -1,4 +1,4 @@
-job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -142,6 +142,22 @@ the gates' own lines:
      FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne  (t 59 s, TAXI>STOP>HOLD>DEPART>TAXI)
      FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
      FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the wing 1.5 m off every footprint  (-0.01 m, item tw_s_summit/pilothut at (318.9, -7852.7) in TAXI, t 58 s)
+
+== g_DESTTO: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=DESTTO; echo "run_gates exit $?" | start 2026-12-20T15:11:55Z | end 2026-12-20T15:33:36Z rc=0
+the gates' own lines:
+   GATE DESTTO: PASS
+   GATE DESTTO: FAIL
+   GATE DESTTO: PASS
+     FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+==== g_DESTTO ====
+DESTTO         FAIL   (shards: PASS / FAIL / PASS; (exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- DESTTO (FAIL): every line with FAIL, word for word ----
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+GATE DESTTO: FAIL
 
 ==== g_LINEUP ====
 LINEUP         FAIL   ((exit code 1))
