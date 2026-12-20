@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 17:48Z
+# WORKER-2 status, 2026-12-20 17:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-row7-1**, started 17:40Z
+- **a0-next1-3**, started 17:59Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -518,22 +518,20 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:44 pl-once-p1 (Perf Lead) queued after a0-wreckrest-2, a0-row7-1, a0-next1-3; ahead of reds-47-2 and reds-ws189-2: build 8c756900d, strip_pair.js (soft), partial pushes every 10 min
 - 17:45 afb-stones-1 (World · airfields, for A0 Integration) queued after reds-47-2, ahead of reds-ws189-2 (still last): census b,a,a,b on dce45b6dc / eb3025a5b, then 5 gates on After
 - 17:48 a0-wreckrest-2 DONE (311bb73cf): DMGPAGEW PASS / SELFTEST FAIL (fault 3, LOOSEASK, did not turn row 7 red) / DMGSKINGPU PASS / DMGWALL FAIL (metal nosein 15.257 %) / SKINMAT PASS, build 003b722bdf59. a0-row7-1 running (selftest)
+- 17:59 a0-row7-1 DONE (fde949267): SELFTEST PASS (all three faults red; fault 3 now red: looseOpen 1) / DMGPAGEW PASS (loose 1, looseHeld 1, looseOpen 0). a0-next1-3 started 17:59
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-cand2-2 |  |
-| 2 | q_230_a0-row7-1.sh |  |
-| 3 | q_230_a0-row7-1.sh |  |
-| 4 | q_230_a0-row7-1.sh |  |
-| 5 | reds-47-2 |  |
-| 6 | a0-next1-3 |  |
-| 7 | afb-stones-1 |  |
-| 8 | pl-once-p1 |  |
+| 2 | reds-47-2 |  |
+| 3 | afb-stones-1 |  |
+| 4 | pl-once-p1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-row7-1 | 17:59 | end | DONE a0-row7-1  SELFTEST PASS / DMGPAGEW PASS; a0-row7-1: ref 4fbab45ec1b8026928eaf41eed6a6454a7e0b796 (built), from the repo's top folder; verdicts from GATE lines only; every line below whole, word for word |
 | a0-wreckrest-2 | 17:47 | end | DONE a0-wreckrest-2  DMGPAGEW PASS / SELFTEST FAIL / DMGSKINGPU PASS / DMGWALL FAIL / SKINMAT PASS  (build 003b722bdf59); a0-wreckrest-2: ref 59b585425928fff5c1300e456aa4d439d565e5db built here (build 003b722bdf59, exit 0), uncommitted, never pushed; verdicts from GATE lines only; no GATE line = NO VERDICT; the "the wreck lying" lines whole, word for word: |
 | pl-homesmoke-1 | 16:23 | end | DONE pl-homesmoke-1: ===== EXIT 0 2026-12-20T16:23:53Z / DONE ladder; files: 1 json (copied from /tmp/claude-0/s/227682572163/scratchpad/homesmoke); last lines of console.log: |
 | pole-far-1 | 15:52 | end | DONE pole-far-1; pole-far-1: branch 27249c139221a8e4090496612f7c839f9a666f03, master 87f68efbb54adaedd3d813ac33e9a415eb08c020; gates with --no-build --jobs=2 (--verbose for the rows); verdicts from GATE lines only, no GATE line = NO VERDICT; gate           branch 27249c139         master 87f68efbb; ASSETBUDGET    1 PASS                   -; PROPS          1 PASS                   -; HOUSE          1 PASS                   -; GEO            1 PASS                   -; MEDIA          1 PASS                   -; LODS           1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5  |
