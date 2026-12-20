@@ -113,6 +113,7 @@ const SPLAT_GROUND = (() => {
   uniform float uSRecolOn;   // 1 when any set is recoloured or a mask is shown: the recolour is one uniform branch per set otherwise
   float gSRel = 1.0;   // sMat's texel over its set's mean, read by sSplat per candidate
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSPud, uSPud2, uSVeg;
+  uniform float uSSkip;   // SET-SKIP: how far (of the mask, 0..1) a set may trail the leading one and still be read (sTriplet)
   uniform float uSFarN, uSNearN;   // PERF 2026-09-23: how many sets a terrain type blends, far (past the detail fade) and near: 3 = its recipe's, 1 = its first
   float gSPixM = 1.0;      // the fragment's footprint on the ground, metres a pixel (sSplat, in uniform flow)
   float gSSlope = 0.0;     // the ground's slope in degrees at this fragment (sSplat, before the candidates): a puddle needs a level place
@@ -303,14 +304,19 @@ const SPLAT_GROUND = (() => {
     return o;
   }
   Smp sTriplet(vec4 A, vec4 S, vec3 P, vec3 tw, float ang, float m1, float m2){
-    Smp a = sSet(A.x, S.x, P, tw, ang);
+    // SET-SKIP (the user, 20 Dec: '30 FPS comfortable at home'): A SET THAT CANNOT SHOW IS NOT READ. The mask is sharp: over most of the
+    // ground one set has all of it and the height blend (depth 0.02) gives the others nothing - a set shows only where its height stands over
+    // the winner's by the mask's lead. Past uSSkip of lead no two texels of the sets differ by that much: its fetches were read and multiplied
+    // by 0. (Its stand-in height is -9: the same blend, the same 0.) uSSkip 9 = every set read, as before
+    float q1 = A.y < 0.0 ? 0.0 : m1, q2 = A.z < 0.0 ? 0.0 : m2;
+    vec3 W = vec3((1.0 - q1) * (1.0 - q2), q1 * (1.0 - q2), q2); float top = max(W.x, max(W.y, W.z)) - uSSkip;
+    Smp a; a.c = vec4(0.0, 0.0, 0.0, -9.0); a.n = vec4(0.0); Smp b = a, c = a;
+    if (W.x > top) a = sSet(A.x, S.x, P, tw, ang);
 #ifdef SPLAT_ONE
     return a;   // (one set a type, near and far - 'lean': the second and third sets and their blend out of the program)
 #endif
-    if (A.y < 0.0) return a;
-    Smp b = sSet(A.y, S.y, P, tw, ang);
-    Smp c = b;
-    if (A.z >= 0.0) c = sSet(A.z, S.z, P, tw, ang);
+    if (A.y >= 0.0 && W.y > top) b = sSet(A.y, S.y, P, tw, ang);
+    if (A.z >= 0.0 && W.z > top) c = sSet(A.z, S.z, P, tw, ang);
     return sBlend(A, a, b, c, m1, m2);
   }
   // ONE TERRAIN TYPE IN ONE OR TWO PASSES (G568): pass 0 samples the near triplet, pass 1 the far one; a pixel
@@ -1567,6 +1573,8 @@ const SPLAT_GROUND = (() => {
     api.farLight = v => { if (v !== undefined) { FARL.on = !!v; if (api.onInspect) api.onInspect(); } return !!(V2 && FARL.on && !plain && !lean && v2Stage() < 0 && FARL.row); };
     api.farRow = v => { FARL.row = v; U.uV2F.value = U.uV2F.pin || U.uSDist.value.y; if (api.onInspect) api.onInspect(); };
     api.farLightAt = m => { if (m !== undefined) { U.uV2F.pin = m === null ? 0 : +m; U.uV2F.value = U.uV2F.pin || U.uSDist.value.y; } return U.uV2F.value; };
+    U.uSSkip = { value: 0.85 }; try { if (/[?&]setskip=0(&|$)/.test(location.search)) U.uSSkip.value = 9; } catch (e) {}
+    api.setSkip = v => { if (v !== undefined) U.uSSkip.value = +v; return U.uSSkip.value; };
     U.uV2F = { value: U.uSDist.value.y };
     return { uniforms: U, get farCommon() { return farCommon(); }, get farMap() { return farMap(); }, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
       get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
