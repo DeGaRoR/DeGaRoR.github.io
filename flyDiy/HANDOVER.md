@@ -322767,3 +322767,16 @@ GATE ROCKMAP row 5 was red on master by itself: 1.55 and 1.63 ms a cell in two r
 - Proof: every mark's kind, place, size, turn and colour fingerprinted on master 87f68efbb and on this, 16 sets (four airfields, the new and the classic rocks, the far plan and the near ring's own stones): identical.
 - Row 5: 0.73 ms a cell on master's thinning (1180 ms for the 2 km square, master 2502 and 2626), 0.95 ms with ROCK-DARK-2's one stone in two (1.66 before). The limit is untouched.
 - For the player: the far rocks' map round a new place is planned in about half the processor time; the 1.5 ms a frame it may take is the same. No frame time measured in the game.
+
+## VEG-LOOK + VEG-FAR: THE PLANTS' LIGHT, COLOUR AND DISTANCE (20 Dec 2026, World · rocks & ground; WS-393, the last vegetation change before the freeze)
+
+The user, 20 Dec, judging live on A0's test page (3080, Gamer, midday) with sliders; the grass confirmed after it was planted anew: "Grass is still good." Every number is the user's, one named constant each, on every level that draws the plant.
+
+- The grass (cover_ring.js PICK.grass): smoothness 1 (was the trees' 0.5), contrast 1.05 (was 0.35), brightness x0.86, roots 1 over 1.4 of the tuft (0.6 over 0.8) down to 0.003 (0.05). It keeps its own colour over the ground's: pulled at its own lightness toward a green-yellow (trees.js GRASS_HOLD_FS, uGH 1.00, 0.43), a program of its own for the field's two materials.
+- The big bushes, leaves only (trees.js SHRUB_PICK): smoothness 0.76 (1), contrast 2.21 round the picture's own mean, brightness x1.32, colour x0.90. The ferns: 0.80, contrast 1.00 (0.6), brightness x0.89, colour x1.20, darker roots. Flowers and bushes: roots 0.41 of the way to 1 over 1.4 (ROOT_DEEP). The red bushes: light x1.30, roots 0.20. The water lilies, on uniforms of their own: brightness x0.28, contrast 1.60, colour x0.55, hue -0.04.
+- The root's floor is per kind now (it was one 0.05 for all, and held every root back). A plant's own smoothness still rises with the moon. The mown lawn is as it was: not judged.
+- The distances, Gamer and Ultra's 'full' ground cover (cover_ring.js DENSITY): grass to 100 m unthinned (90, taper 1), half its tufts beyond 45 m; the bigger rocks to 800 m (300). Gamer's trees: 'near trees, light edge', 50 / 80 / 120 m (50 / 120 / 120), the same triangle budget; a player ON Gamer takes it once (pv 20). Ultra keeps its trees to 270 m; Current and below are as they were.
+- The painted far rocks still fade in from 50 to 220 m: their map also holds the far bushes and the small stones, whose meshes end there.
+- A trap: KIND_MASTER.flower (light 0.18) is never applied at start, only when its dial moves; the flowers are their pictures as they are, and that is what was judged.
+- GATE COVER 21 and 22 (new), 8f, 8n, 8o re-pinned to the picks.
+- Not judged: dawn, night, rain, the phone, levels under Gamer, where the field ends against the far ground. Not measured on this build: frame time; whether the rocks' ring keeps up above about 65 m/s.

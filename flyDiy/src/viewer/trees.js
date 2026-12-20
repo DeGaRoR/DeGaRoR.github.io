@@ -399,19 +399,37 @@
   // onto the conifers' 0.42) with MASTER's hue - hue added, saturation and lightness multiplied. Identity by
   // default: nothing moves until the world rail moves it (TREE_LEAF.kindTint; the world look's `kindTint`).
   const COVER_BASE = { sat: 1.58, light: 1.12 };
+  // THE BIG BUSHES' LIGHT (VEG-LOOK, WS-393; the user 20 Dec, judged live in the game at midday on a page of sliders): the
+  // leaves of the shrub kind (birch, holly, raspberry, sapling), on every level that draws them. round: the crown's share in the light (uCrownN, was
+  // 1 by the ring, the trees' elsewhere); flat: the contrast, round the picture's OWN linear mean (pickShrub measures it; until the picture is there, 1);
+  // light / sat: x the species' own, after the masters (retint)
+  const SHRUB_PICK = { round: 0.76, flat: 2.21, light: 1.32, sat: 0.9 }, NO_PICK = { light: 1, sat: 1 };
   const KIND_MASTER = { cover: { hue: 0, sat: 1, light: 1.3 }, shrub: { hue: -0.055, sat: 1, light: 1 }, flower: { hue: -0.04, sat: 0.96, light: 0.18 } };   // G2939: the user's look, 12 Oct; the shrubs' hue and the flowers' colour, the user's look of 24 Oct (WORLD-LOOK colours: bugReports/flydiy-world-look-2026-10-241657.json, kindTint)
   // THE FLOWERS' COLOUR (GRASS-DENSE G2566, the user 9-10 Oct: colour options for the flowers, "they stand out"): a flower is its
   // picture (no tint of its own, the ring's 'cut' material), so its kind master is a hook of its own - TINT_GLSL after the map with
   // these uniforms (no flattening: uFlat 1), identity by default. TREE_LEAF.kindTint('flower', { sat: 0.7 }) moves every flower
   const U_FLOWER = { uHue: { value: 0 }, uSat: { value: 1 }, uLight: { value: 1 }, uFlat: { value: 1 }, uFlatMean: { value: 0.5 } };
-  const flowerSync = () => { const K = KIND_MASTER.flower; U_FLOWER.uHue.value = K.hue; U_FLOWER.uSat.value = K.sat; U_FLOWER.uLight.value = K.light; };
-  function flowerHook(mat) {
+  const FLOWER_OWN = [];   // (VEG-LOOK: a flower material with a pick of its own - the water lilies - and the red bushes - reads its own five, the flowers' dials under them)
+  const flowerSync = () => { const K = KIND_MASTER.flower; U_FLOWER.uHue.value = K.hue; U_FLOWER.uSat.value = K.sat; U_FLOWER.uLight.value = K.light; flowerOwn(); };
+  // (over what the flowers READ, not their master: flowerSync runs only when that master is moved, so the game's flowers are their pictures as they are)
+  const flowerOwn = () => { for (const o of FLOWER_OWN) { o.u.uHue.value = U_FLOWER.uHue.value + (o.p.hue || 0); o.u.uSat.value = U_FLOWER.uSat.value * (o.p.sat === undefined ? 1 : o.p.sat); o.u.uLight.value = U_FLOWER.uLight.value * o.p.light; } };
+  // the kept texels' mean of a picture, linear luminance (a 64 px copy, alpha over a half); null while it is not there. Kept on the texture
+  const pictureMean = map => { if (!map) return null; if (map.userData && map.userData.linMean) return map.userData.linMean;
+    const im = map.image; if (!im || !im.width || typeof document === 'undefined') return null;
+    try { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, 64, 64);
+      const d = g.getImageData(0, 0, 64, 64).data, lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; let t = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { t += 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]); n++; }
+      if (!n) return null; (map.userData || (map.userData = {})).linMean = t / n; return t / n; } catch (e) { return null; } };
+  function flowerHook(mat, pick) {
+    let U = U_FLOWER;
+    if (pick) { const o = { p: pick, u: { uHue: { value: 0 }, uSat: { value: 1 }, uLight: { value: 1 }, uFlat: { value: 1 }, uFlatMean: { value: 0.5 } } }; U = mat.userData.flowerU = o.u; FLOWER_OWN.push(o);
+      o.u.contrast = () => { if (pick.flat === undefined) return true; const M = pictureMean(mat.map); if (M === null) return false; o.u.uFlatMean.value = M; o.u.uFlat.value = pick.flat; return true; }; o.u.contrast(); }   // (called again when its picture comes: cover_ring.js flowerMat)
     const prev = mat.onBeforeCompile;
-    mat.onBeforeCompile = sh => { if (prev) prev(sh); Object.assign(sh.uniforms, U_FLOWER);
+    mat.onBeforeCompile = sh => { if (prev) prev(sh); for (const k of ['uHue', 'uSat', 'uLight', 'uFlat', 'uFlatMean']) sh.uniforms[k] = U[k];
       sh.fragmentShader = 'uniform float uHue, uSat, uLight, uFlat, uFlatMean;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n{\n' + TINT_GLSL + '\n}'); };
     const key = mat.customProgramCacheKey ? mat.customProgramCacheKey() : '';
     mat.customProgramCacheKey = () => key + '-flower';
-    mat.userData.kind = 'flower';
+    mat.userData.kind = 'flower'; flowerOwn();
     return mat;
   }
   // G1975 (DEADWOOD-BRIGHT, the user's far-forest call 2026-10-07): THE SHADE COMPENSATION - a lightness factor over the
@@ -629,11 +647,19 @@
   // the root is off (vRoot 1) nothing moves. One dot, one divide, one branch - no texture, no new program. VEG_ROOT.floor(v) live; 0 = before
   const U_ROOT_FLOOR = { value: 0.05 };
   const ROOT_FLOOR_FS = '{ float _rv = clamp(vRoot, 1e-3, 1.0); if (_rv < 1.0 && uRootFloor > 0.0) { float _rL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); float _rF = min(uRootFloor, _rL / _rv); if (_rL < _rF) diffuseColor.rgb *= _rF / max(_rL, 1e-5); } }';
+  // (VEG-LOOK, 20 Dec: a material's own floor where it has one - userData.uRootFloor, cover_ring.js ROOT_FLOOR -, this shared one else)
+  // THE GRASS HOLDS ITS OWN COLOUR (VEG-LOOK; the user 20 Dec, live: "resists the ground" 1.00, "green to yellow" 0.43): a tuft's albedo (its picture x
+  // the ground's colour) pulled, at its own lightness, toward a green .. yellow (uGH.y) by uGH.x - all the way where it is not green, 0.35 of it
+  // where it is. Only a material with userData.uGH compiles it (the field's two), a program of its own ('-gh')
+  const GRASS_HOLD_FS = '{ float _gl = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); vec3 _gt = mix(vec3(0.60, 1.0, 0.24), vec3(1.12, 1.0, 0.28), uGH.y); _gt *= _gl / dot(_gt, vec3(0.2126, 0.7152, 0.0722));\n' +
+    '  float _gn = smoothstep(0.65, 1.0, max(diffuseColor.r, diffuseColor.b) / max(diffuseColor.g, 1e-4)); diffuseColor.rgb = mix(diffuseColor.rgb, _gt, uGH.x * mix(0.35, 1.0, _gn)); }';
   const fadeInject = (sh, set, mat) => {
     const F = set || FADE_GLOBAL;
     sh.uniforms.uRoot = (mat && mat.userData.uRoot) || U_ROOT_OFF;
-    sh.uniforms.uRootFloor = U_ROOT_FLOOR;
-    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + ROOT_FS).replace('#include <color_fragment>', '#include <color_fragment>\n' + ROOT_FLOOR_FS);
+    sh.uniforms.uRootFloor = (mat && mat.userData.uRootFloor) || U_ROOT_FLOOR;
+    const gh = mat && mat.userData.uGH; if (gh) sh.uniforms.uGH = gh;
+    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + ROOT_FS).replace('#include <color_fragment>', '#include <color_fragment>\n' + (gh ? GRASS_HOLD_FS + '\n' : '') + ROOT_FLOOR_FS);
+      if (gh) fs = declOnce(fs, 'uniform vec2 uGH;');
       fs = declOnce(fs, 'uniform float uRootFloor;');
       sh.fragmentShader = declOnce(fs, 'varying float vRoot;'); }
     sh.uniforms.uFadeNear = F.near; sh.uniforms.uFadeReach = F.reach; sh.uniforms.uFadeTaper = F.taper; sh.uniforms.uFadeAgl = F.agl;
@@ -671,7 +697,7 @@
     mat.userData.fade = true;
     // (the material's own set: the same program, its own uniforms; a material handed from one ring to the other recompiles)
     if ((mat.userData.fadeSet || null) !== (set || null)) { if (mat.userData.fadeSet !== undefined) mat.needsUpdate = true; mat.userData.fadeSet = set || null; }
-    mat.customProgramCacheKey = () => 'fade' + (mat.userData.uLeaf ? '-leaf' : '');
+    mat.customProgramCacheKey = () => 'fade' + (mat.userData.uLeaf ? '-leaf' : '') + (mat.userData.uGH ? '-gh' : '');
     if (!mat.userData.uLeaf) { const prev = mat.onBeforeCompile; mat.onBeforeCompile = sh => { if (prev) prev(sh); fadeInject(sh, mat.userData.fadeSet, mat); }; }
     return mat;
   }
@@ -704,6 +730,10 @@
   // moves there: dayApply sets it from the moon key. The impostors keep their baked normals (the study's pick2_forest_crown shows why). A leaf is double-sided, and three flips the
   // normal on a back face: with one shape's normal that flip would deal the specks back, so it is undone
   const U_CROWN = { value: 0 };
+  // A PLANT'S OWN SHARE (VEG-LOOK): a uniform of its own with its share by day; at night the moon's rise (CROWN_MOON) lifts it as it lifts the trees'. The
+  // trees' own day share (render_world LEAFK.crown) no longer reaches the grass, the ferns or the lawn (it had, by accident, since 19 Dec)
+  const CROWN_OWN = []; let CROWN_MOON = 0;
+  const crownOwn = day => { const u = { day, value: Math.max(day, CROWN_MOON) }; CROWN_OWN.push(u); return u; };
   const CROWN_VS = 'if (uCrownN > 0.0) { vec3 _cn = normalize(vec3(position.x, length(position.xz) * 0.55 + 0.01, position.z)); objectNormal = normalize(mix(objectNormal, _cn, uCrownN)); }';
   // BY DAY, IN PART (the user 19 Dec: "try it for the full 3d models too. That might be the softness we've been missing all along"): a share of the
   // crown on a card whose back face three flips - the flip must turn the card's own half and leave the crown's: the crown goes to the fragment.
@@ -728,6 +758,7 @@
     mat.userData.uHue = { value: 0 }; mat.userData.uSat = { value: 1 }; mat.userData.uLight = { value: 1 };
     mat.userData.uCut = { value: isLeaf ? (cut || 0.5) : 0 };
     mat.userData.uFlat = { value: 1 }; mat.userData.uFlatMean = { value: 0.4 };   // uFlat 1 = the texel as it is (the bench's dial: contrast 1 = no flattening)
+    if (kind === 'shrub' && isLeaf) pickShrub(mat);
     retint(mat);
     HOOKED.push(mat);
     mat.onBeforeCompile = sh => {
@@ -767,17 +798,24 @@
     };
     return mat;
   }
+  // the big bushes' pick on one leaf material: the contrast waits for the picture (its mean), with no timer - the maps' own promise
+  function pickShrub(mat) {
+    const U = mat.userData; U.pick = SHRUB_PICK; U.uBushR = U.uCrownN = crownOwn(SHRUB_PICK.round);
+    const measure = () => { const M = pictureMean(mat.map); if (M === null) return false; U.uFlatMean.value = M; U.uFlat.value = SHRUB_PICK.flat; return true; };
+    if (!measure()) treeMapsReady().then(measure);
+  }
   function retint(mat) {
+    const P = mat.userData.pick || NO_PICK;   // (VEG-LOOK: a plant's own light and colour, x everything before it)
     const t = mat.userData.tint, leaf = mat.userData.uLeaf.value > 0.5, kind = mat.userData.kind, K = KIND_MASTER[kind];
     mat.userData.uHue.value = leaf ? (t.hue || 0) + MASTER.hue + (K ? K.hue : 0) : 0;
     if (kind === 'cover') {   // the cover ring's rule (G551), every part: the species' sat and light on the bench's master
-      mat.userData.uSat.value = (t.sat === undefined ? 1 : t.sat) * COVER_BASE.sat * K.sat;
-      mat.userData.uLight.value = (t.light === undefined ? 1 : t.light) * COVER_BASE.light * K.light;
+      mat.userData.uSat.value = (t.sat === undefined ? 1 : t.sat) * COVER_BASE.sat * K.sat * P.sat;
+      mat.userData.uLight.value = (t.light === undefined ? 1 : t.light) * COVER_BASE.light * K.light * P.light;
       return;
     }
-    mat.userData.uSat.value = leaf ? (t.sat === undefined ? 1 : t.sat) * MASTER.sat * (K ? K.sat : 1) : 1;
+    mat.userData.uSat.value = leaf ? (t.sat === undefined ? 1 : t.sat) * MASTER.sat * (K ? K.sat : 1) * P.sat : 1;
     mat.userData.uLight.value = (leaf ? (t.light === undefined ? 1 : t.light)
-                                      : (t.bark === undefined ? 1 : t.bark)) * MASTER.light * (K ? K.light : 1) * SHADE.k;
+                                      : (t.bark === undefined ? 1 : t.bark)) * MASTER.light * (K ? K.light : 1) * SHADE.k * P.light;
   }
   // the sway's uniform, for the climate's link to fill (K4)
   if (typeof window !== 'undefined') window.TREE_WIND = U_WIND;
@@ -924,7 +962,9 @@
     window.treeTrunk = treeTrunk;
     window.treeBuild = treeBuild;
     window.treeMapsReady = treeMapsReady;
-    treeLeaf.crownN = k => { if (k !== undefined) U_CROWN.value = k; return U_CROWN.value; };
+    // (moon: the night's share alone, for the plants with a day share of their own)
+    treeLeaf.crownN = (k, moon) => { if (k !== undefined) { U_CROWN.value = k; CROWN_MOON = moon || 0; for (const u of CROWN_OWN) u.value = Math.max(u.day, CROWN_MOON); } return U_CROWN.value; };
+    treeLeaf.grassHoldFs = GRASS_HOLD_FS; treeLeaf.crownOwn = crownOwn; treeLeaf.shrubPick = SHRUB_PICK;
     window.TREE_LEAF = treeLeaf;
   }
 })();
