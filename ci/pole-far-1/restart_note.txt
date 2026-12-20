@@ -1,0 +1,1 @@
+the first start (15:19:55Z) was cut at about 15:24Z by a restart of this worker's container (12 of 16 jobs of step 1 done); its partial log kept as b_cut1.log, its meta as meta_cut1.txt; restarted from the beginning

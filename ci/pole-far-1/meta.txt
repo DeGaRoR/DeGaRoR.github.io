@@ -1,0 +1,6 @@
+job: pole-far-1 (* World · airfields)
+branch: 27249c139221a8e4090496612f7c839f9a666f03 (claude/pole-far-1-wip, built) in /workspace/wt, HEAD 27249c139221a8e4090496612f7c839f9a666f03
+master: 87f68efbb54adaedd3d813ac33e9a415eb08c020 in /workspace/wt-m133, HEAD 87f68efbb54adaedd3d813ac33e9a415eb08c020
+no build; --verbose added to the gate runs for the rows
+eyes: eyes.json = git show 13e9012534e0aba67908945da42e22c38cd095bb:flyDiy/tools/perf/eyes_afb_vs_strips.json (kept here in place of /tmp/eyes.json)
+start: 2026-12-20T15:26:25Z
