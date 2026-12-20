@@ -42,6 +42,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L20 exit 1 (23:23:23)
 ##### L21 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX (23:23:28)
 ##### L21 exit 1 (23:33:44)
+##### L22 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT (23:33:49)
+##### L22 exit 1 (23:47:07)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -164,7 +166,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   ROUNDTRIP        | FAIL (5)
   SIMWORKER-EDGES  | FAIL (2)
   PILOTMATRIX      | FAIL (6 regressed)
-  INSTANT          | -
+  INSTANT          | FAIL (4 row(s) differ)
   OPENORDER        | -
   DMGDETERMINISM   | -
 
@@ -209,5 +211,10 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
     X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
     X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 25.1
     X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+--- INSTANT: FAIL (4 row(s) differ)
+    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (7.8 s)
+    roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.2 s)
+    noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.4 s)
+    dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (8.6 s)
 
 OOM kills since the container restart: 0
