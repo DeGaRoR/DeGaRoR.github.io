@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T16:54:32Z
-RUNNING: afb0220-1 since 16:29Z (step1a_A on A since 16:29Z)
+2026-12-20T16:55:14Z
+RUNNING: a0-late-1 since 16:55Z (setup)
 QUEUE PLACES: 1 a0-late-1 (* A0 Assist: 85 gates in 3 lines --jobs=2 on 6f2ea7d22 (claude/a0-next1, build); WAITING FOR ITS REF: 6f2ea7d22 is not on origin (claude/a0-next1 is at 9fa0f739f; GitHub refuses the SHA); fetched every 2 min; runs after pl-pairtime-1, before afb0220-1, or at afb0220-1's next step boundary if the ref comes later) / 2 afb0220-1 (* World · airfields for A0 Integration: replaces the rest of band25-2, so in its place, before home30-6; A dce45b6dc / B master 6167a7873, 27 gates on A in 3 groups --jobs=2, FRAMECOST alone A then B + counters, reds on B) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
