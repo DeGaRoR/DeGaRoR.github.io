@@ -1,5 +1,5 @@
 a0-eng-joint-1 (* A0 Assist): the engines on top of the coming release. j = 32a73bd6e11273377d6a78fec8435d93e0f6c222 (claude/a0-eng-joint4: the coming release + engunits-2, -3, -4 + reds-45-1), b = a4f3579176b2ad8765a9ef811aa425fcd552895a (claude/ready/mown-0-1: the coming release without them); both SOURCES ONLY, built here with node tools/build.js, uncommitted, never pushed. From flyDiy/, node tools/run_gates_long.js --no-build --verbose (run_gates.js with a 3 h timer, uncommitted). One lane, a push after each line. Verdicts from each gate's own GATE line only.
-on j: PASS 32 / FAIL 4 / NO VERDICT 1
+on j: PASS 32 / FAIL 5 / NO VERDICT 0
 ENV: HANGARSWITCH (line 1): not in j's gate list (run_gates.js at 32a73bd6e), dropped; the rest ran.
 Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBAND and PARTS should PASS on j.
 
@@ -9,12 +9,15 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
 ##### 2 on j exit 1 (13:16:48)
 ##### 3 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FRAMECOST (13:16:52)
 ##### 3 on j exit 1 (13:24:16)
+##### 4 on j (32a73bd6e): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP (13:24:21)
+##### 4 on j exit 1 (13:50:32)
 
 == red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
 --- ENGCONFIG: j FAIL | b (not run yet)
 --- CABINFAR: j FAIL (1) | b (not run yet)
 --- JOINPARITY: j 4 FAIL | b (not run yet)
 --- FRAMECOST: j FAIL (16) | b (not run yet)
+--- ROUNDTRIP: j FAIL (5) | b (not run yet)
 
 == one row per gate
 GATE           | j 32a73bd6e                              | b a4f357917 (only the gates red on j)
@@ -54,7 +57,7 @@ AIDS           | PASS                                     | -
 GARAGEBUGS     | PASS                                     | -
 GARAGETAPS     | PASS                                     | -
 FRAMECOST      | FAIL (16)                                | -
-ROUNDTRIP      | -                                        | -
+ROUNDTRIP      | FAIL (5)                                 | -
 
 == every FAIL row word for word, j:
 --- ENGCONFIG: FAIL
@@ -91,6 +94,12 @@ ROUNDTRIP      | -                                        | -
     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- ROUNDTRIP: FAIL (5)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 == every FAIL row word for word, b:
 
