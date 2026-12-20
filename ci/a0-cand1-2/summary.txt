@@ -1,24 +1,24 @@
-a0-cand1-2: line 3/26 in 02:45:15
+a0-cand1-2: line 4/26 in 02:45:20
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
 line 01 (node tools/build.js): ===== EXIT 0 2026-12-20T02:38:44Z
 line 02 (node -e "const f=require('fs');const a=f.readFileSync('tools): ===== EXIT 0 2026-12-20T02:38:47Z
 L03 FRAMECOST        FAIL (18)
-L04 PACKINPUTS       not run yet
-L04 COOKWAIT         not run yet
-L04 CUTFOLD          not run yet
-L04 STAND            not run yet
-L04 ENGID            not run yet
-L04 PACE             not run yet
-L04 LIVERYTEXT       not run yet
-L04 FLOWNBAKE        not run yet
-L04 LIFE             not run yet
-L04 CARDDRAG         not run yet
-L04 CARS             not run yet
-L04 NAVAID           not run yet
-L04 COWL             not run yet
-L04 HYPOT            not run yet
+L04 PACKINPUTS       PASS
+L04 COOKWAIT         PASS
+L04 CUTFOLD          PASS
+L04 STAND            PASS
+L04 ENGID            PASS
+L04 PACE             PASS
+L04 LIVERYTEXT       PASS
+L04 FLOWNBAKE        PASS
+L04 LIFE             PASS
+L04 CARDDRAG         PASS
+L04 CARS             PASS
+L04 NAVAID           PASS
+L04 COWL             PASS
+L04 HYPOT            PASS
 L05 WINGSPLIT        not run yet
 L05 STARTER          not run yet
 L05 SAVE             not run yet
@@ -148,5 +148,6 @@ L26 PILOTPAGE        not run yet
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
         FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11745
+== L04.log: ===== LINE 4/26 2026-12-20T02:45:18Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL -> ===== EXIT 0 2026-12-20T02:45:20Z
 
-counts so far: PASS 0 / FAIL 1 / NO VERDICT 0
+counts so far: PASS 14 / FAIL 1 / NO VERDICT 0
