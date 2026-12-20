@@ -42,6 +42,8 @@ LINE 20/26 start 22:31:29, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 20 exit 0, 258 s | 1 GATE lines
 LINE 21/26 start 22:35:49, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 LINE 21 exit 0, 1149 s | 1 GATE lines
+LINE 22/26 start 22:55:00, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+LINE 22 exit 1, 1852 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -200,7 +202,8 @@ LINE 21 exit 0, 1149 s | 1 GATE lines
   NOCONES          PASS       line 19: GATE NOCONES: PASS
   DMGCERTCOST      PASS       line 20: GATE DMGCERTCOST: PASS
   CLOUD            PASS       line 21: GATE CLOUD: PASS
-  BOOTLIFT         NOT RUN YET (line 22)
+  BOOTLIFT         FAIL       line 22: GATE BOOTLIFT: FAIL (1)
+        FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
   WALKSKIP         NOT RUN YET (line 23)
   TOW              NOT RUN YET (line 24)
   RWYTREES         NOT RUN YET (line 25)
@@ -252,8 +255,10 @@ LINE 21 exit 0, 1149 s | 1 GATE lines
         ours FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
         ours FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
         ours FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+  BOOTLIFT         ours FAIL       | base not run yet
+        ours FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
 
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 110 / FAIL 9 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
+SO FAR: PASS 110 / FAIL 10 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
