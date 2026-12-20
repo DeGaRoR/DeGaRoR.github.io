@@ -4612,7 +4612,10 @@ function makePilot(sim, def, world, opts) {
         const left = runwayLeft();
         // the run it wants; on a short field, most of the field is the most
         // it can have, and the roll's own accelerate-stop call judges the rest
-        const need = Math.min(runNeeded(), 0.7 * (ap.route.from.len || 1100));
+        // (NINE-STRIPS: ...and from the user's orange point (runways.hold) never more than it leaves: 108 of 176 m at Top of the World, 134 of 217 at Barely A Strip are
+        // under 0.7 of them, and the default aeroplane, lined up on it, planned again and taxied off: GATE LINEUP, w16 and w17)
+        const frH = ap.route.from, tH = ap.takeoffDir, ownH = frH.holdIn > 0 && tH && (tH[0] * CORE_MATH.cos(frH.hdg) + tH[1] * CORE_MATH.sin(frH.hdg) > 0 ? 0 : 1) === frH.holdEnd;
+        const need = Math.min(runNeeded(), 0.7 * (frH.len || 1100), ownH ? frH.len - frH.holdIn - 8 : Infinity);
         setStatus('holding: checking the line-up and the run ahead', [
           cond('off centre', Math.abs(sCr), 2.5, Math.abs(sCr) < 2.5, 'm'),
           cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 6, alig > 0.9945, 'deg'),
@@ -6200,15 +6203,17 @@ function makePilot(sim, def, world, opts) {
           // off what the centreline asked (the STOL Cessna 7 m off the side at Skyline, 10 m at Barely A Strip). The standing difference is trimmed out;
           // the centreline stays the track law's (a PI on the drift over it swung a wing that rolls 8 deg/s 5 m each way)
           if (altG > 0) {
-            flSI = clamp(flSI + 0.6 * (SV.phCA - flSI - ph) * dt, -0.10, 0.10);
-            SV.phBias = flSI;
+            const nrB = (to.wid || 99) < 25;   // (NINE-STRIPS: ...half as quick again onto a narrow one, and over the bank's limit: 39b airLateral)
+            flSI = clamp(flSI + (nrB ? 0.9 : 0.6) * (SV.phCA - flSI - ph) * dt, -0.10, 0.10);
+            SV.phBias = flSI; SV.biasOut = nrB;
           } else flSI = 0;
           const flBank = altG > 0 && aglG > 1.5 ? 0.15 : narrowTo() && aglG < 2.5 ? 0.06 : 0.10;   // (NINE-STRIPS: ...and near the wheels' height nearly level: the STOL Cessna touched on one wheel at 7 deg asked and rolled to 21)
           const hFl = upF ? Math.min(aglG, aglG - (groundH(cg[0] + ux * 0.75 * Vh, cg[2] + uz * 0.75 * Vh) - gH0)) : onSlope ? aglG : hLine;
           const vsC = upF ? Math.max(ap.flVs0 ?? -9, -Math.max(A.altiSink ?? 0.8, Math.max(0, hFl) / (A.altiTau ?? 2.0)) + gAh * Vh)   // (never more sink than it arrived with: armed early, over lower ground)
                           // (NINE-STRIPS: ...and past the aim by 15 m the wheels are put down, up to 1 m/s more: with the wind behind it the Carbon Cub floated
                           // 2 m over Top of the World's slope to its crest, touched 102 m in and ran off the far side)
-                          :-Math.max(sinkF, Math.max(0, hFl) / flTau) - (onSlope ? clamp(0.04 * (sAl - ap.xAim - 15), 0, 1.0) : 0) + gSl * Vh;
+                          // (...faded to 0.3 of it in the last metre: held whole to the wheels it put the STOL Cessna onto that slope at 2.53 m/s, calm, 21 Dec)
+                          :-Math.max(sinkF, Math.max(0, hFl) / flTau) - (onSlope ? clamp(0.04 * (sAl - ap.xAim - 15), 0, 1.0) * clamp((aglG - 0.3) / 1.2, 0.3, 1) : 0) + gSl * Vh;
           const ev = vsC - flVsF;
           // the elevator has no more to give: stop winding the demand up
           const deSat = SV.aDe > ((ap.stolFld || ap.feelFld) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) - 0.05;   // STOL-PILOT + G2813 + the FEEL ARRIVAL (PILOT-UNIFY): the stick's whole travel is the flare's
