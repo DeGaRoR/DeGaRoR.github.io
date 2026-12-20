@@ -163,14 +163,44 @@ function simHostBootBytes(boot) {
 // island-wide into the rich wind. G1430 (TOWN-COOK): `variant` (the page's:
 // 'town' or 'default', build.js FLYDIY_TOWN_VARIANT) takes the cells `in` that
 // variant alone, as the page's loader does; without it, every cell.
+// WS-402 (COOK-RETRY, 20 Dec): THE SERVER SAYS NO ONCE IN A WHILE. A page load of the live game got one 503 from GitHub Pages
+// for one of the island's ~800 raster cells - there again a second later (5 of 938 files refused once, ten minutes after
+// a release; asked 6 at a time - and none of 800 asked 100 at a time on a warm cache: it is the server's cold cache, not how many are
+// asked for, so nothing here limits that). One refusal threw the whole cook away, the island's own files the whole island.
+// simHostFetchAgain(F, S) is a fetch that asks twice more (after 0.4-0.8 s, then 1.5-3 s: at random, so a page's refused files do not
+// all come back together); a 404 is an answer, not a refusal (a tab older than the release) and is not asked again. The body is read
+// INSIDE the try: a connection cut half way is asked again too. S counts: asked, failed (files refused at least once), retried (the
+// extra asks), gone (never came), left (the raster cells a world was made without - the callers') - the flight log's fetch line.
+// tools/build.js LIFTS the lines between the markers into the page's island loader: one text, three readers.
+// FETCH-AGAIN >>>
+function simHostFetchAgain(F, S) {
+  S.asked = S.asked || 0; S.failed = S.failed || 0; S.retried = S.retried || 0; S.gone = S.gone || 0; S.left = S.left || 0;
+  const waits = [400, 1500];
+  const ask = (url, k) => {
+    const again = end => {
+      if (k === 0) S.failed++;
+      if (k >= waits.length) { S.gone++; return end(); }
+      S.retried++;
+      return new Promise(r => setTimeout(r, waits[k] * (1 + Math.random()))).then(() => ask(url, k + 1));
+    };
+    return F(url).then(res => {
+      if (!res.ok) return res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429 ? res : again(() => res);
+      return res.arrayBuffer().then(b => ({ ok: true, status: res.status, arrayBuffer: () => Promise.resolve(b),
+        text: () => Promise.resolve(new TextDecoder().decode(b)), json: () => Promise.resolve(b).then(x => JSON.parse(new TextDecoder().decode(x))) }),
+        e => again(() => { throw e; }));
+    }, e => again(() => { throw e; }));
+  };
+  return url => { S.asked++; return ask(url, 0); };
+}
+// <<< FETCH-AGAIN
 function simHostFetchBoot(base, name, opts) {
   opts = opts || {};
-  const F = opts.fetch || fetch;
+  const S = {}, F = simHostFetchAgain(opts.fetch || (u => fetch(u)), S);
   const gz = buf => new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(b => new Uint8Array(b));
   return F(base + 'src/core/world_packs.json').then(r => (r.ok ? r.json() : { islands: [] })).then(PACK => {
     const isl = (PACK.islands || []).find(w => w.id === name);
     if (!isl) return null;
-    const boot = { id: name, grid: {}, far: null, hydro: opts.hydro || 'map' };
+    const boot = { id: name, grid: {}, far: null, hydro: opts.hydro || 'map', fetched: S };
     return Promise.all(SIM_HOST_KEYS.map(k => {
       const r = isl.files[k];
       if (!r) return null;
@@ -184,7 +214,8 @@ function simHostFetchBoot(base, name, opts) {
         if (!pi || !pi.raster) return boot;
         const got = [];
         return Promise.all(pi.raster.cells.filter(c => !opts.variant || !c.in || c.in.indexOf(opts.variant) >= 0).map(c => F(base + c.src).then(res => { if (!res.ok) throw new Error(c.src + ' ' + res.status); return res.arrayBuffer(); })
-          .then(gz).then(u => got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u })))).then(() => { boot.premCook = { raster: got }; return boot; });
+          .then(gz).then(u => got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u }))
+          .catch(() => { S.left++; }))).then(() => { if (got.length) boot.premCook = { raster: got }; return boot; });   // WS-402: a cell that never came is that cell baked here, the others are the cook's
       }).catch(() => boot);   // a cook that does not arrive is a lazy raster (the page's rule)
     });
   });
@@ -1022,7 +1053,7 @@ function simHostBody(CORE, SH, port) {
     making = true;
     SH.simHostFetchBoot(F.base, F.name, { hydro: F.hydro, raster: F.raster, variant: F.variant }).then(boot => {
       bootInfo = { fetchMs: performance.now() - t0, bytes: boot ? SH.simHostBootBytes(boot) : 0,
-                   cooked: boot && boot.premCook ? boot.premCook.raster.length : 0 };
+                   cooked: boot && boot.premCook ? boot.premCook.raster.length : 0, fetched: boot && boot.fetched || null };
       try { then(boot); } catch (err) { post({ kind: 'error', error: String(err && err.stack || err) }); }
     }).catch(err => post({ kind: 'error', error: String(err && err.stack || err) })).then(() => {
       making = false;
@@ -1153,5 +1184,5 @@ if (typeof window !== 'undefined') {
 }
 if (typeof module !== 'undefined' && module.exports)
   module.exports = { SIM_HOST_KEYS, SIM_HOST_CORE, SIM_HOST_DT, SIM_HOST_CATCH, SIM_HOST_STALL_MS, SIM_SNAP, simHostTrimBoot, simHostBootBytes, simHostWorldOp, simHostIsWorldOp, simHostMakeWorld, simHostProbe, simHostPlace,
-                     simHostFetchBoot, simHostPlain, makeSimHost, simHostDefSig, simHostBody, simHostSource, simHostStart,
+                     simHostFetchBoot, simHostFetchAgain, simHostPlain, makeSimHost, simHostDefSig, simHostBody, simHostSource, simHostStart,
                      simDmgHop, simDmgHop0, simDmgPieces, simDmgSets, simDmgScuff, SIM_DMG_SET_S, simOccHop };
