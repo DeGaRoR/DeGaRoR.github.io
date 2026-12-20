@@ -273,7 +273,7 @@ CORRECTION (WORKER-3, 00:25Z): TREECRASH was misread by the summary script as NO
 
 REDS FULL 3 DONE: PASS 106 / FAIL 17 / NO VERDICT 0 (gates by their own GATE line; a rerun's verdict counts where the first run had none; DERIVED here = the gate lines of the 11 aeroplanes' processes)
 
-CORRECTION 2 (WORKER-3, 09:00Z): PILOTMATRIX and INSTANT mark their red rows with an 'X' cell and DIFFER, not the word FAIL, so the FAIL lists above showed none for them. Their red rows, word for word:
+CORRECTION 2 (WORKER-3, 08:45Z): PILOTMATRIX and INSTANT mark their red rows with an 'X' cell and DIFFER, not the word FAIL, so the FAIL lists above showed none for them. Their red rows, word for word:
 --- PILOTMATRIX (L20.log): the red rows (marked !, X, or DIFFER with its plane block):
     X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
     X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
