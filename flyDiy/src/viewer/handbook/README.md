@@ -1,15 +1,19 @@
-# The Builder's Handbook on the loading screen (branch claude/ready/builders-handbook-1)
+# The Builder's Handbook on the loading screen (branch claude/ready/handbook-5)
 
 ## The final files
 - `src/viewer/handbook/handbook.js` (the kit: `HANDBOOK.render(root, page)`), `page01_balance.js` ... `page09_pilot.js`
-  (30 chapters, ids 01A ... 12A, pushed onto `HANDBOOK_PAGES`), `boot_hb.js` (the boot hook), `handbook.css`.
+  (30 chapters, ids 01A ... 12A, pushed onto `HANDBOOK_PAGES`), `boot_hb.js` (the boot hook), `handbook.css`,
+  `hb_loader.js` (HANDBOOK-5: the door in the page).
+- Built: `handbook.<h8>.js` beside index.html (the kit, the chapters and the hook, in MANIFEST.viewer.handbook's order;
+  h8 = the sha of its bytes), written by `tools/build.js` (writeHandbook), kept cache-first by sw.js (HB_KEEP), swept
+  when superseded. index.html carries only hb_loader.js (+ the file's name) and handbook.css; dev.html tags each source.
 - `media/handbook/*.webp` (52 pictures, official planes only).
 - Wiring: `src/viewer/boot.js` (two hooks, `BOOT.onShow` / `BOOT.onHide`), `src/viewer/body.html` (`<div id="bootHb" hidden>`),
-  `tools/build.js` (inlines the handbook after boot.js; the css in the styles), `tools/_media_check.js` (the chapters name
-  their pictures bare under media/handbook/).
-- Checks: `tools/_handbook_check.js` = GATE HANDBOOK (core, static, 0.1 s; `--fit` adds the browser fit check),
-  `tools/handbook/hb_fit.js` (every chapter in the real boot screen at 13 sizes: 5 desktop, 5 upright phone, 3 sideways
-  phone; nothing touching; PASS 30 x 13 on 16 Dec).
+  `tools/_media_check.js` (the chapters name their pictures bare under media/handbook/; the file measured beside the page).
+- Checks: GATE HANDBOOK (`tools/_handbook_check.js`: static + `tools/handbook/hb_lazy.js`, the file late, missing,
+  offline, hidden; `--fit` adds `hb_fit.js`, every chapter in the real boot screen at 13 sizes), GATE LAZY (H1-H4: the
+  file, the page, sw.js, one async request in a real boot). Measures: `hb_loadtime.js` (whole boots, lessons on vs
+  hidden), `hb_cost.js` (the main thread's milliseconds).
 - The making of it: `tools/handbook/` (README.md, CLAIMS.md: every claim against the code and a handbook).
 
 ## Approved and open
@@ -20,14 +24,24 @@
   game; the other five rest on the flight model's physics and the handbooks, not measured runs (CLAIMS.md note 15).
 
 ## Start, stop, step
-- Automatic: `BOOT.show(set)` opens a chapter the player has not seen (seen = shown 8 s, or picked by hand;
-  localStorage `flydiy.hb.seen`); `BOOT.hide()` closes it; the settings set shows none.
-- By hand: the picker at the bottom right (`‹` / `›`), or `BOOT.hb.open(i)`, `BOOT.hb.close()`, `BOOT.hb.current()`,
-  `BOOT.hb.pages`. `?handbook=0` turns it off. The loading panel stays one line: the global bar and its phase text.
+- Automatic: index.html's hb_loader.js asks for handbook.<h8>.js with an async tag at once (never while the lessons are
+  hidden, flydiy.hb.off). When it has run, `BOOT.show(set)` opens a chapter the player has not seen (seen = shown 8 s, or
+  picked by hand; localStorage `flydiy.hb.seen`); `BOOT.hide()` closes it; the settings set shows none. A file that
+  arrives late joins the loading screen that is up, or waits for the next one; slow, missing or offline: the normal
+  screen, nothing waits.
+- By hand: the picker at the bottom right (`‹` / `›`), 'hide lessons' / 'show lessons' (also the graphics menu's
+  Interface row), or `BOOT.hb.open(i)`, `BOOT.hb.close()`, `BOOT.hb.current()`, `BOOT.hb.pages`, `BOOT.hb.setOff(v)`.
+  `?handbook=0` turns it off. While a chapter shows, the loading panel is one line: the global bar and its phase text.
 
 ## Size, timers, main thread
-- index.html: about 149 KB of script (43 KB gzipped) + 28 KB of css (7.5 KB gzipped). GATE MEDIA's wire budget holds.
-- Pictures: fetched only for the chapter shown (`<img>` in the page, nothing prefetched); 1.46 MB on disk in all.
-- No timer, no requestAnimationFrame, no canvas: each chapter is one CSS animation loop (transform and opacity only,
-  `animation: ... infinite`), played by the compositor while the main thread loads. Script runs only when a chapter
-  opens (one render, a few ms) and on the picker's two click listeners. Each chapter also works as a still.
+- index.html: the handbook's share is about 9 KB gzipped (handbook.css, the loader, the host); index.html 6.99 MiB
+  gzipped (7.03 with the handbook inline; 6.98 with no handbook at all: the rest is other work since the last built page).
+- handbook.<h8>.js: 153 KB (45 KB gzipped), one request per boot (cache-first after the first), none while hidden.
+- Pictures: fetched only for the chapter shown and the next one (low priority), never in the file; 1.46 MB on disk in all.
+- Main thread (hb_cost.js, 5 fresh pages): the file evaluated once, median 10 ms (worst 17); a chapter drawn, 1 ms
+  (worst 9); put on screen with its layout, 5 ms (worst 19). The moving frames are CSS animations (transform and
+  opacity only), the compositor's. boot_hb.js keeps two short timers: a 100 ms look while it waits for the loading
+  picture before the first chapter (at most 6 s), and one 1.5 s timer to make the next chapter ready.
+- Whole boots (hb_loadtime.js, SwiftShader in a cloud session, ?mode=sandbox, 9 pairs alternated): the loading lifted
+  at a median 81.3 s with the lessons on (71.8-92.1) and 86.4 s hidden (70.6-93.4); app.js ran at about 11 s in both.
+  Not longer within this noise (about 10 s); a GPU run on the box is `node tools/handbook/hb_loadtime.js --gpu`.

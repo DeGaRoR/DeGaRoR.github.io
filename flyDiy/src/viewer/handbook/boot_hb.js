@@ -4,7 +4,11 @@
 // people who try to get an airplane off the ground, rather than studying aerodynamics." It takes the place of the
 // carousel's cards, hidden since G3589 ("we'll redo that properly at some point").
 //
-// Evaluated in its own inline block right after boot.js's (window.BOOT), so a fault here never touches the boot.
+// HANDBOOK-5 (20 Dec): this file is the last of handbook.<h8>.js, the handbook's own file beside the page, asked for by
+// hb_loader.js with an ASYNC tag (index.html carries none of it: GATE MEDIA's 7 MiB). It may therefore run after the
+// first screen came up, or after the loading is over: it joins the screen showing (not the settings one) and does
+// nothing when none is; the lessons hidden, the file is not fetched until 'show lessons' (this file then takes the
+// loader's button over). In dev.html the sources are tagged one by one, right after boot.js. A fault here never touches the boot.
 // window.HANDBOOK is the page kit (handbook.js), window.HANDBOOK_PAGES the chapters (page*.js, each pushes its own),
 // each a stand-alone loop of CSS animations (transform and opacity only: the compositor plays them while a build
 // step holds the main thread). What this file does:
@@ -40,7 +44,9 @@
 
   host.innerHTML = '<div class="bootHbPage"></div><div id="bootHbPick"><button type="button" class="hbPrev" aria-label="previous chapter">&#8249;</button>' +
     '<span class="hbWhich"><span class="hbTopic"></span><span class="hbN"></span></span><button type="button" class="hbNext" aria-label="next chapter">&#8250;</button><button type="button" class="hbHide">hide lessons</button></div>';
-  const back = doc.createElement('button'); back.type = 'button'; back.id = 'bootHbShow'; back.textContent = 'show lessons'; back.hidden = true; host.after(back);
+  // the 'show lessons' button: hb_loader.js's when the lessons were hidden at boot (HANDBOOK-5), else made here
+  let back = $('bootHbShow');
+  if (!back) { back = doc.createElement('button'); back.type = 'button'; back.id = 'bootHbShow'; back.textContent = 'show lessons'; back.hidden = true; host.after(back); }
   let hid = false; try { hid = !!store && store.getItem(OKEY) === '1'; } catch (e) {}
   let pageEl = host.firstElementChild; const topic = host.querySelector('.hbTopic'), count = host.querySelector('.hbN');
   let cur = -1, shownAt = 0, manual = false;
@@ -146,6 +152,10 @@
   host.querySelector('.hbHide').addEventListener('click', () => setOff(true));
   back.addEventListener('click', () => setOff(false));
   B.hb = { setOff, off: () => hid, open, close, prepare, pages: PAGES, current: () => (host.hidden || cur < 0 ? null : PAGES[cur].id) };
-  // the page's first screen is up already (boot.js dealt it as it ran)
-  if (!boot.hidden && !boot.classList.contains('gone')) { screen = 'boot'; deal(); }
+  // A SCREEN ALREADY UP (HANDBOOK-5: the file arrives when it arrives): the page's first screen, or any later one - join
+  // it (the settings screen shows no lesson); none up: nothing, the next BOOT.show deals
+  if (B.state !== 'gone' && !boot.hidden && !boot.classList.contains('gone')) {
+    screen = B.set || 'boot';
+    if (screen === 'settings') back.hidden = true; else deal();
+  } else back.hidden = true;
 })();

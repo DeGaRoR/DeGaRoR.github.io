@@ -3,7 +3,8 @@
 The game's loading screen shows one chapter of the handbook while it loads: a title, a legend, then a looping run of
 good -> change -> bad (or bad -> fix -> good), each step a CSS animation of an official plane, transforms and opacity
 only (the compositor plays it while the main thread is busy loading), at most two pictures per chapter, no script after
-it is built. The player sees a chapter not yet seen (a chapter counts as seen once it showed 8 s or was picked by hand),
+it is built. HANDBOOK-5: it is its own file beside the page (`handbook.<h8>.js`, asked for by an async tag, never while
+the lessons are hidden), so index.html stays under GATE MEDIA's 7 MiB; see `src/viewer/handbook/README.md`. The player sees a chapter not yet seen (a chapter counts as seen once it showed 8 s or was picked by hand),
 and can page with the picker at the bottom right. `?handbook=0` turns it off.
 
 ## Files
