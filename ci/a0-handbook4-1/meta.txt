@@ -5,3 +5,5 @@ line 1: --no-build --jobs=2 --verbose --only=HANDBOOK,GFX,MEDIA,BOOT,BOOTLIFT,AS
 line 2: --no-build --jobs=1 --verbose, UISMOKE then UISMOKE-PHONE as two runs one after the other (to keep that order) -> l2a.log, l2b.log
 line 3: the gates FAIL on handbook-4, once more on the base, --no-build --jobs=1 --verbose -> l3.log
 each run capped at 3600 s; nothing else on the box; node v22.23.5; start 2026-12-20T16:24:15Z
+base build: exit 0, build aa1e3724ac75 (build_base.log), HEAD 088dd1e3bd9921590ec60ba7529d7b21f923d488; uncommitted, never pushed
+line 3 (MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 2026-12-20T17:21:06Z (no longer needed); its partial log kept as l3.log (cut in BOOTLIFT); no verdict taken from it
