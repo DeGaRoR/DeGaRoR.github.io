@@ -1,4 +1,4 @@
-job reds-taxi42d-1 @ 9dce0709b288ce7216caf91c3811e2e12eaf4af8 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job reds-taxi42d-1 @ 9dce0709b288ce7216caf91c3811e2e12eaf4af8 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,6 +9,22 @@ build: build 4c051e431158 (start 2026-12-20T14:03:10Z, end 2026-12-20T14:03:28Z 
 the gates' own lines:
       NONE
 
+== s1_gates: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGTORQUE,FLIGHTQ; echo "run_gates exit $?" | start 2026-12-20T14:03:30Z | end 2026-12-20T14:06:14Z rc=0
+the gates' own lines:
+   GATE FLIGHTQ: FAIL (1)
+   GATE ENGTORQUE: PASS
+     FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
+
+==== s1_gates ====
+FLIGHTQ        FAIL   ((exit code 1))
+ENGTORQUE      PASS
+
+counts: PASS 1, FAIL 1, NO VERDICT 0, SKIP 0, total 2
+
+---- FLIGHTQ (FAIL): every line with FAIL, word for word ----
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
 
