@@ -1,0 +1,7 @@
+job: a0-handbook4-1 (A0 Assist)
+handbook-4: e62f40879faf62d48d06dff3e513de961740b401 (the full SHA A0 Assist gave in its correction; claude/handbook-4 tip at start: e62f40879faf62d48d06dff3e513de961740b401; sources) in /workspace/wt, HEAD e62f40879faf62d48d06dff3e513de961740b401; cd flyDiy && node tools/build.js exit 0, build ba76ed8f5b18 (build_h.log); uncommitted, never pushed
+base: 088dd1e3bd9921590ec60ba7529d7b21f923d488 (claude/home30-8) in /workspace/wtfix, built there for line 3 only
+line 1: --no-build --jobs=2 --verbose --only=HANDBOOK,GFX,MEDIA,BOOT,BOOTLIFT,ASSETS,COMMITHYGIENE -> l1.log
+line 2: --no-build --jobs=1 --verbose, UISMOKE then UISMOKE-PHONE as two runs one after the other (to keep that order) -> l2a.log, l2b.log
+line 3: the gates FAIL on handbook-4, once more on the base, --no-build --jobs=1 --verbose -> l3.log
+each run capped at 3600 s; nothing else on the box; node v22.23.5; start 2026-12-20T16:24:15Z

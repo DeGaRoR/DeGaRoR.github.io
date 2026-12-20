@@ -1,0 +1,29 @@
+a0-handbook4-1: line 1 in
+a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (built here), base 088dd1e3bd9921590ec60ba7529d7b21f923d488 (built here for line 3); --no-build --verbose; verdicts from GATE lines only; killed or timed out = NO VERDICT with the reason
+
+gate           handbook-4 e62f40879                     base 088dd1e3b
+HANDBOOK       PASS                                     -
+GFX            PASS                                     -
+MEDIA          FAIL                                     -
+BOOT           PASS                                     -
+BOOTLIFT       FAIL (1)                                 -
+ASSETS         PASS                                     -
+COMMITHYGIENE  FAIL                                     -
+UISMOKE        -                                        -
+UISMOKE-PHONE  -                                        -
+  l1.log: ===== 2026-12-20T16:24:16Z in /workspace/wt (e62f40879): node tools/run_gates.js --no-build --jobs=2 --verbose --only=HANDBOOK,GFX,MEDIA,BOOT,BOOTLIFT -> ===== EXIT 1 2026-12-20T16:52:12Z
+
+== MEDIA
+  handbook-4 FAIL rows, word for word:
+      FAIL index.html is 7.03 MiB gzipped against a declared 7 MiB budget — the first load is getting heavy for a player
+
+== BOOTLIFT
+  handbook-4 FAIL rows, word for word:
+      FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+
+== COMMITHYGIENE
+  handbook-4 FAIL rows, word for word:
+      FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+
+notes:
+  line 3 runs the gates whose GATE line says FAIL on handbook-4 (a NO VERDICT gate is not red and is not rerun)
