@@ -650,7 +650,7 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
   const decl = new Set(); for (const mm of tall.match(/uniform [^;]+;/g) || []) for (const n of mm.replace(/uniform (?:highp )?\w+ /, '').replace(';', '').split(',')) decl.add(n.trim().replace(/\[.*\]/, ''));
   const undecl = Array.from(decl).filter(n => !(n in made[0].mNew.uniforms));
   // (DIRT-STRIP 2026-11-09: six - uPavWet, the soil's wetness every pavement's puddles read, joined uPavA uPavN uPavOn uPavDbg uPavT)
-  verdict(undecl.length === 0 && decl.size === 6, `the table text declares ${decl.size} uniforms, all on the one material (${Array.from(decl).join(' ')})` + (undecl.length ? ' - MISSING ' + undecl.join(', ') : ''));
+  verdict(undecl.length === 0 && decl.size === 7 /* uPavHexC: HEX-CUT, 20 Dec 2026 */, `the table text declares ${decl.size} uniforms, all on the one material (${Array.from(decl).join(' ')})` + (undecl.length ? ' - MISSING ' + undecl.join(', ') : ''));
   // a live edit reaches the row: setKeep packs again
   { const part = made[0].gNew.userData.pavRow; P.setKeep(part, [keep[0]]); const d = P.TAB.data, o = part.row * P.PV.W * 4;
     verdict(d[o + P.PV.N * 4 + 2] === 1 && d[o + P.PV.KA * 4] === f32(10), 'setKeep re-packs the row (1 keep box)'); P.setKeep(part, keep); }
@@ -865,7 +865,7 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
 {
   const GL = P.GLSL.common + P.GLSL.map;
   const anchors = ['vec2 sk = mat2(1.0, 0.0, -0.57735027, 1.15470054) * (st * uHex.z);', 'float s = step(0.0, -t.z), s2 = 2.0 * s - 1.0;', 'vec3 w = vec3(-t.z * s2, s - t.y * s2, s - t.x * s2);',
-    'vec2 v1 = base + vec2(s, s), v2 = base + vec2(s, 1.0 - s), v3 = base + vec2(1.0 - s, s);', 'float a1 = (r1.x - 0.5) * 2.0 * gRot', 'Smp s1 = pvFetch(layer, R1 * st + r1 * 7.3,',
+    'vec2 v1 = base + vec2(s, s), v2 = base + vec2(s, 1.0 - s), v3 = base + vec2(1.0 - s, s);', 'float a1 = (r1.x - 0.5) * 2.0 * gRot', /* HEX-CUT (20 Dec 2026): a corner worth under 1 % is not read, the rest weighed again to 1 */ 's1 = pvFetch(layer, R1 * st + r1 * 7.3,', 'hw = max(hw - uPavHexC, vec3(0.0)); hw /= max(hw.x + hw.y + hw.z, 1e-5);',
     'vec2 pvHash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }', 'vec3 hw = pow(w, vec3(3.0))', 'vec2 uvS = P + vec2(seed * 37.0, seed * 91.0);',
     'return pvTile(pvLayerOf(slot), uv / tile, slot);', "gRot = (slot == 0 || slot == 1 || slot == 5) ? uHex.w"];
   const lost = anchors.filter(a => GL.indexOf(a) < 0);
@@ -975,5 +975,50 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
     `the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip`);
 }
 
+// 15. STRIP-NEAR-LOD (A0, 20 Dec 2026): a refined strip's index by the eye's distance - the same ground covered once, facing up, no seam,
+// every drawn triangle within the pixel error it promised, the whole grid back with ?stripnear=0
+{ const N = P.STRIPNEAR, bump = (x, z) => 0.012 * Math.sin(x * 1.7) * Math.cos(z * 2.3) + 0.6 * Math.sin(x / 90) + 0.004 * Math.sin(x * 9 + z * 7), o = { cls: 'grass', len: 420, wid: 30, hdg: 0.4, x: 100, z: -50, shoulderW: 30, sinkD0: 1, heightAt: bump, refineMin: 0.4, refineMinV: 0.15 };
+  const g = P.stripGeometry(THREE, o), nV = g.userData.pav.rows, nU = g.userData.pav.cols, p = g.attributes.position.array, pv = g.attributes.aPav.array, L = P.stripNear(THREE, g, o), bad = [];
+  if (!L) verdict(false, 'strip near: a refined strip of ' + (nV * nU) + ' vertices is taken');
+  else {
+    const whole = (pv[(nU - 1) * nV * 4] - pv[0]) * (pv[(nV - 1) * 4 + 1] - pv[1]); let least = Infinity, most = 0, seams = 0, errs = 0;
+    const look = (name, eye) => { if (eye) P.stripNearTick(L, eye[0], eye[1], eye[2], 1696); else P.stripNearTick(L, 0, 0, 0, 1696);
+      const I = g.index.array, n = Math.min(g.index.count, g.drawRange.count), E = new Map(); let A = 0, flip = 0; least = Math.min(least, n / 3); most = Math.max(most, n / 3);
+      for (let t = 0; t < n; t += 3) { const q = [I[t], I[t + 1], I[t + 2]], u = q.map(v => pv[v * 4]), w = q.map(v => pv[v * 4 + 1]), a = ((u[1] - u[0]) * (w[2] - w[0]) - (u[2] - u[0]) * (w[1] - w[0])) / 2; if (!(a > 0)) flip++; A += a;
+        for (let k = 0; k < 3; k++) { const a1 = q[k], b1 = q[(k + 1) % 3], rim = v => v < nV || v >= (nU - 1) * nV || v % nV === 0 || v % nV === nV - 1; const key = Math.min(a1, b1) + ':' + Math.max(a1, b1); const e = E.get(key) || [0, 0]; e[0]++; e[1] += a1 < b1 ? 1 : -1; E.set(key, e); if (!rim(a1) || !rim(b1)) e[2] = 1; } }
+      let open = 0; for (const e of E.values()) if (e[2] && (e[0] !== 2 || e[1] !== 0)) open++;
+      if (flip || open || Math.abs(A - whole) > 1e-3 * whole) { bad.push(name + ': ' + flip + ' turned over, ' + open + ' open edges, area ' + f(A, 1) + ' of ' + f(whole, 1)); seams += open; } };
+    const W = (u, v, h) => { const w = L.F.toWorld(u, v); return [w[0], bump(w[0], w[1]) + h, w[1]]; };
+    for (const [u, v, h] of [[0, 0, 1.5], [210, 0, 1.5], [200, 8, 12], [-80, 0, 3], [500, 40, 30], [210, 0, 150], [210, 900, 60], [5000, 0, 300], [419, 0, 2]]) look('eye ' + [u, v, h], W(u, v, h));
+    { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let k = 0; k < 12; k++) { for (const c of L.ch) c.l = Math.floor(rnd() * N.LV); const n = P.stripNearIndex(L, null), O = new Uint32Array(n + 3).fill(4e9); if (P.stripNearIndex(L, O) !== n || O[n] !== 4e9 || O[n - 1] === 4e9) bad.push('the count is not what is written'); g.setIndex(new THREE.BufferAttribute(O.slice(0, n), 1)); g.setDrawRange(0, n); const q = P.stripNearTick; look2(k); }
+      function look2(k) { const I = g.index.array, E = new Map(); let A = 0; for (let t = 0; t < I.length; t += 3) for (let r = 0; r < 3; r++) { const a = I[t + r], b = I[t + (r + 1) % 3]; E.set(a + ':' + b, (E.get(a + ':' + b) || 0) + 1); } for (const [key, n] of E) { const [a, b] = key.split(':').map(Number), inner = v => v >= nV && v < (nU - 1) * nV && v % nV && v % nV !== nV - 1; if (n !== 1 || ((inner(a) || inner(b)) && !E.has(b + ':' + a))) { bad.push('random grids ' + k + ': a seam at ' + key); break; } } } }
+    // the error a piece is drawn with: every vertex it leaves out against the triangles over it
+    for (const c of L.ch) c.l = 0; P.stripNearTick(L, ...W(100, 0, 2), 1696);
+    { const I = g.index.array, n = g.drawRange.count, by = new Map(); let worst = 0; const eye = W(100, 0, 2);
+      for (const c of L.ch) { const U = L.C[c.l], V = L.R[c.l]; for (let a = c.a[c.l][0]; a < c.a[c.l][1]; a++) for (let b = 0; b < V.length - 1; b++) { const i = U[a], e = U[a + 1], j = V[b], q = V[b + 1], Y = (i, j) => p[(i * nV + j) * 3 + 1];
+        for (let x = i; x <= e; x++) for (let y = j; y <= q; y++) { const s = (pv[x * nV * 4] - pv[i * nV * 4]) / (pv[e * nV * 4] - pv[i * nV * 4]), t = (pv[y * 4 + 1] - pv[j * 4 + 1]) / (pv[q * 4 + 1] - pv[j * 4 + 1]), h = s + t <= 1 ? Y(i, j) + (Y(e, j) - Y(i, j)) * s + (Y(i, q) - Y(i, j)) * t : Y(e, q) + (Y(i, q) - Y(e, q)) * (1 - s) + (Y(e, j) - Y(e, q)) * (1 - t), k = (x * nV + y) * 3, d = Math.hypot(p[k] - eye[0], p[k + 1] - eye[1], p[k + 2] - eye[2]); worst = Math.max(worst, Math.abs(h - p[k + 1]) / d * 1696); } } }
+      if (!(worst <= N.px * 1.05)) bad.push('a vertex left out stands ' + f(worst) + ' px off (promised ' + N.px + ')'); errs = worst; }
+    N.on = false; look('off', null); const back = g.index.count === (nV - 1) * (nU - 1) * 6; N.on = true; look('on again', W(210, 0, 1.5));
+    if (!back) bad.push('?stripnear=0 does not give the whole grid back');
+    verdict(!bad.length && least < (nV - 1) * (nU - 1) / 8 && most > least, 'strip near: ' + Math.round((nV - 1) * (nU - 1) * 2 / 1000) + ' k triangles drawn as ' + f(least / 1000, 1) + ' to ' + f(most / 1000, 1) + ' k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out ' + f(errs, 2) + ' px at most' + (bad.length ? ' - ' + bad.slice(0, 3).join('; ') : '')); } }
+// 16. STRIP-REACH (A0, 20 Dec 2026): the cells past the last place the surface can show are not drawn, every one before it is, at any mix of grids;
+// the distance is the shader's own law at its noises' ends, and nothing is left out of a paved strip, a strip with its bands, a drawn snow strip
+{ const bump = (x, z) => 0.012 * Math.sin(x * 1.7) * Math.cos(z * 2.3) + 0.6 * Math.sin(x / 90), o = { cls: 'grass', len: 420, wid: 30, hdg: 0.4, x: 100, z: -50, shoulderW: 30, sinkD0: 1, heightAt: bump, refineMin: 0.4, refineMinV: 0.15 }, bad = [];
+  const g = P.stripGeometry(THREE, o), L = P.stripNear(THREE, g, o), nV = L.nV, pv = g.attributes.aPav.array, R = 8, full = g.index.count; let s = 11, left = 0; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 14; k++) { for (const c of L.ch) c.l = k < 5 ? k : Math.floor(rnd() * P.STRIPNEAR.LV);
+    L.reach = Infinity; const n0 = P.stripNearIndex(L, null), A = new Uint32Array(n0); P.stripNearIndex(L, A); L.reach = R; const n = P.stripNearIndex(L, null), B = new Uint32Array(n + 3).fill(4e9), m = P.stripNearIndex(L, B); if (m !== n || B[n] !== 4e9 || (n && B[n - 1] === 4e9)) bad.push('the count ' + n + ' is not what is written, ' + m);
+    const key = (I, t) => [I[t], I[t + 1], I[t + 2]].sort((a, b) => a - b).join(), out = new Set(); for (let t = 0; t < n; t += 3) out.add(key(B, t));
+    const inA = new Set(); let lost = 0; for (let t = 0; t < n0; t += 3) { const q = [A[t], A[t + 1], A[t + 2]]; inA.add(key(A, t)); if (out.has(key(A, t))) continue; left++;
+      const v = q.map(i => pv[i * 4 + 1]), u = q.map(i => pv[i * 4]); if (Math.max(...v) > -15 - R + 1e-6 && Math.min(...v) < 15 + R - 1e-6 && Math.max(...u) > -R + 1e-6 && Math.min(...u) < o.len + R - 1e-6) lost++; }
+    let odd = 0; for (const q of out) if (!inA.has(q)) odd++; if (lost || odd || !(n < n0)) bad.push('grids ' + k + ': ' + lost + ' triangles lost inside the reach, ' + odd + ' new ones, ' + n / 3 + ' of ' + n0 / 3); }
+  // asked again with another reach the index is composed again, and the whole grid comes back whole
+  P.stripNearTick(L, 100, 2, -50, 1696, false, 8); const a = g.drawRange.count; P.stripNearTick(L, 100, 2, -50, 1696, false, Infinity); const b = g.drawRange.count; P.stripNearTick(L, 100, 2, -50, 1696, true, 8); const c = Math.min(g.index.count, g.drawRange.count); if (!(a < b) || c !== full) bad.push('reach 8 / none / whole: ' + [a, b, c]);
+  const U = (side, edge, macro) => ({ uSide: { value: { x: side[0], y: side[1], z: side[2] } }, uEdge: { value: { x: edge } }, uMacro: { value: { w: macro } } }), r = P.stripReach;
+  if (r(U([1, 2.6, 0], 0.6, 1), 0, 20) !== Infinity || r(U([0, 2.6, 0], 0.6, 1), 5, 20) !== Infinity || r(U([1, 2.6, 0], 0.6, 1), 6, 20) !== Infinity || r(null, 5, 20) !== Infinity) bad.push('a strip that must be whole is cut');
+  if (!(Math.abs(r(U([1, 2.6, 0], 0.6, 1), 5, 21.25) - 7.98) < 1e-9) || !(r(U([1, 9, 0.5], 0.6, 1), 4, 21.25) >= 18.3)) bad.push('the reach is ' + r(U([1, 2.6, 0], 0.6, 1), 5, 21.25) + ' / ' + r(U([1, 9, 0.5], 0.6, 1), 4, 21.25));
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'pavement.js'), 'utf8'), law = ['soft = clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0)', 'e2 = dEb + soft * (0.9 * (pvNoise(vec2(u / 15.0, seed + 19.0)) - 0.5) * 2.0 + 0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5) * 2.0 + 0.35 * (pvNoise(uvS / 1.0) - 0.5) * 2.0)', 'wPav = max(smoothstep(-soft * 1.1, soft * 0.5, e2), smoothstep(-tc, tc, dEb))', 'sideA = uSide.z * (1.0 - smoothstep(0.0, uSide.y, -(eEdge + dEb - dE)))', 'gPavA = max(wPav, sideA * clamp(vPavSh, 0.0, 1.0))'].filter(t => src.indexOf(t) < 0);
+  if (law.length) bad.push("the shader's edge is no longer the law stripReach bounds: " + law[0]);
+  const sets = (src.match(/^ *gPavA [*+]?= /gm) || []).length, hand = (src.match(/^ *(?:if \([^\n]*\) )?gPavA \+= /gm) || []).length; if (hand) bad.push('something adds to the alpha');
+  verdict(!bad.length && left > 0 && sets > 0, 'strip reach: ' + left + ' triangles left out over 14 grids, none that reaches inside ' + R + ' m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau' + (bad.length ? ': ' + bad.slice(0, 4).join('; ') : '')); }
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

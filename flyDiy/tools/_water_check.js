@@ -199,7 +199,7 @@ console.log('\n3. THE LAWS');
             /mD \*= min\(1\.0, mLim \/ max\(length\(mD\), 1\.0e-4\)\);/.test(w) &&
             !/muv = mp\.xy \/ mp\.w \* 0\.5 \+ 0\.5 \+ /.test(w),
       "the slope walks the POINT on the water (the mirrored eye's reflected ray back to the plane), never the capture's uv");
-    verdict(/U\.uWMirror4\.value\.set\((?:mirW|MIR\.w), MIR\.perturb, MIR\.lod, waterY\);/.test(w) && W.mirror.perturb > 0 && W.mirror.perturb <= 0.25,
+    verdict(/U\.uWMirror4\.value\.set\(wK, MIR\.perturb, MIR\.lod, P\.last\.wy\);/.test(w) && /wy: waterY, margin \}/.test(w) && W.mirror.perturb > 0 && W.mirror.perturb <= 0.25,
       `the mirror's plane rides uWMirror4.w (the walk needs it) and the walk is capped at ${(W.mirror.perturb * 100).toFixed(0)} % of the view distance`);
     // THE CEILING IS A FADE, NOT A CLIFF (G522): the weight rides uWMirror4.x and the shader MIXES by it, so
     // the hand-over to the probe dissolves; and the move threshold scales with the eye's height, or raising
@@ -301,7 +301,7 @@ console.log('\n3. THE LAWS');
       { const M = W.mirror, mp2 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
         verdict(W.proto.ring && M.ringD0 === 1000 && M.ringD1 === 1300 && M.ringH0 === 300 && M.ringH1 === 400 && M.ringD1 > M.ringD0 && M.ringH1 > M.ringH0,
           `the ring: full to ${M.ringD0} m from land and ${M.ringH0} m up, gone by ${M.ringD1} / ${M.ringH1} m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)`);
-        verdict(W.mirror.ringSky === true && /if \(opts\.sky && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /if \(opts\.clouds && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /const inland = 1 - sstep\(0, MIR\.ringIn, MIR\.waterD\);/.test(mp2) && /const sea = \(1 - sstep\(MIR\.ringH0, MIR\.ringH1, eyeAgl\)\) \* \(1 - sstep\(MIR\.ringD0, MIR\.ringD1, ld\)\);/.test(mp2) && /ringW = lake \? inland : \(bay > 0 \? sea \+ \(1 - sea\) \* bay : sea\) \* inland;/.test(mp2) && W.mirror.ringIn > 0,
+        verdict(W.mirror.ringSky === true && /if \(opts\.sky && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /if \(opts\.clouds && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /const inland = 1 - sstep\(0, lake \? MIR\.lakeIn : MIR\.ringIn, MIR\.waterD\);/.test(mp2) && /const sea = \(1 - sstep\(MIR\.ringH0, MIR\.ringH1, eyeAgl\)\) \* \(1 - sstep\(MIR\.ringD0, MIR\.ringD1, ld\)\);/.test(mp2) && /ringW = lake \? inland : \(bay > 0 \? sea \+ \(1 - sea\) \* bay : sea\) \* inland;/.test(mp2) && W.mirror.ringIn > 0,
           'the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land'); }
       // LAKES KEEP THE FULL MIRROR (the user, 20 Oct) and the hull's reflection is off with the mirror (A0, 22 Oct: OFF = the sky only)
       { const mp3 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
