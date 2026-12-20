@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T18:49:11Z
+2026-12-20T19:04:12Z
 RUNNING: a0-cand2-4 since 18:03Z (line 10 of 24 since 18:49Z; light lane closed)
-QUEUE PLACES: 1 pl-geom-1 (* Perf Lead: geom_list.js --soft on e1a1f0111, cap 7200 s; pl- after the a0- jobs, so after a0-cand2-4, before afb0220-1) / 2 afb0220-1 (* World · airfields for A0 Integration: steps 1 (27 gates on A dce45b6dc in 3 groups) and 3 (its reds on B master 6167a7873); step 2 FRAMECOST DROPPED (afb0220-2 replaces it); stopped once at 16:56Z for an a0- job, starts again after a0-cand2-4 and pl-geom-1) / 3 afb0220-2 (* World · airfields for A0 Integration: FRAMECOST alone on A ec535a04f then B 9e1e85e75 + counters; 28 gates on A --jobs=2 (none needs a browser by its own file); reds on B; after afb0220-1) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+QUEUE PLACES: 1 pl-geom-1 (* Perf Lead: geom_list.js --soft on e1a1f0111, cap 7200 s; pl- after the a0- jobs, so after a0-cand2-4, before afb0220-1) / 2 afb0220-2 (* World · airfields for A0 Integration; replaces afb0220-1, dropped: 1 FRAMECOST alone on A ec535a04f then B 9e1e85e75 + counters, push; 2 41 gates on A in 3 groups --jobs=2, pushed after each (2c = afb0220-1's remaining 13); 3 reds on B; after a0-cand2-4 and pl-geom-1) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -46,3 +46,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - home30-6 DROPPED before it started (A0 Assist on A0 Integration's word ~15:50Z: WORKER-3's a0-next1-1 covers the same gates on 5705d1621); nothing run, no results branch
 - pl-pairtime-1 DONE pl-pairtime-1: exit 0; 4 json, 12 png (from /tmp/pairtime, under out/) -> claude/ci-results-pl-pairtime-1
 - a0-late-1 DONE (STOPPED after line 3) a0-late-1: line 3: PASS 25 / FAIL 5 / NO VERDICT 0 -> claude/ci-results-a0-late-1
+- afb0220-1 DROPPED (the owner ~18:55Z: nothing of it ran; afb0220-2 takes its remaining gates) -> claude/ci-results-afb0220-1
