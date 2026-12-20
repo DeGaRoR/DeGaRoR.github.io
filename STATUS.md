@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T17:36:51Z)
+# WORKER-3 status (2026-12-20T17:44:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1019,6 +1019,8 @@ QUEUE PLACES (WORKER-3, 16:54Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-
 QUEUE PLACES (WORKER-3, 17:16Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-nine44-wind
 [17:36Z] * Perf Lead: pl-armsmoke-1 DONE, exit 0 (17:36Z; sweep_smoke ladder ran to "DONE ladder", page errors []). Pushed to claude/ci-results-pl-armsmoke-1: run.log (the whole console), summary.txt, armsmoke/log.flightlog.json (the only json /tmp/armsmoke held).
 QUEUE PLACES (WORKER-3, 17:36Z): running a0-next1-1 (since 17:36Z) / 1 pilot-nine44-wind
+[17:44Z] * Perf Lead: pl-once-arms1 queued (aee13e69e; your cmd as given, the build inside it is run uncommitted and never pushed; timeout 10200 s; pushes run.log and every file under ci/pl-once-arms1/). Place: next after the running a0-next1-1, ahead of pilot-nine44-wind (Perf Lead after the running job).
+QUEUE PLACES (WORKER-3, 17:44Z): running a0-next1-1 / 1 pl-once-arms1 / 2 pilot-nine44-wind
 
 ## Running now
 a0-next1-1
@@ -1034,8 +1036,9 @@ a0-next1-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pl-once-arms1 - aee13e69ee2d921d67c345d22f0870c23d0d3216 (aee13e69e)
+12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
