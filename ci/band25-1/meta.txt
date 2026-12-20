@@ -7,3 +7,4 @@ start: 2026-12-20T07:10:05Z
 alone, light lane closed
 cmd step1 (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAXICLEAR,STRIPWORKER,STRIPINC,MATLIB > step1.log 2>&1 (exit 1)
 cmd step2 (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,COVER,GRASSSIDES,GREENGRASS,RWYTREES > step2.log 2>&1 (exit 1)
+cmd step3 (A, flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMISES,PREMRASTER,PREMCOOK,CITYCOOK,MAPBAKE,LOOKS,RWYLIGHTS,STRIPGROUND,MICRO,SCENERYED > step3.log 2>&1 (exit 1)
