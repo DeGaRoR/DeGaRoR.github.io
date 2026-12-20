@@ -1,0 +1,25 @@
+=== CMD 2026-12-20T13:41:29Z: W=$PWD; O=$W/ci/rockdark-pair; mkdir -p $O; git worktree remove --force /workspace/wt-job-rockdark-m 2>/dev/null; git worktree add -q --detach /workspace/wt-job-rockdark-m 87f68efbb54adaedd3d813ac33e9a415eb08c020 || { echo "ENV: 87f68efbb54adaedd3d813ac33e9a415eb08c020 missing"; exit 2; }; echo "HEAD $(git rev-parse HEAD)"; echo "RUN 1 (A, master 87f68efbb) start $(date -u +%T), from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js"; st=$(date +%s); (cd /workspace/wt-job-rockdark-m && node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js) > $O/run1_A.log 2>&1; e=$?; echo "RUN 1 (A) exit $e, $(( $(date +%s) - st )) s"; grep -E '5 THE COST|^GATE ' $O/run1_A.log | sed 's/^/  /'; bash /tmp/claude-0/s/347597138356/midpush_nohold.sh rockdark-pair >/dev/null 2>&1; exit $e
+HEAD 2efa7fff36249aa0750b920077e56b8ef628ff27
+RUN 1 (A, master 87f68efbb) start 13:41:44, from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js
+RUN 1 (A) exit 0, 378 s
+  ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.33 ms (max 6.6), total 2147 ms, instances 42349]
+  GATE ROCKMAP: PASS
+=== CMD exit=0 2026-12-20T13:48:02Z
+=== CMD 2026-12-20T13:48:02Z: W=$PWD; O=$W/ci/rockdark-pair; mkdir -p $O; echo "RUN 2 (B, ref 2efa7fff3) start $(date -u +%T), from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js"; st=$(date +%s); (cd $W && node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js) > $O/run2_B.log 2>&1; e=$?; echo "RUN 2 (B) exit $e, $(( $(date +%s) - st )) s"; grep -E '5 THE COST|^GATE ' $O/run2_B.log | sed 's/^/  /'; bash /tmp/claude-0/s/347597138356/midpush_nohold.sh rockdark-pair >/dev/null 2>&1; exit $e
+RUN 2 (B, ref 2efa7fff3) start 13:48:02, from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js
+RUN 2 (B) exit 0, 379 s
+  ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.39 ms (max 6.7), total 2251 ms, instances 59946]
+  GATE ROCKMAP: PASS
+=== CMD exit=0 2026-12-20T13:54:21Z
+=== CMD 2026-12-20T13:54:21Z: W=$PWD; O=$W/ci/rockdark-pair; mkdir -p $O; echo "RUN 3 (A, master 87f68efbb) start $(date -u +%T), from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js"; st=$(date +%s); (cd /workspace/wt-job-rockdark-m && node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js) > $O/run3_A.log 2>&1; e=$?; echo "RUN 3 (A) exit $e, $(( $(date +%s) - st )) s"; grep -E '5 THE COST|^GATE ' $O/run3_A.log | sed 's/^/  /'; bash /tmp/claude-0/s/347597138356/midpush_nohold.sh rockdark-pair >/dev/null 2>&1; exit $e
+RUN 3 (A, master 87f68efbb) start 13:54:21, from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js
+RUN 3 (A) exit 1, 381 s
+  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 2.00 ms (max 13.2), total 3236 ms, instances 42349]
+  GATE ROCKMAP: FAIL
+=== CMD exit=1 2026-12-20T14:00:42Z
+=== CMD 2026-12-20T14:00:42Z: W=$PWD; O=$W/ci/rockdark-pair; mkdir -p $O; echo "RUN 4 (B, ref 2efa7fff3) start $(date -u +%T), from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js"; st=$(date +%s); (cd $W && node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js) > $O/run4_B.log 2>&1; e=$?; echo "RUN 4 (B) exit $e, $(( $(date +%s) - st )) s"; grep -E '5 THE COST|^GATE ' $O/run4_B.log | sed 's/^/  /'; git worktree remove --force /workspace/wt-job-rockdark-m 2>/dev/null; bash /tmp/claude-0/s/347597138356/midpush_nohold.sh rockdark-pair >/dev/null 2>&1; exit $e
+RUN 4 (B, ref 2efa7fff3) start 14:00:42, from its root: node --max-old-space-size=6144 flyDiy/tools/_rockmap_check.js
+RUN 4 (B) exit 1, 398 s
+  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.79 ms (max 10.3), total 2889 ms, instances 59946]
+  GATE ROCKMAP: FAIL
+=== CMD exit=1 2026-12-20T14:07:23Z

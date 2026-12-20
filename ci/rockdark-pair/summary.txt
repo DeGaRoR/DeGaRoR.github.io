@@ -1,0 +1,17 @@
+rockdark-pair: _rockmap_check.js four times, one after the other, nothing beside: A = master 87f68efbb, B = 2efa7fff3 (both as committed, no build), order A B A B.
+== run1_A
+RUN 1 (A) exit 0, 378 s
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.33 ms (max 6.6), total 2147 ms, instances 42349]
+GATE ROCKMAP: PASS
+== run2_B
+RUN 2 (B) exit 0, 379 s
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.39 ms (max 6.7), total 2251 ms, instances 59946]
+GATE ROCKMAP: PASS
+== run3_A
+RUN 3 (A) exit 1, 381 s
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 2.00 ms (max 13.2), total 3236 ms, instances 42349]
+GATE ROCKMAP: FAIL
+== run4_B
+RUN 4 (B) exit 1, 398 s
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1614 live cells, mean 1.79 ms (max 10.3), total 2889 ms, instances 59946]
+GATE ROCKMAP: FAIL
