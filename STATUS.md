@@ -1,6 +1,6 @@
-2026-12-20T05:28:48Z
+2026-12-20T05:30:59Z
 RUNNING: a0-whole-1 since 04:20Z (L6 of 8: TREESHEETS j1; L5 all 5 PASS; L4 CABINFAR FAIL 2)
-QUEUE PLACES: 1 a0-whole-1 / 2 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref now 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-3 (replaces e2-2, which never started). A rocks & ground job still goes first, at a line boundary.
+QUEUE PLACES: 1 a0-whole-1 / 2 engunits-e2-3 (moved up by A0 Integration) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, at a line boundary.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
