@@ -33,6 +33,11 @@ const K = require('./premises_cook.js');
 const IN = require('./island_node.js');
 let fails = 0;
 const ok = (c, msg) => { console.log((c ? '  ok   ' : '  FAIL ') + msg); if (!c) fails++; return !!c; };
+// PARKED, ONE ROW (the user, 20 Dec 2026, on the list of checks that waited for him: "ok with your suggestions", via A0): the worst point INSIDE A BUMPY
+// STRIP against the analytic ground (the cooked grid cannot hold a bump's rim; over 120 mm at w6). It still measures and prints, with its limit; it
+// fails nothing. The other tolerances (p99, p99.9, the worst off the bumpy strips) and every other row count.
+let parked = 0;
+const park = (c, msg) => { if (!c) parked++; console.log((c ? '  ok   ' : '  PARKED (the user, 20 Dec) ') + msg + (c ? ' [parked 20 Dec, within its limit again: take it off the parked list]' : '')); };
 console.log('GATE PREMCOOK');
 const ID = 'jolene';
 if (!IN.islandBoot(ID, { noCook: true })) { console.log('  no ' + ID + ' in this checkout - skipped'); console.log('GATE PREMCOOK: PASS'); process.exit(0); }
@@ -122,8 +127,8 @@ const S = OC.rasterCell, Fr = OC.frame;
   }
   errs.sort((a, b) => a - b); const q = f => errs[Math.floor(f * (errs.length - 1))];
   ok(worstL <= 5e-5, 'under the cooked cells the ground is the lazy raster\'s: worst ' + (worstL * 1000).toFixed(4) + ' mm on ' + n + ' points');
-  if (worstM) console.log('     inside a bumpy strip: worst ' + (worstM.d * 1000).toFixed(1) + ' mm at (' + worstM.x.toFixed(1) + ', ' + worstM.z.toFixed(1) + ') (<= 120 mm: the bumpiness\'s named cost)');
-  ok(q(0.99) <= 0.002 && q(0.999) <= 0.01 && worstA.d <= 0.06 && (!worstM || worstM.d <= 0.12), '...and the analytic ground\'s within PREMRASTER\'s tolerances: p99 ' + (q(0.99) * 1000).toFixed(2) + ' mm, p99.9 ' + (q(0.999) * 1000).toFixed(1) + ' mm, worst ' + (worstA.d * 1000).toFixed(1) + ' mm at (' + worstA.x.toFixed(1) + ', ' + worstA.z.toFixed(1) + '))');
+  if (worstM) park(worstM.d <= 0.12, 'inside a bumpy strip: worst ' + (worstM.d * 1000).toFixed(1) + ' mm at (' + worstM.x.toFixed(1) + ', ' + worstM.z.toFixed(1) + ') (<= 120 mm: the bumpiness\'s named cost)');
+  ok(q(0.99) <= 0.002 && q(0.999) <= 0.01 && worstA.d <= 0.06 && (!worstM || isFinite(worstM.d)), '...and the analytic ground\'s within PREMRASTER\'s tolerances: p99 ' + (q(0.99) * 1000).toFixed(2) + ' mm, p99.9 ' + (q(0.999) * 1000).toFixed(1) + ' mm, worst ' + (worstA.d * 1000).toFixed(1) + ' mm at (' + worstA.x.toFixed(1) + ', ' + worstA.z.toFixed(1) + '))');
   const R = OC.raster;
   ok(R.baked === 0 && R.decoded > 0, 'nothing baked under the cook, only decoded (' + R.decoded + ' tiles decoded in ' + R.decodeMs.toFixed(0) + ' ms, ' + (R.decodeMs / Math.max(1, R.decoded)).toFixed(3) + ' ms a tile; ' + R.baked + ' baked)');
   const RL = OL.raster;
@@ -223,5 +228,6 @@ console.log('6. the cook\'s tallies (G841)');
     ok(badR === 0, V.name + ': makeTallies.at(rank) is the running sum at every rank (' + list.length + ' ranks, ' + badR + ' differ)');
   }
 }
+if (parked) console.log('PARKED ROWS: ' + parked + ' (the user, 20 Dec 2026)');
 console.log('GATE PREMCOOK: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

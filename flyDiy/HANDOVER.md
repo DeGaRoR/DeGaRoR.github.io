@@ -322861,3 +322861,13 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
+
+## REDS-47: the user's five checks: three rows parked, the time rows printed (20 Dec 2026, REDS, for A0)
+
+- The user, 20 Dec 2026, on the list of checks that waited for an answer: "ok with your suggestions" (relayed by A0 Integration). Gates only, nothing of the game changed. Parked = still measured and printed with its limit, the date and the user's word, and it fails nothing. The gate prints "PARKED ROWS: n", and run_gates' summary says "[n rows PARKED]" beside the gate.
+- PREMRASTER, parked: section 1's one row, the raster against the analytic ground (2 / 10 / 60 mm; red at w6's bumps). Every other row counts, World ground's 4 and 5 too. A counting row stays in its place: both answer with a number at every point.
+- PREMCOOK, parked: the worst point inside a bumpy strip (120 mm; the cooked grid cannot hold a bump's rim, over at w6). p99, p99.9 and the worst off the bumpy strips still count.
+- STORYPACK, parked while the story is paused: row 13, every aerodrome is a place of some mission (the map grew past the pack). It still names the aerodromes without one. When the story resumes it counts again.
+- HITBOX, time printed, no longer judged: the spec shape against the raster it replaces (red), and the 400 ms limit on the slowest shape. THE 400 ms ROW WAS PASSING: it stops counting by the same rule, one row more than the user was told about; A0 tells the user.
+- DMGLOOK, time printed, no longer judged: the plan's 2 ms, the one part of row c that measured time. Its slots and its hide = slots still count.
+- NOT touched: SCENERYED's 20b, also a time row. The user was not asked about it, so it still fails.
