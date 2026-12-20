@@ -28,6 +28,9 @@ the gates' own lines:
    L01_rockdark once more alone: []
    L02_gates once more alone: []
 
+== red_names.txt:
+   none
+
 ==== L00_head ====
 (no gate sections: probe output, see the log)
 
