@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T21:02:35Z)
+# WORKER-3 status (2026-12-20T21:30:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1036,6 +1036,8 @@ QUEUE PLACES (WORKER-3, 19:50Z): running a0-cand2-3 / 1 pl-lit-smoke1 / 2 pilot-
 QUEUE PLACES (WORKER-3, 20:31Z): running a0-cand2-3 / 1 pl-lit-smoke1 / 2 pilot-nine48-wind
 [21:02Z] * Perf Lead: pl-lit-smoke1 had not started: dropped, nothing ran.
 QUEUE PLACES (WORKER-3, 21:02Z): running a0-cand2-3 / 1 pilot-nine48-wind
+[21:30Z] * A0 Assist: a0-cand3-3 queued NEXT after a0-cand2-3 (running), ahead of pilot-nine48-wind. fcc24a5eb, BUILT, no build. List a0-cand3-3.txt from claude/a0-cand3-jobs 084225b01 (41 gates, all in fcc24a5eb's gate list; flags only --only/--jobs/--verbose/--no-build); README.txt there is the same as a0-cand2's. HEAD line first and after every restart, into meta.txt. Note: the list has no line that makes tools/run_gates_long.js, which its lines call: I make it right after the HEAD line (the same node -e as before, uncommitted, never pushed) and say so in the summary. At the end the FAIL gates once on the base 9e1e85e75 (built, HEAD checked). Out claude/ci-results-a0-cand3-3, a push after every line.
+QUEUE PLACES (WORKER-3, 21:30Z): running a0-cand2-3 / 1 a0-cand3-3 / 2 pilot-nine48-wind
 
 ## Running now
 a0-cand2-3
@@ -1051,8 +1053,9 @@ a0-cand2-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine48-wind - 7ed2a4549c2125de62adb1984660d18ffc6ed828 (7ed2a4549), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. a0-cand3-3 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb)
+12. pilot-nine48-wind - 7ed2a4549c2125de62adb1984660d18ffc6ed828 (7ed2a4549), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
