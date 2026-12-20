@@ -73,6 +73,7 @@ for (const p of pages) for (const pl of Object.values(p.planes || {})) for (cons
 const boot = read('src/viewer/boot.js'), body = read('src/viewer/body.html'), hook = read('src/viewer/handbook/boot_hb.js');
 check(/B\.onShow\(B\.set, opt\)/.test(boot) && /B\.onHide\(\)/.test(boot), 'boot.js lost its onShow / onHide hooks (boot_hb.js opens and closes the chapters on them)');
 check(/<div id="bootHb" hidden><\/div>/.test(body), 'body.html lost the #bootHb host');
+check(/flydiy\.hb\.off/.test(hook) && /class=\\?"hbHide\\?"/.test(hook) && /id = 'bootHbShow'/.test(hook) && /if \(hid\) close\(\); else open\(/.test(hook), 'boot_hb.js: the lessons can no longer be hidden and brought back, or a hidden one still shows');
 check(/handbook=0/.test(hook), 'boot_hb.js no longer stands down on ?handbook=0');
 check(/'settings'/.test(hook), 'boot_hb.js no longer closes on the settings set');
 check(!/<\/script/i.test(fs.readdirSync(HB).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(HB, f), 'utf8')).join('')), 'a handbook file holds "</script" (it is inlined in a <script>)');
