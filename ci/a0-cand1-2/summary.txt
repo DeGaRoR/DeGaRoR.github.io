@@ -1,4 +1,9 @@
 DONE a0-cand1-2  PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1
+OTHER 1 = EDBUGS (line 5): it printed two GATE lines and this summary counts a gate PASS only when every GATE line starts with PASS; its whole section of L05.log, word for word (it prints no ok rows):
+    GATE EDBUGS: 40 rows, 0 red
+    GATE EDBUGS: PASS
+    run_gates' table: EDBUGS    PASS     3.7 s
+  so EDBUGS passed: read the counts as PASS 103 / FAIL 20 / NO VERDICT 0
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
