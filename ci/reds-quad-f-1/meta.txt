@@ -4,3 +4,4 @@ node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU
 no build (built ref); tools/run_gates_long.js made by line 1, never committed
 start: 2026-12-20T12:48:26Z
 alone, light lane closed
+end: 2026-12-20T13:18:38Z

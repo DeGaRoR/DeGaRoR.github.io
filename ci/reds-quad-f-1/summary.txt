@@ -1,4 +1,4 @@
-RUNNING reds-quad-f-1: lines done 2 of 2; PASS 0 / FAIL 3 / NO VERDICT 0 so far
+DONE reds-quad-f-1: PASS 0 / FAIL 3 / NO VERDICT 0
 
 reds-quad-f-1 — WORKER-4, for A0 REDS (sent by A0 · Assist): the other side of reds-quad-m-1 (master 87f68efbb). Ref fccab8e4c6b9929cc681cc4f84c67acca55eb3b6 (built, no build). Lines from flyDiy/: make tools/run_gates_long.js (3 h timer, never committed), then ENGCONFIG,ROUTE,PILOTMATRIX --jobs=2. Every FAIL row word for word; no GATE line = NO VERDICT, once more alone.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
