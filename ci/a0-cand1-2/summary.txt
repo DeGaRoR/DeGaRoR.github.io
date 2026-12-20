@@ -1,4 +1,4 @@
-a0-cand1-2: line 25/26 in 09:11:20
+a0-cand1-2: line 26/26 in 09:21:04
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -126,7 +126,7 @@ L22 SIMWORKER-PAGE   PASS
 L23 SIMWORKER-PLACE  PASS
 L24 CLOUDSOFT        PASS
 L25 TREESHEETS       PASS
-L26 PILOTPAGE        not run yet
+L26 PILOTPAGE        FAIL (4)
 
 == L03.log: ===== LINE 3/26 2026-12-20T02:38:50Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST -> ===== EXIT 1 2026-12-20T02:45:15Z
   FRAMECOST FAIL rows, word for word:
@@ -255,5 +255,11 @@ L26 PILOTPAGE        not run yet
 == L23.log: ===== LINE 23/26 2026-12-20T07:41:42Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE -> ===== EXIT 0 2026-12-20T08:03:37Z
 == L24.log: ===== LINE 24/26 2026-12-20T08:16:31Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT -> ===== EXIT 0 2026-12-20T08:38:11Z
 == L25.log: ===== LINE 25/26 2026-12-20T08:38:14Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS -> ===== EXIT 0 2026-12-20T09:11:20Z
+== L26.log: ===== LINE 26/26 2026-12-20T09:11:24Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE -> ===== EXIT 1 2026-12-20T09:21:04Z
+  PILOTPAGE FAIL rows, word for word:
+      FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+      FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+      FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+      FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
 
-counts so far: PASS 102 / FAIL 19 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 102 / FAIL 20 / NO VERDICT 0 / OTHER 1
