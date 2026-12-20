@@ -1,0 +1,31 @@
+=== carbon HOME g
+DAY {"kts":1,"dirDeg":131,"gust":0,"refH":10} mass 562.1 stand true mode undefined
+PHASE TAXI t 0 along 1536 across 202.3 V 0.0 vy -0.1 agl 1 hdg 276 pitch 10
+PHASE STOP t 223 along 111 across -0.0 V 1.7 vy 0.0 agl 1 hdg 221 pitch 10
+PHASE HOLD t 224 along 111 across -0.0 V 0.2 vy 0.0 agl 1 hdg 221 pitch 9
+PHASE LINEUP t 226 along 111 across -0.0 V 0.0 vy -0.0 agl 1 hdg 221 pitch 10
+SAID t 235 along 91 across 11.1 V 2.3 vy 0.0 agl 1 hdg 160 pitch 10 | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 250 along 108 across 5.6 V 5.2 vy -0.0 agl 1 hdg 38 pitch 9
+PHASE HOLD t 252 along 111 across 5.5 V 0.2 vy -0.0 agl 1 hdg 41 pitch 9
+PHASE LINEUP t 254 along 111 across 5.5 V 0.0 vy -0.0 agl 1 hdg 41 pitch 9
+PHASE STOP t 254 along 111 across 5.5 V 0.1 vy 0.0 agl 1 hdg 41 pitch 9
+PHASE HOLD t 254 along 111 across 5.5 V 0.1 vy 0.0 agl 1 hdg 41 pitch 9
+PHASE ROLL t 256 along 111 across 5.5 V 0.0 vy 0.0 agl 1 hdg 41 pitch 9
+PHASE LIFTOFF t 262 along 166 across -2.1 V 18.0 vy 0.0 agl 2 hdg 42 pitch 5
+PHASE CLIMB t 267 along 287 across -6.8 V 25.3 vy 7.0 agl 17 hdg 42 pitch 12
+PHASE CROSSWIND t 288 along 823 across 0.9 V 25.2 vy 8.0 agl 182 hdg 40 pitch 15
+PHASE DOWNWIND t 319 along 1041 across -703.2 V 27.0 vy 0.1 agl 304 hdg 300 pitch -0
+PHASE BASE t 381 along -519 across -888.9 V 26.9 vy -2.7 agl 197 hdg 221 pitch -7
+PHASE FINAL t 417 along -706 across -143.8 V 23.5 vy -2.4 agl 125 hdg 131 pitch -6
+PHASE FLARE t 479 along 434 across 0.0 V 19.7 vy -2.0 agl 8 hdg 41 pitch -6
+PHASE ROLLOUT t 492 along 648 across -0.3 V 16.4 vy -0.7 agl 1 hdg 41 pitch 2
+PHASE TAXI t 511 along 758 across -0.0 V 0.4 vy -0.0 agl 1 hdg 41 pitch 9
+SAID t 511 along 758 across -0.0 V 0.4 vy -0.0 agl 1 hdg 41 pitch 9 | taxi-in: taxiing in to the stand, 881 m
+PHASE STOPPED t 649 along 1534 across 200.7 V 0.3 vy 0.0 agl 1 hdg 96 pitch 9
+AFTER stop at 0.3 m/s: went on 0.0 m in 10 s, still 0.0 m/s, along 1534 across 200.7 breaks +0
+LEAST take-off/circuit 196.0 t 381 along -519 across -888.9 V 26.9 vy -2.7 agl 197 hdg 221 pitch -7 over ground DOWNWIND
+LEAST base/final 48.9 t 457 along -0 across 0.3 V 19.6 vy -2.0 agl 50 hdg 41 pitch -6 over ground FINAL
+END STOPPED t 659 along 1534 across 200.7 V 0.0 vy 0.0 agl 1 hdg 96 pitch 9
+LEG   ok   HOME > HOME            649 s | dep: turned 277.9 deg (U-turn), roll 111.4 m in, lift-off 55.2 m | final 711.2 m / 125.4 m, clear 53.2 m (forest) | td sink 0.68 m/s, 16.5 m/s, run 110 m, off -0.3 m | fuel 88.3 L
+LANDING {"run":110,"sink":0.68,"V":16.5,"offCentre":-0.3,"pastAim":134,"k":1,"three":false,"onStrip":true,"tdIn":648,"stopLeft":1567} stopped along 1534 of 2325 | taxi-in taken, 1.1 m from the stand
+RESULT carbon HOME g OK | - | t 659 | sink 0.68 off -0.3 run 110 | breaks 0 yields 0
