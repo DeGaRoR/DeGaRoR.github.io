@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 18:42Z
+# WORKER-2 status, 2026-12-20 19:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-cand2-2**, started 18:03Z: a0-cand2-2: line 9/25 in 18:38:11; a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alon
+- **a0-cand2-2**, started 18:03Z: a0-cand2-2: line 12/25 in 19:24:06; a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alo
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -525,6 +525,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - queue after it (chained on done markers; a0- jobs first): reds-47-2, reds-ws189-2, pl-once-p1, afb-stones-1, pole-far-2 (* World · airfields, branch 035073de0, master 6167a7873; runner ready).
 - pole-far-2: new pair from * World · airfields before it began: branch 8879e005c, master side 9e1e85e75 (claude/a0-prep-next1); afb-stones-1 unchanged. Still queued after afb-stones-1.
 - pl-once-p1 DROPPED by * Perf Lead (pictures taken on the graphics card instead); it never ran (only the minute at 18:02, nothing pushed). afb-stones-1 now follows reds-ws189-2.
+- pole-far-2: branch side now 01a88abc8 (its sender; master side 9e1e85e75 unchanged); it had not begun, so no census on 8879e005c exists: both census runs will run. afb-stones-1: queued, not started, nothing done; a QUEUED note pushed on claude/ci-results-afb-stones-1 (8fb007104).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
