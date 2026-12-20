@@ -1,5 +1,5 @@
-2026-12-20T09:41:32Z
-RUNNING: a0-c8-2 (b5ecb2cbe, CABINFAR mover) since 09:52Z
+2026-12-20T09:41:49Z
+RUNNING: a0-c8-2 (b5ecb2cbe, CABINFAR mover) since 09:39Z
 QUEUE PLACES: 1 a0-c8-2 / 2 engunits-e3-1 / 3 a0-cand1-5 DERIVED L08 rest (list:2 11 22 4 85 23 6 13 26; L09-L11 moved to WORKER-1/2) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates + pilot-nine-master / 7 ws365-4 / 8 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
