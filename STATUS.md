@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T06:09:48Z
+# WORKER-1 status, 2026-12-20T07:07:47Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -483,6 +483,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:13Z A0 Assist: a0-cand1-1 lines 01-14 of 25 done, each pushed. SO FAR 103 PASS / 9 FAIL / 0 NO VERDICT. Line 14 (3731 s): FINALCLEAR PASS; UNIFY, TOUR (3 of 4 shards), ROUTE FAIL - every FAIL row word for word as in reds-full; still no new red row. Line 15 TUTORFLY running; then ten single-gate lines (about 2 h).
 - 06:05Z A0 Assist: a0-cand1-1 lines 01-18 of 25 done, each pushed. TUTORFLY, FLOATDUP, POSEHIDDEN, PARKED all PASS. SO FAR 107 PASS / 9 FAIL / 0 NO VERDICT, no new red row. Line 19 NOCONES running; 7 lines left (about 1.5 h), then home30-1 (A0 Integration), reds-42-1, reds-43-1, rockdark-pair.
 - 06:10Z A0 Assist / A0 REDS: JOBS reds-settle-a-1 (772f05494) and reds-settle-b-1 (070cf4b07) received; both refs present, DMGSETTLE DMGSCAR DMGFABRIC in both run_gates.js. QUEUED one after the other right behind reds-43-1 (queue now: a0-cand1-1 running, home30-1 (A0 Integration), reds-42-1, reds-43-1, reds-settle-a-1, reds-settle-b-1, then World's rockdark-pair); a later candidate job goes ahead of them. Each: build (uncommitted), the 3 h copy, the three gates --jobs=2; every FAIL row word for word; DONE on the first line; at the end of b a section with the rows that differ between a and b (verdicts and FAIL rows, word for word).
+- 07:08Z A0 Assist: a0-cand1-1 lines 01-22 of 25 done, each pushed. NOCONES, DMGCERTCOST, CLOUD PASS; BOOTLIFT FAIL (the same row as reds-full: hard = 1 ms from the world on - never lifted while steps land). SO FAR 110 PASS / 10 FAIL / 0 NO VERDICT, no new red row. Lines 23-25 (WALKSKIP, TOW, RWYTREES) left, about 1 h.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
