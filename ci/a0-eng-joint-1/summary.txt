@@ -19,6 +19,8 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
 ##### 5 on b (red on j from line 2) exit 1 (14:19:52)
 ##### 5 on b (red on j from line 3) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FRAMECOST (14:19:58)
 ##### 5 on b (red on j from line 3) exit 1 (14:27:31)
+##### 5 on b (red on j from line 4) (a4f357917): cd flyDiy && node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP (14:27:36)
+##### 5 on b (red on j from line 4) exit 1 (14:54:32)
 
 == red on j and NOT on b (rows compared word for word, a trailing '(N s)' time left out):
     (same on b) ENGCONFIG: j FAIL | b FAIL
@@ -27,7 +29,7 @@ Known beforehand (A0 Assist): CABINFAR row C8, FRAMECOST 16, ROUNDTRIP 5; REALBA
     ONLY ON j: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     ONLY ON j: FAIL no tool flies a validated build raw: _engn_check.js
     (same on b) FRAMECOST: j FAIL (16) | b FAIL (16)
---- ROUNDTRIP: j FAIL (5) | b (not run yet)
+    (same on b) ROUNDTRIP: j FAIL (5) | b FAIL (5)
 
 == one row per gate
 GATE           | j 32a73bd6e                              | b a4f357917 (only the gates red on j)
@@ -67,7 +69,7 @@ AIDS           | PASS                                     | NO VERDICT (SKIP: no
 GARAGEBUGS     | PASS                                     | NO VERDICT (SKIP: no section)
 GARAGETAPS     | PASS                                     | NO VERDICT (SKIP: no section)
 FRAMECOST      | FAIL (16)                                | FAIL (16)
-ROUNDTRIP      | FAIL (5)                                 | -
+ROUNDTRIP      | FAIL (5)                                 | FAIL (5)
 
 == every FAIL row word for word, j:
 --- ENGCONFIG: FAIL
@@ -177,6 +179,12 @@ ROUNDTRIP      | FAIL (5)                                 | -
     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- ROUNDTRIP: FAIL (5)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 FRAMECOST's whole log: ci/a0-eng-joint-1/framecost_j.log (and framecost_b.log if it ran on b)
 OOM kills (dmesg): 0
