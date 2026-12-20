@@ -1,0 +1,10 @@
+job: pl-memfc-1
+sha: 09372b147584e6908189b81fce559754c56e5c85 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[master]
+start 2026-12-20T15:34:17Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST,ASSETS; echo "run_gates exit $?"
+end 2026-12-20T15:39:17Z rc=0
+
