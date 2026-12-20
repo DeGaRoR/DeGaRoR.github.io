@@ -47,3 +47,22 @@ END STOPPED t 267 along 142 across 0.1 V 0.0 vy 0.0 agl 1 hdg 349 pitch 12
 LEG   ok   w15 > w15              257 s | dep: turned 0 deg, roll 38.7 m in, lift-off 147.6 m | final 1385.2 m / 357.9 m, clear 5.5 m (ground) | td sink 1.62 m/s, 18.5 m/s, run 86 m, off 0.4 m | fuel 209.2 L
 LANDING {"run":86,"sink":1.62,"V":18.5,"offCentre":0.4,"pastAim":46,"k":1,"three":false,"onStrip":true,"tdIn":56,"stopLeft":605} stopped along 142 of 746 | no stand: stops on the strip
 RESULT stol w15 g OK | - | t 267 | sink 1.62 off 0.4 run 86 | breaks 0 yields 0
+=== stol w9 g
+DAY {"kts":1,"dirDeg":131,"gust":0,"refH":10} mass 1134.3 stand false mode trike
+PHASE ROLL t 0 along 1457 across -0.0 V 0.0 vy -0.1 agl 1 hdg 24 pitch 12
+PHASE LIFTOFF t 13 along 1312 across -1.0 V 21.9 vy -0.0 agl 2 hdg 24 pitch 6
+PHASE CLIMB t 24 along 1019 across 4.0 V 29.0 vy 4.5 agl 21 hdg 25 pitch 10
+PHASE CROSSWIND t 60 along -131 across -0.2 V 32.6 vy 5.0 agl 188 hdg 25 pitch 13
+PHASE DOWNWIND t 102 along -497 across 1091.0 V 31.8 vy -0.1 agl 341 hdg 298 pitch 8
+PHASE BASE t 127 along -1120 across 1370.2 V 30.2 vy -2.4 agl 324 hdg 24 pitch 1
+PHASE FINAL t 175 along -1375 across 212.7 V 27.4 vy -2.4 agl 202 hdg 115 pitch 2
+PHASE FLARE t 235 along -58 across 1.8 V 24.1 vy -2.9 agl 9 hdg 204 pitch -1
+PHASE ROLLOUT t 240 along 57 across 0.3 V 19.2 vy -1.5 agl 1 hdg 202 pitch 13
+PHASE STOPPED t 251 along 157 across -0.3 V 0.4 vy 0.0 agl 1 hdg 204 pitch 13
+AFTER stop at 0.4 m/s: went on 0.0 m in 10 s, still 0.0 m/s, along 157 across -0.3 breaks +0
+LEAST take-off/circuit 163.6 t 56 along -3 across 1.2 V 32.6 vy 5.0 agl 165 hdg 25 pitch 13 over ground CLIMB
+LEAST base/final 4.4 t 236 along -27 across 1.6 V 23.8 vy -1.3 agl 6 hdg 202 pitch 9 over ground FLARE
+END STOPPED t 261 along 157 across -0.3 V 0.0 vy 0.0 agl 1 hdg 204 pitch 13
+LEG   ok   w9 > w9                251 s | dep: turned 0 deg, roll 108.7 m in, lift-off 145 m | final 1385.4 m / 202.3 m, clear 5.5 m (ground) | td sink 1.59 m/s, 18.6 m/s, run 100 m, off 0.3 m | fuel 209.3 L
+LANDING {"run":100,"sink":1.59,"V":18.6,"offCentre":0.3,"pastAim":47,"k":1,"three":false,"onStrip":true,"tdIn":57,"stopLeft":1409} stopped along 157 of 1566 | no stand: stops on the strip
+RESULT stol w9 g OK | - | t 261 | sink 1.59 off 0.3 run 100 | breaks 0 yields 0
