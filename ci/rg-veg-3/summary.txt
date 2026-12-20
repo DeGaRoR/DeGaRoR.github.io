@@ -1,4 +1,4 @@
-job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job rg-veg-3 @ 35a0af177ae4757fb1a457eb7349da58449389cb — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -19,6 +19,14 @@ the gates' own lines:
      FAIL ...a gamer saved at pv 7 reads gamer, every row the same
      FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
 
+== b2_specfix_matlib_greengrass_lawn_trees: node flyDiy/tools/run_gates.js --only=SPECFIX,MATLIB,GREENGRASS,LAWN,TREES --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T03:08:16Z | end 2026-12-20T03:10:19Z rc=0
+the gates' own lines:
+   GATE TREES: PASS
+   GATE GREENGRASS: PASS
+   GATE LAWN: PASS
+   GATE MATLIB: PASS
+   GATE SPECFIX: PASS
+
 ==== b1_cover_gfx ====
 GFX            FAIL   ((exit code 1))
 COVER          FAIL   ((exit code 1))
@@ -35,6 +43,15 @@ GATE GFX: FAIL
 ---- COVER (FAIL): every line with FAIL, word for word ----
   FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (81599 tufts, divisor 0.277 0.234 0.193)
 GATE COVER: FAIL (1)
+
+==== b2_specfix_matlib_greengrass_lawn_trees ====
+TREES          PASS
+GREENGRASS     PASS
+LAWN           PASS
+MATLIB         PASS
+SPECFIX        PASS
+
+counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
