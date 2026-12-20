@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T16:54:21Z)
+# WORKER-3 status (2026-12-20T17:16:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1015,6 +1015,8 @@ QUEUE PLACES (WORKER-3, 15:50Z): running pilot-nine34-wind (rerun from start sin
 [16:54Z] * Pilot: pilot-nine34-wind stopped on your word at 16:54Z and pushed as PARTIAL to claude/ci-results-pilot-nine34-wind (all logs kept: part0/1/2.log of the rerun, plus part*_before_restart.log). Share 0/3 had ended whole (exit 0, 18 RESULT rows); shares 1/3 and 2/3 were stopped at 12 and 11 RESULT rows (their exit shows "?", that is the stop, not a crash).
 [16:54Z] * Pilot: pilot-nine43-wind queued (c3e63f721, build, three shares side by side as nine34, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine43-wind). Place: 3rd, behind pl-armsmoke-1 (Perf Lead) and a0-next1-1 (a0 first) by the standing order.
 QUEUE PLACES (WORKER-3, 16:54Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-nine43-wind
+[17:16Z] * Pilot: pilot-nine43-wind had not started: withdrawn, nothing ran. pilot-nine44-wind (da9d0ca2c, build, same three shares, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine44-wind) takes its place.
+QUEUE PLACES (WORKER-3, 17:16Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-nine44-wind
 
 ## Running now
 pl-armsmoke-1
@@ -1031,7 +1033,7 @@ pl-armsmoke-1
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. a0-next1-1 - 5705d1621acadb4f34855c0c46838ed65e4a5a90 (5705d1621), build
-12. pilot-nine43-wind - c3e63f7217028bc49362175f1afa40a17360a14e (c3e63f721), build
+12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
 13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
