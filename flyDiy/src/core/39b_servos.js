@@ -250,7 +250,7 @@ function makeServos(sim, def, opts) {
     if (vPrev !== null) S.accF += dt / G.accS * ((V - vPrev) / dt - S.accF);
     vPrev = V;
     S.th = th; S.ph = ph; S.e = e; S.eA = eA; S.beta = beta; S.V = V; S.Vg = Vg; S.vy = vy; S.onG = onG;
-    S.deFloor = 0; S.phBias = 0; S.trimS = 1;   // trimS: 43's, the course trim's gain (a short final after a circle)
+    S.deFloor = 0; S.phBias = 0; S.trimS = 1; S.hdgS = 1; S.dcSoft = false;   // trimS: 43's, the course trim's gain (a short final after a circle)
    
   };
 
@@ -402,7 +402,7 @@ function makeServos(sim, def, opts) {
       if (Math.abs(eA) < G.trimWin) S.eTrim = clamp(S.eTrim + G.trimK * (S.trimS || 1) * eA * dt, -G.trimMax, G.trimMax);
       else S.eTrim -= G.trimBleed * S.eTrim * dt;
     }
-    const phC = clamp(g('hdgP') * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
+    const phC = clamp(g('hdgP') * (S.hdgS || 1) * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
     S.rollTo(phC);
   };
   // the crosswind decrab: wings near level (the bank keeps killing the drift),
@@ -421,6 +421,10 @@ function makeServos(sim, def, opts) {
     S.dcT = t;
     S.dcI = clamp(S.dcI + g('decrabI') * e * S.dt, -G.decrabIMax, G.decrabIMax);
     c.dr = clamp(-g('decrabK') * e - G.decrabD * S.eR - S.dcI, -G.decrabMax, G.decrabMax);
+    // NINE-STRIPS (20 Dec): ONTO A NARROW STRIP THE DECRAB KEEPS THE RUDDER THE POWER NEEDS. The trim (0.15 against the propeller on the slope's half throttle) went
+    // out as the decrab came in: the Carbon Cub's nose went 12 deg to the line and 20 past it in 1.5 s, the wing with it, 3 m over Top of the World. The trim stays,
+    // the kick is 0.22 at most about it, and the nose's rate damps it twice as much
+    if (S.dcSoft) c.dr = clamp(trim + clamp(-1.6 * e - 1.2 * S.eR - S.dcI, -0.22, 0.22), -0.5, 0.5);
   };
   // B4: armed on the STRIP-FRAME cross component
   S.crossWind = (F) => servoCrossWind(S.out || sim.out, F);
@@ -596,7 +600,10 @@ function makeServos(sim, def, opts) {
     // NINE-STRIPS (20 Dec): THE ROLL-OUT'S RUDDER LEADS THE WIND (S.rollToe, 43's: a strip under 25 m wide). In the flare the propeller's yaw stood against the wind's on
     // the fin; the power cut at the touch left the fin alone, and the Carbon Cub swung 13 deg into an 8 kt crosswind with the rudder coming after the nose. The slip
     // in the air (S.beta) asks its rudder at once, 2.2 rad of it a rad, none by 6 m/s. A taildragger's only: a tricycle's rudder steers its nosewheel, and the lead turned the STOL Cessna off the strip
-    const drW = (S.rollToe || S.rollLead) && !trike ? clamp(2.2 * S.beta, -0.5, 0.5) * clamp(((S.Vg ?? V) - 6) / 4, 0, 1) : 0;
+    const drW = (S.rollToe || S.rollLead) && !trike ? clamp(2.2 * S.beta, -0.5, 0.5) * (S.rollToe ? clamp(((S.Vg ?? V) - 6) / 4, 0, 1) : clamp((V - 8) / 6, 0, 1) * Math.min(1, (V / Math.max(1, S.Vg ?? V)) ** 2)) * (S.rollToe ? 1 - clamp((c.thr || 0) / 0.3, 0, 1) : 1) : 0;
+    // (...the take-off's goes by the AIR over the fin: with the 8 kt half behind it New Community's slip read 17 deg at 3 m/s of air, the lead gave 0.4 of rudder to the
+    // propeller's side and the Carbon Cub swung 13 deg and off the 5 m strip)
+    // (...the landing's lead is the POWER CUT's: with the power back on up Barely A Strip's slope it held 0.3 of rudder against the steer - 12 deg off, 2.7 m left - so it goes as the power comes)
     c.dr = clamp(-kP * e - kD * S.eR - S.gI + drW, -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the
