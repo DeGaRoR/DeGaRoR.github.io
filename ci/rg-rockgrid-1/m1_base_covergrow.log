@@ -1,0 +1,23 @@
+3a90d3e17e8b621dace6dca352fac60c20db5244
+[run_gates] 0/1 jobs done · running COVERGROW 30 s
+[run_gates] 0/1 jobs done · running COVERGROW 60 s
+[run_gates] 0/1 jobs done · running COVERGROW 90 s
+[run_gates] 0/1 jobs done · running COVERGROW 120 s
+[run_gates] 0/1 jobs done · running COVERGROW 150 s
+=== COVERGROW ===
+GATE COVERGROW
+  FAIL 25 m/s: the field's planting does run late here  (64 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+GATE COVERGROW: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+COVERGROW FAIL   160.8 s
+total            160.8 s
+wall             160.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
