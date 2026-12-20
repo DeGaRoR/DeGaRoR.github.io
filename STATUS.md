@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 14:26Z
+# WORKER-2 status, 2026-12-20 15:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **pl-mempair-b**, started 14:22Z
+- **a0-grow-2a**, started 15:07Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -499,16 +499,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:06 a0-derived-3 DONE (12477620e): PASS 8 / FAIL 0 / NO VERDICT 0, every exit 0, no FAIL row, no memory kill. a0-c8-5 started 14:05
 - 14:22 a0-c8-5 DONE (b850cdadc): CABINFAR PASS, build aa9f56c709a0; no FAIL row. pl-mempair-b started 14:22, then pole-far-1
 - 14:26 a0-grow-2a (A0 Assist, release) queued after pl-mempair-b (running), before pole-far-1: build 0d85424cc, COVERGROW+COVERBLOCKS once --jobs=2
+- 15:07 pl-mempair-b DONE (3c8bdd428): b errors [] in 2670 s, 3 json + 12 png pushed. a0-grow-2a started 15:07, then pole-far-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-grow-2a |  |
-| 2 | pole-far-1 |  |
+| 1 | pole-far-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-mempair-b | 15:07 | end | DONE pl-mempair-b; files: 3 json, 12 png (copied from /tmp/claude-0/s/227682572163/scratchpad/mempair); b errors [] 2670 s |
 | a0-c8-5 | 14:22 | end | DONE a0-c8-5  CABINFAR PASS  (build aa9f56c709a0); a0-c8-5 (A0 Assist): ref 9cc6cdfe3c2093bd7d3b53283956ac67f0020c4d built here (build aa9f56c709a0, exit 0), uncommitted, never pushed; CABINFAR once alone --jobs=1 --verbose (run.log, whole); verdict from the GATE line only; GATE line(s), word for word:; C8 rows, word for word:; "the switch before each window" lines, word for word:; FAIL rows, word for word:; run.log: ===== 2026-12-20T14:06:01Z: cd flyDiy && node tools/run_gates.js --no-build --only=CABINFAR --jobs=1 --verbose -> ===== EXIT 0 2026-12-20T14:22:41Z |
 | a0-derived-3 | 14:05 | end | DONE a0-derived-3  PASS 8 / FAIL 0 / NO VERDICT 0; a0-derived-3 (A0 Assist): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), built here, uncommitted, never pushed; from flyDiy/: node --max-old-space-size=6144 tools/_derived_check.js --planes list:<n> (cap 2400 s), two at a time; a plane with no GATE line (or killed for memory) ran once more alone; verdicts from the GATE DERIVED lines only; per number: GATE line(s), exit code; FAIL rows: none; logs: list<n>.log (and list<n>_alone.log), build.log, meta.txt |
 | a0-derived-2 | 11:05 | end | DONE a0-derived-2  PASS 17 / FAIL 0 / NO VERDICT 0; a0-derived-2 (A0 Assist): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), built here, uncommitted, never pushed; from flyDiy/: node --max-old-space-size=6144 tools/_derived_check.js --planes list:<n> (cap 2400 s), two at a time; a plane with no GATE line (or killed for memory) ran once more alone; verdicts from the GATE DERIVED lines only; per number: GATE line(s), exit code; FAIL rows: none; logs: list<n>.log (and list<n>_alone.log), build.log, meta.txt |
