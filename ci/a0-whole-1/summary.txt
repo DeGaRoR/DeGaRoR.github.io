@@ -1,4 +1,4 @@
-job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -87,6 +87,11 @@ the gates' own lines:
      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== L8_bootlift: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT; echo "run_gates exit $?" | start 2026-12-20T06:17:31Z | end 2026-12-20T06:40:22Z rc=0
+the gates' own lines:
+   GATE BOOTLIFT: FAIL (1)
+     FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
 
 ==== L1_build ====
 (no gate sections: probe output, see the log)
@@ -184,4 +189,13 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 GATE ROUNDTRIP: FAIL (5)
+
+==== L8_bootlift ====
+BOOTLIFT       FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- BOOTLIFT (FAIL): every line with FAIL, word for word ----
+  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+GATE BOOTLIFT: FAIL (1)
 

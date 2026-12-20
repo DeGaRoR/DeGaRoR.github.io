@@ -1,7 +1,7 @@
 job: a0-whole-1
 sha: 62e4382a60f3e0fcc4b765eb047704a4ed46abea (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [L1_build]
 start 2026-12-20T04:19:57Z
@@ -37,6 +37,11 @@ end 2026-12-20T06:02:01Z rc=0
 start 2026-12-20T06:02:04Z
 cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP; echo "run_gates exit $?"
 end 2026-12-20T06:17:29Z rc=0
+
+[L8_bootlift]
+start 2026-12-20T06:17:31Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT; echo "run_gates exit $?"
+end 2026-12-20T06:40:22Z rc=0
 
 [build]
 build: build 651504854f93, build exit 0, run_gates_long exit 0 (start 2026-12-20T04:19:57Z, end 2026-12-20T04:20:01Z rc=0); not committed.
