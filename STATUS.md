@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T15:35:22Z
+# WORKER-1 status, 2026-12-20T15:57:32Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-next1-2  ref=974dbbb7ec66300a7a2ab432dfa542a9f36fc11d build
 - reds-47-1  ref=641beed08be751c1defa0ef1e20cfec3905acc56
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -493,6 +494,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:08Z World: rockdark-pair DONE, pushed (094ddcec6) to claude/ci-results-rockdark-pair; summary.txt has each runs full 5 THE COST row and GATE line. A = master 87f68efbb, B = 2efa7fff3, one after the other, nothing beside (checked: the check alone busy, load 1.9 of 4 cores). run1 A: mean 1.33 ms (max 6.6), total 2147 ms, instances 42349, PASS. run2 B: mean 1.39 ms (max 6.7), total 2251 ms, instances 59946, PASS. run3 A: mean 2.00 ms (max 13.2), total 3236 ms, instances 42349, FAIL. run4 B: mean 1.79 ms (max 10.3), total 2889 ms, instances 59946, FAIL. Within a pair B is +0.06 ms (run 1-2) and -0.21 ms (run 3-4) against A; the second pair ran slower for both, so the box itself drifted between the pairs - read the mean with that in mind. The queue is now empty (all older jobs stay paused); a new job starts the queue again.
 - 15:10Z Perf Lead: JOB pl-mempair-c received and STARTED 15:09Z (the queue was empty): claude/perf-mem-1 8c0ccfcea (already built, no build; mem_pair.js changed from 3805172ad only by a tree prewarm wait, read), mem_pair.js --soft --only a,a2,b --size 640x360 --cap 7200 --boot 2400 --out /tmp/mempairc, in the background, nothing beside. console.log, every json and shots/*.png pushed to claude/ci-results-pl-mempair-c as they come (every minute a copy), with the error if it stops early.
 - 15:35Z A0 Assist / A0 REDS: JOB reds-47-1 received: 641beed08 (claude/reds-47-diag) present, the seven gates in its run_gates.js, ci/reds-47/mut.js read (it plants faults in temporary copies tools/_mut_*.js, runs each, deletes it; node only). QUEUED after pl-mempair-c (running since 15:10Z, about 2-3 h); any a0-, pl- or home30- job, also a later one, goes ahead, between its two steps if need be. Line 1 the uncommitted 3 h copy from this refs run_gates.js; line 2 step 1 (PREMCOOK PREMRASTER STORYPACK HITBOX DMGLOOK COMMITHYGIENE BUILT --jobs=1), pushed; line 3 step 2 mut.js. Full logs of both, every MUT line in summary.txt, whatever they say.
+- 15:57Z A0 Assist: JOB a0-next1-2 received: next1 974dbbb7e and base 6167a7873 present, all 13 gates in both run_gates.js. reds-47-1 has not started (pl-mempair-c, a pl- job, still runs, its first of three pages), so a0-next1-2 is QUEUED right after pl-mempair-c and AHEAD of reds-47-1. Built here first (uncommitted, never committed). run_gates.js --no-build --verbose: line 1 the ten --jobs=2; line 2 UISMOKE then STRIPINC (two commands, in that order) --jobs=1; line 3 FRAMECOST alone; line 4 every gate red (FAIL or NO VERDICT) on next1 once more on the base (no build), FRAMECOST alone there too; a push after each. summary.txt: one row per gate next1 | base, every FAIL row word for word, the rows on next1 only, FRAMECOSTs every row with its numbers on both sides; killed or timed out = NO VERDICT with the reason.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
