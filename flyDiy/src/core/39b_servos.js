@@ -250,7 +250,7 @@ function makeServos(sim, def, opts) {
     if (vPrev !== null) S.accF += dt / G.accS * ((V - vPrev) / dt - S.accF);
     vPrev = V;
     S.th = th; S.ph = ph; S.e = e; S.eA = eA; S.beta = beta; S.V = V; S.Vg = Vg; S.vy = vy; S.onG = onG;
-    S.deFloor = 0; S.phBias = 0; S.trimS = 1; S.hdgS = 1; S.dcSoft = false;   // trimS: 43's, the course trim's gain (a short final after a circle)
+    S.deFloor = 0; S.phBias = 0; S.biasOut = false; S.trimS = 1; S.hdgS = 1; S.dcSoft = false;   // trimS: 43's, the course trim's gain (a short final after a circle)
    
   };
 
@@ -402,7 +402,10 @@ function makeServos(sim, def, opts) {
       if (Math.abs(eA) < G.trimWin) S.eTrim = clamp(S.eTrim + G.trimK * (S.trimS || 1) * eA * dt, -G.trimMax, G.trimMax);
       else S.eTrim -= G.trimBleed * S.eTrim * dt;
     }
-    const phC = clamp(g('hdgP') * (S.hdgS || 1) * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
+    // (biasOut, NINE-STRIPS: the limit is on the bank wanted, not on what holds it: under 1.5 m over Barely A Strip the STOL Cessna's 3.4 deg of limit went whole into the
+    // standing part, its wings level, and it drifted from 0.5 to 2.2 m off in 3 s)
+    const bO = S.biasOut ? S.phBias : 0;
+    const phC = bO + clamp(g('hdgP') * (S.hdgS || 1) * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias - bO, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
     S.rollTo(phC);
   };
   // the crosswind decrab: wings near level (the bank keeps killing the drift),
