@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T17:41:26Z
+# WORKER-1 status, 2026-12-20T17:45:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-once-g1  ref=8c756900d4e03f42eb637f0982acf1498b011db2
 - reds-47-1  ref=641beed08be751c1defa0ef1e20cfec3905acc56
 - reds-46-1  ref=e8d5b80ea403f4e7af20fd01e44031cbb0bb0d70 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -499,6 +500,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:30Z Perf Lead: JOB pl-mempair-c DONE on 8c0ccfcea (HEAD printed = the ref), claude/ci-results-pl-mempair-c 789b93725. RUN exit 0, 8315 s, 9 json, 36 png; a errors [] 2770 s, a2 errors [] 2775 s, b errors [] 2763 s. tot from the json (MB, 1e6 bytes): stand texture a 1487 / a2 1487 / b 886, buffer a 984 / a2 984 / b 749; after the tour texture a 1527 / a2 1528 / b 925, buffer a 1171 / a2 1171 / b 915. a and a2 agree within 1 MB. No timing read (soft render). a0-next1-2 started 17:28Z: HEADCHECK 974dbbb7e = its ref, build exit 0, line 1 running.
 - 17:31Z A0 Assist: a0-next1-2 line 1 done (146 s): 9 PASS, 1 FAIL. PASS: PAVEMENT, GFX, WATER, MIRROWN, PROGRAMS, WORLDRENDER, ROADLOD, ASSETS, COMMITHYGIENE. FAIL: MICRO (Jolene as shipped is bumpy at the user marks, the AFB (39) save; w24:0.75 as on home30). PAVEMENT and ASSETS were FAIL on home30, PASS here. Line 2 (UISMOKE, STRIPINC) running; base comparison comes in line 4.
 - 17:41Z A0 Assist: a0-next1-2 line 2 done (582 s): UISMOKE PASS, STRIPINC PASS (--jobs=1). Line 3 (FRAMECOST --jobs=1) running.
+- 17:45Z Perf Lead: JOB pl-once-g1 received and queued: 8c756900d present, build.js and all six checks (_micro, _pavement, _pavexact, _pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) are on it. Your cmd runs as sent (build in place, uncommitted; each check alone with node --max-old-space-size=6144, === and EXIT per check), HEADCHECK first, a push after each check, out claude/ci-results-pl-once-g1; summary = per check its EXIT, GATE lines and FAIL rows word for word. Place: right after a0-next1-2 (now on line 3 of 4, FRAMECOST), ahead of reds-47-1 and reds-46-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
