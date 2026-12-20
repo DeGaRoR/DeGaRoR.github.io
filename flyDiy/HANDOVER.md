@@ -322713,3 +322713,17 @@ The user, 15 Dec: "I greenlight E0,1,2,3". Before this an aeroplane had one layo
 - AGAINST E1 (claude/ready/engunits-2) on WORKER-5, claude/ci-results-engunits-e2-4: 49 of 49 identical, the 36 official planes and 13 engine layouts. Against master 87f68efbb: ENGCONFIG's three saved planes identical.
 - GATES: WORKER-5 ran 26 (claude/ci-results-engunits-e2-3): 22 PASS; PARTS ENGCONFIG FRAMES JOINPARITY are red with master's own rows.
 - NEXT: the rear engine's own cowl and E3, the levers (claude/engunits-e3).
+
+## ENGUNITS E2b-rear + E3: THE REAR ENGINE'S OWN COWL, AND THE LEVERS (* Livery with * Garage, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3", and 20 Dec: "ensure that all the steps are completed, and all UI available."
+
+- THE REAR COWL: the rear engine of a push-pull pair (one pod, two engines) has an entry of its own in the parts list ("the rear one"): the front one's cowl, its own, a closed or open nacelle, or none. Rows eu<n>r_<row>, look index 20 + n (_cage_parts.js REAR); absent = the front one's, as before.
+- ANY NUMBER OF ENGINES (Garage's 9453dc5bd): above four engines the cockpit has one lever a side (thrL, thrR), the keys move a side, the dials have an engine selector, and the sound plays the four nearest engines. Up to four engines nothing is drawn or heard differently. GATE ENGN.
+- ENGINES ARE COUNTED FROM THE LEFT (50_model_codec.js engNumbers). The frame holds a pair right engine first; keys, menu, levers and dials now show the left one with the lower number. Before this, keys 1 and 2 moved a twin's RIGHT engine, and its two levers on the dash and the wall were crossed.
+- LEVERS ON THE SCREEN: with two engines or more the controls strip has a lever an engine (app.js csEngines), dragged by mouse or finger, a double click = full. The menu's sliders and the keys are the same lever (engLeverSet).
+- THE HEADER'S WEIGHTS follow every edit in the garage (balanceApply): they stood still when an engine was added.
+- GATE ENGUNITS 5 reads six old layers under today's join: the join asks for unitsFree before it calls it (in the game both files come from one build: nothing changes there). The gate names the side that broke, and allows E1m's two layouts engines[].mountX and nothing else.
+- AGAINST MASTER 87f68efbb: 20 saved planes of the user's (local copies only) and the repo's 11 player planes are built the same, spec, flown definition, cooling and drawn meshes. GATE ENGUNITS 5: the 36 official planes byte-identical to its base.
+- FLOWN, the user's twin with two pairs added (six engines): on screen each lever slows its own engine and no other, and keys 1 2 / 3 4 move their own side. In node, the same straight flight three ways: the left side at 0.4 swings the nose left 11 to 13 deg in the first second, the right side the same to the right.
+- NOT DONE: E2b (engines of different types) and E4 wait on the user. The rear cowl's row and the levers have not been tried with a finger on a phone.

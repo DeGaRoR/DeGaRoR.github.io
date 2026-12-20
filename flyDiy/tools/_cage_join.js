@@ -460,7 +460,7 @@ function cageJoinSpec(P, M, T) {
       });
       // ENGUNITS E2: THE FREE LIST - an entry per engine the list's units DRAW, each on its own rows (Q: the unit's P, so
       // `one`'s rows below are read off it), at the station the engine layer measured for it (u.list: the unit it belongs
-      // to; a pair port first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
+      // to; a pair starboard first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
       // the spec's own stations
       const PTF = typeof window !== 'undefined' && window.CAGE_PARTS;
       if (PTF && PTF.unitsFree && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
