@@ -322861,3 +322861,13 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
+
+## QUAD-L1: THE FOUR-ENGINE PLANE NO LONGER S-TURNS ON THE DOWNWIND (20 Dec 2026, REDS, reviewed by * Pilot)
+
+GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit for the whole downwind, engine out or not.
+
+- CAUSE: the path-following law (43_pilot.js pathFollow, L1) looked 4 s ahead for every plane, a period of 17.8 s. Four engines out on the wing make a slow roll: 6.15 s to reverse the bank, too close to that period.
+- FIX: l1T, the look-ahead in seconds of ground speed: max(4.0, 3.5 bank reversals a period). A plane that reverses its bank in 5.06 s or less keeps 4.0 exactly: every file in builds/ and tools/fixtures/. Two flown planes change: the four-engine one, and the sesqui as the game joins it (5.37 s, 4.23).
+- THE SESQUI, w2 > w2, expert, calm and 8 kt / 250, with and without: 4 of 4 completed, the same within noise (bank reversals on final 6 -> 5 and 2 -> 0; the touchdown sink within 0.01 m/s). Flown WITHOUT its taxi.
+- NOT FIXED HERE: the joined sesqui under autopilot is STUCK AT HOME'S STAND, on master too (its log: "pivot: a turn of 36 deg the wheels (11.3 m) cannot steer"; full throttle, V 0 for 560 s). Open, * Pilot's.
+- ENGCONFIG stays red on its 4 saved-plane rows (the cards differ from the saved files): one --write after Planes' fuel fix.
