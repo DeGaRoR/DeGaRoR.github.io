@@ -1,4 +1,4 @@
-RUNNING a0-late-1: lines done 1 of 5; PASS 0 / FAIL 0 / NO VERDICT 0 so far
+RUNNING a0-late-1: lines done 2 of 5; PASS 0 / FAIL 0 / NO VERDICT 0 so far
 
 a0-late-1 — WORKER-4, for * A0 Assist (the live release's late changes: every red matters). Ref 6f2ea7d22dffd38801f047cc7f57144f27f57ee3 (claude/a0-next1, sources: built here, never committed). Lines from flyDiy/: build, make tools/run_gates_long.js (3 h timer, never committed), then 3 lines of gates --no-build --verbose --jobs=2. No base run (A0 Assist compares). Every FAIL row word for word; no GATE line = NO VERDICT with the reason, once more alone.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -6,8 +6,10 @@ One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL ro
 line 1 (exit 0): node tools/build.js
   (build line: node tools/build.js; the build is never committed) ===== 2026-12-20T16:55:30Z START line 1 (flyDiy/, bash): node tools/build.js tools/flight_core.js (5226.1 KB), index.html (21191.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build aa1e3724ac75 (495 named inputs), 3147 ms
 
-line 2: not run yet: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces
+line 2 (exit 0): node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
+  (setup line: makes tools/run_gates_long.js, never committed)
+
 line 3: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANIMALS,ATMO,BENCHTIME,CARDDRAG,CARDS,CGBAND,CLIMATE,CLOUDGHOST,COMPSTEPS,CONTRACTS,CTXRESTORE
 line 4: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GLLOSS,GROUNDBOX,HANGARVIEW,HINGE,IMPSHARE,INPUT,INTROSCENE,LAKEBED,LIGHT,LINKFLEX,LIVER
 line 5: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,SCENERYED,SCENES,SHEETWORKER,SITE,SKIS,SKISFLY,SNOWMUDFX,STAGES,STAND,STORAGE,STORESPOT,S
-lines done: 1 of 5; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+lines done: 2 of 5; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
