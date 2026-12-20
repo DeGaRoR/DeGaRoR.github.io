@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: f060380c36f39cec
+// body-sha256: 5ece75172d8f5473
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -36731,12 +36731,15 @@ function applyHinges(hb, surfaces, base, pos, ctl) {
 // One rule for the linkage, the input and the engines menu; the crew layer asks the same of the unit list
 // ENGINES ARE COUNTED FROM THE LEFT, as every aeroplane's are. The frame holds a pair starboard entry first (side -1, then
 // 1), so engNumbers(engines, n)[i] is the number (0 the first) the player reads for engine i: a pair's two trade places,
-// every other engine keeps its own. Its own inverse: engNumbers()[k] is also the engine that number k is
+// every other engine keeps its own. A nose engine added after others is first in the frame and keeps its place in the
+// garage's list in `no` (60_gen_spec.js): the ones listed before it count down one. engOrder: the engine number k is
 function engNumbers(engines, n) {
   const E = Array.isArray(engines) ? engines : [], o = Array.from({ length: n == null ? E.length : n }, (_, i) => i);
   for (let i = 0; i + 1 < o.length; i++) if (E[i] && E[i + 1] && E[i].side < 0 && E[i + 1].side > 0) { o[i] = i + 1; o[i + 1] = i; i++; }
-  return o;
+  const k = E[0] && Math.min(+E[0].no || 0, o.length - 1);
+  return k > 0 ? o.map((q, i) => i === 0 ? k : q <= k ? q - 1 : q) : o;
 }
+function engOrder(engines, n) { const o = []; engNumbers(engines, n).forEach((q, i) => { o[q] = i; }); return o; }
 function engSideLevers(engines) {
   if (!Array.isArray(engines) || engines.length <= 4) return null;
   const s = engines.map(e => -Math.sign((e && +e.side) || 0));
@@ -36790,7 +36793,7 @@ function makeLinkage(tau, engines) {
 
 if (typeof module !== 'undefined')
   module.exports = { decodeModel, decodeB64, defCG, makeSkinBinding, sparDeltas, linkRidesWingFlex,
-                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, engSideLevers, engNumbers };
+                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, engSideLevers, engNumbers, engOrder };
 // prop_codec.js — decode baked HANGAR PROP payloads (see tools/prop_prep.py).
 // Pure JS, no three.js: the same code runs in the artifact and in the node gate.
 //
@@ -41778,6 +41781,9 @@ const GEN_RULES = {
   mountRing: 0.40, mountCgGap: 0.10, mountFw: 0.10,
   mountTubeA: { heavy: 9.45e-5, light: 5.96e-5 }, mountTubeHeavy: 120,
   mountIsoA: 9.70e-5, mountCaseA: 4.0e-3,
+  //   mountTubeG  a nose engine on an aeroplane with several: each bearer holds this many times the engine's weight (the
+  //               worst one carries 2.7 of them as a DC-3 settles on its wheels)
+  mountTubeG: 10,
   // WING STIFFNESS CORRECTION (2026-08-11, GATE FLEX). The wing class is x19
   // softer than the structure the MASS MODEL already pays for: lin.wing
   // 0.62 kg/m over rho 7850 is 0.79 cm2 of cap, and E*A/L at a 1.7 m bay is
@@ -44032,6 +44038,7 @@ function clampSpec(spec) {
     if (!(e.none === true && e === S.engines[0])) delete e.none;   // (ENGINELESS: the first entry's flag, true or absent)
     e.sense = (+e.sense === -1) ? -1 : 1;             // G194: +1 or -1, never else
     if (e.unit != null && !(Number.isInteger(e.unit) && e.unit >= 0 && e.unit < 10)) delete e.unit;   // ENGUNITS E2: the garage's engine unit
+    if (e.no != null && !(e.unit != null && Number.isInteger(e.no) && e.no > 0 && e.no < GEN_ENG_FREE_MAX)) delete e.no;   // (the number the garage calls a nose engine by, when it is not the first)
     if (e.side != null && (e.unit == null || e.mount !== 'wing' || (e.side !== -1 && e.side !== 1))) delete e.side;
     if (e.pylonForm !== 'blade') delete e.pylonForm;  // HULL-B14: 'blade' or absent (the V legs)
     if (e.pylonAt !== 'roof' || !isFinite(+e.pylonFwd) || !+e.pylonFwd) delete e.pylonFwd; else e.pylonFwd = Math.max(-0.6, Math.min(0.8, +e.pylonFwd));   // HULL-B52
@@ -44674,7 +44681,7 @@ function clampSpec(spec) {
       E.push(a, b);
     }
     const n0 = E.findIndex(e => (e.mount || 'nose') === 'nose');
-    if (n0 > 0) E.unshift(E.splice(n0, 1)[0]);
+    if (n0 > 0) { E.unshift(E.splice(n0, 1)[0]); E[0].no = n0; }      // (the number the garage calls it by: 50_model_codec.js engNumbers)
     while (E.length > GEN_ENG_FREE_MAX) E.pop();
     if (E[E.length - 1].mount === 'wing' && E[E.length - 1].side === -1) E.pop();      // (never half a pair)
     for (let i = 1; i < E.length; i++) {
@@ -45496,6 +45503,7 @@ function resolveSpec(spec) {
              // from its port entry and mirrors it
              pair: m === 'wing' ? (LAYA ? wingRank[i] >> 1 : 0) : -1,
              ...(LAYA === 'free' ? { unit: e.unit } : {}),           // ENGUNITS E2
+             ...(LAYA === 'free' && i === 0 && m === 'nose' && Number.isInteger(e.no) && e.no > 0 ? { no: e.no } : {}),
              x: e.x != null ? e.x : d.x,
              y: e.y != null ? e.y : d.y,
              z: m === 'wing' ? Math.abs(e.z != null ? e.z : d.z) : 0,
@@ -48213,6 +48221,19 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       const W = { noMass: true };
       const tubeA = engDryM > (R.mountTubeHeavy ?? 120) ? (R.mountTubeA ? R.mountTubeA.heavy : 9.45e-5) : (R.mountTubeA ? R.mountTubeA.light : 5.96e-5);
       const CASE = Object.assign({ A: R.mountCaseA ?? 4e-3 }, W), ISO = Object.assign({ A: R.mountIsoA ?? 9.7e-5, iso: true }, W), TUBE = Object.assign({ A: tubeA }, W);
+      // (ENGUNITS: A NOSE ENGINE BESIDE OTHERS. The 172's tube stood under a 750 kg radial on an airliner's nose, its bearers 1.6-2.3 m
+      // long: 22 kN on a tube that kinks at 4.1 as the aeroplane settled on its wheels, on the preset "Three" as on an engine
+      // added by hand. Each bearer there holds GEN_RULES.mountTubeG times the engine's weight at ITS length, in Euler's load
+      // (30_solver dmgMember's own) and in its material's: a short tube under a light engine keeps its section, to the bit. The
+      // isolators likewise. A LONE nose engine keeps the mount it had: those aeroplanes do not move)
+      const needN = EAT.length > 1 ? (R.mountTubeG || 0) * 9.81 * (engDryM + S.prop.mass) : 0, phT = GEN_MATERIALS.tubeFabric.phys, crT = GEN_CRASH.tubeFabric || {};
+      const aYield = needN > 0 && crT.cy > 0 ? needN / crT.cy : 0;
+      const tubeFor = (c, f) => {
+        if (!(needN > 0)) return TUBE;
+        const L = Math.hypot(P[c][0] - P[f][0], P[c][1] - P[f][1], P[c][2] - P[f][2]);
+        return Object.assign({}, TUBE, { A: Math.max(tubeA, aYield, Math.sqrt(8 * needN * L * L / (Math.PI * phT.E * GEN_CRASH_TUBE_DT))) });
+      };
+      if (aYield > ISO.A) ISO.A = aYield;
       // the case (rigid), the isolators, the bearers, the ring's sides
       B(EL, ER, 'fus', false, 'inner', true, CASE); B(CG, EL, 'fus', false, 'inner', true, CASE); B(CG, ER, 'fus', false, 'inner', true, CASE);
       for (const q of MRING) B(q, CG, 'fus', false, 'inner', true, ISO);
@@ -48225,7 +48246,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // the cups add under 7 % once each cup stands on three, and are not built: their weight is the cups')
       for (const [c, f] of [[RTL, F[0].TL], [RTL, F[0].BL], [RTL, F[0].TR], [RTR, F[0].TR], [RTR, F[0].BR], [RTR, F[0].TL],
                             [RBL, F[0].BL], [RBL, F[0].BR], [RBL, F[0].TL], [RBR, F[0].BR], [RBR, F[0].BL], [RBR, F[0].TR]])
-        B(c, f, 'fus', false, null, true, TUBE);
+        B(c, f, 'fus', false, null, true, tubeFor(c, f));
       pt(CG, engDryM);
       pt(EL, 0.5 * S.prop.mass);
       pt(ER, 0.5 * S.prop.mass);
@@ -54472,7 +54493,7 @@ function genParams(S, fr, strips) {
     })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by
     // its own lever and sense; the solver reads only the count)
-    engines: (S.engAt || []).map(e => ({ sense: e.sense || 1, side: e.side || 0 })),
+    engines: (S.engAt || []).map(e => Object.assign({ sense: e.sense || 1, side: e.side || 0 }, e.no ? { no: e.no } : {})),
     // THE PROP IS THE AEROPLANE'S, not the powerplant's. The solver prefers this
     // over POWERPLANTS[powerplant].prop when it is present, and a fiche never
     // sets it — so the fleet reads the registry exactly as before.
