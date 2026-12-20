@@ -1,4 +1,4 @@
-a0-cand2-2: line 14/25 in 20:28:13
+a0-cand2-2: line 15/25 in 20:38:32
 a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alone on the box
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -116,7 +116,7 @@ L14 DMGSCAR          FAIL (2 of 111)
 L14 RADIALDIV        FAIL (3)
 L14 ALTIPORT         4x FAIL (2) / FAIL (2) / FAIL (4) / PASS
 L14 TAXICLEAR        4x FAIL (9) / FAIL (1) / FAIL (1) / PASS
-L15 RETRACT          not run yet
+L15 RETRACT          PASS
 L16 SIMWORKER-FLOAT  not run yet
 L17 HITBOX           not run yet
 L18 RECDIVERGE       not run yet
@@ -232,5 +232,6 @@ note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "
         FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
         FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
         FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+== L15.log: ===== LINE 15/25 2026-12-20T20:28:16Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT -> ===== EXIT 0 2026-12-20T20:38:32Z
 
-counts so far: PASS 97 / FAIL 15 / NO VERDICT 0
+counts so far: PASS 98 / FAIL 15 / NO VERDICT 0
