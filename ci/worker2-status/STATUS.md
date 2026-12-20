@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 02:24Z
+# WORKER-2 status, 2026-12-20 02:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -478,6 +478,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-mempair-b (* Perf Lead) QUEUED 21:1x behind reds-full-2 and water-calm-1 (A0 REDS' order). Its --out goes to the scratchpad in place of /tmp/mempair; nothing else differs.
 - pole-far-1 (* World · airfields) QUEUED 21:3x behind reds-full-2, water-calm-1 and pl-mempair-b (A0 REDS' order). eyes.json kept in its out dir in place of /tmp.
 - a0-cand1-2 (A0 Assist, by A0 Integration: the release candidate b6bf9edd5, sources only, built in the worktree and never committed; 25 lines) QUEUED: starts the moment reds-full-2 is done and pushed, ahead of water-calm-1, pl-mempair-b and pole-far-1 (all three now wait for it too).
+- a0-cand1-2 CHANGED at A0 Assist's word (before it started): FRAMECOST alone as line 3, right after the build and run_gates_long, its log pushed at once as ci/a0-cand1-2/FRAMECOST.log; left out of the SIMDIVERGE line (26 lines now).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
