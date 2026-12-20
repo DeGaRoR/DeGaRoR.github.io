@@ -3538,9 +3538,10 @@ function make(THREE, scene, world, rec0, opts) {
   // twice running does (moving trees, clouds), and the frame's CPU is 1-2 ms shorter (the 90th of a hundred 5). THE LAW: past `near` metres a
   // mesh whose whole size is under `px` pixels goes; a guard rail, long and thin, by its beam: under `thin` of a pixel. Back `hyst` sooner
   // than it goes, so nothing blinks. One of its four groups every 7th frame (each looked at again within a second at 30), all of them at once
-  // when the view narrows (a zoom). It is the mesh's LAYER that is emptied, never `visible`, which the detail cuts, the far town and
+  // when the view narrows (a zoom). `px` is 4 and not 8: at 8 a village across the lake lost the white dots of its smallest houses; at 4
+  // six views (three towns, the lake's far shore, HOME) keep every spot of 8 x 8 px, and HOME still drops 119 of the 136 small ones. It is the mesh's LAYER that is emptied, never `visible`, which the detail cuts, the far town and
   // the menu own. Nothing that moves by itself but the trams (their matrices are kept). ?smallfar=0 = drawn as before.
-  const SMALLF = { on: !!o.game && !(typeof location !== 'undefined' && /[?&]smallfar=0(?:&|$)/.test(location.search || '')), px: 8, thin: 0.35, near: 600, hyst: 0.2, at: 0, K: 0, hidden: 0, groups: ['roads', 'houses', 'lots', 'tram'] };
+  const SMALLF = { on: !!o.game && !(typeof location !== 'undefined' && /[?&]smallfar=0(?:&|$)/.test(location.search || '')), px: 4, thin: 0.35, near: 600, hyst: 0.2, at: 0, K: 0, hidden: 0, groups: ['roads', 'houses', 'lots', 'tram'] };
   let SMALLV = null;
   function smallOne(m, e, K) {
     if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.isBatchedMesh) return;

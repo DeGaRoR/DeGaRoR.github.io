@@ -3,7 +3,7 @@
 // comfortable at home"). Node only, no page: the block as it stands in the source, run on a small scene of its own.
 //   1. A GUARD RAIL   goes by its BEAM (guardrail.js hands it over: userData.thin), not by its run's length: drawn while the
 //                     beam is more than 0.35 of a pixel, gone past that; the true rail of guardrail.js carries its beam;
-//   2. A SMALL MESH   past 600 m goes under 8 px, and never nearer than 600 m however small;
+//   2. A SMALL MESH   past 600 m goes under 4 px (8 took a far village's white dots), and never nearer than 600 m however small;
 //   3. NO BLINKING    it is back a fifth sooner than it goes; an eye that trembles at the limit changes nothing;
 //   4. A ZOOM         brings back, in the same tick and in every group, what a narrower view can show;
 //   5. THE LAYER      alone is written: `visible` is never touched, the mask comes back as it was; instanced and skinned ones are left;
@@ -31,10 +31,10 @@ const round = (W, x, k) => { for (let i = 0; i < 4; i++) W.tick(E(x), k || K); }
   ok(n && before && !after, '1. the rail is drawn near, to ' + Math.round(lim) + ' m, and gone past it (its whole run would still be ' + Math.round(2 * R * K / lim) + ' px)');
   const GR = require('../src/viewer/guardrail.js'), g = GR.build(THREE, { path: { length: 300, at: t => ({ p: [t, 0], n: [0, 1], tg: [1, 0] }) }, w: 6, mode: 'on', hAt: () => 0, heightAt: () => 0, toWorld: (x, z) => [x, z], seed: 1, keep: () => true });
   const t = g && g.children.map(m => m.userData.thin); ok(!!t && t.length > 0 && t.every(v => v === 0.312), '1. each run of a rail as guardrail.js builds it carries its beam (' + (t && t.join(', ')) + ' m)'); }
-// 2. a 2 m box: 8 px at 2 R K / 8
-{ const W = make(true), m = box(2, 2, 2, 0), R = Math.sqrt(3), lim = 2 * R * K / 8, s = box(0.1, 0.1, 0.1, 0); W.G.houses.add(m, s);
+// 2. a 1 m box: 4 px at 2 R K / 4
+{ const W = make(true), m = box(1, 1, 1, 0), R = Math.sqrt(3) / 2, lim = 2 * R * K / 4, s = box(0.1, 0.1, 0.1, 0); W.G.houses.add(m, s);
   round(W, 590); const n = on(m) && on(s); round(W, 610); const s2 = on(s), m2 = on(m); round(W, R + lim - 5); const m3 = on(m); round(W, R + lim + 5);
-  ok(lim > 600 && n && !s2 && m2 && m3 && !on(m), '2. a 2 m box is drawn to ' + Math.round(lim) + ' m; a 10 cm one to 600 m, never less'); 
+  ok(W.S.px === 4 && lim > 600 && n && !s2 && m2 && m3 && !on(m), '2. a 1 m box is drawn to ' + Math.round(lim) + ' m; a 10 cm one to 600 m, never less'); 
   // 3. the way back, and the tremble
   let flips = 0, was = on(m); for (let i = 0; i < 60; i++) { round(W, R + lim + (i % 2 ? 6 : -6)); if (on(m) !== was) { flips++; was = on(m); } }
   round(W, R + lim / 1.19); const still = !on(m); round(W, R + lim / 1.21); ok(flips === 0 && still && on(m), '3. an eye trembling at the limit changes nothing (' + flips + ' changes in 60); the box is back at ' + Math.round(lim / 1.2) + ' m');
@@ -42,7 +42,7 @@ const round = (W, x, k) => { for (let i = 0; i < 4; i++) W.tick(E(x), k || K); }
   m.layers.mask = 5; round(W, 9000); const z = m.layers.mask; round(W, 100); ok(z === 0 && m.layers.mask === 5 && m.visible === true, '5. the layer is emptied and comes back as it was (5 -> ' + z + ' -> ' + m.layers.mask + '), visible untouched'); }
 // 4. a zoom, one tick
 { const W = make(true), L = ['roads', 'houses', 'lots', 'tram'].map(k => { const m = box(2, 2, 2, 0); W.G[k].add(m); return m; }), an = box(2, 2, 2, 0); W.G.animals.add(an);
-  round(W, 3000); const gone = L.every(m => !on(m)); W.tick(E(3000), K * 8); ok(gone && L.every(on) && on(an), '4. a view eight times narrower has the four groups back in one tick; the animals are never asked'); }
+  round(W, 4000); const gone = L.every(m => !on(m)); W.tick(E(4000), K * 8); ok(gone && L.every(on) && on(an), '4. a view eight times narrower has the four groups back in one tick; the animals are never asked'); }
 { const W = make(true), I = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 3); W.G.lots.add(I); round(W, 5000); ok(on(I), '5. an instanced mesh (its things stand anywhere) is left alone'); }
 // 6. off
 { const W = make(true), m = box(1, 1, 1, 0); W.G.houses.add(m); round(W, 5000); const gone = !on(m); W.S.on = false; W.tick(E(5000), K); const back = on(m) && W.S.hidden === 0;
