@@ -1,9 +1,10 @@
-job reds-41-1 @ 48e96d5d6a0b56d8f675a6b9bdf833841dde0cf3 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job reds-41-1 @ 48e96d5d6a0b56d8f675a6b9bdf833841dde0cf3 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-reds-41-1 PARTIAL (DONE goes on this line when it is in). ref 48e96d5d6 (claude/reds-41): cd flyDiy && node tools/build.js (not committed) && run_gates --no-build --jobs=1 --verbose --only=GARAGETAPS, nothing beside it.
-build: build dd925428af09; not committed.
+reds-41-1 DONE (2026-12-20T00:55:30Z). ref 48e96d5d6a0b56d8f675a6b9bdf833841dde0cf3 (claude/reds-41). cd flyDiy && node tools/build.js (build dd925428af09; git status after it lists no change, so the tree's built files were already these; nothing committed) && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGETAPS, nothing beside it.
+  GATE GARAGETAPS: PASS (350.0 s). No FAIL row.
+build: dd925428af09; no file changed by it; nothing committed.
 
 == l1_garagetaps: git rev-parse HEAD; cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGETAPS; echo "exit $?"; git status --short | head -20 | start 2026-12-20T00:49:37Z | end 2026-12-20T00:55:30Z rc=0
 the gates' own lines:
