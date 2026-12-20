@@ -409,10 +409,10 @@
   // picture (no tint of its own, the ring's 'cut' material), so its kind master is a hook of its own - TINT_GLSL after the map with
   // these uniforms (no flattening: uFlat 1), identity by default. TREE_LEAF.kindTint('flower', { sat: 0.7 }) moves every flower
   const U_FLOWER = { uHue: { value: 0 }, uSat: { value: 1 }, uLight: { value: 1 }, uFlat: { value: 1 }, uFlatMean: { value: 0.5 } };
-  const FLOWER_OWN = [];   // (VEG-LOOK: a flower material with a pick of its own - the water lilies - reads its own five, the flowers' dials under them)
+  const FLOWER_OWN = [];   // (VEG-LOOK: a flower material with a pick of its own - the water lilies - and the red bushes - reads its own five, the flowers' dials under them)
   const flowerSync = () => { const K = KIND_MASTER.flower; U_FLOWER.uHue.value = K.hue; U_FLOWER.uSat.value = K.sat; U_FLOWER.uLight.value = K.light; flowerOwn(); };
   // (over what the flowers READ, not their master: flowerSync runs only when that master is moved, so the game's flowers are their pictures as they are)
-  const flowerOwn = () => { for (const o of FLOWER_OWN) { o.u.uHue.value = U_FLOWER.uHue.value + (o.p.hue || 0); o.u.uSat.value = U_FLOWER.uSat.value * o.p.sat; o.u.uLight.value = U_FLOWER.uLight.value * o.p.light; } };
+  const flowerOwn = () => { for (const o of FLOWER_OWN) { o.u.uHue.value = U_FLOWER.uHue.value + (o.p.hue || 0); o.u.uSat.value = U_FLOWER.uSat.value * (o.p.sat === undefined ? 1 : o.p.sat); o.u.uLight.value = U_FLOWER.uLight.value * o.p.light; } };
   // the kept texels' mean of a picture, linear luminance (a 64 px copy, alpha over a half); null while it is not there. Kept on the texture
   const pictureMean = map => { if (!map) return null; if (map.userData && map.userData.linMean) return map.userData.linMean;
     const im = map.image; if (!im || !im.width || typeof document === 'undefined') return null;
@@ -423,7 +423,7 @@
   function flowerHook(mat, pick) {
     let U = U_FLOWER;
     if (pick) { const o = { p: pick, u: { uHue: { value: 0 }, uSat: { value: 1 }, uLight: { value: 1 }, uFlat: { value: 1 }, uFlatMean: { value: 0.5 } } }; U = mat.userData.flowerU = o.u; FLOWER_OWN.push(o);
-      o.u.contrast = () => { const M = pictureMean(mat.map); if (M === null) return false; o.u.uFlatMean.value = M; o.u.uFlat.value = pick.flat; return true; }; o.u.contrast(); }   // (called again when its picture comes: cover_ring.js flowerMat)
+      o.u.contrast = () => { if (pick.flat === undefined) return true; const M = pictureMean(mat.map); if (M === null) return false; o.u.uFlatMean.value = M; o.u.uFlat.value = pick.flat; return true; }; o.u.contrast(); }   // (called again when its picture comes: cover_ring.js flowerMat)
     const prev = mat.onBeforeCompile;
     mat.onBeforeCompile = sh => { if (prev) prev(sh); for (const k of ['uHue', 'uSat', 'uLight', 'uFlat', 'uFlatMean']) sh.uniforms[k] = U[k];
       sh.fragmentShader = 'uniform float uHue, uSat, uLight, uFlat, uFlatMean;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n{\n' + TINT_GLSL + '\n}'); };

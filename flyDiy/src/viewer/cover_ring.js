@@ -200,7 +200,8 @@ var COVER_RING = (() => {
   // (a tuft's planted colour is divided by its picture's mean under THESE numbers, tintMean: so were the tufts the user judged, A0's reading of 02:40)
   const PICK = { grass: { round: 1, flat: 1.05, light: 0.86, sat: 1, hold: [1, 0.43], floor: 0.003 },
     fern: { round: 0.8, flat: 1, light: 0.89, sat: 1.2, floor: 0.0072 },
-    lily: { flat: 2.18, light: 0.28, sat: 0.35, hue: 0 },   // hue: the user is still picking it (20 Dec)
+    lily: { flat: 1.60, light: 0.28, sat: 0.55, hue: -0.04 },
+    red: { light: 1.30, deep: 0.20, floor: 0.0285 },   // the red bushes (alp_greyred) alone: 0.41 was too dark on them
     lawn: { round: 0.5, light: 1, sat: 1 } };   // the mown cards and the other grasses: as they were (not judged)
   const ROOT_DEEP = 0.41, PLANT_FLOOR = { value: 0.0158 };   // every flower and bush (not the water lilies: they have no root)
   const pickOf = c => c.kind !== 'cover' || (c.maps && c.maps.length) ? null : FIELD_SPECIES.includes(c.name) ? PICK.grass : c.name === 'reed_marsh' ? PICK.fern : PICK.lawn;
@@ -210,7 +211,7 @@ var COVER_RING = (() => {
     let u = ROOT_SP.get(c.name);
     if (!u) { const d = ROOT_LEVEL[ROOT_SPECIES[c.name]] || ROOT_KIND[kind], pl = c.place || {};
       let x = pl.root != null ? +pl.root : d[0], y = pl.rootH != null ? +pl.rootH : d[1];
-      if (kind !== 'cover' && x > 0) { x += (1 - x) * ROOT_DEEP; y += (1.4 - y) * ROOT_DEEP; }   // VEG-LOOK
+      if (kind !== 'cover' && x > 0) { const p = c.name === 'alp_greyred' ? PICK.red.deep : ROOT_DEEP; x += (1 - x) * p; y += (1.4 - y) * p; }   // VEG-LOOK
       u = { value: new THREE.Vector4(x, y, 1e-3, 0), kind }; ROOT_SP.set(c.name, u); }
     u.value.z = Math.max(u.value.z, top); return u;
   };
@@ -653,9 +654,9 @@ var COVER_RING = (() => {
       const m = MATLIB.make(THREE, 'cut', { map: t, alphaTest: cut, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 1, metalness: 0 }, 'cover / ring / cards (grass, flowers, shrubs)');
       // no normal override (the bench has none): upHook forced the object normal up on this
       // DoubleSide card, which three flips to (0,-1,0) on the back face - half of every flower dark
-      LEAF.fadeHook(m); m.userData.uRootFloor = PLANT_FLOOR;
+      LEAF.fadeHook(m); const red = !!(c && c.name === 'alp_greyred'); m.userData.uRootFloor = red ? { value: PICK.red.floor } : PLANT_FLOOR;
       const lily = !!(c && shapedOf(c) && c.place.shape === 'float');   // VEG-LOOK: the water lilies' own light and colour
-      if (LEAF.flowerHook) LEAF.flowerHook(m, lily ? PICK.lily : null);
+      if (LEAF.flowerHook) LEAF.flowerHook(m, lily ? PICK.lily : red ? PICK.red : null);
       if (lily && m.userData.flowerU && !m.userData.flowerU.contrast()) (t.userData.onPic || (t.userData.onPic = [])).push(m.userData.flowerU.contrast);   // G2566: the flowers' colour (VEGETATION > the flowers' colour)
       {   // the cards' normals hold on both faces (see shapedCards; since 19 Dec the flowers' too): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
         const prev = m.onBeforeCompile;
