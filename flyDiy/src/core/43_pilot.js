@@ -5707,7 +5707,8 @@ function makePilot(sim, def, world, opts) {
         if (ap.plan && ap.plan.bowl && !ap.plan.bowl.lvl) { if (Math.abs(ph) < 0.07) ap.plan.bowl.lvl = true; else SV.eTrim = ap.plan.bowl.eT || 0; }
         // (...and slowly after it: at its own gain the trim chased the line with the 180 m look and weaved the STOL Cessna 13, 11, 6 m either side down the short final)
         // (...and only near the line, none past 8 m: wound up on the way back from 14 m it carried the STOL Cessna 13 m over the other side at Bear Hilltop, then 8, then 6)
-        if (ap.plan && ap.plan.bowl) { SV.trimS = 0.3 * clamp(1 - Math.abs(sCr) / 8, 0.01, 1);
+        // (...whatever the approach: Bear Hilltop's and Skyline's are straight ones, the same weave: 7.4 m off a strip 6 m wide)
+        if ((ap.plan && ap.plan.bowl) || (!sim.hydro && (ap.route.to.wid || 99) < 25)) { SV.trimS = 0.3 * clamp(1 - Math.abs(sCr) / 8, 0.01, 1);
           SV.hdgS = 1.5; }   // (...and the turn back to the line half as quick again: at 30 m/s over the ground, 180 m of look and its own gain the line loop swung 16, 13, 10, 7 m, 26 s a swing)
         // level at the height it has until the slope rises to meet it, then
         // GS on groundspeed feed-forward; flaps go down here; SPD on the
