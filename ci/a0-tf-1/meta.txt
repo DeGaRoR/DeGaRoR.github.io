@@ -8,3 +8,4 @@ run_gates_long.js written in /workspace/wt-a0-tf-1/flyDiy/tools (run_gates.js, '
 run_gates_long.js written in /workspace/wt-a0-tf-1-m/flyDiy/tools (run_gates.js, 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
 cmd line1_r (r, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSKINGPU,DMGSKIN,DMGUPLOAD,DMGPAGEW,DMGHEAL,DMGGLASS,DMGWRECK,BOOT,LAWN,COVER > line1_r.log 2>&1 (exit 0)
 cmd framecost_m (m, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_m.log 2>&1 (exit 1)
+cmd framecost_r (r, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_r.log 2>&1 (exit 1)

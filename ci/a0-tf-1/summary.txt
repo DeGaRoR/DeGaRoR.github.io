@@ -1,4 +1,4 @@
-RUNNING a0-tf-1: r 10 PASS / 0 FAIL / 0 NO VERDICT of 11
+RUNNING a0-tf-1: r 10 PASS / 1 FAIL / 0 NO VERDICT of 11 (red: FRAMECOST)
 WORKER-4, for A0 · Assist (the release). r = 3a90d3e17e8b621dace6dca352fac60c20db5244 (claude/a0-rel-src, sources; built here, never committed); m = master 87f68efbb54adaedd3d813ac33e9a415eb08c020 (built; no build).
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted). PASS/FAIL only from each gate's own GATE line; every FAIL row word for word. Commands: meta.txt.
 
@@ -36,4 +36,21 @@ RED ON r, RUN AGAIN ON m (--jobs=2, again_m.log): none
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  FRAMECOST: not run yet
+  r FRAMECOST: FAIL  (GATE FRAMECOST: FAIL (16))
+      FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FRAMECOST FAIL rows by name (numbers as #): on both 16 / only r 0 / only m 0
