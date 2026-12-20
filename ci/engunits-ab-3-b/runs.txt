@@ -1,2 +1,3 @@
 build|===== build exit 0
 step2a_stills_lazair|exit 0|(repo root) bash /workspace/engunits-stills.sh /workspace/out-engunits-ab-3-b/ci/engunits-ab-3-b/stills lazair
+step2b_stills_rest|exit 0|(repo root) bash /workspace/engunits-stills.sh /workspace/out-engunits-ab-3-b/ci/engunits-ab-3-b/stills rest

@@ -7,3 +7,4 @@ alone, light lane closed
 cmd 1: (repo root) node flyDiy/tools/build.js > build.log
 step 2 = the stills branch of ci/engunits-ab/run.sh (bash ci/engunits-ab/run.sh <out> 87f68efbb54adaedd3d813ac33e9a415eb08c020 stills), its commands copied word for word into /workspace/engunits-stills.sh and run REORDERED on A0 Integration's ask: Lazair (mk, lz, st_lz_plain, st_lz_marks) first and pushed, then ui_own, st_tandem, st_own; out = stills/
 cmd step2a_stills_lazair: (repo root) bash /workspace/engunits-stills.sh /workspace/out-engunits-ab-3-b/ci/engunits-ab-3-b/stills lazair > step2a_stills_lazair.log 2>&1 (exit 0)
+cmd step2b_stills_rest: (repo root) bash /workspace/engunits-stills.sh /workspace/out-engunits-ab-3-b/ci/engunits-ab-3-b/stills rest > step2b_stills_rest.log 2>&1 (exit 0)
