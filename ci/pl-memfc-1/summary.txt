@@ -1,8 +1,27 @@
-job pl-memfc-1 @ 09372b147584e6908189b81fce559754c56e5c85 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job pl-memfc-1 @ 09372b147584e6908189b81fce559754c56e5c85 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pl-memfc-1 PARTIAL. Run 1 master 87f68efbb, run 2 claude/perf-mem-1 09372b147, both built, no build; the job's command as given, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST,ASSETS. Full consoles: ci/pl-memfc-1/master.log and branch.log.
+pl-memfc-1 DONE: run 1 master 87f68efbb54adaedd3d813ac33e9a415eb08c020, run 2 claude/perf-mem-1 09372b147584e6908189b81fce559754c56e5c85; both built, no build; same worker, one after the other (15:34-15:39Z, 15:39-15:44Z), the command as given (node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST,ASSETS, from flyDiy/).
+Verdicts: master FRAMECOST FAIL (16) 278.4 s, ASSETS FAIL 21.3 s; branch FRAMECOST FAIL (16) 285.1 s, ASSETS FAIL 21.8 s.
+Full consoles: ci/pl-memfc-1/master.log and ci/pl-memfc-1/branch.log (471 lines each). FRAMECOST's whole section (all its rows and per-frame / boot-step tables: 379 counter rows a side) is in ci/pl-memfc-1/out/framecost_rows_master.txt and framecost_rows_branch.txt; their diff in out/framecost_rows_diff.txt.
+By row name: every counter row has the same baseline and the same value on both (379 of 379), and the 17 FAIL rows (16 FRAMECOST + ASSETS's 'mats: src/viewer/render_field.js has 3') are the same word for word. The only lines that differ are the wall times and the reported memory lines:
+  7,8c7,8
+  <   ok   cub: the page booted, rolled out and rendered its views  (garage 184.5 s, roll-out 34.8 s, total 272.1 s wall; 566 programs; page errors 180)
+  <        memory after the roll-out (MiB, reported): {"heapUsed":896.4,"arrayBuffers":3360.8,"external":3428.1,"rss":4725.3}; at the end {"heapUsed":900.8,"arrayBuffers":3377.2,"external":3444.5,"rss":4704.7}
+  ---
+  >   ok   cub: the page booted, rolled out and rendered its views  (garage 192.6 s, roll-out 33.6 s, total 273.3 s wall; 566 programs; page errors 180)
+  >        memory after the roll-out (MiB, reported): {"heapUsed":895.8,"arrayBuffers":3360.8,"external":3428.1,"rss":4803.3}; at the end {"heapUsed":900.1,"arrayBuffers":3377.2,"external":3444.5,"rss":4782.5}
+  21,22c21,22
+  <   ok   cessna: the page booted, rolled out and rendered its views  (garage 198.4 s, roll-out 60.2 s, total 277.9 s wall; 575 programs; page errors 144)
+  <        memory after the roll-out (MiB, reported): {"heapUsed":958.2,"arrayBuffers":3377.7,"external":3445,"rss":4943}; at the end {"heapUsed":964,"arrayBuffers":3394.5,"external":3461.8,"rss":4925.9}
+  ---
+  >   ok   cessna: the page booted, rolled out and rendered its views  (garage 208.3 s, roll-out 57.6 s, total 284.7 s wall; 575 programs; page errors 144)
+  >        memory after the roll-out (MiB, reported): {"heapUsed":957.7,"arrayBuffers":3377.7,"external":3445,"rss":4900.2}; at the end {"heapUsed":963.6,"arrayBuffers":3394.5,"external":3461.8,"rss":4872.5}
+  445c445
+  <   wall 278.4 s
+  ---
+  >   wall 285.1 s
 
 == master: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST,ASSETS; echo "run_gates exit $?" | start 2026-12-20T15:34:17Z | end 2026-12-20T15:39:17Z rc=0
 the gates' own lines:

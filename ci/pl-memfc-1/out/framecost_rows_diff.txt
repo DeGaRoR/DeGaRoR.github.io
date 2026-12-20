@@ -1,0 +1,16 @@
+7,8c7,8
+<   ok   cub: the page booted, rolled out and rendered its views  (garage 184.5 s, roll-out 34.8 s, total 272.1 s wall; 566 programs; page errors 180)
+<        memory after the roll-out (MiB, reported): {"heapUsed":896.4,"arrayBuffers":3360.8,"external":3428.1,"rss":4725.3}; at the end {"heapUsed":900.8,"arrayBuffers":3377.2,"external":3444.5,"rss":4704.7}
+---
+>   ok   cub: the page booted, rolled out and rendered its views  (garage 192.6 s, roll-out 33.6 s, total 273.3 s wall; 566 programs; page errors 180)
+>        memory after the roll-out (MiB, reported): {"heapUsed":895.8,"arrayBuffers":3360.8,"external":3428.1,"rss":4803.3}; at the end {"heapUsed":900.1,"arrayBuffers":3377.2,"external":3444.5,"rss":4782.5}
+21,22c21,22
+<   ok   cessna: the page booted, rolled out and rendered its views  (garage 198.4 s, roll-out 60.2 s, total 277.9 s wall; 575 programs; page errors 144)
+<        memory after the roll-out (MiB, reported): {"heapUsed":958.2,"arrayBuffers":3377.7,"external":3445,"rss":4943}; at the end {"heapUsed":964,"arrayBuffers":3394.5,"external":3461.8,"rss":4925.9}
+---
+>   ok   cessna: the page booted, rolled out and rendered its views  (garage 208.3 s, roll-out 57.6 s, total 284.7 s wall; 575 programs; page errors 144)
+>        memory after the roll-out (MiB, reported): {"heapUsed":957.7,"arrayBuffers":3377.7,"external":3445,"rss":4900.2}; at the end {"heapUsed":963.6,"arrayBuffers":3394.5,"external":3461.8,"rss":4872.5}
+445c445
+<   wall 278.4 s
+---
+>   wall 285.1 s

@@ -1,7 +1,7 @@
 job: pl-memfc-1
 sha: 09372b147584e6908189b81fce559754c56e5c85 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [branch]
 start 2026-12-20T15:39:20Z
