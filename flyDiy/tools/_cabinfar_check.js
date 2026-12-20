@@ -113,9 +113,12 @@ async function page(build, mode, out) {
   // shadow pass is compared on ONE frame a window with every sun map drawn - the near map asked for, the far map's cadence
   // at 1: how OFTEN the near map is redrawn over 48 frames differed by one either way between the two pages, so it is
   // judged by its reasons (shadow_near CACHE.stat.whys, printed): none may be the aeroplane's own that OFF does not have
+  // (20 Dec: BOTH PAGES DRAW THE NEAR MAP ON THE FRAME BEFORE A WINDOW. Switching simple / full shows and hides parts, so the ON page
+  // alone redrew there and its next redraws - the pilots' heads, the aeroplane's other parts creeping past the cache's limit - fell on
+  // other frames than OFF's: 2 against 1 in one window, 1 against 2 in the next. The comparison itself is as strict as before)
   FP.camSettle(); await P.frames(60); const CA = W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE, SR = W.SHADOW_RATE;
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled();
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); if (CA) { CA.at = -1e9; await P.frames(1); } const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled();
     if (CA) for (const k in CA.stat.whys) if (CA.stat.whys[k] !== (w0[k] || 0)) why[k] = CA.stat.whys[k] - (w0[k] || 0);
     const every = SR && SR.every; if (SR) SR.every = 1; if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every;
     rec.held.push({ f, main: c.main, culled: cut, shadow: one.shadow, cast: one.cast, why, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
