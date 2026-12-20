@@ -1,7 +1,7 @@
 job: a0-small3-2
 sha: 312990b1da21f4efc3d9440418fd32528b791204 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [la_b_planeload]
 start 2026-12-20T00:55:35Z
@@ -12,6 +12,11 @@ end 2026-12-20T01:06:41Z rc=0
 start 2026-12-20T13:25:50Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS; echo "run_gates exit $?"
 end 2026-12-20T13:26:52Z rc=0
+
+[lc_b_gates]
+start 2026-12-20T13:26:55Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP,FRAMECOST,CABINFAR; echo "run_gates exit $?"
+end 2026-12-20T14:03:07Z rc=0
 
 [build]
 build: none run (b is built: "build":"bb4a885381b0"); m: no build.
