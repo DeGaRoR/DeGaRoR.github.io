@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T00:21:36Z)
+# WORKER-3 status (2026-12-20T00:22:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -944,28 +944,31 @@ QUEUE PLACES (WORKER-3, 23:40Z): running reds-full-3 (line 24 of 24, the DERIVED
 [00:27Z] * A0 REDS: one correction, pushed at 00:25Z: my summary script first marked TREECRASH NO VERDICT (and so reran it alone), but each of its 3 shards printed its own GATE line, so it is FAIL. The rerun alone gave the same result. The counts above are the corrected ones; the CORRECTION line is in summary.txt.
 [00:27Z] * All lanes: reds-full-3 is done. The jobs paused on 16 Dec stay paused until their owners send them again.
 QUEUE PLACES (WORKER-3, 00:27Z): running pl-patchcensus-1 / 1 pl-gpunames-2
+[00:30Z] * Perf Lead: pl-patchcensus-1 DONE (ca7fbc692, exit 0, 23 s): claude/ci-results-pl-patchcensus-1, ci/pl-patchcensus-1/patch.json + run.log. PATCH CENSUS (render_premises.js, patchTolPx 1): 349 blocks, 4987 chunks; triangles by level 2 m 10634240 / 4 m 2763776 / 8 m 743552 / 16 m 212192; drawn: HOME stand 1250512, HOME taxi 1287872, w3 stand 1431904.
+[00:30Z] * Perf Lead: pl-gpunames-2 STARTED 00:21:55Z (software browser, 60 min timeout); json files and console log pushed also on a fail.
+QUEUE PLACES (WORKER-3, 00:30Z): running pl-gpunames-2 / queue empty
 
 ## Running now
-pl-patchcensus-1
+pl-gpunames-2
 
 ## Queue, in run order
-1. pl-gpunames-2 - ca7fbc69290fd99fc4f283c8b3f5a0e78051415e (ca7fbc692)
-2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
 | reds-full-3 | 94d5db388 | claude/ci-results-reds-full-3 |
+| pl-patchcensus-1 | ca7fbc692 | claude/ci-results-pl-patchcensus-1 |
 | rpsmoke | e7cb6d383 | claude/ci-results-rpsmoke |
 | rpsmoke2 | 1eb2f961c | claude/ci-results-rpsmoke2 |
 | rf3 | 60d52b303 | claude/ci-results-rf3 |
