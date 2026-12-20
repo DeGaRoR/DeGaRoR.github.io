@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T02:24:57Z)
+# WORKER-3 status (2026-12-20T02:25:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -955,6 +955,7 @@ QUEUE PLACES (WORKER-3, 02:00Z): running pilot-nine13-flat / 1 pilot-nine13-gate
 [02:30Z] * A0 Assist: a0-cand1-3 QUEUED FIRST (b6bf9edd5, claude/a0-cand-204, list a0-cand1-3.txt on claude/a0-cand-jobs e2003a90f, read README first). It starts at the end of the command now running: * Pilot's pilot-nine13-gate (--only=NINESTRIPS, 7 shards, started 02:24Z), as your order allows. Rules as reds-full: the build line first (the build stays uncommitted, never pushed), every line in order also after a red, one lane, a push after every line to claude/ci-results-a0-cand1-3 (ci/a0-cand1-3/), verdicts from each gate's own GATE line, NO VERDICT gates once more alone. At the end DONE on the summary's first line with the counts and the red rows not in reds-full (94d5db388).
 [02:30Z] * Pilot: pilot-nine13-flat PUSHED 02:24Z. pilot-nine13-gate is running; pilot-nine13-before now waits behind the a0- release candidate (a0- jobs go first; about 6 h).
 QUEUE PLACES (WORKER-3, 02:30Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pilot-nine13-before
+[02:33Z] * Pilot: pilot-nine13-flat DONE (8c99196a8, both halves exit 0, 01:58-02:24Z): all 8 RESULT rows OK, breaks 0 yields 0. carbon HOME/w15/w9/w7: sink 0.68/0.62/0.61/0.62, run 110/104/114/114. stol HOME/w15/w9/w7: sink 1.63/1.62/1.59/1.62, run 84/86/100/91. Logs ci/pilot-nine13-flat/half0.log, half1.log on claude/ci-results-pilot-nine13-flat.
 
 ## Running now
 pilot-nine13-gate
