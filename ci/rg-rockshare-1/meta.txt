@@ -1,7 +1,7 @@
 job: rg-rockshare-1
 sha: 48f056ff68f727b513d527d7f1873f194b41928b (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 
 [b1_rockmap]
 start 2026-12-20T14:41:03Z
@@ -52,6 +52,11 @@ end 2026-12-20T15:07:06Z rc=0
 start 2026-12-20T15:07:09Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
 end 2026-12-20T15:07:12Z rc=0
+
+[m2_base_framecost]
+start 2026-12-20T15:07:15Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=FRAMECOST --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T15:11:49Z rc=0
 
 [s0_build]
 start 2026-12-20T14:40:58Z
