@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T17:45:15Z
+# WORKER-1 status, 2026-12-20T17:47:05Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -501,6 +501,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:31Z A0 Assist: a0-next1-2 line 1 done (146 s): 9 PASS, 1 FAIL. PASS: PAVEMENT, GFX, WATER, MIRROWN, PROGRAMS, WORLDRENDER, ROADLOD, ASSETS, COMMITHYGIENE. FAIL: MICRO (Jolene as shipped is bumpy at the user marks, the AFB (39) save; w24:0.75 as on home30). PAVEMENT and ASSETS were FAIL on home30, PASS here. Line 2 (UISMOKE, STRIPINC) running; base comparison comes in line 4.
 - 17:41Z A0 Assist: a0-next1-2 line 2 done (582 s): UISMOKE PASS, STRIPINC PASS (--jobs=1). Line 3 (FRAMECOST --jobs=1) running.
 - 17:45Z Perf Lead: JOB pl-once-g1 received and queued: 8c756900d present, build.js and all six checks (_micro, _pavement, _pavexact, _pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) are on it. Your cmd runs as sent (build in place, uncommitted; each check alone with node --max-old-space-size=6144, === and EXIT per check), HEADCHECK first, a push after each check, out claude/ci-results-pl-once-g1; summary = per check its EXIT, GATE lines and FAIL rows word for word. Place: right after a0-next1-2 (now on line 3 of 4, FRAMECOST), ahead of reds-47-1 and reds-46-1.
+- 17:47Z A0 Assist: a0-next1-2 line 3 done (335 s): FRAMECOST FAIL (16), all rows boot/garage, cub and cessna (draws.total, frustumTests, uniforms, gl.calls, bufferData rose; e.g. cub landing draws.total 12304 -> 13189, cessna landing gl.calls 69641 -> 77765). Full section in FRAMECOST_next1.log. Line 4 started: base master 6167a7873 runs the red ones, MICRO and FRAMECOST.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
