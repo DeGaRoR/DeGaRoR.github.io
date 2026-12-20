@@ -2560,7 +2560,11 @@ function makePilot(sim, def, world, opts) {
 
     const thRaw = Math.asin(clamp(-xA[1], -1, 1));
     const phRaw = Math.atan2(-zR[1], yU[1]);
-    const beta = (vcg[0]*zR[0] + vcg[1]*zR[1] + vcg[2]*zR[2]) / Math.max(Vt, 5);
+    // NINE-STRIPS (20 Dec): THE SLIP IS IN THE AIR. Read on the ground velocity a crab in a crosswind is a slip: the rudder held it off, and the wings leaned against
+    // the rudder - in 8 kt the STOL Cessna asked 7 deg of bank on Barely A Strip's short final, flew 3 and went 20 m wide. So far only for a flight with a circle in
+    // its plan: the fleet's own reading is a change of its own, with its own gates
+    const wB = ap.plan && ap.plan.bowl ? (o_.windX || 0) * zR[0] + (o_.windY || 0) * zR[1] + (o_.windZ || 0) * zR[2] : 0;
+    const beta = (vcg[0]*zR[0] + vcg[1]*zR[1] + vcg[2]*zR[2] - wB) / Math.max(Vt, 5);
     if (pendReEng) {
       pendReEng = false;
       SV.relatch();                           // every servo memory, from the live state (SV.sense)
@@ -3096,7 +3100,10 @@ function makePilot(sim, def, world, opts) {
           // G381 (the sign: -K x e, the ground's own) + G970 (the slow integral): 39b_servos.js
           SV.decrab(0.12);
           break;
-        case 'RWY': groundSteer(); break;
+        case 'RWY':
+          // NINE-STRIPS: the roll-out of a strip under 8 m wide steers on one wheel's brake too once the rudder nears its stop (39b groundSteer)
+          SV.rollToe = ap.phase === 'ROLLOUT' && !sim.hydro && !!(ap.route && ap.route.to && (ap.route.to.wid || 99) < 8);
+          groundSteer(); break;
         case 'TAXI': c.dr = SEL.dr;   // the follower's rudder (da from the governor)
           // G3800 (TAILWHEELS): A CASTORING TAILWHEEL (a lockable one unlocked to taxi, a steerable one broken out)
           // steers nothing: the follower's demand goes to the toe brakes too (brakeD > 0 yaws as dr > 0 does), as the
@@ -5665,9 +5672,9 @@ function makePilot(sim, def, world, opts) {
       case 'FINAL': {
         if (ap.climbHold) { flyClimbHold(); break; }   // G2520: the flare guard's climb hold (below)
         if (ap.plan && ap.plan.bowl && !ap.plan.bowl.done) { flyBowl(); break; }   // BOWL-LAND
-        // (NINE-STRIPS: the course trim stays the straight flight's until the roll out of the circle is over - wings within 3 deg, the track within 3 of the
+        // (NINE-STRIPS: the course trim stays the straight flight's until the roll out of the circle is over - the wings within 4 deg of level: in a wind the track is not yet on the
         // line's: it wound up again on the roll-out itself)
-        if (ap.plan && ap.plan.bowl && !ap.plan.bowl.lvl) { if (Math.abs(ph) < 0.05 && Math.abs(SV.eA) < 0.05) ap.plan.bowl.lvl = true; else SV.eTrim = ap.plan.bowl.eT || 0; }
+        if (ap.plan && ap.plan.bowl && !ap.plan.bowl.lvl) { if (Math.abs(ph) < 0.07) ap.plan.bowl.lvl = true; else SV.eTrim = ap.plan.bowl.eT || 0; }
         // level at the height it has until the slope rises to meet it, then
         // GS on groundspeed feed-forward; flaps go down here; SPD on the
         // throttle at the approach speed
@@ -6066,7 +6073,9 @@ function makePilot(sim, def, world, opts) {
           goAround('flown off the flare: ' + Math.round(aglG) + ' m up with ' + Math.round(left) + ' m of strip left'); break; }
         // B4: armed on the STRIP-FRAME crosswind (|windZ| + |windX| armed it on
         // a headwind straight down the strip too) — 39b_servos.js decrabArmed
-        const decrab = SV.decrabArmed(agl, F);
+        // NINE-STRIPS (20 Dec): ...by the height over the GROUND where the strip rises (agl is over the strip's own level: at Barely A Strip it read 3.5 m with the
+        // wheels 20 m up, and the wind had five seconds to push the straightened aeroplane off a strip 5 m wide)
+        const decrab = SV.decrabArmed(ap.plan && ap.plan.bowl ? Math.max(agl, aglG) : agl, F);
         // G2385 (DMG-RECAL2; ported 2 Nov): ON THE WATER THE DRIFT IS KILLED BEFORE THE TOUCH - the upwind wing low (the
         // sideslip), FAA-H-8083-23's crosswind landing (as recalled): a float that meets the water sliding sideways trips the
         // aeroplane onto its downwind float. The decrab's bank is a track law; the Cessna on floats met the water drifting
