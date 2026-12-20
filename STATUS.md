@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-20T04:48:49Z
+2026-12-20T04:48:57Z
 RUNNING: a0-cand1-4 since 02:25Z (line 14 of 24 since 03:56Z; light lane closed)
 QUEUE PLACES: 1 a0-cand1-4 (A0 · Assist, ordered by A0 Integration: release candidate a0-cand-204 on b6bf9edd5, 24 lines (build, setup, 22 gate lines), alone, light lane closed; STARTED 2026-12-20T02:25Z; SKIPPED-BROWSER so far: PHONETAP; the page rig refuses this machine's software GPU (SwiftShader) for real-GPU gates) / 2 band25-1 (* World · airfields for WS-389: 19 gates on 5da5ee51d (CONTACT, ROCKMAP dropped by the owner), reds on master 87f68efbb, framecost census B then A; no build; alone) / 3 reds-quad-m-1 (A0 REDS via A0 · Assist: ENGCONFIG,ROUTE,PILOTMATRIX on master 87f68efbb, no build; alone; alone) / 4 reds-quad-f-1 (A0 REDS via A0 · Assist: the other side, same 3 gates on fccab8e4c, no build; rows that differ from reds-quad-m-1 both ways) / 5 home30-base (A0 Integration: comparison side of WORKER-1's home30-1; build + 50 gates on f6c44ea2a; alone; A0 Integration asked for a reply when pushed: this STATUS line will say PUSHED) / 6 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries) (every other job waits behind a0-cand1-4)
 LIGHT: CLOSED for a0-cand1-4 (nothing beside it); nothing queued
@@ -7,12 +7,6 @@ LIGHT: CLOSED for a0-cand1-4 (nothing beside it); nothing queued
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- (older finished jobs: see their claude/ci-results-<id> branches)
-- pilot-bowl1 (light) done: fly_cub_w11|exit 0  -> claude/ci-results-pilot-bowl1
-- pilot-bowl3 (light) done: fly_cub_w11|exit 0  -> claude/ci-results-pilot-bowl3
-- pilot-since: partial run (stopped, then dropped by the owner) -> claude/ci-results-pilot-since
-- pose-hold-1: runs done 05:42Z (summary being written) -> claude/ci-results-pose-hold-1
-- pose-hold-1 DONE 05:42Z: summary -> claude/ci-results-pose-hold-1 (step 10 all PASS; step 7 DMGSETTLE, DMGLOOK FAIL; step7_master stopped on A0's ask)
 - pl-housebc-3 DONE 05:5xZ: GFX FAIL (1), ASSETS FAIL (1), 10 PASS; FRAMECOST FAIL (16) = hotfix 185 rows -> claude/ci-results-pl-housebc-3
 - pl-housebc-3 DONE 05:5xZ: GFX FAIL (1), ASSETS FAIL (1), 10 PASS; FRAMECOST FAIL (16) = hotfix 185 rows -> claude/ci-results-pl-housebc-3
 - pl-foldwarm-3 DONE 06:4xZ: ROUNDTRIP CAND FAIL (4) vs BASE FAIL (5) (first-40 links 0/0/0 vs 3/0/0); BOOT, HWCOV, PROGRAMS, SHADOWSKY PASS -> claude/ci-results-pl-foldwarm-3
