@@ -1,4 +1,4 @@
-job reds-40-1 @ 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job reds-40-1 @ 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -72,6 +72,10 @@ the gates' own lines:
    GATE RWYTREES: PASS
 
 == l3_rwytrees_shard3: cd flyDiy && s=$(date +%s); node tools/_rwytrees_check.js --shard=3/5; e=$?; echo "shard 3/5 exit $e, $(( $(date +%s) - s )) s" | start 2026-12-20T00:45:35Z | end 2026-12-20T00:48:10Z rc=0
+the gates' own lines:
+   GATE RWYTREES: PASS
+
+== l3_rwytrees_shard4: cd flyDiy && s=$(date +%s); node tools/_rwytrees_check.js --shard=4/5; e=$?; echo "shard 4/5 exit $e, $(( $(date +%s) - s )) s" | start 2026-12-20T00:48:13Z | end 2026-12-20T00:49:25Z rc=0
 the gates' own lines:
    GATE RWYTREES: PASS
 
@@ -150,5 +154,8 @@ GATE WORLDRENDER: FAIL
 (no gate sections: probe output, see the log)
 
 ==== l3_rwytrees_shard3 ====
+(no gate sections: probe output, see the log)
+
+==== l3_rwytrees_shard4 ====
 (no gate sections: probe output, see the log)
 
