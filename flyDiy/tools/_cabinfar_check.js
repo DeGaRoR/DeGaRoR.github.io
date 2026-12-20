@@ -117,7 +117,9 @@ async function page(build, mode, out) {
   // the near map is drawn again at it - on the ON page alone; its next redraws (the pilots' heads, the aeroplane's other parts creeping
   // past the cache's limit) then fell on other frames than OFF's: 2 against 1 in one window, 1 against 2 in the next. THE SWITCH'S OWN
   // REDRAW IS LEFT OUT OF THE WINDOWS ON PURPOSE (A0): the game switches too and pays it there; it is counted apart and printed. The
-  // comparison is as strict as before, and the row names the part behind each redraw)
+  // comparison is as strict as before, and the row names the part behind each redraw. partsAt with it: the cache lists the aeroplane's
+  // parts anew every cacheMaxS (2 s), and a new list has no poses yet, so that frame redraws as 'craft' though nothing moved - 8 times in
+  // 960 frames on either page, each on its own beat: a 48-frame window caught ON's and missed OFF's)
   FP.camSettle(); await P.frames(60); const CA = W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE, SR = W.SHADOW_RATE;
   let MV = {};
   if (CA) { let mv = CA.mover, last = null, wy = CA.stat.why;   // the part behind every 'craft' redraw, by name (CACHE.mover is cleared as the map is asked for)
@@ -125,7 +127,7 @@ async function page(build, mode, out) {
     Object.defineProperty(CA, 'mover', { configurable: true, get: () => mv, set: v => { mv = v; if (v) last = v; } });
     Object.defineProperty(CA.stat, 'why', { configurable: true, get: () => wy, set: w => { wy = w; if (w === 'craft') { const k = nm(last); MV[k] = (MV[k] || 0) + 1; } } }); }
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; const s0 = CA ? CA.stat.drawn : 0; await P.frames(2); const sw = CA ? CA.stat.drawn - s0 : 0; await P.frames(6); if (CA) { CA.at = -1e9; await P.frames(1); } MV = {}; const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled(), movers = MV; MV = {};
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; const s0 = CA ? CA.stat.drawn : 0; await P.frames(2); const sw = CA ? CA.stat.drawn - s0 : 0; await P.frames(6); if (CA) { CA.at = CA.partsAt = -1e9; await P.frames(1); } MV = {}; const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled(), movers = MV; MV = {};
     if (CA) for (const k in CA.stat.whys) if (CA.stat.whys[k] !== (w0[k] || 0)) why[k] = CA.stat.whys[k] - (w0[k] || 0);
     const every = SR && SR.every; if (SR) SR.every = 1; if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every;
     rec.held.push({ f, main: c.main, culled: cut, shadow: one.shadow, cast: one.cast, why, movers, sw, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
