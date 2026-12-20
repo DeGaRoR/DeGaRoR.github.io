@@ -1,3 +1,4 @@
+a0-whole-1 DONE: 35 PASS, 4 FAIL (FRAMECOST 16 = expected, ROUNDTRIP 5 = expected, BOOTLIFT 1 = reds-full's row, CABINFAR 2 = NOT expected: C8 cub and cessna), 0 NO VERDICT.
 job a0-whole-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
