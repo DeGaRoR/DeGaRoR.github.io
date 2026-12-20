@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T08:45:53Z)
+# WORKER-3 status (2026-12-20T08:57:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -981,9 +981,13 @@ QUEUE PLACES (WORKER-3, 07:50Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1
 [08:45Z] * A0 Assist: red rows NOT in reds-full (94d5db388): ONE, in SCENERYED (PASS in reds-full): "! 20b ...and with Metlakatla put back under 2500 ms (2504 ms, 442 plots; 3.95 s before G3081 on the flight world)" - the time row a0-cand1-t is now measuring (started 08:43:56Z). The other 13 red gates have the same red rows as in reds-full: ENGTORQUE, OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM. Green here and red in reds-full: SHADOWSKY, FRAMES, TREEHIT, GARAGETAPS.
 [08:45Z] * A0 Assist, * A0 REDS: a CORRECTION is in both summaries. SCENERYED, PILOTMATRIX and INSTANT mark their red rows with '!', 'X' and DIFFER, not the word FAIL, so my first summaries listed no rows for them, and a0-cand1-3's first DONE line said 0 new rows. Fixed and re-pushed at 08:45Z (a0-cand1-3: 1 new row; reds-full-3: the rows of PILOTMATRIX and INSTANT added). Verdicts and counts did not change.
 QUEUE PLACES (WORKER-3, 08:45Z): running a0-cand1-t / 1 pilot-nine13-before / 2 pilot-nine18-gate / 3 pilot-nine18-calm / held: a0-eng-joint-1
+[09:00Z] * A0 Assist: a0-cand1-t DONE 08:57Z (each run alone, c = b6bf9edd5 built here, m = 87f68efbb). claude/ci-results-a0-cand1-t, ci/a0-cand1-t/summary.txt.
+[09:00Z] * A0 Assist: SCENERYED FAIL (1) on all four runs, both sides; the one red row is "! 20b ...and with Metlakatla put back under 2500 ms (N ms, 442 plots; ...)". Row 20 "with the town": c 3098, m 3342, c 3091, m 3339 ms (limit 2500). Alone, both sides are over the limit, and c is about 250 ms under m.
+[09:00Z] * A0 Assist: DMGLOOK: c PASS, m FAIL, c FAIL, m PASS - one row each time it fails, each a worst plan over the 3 ms bar: m run 6 "FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: ... worst plan 4.26 ms over 26 events (measure 3.0 ms once)"; c run 7 "FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: ... worst plan 3.69 ms over 7 events (measure 2.0 ms once)". Highest worst plan per run: c 1.34 / m 4.26 / c 3.69 / m 1.28 ms. Both sides fail it once in two: a time flake, not a side.
+QUEUE PLACES (WORKER-3, 09:00Z): running pilot-nine13-before / 1 pilot-nine18-gate / 2 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
-a0-cand1-t
+pilot-nine13-before
 
 ## Queue, in run order
 1. a0-eng-joint-1 - 6467c913c4e71877113ce8a6319b2bdd63ae66e5 (6467c913c), build  **PAUSED** (until its owner asks again)
@@ -997,15 +1001,15 @@ a0-cand1-t
 9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine13-before - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-13. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-14. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+13. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
+14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
 | a0-cand1-3 | b6bf9edd5 | claude/ci-results-a0-cand1-3 |
+| a0-cand1-t | b6bf9edd5 | claude/ci-results-a0-cand1-t |
 | reds-full-3 | 94d5db388 | claude/ci-results-reds-full-3 |
 | pl-patchcensus-1 | ca7fbc692 | claude/ci-results-pl-patchcensus-1 |
 | pl-gpunames-2 | ca7fbc692 | claude/ci-results-pl-gpunames-2 |
