@@ -1,3 +1,4 @@
+a0-c8-1 DONE: C8 red in all 5 runs. 48 frames (w x3, identical): craft sums ON = OFF (cub 3/3, cessna 2/2). 960 frames: w cub 50/46, cessna 69/69; c cub 49/46, cessna 67/66. Shadow ON = OFF everywhere, no NOT DRAWN, no tool error.
 job a0-c8-1 @ 62e4382a60f3e0fcc4b765eb047704a4ed46abea — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
