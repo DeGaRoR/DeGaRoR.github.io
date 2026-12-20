@@ -322809,3 +322809,22 @@ Hotfixes 204 to 207 above never went live on their own. They go live with this o
 - Counted in node (3a90d3e17, before ROCK-GRID): draws a frame 2 to 6 % down, GL calls 8 to 10 % down; the tree rungs' shadow draws up (36 to 52 standing, 64 to 96 taxiing, the Cub). Once at the roll-out's landing step, more matrix updates and 2.1 MB of texture (WS-401).
 - GATES COVERGROW and COVERBLOCKS 7: the user's grass is no longer thinned by distance, so at 25 m/s its planting hardly runs late (71 or 436 plants as the machine pleased, 104388 before) and the row 'does run late here' flipped. It is now asked of a second run on a simulated clock (0.5 ms a look, 58898 late on any machine); the limits stay (100 late, 20 whole). Both directions: 3 plants whole as shipped, 58901 with the old fault put back, which COVERGROW now does itself. Slower still (1 ms a look) the finer tiers are never planted in flight and the old fault cannot show.
 - Gates: the whole set by name on b6bf9edd5 (435 pass), then each later part's own gates on its sources. DERIVED 41 of 42. Red as on the live version: FRAMECOST's 16 rows word for word, Spitfire (WIP) in DERIVED, and the live version's red list; nothing red on the release alone is left unexplained. tools/_mist_default_check.js (in no battery) is out of date, its fix comes with reds-43.
+## HOTFIX 209 (IN PREPARATION): 30 FPS AT HOME, AND A REFUSED FILE (20 Dec 2026, A0 and A0 · Assist)
+
+COOK-RETRY (WS-402), found on the live page, older than hotfix 208:
+- One refused island file, or a refused manifest, lost the WHOLE ISLAND: the plain test world loaded instead. One refused ground cell of the ~800 threw away the whole cook for the session, in the page's loader and in both workers. GitHub Pages refused 5 of 938 files once, about ten minutes after a release, and served all five on the second ask.
+- Now a refused or cut file is asked twice more (after 0.4 to 0.8 s, then 1.5 to 3 s, random); a 404 only once. A cell that never comes is left out alone and worked out in the game as without a cook. One text, simHostFetchAgain in sim_host.js; build.js lifts it into the page's loader between its markers.
+- No limit on how many files are asked for at once: 100 at a time gave 0 refusals in 800 on a warm cache, the 5 refusals came at 6 at a time. The server's cold cache after a release is the likely cause, inferred, not shown.
+- The flight log's header has worldFetch (page, flight worker, house worker: asked, refused once, asked again, never came, cells left out); analyze_log.js prints it as one line.
+- GATE COOKRETRY: the three readers over a scripted server, and the ground with one cell missing in the middle of w2 and one at the patch's edge: inside bit for bit the ground without a cook, outside bit for bit the full cook, at most 0.016 mm apart, no step at the border. The old rule and a cell 1 cm off are both seen. NOT measured yet: what losing the whole cook costs in load time.
+
+HOME30 (claude/home30-7), the user: "30 FPS comfortable at home". 3080, Gamer, 5120x1440:
+- Ground: sets the mask gives nothing aren't read, only the tile that shows is decoded, the far ground past its detail fade is drawn by the light text, the ground under solid pavement isn't shaded (PAVE-UNDER); the patch and solid things are drawn before the ground they hide (PATCH-FIRST, SOLID-FIRST).
+- Reflection: a lake draws only what its water can show, in 2 to 5 parts by the eye's speed; clouds behind reflected trees (an old fault, fixed). It fades out by 105 m from the shore instead of 150 (the user: fine for now; ?mirlakein=150 = before).
+- Small far things under 4 px aren't drawn (SMALL-FAR). Planting rests on the sun map's frame above 15 m/s (PLANT-CALM), and the rocks' ring has 0.5 ms of its own (ROCK-SHARE).
+- Strips: triangles by distance (STRIP-NEAR-LOD), and nothing drawn past the last place a soft strip can show (STRIP-REACH; ?stripreach=0 = before).
+- Times, measured on the claude/live-look-1 builds and NOT on this tree: late frames over 40 ms in taxi, take-off and climb from HOME, the Cub 13.1 to 3.3 %, the Cessna 4.6 to 2.6 %. STRIP-REACH at Plateau, lock off: 1.2 ms of 28.4 (spread 0.35).
+- NOT tested: this tree on a card, hotfix 208 and home30 together, GTX 1060 and 1660 Ti, the phone, Retro's look.
+
+Hotfix 208's entry says 435 gates pass on b6bf9edd5; it was 436 (EDBUGS counted).
+
