@@ -322851,3 +322851,11 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - LAYERS COST WHEN WORN: that Cessna with ten layers (11 slots) +0.35 and +0.70 ms; with all the panel offers (19 slots) +0.70 ms (3.16 against 2.46 in one page, the whole scene's quartiles 5.4 and 8.4). A first reading of 6.96 ms came from a page that had stopped giving frames (whole scene 6.6 and 14.2) and is not believed.
 - NOT DONE: no figure on a GTX 1060, where a fully dressed plane seen close matters most. The new rows have not been tried with a finger on a phone.
 - ON MASTER 6167a7873 WITHOUT THE ENGINE WORK (livery-10-2, A0: the user asked for the ten layers today): the same source change; the figures above were read on engunits-4 against engunits-4 with this, and were not read again here.
+
+## WRECK-REST: a wreck at rest is drawn as it stands again (20 Dec 2026, A0)
+
+- A tear sample no frame will read is let go (app.js brkCage, once the groups are final). A part that came loose leaves the groups, so its open sample was neither answered nor timed out, and the whole wreck was posed again every frame for as long as it lay there.
+- Measured once, on one wreck (the metal Cessna, trees off Plateau's end, 3080, 5120x1440, nine loose parts): brkCage 44.5 ms a frame, 0.6 with the nine samples cleared by hand on the live page; frames 15.7 to 20 a second.
+- A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
+- GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting.
+- NOT tried: other aeroplanes, a wreck in water, the phone.
