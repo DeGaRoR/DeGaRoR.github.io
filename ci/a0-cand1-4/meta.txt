@@ -1,0 +1,8 @@
+job: a0-cand1-4 (release candidate a0-cand-204; sent by A0 · Assist, ordered by A0 Integration)
+sha: b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204; git rev-parse HEAD, checked against the job's ref)
+list: a0-cand1-4.txt on origin/claude/a0-cand-jobs e2003a90f (copied here); rules: README.txt there
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (software GPU, SwiftShader)
+sources only: line 1 builds (never committed); tools/run_gates_long.js made by line 2, never committed
+start: 2026-12-20T02:25:48Z
+light lane closed for the whole job; nothing beside it
+comparison: red rows vs reds-full-1..4 logs (claude/ci-results-reds-full-N, ref 94d5db388)
