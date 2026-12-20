@@ -93,8 +93,8 @@
     for (const b of rb) { const f = b.dataset.f, r = await press(b, 1000);
       // (graphics opens the full screen, not a flyout: WS-297 c99a4d442, 12 Dec, "retire narrow settings column" - it must come up, and its x shut it)
       if (f === 'graphics' && window.GFX && GFX.screen) {
-        const up = GFX.screen.isOpen(), box = $('gfxScreen'), x = box && box.querySelector('.gsX');
-        check('rail graphics', up && !!box && vis(box) && box.textContent.trim().length > 0, 'no graphics screen' + (r.covered ? ', covered by ' + r.covered : '') + (r.errs.length ? ', ' + r.errs[0] : ''));
+        const up = GFX.screen.isOpen(), box = $('gfxScreen'), panel = box && box.querySelector('.gsPanel'), x = box && box.querySelector('.gsX');   // (the panel, not the screen: a fixed element has no offsetParent, vis() reads it hidden)
+        check('rail graphics', up && vis(panel) && panel.textContent.trim().length > 0, 'no graphics screen' + (r.covered ? ', covered by ' + r.covered : '') + (r.errs.length ? ', ' + r.errs[0] : ''));
         const rx = x ? await tap(x, 600) : null;
         check('graphics screen shuts', !!rx && !rx.errs.length && !GFX.screen.isOpen(), rx ? 'still open' + (rx.covered ? ', covered by ' + rx.covered : '') + (rx.errs.length ? ', ' + rx.errs[0] : '') : 'no x');
         if (GFX.screen.isOpen() && GFX.screen.close) GFX.screen.close();
