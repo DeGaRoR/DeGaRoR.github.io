@@ -1,8 +1,21 @@
-job a0-grow-2b @ 0d85424cc6bb746c969509fb9f9070ae9d3b3045 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-grow-2b @ 0d85424cc6bb746c969509fb9f9070ae9d3b3045 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-grow-2b PARTIAL. ref 0d85424cc6bb746c969509fb9f9070ae9d3b3045 (claude/a0-rel-src, sources: node tools/build.js first, not committed, never pushed). From flyDiy/: node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose, once, alone.
+a0-grow-2b DONE: GATE COVERGROW: PASS (536.4 s) on 0d85424cc6bb746c969509fb9f9070ae9d3b3045 (claude/a0-rel-src), build aa9f56c709a0 (node tools/build.js, exit 0; not committed, never pushed). Run once, alone, from flyDiy/: node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose. 4 CPUs, 15 GiB, no swap (the machine where the old row was red: rg-rockgrid-1 had 'FAIL 25 m/s: the field's planting does run late here (9 plants)' on c2410f7ff).
+Every row with its figures, and the GATE line, word for word:
+  GATE COVERGROW
+    ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+    ok   25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+    ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+    ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (58901 popped, 14 frames with over 50)
+  GATE COVERGROW: PASS
 build: build aa9f56c709a0, build exit 0; not committed.
 
 == s0_build: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -20 | start 2026-12-20T14:31:47Z | end 2026-12-20T14:31:50Z rc=0
