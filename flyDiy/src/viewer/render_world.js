@@ -6759,7 +6759,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // low flight, the ring whole, they bought nothing (p95 9 -> 13 ms). Moving (over paceStillMps in the last paceStillS) = budgetMs a frame
       FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
       FILL.pace = !(typeof location !== 'undefined' && /[?&]treepace=0(?:&|$)/.test(location.search || ''));   // ?treepace=0: the old per-frame budget (the A/B)
-      FILL.calm = !(typeof location !== 'undefined' && /[?&]plantcalm=0(?:&|$)/.test(location.search || '')); FILL.calmMs = 0.5;   // PLANT-CALM (cover_ring.js; fillUpdate)
+      FILL.calm = false && !(typeof location !== 'undefined' && /[?&]plantcalm=0(?:&|$)/.test(location.search || '')); FILL.calmMs = 0.5;   // PLANT-CALM (cover_ring.js; fillUpdate)
       FILL.urgentR = FILL.urgentR || 1200; // ...within this of the eye (the roll-out waits for 1.5 km: never at the reveal)
       // STALE, NOT EVICTED (G2931): an edit (a vegetation polygon, a mix dial, the density, a species' size) used to evict
       // every chunk - the trees went at once and grew back over minutes. Now a built part carries the generation it was

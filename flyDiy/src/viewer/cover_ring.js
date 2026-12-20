@@ -250,7 +250,7 @@ var COVER_RING = (() => {
   // 4 + 3 ms on EVERY frame, for cells at the far edge of their rings, on top of the frame that redraws the world's sun map (5 ms, one frame in
   // three). A ring whose nearest missing cell is past `far` of its reach is calm: it plants on `k` of its budget, and not at all on a sun map's
   // frame. The moment a gap comes nearer, the whole budget is back - a low fast pass plants as before. ?plantcalm=0 = before
-  const CALM = { on: true, k: 0.4, far: 0.55, n: 0, held: 0 };
+  const CALM = { on: false, k: 0.4, far: 0.55, n: 0, held: 0 };
   try { if (/[?&]plantcalm=0(?:&|$)/.test(location.search)) CALM.on = false; } catch (e) {}
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
