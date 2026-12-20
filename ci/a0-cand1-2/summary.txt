@@ -1,4 +1,4 @@
-a0-cand1-2: line 17/26 in 06:50:51
+a0-cand1-2: line 18/26 in 06:57:44
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -118,7 +118,7 @@ L15 ALTIPORT         4x FAIL (2) / FAIL (2) / FAIL (4) / PASS
 L15 TAXICLEAR        4x FAIL (9) / FAIL (1) / FAIL (1) / PASS
 L16 RETRACT          PASS
 L17 SIMWORKER-FLOAT  PASS
-L18 HITBOX           not run yet
+L18 HITBOX           PASS
 L19 RECDIVERGE       not run yet
 L20 BETA             not run yet
 L21 STRIPWORKER      not run yet
@@ -245,5 +245,6 @@ L26 PILOTPAGE        not run yet
         FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 == L16.log: ===== LINE 16/26 2026-12-20T06:27:00Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT -> ===== EXIT 0 2026-12-20T06:40:33Z
 == L17.log: ===== LINE 17/26 2026-12-20T06:40:37Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT -> ===== EXIT 0 2026-12-20T06:50:51Z
+== L18.log: ===== LINE 18/26 2026-12-20T06:50:54Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX -> ===== EXIT 0 2026-12-20T06:57:44Z
 
-counts so far: PASS 95 / FAIL 18 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 96 / FAIL 18 / NO VERDICT 0 / OTHER 1
