@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T21:42:40Z
-RUNNING: a0-cand2-4 since 18:03Z (line 18 of 24 since 21:39Z; light lane closed; SKIPPED-BROWSER so far: PHONETAP)
+2026-12-20T21:46:20Z
+RUNNING: a0-cand2-4 since 18:03Z (line 18 of 24 ended; SKIPPED-BROWSER so far: PHONETAP)
 QUEUE PLACES: 1 a0-cand3-4 (* A0 Assist: release candidate a0-cand3 on fcc24a5eb, PLANT-CALM off by default; 14 lines, built, no build; then the red gates on the base 9e1e85e75; NEXT after a0-cand2-4, ahead of the others) / 2 pl-geom-1 (* Perf Lead: geom_list.js --soft on e1a1f0111, cap 7200 s; pl- after the a0- jobs, so after a0-cand2-4 and a0-cand3-4, before afb0220-2) / 3 pl-lit-smoke2 (* Perf Lead: build + strip_pair.js --soft --lit on 870cddff8, pictures, no ms; cap 5400 s; pl- after the a0- jobs: after pl-geom-1, before afb0220-2) / 4 afb0220-2 (* World · airfields for A0 Integration; replaces afb0220-1, dropped: 1 FRAMECOST alone on A ec535a04f then B 9e1e85e75 + counters, push; 2 41 gates on A in 3 groups --jobs=2, pushed after each (2c = afb0220-1's remaining 13); 3 reds on B; after a0-cand2-4, pl-geom-1 and pl-lit-smoke2) / 5 cut2-realband-1 (* A0 Assist: REALBAND alone on 9c8faf553, built; asked "after a0-cand3-4": placed by the order a0- / pl- / arrival, after the pl- jobs and afb0220-2, which came earlier; A0 Integration can reorder) / 6 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
