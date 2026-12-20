@@ -244,6 +244,26 @@ if (process.argv.includes('--drawn')) {
   const vz = O.rec.layers.zones.find(z => z.kind === 'residential' && z.poly && z.poly.length >= 3);
   if (vz) { let cx = 0, cz = 0; for (const q of vz.poly) { cx += q[0]; cz += q[1]; } const w = O.frame.toWorld(cx / vz.poly.length, cz / vz.poly.length);
     ok(Math.abs(PL.dropAt(w[0], w[1]) - PL.PATCH_TUCK.drop) < 1e-12, 'inside a residential zone (' + vz.id + ') the lots keep the patch 2 cm under them (G434.2)', (PL.dropAt(w[0], w[1]) * 1000).toFixed(1) + ' mm'); }
+  // (POTHOLE-GROUND, WS-389, 20 Dec 2026) NO POTHOLE SHOWS THE GROUND: on every bumpy strip (26b) of an opaque surface - the
+  // counts of section 1 hold the concrete band alone - the drawn strip against the drawn patch on a 0.5 x 0.25 m grid from
+  // 0.3 m inside the edge, other pavements left out. (A matched grass or snow strip is not counted: the
+  // ground is drawn through it on purpose, opaqueDepth Infinity.) Before pavement.js sinkBumpy 231 points within 5 mm of the patch or
+  // under it, to 9.5 cm (w6 110, w2 68, w8 33, w9 14, w21 4, w4 2); with it 20 (w6 17, w8 3)
+  {
+    let n = 0, low = 0, strips = 0; const by = [];
+    for (const a of W.aerodromes) {
+      if (!C2.STRIP_MICRO.has(a.id)) continue;
+      const M = GD.MESHES.find(m => m.name === 'strip:' + a.id); if (!M || !isFinite(PAV.opaqueDepth(M.kind.replace('strip:', ''), a.wid / 2, null, 'strip'))) continue;
+      const c = Math.cos(a.hdg), sn = Math.sin(a.hdg); let k = 0; strips++;
+      for (let u = -a.len / 2; u <= a.len / 2; u += 0.5) for (let v = -a.wid / 2 + 0.3; v <= a.wid / 2 - 0.3; v += 0.25) {
+        const x = a.x + c * u + sn * v, z = a.z + sn * u - c * v, q = GD.meshAt(M, x, z);
+        if (!q || O.pavedNear(x, z, 0, a.id)) continue;
+        n++; if (q.y - PL.at(x, z) < 0.005) k++;
+      }
+      low += k; if (k) by.push(a.id + ' ' + k);
+    }
+    ok(strips >= 10 && n > 5e5 && low <= 30, 'no pothole of a bumpy strip shows the ground: points of the opaque ones within 5 mm of the drawn patch or under it (231 before sinkBumpy)', low + ' of ' + n + ' on ' + strips + ' strips (' + by.join(', ') + ') <= 30');
+  }
   // the mine's stand: the START of mn_stand_lane, on its own drawn pad since LOT-CLEAR (it was a dead end on grass: G1542)
   const mn = C2.siteOf('mn_strip').stand, lane = O.roads.find(r => r.id === 'mn_stand_lane');
   if (lane && mn) {

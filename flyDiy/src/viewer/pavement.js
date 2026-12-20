@@ -437,6 +437,15 @@ const PAVEMENT = (() => {
   // (G2115: `tl` > 0 - a translucent pavement's - the patch drops tl from the edge in, by the same law: no pre-sink, no deep one)
   const sinkAt = (dE, d0, dPre, tl) => tl > 0 ? tl * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE)
     : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE), isFinite(d0) ? SINK.S * ss01(d0, d0 + SINK.ramp, dE) : 0);   // G1001: pre first
+  // (POTHOLE-GROUND, WS-389, 20 Dec 2026) UNDER A BUMPY STRIP (26b) the near level sits lower: its vertices stand 2 m apart, 9 cm under the
+  // ground at their own points, and a pothole or a lump's foot between two of them lies deeper than that - the ground showed through the
+  // strip's own bumps (231 points of Jolene's opaque bumpy strips, to 9.5 cm; 02/20's 68). From PIT.in m inside the edge the patch drops PIT.more
+  // further over 1.5 m, and the deep sink starts PIT.margin m past the opaque line, not a whole cell's diagonal. Measured on every strip
+  // (tools/ground_drawn.js's meshes): 20 points left, none on 02/20, and beside the edge no point lower than the edge's own law allows (GATE TERRAINMATCH 3).
+  // A matched grass or snow strip shows the ground on purpose (opaqueDepth Infinity): not lowered
+  const PIT = { more: 0.06, in: 0.5, margin: 0.6 };
+  const sinkBumpy = (dE, d0, dPre) => !isFinite(d0) ? 0 : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE) + PIT.more * ss01(PIT.in, PIT.in + 1.5, dE),
+    SINK.S * ss01(d0 + PIT.margin, d0 + PIT.margin + SINK.ramp, dE));
   const liftK = (dE, d0) => 1 - ss01(0, SINK.liftIn, dE);   // G1001: d0 no longer delays it (kept in the signature)
   // a builder's lift at a vertex: o.sinkD0 (the caller's opaqueDepth) says the ground under it is sunk
   // G2115 (TERRAIN-MATCH): and o.liftAt(x, z) (liftOver below), when given, takes the lift off where the vertex lies on ANOTHER
@@ -3182,7 +3191,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, stripShoulder, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, sinkBumpy, PIT, stripShoulder, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
