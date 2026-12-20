@@ -167,7 +167,7 @@ console.log('2. every archetype from its spec');
   }
   check(nA >= 20, nA + ' archetypes stand an analytic shape');
   check(worst <= 0.002, 'the wing\'s reach is the spec\'s half-span on every one (to 2 mm: a bowed tip\'s last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)', 'worst ' + (worst * 1000).toFixed(1) + ' mm, ' + wk);
-  // (the user, 20 Dec 2026, "ok with your suggestions", via A0: a row that only measures time prints it and fails nothing - it turned with the machine)
+  // (the user, 20 Dec 2026, "ok with your suggestions", via A0: a row that only measures time prints it and fails nothing. THIS row was passing that day: it stops counting by the same rule, A0 tells the user)
   console.log('  time each in a fraction of a second  (slowest ' + tMax.toFixed(0) + ' ms, first calls pay the JIT; 400 ms was the limit)');
 }
 if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('GATE HITBOX: ' + (bad ? 'FAIL' : 'PASS')); process.exit(bad ? 1 : 0); }
