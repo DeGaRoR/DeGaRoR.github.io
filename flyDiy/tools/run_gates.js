@@ -1244,6 +1244,9 @@ const GATES = [
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
   // cooked raster loads under the flag and reads the lazy raster to 0.05 mm, a stale cell is refused (~3 min)
   { id: 'PREMCOOK', file: '_premcook_check.js', tier: 'core', wall: 200 },
+  // A REFUSED FILE COSTS THAT FILE (WS-402): the page's island loader and both workers over a scripted server (503, a cut body, 404, every
+  // cell refused), and the ground with one cooked cell missing against the full cook and the ground without one (~2 min, reads the BUILT page)
+  { id: 'COOKRETRY', file: '_cookretry_check.js', tier: 'core', wall: 200 },
   // THE TOWN ON TEXTURE ARRAYS (G574): house_tarr.js's shader edits on r186's own program after the house
   // generator's real hooks, the classify by hook identity, the merge (world, the sag baked, one slot a finish), the
   // host's wiring (~2 s)
