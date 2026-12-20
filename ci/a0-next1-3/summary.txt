@@ -1,0 +1,3 @@
+DROPPED a0-next1-3: A0 Assist's order (a0-cand2-2, the full set of tonight's release, covers it); stopped during line 1, nothing counted
+
+partial: l1.log (line 1 cut at 18:02:30), build.log

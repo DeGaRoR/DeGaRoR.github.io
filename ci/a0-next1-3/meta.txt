@@ -1,0 +1,10 @@
+job: a0-next1-3 (A0 Assist)
+ref: bf6a1bb64e9b09f457bb5c12c272dbe47af7bb66 (claude/a0-next1, sources) in /workspace/wt, HEAD bf6a1bb64e9b09f457bb5c12c272dbe47af7bb66; cd flyDiy && node tools/build.js exit 0, build 9e50a75a8adc (build.log); uncommitted, never pushed
+base: 6167a787396a760ac732577eb109f9374f5ebe45 (built as it is, no build) in /workspace/wtfix, HEAD 6167a787396a760ac732577eb109f9374f5ebe45; no earlier full FRAMECOST log on it here, so run here
+line 1: --no-build --verbose --jobs=2 --only=GARAGEBUGS,GARAGETAPS,LIVERY10,LIVERYREACH,LIVERYFRAME,LIVERYSTROKE,FLOATLETTERS,FLOWNBAKE,STICKERFIT,PARKED,SKINMAT,COMMITHYGIENE -> l1.log; a gate with no GATE line once more alone -> alone_<G>.log
+line 2: --no-build --verbose --jobs=1 --only=FRAMECOST on the ref -> l2.log, then on the base -> base_FRAMECOST.log
+each run capped at 3600 s; nothing else on the box; ordered by A0 Assist 'right after the running job': queued after a0-wreckrest-1, which A0 Integration had asked for 'next' a few minutes earlier (tonight's cut)
+node v22.23.5; start 2026-12-20T17:59:23Z
+HEAD bf6a1bb64e9b09f457bb5c12c272dbe47af7bb66, checked (/workspace/wt)
+HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (/workspace/wtfix)
+DROPPED by A0 Assist at 18:02:30 (a0-cand2-2 covers it): line 1 stopped mid-run; l1.log is the partial, no verdicts counted

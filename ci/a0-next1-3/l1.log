@@ -1,0 +1,10 @@
+===== 2026-12-20T17:59:23Z in /workspace/wt (bf6a1bb64): node tools/run_gates.js --no-build --jobs=2 --verbose --only=GARAGEBUGS,GARAGETAPS,LIVERY10,LIVERYREACH,LIVERYFRAME,LIVERYSTROKE,FLOATLETTERS,FLOWNBAKE,STICKERFIT,PARKED,SKINMAT,COMMITHYGIENE
+[run_gates] 0/12 jobs done · running PARKED 30 s, GARAGETAPS 30 s
+[run_gates] 0/12 jobs done · running PARKED 60 s, GARAGETAPS 60 s
+[run_gates] 0/12 jobs done · running PARKED 90 s, GARAGETAPS 90 s
+[run_gates] 0/12 jobs done · running PARKED 120 s, GARAGETAPS 120 s
+[run_gates] 0/12 jobs done · running PARKED 150 s, GARAGETAPS 150 s
+[run_gates] 0/12 jobs done · running PARKED 180 s, GARAGETAPS 180 s
+/tmp/claude-0/s/227682572163/scratchpad/cap.sh: line 6: 14850 Killed                  sleep $T
+CAP: the whole run stopped at 3600 s (2026-12-20T18:02:28Z)
+Terminated
