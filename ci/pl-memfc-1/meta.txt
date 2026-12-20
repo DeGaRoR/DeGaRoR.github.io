@@ -13,3 +13,4 @@ start 2026-12-20T15:34:17Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST,ASSETS; echo "run_gates exit $?"
 end 2026-12-20T15:39:17Z rc=0
 
+pl-memfc-1 DONE 2026-12-20T15:45:10Z

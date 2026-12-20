@@ -1,3 +1,4 @@
+pl-memfc-1 DONE: master and branch the same by row name: FRAMECOST FAIL (16) and ASSETS FAIL on both, all 379 FRAMECOST counter rows equal; only wall times and the reported memory lines differ (below).
 job pl-memfc-1 @ 09372b147584e6908189b81fce559754c56e5c85 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
