@@ -1,4 +1,4 @@
-a0-cand1-2: line 6/26 in 02:47:56
+a0-cand1-2: line 7/26 in 02:50:12
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -47,20 +47,20 @@ L06 CITYCOOK         PASS
 L06 HONEST           PASS
 L06 HULLWARM         PASS
 L06 EVENWAIT         PASS
-L07 FOG              not run yet
-L07 CHARS            not run yet
-L07 RAYINDEX         not run yet
-L07 VIEW             not run yet
-L07 PATCHFAR         not run yet
-L07 PROJECTS         not run yet
-L07 ENERGY           not run yet
-L07 GRASSSIDES       not run yet
-L07 ASSETS           not run yet
-L07 LIVERY           not run yet
-L07 CREWSYM          not run yet
-L07 WINGROWS         not run yet
-L07 HUB              not run yet
-L07 CREWSEATS        not run yet
+L07 FOG              PASS
+L07 CHARS            PASS
+L07 RAYINDEX         PASS
+L07 VIEW             PASS
+L07 PATCHFAR         PASS
+L07 PROJECTS         PASS
+L07 ENERGY           PASS
+L07 GRASSSIDES       PASS
+L07 ASSETS           FAIL
+L07 LIVERY           PASS
+L07 CREWSYM          PASS
+L07 WINGROWS         PASS
+L07 HUB              PASS
+L07 CREWSEATS        PASS
 L08 SUBSTEP          not run yet
 L08 TANKBAYS         not run yet
 L08 DMGLOOK          not run yet
@@ -153,5 +153,8 @@ L26 PILOTPAGE        not run yet
 == L06.log: ===== LINE 6/26 2026-12-20T02:45:51Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HO -> ===== EXIT 1 2026-12-20T02:47:56Z
   STORYPACK FAIL rows, word for word:
         FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+== L07.log: ===== LINE 7/26 2026-12-20T02:47:59Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,C -> ===== EXIT 1 2026-12-20T02:50:12Z
+  ASSETS FAIL rows, word for word:
+        FAIL mats: src/viewer/clouds.js has 9 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
 
-counts so far: PASS 40 / FAIL 2 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 53 / FAIL 3 / NO VERDICT 0 / OTHER 1
