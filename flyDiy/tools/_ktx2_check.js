@@ -304,7 +304,7 @@ async function checkTwins(over) {
     let bytes = fs.readFileSync(abs(r.twin));
     if (over && over.twinBytes) bytes = over.twinBytes(k, bytes) || bytes;
     let m;
-    try { m = await TW.meets(bytes, im.data, im.w, im.h, kind === 'color'); } catch (e) { bad.push(k + ': ' + e.message); continue; }
+    try { m = await TW.meets(bytes, im.data, im.w, im.h, kind === 'color', kind === 'color' && (TW.FAMILIES[r.fam] || {}).strength); } catch (e) { bad.push(k + ': ' + e.message); continue; }
     const d = await K.decode(bytes, { levels: 1 });
     if (d.width !== im.w || d.height !== im.h || d.levels !== Math.floor(Math.log2(Math.max(im.w, im.h))) + 1) bad.push(k + ': ' + d.width + 'x' + d.height + ', ' + d.levels + ' levels');
     if (!m.ok) bad.push(`${k}: rgb ${m.rgb.toFixed(1)} a ${m.a.toFixed(1)} dB, mean ${m.mean0.toFixed(2)}, mips ${m.meanM.toFixed(2)}`);

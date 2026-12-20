@@ -42,11 +42,11 @@ const FAMILIES = {
   camp: { packs: 'src/camp/camp_packs.json', dir: 'media/tex/camp' },              // ASSETS-OCT G3145 (the tents)
   // PERF-MEM (19 Dec 2026): the pictures that were never given twins. `sets`: a texture library's table (its Image getters), the
   // maps its consumers read; `flip`: their textures keep three's default flipY, so the twin's rows are turned over ('|f')
-  house: { sets: 'src/viewer/house_tex.js', name: 'HOUSE_TEX_SETS', dir: 'media/tex/house', flip: true },
-  walls: { sets: 'src/viewer/hangar_walls.js', name: 'HANGAR_WALL_SETS', dir: 'media/tex/walls', flip: true },
-  floor: { sets: 'src/viewer/hangar_floor.js', name: '({ floor: HANGAR_FLOOR_IMG })', dir: 'media/tex/floor', flip: true },
-  animals: { packs: 'src/animals/animals_packs.json', dir: 'media/tex/animals' },   // only under ?mem=tex (ktx2.js TRIAL)
-  trees: { trees: true, dir: 'media/tex/trees' },   // the OPAQUE ones: barks, logs, rocks (a leaf's mips are its own: trees.js coverageMips)
+  house: { sets: 'src/viewer/house_tex.js', name: 'HOUSE_TEX_SETS', dir: 'media/tex/house', flip: true, strength: true },
+  walls: { sets: 'src/viewer/hangar_walls.js', name: 'HANGAR_WALL_SETS', dir: 'media/tex/walls', flip: true, strength: true },
+  floor: { sets: 'src/viewer/hangar_floor.js', name: '({ floor: HANGAR_FLOOR_IMG })', dir: 'media/tex/floor', flip: true, strength: true },
+  animals: { packs: 'src/animals/animals_packs.json', dir: 'media/tex/animals', strength: true },   // only under ?mem=tex (ktx2.js TRIAL)
+  trees: { trees: true, dir: 'media/tex/trees', strength: true },   // the OPAQUE ones: barks, logs, rocks (a leaf's mips are its own: trees.js coverageMips)
 };
 const SET_KIND = { diff: 'color', paint: 'color', nor: 'normal', rough: 'data' };
 const keyOf = x => x.rel + '|' + x.kind + (x.flip ? '|f' : '');
@@ -71,6 +71,20 @@ const ROLE = {
 // the object is a few pixels on screen; the ground's maps TILE, so their far mips cover the view, and the ground holds
 // every level (and is UASTC for it: G916).
 const BAR = { psnr: 25, mean0: 1.5, meanM: 2.5, minMip: 16 };
+// THE COLOUR'S STRENGTH (20 Dec 2026, the user on the memory pictures: "Saturation is a little lower"). ETC1S keeps ONE colour a 4x4
+// block and moves only its light, so a picture can hold its mean and its light and still go grey: rocks_cliff lost 17 % of its
+// colour, the galvanised sheet 47 %, the logs 3 % - under the bar above. max - min of r, g, b in codes: the whole picture may lose
+// STRENGTH.all, and its worst 32 px square STRENGTH.block; past that it is UASTC (the same bytes on the card, more on the wire).
+// For the families the memory savings brought (`strength`); the older ones are live and approved as they are
+const STRENGTH = { all: 0.3, block: 3, px: 32 };
+function strengthLoss(d, s, w, h) {
+  const B = STRENGTH.px, bw = Math.ceil(w / B), S = new Float64Array(bw * Math.ceil(h / B)), N = new Uint32Array(S.length); let all = 0, n = 0, block = 0;
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { if (s[i + 3] < 128) continue;
+    const l = Math.max(s[i], s[i + 1], s[i + 2]) - Math.min(s[i], s[i + 1], s[i + 2]) - Math.max(d[i], d[i + 1], d[i + 2]) + Math.min(d[i], d[i + 1], d[i + 2]), b = (y / B | 0) * bw + (x / B | 0);
+    all += l; n++; S[b] += l; N[b]++; }
+  for (let b = 0; b < S.length; b++) if (N[b] >= B * B / 4) block = Math.max(block, S[b] / N[b]);
+  return { all: n ? all / n : 0, block };
+}
 
 // every (map, kind) the family's material records read
 function wanted(fam) {
@@ -105,13 +119,14 @@ function treesWanted(F) {
   return out;
 }
 // the bar, measured on a decoded KTX2 against its source
-async function meets(bytes, rgba, w, h, srgbMip) {
+async function meets(bytes, rgba, w, h, srgbMip, strength) {
   const d = await K.decode(bytes);
   const L0 = d.mips[0].data;
   const r = { rgb: K.psnr(L0, rgba, [0, 1, 2]), a: K.psnr(L0, rgba, [3]), mean0: K.meanDrift(L0, rgba, [0, 1, 2, 3]), meanM: 0, levels: d.levels, codec: d.uastc ? 'UASTC' : 'ETC1S' };
   let ref = { w, h, data: rgba };
   for (let l = 1; l < d.levels; l++) { ref = K.boxMip(ref.data, ref.w, ref.h, srgbMip); if (Math.min(ref.w, ref.h) < BAR.minMip) break; r.meanM = Math.max(r.meanM, K.meanDrift(d.mips[l].data, ref.data, [0, 1, 2, 3])); }
   r.ok = r.rgb >= BAR.psnr && r.a >= BAR.psnr && r.mean0 <= BAR.mean0 && r.meanM <= BAR.meanM;
+  if (strength && !d.uastc) { r.loss = strengthLoss(L0, rgba, w, h); r.ok = r.ok && r.loss.all <= STRENGTH.all && r.loss.block <= STRENGTH.block; }
   return r;
 }
 
@@ -146,7 +161,7 @@ if (require.main !== module) { module.exports = { FAMILIES, KIND, BAR, wanted, m
           if (!byHash.has(h8)) byHash.set(h8, trel);
           let bytes = fs.existsSync(abs) ? fs.readFileSync(abs) : null;
           if (!bytes) { if (REPORT) { got = { trel, cand, bytes: null }; break; } bytes = await K.encodeRGBAAsync(im.data, im.w, im.h, cand.role, cand.opts, 2); S.encoded++; }
-          const m = await meets(bytes, im.data, im.w, im.h, kind === 'color');
+          const m = await meets(bytes, im.data, im.w, im.h, kind === 'color', kind === 'color' && FAMILIES[fam].strength);
           if (m.ok || cand === cands[cands.length - 1]) { got = { trel, cand, bytes, m }; if (!m.ok) got.fail = m; break; }
         }
         if (!got || got.fail) { S.skipped.push(rel + ' (' + (got && got.fail ? 'below the bar: ' + got.fail.rgb.toFixed(1) + ' dB, mip ' + got.fail.meanM.toFixed(1) : 'none') + ')'); continue; }
