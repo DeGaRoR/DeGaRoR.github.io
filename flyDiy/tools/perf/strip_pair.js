@@ -65,7 +65,7 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
     log('switch', JSON.stringify(await rig.J(SET(true))), 'pave', JSON.stringify(await rig.J("({ detail: PAVEMENT.detail ? PAVEMENT.detail() : null, gfx: GFX.get() })")).slice(0, 700));
     if (TIME) await rig.J("(() => { const C = FLYDIY_PACE; if (C.steady) C.steady(false); C.set('off'); return 1; })()");
     if (ARMS.length) { const e = await rig.J(ARM); if (e) { log('NO PARTS TIMED: an anchor is gone: ' + e); ARMS.length = 0; } await rig.frames(60); log('arms in', JSON.stringify(await rig.J('window.__ARM.value'))); }
-    if (LIT) { log('stand-ins', await rig.J(LITUP)); for (const n of LITS) { await rig.J("LIT('" + n + "')"); await rig.frames(60); if (!argv.includes('--nopics')) fs.writeFileSync(path.join(OUT, 'stand_' + n + '.png'), await rig.grab()); } await rig.J("LIT('shipped')"); }
+    if (LIT) { const su = await rig.J(LITUP); log('stand-ins', su); if (!/^\{/.test(String(su))) { log('FAILED: the stand-ins did not take'); await rig.close(); process.exit(4); } for (const n of LITS) { await rig.J("LIT('" + n + "')"); await rig.frames(60); if (!argv.includes('--nopics')) fs.writeFileSync(path.join(OUT, 'stand_' + n + '.png'), await rig.grab()); } await rig.J("LIT('shipped')"); }
     let last = null;
     const all = await rig.J(VIEWS); if (TIME) for (const p of all.filter(q => /_orbit$/.test(q.n) && ARMS.length)) all.push(Object.assign({}, p, { n: p.n + '_parts', parts: 1 }));   // (the parts last: the clock may cut them)
     for (const p of all) {
