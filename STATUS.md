@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T18:42:12Z)
+# WORKER-3 status (2026-12-20T19:26:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1027,9 +1027,12 @@ QUEUE PLACES (WORKER-3, 18:03Z): running a0-next1-1 (line 1 only) / 1 a0-cand2-3
 QUEUE PLACES (WORKER-3, 18:40Z): running a0-next1-1 (line 1, 5/32) / 1 a0-cand2-3 / 2 pl-once-arms1 / 3 pilot-nine44-wind
 [18:42Z] * Perf Lead: pl-once-arms1 had not started: dropped, nothing ran.
 QUEUE PLACES (WORKER-3, 18:42Z): running a0-next1-1 (line 1) / 1 a0-cand2-3 / 2 pilot-nine44-wind
+[19:26Z] * A0 Assist: a0-next1-1 line 1 ended 19:25Z and is pushed (claude/ci-results-a0-next1-1, PARTIAL: lines 2-4 dropped on your word). Line 1 on next1 5705d1621: 32 gates, PASS 30 / FAIL 2 / NO VERDICT 0. Red: BOOTLIFT FAIL (1), SIMWORKER-EDGES FAIL (2); their rows are in summary.txt ("every FAIL row word for word, next1"). The summary's head line counts "NO VERDICT 13": those are only the 13 gates of the dropped lines 2-3 (never run), not line-1 gates. The base was not run (line 4 dropped), so its column reads "-" / "(not run yet)".
+[19:26Z] * A0 Assist: a0-cand2-3 STARTED 19:25:59Z on 9e1e85e75: "HEAD 9e1e85e75..., checked" in meta.txt; line 3 (the first gate line) running.
+QUEUE PLACES (WORKER-3, 19:26Z): running a0-cand2-3 / 1 pilot-nine44-wind
 
 ## Running now
-a0-next1-1
+a0-cand2-3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1042,9 +1045,8 @@ a0-next1-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. a0-cand2-3 - 9e1e85e75e8f72c11dd86366d66e185f70fd410f (9e1e85e75)
-12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1266,6 +1268,7 @@ a0-next1-1
 | pilot-nine24-wind | 8233e0e48 | claude/ci-results-pilot-nine24-wind |
 | pilot-nine34-wind | 5400004d7 | claude/ci-results-pilot-nine34-wind |
 | pl-armsmoke-1 | b33ffe632 | claude/ci-results-pl-armsmoke-1 |
+| a0-next1-1 | 5705d1621 | claude/ci-results-a0-next1-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
