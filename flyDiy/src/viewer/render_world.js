@@ -8927,7 +8927,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // STRIP-NEAR-LOD (pavement.js): the near form's triangles by the eye's distance - before it is first drawn (its whole index, 16 MB on
   // Plateau, is never sent), then a strip every few frames; the menu's 'full' keeps the whole grid
   const stripNearAt = (L, eye) => { if (!L.grid || !eye) return false; const H = (renderer && renderer.domElement && renderer.domElement.height) || 1080;
-    return PAV.stripNearTick(L.grid, eye.x, eye.y, eye.z, H / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)), typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().pavlod === 'full'); };
+    return PAV.stripNearTick(L.grid, eye.x, eye.y, eye.z, H / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)), typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().pavlod === 'full', stripReachOf(L)); };
+  // STRIP-REACH: how far past its edge the strip's surface can show, off its own row (the material's numbers as they stand: the editor's sliders move them)
+  const stripReachOf = L => { const P = L.near.userData.pavRow, q = L.near.userData.pav; return P && P.uniforms && q && PAV.stripReach ? PAV.stripReach(P.uniforms, PAV.CLASSES.indexOf(q.cls), q.wid / 2) : Infinity; };
   let stripNearF = 0, stripNearK = 0;
   function stripNearApply(eye) { if (!STRIPLOD || ++stripNearF % 4) return; const A = [...STRIPLOD.meshes]; for (let n = 0; n < A.length; n++) { const pm = A[stripNearK++ % A.length], L = pm.userData.stripLod; if (L && pm.parent && pm.geometry === L.near && stripNearAt(L, eye)) return; } }
   const stripLodUp = L => L.up || (L.up = L.near.attributes.position.array.length < L.near.attributes.position.count * 3);   // (its arrays given back after the upload: assets.js)

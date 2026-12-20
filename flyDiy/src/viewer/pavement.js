@@ -567,7 +567,7 @@ const PAVEMENT = (() => {
   // 4th, 8th, 16th station and row, the unrefined form's own always kept) whose HEIGHT ERROR - measured off the vertices as the strip is
   // stood - is under `px` pixels at the piece's distance from the eye. Two pieces on different grids share the finer one's
   // vertices along their edge (a fan), so no seam opens. The wheels read terrainH, never a mesh. ?stripnear=0 = before.
-  const STRIPNEAR = { on: !(typeof location !== 'undefined' && /[?&]stripnear=0(?:&|$)/.test(location.search || '')), px: 0.35, CH: 64, LV: 5, hyst: 0.2, room: 900000, min: 60000, tris: 0, composed: 0, ms: 0 };
+  const STRIPNEAR = { on: !(typeof location !== 'undefined' && /[?&]stripnear=0(?:&|$)/.test(location.search || '')), trim: !(typeof location !== 'undefined' && /[?&]stripreach=0(?:&|$)/.test(location.search || '')), px: 0.35, CH: 64, LV: 5, hyst: 0.2, room: 900000, min: 60000, tris: 0, composed: 0, ms: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_STRIPNEAR = STRIPNEAR;
   // g: a refined strip (stripGeometry's grid, its arrays still here); o: its options. null when it is small or a station is not there
   function stripNear(THREE, g, o) {
@@ -589,7 +589,8 @@ const PAVEMENT = (() => {
               const h = x + z <= 1 ? A + (B - A) * x + (A1 - A) * z : B1 + (A1 - B1) * (1 - x) + (B - B1) * (1 - z), d = Math.abs(p[(u[q] * nV + v[r]) * 3 + 1] - h); if (d > m) m = d; } if (q + 1 >= u.length) break; } } }
         c.e[l] = c.e[l - 1] + m; }
       ch.push(c); }
-    const F = P.frame, full = (nV - 1) * (nU - 1) * 6, L = { THREE, g, R, C, ch, nV, F, full, cap: Math.min(full, STRIPNEAR.room), attr: null, key: '', count: full, was: g.index };
+    const F = P.frame, full = (nV - 1) * (nU - 1) * 6, L = { THREE, g, R, C, ch, nV, F, full, reach: Infinity, cap: Math.min(full, STRIPNEAR.room), attr: null, key: '', count: full, was: g.index };
+    L.v = Float32Array.from({ length: nV }, (_, j) => pv[j * 4 + 1]); L.u = Float32Array.from({ length: nU }, (_, i) => pv[i * nV * 4]);   // (the rows and stations in metres: the attribute's own array is given back after its upload)
     return L;
   }
   // the pieces' grids for an eye at (x, y, z), ppr pixels a radian; true when one changed
@@ -600,14 +601,28 @@ const PAVEMENT = (() => {
       if (l !== c.l) { c.l = l; ch = true; } }
     return ch;
   }
+  // STRIP-REACH (A0, 20 Dec 2026, Plateau again): A STRIP IS DRAWN NO FURTHER OUT THAN ITS SURFACE CAN SHOW. The grid runs to the end of the
+  // shoulder (Plateau's: 67 m each side of a 42 m strip), and past the torn side every pixel is see-through - but each one was shaded to find
+  // that out, half of a 5120 x 1440 screen at the take-off. How far out the surface can show, in metres past the box's edge, is the chain's
+  // own law at the end of its noises' ranges: wPav 0 where dEb <= -tc and dEb + 1.95 soft <= -1.1 soft (1.95 = 0.9 + 0.7 + 0.35, its three
+  // octaves), the side's colour 0 where it has none (uSide.z 0) or past uSide.y and the chips (uEdge.x). Every later step multiplies that
+  // alpha. Infinity (nothing left out): a paved strip (its edge is as wide as the pixel), a strip with its bands, a snow strip that draws its wash over the shoulder
+  function stripReach(u, cls, halfW) {
+    if (!u || !u.uSide || !u.uEdge || !u.uMacro || !(u.uSide.value.x > 0.5) || !(cls > 1.5) || (cls > 5.5 && cls < 6.5 && u.uMacro.value.w > 0)) return Infinity;
+    const S = u.uSide.value, e = u.uEdge.value.x, soft = Math.min(Math.max(Math.min(S.y, halfW * 0.6), 0.3), 6);
+    return Math.max(e, 0.1, 3.05 * soft, S.z > 0 ? S.y + e : 0) + 0.05;
+  }
+  // the cells of a level's rows (or stations) that reach into [lo, hi]: [first, past the last)
+  const cellsIn = (A, at, lo, hi) => { let a = 0, b = A.length - 1; while (a < b && !(at(A[a + 1]) > lo)) a++; while (b > a && !(at(A[b - 1]) < hi)) b--; return [a, b]; };
   // the index of the pieces as they stand, into O (null: counted only); returns its length
   function stripNearIndex(L, O) {
-    const nV = L.nV; let n = 0;
-    for (let k = 0; k < L.ch.length; k++) { const c = L.ch[k], l = c.l, U = L.C[l], V = L.R[l], lp = k ? L.ch[k - 1].l : l, ln = k + 1 < L.ch.length ? L.ch[k + 1].l : l, a0 = c.a[l][0], a1 = c.a[l][1];
-      const fp = lp < l ? L.R[lp] : null, fn = ln < l ? L.R[ln] : null; let s = 0, t = 0;
-      if (!O) { n += (a1 - a0) * (V.length - 1) * 6 + (fp ? (fp.length - V.length) * 3 : 0) + (fn ? (fn.length - V.length) * 3 : 0); continue; }
-      for (let a = a0; a < a1; a++) { const i = U[a] * nV, e = U[a + 1] * nV, P = fp && a === a0 ? fp : null, N = fn && a === a1 - 1 ? fn : null;
-        for (let b = 0; b < V.length - 1; b++) { const j = V[b], f = V[b + 1];
+    const nV = L.nV, R = L.reach, cut = R < Infinity, v = j => L.v[j], u = i => L.u[i]; let n = 0;
+    const row = L.R.map(V => cut ? cellsIn(V, v, -L.F.halfW - R, L.F.halfW + R) : [0, V.length - 1]), end = L.C.map(U => cut ? cellsIn(U, u, -R, 2 * L.F.halfL + R) : [0, U.length - 1]);
+    for (let k = 0; k < L.ch.length; k++) { const c = L.ch[k], l = c.l, U = L.C[l], V = L.R[l], lp = k ? L.ch[k - 1].l : l, ln = k + 1 < L.ch.length ? L.ch[k + 1].l : l, p0 = c.a[l][0], p1 = c.a[l][1], a0 = Math.max(p0, end[l][0]), a1 = Math.min(p1, end[l][1]), b0 = row[l][0], b1 = row[l][1];
+      const fp = lp < l ? L.R[lp] : null, fn = ln < l ? L.R[ln] : null; let s = 0, t = 0; if (a1 <= a0) continue;
+      if (!O) { const more = F => { let x = 0, y = 0; while (F[x] < V[b0]) x++; y = x; while (F[y] < V[b1]) y++; return (y - x - (b1 - b0)) * 3; }; n += (a1 - a0) * (b1 - b0) * 6 + (fp && a0 === p0 ? more(fp) : 0) + (fn && a1 === p1 ? more(fn) : 0); continue; }
+      for (let a = a0; a < a1; a++) { const i = U[a] * nV, e = U[a + 1] * nV, P = fp && a === p0 ? fp : null, N = fn && a === p1 - 1 ? fn : null;
+        for (let b = b0; b < b1; b++) { const j = V[b], f = V[b + 1];
           // (i, j) (e, j) (i, f) then (i, f) (e, j) (e, f); an edge that meets a finer piece is a fan over its rows
           if (N) { while (N[t] < j) t++; for (; N[t] < f; t++) { O[n++] = i + j; O[n++] = e + N[t]; O[n++] = e + N[t + 1]; } }
           if (P) { while (P[s] < j) s++; const x = N ? e + f : e + j; for (; P[s] < f; s++) { O[n++] = x; O[n++] = i + P[s + 1]; O[n++] = i + P[s]; } if (!N) { O[n++] = e + j; O[n++] = e + f; O[n++] = i + f; } }
@@ -616,9 +631,11 @@ const PAVEMENT = (() => {
     return n;
   }
   // asked every few frames for the strip near the eye: the index composed again when a piece's grid changed (or `all`: the whole grid back)
-  function stripNearTick(L, x, y, z, ppr, whole) {
+  // (reach: STRIP-REACH's metres past the box's edge, stripReach; none: the whole width)
+  function stripNearTick(L, x, y, z, ppr, whole, reach) {
     const all = !STRIPNEAR.on || !!whole; let px = STRIPNEAR.px, ch = !L.attr && !all;
-    if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
+    if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; L.reach = Infinity; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
+    const to = STRIPNEAR.trim && reach > 0 ? reach : Infinity; if (to !== L.reach) { L.reach = to; ch = true; }
     ch = stripNearPick(L, x, y, z, ppr, px) || ch || L.whole; if (!ch) return false;
     const t0 = performance.now(); let n = stripNearIndex(L, null);
     while (n > L.cap) { px *= 1.5; stripNearPick(L, x, y, z, ppr, px); n = stripNearIndex(L, null); }
@@ -3299,7 +3316,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
