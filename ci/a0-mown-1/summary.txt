@@ -33,7 +33,7 @@ VERDICTS (n | b in a0-whole-1):
 RED ON n AND GREEN ON b (run again on both): LAWN
   LAWN again on n (alone, --jobs=1, again_LAWN_n.log): FAIL  (GATE LAWN: FAIL)
       n: FAIL 5 the lawn off: the cut ground keeps the field's tufts, the lawn plants none  (0 tufts, 0 cards)
-  LAWN again on b (alone, --jobs=1, again_LAWN_b.log): not run yet
+  LAWN again on b (alone, --jobs=1, again_LAWN_b.log): PASS
 
 FRAMECOST FAIL rows by name (text before " rose ", "  (" or " — ", numbers as #): on both 16, only n 0, only b 0
 
