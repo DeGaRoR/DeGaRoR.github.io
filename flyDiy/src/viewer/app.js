@@ -4793,7 +4793,7 @@
         // applySkinVis
         cover: data.cover || null,
         nodeBody: new Float32Array(curDef.nodes.length * 3),
-        surfaces: data.surfaces, link: makeLinkage(LINK_TAU) });
+        surfaces: data.surfaces, link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });
       if (texs.paint) m.texImg = texs.paint.image;
       return m;
     }
@@ -5131,7 +5131,7 @@
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
                         surfaces: data.surfaces,
-                        link: makeLinkage(LINK_TAU) });  // visual linkage lag (SKIN-PROC)
+                        link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });  // visual linkage lag (SKIN-PROC)
     // G266.1: THE TAIL GAP — the drawn stab (the snapshot's tailRef, in the
     // vertex frame) against the frame's stab nodes, both in the rest body
     // frame: what poseModel draws minus what the solver flies. Posted on
@@ -9816,7 +9816,7 @@
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, engNum: engNumbers(def.params.engines, def.params.nEngines || 1), engSides: engSideLevers(def.params.engines), twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -9880,7 +9880,7 @@
         const fromA = typeof aeroById === 'function' && fromId ? aeroById(fromId) : null;
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
-                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key });
+                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key, engNum: engNumbers(def.params.engines, def.params.nEngines || 1) });
         // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
         //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
         try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
@@ -19685,6 +19685,52 @@
   // Called from hud() (every 0.1 s, 10 Hz); every live mark moves by its transform alone and a text or a class is
   // written only when it changes - no layout, no new render pass. Graphics > interface > controls strip hides it.
   const CS = { el: null, E: null, k: {}, trail: [], ap: null };
+  // ENGUNITS E3: AN ENGINE'S OWN LEVER, one door for the engines menu and the levers on the screen. Read and written LIVE: the
+  // physics worker's snapshot may put another array there. A key's lever is the same lever (INP's), and above four engines,
+  // where the keys move a whole side, one engine moved by itself lets that side's lever go
+  const engN = () => (def && def.params && def.params.nEngines) || 1;
+  const engRecord = () => { if (!Array.isArray(sim.ctl.eng) || sim.ctl.eng.length !== engN()) sim.ctl.eng = Array.from({ length: engN() }, () => ({ on: 1, thr: 1 })); };
+  const engLever = i => (sim.ctl.eng && sim.ctl.eng[i]) || { on: 1, thr: 1 };
+  const engLeverSet = (i, v) => { engRecord(); sim.ctl.eng[i].thr = v;
+    const id = INP && INP.engLeverOf(i);
+    if (id && !INP.onDevice(id)) { if (INP.sideLevers()) INP.engRelease(id); else INP.setAxis(id, v); } };
+  // (model +z is PORT - G209, the wing-tip lights)
+  const engSideName = (i, pre) => { const e = (def.params.engines || [])[i], s = (e && e.side) || 0; return s < 0 ? pre + 'right' : s > 0 ? pre + 'left' : ''; };
+  // THE ENGINES' LEVERS ON THE SCREEN (the user, 15 Dec, E3: "all UI available"): on the controls strip of an aeroplane with
+  // more than one engine, a small lever an engine, from the left. The line is the lever, the fill the power it gives (the
+  // throttle times it). Dragged by the mouse or a finger as the aeroplane flies, the autopilot's too; a double click = full
+  function csEngines(E, c, put) {
+    const n = engN(), on = n > 1 && n <= 20, box = E.eng;
+    if (!box) return;
+    if (box.hidden === on) box.hidden = !on;
+    if (!on) return;
+    if (CS.engDef !== def) {
+      CS.engDef = def; for (const k in CS.k) if (/^eng[FM]/.test(k)) delete CS.k[k]; box.textContent = ''; CS.lev = [];
+      box.classList.toggle('many', n > 6);
+      for (const i of engNumbers(def.params.engines, n)) {
+        const d = document.createElement('div'), id = INP && INP.engLeverOf(i), held = !!(id && INP.onDevice(id)), num = engNumbers(def.params.engines, n)[i] + 1;
+        d.className = 'csLev' + (held ? ' held' : ''); d.dataset.eng = i;
+        d.title = 'engine ' + num + engSideName(i, ', ') + (held ? ': its lever is on your controller' : ': drag its lever; a double click puts it back to full');
+        d.innerHTML = '<div class="csBar"><b></b><i class="csMark"></i></div><span class="csLab">' + num + '</span>';
+        const bar = d.firstChild;
+        const to = e => { const r = bar.getBoundingClientRect(); engLeverSet(i, Math.max(0, Math.min(1, Math.round(50 * (r.bottom - e.clientY) / r.height) / 50))); ctlStrip(); };
+        let held1 = false;                             // (a finger a lever: two can move at once)
+        if (!held) {
+          d.onpointerdown = e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); try { d.setPointerCapture(e.pointerId); } catch (x) {} held1 = true; to(e); };
+          d.onpointermove = e => { if (held1) to(e); };
+          d.onpointerup = d.onpointercancel = () => { held1 = false; };
+          d.ondblclick = e => { e.stopPropagation(); engLeverSet(i, 1); ctlStrip(); };
+        }
+        box.appendChild(d); CS.lev.push({ i, fill: bar.children[0], mark: bar.children[1] });
+      }
+    }
+    const th = Math.max(0, Math.min(1, +c.thr || 0));
+    for (const L of CS.lev) {
+      const e = engLever(L.i), v = Math.max(0, Math.min(1, +e.thr || 0));
+      put('engF' + L.i, L.fill, 'scaleY(' + (e.on ? th * v : 0).toFixed(3) + ')');
+      put('engM' + L.i, L.mark, 'translateY(' + (-58 * v).toFixed(1) + 'px)');
+    }
+  }
   function ctlStrip() {
     const el = CS.el || (CS.el = $('ctlStrip'));
     if (!el) return;
@@ -19694,7 +19740,7 @@
     if (!on) { CS.trail.length = 0; return; }
     const E = CS.E || (CS.E = { tag: $('csTag'), trimT: $('csTrimT'), trim: $('csTrim'), dot: $('csDot'), tr: el.querySelectorAll('.csTr'),
       rud: $('csRud'), toeL: $('csToeL'), toeR: $('csToeR'), thr: $('csThr'), thrT: $('csThrT'), flap: $('csFlap'), flapT: $('csFlapT'),
-      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT') });
+      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT'), eng: $('csEng') });
     const c = sim.ctl, o = sim.out || {}, K = CS.k;
     const cl = (v, a, b) => Math.max(a, Math.min(b, +v || 0));
     const put = (key, node, v) => { if (node && K[key] !== v) { K[key] = v; node.style.transform = v; } };
@@ -19724,6 +19770,7 @@
     const th = cl(c.thr, 0, 1);
     put('thr', E.thr, 'scaleY(' + th.toFixed(3) + ')');
     txt('thrT', E.thrT, Math.round(th * 100) + ' %');
+    csEngines(E, c, put);
     const fl = cl(c.flap, 0, 1);
     put('flap', E.flap, 'scaleY(' + fl.toFixed(3) + ')');
     txt('flapT', E.flapT, fl < 0.02 ? 'UP' : fl > 0.98 ? 'FULL' : Math.round(fl * 100) + ' %');
@@ -21379,19 +21426,12 @@
     },
     engines(body) {
       if (!sim) { flNote(body, 'No aeroplane on the field yet.'); return; }
-      const n = (def && def.params && def.params.nEngines) || 1;
-      if (!sim.ctl.eng || sim.ctl.eng.length !== n)
-        sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
-      // (read and written LIVE: the physics worker's snapshot may put another array there. A key's lever is the same lever: INP's)
-      const E = i => (sim.ctl.eng && sim.ctl.eng[i]) || { on: 1, thr: 1 };
-      const lever = (i, v) => { if (!Array.isArray(sim.ctl.eng)) sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
-        if (sim.ctl.eng[i]) sim.ctl.eng[i].thr = v; if (INP && i < 4 && !INP.onDevice('eng' + (i + 1))) INP.setAxis('eng' + (i + 1), v); };
-      const sides = (def && def.params && def.params.engines) || [];
-      for (let i = 0; i < n; i++) {
-        const side = (sides[i] && sides[i].side) || 0;
-        // (model +z is PORT - G209, the wing-tip lights: these names were the other way round)
-        const name = n > 1 ? 'engine ' + (i + 1) + (side < 0 ? ' · starboard' : side > 0 ? ' · port' : '')
-                           : 'engine';
+      const n = engN(), E = engLever, lever = engLeverSet;
+      engRecord();
+      // (counted from the left: engNumbers is its own inverse, so num[k] is the engine number k is)
+      const num = engNumbers(def.params.engines, n);
+      for (const i of num) {
+        const name = n > 1 ? 'engine ' + (num[i] + 1) + engSideName(i, ' · ') : 'engine';
         const r = flRow(body, name);
         r.style.fontWeight = '600';
         // G441 (A4): the running/cut pills are gone - the KEY on the dash is the
@@ -21402,7 +21442,7 @@
                 v => lever(i, v / 100), v => v.toFixed(0) + ' %');
         // G200: a lever bound to a controller has ONE writer, and it is not
         // this slider — it goes grey and says whose it is
-        if (INP && i < 4 && INP.onDevice('eng' + (i + 1))) {
+        if (INP && INP.engLeverOf(i) && INP.onDevice(INP.engLeverOf(i))) {
           lv.classList.add('off');
           const ri = lv.querySelector('input'); if (ri) ri.disabled = true;
           lv.title = 'bound to a controller — see controls';

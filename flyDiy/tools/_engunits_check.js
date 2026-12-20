@@ -41,7 +41,9 @@ if (process.argv.includes('--worker')) {
   let out;
   try {
     const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
-    out = { h: crypto.createHash('sha1').update(JSON.stringify(r.spec)).digest('hex'), errors: r.errors || [],
+    const H = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex'), bare = JSON.parse(JSON.stringify(r.spec));
+    for (const e of bare.engines || []) delete e.mountX;                    // (h2: the spec but for E1m's one key)
+    out = { h: H(r.spec), h2: H(bare), errors: r.errors || [],
             carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null) };
   } catch (e) { out = { err: String(e.message || e).slice(0, 200) }; }
   process.stdout.write('\u0001' + JSON.stringify(out));
@@ -109,13 +111,15 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   const rows = [];
   for (const m of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
     PT.refreshUnitParts({ engOn: 1, engMount: m });
-    const U = PT.engUnitsOf({ engMount: m }), G = gen(), ks = order();
+    const U = PT.engUnitsOf({ engMount: m }), ks = order(), G = gen().filter(p => !p.rear), R = gen().filter(p => p.rear), both = U.filter(u => u.stack === 'both').length;
     const okN = G.length === U.length - 1 && G.every((p, j) => p.name === PT.unitName(U, j + 1) && PT.partByKey[p.key] === p &&
       p.parent === 'power' && !p.groups && !p.place && p.panel === 'CAGE_ENGUNIT_PANEL');
     const okAt = G.every(p => ks.indexOf(p.key) > ks.indexOf('prop') && ks.indexOf(p.key) < ks.indexOf('energy'));
     const many = PT.engineCount({ engMount: m }) > 1;
     const okE = PT.partByKey.engine.name === (many ? PT.unitName(U, 0) : eName);
-    rows.push([m, okN && okAt && okE, G.map(p => p.name).join(', ') || '-', PT.partByKey.engine.name]);
+    // (a push-pull pair's rear engine: one more part, for its cowl alone)
+    const okR = R.length === both && R.every(p => / · the rear one$/.test(p.name) && PT.partByKey[p.key] === p && !p.groups && !p.place && p.layer === 'cowl');
+    rows.push([m, okN && okAt && okE && okR, G.map(p => p.name).join(', ') || '-', PT.partByKey.engine.name]);
   }
   const bad = rows.filter(r => !r[1]);
   if (VERBOSE) for (const r of rows) console.log('     engMount ' + r[0] + ': Engine part "' + r[3] + '"; generated: ' + r[2]);
@@ -247,6 +251,19 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
                 cooling: { face: 0, scoop: 0, exit: 0, gills: 0, nacInlet: 0, headsOut: 0.1, headsAll: 0.1, units: [{ bare: 1 }, { own: { face: 0.02, exit: 0.03 } }] } };
     check(CO(E, 0).kind === 'bare' && CO(E, 1).kind !== 'bare' && CO(E, 1).inA > 0, '4c ...and cools the cowled one through its own openings', CO(E, 0).kind + ' ' + CO(E, 1).kind);
   }
+  // 7 (the rear engine of a push-pull pair, its own cowl): both engines in line on one pylon
+  const t = rows => go(Object.assign({ engMount: 7, engPylonAt: 0, cowlOn: 1 }, rows));
+  const tsame = t({}), tshort = t({ eu1r_own: 1, eu1r_fitNose: 0, eu1r_cw_cowlLen: 0.35 }), tnone = t({ eu1r_own: 1, eu1r_cowlOn: 0 }),
+        talone = t({ cowlOn: 0, eu1r_own: 1, eu1r_cowlOn: 1 }), tone = t({ engJoin: 1, eu1r_own: 1, eu1r_fitNose: 0, eu1r_cw_cowlLen: 0.35 }),
+        pods = t({ engFree: 1, engMount: 3, eu1_kind: 3, eu1_mirror: 1, eu1_stack: 2, eu1_count: 1, eu1_engNacAt: 0.45, eu1_engNacLift: 0.3, eu1_engPylonForm: 1, eu1r_own: 1, eu1r_fitNose: 0, eu1r_cw_cowlLen: 0.35 });
+  check([tsame, tshort, tnone, talone, tone].every(r => !/not drawn/.test(r.err) && r.eng === 2), '7 the pair has both its engines drawn, whatever the rear one wears', [tsame, tshort, tnone, talone, tone].map(r => r.eng + ' ' + r.err).join(' | '));
+  check(tsame.S.length === 2 && !tsame.S.some(x => x.name) && !u(tsame, 1).own, '7 one cowl for the pair: two shells, neither its own', say(tsame));
+  check(tshort.S.length === 2 && tshort.S[1].name === 'edCowlU' + PT.REAR && at(tshort, 0) === at(tsame, 0) && at(tshort, 1) !== at(tsame, 1) && !!u(tshort, 1).own && !u(tshort, 0).own,
+    '7 the rear engine in its own cowl: its shell changes, the front one\'s does not move, its openings are its own', say(tshort));
+  check(tnone.S.length === 1 && at(tnone, 0) === at(tsame, 0) && u(tnone, 1).bare === 1 && !u(tnone, 0).bare, '7 a bare rear engine behind a cowled one', say(tnone));
+  check(talone.S.length === 1 && talone.S[0].name === 'edCowlU' + PT.REAR && u(talone, 0).bare === 1 && !!u(talone, 1).own, '7 a cowled rear engine behind a bare one', say(talone));
+  check(tone.S.length === 2 && at(tone, 0) !== at(tone, 1) && tone.err === tsame.err, '7 joined in one nacelle, the rear end its own shape, no new complaint', say(tone) + ' WAS ' + tsame.err);
+  check(pods.eng === 4 && pods.S.length === 4 && pods.S.filter(x => x.name === 'edCowlU' + PT.REAR).length === 2, '7 a pair a side on the wing\'s pylons: both rear engines in the one look', pods.eng + ' ' + say(pods));
   if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
   try { fs.unlinkSync(probe); } catch (e) {}
 }
@@ -280,6 +297,25 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(PT.engUnitsOf(Q)[2].stack === 'pull', '6 a pylon pusher moved to the wing starts as the wing does, pulling', names(Q));
     PT.unitSet(Q, 2, 'kind', 'pylonBody', e2, POD); PT.unitSet(Q, 2, 'stack', 'both', e2, POD); PT.unitSet(Q, 2, 'kind', 'wing', e2, POD); const u = PT.engUnitsOf(Q)[2];
     check(u.stack === 'both' && u.at[0] * env.semi >= 1.37 + env.R, '6 a push-pull moved to the wing stands outboard of the booms', names(Q) + ' ' + u.at); }
+  // 7 the rear engine's own rows: they start from the front one's, are saved, and go where their unit goes
+  { const Q = { engOn: 1, engMount: 0, cowlOn: 1, cw_cowlLen: 0.6 }, R = PT.REAR, rk = X => Object.keys(X).filter(k => /^eu\d+r_/.test(k));
+    PT.unitAdd(Q, env, POD, 'pylonBody'); PT.unitSet(Q, 1, 'stack', 'both', env, POD); Q.eu2_cw_cowlLen = 0.81;
+    PT.unitOwn(Q, 1 + R, true);
+    check(Q.eu2r_own === 1 && Q.eu2r_cw_cowlLen === 0.81 && PT.unitP(Q, 1 + R).engMount === PT.unitP(Q, 1).engMount, '7 its own cowl starts from the front engine\'s, on the same mount', rk(Q).length + ' rows');
+    Q.eu2r_cw_cowlLen = 0.44;
+    check(PT.unitP(Q, 1 + R).cw_cowlLen === 0.44 && PT.unitP(Q, 1).cw_cowlLen === 0.81 && PT.unitP(Q, 0).cw_cowlLen === 0.6, '7 each of the three engines reads its own row');
+    PT.refreshUnitParts(Q);
+    check(PT.partByKey['engine#2r'] && PT.partByKey['engine#2r'].unit === 1 + R && PT.partByKey['engine#2r'].name === 'Engines 2-3 · the rear one' && !PT.partByKey['engine#1r'], '7 the tree has the rear engine under its name', (PT.partByKey['engine#2r'] || {}).name);
+    const G1 = require(path.join(T, '_cage_gen.js')), B = G1.cageFromSpec({ cage: JSON.parse(JSON.stringify(G1.cageToSpec(Q))) });
+    check(B.eu2r_cw_cowlLen === 0.44 && rk(B).length === rk(Q).length, '7 saved and loaded: every one of its rows, the absent ones too', rk(B).length + ' of ' + rk(Q).length);
+    const D = Object.assign({}, Q), n = PT.unitDuplicate(D, 1, env);
+    check(n === 2 && D.eu2r_cw_cowlLen === 0.44 && (PT.engUnitsOf(D)[2].stack === 'both' ? D.eu3r_cw_cowlLen === 0.44 : !rk(D).some(k => /^eu3r/.test(k))), '7 duplicated: the copy has its rear engine\'s cowl too', names(D));
+    PT.unitRemove(D, 0); check(D.eu1r_cw_cowlLen === 0.44 && D.cw_cowlLen === 0.81, '7 the engine before it removed: the rear cowl moves up with its unit', names(D));
+    PT.unitSet(Q, 1, 'stack', 'push', env, POD); check(!rk(Q).length, '7 a single engine again: no rear row left', rk(Q).join(' '));
+    PT.refreshUnitParts(Q); check(!PT.partByKey['engine#2r'], '7 ...and none in the tree');
+    const L = { engOn: 1, engMount: 7, cowlOn: 1 }; PT.unitOwn(L, R, true); PT.refreshUnitParts(L);
+    check(PT.partByKey['engine#1r'] && L.eu1r_own === 1 && PT.unitOwns(L, R), '7 the pair tile (one unit, two engines): its rear engine is in the tree');
+    PT.unitOwn(L, R, false); check(!rk(L).length, '7 "the same as the front one" leaves no key'); PT.refreshUnitParts({ engOn: 1, engMount: 0 }); }
   const G = require(path.join(T, '_cage_gen.js')), back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
   check(names(back) === names(P), '6 saved and loaded: the same engines', names(back));
   const Q2 = PT.unitP(P, 2), Q0 = PT.unitP(P, 0);
@@ -306,7 +342,9 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(!bad.test(rd('src/viewer/app.js')) && !bad.test(rd('src/core/64c_gen_aids.js')) && z.length >= 2 && z.every(([e, v]) => Math.sign(v) === sd[e].side), '6 port is +z, as the red light says: no place names side -1 port', JSON.stringify(z)); }
   // the levers reach the aeroplane without the menu opened first, and the player's menu has the page (the copy's own click, 20 Dec)
   { const A = fs.readFileSync(path.join(T, '..', 'src/viewer/app.js'), 'utf8');
-    check(/INP\.engTouched\(\) && !Array\.isArray\(sim\.ctl\.eng\)/.test(A) && /add\(\{ k: 'engines'[^\n]*FL_BUILD\.engines\(body\)/.test(A) && !/isBound\('eng'/.test(A), '6 an engine lever under a hand makes the levers; Engines is a page of the flight menu'); }
+    check(/INP\.engTouched\(\) && !Array\.isArray\(sim\.ctl\.eng\)/.test(A) && /add\(\{ k: 'engines'[^\n]*FL_BUILD\.engines\(body\)/.test(A) && !/isBound\('eng'/.test(A), '6 an engine lever under a hand makes the levers; Engines is a page of the flight menu');
+    // E3: the levers on the screen and the menu's go through one door
+    check(/csEngines\(E, c, put\)/.test(A) && /E = engLever, lever = engLeverSet/.test(A) && /id="csEng"/.test(fs.readFileSync(path.join(T, '..', 'src/viewer/body.html'), 'utf8')), '7 a lever an engine on the flight screen, the same one as the menu\'s'); }
   // the wing engine's post (nacelle node to its foot): its section in proportion to the engine in the free list, the class's own otherwise
   const post = d => { const tg = i => d.nodes[i].tag, b = d.beams.find(b => /^ENG/.test(tg(b.a)) && /^MNT[LR]$/.test(tg(b.b)) || /^MNT[LR]$/.test(tg(b.a)) && /^ENG/.test(tg(b.b))); return b ? b.A : NaN; };
   const pN = post(d1), pO = post(C.buildGen(E([{ mount: 'wing', z: 1.8 }, { mount: 'wing', z: 1.8 }])));
@@ -364,12 +402,15 @@ else {
     await Promise.all(Array.from({ length: Math.min(JOBS, jobs.length) }, async () => {
       while (next < jobs.length) { const i = next++; res[i] = await work(jobs[i].job); }
     }));
+    // E1m (20 Dec, "bolted where they are drawn"): an engine on a fuselage pylon or the rear stubs tells the frame where its
+    // mount stands, engines[].mountX. These two layouts have it, by name, and nothing else of their spec moved; no card may
+    const E1M = ['layout pylon on the fuselage', 'layout rear fuselage stubs'], e1m = [];
     const diff = [], errd = [], broke = [], carried = [];
     const FIXED = /no fin to stand on|no wing to sit on|the over-the-wing mount needs|not drawn/;
     for (let i = 0; i < all.length; i++) {
       const c = all[i], A = res[2 * i], B = res[2 * i + 1];
-      if (A.err || B.err) { broke.push(c.label + ': ' + (A.err || B.err)); continue; }
-      if (A.h !== B.h) diff.push(c.label);
+      if (A.err || B.err) { broke.push(c.label + (A.err ? ' (THIS TREE): ' : ' (only with the base\'s layers): ') + (A.err || B.err)); continue; }
+      if (A.h !== B.h) { if (E1M.includes(c.label) && A.h2 === B.h2) e1m.push(c.label); else diff.push(c.label); }
       if (A.carried) carried.push(c.label);
       const ea = A.errors.join('\n'), eb = B.errors.join('\n');
       if (ea !== eb && !(A.errors.filter(e => !FIXED.test(e)).join('\n') === B.errors.filter(e => !FIXED.test(e)).join('\n'))) errd.push(c.label);
@@ -377,8 +418,9 @@ else {
     }
     const n = cards.length + LAYOUTS.length;
     check(!broke.length, '5 every card and layout loads through the game\'s chain, both sides', broke.slice(0, 3).join(' | '));
-    check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - broke.length) + ' of ' + n +
+    check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - e1m.length - broke.length) + ' of ' + n +
       ' (' + cards.length + ' official planes + ' + LAYOUTS.length + ' engine layouts), ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s', diff.slice(0, 6).join(', '));
+    check(E1M.every(l => e1m.includes(l)), '5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else', 'found: ' + (e1m.join(', ') || 'none'));
     check(!errd.length, '5 the join\'s errors are the base\'s, but for the lost-engine reasons E0 fixed', errd.slice(0, 4).join(', '));
     check(!carried.length, '5 no card\'s spec carries a cage engUnits', carried.join(', '));
   }

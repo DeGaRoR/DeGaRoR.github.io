@@ -653,7 +653,7 @@ function editorInit(api) {
   // until the units get their own (E1); a section says where its rows are meanwhile.
   window.CAGE_ENGUNIT_PANEL = {
     panel(p) {
-      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], i = p ? p.unit || 0 : -1, u = units[i];
+      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], i = p ? p.unit || 0 : -1, rear = !!(p && p.rear), u = units[rear ? PT.unitBase(i) : i];
       if (!u) return null;
       const KIND = { nose: 'nose', back: 'back (the aft bulkhead)', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
                      wing: 'wing', fin: 'fin' };
@@ -673,7 +673,8 @@ function editorInit(api) {
       const MIR = { 0: 'simple', 1: 'mirror (one each side)' }, STK = { pull: 'puller', push: 'pusher', both: 'both (push-pull, in line)' };
       const per = Math.max(1, Math.round(+u.count || 1));
       const one = PT.partByKey.engine ? PT.partByKey.engine.name.split(' · ')[0] : 'Engine 1';
-      const S = [
+      // (a push-pull pair's rear engine: what it wears is all that can be its own)
+      const S = rear ? [['what the rear ' + (PT.unitEngines(u) > 2 ? 'engines wear' : 'engine wears'), null]] : [
         ['mounting point', pickOf('edUnitKind', kinds(), u.kind,
           v => edit(() => PT.unitSet(P, i, 'kind', v, E(), pod), i))],
         ['simple or mirror', mir.length > 1 ? pickOf('edUnitMirror', [['0', MIR[0]], ['1', MIR[1]]], u.mirror ? '1' : '0', v => edit(() => PT.unitSet(P, i, 'mirror', v === '1', E(), pod), i)) : MIR[u.mirror ? 1 : 0]],
@@ -690,7 +691,7 @@ function editorInit(api) {
       document.querySelectorAll('.edUnitPanel[data-unit="' + i + '"]').forEach(e => e.remove());   // (the one drawn before, parked: never shown again)
       S.forEach(([h, v], n) => {
         const hd = document.createElement('div'); hd.className = 'edUnitH';
-        hd.textContent = (n + 1) + ' · ' + h;
+        hd.textContent = (rear ? '' : (n + 1) + ' · ') + h;
         hd.style.cssText = 'opacity:.6;font-size:.85em;margin:.6em 0 .15em;text-transform:lowercase';
         const vl = document.createElement('div'); vl.className = 'edUnitV';
         if (v && v.nodeType) vl.appendChild(v);
@@ -700,9 +701,9 @@ function editorInit(api) {
           // ENGUNITS E1: ITS OWN COWL, OR ENGINE 1'S. "Its own" starts from the cowl it wears now (PT.unitOwn), then every
           // cowl row below is this engine's; back to the same drops them. Engine 1 bare: the same is none, its own starts with
           // the cowl on (the rows Engine 1's would have)
-          const own = PT.unitOwns(P, p.unit), off = !+P.cowlOn;
+          const own = PT.unitOwns(P, p.unit), off = !+(rear ? PT.unitP(P, PT.unitBase(i)) : P).cowlOn, as = rear ? 'the front one' : one;
           const pick = document.createElement('select'); pick.id = 'edUnitOwn'; pick.style.width = '100%';
-          [['0', off ? 'no cowl, as ' + one : 'the same cowl as ' + one], ['1', 'its own cowl']].forEach(([val, t]) => {
+          [['0', off ? 'no cowl, as ' + as : 'the same cowl as ' + as], ['1', 'its own cowl']].forEach(([val, t]) => {
             const o = document.createElement('option'); o.value = val; o.textContent = t; pick.appendChild(o); });
           pick.value = own ? '1' : '0';
           pick.onchange = () => { touched = true; PT.unitOwn(P, p.unit, pick.value === '1');
@@ -724,6 +725,7 @@ function editorInit(api) {
         }
         box.append(hd, vl);
       });
+      if (rear) return box;
       // ADD / DUPLICATE / REMOVE (the user: "Add engine" appends a unit with default rows; Remove and Duplicate act on the
       // selected one). What could not be done is said under them
       const row = document.createElement('div'); row.className = 'edUnitAct'; row.style.cssText = 'display:flex;gap:.4em;margin-top:1em;flex-wrap:wrap';
@@ -750,7 +752,7 @@ function editorInit(api) {
     const sig = PT.refreshUnitParts(CU.P);
     if (!sig || !(PT.engineCount(CU.P) > 1)) return '';
     // ENGUNITS E1: ...and the look of the unit on screen, its own or Engine 1's, and what it wears
-    const p = PT.partByKey[sel], P = CU.P, u = p && p.unit ? PT.engUnitsOf(P)[p.unit] : null;
+    const p = PT.partByKey[sel], P = CU.P, u = p && p.unit ? PT.engUnitsOf(P)[PT.unitBase(p.unit)] : null;
     return sig + (u ? '|' + [PT.unitOwns(P, p.unit) ? 1 : 0, +P.cowlOn ? 1 : 0, PT.wearKind(PT.unitP(P, p.unit), u)].join() : '');
   };
   const unitSync = () => {                 // true = the panel was drawn again (and the caller is done)
@@ -948,7 +950,7 @@ function editorInit(api) {
         // ENGUNITS E1: an engine unit with its own cowl, selected by itself, shows the cowl part's rows under its
         // sections - the same widgets, scoped to the unit (_cage_ui.js setUnit)
         // (ENGUNITS E2: its tuning rows first - the user's seventh section - then the look's)
-        if (p.unit && !many) emitPart(PT.unitTuning(p));
+        if (p.unit && !many && !p.rear) emitPart(PT.unitTuning(p));
         if (p.unit && !many && CU.unit === p.unit) emitPart(PT.unitPart(p));
         continue;
       }
@@ -3382,11 +3384,11 @@ function editorInit(api) {
   // Wings assembly carries the wing's own rows since 'Wing panels' merged
   // into it; without this an unnamed wing mesh would land on the struts)
   // ENGUNITS E1: a further engine's own meshes answer to ITS part: 'edEng#k' is the k-th drawn engine (CAGE_ENG.units[k].list,
-  // the unit it is), 'edCowlU<i>' the cowl unit i has for itself. null = Engine 1's, or the aeroplane's shared ones
+  // the unit it is), 'edCowlU<i>' the cowl unit i (i + REAR: a pair's rear engine) has for itself. null = Engine 1's, or the aeroplane's shared ones
   const unitPartOf = name => {
     const m = /^ed(?:Eng#|(CowlU))(\d+)$/.exec(name || ''), E = window.CAGE_ENG;
     const i = !m ? 0 : m[1] ? +m[2] : ((E && E.units && E.units[+m[2]]) || {}).list || 0;
-    return i > 0 && PT.partByKey['engine#' + (i + 1)] ? 'engine#' + (i + 1) : null;
+    return i > 0 && PT.partByKey[PT.unitPartKey(i)] ? PT.unitPartKey(i) : null;
   };
   const layerDefault = key => {
     for (const p of PT.CAGE_PARTS)

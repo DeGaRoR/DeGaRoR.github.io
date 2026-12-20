@@ -1118,6 +1118,9 @@ const GATES = [
   { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
   // ENGUNITS E1m: every leg of an engine mount the garage draws ends on the structure the flown frame hangs that engine on
   { id: 'MOUNTMATCH', file: '_mountmatch_check.js', tier: 'core', wall: 600 },
+  // ENGUNITS E3: the cockpit's levers and dials, the lever keys and the engine voices for any number of engines; up to four = the
+  // base's to the bit (the tandem's second lever apart)
+  { id: 'ENGN', file: '_engn_check.js', tier: 'core', wall: 900 },
   // THE SHOULDER (G325): the sill trim closed on every configuration
   { id: 'SHOULDER', file: '_shoulder_check.js', tier: 'core' },
   // THE MACRO ROWS (NEW-AIRCRAFT): the birth flow's declaration — every
