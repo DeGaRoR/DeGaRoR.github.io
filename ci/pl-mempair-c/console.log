@@ -67,3 +67,4 @@ b shed MB {"texture":213,"target":191,"buffer":43} all 447 trials {"tex":{"swapp
 [16:51:53] mem_pair_b: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
 [16:51:56] mem_pair_b: Go pressed (2 of 8), the cover up 124 s so far
 [16:52:08] mem_pair_b: fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+[16:52:55] mem_pair_b: flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
