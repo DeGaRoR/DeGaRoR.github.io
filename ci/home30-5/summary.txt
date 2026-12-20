@@ -3,6 +3,8 @@ WORKER-4, for A0 Integration. Ref ab551832002467221bf51c06ce893311a2520d59 (clau
 Lines from flyDiy/ (run_gates.js as sent): 2 = 25 gates --jobs=2, 2b = STRIPWORKER and PAVEXACT alone (--jobs=1; a child of each was killed for memory in home30-4), 3 = FRAMECOST alone. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word; no GATE line = NO VERDICT with the reason. Commands: meta.txt.
 NOTE: a first start at 13:19Z (build exit 0, then 2 min of line 2 with 0 of 25 gates done) was stopped by WORKER-4 at ~13:23Z so that a0-grow-1 (an a0- job, asked for before home30-5) could run alone; its logs are kept as stopped1_line1.log, stopped1_line2.log, stopped1_runs.txt and give no verdict; everything below is the second start
 NOTE: a memory kill (cgroup OOM) at ~13:48:07Z during line 2: the kernel killed node pid 19368 (anon-rss 6.9 GB) while STRIPINC (pid 19354, 6.9 GB) and PATCHWORKER ran side by side (--jobs=2); STRIPINC's process lived on, so the killed one is most likely PATCHWORKER's or one of its children; read that gate's verdict with this in mind
+base rows: taken from claude/ci-results-rg-rockgrid-1 (722cd2a9bcde661bd054d0081d775545d5cb9bd2, WORKER-5; its meta.txt names c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805) for: FRAMECOST FRAMECOST FRAMECOST
+NOTE: base rows from rg-rockgrid-1: only its b3_framecost.log is a run on c2410f7ff (its first line, git rev-parse HEAD, prints c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805; WORKER-5 ran build.js on it first, uncommitted, and ran FRAMECOST with --jobs=2, one job, so nothing beside it). Its m2_base_framecost.log is a run on 3a90d3e17 (its own 'base', not this job's) and its run.log holds both: WORKER-4 renamed those two notbase_rg-rockgrid-1_*.log (kept as data, not used for the base). The driver had picked all three because the job's meta.txt names c2410f7ff; the base FRAMECOST is b3's alone
 
 ONE ROW PER GATE (home30-5 | base, where the base ran):
   SMALLFAR       PASS
@@ -49,7 +51,7 @@ ONE ROW PER GATE (home30-5 | base, where the base ran):
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
   STRIPWORKER    PASS
   PAVEXACT       PASS
-  FRAMECOST      FAIL  (GATE FRAMECOST: FAIL (16))   | base: -
+  FRAMECOST      FAIL  (GATE FRAMECOST: FAIL (16))   | base: FAIL
       FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 688368
       FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
       FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
@@ -71,7 +73,7 @@ THE BASE (c2410f7ff), the gates red in 2 or 3: its rows, and the FAIL rows of ho
   PATCHWORKER: not run on the base yet
   SHADOWSKY: not run on the base yet
   TERRAINMATCH: not run on the base yet
-  FRAMECOST: not run on the base yet
-  rows: on both 0 / home30-5 only (the base does not have them) 0 / base only 0
+  FRAMECOST: home30-5 FAIL, base FAIL (GATE FRAMECOST: FAIL (16)); rows on both 16
+  rows: on both 16 / home30-5 only (the base does not have them) 0 / base only 0
 
 FRAMECOST, EVERY COUNTER: framecost_counters.txt (1792 rows: views per frame, boot steps, draws by family)

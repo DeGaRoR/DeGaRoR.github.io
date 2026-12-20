@@ -1,0 +1,2 @@
+===== 2026-12-20T14:37:38Z START (flyDiy/ of c2410f7ff) node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,TERRAINMATCH,SHADOWSKY
+[run_gates] 0/3 jobs done · running PATCHWORKER 30 s, TERRAINMATCH 30 s
