@@ -382,3 +382,29 @@ ok   0 the run ended well  (8 beats)
 14 checks, 0 failed
 GATE TUTORWALK: PASS
 [run_gates] 13/14 jobs done · running WEARPRICE 17 s
+[run_gates] 13/14 jobs done · running WEARPRICE 47 s
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 53 s
+GATE HEADING: PASS
+
+──────── summary ────────
+NACELLE   PASS    83.7 s
+DMGNOSEOVER PASS    82.3 s
+MATLIB    PASS    50.9 s
+PANELGEAR PASS    59.1 s
+BUGBATCH  PASS    53.5 s
+GEOPARITY PASS    42.7 s
+HONESTY   PASS    69.6 s
+ROUGHWHEEL PASS    73.5 s
+MUDLADDER PASS    40.6 s
+IMPHOLD   PASS     0.0 s
+HYDROTRIM PASS   103.5 s
+TUTORWALK PASS    38.7 s
+WEARPRICE PASS    54.7 s
+HEADING   PASS    53.1 s
+total            805.9 s
+wall             427.8 s  (jobs 2)
+
+BATTERY: PASS
