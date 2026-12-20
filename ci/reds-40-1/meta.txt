@@ -1,7 +1,7 @@
 job: reds-40-1
 sha: 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 
 [l0_build]
 start 2026-12-19T23:34:55Z
@@ -32,6 +32,11 @@ end 2026-12-20T00:41:28Z rc=0
 start 2026-12-20T00:41:30Z
 cmd: cd flyDiy && s=$(date +%s); node tools/_rwytrees_check.js --shard=2/5; e=$?; echo "shard 2/5 exit $e, $(( $(date +%s) - s )) s"
 end 2026-12-20T00:45:33Z rc=0
+
+[l3_rwytrees_shard3]
+start 2026-12-20T00:45:35Z
+cmd: cd flyDiy && s=$(date +%s); node tools/_rwytrees_check.js --shard=3/5; e=$?; echo "shard 3/5 exit $e, $(( $(date +%s) - s )) s"
+end 2026-12-20T00:48:10Z rc=0
 
 [build]
 build: build dd925428af09 (start 2026-12-19T23:34:55Z, end 2026-12-19T23:34:58Z rc=0); not committed.
