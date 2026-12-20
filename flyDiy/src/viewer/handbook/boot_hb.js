@@ -18,6 +18,9 @@
 //     important, but in a single line") - handbook.css hides #bootWhy, #bootTick, the shaders' block and the card.
 // The pictures are media/handbook/<name>.webp (the pages name them bare): the shown chapter's, loaded and decoded before
 // it shows (prepare), and the next one's behind it. A changed picture takes a NEW NAME (sw.js keeps media/ by name). Not on the settings screen (a few seconds, the pictures of the scene stay).
+// HANDBOOK-4 (the user, 20 Dec: "an option for not showing the tutorial, that would be remembered during the loading screens. In this
+// case, we go back to the backgrounds"): 'hide lessons' by the picker, 'show lessons' in its place afterwards, and the same choice on the
+// graphics menu's Interface page; kept in flydiy.hb.off. Hidden, the loading screen is the one without the handbook, its full progress too.
 // Off with ?handbook=0 (and in GATE UISMOKE's vm, which has no #bootHb).
 (function () {
   'use strict';
@@ -29,14 +32,16 @@
   let off = false; try { off = /[?&]handbook=0\b/.test(W.location.search); } catch (e) {}
   if (!B || !B.hasUI || !K || !host || !boot || !PAGES.length || off) return;
 
-  const BASE = 'media/handbook/', SKEY = 'flydiy.hb.seen', MIN_MS = 8000;
+  const BASE = 'media/handbook/', SKEY = 'flydiy.hb.seen', OKEY = 'flydiy.hb.off', MIN_MS = 8000;
   const now = () => ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now());
   let store = null; try { store = W.localStorage; } catch (e) {}
   const seenList = () => { try { const v = JSON.parse((store && store.getItem(SKEY)) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const markSeen = id => { const s = seenList(); if (s.indexOf(id) < 0) { s.push(id); try { if (store) store.setItem(SKEY, JSON.stringify(s)); } catch (e) {} } };
 
   host.innerHTML = '<div class="bootHbPage"></div><div id="bootHbPick"><button type="button" class="hbPrev" aria-label="previous chapter">&#8249;</button>' +
-    '<span class="hbWhich"><span class="hbTopic"></span><span class="hbN"></span></span><button type="button" class="hbNext" aria-label="next chapter">&#8250;</button></div>';
+    '<span class="hbWhich"><span class="hbTopic"></span><span class="hbN"></span></span><button type="button" class="hbNext" aria-label="next chapter">&#8250;</button><button type="button" class="hbHide">hide lessons</button></div>';
+  const back = doc.createElement('button'); back.type = 'button'; back.id = 'bootHbShow'; back.textContent = 'show lessons'; back.hidden = true; host.after(back);
+  let hid = false; try { hid = !!store && store.getItem(OKEY) === '1'; } catch (e) {}
   let pageEl = host.firstElementChild; const topic = host.querySelector('.hbTopic'), count = host.querySelector('.hbN');
   let cur = -1, shownAt = 0, manual = false;
 
@@ -126,10 +131,21 @@
   host.querySelector('.hbNext').addEventListener('click', () => step(1));
 
   // the chapter made ready under the last screen, if there is one
-  const deal = () => open(next && !next.dead ? next.i : pick(), false);
-  B.onShow = set => { if (set === 'settings') close(); else deal(); };
-  B.onHide = () => close();
-  B.hb = { open, close, prepare, pages: PAGES, current: () => (host.hidden || cur < 0 ? null : PAGES[cur].id) };
+  const deal = () => { back.hidden = !hid; if (hid) close(); else open(next && !next.dead ? next.i : pick(), false); };
+  let screen = null;   // the set on screen: null = none up
+  B.onShow = set => { screen = set || 'boot'; if (set === 'settings') { close(); back.hidden = true; } else deal(); };
+  B.onHide = () => { screen = null; back.hidden = true; close(); };
+  // the one door of the choice: the two buttons and the menu's row (gfx_settings 'lessons') both end here
+  function setOff(v, fromMenu) {
+    v = !!v; if (v === hid) return hid;
+    hid = v; try { if (store) { if (v) store.setItem(OKEY, '1'); else store.removeItem(OKEY); } } catch (e) {}
+    if (screen && screen !== 'settings') deal();
+    if (!fromMenu && W.GFX && W.GFX.set) { try { W.GFX.set('lessons', v ? 'off' : 'on'); } catch (e) {} }
+    return hid;
+  }
+  host.querySelector('.hbHide').addEventListener('click', () => setOff(true));
+  back.addEventListener('click', () => setOff(false));
+  B.hb = { setOff, off: () => hid, open, close, prepare, pages: PAGES, current: () => (host.hidden || cur < 0 ? null : PAGES[cur].id) };
   // the page's first screen is up already (boot.js dealt it as it ran)
-  if (!boot.hidden && !boot.classList.contains('gone')) deal();
+  if (!boot.hidden && !boot.classList.contains('gone')) { screen = 'boot'; deal(); }
 })();
