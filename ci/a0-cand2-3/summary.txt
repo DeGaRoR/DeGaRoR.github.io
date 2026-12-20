@@ -16,6 +16,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L7 exit 1 (19:35:15)
 ##### L8 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT (19:35:19)
 ##### L8 exit 1 (19:56:31)
+##### L9 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY (19:56:35)
+##### L9 exit 0 (20:02:57)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -102,10 +104,10 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   AUDIO            | PASS
   OBSTACLE         | FAIL
   PILOTACT         | PASS
-  TRAILER          | -
-  WIPLINE          | -
-  DMGCOMPOSITE     | -
-  MUDFLY           | -
+  TRAILER          | PASS
+  WIPLINE          | PASS
+  DMGCOMPOSITE     | PASS
+  MUDFLY           | PASS
   SPLAT            | -
   GARAGEVIEW       | -
   CARDS            | -
