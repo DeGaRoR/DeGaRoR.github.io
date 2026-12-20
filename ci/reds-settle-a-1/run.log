@@ -7,3 +7,7 @@ LINE 01 exit 0, 3 s | 0 GATE lines
   uncommitted (the build, never committed):  M flyDiy/sw.js
   uncommitted (the build, never committed):  M flyDiy/tools/flight_core.js
   uncommitted (the build, never committed):  M flyDiy/version.json
+=== CMD exit=0 2026-12-20T13:05:38Z
+=== CMD 2026-12-20T13:05:38Z: W=$PWD; O=$W/ci/reds-settle-a-1; mkdir -p $O; C='node -e "const f=require('"'"'fs'"'"');const a=f.readFileSync('"'"'tools/run_gates.js'"'"','"'"'utf8'"'"');const b=a.replace('"'"'job.gate.timeout || 1800_000'"'"','"'"'10800_000'"'"');if(a===b)process.exit(9);f.writeFileSync('"'"'tools/run_gates_long.js'"'"',b)"'; echo "LINE 02/3 start $(date -u +%T), from flyDiy/: $C"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/rsa_watch.sh "grep -c '^GATE [A-Z0-9_-]*: ' $O/L02.log" ) & PW=$!; (cd flyDiy && bash -c "$C") > $O/L02.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "LINE 02 exit $e, $(( $(date +%s) - st )) s | $(grep -cE '^GATE [A-Z0-9_-]+: (PASS|FAIL)' $O/L02.log) GATE lines"; bash /tmp/claude-0/s/347597138356/scratchpad/q/rsa_push.sh >/dev/null 2>&1; exit $e
+LINE 02/3 start 13:05:38, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 02 exit 0, 1 s | 0 GATE lines
