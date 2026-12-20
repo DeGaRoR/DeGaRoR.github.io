@@ -40,6 +40,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L19 exit 1 (23:00:21)
 ##### L20 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES (23:00:26)
 ##### L20 exit 1 (23:23:23)
+##### L21 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX (23:23:28)
+##### L21 exit 1 (23:33:44)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -161,7 +163,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   SKISEL           | PASS
   ROUNDTRIP        | FAIL (5)
   SIMWORKER-EDGES  | FAIL (2)
-  PILOTMATRIX      | -
+  PILOTMATRIX      | FAIL (6 regressed)
   INSTANT          | -
   OPENORDER        | -
   DMGDETERMINISM   | -
@@ -202,5 +204,10 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 --- SIMWORKER-EDGES: FAIL (2)
     FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
     FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+--- PILOTMATRIX: FAIL (6 regressed)
+    X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+    X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+    X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 25.1
+    X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
 
 OOM kills since the container restart: 0
