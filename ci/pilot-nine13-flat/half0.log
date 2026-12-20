@@ -69,3 +69,24 @@ END STOPPED t 247 along 556 across -0.2 V 0.0 vy 0.0 agl 1 hdg 205 pitch 9
 LEG   ok   w9 > w9                237 s | dep: turned 0 deg, roll 109.1 m in, lift-off 51.5 m | final 901.4 m / 155.5 m, clear 36.5 m (ground) | td sink 0.61 m/s, 16.4 m/s, run 114 m, off -0.4 m | fuel 89.6 L
 LANDING {"run":114,"sink":0.61,"V":16.4,"offCentre":-0.4,"pastAim":118,"k":1,"three":false,"onStrip":true,"tdIn":442,"stopLeft":1009} stopped along 556 of 1566 | no stand: stops on the strip
 RESULT carbon w9 g OK | - | t 247 | sink 0.61 off -0.4 run 114 | breaks 0 yields 0
+=== carbon w7 g
+DAY {"kts":1,"dirDeg":131,"gust":0,"refH":10} mass 562.1 stand false mode undefined
+PHASE ROLL t 0 along 871 across -0.0 V 0.0 vy -0.1 agl 1 hdg 348 pitch 10
+PHASE LIFTOFF t 7 along 814 across 1.1 V 18.3 vy 0.1 agl 2 hdg 349 pitch 5
+PHASE CLIMB t 12 along 695 across 2.5 V 25.3 vy 6.9 agl 17 hdg 349 pitch 12
+SAID t 12 along 695 across 2.5 V 25.3 vy 6.9 agl 17 hdg 349 pitch 12 | vx-climb: ground ahead above the aeroplane — climbing at Vx 23.1 m/s until clear
+PHASE CROSSWIND t 34 along 141 across -0.0 V 25.4 vy 7.9 agl 185 hdg 348 pitch 15
+PHASE DOWNWIND t 65 along -92 across -709.0 V 26.6 vy 0.0 agl 342 hdg 66 pitch 0
+PHASE BASE t 100 along -864 across -889.1 V 25.5 vy -2.6 agl 262 hdg 347 pitch -6
+PHASE FINAL t 135 along -1032 across -146.5 V 23.7 vy -2.4 agl 170 hdg 258 pitch -6
+PHASE FLARE t 194 along 112 across 0.0 V 20.7 vy -2.1 agl 8 hdg 168 pitch -7
+PHASE ROLLOUT t 205 along 302 across -0.3 V 17.1 vy -0.7 agl 1 hdg 168 pitch 2
+PHASE STOPPED t 220 along 416 across 0.2 V 0.4 vy -0.0 agl 1 hdg 168 pitch 10
+AFTER stop at 0.4 m/s: went on 0.0 m in 10 s, still 0.0 m/s, along 416 across 0.2 breaks +0
+LEAST take-off/circuit 216.4 t 39 along -1 across -35.9 V 27.6 vy 5.9 agl 218 hdg 22 pitch 10 over ground CROSSWIND
+LEAST base/final 18.5 t 189 along -2 across -0.3 V 20.7 vy -2.1 agl 20 hdg 168 pitch -7 over ground FINAL
+END STOPPED t 230 along 416 across 0.2 V 0.0 vy 0.0 agl 1 hdg 168 pitch 10
+LEG   ok   w7 > w7                220 s | dep: turned 0 deg, roll 149.1 m in, lift-off 56.5 m | final 1038.5 m / 170 m, clear 20.8 m (ground) | td sink 0.62 m/s, 16.5 m/s, run 114 m, off -0.3 m | fuel 89.7 L
+LANDING {"run":114,"sink":0.62,"V":16.5,"offCentre":-0.3,"pastAim":115,"k":1,"three":false,"onStrip":true,"tdIn":302,"stopLeft":604} stopped along 416 of 1020 | no stand: stops on the strip
+RESULT carbon w7 g OK | - | t 230 | sink 0.62 off -0.3 run 114 | breaks 0 yields 0
+##### half 0/2 exit 0 (02:14:32)
