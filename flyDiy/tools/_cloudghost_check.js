@@ -30,6 +30,11 @@ yes(/vec3 dW = normalize\(mat3\(uCamMat\) \* dvP\); float dm = rpW1\(rpDepth\(dW
 // FOG-DISC, FOG-UNDER (the user's eye, 19 Dec 2026: the circle, the trees' outlines, the strip of a fast turn): the two rows above say rpW1 now, the same reads with the distance brought to this frame's axis
 yes(/float a = \(uPrevD \* vec4\(d, 0\.0\)\)\.w, b = \(uPrevD \* vec4\(uRP\.yzw, 1\.0\)\)\.w;/.test(cj), 'rpW1: last frame\'s axis distance brought to this frame\'s eye and axis');
 yes(/depthFunc: THREE\.GreaterDepth/.test(cj), 'the second quad draws exactly where the depth test refused the first');
+// FOG-OVER, FOG-IN (the user's eye, 19 and 20 Dec 2026: the light line over the treetops at dawn; the rims of the trees from inside a cloud)
+yes(/overMesh\.name = 'cloudOver'; compMesh\.add\(overMesh\)/.test(cj) && /overMesh\.visible = S\.depthSel > 3\.5/.test(cj) && /S\.depthSel = 4;/.test(cj), 'the third quad (the sky\'s cloud beside a crown) stands, and is on by default');
+yes(/gl_Position = vec4\(position\.xy, uDZ\.x > 0\.5 \? 1e-7 : 0\.99998, 1\.0\)/.test(cj) && /vertexShader: OVER_VERT, fragmentShader: COMP_FRAG\('OVER'\), depthTest: true/.test(cj), 'it stands just short of the far plane and is depth-tested: the sky\'s samples alone');
+yes(/float W = dzW1\(uDZ\.x > 0\.5 \? 0\.0 : 1\.0\);\s*c = best >= 0\.0 \? u4 : kSel < 0\.0009 \* W \? c :/.test(cj) && /float kSky = 0\.0009 \* dzW1\(/.test(cj), 'the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)');
+yes(/clamp\(dm \/ W, 0\.0, 1\.0\)\)\) \/ max\(c\.a, 1e-3\)\); \}/.test(cj), 'a rim against the sky with no nearer neighbour gets the sky\'s mist by its own distance, never bare');
 yes(/if \(k\.x > 2\.0 \* kc \|\| k\.x < 0\.5 \* kc\) continue;/.test(cj), 'the history\'s bounds come from this surface\'s texels alone (the white line at the old screen\'s edge)');
 yes((cj.match(/\$\{RP_GLSL\}/g) || []).length === 2, 'RP_GLSL in the march and the composite');
 yes(/uni\.uRP = uRP; uni\.uPrevD = uPrevD;/.test(cj) && /uCamMat: U\.uCamMat, uRP: uRP, uPrevD: uPrevD \}/.test(cj), 'the march and the composite share the uniforms');

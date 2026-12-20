@@ -57,7 +57,7 @@ var CLOUDS = (function () {
               erodeK: 1, covGain: 1, calCover: 1, ambDepth: 0.12 };
   const NB = 128, ND = 64;                 // the base and detail noise sides (the shadow tile's side is ATMO.AP.TILE)
   let renderer = null, ready = false, noiseRT = null, detailRT = null, bakeAt = 0, bakeMat = null, fsScene = null, fsCam = null, quad = null;
-  let map = null, mapKey = '', weatherTex = null, rt = null, rtPool = null, rtW = 0, rtH = 0, marchMat = null, compMat = null, compMesh = null, underMat = null, underMesh = null, frame = 0;
+  let map = null, mapKey = '', weatherTex = null, rt = null, rtPool = null, rtW = 0, rtH = 0, marchMat = null, compMat = null, compMesh = null, underMat = null, underMesh = null, overMat = null, overMesh = null, frame = 0;
   let maps = [], lays = [];                // the decks (A6): one weather map and one layer per deck; map / lay stay the first's
   let shadowRT = null, shadowMat = null, shadowDirty = true, shadowDrift = [1e9, 1e9], shadowBaked = false;   // G1353: a tile exists (the shadows hold through a re-bake)
   let lay = null, dayRef = null, lastCover = 0, stats = { ms: 0, gpuMs: 0, shadowMs: 0, slicesBaked: 0, cover: 0 };
@@ -176,6 +176,8 @@ var CLOUDS = (function () {
 
   // ---- the march --------------------------------------------------------------
   const QUAD_VERT = `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+  // FOG-OVER: just short of the far plane (dzSky's own line): reversed z has 0 there, the log depth 1 (clip z -1..1)
+  const OVER_VERT = `uniform vec3 uDZ; varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, uDZ.x > 0.5 ? 1e-7 : 0.99998, 1.0); }`;
   // FOREST-MIST A (prototype, ?fmist=a; futureDesigns/FOREST-MIST-STUDY-2026-11.md): the pockets in the forest marched
   // FIRST, ahead of the decks (they lie under all of them), on steps that lengthen with distance, to the march's reach
   // or the scene, lit by this pass's own sun and sky with a two-tap shadow toward the key. The density is the veil's
@@ -611,10 +613,18 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // in the pass, no second resolve (the 7 ms of G425 was a draw into the target AFTER its resolve).
   // FOG-UNDER (the user, 19 Dec: the mist "lagging behind the trees swaying ... still a marked outline", bare strips at the screen's edge on a fast
   // turn): the mist's distance is last frame's, so a sample that has something NEARER now (a leaf that swayed in, a crown past a ridge, the strip
-  // a turn brings in) rejects it and stood bare. COMP_FRAG(true) is a second quad with the OPPOSITE depth test at the very same depth: each sample
+  // a turn brings in) rejects it and stood bare. COMP_FRAG('UNDER') is a second quad with the OPPOSITE depth test at the very same depth: each sample
   // gets exactly one of the two. It lays the mist a nearer neighbour has: the 3x3's, else a wider ring's; in the strip the nearest texel that was
   // on the screen; with none, this pixel's forest mist alone (a cloud far behind is never laid on a leaf)
-  const COMP_FRAG = under => `${under ? '#define UNDER 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM, uKSel; uniform mat4 uInvProj, uCamMat;
+  // FOG-IN (the user, 20 Dec, from inside a cloud: "tree rims still visible in places"): the ground beyond HALF the far plane was taken for the sky and its
+  // crowns' rims stood bare; from inside a cloud the far plane is 3 km, so that was a whole hillside. The sky starts at 0.9 of it now, as FOG-OVER has it,
+  // and a rim against the sky with no nearer neighbour gets the sky's mist by its own distance (6400 bright dots in the user's view -> 0)
+  // FOG-OVER (the user, 19 Dec, at dawn: "a light line" along every treetop): at a crown's rim the pixel's mist is the crown's, thin, and the samples
+  // of the pixel that see the SKY got that too: the cloud that covers the sky beside them was missing, and the bright dawn behind it stood bare. A
+  // third quad just short of the far plane (its own flat depth, no gl_FragDepth: the ground is refused before the shader runs): the sky samples of a
+  // pixel whose mist is the ground's get the cloud of the nearest texel that saw the sky, less what the first quad laid. In the open sky (the five
+  // keys all the sky's) it ends after five reads
+  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM, uKSel; uniform mat4 uInvProj, uCamMat;
     ${DZ_GLSL}
     ${RP_GLSL}
     float dist(float dz) { return dzW1(dz); }
@@ -628,6 +638,10 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       // (the dots). A pixel off the screen last frame (sky, the strip a turn brings in) took a crown's key: its whole-marched mist
       // passed in front of the crown (the line). The key is now the one of the texel the colour leans on most (kSel below)
       float kSel = texture2D(uKeyTex, vUv).r;
+      #ifdef OVER
+      float kSky = 0.0009 * dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
+      { float k0 = kSel; for (int i = 0; i < 4; i++) k0 = min(k0, texture2D(uKeyTex, vUv + vec2(i < 2 ? -1.0 : 1.0, i == 0 || i == 2 ? -1.0 : 1.0) * uTexel).r); if (k0 > kSky) discard; }
+      #endif
       vec4 c;
       if (uUp < 0.5) { c = texture2D(uCloudTex, vUv); if (uPM > 0.5) c.rgb /= max(c.a, 1e-4); }
       else {
@@ -665,10 +679,24 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
             for (int n = 0; n < 2; n++) { if (best >= 0.0) break; float R = n == 0 ? 3.0 : 8.0;
               for (int i = 0; i < 8; i++) { float a = 0.7853982 * float(i); vec2 uv = b + floor(vec2(cos(a), sin(a)) * R + 0.5) * uTexel; float k = texture2D(uKeyTex, uv).r; if (k < lim && k > best) { best = k; at = uv; } } }
             if (best >= 0.0) { u4 = texture2D(uCloudTex, at); if (uPM < 0.5) u4.rgb *= u4.a; } }
-          c = best >= 0.0 ? u4 : kSel < 0.0005 * dzW1(uDZ.x > 0.5 ? 0.0 : 1.0) ? c : c * texture2D(uKeyTex, vUv).b; }   // (ground a little further: its own mist; the sky: the forest mist alone)
+          float W = dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
+          c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns)
+        #endif
+        #ifdef OVER
+        if (kSel > kSky) discard;   // the first quad laid the sky's own
+        { float n = 0.0; vec4 cf = vec4(0.0);
+          for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 uv = b + vec2(float(i), float(j)) * uTexel; if (texture2D(uKeyTex, uv).r < kSky) continue;
+            vec4 s = texture2D(uCloudTex, uv); if (uPM < 0.5) s.rgb *= s.a; cf += s; n += 1.0; }
+          for (int m = 0; m < 4; m++) { if (n > 0.0) break; float R = m == 0 ? 2.0 : m == 1 ? 4.0 : m == 2 ? 9.0 : 20.0;
+            for (int i = 0; i < 8; i++) { float a = 0.7853982 * float(i) + 0.39 * float(m); vec2 uv = clamp(b + floor(vec2(cos(a), sin(a)) * R + 0.5) * uTexel, vec2(0.0), vec2(1.0)); if (texture2D(uKeyTex, uv).r < kSky) continue;
+              vec4 s = texture2D(uCloudTex, uv); if (uPM < 0.5) s.rgb *= s.a; cf += s; n += 1.0; } }
+          if (n < 0.5) discard;
+          cf /= n; float A = clamp(1.0 - (1.0 - cf.a) / max(1e-3, 1.0 - c.a), 0.0, 1.0);
+          c = vec4(max(vec3(0.0), cf.rgb - (1.0 - A) * c.rgb), A); }
         #endif
         c.rgb /= max(c.a, 1e-4);
       }
+      #ifndef OVER
       // the cloud's depth: the chosen key (the distance its texel saw) as the renderer's depth - wDz(w), w the view-axis distance
       { vec2 ndc = vUv * 2.0 - 1.0; vec4 v = uInvProj * vec4(ndc, 1.0, 1.0); vec3 dv = normalize(v.xyz / v.w);
         float w = max(0.0, kSel * 1000.0 * (-dv.z));
@@ -678,6 +706,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         // and its own axis now (rpW1 has brought it to this frame's eye and axis), and a hair forward for the half float's step (0.1 %)
         if (uKSel > 1.5) { w = max(0.0, kSel * 1000.0 - 1.0); w = max(0.0, 0.997 * w - 0.05); }
         gl_FragDepth = wDz(w); }
+      #endif
       if (uDepthK < -0.5) { gl_FragColor = vec4(c.aaa, 1.0); return; }   // a debug view: the alpha as grey
       if (c.a < 0.002) discard;
       gl_FragColor = vec4(c.rgb, 1.0);
@@ -807,9 +836,11 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD;
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
     compMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG(), depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
-    underMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite under' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG(true), depthFunc: THREE.GreaterDepth, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
+    underMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite under' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
+    overMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite over' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: OVER_VERT, fragmentShader: COMP_FRAG('OVER'), depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
     compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
     underMesh = new THREE.Mesh(compMesh.geometry, underMat); underMesh.frustumCulled = false; underMesh.renderOrder = 1e6 + 1; underMesh.name = 'cloudUnder'; compMesh.add(underMesh);   // FOG-UNDER
+    overMesh = new THREE.Mesh(compMesh.geometry, overMat); overMesh.frustumCulled = false; overMesh.renderOrder = 1e6 + 2; overMesh.name = 'cloudOver'; compMesh.add(overMesh);   // FOG-OVER
     shadowMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / shadow map' }, uniforms: Object.assign({}, U), vertexShader: QUAD_VERT, fragmentShader: shadowFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false });
     shadowRT = (typeof ATMO !== 'undefined' && ATMO.G && ATMO.G.rtAP) ? ATMO.G.rtAP : null;   // the tile lives in the atlas (the flag stays off without it)
     // the GPU timer
@@ -840,8 +871,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // (S.depthRP: live, a rig's A/B in one page)
   let rpN = 0, rpW = 0, rpH = 0; const rpEye = [0, 0, 0];
   S.depthRP = 1; try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
-  // WS-304 (COMP_FRAG kSel): the composite's depth from the texel its colour leans on; ?cldsel=0 (or S.depthSel 0, live) the nearest texel's, as before; 1: no FOG-DISC, 2: no FOG-UNDER - the A/B
-  S.depthSel = 3; try { if (new URLSearchParams(location.search).get('cldsel') === '0') S.depthSel = 0; } catch (e) {}
+  // WS-304 (COMP_FRAG kSel): the composite's depth from the texel its colour leans on; ?cldsel=0 (or S.depthSel 0, live) the nearest texel's, as before; 1: no FOG-DISC, 2: no FOG-UNDER, 3: no FOG-OVER - the A/B
+  S.depthSel = 4; try { if (new URLSearchParams(location.search).get('cldsel') === '0') S.depthSel = 0; } catch (e) {}
   // THE HISTORY: two half-res targets ping-ponged, the previous frame's matrix (relative to its eye: world coordinates in a float lose the sub-texel), eye, drift and unit.
   let histMat = null, hN = 0, hI = 0, hW = 0, hH = 0, hFrame = 0, hScale = 1; const hRT = [null, null], hEye = [0, 0, 0], hDrift = [0, 0], hDriftM = [0, 0];
   // WS-056 (histResolve): ?fmrep=0 the mist reprojected by deck 0's drift as before; ?fmtw=<0..1> the current frame's weight on a mist
@@ -1303,7 +1334,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     U.uCloudTex.value = hist ? histResolve(r, camera, w, h).texture : rt.textures[0]; U.uPM.value = hist ? 1 : 0;
     r.setRenderTarget(target); r.setClearColor(_cc, prevCA);
     marched = true;
-    if (compMesh) { compMesh.visible = true; underMesh.visible = S.depthSel > 2.5 && U.uUp.value > 0.5; }
+    if (compMesh) { compMesh.visible = true; underMesh.visible = S.depthSel > 2.5 && U.uUp.value > 0.5; overMesh.visible = S.depthSel > 3.5 && U.uUp.value > 0.5; }
     if (t0) stats.ms = stats.ms * 0.9 + 0.1 * ((performance.now()) - t0);
   }
   // compositeMesh(): the fullscreen quad the WORLD scene holds (render_world adds it), drawn last in the
