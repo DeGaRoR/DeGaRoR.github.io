@@ -1,6 +1,6 @@
-2026-12-20T02:48:13Z
-RUNNING: rg-farplan since 02:47:5xZ (f9bb7b71b: build, then ROCKMAP,ROCKDARK,COVER,LAWN,COVERBLOCKS,COMMITHYGIENE --jobs=2 --verbose). rg-same-a and rg-same-b DONE (exit 0; their SAME lines are the same word for word)
-QUEUE PLACES: 1 a0-cand1-5 rest (L06-L07 LINKFRAME borrowed, then 42 DERIVED aeroplanes) / 2 a0-small3-2 batches b-d / 3 reds-taxi42d-1 / 4 pilot-nine-gates (92a6d589d) / 5 pilot-nine-master (87f68efbb) / 6 ws365-4 / 7 points36-2 / 8 engunits-e2-2 (6a5a8c7ab). rg-veg DROPPED by its owner
+2026-12-20T02:59:02Z
+RUNNING: a0-cand1-5 L06 since 02:57:43Z (LINKFRAME borrowed, --part=lift, on RC b6bf9edd5). rg-farplan DONE: its 6 gates PASS. rg-veg-3 lands after L06
+QUEUE PLACES: 1 rg-veg-3 (35a0af177; batches COVER,GFX / SPECFIX..TREES / COVERBLOCKS..SWAY / WORLDRENDER..COMMITHYGIENE / FRAMECOST) / 2 a0-cand1-5 rest (L07 LINKFRAME borrowed main, then 42 DERIVED aeroplanes) / 3 a0-small3-2 batches b-d / 4 reds-taxi42d-1 / 5 pilot-nine-gates (92a6d589d) / 6 pilot-nine-master (87f68efbb) / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2 (6a5a8c7ab)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -55,3 +55,4 @@ a0-reds41-1 DONE 02:26Z (b47b8e6ea): nothing new; ROUNDTRIP FAIL(5) = master; TR
 rg-veg DROPPED ~02:4xZ by World · rocks & ground before it started (WORKER-3 gets the new commit)
 rg-same-a DONE 02:43Z (60b1f895a): _same_marks exit 0, 16 SAME + 16 TIME lines
 rg-same-b DONE 02:47Z (3f7b643ee): exit 0, 16 SAME + 16 TIME; SAME lines = rg-same-a's word for word
+rg-farplan DONE 02:57Z (f9bb7b71b): ROCKMAP, ROCKDARK, COVER, LAWN, COVERBLOCKS, COMMITHYGIENE all PASS
