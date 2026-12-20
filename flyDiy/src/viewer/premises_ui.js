@@ -2575,7 +2575,11 @@ function mount(host, ctx) {
     // WS-113 (the user 29 Nov + 6 Dec): a soft or grass strip's RUT BAND (the width the traffic wears: the passes, the compacted lanes
     // and, on a bumpy strip, the felt ruts) and its BARE SIDES (its own surface past the band, each side, before the island's ground;
     // drawing only - the strip keeps its declared width). Absent: today's look (auto / out to the edge)
-    const BAND_ROWS = ['rutBand', 'bareSide'];
+    const BAND_ROWS = ['rutBand', 'bareSide', 'stoneThin'];
+    // (WS-389) how the border stones lie over the band: 0 as everywhere, above it they thin out with distance
+    if (layer === 'runways') rows.slider(insp, 'border stones thin out', 0, 4, 0.5, () => e.pav && +e.pav.stoneThin > 0 ? +e.pav.stoneThin : 0,
+      v => ed(x => { const o = Object.assign({}, x.pav); if (v > 0) o.stoneThin = v; else delete o.stoneThin; x.pav = Object.keys(o).length ? o : null; }, 'stoneThin of ' + id, 'pav:stoneThin'),
+      v => v > 0 ? v.toFixed(1) + ' (fewer outward)' : 'no (even over the band)');
     if (layer === 'runways' && RS.cls !== 'concrete' && RS.cls !== 'asphalt' && PAVM.rutLaw) {
       const P = () => e.pav || {}, halfW = (+e.wid || 0) / 2, auto = PAVM.rutLaw(halfW, 0).half * 2;
       const setPav = (k, v) => ed(x => { const o = Object.assign({}, x.pav); if (v === null) delete o[k]; else o[k] = v; x.pav = Object.keys(o).length ? o : null; }, k + ' of ' + id, 'pav:' + k);

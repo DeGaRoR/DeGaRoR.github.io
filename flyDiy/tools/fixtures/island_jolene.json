@@ -17098,7 +17098,7 @@
     "wid": 15.0,
     "surface": 5,
     "look": "worn",
-    "band": 1.5,
+    "band": 25,
     "pav": {
      "rubberK": 0,
      "laneW": 5,
@@ -17106,7 +17106,8 @@
      "mossK": 1,
      "patchK": 0.3,
      "paintAge": 1.2,
-     "wet": 0.6
+     "wet": 0.6,
+     "stoneThin": 2
     },
     "crossfall": 0,
     "disp": [

@@ -255,9 +255,11 @@ RUNWAYS = [{'id': PREFIX + 'rough', 'name': 'Jolene AFB 02R/20L', 'c': list(LANE
             'micro': {'chaos': 0.55, 'seed': 20}}]
 
 # ---- 8. w2 ITSELF (the user's entry): applied by the splice as a fieldPatch, never a part entry ---------------------
-W2_PATCH = {'wid': BAND_W, 'band': 1.5, 'falloff': 8,
+# the band 1.5 -> 25 m and its stones thinning out over it (stoneThin 2): the user 20 Dec, having seen the rebuilt strip - "new runway
+# 2/20 looking good enough. The 'border' or 'the band' should be set to 25 meters, so the rocks disperse more naturally around the runway"
+W2_PATCH = {'wid': BAND_W, 'band': 25, 'falloff': 8,
             # the old concrete at its worst: cracks everywhere, moss over it, patched, the paint nearly gone, damp
-            'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6},
+            'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6, 'stoneThin': 2},
             # THE BUMPINESS (the user 16 Nov ~23:00, red marks on the Jolene Airstrips table: 02/20 two dots = chaos 0.4)
             # the user's AFB (39) save (12 Dec): rougher, with puddles - chaos 0.4 -> 0.6, ruts 0, puddles 0.7
             'micro': {'chaos': 0.6, 'seed': 2, 'ruts': 0, 'puddles': 0.7},
