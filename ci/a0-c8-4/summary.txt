@@ -1,0 +1,14 @@
+job a0-c8-4 @ 42a820d791142b166622575dd70a36efbc3266e0 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-c8-4 PARTIAL (pushed after every run). h = 42a820d791142b166622575dd70a36efbc3266e0 (claude/a0-c8-fix3, sources: built here, not committed). From flyDiy/, --jobs=1, nothing beside it. 1: CABINFAR three times. 2: tools/_cabinfar_long.js = tools/_cabinfar_check.js with line 130's count(48) -> count(960) (uncommitted copy), once. 3: counter-test: A0 Assist's line of a0-c8-3 put as the first line inside frame() (src/viewer/cabin_far.js line 405), build, CABINFAR once, file put back (git checkout).
+build h: build aa9f56c709a0 (build exit 0); not committed.
+
+== s0_build: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; sed '130s/count(48)/count(960)/' tools/_cabinfar_check.js > tools/_cabinfar_long.js; diff tools/_cabinfar_check.js tools/_cabinfar_long.js | cut -c1-200; echo "diff exit ${PIPESTATUS[0]}"; git status --short | start 2026-12-20T11:26:35Z | end 2026-12-20T11:26:38Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+

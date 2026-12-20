@@ -1,0 +1,13 @@
+42a820d791142b166622575dd70a36efbc3266e0
+tools/flight_core.js (5226.1 KB), index.html (21140.1 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build aa9f56c709a0 (495 named inputs), 2837 ms
+build exit 0
+130c130
+<   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; const s0 = CA ? CA.stat.drawn : 0; await P.frames(2); const sw = CA ? CA.stat.drawn - s0 : 0; await
+---
+>   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; const s0 = CA ? CA.stat.drawn : 0; await P.frames(2); const sw = CA ? CA.stat.drawn - s0 : 0; await
+diff exit 1
+ M dev.html
+ M index.html
+ M sw.js
+ M version.json
+?? tools/_cabinfar_long.js
