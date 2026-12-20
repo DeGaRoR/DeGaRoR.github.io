@@ -32,6 +32,13 @@ the gates' own lines:
 == L03_again.txt:
    L03 once more alone: [] (killed for memory during the line: no)
 
+== borrow.txt:
+   borrowed 2026-12-20T02:39:45Z from 2fadc76e0 (claude/a0-lights-m2), uncommitted:
+   -rw-r--r-- 1 root root 11760 Dec 20 02:39 /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_lift_probe.js
+   -rw-r--r-- 1 root root 28155 Dec 20 02:39 /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js
+   ed54eda778b673b7460b147b0e54838dca6389aa  /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_linkframe_check.js
+   40650531d46eb42cd894d000f7b0ea2b46b9c413  /tmp/claude-0/s/667929134728/scratchpad/cand5/flyDiy/tools/_lift_probe.js
+
 == L04_mist (no GATE line): _mist_default_check.js then _mist_scope_check.js, their error or last line and exit codes:
    5:AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
    7:  assert(load({gfx:{preset}}).C)
