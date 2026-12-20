@@ -1,3 +1,4 @@
+rg-farplan DONE: build ba5a4817cbf9 (exit 0, not committed); all 6 gates PASS on f9bb7b71b: GATE ROCKMAP: PASS, GATE ROCKDARK: PASS, GATE COVER: PASS, GATE LAWN: PASS, GATE COVERBLOCKS: PASS, GATE COMMITHYGIENE: PASS. No FAIL row; nothing killed. Each gate's whole log is in s2_gates.log (--verbose).
 job rg-farplan @ f9bb7b71b0806d03a6aa82299f89b7ec167b86da — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -31,3 +32,4 @@ ROCKDARK       PASS
 
 counts: PASS 6, FAIL 0, NO VERDICT 0, SKIP 0, total 6
 
+rg-farplan DONE
