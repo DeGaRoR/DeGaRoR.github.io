@@ -1,0 +1,36 @@
+2b87d470a3a959c7da5a7940b13ad635dbb5ea04
+[run_gates] 0/1 jobs done · running SIMDIVERGE 30 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 60 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 90 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 120 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 150 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 180 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 210 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 240 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 270 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 300 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 330 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 360 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 390 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 420 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 450 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 480 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 510 s
+[run_gates] 0/1 jobs done · running SIMDIVERGE 541 s
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+
+──────── summary ────────
+SIMDIVERGE PASS   562.4 s
+total            562.4 s
+wall             562.4 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0

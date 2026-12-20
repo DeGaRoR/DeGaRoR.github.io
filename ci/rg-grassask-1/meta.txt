@@ -1,7 +1,7 @@
 job: rg-grassask-1
 sha: 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
 
 [b01_lawn]
 start 2026-12-20T15:44:41Z
@@ -72,6 +72,11 @@ end 2026-12-20T17:01:20Z rc=0
 start 2026-12-20T17:01:23Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-20T17:01:26Z rc=0
+
+[b15_simdiverge]
+start 2026-12-20T17:01:29Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SIMDIVERGE --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-20T17:10:51Z rc=0
 
 [s0_build]
 start 2026-12-20T15:44:36Z

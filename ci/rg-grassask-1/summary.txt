@@ -1,4 +1,4 @@
-job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
+job rg-grassask-1 @ 2b87d470a3a959c7da5a7940b13ad635dbb5ea04 — PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -101,6 +101,10 @@ the gates' own lines:
 == b14_commithygiene: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T17:01:23Z | end 2026-12-20T17:01:26Z rc=0
 the gates' own lines:
    GATE COMMITHYGIENE: PASS
+
+== b15_simdiverge: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SIMDIVERGE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T17:01:29Z | end 2026-12-20T17:10:51Z rc=0
+the gates' own lines:
+   GATE SIMDIVERGE: PASS
 
 ==== b01_lawn ====
 LAWN           PASS
@@ -214,6 +218,11 @@ GATE FRAMECOST: FAIL (16)
 
 ==== b14_commithygiene ====
 COMMITHYGIENE  PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b15_simdiverge ====
+SIMDIVERGE     PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
