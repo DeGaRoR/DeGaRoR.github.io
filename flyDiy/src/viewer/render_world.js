@@ -5525,7 +5525,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // the sampler decodes it in hardware; impSRGB on top of that darkened every
             // impostor (the user saw it in the first forest shot)
             'texelColor.rgb = clamp(texelColor.rgb / max(texelColor.a, 1e-4), 0.0, 1.0);',   // premultiplied sheet
-            'float aSol = max(max(t0.a, t1.a), t2.a);',
+            // SPECKS (the user 20 Dec: black dots in the far trees): a view with NO weight in the blend still gave its outline here, and the blend has no colour of
+            // it - that rim was drawn black. A view's outline counts by its weight now, whole from 1/12 up (its colour is right at any weight over 0).
+            // (the depth pass, IMP_FOLD_GLSL, takes the same maximum: no colour there, so no black; its shadow is left as it was)
+            'vec3 _ws = clamp(wB * 12.0, 0.0, 1.0); float aSol = max(max(t0.a * _ws.x, t1.a * _ws.y), t2.a * _ws.z);',
             // LOOK-1 2c (the user: "pixely"; the study's F4): THE SHARP CUT ONLY WHEN THE TILE IS MAGNIFIED. A mip of the sheet is the coverage itself (premultiplied, box-filtered), and the
             // curve's cut re-thresholded it: a far crown thinned and crawled at each level. Where a pixel covers more than a texel the curve lets go toward that coverage. It needs
             // samples to mean anything (alpha-to-coverage): uISoft is 0 at a zero-sample tier, where the picture stays as it was
