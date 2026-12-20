@@ -1,4 +1,4 @@
-job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -8,6 +8,19 @@ build: build f600bfe4f4e0 (start 2026-12-20T01:06:52Z, end 2026-12-20T01:06:56Z 
 == l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-20T01:06:52Z | end 2026-12-20T01:06:56Z rc=0
 the gates' own lines:
       NONE
+
+== b1_browser: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=SPLAT,ASSETS,GARAGETAPS; echo "run_gates exit $?" | start 2026-12-20T01:06:58Z | end 2026-12-20T01:13:07Z rc=0
+the gates' own lines:
+   GATE ASSETS: PASS
+   GATE SPLAT: PASS
+   GATE GARAGETAPS: PASS
+
+==== b1_browser ====
+ASSETS         PASS
+SPLAT          PASS
+GARAGETAPS     PASS
+
+counts: PASS 3, FAIL 0, NO VERDICT 0, SKIP 0, total 3
 
 ==== l0_build ====
 (no gate sections: probe output, see the log)
