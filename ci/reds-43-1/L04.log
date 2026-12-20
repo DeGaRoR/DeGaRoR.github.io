@@ -757,3 +757,7 @@ GATE INSTANT: PASS
   wall cub: 442 s (boot 345 s; slowest rows wgSpan 14 s, seatH 11 s, wgChord 11 s)
   every drag ended on the plain build's aeroplane
 GATE INSTANTREL: PASS
+=== HINGE ===
+DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS
