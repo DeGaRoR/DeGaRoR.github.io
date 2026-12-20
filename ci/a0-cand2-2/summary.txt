@@ -1,4 +1,4 @@
-a0-cand2-2: line 5/25 in 18:05:50
+a0-cand2-2: line 6/25 in 18:07:26
 a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alone on the box
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -46,20 +46,20 @@ L05 CITYCOOK         PASS
 L05 HONEST           PASS
 L05 HULLWARM         PASS
 L05 EVENWAIT         PASS
-L06 FOG              not run yet
-L06 CHARS            not run yet
-L06 RAYINDEX         not run yet
-L06 VIEW             not run yet
-L06 PATCHFAR         not run yet
-L06 PROJECTS         not run yet
-L06 ENERGY           not run yet
-L06 GRASSSIDES       not run yet
-L06 ASSETS           not run yet
-L06 LIVERY           not run yet
-L06 CREWSYM          not run yet
-L06 WINGROWS         not run yet
-L06 HUB              not run yet
-L06 CREWSEATS        not run yet
+L06 FOG              PASS
+L06 CHARS            PASS
+L06 RAYINDEX         PASS
+L06 VIEW             PASS
+L06 PATCHFAR         PASS
+L06 PROJECTS         PASS
+L06 ENERGY           PASS
+L06 GRASSSIDES       PASS
+L06 ASSETS           PASS
+L06 LIVERY           PASS
+L06 CREWSYM          PASS
+L06 WINGROWS         PASS
+L06 HUB              PASS
+L06 CREWSEATS        PASS
 L07 SUBSTEP          not run yet
 L07 TANKBAYS         not run yet
 L07 DMGLOOK          not run yet
@@ -133,5 +133,6 @@ L25 PILOTPAGE        not run yet
 == L05.log: ===== LINE 5/25 2026-12-20T18:04:21Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HONEST,HULLWARM,EVENWA -> ===== EXIT 1 2026-12-20T18:05:50Z
   STORYPACK FAIL rows, word for word:
         FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+== L06.log: ===== LINE 6/25 2026-12-20T18:05:53Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,CREWSEATS -> ===== EXIT 0 2026-12-20T18:07:26Z
 
-counts so far: PASS 40 / FAIL 1 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 54 / FAIL 1 / NO VERDICT 0 / OTHER 1
