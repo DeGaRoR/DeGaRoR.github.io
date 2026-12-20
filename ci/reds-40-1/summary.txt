@@ -1,3 +1,4 @@
+reds-40-1 DONE: line 1 GARAGETAPS, ARCHETYPES (2 of 4 shards), ENGCONFIG FAIL, 20 PASS; line 2 WORLDRENDER FAIL (world build threw: THREE.Vector2 is not a constructor), STRIPWORKER PASS; line 3 RWYTREES PASS on all 5 shards (148/1340/243/155/72 s).
 job reds-40-1 @ 1bb4c53037edcf6e0f8ea9b91289bc5dbc215e42 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
@@ -178,3 +179,4 @@ GATE WORLDRENDER: FAIL
 ==== l3_rwytrees_shard4 ====
 (no gate sections: probe output, see the log)
 
+reds-40-1 DONE
