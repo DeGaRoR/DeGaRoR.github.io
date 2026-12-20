@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 17:17Z
+# WORKER-2 status, 2026-12-20 17:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
-- **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: line 2 in; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (built here), base 088dd1e3bd9921590ec60ba7529d7b21f923d488 (built here for line 3); --no-build --verbose; verdicts from GATE lines only; killed or timed out = NO VERDICT with the reason; gate           ha
+- **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **a0-wreckrest-2**, started 17:21Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -512,14 +513,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:02 a0-wreckrest-1 DROPPED before it ran (A0 Integration: its fix was in the wrong place); a0-wreckrest-2 (59b585425, same three runs) in its slot, next after a0-handbook4-1, ahead of a0-next1-3 (agreed with A0 Assist, 20:00 cut); its waiter keeps the old file name q_227_a0-wreckrest-1.sh so the jobs behind keep waiting
 - 17:17 RULE (A0 Assist, from now on): after checkout, git rev-parse HEAD must equal the job's ref before line 1 (also after restarts, also base worktrees), written to meta.txt as "HEAD <sha>, checked"; else stop and say so. Added to every queued job (hchk.sh).
 - 17:17 reds-ws189-1 is VOID: ws189.sh fetched 67af09084 but never checked it out, so both of its starts ran on b6bf9edd5 (the tree a0-cand1-2 left); its meta.txt shows it. My error. reds-ws189-2 queued at the END (behind a0-wreckrest-2, a0-next1-3, a0-cand2-2 when it comes, reds-47-2): the 4 lines whole, fresh, with checkout + HEAD check.
+- 17:21 a0-handbook4-1 STOPPED by Assist in line 3 (base run); lines 1-2 pushed, line 3 marked stopped (8623489b7). a0-wreckrest-2 started 17:21, HEAD checked; step 3 split to one gate a run, push after every gate
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-cand2-2 |  |
 | 2 | reds-47-2 |  |
-| 3 | a0-wreckrest-2 |  |
-| 4 | a0-next1-3 |  |
+| 3 | a0-next1-3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
