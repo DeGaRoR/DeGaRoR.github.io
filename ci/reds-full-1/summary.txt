@@ -53,6 +53,7 @@ LINE 24/26 start 23:58:00, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 24 exit 1, 911 s | 3 GATE lines
 LINE 25/26 start 00:13:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
 LINE 25 exit 0, 2332 s | 1 GATE lines
+LINE 26/26 start 00:52:08, from flyDiy/: for n in 41 2 11 22 4 85 23 6 13 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -223,6 +224,6 @@ LINE 25 exit 0, 2332 s | 1 GATE lines
   TOW              FAIL       line 24: GATE TOW: FAIL (3 GATE lines, one per shard)
         FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
   RWYTREES         PASS       line 25: GATE RWYTREES: PASS
-  DERIVED          NOT RUN YET (line 26)
+  DERIVED          RUNNING    (line 26)
 
 SO FAR: PASS 110 / FAIL 14 / NO VERDICT 1 (DERIVED counted per aeroplane)
