@@ -35,3 +35,6 @@ FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's co
 FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {}, full 1106.00 / 1106.00 shadow 382.00 / 382.00 redraws {} / {}, simple 1043.00 / 1106.00 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":2}, full 1106.00 / 1106.00 shadow 428.00 / 428.00 redraws {} / {}
 GATE CABINFAR: FAIL (2)
 
+==== s1_w_gate_2_cut_by_restart ====
+(still running)
+

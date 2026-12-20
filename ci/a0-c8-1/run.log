@@ -93,3 +93,8 @@ total            647.6 s
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ s1_w_gate_2_cut_by_restart ################
+start 2026-12-20T08:03:43Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CABINFAR; echo "run_gates exit $?"
+
+
