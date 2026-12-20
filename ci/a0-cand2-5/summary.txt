@@ -1,4 +1,4 @@
-job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -24,6 +24,10 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== L05_lift: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L05.sh | start 2026-12-20T18:17:04Z | end 2026-12-20T18:17:04Z rc=0
+the gates' own lines:
+      NONE
+
 == head.txt:
    HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head, 2026-12-20T18:03:13Z)
 
@@ -43,6 +47,11 @@ the gates' own lines:
       Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
       exit 0
 
+== L05_lift (LINKFRAME, no GATE line): PART / exit / error lines:
+   5:Error: Cannot find module '/tmp/claude-0/s/667929134728/scratchpad/ac25/flyDiy/tools/_linkframe_check.js'
+   13:  code: 'MODULE_NOT_FOUND',
+   18:exit 1
+
 ==== L00_head ====
 (no gate sections: probe output, see the log)
 
@@ -61,4 +70,7 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 CABINFAR       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== L05_lift ====
+(no gate sections: probe output, see the log)
 
