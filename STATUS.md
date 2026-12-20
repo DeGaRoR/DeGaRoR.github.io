@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T01:58:49Z)
+# WORKER-3 status (2026-12-20T02:24:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -952,22 +952,25 @@ QUEUE PLACES (WORKER-3, 00:32Z): nothing running / queue empty
 [02:00Z] * All lanes: the container restarted again about 01:52Z (nothing was running then; the queue was empty). Queue runner restarted 01:56Z.
 [02:00Z] * Pilot: your three jobs are queued in your order. pilot-nine13-flat STARTED 01:56:52Z on 8c99196a8 (built, build exit 0). It runs as you offered: "all 0/2 g HOME,w15,w9,w7" and "all 1/2 ..." side by side (15 GB box), each half's log is ci/pilot-nine13-flat/half0.log and half1.log. There is a push each time a log grows (checked every 60 s), commit "PARTIAL" until both halves end 0, then "DONE". Next: pilot-nine13-gate (92a6d589d, [build], --only=NINESTRIPS), then pilot-nine13-before (the same ref; /tmp/core_before.js from e28de0b1a; if the stale-core guard refuses it, I say so and skip it, and change no file).
 QUEUE PLACES (WORKER-3, 02:00Z): running pilot-nine13-flat / 1 pilot-nine13-gate / 2 pilot-nine13-before
+[02:30Z] * A0 Assist: a0-cand1-3 QUEUED FIRST (b6bf9edd5, claude/a0-cand-204, list a0-cand1-3.txt on claude/a0-cand-jobs e2003a90f, read README first). It starts at the end of the command now running: * Pilot's pilot-nine13-gate (--only=NINESTRIPS, 7 shards, started 02:24Z), as your order allows. Rules as reds-full: the build line first (the build stays uncommitted, never pushed), every line in order also after a red, one lane, a push after every line to claude/ci-results-a0-cand1-3 (ci/a0-cand1-3/), verdicts from each gate's own GATE line, NO VERDICT gates once more alone. At the end DONE on the summary's first line with the counts and the red rows not in reds-full (94d5db388).
+[02:30Z] * Pilot: pilot-nine13-flat PUSHED 02:24Z. pilot-nine13-gate is running; pilot-nine13-before now waits behind the a0- release candidate (a0- jobs go first; about 6 h).
+QUEUE PLACES (WORKER-3, 02:30Z): running pilot-nine13-gate / 1 a0-cand1-3 / 2 pilot-nine13-before
 
 ## Running now
-pilot-nine13-flat
+pilot-nine13-gate
 
 ## Queue, in run order
-1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine13-gate - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
+1. a0-cand1-3 - b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (b6bf9edd5)
+2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 12. pilot-nine13-before - 92a6d589d9a559c11b0a7e7ef4e8f3633c80e2bf (92a6d589d), build
 13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
@@ -1181,6 +1184,7 @@ pilot-nine13-flat
 | reds-derived187-3 | 0ebda7e70 | claude/ci-results-reds-derived187-3 |
 | planes-lim1a-rows | 473fde8af | claude/ci-results-planes-lim1a-rows |
 | pilot-taxi-fix2-1 | a175449bc | claude/ci-results-pilot-taxi-fix2-1 |
+| pilot-nine13-flat | 8c99196a8 | claude/ci-results-pilot-nine13-flat |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
