@@ -1,4 +1,4 @@
-a0-grow-1: run1_r PASS / run2_m not run yet / run3_r not run yet / run4_m not run yet
+a0-grow-1: run1_r PASS / run2_m PASS / run3_r not run yet / run4_m not run yet
 
 a0-grow-1 — WORKER-4, for * A0 Assist (the release). COVERGROW alone (nothing beside it), node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose from flyDiy/, in the order r, m, r, m.
 r = 9cc6cdfe3 (claude/a0-rel-src, sources: built here, never committed); m = master 87f68efbb (built, no build). Every ok/FAIL row of each run word for word with its figures, and the GATE line.
@@ -9,5 +9,13 @@ run1_r (r; 2026-12-20T13:28:47Z EXIT 0):
     ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
     ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
     ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+    ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+
+run2_m (m; 2026-12-20T13:29:57Z EXIT 0):
+  GATE COVERGROW: PASS
+    ok   25 m/s: the field's planting does run late here  (104388 plants)
+    ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+    ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+    ok   25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
     ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
 
