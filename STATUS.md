@@ -1,6 +1,6 @@
-2026-12-20T03:31:58Z
-RUNNING: a0-low-1 since 03:3xZ (CHANGED ref f6c44ea2a, built, no build; L2 of 7: GFX,HWCOV,ROCKDARK,FLIGHTREC,WATER,SHADOWSKY,PROGRAMS,HULLWARM j2)
-QUEUE PLACES: 1 a0-low-1 L2 / 2 rg-veg-5 (new, rocks & ground: 913f9f24d, COVER j1; at a0-low-1's line boundary) / 3 a0-low-1 L3-L7 / 4 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 5 a0-small3-2 / 6 reds-taxi42d-1 / 7 pilot-nine-gates / 8 pilot-nine-master / 9 ws365-4 / 10 points36-2 / 11 engunits-e2-2
+2026-12-20T03:34:05Z
+RUNNING: rg-veg-6 since 03:33Z (b1 COVER; then COVERBLOCKS,COVERGROW,LAWN,FADES,WALKSKIP; then FRAMECOST alone)
+QUEUE PLACES: 1 rg-veg-6 (rocks & ground, in place of rg-veg-5) / 2 a0-low-1 L3-L7 (L3 runs again whole: its first try was stopped, it had started beside rg-veg-5) / 3 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2 / 10 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -58,3 +58,4 @@ rg-same-b DONE 02:47Z (3f7b643ee): exit 0, 16 SAME + 16 TIME; SAME lines = rg-sa
 rg-farplan DONE 02:57Z (f9bb7b71b): ROCKMAP, ROCKDARK, COVER, LAWN, COVERBLOCKS, COMMITHYGIENE all PASS
 rg-veg-3 (35a0af177): DONE 03:2xZ, 12 PASS, 3 FAIL (GFX 4, COVER 1, FRAMECOST 18: 2 only here = rollout updateMatrixWorld)
 rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, same 21d row)
+rg-veg-5 (913f9f24d): DONE 03:4xZ, COVER FAIL (1, 21d); replaced by rg-veg-6
