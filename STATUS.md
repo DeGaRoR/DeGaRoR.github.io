@@ -1,6 +1,6 @@
-2026-12-20T07:24:24Z
-RUNNING: a0-cand1-5 since 07:3xZ again (DERIVED 1 of 42: list:41)
-QUEUE PLACES: 1 a0-cand1-5 DERIVED list:41 / 2 engunits-e2-4 (new, at the next aeroplane boundary: engines are A0 Integration's priority) / 3 a0-cand1-5 DERIVED 2-42 / 4 a0-small3-2 / 5 reds-taxi42d-1 / 6 pilot-nine-gates (ref 036d044e4) / 7 pilot-nine-master / 8 ws365-4 / 9 points36-2. A rocks & ground job still goes first, between aeroplanes.
+2026-12-20T07:31:25Z
+RUNNING: engunits-e2-4 since 07:31Z (at a0-cand1-5's boundary after DERIVED list:41 = PASS; build, run.sh base 3fdf520b9, then 5 gates)
+QUEUE PLACES: 1 engunits-e2-4 / 2 a0-cand1-5 DERIVED 2-42 / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates (ref 036d044e4) / 6 pilot-nine-master / 7 ws365-4 / 8 points36-2. A rocks & ground job still goes first, between aeroplanes.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
