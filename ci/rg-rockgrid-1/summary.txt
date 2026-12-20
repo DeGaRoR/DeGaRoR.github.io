@@ -1,4 +1,4 @@
-job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job rg-rockgrid-1 @ c2410f7ffe1f822373c0e1d1a5daa16ecc5e7805 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -57,6 +57,10 @@ the gates' own lines:
 == b8_coveridle: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERIDLE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T13:12:52Z | end 2026-12-20T13:12:52Z rc=0
 the gates' own lines:
    GATE COVERIDLE: PASS
+
+== b9_coverboot: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERBOOT --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-20T13:12:54Z | end 2026-12-20T13:17:27Z rc=0
+the gates' own lines:
+   GATE COVERBOOT: PASS
 
 ==== b1_rockmap ====
 ROCKMAP        PASS
@@ -118,6 +122,11 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== b8_coveridle ====
 COVERIDLE      PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b9_coverboot ====
+COVERBOOT      PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
