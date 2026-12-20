@@ -46,6 +46,8 @@ LINE 22/25 start 06:37:58, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 22 exit 1, 1781 s | 1 GATE lines
 LINE 23/25 start 07:07:41, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
 LINE 23 exit 0, 336 s | 1 GATE lines
+LINE 24/25 start 07:13:19, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+LINE 24 exit 1, 958 s | 3 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -207,10 +209,11 @@ LINE 23 exit 0, 336 s | 1 GATE lines
   BOOTLIFT         FAIL       line 22: GATE BOOTLIFT: FAIL (1)
         FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
   WALKSKIP         PASS       line 23: GATE WALKSKIP: PASS
-  TOW              NOT RUN YET (line 24)
+  TOW              FAIL       line 24: GATE TOW: FAIL (3 GATE lines, one per shard)
+        FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
   RWYTREES         NOT RUN YET (line 25)
 
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 111 / FAIL 10 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+SO FAR: PASS 111 / FAIL 11 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
