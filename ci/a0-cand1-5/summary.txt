@@ -1,3 +1,4 @@
+a0-cand1-5 DONE: 8 PASS / 0 FAIL / 1 NO VERDICT (mist scripts, no GATE line); DERIVED list:41 and list:2 PASS (= reds-full); list:11 22 4 85 23 6 13 26 MOVED TO a0-derived-3 (unrun here); LINKFRAME borrowed rows below are not a candidate verdict.
 job a0-cand1-5 @ b6bf9edd50b1bfafb62394be4d17a49adddcfe3c — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
