@@ -1,5 +1,5 @@
-2026-12-20T12:48:14Z
-RUNNING: rg-rockgrid-1 (c2410f7ff) since 12:47Z: build, then ROCKMAP, COVER, FRAMECOST, then 7 more, one at a time
+2026-12-20T12:53:43Z
+RUNNING: rg-rockgrid-1 (c2410f7ff) since 12:47Z: ROCKMAP PASS; COVER running
 QUEUE PLACES: 1 rg-rockgrid-1 / 2 a0-small3-2 / 3 reds-taxi42d-1 / 4 pilot-nine-gates + pilot-nine-master / 5 ws365-4 / 6 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
