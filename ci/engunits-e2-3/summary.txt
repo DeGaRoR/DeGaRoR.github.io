@@ -1,3 +1,4 @@
+engunits-e2-3 DONE: three 3/3 identical; ab NO VERDICT (base 3871afae9 unbuilt, STALE CORE x49); gates 22 PASS, 4 FAIL (PARTS ENGCONFIG FRAMES JOINPARITY); not among master's reds: PARTS 'switch out of reach ... engFree unitCount unitKind' and PARTS 'selecting the root ... 1677 vs 1700' (master 1676 vs 1699).
 job engunits-e2-3 @ 8bc80ca5476d2c00f2f7a74254c356350f01e098 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
