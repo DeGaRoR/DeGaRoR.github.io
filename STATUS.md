@@ -1,6 +1,6 @@
-2026-12-20T16:21:45Z
+2026-12-20T16:54:44Z
 RUNNING: rg-grassask-1 (2b87d470a) since 15:45Z: 15 gates, then base build, flight x3, reds on base
-QUEUE PLACES: 1 rg-grassask-1 / 2 a0-late-2 (A0 Assist; BLOCKED: ref 6f2ea7d22 is not on origin, 'not our ref' at 16:21Z; claude/a0-next1 tip is 9fa0f739f; fetched every 2 min, runs first once it is there) / 3 pilot-nine-gates (13 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS)
+QUEUE PLACES: 1 rg-grassask-1 / 2 a0-late-2 (A0 Assist; BLOCKED: ref 6f2ea7d22 is not on origin, 'not our ref' at 16:21Z; claude/a0-next1 tip is 9fa0f739f; fetched every 2 min, runs first once it is there) / 3 pilot-nine-gates (13 of 18 left) / 4 pilot-nine-master (87f68efbb) / 5 ws365-4 / 6 points36-2 / 7 reds-43-3 (d36f0d229, A0 REDS) / 8 rg-grass130-1 (7c115e1e2, World rocks & ground, jumps no one)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
