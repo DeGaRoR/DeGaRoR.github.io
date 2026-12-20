@@ -1,4 +1,4 @@
-a0-cand1-2: line 4/26 in 02:45:20
+a0-cand1-2: line 5/26 in 02:45:47
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -19,20 +19,20 @@ L04 CARS             PASS
 L04 NAVAID           PASS
 L04 COWL             PASS
 L04 HYPOT            PASS
-L05 WINGSPLIT        not run yet
-L05 STARTER          not run yet
-L05 SAVE             not run yet
-L05 HANGAR           not run yet
-L05 FLIGHTREC        not run yet
-L05 SNAPSHOTS        not run yet
-L05 LIVERYSTROKE     not run yet
-L05 EDBUGS           not run yet
-L05 AERO             not run yet
-L05 SKIN             not run yet
-L05 HYDRO            not run yet
-L05 DERELICT         not run yet
-L05 SETTLE           not run yet
-L05 PROGRAMS         not run yet
+L05 WINGSPLIT        PASS
+L05 STARTER          PASS
+L05 SAVE             PASS
+L05 HANGAR           PASS
+L05 FLIGHTREC        PASS
+L05 SNAPSHOTS        PASS
+L05 LIVERYSTROKE     PASS
+L05 EDBUGS           2x 40 rows, 0 red / PASS
+L05 AERO             PASS
+L05 SKIN             PASS
+L05 HYDRO            PASS
+L05 DERELICT         PASS
+L05 SETTLE           PASS
+L05 PROGRAMS         PASS
 L06 WINGSMITH        not run yet
 L06 WEATHERPLAN      not run yet
 L06 DRYHULL          not run yet
@@ -149,5 +149,6 @@ L26 PILOTPAGE        not run yet
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
         FAIL cessna boot/rollout:landing/three.updateMatrixWorld rose 2425 -> 11745
 == L04.log: ===== LINE 4/26 2026-12-20T02:45:18Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL -> ===== EXIT 0 2026-12-20T02:45:20Z
+== L05.log: ===== LINE 5/26 2026-12-20T02:45:23Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,S -> ===== EXIT 0 2026-12-20T02:45:47Z
 
-counts so far: PASS 14 / FAIL 1 / NO VERDICT 0
+counts so far: PASS 27 / FAIL 1 / NO VERDICT 0 / OTHER 1
