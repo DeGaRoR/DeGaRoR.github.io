@@ -975,23 +975,23 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
     `the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip`);
 }
 
-console.log('15. THE BORDER STONES THIN OUT (WS-389) - a strip with its own stoneThin; every other strip as it was');
+console.log('15. THE BORDER STONES, THEIR OWN WIDTH (WS-389) - a strip with its own stoneW and stoneThin; every other strip as it was');
 {
   // the user 20 Dec of Jolene 02/20: "the band should be set to 25 meters, so the rocks disperse more naturally around the runway". The band
-  // alone planted MORE stones outward and stopped dead at its end. (a) who carries the row; (b) the page's own planting loop (render_world
-  // standRocks, cut out of the source) over a flat field; (c) the band adds no mesh where the sides fade out
-  const J = PG.unwrap(require('./fixtures/island_jolene.json')).rec, who = J.layers.runways.filter(r => r.pav && r.pav.stoneThin !== undefined).map(r => r.id);
+  // alone planted MORE stones outward, stopped dead at its end, and mowed the grass as far: the stones have their own width. (a) who carries
+  // the rows, the band as it was; (b) the page's own planting loop (render_world standRocks, cut out of the source) over a flat field;
+  // (c) the page hands it stoneW, or the band without one
+  const J = PG.unwrap(require('./fixtures/island_jolene.json')).rec, who = J.layers.runways.filter(r => r.pav && (r.pav.stoneThin !== undefined || r.pav.stoneW !== undefined)).map(r => r.id);
   const w2 = J.layers.runways.find(r => r.id === 'w2'), RS2 = P.resolve(w2, J, PG.RUNWAY_LOOKS[w2.look]);
-  verdict(who.join() === 'w2' && w2.band === 25 && RS2.recipe.stoneThin === 2 && P.RECIPE.stoneThin === 0, 'only 02/20 carries stoneThin (' + who.join(', ') + ': band ' + w2.band + ' m, stoneThin ' + RS2.recipe.stoneThin + '); every other strip resolves it to 0');
+  verdict(who.join() === 'w2' && w2.band === 1.5 && RS2.recipe.stoneW === 25 && RS2.recipe.stoneThin === 2 && P.RECIPE.stoneW === 0 && P.RECIPE.stoneThin === 0, 'only 02/20 carries them (' + who.join(', ') + ': band ' + w2.band + ' m, stones to ' + RS2.recipe.stoneW + ' m, stoneThin ' + RS2.recipe.stoneThin + '); every other strip resolves them to 0');
   const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8'), head = 'const standRocks = (field, o, keep) => {', i0 = rw.indexOf(head), i1 = rw.indexOf('const mtx = new THREE.Matrix4()', i0);
   const len = 1800, wid = 15, plant = (band, thin) => new Function('field', 'o', 'world', 'STRIP_MICRO', 'rockPartsOf', 'waterDrawY', rw.slice(i0 + head.length, i1) + '\nreturn rows;')(
     { at: (x, z) => ({ dEdge: -Math.hypot(Math.max(-x, x - len, 0), Math.max(Math.abs(z) - wid / 2, 0)) || 1 }) }, { id: 'T', seed: 37, len, wid, band, thin, toWorld: (u, v) => [u, v] }, { terrainH: () => 0 }, undefined, () => ({ length: 19 }), () => null);
   const bins = (rows, T0) => { const h = [0, 0, 0, 0, 0, 0]; let out = 0; for (const r of rows) { const d = Math.abs(r[1]) - wid / 2; if (d < 0.2 || d > 26.5 || (T0 && d < r[3] / 2)) out++; else h[Math.min(5, Math.floor(d / 5))]++; } return { h, out, n: rows.length }; };
   const T = i0 > 0 && i1 > i0 ? bins(plant(25, 2), true) : null, A = T && bins(plant(25, 0)), U = T && JSON.stringify(plant(25, 0)) === JSON.stringify(plant(25, undefined));
   verdict(!!T && T.out === 0 && T.h.every((n, i) => !i || n < T.h[i - 1]) && T.h[0] > 8 * T.h[4] && T.h[4] > 0 && T.n <= A.n && A.h[4] > A.h[0] && U,
-    T ? 'a 25 m band, stoneThin 2: ' + T.n + ' stones, by 5 m out ' + T.h.join(' / ') + ' - fewer each step, none on the strip or past the band; without it ' + A.n + ', ' + A.h.join(' / ') + ' (no more stones than that); absent = 0, the very same stones' : 'standRocks not found');
-  const m0 = P.stripShoulder(P.resolve(Object.assign({}, w2, { band: 1.5 }), J, PG.RUNWAY_LOOKS[w2.look])), m1 = P.stripShoulder(RS2), bad = J.layers.runways.filter(r => r.id !== 'w2').filter(r => { const q = P.resolve(r, J, PG.RUNWAY_LOOKS[r.look]); return P.stripShoulder(q) !== P.shoulderFor(q.band, q.recipe); });
-  verdict(m0 === m1 && !bad.length, '02/20\'s mesh is the one of a 1.5 m band (shoulder ' + m1 + ' m): the wide band adds no triangle; every other strip\'s shoulder as it was');
+    T ? 'stones to 25 m, stoneThin 2: ' + T.n + ' stones, by 5 m out ' + T.h.join(' / ') + ' - fewer each step, none on the strip or past their width; without stoneThin ' + A.n + ', ' + A.h.join(' / ') + ' (no more stones than that); absent = 0, the very same stones' : 'standRocks not found');
+  verdict(rw.includes('band: RS.recipe.stoneW > 0 ? RS.recipe.stoneW : RS.band, thin: RS.recipe.stoneThin,'), 'the page plants them over stoneW, or over the band where a strip has none');
 }
 
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));

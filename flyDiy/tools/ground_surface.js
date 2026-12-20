@@ -100,7 +100,7 @@ function meshAt(M, x, z) {
     const LKp = a.premises && a.look ? PG.RUNWAY_LOOKS[a.look] : PG.RUNWAY_LOOKS[a.surface === W.SURFACE.PAVED ? 'asphalt' : a.surface === W.SURFACE.GRAVEL ? 'gravel' : 'grass'];
     if (!LKp || !LKp.cls) continue;
     const RS = PAV.resolve(a.premises ? a : null, a.premises ? rec : null, LKp);
-    const g = PAV.stripGeometry(THREE, { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: PAV.stripShoulder(RS), cls: RS.cls, seed: 1,
+    const g = PAV.stripGeometry(THREE, { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: 1,
       heightAt: hAt, lift: LK * 0.07, resU: 6, resV: 3, sinkD0: a.premises && O.pavedAt ? PAV.opaqueDepth(RS.cls, a.wid / 2, RS.recipe) : null });
     indexMesh('strip:' + a.id, 'strip:' + RS.cls, 1.99, g, PAV.opaqueDepth(RS.cls, a.wid / 2, RS.recipe));
   }

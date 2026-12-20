@@ -122,7 +122,7 @@ function meshAt(M, x, z) {
     const LKp = a.premises && a.look ? PG.RUNWAY_LOOKS[a.look] : PG.RUNWAY_LOOKS[a.surface === W.SURFACE.PAVED ? 'asphalt' : a.surface === W.SURFACE.GRAVEL ? 'gravel' : 'grass'];
     if (!LKp || !LKp.cls) continue;
     const RS = PAV.resolve(a.premises ? a : null, a.premises ? rec : null, LKp);
-    indexMesh('strip:' + a.id, 'strip:' + RS.cls, 1.99, PAV.stripGeometry(THREE, { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: PAV.stripShoulder(RS), cls: RS.cls, seed: 1,
+    indexMesh('strip:' + a.id, 'strip:' + RS.cls, 1.99, PAV.stripGeometry(THREE, { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: 1,
       // (DIRT-STRIP 10 Nov: a bumpy strip as render_world draws it - its rows down to the bumps and 5 cm across a rut's wall,
       //  at terrainH less the stones' bodies (the rock meshes stand there); without them the 6 m x 3 m lattice bridged the ruts
       //  and potholes: w3 / w8 p95 15 / 26 mm off the field, the worst 64 mm over an 11 cm hole)

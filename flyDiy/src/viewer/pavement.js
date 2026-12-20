@@ -167,10 +167,11 @@ const PAVEMENT = (() => {
     // before it tears off into the island's ground - DRAWING ONLY: the strip keeps its declared width for the wheels, the
     // autopilot, the trees and the grass; -1 = out to the declared edge (today's). Absent: every strip draws as it did
     rutBand: 0, bareSide: -1,
-    // stoneThin (WS-389, the user 20 Dec of 02/20: the band at 25 m "so the rocks disperse more naturally around the runway"): how the
-    // border stones (render_world standRocks) lie over a STRIP's band. 0 / absent: more of them outward, to the band's end. Above 0:
-    // fewer outward, a stone kept by (1 - d / reach) ^ stoneThin - all at the edge, none at the band's end. A strip's own row (`pav`)
-    stoneThin: 0,
+    // stoneW, stoneThin (WS-389, the user 20 Dec of 02/20: its border at 25 m "so the rocks disperse more naturally around the runway"): a
+    // STRIP's border stones (render_world standRocks). stoneW how far out they lie (m), apart from the band - the band is also the mown
+    // grass and the shoulder's mesh, and those stay; 0 / absent: the band's width. stoneThin 0 / absent: more of them outward, to the end;
+    // above 0 fewer outward, a stone kept by (1 - d / reach) ^ stoneThin - all at the edge, none at the end. A strip's own rows (`pav`)
+    stoneW: 0, stoneThin: 0,
     roadLane: 3.5, wheelPolish: 0.5,
     // THE BAND MEETS THE ISLAND (2026-09-23, the user on an aerial of Jolene: "there is a huge
     // difference in light and color between the runway sides and the surrounding terrain ... the
@@ -327,7 +328,7 @@ const PAVEMENT = (() => {
   ];
   // THE PER-ENTRY KNOBS: the handful a strip or a road may own (contract v1.16 `pav`); the rest is the
   // material's character, the premises' (rec.pavement) or the module's
-  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'stoneThin'];   // (WS-113: rutBand, bareSide a soft strip's; WS-389: stoneThin a strip's)
+  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'stoneW', 'stoneThin'];   // (WS-113: rutBand, bareSide a soft strip's; WS-389: stoneW, stoneThin a strip's)
   // rutLaw(halfW, rutBand): WS-113's band law, the shader's pvRutLaw and 26b's laneLaw line for line - k the squeeze across (a band
   // narrower than today's), a the dilation (each side: the lanes' peaks spread into a plateau that wide), half the band's half-width
   // drawn (the bare sides start there). rutBand 0 / absent: k 1, a 0, half today's (the fleet's mean half-track + the lanes' spread)
@@ -2890,9 +2891,6 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   // the mesh's shoulder for a band: the band, the fade past it, a metre of grass creep
   const shoulderFor = (band, recipe) => Math.max(1, band + (recipe || R).fadeW + 1);
-  // (WS-389) a STRIP's shoulder mesh. Its sides fade out within sideW + edgeChip (PAVE_SIDE 1.8 m), so a wide band draws nothing past that: a
-  // strip whose band is there for its stones (stoneThin) keeps the mesh of a 1.5 m band - 02/20's 25 m added no triangle. Every other strip as it was
-  const stripShoulder = RS => shoulderFor(RS.recipe.stoneThin > 0 && RS.recipe.sideFade > 0.5 ? Math.min(RS.band, 1.5) : RS.band, RS.recipe);
   function set(THREE, o) { for (const k in o) { if (k === 'grade') Object.assign(R.grade, o.grade); else R[k] = o[k]; } GC_V++; applyAll(THREE); }
   function reset(THREE) { R = JSON.parse(JSON.stringify(RECIPE)); GC_V++; applyAll(THREE); }
   function debug(v) { DBG.value = v; }
@@ -3191,7 +3189,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, sinkBumpy, PIT, stripShoulder, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, sinkBumpy, PIT, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
