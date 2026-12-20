@@ -19,3 +19,4 @@ LINE 03 exit 0, 237 s | 0 GATE lines | page.json written, 73415 bytes
 LINE 04/4 start 11:17:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,ROUNDTRIP,SIMWORKER-EDGES,GAMEPREM,FRAMECOST
 LINE 04 exit 1, 6468 s | 10 GATE lines
 LINE 04: FRAMECOST whole log -> FRAMECOST.log (446 lines)
+=== CMD exit=1 2026-12-20T13:05:12Z
