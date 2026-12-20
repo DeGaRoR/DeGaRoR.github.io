@@ -648,35 +648,54 @@ function editorInit(api) {
     return out.length ? out.join(' / ') + ' /' : '';
   };
 
-  // ENGUNITS E0: AN ENGINE UNIT'S COLUMN, read-only - its seven sections in the user's order (CONFIG-GENERIC-STUDY v3:
+  // ENGUNITS E0: AN ENGINE UNIT'S COLUMN (E2: its sections write, Engine 1's too) - its seven sections in the user's order (CONFIG-GENERIC-STUDY v3:
   // "the steps should really only be the slider section order"). The rows themselves stay the shared ones on Engine 1
   // until the units get their own (E1); a section says where its rows are meanwhile.
   window.CAGE_ENGUNIT_PANEL = {
     panel(p) {
-      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], u = p && units[p.unit];
+      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], i = p ? p.unit || 0 : -1, u = units[i];
       if (!u) return null;
-      const CARRIER = { direct: 'bolted on', nacelle: 'in a nacelle', pylon: 'on a pylon', pylon2: 'on two pylon legs (a V)' };
       const KIND = { nose: 'nose', back: 'back (the aft bulkhead)', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
                      wing: 'wing', fin: 'fin' };
+      // (measured when it is asked, not when the panel is drawn: the whole aeroplane's column is drawn while the garage still
+      // loads, with no wing yet, and its "Add engine" then put a pylon where a wing pair goes)
+      const E = () => window.CAGE_UNIT_ENV ? window.CAGE_UNIT_ENV(P) : null, pod = window.CAGE_DESIGN && window.CAGE_DESIGN.NACELLE_POD;
+      // ENGUNITS E2: the sections WRITE. An edit of the list is one step: the list, the sliders, the build, this panel again
+      // (`go`: the part to stand on after it)
+      const edit = (fn, go) => { touched = true; const r = fn(); if (r === false || (typeof r === 'number' && r < 0)) { say(r); return; }
+        CU.syncSliders(); CU.build(); PT.refreshUnitParts(P);
+        const k = typeof go === 'function' ? go(r) : go; select(k != null ? (k > 0 && PT.partByKey['engine#' + (k + 1)] ? 'engine#' + (k + 1) : 'engine') : sel); };
+      const pickOf = (id, opts, val, on) => { const s = document.createElement('select'); s.id = id; s.style.width = '100%';
+        for (const [v, t, why] of opts) { const o = document.createElement('option'); o.value = v; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; s.appendChild(o); }
+        s.value = val; s.onchange = () => on(s.value); return s; };
+      const kinds = () => { const e = E(); return PT.UNIT_KINDS.map(k => [k, KIND[k], k === u.kind ? null : PT.kindWhyNot(P, i, k, e)]); };
+      const mir = PT.kindMirror(u.kind), stk = PT.kindStacks(u.kind);
+      const MIR = { 0: 'simple', 1: 'mirror (one each side)' }, STK = { pull: 'puller', push: 'pusher', both: 'both (push-pull, in line)' };
       const per = Math.max(1, Math.round(+u.count || 1));
       const one = PT.partByKey.engine ? PT.partByKey.engine.name.split(' · ')[0] : 'Engine 1';
       const S = [
-        ['mounting point', (KIND[u.kind] || u.kind) + ', ' + (CARRIER[u.carrier] || u.carrier)],
-        ['simple or mirror', u.mirror ? 'mirror (one each side)' : 'simple'],
-        ['pusher, puller or both', u.stack === 'both' ? 'both (push-pull, in line)' : u.stack === 'push' ? 'pusher' : 'puller'],
+        ['mounting point', pickOf('edUnitKind', kinds(), u.kind,
+          v => edit(() => PT.unitSet(P, i, 'kind', v, E(), pod), i))],
+        ['simple or mirror', mir.length > 1 ? pickOf('edUnitMirror', [['0', MIR[0]], ['1', MIR[1]]], u.mirror ? '1' : '0', v => edit(() => PT.unitSet(P, i, 'mirror', v === '1', E(), pod), i)) : MIR[u.mirror ? 1 : 0]],
+        ['pusher, puller or both', stk.length > 1 ? pickOf('edUnitStack', stk.map(k => [k, STK[k]]), u.stack, v => edit(() => PT.unitSet(P, i, 'stack', v, E(), pod), i)) : STK[u.stack]],
         ['what it wears', null],
-        ['number of engines', u.mirror ? per + ' per wing' : u.stack === 'both' ? '2 (one pulls, one pushes)' : '1'],
-        ['type of engine', one + "'s (one engine type per aeroplane)"],
-        ['tuning', "on " + one + "'s part for now (the engine mount tile and its rows)"],
+        ['number of engines', u.kind === 'wing' ? pickOf('edUnitCount', [1, 2, 3, 4, 5].map(n => [String(n), n + ' per wing' + (u.stack === 'both' ? ' (each a push-pull)' : '')]), String(per), v => edit(() => PT.unitSet(P, i, 'count', +v, E(), pod), i))
+          : u.mirror ? '1 each side' : u.stack === 'both' ? '2 (one pulls, one pushes)' : '1'],
+        ['type of engine', i ? one + "'s (one engine type per aeroplane)" : 'the preset below; every engine is this type'],
       ];
-      const box = document.createElement('div');
-      box.className = 'edUnitPanel';
-      S.forEach(([h, v], i) => {
+      // (the mounting points' reasons, again as the pointer reaches the panel)
+      const again = () => { const L = box.querySelector('#edUnitKind'); if (L) kinds().forEach(([, t, why], n) => { const o = L.options[n]; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; }); };
+      const box = document.createElement('div'); box.onpointerenter = again; box.addEventListener('focusin', again);
+      box.className = 'edUnitPanel'; box.dataset.unit = i;
+      document.querySelectorAll('.edUnitPanel[data-unit="' + i + '"]').forEach(e => e.remove());   // (the one drawn before, parked: never shown again)
+      S.forEach(([h, v], n) => {
         const hd = document.createElement('div'); hd.className = 'edUnitH';
-        hd.textContent = (i + 1) + ' · ' + h;
+        hd.textContent = (n + 1) + ' · ' + h;
         hd.style.cssText = 'opacity:.6;font-size:.85em;margin:.6em 0 .15em;text-transform:lowercase';
         const vl = document.createElement('div'); vl.className = 'edUnitV';
-        if (v !== null) vl.textContent = v;
+        if (v && v.nodeType) vl.appendChild(v);
+        else if (v !== null) vl.textContent = v;
+        else if (!i) vl.textContent = +P.cowlOn ? 'the Cowl part' : 'no cowl (the Cowl part)';
         else {
           // ENGUNITS E1: ITS OWN COWL, OR ENGINE 1'S. "Its own" starts from the cowl it wears now (PT.unitOwn), then every
           // cowl row below is this engine's; back to the same drops them. Engine 1 bare: the same is none, its own starts with
@@ -705,6 +724,17 @@ function editorInit(api) {
         }
         box.append(hd, vl);
       });
+      // ADD / DUPLICATE / REMOVE (the user: "Add engine" appends a unit with default rows; Remove and Duplicate act on the
+      // selected one). What could not be done is said under them
+      const row = document.createElement('div'); row.className = 'edUnitAct'; row.style.cssText = 'display:flex;gap:.4em;margin-top:1em;flex-wrap:wrap';
+      const msg = document.createElement('div'); msg.className = 'refNote'; msg.id = 'edUnitMsg';
+      const say = r => { msg.textContent = r === -2 ? 'No room left on the wing for another pair: the propellers would touch.' : 'No more than ' + PT.ENG_UNITS_MAX + ' engine units.'; };
+      const btn = (id, t, on, off) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = t; b.className = 'edUnitBtn';
+        b.style.cssText = 'flex:1 1 auto;padding:.45em .7em;cursor:pointer'; b.disabled = !!off; if (off) b.title = off; b.onclick = on; row.appendChild(b); };
+      btn('edUnitAdd', 'Add engine', () => edit(() => PT.unitAdd(P, E(), pod), r => r));
+      btn('edUnitDup', 'Duplicate', () => edit(() => PT.unitDuplicate(P, i, E()), r => r));
+      btn('edUnitDel', 'Remove', () => edit(() => PT.unitRemove(P, i), Math.max(0, i - 1)), units.length < 2 ? 'the only engine (the switch below takes it off)' : null);
+      box.append(row, msg);
       return box;
     },
   };
@@ -917,9 +947,13 @@ function editorInit(api) {
         if (el) emitEls(p, nameOf(p), [el], null, true);
         // ENGUNITS E1: an engine unit with its own cowl, selected by itself, shows the cowl part's rows under its
         // sections - the same widgets, scoped to the unit (_cage_ui.js setUnit)
+        // (ENGUNITS E2: its tuning rows first - the user's seventh section - then the look's)
+        if (p.unit && !many) emitPart(PT.unitTuning(p));
         if (p.unit && !many && CU.unit === p.unit) emitPart(PT.unitPart(p));
         continue;
       }
+      // ENGUNITS E2: Engine 1 has the same sections, over its rows
+      if (p.key === 'engine' && !many && +CU.P.engOn) { const el = window.CAGE_ENGUNIT_PANEL.panel({ unit: 0 }); if (el) emitEls(p, nameOf(p), [el], null, true); }
       emitPart(p);
     }
     if (!(DF && DF.renderTilesFor && DF.renderTilesFor(headHost, sel, tilesPlaced)))

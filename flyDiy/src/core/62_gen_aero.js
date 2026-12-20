@@ -211,18 +211,19 @@ function genStrips(S, fr) {
   // strip sits in), the pusher of a push-pull blows on nothing ahead of it;
   // the tail flies in the centreline wake whenever there is one (a nose or
   // a pusher), between the nacelles' wakes not at all.
-  const LAYS = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad';
+  // (ENGUNITS E2: a free list by the same laws, every disc it has; a pylon's over the body blows on the tail as it does alone)
+  const LAYS = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'free';
   let wingWashL = wingWash, cWashL = null;
   if (LAYS) {
     const nose = S.engAt.some(e => e.mount === 'nose');
-    const nacZ = S.engAt.filter(e => e.mount === 'wing' && e.side < 0 && !e.pushes).map(e => e.z);
+    const nacZ = S.engAt.filter(e => e.mount === 'wing' && e.side < 0 && !e.pushes && e.pylonAt !== 'body').map(e => e.z);
     wingWashL = z => {
       let w = nose ? washAt(z) : 0;
       for (const zn of nacZ) { const u = (Math.abs(z) - zn) / Reff; w = Math.max(w, 1 - u * u); }
       return Math.max(0, w);
     };
     cWashL = nose ? 1 : 0;
-    tailWash = S.engAt.some(e => e.mount === 'nose' || e.mount === 'pusher') ? 1 : 0;
+    tailWash = S.engAt.some(e => e.mount === 'nose' || e.mount === 'pusher' || (S.engLayout === 'free' && e.mount === 'wingTop')) ? 1 : 0;
   }
   // c/4 between the spars: weight the front spar by how far the quarter chord
   // sits from the rear one
@@ -504,7 +505,7 @@ function genStrips(S, fr) {
 // so every other def's strips are the objects they were.
 function genStripsLayout(S, fr, strips) {
   const LAY = S.engLayout;
-  if (!(LAY === 'pushPull' || LAY === 'tri' || LAY === 'quad')) return strips;
+  if (!(LAY === 'pushPull' || LAY === 'tri' || LAY === 'quad' || LAY === 'free')) return strips;
   const R = GEN_RULES, PP = S.pplant || POWERPLANTS[S.engine];
   const Reff = ((S.prop && S.prop.D ? S.prop.D : PP.prop.D) / 2) * R.washSpread;
   const N = fr.nodes, zOf = st => {
@@ -514,8 +515,11 @@ function genStripsLayout(S, fr, strips) {
   };
   const iNose = S.engAt.findIndex(e => e.mount === 'nose');
   const nac = [];
-  S.engAt.forEach((e, i) => { if (e.mount === 'wing' && !e.pushes) nac.push({ i, z: e.z, side: e.side }); });
-  const tailE = LAY === 'pushPull' ? -2 : iNose;
+  S.engAt.forEach((e, i) => { if (e.mount === 'wing' && !e.pushes && e.pylonAt !== 'body') nac.push({ i, z: e.z, side: e.side }); });
+  // (E2: the tail of a free list: the nose and the aft disc in series when it has both, else the one centreline disc it has)
+  const iAft = S.engAt.findIndex(e => e.mount === 'pusher'), iTop = S.engAt.findIndex(e => e.mount === 'wingTop');
+  const series = LAY === 'pushPull' || (LAY === 'free' && iNose >= 0 && iAft >= 0);
+  const tailE = series ? -2 : LAY === 'free' && iNose < 0 ? (iAft >= 0 ? iAft : iTop) : iNose;
   for (const st of strips) {
     if (st.kind === 'wing') {
       const z = zOf(st), az = Math.abs(z), sd = z < 0 ? -1 : 1;
@@ -527,7 +531,7 @@ function genStripsLayout(S, fr, strips) {
       }
       st.washE = best;
     } else {
-      if (st.kind === 'fin' && LAY === 'pushPull' && Math.abs(zOf(st)) > Reff) st.wash = 0;
+      if (st.kind === 'fin' && series && Math.abs(zOf(st)) > Reff) st.wash = 0;
       st.washE = st.wash > 0 ? tailE : -1;
     }
   }

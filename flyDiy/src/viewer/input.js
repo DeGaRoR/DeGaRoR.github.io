@@ -801,7 +801,7 @@
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
-      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { S[id].owner = null; S[id].kb = 0; }   // HOTAS-FIX-1: the engines back to the main throttle
+      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { const e = c.eng && c.eng[BY_ID[id].idx]; S[id].owner = null; S[id].kb = clamp(fin(e && e.thr, 1), 0, 1); S[id].seeded = true; }   // HOTAS-FIX-1: the engines back to the main throttle (E2: each lever at the share the aeroplane has)
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
       abH = clamp(fin(c.airbrake, 0), 0, 1); // AIRBRAKES: the handle where the aeroplane has it
@@ -873,7 +873,7 @@
               const rate = want === 0 ? R.release : R.centre;
               s.kb += clamp(want - s.kb, -rate * dt, rate * dt);
             } else if (a.shape === 'latch') {
-              if (kbTouch && s.owner !== 'keyboard') s.kb = a.ctl === 'eng' && !s.owner ? fin(S.throttle.raw, fin(S.throttle.out, 0)) : fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved; HOTAS-FIX-1: an engine's untouched lever from the main throttle)
+              if (kbTouch && s.owner !== 'keyboard') s.kb = a.ctl === 'eng' && !s.owner ? (s.seeded ? fin(s.kb, 1) : 1) : fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved; ENGUNITS E2: an engine's untouched lever from ITS OWN SHARE, all of the main throttle until told otherwise - the lever is a share of it (30_solver thrEffOf), so from the throttle's value 60 % fell to 36)
               if (mx) s.kb = a.hi; else if (mn) s.kb = a.lo;
               else if (pos !== neg) s.kb = clamp(s.kb + (pos ? 1 : -1) * R.latch * (a.hi - a.lo) * dt, a.lo, a.hi);
             }
@@ -1043,12 +1043,16 @@
     };
     const bound = id => (profile.bindings[id] || []).slice();
     const isBound = id => !!(profile.bindings[id] && profile.bindings[id].length);
+    // ENGUNITS E2: a lever's WRITER. The default keys are no controller (the menu's sliders were grey for everybody);
+    // and a hand on any engine's lever, so the page gives the aeroplane its levers (ctl.eng is null until then)
+    const onDevice = id => (profile.bindings[id] || []).some(b => b.type !== 'keys' && b.type !== 'key');
+    const engTouched = () => ACTIONS.some(a => a.ctl === 'eng' && a.idx < nEng && S[a.id].owner);
 
     return {
       ACTIONS, PREF, VERSION,
       press, releaseAll, update, write, seed, aircraft,
       listen, cancelListen, listening: () => listening ? listening.id : null,
-      unbind, setBinding, bound, isBound, profile: () => JSON.parse(JSON.stringify(profile)),
+      unbind, setBinding, bound, isBound, onDevice, engTouched, profile: () => JSON.parse(JSON.stringify(profile)),
       setProfile, resetDefaults, hotasPreset, exportJSON, importJSON,
       devices, state, active: () => t - touchedAt < ACTIVE_FOR,
       flown: () => t - flownAt < 0.3,   // G3325: a flight control moved in the last 0.3 s (the takeover)

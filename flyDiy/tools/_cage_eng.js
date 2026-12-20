@@ -747,6 +747,8 @@ const ENG_ITEMS = [
        const cur = PRESET_NAMES[Math.round(+P.engPreset || 0)];
        return PRESET_NAMES.map(n => (n !== CUSTOM_ENGINE && presetArch(n) !== archOf(P)) ||
                                     (!lab && SEA_LAB_PRESETS.includes(n) && n !== cur)); } }],
+  // ENGUNITS E2: the free list, a switch no panel draws (_cage_parts.js unitsFree); absent = the engines are engMount's
+  ['engFree', 'engines placed one by one', 0, 1, 1, null, { absent: 0, when: () => false }],
   ['engMount',  'mount', 0, 8, 1,
    ['nose', 'pusher (aft bulkhead)', 'over the wing (high wing)',
     'wing nacelles (twin)', 'nose + pusher (push-pull)',
@@ -754,23 +756,24 @@ const ENG_ITEMS = [
     'push-pull on one pylon (tandem)', 'on the fin'],
    // SEA-OFF (SEAPLANES-LAND 8 Nov): the tandem (7) and the fin (8) stand behind the lab switch (_cage_gear.js
    // RETRACT_LAB), shown on a build that holds them
-   { when: P => +P.engOn,
+   { when: P => +P.engOn && !+P.engFree,                                    // (E2: a free list's engines say their own)
      optHide: P => { let lab = true; try { lab = !window.CAGE_RETRACT_LAB || !!window.CAGE_RETRACT_LAB(); } catch (e) {}
        return [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => i >= 7 && !lab && Math.round(+P.engMount || 0) !== i); } }],
   ['engAim',    'faces', 0, 2, 1, ['as the mount', 'puller', 'pusher'],
-   { when: P => +P.engOn && [2, 3, 5, 6].includes(Math.round(P.engMount)) }],   // (a tandem's aims are its own)
+   { when: P => +P.engOn && !+P.engFree && [2, 3, 5, 6].includes(Math.round(P.engMount)) }],   // (a tandem's aims are its own)
   ['engNacAt',  'nacelle station (semispan)', 0.15, 0.70, 0.01,
-   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
+   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && P.unitKind !== 'pylonBody' }],
   // G2790: the four's outer pair (kept 0.10 of the semispan outboard of
   // the inner one by engineFaces)
   ['engNacAt2', 'outer nacelle station (semispan)', 0.30, 0.90, 0.01,
-   { when: P => +P.engOn && Math.round(P.engMount) === 6 }],
+   { when: P => +P.engOn && (Math.round(P.engMount) === 6 || P.unitCount > 1) }],
   // HULL-B8: the wing nacelles OVER the wing - on its top skin, or lifted on a pylon (_cage_cowl.js engineFaces)
   // (HULL-B30: 'on the rear fuselage' - the Be-103's: each nacelle on a stub pylon from the fuselage's side behind the wing)
   ['engNacOver', 'nacelles', 0, 2, 1, ['through the wing', 'over the wing (on the skin)', 'on the rear fuselage (stub pylons)'],
-   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
+   { optHide: P => [0, 1, 2].map(i => i === 2 && !!P.unitKind),
+     when: P => +P.engOn && (!P.unitKind || P.unitKind === 'wing') && [3, 5, 6].includes(Math.round(P.engMount)) }],
   ['engNacLift', 'nacelle pylon height', 0, 1.0, 0.01,
-   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && +P.engNacOver > 0, dim: 'm' }],
+   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && +P.engNacOver > 0 && P.unitKind !== 'wing', dim: 'm' }],
   // ENGUNITS E1m: the mount of an engine bolted to the wing itself - the tubes to the spar the frame hangs it on, or none
   // drawn (WING-BARE, absent). An engine whose nacelle houses it keeps its plate: the nacelle's firewall
   ['engSparMount', 'engine mount', 0, 1, 1, ['none drawn', 'tubes to the wing spar'],
@@ -798,7 +801,7 @@ const ENG_ITEMS = [
   // HULL-B17: WHERE the over-the-wing pylon stands - on the wing (its centre section, or the cabin roof between the roots)
   // or on the fuselage BEHIND THE CABIN (the Icon's), engPylonAft behind the trailing edge
   ['engPylonAt', 'pylon stands on', 0, 1, 1, ['the wing', 'the fuselage, behind the cabin'],
-   { when: P => +P.engOn && Math.round(P.engMount) === 2 }],
+   { when: P => +P.engOn && !P.unitKind && Math.round(P.engMount) === 2 }],
   // (HULL-B37: negative = forward of the trailing edge, the nacelle into the wing - the Super Petrel's tower)
   ['engPylonAft', 'behind the trailing edge', -1.5, 1.5, 0.01,
    { when: P => +P.engOn && Math.round(P.engMount) === 2 && Math.round(+P.engPylonAt || 0) === 1, dim: 'm' }],
@@ -1617,7 +1620,7 @@ PAGE.post = ctx => {
     const NF = window.CAGE_NOSE, m = Math.round(+P.engMount || 0);
     // (ENGINE-CONFIGS-2: the three's and the four's nacelles stand on the wing too - mounts 5 and 6)
     // (THE HANGING NACELLE: a pusher on the mast's back face stands on the wing's mast too)
-    if (!+P.engOn || !([2, 3, 5, 6, 7].includes(m) || (m === 1 && +P.hangOn)) || !NF || !NF.engineFaces) return null;
+    if (!+P.engOn || !(window.CAGE_PARTS.unitsOnWing(P) || (m === 1 && +P.hangOn)) || !NF || !NF.engineFaces) return null;
     const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
     const faces = NF.engineFaces(ctx.mesh, FS, P);
     // (HULL-B38: the pylon's ends read the wing's skins too - its top and underside under each mount, every plane - so
@@ -1651,6 +1654,21 @@ function rodAxis(P, FS) {
 }
 // the layer's own build; `prev` is the first pass's units when the wing places
 // it again (G2880) - superseded, their propeller check stands down
+// ENGUNITS E2: what a new engine's starting place is worked out from (_cage_parts.js nextStation, kindWhyNot): the wing's
+// semispan, the disc's radius, the body's half-width at the wing, metres; whether there is a wing, and an aft bulkhead
+// (a fin engine is hung on the one centreline fin's own truss, 61_gen_frame: twin booms and a V-tail have none)
+const finForEngine = P => !+P.boomTwin && !(+P.stCant >= 20);
+window.CAGE_UNIT_ENV = P => {
+  const W0 = window.CAGE_WING, W = W0 && W0.planes ? W0.planes[W0.upper] || W0 : W0, AF = window.CAGE_GEAR && window.CAGE_GEAR.AF;
+  let half = 0.55;
+  try { let e = null; for (let k = 0; W && W.leAt && !e && k <= 40; k++) e = W.leAt(0.05 * k);
+    if (e && AF) { const s = AF.surf(Math.min(AF.z1 - 1e-3, Math.max(AF.z0 + 1e-3, e.z)), Math.PI / 2); if (s && isFinite(s[0])) half = Math.abs(s[0]); } } catch (e) {}
+  // (the blades' distance ahead of the mount's face, off the engine drawn now; the booms' outer face)
+  const U = window.CAGE_ENG && window.CAGE_ENG.units && window.CAGE_ENG.units[0], TB = window.CAGE_BOOMS;
+  const len = U && U.propAt && isFinite(U.faceZ) ? Math.abs(U.propAt[2] - U.faceZ) : 0.9;
+  return { len, boom: TB && +P.boomTwin ? TB.x + (TB.r0 || 0.1) : 0, fin: finForEngine(P), semi: (W && W.semi) || 5, R: 0.5 * Math.max(0.2, +P.cw_propD || 1.5), half, wing: !!(W && W.leAt && (P.wingOn == null || +P.wingOn)),
+           aft: !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P))) };
+};
 function engPlace(ctx, prev) {
   const { scene, mesh, P, stat } = ctx;
   if (prev) prev.superseded = true;
@@ -1677,15 +1695,20 @@ function engPlace(ctx, prev) {
   // hang the nacelles on" when the count was a table on engMount)
   const PTU = window.CAGE_PARTS;
   const want = PTU && PTU.engineCount ? PTU.engineCount(P) : (({ 3: 2, 4: 2, 5: 3, 6: 4 })[mountK] || 1);
-  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).map(u => (u.src || {}).mount) : [mountK];
+  // (ENGUNITS E2: in a free list every engine's mount rows are its unit's: PK(u), P itself otherwise)
+  const FREE = !!(PTU && PTU.unitsFree && PTU.unitsFree(P)), PKS = [];
+  const PK = u => { const i = (u && u.unit) || 0; return FREE ? PKS[i] || (PKS[i] = PTU.unitP(P, i)) : P; };
+  // (a free list says why for the engines it could not draw, not for its first ones)
+  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).filter((u, i) => !FREE || !units.some(f => (f.unit || 0) === i)).map(u => (u.src || {}).mount) : [mountK];
   const aftFace = !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P)));
   const whyLost = srcM.includes(1) && (srcM.length === 1 || !aftFace)
       ? (aftFace ? 'no aft bulkhead face' : 'an aft engine needs the pod to end at the aft bulkhead (Rod & pod, or twin booms)')
     : srcM.includes(2) ? ([0, 3].includes(Math.round(P.wgPos || 0)) ? 'no wing to sit on' : 'the over-the-wing mount needs a HIGH wing (or a parasol)')
     : srcM.includes(3) ? 'no wing to hang the nacelles on'
+    : FREE && srcM.includes(8) && !finForEngine(P) ? 'the engine needs one fin on the centreline'
     : srcM.includes(8) ? 'no fin to stand on'
     : 'no engine face on this body';
-  if (units.length < want) window.CAGE_ENG_LOST = { mount: mountK, want, got: units.length, why: whyLost };
+  if (units.length < want) window.CAGE_ENG_LOST = Object.assign({ mount: mountK, want, got: units.length, why: whyLost }, FREE ? { free: 1 } : {});
   if (!units.length) {
     if (stat) stat.textContent += '  ·  engine: ' + whyLost;
     return null;
@@ -1840,7 +1863,7 @@ function engPlace(ctx, prev) {
   // four airframe ends the spar's fittings (_cage_cowl.js sparFittings) instead of a plate's corners, turned into the
   // unit's frame. null when a fitting is not behind the engine (a block slid back over the spar): nothing drawn, as before
   const sparMesh = u => {
-    const f = u.face, t = (+P.engTilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = u.aft ? -1 : 1;
+    const f = u.face, t = (+PK(u).engTilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = u.aft ? -1 : 1;
     const o = [(f.x || 0) + q * ax.x, f.yc + ax.y + (P.engY || 0), f.z - q * zFw];
     const L = f.spar.map(p => { const x = p[0] - o[0], y = p[1] - o[1], z = p[2] - o[2]; return [q * x, c * y + s * z, q * (c * z - s * y)]; });
     // (15 mm: a lug bolted straight to the spar. The Lazair's engines stand 36 mm ahead of theirs)
@@ -1916,7 +1939,8 @@ function engPlace(ctx, prev) {
     // aeroplane's front. three.js composes the Euler as Rx·Ry, so the same
     // +x rotation dips a nose unit's crank and raises an aft unit's (its y
     // flip is applied first): one sign for both.
-    ug.rotation.x = (+P.engTilt || 0) * Math.PI / 180;
+    const Pk = PK(u);
+    ug.rotation.x = (+Pk.engTilt || 0) * Math.PI / 180;
     ug.position.set((f.x || 0) + (u.aft ? -ax.x : ax.x),
                     f.yc + ax.y + (P.engY || 0),
                     u.aft ? f.z + zFw : f.z - zFw);
@@ -1953,14 +1977,15 @@ function engPlace(ctx, prev) {
         const pl = new THREE.Mesh(new THREE.BoxGeometry(0.09, h, Math.max(0.25, 0.42 * (f.chord || 1))), matOf('emMount'));
         pl.position.set(f.x || 0, f.yBase + h / 2, f.z + 0.05);
         group.add(pl);
-      } else drawPylonMount(group, f, P, GK, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
+      } else drawPylonMount(group, f, Pk, GK, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
     }
     // HULL-B78: THE CABANE AS A CENTRAL PYLON - drawn by the wing layer now, after the wing it stands under (_cage_wing
     // cabPylonDraw: this layer runs BEFORE the wing's, so CAGE_WING here was the previous build's - missing on a first)
     // HULL-B30: A NACELLE ON THE REAR FUSELAGE stands on a STUB PYLON - a short wing-section blade from the fuselage's
     // side (its root flared into the skin, 18 % thick) to the nacelle's inboard flank (16 %, a small fillet), its chord
     // the nacelle's mount station over 0.85 m; the frame's stub truss (61_gen_frame pylonAt 'body') inside it
-    if (u.kind === 'nacelle' && f.side && f.side.feet && window.GEAR_KIT) drawStubTubes(group, f, window.GEAR_KIT);
+    if (u.tandemRear && u.kind === 'nacelle') { /* (E2: the pair's one pylon or stub stands under its front engine) */ }
+    else if (u.kind === 'nacelle' && f.side && f.side.feet && window.GEAR_KIT) drawStubTubes(group, f, window.GEAR_KIT);
     else if (u.kind === 'nacelle' && f.side && window.GEAR_KIT) {
       const GK = window.GEAR_KIT, bag = GK.Bag(), sd = Math.sign(f.x || 1);
       const x0 = sd * (f.side.x - 0.04), x1 = (f.x || 0) - sd * 0.6 * f.halfW, y0 = f.side.y, y1 = f.yc;
@@ -1977,8 +2002,8 @@ function engPlace(ctx, prev) {
     }
     // HULL-B8: a wing nacelle lifted over the wing stands on the same mount, drawn about its own station
     // (HULL-B38: at its own x in the layer's frame - the rays read the wing and the nacelle where they are)
-    if (u.kind === 'nacelle' && f.foot && window.GEAR_KIT)
-      drawPylonMount(group, f, P, window.GEAR_KIT, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
+    if (u.kind === 'nacelle' && f.foot && !u.tandemRear && window.GEAR_KIT)
+      drawPylonMount(group, f, Pk, window.GEAR_KIT, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
     // THE EXHAUST EXIT IN THE SCENE'S OWN FRAME (G70). The mesh measured it in
     // the engine's local frame; the group has just been placed on the thrust
     // line, so one localToWorld puts it in the same metric frame the gear
@@ -2084,6 +2109,19 @@ function engPlace(ctx, prev) {
       if (RA && isFinite(u.faceZ)) {
         const miss = Math.abs(hy - RA.y(u.faceZ - hz)) - R - RA.r;
         if (miss < 0) why.push('through the rod boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
+      }
+      // ENGUNITS E2: engines placed one by one: a disc turning in another's plane within its reach (a list's presets keep
+      // their own stations, checked by their gates)
+      // ...and one turning through a twin boom (its tube from the wing to its tail end)
+      const TB = FREE && +P.boomTwin ? window.CAGE_BOOMS : null;
+      if (TB && hz < TB.zRoot && hz > TB.zTip) {
+        const by = TB.yAx ? TB.yAx(hz) : TB.y, miss = Math.hypot(Math.abs(hx) - TB.x, hy - by) - R - (TB.r0 || 0.1);
+        if (miss < 0) why.push('through the tail boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
+      }
+      if (FREE) for (const v of unitOut) {
+        if (v === u || !v.prop) continue;
+        const [x2, y2, z2] = v.prop.hub, d = Math.hypot(hx - x2, hy - y2);
+        if (Math.abs(hz - z2) < 0.15 && d < R + v.prop.R) { why.push('through another propeller (' + Math.round(1000 * (R + v.prop.R - d)) + ' mm too close)'); break; }
       }
       u.propFit = { ok: !why.length, why, R, hub: u.prop.hub, wingHits, bodyHits, n };
       if (why.length) {
