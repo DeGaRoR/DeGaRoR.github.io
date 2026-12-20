@@ -1,0 +1,38 @@
+################ s0_build_c ################
+start 2026-12-20T07:52:49Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; sed '118s/count(48)/count(960)/' tools/_cabinfar_check.js > tools/_cabinfar_long.js; diff tools/_cabinfar_check.js tools/_cabinfar_long.js; echo "diff exit $?"; git status --short
+end 2026-12-20T07:52:51Z rc=0
+
+02da6b56152af0a06f67f48c10c4642ba14f1f96
+tools/flight_core.js (5226.1 KB), index.html (21126.8 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 8e45825347bb (495 named inputs), 1755 ms
+build exit 0
+118c118
+<   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled();
+---
+>   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(960), why = {}, cut = culled();
+diff exit 1
+ M dev.html
+ M index.html
+ M sw.js
+ M version.json
+?? tools/_cabinfar_long.js
+
+################ s0_build_w ################
+start 2026-12-20T07:52:46Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; sed '118s/count(48)/count(960)/' tools/_cabinfar_check.js > tools/_cabinfar_long.js; diff tools/_cabinfar_check.js tools/_cabinfar_long.js; echo "diff exit $?"; git status --short
+end 2026-12-20T07:52:49Z rc=0
+
+62e4382a60f3e0fcc4b765eb047704a4ed46abea
+tools/flight_core.js (5226.1 KB), index.html (21138.9 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 651504854f93 (495 named inputs), 1800 ms
+build exit 0
+118c118
+<   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled();
+---
+>   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(960), why = {}, cut = culled();
+diff exit 1
+ M dev.html
+ M index.html
+ M sw.js
+ M version.json
+?? tools/_cabinfar_long.js
+

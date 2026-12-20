@@ -1,0 +1,17 @@
+job: a0-c8-1
+sha: 62e4382a60f3e0fcc4b765eb047704a4ed46abea (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[s0_build_c]
+start 2026-12-20T07:52:49Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; sed '118s/count(48)/count(960)/' tools/_cabinfar_check.js > tools/_cabinfar_long.js; diff tools/_cabinfar_check.js tools/_cabinfar_long.js; echo "diff exit $?"; git status --short
+end 2026-12-20T07:52:51Z rc=0
+
+[s0_build_w]
+start 2026-12-20T07:52:46Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; sed '118s/count(48)/count(960)/' tools/_cabinfar_check.js > tools/_cabinfar_long.js; diff tools/_cabinfar_check.js tools/_cabinfar_long.js; echo "diff exit $?"; git status --short
+end 2026-12-20T07:52:49Z rc=0
+
+[build]
+builds: w build 651504854f93 (build exit 0; a0-whole-1's was 651504854f93), c build 8e45825347bb (build exit 0); not committed.
