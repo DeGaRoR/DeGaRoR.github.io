@@ -1,4 +1,4 @@
-RUNNING a0-tf-1: r 10 PASS / 1 FAIL / 0 NO VERDICT of 11 (red: FRAMECOST)
+DONE a0-tf-1: r 10 PASS / 1 FAIL / 0 NO VERDICT of 11 (red: FRAMECOST)
 WORKER-4, for A0 · Assist (the release). r = 3a90d3e17e8b621dace6dca352fac60c20db5244 (claude/a0-rel-src, sources; built here, never committed); m = master 87f68efbb54adaedd3d813ac33e9a415eb08c020 (built; no build).
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted). PASS/FAIL only from each gate's own GATE line; every FAIL row word for word. Commands: meta.txt.
 
@@ -470,3 +470,5 @@ RED ON r, RUN AGAIN ON m (--jobs=2, again_m.log): none
   cessna · taxi · main: Mesh 145->145, animal 15->15, animalFar 10->10, cabin 18->18, cabinFar -->1 UP, carriage 8->8, char 7->7, cloudComposite 1->1, cloudOver -->1 UP, cloudUnder -->1 UP, contact 1->1, coverRing 101->77, craft 212->148, craftStill 2->2, ground 1->1, houses 20->20, kit 15->15, lakes 1->1, life 1->1, pave 10->10, pavement 20->20, poles 9->9, premises 197->197, prop 13->13, propDisc 1->1, propInst 6->6, rail 124->124, road 1->1, roads 41->41, rocks 5->5, shell 7->7, tram 6->6, treeRungs 66->98 UP, trees 8->8, yard 1->1
   cessna · taxi · shadow: Mesh 20->20, animal 15->15, animalFar 10->10, kit 3->3, parked 6->6, poles 3->3, prop 12->12, propInst 27->27, roads 1->1, shell 4->4, treeRungs 66->98 UP, trees 16->16
   (the aeroplane's own shadow draws by owner and pass are the craftsh/owner.* and craftsh/pass.* counters above)
+
+a0-tf-1 DONE
