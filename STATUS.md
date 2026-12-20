@@ -1,6 +1,6 @@
-2026-12-20T02:29:18Z
-RUNNING: a0-cand1-5 L05 CABINFAR since 02:27Z (RC b6bf9edd5). Then World · rocks & ground's four jobs land before L06. NOTE: tools/_linkframe_check.js is not in b6bf9edd5, so L06/L07 LINKFRAME will be NO VERDICT unless a new ref comes
-QUEUE PLACES: 1 rg-same-a (60b1f895a) / 2 rg-same-b (3f7b643ee) / 3 rg-farplan (f9bb7b71b) / 4 rg-veg (1cad54ca7) / 5 a0-cand1-5 rest (L06 on: LINKFRAME x2, 42 DERIVED aeroplanes) / 6 a0-small3-2 batches b-d / 7 reds-taxi42d-1 / 8 pilot-nine-gates (92a6d589d) / 9 pilot-nine-master (87f68efbb) / 10 ws365-4 / 11 points36-2 / 12 engunits-e2-2 (6a5a8c7ab)
+2026-12-20T02:38:05Z
+RUNNING: a0-cand1-5 L05 CABINFAR since 02:27Z (RC b6bf9edd5). Then World · rocks & ground's four jobs land before L06. For L06/L07 the two LINKFRAME tool files are borrowed from 2fadc76e0 (uncommitted, deleted before DERIVED), as A0 Assist asked; reported as 'LINKFRAME borrowed'
+QUEUE PLACES: 1 rg-same-a (60b1f895a) / 2 rg-same-b (3f7b643ee) / 3 rg-farplan (f9bb7b71b) / 4 rg-veg (1cad54ca7) / 5 a0-cand1-5 rest (L06-L07 LINKFRAME borrowed, then 42 DERIVED aeroplanes) / 6 a0-small3-2 batches b-d / 7 reds-taxi42d-1 / 8 pilot-nine-gates (92a6d589d) / 9 pilot-nine-master (87f68efbb) / 10 ws365-4 / 11 points36-2 / 12 engunits-e2-2 (6a5a8c7ab)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
