@@ -2279,7 +2279,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           ? NM(xFoot, ySp + (above ? -depth : depth), e.z, 'MNT') : null;
         // G3501: the bearer's section factor (1 = today's members)
         const mSide = engDryM + S.prop.mass;
-        const bearA = (R.mountHeavyKg > 0 && mSide > R.mountHeavyKg) ? mSide / (R.mountRefKg || 59) : 1;
+        // (ENGUNITS E2: an engine placed by itself - the free list - has its bearer in proportion from the reference up: a 160 kg
+        // engine hung on the 59 kg one's tubes broke two of them as the aeroplane settled on its wheels. The fixed layouts
+        // keep the rule they were built by)
+        const bearA = (R.mountHeavyKg > 0 && mSide > (LAYF && S.engLayout === 'free' ? (R.mountRefKg || 59) : R.mountHeavyKg)) ? mSide / (R.mountRefKg || 59) : 1;
         for (const [n, o, ft] of [[NL, 'L', feet && feet[0]],
                                   [NR, 'R', feet && feet[1]]]) {
           const W = wf[o];

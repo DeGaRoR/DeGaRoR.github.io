@@ -657,7 +657,9 @@ function editorInit(api) {
       if (!u) return null;
       const KIND = { nose: 'nose', back: 'back (the aft bulkhead)', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
                      wing: 'wing', fin: 'fin' };
-      const env = window.CAGE_UNIT_ENV ? window.CAGE_UNIT_ENV(P) : null, pod = window.CAGE_DESIGN && window.CAGE_DESIGN.NACELLE_POD;
+      // (measured when it is asked, not when the panel is drawn: the whole aeroplane's column is drawn while the garage still
+      // loads, with no wing yet, and its "Add engine" then put a pylon where a wing pair goes)
+      const E = () => window.CAGE_UNIT_ENV ? window.CAGE_UNIT_ENV(P) : null, pod = window.CAGE_DESIGN && window.CAGE_DESIGN.NACELLE_POD;
       // ENGUNITS E2: the sections WRITE. An edit of the list is one step: the list, the sliders, the build, this panel again
       // (`go`: the part to stand on after it)
       const edit = (fn, go) => { touched = true; const r = fn(); if (r === false || (typeof r === 'number' && r < 0)) { say(r); return; }
@@ -666,22 +668,26 @@ function editorInit(api) {
       const pickOf = (id, opts, val, on) => { const s = document.createElement('select'); s.id = id; s.style.width = '100%';
         for (const [v, t, why] of opts) { const o = document.createElement('option'); o.value = v; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; s.appendChild(o); }
         s.value = val; s.onchange = () => on(s.value); return s; };
+      const kinds = () => { const e = E(); return PT.UNIT_KINDS.map(k => [k, KIND[k], k === u.kind ? null : PT.kindWhyNot(P, i, k, e)]); };
       const mir = PT.kindMirror(u.kind), stk = PT.kindStacks(u.kind);
       const MIR = { 0: 'simple', 1: 'mirror (one each side)' }, STK = { pull: 'puller', push: 'pusher', both: 'both (push-pull, in line)' };
       const per = Math.max(1, Math.round(+u.count || 1));
       const one = PT.partByKey.engine ? PT.partByKey.engine.name.split(' · ')[0] : 'Engine 1';
       const S = [
-        ['mounting point', pickOf('edUnitKind', PT.UNIT_KINDS.map(k => [k, KIND[k], k === u.kind ? null : PT.kindWhyNot(P, i, k, env)]), u.kind,
-          v => edit(() => PT.unitSet(P, i, 'kind', v, env, pod), i))],
-        ['simple or mirror', mir.length > 1 ? pickOf('edUnitMirror', [['0', MIR[0]], ['1', MIR[1]]], u.mirror ? '1' : '0', v => edit(() => PT.unitSet(P, i, 'mirror', v === '1', env, pod), i)) : MIR[u.mirror ? 1 : 0]],
-        ['pusher, puller or both', stk.length > 1 ? pickOf('edUnitStack', stk.map(k => [k, STK[k]]), u.stack, v => edit(() => PT.unitSet(P, i, 'stack', v, env, pod), i)) : STK[u.stack]],
+        ['mounting point', pickOf('edUnitKind', kinds(), u.kind,
+          v => edit(() => PT.unitSet(P, i, 'kind', v, E(), pod), i))],
+        ['simple or mirror', mir.length > 1 ? pickOf('edUnitMirror', [['0', MIR[0]], ['1', MIR[1]]], u.mirror ? '1' : '0', v => edit(() => PT.unitSet(P, i, 'mirror', v === '1', E(), pod), i)) : MIR[u.mirror ? 1 : 0]],
+        ['pusher, puller or both', stk.length > 1 ? pickOf('edUnitStack', stk.map(k => [k, STK[k]]), u.stack, v => edit(() => PT.unitSet(P, i, 'stack', v, E(), pod), i)) : STK[u.stack]],
         ['what it wears', null],
-        ['number of engines', u.kind === 'wing' ? pickOf('edUnitCount', [1, 2, 3, 4, 5].map(n => [String(n), n + ' per wing' + (u.stack === 'both' ? ' (each a push-pull)' : '')]), String(per), v => edit(() => PT.unitSet(P, i, 'count', +v, env, pod), i))
+        ['number of engines', u.kind === 'wing' ? pickOf('edUnitCount', [1, 2, 3, 4, 5].map(n => [String(n), n + ' per wing' + (u.stack === 'both' ? ' (each a push-pull)' : '')]), String(per), v => edit(() => PT.unitSet(P, i, 'count', +v, E(), pod), i))
           : u.mirror ? '1 each side' : u.stack === 'both' ? '2 (one pulls, one pushes)' : '1'],
         ['type of engine', i ? one + "'s (one engine type per aeroplane)" : 'the preset below; every engine is this type'],
       ];
-      const box = document.createElement('div');
-      box.className = 'edUnitPanel';
+      // (the mounting points' reasons, again as the pointer reaches the panel)
+      const again = () => { const L = box.querySelector('#edUnitKind'); if (L) kinds().forEach(([, t, why], n) => { const o = L.options[n]; o.textContent = why ? t + ' - ' + why : t; o.disabled = !!why; }); };
+      const box = document.createElement('div'); box.onpointerenter = again; box.addEventListener('focusin', again);
+      box.className = 'edUnitPanel'; box.dataset.unit = i;
+      document.querySelectorAll('.edUnitPanel[data-unit="' + i + '"]').forEach(e => e.remove());   // (the one drawn before, parked: never shown again)
       S.forEach(([h, v], n) => {
         const hd = document.createElement('div'); hd.className = 'edUnitH';
         hd.textContent = (n + 1) + ' · ' + h;
@@ -725,8 +731,8 @@ function editorInit(api) {
       const say = r => { msg.textContent = r === -2 ? 'No room left on the wing for another pair: the propellers would touch.' : 'No more than ' + PT.ENG_UNITS_MAX + ' engine units.'; };
       const btn = (id, t, on, off) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = t; b.className = 'edUnitBtn';
         b.style.cssText = 'flex:1 1 auto;padding:.45em .7em;cursor:pointer'; b.disabled = !!off; if (off) b.title = off; b.onclick = on; row.appendChild(b); };
-      btn('edUnitAdd', 'Add engine', () => edit(() => PT.unitAdd(P, env, pod), r => r));
-      btn('edUnitDup', 'Duplicate', () => edit(() => PT.unitDuplicate(P, i, env), r => r));
+      btn('edUnitAdd', 'Add engine', () => edit(() => PT.unitAdd(P, E(), pod), r => r));
+      btn('edUnitDup', 'Duplicate', () => edit(() => PT.unitDuplicate(P, i, E()), r => r));
       btn('edUnitDel', 'Remove', () => edit(() => PT.unitRemove(P, i), Math.max(0, i - 1)), units.length < 2 ? 'the only engine (the switch below takes it off)' : null);
       box.append(row, msg);
       return box;

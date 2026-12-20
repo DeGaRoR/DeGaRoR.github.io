@@ -273,6 +273,13 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(r1 === 1 && L[1].kind === 'pylonWing' && L[1].mirror, '6 a centreline pylon duplicated: the copy is a pair on the wing, never in the first one', names(Q));
     const N = { engOn: 1, engMount: 0, cowlOn: 1 }; PT.unitDuplicate(N, 0, env); PT.unitDuplicate(N, 0, env); const M = PT.engUnitsOf(N);
     check(M.length === 3 && M[1].kind === 'pylonBody' && !M[1].mirror && M[2].kind === 'pylonWing' && M[2].mirror, '6 the nose duplicated twice: the fuselage\'s pylon, then a pair', names(N)); }
+  { const src = ['index.html', 'dev.html'].map(f => path.join(T, '..', f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8'));
+    const own = fs.readFileSync(path.join(T, '_cage_parts.js'), 'utf8').match(/^function \w+/gm), twice = own.filter(d => src[0].split('\n').filter(l => l.startsWith(d + '(')).length > 1);
+    check(own.length > 20 && !twice.length, '6 no function of the parts file is defined again in the built page (the later one would win without a word)', twice.join(', ')); }
+  { const Q = { engOn: 1, engMount: 4, cowlOn: 1 }, e2 = Object.assign({}, env, { boom: 1.37 }); PT.unitAdd(Q, e2, POD, 'pylonBody'); PT.unitSet(Q, 2, 'kind', 'wing', e2, POD);
+    check(PT.engUnitsOf(Q)[2].stack === 'pull', '6 a pylon pusher moved to the wing starts as the wing does, pulling', names(Q));
+    PT.unitSet(Q, 2, 'kind', 'pylonBody', e2, POD); PT.unitSet(Q, 2, 'stack', 'both', e2, POD); PT.unitSet(Q, 2, 'kind', 'wing', e2, POD); const u = PT.engUnitsOf(Q)[2];
+    check(u.stack === 'both' && u.at[0] * env.semi >= 1.37 + env.R, '6 a push-pull moved to the wing stands outboard of the booms', names(Q) + ' ' + u.at); }
   const G = require(path.join(T, '_cage_gen.js')), back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
   check(names(back) === names(P), '6 saved and loaded: the same engines', names(back));
   const Q2 = PT.unitP(P, 2), Q0 = PT.unitP(P, 0);
@@ -293,6 +300,10 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     '6 the core flies a nose, a wing pair and a pylon, each on its own nodes; a second nose engine is dropped', say(d1));
   const d2 = C.buildGen(E(Array.from({ length: 24 }, (_, k) => ({ mount: 'wing', unit: Math.min(9, k >> 1), z: 1.2 + 0.15 * (k >> 1) }))));
   check(d2.params.nEngines === 20, '6 twenty engines at most, never half a pair', say(d2));
+  // the wing engine's post (nacelle node to its foot): its section in proportion to the engine in the free list, the class's own otherwise
+  const post = d => { const tg = i => d.nodes[i].tag, b = d.beams.find(b => /^ENG/.test(tg(b.a)) && /^MNT[LR]$/.test(tg(b.b)) || /^MNT[LR]$/.test(tg(b.a)) && /^ENG/.test(tg(b.b))); return b ? b.A : NaN; };
+  const pN = post(d1), pO = post(C.buildGen(E([{ mount: 'wing', z: 1.8 }, { mount: 'wing', z: 1.8 }])));
+  check(pN > 1.2 * pO && pO > 0, "6 a placed wing engine's bearer is as strong as its engine is heavy; the fixed layouts keep theirs", (1e6 * pN).toFixed(1) + ' / ' + (1e6 * pO).toFixed(1) + ' mm2');
   const d3 = C.buildGen(E([{ mount: 'nose' }, { mount: 'wingTop' }]));
   check(d3.params.nEngines === 1, '6 a list with no unit in it is clamped as it always was', say(d3));
 }

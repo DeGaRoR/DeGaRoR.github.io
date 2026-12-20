@@ -1745,7 +1745,8 @@ function seedLook(P, i, pod) {
   for (const k in w) P[unitKey(i, k)] = w[k];
 }
 // the kind "Add engine" starts with: the wing when a pair has room, else the end of the body that has none, else a pylon
-function nextKind(P, env) {
+// (the cage files share the page's global names: a plain `nextKind` was blueprint.js's, which won in the built page)
+function nextUnitKind(P, env) {
   const K = engUnitsOf(P).map(u => u.kind);
   return nextStation(P, env) != null && env && env.wing ? 'wing' : !K.includes('nose') ? 'nose' : !centreTaken(P, 'pylonBody') ? 'pylonBody' : null;
 }
@@ -1762,7 +1763,7 @@ function kindWhyNot(P, i, kind, env) {
 function unitAdd(P, env, pod, kind) {
   const n = engUnitsOf(P).length;
   if (n >= ENG_UNITS_MAX) return -1;
-  kind = kind || nextKind(P, env);
+  kind = kind || nextUnitKind(P, env);
   if (!kind) return -2;
   unitsMake(P);
   for (const k of unitKeys(P, n)) delete P[k];                              // (keys a dropped unit left)
@@ -1817,18 +1818,19 @@ function unitSet(P, i, what, v, env, pod) {
     const was = engUnitsOf(P)[i], rows = kindRows(v, P, env, i);
     P[unitKey(i, 'kind')] = UNIT_KINDS.indexOf(v); P[unitKey(i, 'count')] = 1;
     const st = kindStacks(v), mi = kindMirror(v);
-    if (!st.includes(was.stack) || v === 'pylonBody') P[unitKey(i, 'stack')] = UNIT_STACKS.indexOf(kindStart(v));
+    if (!st.includes(was.stack) || was.stack === kindStart(was.kind)) P[unitKey(i, 'stack')] = UNIT_STACKS.indexOf(kindStart(v));
     if (!mi.includes(was.mirror)) P[unitKey(i, 'mirror')] = mi[0] ? 1 : 0;
     for (const r in rows) P[unitKey(i, r)] = rows[r];
     P.engMount = freeMount(P);
     if (i > 0 && unitOffBody(engUnitsOf(P)[i]) !== unitOffBody(was)) { unitOwn(P, i, false); seedLook(P, i, pod); }
   } else P[unitKey(i, what)] = what === 'stack' ? UNIT_STACKS.indexOf(v) : what === 'mirror' ? (v ? 1 : 0) : Math.max(1, Math.min(5, Math.round(+v || 1)));
-  if (what === 'stack' && v !== 'push' && engUnitsOf(P)[i].kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
+  const U = engUnitsOf(P)[i], turned = what === 'stack' || what === 'kind';
+  if (turned && U.stack !== 'push' && U.kind === 'pylonBody') {   // (its blades turn ahead of the mount: behind the wing still)
     // (and behind the disc of an engine on the back of the body, whose plane it would share)
     const need = Math.round(100 * Math.min(1.5, ((env && env.len) || 0.9) + (engUnitsOf(P).some(u => u.kind === 'back') ? 0.50 : 0.15))) / 100;
     if (!(+P[unitKey(i, 'engPylonAft')] >= need)) P[unitKey(i, 'engPylonAft')] = need;
   }
-  if (what === 'stack' && v !== 'pull' && env && env.boom > 0 && engUnitsOf(P)[i].kind === 'wing') {
+  if (turned && U.stack !== 'pull' && env && env.boom > 0 && U.kind === 'wing') {
     const x = (env.boom + (env.R || 0.9) + UNIT_GAP) / (env.semi || 5);
     if (!(+P[unitKey(i, 'engNacAt')] >= x)) P[unitKey(i, 'engNacAt')] = Math.min(0.9, Math.ceil(100 * x) / 100);
   }
