@@ -1,0 +1,159 @@
+[15:52:34] sweep_smoke: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[15:52:34] sweep_smoke: load http://localhost:33073/flyDiy/index.html?absweep=ladder&treepace=0&pace=1&gfx=potato&abset=home&abstrips=HOME,w12
+[15:53:57] sweep_smoke: boot gone after 84 s
+[15:53:58] sweep_smoke: PAGE_RIG ok
+[15:54:01] sweep_smoke: Go pressed (1 of 8)
+[15:54:07] sweep_smoke: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground material"}
+[15:54:23] sweep_smoke: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[15:54:40] sweep_smoke: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: paved: its geometry"}
+[15:54:56] sweep_smoke: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 6 / 147"}
+[15:55:44] sweep_smoke: the cover is up (64 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+[15:56:17] sweep_smoke: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+[15:56:19] sweep_smoke: Go pressed (2 of 8), the cover up 66 s so far
+[15:56:29] sweep_smoke: fly check after press 2: sim t 2.066666666666309 -> 2.816666666666726, body fl2 mode-fly
+[15:57:02] sweep_smoke: flying; the aircraft (cgPos) at [-147.92,31.74,616.2]; in the chase frame true {"x":-0.0207,"y":0.0104,"z":0.0286,"front":true,"dist":17.51}
+flying
+the sweep loaded by the rig
+5 s {"sweep":"ladder","phase":"begin","cond":"ladder"}
+14 s {"sweep":"ladder","phase":"home","cond":"stand","home":[-145.17,618.5,0.55],"isolated":false,"gfx":{"preset":"potato","build":"potato","pv":18,"fps":30,"fpsOwn":false,"steady":"on","ground":"plain","scale":1,"cover":"off","scenery":"low","drawDist":"vis","terrain":6,"aa":"msaa4","density":100,"bands":"near","shadows":"off","canopy":"off","rails":"off","poles":"off","glare":"off","sway":"off","mist":"on","clouds":"hal
+179 s {"sweep":"ladder","phase":"start","cond":"ground | stand | far1 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":44449,"ground":{"row":"far1","strip":[],"plain":false}}
+188 s {"sweep":"ladder","phase":"end","cond":"ground | stand | far1 1"}
+192 s {"sweep":"ladder","phase":"start","cond":"ground | stand | far1 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+201 s {"sweep":"ladder","phase":"end","cond":"ground | stand | far1 1 | locked 30"}
+207 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | far1 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":44449,"ground":{"row":"far1","strip":[],"plain":false}}
+218 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | far1 1"}
+222 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | far1 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+232 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | far1 1 | locked 30"}
+237 s {"sweep":"ladder","phase":"start","cond":"ground | final | far1 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":44449,"ground":{"row":"far1","strip":[],"plain":false}}
+252 s {"sweep":"ladder","phase":"end","cond":"ground | final | far1 1"}
+256 s {"sweep":"ladder","phase":"start","cond":"ground | final | far1 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+266 s {"sweep":"ladder","phase":"end","cond":"ground | final | far1 1 | locked 30"}
+272 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | far1 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":44449,"ground":{"row":"far1","strip":[],"plain":false}}
+284 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | far1 1"}
+290 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | far1 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+299 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | far1 1 | locked 30"}
+303 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | far1 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":44449,"ground":{"row":"far1","strip":[],"plain":false}}
+317 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | far1 1"}
+321 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | far1 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+330 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | far1 1 | locked 30"}
+387 s {"sweep":"ladder","phase":"start","cond":"ground | stand | v2c 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38636,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+396 s {"sweep":"ladder","phase":"end","cond":"ground | stand | v2c 1"}
+401 s {"sweep":"ladder","phase":"start","cond":"ground | stand | v2c 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+410 s {"sweep":"ladder","phase":"end","cond":"ground | stand | v2c 1 | locked 30"}
+415 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | v2c 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38636,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+424 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | v2c 1"}
+428 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | v2c 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+437 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | v2c 1 | locked 30"}
+442 s {"sweep":"ladder","phase":"start","cond":"ground | final | v2c 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38636,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+453 s {"sweep":"ladder","phase":"end","cond":"ground | final | v2c 1"}
+458 s {"sweep":"ladder","phase":"start","cond":"ground | final | v2c 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+469 s {"sweep":"ladder","phase":"end","cond":"ground | final | v2c 1 | locked 30"}
+473 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | v2c 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38636,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+482 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | v2c 1"}
+486 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | v2c 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+496 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | v2c 1 | locked 30"}
+505 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | v2c 1","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38636,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+515 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | v2c 1"}
+515 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | v2c 1 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+525 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | v2c 1 | locked 30"}
+544 s {"sweep":"ladder","phase":"start","cond":"ground | stand | v2c 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+553 s {"sweep":"ladder","phase":"end","cond":"ground | stand | v2c 2"}
+558 s {"sweep":"ladder","phase":"start","cond":"ground | stand | v2c 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+562 s {"sweep":"ladder","phase":"end","cond":"ground | stand | v2c 2 | locked 30"}
+572 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | v2c 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+581 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | v2c 2"}
+586 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | v2c 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+594 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | v2c 2 | locked 30"}
+599 s {"sweep":"ladder","phase":"start","cond":"ground | final | v2c 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+610 s {"sweep":"ladder","phase":"end","cond":"ground | final | v2c 2"}
+615 s {"sweep":"ladder","phase":"start","cond":"ground | final | v2c 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+626 s {"sweep":"ladder","phase":"end","cond":"ground | final | v2c 2 | locked 30"}
+631 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | v2c 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+639 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | v2c 2"}
+643 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | v2c 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+653 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | v2c 2 | locked 30"}
+663 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | v2c 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":0,"ground":{"row":"v2c","strip":["v2s2"],"plain":false}}
+673 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | v2c 2"}
+673 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | v2c 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+686 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | v2c 2 | locked 30"}
+742 s {"sweep":"ladder","phase":"start","cond":"ground | stand | far1 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38869,"ground":{"row":"far1","strip":[],"plain":false}}
+751 s {"sweep":"ladder","phase":"end","cond":"ground | stand | far1 2"}
+756 s {"sweep":"ladder","phase":"start","cond":"ground | stand | far1 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+765 s {"sweep":"ladder","phase":"end","cond":"ground | stand | far1 2 | locked 30"}
+775 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | far1 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38869,"ground":{"row":"far1","strip":[],"plain":false}}
+787 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | far1 2"}
+787 s {"sweep":"ladder","phase":"start","cond":"ground | taxi | far1 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+798 s {"sweep":"ladder","phase":"end","cond":"ground | taxi | far1 2 | locked 30"}
+804 s {"sweep":"ladder","phase":"start","cond":"ground | final | far1 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38869,"ground":{"row":"far1","strip":[],"plain":false}}
+819 s {"sweep":"ladder","phase":"end","cond":"ground | final | far1 2"}
+823 s {"sweep":"ladder","phase":"start","cond":"ground | final | far1 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+834 s {"sweep":"ladder","phase":"end","cond":"ground | final | far1 2 | locked 30"}
+843 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | far1 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38869,"ground":{"row":"far1","strip":[],"plain":false}}
+853 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | far1 2"}
+853 s {"sweep":"ladder","phase":"start","cond":"ground | 13 taxi | far1 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+864 s {"sweep":"ladder","phase":"end","cond":"ground | 13 taxi | far1 2 | locked 30"}
+870 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | far1 2","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false},"settleMs":38869,"ground":{"row":"far1","strip":[],"plain":false}}
+884 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | far1 2"}
+888 s {"sweep":"ladder","phase":"start","cond":"ground | 13 final | far1 2 | locked 30","view":[640,360,1],"shadows":"full","pace":{"mode":30,"cap":30,"legacy":false}}
+897 s {"sweep":"ladder","phase":"end","cond":"ground | 13 final | far1 2 | locked 30"}
+942 s {"sweep":"ladder","phase":"at","cond":"HOME","shadowsOffMs":36990}
+976 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+990 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | off"}
+994 s {"sweep":"ladder","phase":"owners","cond":"HOME | stand | off","frames":5,"rafShare":18,"renderMs":21.08,"shadowMs":0.06,"drawMs":9.94,"rows":[["640x360|aircraft / skin / structure (fabric) + scuff",20,0.76,30772,3,0],["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.56,88328,1,0],["640x360|props / prop library / texture array",28,0.56,37428,6,9],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0
+1009 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1019 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | off"}
+1024 s {"sweep":"ladder","phase":"owners","cond":"HOME | taxi | off","frames":5,"rafShare":18,"renderMs":19.92,"shadowMs":0.08,"drawMs":8.84,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.62,88328,1,0],["640x360|props / prop library / texture array",46,0.52,30557,8,7],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.44,30772,3,0],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0.
+1039 s {"sweep":"ladder","phase":"start","cond":"HOME | final | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1054 s {"sweep":"ladder","phase":"end","cond":"HOME | final | off"}
+1059 s {"sweep":"ladder","phase":"owners","cond":"HOME | final | off","frames":4,"rafShare":18,"renderMs":17.37,"shadowMs":0,"drawMs":8.8,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.6,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.5,30772,3,0],["640x360|props / prop library / texture array",48.8,0.45,30956,8,6.8],["640x360|terrain / island ground / ring (coarse)",86,0.4,36400
+1072 s {"sweep":"ladder","phase":"start","cond":"HOME | far | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1086 s {"sweep":"ladder","phase":"end","cond":"HOME | far | off"}
+1091 s {"sweep":"ladder","phase":"owners","cond":"HOME | far | off","frames":5,"rafShare":18,"renderMs":18.36,"shadowMs":0.02,"drawMs":9.3,"rows":[["640x360|terrain / island ground / ring (coarse)",127,0.66,44851,1,0],["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.62,88328,1,0],["640x360|props / prop library / texture array",27,0.58,15751,5,2],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.54,3077
+1096 s {"sweep":"ladder","phase":"start","cond":"prof HOME | taxi","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1111 s {"sweep":"ladder","phase":"end","cond":"prof HOME | taxi"}
+1116 s {"sweep":"ladder","phase":"start","cond":"prof HOME | final","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1127 s {"sweep":"ladder","phase":"end","cond":"prof HOME | final"}
+1181 s {"sweep":"ladder","phase":"start","cond":"HOME | stand | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1189 s {"sweep":"ladder","phase":"end","cond":"HOME | stand | on"}
+1194 s {"sweep":"ladder","phase":"owners","cond":"HOME | stand | on","frames":3,"rafShare":18.33,"renderMs":19.93,"shadowMs":2.4,"drawMs":9.43,"rows":[["640x360|props / prop library / texture array",30,1.067,37752,6,9],["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.667,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.5,30772,3,0],["640x360|town / derelict hangar / finish slots",14,0.4,112
+1204 s {"sweep":"ladder","phase":"start","cond":"HOME | taxi | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1215 s {"sweep":"ladder","phase":"end","cond":"HOME | taxi | on"}
+1221 s {"sweep":"ladder","phase":"owners","cond":"HOME | taxi | on","frames":3,"rafShare":18.67,"renderMs":24.97,"shadowMs":2.67,"drawMs":13.47,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.933,88328,1,0],["640x360|props / prop library / texture array",40,0.867,29660,8,7],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.567,30772,3,0],["640x360|aircraft / skin / surface (steelTube) + scuff"
+1230 s {"sweep":"ladder","phase":"start","cond":"HOME | final | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1245 s {"sweep":"ladder","phase":"end","cond":"HOME | final | on"}
+1250 s {"sweep":"ladder","phase":"owners","cond":"HOME | final | on","frames":3,"rafShare":19,"renderMs":18.23,"shadowMs":1.8,"drawMs":9.63,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.5,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.433,30772,3,0],["640x360|terrain / premises patch / ground",35.3,0.367,217696,2,0],["2048x2048|forest / impostors / shadow depth",45.3,0.333,2386
+1261 s {"sweep":"ladder","phase":"start","cond":"HOME | far | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1276 s {"sweep":"ladder","phase":"end","cond":"HOME | far | on"}
+1280 s {"sweep":"ladder","phase":"owners","cond":"HOME | far | on","frames":3,"rafShare":19,"renderMs":29.17,"shadowMs":2,"drawMs":16.67,"rows":[["640x360|town / power lines / cable",11,1.7,63792,1,0],["40x22|post / bloom / threshold",2,1.333,4,1,0],["640x360|terrain / island ground / ring (coarse)",124,0.9,42624,1,0],["640x360|props / prop library / texture array",29,0.9,16075,5,2],["640x360|aircraft / skin / surface (bare
+1314 s {"sweep":"ladder","phase":"at","cond":"w12","shadowsOffMs":21421}
+1344 s {"sweep":"ladder","phase":"start","cond":"w12 | stand | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1356 s {"sweep":"ladder","phase":"end","cond":"w12 | stand | off"}
+1360 s {"sweep":"ladder","phase":"owners","cond":"w12 | stand | off","frames":5,"rafShare":18,"renderMs":16.68,"shadowMs":0.02,"drawMs":7.3,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.66,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.5,30772,3,0],["640x360|water / sea / surface",4,0.42,32004,4,0],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0.38,58046,2,0],["64
+1374 s {"sweep":"ladder","phase":"start","cond":"w12 | taxi | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1383 s {"sweep":"ladder","phase":"end","cond":"w12 | taxi | off"}
+1387 s {"sweep":"ladder","phase":"owners","cond":"w12 | taxi | off","frames":5,"rafShare":18,"renderMs":16.22,"shadowMs":0.02,"drawMs":6.9,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.62,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.5,30772,3,0],["640x360|water / sea / surface",4,0.42,32004,4,0],["640x360|aircraft / skin / surface (rubber) + scuff",15,0.32,20792,2,0],["640x36
+1404 s {"sweep":"ladder","phase":"start","cond":"w12 | final | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1413 s {"sweep":"ladder","phase":"end","cond":"w12 | final | off"}
+1417 s {"sweep":"ladder","phase":"owners","cond":"w12 | final | off","frames":5,"rafShare":18,"renderMs":12.9,"shadowMs":0,"drawMs":5.3,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.54,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.46,30772,3,0],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0.4,58046,2,0],["640x360|water / sea / surface",4,0.3,32004,4,0],["640x360
+1431 s {"sweep":"ladder","phase":"start","cond":"w12 | far | off","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1444 s {"sweep":"ladder","phase":"end","cond":"w12 | far | off"}
+1448 s {"sweep":"ladder","phase":"owners","cond":"w12 | far | off","frames":6,"rafShare":18,"renderMs":14.07,"shadowMs":0.02,"drawMs":5.9,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.6,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.483,30772,3,0],["640x360|water / sea / surface",4,0.417,32004,4,0],["640x360|aircraft / skin / surface (steelTube) + scuff",29,0.317,58046,2,0],["6
+1456 s {"sweep":"ladder","phase":"start","cond":"prof w12 | taxi","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1465 s {"sweep":"ladder","phase":"end","cond":"prof w12 | taxi"}
+1474 s {"sweep":"ladder","phase":"start","cond":"prof w12 | final","view":[640,360,1],"shadows":"off","pace":{"mode":"off","cap":0,"legacy":false}}
+1488 s {"sweep":"ladder","phase":"end","cond":"prof w12 | final"}
+1524 s {"sweep":"ladder","phase":"start","cond":"w12 | stand | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1534 s {"sweep":"ladder","phase":"end","cond":"w12 | stand | on"}
+1539 s {"sweep":"ladder","phase":"owners","cond":"w12 | stand | on","frames":4,"rafShare":18.25,"renderMs":16.15,"shadowMs":1.63,"drawMs":7.28,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.6,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.525,30772,3,0],["640x360|water / sea / surface",4,0.3,32004,4,0],["640x360|aircraft / skin / cabin liner (plastic)",12,0.275,19328,1,0],["640x
+1549 s {"sweep":"ladder","phase":"start","cond":"w12 | taxi | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1558 s {"sweep":"ladder","phase":"end","cond":"w12 | taxi | on"}
+1569 s {"sweep":"ladder","phase":"start","cond":"w12 | final | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1582 s {"sweep":"ladder","phase":"end","cond":"w12 | final | on"}
+1588 s {"sweep":"ladder","phase":"owners","cond":"w12 | final | on","frames":3,"rafShare":19,"renderMs":17.6,"shadowMs":1.9,"drawMs":8.67,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.733,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.7,30772,3,0],["640x360|water / sea / surface",4,0.467,32004,4,0],["640x360|aircraft / skin / cabin liner (steelTube)",8,0.333,34392,1,0],["2048x2
+1597 s {"sweep":"ladder","phase":"start","cond":"w12 | far | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+1606 s {"sweep":"ladder","phase":"end","cond":"w12 | far | on"}
+1606 s {"sweep":"ladder","phase":"done","cond":"ladder"}
+DONE ladder
+page errors []
+Terminated
+===== EXIT 0 2026-12-20T16:23:53Z

@@ -1,0 +1,19 @@
+DONE pl-homesmoke-1: ===== EXIT 0 2026-12-20T16:23:53Z | DONE ladder
+files: 1 json (copied from /tmp/claude-0/s/227682572163/scratchpad/homesmoke)
+
+last lines of console.log:
+  1524 s {"sweep":"ladder","phase":"start","cond":"w12 | stand | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+  1534 s {"sweep":"ladder","phase":"end","cond":"w12 | stand | on"}
+  1539 s {"sweep":"ladder","phase":"owners","cond":"w12 | stand | on","frames":4,"rafShare":18.25,"renderMs":16.15,"shadowMs":1.63,"drawMs":7.28,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.6,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.525,30772,3,0],["640x360|water / sea / surface",4,0.3,32004,4,0],["640x360|aircraft / skin / cabin liner (plastic)"
+  1549 s {"sweep":"ladder","phase":"start","cond":"w12 | taxi | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+  1558 s {"sweep":"ladder","phase":"end","cond":"w12 | taxi | on"}
+  1569 s {"sweep":"ladder","phase":"start","cond":"w12 | final | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+  1582 s {"sweep":"ladder","phase":"end","cond":"w12 | final | on"}
+  1588 s {"sweep":"ladder","phase":"owners","cond":"w12 | final | on","frames":3,"rafShare":19,"renderMs":17.6,"shadowMs":1.9,"drawMs":8.67,"rows":[["640x360|aircraft / skin / surface (bareAlu) + scuff",34,0.733,88328,1,0],["640x360|aircraft / skin / structure (fabric) + scuff",20,0.7,30772,3,0],["640x360|water / sea / surface",4,0.467,32004,4,0],["640x360|aircraft / skin / cabin liner (steelTube)",
+  1597 s {"sweep":"ladder","phase":"start","cond":"w12 | far | on","view":[640,360,1],"shadows":"full","pace":{"mode":"off","cap":0,"legacy":false}}
+  1606 s {"sweep":"ladder","phase":"end","cond":"w12 | far | on"}
+  1606 s {"sweep":"ladder","phase":"done","cond":"ladder"}
+  DONE ladder
+  page errors []
+  Terminated
+  ===== EXIT 0 2026-12-20T16:23:53Z

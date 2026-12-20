@@ -1,0 +1,6 @@
+job: pl-homesmoke-1 (Perf Lead)
+ref: b33ffe6320aa12be39554c5234e92ee5846e322f (claude/pl-homesweep-1, built, no build) in /workspace/wt, HEAD b33ffe6320aa12be39554c5234e92ee5846e322f
+cmd (from flyDiy, capped at 6000 s outside): node tools/perf/sweep_smoke.js /tmp/claude-0/s/227682572163/scratchpad/homesmoke 'gfx=potato&abset=home&abstrips=HOME,w12' 5400
+note: the out dir is /tmp/claude-0/s/227682572163/scratchpad/homesmoke in place of /tmp/homesmoke (this worker writes in its scratchpad); nothing else differs
+start: 2026-12-20T15:52:33Z
+end: 2026-12-20T16:23:53Z
