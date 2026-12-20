@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T03:05:53Z
+2026-12-20T03:08:45Z
 RUNNING: a0-cand1-4 since 02:25Z (line 10 of 24 since 03:02Z; light lane closed)
-QUEUE PLACES: 1 a0-cand1-4 (A0 · Assist, ordered by A0 Integration: release candidate a0-cand-204 on b6bf9edd5, 24 lines (build, setup, 22 gate lines), alone, light lane closed; STARTED 2026-12-20T02:25Z; SKIPPED-BROWSER so far: none; the page rig refuses this machine's software GPU (SwiftShader) for real-GPU gates) / 2 band25-1 (* World · airfields for WS-389: 21 gates on 5da5ee51d, reds on master 87f68efbb, framecost census B then A; no build; alone) (every other job waits behind a0-cand1-4)
+QUEUE PLACES: 1 a0-cand1-4 (A0 · Assist, ordered by A0 Integration: release candidate a0-cand-204 on b6bf9edd5, 24 lines (build, setup, 22 gate lines), alone, light lane closed; STARTED 2026-12-20T02:25Z; SKIPPED-BROWSER so far: none; the page rig refuses this machine's software GPU (SwiftShader) for real-GPU gates) / 2 band25-1 (* World · airfields for WS-389: 21 gates on 5da5ee51d, reds on master 87f68efbb, framecost census B then A; no build; alone) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries) (every other job waits behind a0-cand1-4)
 LIGHT: CLOSED for a0-cand1-4 (nothing beside it); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
