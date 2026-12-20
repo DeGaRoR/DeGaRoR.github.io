@@ -1,12 +1,17 @@
 job: a0-grow-2b
 sha: 0d85424cc6bb746c969509fb9f9070ae9d3b3045 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-20T14:31:47Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/build.js 2>&1 | tail -3; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -20
 end 2026-12-20T14:31:50Z rc=0
+
+[s1_covergrow]
+start 2026-12-20T14:31:52Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --only=COVERGROW --jobs=1 --verbose; echo "run_gates exit $?"
+end 2026-12-20T14:40:48Z rc=0
 
 [build]
 build: build aa9f56c709a0, build exit 0; not committed.
