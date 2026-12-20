@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-20T12:19:39Z
-RUNNING: reds-quad-m-1 (line 1 of 2 since 12:19Z)
+2026-12-20T12:19:42Z
+RUNNING: reds-quad-m-1 (line 2 of 2 since 12:19Z)
 QUEUE PLACES: 1 a0-tf-1 (* A0 Assist, for the release: r 3a90d3e17 claude/a0-rel-src, built; 10 gates (DMG*, BOOT, LAWN, COVER) --jobs=2, FRAMECOST alone on m 87f68efbb and on r with every counter side by side, reds on m; 3 h timer; at the end of home30-4's last line, before everything else; alone) / 2 reds-quad-m-1 (A0 REDS via A0 · Assist: ENGCONFIG,ROUTE,PILOTMATRIX on master 87f68efbb, no build; alone; alone) / 3 reds-quad-f-1 (A0 REDS via A0 · Assist: the other side, same 3 gates on fccab8e4c, no build; rows that differ from reds-quad-m-1 both ways) / 4 home30-5 (A0 Integration: ab5518320 claude/home30-5 (changed ~11:25Z from b5cc6746f), build; 25 gates --jobs=2 (+UISMOKE, ASSETS, TERRAINMATCH), STRIPWORKER and PAVEXACT alone, FRAMECOST alone with every counter; the base c2410f7ff only for the reds; after a0- and reds-quad-*; alone) / 5 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 6 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
