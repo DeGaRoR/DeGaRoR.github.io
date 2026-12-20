@@ -1,4 +1,4 @@
-RUNNING home30-4: lines done 1 of 2; PASS 0 / FAIL 0 / NO VERDICT 0 so far
+RUNNING home30-4: lines done 2 of 2; PASS 15 / FAIL 8 / NO VERDICT 0 so far
 
 home30-4 — WORKER-4, for A0 Integration: home30-3 + one commit (water.js, tools/_mirrown_check.js); home30-3 was skipped (not started). Ref db156509143b2b9ec02fa47f322ae97e624d26f7 (claude/home30-4, source only). Lines from flyDiy/: node tools/build.js (never committed), then 23 gates with run_gates.js --no-build --jobs=2 --verbose (DRYSTRIP dropped: no such gate id on db1565091 nor on f6c44ea2a; FRAMECOST dropped by A0 Integration ~08:55Z). Its base side, home30-base (f6c44ea2a), runs later (after reds-quad-f-1); the rows that differ will be at the end of home30-base's summary (claude/ci-results-home30-base). The full log of each red gate: red_<GATE>.log.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -6,5 +6,52 @@ One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL ro
 line 1 (exit 0): node tools/build.js
   (build line: node tools/build.js; the build is never committed) ===== 2026-12-20T10:22:35Z START line 1 (flyDiy/, bash): node tools/build.js tools/flight_core.js (5226.1 KB), index.html (21179.6 KB), dev.html (151.7 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build aec35e69499b (495 named inputs), 2823 ms
 
-line 2: not run yet: node tools/run_gates.js --no-build --jobs=2 --verbose --only=WATER,MIRROWN,SPLAT,COVER,PATCHFAR,PAVEMENT,PAVEXACT,STRIPWORKER,PATCHWORKER,PREMISES,ROADLOD,GROUN
-lines done: 1 of 2; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+line 2 (exit 1): node tools/run_gates.js --no-build --jobs=2 --verbose --only=WATER,MIRROWN,SPLAT,COVER,PATCHFAR,PAVEMENT,PAVEXACT,STRIPWORKER,PATCHWORKER,PREMISES,ROADLOD,GROUNDLIB,PROGRAMS,ASSETS,LIGHT,MEDIA,GFX,TER
+  WATER                GATE WATER: PASS
+  MIRROWN              GATE MIRROWN: PASS
+  SPLAT                GATE SPLAT: PASS
+  COVER                GATE COVER: FAIL (1)
+      FAIL 21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (80569 tufts, divisor 0.277 0.234 0.193)
+  PATCHFAR             GATE PATCHFAR: PASS
+  PAVEMENT             GATE PAVEMENT: PASS
+  PAVEXACT             GATE PAVEXACT: FAIL
+      FAIL the old child: exit null
+  STRIPWORKER          GATE STRIPWORKER: FAIL
+  PATCHWORKER          GATE PATCHWORKER: PASS
+  PREMISES             GATE PREMISES: PASS
+  ROADLOD              GATE ROADLOD: PASS
+  GROUNDLIB            GATE GROUNDLIB: PASS
+  PROGRAMS             GATE PROGRAMS: PASS
+  ASSETS               GATE ASSETS: FAIL
+      FAIL mats: src/viewer/clouds.js has 9 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+  LIGHT                GATE LIGHT: PASS
+  MEDIA                GATE MEDIA: PASS
+  GFX                  GATE GFX: FAIL
+      FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+      FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 19 rows of the player’s own) BUT gamer bands is "mid80", the table says "mid"
+      FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT every row of a gamer saved at pv 16: bandsgamer, not gamer | high picked in the menu, next load: gamer far1 20, not gamer far1 19
+      FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+  TERRAINMATCH         GATE TERRAINMATCH: FAIL
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+  CLOUD                GATE CLOUD: PASS
+  ATMO                 GATE ATMO: PASS
+  UISMOKE              GATE UISMOKE: FAIL
+  MICRO                GATE MICRO: FAIL
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  WORLDRENDER          GATE WORLDRENDER: PASS
+
+lines done: 2 of 2; gates so far: PASS 15 / FAIL 8 / NO VERDICT 0
