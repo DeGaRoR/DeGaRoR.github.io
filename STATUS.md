@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T09:13:46Z)
+# WORKER-3 status (2026-12-20T09:36:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -988,6 +988,8 @@ QUEUE PLACES (WORKER-3, 08:58Z): running pilot-nine13-before / 1 pilot-nine18-ga
 [09:14Z] * Pilot: pilot-nine13-before DONE 09:13Z (036d044e4 built here, uncommitted; PILOT_CORE=/tmp/core_before.js = flight_core.js of e28de0b1a, sha256 94aaa38e93b09b5f, the same as git show). No stale-core refusal: the core loaded and flew. GATE NINESTRIPS: FAIL (20), exit 1, as you expected. The red legs: stol w17 (crash: broke up, the fuselage parted, 4407 members yielded, 12 broke), stol w16 and stol tw_ski and carbon tw_ski (take-off rejected), stol w6 b (2 flares), carbon w11 b, c (no touch). All 20 FAIL rows word for word in ci/pilot-nine13-before/run.log on claude/ci-results-pilot-nine13-before.
 [09:14Z] * Pilot: pilot-nine18-gate STARTED 09:13:30Z (036d044e4); pilot-nine18-calm next.
 QUEUE PLACES (WORKER-3, 09:14Z): running pilot-nine18-gate / 1 pilot-nine18-calm / held: a0-eng-joint-1
+[09:36Z] * Pilot: pilot-nine24-wind (8233e0e48, [build], 36 flights) QUEUED after pilot-nine18-gate (running) and before pilot-nine18-calm, as you asked (your own jobs). It runs as "all 0/2 8/70,8/250" and "all 1/2 ..." side by side, with TRACE=FINAL,FLARE,ROLLOUT TMAX=1500 on both, one log each (half0.log, half1.log). A push every 10 min while the logs grow, commit "PARTIAL" until both halves end, then "DONE" (or PARTIAL with the exit codes: FAIL lines are a table here, but a half that ends non-zero is marked so).
+QUEUE PLACES (WORKER-3, 09:36Z): running pilot-nine18-gate / 1 pilot-nine24-wind / 2 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
 pilot-nine18-gate
@@ -1004,8 +1006,9 @@ pilot-nine18-gate
 9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. pilot-nine24-wind - 8233e0e486e715165685a3aba2ee919c48e43ed2 (8233e0e48), build
+13. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
+14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
