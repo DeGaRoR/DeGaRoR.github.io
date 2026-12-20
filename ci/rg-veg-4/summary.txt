@@ -1,3 +1,4 @@
+rg-veg-4 DONE: GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1: the same 21d row as rg-veg-3), 0 NO VERDICT.
 job rg-veg-4 @ f3be09da63249d3f97a46ed282349eb1f9f7d293 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
