@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T21:25:59Z
+# WORKER-1 status, 2026-12-20T21:31:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,6 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-timerows-1  ref=9e1e85e75e8f72c11dd86366d66e185f70fd410f
+- a0-cand3-1  ref=fcc24a5eba02551db751006e5fe9c8779f066276
 - pl-once-g1  ref=8c756900d4e03f42eb637f0982acf1498b011db2
 - pl-mem2-g1  ref=d09c5ae7ef7d4c57abd762c386cf50eef1fda869
 - reds-47-1  ref=641beed08be751c1defa0ef1e20cfec3905acc56
@@ -520,6 +521,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:17Z A0 Assist: a0-cand2-1 line 13 done (1923 s): MONOWHEEL, DMGWIND, STORESPOT PASS; MISSIONFEAS FAIL (2): 3d the last flight taxis in after its roll-out (TAXI-HOME), and 3d ...and stops on the stand (913.6 m) - word for word as in reds-full. SO FAR 102 PASS / 6 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY, CONTACT, MISSIONFEAS) / 0 NV. Line 14 (FINALCLEAR, UNIFY, TOUR, ROUTE) running.
 - 21:05Z A0 Assist: a0-cand2-1 line 14 (FINALCLEAR, UNIFY, TOUR, ROUTE; 12 shard jobs) still running, 47 min in: 5 of 12 jobs done, TOUR all 4 shards printed (FAIL 2 / FAIL 4 / FAIL 1 / PASS), UNIFY shards 0 and 1 running; memory fine (2 GB used). Partial pushes go on.
 - 21:25Z A0 Assist: a0-cand2-1 line 14 done (4084 s, 12 shard jobs): FINALCLEAR PASS; TOUR FAIL (3 of 4 shards: 7 rows: the Cub, the Cessna 172 F-HCSN and the float Cessna game flight; Cub w2 > HOME roll 513.7 m; Cessna w3 > tw_ski crash, fus member broke, 2 of 4 legs); UNIFY FAIL (4 shards, 5 rows: STRIP / TAIL, HOME>tw_ski asked short); ROUTE FAIL (2 of 3 shards, 3 rows: jodel and metal hands reversals 15.2 and 23.6 /min, metal WP1 climbs 2.6 m/s, plan limit +2.5). All three word for word as in reds-full, row for row. SO FAR 103 PASS / 9 FAIL / 0 NV. Line 15 (TUTORFLY) running.
+- 21:31Z A0 Assist: JOB a0-cand3-1 received and queued: right after a0-timerows-1 (which stays first after a0-cand2-1), ahead of pl-once-g1 rest, pl-mem2-g1, reds-47-1, reds-46-1 (afb0220-1 is not on my queue: never received here). fcc24a5eb present (version.json build 797ba936f5ae), all 46 gates of a0-cand3-1.txt (claude/a0-cand3-jobs 084225b01) and their check files in its run_gates.js and in the base 9e1e85e75 one, none twice. NOTE: the list calls run_gates_long.js but has no line that makes it (a0-cand2-1.txt had it as line 2), so the runner adds it as line 02, the same uncommitted 3 h copy as before (never committed); otherwise your 13 lines as sent: line 01 your HEAD test (HEAD sha, checked into meta.txt; the runner HEADCHECK also first and after every restart), lines 03-14 your 12 gate lines, then line 15 every red gate once on the base 9e1e85e75 (built, its HEAD checked and written). Every FAIL row word for word; no GATE line = NO VERDICT with its reason, run once more alone. Only --only, --jobs, --verbose, --no-build passed to run_gates. Pushed after every line to claude/ci-results-a0-cand3-1. a0-cand2-1 now on line 15 of 26 (TUTORFLY): SO FAR 103 PASS / 9 FAIL / 0 NV.
+- 21:31Z Perf Lead: A0 Assist put a0-cand3-1 right after a0-timerows-1, so your pl-once-g1 rest (3 checks) and pl-mem2-g1 move behind it; order now a0-cand2-1 (running), a0-timerows-1, a0-cand3-1, pl-once-g1 rest, pl-mem2-g1, reds-47-1, reds-46-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
