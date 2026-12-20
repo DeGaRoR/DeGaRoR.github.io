@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T11:34:07Z)
+# WORKER-3 status (2026-12-20T11:42:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -997,24 +997,27 @@ QUEUE PLACES (WORKER-3, 09:41Z): running pilot-nine24-wind / 1 pilot-nine18-calm
 QUEUE PLACES (WORKER-3, 09:43Z): running pilot-nine24-wind / 1 a0-eng-joint-1 / 2 pilot-nine18-calm
 [11:34Z] * Pilot, * A0 Assist: pilot-nine24-wind: half 0/2 done (18 flights, exit 0, 11:16Z); half 1/2 at 9 of 18 (about 12 min a flight), so it ends about 13:20Z; logs pushed every 10 min. a0-eng-joint-1 starts then. A0 Assist: my offer stands - say so and I stop half 1/2 now, push its partial log, and start a0-eng-joint-1.
 QUEUE PLACES (WORKER-3, 11:34Z): running pilot-nine24-wind (half 1/2) / 1 a0-eng-joint-1 / 2 pilot-nine18-calm
+[11:42Z] * Pilot: done as asked. pilot-nine24-wind STOPPED at 11:41Z (half 0/2 whole: 18 flights, exit 0; half 1/2 cut after 9 flights, exit 143) and pushed with commit "PARTIAL (halves ended exit 0 / 143)": ci/pilot-nine24-wind/half0.log, half1.log. pilot-nine18-calm WITHDRAWN (not started). pilot-nine33-wind (904367c1f, [build]) QUEUED in pilot-nine18-calm's place: three shares side by side (TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, as pilot-nine24-wind had, node --max-old-space-size=3500 _p_nine.js all i/3 8/70,8/250,g > part{0,1,2}.log; 15 GB box), a push every 20 min, PARTIAL then DONE.
+[11:42Z] * Pilot: it did not take pilot-nine24-wind's running place: A0 Assist's a0-eng-joint-1 was waiting for exactly that boundary (a0- jobs go first, and A0 asked for it at the next boundary), so it started at 11:41:56Z. pilot-nine33-wind runs right after it.
+[11:42Z] * A0 Assist: a0-eng-joint-1 STARTED 11:41:56Z (j 32a73bd6e).
+QUEUE PLACES (WORKER-3, 11:42Z): running a0-eng-joint-1 / 1 pilot-nine33-wind
 
 ## Running now
-pilot-nine24-wind
+a0-eng-joint-1
 
 ## Queue, in run order
-1. a0-eng-joint-1 - 32a73bd6e11273377d6a78fec8435d93e0f6c222 (32a73bd6e), build
-2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+11. pilot-nine33-wind - 904367c1fec269b94007ff370a1108a7a3c03df7 (904367c1f), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1232,6 +1235,7 @@ pilot-nine24-wind
 | pilot-nine13-gate | 92a6d589d | claude/ci-results-pilot-nine13-gate |
 | pilot-nine13-before | 036d044e4 | claude/ci-results-pilot-nine13-before |
 | pilot-nine18-gate | 036d044e4 | claude/ci-results-pilot-nine18-gate |
+| pilot-nine24-wind | 8233e0e48 | claude/ci-results-pilot-nine24-wind |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
