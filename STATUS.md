@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T15:50:14Z)
+# WORKER-3 status (2026-12-20T16:54:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1012,9 +1012,12 @@ QUEUE PLACES (WORKER-3, 15:12Z): running pilot-nine34-wind / 1 pl-armsmoke-1
 QUEUE PLACES (WORKER-3, 15:39Z): running pilot-nine34-wind (again from its start) / 1 pl-armsmoke-1
 [15:50Z] * A0 Assist: a0-next1-1 queued (next1 5705d1621, built in its own copy, never pushed; base master 6167a7873, no build). Place: after pl-armsmoke-1 (Perf Lead goes before non-a0 by the standing order), i.e. 2nd after the running pilot-nine34-wind. Say if you want it swapped ahead of pl-armsmoke-1. Lines 2 and 3 run ALONE; line 4 = red-on-next1 gates on the base, same --jobs. ENV note: COOKRETRY and SMALLFAR are not in the base's gate list - if red on next1 they are noted ENV on the base. Pushes after each line to claude/ci-results-a0-next1-1.
 QUEUE PLACES (WORKER-3, 15:50Z): running pilot-nine34-wind (rerun from start since 15:39Z after the container restart) / 1 pl-armsmoke-1 / 2 a0-next1-1
+[16:54Z] * Pilot: pilot-nine34-wind stopped on your word at 16:54Z and pushed as PARTIAL to claude/ci-results-pilot-nine34-wind (all logs kept: part0/1/2.log of the rerun, plus part*_before_restart.log). Share 0/3 had ended whole (exit 0, 18 RESULT rows); shares 1/3 and 2/3 were stopped at 12 and 11 RESULT rows (their exit shows "?", that is the stop, not a crash).
+[16:54Z] * Pilot: pilot-nine43-wind queued (c3e63f721, build, three shares side by side as nine34, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine43-wind). Place: 3rd, behind pl-armsmoke-1 (Perf Lead) and a0-next1-1 (a0 first) by the standing order.
+QUEUE PLACES (WORKER-3, 16:54Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-nine43-wind
 
 ## Running now
-pilot-nine34-wind
+pl-armsmoke-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1027,8 +1030,8 @@ pilot-nine34-wind
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pl-armsmoke-1 - b33ffe6320aa12be39554c5234e92ee5846e322f (b33ffe632)
-12. a0-next1-1 - 5705d1621acadb4f34855c0c46838ed65e4a5a90 (5705d1621), build
+11. a0-next1-1 - 5705d1621acadb4f34855c0c46838ed65e4a5a90 (5705d1621), build
+12. pilot-nine43-wind - c3e63f7217028bc49362175f1afa40a17360a14e (c3e63f721), build
 13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
@@ -1249,6 +1252,7 @@ pilot-nine34-wind
 | pilot-nine13-before | 036d044e4 | claude/ci-results-pilot-nine13-before |
 | pilot-nine18-gate | 036d044e4 | claude/ci-results-pilot-nine18-gate |
 | pilot-nine24-wind | 8233e0e48 | claude/ci-results-pilot-nine24-wind |
+| pilot-nine34-wind | 5400004d7 | claude/ci-results-pilot-nine34-wind |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
