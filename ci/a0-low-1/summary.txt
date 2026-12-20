@@ -1,4 +1,4 @@
-job a0-low-1 @ f6c44ea2adabceea77757a24276741a6c5e1cf50 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-low-1 @ f6c44ea2adabceea77757a24276741a6c5e1cf50 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,8 +9,60 @@ build: none run (built ref: "build":"a1082448a81e"); not committed.
 the gates' own lines:
       NONE
 
+== L2_gates: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,HWCOV,ROCKDARK,FLIGHTREC,WATER,SHADOWSKY,PROGRAMS,HULLWARM; echo "run_gates exit $?" | start 2026-12-20T03:29:45Z | end 2026-12-20T03:29:54Z rc=0
+the gates' own lines:
+   GATE HULLWARM: PASS
+   GATE FLIGHTREC: PASS
+   GATE HWCOV: PASS
+   GATE GFX: FAIL
+   GATE PROGRAMS: PASS
+   GATE SHADOWSKY: PASS
+   GATE WATER: PASS
+   GATE ROCKDARK: PASS
+     FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+     FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 19 rows of the player’s own) BUT gamer bands is "mid80", the table says "mid"
+     FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT every row of a gamer saved at pv 16: bandsgamer, not gamer | high picked in the menu, next load: gamer far1 20, not gamer far1 19
+     FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+
 == rows about graphics memory or megabytes (asked: the far trees' pictures are now 2048 px), word for word, PASS or FAIL:
+   L2_gates:258:  ok   VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: 1, 1024: 1), not the same (auto: 0)
+   L2_gates:259:  ok   VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)
+   L2_gates:260:  ok   VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (retro 64/2048, current 64/2048, gamer 64/2048, ultra 64/2048)
+   L2_gates:261:  ok   VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset's levers; ?vram=3 forces the small card (a test)
+   L2_gates:262:  ok   VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)
+   L2_gates:263:  ok   VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (128), 512 picked on a 3080 the 512 (64), 1024 on potato the 1024
+   L2_gates:265:  ok   VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB
+   L2_gates:266:  ok   VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold 197 MB (<= 200; were 1301 MB at 122 layers of a 1024 sheet)
+   L2_gates:267:  ok   VRAM-3: the count's own controls - each wrong count is seen (14 is right): nothing counted 10, one a series 17, a baked one again 15
+   L2_gates:268:  ok   VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer): 10 held, 8 series of 4 lists, 14 wanted, 13 with the sheets shared ([[[14,true]],[[13,true]]])
+   L2_gates:269:  ok   VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken
+   L2_gates:393:  ok   6i an attribute rewritten every frame: its mesh, its material's owner, every frame, its bytes, its content CHANGED  ({"kind":"attr","what":"position","owner":"terrain / island ground / splat","at":"world/wing","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"24 x 3 Float32","marks":96,"frames":96,"per100":100,"KB":0,"MB":0,"sampled":2,"unchanged":0})
+   L2_gates:394:  ok   6i a table texture marked every frame with the same bytes: named by the material that holds it, and flagged UNCHANGED  ({"kind":"tex","what":"userData table","owner":"town / houses / roofs","at":"world/town/roof","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"64x64 data","marks":96,"frames":96,"per100":100,"KB":16,"MB":1.5,"sampled":2,"unchanged":2})
+   L2_gates:396:  ok   6i an object marked three times a frame is three marks and ONE upload a frame (its bytes once)  (288 marks, 96 frames, 1.5 MB)
+   L2_gates:398:  ok   6i the GL's own count: the attribute three re-uploads every frame has its row by its ARRAY - made once then updated in place, every frame, its owner, and the game's function that asked for the render  ({"kind":"buf","call":"bufferData+bufferSubData","what":"position","owner":"terrain / island ground / splat","at":"world/wing","site":"Object.run@_progid_check.js:228 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 72","calls":97,"frames":96,"per100":100,"KB":0,"MB":0})
+   L2_gates:399:  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
+   L2_gates:400:  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
+   L2_gates:401:  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
 
 ==== L1_long ====
 (no gate sections: probe output, see the log)
+
+==== L2_gates ====
+HULLWARM       PASS
+FLIGHTREC      PASS
+HWCOV          PASS
+GFX            FAIL   ((exit code 1))
+PROGRAMS       PASS
+SHADOWSKY      PASS
+WATER          PASS
+ROCKDARK       PASS
+
+counts: PASS 7, FAIL 1, NO VERDICT 0, SKIP 0, total 8
+
+---- GFX (FAIL): every line with FAIL, word for word ----
+  FAIL USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  FAIL DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 19 rows of the player’s own) BUT gamer bands is "mid80", the table says "mid"
+  FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays BUT every row of a gamer saved at pv 16: bandsgamer, not gamer | high picked in the menu, next load: gamer far1 20, not gamer far1 19
+  FAIL ...a gamer saved at pv 7 reads gamer, every row the same
+GATE GFX: FAIL
 
