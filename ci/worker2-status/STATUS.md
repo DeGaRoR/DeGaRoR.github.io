@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 13:03Z
+# WORKER-2 status, 2026-12-20 13:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -494,6 +494,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:18 home30-tex dropped (A0 Integration: answered elsewhere); it had not started, nothing run or pushed. Queue after reds-ws189-1: water-calm-1, pl-mempair-b, pole-far-1
 - 12:21 a0-derived-3 (A0 Assist, for the release) queued first after reds-ws189-1 (not stopping it this time, as asked): planes 11 22 4 85 23 6 13 26 on b6bf9edd5, two at a time; then water-calm-1, pl-mempair-b, pole-far-1
 - 13:03 water-calm-1 CANCELLED (World · water: settled on a live page); it had not started, nothing run or pushed. Queue: reds-ws189-1 (running), a0-derived-3, pl-mempair-b, pole-far-1
+- 13:09 a0-c8-5 (A0 Assist) queued right after a0-derived-3, nothing between: build 9cc6cdfe3 (uncommitted), CABINFAR once alone. Queue: reds-ws189-1 (running), a0-derived-3, a0-c8-5, pl-mempair-b, pole-far-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
