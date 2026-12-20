@@ -322793,3 +322793,9 @@ Nine tenths of what a cell of the grass field costs to plant is the sampling of 
 - The simulation reads the same functions: the Cub's 240 s from HOME, every digit written, is the same file before and after; a wind changed by a billionth gives another one. GATE SIMDIVERGE passes.
 
 GRASS-STEPS, TRIED AND DROPPED (not in the code): the sample spread over frames, the cell then planted whole. Same plants, but the grass came late. Node, take-off at 25 m/s from HOME, the grass whole out to: 100 m today, 67 m in steps even with PLANT-CALM off; on a processor three times slower 75 m and 36 m. Today's overruns past the 6 ms are what keeps the grass up with the eye. Do not try it again without more planting time to give it.
+
+| GRASS-STEPS: grass whole out to / frames over 6 ms (node, one 20 s take-off at 25 m/s from HOME) | as today | today's planting, PLANT-CALM off | steps, calm off | steps, the nearer pass held to the 6 ms too, calm off |
+|---|---|---|---|---|
+| reach 100 m | 100 m / 40 % | 100 m / 61 % | 67 m / 61 % | 73 m / 61 % |
+| reach 130 m | 130 m / 38 % | 130 m / 64 % | 92 m / 62 % | 88 m / 64 % |
+| reach 100 m, processor three times slower | 75 m / 71 % | 68 m / 70 % | 36 m / 69 % | 36 m / 69 % |
