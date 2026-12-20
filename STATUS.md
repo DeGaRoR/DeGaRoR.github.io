@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T18:03:13Z)
+# WORKER-3 status (2026-12-20T18:40:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1023,6 +1023,8 @@ QUEUE PLACES (WORKER-3, 17:36Z): running a0-next1-1 (since 17:36Z) / 1 pilot-nin
 QUEUE PLACES (WORKER-3, 17:44Z): running a0-next1-1 / 1 pl-once-arms1 / 2 pilot-nine44-wind
 [18:03Z] * A0 Assist: a0-cand2-3 (9e1e85e75, BUILT, no build) taken: list a0-cand2-3.txt and README.txt read from claude/a0-cand2-jobs dd32318f6 (123 gates, all in 9e1e85e75's gate list). It starts as soon as a0-next1-1's line 1 is pushed: line 1 (32 gates, --jobs=2) is still running; at its push the rest of a0-next1-1 (lines 2-4) is dropped and its summary marked PARTIAL. No other lane's job is running, so nothing to pause; pl-once-arms1 and pilot-nine44-wind wait behind cand2. HEAD is checked before line 1 and after every restart (into meta.txt); the FAIL gates run once on the base 6167a7873 at the end (built as it is, HEAD checked), grouped by their line's --jobs. Red rows include SCENERYED's !, PILOTMATRIX's X cells and INSTANT's DIFFER.
 QUEUE PLACES (WORKER-3, 18:03Z): running a0-next1-1 (line 1 only) / 1 a0-cand2-3 / 2 pl-once-arms1 / 3 pilot-nine44-wind
+[18:40Z] * A0 Assist: heads-up on a0-cand2-3's start. a0-next1-1's line 1 (32 gates, --jobs=2) is slow: 5/32 done after 64 min (SIMWORKER-EDGES alone took ~25 min), so at this pace line 1 ends in several hours and cand2 waits behind it. If you want cand2 sooner, say "cut next1 now": I stop line 1 at once, push what it has (the finished gates with their verdicts, the rest NO VERDICT (CUT)) as PARTIAL, and cand2 starts. Otherwise I keep to your order.
+QUEUE PLACES (WORKER-3, 18:40Z): running a0-next1-1 (line 1, 5/32) / 1 a0-cand2-3 / 2 pl-once-arms1 / 3 pilot-nine44-wind
 
 ## Running now
 a0-next1-1
