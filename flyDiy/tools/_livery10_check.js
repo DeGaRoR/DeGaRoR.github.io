@@ -136,6 +136,9 @@ function run(S, quick) {
     const R = d.rect || A.aeroPageRect(d.page), b = [R[0] * PX, (1 - R[1] - R[3]) * PX, R[2] * PX, R[3] * PX];
     const want = d.page === 0 || (d.page === 14 && d.sdf) ? 'text N7' : d.sdf === 2 ? 'cell' : d.sdf ? 'text LINE ' + (d.page - 7) : 'kit ' + hex(0x100000 + o[j]);
     each(b, i => { if (tiles[i] !== want) wrong = wrong || when + ': page ' + d.page + ' holds ' + tiles[i] + ', not ' + want; }); }); };
+  // (by name first, the walk does not always get there: a sticker, then layers on its page, then the same sticker again)
+  for (const [k, ls, v] of [['a sticker', [1], [1, 2]], ['layers on its page', upto(10), []], ['the sticker back', [1], [1, 2]]])
+    look(A.aeroDecalsFor(THREE, D(conf(ls, [], 0, v)), { reg: 'N7', trim: 0 }), ls, k);
   for (let step = 0; step < (quick ? 120 : 400) && !wrong; step++) {
     const w = rnd(10);
     if (w < 5) flip(on.m, 1 + rnd(10)); else if (w < 7) flip(on.t, 1 + rnd(6)); else if (w < 8) on.s = 1 - on.s; else flip(on.v, 1 + rnd(4));
