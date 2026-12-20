@@ -1,0 +1,110 @@
+===== LINE 3/4 2026-12-20T09:21:23Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGNOSE,DMGCLUSTERS,DMGDAMP,DMGMEMBERS,DMGFABRIC,DMGWRECK,DMGINST,DMGCERT,DMGLOOK,PIERS,FLOATS,TAXICLEAR,AFB0220,SIMWORKER,TREECRASH
+[run_gates] 0/24 jobs done · running DMGGEAR 30 s
+[run_gates] 0/24 jobs done · running DMGGEAR 60 s
+[run_gates] 0/24 jobs done · running DMGGEAR 90 s
+[run_gates] 0/24 jobs done · running DMGGEAR 120 s
+[run_gates] 0/24 jobs done · running DMGGEAR 150 s
+[run_gates] 0/24 jobs done · running DMGGEAR 180 s
+[run_gates] 0/24 jobs done · running DMGGEAR 210 s
+[run_gates] 0/24 jobs done · running DMGGEAR 240 s
+[run_gates] 0/24 jobs done · running DMGGEAR 270 s
+[run_gates] 0/24 jobs done · running DMGGEAR 300 s
+[run_gates] 0/24 jobs done · running DMGGEAR 330 s
+[run_gates] 0/24 jobs done · running DMGGEAR 360 s
+[run_gates] 0/24 jobs done · running DMGGEAR 390 s
+[run_gates] 0/24 jobs done · running DMGGEAR 420 s
+[run_gates] 0/24 jobs done · running DMGGEAR 450 s
+[run_gates] 0/24 jobs done · running DMGGEAR 480 s
+[run_gates] 0/24 jobs done · running DMGGEAR 510 s
+[run_gates] 0/24 jobs done · running DMGGEAR 541 s
+[run_gates] 0/24 jobs done · running DMGGEAR 571 s
+[run_gates] 0/24 jobs done · running DMGGEAR 601 s
+[run_gates] 0/24 jobs done · running DMGGEAR 631 s
+[run_gates] 0/24 jobs done · running DMGGEAR 661 s
+[run_gates] 0/24 jobs done · running DMGGEAR 691 s
+[run_gates] 0/24 jobs done · running DMGGEAR 721 s
+[run_gates] 0/24 jobs done · running DMGGEAR 751 s
+[run_gates] 0/24 jobs done · running DMGGEAR 781 s
+[run_gates] 0/24 jobs done · running DMGGEAR 811 s
+[run_gates] 0/24 jobs done · running DMGGEAR 841 s
+[run_gates] 0/24 jobs done · running DMGGEAR 871 s
+[run_gates] 0/24 jobs done · running DMGGEAR 901 s
+[run_gates] 0/24 jobs done · running DMGGEAR 931 s
+[run_gates] 0/24 jobs done · running DMGGEAR 961 s
+[run_gates] 0/24 jobs done · running DMGGEAR 991 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1021 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1051 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1081 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1111 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1141 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1171 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1201 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1231 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1261 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1291 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1321 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1351 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1381 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1411 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1441 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1471 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1501 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1531 s
+[run_gates] 0/24 jobs done · running DMGGEAR 1561 s
+[run_gates] 1/24 jobs done · running DMGSCAR 17 s
+[run_gates] 1/24 jobs done · running DMGSCAR 47 s
+[run_gates] 1/24 jobs done · running DMGSCAR 77 s
+[run_gates] 1/24 jobs done · running DMGSCAR 107 s
+[run_gates] 1/24 jobs done · running DMGSCAR 137 s
+[run_gates] 1/24 jobs done · running DMGSCAR 167 s
+[run_gates] 1/24 jobs done · running DMGSCAR 197 s
+[run_gates] 1/24 jobs done · running DMGSCAR 227 s
+[run_gates] 1/24 jobs done · running DMGSCAR 257 s
+[run_gates] 1/24 jobs done · running DMGSCAR 287 s
+[run_gates] 1/24 jobs done · running DMGSCAR 317 s
+[run_gates] 1/24 jobs done · running DMGSCAR 347 s
+[run_gates] 1/24 jobs done · running DMGSCAR 377 s
+[run_gates] 1/24 jobs done · running DMGSCAR 407 s
+[run_gates] 1/24 jobs done · running DMGSCAR 437 s
+[run_gates] 1/24 jobs done · running DMGSCAR 467 s
+[run_gates] 1/24 jobs done · running DMGSCAR 497 s
+[run_gates] 1/24 jobs done · running DMGSCAR 527 s
+[run_gates] 1/24 jobs done · running DMGSCAR 557 s
+[run_gates] 1/24 jobs done · running DMGSCAR 587 s
+[run_gates] 1/24 jobs done · running DMGSCAR 617 s
+[run_gates] 1/24 jobs done · running DMGSCAR 647 s
+[run_gates] 1/24 jobs done · running DMGSCAR 677 s
+[run_gates] 1/24 jobs done · running DMGSCAR 707 s
+[run_gates] 1/24 jobs done · running DMGSCAR 737 s
+[run_gates] 1/24 jobs done · running DMGSCAR 767 s
+[run_gates] 1/24 jobs done · running DMGSCAR 797 s
+[run_gates] 1/24 jobs done · running DMGSCAR 827 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 9 s, AFB0220 9 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 39 s, AFB0220 39 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 69 s, AFB0220 69 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 99 s, AFB0220 99 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 129 s, AFB0220 129 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 159 s, AFB0220 159 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 189 s, AFB0220 189 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 219 s, AFB0220 219 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 249 s, AFB0220 249 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 279 s, AFB0220 279 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 309 s, AFB0220 309 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 339 s, AFB0220 339 s
+[run_gates] 2/24 jobs done · running TAXICLEAR/3 369 s, AFB0220 369 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 399 s, TAXICLEAR/2 21 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 429 s, TAXICLEAR/2 51 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 459 s, TAXICLEAR/2 81 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 489 s, TAXICLEAR/2 111 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 519 s, TAXICLEAR/2 141 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 549 s, TAXICLEAR/2 172 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 579 s, TAXICLEAR/2 202 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 609 s, TAXICLEAR/2 232 s
+[run_gates] 3/24 jobs done · running TAXICLEAR/3 639 s, TAXICLEAR/2 262 s
+[run_gates] 4/24 jobs done · running TAXICLEAR/2 292 s, TAXICLEAR/0 17 s
+[run_gates] 4/24 jobs done · running TAXICLEAR/2 322 s, TAXICLEAR/0 47 s
+[run_gates] 4/24 jobs done · running TAXICLEAR/2 352 s, TAXICLEAR/0 77 s
+[run_gates] 5/24 jobs done · running TAXICLEAR/0 107 s, TAXICLEAR/1 17 s
+[run_gates] 5/24 jobs done · running TAXICLEAR/0 137 s, TAXICLEAR/1 47 s
+[run_gates] 5/24 jobs done · running TAXICLEAR/0 167 s, TAXICLEAR/1 77 s
+[run_gates] 5/24 jobs done · running TAXICLEAR/0 198 s, TAXICLEAR/1 107 s
