@@ -322856,6 +322856,7 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 
 - A tear sample no frame will read is let go (app.js brkCage, once the groups are final). A part that came loose leaves the groups, so its open sample was neither answered nor timed out, and the whole wreck was posed again every frame for as long as it lay there.
 - Measured once, on one wreck (the metal Cessna, trees off Plateau's end, 3080, 5120x1440, nine loose parts): brkCage 44.5 ms a frame, 0.6 with the nine samples cleared by hand on the live page; frames 15.7 to 20 a second.
+- With the fix built in, the same aeroplane at the same strip, one crash (35 parts gone, 133 records): no sample open, the rest return taken on 238 of 238 frames, 'scene' 0.7 ms a frame, 29.6 frames a second lying there. The camera did not stand at exactly the same spot as in the first run.
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
