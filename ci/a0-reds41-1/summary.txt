@@ -1,0 +1,14 @@
+job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-reds41-1 PARTIAL (pushed after each batch; DONE goes on this line when all is in). b=b47b8e6ea (claude/a0-reds41, sources: build run here, not committed). Comparison against reds-40-1 (1bb4c5303), reds-41-1 (48e96d5d6) and a0-warm-1 b3 (master d8e237922) comes with DONE.
+build: build f600bfe4f4e0 (start 2026-12-20T01:06:52Z, end 2026-12-20T01:06:56Z rc=0); not committed.
+
+== l0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-20T01:06:52Z | end 2026-12-20T01:06:56Z rc=0
+the gates' own lines:
+      NONE
+
+==== l0_build ====
+(no gate sections: probe output, see the log)
+
