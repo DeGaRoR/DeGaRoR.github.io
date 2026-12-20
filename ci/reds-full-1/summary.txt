@@ -1,4 +1,4 @@
-reds-full-1 (A0 REDS, ordered by A0 Integration): ONE full count on 94d5db388 (after hotfix 203, built, no build), lists of 23ea34883, in progress. Logs L<NN>.log per line.
+reds-full-1 (A0 REDS, ordered by A0 Integration): ONE full count on 94d5db388 (after hotfix 203, built: no build). The lines of reds-full-1.txt (origin/claude/reds-full-jobs 23ea34883), run from flyDiy/ in order, nothing beside; a push after every line. A gate with no verdict or a killed page is run once more ALONE --jobs=1 and both are reported. tools/run_gates_long.js is the uncommitted copy (3 h timer), never committed. Logs: L<NN>.log per line.
 
 LINE 01/26 start 19:07:03, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the copy below is made
 LINE 01 exit 0, 5 s | 2 GATE lines
@@ -236,4 +236,4 @@ LINE 26 exit 0, 3288 s | 10 GATE lines
   DERIVED list:13  PASS       line 26
   DERIVED list:26  PASS       line 26
 
-SO FAR: PASS 120 / FAIL 14 / NO VERDICT 1 (DERIVED counted per aeroplane)
+REDS FULL 1 DONE: PASS 120 / FAIL 14 / NO VERDICT 1 (DERIVED counted per aeroplane)
