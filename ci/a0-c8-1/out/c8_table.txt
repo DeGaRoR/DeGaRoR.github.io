@@ -1,0 +1,29 @@
+== s1_w_gate_1 (2 C8 rows)
+  FAIL cub_2026-09-20_corrected: craft ON/OFF per window simple 2/1 full 0/0 simple 1/2 full 0/0; sum ON 3, OFF 3
+     main 954.00/1017.00 1017.00/1017.00 954.00/1017.00 1017.00/1017.00 | shadow 386.00/386.00 386.00/386.00 386.00/386.00 432.00/432.00
+  FAIL cessna172r_2026-11-08: craft ON/OFF per window simple 1/0 full 0/0 simple 1/2 full 0/0; sum ON 2, OFF 2
+     main 1043.00/1106.00 1106.00/1106.00 1043.00/1106.00 1106.00/1106.00 | shadow 382.00/382.00 382.00/382.00 382.00/382.00 428.00/428.00
+== s1_w_gate_2 (2 C8 rows)
+  FAIL cub_2026-09-20_corrected: craft ON/OFF per window simple 2/1 full 0/0 simple 1/2 full 0/0; sum ON 3, OFF 3
+     main 954.00/1017.00 1017.00/1017.00 954.00/1017.00 1017.00/1017.00 | shadow 386.00/386.00 386.00/386.00 386.00/386.00 432.00/432.00
+  FAIL cessna172r_2026-11-08: craft ON/OFF per window simple 1/0 full 0/0 simple 1/2 full 0/0; sum ON 2, OFF 2
+     main 1043.00/1106.00 1106.00/1106.00 1043.00/1106.00 1106.00/1106.00 | shadow 382.00/382.00 382.00/382.00 382.00/382.00 428.00/428.00
+== s1_w_gate_3 (2 C8 rows)
+  FAIL cub_2026-09-20_corrected: craft ON/OFF per window simple 2/1 full 0/0 simple 1/2 full 0/0; sum ON 3, OFF 3
+     main 954.00/1017.00 1017.00/1017.00 954.00/1017.00 1017.00/1017.00 | shadow 386.00/386.00 386.00/386.00 386.00/386.00 432.00/432.00
+  FAIL cessna172r_2026-11-08: craft ON/OFF per window simple 1/0 full 0/0 simple 1/2 full 0/0; sum ON 2, OFF 2
+     main 1043.00/1106.00 1106.00/1106.00 1043.00/1106.00 1106.00/1106.00 | shadow 382.00/382.00 382.00/382.00 382.00/382.00 428.00/428.00
+== s2_w_long_1 (2 C8 rows)
+  FAIL cub_2026-09-20_corrected: craft ON/OFF per window simple 16/15 full 9/6 simple 13/12 full 12/13; sum ON 50, OFF 46
+     "age" ON/OFF per window 0/0 4/5 1/2 2/1; sum ON 7, OFF 8
+     main 961.59/1024.59 1017.00/1017.00 954.00/1017.00 1017.00/1017.00 | shadow 386.00/386.00 386.00/386.00 386.00/386.00 432.00/432.00 | other redraw reasons: age
+  FAIL cessna172r_2026-11-08: craft ON/OFF per window simple 20/20 full 18/16 simple 19/19 full 12/14; sum ON 69, OFF 69
+     "age" ON/OFF per window 0/0 0/1 0/0 2/2; sum ON 2, OFF 3
+     main 1050.59/1113.59 1106.00/1106.00 1043.00/1106.00 1106.00/1106.00 | shadow 382.00/382.00 382.00/382.00 382.00/382.00 428.00/428.00 | other redraw reasons: age
+== s3_c_long_1 (2 C8 rows)
+  FAIL cub_2026-09-20_corrected: craft ON/OFF per window simple 13/13 full 10/10 simple 11/11 full 15/12; sum ON 49, OFF 46
+     "age" ON/OFF per window 1/1 3/3 2/2 1/2; sum ON 7, OFF 8
+     main 930.59/993.59 986.00/986.00 923.00/986.00 986.00/986.00 | shadow 414.00/414.00 368.00/368.00 368.00/368.00 368.00/368.00 | other redraw reasons: age
+  FAIL cessna172r_2026-11-08: craft ON/OFF per window simple 19/20 full 13/12 simple 19/18 full 16/16; sum ON 67, OFF 66
+     "age" ON/OFF per window 0/0 2/2 0/0 1/1; sum ON 3, OFF 3
+     main 1024.58/1087.58 1080.00/1080.00 1017.00/1080.00 1080.00/1080.00 | shadow 410.00/410.00 364.00/364.00 364.00/364.00 364.00/364.00 | other redraw reasons: age
