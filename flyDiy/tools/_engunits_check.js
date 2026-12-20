@@ -41,7 +41,9 @@ if (process.argv.includes('--worker')) {
   let out;
   try {
     const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
-    out = { h: crypto.createHash('sha1').update(JSON.stringify(r.spec)).digest('hex'), errors: r.errors || [],
+    const H = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex'), bare = JSON.parse(JSON.stringify(r.spec));
+    for (const e of bare.engines || []) delete e.mountX;                    // (h2: the spec but for E1m's one key)
+    out = { h: H(r.spec), h2: H(bare), errors: r.errors || [],
             carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null) };
   } catch (e) { out = { err: String(e.message || e).slice(0, 200) }; }
   process.stdout.write('\u0001' + JSON.stringify(out));
@@ -400,12 +402,15 @@ else {
     await Promise.all(Array.from({ length: Math.min(JOBS, jobs.length) }, async () => {
       while (next < jobs.length) { const i = next++; res[i] = await work(jobs[i].job); }
     }));
+    // E1m (20 Dec, "bolted where they are drawn"): an engine on a fuselage pylon or the rear stubs tells the frame where its
+    // mount stands, engines[].mountX. These two layouts have it, by name, and nothing else of their spec moved; no card may
+    const E1M = ['layout pylon on the fuselage', 'layout rear fuselage stubs'], e1m = [];
     const diff = [], errd = [], broke = [], carried = [];
     const FIXED = /no fin to stand on|no wing to sit on|the over-the-wing mount needs|not drawn/;
     for (let i = 0; i < all.length; i++) {
       const c = all[i], A = res[2 * i], B = res[2 * i + 1];
-      if (A.err || B.err) { broke.push(c.label + ': ' + (A.err || B.err)); continue; }
-      if (A.h !== B.h) diff.push(c.label);
+      if (A.err || B.err) { broke.push(c.label + (A.err ? ' (THIS TREE): ' : ' (only with the base\'s layers): ') + (A.err || B.err)); continue; }
+      if (A.h !== B.h) { if (E1M.includes(c.label) && A.h2 === B.h2) e1m.push(c.label); else diff.push(c.label); }
       if (A.carried) carried.push(c.label);
       const ea = A.errors.join('\n'), eb = B.errors.join('\n');
       if (ea !== eb && !(A.errors.filter(e => !FIXED.test(e)).join('\n') === B.errors.filter(e => !FIXED.test(e)).join('\n'))) errd.push(c.label);
@@ -413,8 +418,9 @@ else {
     }
     const n = cards.length + LAYOUTS.length;
     check(!broke.length, '5 every card and layout loads through the game\'s chain, both sides', broke.slice(0, 3).join(' | '));
-    check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - broke.length) + ' of ' + n +
+    check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - e1m.length - broke.length) + ' of ' + n +
       ' (' + cards.length + ' official planes + ' + LAYOUTS.length + ' engine layouts), ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s', diff.slice(0, 6).join(', '));
+    check(E1M.every(l => e1m.includes(l)), '5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else', 'found: ' + (e1m.join(', ') || 'none'));
     check(!errd.length, '5 the join\'s errors are the base\'s, but for the lost-engine reasons E0 fixed', errd.slice(0, 4).join(', '));
     check(!carried.length, '5 no card\'s spec carries a cage engUnits', carried.join(', '));
   }

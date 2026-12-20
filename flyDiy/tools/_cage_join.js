@@ -463,7 +463,7 @@ function cageJoinSpec(P, M, T) {
       // to; a pair port first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
       // the spec's own stations
       const PTF = typeof window !== 'undefined' && window.CAGE_PARTS;
-      if (PTF && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
+      if (PTF && PTF.unitsFree && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
         const out = [], UL = PTF.engUnitsOf(P), hasNose = UL.some(u => u.kind === 'nose'), any = EU.length > 0;
         UL.forEach((u, i) => {
           const Q = PTF.unitP(P, i), mine = EU.filter(e => (e.list || 0) === i);
