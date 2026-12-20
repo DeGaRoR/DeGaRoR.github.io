@@ -24,6 +24,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L11 exit 1 (20:42:10)
 ##### L12 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK (20:42:15)
 ##### L12 exit 1 (20:54:00)
+##### L13 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE (20:54:05)
+##### L13 exit 0 (21:23:44)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -132,10 +134,10 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   SOAR             | PASS
   SNOWFLY          | PASS
   PREMCOOK         | FAIL
-  INSTANTREL       | -
-  GEN              | -
-  FLOATSCLASSIC-WATER | -
-  DMGDRIVE         | -
+  INSTANTREL       | PASS (3 shards)
+  GEN              | PASS (4 shards)
+  FLOATSCLASSIC-WATER | PASS
+  DMGDRIVE         | PASS
   SKISARDENT       | -
   WS109            | -
   TREECRASH        | -
