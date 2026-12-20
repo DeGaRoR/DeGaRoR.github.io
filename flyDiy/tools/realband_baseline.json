@@ -201,6 +201,31 @@
    "moved": [
     "chinookm"
    ]
+  },
+  {
+   "date": "2026-12-20",
+   "reason": "A0's ruling of 16 Dec, field by field, on the candidate of 20 Dec (02da6b561), without LIMITS-UP 1a. ARCHAEOPTERYX, every figure past its tolerance: WS-134, the wing 20 cm aft (956f062df, 8 Dec: the margin from -8.4 to +4.7 %) and the mast re-fitted under it (a67f9a452, 9 Dec). C172 fin area 1.508 -> 1.487 m2 and DC-3 fin area 9.115 -> 9.003 m2: FIN-FOLD (250905612, 7 Dec) - the folded strip at the fin's root was counted twice; what the drawings have, not the book (the 172R's real fin 1.6 m2; no DC-3 fin area on file). DC-3 height 5.476 -> 5.637 m: WS-237 (09634e44d, the user's ask, 7 Dec), its four tail spring leaves counted; the real one stands 5.16 m - the note this gate prints on every run says how far off it is",
+   "core": "ea7daad8996024c8",
+   "moved": [
+    "archaeo",
+    "c172v2",
+    "dc3r"
+   ],
+   "figures": [
+    "archaeo height 3.70461 -> 3.61404",
+    "archaeo min.LD 16.8372 -> 17.2815",
+    "archaeo typ.LD 16.8372 -> 17.2815",
+    "archaeo mtow.LD 16.8372 -> 17.2815",
+    "archaeo min.cgMAC 65.1824 -> 50.1642",
+    "archaeo typ.cgMAC 63.7711 -> 48.5807",
+    "archaeo mtow.cgMAC 65.5202 -> 49.7423",
+    "archaeo min.sm 6.97288 -> 19.9934",
+    "archaeo typ.sm 8.5762 -> 21.7682",
+    "archaeo mtow.sm 7.50564 -> 21.283",
+    "c172v2 Sv 1.50762 -> 1.48698",
+    "dc3r Sv 9.11519 -> 9.00269",
+    "dc3r height 5.47601 -> 5.63658"
+   ]
   }
  ],
  "planes": {
@@ -730,7 +755,7 @@
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
     "blob": "4d2aa98203f3a264574246e7323672e2a0e3fa29",
-    "core": "3fce445188586285"
+    "core": "ea7daad8996024c8"
    },
    "facts": {
     "empty": 7418.53,
@@ -739,11 +764,11 @@
    "dims": {
     "S": 97.1352,
     "Sh": 18.662,
-    "Sv": 9.11519,
+    "Sv": 9.00269,
     "cRoot": 4.63,
     "cTip": 1.4,
     "hSpan": 8.01753,
-    "height": 5.47601,
+    "height": 5.63658,
     "length": 19.96,
     "span": 29,
     "track": 5.64
@@ -961,8 +986,8 @@
   "archaeo": {
    "stamp": {
     "file": "builds/archaeopteryx_2026-11-10.json",
-    "blob": "64c69e16ca8904955952ebc86062bc92640e13e4",
-    "core": "3fce445188586285"
+    "blob": "7164d86bb27e4e3a8463ff00a1682e56eb0e47cd",
+    "core": "ea7daad8996024c8"
    },
    "facts": {
     "empty": 81.1626,
@@ -975,7 +1000,7 @@
     "cRoot": 1.19,
     "cTip": 0.56,
     "hSpan": 2.65325,
-    "height": 3.70461,
+    "height": 3.61404,
     "length": 6.02,
     "span": 13.5,
     "track": null
@@ -987,10 +1012,10 @@
      "V75": 110.141,
      "Vmax": 123.823,
      "roc": 2.53343,
-     "LD": 16.8372,
+     "LD": 17.2815,
      "TOgrass": 52,
-     "cgMAC": 65.1824,
-     "sm": 6.97288
+     "cgMAC": 50.1642,
+     "sm": 19.9934
     },
     "typ": {
      "mass": 166.163,
@@ -998,10 +1023,10 @@
      "V75": 109.921,
      "Vmax": 124.321,
      "roc": 2.41709,
-     "LD": 16.8372,
+     "LD": 17.2815,
      "TOgrass": 57,
-     "cgMAC": 63.7711,
-     "sm": 8.5762
+     "cgMAC": 48.5807,
+     "sm": 21.7682
     },
     "mtow": {
      "mass": 191,
@@ -1009,10 +1034,10 @@
      "V75": 108.904,
      "Vmax": 123.764,
      "roc": 2.01257,
-     "LD": 16.8372,
+     "LD": 17.2815,
      "TOgrass": 79,
-     "cgMAC": 65.5202,
-     "sm": 7.50564
+     "cgMAC": 49.7423,
+     "sm": 21.283
     }
    }
   },
@@ -1193,8 +1218,8 @@
   "c172v2": {
    "stamp": {
     "file": "builds/cessna172r_2026-11-08.json",
-    "blob": "26bc920efd5362447e0bba062afc84c01798429d",
-    "core": "3fce445188586285"
+    "blob": "9d37d4caf97b624cfcf13109e1dad868f0a8b856",
+    "core": "ea7daad8996024c8"
    },
    "facts": {
     "empty": 716.973,
@@ -1203,7 +1228,7 @@
    "dims": {
     "S": 16.4077,
     "Sh": 3.17679,
-    "Sv": 1.50762,
+    "Sv": 1.48698,
     "cRoot": 1.63,
     "cTip": 1.12,
     "hSpan": 3.38922,

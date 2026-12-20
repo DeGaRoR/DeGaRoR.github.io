@@ -322861,3 +322861,11 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
+## REALBAND IN LINE WITH THE PLANES AS THEY ARE (20 Dec 2026, REDS, A0's ruling of 16 Dec)
+
+GATE REALBAND was red on three planes whose figures moved by landed, meant changes. 13 named figures taken, nothing else; no tolerance moved.
+
+- ARCHAEOPTERYX, 10 figures: WS-134, the wing 20 cm aft (956f062df) and the mast re-fitted under it (a67f9a452).
+- FIN AREA, the C172 1.508 -> 1.487 m2 and the DC-3 9.115 -> 9.003 m2: FIN-FOLD (250905612), a folded strip was counted twice. True to the drawing, not the book: the 172R's real fin is 1.6 m2.
+- THE DC-3'S HEIGHT 5.476 -> 5.637 m: WS-237 (09634e44d), its four tail spring leaves counted. The real one stands 5.16 m: the gate now PRINTS that distance on every run (0.48 m), not red. Still to look at: the tail spring or the leg.
+- THE TOOL: `--write --only="dc3r:Sv,height;archaeo"` takes the named figures of the named planes and writes each into the history. A whole --write still works; do not use it to turn a row green without its cause.
