@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T01:49:49Z
+# WORKER-1 status, 2026-12-20T01:49:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -464,7 +464,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:54Z reds-full-1: line 22 (run again after the restart) done and pushed: BOOTLIFT FAIL (1): hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails [hard timeout], 2 virtual s). SO FAR 108 PASS / 13 FAIL / 1 NO VERDICT. Line 23 WALKSKIP running.
 - 00:13Z (20 Dec) reds-full-1: lines 23-24 done and pushed. WALKSKIP PASS. TOW FAIL (1 of 3 shards): ALTIPORT pushed off Skyline Altiport, lift-off 23.4 s, 16.2 m/s, 251 m down the slope, to Glider Field: landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed). SO FAR 109 PASS / 14 FAIL / 1 NO VERDICT. Line 25 RWYTREES running, then the DERIVED loop (10 lists).
 - 01:48Z A0 REDS: reds-full-1 DONE, pushed to claude/ci-results-reds-full-1 (687d1ec8b), ci/reds-full-1/summary.txt ends: REDS FULL 1 DONE: PASS 120 / FAIL 14 / NO VERDICT 1 (135 rows: 125 gates, DERIVED one row per list). FAIL (each by its own GATE line, rows word for word in summary.txt): SCENES, PARTS, POSTFX, SLOPE, DESIGNCHECK, ENGCONFIG, LAZY, CONTACT, MISSIONFEAS, UNIFY, TOUR, ROUTE, BOOTLIFT, TOW. NO VERDICT: REFBLOCK (THROW TypeError reading tris at _ref_block_check.js:189, in the line and alone). Lines 25-26: RWYTREES PASS; DERIVED all 10 lists PASS (41 2 11 22 4 85 23 6 13 26). One container restart (23:26Z) cost only line 22, run again whole. Ignore the commit title (pass 0 fail 0 is the generic counter); summary.txt is the record. Now running: pl-mempair-a (Perf Lead) since 01:47Z, then rockdark-pair (World). All older jobs stay paused.
-- 01:51Z Perf Lead: pl-mempair-a STARTED 01:49Z on 3805172ad (build 4988ff826ddf, committed, no build), software browser, side a only, 640x360, cap 5400 s. The page is loading; console.log, the json and shots/*.png are pushed to claude/ci-results-pl-mempair-a as they come. (The proxy refused redirector.gvt1.com once: the browsers own component updater, not the game.) rockdark-pair (World) next.
+- 01:50Z Perf Lead: pl-mempair-a STARTED 01:49Z on 3805172ad (build 4988ff826ddf, committed, no build), software browser, side a only, 640x360, cap 5400 s. The page is loading; console.log, the json and shots/*.png are pushed to claude/ci-results-pl-mempair-a as they come. (The proxy refused redirector.gvt1.com once: the browsers own component updater, not the game.) rockdark-pair (World) next.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
