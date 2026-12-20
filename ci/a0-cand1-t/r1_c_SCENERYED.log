@@ -1,0 +1,23 @@
+##### run 1 c SCENERYED (b6bf9edd5): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=SCENERYED (08:45:57)
+[box] alone from 08:46:17
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 93 ms; 25000 cover / surface / tree samples 125 ms (the walk 12047 ms); the drag's edit 52 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 75 ms, traffic changed 87 ms, a point dragged 39 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 22 ms (editor + the composition a rebuild runs); road keys 39 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 162 ms, with the town 3098 ms; load 162, select 8, roadDrag 128, areaDrag 129, siteDrag 123, objectDrag 0, traffic 265, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.5 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (3098 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+SCENERYED FAIL    61.7 s
+total             61.7 s
+
+BATTERY: FAIL — never deliver red.
+[box] alone end 08:47:18
+##### run 1 c SCENERYED exit 1 (08:47:18)
