@@ -1,0 +1,18 @@
+DONE a0-c8-5  CABINFAR PASS  (build aa9f56c709a0)
+a0-c8-5 (A0 Assist): ref 9cc6cdfe3c2093bd7d3b53283956ac67f0020c4d built here (build aa9f56c709a0, exit 0), uncommitted, never pushed; CABINFAR once alone --jobs=1 --verbose (run.log, whole); verdict from the GATE line only
+
+GATE line(s), word for word:
+  GATE CABINFAR: PASS
+
+C8 rows, word for word:
+  ok   C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, simple 941.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {"craft":1} by {} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1004.00 / 1004.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}
+  ok   C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 1031.94 / 1094.94 shadow 382.00 / 382.00 redraws {"craft":1} / {"craft":1} by {"mixamorig2:HeadTop_End < mixamorig2:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}, simple 1032.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}, full 1095.00 / 1095.00 shadow 382.00 / 382.00 redraws {} / {} by {} / {}
+
+"the switch before each window" lines, word for word:
+     the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+     the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+
+FAIL rows, word for word:
+  none
+
+run.log: ===== 2026-12-20T14:06:01Z: cd flyDiy && node tools/run_gates.js --no-build --only=CABINFAR --jobs=1 --verbose -> ===== EXIT 0 2026-12-20T14:22:41Z

@@ -1,0 +1,6 @@
+job: a0-c8-5 (A0 Assist)
+ref: 9cc6cdfe3c2093bd7d3b53283956ac67f0020c4d (claude/a0-rel-src, sources only) in /workspace/wt, HEAD 9cc6cdfe3c2093bd7d3b53283956ac67f0020c4d
+build: cd flyDiy && node tools/build.js exit 0, build aa9f56c709a0 (build.log); uncommitted, never pushed
+run: cd flyDiy && node tools/run_gates.js --no-build --only=CABINFAR --jobs=1 --verbose, once, alone on the box (cap 3600 s)
+node v22.23.5; start 2026-12-20T14:06:01Z
+end 2026-12-20T14:22:41Z
