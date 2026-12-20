@@ -1,4 +1,4 @@
-RUNNING a0-cand1-4: lines done 10 of 24; PASS 96 / FAIL 4 / NO VERDICT 0 so far
+RUNNING a0-cand1-4: lines done 11 of 24; PASS 97 / FAIL 4 / NO VERDICT 0 so far
 
 a0-cand1-4 — WORKER-4, release candidate a0-cand-204, ordered by A0 Integration (sent by A0 · Assist). Ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204), sources only: line 1 builds, the build is never committed. Job list: a0-cand1-4.txt on claude/a0-cand-jobs (e2003a90f), each line run with bash from flyDiy/, in order.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
@@ -137,7 +137,9 @@ line 10 (exit 1): node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
       FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
   COVERBOOT            GATE COVERBOOT: PASS
 
-line 11: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+line 11 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+  ROCKMAP              GATE ROCKMAP: PASS
+
 line 12: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
 line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
 line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
@@ -151,7 +153,7 @@ line 21: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose
 line 22: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 23: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 line 24: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 10 of 24; gates so far: PASS 96 / FAIL 4 / NO VERDICT 0
+lines done: 11 of 24; gates so far: PASS 97 / FAIL 4 / NO VERDICT 0
 
 RED ROWS NOT IN THE SAME GATE'S RESULT OF REDS-FULL (94d5db388; reds-full-1..4 logs; rows by name: text before "  (", " — " or "  [", numbers as #):
   none so far
