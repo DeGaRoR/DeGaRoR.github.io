@@ -644,6 +644,31 @@ wall            2577.4 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ b3_lift ################
+start 2026-12-20T01:56:09Z
+cmd: cd flyDiy && ls -l tools/_linkframe_check.js; node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $?"
+end 2026-12-20T01:56:09Z rc=0
+
+ls: cannot access 'tools/_linkframe_check.js': No such file or directory
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/claude-0/s/667929134728/scratchpad/ar41/flyDiy/tools/_linkframe_check.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.23.5
+part exit 1
+
 ################ l0_build ################
 start 2026-12-20T01:06:52Z
 cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50

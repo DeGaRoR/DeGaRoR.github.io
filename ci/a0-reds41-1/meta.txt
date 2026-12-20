@@ -1,7 +1,7 @@
 job: a0-reds41-1
 sha: b47b8e6ea22a9defa325da91119dae5b3998976f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [b1_browser]
 start 2026-12-20T01:06:58Z
@@ -12,6 +12,11 @@ end 2026-12-20T01:13:07Z rc=0
 start 2026-12-20T01:13:10Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=STRIPWORKER,SCENES,TREEHIT,RWYTREES; echo "run_gates exit $?"
 end 2026-12-20T01:56:07Z rc=0
+
+[b3_lift]
+start 2026-12-20T01:56:09Z
+cmd: cd flyDiy && ls -l tools/_linkframe_check.js; node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $?"
+end 2026-12-20T01:56:09Z rc=0
 
 [l0_build]
 start 2026-12-20T01:06:52Z

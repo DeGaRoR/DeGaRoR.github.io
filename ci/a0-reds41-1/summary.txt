@@ -1,4 +1,4 @@
-job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-reds41-1 @ b47b8e6ea22a9defa325da91119dae5b3998976f — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -27,6 +27,10 @@ the gates' own lines:
    GATE SCENES: PASS
      FAIL the page booted and rolled out (232 s): 
 
+== b3_lift: cd flyDiy && ls -l tools/_linkframe_check.js; node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "part exit $?" | start 2026-12-20T01:56:09Z | end 2026-12-20T01:56:09Z rc=0
+the gates' own lines:
+      NONE
+
 == b2_gates: RWYTREES shard lines:
    138:GATE RWYTREES - the trees by the runways (core + full)
    259:GATE RWYTREES: PASS
@@ -36,6 +40,10 @@ the gates' own lines:
    347:GATE RWYTREES: PASS
    352:GATE RWYTREES: PASS
    400:RWYTREES  PASS  1448.9 s  [5 shards]
+
+== b3_lift: PART / exit / error lines:
+   6:Error: Cannot find module '/tmp/claude-0/s/667929134728/scratchpad/ar41/flyDiy/tools/_linkframe_check.js'
+   19:part exit 1
 
 ==== b1_browser ====
 ASSETS         PASS
@@ -58,6 +66,9 @@ GATE TREEHIT: FAIL
 
 ---- STRIPWORKER (FAIL): every line with FAIL, word for word ----
 GATE STRIPWORKER: FAIL
+
+==== b3_lift ====
+(no gate sections: probe output, see the log)
 
 ==== l0_build ====
 (no gate sections: probe output, see the log)
