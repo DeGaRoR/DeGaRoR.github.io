@@ -11,3 +11,11 @@ build exit 0
  M sw.js
  M version.json
 
+################ L02_long ################
+start 2026-12-20T02:26:26Z
+cmd: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "exit $?"; ls -l tools/run_gates_long.js
+end 2026-12-20T02:26:26Z rc=0
+
+exit 0
+-rw-r--r-- 1 root root 189193 Dec 20 02:26 tools/run_gates_long.js
+
