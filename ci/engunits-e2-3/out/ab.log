@@ -1,0 +1,247 @@
+BROKE #1 Piper Cub  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #8 Chinook  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #9 Stearman-alike  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #2 Jodel D112  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #10 Tiger Moth-alike  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #25 PA-18 on floats  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #12 DC-3-alike  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #41 Super Petrel LS  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #50 Cessna 172  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #53 Ruckus Solo 103  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #54 Ruckus Back-Country  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #61 Electric trainer  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #47 Carbon Cub SS  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #85 Archaeopteryx-alike  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #97 LS4-alike  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #6 Twin busher floats 4b  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #13 STOL Cub  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #18 mosquito  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #17 ugly bi  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #21 pusherLight  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #22 twinBoomFail  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #23 B-ITES  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #27 Ultralight twin on floats  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #26 Client Cub  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #57 PC-6 Turbo Porter  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #102 Beaver  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #104 Lazair  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #58 PC-6 on Wiplines  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #105 Mini-Max  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #103 Christen Eagle  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #106 Spitfire (WIP)  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #108 Garage Touring Prototype  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #107 Chinook STOL  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #109 PA-28 Cherokee  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #110 Pipistrel Starter  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout back  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout double pylon on the wing  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE #111 Risen  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout pylon on the wing  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout pylon on the fuselage  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout wing pair  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout wing pair on its skin, lifted  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout rear fuselage stubs  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout push-pull  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout three  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout tandem  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout four  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout fin  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+BROKE layout fin, nacelle  base: Error: STALE CORE: /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js was built from other sources (body-sha256 ea7daad8996024c8, its src/core now a86d4731ba1d704c) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/tmp.PIwAv2bHte/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74483:47
+    at Object.<anonymous> (/tmp/tmp.PIwAv2bHte/flyDiy/tools/flight_core.js:74484:3)
+    at Module._compile (node:internal/  head: ok
+
+AB: 0 of 49 identical (36 official planes + 13 engine layouts); NOT: #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike, #25 PA-18 on floats, #41 Super Petrel LS, #47 Carbon Cub SS, #50 Cessna 172, #53 Ruckus Solo 103, #54 Ruckus Back-Country, #61 Electric trainer, #85 Archaeopteryx-alike, #97 LS4-alike, #6 Twin busher floats 4b, #13 STOL Cub, #17 ugly bi, #18 mosquito, #21 pusherLight, #22 twinBoomFail, #23 B-ITES, #27 Ultralight twin on floats, #26 Client Cub, #57 PC-6 Turbo Porter, #58 PC-6 on Wiplines, #102 Beaver, #103 Christen Eagle, #104 Lazair, #105 Mini-Max, #106 Spitfire (WIP), #107 Chinook STOL, #108 Garage Touring Prototype, #109 PA-28 Cherokee, #110 Pipistrel Starter, #111 Risen, layout back, layout double pylon on the wing, layout pylon on the wing, layout pylon on the fuselage, layout wing pair, layout wing pair on its skin, lifted, layout rear fuselage stubs, layout push-pull, layout three, layout four, layout tandem, layout fin, layout fin, nacelle

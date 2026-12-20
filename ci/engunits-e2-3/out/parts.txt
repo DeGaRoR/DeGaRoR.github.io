@@ -1,1 +1,3 @@
 three exit 0
+self exit 0
+ab exit 1
