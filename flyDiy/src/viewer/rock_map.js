@@ -35,6 +35,10 @@ var ROCK_MAP = (() => {
     // a frame and the cells beyond the meshes first (under them the map is hidden); the atlas 2048 -> 1024 px (128 px slots: a 1 m a
     // texel map never reads finer); ctx.px the map's own size (the GRAPHICS row's lean ground: 1024, 2 m a texel)
     const S = { on: true, half: 1000, px: ctx.px || 2048, atlasPx: 1024, recentre: 350, cell: 32, budgetMs: 1.5, slot: 128, bushOpacity: 0.45, off: (typeof location !== 'undefined' && /[?&]rockmap=0/.test(location.search)) };
+    // ROCK-DARK (the user, 19 Dec: "the dark patches we need to fix for the rocks ... a blended color, a much lighter color, and much less
+    // regular borders"): `keep` how bright a far stone is, a share of the ground's own brightness under it; `mix` how far the ground goes to it
+    const TONE = { keep: 0.85, mix: 0.8 };
+    if (gU.uRockTone) gU.uRockTone.value.set(TONE.keep, TONE.mix);
     const STAT = { planned: 0, rocks: 0, renders: 0, sprites: 0, lastPlanMs: 0 };
     const plans = new Map();          // 'cx,cz' -> records | null
     let cx0 = NaN, cz0 = NaN, dirty = false, ready = false, complete = false;
@@ -105,7 +109,20 @@ var ROCK_MAP = (() => {
     const T = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), SC = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
     // ONE MATERIAL FOR EVERY SPRITE OF THE MAP (G584): they were identical, made per species and disposed at every
     // rebuild - so a recentre let the program go and linked it again
-    const mapMat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'terrain / rock map / map' }, map: ATLAS.texture, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, alphaTest: 0.05 });
+    // ROCK-DARK: a stone is no longer its picture (near black at 1 m a dot, a round blot where they gather) but a GREY MARK, its own footprint
+    // wide (rebuild), soft, its outline broken by a noise fixed to the ground. The grey is a sign, not the colour drawn: the ground's read
+    // (render_world) knows it from the bushes by its missing saturation and takes the ground's own brightness there
+    const MARK = { grey: [0.22, 0.2, 0.175], wide: 1.3 };   // wide: the quad over the footprint, room for the broken edge
+    const mapMat = MATLIB.make(THREE, 'basic', { color: new THREE.Color().setRGB(MARK.grey[0], MARK.grey[1], MARK.grey[2], THREE.LinearSRGBColorSpace), transparent: true, depthTest: false, depthWrite: false, toneMapped: false }, 'terrain / rock map / map');
+    mapMat.onBeforeCompile = sh => { const NL = String.fromCharCode(10);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + NL + 'varying vec2 vRkL, vRkW;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>' + NL + 'vRkL = position.xz * ' + (2 * MARK.wide).toFixed(2) + '; vRkW = (instanceMatrix * vec4(position, 1.0)).xz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', ['#include <common>', 'varying vec2 vRkL, vRkW;',
+        'float rkH(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
+        'float rkN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rkH(i), rkH(i + vec2(1.0, 0.0)), f.x), mix(rkH(i + vec2(0.0, 1.0)), rkH(i + vec2(1.0, 1.0)), f.x), f.y); }'].join(NL))
+        .replace('#include <map_fragment>', 'float rkE = length(vRkL) + (rkN(vRkW * 0.45) - 0.5) * 0.7 + (rkN(vRkW * 1.3 + 19.0) - 0.5) * 0.5;' + NL +
+          'diffuseColor.a *= (1.0 - smoothstep(0.35, 1.0, rkE)) * (1.0 - smoothstep(' + (MARK.wide - 0.25).toFixed(2) + ', ' + MARK.wide.toFixed(2) + ', length(vRkL)));'); };
+    mapMat.customProgramCacheKey = () => 'rockmap-mark';
     // the bushes' sprites (17 Nov): at a partial opacity (S.bushOpacity), so a lone sprite is a faint tint and only where they gather
     // does the ground take the bushes' colour - the beds fade out as they thin, no hard patch
     const mapMatBush = MATLIB.make(THREE, 'basic', { map: ATLAS.texture, transparent: true, opacity: S.bushOpacity, depthTest: false, depthWrite: false, toneMapped: false, alphaTest: 0.01 }, 'terrain / rock map / map (bushes)');
@@ -118,14 +135,16 @@ var ROCK_MAP = (() => {
         for (const r of recs) { let a = by.get(r.p.key); if (!a) { a = []; by.set(r.p.key, a); } a.push(r); total++; } }
       for (const [pk, recs] of by) {
         const sl = slots.get(pk); if (!sl) continue;
-        const g = quad.clone();
+        const bush = !!(sl.proto && sl.proto.kind === 'cover'), g = quad.clone();
         const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, sl.u0 + uv.getX(i) * sl.du, sl.v0 + uv.getY(i) * sl.dv);
-        const m = new THREE.InstancedMesh(g, (sl.proto && sl.proto.kind === 'cover') ? mapMatBush : mapMat, recs.length);
+        const m = new THREE.InstancedMesh(g, bush ? mapMatBush : mapMat, recs.length);
+        // (ROCK-DARK: a stone's mark is as long and as wide as the stone, not a square of its longer side)
+        const bb = !bush && sl.proto && sl.proto.bb, hx = bush ? sl.r0 : MARK.wide * (bb ? (bb[3] - bb[0]) / 2 : sl.r0), hz = bush ? sl.r0 : MARK.wide * (bb ? (bb[5] - bb[2]) / 2 : sl.r0);
         let anyCol = false;
         for (let i = 0; i < recs.length; i++) { const r = recs[i];
-          Q.setFromAxisAngle(UP, r.yaw); V.set(r.x, 0, r.z); SC.set(2 * sl.r0 * r.s, 1, 2 * sl.r0 * r.s);
+          Q.setFromAxisAngle(UP, r.yaw); V.set(r.x, 0, r.z); SC.set(2 * hx * r.s, 1, 2 * hz * r.s);
           T.compose(V, Q, SC); m.setMatrixAt(i, T);
-          if (r.col) anyCol = true; }
+          if (bush && r.col) anyCol = true; }   // (a stone's mark has one colour)
         if (anyCol) { const col = new Float32Array(recs.length * 3); for (let i = 0; i < recs.length; i++) { const c = recs[i].col || [1, 1, 1]; col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2]; }
           m.instanceColor = new THREE.InstancedBufferAttribute(col, 3); }
         m.frustumCulled = false; m.instanceMatrix.needsUpdate = true;
@@ -202,12 +221,14 @@ var ROCK_MAP = (() => {
       gU.uRockFade.value.set(cs.near || 50, cs.reach || 220, cs.taper === undefined ? 0.5 : cs.taper, (cs.rocks === 0 ? 0 : aglK));
     }
     const api = { get: () => Object.assign({}, S), stat: () => Object.assign({ plans: plans.size, asleep: asleep() }, STAT),
+      // (ROCK-DARK: the two strengths, live - the rig's and the editor's)
+      tone: o => { if (o) Object.assign(TONE, o); if (gU.uRockTone) gU.uRockTone.value.set(TONE.keep, TONE.mix); return Object.assign({}, TONE); },
       set: o => { Object.assign(S, o || {}); complete = false; if (o && o.bushOpacity !== undefined) { mapMatBush.opacity = +S.bushOpacity; dirty = true; } return api.get(); },
       // B9 (G1020): the map's programs, to compile before its first render (the one loading): its sprites are
-      // instanced, with and without an instance colour - two programs that linked on the first flight frames
+      // instanced, the stones' mark and the bushes' picture (with and without a colour) - programs that linked on the first flight frames
       warm: () => { if (asleep()) return null;   // (the cover off: they link when the row wakes the map)
-        const g = new THREE.Scene(), a = new THREE.InstancedMesh(quad, mapMat, 1), b = new THREE.InstancedMesh(quad, mapMat, 1), c = new THREE.InstancedMesh(quad, mapMatBush, 1);
-        b.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3); c.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3);   // (WS-139: the bushes' sprites too)
+        const g = new THREE.Scene(), a = new THREE.InstancedMesh(quad, mapMat, 1), b = new THREE.InstancedMesh(quad, mapMatBush, 1), c = new THREE.InstancedMesh(quad, mapMatBush, 1);
+        c.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3);   // (WS-139: the bushes' sprites too)
         a.frustumCulled = b.frustumCulled = c.frustumCulled = false; g.add(a); g.add(b); g.add(c); return { scene: g, target: MAP }; },
                   replan: () => { plans.clear(); dirty = true; complete = false; }, atlas: () => ATLAS.texture, map: () => MAP.texture, rt: () => MAP, atlasRT: () => ATLAS,
                   // the instrument: the map's coverage over a box in WORLD metres (the rigs read it; trace before hypothesis)
