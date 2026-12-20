@@ -6922,23 +6922,29 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           recs[gi].push(t.x, t.y - (t.sink || 0) * t.size + (SH.sink || 0) * sy, t.z, 0, w, -t.size, 0);
         }
       };
-      function walk(cx, cz, recs, g0, g1, part) {
+      // TREE-ROWS (A0 20 Dec, step c): `gx0` the point of row g0 to start at, `deadline` (performance.now) the time past which the walk
+      // stops at the next 8th point of a row (never before its first 8) and returns where it stopped, [gz, gx]; [g1, 0] when it is through.
+      // The same points in the same order whatever the stops: the same records
+      function walk(cx, cz, recs, g0, g1, part, gx0, deadline) {
         // WS-171 (7 Dec): NO CONES IN THE GAME. The user: "never those polygonal trees, ever". In the browser a fill without
         // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
         // and blob stay for the node gates' payload-less world only (HOSTB false there)
-        if (HOSTB && !SHAPE.real) { STAT.coneSkips = (STAT.coneSkips || 0) + 1; return; }
+        if (HOSTB && !SHAPE.real) { STAT.coneSkips = (STAT.coneSkips || 0) + 1; return [g1, 0]; }
         PT.on = true;   // TREE-WALK: one point's answers asked once (PT), for this walk only
         try {
-          if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part);
+          if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline);
           world.buildReads(1);
-          try { return walkRows(cx, cz, recs, g0, g1, part); } finally { world.buildReads(-1); }
+          try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline); } finally { world.buildReads(-1); }
         } finally { PT.on = false; PT.x = NaN; }
       }
-      function walkRows(cx, cz, recs, g0, g1, part) {
-        if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
+      function walkRows(cx, cz, recs, g0, g1, part, gx0, deadline) {
+        if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
         const ng = NG, spc = CH / ng;
-        if (part === BASE && g0 === 0 && !PROBE) townInto(cx, cz, recs);   // TOWN-1: the chunk's town trees, with its first row
-        for (let gz = g0; gz < g1; gz++) for (let gx = 0; gx < ng; gx++) {
+        gx0 = gx0 || 0; const dl = deadline === undefined ? Infinity : deadline;
+        if (part === BASE && g0 === 0 && gx0 === 0 && !PROBE) townInto(cx, cz, recs);   // TOWN-1: the chunk's town trees, with its first row
+        for (let gz = g0; gz < g1; gz++) for (let gx = gz === g0 ? gx0 : 0; gx < ng; gx++) {
+          // TREE-ROWS: a row over ground whose raster tiles bake on first read (1-1.6 ms a 16 m tile) cost up to 200 ms; it may stop here
+          if (!(gx & 7) && (gz !== g0 || gx !== gx0) && performance.now() > dl) return [gz, gx];
           // the base part is the even sub-lattice; the fill part the rest
           if (part === BASE ? ((gx | gz) & 1) : !((gx | gz) & 1)) continue;
           const ix = cx * ng + gx, iz = cz * ng + gz;
@@ -7052,6 +7058,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           if (PROBE) PROBE.push(x, z, fh ? 1 : 0);
           }
         }
+        return [g1, 0];
       }
       // one chunk, whole, in this frame - the teleport's path and the gate's
       function gen(cx, cz, part) {
@@ -7611,7 +7618,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           walkTest: (cx, cz, part, o) => { o = o || {}; const recs = SHAPE.list.map(() => []), cap = BIO ? BIO.edgeCap : 0;
             PT.off = o.memo === false; PT.fault = o.fault === 1 ? 1 : 0; if (BIO) { if (o.edgeCap) BIO.edgeCap = o.edgeCap; BIO.edgeFault = o.fault === 2; }
             if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear();
-            try { walk(cx, cz, recs, 0, NG, part === 'fill' ? FILLP : BASE); }
+            // (o.pieces, TREE-ROWS: the part walked in its smallest stops - every 8 points - as a slow step does; o.fault 3: a resumption skips 8 points)
+            try { const pt = part === 'fill' ? FILLP : BASE; if (o.pieces) { let at = [0, 0]; while (at[0] < NG) { at = walk(cx, cz, recs, at[0], NG, pt, at[1], -Infinity); if (o.fault === 3 && at[0] < NG) at = at[1] + 8 < NG ? [at[0], at[1] + 8] : [at[0] + 1, 0]; } } else walk(cx, cz, recs, 0, NG, pt); }
             finally { PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
             const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); return out; },
           plants: (x0, z0, x1, z1) => {
@@ -7848,11 +7856,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // G1194 (METLA-RETURN): up to 8 rows, the budget read after EACH - a row over ground the premises cook does not
           // ship (the 9 km ring's edge over Metlakatla, the town on) bakes its raster tiles lazily, ~190 of them in 8
           // rows: one 100+ ms frame. The same rows in the same order (walk's points do not depend on the slicing)
-          let g1 = cur.gz;
-          if (g1 < NG) {
-            do { walk(cur.c2.cx, cur.c2.cz, cur.recs, g1, g1 + 1, cur.part); g1++; } while (g1 < NG && g1 < cur.gz + 8 && performance.now() - t0 < budgetMs);
-            cur.walkMs += performance.now() - t; cur.gz = g1;
+          // TREE-ROWS (step c): ONE walk call a step, which stops at the step's deadline on an 8th point of a row - never a whole row past it
+          // (a started part always walks its next 8 points); the same rows, the same points in the same order
+          if (cur.gz < NG) {
+            const at = walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, Math.min(NG, cur.gz + 8), cur.part, cur.gx || 0, t0 + budgetMs);
+            cur.walkMs += performance.now() - t; cur.gz = at[0]; cur.gx = at[1];
           }
+          const g1 = cur.gz;
           if (g1 >= NG) {
             const c2 = cur.c2, part = cur.part;
             const live = () => chunks.get(keyOf(c2.cx, c2.cz)) === c2;

@@ -8,6 +8,8 @@
 //     way (every question asked of the world each time, an edge store of one tile) - every record equal, number for number
 //   2 THE SAME TREES AFTER EDITS: a biome code given another mix, a 'no trees' square and a vegetation polygon by the strip - the same
 //   3 THE GATE SEES A FAULT: a stale point answer (3a) and the edge field reading the wrong tile (3b), each planted, change the trees
+//   4 TREE-ROWS (step c): a part walked in its smallest stops (every 8 points, as a step past its deadline does) gives the same records as
+//     walked whole, round HOME and after the edits; planted (4b): a resumption that skips 8 points is seen
 // Usage: node --max-old-space-size=6144 tools/_treewalk_check.js. Exit 1 on a FAIL. Ends with: GATE TREEWALK: PASS|FAIL. No --help.
 'use strict';
 let fails = 0;
@@ -48,6 +50,9 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
   const r3a = pass('stale point', L2, { fault: 1 }), r3b = pass('wrong edge tile', L2, { fault: 2 });
   ok(r3a.diff > 0, '3a a stale point answer (planted) changes the trees', r3a.diff + ' of ' + L2.length + ' parts differ');
   ok(r3b.diff > 0, '3b the edge field reading the wrong tile (planted) changes the trees', r3b.diff + ' of ' + L2.length + ' parts differ');
+  const r4 = pass('in pieces', L1, { pieces: true }), r4b = pass('pieces, skipping', L2, { pieces: true, fault: 3 });
+  ok(r4.diff === 0 && r4.n > 10000, '4 the same trees walked in 8-point stops as walked whole', L1.length + ' parts, ' + r4.n + ' trees, ' + r4.diff + ' differ ' + r4.where.join('; '));
+  ok(r4b.diff > 0, '4b a resumption that skips 8 points (planted) changes the trees', r4b.diff + ' of ' + L2.length + ' parts differ');
   console.log(fails ? 'GATE TREEWALK: FAIL' : 'GATE TREEWALK: PASS');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('FAIL threw: ' + (e && e.stack)); console.log('GATE TREEWALK: FAIL'); process.exit(1); });
