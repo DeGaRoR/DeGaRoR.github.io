@@ -322820,9 +322820,10 @@ COOK-RETRY (WS-402), found on the live page, older than hotfix 208:
 
 HOME30 (claude/home30-7), the user: "30 FPS comfortable at home". 3080, Gamer, 5120x1440:
 - Ground: sets the mask gives nothing aren't read, only the tile that shows is decoded, the far ground past its detail fade is drawn by the light text, the ground under solid pavement isn't shaded (PAVE-UNDER); the patch and solid things are drawn before the ground they hide (PATCH-FIRST, SOLID-FIRST).
-- Reflection: a lake draws only what its water can show, in 2 to 5 parts by the eye's speed; clouds behind reflected trees (an old fault, fixed). It fades out by 105 m from the shore instead of 150 (the user: fine for now; ?mirlakein=150 = before).
+- Reflection: a lake draws only what its water can show, in 2 to 5 parts by the eye's speed; clouds behind reflected trees (an old fault, fixed). It fades out by 105 m from the shore instead of 150 (the user: "105 m ok for now. Have an option in the UI"): the menu row 'lake reflections', near = 105 m (default) or far = 150 m (LAKE-REACH); ?mirlakein= still wins.
 - Small far things under 4 px aren't drawn (SMALL-FAR). Planting rests on the sun map's frame above 15 m/s (PLANT-CALM), and the rocks' ring has 0.5 ms of its own (ROCK-SHARE).
 - Strips: triangles by distance (STRIP-NEAR-LOD), and nothing drawn past the last place a soft strip can show (STRIP-REACH; ?stripreach=0 = before).
+- EDGE-EXIT (pavement.js): a road, apron or strip pixel past its faded edge leaves the shader early. At Plateau, 5120x1440, 3080: 1.2 ms of 28 looking one way, 2.3 the other. GATE MICRO 9c holds the law. The pixel compare with and without is NOT done yet.
 - Times, measured on the claude/live-look-1 builds and NOT on this tree: late frames over 40 ms in taxi, take-off and climb from HOME, the Cub 13.1 to 3.3 %, the Cessna 4.6 to 2.6 %. STRIP-REACH at Plateau, lock off: 1.2 ms of 28.4 (spread 0.35).
 - NOT tested: this tree on a card, hotfix 208 and home30 together, GTX 1060 and 1660 Ti, the phone, Retro's look.
 
