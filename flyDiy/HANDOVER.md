@@ -322709,3 +322709,7 @@ The user, 15 Dec: "I greenlight E0,1,2,3". Before this an aeroplane had one layo
 - IN FLIGHT: the flight menu has an Engines page with a lever an engine, live in the air. An engine's lever is a share of the main throttle. An engine key moves it without the menu being opened first.
 - PORT AND STARBOARD: model +z is port (the red light's wing). The engines menu, the disc's label and a check's words had the two sides the other way round.
 - GATE ENGUNITS 5 and 6: units added, duplicated, removed, saved, loaded and built; listed layouts and their written-out twins are the same aeroplane.
+- GATE PARTS: the engine list is opened by a button, not a slider; the gate presses it (unitAdd, unitsClear) and holds it to the panel's own button (a planted fault in --selftest).
+- AGAINST E1 (claude/ready/engunits-2) on WORKER-5, claude/ci-results-engunits-e2-4: 49 of 49 identical, the 36 official planes and 13 engine layouts. Against master 87f68efbb: ENGCONFIG's three saved planes identical.
+- GATES: WORKER-5 ran 26 (claude/ci-results-engunits-e2-3): 22 PASS; PARTS ENGCONFIG FRAMES JOINPARITY are red with master's own rows.
+- NEXT: the rear engine's own cowl and E3, the levers (claude/engunits-e3).
