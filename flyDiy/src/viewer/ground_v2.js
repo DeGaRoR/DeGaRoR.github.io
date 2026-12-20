@@ -70,6 +70,10 @@ const GROUND_V2 = (() => {
       // x the mip bias over the splat's (1 = the 256 px level), y the grain's strength, z / w the tile's span in pixels
       // where the grain fades in (none under z, whole from w), so a tile of a few pixels costs no fetch
       uV2K: { value: V4(1, 1, 4, 10) },
+      // FAR-DETAIL (WS-392, the user 19 Dec: "drops detail far too quickly, and we end up with visible plain colours"): past the
+      // distance where a tile is small on the screen the same texture goes on at 4 x its size, then 16 x ... two sizes crossed, so a
+      // tile always spans some pixels. x on / off, y the pixels a tile spans at least (pixE below), z the strength kept on the larger sizes, w the largest size (a power of 4)
+      uV2O: { value: V4(1, 64, 1.35, 4) },
       uV2On: { value: 0 },   // the splat's R.on: off = the stack alone (F8's splat switch)
       // S0.2: each code's sets as the splat resolves them (near: uSMatA under uSNearN; far: uSMatF, an absent far set its
       // near one, under uSFarN) - rgb the set's graded mean, w 1 when the set is drawn (A's always, -1 for no code)
@@ -141,7 +145,7 @@ const GROUND_V2 = (() => {
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt, uSCon, uSBank, uSBank2;
   uniform vec2 uSSeam;
   uniform vec4 uV2Col[${NCODE}], uV2Set[${NCODE}], uV2Far[${NCODE}];
-  uniform vec4 uV2K;
+  uniform vec4 uV2K, uV2O;
   float gV2fb = 0.0;   // S0.1: the near -> far crossing at this pixel (the splat's detail band, uSDist.x .. y)
 ${patch ? `#define V2_PATCH
   uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
@@ -232,6 +236,9 @@ ${pools ? `#define V2_POOLS
     vec2 xz = vWPi.xz, p = xz;
     float slope = degrees(acos(clamp(nGeo.y, 0.0, 1.0)));
     float pixM = max(length(fwidth(vWPi.xz)), 1e-4);   // here, before any branch: the derivative is the whole quad's
+    // FAR-DETAIL: the footprint as the sampler sees it (16 x anisotropic): its long side over 8, never under its short one - at a
+    // grazing angle (a runway's sides from the cockpit) the tile keeps its own size further out
+    float pixE; { vec2 ax = dFdx(vWPi.xz), ay = dFdy(vWPi.xz); float ll = max(length(ax), length(ay)); pixE = max(max(ll * 0.125, abs(ax.x * ay.y - ax.y * ay.x) / max(ll, 1e-5)), 1e-4); }
     if (uSSplit2.z > 0.0) { vec2 q = xz / 23.0; p += (vec2(gVnoise(q), gVnoise(q + 77.0)) - 0.5) * 2.0 * uSSplit2.z; }
     // THE 2 x 2 KERNEL: the four cell centres round the point, bilinear (one tap on a one-code cell)
     vec2 g = (p - uGGrid.xy) / uGCell - 0.5;
@@ -296,12 +303,20 @@ ${pools ? `#define V2_POOLS
       int dc = v2DomOf(dom, sC, sO, sD, bank);
       vec4 L = uV2Col[dc], S = uV2Set[dc];
       // the grain fades in where a tile spans uV2K.z .. w pixels, and out across a border (the dominant's share 0.45 .. 0.65)
-      float k = uV2K.y * smoothstep(uV2K.z, uV2K.w, S.x / pixM) * smoothstep(0.45, 0.65, wd);
+      // (FAR-DETAIL: f = how many times 4 x the tile must grow to span uV2O.y pixels; size A takes the even powers, B the odd ones, each
+      // changes only where the other one has the whole weight - no seam in the derivatives)
+      float f = uV2O.x > 0.5 ? clamp(0.5 * log2(max(pixE * uV2O.y / S.x, 1.0)), 0.0, uV2O.w) : 0.0, fl = min(floor(f), uV2O.w - 1.0);
+      float fr = smoothstep(0.25, 0.75, f - fl), odd = mod(fl, 2.0), oA = fl + odd, oB = fl + 1.0 - odd, wB = odd > 0.5 ? 1.0 - fr : fr;
+      float sA = S.x * exp2(2.0 * oA), sB = S.x * exp2(2.0 * oB);
+      float k = uV2K.y * (uV2O.x > 0.5 ? mix(1.0, uV2O.z, min(f, 1.0)) : smoothstep(uV2K.z, uV2K.w, S.x / pixM)) * smoothstep(0.45, 0.65, wd);
       if (L.w >= 0.0 && k > 0.01) {
         // ONE PROJECTION: the facet's dominant plane (flat ground: the top)
         vec3 an = abs(nTri);
         vec2 st = an.y >= max(an.x, an.z) * 1.2 ? vWPi.xz : (an.x > an.z ? vWPi.zy : vWPi.xy);
-        vec3 tx = v2Grain(L.w, st / S.x, S.z < 0.5 && uSHex.y > 0.5);
+        bool hx = S.z < 0.5 && uSHex.y > 0.5;
+        vec3 tx = vec3(0.0);
+        if (wB < 0.999) tx = v2Grain(L.w, st / sA, hx);
+        if (wB > 0.001) tx = mix(tx, v2Grain(L.w, st / sB, hx), wB);
         float r = gLuma(tx) / S.y;
         float ck = mix(uSCon.x, uSCon.y, smoothstep(uSCon.z, max(uSCon.w, uSCon.z + 1.0), d));
         rel = mix(1.0, pow(max(r, 1e-3), ck), k);
