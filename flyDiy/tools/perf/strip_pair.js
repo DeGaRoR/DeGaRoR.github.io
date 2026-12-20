@@ -4,7 +4,7 @@
 //   pictures  on, off, on again at a held frame: the pixels that differ by 1 / 2 / 8 of 255 and the largest (on against on again is the floor)
 //   --time    (the card only) the 30 lock off, rounds of on / off (the order turned each round) and once a round the pavement plain white (PAVTEST t3u:
 //             what its whole program costs there); the card's time by the flight log (?recgpu=pass), read by the script's own table
-//   node tools/perf/strip_pair.js --out <dir> [--cut once] [--strips w15,w7,HOME] [--size 5120x1440] [--q gfx=gamer] [--time] [--rounds 4] [--secs 3] [--soft] [--cap 1500]
+//   node tools/perf/strip_pair.js --out <dir> [--cut once] [--strips w15,w7,HOME] [--size 5120x1440] [--q gfx=gamer] [--time] [--rounds 4] [--secs 3] [--nopics] [--soft] [--cap 1500]
 //        [--views low,orbit,edge]  (default: all; 'apron' is HOME's alone: round the stand)
 //        [--arms]  (on the orbit views; with --time: what each part of the program costs - the sets, the passes, the relief, the small noises - taken out one at a time by a
 //                  uniform of this rig's own; pictures of another strip, never a candidate)
@@ -33,6 +33,10 @@ const ARM = `(async () => { const m = PAVEMENT.tableMat(THREE), U = window.__ARM
     E('float pvRelief(float u, float v, float halfW, float len, vec4 holes) {', 'float pvRelief(float u, float v, float halfW, float len, vec4 holes) { if (uPavArm == 3.0) return 0.0;');
     E('float pvNoise(vec2 p) {', 'uniform float uPavArm;\\nfloat pvNoise(vec2 p) { if (uPavArm == 4.0) return 0.5;'); sh.fragmentShader = s; sh.uniforms.uPavArm = U; };
   m.customProgramCacheKey = function () { return ck.call(this) + ':arms'; }; m.needsUpdate = true; await new Promise(r => setTimeout(r, 1000)); return err; })()`;
+// one view's windows, read in the page as soon as they are done (20 Dec: the first card run met its cap and lost every millisecond)
+const READ = v => `(() => { const F = JSON.parse(FLIGHT_REC.rec.logParts().join('')), f = F.frames, E = F.events.filter(e => e[1] === 'absweep').map(e => [e[0], JSON.parse(e[3])]), out = {}, q = (a, k) => a.length ? +a[Math.floor((a.length - 1) * k)].toFixed(2) : null;
+  for (const s of E) if (s[1].phase === 'start' && s[1].cond.indexOf('${v} | ') === 0) { const e = E.find(x => x[0] > s[0] && x[1].phase === 'end' && x[1].cond === s[1].cond); if (!e) continue; const g = [], d = []; for (let i = 0; i < f.t.length; i++) if (f.t[i] >= s[0] && f.t[i] <= e[0]) { if (Number.isFinite(f.gpu[i])) g.push(f.gpu[i]); d.push(f.dt[i]); }
+    const c = s[1].cond.split(' | ')[1].split(' ')[0]; g.sort((a, b) => a - b); d.sort((a, b) => a - b); (out[c] = out[c] || []).push([q(g, .5), q(g, .95), q(d, .5), g.length]); } return out; })()`;
 const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, z) => { let h = w.terrainH(x, z); try { const s = w.waterH(x, z); if (Number.isFinite(s)) h = Math.max(h, s); } catch (e) {} return h; };
   for (const id of ${JSON.stringify(opt('strips', 'w15,w7,HOME').split(','))}) { const B = w.aerodromes.find(a => a.id === id); if (!B) { out.push({ n: id, miss: 1 }); continue; } const c = Math.cos(B.hdg), s = Math.sin(B.hdg), L = B.len / 2;
     const P = (u, v) => [B.x + c * u - s * v, B.z + s * u + c * v], at = P(-L + 60, 0); const look = (n, a, up, b, tup) => { const ey = H(...a) + up, dx = b[0] - a[0], dz = b[1] - a[1]; out.push({ n: id + '_' + n, id, at: [at[0], H(...at) + 2, at[1]], hdg: B.hdg, e: [a[0], ey, a[1], Math.atan2(dx, -dz), Math.atan2(H(...b) + tup - ey, Math.hypot(dx, dz))] }); };
@@ -53,18 +57,17 @@ const VIEWS = `(() => { const w = FLIGHT_PROBE.world(), out = []; const H = (x, 
       if (p.miss) { log(p.n, 'NO SUCH STRIP'); code = 3; continue; }
       if (p.id !== last) { await rig.J(`(async () => { await FLIGHT_PROBE.place({ at: ${JSON.stringify(p.at)}, zeroV: true }); return 1; })()`); last = p.id; await rig.eye(...p.e); await sleep(SOFT ? 20000 : 9000); }
       await rig.eye(...p.e); await rig.frames(60);
-      const G = {}; for (const [k, v] of [['on', true], ['off', false], ['on2', true]]) { await rig.J(SET(v)); await rig.frames(20); G[k] = await rig.grab(); }
+      if (!argv.includes('--nopics')) { const G = {}; for (const [k, v] of [['on', true], ['off', false], ['on2', true]]) { await rig.J(SET(v)); await rig.frames(20); G[k] = await rig.grab(); }
       fs.writeFileSync(path.join(OUT, p.n + '_on.png'), G.on); fs.writeFileSync(path.join(OUT, p.n + '_off.png'), G.off);
-      log(p.n, 'on/off', JSON.stringify(cmp(G.on, G.off)), '| on/on again', JSON.stringify(cmp(G.on, G.on2)));
+      log(p.n, 'on/off', JSON.stringify(cmp(G.on, G.off)), '| on/on again', JSON.stringify(cmp(G.on, G.on2))); }
       if (TIME) { const one = async (c, s) => { await sleep(700); await ev('start', p.n + ' | ' + c); await sleep(s * 1000); await ev('end', p.n + ' | ' + c); };
         for (let r = 0; r < ROUNDS; r++) { for (const v of r & 1 ? [false, true] : [true, false]) { await rig.J(SET(v)); await one((v ? 'on' : 'off') + ' ' + r, SECS); } for (const [i, a] of ARMS.entries()) if (r < 2 && /_orbit$/.test(p.n)) { await rig.J(SET(false)); await rig.J('window.__ARM.value = ' + (i + 1)); await one('-' + a + ' ' + r, SECS); await rig.J('window.__ARM.value = 0'); }
-          if (r < 2) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } } }
+          if (r < 2) { await rig.J("(() => { PAVTEST('t3u'); return 1; })()"); await rig.frames(30); await one('white ' + r, SECS); await rig.J("(() => { PAVTEST('t0'); return 1; })()"); await rig.frames(30); } }
+        await sleep(1500); const T = await rig.J(READ(p.n)); fs.appendFileSync(path.join(OUT, 'times.jsonl'), JSON.stringify({ view: p.n, T }) + '\n');
+        const m = k => (T[k] || []).map(x => x[0]).join(' '), md = k => { const a = (T[k] || []).map(x => x[0]).filter(Number.isFinite).sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : NaN; };
+        log(p.n.padEnd(12), 'card ms | off', m('off'), '| on', m('on'), '| white', m('white'), '|| off - on', (md('off') - md('on')).toFixed(2), '| whole program', (md('off') - md('white')).toFixed(2), '|', ARMS.map(a => a + ' ' + (md('off') - md('-' + a)).toFixed(2)).join(' '), '| p95 off', (T.off || []).map(x => x[1]).join(' '), 'on', (T.on || []).map(x => x[1]).join(' '), '| frames a window', (T.on || []).map(x => x[3]).join(' ')); }
     }
     if (ARMS.length) log('the programs say', JSON.stringify(await rig.J("(FLIGHT_PROBE.renderer().info.programs || []).filter(p => /pavement:T/.test(String(p.cacheKey))).map(p => ({ ok: p.diagnostics ? p.diagnostics.runnable : true, log: p.diagnostics ? String(p.diagnostics.fragmentShader && p.diagnostics.fragmentShader.log || p.diagnostics.programLog).slice(0, 300) : '' }))")));
-    if (TIME) { const txt = await rig.J("(FLIGHT_REC.rec && FLIGHT_REC.rec.logParts ? FLIGHT_REC.rec.logParts().join('') : '')"); fs.writeFileSync(path.join(OUT, 'strip_pair.flightlog.json'), txt);
-      const F = JSON.parse(txt), f = F.frames, E = F.events.filter(e => e[1] === 'absweep').map(e => [e[0], JSON.parse(e[3])]), qn = (a, k) => { a = a.filter(Number.isFinite).sort((x, y) => x - y); return a.length ? a[Math.floor((a.length - 1) * k)] : NaN; }, T = {};
-      for (const s of E) if (s[1].phase === 'start') { const e = E.find(x => x[0] > s[0] && x[1].phase === 'end' && x[1].cond === s[1].cond), [v, c] = s[1].cond.split(' | '), a = []; if (!e) continue; for (let i = 0; i < f.t.length; i++) if (f.t[i] >= s[0] && f.t[i] <= e[0]) a.push(f.gpu[i]); ((T[v] = T[v] || {})[c.split(' ')[0]] = T[v][c.split(' ')[0]] || []).push([qn(a, .5), qn(a, .95)]); }
-      for (const v in T) { const m = k => (T[v][k] || []).map(x => x[0].toFixed(1)).join(' '), md = k => qn((T[v][k] || []).map(x => x[0]), .5); log(v.padEnd(14), 'card ms, medians | off', m('off'), '| on', m('on'), '| white', m('white'), '|| off - on', (md('off') - md('on')).toFixed(2), 'whole program', (md('on') - md('white')).toFixed(2), ARMS.map(a => a + ' ' + (md('off') - md('-' + a)).toFixed(2)).join(' '), '| p95 off', (T[v].off || []).map(x => x[1].toFixed(1)).join(' '), 'on', (T[v].on || []).map(x => x[1].toFixed(1)).join(' ')); } }
     log('errors', JSON.stringify(rig.errors || []).slice(0, 800));
   } catch (e) { code = 1; log('FAILED', e && e.stack); }
   if (rig) await rig.close(); process.exit(code);
