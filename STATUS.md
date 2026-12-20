@@ -1,6 +1,6 @@
-2026-12-20T03:08:29Z
-RUNNING: rg-veg-3 batch 2 since 03:08Z (SPECFIX,MATLIB,GREENGRASS,LAWN,TREES on 35a0af177). Batch 1 pushed: GATE GFX: FAIL, GATE COVER: FAIL (1)
-QUEUE PLACES: 1 a0-low-1 (f51cb1400, 7 lines) / 2 a0-cand1-5 rest (L07 LINKFRAME borrowed main, then 42 DERIVED aeroplanes) / 3 a0-small3-2 batches b-d / 4 reds-taxi42d-1 / 5 pilot-nine-gates (92a6d589d) / 6 pilot-nine-master (87f68efbb) / 7 ws365-4 / 8 points36-2 / 9 engunits-e2-2 (6a5a8c7ab)
+2026-12-20T03:16:03Z
+RUNNING: rg-veg-3 since 03:0xZ (b3 of 5: COVERBLOCKS,COVERGROW,FADES,SWAY; b1/b2 pushed)
+QUEUE PLACES: 1 rg-veg-3 / 2 rg-veg-4 (new, rocks & ground: f3be09da6, COVER,GFX,COMMITHYGIENE) / 3 a0-low-1 (CHANGED: f6c44ea2a built, no build; IMPSHARE+ASSETS on line 3) / 4 a0-cand1-5 (L07 LINKFRAME main, then 42 DERIVED) / 5 a0-small3-2 / 6 reds-taxi42d-1 / 7 pilot-nine-gates / 8 pilot-nine-master / 9 ws365-4 / 10 points36-2 / 11 engunits-e2-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
