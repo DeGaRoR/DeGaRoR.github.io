@@ -1,1 +1,42 @@
-RUNNING pl-pairtime-1 since 2026-12-20T15:42:20Z
+DONE pl-pairtime-1: exit 0; 4 json, 12 png (from /tmp/pairtime, under out/)
+
+pl-pairtime-1 — WORKER-4, for * Perf Lead. f7afcccfa (claude/perf-mem-1, built, no build). From flyDiy/: node tools/perf/mem_pair.js --soft --time --only b2 --size 640x360 --cap 5400 --boot 2400 --out /tmp/pairtime
+Whole console output: run.log. Files: out/*.json, out/shots/*.png. Times: meta.txt.
+
+Lines of the console with FAILED / errors / NOT / Error (word for word):
+b2 errors [] 2774 s
+
+The console's last 15 lines:
+[15:45:34] mem_pair_b2: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[15:45:50] mem_pair_b2: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its geometry"}
+[15:46:06] mem_pair_b2: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: paved: its geometry"}
+[15:46:37] mem_pair_b2: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 118"}
+[15:46:53] mem_pair_b2: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 0 to build"}
+[15:48:05] mem_pair_b2: the cover is up (96 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+[15:48:49] mem_pair_b2: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+[15:48:52] mem_pair_b2: Go pressed (2 of 8), the cover up 100 s so far
+[15:49:04] mem_pair_b2: fly check after press 2: sim t 2.066666666666309 -> 2.816666666666726, body fl2 mode-fly
+[15:49:51] mem_pair_b2: flying; the aircraft (cgPos) at [-148.52,31.74,615.64]; in the chase frame true {"x":-0.0198,"y":0.0086,"z":0.0299,"front":true,"dist":16.74}
+b2 pace {"mode":"off","legacy":false}
+b2 stand MB {"texture":922,"target":300,"buffer":750} all 1972 trials {"tex":{"swapped":235,"wereRaw":0,"waiting":0,"failed":0,"shared":197,"savedMB":328.20428799999996,"off":null,"raw":{"/ybMVAUAAAAGSURBVAMAhFVEyciDVkwAAAAASUVORK5CYII=|f":5.6,"/8jdpysAAAABklEQVQDAHY1pwbSszxOAAAAAElFTkSuQmCC|f":1.4,"/7uz4JwAAAAZJREFUAwD8aTbxfnJhIQAAAABJRU5ErkJggg==|f":1.4,"ground/brushed_diff_512.09ed18c5.jpg|f":1
+b2 after_tour MB {"texture":959,"target":300,"buffer":927} all 2186 trials {"tex":{"swapped":265,"wereRaw":0,"waiting":0,"failed":0,"shared":257,"savedMB":328.20428799999996,"off":null,"raw":{"/ybMVAUAAAAGSURBVAMAhFVEyciDVkwAAAAASUVORK5CYII=|f":5.6,"/8jdpysAAAABklEQVQDAHY1pwbSszxOAAAAAElFTkSuQmCC|f":1.4,"/7uz4JwAAAAZJREFUAwD8aTbxfnJhIQAAAABJRU5ErkJggg==|f":1.4,"ground/brushed_diff_512.09ed18c5.jpg
+b2 errors [] 2774 s
+===== 2026-12-20T16:28:52Z EXIT 0
+
+Files:
+  5854520  b2.flightlog.json
+  20383  b2_after_tour.json
+  8503  b2_shed.json
+  19025  b2_stand.json
+  477131  shots/b2_x_final.png
+  523079  shots/b2_x_forest.png
+  401226  shots/b2_x_low.png
+  508298  shots/b2_x_pass.png
+  491596  shots/b2_x_plot0.png
+  444301  shots/b2_x_plot1.png
+  447477  shots/b2_x_plot2.png
+  448620  shots/b2_x_plot3.png
+  442005  shots/b2_x_plot4.png
+  176910  shots/b2_x_shed.png
+  403110  shots/b2_x_shore.png
+  409169  shots/b2_x_stand.png
