@@ -1,4 +1,4 @@
-a0-cand1-2: line 7/26 in 02:50:12
+a0-cand1-2: line 8/26 in 02:57:51
 a0-cand1-2 (A0 Assist, ordered by A0 Integration): ref b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, sources only: line 1 builds, the build stays uncommitted); list a0-cand1-2.txt from claude/a0-cand-jobs e2003a90f, every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -61,20 +61,20 @@ L07 CREWSYM          PASS
 L07 WINGROWS         PASS
 L07 HUB              PASS
 L07 CREWSEATS        PASS
-L08 SUBSTEP          not run yet
-L08 TANKBAYS         not run yet
-L08 DMGLOOK          not run yet
-L08 SAILPLANE        not run yet
-L08 CONTRACTS        not run yet
-L08 PHONEBENCH       not run yet
-L08 TOWNKIT          not run yet
-L08 LIVERYFRAME      not run yet
-L08 WATERRAMP        not run yet
-L08 COVER            not run yet
-L08 GREENGRASS       not run yet
-L08 DMGSCUFF         not run yet
-L08 CABINLAMP        not run yet
-L08 LIVERYSET        not run yet
+L08 SUBSTEP          PASS
+L08 TANKBAYS         PASS
+L08 DMGLOOK          FAIL
+L08 SAILPLANE        PASS
+L08 CONTRACTS        PASS
+L08 PHONEBENCH       PASS
+L08 TOWNKIT          PASS
+L08 LIVERYFRAME      PASS
+L08 WATERRAMP        PASS
+L08 COVER            PASS
+L08 GREENGRASS       PASS
+L08 DMGSCUFF         PASS
+L08 CABINLAMP        PASS
+L08 LIVERYSET        PASS
 L09 ONEWAYLAND       not run yet
 L09 DMGFABRIC        not run yet
 L09 SIMWORKER        not run yet
@@ -156,5 +156,10 @@ L26 PILOTPAGE        not run yet
 == L07.log: ===== LINE 7/26 2026-12-20T02:47:59Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,C -> ===== EXIT 1 2026-12-20T02:50:12Z
   ASSETS FAIL rows, word for word:
         FAIL mats: src/viewer/clouds.js has 9 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+== L08.log: ===== LINE 8/26 2026-12-20T02:50:15Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKBAYS,DMGLOOK,SAILPLANE,CONTRACTS,PHONEBENCH,TOWNKIT,LIVERYFRAME,WATERRAMP,COVER,GREE -> ===== EXIT 1 2026-12-20T02:57:51Z
+  DMGLOOK FAIL rows, word for word:
+      FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.85 ms over 26 events (measure 10.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+      FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.86 ms over 7 events (measure 2.1 ms once); stations {"whole":2,"unparted":2,"station":6}
+      FAIL jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.58 ms over 4 events (measure 1.3 ms once); stations {"whole":16,"unparted":6,"station":4}
 
-counts so far: PASS 53 / FAIL 3 / NO VERDICT 0 / OTHER 1
+counts so far: PASS 66 / FAIL 4 / NO VERDICT 0 / OTHER 1
