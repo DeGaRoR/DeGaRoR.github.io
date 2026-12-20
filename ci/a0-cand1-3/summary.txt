@@ -40,6 +40,8 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
 ##### L19 exit 1 (06:25:50)
 ##### L20 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES (06:25:56)
 ##### L20 exit 1 (06:57:10)
+##### L21 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX (06:57:17)
+##### L21 exit 1 (07:14:09)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -161,7 +163,7 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
   SKISEL           | PASS
   ROUNDTRIP        | FAIL (5)
   SIMWORKER-EDGES  | FAIL (2)
-  PILOTMATRIX      | -
+  PILOTMATRIX      | FAIL (6 regressed)
   INSTANT          | -
   OPENORDER        | -
   DMGDETERMINISM   | -
@@ -198,5 +200,6 @@ a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-2
 --- SIMWORKER-EDGES: FAIL (2)
     FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
     FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+--- PILOTMATRIX: FAIL (6 regressed)
 
 OOM kills since the container restart: 0
