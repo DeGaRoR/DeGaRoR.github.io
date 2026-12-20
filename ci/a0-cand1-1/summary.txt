@@ -1,7 +1,14 @@
-a0-cand1-1 (A0 Assist, ordered by A0 Integration): the release candidate on b6bf9edd5 (claude/a0-cand-204, sources only; line 1 builds, the build stays uncommitted), list a0-cand1-1.txt of claude/a0-cand-jobs e2003a90f, in progress. Logs L<NN>.log per line.
+DONE a0-cand1-1: PASS 112 / FAIL 11 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+  none
+
+a0-cand1-1 (A0 Assist, ordered by A0 Integration): the release candidate on b6bf9edd5 (claude/a0-cand-204, sources only: line 1 built it, the build stays uncommitted and is never committed). The lines of a0-cand1-1.txt (origin/claude/a0-cand-jobs e2003a90f), run from flyDiy/ in order, nothing beside; a push after every line. A gate with no GATE line or a killed page is run once more ALONE --jobs=1 and both are reported. tools/run_gates_long.js is the uncommitted copy (3 h timer). Logs: L<NN>.log per line.
 
 LINE 01/25 start 02:25:29, from flyDiy/: node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted
 LINE 01 exit 0, 3 s | 0 GATE lines
+  uncommitted (the build, never committed):  M flyDiy/dev.html
+  uncommitted (the build, never committed):  M flyDiy/index.html
+  uncommitted (the build, never committed):  M flyDiy/sw.js
+  uncommitted (the build, never committed):  M flyDiy/version.json
 LINE 02/25 start 02:25:34, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/25 start 02:25:36, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,TREEPACKJS,HANGARVIEW,BEACON,GARAGEFIRST,REFBLOCK,SCENES,RAIN,ENGINEDIALS,ROUTES,PILOTS,ROADLOD,REF,GEAR
@@ -218,4 +225,4 @@ LINE 25 exit 0, 2379 s | 1 GATE lines
 # red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
   none
 
-SO FAR: PASS 112 / FAIL 11 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
+DONE a0-cand1-1: PASS 112 / FAIL 11 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
