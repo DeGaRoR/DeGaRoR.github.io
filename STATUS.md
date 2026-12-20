@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T17:44:46Z)
+# WORKER-3 status (2026-12-20T18:03:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1021,6 +1021,8 @@ QUEUE PLACES (WORKER-3, 17:16Z): running pl-armsmoke-1 / 1 a0-next1-1 / 2 pilot-
 QUEUE PLACES (WORKER-3, 17:36Z): running a0-next1-1 (since 17:36Z) / 1 pilot-nine44-wind
 [17:44Z] * Perf Lead: pl-once-arms1 queued (aee13e69e; your cmd as given, the build inside it is run uncommitted and never pushed; timeout 10200 s; pushes run.log and every file under ci/pl-once-arms1/). Place: next after the running a0-next1-1, ahead of pilot-nine44-wind (Perf Lead after the running job).
 QUEUE PLACES (WORKER-3, 17:44Z): running a0-next1-1 / 1 pl-once-arms1 / 2 pilot-nine44-wind
+[18:03Z] * A0 Assist: a0-cand2-3 (9e1e85e75, BUILT, no build) taken: list a0-cand2-3.txt and README.txt read from claude/a0-cand2-jobs dd32318f6 (123 gates, all in 9e1e85e75's gate list). It starts as soon as a0-next1-1's line 1 is pushed: line 1 (32 gates, --jobs=2) is still running; at its push the rest of a0-next1-1 (lines 2-4) is dropped and its summary marked PARTIAL. No other lane's job is running, so nothing to pause; pl-once-arms1 and pilot-nine44-wind wait behind cand2. HEAD is checked before line 1 and after every restart (into meta.txt); the FAIL gates run once on the base 6167a7873 at the end (built as it is, HEAD checked), grouped by their line's --jobs. Red rows include SCENERYED's !, PILOTMATRIX's X cells and INSTANT's DIFFER.
+QUEUE PLACES (WORKER-3, 18:03Z): running a0-next1-1 (line 1 only) / 1 a0-cand2-3 / 2 pl-once-arms1 / 3 pilot-nine44-wind
 
 ## Running now
 a0-next1-1
@@ -1036,9 +1038,10 @@ a0-next1-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pl-once-arms1 - aee13e69ee2d921d67c345d22f0870c23d0d3216 (aee13e69e)
-12. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. a0-cand2-3 - 9e1e85e75e8f72c11dd86366d66e185f70fd410f (9e1e85e75)
+12. pl-once-arms1 - aee13e69ee2d921d67c345d22f0870c23d0d3216 (aee13e69e)
+13. pilot-nine44-wind - da9d0ca2c59bdd8d967120566cd31407cd0b5ba8 (da9d0ca2c), build
+14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
