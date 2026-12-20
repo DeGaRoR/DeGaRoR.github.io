@@ -322781,3 +322781,15 @@ The user, 20 Dec, judging live on A0's test page (3080, Gamer, midday) with slid
 - A trap: KIND_MASTER.flower (light 0.18) is never applied at start, only when its dial moves; the flowers are their pictures as they are, and that is what was judged.
 - GATE COVER 21 and 22 (new), 8f, 8n, 8o re-pinned to the picks.
 - Not judged: dawn, night, rain, the phone, levels under Gamer, where the field ends against the far ground. Not measured on this build: frame time; whether the rocks' ring keeps up above about 65 m/s.
+
+## GRASS-ASK: A GRASS CELL ASKS THE GROUND ONLY WHERE THE ANSWER COUNTS (20 Dec 2026, World · rocks & ground; GATE LAWN 12, GATE PREMRASTER 4 and 5)
+
+Nine tenths of what a cell of the grass field costs to plant is the sampling of its ground, not the tufts. Three cuts, each with the same answers as before:
+
+- cover_ring.js subGridNow: on the 1 m lattice by a pavement the land test is not asked on a grass strip's own surface, on a lawn's or a bare plot's kind, or (the field alone) where the kill is full. The LAWN blends the kill between points, so it still asks there (row 12a; red when it does not). `?grassask=all` asks everywhere, as before.
+- 20_world.js: inRunBox and regMargin turn a far strip away by its box before any trigonometry (PREMRASTER 4: 779658 points, 33 strips, none differs).
+- 27_premises.js: shoulderAt reads the runways' shoulders alone, not every exclude (PREMRASTER 5: 168948 points, 57384 of them on edges and corners, none differs; three shoulders laid by the gate, Jolene has none today).
+- In node, ms a cell before and after: HOME 4.2 / 3.1, mt_strip 2.3 / 1.35, nv_strip 6.7 / 4.5, w2 7.4 / 4.9, w14 10.0 / 4.1. Node's ms do not hold in Chrome: read the ratios. Not timed in a browser.
+- The simulation reads the same functions: the Cub's 240 s from HOME, every digit written, is the same file before and after; a wind changed by a billionth gives another one. GATE SIMDIVERGE passes.
+
+GRASS-STEPS, TRIED AND DROPPED (not in the code): the sample spread over frames, the cell then planted whole. Same plants, but the grass came late. Node, take-off at 25 m/s from HOME, the grass whole out to: 100 m today, 67 m in steps even with PLANT-CALM off; on a processor three times slower 75 m and 36 m. Today's overruns past the 6 ms are what keeps the grass up with the eye. Do not try it again without more planting time to give it.
