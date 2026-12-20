@@ -1,6 +1,6 @@
-2026-12-20T14:47:11Z
-RUNNING: rg-rockshare-1 (48f056ff6) since 14:41Z: ROCKMAP PASS (9a-9f ok); COVER running
-QUEUE PLACES: 1 rg-rockshare-1 / 2 pilot-nine-gates (14 of 18 left) / 3 pilot-nine-master (87f68efbb) / 4 ws365-4 / 5 points36-2 / 6 reds-43-3 (d36f0d229, A0 REDS)
+2026-12-20T15:13:11Z
+RUNNING: pilot-nine-gates (036d044e4) since 14:06Z (paused 14:31-15:12Z for a0-grow-2b, rg-rockshare-1): DESTTO running, 5th of 18
+QUEUE PLACES: 1 pilot-nine-gates / 2 pilot-nine-master (87f68efbb) / 3 ws365-4 / 4 points36-2 / 5 reds-43-3 (d36f0d229, A0 REDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -76,3 +76,4 @@ rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red o
 a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
 reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
 a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
+rg-rockshare-1 (48f056ff6): DONE 15:1xZ, 8 PASS, FRAMECOST 16 = base ab5518320 word for word; 9a-9f ok
