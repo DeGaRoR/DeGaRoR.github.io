@@ -32,6 +32,8 @@ LINE 15/26 start 21:25:44, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 15 exit 0, 2070 s | 1 GATE lines
 LINE 16/26 start 22:00:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
 LINE 16 exit 0, 235 s | 1 GATE lines
+LINE 17/26 start 22:04:14, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+LINE 17 exit 0, 564 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -185,7 +187,7 @@ LINE 16 exit 0, 235 s | 1 GATE lines
         FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
   TUTORFLY         PASS       line 15: GATE TUTORFLY: PASS
   FLOATDUP         PASS       line 16: GATE FLOATDUP: PASS
-  POSEHIDDEN       NOT RUN YET (line 17)
+  POSEHIDDEN       PASS       line 17: GATE POSEHIDDEN: PASS
   PARKED           NOT RUN YET (line 18)
   NOCONES          NOT RUN YET (line 19)
   DMGCERTCOST      NOT RUN YET (line 20)
@@ -246,4 +248,4 @@ LINE 16 exit 0, 235 s | 1 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 105 / FAIL 9 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
+SO FAR: PASS 106 / FAIL 9 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
