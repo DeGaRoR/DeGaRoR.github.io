@@ -19,6 +19,7 @@
 //   carbon:w11   8 kt across: the circle is come down only when flown along it; the roll up ends 10 m short               (into the shed on its end)
 //                (no taxi-in there: the shed stands on the strip's last 6 m, the map's own fault, and the turn back meets it)
 // a  stopped on the strip (or in to its stand) with no fault: nothing broken, yielded or dented, no propeller strike, never beside the strip.
+//    ...and it stands on the strip's own box where it stopped, or at its stand (w16: 14 m past the crest's far end, the brakes eased off)
 //    One exception, w16's own: the take-off roll may leave the strip over its END, inside its width, when the pilot said so
 // b  on the first approach: one flare, no go-around
 // c  the touch within 1.5 m of the centreline and at most ACROSS m/s against the slope under it
@@ -30,7 +31,7 @@ const C = require(process.env.PILOT_CORE ? path.resolve(process.env.PILOT_CORE) 
 const IN = require(path.join(T, 'island_node.js')), TL = require(path.join(T, '_tour_lib.js')), SHD = require(path.join(T, '_shard.js'));
 const CARDS = { carbon: 'candidates/carbon_cub_ss.json', stol: 'cessna_stol_2026-12-07.json' };
 const ROWS = [['stol', 'w17'], ['stol', 'w16'], ['stol', 'tw_ski'], ['stol', 'w6'], ['carbon', 'tw_ski'], ['carbon', 'w17'], ['carbon', 'w11', { kts: 8, dirDeg: 250 }, 'noStand']];
-const OFF = 1.5, ACROSS = 2.0;
+const OFF = 1.5, ACROSS = 2.5;   // (the sink against the slope: GATE ALTIPORT 6's own limit)
 const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
 let bad = 0;
 const check = (ok, what, detail) => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  FAIL ') + what + (detail ? '  (' + detail + ')' : '')); };
@@ -65,6 +66,8 @@ for (const [card, id, wind, noStand] of ROWS) {
   const F = L.faults.filter(f => !(f.k === 'off-strip' && /take-off/.test(f.note) && edge && outAc != null && Math.abs(outAc) <= S.wid / 2));
   console.log('  ' + tag + ': ' + TL.fmtLeg(L).trim().slice(0, 260) + ' (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
   check(L.arr.stopS != null && !F.length, tag + ' a: stopped on it, no fault', F.map(f => f.k + ': ' + String(f.note).slice(0, 120)).join('; ') || 'ended ' + L.phases.slice(-2).join('>'));
+  const e = H.sim.cgPos(), in1 = al(e) >= 0 && al(e) <= S.len && Math.abs(ac(e)) <= S.wid / 2, dS = stand ? Math.hypot(e[0] - stand.x, e[2] - stand.z) : Infinity;
+  check(in1 || dS < 10, tag + ' a: it stands on the strip or at its stand', al(e).toFixed(0) + ' of ' + S.len.toFixed(0) + ' m, ' + ac(e).toFixed(1) + ' m across' + (stand ? ', ' + dS.toFixed(1) + ' m from the stand' : ''));
   check(flares === 1 && !!touch, tag + ' b: landed on the first approach', flares + ' flare(s)');
   check(!!touch && Math.abs(touch.off) <= OFF && touch.sink <= ACROSS, tag + ' c: the touch within ' + OFF + ' m of the line, at most ' + ACROSS + ' m/s against the slope',
     touch ? touch.off.toFixed(1) + ' m off, ' + touch.sink.toFixed(2) + ' m/s, ' + touch.in.toFixed(0) + ' m in' : 'no touch');
