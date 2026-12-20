@@ -1,6 +1,6 @@
-2026-12-20T12:22:10Z
+2026-12-20T12:27:50Z
 RUNNING: a0-c8-4 (42a820d79) since 11:26Z: CABINFAR x3 PASS; 960-frame copy running since 12:10Z, then the counter-test
-QUEUE PLACES: 1 a0-c8-4 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground; straight after, nothing between; pushed as each gate ends) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2 / 8 livery-10-ten-2 (c8bc155f9, arrival order). a0-cand1-5 DONE (its 8 remaining planes moved to a0-derived-3).
+QUEUE PLACES: 1 a0-c8-4 / 2 rg-rockgrid-1 (c2410f7ff, World rocks & ground; straight after, nothing between; pushed as each gate ends) / 3 a0-small3-2 / 4 reds-taxi42d-1 / 5 pilot-nine-gates + pilot-nine-master / 6 ws365-4 / 7 points36-2. livery-10-ten-2 CANCELLED by its owner (never started).
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -70,3 +70,4 @@ engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or 
 a0-c8-2 (b5ecb2cbe): DONE 10:2xZ, no [FAR]/cabin part under ON in MOVERS; mover FAIL (2), gate FAIL (1, cessna C8)
 a0-c8-3 (2801b2dd6): DONE 11:2xZ, CABINFAR x2 FAIL(1) cessna C8 w1 1/0; 960 FAIL(2); counter-test bites (cabinFar 12 ON); LAWN not run
 a0-cand1-5 (b6bf9edd5): DONE 12:2xZ, 8 PASS / 0 FAIL / 1 NV (mist); DERIVED 41, 2 PASS; 8 planes -> a0-derived-3
+livery-10-ten-2 (c8bc155f9): CANCELLED by its owner before it started; nothing run or pushed.
