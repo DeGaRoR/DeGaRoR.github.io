@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-20T12:49:22Z
-RUNNING: reds-quad-f-1 (line 2 of 2 since 12:48Z)
-QUEUE PLACES: 1 reds-quad-f-1 (A0 REDS via A0 · Assist: the other side, same 3 gates on fccab8e4c, no build; rows that differ from reds-quad-m-1 both ways) / 2 home30-5 (A0 Integration: ab5518320 claude/home30-5 (changed ~11:25Z from b5cc6746f), build; 25 gates --jobs=2 (+UISMOKE, ASSETS, TERRAINMATCH), STRIPWORKER and PAVEXACT alone, FRAMECOST alone with every counter; the base c2410f7ff only for the reds; after a0- and reds-quad-*; alone) / 3 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+2026-12-20T13:19:00Z
+RUNNING: home30-5 since 13:19Z (setup)
+QUEUE PLACES: 1 home30-5 (A0 Integration: ab5518320 claude/home30-5 (changed ~11:25Z from b5cc6746f), build; 25 gates --jobs=2 (+UISMOKE, ASSETS, TERRAINMATCH), STRIPWORKER and PAVEXACT alone, FRAMECOST alone with every counter; the base c2410f7ff only for the reds; after a0- and reds-quad-*; alone) / 2 band25-2 (* World · airfields for A0 Integration: 7 gates on bafc3371f (claude/afb0220-redo-wip, no build), FRAMECOST alone on it and on master 87f68efbb with draw counts side by side, its reds on B unless band25-1 has them; after band25-1, by arrival after home30-base; alone) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -50,3 +50,5 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - home30-base: DROPPED by A0 Integration (~11:05Z) before it started, replaced by home30-5; home30-4 had already finished and was pushed whole
 - a0-tf-1 DONE a0-tf-1: r 10 PASS / 1 FAIL / 0 NO VERDICT of 11 (red: FRAMECOST) -> claude/ci-results-a0-tf-1
 - reds-quad-m-1 DONE reds-quad-m-1: PASS 0 / FAIL 3 / NO VERDICT 0 -> claude/ci-results-reds-quad-m-1
+- reds-quad-f-1 DONE reds-quad-f-1: PASS 0 / FAIL 3 / NO VERDICT 0 -> claude/ci-results-reds-quad-f-1
+13:18Z reds-quad-f-1 DONE: FAIL 3 (ENGCONFIG 4 rows, ROUTE 1 PASS/2 FAIL shards 3 rows, PILOTMATRIX 6 regressed); vs reds-quad-m-1: on both 13, only f 0, only m 3 (ENGCONFIG quad wings-level rows)
