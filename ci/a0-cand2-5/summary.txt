@@ -1,4 +1,4 @@
-job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
+job a0-cand2-5 @ 9e1e85e75e8f72c11dd86366d66e185f70fd410f — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -87,12 +87,21 @@ the gates' own lines:
    GATE DERIVED: PASS
    GATE DERIVED: PASS
 
+== L11_gates: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/c25lines/L11.sh | start 2026-12-20T21:28:22Z | end 2026-12-20T21:30:47Z rc=0
+the gates' own lines:
+   GATE SMALLFAR: PASS
+   GATE LIVERY10: PASS
+   GATE COMMITHYGIENE: PASS
+   GATE COOKRETRY: PASS
+   GATE BUILT: PASS
+
 == head.txt:
    HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (L00_head, 2026-12-20T18:03:13Z)
 
 == again.txt:
    L02_rockdark once more alone: []
    L04_cabinfar once more alone: []
+   L11_gates once more alone: []
 
 == L03_mist (no GATE line): _mist_default_check.js then _mist_scope_check.js, error / last lines and exit codes:
    5:AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
@@ -196,4 +205,13 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== L10_derived ====
 (no gate sections: probe output, see the log)
+
+==== L11_gates ====
+SMALLFAR       PASS
+LIVERY10       PASS
+COMMITHYGIENE  PASS
+COOKRETRY      PASS
+BUILT          PASS
+
+counts: PASS 5, FAIL 0, NO VERDICT 0, SKIP 0, total 5
 
