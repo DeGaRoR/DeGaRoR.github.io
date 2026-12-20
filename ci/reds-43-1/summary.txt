@@ -1,0 +1,21 @@
+reds-43-1 (A0 REDS, sent by A0 Assist): on 0f91c70eb (sources only; line 1 builds, the build stays uncommitted), line 3 join_parity_page.js (a record: page.json), line 4 ten gates, in progress. Logs L<NN>.log per line.
+
+LINE 01/4 start 11:13:12, from flyDiy/: node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted
+LINE 01 exit 0, 3 s | 0 GATE lines
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  INSTANT          NOT RUN YET (line 04)
+  HINGE            NOT RUN YET (line 04)
+  CLIP             NOT RUN YET (line 04)
+  MICRO            NOT RUN YET (line 04)
+  UILAYER          NOT RUN YET (line 04)
+  INSTANTREL       NOT RUN YET (line 04)
+  ROUNDTRIP        NOT RUN YET (line 04)
+  SIMWORKER-EDGES  NOT RUN YET (line 04)
+  GAMEPREM         NOT RUN YET (line 04)
+  FRAMECOST        NOT RUN YET (line 04)
+
+# red rows (FAIL rows of a FAIL gate) not found word for word in the same gate of reds-full-1 on 94d5db388 (a changed figure counts as not found)
+  none
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0 | red rows not word for word in the same gate of reds-full (94d5db388): 0
