@@ -1,0 +1,260 @@
+DONE a0-cand1-3: PASS 109 / FAIL 14 / NO VERDICT 0 (123 gates); red rows not in reds-full (94d5db388): 0, in 0 gate(s)
+a0-cand1-3 (* A0 Assist, ordered by A0 Integration): release candidate a0-cand-204. ref = b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (claude/a0-cand-204, SOURCES ONLY: the first line builds, the build stays uncommitted and is never pushed). The lines of a0-cand1-3.txt on claude/a0-cand-jobs (e2003a90f), each with bash from flyDiy/, in order, nothing beside them; a push after every line. tools/run_gates_long.js = run_gates.js with a 3 h timer (uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason, never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported.
+
+##### L1 (build, uncommitted) (b6bf9edd5): cd flyDiy && node tools/build.js   # FIRST: the ref is not built; the build stays uncommitted (06:02:16)
+##### L1 (build, uncommitted) exit 0 (06:02:23)
+##### L2 (make run_gates_long.js) (b6bf9edd5): cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (06:02:23)
+##### L2 (make run_gates_long.js) exit 0 (06:02:23)
+##### L3 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH (02:40:58)
+##### L3 exit 0 (02:40:59)
+##### L4 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST (02:41:02)
+##### L4 exit 0 (02:41:11)
+##### L5 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER (02:41:14)
+##### L5 exit 0 (02:42:15)
+##### L6 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE (02:42:18)
+##### L6 exit 0 (02:43:42)
+##### L7 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (02:43:45)
+##### L7 exit 1 (02:49:22)
+##### L8 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT (02:49:26)
+##### L8 exit 1 (03:03:29)
+##### L9 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY (03:03:34)
+##### L9 exit 0 (03:09:45)
+##### L10 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE (03:09:49)
+##### L10 exit 1 (03:18:19)
+##### L11 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL (03:18:24)
+##### L11 exit 1 (03:47:35)
+##### L12 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK (03:47:40)
+##### L12 exit 1 (03:59:00)
+##### L13 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE (03:59:05)
+##### L13 exit 0 (04:28:38)
+##### L14 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH (04:28:43)
+##### L14 exit 1 (05:10:59)
+##### L15 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL (05:11:04)
+##### L15 exit 0 (05:20:01)
+##### L16 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE (05:20:07)
+##### L16 exit 0 (05:27:47)
+##### L17 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB (05:27:52)
+##### L17 exit 0 (05:38:11)
+##### L18 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (05:38:16)
+##### L18 exit 0 (05:51:22)
+##### L19 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (06:04:39)
+##### L19 exit 1 (06:25:50)
+##### L20 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES (06:25:56)
+##### L20 exit 1 (06:57:10)
+##### L21 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX (06:57:17)
+##### L21 exit 1 (07:14:09)
+##### L22 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT (07:14:15)
+##### L22 exit 1 (07:31:36)
+##### L23 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER (07:31:43)
+##### L23 exit 1 (08:18:46)
+##### L24 (b6bf9edd5): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM (08:18:54)
+##### L24 exit 1 (08:43:28)
+
+== one row per gate (own GATE line):
+  NIGHTVISIBILITY  | PASS
+  STEADY20         | PASS
+  TOTEM            | PASS
+  LIVERYREACH      | PASS
+  CAGEFIT          | PASS
+  SWAY             | PASS
+  SHADOWSKY        | PASS
+  WS156            | PASS
+  GROUNDBOX        | PASS
+  FLEET            | PASS
+  PACECADENCE      | PASS
+  SCENERY          | PASS
+  ENGINE           | PASS
+  PERFBENCH        | PASS
+  MISSIONLIVE      | PASS
+  PANEL            | PASS
+  GENPAIRS         | PASS
+  WIRES            | PASS
+  PROPFIT          | PASS
+  WORKBENCH        | PASS
+  TECH             | PASS
+  ANIMALS          | PASS
+  FLAPS            | PASS
+  PLOTQUERY        | PASS
+  FLOATLETTERS     | PASS
+  GEO              | PASS
+  BUILD            | PASS
+  DEPOSITCOST      | PASS
+  FARSLOTS         | PASS
+  LIVERYSTICKERS   | PASS
+  DEFAULT          | PASS
+  PWA              | PASS
+  MISSIONS         | PASS
+  MUDCOAT          | PASS
+  FRAMES           | PASS
+  SPITFIX          | PASS
+  GFXLOOK          | PASS
+  PRICE            | PASS
+  NAMES            | PASS
+  PLANEFICHE       | PASS
+  SPAWNSEAT        | PASS
+  WINDRASTER       | PASS
+  AA               | PASS
+  CLOUDGHOST       | PASS
+  CABIN            | PASS
+  QUADWIN          | PASS
+  STRUTOPT         | PASS
+  BC7              | PASS
+  MISSIONPROPS     | PASS
+  RPM              | PASS
+  LAWN             | PASS
+  INTERIORCUT      | PASS
+  FLOATS           | PASS
+  SIMWORKER-START  | PASS
+  STRIPSURF        | PASS
+  HOUSE            | PASS
+  HULLOVER         | PASS
+  WEIGHT           | PASS
+  CITYHOST         | PASS
+  ENGDRAWN         | PASS
+  METKIT           | PASS
+  NEWPLANE         | PASS
+  HINGE            | PASS
+  DMGPOD           | PASS
+  BRAKEDRAW        | PASS
+  MAPBAKE          | PASS
+  DMGMEMBERS       | PASS
+  DMGSKINGPU       | PASS
+  SCENERYED        | FAIL (1)
+  SPECFIX          | PASS
+  BIPLANE          | PASS
+  COVERGROW        | PASS
+  DMGSKIN          | PASS
+  AUDIOENG         | PASS
+  TESTFIELD        | PASS
+  ENGTORQUE        | FAIL (2)
+  DMGPLOUGH        | PASS
+  POD              | PASS
+  DMGFLOATTO       | PASS
+  CANDIDATES       | PASS
+  KTX2             | PASS
+  AUDIO            | PASS
+  OBSTACLE         | FAIL
+  PILOTACT         | PASS
+  TRAILER          | PASS
+  WIPLINE          | PASS
+  DMGCOMPOSITE     | PASS
+  MUDFLY           | PASS
+  SPLAT            | PASS
+  GARAGEVIEW       | PASS
+  CARDS            | PASS
+  SHEETWORKER      | PASS
+  GARAGEBUGS       | PASS
+  DMGSETTLE        | FAIL
+  APHONEST         | PASS
+  ROOMMERGE        | PASS
+  WETFX-PAGE       | PASS
+  TREEHIT          | PASS
+  GARAGETAPS       | PASS
+  CTXRESTORE       | PASS
+  COMPSTEPS        | PASS
+  DMGWALL          | FAIL
+  FREIGHT          | PASS
+  SOAR             | PASS
+  SNOWFLY          | PASS
+  PREMCOOK         | FAIL
+  INSTANTREL       | PASS (3 shards)
+  GEN              | PASS (4 shards)
+  FLOATSCLASSIC-WATER | PASS
+  DMGDRIVE         | PASS
+  SKISARDENT       | FAIL (2)
+  WS109            | PASS (4 shards)
+  TREECRASH        | FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
+  GAUGECULL        | PASS
+  PROFILE          | PASS
+  SKIP-AMPHIB      | PASS
+  SKISEL           | PASS
+  ROUNDTRIP        | FAIL (5)
+  SIMWORKER-EDGES  | FAIL (2)
+  PILOTMATRIX      | FAIL (6 regressed)
+  INSTANT          | FAIL (4 row(s) differ)
+  OPENORDER        | FAIL (9)
+  DMGDETERMINISM   | FAIL
+
+== every FAIL row, word for word:
+--- SCENERYED: FAIL (1)
+--- ENGTORQUE: FAIL (2)
+  FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+  FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+--- OBSTACLE: FAIL
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+--- DMGSETTLE: FAIL
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+--- DMGWALL: FAIL
+    FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+    FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+--- PREMCOOK: FAIL
+    FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+--- SKISARDENT: FAIL (2)
+    FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+--- TREECRASH: FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+--- ROUNDTRIP: FAIL (5)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- SIMWORKER-EDGES: FAIL (2)
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+--- PILOTMATRIX: FAIL (6 regressed)
+--- INSTANT: FAIL (4 row(s) differ)
+--- OPENORDER: FAIL (9)
+    FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+    FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+--- DMGDETERMINISM: FAIL
+    FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+
+OOM kills since the container restart: 0
+
+== red rows NOT in the same gate's result of reds-full (94d5db388; rows compared word for word, a trailing '(N s)' time left out):
+    (same) SCENERYED: every red row is in reds-full (PASS)
+    (same) ENGTORQUE: every red row is in reds-full (FAIL (2))
+    (same) OBSTACLE: every red row is in reds-full (FAIL)
+    (same) DMGSETTLE: every red row is in reds-full (FAIL)
+    (same) DMGWALL: every red row is in reds-full (FAIL)
+    (same) PREMCOOK: every red row is in reds-full (FAIL)
+    (same) SKISARDENT: every red row is in reds-full (FAIL (2))
+    (same) TREECRASH: every red row is in reds-full (FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS))
+    (same) ROUNDTRIP: every red row is in reds-full (FAIL (5))
+    (same) SIMWORKER-EDGES: every red row is in reds-full (FAIL (2))
+    (same) PILOTMATRIX: every red row is in reds-full (FAIL (6 regressed))
+    (same) INSTANT: every red row is in reds-full (FAIL (4 row(s) differ))
+    (same) OPENORDER: every red row is in reds-full (FAIL (9))
+    (same) DMGDETERMINISM: every red row is in reds-full (FAIL)
