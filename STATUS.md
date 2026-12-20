@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T05:09:17Z)
+# WORKER-3 status (2026-12-20T05:30:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -969,26 +969,29 @@ QUEUE PLACES (WORKER-3, 03:05Z): running a0-cand1-3 / 1 pilot-nine13-before / 2 
 QUEUE PLACES (WORKER-3, 03:15Z): running a0-cand1-3 / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine16-gate / 4 pilot-nine16-calm
 [05:05Z] * Pilot: replaced as asked, same places, none started: pilot-nine16-gate -> pilot-nine18-gate (036d044e4, NINESTRIPS); pilot-nine16-calm -> pilot-nine18-calm (6df5b486e, 18 flights as 0/2 and 1/2 side by side, TRACE=FINAL,FLARE,ROLLOUT on both); pilot-nine13-before now on 036d044e4 (its gate file; flight_core.js of e28de0b1a). The old ones will not run.
 QUEUE PLACES (WORKER-3, 05:05Z): running a0-cand1-3 (line 14 of 25) / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine18-gate / 4 pilot-nine18-calm
+[05:40Z] * A0 Assist: a0-eng-joint-1 QUEUED behind a0-cand1-3 (running, line 17 of 25) and a0-cand1-t, before the pilot jobs. j = 9402c71d5 and b = 62e4382a6, both built here, uncommitted, never pushed; tools/run_gates_long.js on both. Lines 1-4 on j as given, then line 5 on b: the gates red on j, each with its line's --jobs. A push after each line. Summary: DONE on the first line, then the rows red on j and not on b, then every FAIL row word for word; FRAMECOST's whole log as framecost_j.log (and framecost_b.log). Results claude/ci-results-a0-eng-joint-1, ci/a0-eng-joint-1/.
+QUEUE PLACES (WORKER-3, 05:40Z): running a0-cand1-3 / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 
 ## Running now
 a0-cand1-3
 
 ## Queue, in run order
 1. a0-cand1-t - b6bf9edd50b1bfafb62394be4d17a49adddcfe3c (b6bf9edd5), build
-2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
-3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-12. pilot-nine13-before - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-13. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
-14. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
-15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+2. a0-eng-joint-1 - 9402c71d5783305ef71a163eb7a6160d0a89af25 (9402c71d5), build
+3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+6. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+7. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+12. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
+13. pilot-nine13-before - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+14. pilot-nine18-gate - 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (036d044e4), build
+15. pilot-nine18-calm - 6df5b486efe8762980e413cda641b7a1144bf48c (6df5b486e), build
+16. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
