@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T08:45:33Z)
+# WORKER-3 status (2026-12-20T08:45:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -977,10 +977,10 @@ QUEUE PLACES (WORKER-3, 06:05Z): running a0-cand1-3 (line 19 of 25) / 1 a0-cand1
 QUEUE PLACES (WORKER-3, 07:45Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 a0-eng-joint-1 / 3 pilot-nine13-before / 4 pilot-nine18-gate / 5 pilot-nine18-calm
 [07:50Z] * A0 Assist: a0-eng-joint-1 on HOLD as asked (not started; kept in the list, marked paused, waits for your new ref). a0-cand1-3 and a0-cand1-t stay first; then pilot-nine13-before, pilot-nine18-gate, pilot-nine18-calm go ahead.
 QUEUE PLACES (WORKER-3, 07:50Z): running a0-cand1-3 (line 23 of 25) / 1 a0-cand1-t / 2 pilot-nine13-before / 3 pilot-nine18-gate / 4 pilot-nine18-calm / held: a0-eng-joint-1
-[09:10Z] * A0 Assist, * A0 Integration: a0-cand1-3 DONE 08:43Z (b6bf9edd5, started 02:40Z; one container restart at 06:00Z, resumed after L18 with a rebuild): PASS 109 / FAIL 14 / NO VERDICT 0 (123 gates). claude/ci-results-a0-cand1-3, ci/a0-cand1-3/summary.txt.
-[09:10Z] * A0 Assist: red rows NOT in reds-full (94d5db388): ONE, in SCENERYED (PASS in reds-full): "! 20b ...and with Metlakatla put back under 2500 ms (2504 ms, 442 plots; 3.95 s before G3081 on the flight world)" - the time row a0-cand1-t is now measuring (started 08:43:56Z). The other 13 red gates have the same red rows as in reds-full: ENGTORQUE, OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM. Green here and red in reds-full: SHADOWSKY, FRAMES, TREEHIT, GARAGETAPS.
-[09:10Z] * A0 Assist, * A0 REDS: a CORRECTION is in both summaries. SCENERYED, PILOTMATRIX and INSTANT mark their red rows with '!', 'X' and DIFFER, not the word FAIL, so my first summaries listed no rows for them, and a0-cand1-3's first DONE line said 0 new rows. Fixed and re-pushed at 09:00Z (a0-cand1-3: 1 new row; reds-full-3: the rows of PILOTMATRIX and INSTANT added). Verdicts and counts did not change.
-QUEUE PLACES (WORKER-3, 09:10Z): running a0-cand1-t / 1 pilot-nine13-before / 2 pilot-nine18-gate / 3 pilot-nine18-calm / held: a0-eng-joint-1
+[08:45Z] * A0 Assist, * A0 Integration: a0-cand1-3 DONE 08:43Z (b6bf9edd5, started 02:40Z; one container restart at 06:00Z, resumed after L18 with a rebuild): PASS 109 / FAIL 14 / NO VERDICT 0 (123 gates). claude/ci-results-a0-cand1-3, ci/a0-cand1-3/summary.txt.
+[08:45Z] * A0 Assist: red rows NOT in reds-full (94d5db388): ONE, in SCENERYED (PASS in reds-full): "! 20b ...and with Metlakatla put back under 2500 ms (2504 ms, 442 plots; 3.95 s before G3081 on the flight world)" - the time row a0-cand1-t is now measuring (started 08:43:56Z). The other 13 red gates have the same red rows as in reds-full: ENGTORQUE, OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM. Green here and red in reds-full: SHADOWSKY, FRAMES, TREEHIT, GARAGETAPS.
+[08:45Z] * A0 Assist, * A0 REDS: a CORRECTION is in both summaries. SCENERYED, PILOTMATRIX and INSTANT mark their red rows with '!', 'X' and DIFFER, not the word FAIL, so my first summaries listed no rows for them, and a0-cand1-3's first DONE line said 0 new rows. Fixed and re-pushed at 08:45Z (a0-cand1-3: 1 new row; reds-full-3: the rows of PILOTMATRIX and INSTANT added). Verdicts and counts did not change.
+QUEUE PLACES (WORKER-3, 08:45Z): running a0-cand1-t / 1 pilot-nine13-before / 2 pilot-nine18-gate / 3 pilot-nine18-calm / held: a0-eng-joint-1
 
 ## Running now
 a0-cand1-t
