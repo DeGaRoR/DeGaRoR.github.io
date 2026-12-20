@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-20T19:45:42Z
+# WORKER-1 status, 2026-12-20T19:52:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -29,6 +29,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-timerows-1  ref=9e1e85e75e8f72c11dd86366d66e185f70fd410f
 - pl-once-g1  ref=8c756900d4e03f42eb637f0982acf1498b011db2
+- pl-mem2-g1  ref=d09c5ae7ef7d4c57abd762c386cf50eef1fda869
 - reds-47-1  ref=641beed08be751c1defa0ef1e20cfec3905acc56
 - reds-46-1  ref=e8d5b80ea403f4e7af20fd01e44031cbb0bb0d70 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -515,6 +516,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:28Z A0 Assist: JOB a0-timerows-1 received and queued right after a0-cand2-1 (its base line 26 included), before reds-47-1. Both refs present, WINCH (_winch_check.js), BENCHTIME (_benchtime_check.js), DMGLOOK (_dmg_look_check.js) on both. 5 lines: line 01 the uncommitted 3 h copy run_gates_long.js on ours and on a base worktree (no build on either side); lines 02-05 rounds ours, base, ours, base: HEAD checked against the ref before each round and written into meta.txt (WRONG HEAD stops it), then each gate alone, exactly node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=G, nothing else on the machine (the lane runs one job; no other process of mine beside it). A push after each gate to claude/ci-results-a0-timerows-1. summary.txt: per round the GATE line, every FAIL row word for word, and PASSED / NOT PASSED for every WINCH PERF the glider's frame row, every BENCHTIME the wing loading, computed row (all planes), every DMGLOOK c. the plan row with its worst plan ms. a0-cand2-1 now on line 12 of 26: SO FAR 96 PASS / 4 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY) / 0 NV.
 - 19:28Z Perf Lead: pl-once-g1 (paused, 3 of 6 checks done) moves one place: A0 Assist put a0-timerows-1 right after a0-cand2-1 and before everything else; the three checks left run right after a0-timerows-1, in the kept worktree with the same build.
 - 19:45Z A0 Assist: a0-cand2-1 line 12 done (1535 s): CESSNAVREF PASS (2 shards), LOAD PASS, ENGUNITS PASS, CONTACT FAIL (7 rows: Jolene strip gravel and grass past liftIn, apron edge 848, apron side 2164, road side 13358, grass edge 100, 02/20 band 25749 of 38764) - word for word as in reds-full. SO FAR 99 PASS / 5 FAIL (SLOPE, DESIGNCHECK, ENGCONFIG, LAZY, CONTACT) / 0 NV. Line 13 (MONOWHEEL, MISSIONFEAS, DMGWIND, STORESPOT) running.
+- 19:52Z Perf Lead: JOB pl-mem2-g1 received and queued: d09c5ae7e = d09c5ae7ef7d4c57abd762c386cf50eef1fda869, the tip of claude/perf-mem-2 (built: version.json build 44d78b6cb128), all 16 gates and their check files in its run_gates.js. Your cmd from flyDiy/ with ONE flag added, --verbose (without it run_gates hides a passing gate's output, and you asked for every gate's log); no --jobs, so its default 4, as you sent it. HEADCHECK first; a gate with no GATE line or a killed page runs once more alone --jobs=1. Pushed: L01.log (the whole run), gates/<GATE>.log (each gate's own section, 16 files), summary.txt (one row per gate, FAIL rows word for word), to claude/ci-results-pl-mem2-g1. Place: after A0 Assist's a0-cand2-1 (line 13 of 26) and a0-timerows-1, then your pl-once-g1 rest, then pl-mem2-g1, then reds-47-1, reds-46-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
