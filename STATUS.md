@@ -1,6 +1,6 @@
-2026-12-20T13:27:11Z
-RUNNING: a0-small3-2 (312990b1d) since 13:26Z: GARAGEBUGS PASS on b; ROUNDTRIP, FRAMECOST, CABINFAR (j1) running since 13:27Z
-QUEUE PLACES: 1 a0-small3-2 / 2 reds-taxi42d-1 / 3 pilot-nine-gates + pilot-nine-master / 4 ws365-4 / 5 points36-2
+2026-12-20T14:04:44Z
+RUNNING: reds-taxi42d-1 (9dce0709b) since 14:0xZ: build, then ENGTORQUE, FLIGHTQ (j1)
+QUEUE PLACES: 1 reds-taxi42d-1 / 2 pilot-nine-gates + pilot-nine-master / 3 ws365-4 / 4 points36-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -73,3 +73,4 @@ a0-cand1-5 (b6bf9edd5): DONE 12:2xZ, 8 PASS / 0 FAIL / 1 NV (mist); DERIVED 41, 
 livery-10-ten-2 (c8bc155f9): CANCELLED by its owner before it started; nothing run or pushed.
 a0-c8-4 (42a820d79): DONE 12:5xZ, CABINFAR x3 PASS; 960 FAIL(1) cessna; counter-test bites
 rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
+a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
