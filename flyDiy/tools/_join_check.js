@@ -1004,6 +1004,14 @@ try {
   ok(fin(1).length === 0, 'TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line');
   ok(fin(0).length === 1 && /vTaper 0.235/.test(fin(0)[0]), 'TAIL-ENV: the same fin on a tail not stated as drawn is still refused');
   ok(cageTailCuts(P, Object.assign({}, M, { vTaper: 0.1 }), null).length === 0, 'TAIL-ENV: no core loaded, no claim');
+  // CABIN-1 (21 Dec): the cabin's and the tail arm's lines are the resolver's own bound on a DRAWN value
+  { const { cageCabinCuts } = require('./_cage_join.js');
+    ok(cageCabinCuts({ cabH: 1.64, halfW: 0.82, cabLen: 4.0, tailArm: 7.23 }, C).length === 0,
+       'CABIN-1: a drawn Caravan-sized cabin (1.64 m wide, 4.0 m long) and the Beaver\'s 7.23 m arm fly as drawn, no line');
+    const lo = cageCabinCuts({ cabH: 0.50, tailArm: 30 }, C);
+    ok(lo.length === 2 && /cabin height 0.500 m flies at 0.750/.test(lo[0]) && /tail arm 30.000 m flies at 26.000/.test(lo[1]),
+       'CABIN-1: a cabin under its floor and a tail arm past its bound are said, with the flown value', lo.join(' | '));
+    ok(cageCabinCuts({ cabH: 0.50 }, null).length === 0, 'CABIN-1: no core loaded, no claim'); }
   // TAIL-MSG: EVERY OFFICIAL PLANE as the game loads it (the bench refuses on any of these lines): each tail line must
   // name a value the built aeroplane uses - the key at the two ends of the envelope the line quotes builds two planes
   { const fs = require('fs'), path = require('path'), LB = require('./_load_build.js'), R = path.join(__dirname, '..');

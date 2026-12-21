@@ -6102,13 +6102,16 @@ const GEN_FIELDS = {
   // 9.1 m long) with headroom; a cabin longer than 2.6 m gets frames along it
   // (61_gen_frame G3504), so the wing and the mains never sit inside one long bay
   // (DC3-EDITABLE: the ~40 m class's - 3.6 m wide, 3.6 m deep, 14 m long; the tail post to 26 m, the surfaces to 27 m)
-  'cabin.halfW':   { def: null, clamp: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
+  // CABIN-1 (the user, 21 Dec, the cabin planes - Caravan, Otter, Bonanza, Baron, Seneca, Seastar: "physics follows the
+  // drawing"): LIMITS-UP's rule for the cabin's WIDTH and LENGTH too - a drawn cabin reaches the big aeroplane's bounds at
+  // any span (a Caravan's 1.6 m wide, ~4 m long box flew 1.50 x 2.60); a derived cabin keeps its old bounds (clampAuto)
+  'cabin.halfW':   { def: null, clamp: [0.28, 1.80], clampAuto: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
   // LIMITS-UP (the user, 16 Dec: "The Beaver needed extension and the physics should follow. These are arbitrary limits."):
   // a measure the drawing STATES reaches the big aeroplane's own upper bound at any span - the Beaver's 7.23 m tail arm and
   // 1.64 m cabin flew 6.50 and 1.45. `clampAuto` is the DERIVED value's bound, as it was: a derived arm must not run away
   // (B8's 8.99 m), and an aeroplane that states nothing flies the same numbers as before
   'cabin.h':       { def: null, clamp: [0.75, 3.60], clampAuto: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
-  'cabin.len':     { def: null, clamp: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },
+  'cabin.len':     { def: null, clamp: [0.60, 14.0], clampAuto: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },   // (CABIN-1)
   'cabin.canopy.reach':   { def: null, clamp: [0, 1], rule: 'derive', auto: 'cabin.canopy.reach' },
   'cabin.canopy.x1':      { def: null, clamp: [0, 9], rule: 'derive', auto: 'cabin.canopy.x1' },
   'cabin.canopy.wsAngle': { def: null, clamp: [22, 80], rule: 'derive', auto: 'cabin.canopy.wsAngle' },
