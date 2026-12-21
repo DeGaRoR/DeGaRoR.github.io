@@ -24,3 +24,5 @@ cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=
 batch exit: 1 18:18:45
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=FLEX,FREIGHT,GEOPARITY,GPSFACE,HANDLE,HULL
 batch exit: 0 18:26:44
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=INTERIORCUT,JOIN,JOINPARITY,KNIFE,LAWN,LEAVES
+batch exit: 1 18:28:46

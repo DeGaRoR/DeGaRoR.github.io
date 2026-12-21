@@ -78,12 +78,16 @@ GEOPARITY PASS
 GPSFACE PASS
 HANDLE PASS
 HULL PASS
-INTERIORCUT PENDING (not run yet)
-JOIN PENDING (not run yet)
-JOINPARITY PENDING (not run yet)
-KNIFE PENDING (not run yet)
-LAWN PENDING (not run yet)
-LEAVES PENDING (not run yet)
+INTERIORCUT PASS
+JOIN PASS
+JOINPARITY FAIL (GATE JOINPARITY: 3 FAIL)
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+KNIFE PASS
+LAWN PASS
+LEAVES FAIL (GATE LEAVES: FAIL (1))
+    FAIL 5 the cards that move are the named ones - unnamed: builds/player/dc3_v3_2026-12-21.json
 LINEUP PENDING (not run yet)
 LIVERY PENDING (not run yet)
 LIVERYSET PENDING (not run yet)
