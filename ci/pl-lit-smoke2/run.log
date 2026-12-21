@@ -13,3 +13,8 @@ tools/flight_core.js (5226.1 KB), index.html (21201.0 KB), dev.html (153.2 KB), 
 [02:15:26] strip_pair: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
 [02:16:54] strip_pair: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield"}
 [02:17:11] strip_pair: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield Gravel"}
+497 s FAILED Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt-pl-lit-smoke2/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+===== 2026-12-21T02:20:05Z EXIT 1
