@@ -264,7 +264,27 @@ function applyHinges(hb, surfaces, base, pos, ctl) {
 // ~9x while tracking slewed maneuver commands with invisible lag.
 // The HUD keeps showing raw sim.ctl; physics is untouched.
 // ---------------------------------------------------------------------------
-function makeLinkage(tau) {
+// ENGUNITS E3: THE SIDE LEVERS. Up to four engines each has its own lever (thr0..thr3). Above four the cockpit has one lever a
+// side: engSideLevers(def.params.engines) gives every engine's lever (-1 the LEFT one's, 1 the RIGHT one's, 0 centre: the
+// main throttle's alone; an entry's own `side` is the sign of its z, and +z is PORT - G209, the red light's wing), or null when the engines keep their own levers - four or fewer, or a side with none (a lever that moves nothing).
+// One rule for the linkage, the input and the engines menu; the crew layer asks the same of the unit list
+// ENGINES ARE COUNTED FROM THE LEFT, as every aeroplane's are. The frame holds a pair starboard entry first (side -1, then
+// 1), so engNumbers(engines, n)[i] is the number (0 the first) the player reads for engine i: a pair's two trade places,
+// every other engine keeps its own. A nose engine added after others is first in the frame and keeps its place in the
+// garage's list in `no` (60_gen_spec.js): the ones listed before it count down one. engOrder: the engine number k is
+function engNumbers(engines, n) {
+  const E = Array.isArray(engines) ? engines : [], o = Array.from({ length: n == null ? E.length : n }, (_, i) => i);
+  for (let i = 0; i + 1 < o.length; i++) if (E[i] && E[i + 1] && E[i].side < 0 && E[i + 1].side > 0) { o[i] = i + 1; o[i + 1] = i; i++; }
+  const k = E[0] && Math.min(+E[0].no || 0, o.length - 1);
+  return k > 0 ? o.map((q, i) => i === 0 ? k : q <= k ? q - 1 : q) : o;
+}
+function engOrder(engines, n) { const o = []; engNumbers(engines, n).forEach((q, i) => { o[q] = i; }); return o; }
+function engSideLevers(engines) {
+  if (!Array.isArray(engines) || engines.length <= 4) return null;
+  const s = engines.map(e => -Math.sign((e && +e.side) || 0));
+  return s.includes(-1) && s.includes(1) ? s : null;
+}
+function makeLinkage(tau, engines) {
   // `thr` rides too (live crew): the throttle lever in the cockpit, and the
   // hand on it, lag the way the stick does
   // G318: the brake (a pull), the trim wheel and the fuel selector ride too —
@@ -274,9 +294,18 @@ function makeLinkage(tau) {
   // throttle times ctl.eng[i]'s lever, G194's per-engine record; the pilot's
   // throttle alone when there is no record), for a twin's double throttle
   const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake'];   // (AIRBRAKES: the plates, the blue handle)
+  // E3: ...and thrL / thrR, a side's lever: the mean of its engines' levers. On an aeroplane with side levers only
+  const SIDES = engSideLevers(engines);
+  if (SIDES) KEYS.push('thrL', 'thrR');
+  const sideThr = (ctl, sd) => {
+    let t = 0, n = 0;
+    for (let i = 0; i < SIDES.length; i++) if (SIDES[i] === sd) { const e = ctl.eng && ctl.eng[i]; t += e ? (e.on ? +e.thr : 0) : 1; n++; }
+    return (ctl.thr || 0) * t / n;
+  };
   const s1 = {}, s2 = {};
   for (const k of KEYS) { s1[k] = 0; s2[k] = 0; }
   const read = (ctl, k) => {
+    if (SIDES && (k === 'thrL' || k === 'thrR')) return sideThr(ctl, k === 'thrL' ? -1 : 1);
     if (k.length === 4 && k.lastIndexOf('thr', 0) === 0) {
       const i = +k[3], e = ctl.eng && ctl.eng[i];
       return (ctl.thr || 0) * (e ? (e.on ? +e.thr : 0) : 1);
@@ -303,4 +332,4 @@ function makeLinkage(tau) {
 
 if (typeof module !== 'undefined')
   module.exports = { decodeModel, decodeB64, defCG, makeSkinBinding, sparDeltas, linkRidesWingFlex,
-                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage };
+                     applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, engSideLevers, engNumbers, engOrder };

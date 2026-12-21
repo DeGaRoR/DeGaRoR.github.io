@@ -277,7 +277,7 @@ const ROLLANIM = (() => {
     const P_ = def.params, reg = typeof POWERPLANTS !== 'undefined' ? POWERPLANTS : {}, PP = reg[P_.powerplant] || {};
     const EN = P_.engine || PP.engine, PR = P_.prop || PP.prop;
     if (!EN || !(EN.rpm > 0) || !PR || P_.nEngines === 0) return Object.assign(none, { why: 'no engine' });
-    const n = Math.min(4, sim.eng.length, P_.nEngines || sim.eng.length);
+    const n = Math.min(sim.eng.length, P_.nEngines || sim.eng.length), nWave = Math.min(4, n);   // ENGUNITS E3: any number - the first four one after the other, the rest each with one of them
     const fam = EN.family || 'four', kind = fam === 'electric' ? 2 : fam === 'turbine' ? 1 : 0;
     let starter = true;
     try { if (typeof genSystemsResolve === 'function' && def.spec) { const f = genSystemsResolve(def.spec); if (f && f.starter === false) starter = false; } } catch (e) {}
@@ -292,11 +292,11 @@ const ROLLANIM = (() => {
       try { cfg = ESN && def.spec ? ESN.engineSoundConfig(def.spec, k, reg) : null; } catch (e) { cfg = null; }
       const pist = !!(cfg && cfg.piston);
       const crank = method === 'starter' ? S.crankS : 0;
-      const last = k === n - 1;
-      engines.push({ k, kind: ['piston', 'turbine', 'electric'][kind], method, tGo: t, tCatch: t + crank,
+      const last = k === nWave - 1, tk = k < 4 ? t : engines[k % 4].tGo;
+      engines.push({ k, kind: ['piston', 'turbine', 'electric'][kind], method, tGo: tk, tCatch: tk + crank,
         crankRpm: pist && cfg.crankRpm > 0 ? cfg.crankRpm : 250, idleEng: pist && cfg.idleRpm > 0 ? cfg.idleRpm : nIdle * gear,
         cpr: pist && cfg.firingPerRev > 0 ? cfg.firingPerRev : 2, gear, nIdle, nFull });
-      t += crank + (kind === 2 ? S.spinS : last ? S.catchCheck : S.catchNext);
+      if (k < 4) t += crank + (kind === 2 ? S.spinS : last ? S.catchCheck : S.catchNext);
     }
     return { T: t, n, engines, EN, PR, kind, method, gear, nIdle, nFull, starter, why: '' };
   }

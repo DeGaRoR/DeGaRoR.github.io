@@ -33,6 +33,21 @@
 var AUDIO_PARAMS = (function () {
   'use strict';
   const AP_MAX_ENG = 4;
+  // ENGUNITS E3: FOUR VOICES, THE NEAREST FOUR ENGINES. The block keeps its four engine slots; out.slot[i] is the engine slot i
+  // carries: itself on up to four engines (never moved: the block is as it was), the nearest four to the listener above. An
+  // engine outside takes the farthest slot's place only when it is clearly nearer (AP_SLOT_K on the squared distance, about a
+  // sixth nearer), one a look, AP_SLOT_HZ looks a second: two equal engines never trade places
+  const AP_SLOT_K = 0.7, AP_SLOT_HZ = 4;
+  function nearestSlots(slot, d2, n, all) {
+    for (let g = all ? n : 1; g > 0; g--) {
+      let far = 0, near = -1;
+      for (let k = 1; k < slot.length; k++) if (d2[slot[k]] > d2[slot[far]]) far = k;
+      for (let e = 0; e < n; e++) { let held = false; for (let k = 0; k < slot.length; k++) if (slot[k] === e) held = true;
+        if (!held && (near < 0 || d2[e] < d2[near])) near = e; }
+      if (near < 0 || !(d2[near] < AP_SLOT_K * d2[slot[far]])) return;
+      slot[far] = near;
+    }
+  }
   const AP_CONTACT_HZ = 30;
   const AP_AGL_HZ = 2;   // G1672: two terrain samples twice a second (a sample returns a boxed double: rare on purpose)
   // the scalars, in block order (append only: a source may hold an index)
@@ -89,6 +104,7 @@ var AUDIO_PARAMS = (function () {
     // clk[1]: the seconds since the height above ground was last read (G1672)
     // dmgS: the worker's last 'yields:dents' string read (G1740: parsed only when it changes)
     const out = { block, I, s: block.subarray(0, NS), def: null, nE: 0, clk: new Float64Array(2), dmgS: null,
+                  slot: Int32Array.of(0, 1, 2, 3), nAll: 0, engNode: null, engD2: null, slotClk: new Float64Array(1),   // E3
                   // the stall's per-def constants: clean, landing-flap, the landing notch, the polar's dAStall (G1630)
                   stall: new Float64Array(4) };
     AP_ENGINE.forEach((k, j) => { out[k] = block.subarray(NS + j * AP_MAX_ENG, NS + (j + 1) * AP_MAX_ENG); });
@@ -122,14 +138,25 @@ var AUDIO_PARAMS = (function () {
     const ses = Array.isArray(spec.engines) ? spec.engines : [];
     const nE = Math.max(0, Math.min(AP_MAX_ENG, (def && def.params && def.params.nEngines) || (ses.length || 1)));
     const fam = EN.family || 'four';
+    // E3: every slot its own engine again; above four, a node of each engine's mount to measure from
+    const nAll = Math.max(nE, (def && def.params && def.params.nEngines) || ses.length || 1), RF = (def && def.refs) || {};
+    for (let i = 0; i < AP_MAX_ENG; i++) out.slot[i] = i;
+    out.nAll = nAll; out.engNode = null; out.slotClk[0] = -1;
+    if (nAll > AP_MAX_ENG && Array.isArray(RF.engine) && Array.isArray(RF.engineOf)) {
+      const nd = new Int32Array(nAll).fill(-1);
+      for (let j = 0; j < RF.engine.length; j++) { const e = RF.engineOf[j] | 0; if (e < nAll && nd[e] < 0) nd[e] = RF.engine[j]; }
+      if (nd.indexOf(-1) < 0) { out.engNode = nd; out.engD2 = new Float64Array(nAll); }
+    }
     for (let i = 0; i < AP_MAX_ENG; i++) {
       if (i >= nE) { for (const k of AP_ENGINE) out[k][i] = 0; continue; }
       const se = ses[i] || ses[0] || null, sd = (se && se.sound) || null;
       out.cyl[i] = sd && sd.cyl > 0 ? sd.cyl : cylFallback(EN, se);
       out.twoStroke[i] = sd && sd.twoStroke != null ? (sd.twoStroke ? 1 : 0) : (fam === 'two' ? 1 : 0);
-      out.blades[i] = (sd && sd.blades > 0) ? sd.blades : (spec.prop && spec.prop.blades > 0) ? spec.prop.blades
+      // (PROPELLER n: an engine's own propeller - spec.engines[i].prop, its disc def.params.props[i] - before the aeroplane's)
+      out.blades[i] = (sd && sd.blades > 0) ? sd.blades : (se && se.prop && se.prop.blades > 0) ? se.prop.blades : (spec.prop && spec.prop.blades > 0) ? spec.prop.blades
                     : (PR.blades > 0 ? PR.blades : AP_FALLBACK.blades);
-      out.D[i] = PR.D > 0 ? PR.D : AP_FALLBACK.D;
+      const PRi = (def && def.params && def.params.props && def.params.props[i]) || PR;
+      out.D[i] = PRi.D > 0 ? PRi.D : AP_FALLBACK.D;
       out.gear[i] = EN.gear > 0 ? EN.gear : 1;
       out.family[i] = AP_FAMILY[fam] != null ? AP_FAMILY[fam] : 0;
     }
@@ -151,6 +178,17 @@ var AUDIO_PARAMS = (function () {
   }
 
   const num = (x, d) => (typeof x === 'number' && x === x ? x : d);
+  // E3: the slots' look (above four engines only; the first after a new aeroplane settles them all)
+  function pickSlots(sim, cam, out, dt) {
+    const c = out.slotClk, first = c[0] < 0;
+    if (!first) { c[0] += num(dt, 0); if (c[0] < 1 / AP_SLOT_HZ) return; }
+    const p = sim && sim.p, lp = cam && cam.p;
+    if (!p || !cam || cam.inGarage) return;
+    c[0] = 0;
+    const x = lp ? +lp[0] : num(cam.x, 0), y = lp ? +lp[1] : num(cam.y, 0), z = lp ? +lp[2] : num(cam.z, 0), nd = out.engNode, d = out.engD2;
+    for (let e = 0; e < nd.length; e++) { const j = nd[e] * 3, dx = p[j] - x, dy = p[j + 1] - y, dz = p[j + 2] - z; d[e] = dx * dx + dy * dy + dz * dz; }
+    nearestSlots(out.slot, d, nd.length, first);
+  }
   function surfAt(world, sim, node) {
     if (node < 0 || !world || typeof world.surface !== 'function' || !sim.p) return -1;
     // whole metres (int32: passed as small integers - a double argument to a call is a fresh box), finer than a surface
@@ -189,20 +227,22 @@ var AUDIO_PARAMS = (function () {
     s[I.aStall] = st[0] <= 0 ? 0 : st[2] > 0 ? st[0] + (st[1] - st[0]) * Math.min(1, fl / st[2]) : st[0] - st[3] * fl;
     // the engines: the solver's own numbers, then the voices' frequencies off them
     const rpmA = o.rpm, rpmEA = o.rpmEng, TP = o.thrustPer, E = sim && sim.eng, L = ctl.eng, V = s[I.V];
+    if (out.engNode) pickSlots(sim, cam, out, dt);
     for (let i = 0; i < nE; i++) {
+      const n = out.slot[i];   // (E3: the engine this slot carries - i itself on up to four)
       // array reads with a unary plus (see thrustPer below): a hole reads NaN, never a boxed undefined
-      const rp0 = rpmA ? +rpmA[i] : 0, rp = rp0 === rp0 ? rp0 : 0;
-      const re0 = rpmEA ? +rpmEA[i] : rp * out.gear[i], re = re0 === re0 ? re0 : rp * out.gear[i];
+      const rp0 = rpmA ? +rpmA[n] : 0, rp = rp0 === rp0 ? rp0 : 0;
+      const re0 = rpmEA ? +rpmEA[n] : rp * out.gear[i], re = re0 === re0 ? re0 : rp * out.gear[i];
       out.rpm[i] = rp; out.rpmEng[i] = re;
-      const le = L && L[i];
+      const le = L && L[n];
       out.thr[i] = Math.max(0, Math.min(1, thr * (le ? (le.on ? +le.thr : 0) : 1)));
-      const e = E && E[i];
+      const e = E && E[n];
       out.running[i] = e ? (e.running ? 1 : 0) : 1;
       out.crank[i] = e ? num(e.crank, 0) : 0;
       out.key[i] = e && AP_KEY[e.key] != null ? AP_KEY[e.key] : AP_KEY.both;
       // (+x: the solver's thrustPer is a HOLEY double array - `Ti.length = nE` - and a plain read merges with
       // undefined, which boxes; the unary plus keeps the load a float64, a hole reading NaN -> 0)
-      const tp = TP ? +TP[i] : 0;
+      const tp = TP ? +TP[n] : 0;
       out.thrustPer[i] = tp === tp ? tp : 0;
       out.fireHz[i] = re / 60 * (out.twoStroke[i] ? out.cyl[i] : out.cyl[i] / 2);
       out.bpfHz[i] = rp / 60 * out.blades[i];
@@ -263,7 +303,7 @@ var AUDIO_PARAMS = (function () {
     return out;
   }
 
-  return { audioParams, audioParamsBlock, audioResolve, AP_SCALARS, AP_ENGINE, AP_MAX_ENG, AP_CAM, AP_KEY, AP_FAMILY,
+  return { audioParams, audioParamsBlock, audioResolve, AP_SCALARS, AP_ENGINE, AP_MAX_ENG, nearestSlots, AP_CAM, AP_KEY, AP_FAMILY,
            AP_FALLBACK, AP_CONTACT_HZ, AP_AGL_HZ, I };
 })();
 if (typeof window !== 'undefined') window.AUDIO_PARAMS = AUDIO_PARAMS;
