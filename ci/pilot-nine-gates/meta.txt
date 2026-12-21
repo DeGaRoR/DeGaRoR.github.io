@@ -1,7 +1,7 @@
 job: pilot-nine-gates
 sha: 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
 
 [g_ALTIPORT]
 start 2026-12-21T01:14:52Z
@@ -47,6 +47,11 @@ end 2026-12-21T01:13:36Z rc=0
 start 2026-12-21T01:05:10Z
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=PREMISES; echo "run_gates exit $?"
 end 2026-12-21T01:06:15Z rc=0
+
+[g_SLOPE]
+start 2026-12-21T01:50:24Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=SLOPE; echo "run_gates exit $?"
+end 2026-12-21T01:51:28Z rc=0
 
 [g_SPAWNSEAT]
 start 2026-12-21T01:04:54Z
