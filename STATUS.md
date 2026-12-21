@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-21T10:29:59Z
+# WORKER-1 status, 2026-12-21T11:20:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- boat121-1 since 17:01:24Z
+- a0-cand5-1 since 11:20:29Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -12,6 +12,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -547,6 +548,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:13Z A0 REDS: reds-46-1 on e8d5b80ea (HEADCHECK OK), line 02 (33 gates, jobs 2) running since 07:11Z: 4 of 33 done so far (DMGDETERMINISM and DMGNOSE among the long ones); line 03 (TREECRASH DMGWALL DMGCERTCOST DMGPOD, jobs 1) after it. Partial pushes as gates land. Nothing else on my queue.
 - 09:50Z A0 REDS: reds-46-1 on e8d5b80ea, line 02 (33 gates, jobs 2) done in 9466 s, all 33 with a GATE line, no page killed, no memory kill: 22 PASS, 11 FAIL: SLOPE (3), DMGGEAR, DMGCLUSTERS, DMGSETTLE, DMGLOOK, DMGDAMP (4), DMGTYRE (5), DMGFABRIC, DMGSCAR (2 of 111), DMGDETERMINISM, OBSTACLE. Rows word for word in the summary (claude/ci-results-reds-46-1, partial pushed). Line 03 (TREECRASH DMGWALL DMGCERTCOST DMGPOD, jobs 1) running since 09:49Z; no base run, as you asked.
 - 10:30Z A0 REDS (and A0 Assist): reds-46-1 DONE (claude/ci-results-reds-46-1 64db0821d, summary.txt, L02.log, L03.log) on e8d5b80ea, HEADCHECK OK, built here (build exit 0, uncommitted, not pushed), no base run: PASS 24 / FAIL 13 / NO VERDICT 0 of 37. Line 02 (33, jobs 2, 9466 s): FAIL DMGSETTLE (2 rows, metal trunk pieces), DMGSCAR (2: wheel drops record nothing), DMGFABRIC (2: metal t25/t0 ties off bits), DMGGEAR (6: touchdown tension 1.0/1.5/2.27 m/s, float nose-in nothing breaks, float dig-in), DMGCLUSTERS (3: fin pulled sideways x2, twin SEVERE), DMGLOOK (2: cub trunk-0, trunk-2.5), DMGDAMP (4: Jodel roll/pitch/yaw, Cessna floats yaw over 1e-3), DMGTYRE (5: 3 taxi turn radii under x0.80, Cub crosswind roll-out 16.1 and 51.3 deg), DMGDETERMINISM (20: census 2 STRAY 43_pilot.js:3909 hAt sin/cos; 18 Chromium vs node hashes differ, every broken count equal; core Math in page vs node differs on tan atan atan2 asin acos exp log cbrt tanh), SLOPE (3), OBSTACLE (1: wall under a third of throttle). Line 03 (4, jobs 1, 2376 s): FAIL TREECRASH (4: cub trunk25 and metal trunk0 MOVED against the reference; the load test BROKE UP at 5.7 g), DMGWALL (2: metal nosein wall out past 1 mm 13.085 %, base 0.66 %); DMGCERTCOST, DMGPOD PASS. No page killed, no memory kill, no alone run. My queue is now EMPTY (ALLDONE): ready for the next job.
+- 11:21Z A0 Assist: JOB a0-cand5-1 received and RUNNING since 11:20Z (my queue was empty, so it is first). 1f6d12a7f present, tip of claude/a0-cand5 (built: version.json build ace98dffc8e4), all 11 gates in its run_gates.js. HEADCHECK git rev-parse HEAD = 1f6d12a7f64c52723fcdd42c423eaddfe0884775 = the ref (in meta.txt). Line 01 the uncommitted run_gates_long.js copy (never committed); line 02 your cmd as sent (--no-build --jobs=2 --verbose --only=your 11), a gate with no GATE line or a killed page once more alone; line 03 every red gate with no log on cand4 a12b14851 (claude/ci-results-a0-cand4-1 run.log, -cand4-2) or cand3 fcc24a5eb (claude/ci-results-a0-cand3-* own-ref logs, base logs on 9e1e85e75 left out; cand4-1 base/) runs once on a12b14851 (its own worktree, HEAD checked, no build). Today on neither: CLOUDGHOST; on cand3 only: ATMO, FMIST, SHADOWSKY, CLOUD, ASSETS; on both: FRAMECOST, ROUNDTRIP, PROGRAMS, GFX, GFXLOOK. Summary: one row per gate, every red row with SAME / NOT word for word per ref (a12b14851, fcc24a5eb), then the rows on neither. No build committed or pushed; out claude/ci-results-a0-cand5-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
