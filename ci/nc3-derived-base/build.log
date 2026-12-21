@@ -1,4 +1,4 @@
-===== BUILD 2026-12-21T15:38:26Z: node flyDiy/tools/build.js
-tools/flight_core.js (5226.1 KB), index.html (21199.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 797ba936f5ae (495 named inputs), 10052 ms
+===== BUILD 2026-12-21T16:27:11Z: node flyDiy/tools/build.js
+tools/flight_core.js (5226.1 KB), index.html (21199.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 797ba936f5ae (495 named inputs), 2182 ms
 Terminated
-===== EXIT 0 2026-12-21T15:38:37Z
+===== EXIT 0 2026-12-21T16:27:13Z
