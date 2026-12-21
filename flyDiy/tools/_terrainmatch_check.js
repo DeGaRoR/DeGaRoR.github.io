@@ -254,7 +254,8 @@ const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 
   //  cut every 36 m (79 segments) - 201 360 triangles within 3 km of both views, near its floor (each segment's grid carries the
   //  pavement's 7.5 m shoulder: pavement.js shoulderFor; the crumble reaches |v| 10 so w2's edge lights (|v| 9) stand flush in it, not cut
   //  in its clear - GATE RWYLIGHTS); master's own slack at the HOME-taxi view (~37 k) takes part of it
-  const AFB_DRESS = 201360;
+  // (WS-389, 19 Dec, the user: "Redo 02/20 anyways": the dressing is out of the record, so its named cost is out of this budget - 201 360 -> 0)
+  const AFB_DRESS = 0;
   const XW_ROUGH = 764192; for (const k in PAV0) PAV0[k] += XW_ROUGH + AFB_DRESS;
   // + THE BUMPINESS, A NAMED COST (DIRT-STRIP; the user 16 Nov ~23:00, red marks on the Jolene Airstrips table: w2 0.4, w1 0.6, w5 0.4,
   //  w6 0.8, w7 0.4, w8 0.6, mn_strip / nv_strip 0.4, w4 / tw_ski / mt_strip 0.2): every bumpy ribbon drawn refined to its bumps as

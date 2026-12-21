@@ -9,7 +9,7 @@
 //     PYTHON 3 on the box: python3, python or py; without one this row is red, the environment's, not the record's)
 //   2 THE RUNWAYS: w2 the 15 m band (the manifest's fieldPatch = the fixture's), the rough lane beside it - parallel,
 //     its box 0.5 m+ clear of the band's (issues() refuses a stack), long enough, its bumps on; the band one straight
-//     strip end to end with nothing of the part on it; issues() names neither
+//     strip end to end in its own worn look, no pavement polygon over it (WS-389, 19 Dec); issues() names neither
 //   3 THE CLEARANCES: no object on the band or the lane; nothing over 0.5 m tall within 18 m of the centreline (a DC-3's
 //     half span off the band's edge, 3.5 m to spare); nothing past the strip's ends but the turnaround's young trees,
 //     28 m+ off the extended centreline and 5.5 m at most
@@ -83,19 +83,16 @@ console.log('2. the runways');
     'its bumps are on: micro chaos ' + (lane.micro && lane.micro.chaos) + ' (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look ' + lane.look + ', surface ' + lane.surface + ' GRAVEL, pav.wet ' + (lane.pav && lane.pav.wet) + ' - the user 29 Nov: "plain bumpy gravel")');
   const fpx = (MAN.fieldPatches || {}).xw_rough || {};
   yes(fpx.look === lane.look && fpx.surface === lane.surface && JSON.stringify(fpx.pav) === JSON.stringify(lane.pav), 'the manifest\'s fieldPatch is the fixture\'s lane (look, surface, pav) - a re-ship of the user\'s save keeps the gravel');
-  // THE CLEAN CORE (the user 13 Nov ~19:00: "the CLEAN concrete part ... between 3 and 5 metres, so you can put the wheels"): the
-  // core polygon's width across, every 5 m along the band, and the crumble over the rest of the old band
-  // (the core and the crumble are SEGMENTS - xw_a_core<k>, xw_a_crumble<k>: polyGeometry draws a polygon's whole bounding box -
-  //  at a station, the segment that holds it)
-  const cores = AREAS.filter(q => /^xw_a_core\d+$/.test(q.id)), crumbles = AREAS.filter(q => /^xw_a_crumble\d+$/.test(q.id));
-  const core = cores.length ? { props: cores[0].props, many: cores } : null, crumble = crumbles.length ? { props: crumbles[0].props, many: crumbles } : null;
-  const widthAt = (poly, u) => { const xs = []; for (let i = 0; i < poly.length; i++) { const A = uv(...poly[i]), B = uv(...poly[(i + 1) % poly.length]); if ((A[0] - u) * (B[0] - u) < 0) xs.push(A[1] + (B[1] - A[1]) * (u - A[0]) / (B[0] - A[0])); } return xs.length === 2 ? Math.abs(xs[1] - xs[0]) : null; };
-  const wOf = (S, u) => { for (const q of S.many) { const w = widthAt(q.poly, u); if (w !== null) return w; } return null; };
-  const ws = []; if (core) for (let u = 10; u < w2.len - 50; u += 5) { const w = wOf(core, u); if (w !== null) ws.push(w); }
-  const wMin = Math.min(...ws), wMax = Math.max(...ws);
-  yes(!!core && core.props.draw.look === 'worn' && ws.length > 300 && wMin >= 3 && wMax <= 5, 'the clean concrete core is ' + wMin.toFixed(2) + '-' + wMax.toFixed(2) + ' m across (3-5 m, the user\'s) at ' + ws.length + ' stations, a paved polygon (its crisp chipped edge)');
-  const cw = []; if (crumble) for (let u = 10; u < w2.len - 70; u += 25) { const w = wOf(crumble, u); if (w !== null) cw.push(w); }
-  yes(!!crumble && /dirt|mud/.test(crumble.props.draw.look) && cw.length > 50 && Math.min(...cw) >= w2.wid - 1.5, 'the rest of the old band crumbles: ' + (crumble ? crumble.many.length : 0) + ' ' + (crumble && crumble.props.draw.look) + ' segments ' + Math.min(...cw).toFixed(1) + '-' + Math.max(...cw).toFixed(1) + ' m across inside the ' + w2.wid + ' m band (its torn edge over the band\'s own)');
+  // ONE RUNWAY FROM ITS RECORD (RE-WRITTEN 19 Dec, WS-389 - the user: "Redo 02/20 anyways, so we can rule that out"). Until then this
+  //  row held the clean core (3-5 m across, the user 13 Nov) and the crumble over the rest of the band: 130 hand-cut polygons. They are
+  //  gone, so what it holds now: none of them is in the record, the strip wears the 'worn' look of its own record, and NO pavement
+  //  polygon of anybody's lies over it (a 1 m grid on the 15 m band, 40 m in from each end - 13/31's paving crosses the north one)
+  const old = L.areas.filter(q => /^xw_a_(crumble|core|remnant|slab)\d*$/.test(q.id));
+  yes(!old.length, 'none of the 130 hand-cut pieces (crumble, core, remnant, slab) is in the record', old.slice(0, 4).map(q => q.id).join(', '));
+  const inPoly = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+  const paves = L.areas.filter(q => q.poly && q.props && q.props.draw && q.props.draw.look).concat(L.material.filter(q => q.poly && q.look)), over = new Set();
+  let nPt = 0; for (let u = 40; u <= w2.len - 40; u += 1) for (let v = -7; v <= 7; v += 1) { nPt++; const x = E2.end0[0] + D[0] * u + N[0] * v, z = E2.end0[1] + D[1] * u + N[1] * v; for (const q of paves) if (!over.has(q.id) && inPoly(q.poly, x, z)) over.add(q.id); }
+  yes(w2.look === 'worn' && w2.surface === 5 && !over.size, 'the band is the strip\'s own worn concrete, edge to edge: no pavement polygon of the record lies over it (' + nPt + ' points, ' + paves.length + ' polygons)', [...over].slice(0, 5).join(', '));
   const rec = PG.expandAreas(PG.unwrap(FIXTXT).rec), I = PG.issues(rec);
   yes(!I.some(s => /\bw2\b|xw_/.test(s)), 'issues() names neither w2 nor any xw_ entry (' + I.length + ' issues on the record)', I.filter(s => /\bw2\b|xw_/.test(s)).slice(0, 3).join('; '));
   const onBand = AREAS.filter(a => a.props && a.props.terraform && a.poly.some(p => { const q = uv(p[0], p[1]); return q[0] > 0 && q[0] < w2.len && Math.abs(q[1]) < w2.wid / 2; }));
