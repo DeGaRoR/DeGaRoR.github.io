@@ -322870,8 +322870,10 @@ the camera happened to look at them: nothing said whose body, or why one was mis
   mode change, when a body is built, goes, shows or hides (looked at once a second), every 10 s and at the flight's end. Per body (the
   live people of model.people, a load's passengers seated after a stop - app.js FST.pax - and the bake's crew buckets, mats[k].char):
   seat, role, kind, character key, built, in the scene, visible up the parent chain (and the first hidden ancestor's name), on the main
-  camera's layer, LOD level, material ok, drawn by the main pass last frame (onBeforeRender with the MAIN camera only: the shadow and
-  mirror passes do not count), the hips' distance from the seat point, the camera's distance, on screen; and the counters since the
+  camera's layer, LOD level, material ok, drawn by the main pass (three's own test redone for the MAIN camera after the last frame:
+  shown up the chain, on its layer, a material that draws, frustumCulled off or the bounding sphere in the frustum; the shadow and mirror
+  passes do not count; NO onBeforeRender on a crew mesh - the first version hung one and GATE FRAMECOST's cessna stand/taxi
+  cb.onBeforeRender rose 4 -> 11 on a0-cand4-1), the hips' distance from the seat point, the camera's distance, on screen; and the counters since the
   flight's start (frames, drawn, on screen, drawn while on screen - the pilot's 'on screen' leaves out the cockpit view). Expected: the
   spec's seats / occupied / pilots / pax and the card's pilOn / cabOcc / paxOcc1-6. ?reccrew=0 turns it off. app.js: CREWL, ticked from
   the recorder's frame hook (FR_HOOKS.frame); a new flown model is a new flight.
@@ -322880,4 +322882,4 @@ the camera happened to look at them: nothing said whose body, or why one was mis
   analyze_log.js prints it in the session lines, perf/log_read.js as section 8.
 - GATE FLIGHTREC (CREW-LOG rows): a real three scene, a live pilot and a baked passenger drawn by the main and a mirror camera: clean =
   100 % both; THE PLANTED FAULT, the pilot's seat hidden, reads 0 % "NOW hidden (flCrew1)"; the main camera looking away while the
-  mirror sees the crew reads 0 %; the wiring.
+  mirror sees the crew reads 0 %; no crew mesh wears a callback of the log's; the wiring.

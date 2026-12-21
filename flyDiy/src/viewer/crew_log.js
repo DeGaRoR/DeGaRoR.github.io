@@ -13,13 +13,14 @@
 //          No seat number in the bake: the character key says who (the pilot's is CK.pilotKey).
 // Per body: built, in the scene, visible up the parent chain (and the first hidden ancestor's name), the main camera's layer, a LOD
 // level when one holds it, the material (missing, invisible, see-through, writes no colour, nothing to draw), drawn by the main
-// pass in the last frame (onBeforeRender with the MAIN camera: the shadow and mirror passes do not count), the hips' distance from
+// pass: three's own test redone for the MAIN camera (shown up the chain, on its layer, a material that draws, frustumCulled off or
+// its bounding sphere in the frustum; no per-mesh onBeforeRender, GATE FRAMECOST counts those), the hips' distance from
 // the seat point (live: Hips sit on the seat's figure by construction - a body adrift reads metres), its distance from the camera,
 // on screen (its seat point inside the camera's frustum), and the counters since the start: frames, drawn, on screen, drawn while
 // on screen (the pilot's 'on screen' leaves out the cockpit view, where it is hidden on purpose).
 // EXPECTED, from the build: the spec's cabin.seats / occupied / pilots / pax (the join's, as flown) and the card's crew rows (pilOn,
 // cabOcc, paxOcc1-6; absent = the default).
-// THE COST: a frame = one stamp compare per body mesh and one frustum point a body (no allocation); the walk, the signature and
+// THE COST: a frame = the chain walk, layer, material and sphere test per body mesh until one draws, one frustum point a body (no allocation); the walk, the signature and
 // the event once a second / on a change / every 10 s. ?reccrew=0 turns it off.
 // The reader: tools/crew_read.js (analyze_log.js and perf/log_read.js print its lines). GATE FLIGHTREC 8 plants a hidden pilot.
 (function () {
@@ -29,20 +30,11 @@
 
   function make(o) {
     const THREE = o.THREE || W.THREE;
-    if (!THREE || !THREE.Frustum || !THREE.Matrix4 || !THREE.Vector3) return null;   // (the smoke test's stub THREE: no crew log)
+    if (!THREE || !THREE.Frustum || !THREE.Matrix4 || !THREE.Vector3 || !THREE.Sphere) return null;   // (the smoke test's stub THREE: no crew log)
     const S = { n: 0, on: false, uuid: null, mode: null, bodies: [], sig: '', tLast: 0, f: 0, fCock: 0, cam: null };
-    const frustum = new THREE.Frustum(), PS = new THREE.Matrix4(), v = new THREE.Vector3(), v2 = new THREE.Vector3();
-    // the main pass's draw: the stamp of the frame it drew in (the shared handler: `this` is the mesh)
-    function OBR(renderer, scene, camera, geometry, material, group) {
-      const u = this.userData;
-      if (camera === S.cam) u.crewF = S.n;
-      if (u.crewPrev) u.crewPrev.call(this, renderer, scene, camera, geometry, material, group);
-    }
-    function hook(m) {
-      if (!m || m.onBeforeRender === OBR) return;
-      if (Object.prototype.hasOwnProperty.call(m, 'onBeforeRender')) m.userData.crewPrev = m.onBeforeRender;
-      m.onBeforeRender = OBR;
-    }
+    const frustum = new THREE.Frustum(), PS = new THREE.Matrix4(), v = new THREE.Vector3(), v2 = new THREE.Vector3(), sph = new THREE.Sphere();
+    // the main camera's frustum, from its matrices as they stand
+    function setFrustum(cam) { PS.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); frustum.setFromProjectionMatrix(PS); }
     const seatOf = fig => { const r = fig && /(\d+)$/.exec(fig.name || ''); return r ? +r[1] : null; };
     function collect() {
       const M = o.model(), out = [];
@@ -73,7 +65,6 @@
         if (g) { if (!g.boundingSphere && g.computeBoundingSphere) g.computeBoundingSphere(); if (g.boundingSphere) c = g.boundingSphere.center.clone(); }
         out.push({ s: null, role: pk && key === pk ? 'pilot' : 'pax', kind: 'baked', key, P: null, fig: null, meshes, hips: null, c, n: 0, nDr: 0, nScr: 0, nDrScr: 0 });
       }
-      for (const b of out) for (const m of b.meshes) hook(m);
       return out;
     }
     // the seat point in the world: the live figure's origin, the baked body's middle
@@ -85,6 +76,14 @@
     function hiddenBy(x, root) {
       for (let p = x; p; p = p.parent) { if (!p.visible) return p.name || p.type || '?'; if (p === root) return null; }
       return 'not in the scene';
+    }
+    // would the main pass draw it: three's own test (WebGLRenderer projectObject) for the main camera, after the last frame's matrices
+    function drawable(m, root, cam) {
+      if (hiddenBy(m, root) !== null || !m.layers.test(cam.layers) || matWhy(m)) return false;
+      if (m.frustumCulled === false) return true;
+      const g = m.geometry;
+      if (!g.boundingSphere && g.computeBoundingSphere) g.computeBoundingSphere();
+      return !!(g.boundingSphere && frustum.intersectsSphere(sph.copy(g.boundingSphere).applyMatrix4(m.matrixWorld)));
     }
     function inScene(x, root) { for (let p = x; p; p = p.parent) if (p === root) return true; return false; }
     function matWhy(m) {
@@ -126,7 +125,7 @@
       if (p && cam) dCam = +p.distanceTo(v2.setFromMatrixPosition(cam.matrixWorld)).toFixed(1);
       const r = { s: b.s, role: b.role, kind: b.kind, key: b.key, built: b.meshes.length ? 1 : 0, meshes: b.meshes.length,
                   scene: anchor && inScene(anchor, root) ? 1 : 0, vis: hid === null ? 1 : 0, layer, lod: m0 ? lodOf(m0) : null,
-                  mat: m0 ? (mat || 'ok') : null, drawn: b.meshes.some(m => m.userData.crewF === S.n) ? 1 : 0,
+                  mat: m0 ? (mat || 'ok') : null, drawn: cam && b.meshes.some(m => drawable(m, root, cam)) ? 1 : 0,
                   off, cam: dCam, scr: seatOn(b) ? 1 : 0, n: b.n, nDr: b.nDr, nScr: b.nScr, nDrScr: b.nDrScr };
       if (hid !== null) r.hid = hid;
       if (b.fig && o.jobHidden && o.jobHidden().includes(b.fig)) r.job = 'hidden by the load';
@@ -144,11 +143,11 @@
     function sample(why) {
       if (!o.event) return;
       const root = o.scene(), cam = S.cam;
-      cam && cam.updateMatrixWorld && cam.updateMatrixWorld();
+      if (cam) { cam.updateMatrixWorld && cam.updateMatrixWorld(); setFrustum(cam); }
       o.event({ why, mode: S.mode, f: S.f, fCock: S.fCock, exp: expected(), seats: S.bodies.map(b => body(b, root, cam)) });
       S.tLast = o.now();
     }
-    // a frame (FR_HOOKS.frame, before the frame's render: the stamps are the last frame's)
+    // a frame (FR_HOOKS.frame, before the frame's render: the matrices are the last frame's)
     function tick() {
       const flying = o.flying(), M = flying ? o.model() : null, uuid = M && M.grp ? M.grp.uuid : null;
       if (!flying || !M) {
@@ -166,13 +165,14 @@
         return;
       }
       // the last frame's counts
-      PS.multiplyMatrices(S.cam.projectionMatrix, S.cam.matrixWorldInverse); frustum.setFromProjectionMatrix(PS);
+      setFrustum(S.cam);
+      const root = o.scene();
       const cock = S.mode === 'cockpit';
       S.f++; if (cock) S.fCock++;
       for (let i = 0; i < S.bodies.length; i++) {
         const b = S.bodies[i];
         let dr = 0;
-        for (let j = 0; j < b.meshes.length; j++) if (b.meshes[j].userData.crewF === S.n) { dr = 1; break; }
+        for (let j = 0; j < b.meshes.length; j++) if (drawable(b.meshes[j], root, S.cam)) { dr = 1; break; }
         const scr = !(cock && b.role === 'pilot') && seatOn(b);
         b.n++; b.nDr += dr; if (scr) { b.nScr++; b.nDrScr += dr; }
       }
