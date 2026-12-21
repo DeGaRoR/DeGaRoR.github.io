@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 12:36Z
+# WORKER-2 status, 2026-12-21 12:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **reds-tw-guard-1**, started 12:41Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -547,6 +548,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-crew2-g1 (* Perf Lead; 09e8c0fbf claude/ready/crew-log-2, built; two gate lines; are a0-cand4-1's two FRAMECOST cb.onBeforeRender rows gone?) queued after pl-mem2-g2.
 - pl-mem2-g2 (FAIL, PASS 9 / FAIL 2 / NV 0): commit 5d3c56470's subject counts read 0 by a counting bug in my push script; fixed, corrected subject at ca6cb1eed
 - pl-crew2-g1 (FAIL, PASS 4 / FAIL 2 / NV 0 on 09e8c0fbf): COMMITHYGIENE (94d5db388 built files); FRAMECOST 15 rows (cub/cessna boot/garage firstFrame+landing, cessna restore updateMatrixWorld); both cessna stand/taxi cb.onBeforeRender rows GONE
+- reds-tw-guard-1 (A0 Assist) started 12:41:16 on fba5405af, HEAD checked; line 2 = planted TAIL-GUARD mutant
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
