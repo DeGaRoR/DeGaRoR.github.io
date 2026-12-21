@@ -1,7 +1,7 @@
 job: rg-grass130-1
 sha: 7c115e1e2d166d229a1c031fcbe1b1de477c6e1b (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
 
 [b1_gfx]
 start 2026-12-21T05:06:50Z
