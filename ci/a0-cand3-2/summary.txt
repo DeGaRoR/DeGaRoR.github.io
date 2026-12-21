@@ -1,4 +1,4 @@
-a0-cand3-2: line 9/15 in 00:27:31
+a0-cand3-2: line 10/15 in 00:40:40
 a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -37,8 +37,8 @@ L09 GFX              PASS
 L09 ATMO             PASS
 L09 FMIST            PASS
 L09 LIGHT            PASS
-L10 SIMDIVERGE       not run yet
-L10 FRAMECOST        not run yet
+L10 SIMDIVERGE       PASS
+L10 FRAMECOST        FAIL (15)
 L11 GLIDE            not run yet
 L11 TERRAINMATCH     not run yet
 L12 DMGSCAR          not run yet
@@ -59,5 +59,22 @@ L15 TREESHEETS       not run yet
       FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 == L08.log: ===== LINE 8/15 2026-12-21T00:27:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE -> ===== EXIT 0 2026-12-21T00:27:15Z
 == L09.log: ===== LINE 9/15 2026-12-21T00:27:17Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT -> ===== EXIT 0 2026-12-21T00:27:31Z
+== L10.log: ===== LINE 10/15 2026-12-21T00:27:34Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE,FRAMECOST -> ===== EXIT 1 2026-12-21T00:40:40Z
+  FRAMECOST FAIL rows, word for word:
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-counts so far: PASS 31 / FAIL 2 / NO VERDICT 0
+counts so far: PASS 32 / FAIL 3 / NO VERDICT 0
