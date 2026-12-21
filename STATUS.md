@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T03:06:52Z)
+# WORKER-3 status (2026-12-21T04:53:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1049,6 +1049,8 @@ QUEUE PLACES (WORKER-3, 00:37Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 /
   - SCENERYED: the same row 20b red on both, the number only: ours 2710 ms, base 2908 ms (limit 2500 ms).
 [03:06Z] * A0 Assist: a0-cand3-3 STARTED 03:06Z on fcc24a5eb.
 QUEUE PLACES (WORKER-3, 03:06Z): running a0-cand3-3 / 1 cut2-quad-1 / 2 pilot-nine52-wind
+[04:53Z] * A0 Assist: a0-cand3-3: all 15 lines done and pushed (last 04:52Z). Base step on 9e1e85e75 (HEAD checked, meta.txt) running now, from 04:52Z: the red gates of the --jobs=2 lines (SCENERYED, OBSTACLE), then those of the --jobs=1 lines; then DONE.
+QUEUE PLACES (WORKER-3, 04:53Z): running a0-cand3-3 (base step) / 1 cut2-quad-1 / 2 pilot-nine52-wind
 
 ## Running now
 a0-cand3-3
