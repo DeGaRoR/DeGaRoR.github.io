@@ -173,7 +173,7 @@ console.log('\n3. THE LAWS');
     { const K = W.mirrorKeep, M = W.mirror, step = W.mirrorKeepStep, save = { rt: M.rt, mode: M.mode, K: Object.assign({}, K, { dts: K.dts.slice() }) };
       let draws = 0; const R = { autoClear: true, shadowMap: { autoUpdate: true }, getRenderTarget: () => null, setRenderTarget() {}, render() { draws++; } };
       const run = (n, busy) => { K.dts.length = 0; K.tPrev = 0; let fired = 0; for (let i = 0; i < n; i++) { if (busy && i === 2) K.tPrev -= 200; if (step(R, { traverse() {} }, {}, {})) fired++; } return fired; };
-      const fresh = (gapS) => { K.at = 0; K.capT = performance.now() - gapS * 1000; };
+      const fresh = (gapS) => { K.capT = performance.now() - gapS * 1000; K.at = K.capT - 1; };   // (K.at older than the capture: a fresh node process is under 300 s old, so 0 would read as a recent touch)
       let ok = typeof step === 'function' && K && K.after >= 120 && K.after <= 450 && K.quietMs > 0 && K.quietN >= 4, why = [];
       try {
         M.rt = { scissor: { set() {} }, scissorTest: false }; M.mode = 'auto'; K.on = true;
