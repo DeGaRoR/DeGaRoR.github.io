@@ -48,6 +48,8 @@ LINE 23/26 start 23:25:55, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 23 exit 0, 326 s | 1 GATE lines
 LINE 24/26 start 23:31:23, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 LINE 24 exit 1, 935 s | 3 GATE lines
+LINE 25/26 start 23:47:01, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+LINE 25 exit 0, 3017 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -212,7 +214,7 @@ LINE 24 exit 1, 935 s | 3 GATE lines
   TOW              FAIL       line 24: GATE TOW: FAIL (3 GATE lines, one per shard)
         FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
         FAIL PERF     the glider's frame 3.668 ms without the line, 6.103 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
-  RWYTREES         NOT RUN YET (line 25)
+  RWYTREES         PASS       line 25: GATE RWYTREES: PASS
 
 # every red gate (FAIL or NO VERDICT on a0-cand2): our rows | the base 6167a7873 (built as it is, HEAD checked) | the rows NOT word for word on the base
   SLOPE            ours FAIL       | base not run yet
@@ -270,4 +272,4 @@ LINE 24 exit 1, 935 s | 3 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 111 / FAIL 11 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
+SO FAR: PASS 112 / FAIL 11 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0 (the base not run yet)
