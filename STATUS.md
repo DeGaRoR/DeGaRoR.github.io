@@ -1,6 +1,6 @@
-2026-12-21T17:47:39Z
+2026-12-21T18:42:45Z
 RUNNING: nc3-node-base since 15:50Z
-QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, 109 node gates, j3, batch 2 of 5; running) / 2 rg-treerows-2 AMENDED (FRAMECOST on B b280efcf1 + walkrows laptop/gamer on A 31b079d8c) / 3 rg-treerows-3 (A 4f8768111: 12 gates + census probe; old side from rg-treerows-2)
+QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, 109 node gates, j3, batch 2 of 5; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,9 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 81; every result is on its claude/ci-results-<id> branch)
-a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
-a0-whole-1 (62e4382a6): DONE 06:xxZ, 35 PASS, 4 FAIL (FRAMECOST 16 exp, ROUNDTRIP 5 exp, BOOTLIFT 1 = reds-full, CABINFAR 2 NOT exp)
+(last 36 of 83; every result is on its claude/ci-results-<id> branch)
 engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
 engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
 a0-c8-1 (w 62e4382a6, c 02da6b561): DONE 09:4xZ, C8 craft sums ON=OFF at 48 frames; 960: cub 50/46 (w) 49/46 (c)
@@ -53,3 +51,5 @@ a0-cand5-4 DONE 2026-12-21T12:04Z 6a4ad4518 (1f6d12a7f: 4 PASS / 2 FAIL ROLLANIM
 ws405-3 DONE 2026-12-21T14:18Z (93f6b3262: 4 PASS; CLOUDSOFT page ran)
 a0-rollanim-1 DONE 2026-12-21T14:43Z bc76b27a6 (ROLLANIM x6: ours P/F/P, base F/P/P; each FAIL 64.1 vs 64)
 a0-cand7-2 DONE 2026-12-21T15:50Z (28eb53644 CLOUDSOFT PASS 1348 s, pages ran)
+rg-treerows-2 DROPPED by owner before start, 18:42Z (nothing ran)
+rg-treerows-3 DROPPED by owner before start, 18:42Z (nothing ran)
