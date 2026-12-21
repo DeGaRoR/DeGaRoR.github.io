@@ -18,6 +18,8 @@ LINE 08/15 start 03:26:23, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 08 exit 0, 503 s | 8 GATE lines
 LINE 09/15 start 03:34:49, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,PILOT,ENGCONFIG
 LINE 09 exit 1, 660 s | 5 GATE lines
+LINE 10/15 start 03:45:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,GLLOSS,LAZY
+LINE 10 exit 1, 101 s | 3 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -67,9 +69,10 @@ LINE 09 exit 1, 660 s | 5 GATE lines
         FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
         FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
-  NIGHTEXPOSURE    NOT RUN YET (line 10)
-  GLLOSS           NOT RUN YET (line 10)
-  LAZY             NOT RUN YET (line 10)
+  NIGHTEXPOSURE    PASS       line 10: GATE NIGHTEXPOSURE: PASS
+  GLLOSS           PASS       line 10: GATE GLLOSS: PASS
+  LAZY             FAIL       line 10: GATE LAZY: FAIL (1)
+        FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
   LOAD             NOT RUN YET (line 11)
   CONTACT          NOT RUN YET (line 11)
   NOCONES          NOT RUN YET (line 12)
@@ -88,8 +91,10 @@ LINE 09 exit 1, 660 s | 5 GATE lines
         ours FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
         ours FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         ours FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  LAZY             ours FAIL       | base not run yet
+        ours FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 36 / FAIL 2 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0 (the base not run yet)
+SO FAR: PASS 38 / FAIL 3 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0 (the base not run yet)
