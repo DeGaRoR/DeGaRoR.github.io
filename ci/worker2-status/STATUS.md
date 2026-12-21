@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 23:12Z
+# WORKER-2 status, 2026-12-21 23:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -589,10 +589,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-cand7-rt (Perf Lead) queued: ROUNDTRIP,INSTANT on cand7 28eb53644 (--jobs=2 as asked; killed gates rerun alone); after pl-bootbar-g1's ROUNDTRIP rerun, before pl-lite-g1
 - reds-beta-1 DONE (A0 Assist): BETA, COMMITHYGIENE, PLANEFICHE all PASS on e1b5c2a5b (HEAD checked)
 - pl-bootbar-g1 reruns pushed: ROUNDTRIP alone FAIL (5), no kills, rows word for word as a0-planeload-1's ROUNDTRIP alone; pl-cand7-rt running since 23:12
+- pl-ws458-g1 (Perf Lead, WS-458) queued after pl-lite-g1 on d0a7c21d2; its mutant's source commit 08d542c6f is NOT on origin yet (checked again when the step runs; else ENV:08d542c6f)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | pl-lite-g1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
