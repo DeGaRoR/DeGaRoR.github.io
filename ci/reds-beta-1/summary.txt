@@ -1,0 +1,9 @@
+DONE  PASS 3 / FAIL 0 / NO VERDICT 0
+reds-beta-1 (* A0 Assist): ref e1b5c2a5b7421cdbeb5a88c69cbfeddc9585219c (claude/reds-beta-bake); one line from flyDiy/
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 BETA           PASS
+L01 COMMITHYGIENE  PASS
+L01 PLANEFICHE     PASS
+
+== L01.log: ===== LINE 1/1 2026-12-21T22:52:22Z: node tools/run_gates_long.js --no-build --only=BETA,COMMITHYGIENE,PLANEFICHE --jobs=1 --verbose -> ===== EXIT 0 2026-12-21T22:57:40Z

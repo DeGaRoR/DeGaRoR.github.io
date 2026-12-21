@@ -1,0 +1,7 @@
+job: reds-beta-1 (* A0 Assist, for * A0 REDS): claude/reds-beta-bake = master 6167a7873 + 1 commit re-baking thumbs, heroes and fiches (no code)
+ref: e1b5c2a5b7421cdbeb5a88c69cbfeddc9585219c in /workspace/wt; clean checkout, built as committed, no build, nothing committed
+cmd from flyDiy (lines.txt), capped at 4 h outside; log L01.log; tools/run_gates_long.js made in the tree (timeout 1800_000 -> 10800_000), never committed
+start: 2026-12-21T22:52:21Z
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD e1b5c2a5b7421cdbeb5a88c69cbfeddc9585219c, checked (/workspace/wt)
+end: 2026-12-21T22:57:40Z

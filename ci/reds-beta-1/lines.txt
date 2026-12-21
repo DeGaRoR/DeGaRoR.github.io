@@ -1,0 +1,1 @@
+node tools/run_gates_long.js --no-build --only=BETA,COMMITHYGIENE,PLANEFICHE --jobs=1 --verbose
