@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 17:39Z
+# WORKER-2 status, 2026-12-21 18:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **nc3-derived-base**, started 16:27Z: nc3-derived-base: NO VERDICT (cut) so far - stopped by me at 16:26 UTC after five OOM kills with --jobs=3 (6/18 shards done, no GATE line); rerunning with --jobs=2
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -558,6 +557,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - nc3-derived-base (Livery) started on fcc24a5eb: build.js in the tree, then DERIVED --jobs=3
 - nc3-derived-base: jobs=3 run cut by 5 OOM kills (16:26); rerun with --jobs=2, partials pushed
 - reds-beta-1 (A0 Assist) queued after nc3-derived-base; its ref e1b5c2a5b is not on origin yet (no branch claude/reds-beta-bake), the waiter starts it once it is
+- nc3-derived-base FAIL (82db61112): DERIVED 17 shards PASS, shard 17/18 FAIL: list:106 Spitfire (WIP), s1X -> 0 objects DIFFER 3 (AEROSKIN_SURF on 0 / off 1); no OOM kills in the jobs=2 run
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -566,6 +566,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| nc3-derived-base | 18:08 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; nc3-derived-base (Livery, NEW-CARDS-3 base): ref fcc24a5eba02551db751006e5fe9c8779f066276, built in the tree (not committed); from the repo root; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 DERIVED        PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL |
 | pl-geom-4 | 14:14 | end | DONE  pl-geom-4: both runs (DONE = each exit 0, geom_stand.json made, no FAILED line); whole console logs console_mem0.log / console_mem1.log; GL says {"texture":1452630968,"target":300024936,"buffer":867284058} / walked 32255 buffers 983.1 MB, of geometries drawn just now 384.6 MB, on the card 513.5 MB; 7743 meshes, 3193 geometries on the card; errors ["EXC TypeError: Cannot read properties of undefined (reading 'map')\n    at joinBc7 (http://localhost:39479/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:214:14)\n    at http://localhost:39479/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:451:111"];  |
 | pl-geom-3 | 13:49 | end | DONE  pl-geom-3: ===== EXIT 0 2026-12-21T13:49:47Z; geom_stand.json: /tmp/claude-0/s/227682572163/scratchpad/out-pl-geom-3/geom/geom_stand.json (81253 bytes); DONE = exit 0, geom_stand.json made and no FAILED line; the whole console log is console.log; GL says {"texture":890916620,"target":300024936,"buffer":644606002} / walked 30689 buffers 1111.5 MB, of geometries drawn just now 442.0 MB, on the card 644.5 MB; 7694 meshes, 2894 geometries on the card; ONE VALUE - owner / attribute: MB, distinct constants (the commonest: count), materials, materials seeing more than one |
 | pl-geom-2 | 13:38 | end | DONE  pl-geom-2: ===== EXIT 0 2026-12-21T13:38:54Z; geom_stand.json: /tmp/claude-0/s/227682572163/scratchpad/out-pl-geom-2/geom/geom_stand.json (79084 bytes); DONE = exit 0, geom_stand.json made and no FAILED line; the whole console log is console.log; GL says {"texture":853866376,"target":300024936,"buffer":641598338} / walked 30769 buffers 1118.1 MB, of geometries drawn just now 443.4 MB; 7718 meshes, 2905 geometries on the card; ONE VALUE - owner / attribute: MB, distinct constants (the commonest: count), materials, materials seeing more than one |
