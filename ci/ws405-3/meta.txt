@@ -1,0 +1,12 @@
+job: ws405-3
+sha: 93f6b3262a20c79dfddaeeafc2a6fc5534236473 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[s0_build]
+start 2026-12-21T13:35:45Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T13:35:48Z rc=0
+
+[build]
+build: build c98ea4a7324c, build exit 0; not committed.
