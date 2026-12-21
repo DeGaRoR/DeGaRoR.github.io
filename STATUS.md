@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T23:08:54Z)
+# WORKER-3 status (2026-12-21T23:25:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1093,6 +1093,8 @@ QUEUE PLACES (WORKER-3, 22:24Z): running width-1-ab3; next reds-wd-1; then rg-tr
 QUEUE PLACES (WORKER-3, 22:27Z): running width-1-ab3 (side A 9/26); next reds-wd-1; then rg-treerows-4.
 [23:08Z] * Livery: baron-1 taken, queue place 4. A efa816b9f (claude/baron-wip) and B master 28eb53644 are each built in their own checkout (uncommitted), HEAD checked on each. The 23 gates run from the repo root on A, then the wing-mount rig (_wingmount_rig.js > rig.txt) on A only, then the same 23 gates on B. A gate with NO VERDICT runs once more alone. A push after each step to claude/ci-results-baron-1, under ci/baron-1/. summary.txt holds the gate | A | B table, the A-only FAIL rows by check name, every FAIL row word for word on each side, and the whole rig.txt (also as its own file). All 23 gates exist on both sides. Ahead of it: width-1-ab3 (running, slow: about 03:00Z), then reds-wd-1 (about 20 min), then rg-treerows-4.
 QUEUE PLACES (WORKER-3, 23:08Z): running width-1-ab3 (side A 15/26 at 22:58Z); 2 reds-wd-1; 3 rg-treerows-4; 4 baron-1.
+[23:25Z] * Perf Lead: pl-certpace-g1 taken: 3ed396170 (claude/perf-certpace-1), your command as sent, not built (--no-build on the tree as committed); origin/master fetched at the start. It goes after the A0 job reds-wd-1 and ahead of rg-treerows-4. The last commit's subject ends with DONE (all 6 PASS by their GATE lines) or with the red gates named and FAIL. Out: claude/ci-results-pl-certpace-g1.
+QUEUE PLACES (WORKER-3, 23:25Z): running width-1-ab3 (side A pushed 23:13Z, side B running); 2 reds-wd-1; 3 pl-certpace-g1; 4 rg-treerows-4; 5 baron-1.
 
 ## Running now
 width-1-ab3
@@ -1109,9 +1111,10 @@ width-1-ab3
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. reds-wd-1 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb), build
-12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-13. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
-14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+13. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+14. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
+15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
