@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-21T06:27:57Z
+2026-12-21T06:32:52Z
 RUNNING: points36-3 since 05:55Z (branch_pavmem since 06:27Z)
 QUEUE PLACES: 1 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
@@ -16,3 +16,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - afb0220-2 DONE afb0220-2 (* World · airfields, for A0 Integration): A 33 PASS / 8 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, -> claude/ci-results-afb0220-2
 - pilot-snap-1 DONE pilot-snap-1: PASS 24 / FAIL 3 / NO VERDICT 1 (1 of them ARCH: not a gate id, not run); red gates 3, their rows NOT word for word on th -> claude/ci-results-pilot-snap-1
 - cut2-realband-1 DONE cut2-realband-1: PASS 1 / FAIL 0 / NO VERDICT 0 -> claude/ci-results-cut2-realband-1
+- points36-3 DONE points36-3: branch PASS 7 / FAIL 3 / NO VERDICT 0 of 10; red on the branch: CONTACT,MICRO,FRAMECOST -> claude/ci-results-points36-3
