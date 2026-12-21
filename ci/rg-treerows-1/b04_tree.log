@@ -1,0 +1,12 @@
+ea1845e3d12a1e016c89d8286ffa636f4ea1b24f
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+
+──────── summary ────────
+TREE      PASS     5.4 s
+total              5.4 s
+wall               5.4 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0

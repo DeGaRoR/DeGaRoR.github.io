@@ -89,6 +89,24 @@ wall               9.0 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ b04_tree ################
+start 2026-12-21T07:28:11Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=TREE --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T07:28:16Z rc=0
+
+ea1845e3d12a1e016c89d8286ffa636f4ea1b24f
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+
+──────── summary ────────
+TREE      PASS     5.4 s
+total              5.4 s
+wall               5.4 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
+
 ################ s0_build ################
 start 2026-12-21T07:21:20Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30

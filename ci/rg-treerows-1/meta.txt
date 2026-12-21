@@ -1,7 +1,7 @@
 job: rg-treerows-1
 sha: ea1845e3d12a1e016c89d8286ffa636f4ea1b24f (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 
 [b01_treewalk]
 start 2026-12-21T07:21:25Z
@@ -17,6 +17,11 @@ end 2026-12-21T07:27:57Z rc=0
 start 2026-12-21T07:27:59Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=TREES --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-21T07:28:08Z rc=0
+
+[b04_tree]
+start 2026-12-21T07:28:11Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=TREE --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T07:28:16Z rc=0
 
 [s0_build]
 start 2026-12-21T07:21:20Z
