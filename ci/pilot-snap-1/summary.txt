@@ -1,4 +1,4 @@
-RUNNING pilot-snap-1: lines done 1 of 2; PASS 0 / FAIL 0 / NO VERDICT 1 so far (1 of them ARCH: not a gate id, not run)
+RUNNING pilot-snap-1: lines done 2 of 2; PASS 24 / FAIL 3 / NO VERDICT 1 so far (1 of them ARCH: not a gate id, not run)
 
 pilot-snap-1 — WORKER-4, for * A0 Assist (for REDS: the missing-pilot fix). Ref 9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d (claude/pilot-snap), built: no build. The job's one command, run from flyDiy/, with ARCH taken out of --only: ARCH is not a gate id in run_gates.js at 9ee53b3aa nor at fcc24a5eb (run_gates exits 2 and runs nothing on an unknown id); ARCH = NO VERDICT (not a gate id, not run); the nearest id, ARCHETYPES, was not asked for and not run. The red gates once more on the base fcc24a5eb (a0-cand3, built, HEAD checked) at the end.
 NOTE: ARCH is not a gate id in run_gates.js at 9ee53b3aa (nor at fcc24a5eb); with it, --only makes run_gates exit 2 and run nothing ('run_gates: unknown gate id(s) in --only'), so it is taken out: ARCH = NO VERDICT (not a gate id, not run). The nearest id is ARCHETYPES, not asked for, not run.
@@ -8,7 +8,49 @@ One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL ro
 line 1 (exit 0): test "$(git rev-parse HEAD)" = "9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
   (HEAD check) HEAD checked
 
-line 2: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CREWSEATS,CREWLOAD,CREWSYM,PILOTS,NODUMMY,SEATS,SAVE,DASH,PANEL,TANKMOUNT,WATERTANK,STARTER,SK
-lines done: 1 of 2; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+line 2 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CREWSEATS,CREWLOAD,CREWSYM,PILOTS,NODUMMY,SEATS,SAVE,DASH,PANEL,TANKMOUNT,WATERTANK,STARTER,SKINMAT,JOINPARITY,ENGCONFIG,DESIGNCHECK,P
+  CREWSEATS            GATE CREWSEATS: PASS
+  CREWLOAD             GATE CREWLOAD: PASS
+  CREWSYM              GATE CREWSYM: PASS
+  PILOTS               GATE PILOTS: PASS
+  NODUMMY              GATE NODUMMY: PASS
+  SEATS                GATE SEATS: PASS
+  SAVE                 GATE SAVE: PASS
+  DASH                 GATE DASH: PASS
+  PANEL                GATE PANEL: PASS
+  TANKMOUNT            GATE TANKMOUNT: PASS
+  WATERTANK            GATE WATERTANK: PASS
+  STARTER              GATE STARTER: PASS
+  SKINMAT              GATE SKINMAT: PASS
+  JOINPARITY           GATE JOINPARITY: 3 FAIL
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  ENGCONFIG            GATE ENGCONFIG: FAIL
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  DESIGNCHECK          GATE DESIGNCHECK: FAIL
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  PARTS                GATE PARTS: PASS
+  PROCURE              GATE PROCURE: PASS
+  TECH                 GATE TECH: PASS
+  SUBSTEP              GATE SUBSTEP: PASS
+  FLOATKIT             GATE FLOATKIT: PASS
+  FRAMES               GATE FRAMES: PASS
+  GPSFACE              GATE GPSFACE: PASS
+  INSTANTREL           GATE INSTANTREL: PASS | GATE INSTANTREL: PASS | GATE INSTANTREL: PASS
+  SIMWORKER            GATE SIMWORKER: PASS
+  BUILT                GATE BUILT: PASS
+  COMMITHYGIENE        GATE COMMITHYGIENE: PASS
+
+lines done: 2 of 2; gates so far: PASS 24 / FAIL 3 / NO VERDICT 0
 
 THE RED GATES ON THE BASE fcc24a5eb (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
+  JOINPARITY: ours GATE JOINPARITY: 3 FAIL; base: not run yet
+  ENGCONFIG: ours GATE ENGCONFIG: FAIL; base: not run yet
+  DESIGNCHECK: ours GATE DESIGNCHECK: FAIL; base: not run yet
