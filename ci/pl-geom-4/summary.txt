@@ -1,7 +1,14 @@
-pl-geom-4: run mem=0 in 14:02:41
+DONE  pl-geom-4: both runs (DONE = each exit 0, geom_stand.json made, no FAILED line); whole console logs console_mem0.log / console_mem1.log
+
 == mem=0: DONE (===== EXIT 0 2026-12-21T14:02:41Z); geom_stand.json: 81280 bytes
 GL says {"texture":1452630968,"target":300024936,"buffer":867284058} | walked 32255 buffers 983.1 MB, of geometries drawn just now 384.6 MB, on the card 513.5 MB; 7743 meshes, 3193 geometries on the card
   outer ring rows:
        54.6 MB, drawn   42.8 card   54.6 x64 terrain / island ground / outer ring | index:gone1 22.6, position:gone3 12.0, normal:gone3 12.0, uv:gone2 8.0
 errors ["EXC TypeError: Cannot read properties of undefined (reading 'map')\n    at joinBc7 (http://localhost:39479/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:214:14)\n    at http://localhost:39479/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:451:111"]
+
+== mem=1: DONE (===== EXIT 0 2026-12-21T14:14:38Z); geom_stand.json: 81257 bytes
+GL says {"texture":855614028,"target":300024936,"buffer":641329816} | walked 30740 buffers 1118.1 MB, of geometries drawn just now 443.3 MB, on the card 645.0 MB; 7711 meshes, 2901 geometries on the card
+  outer ring rows:
+      179.3 MB, drawn   98.7 card  179.3 x64 terrain / island ground / outer ring | index:gone1 147.3, position:gone3 12.0, normal:gone3 12.0, uv:gone2 8.0
+errors []
 

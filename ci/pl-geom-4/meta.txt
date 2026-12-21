@@ -4,3 +4,5 @@ runs from flyDiy, one after the other, each capped at 6000 s outside; logs conso
 start: 2026-12-21T13:51:00Z
 HEAD 3d77ade31f5d28ee10944c9d837b38c305cb8fce, checked (/workspace/wt)
 cmd 0: node tools/perf/geom_list.js --soft --q 'gfx=retro&vram=3&mem=0' --size 640x360 --cap 7200 --boot 2400 --out ../ci/pl-geom-4/mem0
+cmd 1: node tools/perf/geom_list.js --soft --q 'gfx=retro&vram=3&mem=1' --size 640x360 --cap 7200 --boot 2400 --out ../ci/pl-geom-4/mem1
+end: 2026-12-21T14:14:38Z
