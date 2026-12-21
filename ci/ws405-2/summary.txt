@@ -1,8 +1,9 @@
-job ws405-2 @ bb3568baec3ae4b92842560e679f4187c306f4b8 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job ws405-2 @ bb3568baec3ae4b92842560e679f4187c306f4b8 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-ws405-2 PARTIAL (pushed after each part; replaces ws405-1, which never ran). ref claude/ws405-cloud-plane-w2 = bb3568baec3ae4b92842560e679f4187c306f4b8, built here first in its own checkout (not committed). cmd as given: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=CLOUD,CLOUDSOFT,ASSETS (with --jobs=1 a gate is cut at 1800 s: NO VERDICT). A gate killed for memory or with no GATE line runs once more alone. Any red gate: the same gate on master 6167a7873 (the parent of the branch's first commit 0b53437ac), built here in its own checkout too, not committed.
+ws405-2 DONE: 3 PASS (CLOUD, CLOUDSOFT, ASSETS) / 0 FAIL / 0 NO VERDICT on bb3568bae (built here, build 58a55afd86f5, not committed). No red, so nothing ran on master 6167a7873.
+cmd as given: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=CLOUD,CLOUDSOFT,ASSETS (04:22:59Z -> 04:56:00Z; CLOUD 894.7 s, CLOUDSOFT 1063.5 s, ASSETS 22.2 s, each under the 1800 s cut). HEAD printed first in each log: bb3568baec3ae4b92842560e679f4187c306f4b8. Replaces ws405-1 (0b53437ac), which never ran.
 build: build 58a55afd86f5, build exit 0; not committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T04:22:54Z | end 2026-12-21T04:22:57Z rc=0
