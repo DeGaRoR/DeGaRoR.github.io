@@ -27,9 +27,9 @@ DONE a0-cand4-2: PASS 10 / FAIL 2 / NO VERDICT 0
 
 # every red gate of a0-cand4-2 against the same gate on the base fcc24a5eb, from the claude/ci-results-a0-cand3-* branches (claude/ci-results-a0-cand3-1, claude/ci-results-a0-cand3-2, claude/ci-results-a0-cand3-3, claude/ci-results-a0-cand3-4, claude/ci-results-a0-cand3-5), each log that holds the gate's section with a GATE line
   MUDLADDER: ours FAIL, 1 FAIL rows
-    the base fcc24a5eb: NO LOG of MUDLADDER in any claude/ci-results-a0-cand3-* branch so far (its list not run yet or still running)
-      ours (no base to compare) FAIL a weather dirt strip on a mud rung throws mud
+    base log claude/ci-results-a0-cand3-1 ci/a0-cand3-1/L07.log (bf0560b8b): GATE MUDLADDER: PASS
+      NOT word for word on the base: FAIL a weather dirt strip on a mud rung throws mud
   SCENERYED: ours FAIL, 1 FAIL rows
-    base log claude/ci-results-a0-cand3-3 ci/a0-cand3-3/L6.log (7749d20ce): GATE SCENERYED: FAIL (1)
+    base log claude/ci-results-a0-cand3-3 ci/a0-cand3-3/L6.log (c30f0ae49): GATE SCENERYED: FAIL (1)
       NOT word for word on the base: ! 20b ...and with Metlakatla put back under 2500 ms (3208 ms, 442 plots; 3.95 s before G3081 on the flight world)
       only on the base: ! 20b ...and with Metlakatla put back under 2500 ms (2655 ms, 442 plots; 3.95 s before G3081 on the flight world)
