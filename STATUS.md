@@ -1,6 +1,6 @@
-2026-12-21T06:19:36Z
-RUNNING: rg-treewalk-2 since 06:18Z
-QUEUE PLACES: 1 rg-treewalk-2 (b280efcf1, base fcc24a5eb; running) / 2 rg-treerows-1 (ea1845e3d, base b280efcf1)
+2026-12-21T07:22:17Z
+RUNNING: rg-treerows-1 since 07:21Z
+QUEUE PLACES: 1 rg-treerows-1 (ea1845e3d, base b280efcf1; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 74; every result is on its claude/ci-results-<id> branch)
-rg-same-b DONE 02:47Z (3f7b643ee): exit 0, 16 SAME + 16 TIME; SAME lines = rg-same-a's word for word
+(last 36 of 75; every result is on its claude/ci-results-<id> branch)
 rg-farplan DONE 02:57Z (f9bb7b71b): ROCKMAP, ROCKDARK, COVER, LAWN, COVERBLOCKS, COMMITHYGIENE all PASS
 rg-veg-3 (35a0af177): DONE 03:2xZ, 12 PASS, 3 FAIL (GFX 4, COVER 1, FRAMECOST 18: 2 only here = rollout updateMatrixWorld)
 rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, same 21d row)
@@ -53,3 +52,4 @@ points36-2 DONE 04:23Z: 5 PASS / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST)
 ws405-2 DONE 04:56Z: 3 PASS (CLOUD, CLOUDSOFT, ASSETS) -> claude/ci-results-ws405-2
 rg-grasslog-1 DONE 05:06Z: 78591a99d COVER/GREENGRASS/LAWN/COMMITHYGIENE PASS, COVERGROW FAIL (2); parent COVER FAIL (1, GRASS-GAPS only) -> claude/ci-results-rg-grasslog-1
 rg-grass130-1 DONE 2026-12-21T06:18Z 0e39bbf0f (7c115e1e2: 5 PASS / 4 FAIL COVER 1, COVERGROW 2, COVERBLOCKS 1, FRAMECOST 16; base 088dd1e3b: COVER PASS, others same reds)
+rg-treewalk-2 DONE 2026-12-21T07:21Z c8efa81c1 (b280efcf1: 11 PASS / 2 FAIL SCENERYED 1, FRAMECOST 15; base fcc24a5eb: same reds)
