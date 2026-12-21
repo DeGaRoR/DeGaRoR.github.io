@@ -1,0 +1,11 @@
+job: rg-rockhit-4 (* World - rocks & ground, WS-279): is rg-rockhit-3's HITBOX red real or noise?
+A: a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2) in /workspace/wt; B: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (cand7) in /workspace/wtfix
+rg-rockhit-3's builds were not kept (both trees were used by later jobs), so each is rebuilt once here with node flyDiy/tools/build.js (not committed)
+cmd (from flyDiy, each capped at 1 h outside): node tools/run_gates.js --no-build --jobs=1 --verbose --only=HITBOX; order A1 B1 A2 B2 A3 B3, one at a time, nothing else on the worker (both lanes locked)
+start: 2026-12-21T21:48:29Z
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD a49928e2d6d6c86805ce68780d3c9a0407886b1e, checked (/workspace/wt)
+build A: ===== EXIT 0 2026-12-21T21:48:32Z
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (/workspace/wtfix)
+build B: ===== EXIT 0 2026-12-21T21:48:35Z
