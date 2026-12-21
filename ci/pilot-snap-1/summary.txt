@@ -51,6 +51,40 @@ line 2 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
 lines done: 2 of 2; gates so far: PASS 24 / FAIL 3 / NO VERDICT 0
 
 THE RED GATES ON THE BASE fcc24a5eb (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
-  JOINPARITY: ours GATE JOINPARITY: 3 FAIL; base: not run yet
-  ENGCONFIG: ours GATE ENGCONFIG: FAIL; base: not run yet
-  DESIGNCHECK: ours GATE DESIGNCHECK: FAIL; base: not run yet
+  JOINPARITY: ours GATE JOINPARITY: 3 FAIL; base GATE JOINPARITY: 3 FAIL
+    our rows:
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    the base's rows:
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    NOT word for word on the base (1):
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  ENGCONFIG: ours GATE ENGCONFIG: FAIL; base GATE ENGCONFIG: FAIL
+    our rows:
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    the base's rows:
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    NOT word for word on the base (0):
+      (none)
+  DESIGNCHECK: ours GATE DESIGNCHECK: FAIL; base GATE DESIGNCHECK: FAIL
+    our rows:
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    the base's rows:
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    NOT word for word on the base (0):
+      (none)

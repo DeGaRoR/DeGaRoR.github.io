@@ -9,3 +9,6 @@ light lane closed for the whole job; nothing beside it
 red gates = a gate whose final verdict is FAIL (a NO VERDICT is neither PASS nor FAIL); they run once more on the base fcc24a5eba02551db751006e5fe9c8779f066276 (a0-cand3) at the end
 HEAD 9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d, checked (2026-12-21T05:11:00Z)
 run_gates_long.js made in the checkout before line 2 (2026-12-21T05:11:06Z)
+base: HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (right); built as it is, no build
+base: run_gates_long.js made there (never committed)
+base: red gates JOINPARITY,ENGCONFIG,DESIGNCHECK; with --jobs=2: JOINPARITY,ENGCONFIG,DESIGNCHECK; alone (--jobs=1, as the list ran them): none
