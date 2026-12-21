@@ -1,0 +1,44 @@
+a0-cand4-1: the run in (04:32:02); base rows next
+a0-cand4-1 (A0 Assist, first update candidate): ref a12b14851740ec0fc1ce298be76e1dea208b65ff (claude/a0-cand4, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=12 gates, from flyDiy/
+verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1
+
+FRAMECOST          FAIL (17)
+ROUNDTRIP          FAIL (5)
+PROGRAMS           PASS
+GFX                PASS
+GFXLOOK            PASS
+GLLOSS             PASS
+HWCOV              PASS
+PHONEFX            PASS
+SCENEDETAIL        PASS
+CITYHOST           PASS
+UISMOKE-PHONE      PASS
+UISMOKE-PHONEFLY   PASS
+
+red rows against the base fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3): each FAIL row marked "same on base" (word for word in that gate's log on the base) or "NOT on base":
+-- FRAMECOST: ours FAIL (17); base fcc24a5eb FAIL (15) (base/cand3-2_L10.log)
+   same on base | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   same on base | FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   same on base | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   same on base | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+   same on base | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+   same on base | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+   same on base | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+   NOT on base  | FAIL cessna stand/cb.onBeforeRender rose 4 -> 11 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   NOT on base  | FAIL cessna taxi/cb.onBeforeRender rose 4 -> 11 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   same on base | FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   same on base | FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   same on base | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   same on base | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+   same on base | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+   same on base | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+   same on base | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+   same on base | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+-- ROUNDTRIP: ours FAIL (5); base fcc24a5eb not run yet
+   NOT on base  | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   NOT on base  | FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+   NOT on base  | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   NOT on base  | FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+   NOT on base  | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+base logs: base/cand3-2_L10.log (FRAMECOST), base/cand3-2_L09.log (GFX), base/cand3-4_line05.log (UISMOKE-PHONE), all on fcc24a5eb; any other red gate ran once on fcc24a5eb here: base/run_base.log

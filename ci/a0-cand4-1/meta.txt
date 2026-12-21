@@ -1,0 +1,9 @@
+job: a0-cand4-1 (A0 Assist; first update candidate)
+ref: a12b14851740ec0fc1ce298be76e1dea208b65ff (claude/a0-cand4, built: --no-build) in /workspace/wt
+cmd (from flyDiy, capped at 4 h): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMECOST,ROUNDTRIP,PROGRAMS,GFX,GFXLOOK,GLLOSS,HWCOV,PHONEFX,SCENEDETAIL,CITYHOST,UISMOKE-PHONE,UISMOKE-PHONEFLY
+tools/run_gates_long.js: made in the worktree as for a0-cand2/3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (never committed)
+base for the red rows: fcc24a5eba02551db751006e5fe9c8779f066276; logs on it kept in base/: cand3-2_L10.log, cand3-2_L09.log (claude/ci-results-a0-cand3-2 fc3662786, this worker), cand3-4_line05.log (claude/ci-results-a0-cand3-4 25f110469); a red gate with no log on it there runs once here on fcc24a5eba02551db751006e5fe9c8779f066276 in /workspace/wtfix (base/run_base.log)
+start: 2026-12-21T04:12:11Z
+HEAD a12b14851740ec0fc1ce298be76e1dea208b65ff, checked (/workspace/wt)
+base logs re-copied 2026-12-21T04:12:43Z: the runner's first copy took the wrong fetch (the job's ref, not the result branches), so the files were empty; now from claude/ci-results-a0-cand3-2 fc3662786 and claude/ci-results-a0-cand3-4 25f110469
+memory kills during the run: 0
