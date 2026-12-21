@@ -167,6 +167,20 @@ console.log('\n3. THE LAWS');
     // there - the reflection changed source at every cloud's edge, a hard line across the water
     verdict(/if \(opts\.sky(?: && \(!RG \|\| MIR\.ringSky\))?\) \{/.test(mp) && /MIR\.skyScene\.add\(sky\);/.test(mp) && /sky\.position\.copy\(mc\.position\);/.test(mp) && /skyPar\.add\(sky\);/.test(mp), 'the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)');
     verdict(/sky: WF\.skyDome/.test(src('src/viewer/app.js')), "app.js hands the world's sky dome to the capture");
+    // WS-395 (the user's log 3kqf, 19 Dec: 10.5 s at the first capture after a shadows change): ANGLE makes a program's executables per
+    // target KIND at its first draw there, so the capture's targets get their first draws under the screens - targets made by the
+    // capture's own function (the same kind, always), drawn after the frame's warm draw on the settings screen and at first light
+    { const mt = w.slice(w.indexOf('function mirrorTarget('), w.indexOf('function warmTargets(')), wt = w.slice(w.indexOf('function warmTargets('), w.indexOf('function mirrorRender(')), a = src('src/viewer/app.js');
+      const mw = a.slice(a.indexOf('function mirrorWarmDraw('), a.indexOf('function worldWarmDraw('));
+      verdict(/new THREE\.WebGLRenderTarget\(w, h, \{/.test(mt) && (w.match(/new THREE\.WebGLRenderTarget\(w, h, \{ type: THREE\.HalfFloatType/g) || []).length === 1 && /MIR\.rt = mirrorTarget\(THREE, renderer, w, h, smp\);/.test(mp),
+        'WS-395: the capture\'s target is made in one function (mirrorTarget), and the capture uses it');
+      verdict(/if \(MIR\.mode === 'off'\) return \[\];/.test(wt) && /mirrorTarget\(THREE, renderer, 4, 4, s\)/.test(wt) && /MIR\.ringSamples/.test(wt) && /, 2\]/.test(wt) && /mirrorOff, warmTargets,/.test(w),
+        'WS-395: warmTargets makes 4x4 targets of the capture\'s kinds (the ring\'s samples and a lake\'s 2), none while the reflection is off');
+      verdict(/WATER\.warmTargets\(THREE, renderer\)/.test(mw) && /warmDrawSliced\(scene, t, label, null, null, \{ noFrustum: true \}\)/.test(mw) && /depthTexture\.dispose\(\); t\.dispose\(\)/.test(mw) && /!\(wopt && wopt\.noFrustum\) && o\.frustumCulled/.test(a),
+        'WS-395: mirrorWarmDraw draws every program once into them, without the eye\'s frustum, and frees them');
+      verdict(/warmDrawSliced\(sc, aa && aa\.target \? aa\.target\(\) : null, 'first light'\)\)\n\s*\.then\(\(\) => garage \? null : mirrorWarmDraw\('first light'\)\)/.test(a)
+        && /worldWarmDraw\(\)\)\.then\(shadowWarm\)\.then\(\(\) => mirrorWarmDraw\('first light'\)\)/.test(a) && /return shadowWarm\(\)\.then\(\(\) => mirrorWarmDraw\('first light'\)\)/.test(a),
+        'WS-395: the settings screen and both first lights (boot, roll-out) draw the reflection\'s targets after the frame\'s'); }
     // AND IT IS VISIBLE WHILE IT IS DRAWN (G460.11.8): the dome is in opts.hide (it must be out of the SCENE
     // draw, where it rides the main camera) and the hide loop runs FIRST - so for six landings the sky pass
     // rendered an invisible dome, the capture's clear sky stayed alpha 0 and the water read the probe there:
