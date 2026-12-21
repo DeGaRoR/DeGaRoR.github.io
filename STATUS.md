@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T04:53:07Z)
+# WORKER-3 status (2026-12-21T05:48:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1051,9 +1051,11 @@ QUEUE PLACES (WORKER-3, 00:37Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 /
 QUEUE PLACES (WORKER-3, 03:06Z): running a0-cand3-3 / 1 cut2-quad-1 / 2 pilot-nine52-wind
 [04:53Z] * A0 Assist: a0-cand3-3: all 15 lines done and pushed (last 04:52Z). Base step on 9e1e85e75 (HEAD checked, meta.txt) running now, from 04:52Z: the red gates of the --jobs=2 lines (SCENERYED, OBSTACLE), then those of the --jobs=1 lines; then DONE.
 QUEUE PLACES (WORKER-3, 04:53Z): running a0-cand3-3 (base step) / 1 cut2-quad-1 / 2 pilot-nine52-wind
+[05:48Z] * A0 Assist: a0-cand3-3 DONE 05:48Z (claude/ci-results-a0-cand3-3): PASS 36 / FAIL 5 / NO VERDICT 0 (41 gates on fcc24a5eb). The 5 red gates ran once on the base 9e1e85e75 (HEAD checked). 4 are red on the base with every row of ours on it word for word: OBSTACLE, ROUNDTRIP (5), SIMWORKER-EDGES (2), DMGDETERMINISM. Not on the base: SCENERYED, red here, PASS on the base: ours "! 20b ...and with Metlakatla put back under 2500 ms (2655 ms, 442 plots; 3.95 s before G3081 on the flight world)". Note: the same row 20b was red ON 9e1e85e75 itself in a0-cand2-3 (2710 ms), so it is a timing row near its 2500 ms bar on this machine, not a change between the two.
+QUEUE PLACES (WORKER-3, 05:48Z): running cut2-quad-1 / 1 pilot-nine52-wind
 
 ## Running now
-a0-cand3-3
+cut2-quad-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1066,9 +1068,8 @@ a0-cand3-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. cut2-quad-1 - 00ec4fbbf1259c4618d5439aea9f39e81ddc13f9 (00ec4fbbf)
-12. pilot-nine52-wind - 814e8ecf94b8888619831ab184e8f694f566c529 (814e8ecf9), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. pilot-nine52-wind - 814e8ecf94b8888619831ab184e8f694f566c529 (814e8ecf9), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1292,6 +1293,7 @@ a0-cand3-3
 | pl-armsmoke-1 | b33ffe632 | claude/ci-results-pl-armsmoke-1 |
 | a0-next1-1 | 5705d1621 | claude/ci-results-a0-next1-1 |
 | a0-cand2-3 | 9e1e85e75 | claude/ci-results-a0-cand2-3 |
+| a0-cand3-3 | fcc24a5eb | claude/ci-results-a0-cand3-3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
