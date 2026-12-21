@@ -828,6 +828,22 @@ console.log(`health: ${cases} cases (dorsal x root x keel x crease x ` +
       !near(M2.chordAt(M2.span * 0.3), 2 * M.chordAt(M.span * 0.3), 1e-9) ||
       !near(M2.hinge.zM, 2 * m0.cutZ, 1e-12))
     fail('measure: FS does not scale lengths once and areas twice');
+  // 8b': FIN-KEEL (21 Dec): the keel tab's place - its centroid inside its own extent, the tab under the proper sheet's
+  // root (it hangs from the post top down the tail), FS scaling it once; no keel drawn, no place
+  {
+    const K = M.keel, K2 = M2.keel;
+    if (!K) fail('measure: the sketch draws a keel and the measure gives it no place');
+    else {
+      if (!(K.yc >= K.y0 - 1e-9 && K.yc <= K.y1 + 1e-9 && K.zc >= K.z0 - 1e-9 && K.zc <= K.z1 + 1e-9))
+        fail('measure: the keel centroid ' + K.yc + ', ' + K.zc + ' is outside its own extent');
+      if (!(K.yc < M.y0)) fail('measure: the keel centroid ' + K.yc.toFixed(4) + ' is not under the proper sheet\'s root ' + M.y0.toFixed(4));
+      if (!K2 || !near(K2.yc, 2 * K.yc, 1e-9) || !near(K2.z1 - K2.z0, 2 * (K.z1 - K.z0), 1e-9))
+        fail('measure: FS does not scale the keel tab\'s place once');
+    }
+    const m00 = FIN.buildFin2(Object.assign(FIN.finSpec(FIN.FIN_PARAMS), { keelExt: 0 }));
+    const M00 = FIN.finMeasure(sub2(m00), { zCut: m00.cutZ, cut: 0 });
+    if (M00.areaKeel > 0 ? !M00.keel : M00.keel !== null) fail('measure: the keel place does not follow the keel area');
+  }
   // 8c: the cut — the control's area is the rudder part's, the horn adds
   // to it, and the loss to the slot is the band the cutter drops
   const mC = FIN.buildFin2(Object.assign(FIN.finSpec(FIN.FIN_PARAMS), { cutPrep: 1 }));

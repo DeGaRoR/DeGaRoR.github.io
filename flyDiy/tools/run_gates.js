@@ -716,6 +716,9 @@ const GATES = [
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
   { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 60 },
+  // FINKEEL (21 Dec, the user: "apply the tail fix straight away"): the fin's keel tab flies where it is drawn, under the
+  // post (tail.keel, its own fin strip); a card that draws none flies none; no new node; the old rule is caught
+  { id: 'FINKEEL', file: '_finkeel_check.js', tier: 'core', wall: 120 },
   // REALBAND (REAL-FIGURES made perennial, 12 Nov): the live set of tools/real_refs.js PLANES (the planes the REAL-CHECK
   // report stands behind) still flies its quick band - the airframe at MIN / TYP / MTOW, the shape, the empty mass - against
   // tools/realband_baseline.json. A meant move (physics, a refit) is accepted with `node tools/_realband_check.js --write --reason="..."`,
