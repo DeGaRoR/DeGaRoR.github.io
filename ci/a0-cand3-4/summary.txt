@@ -1,4 +1,4 @@
-RUNNING a0-cand3-4: lines done 12 of 14; PASS 38 / FAIL 2 / NO VERDICT 0 so far
+RUNNING a0-cand3-4: lines done 13 of 14; PASS 39 / FAIL 2 / NO VERDICT 0 so far
 
 a0-cand3-4 — WORKER-4, release candidate a0-cand3 (the first cut with PLANT-CALM off by default), for * A0 Assist. Ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3), BUILT: no build. Job list: a0-cand3-4.txt on claude/a0-cand3-jobs (084225b01), each line run with bash from flyDiy/, in order; rules: README.txt there (as for a0-cand2). The red gates once more on the base 9e1e85e75 (built as it is, HEAD checked) at the end.
 NOTE: the base 9e1e85e75 is a0-cand2-4's own commit: its full run tonight (same machine) is on claude/ci-results-a0-cand2-4, ci/a0-cand2-4/; the red gates are still run once more on the base here, as the job asks
@@ -72,9 +72,11 @@ line 11 (exit 1): node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
 line 12 (exit 0): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPCLEAR
   PROPCLEAR            GATE PROPCLEAR: PASS
 
-line 13: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+line 13 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+  STRIPINC             GATE STRIPINC: PASS
+
 line 14: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
-lines done: 12 of 14; gates so far: PASS 38 / FAIL 2 / NO VERDICT 0
+lines done: 13 of 14; gates so far: PASS 39 / FAIL 2 / NO VERDICT 0
 
 THE RED GATES ON THE BASE 9e1e85e75 (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
   WATERDAMP: ours GATE WATERDAMP: FAIL (1); base: not run yet
