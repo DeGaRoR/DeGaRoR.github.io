@@ -1,0 +1,5 @@
+job: pl-lit-smoke2 (* Perf Lead): strip_pair.js --lit on the software browser, a dry run of the tool with pictures; no milliseconds are measured here
+sha: 870cddff8abdb92b5a0c3eae287289b40fdcb1e4 (git rev-parse HEAD, checked against the job's ref; claude/perf-strip-1)
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU (software browser, Chromium from /opt/pw-browsers)
+start: 2026-12-21T02:11:22Z; alone, light lane closed
+cmd (from flyDiy/ of the checkout): node tools/build.js && node tools/perf/strip_pair.js --soft --lit --size 640x360 --strips w2 --views low,orbit --cap 5400 --boot 2400 --out ../ci/pl-lit-smoke2/pairs > run.log 2>&1; the build is part of the job's cmd and is not committed; strip_pair under timeout 9000 s (cap 5400 + boot 2400 + margin); --out lands in the checkout's ci/pl-lit-smoke2/pairs, copied here to pairs/
