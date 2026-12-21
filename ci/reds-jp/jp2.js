@@ -1,0 +1,10 @@
+// jp2 (REDS 21 Dec): node against a page capture of THE SAME TREE (argv[2]), and which field carries the mass
+const fs=require('fs'),path=require('path'),T=path.resolve('tools');const C=require(path.join(T,'flight_core.js')),LB=require(path.join(T,'_load_build.js'));
+const A=JSON.parse(fs.readFileSync('tools/fixtures/join_parity_page.json')),B=JSON.parse(fs.readFileSync(process.argv[2]));const cl=o=>JSON.parse(JSON.stringify(o));
+const M=s=>C.buildGen(cl(s)).nodes.reduce((a,n)=>a+n.m,0),f=x=>x.toFixed(3);console.log('chainSig here',LB.chainSig(),'fresh page',B.chainSig);
+const diff=(x,y,p,o)=>{if(x&&y&&typeof x==='object'&&typeof y==='object'){for(const k of new Set([...Object.keys(x),...Object.keys(y)]))diff(x[k],y[k],p.concat(k),o);return;}if(typeof x==='number'&&typeof y==='number'?Math.abs(x-y)>1e-9:(x==null?null:x)!==(y==null?null:y))o.push([p.join('.'),x,y]);};
+for(const k of ['metal','twinFloats']){const n=LB.loadValidated(k).spec,a=A.builds[k].spec,b=B.builds[k].spec;console.log('## '+k+' node '+f(M(n))+' stored page '+f(M(a))+' fresh page '+f(M(b)));
+ const o=[];diff(n,b,[],o);console.log(' node against fresh page, '+o.length+' fields: '+o.slice(0,14).map(x=>x[0]+' '+JSON.stringify(x[1])+'/'+JSON.stringify(x[2])).join(' | ').slice(0,900));
+ for(const g of new Set([...Object.keys(a),...Object.keys(b)])){if(JSON.stringify(a[g])===JSON.stringify(b[g]))continue;const s=cl(a);s[g]=b[g]===undefined?undefined:cl(b[g]);let m;try{m=M(s)}catch(e){m=NaN}console.log('  stored with the fresh '+g+': '+f(m)+' ('+(m-M(a)).toFixed(3)+')');}}
+const ex=s=>{const d=C.buildGen(cl(s)),e=d.refs.engine||[];return e.length?d.nodes[e[0]].p[0].toFixed(3):'-'};
+for(const k of Object.keys(LB.VALIDATED)){const V=LB.VALIDATED[k];let j=JSON.parse(fs.readFileSync(V.build));if(V.patch)j=V.patch(j);const r=C.genMigrateSpec(j.spec||j);console.log('raw '+k+' engine x '+ex(r)+' page '+(A.builds[k]?ex(A.builds[k].spec):'-')+' mass '+f(M(r))+' / '+(A.builds[k]?f(M(A.builds[k].spec)):'-')+' file engines[0].x '+(r.engines&&r.engines[0]&&r.engines[0].x));}
