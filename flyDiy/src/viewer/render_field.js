@@ -110,7 +110,7 @@ const FIELD_VIEW = (() => {
     const R = rng(23), col = new Float32Array(G.attributes.position.count * 3);
     for (let i = 0; i < col.length; i += 3) { const k = 0.80 + 0.34 * R(), w = R() * 0.14; col[i] = k + w; col[i + 1] = k; col[i + 2] = k - w * 0.7; }
     G.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const ground = new THREE.Mesh(G, mat(texOf(THREE, GRID ? (() => { const c = canvas(4, 4), g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 4, 4); return c; })() : grassTex(), LOOK.span / 60, LOOK.span / 60, aniso), GRID));   // (WS-456: the grid needs no picture - a 4 px one keeps the program's map) ground.name = 'field:ground'; ground.renderOrder = -90; ground.position.set(a.x, 0, a.z); root.add(ground);
+    const ground = new THREE.Mesh(G, mat(texOf(THREE, GRID ? (() => { const c = canvas(4, 4), g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 4, 4); return c; })() : grassTex(), LOOK.span / 60, LOOK.span / 60, aniso), GRID)); ground.name = 'field:ground'; ground.renderOrder = -90; ground.position.set(a.x, 0, a.z); root.add(ground);   // (WS-456: the grid needs no picture - a 4 px one keeps the program's map)
     // ---- the paved sheets. Nothing writes the depth below the aeroplane, so the order alone stacks them: no fight at any height
     const nums = typeof runwayDesignators === 'function' ? runwayDesignators(a) : ['09', '27'];
     const strip = sheet(THREE, a.x, a.z, a.len / 2, a.wid / 2, a.hdg, 0, mat(texOf(THREE, runwayTex(a, nums), 1, 1, aniso))); strip.name = 'field:runway'; strip.renderOrder = -70;
