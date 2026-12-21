@@ -322918,3 +322918,15 @@ The user, 20 Dec: "Engines should just be called 1 and 2 and 3, etc, and their m
   A LONE NOSE ENGINE KEEPS THE OLD MOUNT, heavy or not (those aeroplanes must not move by a bit: A0). If one of them breaks a mount in a hard landing, look here first.
 - NOT IN: an engine type or a propeller per engine (the menu says "same as Engine 1" and why). Wing engines come in pairs.
 - Gates: ENGUNITS (the list, the copies against master, the mount), ENGN, PARTS.
+
+## ENGINES (enggarage-1): THE GEARBOX ON THE ENGINE, THE GOVERNOR ON EACH PROPELLER (* Livery, 21 Dec 2026)
+
+The user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items".
+
+- THE GEARBOX ROWS ON EVERY PISTON ENGINE: the gearbox ratio and the maximum rpm for 5 minutes now show on a catalogue engine too, at the registry row's own figures (_cage_eng.js catRowOf: the Rufus's Rotax 912 reads 2.27, an IO-360 1.000). Moving one flies the registry row with the change, named "modified <name>" (CAGE_ENG_FACTS); untouched, the row flies as before. Known limit: a geared catalogue engine cannot be set to exactly 1.000 (the row's untouched value).
+- THE GOVERNOR ON EACH PROPELLER: "constant-speed propeller (a governor holds the rpm)" is a row of the propeller (propCs; per propeller with Propeller n's own rows). Spec prop.governed / engines[k].prop.governed -> params.prop.gov / props[k].gov -> genPropGov(eng, pr): the propeller's own word, else the engine's cs as before. The solver's governor (PR_V1, PRX), the drive (33_drive), the idle, the price (a hub per propeller) and the propeller fit follow it. The engine's own cs row is off the page; its saved key still flies a custom engine.
+- Plain labels: 'gearbox (reduction drive)', 'gearbox ratio (engine turns per propeller turn)', 'maximum rpm for 5 minutes (0 = the rated rpm)'.
+- Row 121 (the boat lab's blade-form pylon): listRead keeps a non-free wing pylon's form (engPylonForm 1) when it is read back as a unit, so the unit list draws what the preset drew.
+- GATES: ENGID (b) admits exactly the gearbox ratio and the maximum rpm beside the installation rows, and a new check holds that both show; PARTS (the eng_cs row no longer rendered). 8 of 8 green on the export: ENGID, PARTS, ENGUNITS, JOIN, ENGINE, ENGINEDIALS, SAVE, PROPFIT.
+- PAGE CHECK (RTX 3080, A0's card turn): on the Rufus (Rotax 912) and the Christen Eagle (IO-360) the gearbox ratio and the maximum rpm show at the engine's own values, there is no engine-level governor row, the constant-speed row shows under the propeller; switched on it writes propCs and the spec flies a governed propeller; reloaded, it stays; 0 page errors. Note: the electric motor's own "reduction ratio" row (master) shares the id p_eng_gearRatio, hidden on a piston engine.
+- NOT IN IT: the span floor (now * Planes'), the per-engine type (claude/engtype-wip, next).
