@@ -1,0 +1,27 @@
+a0-cand7-3 on 28eb53644: PASS 5 / FAIL 1 / NO VERDICT 0 of 6; red: FRAMECOST  (job still running)
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT
+each red row: "same" = word for word in that gate's section of the compare log (FRAMECOST: cand6 61b171d2d, claude/ci-results-a0-cand6-1 run.log; the others: cand5 1f6d12a7f, claude/ci-results-a0-cand5-1 L02.log), else "NOT on cand6"/"NOT on cand5"
+
+FMIST: PASS   | cand5: GATE FMIST: PASS 
+ATMO: PASS   | cand5: GATE ATMO: PASS 
+SHADOWSKY: PASS   | cand5: GATE SHADOWSKY: PASS 
+GFXLOOK: PASS   | cand5: GATE GFXLOOK: PASS 
+PROGRAMS: PASS   | cand5: GATE PROGRAMS: PASS 
+FRAMECOST: FAIL  [GATE FRAMECOST: FAIL (15)]   | cand6: GATE FRAMECOST: FAIL GATE FRAMECOST: FAIL (15)
+   same         | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   same         | FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   same         | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   same         | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+   same         | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+   same         | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+   same         | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+   same         | FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   same         | FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   same         | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   same         | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+   same         | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+   same         | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+   same         | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+   same         | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+   15 red rows here; 15 same, 0 NOT on cand6; cand6's red rows not here: 0
+

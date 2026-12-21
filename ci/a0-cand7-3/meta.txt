@@ -1,0 +1,11 @@
+job: a0-cand7-3 (the next-release candidate cand7 = cand6 61b171d2d + ws405-mtn-1 93f6b3262 (a fog/sky shader line + build 4d970a251712); sent by * A0 Assist)
+ref: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, built: no build, nothing committed)
+cmd (from flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FMIST,ATMO,SHADOWSKY,GFXLOOK,PROGRAMS,FRAMECOST
+tools/run_gates_long.js: made in the checkout from run_gates.js ('job.gate.timeout || 1800_000' -> '10800_000'), never committed
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (software GPU, SwiftShader)
+start: 2026-12-21T15:30:11Z
+light lane closed for the whole job; nothing beside it
+compare: every red row with cand6 61b171d2d (claude/ci-results-a0-cand6-1, FRAMECOST) and cand5 1f6d12a7f (claude/ci-results-a0-cand5-1 L02.log, the others), copied to cmp/; no base run
+git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (equals the ref, 2026-12-21T15:30:11Z)
+cmp/cand6-1_run.log: claude/ci-results-a0-cand6-1 b06e7ff2d ci/a0-cand6-1/run.log (61b171d2d)
+cmp/cand5-1_L02.log: claude/ci-results-a0-cand5-1 5c7928de3 ci/a0-cand5-1/L02.log (1f6d12a7f)
