@@ -126,3 +126,16 @@ ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user rea
 ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
 GATE IMPHOLD: PASS
 [run_gates] 3/4 jobs done · running WEARPRICE 22 s
+[run_gates] 3/4 jobs done · running WEARPRICE 52 s
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+MATLIB    PASS    48.8 s
+MUDLADDER PASS    38.0 s
+IMPHOLD   PASS     0.0 s
+WEARPRICE PASS    73.2 s
+total            160.0 s
+wall             111.2 s  (jobs 2)
+
+BATTERY: PASS

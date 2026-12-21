@@ -13,6 +13,7 @@ LINE 05 exit 0, 51 s | 6 GATE lines
 LINE 06/15 start 03:21:38, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRESS,HYDRODYN,ECON,BIOME,CLIMATE,CLIP
 LINE 06 exit 0, 169 s | 6 GATE lines
 LINE 07/15 start 03:24:29, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,MUDLADDER,IMPHOLD,WEARPRICE
+LINE 07 exit 0, 112 s | 4 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -38,10 +39,10 @@ LINE 07/15 start 03:24:29, from flyDiy/: node tools/run_gates_long.js --no-build
   BIOME            PASS       line 06: GATE BIOME: PASS
   CLIMATE          PASS       line 06: GATE CLIMATE: PASS
   CLIP             PASS       line 06: GATE CLIP: PASS
-  MATLIB           RUNNING    (line 07)
-  MUDLADDER        RUNNING    (line 07)
-  IMPHOLD          RUNNING    (line 07)
-  WEARPRICE        RUNNING    (line 07)
+  MATLIB           PASS       line 07: GATE MATLIB: PASS
+  MUDLADDER        PASS       line 07: GATE MUDLADDER: PASS
+  IMPHOLD          PASS       line 07: GATE IMPHOLD: PASS
+  WEARPRICE        PASS       line 07: GATE WEARPRICE: PASS
   PETRELTRIM       NOT RUN YET (line 08)
   INPUT            NOT RUN YET (line 08)
   SEAPLANE         NOT RUN YET (line 08)
@@ -67,4 +68,4 @@ LINE 07/15 start 03:24:29, from flyDiy/: node tools/run_gates_long.js --no-build
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 23 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
+SO FAR: PASS 27 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
