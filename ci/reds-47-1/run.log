@@ -11,3 +11,4 @@ LINE 02 exit 0, 1391 s | 7 GATE lines
 === CMD 2026-12-21T06:44:19Z: W=$PWD; O=$W/ci/reds-47-1; mkdir -p $O; C='node ../ci/reds-47/mut.js'; echo "LINE 03/3 start $(date -u +%T), from flyDiy/: $C"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/r47_watch.sh "grep -c '^GATE [A-Z0-9_-]*: ' $O/L03.log" ) & PW=$!; (cd flyDiy && bash -c "$C") > $O/L03.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "LINE 03 exit $e, $(( $(date +%s) - st )) s | $(grep -cE '^GATE [A-Z0-9_-]+: (PASS|FAIL)' $O/L03.log) GATE lines | $(grep -c "AS WANTED" $O/L03.log) MUT lines, $(grep -c "NOT AS WANTED" $O/L03.log) NOT AS WANTED, $(grep -c " ANCHOR " $O/L03.log) ANCHOR"; bash /tmp/claude-0/s/347597138356/scratchpad/q/r47_push.sh >/dev/null 2>&1; exit $e
 LINE 03/3 start 06:44:19, from flyDiy/: node ../ci/reds-47/mut.js
 LINE 03 exit 0, 1612 s | 0 GATE lines | 7 MUT lines, 0 NOT AS WANTED, 0 ANCHOR
+=== CMD exit=0 2026-12-21T07:11:14Z

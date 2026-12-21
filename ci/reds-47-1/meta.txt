@@ -10,3 +10,4 @@ W=$PWD; O=$W/ci/reds-47-1; mkdir -p $O; C='node tools/run_gates_long.js --no-bui
 W=$PWD; O=$W/ci/reds-47-1; mkdir -p $O; C='node ../ci/reds-47/mut.js'; echo "LINE 03/3 start $(date -u +%T), from flyDiy/: $C"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/r47_watch.sh "grep -c '^GATE [A-Z0-9_-]*: ' $O/L03.log" ) & PW=$!; (cd flyDiy && bash -c "$C") > $O/L03.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "LINE 03 exit $e, $(( $(date +%s) - st )) s | $(grep -cE '^GATE [A-Z0-9_-]+: (PASS|FAIL)' $O/L03.log) GATE lines | $(grep -c "AS WANTED" $O/L03.log) MUT lines, $(grep -c "NOT AS WANTED" $O/L03.log) NOT AS WANTED, $(grep -c " ANCHOR " $O/L03.log) ANCHOR"; bash /tmp/claude-0/s/347597138356/scratchpad/q/r47_push.sh >/dev/null 2>&1; exit $e
 HEADCHECK git rev-parse HEAD = 5ffe2149adb6955212a13f215eab4147db5035f8 = the job's ref 5ffe2149adb6955212a13f215eab4147db5035f8
 HEAD 5ffe2149adb6955212a13f215eab4147db5035f8
+end 2026-12-21T07:11:14Z
