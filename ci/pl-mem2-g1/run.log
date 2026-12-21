@@ -4,3 +4,5 @@ LINE 01/1 start 05:07:44, from flyDiy/: node tools/run_gates.js --no-build --ver
 LINE 01 exit 1, 901 s | 16 GATE lines
 LINE 01: PATCHWORKER has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 01 PATCHWORKER alone exit 0 | GATE PATCHWORKER: PASS | PATCHWORKER PASS   453.0 s
+LINE 01: FRAMECOST has no GATE line or a page killed: run once more ALONE, --jobs=1
+LINE 01 FRAMECOST alone exit 1 | GATE FRAMECOST: FAIL (15) | FRAMECOST FAIL   328.4 s
