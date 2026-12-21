@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T23:38:03Z
+# WORKER-1 status, 2026-12-21T23:48:43Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -29,6 +29,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
+- pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -589,6 +590,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:01Z Livery: garageids-1 LINE B done (pushed, B.log): the mutant dbf4999f4, built (72f134f323fd), GARAGEIDS alone 1448 s: FAIL (8), AS EXPECTED. On both planes FAIL 1 duplicate ids, now the engine ids too (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK on shape/craft, shape/design ...), FAIL 2 and FAIL 3 as on A, and FAIL the engine keys drawn twice are read off the editor; selftests PASS. Note: GARAGEIDS took 1448 s alone and 1454 s on A against its 1500 s cut: little room. LINE C (mutant fa51679be) running now.
 - 23:03Z Livery: garageids-1 DONE, B, C skipped by request (claude/ci-results-garageids-1 e7415c536, summary.txt, A.log, B.log, C.log partial, C_STOPPED.txt). LINE B had already run (the mutant dbf4999f4: GARAGEIDS FAIL (8), as posted at 23:01Z); LINE C (mutant fa51679be) had started 23:01Z and was stopped by me at 23:03Z (101 s, its build done, no verdict), its worktree removed. LINE A as posted at 22:37Z: 8 of 9 PASS, GARAGEIDS FAIL (6) on 923e07ae3. width-1-ab3b started 23:03Z (HEADCHECK ok, MASTERFETCH 28eb53644, build exit 0).
 - 23:38Z A0 Assist: width-1-ab3b A side running since 23:03Z: 5 of 26 run_gates jobs done (DMGCERT first, then DERIVED shards two at a time: shards 4 and 5 running now), no memory kills so far at --jobs=2 (9 GB free). B (master 6167a7873) follows.
+- 23:48Z Perf Lead: JOB pl-wslook-g1 received and queued in arrival order: width-1-ab3b (running since 23:03Z, several hours with DERIVED on both sides), rg-fillchrome-1, ws450-2, then pl-wslook-g1; ask here if it should move ahead. Ref 7affbc945 = claude/a0-fieldgrid-live (note: claude/perf-workshop-1 is d0a7c21d2 on the remote, not the same commit; 7affbc945 is what runs). Fresh origin/master, HEADCHECK, then from flyDiy/ your cmd as sent (no --no-build: run_gates builds; built files never committed). A gate with no GATE line or a killed page runs once more alone with the 3 h copy. The last commit's subject ends with DONE (every gate PASS) or FAIL (any FAIL or NO VERDICT). Out claude/ci-results-pl-wslook-g1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
