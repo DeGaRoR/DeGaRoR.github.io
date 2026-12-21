@@ -3,44 +3,95 @@ reds-46-1 (A0 REDS, sent by A0 Assist): on e8d5b80ea (sources only, built here, 
 LINE 01/3 start 07:11:34, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 07:11:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSETTLE,DMGSCAR,DMGFABRIC,DMGMEMBERS,DMGCERT,DMGGEAR,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGINTEGRITY,DMGSKIN,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGWRECK,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE,DMGCOMPOSITE,DMGSCUFF,DMGOCCUPANT,DMGDETERMINISM,BEAMSIMD,SLOPE,PARKED,OBSTACLE,FLOATS,SIMWORKER
+LINE 02 exit 1, 9466 s | 33 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  DMGSETTLE        RUNNING    (line 02)
-  DMGSCAR          RUNNING    (line 02)
-  DMGFABRIC        RUNNING    (line 02)
-  DMGMEMBERS       RUNNING    (line 02)
-  DMGCERT          RUNNING    (line 02)
-  DMGGEAR          RUNNING    (line 02)
-  DMGWIND          RUNNING    (line 02)
-  DMGNOSE          RUNNING    (line 02)
-  DMGFALL          RUNNING    (line 02)
-  DMGCLUSTERS      RUNNING    (line 02)
-  DMGINST          RUNNING    (line 02)
-  DMGINTEGRITY     RUNNING    (line 02)
-  DMGSKIN          RUNNING    (line 02)
-  DMGDRIVE         RUNNING    (line 02)
-  DMGNOSEOVER      RUNNING    (line 02)
-  DMGSKINGPU       RUNNING    (line 02)
-  DMGWRECK         RUNNING    (line 02)
-  DMGLOOK          RUNNING    (line 02)
-  DMGHEAL          RUNNING    (line 02)
-  DMGDAMP          RUNNING    (line 02)
-  DMGHULL          RUNNING    (line 02)
-  DMGPLOUGH        RUNNING    (line 02)
-  DMGTYRE          RUNNING    (line 02)
-  DMGCOMPOSITE     RUNNING    (line 02)
-  DMGSCUFF         RUNNING    (line 02)
-  DMGOCCUPANT      RUNNING    (line 02)
-  DMGDETERMINISM   RUNNING    (line 02)
-  BEAMSIMD         RUNNING    (line 02)
-  SLOPE            RUNNING    (line 02)
-  PARKED           RUNNING    (line 02)
-  OBSTACLE         RUNNING    (line 02)
-  FLOATS           RUNNING    (line 02)
-  SIMWORKER        RUNNING    (line 02)
+  DMGSETTLE        FAIL       line 02: GATE DMGSETTLE: FAIL
+        FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-43.9, -4.0 cm; within +2 / -25)
+        FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.170 m/s)
+  DMGSCAR          FAIL       line 02: GATE DMGSCAR: FAIL (2 of 111)
+        FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+        FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  DMGFABRIC        FAIL       line 02: GATE DMGFABRIC: FAIL
+        FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (bba6b4916ef3)
+        FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ea1e351b2e57)
+  DMGMEMBERS       PASS       line 02: GATE DMGMEMBERS: PASS
+  DMGCERT          PASS       line 02: GATE DMGCERT: PASS
+  DMGGEAR          FAIL       line 02: GATE DMGGEAR: FAIL
+        FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+        FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+        FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+        FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+  DMGWIND          PASS       line 02: GATE DMGWIND: PASS
+  DMGNOSE          PASS       line 02: GATE DMGNOSE: PASS
+  DMGFALL          PASS       line 02: GATE DMGFALL: PASS
+  DMGCLUSTERS      FAIL       line 02: GATE DMGCLUSTERS: FAIL
+        FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+        FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+        FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  DMGINST          PASS       line 02: GATE DMGINST: PASS
+  DMGINTEGRITY     PASS       line 02: GATE DMGINTEGRITY: PASS
+  DMGSKIN          PASS       line 02: GATE DMGSKIN: PASS
+  DMGDRIVE         PASS       line 02: GATE DMGDRIVE: PASS
+  DMGNOSEOVER      PASS       line 02: GATE DMGNOSEOVER: PASS
+  DMGSKINGPU       PASS       line 02: GATE DMGSKINGPU: PASS
+  DMGWRECK         PASS       line 02: GATE DMGWRECK: PASS
+  DMGLOOK          FAIL       line 02: GATE DMGLOOK: FAIL
+        FAIL cub trunk-0 (8 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.90 ms over 26 events (measure 4.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+        FAIL cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.44 ms over 7 events (measure 1.7 ms once); stations {"whole":2,"unparted":2,"station":6}
+  DMGHEAL          PASS       line 02: GATE DMGHEAL: PASS
+  DMGDAMP          FAIL       line 02: GATE DMGDAMP: FAIL (4)
+        FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+        FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+        FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+        FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  DMGHULL          PASS       line 02: GATE DMGHULL: PASS
+  DMGPLOUGH        PASS       line 02: GATE DMGPLOUGH: PASS
+  DMGTYRE          FAIL       line 02: GATE DMGTYRE: FAIL (5)
+        FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+        FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+        FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+        FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+        FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  DMGCOMPOSITE     PASS       line 02: GATE DMGCOMPOSITE: PASS
+  DMGSCUFF         PASS       line 02: GATE DMGSCUFF: PASS
+  DMGOCCUPANT      PASS       line 02: GATE DMGOCCUPANT: PASS
+  DMGDETERMINISM   FAIL       line 02: GATE DMGDETERMINISM: FAIL
+        FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+        FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+        FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+        FAIL  cub/trunk0/on: Chromium 158.0.8127.88 d8f90f7e5a7c2bde (105 broken, 26913.8 J) - node c1420cc129a5a064 (105)
+        FAIL  cub/trunk25/on: Chromium 158.0.8127.88 4a1721b6da052499 (55 broken, 13030.5 J) - node 66f268115550b48a (55)
+        FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+        FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+        FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+        FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+        FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 2275fa4534158c7e (131 broken, 12288.5 J) - node f56f221b6b9ef0ee (131)
+        FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 592957ced5bdb1fe (59 broken, 4565.3 J) - node fdf6399d03939270 (59)
+        FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+        FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+        FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+        FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+        FAIL  metal/trunk0/on: Chromium 158.0.8127.88 09e480eebec2af38 (116 broken, 38749.7 J) - node 63e44ed86e7c26d5 (116)
+        FAIL  metal/trunk25/on: Chromium 158.0.8127.88 75d95f6a2994388d (35 broken, 19631.9 J) - node 8ec120c5d31ddd47 (35)
+        FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+        FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+        FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  BEAMSIMD         PASS       line 02: GATE BEAMSIMD: PASS
+  SLOPE            FAIL       line 02: GATE SLOPE: FAIL (3)
+        FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+        FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+        FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  PARKED           PASS       line 02: GATE PARKED: PASS
+  OBSTACLE         FAIL       line 02: GATE OBSTACLE: FAIL
+        FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  FLOATS           PASS       line 02: GATE FLOATS: PASS
+  SIMWORKER        PASS       line 02: GATE SIMWORKER: PASS
   TREECRASH        NOT RUN YET (line 03)
   DMGWALL          NOT RUN YET (line 03)
   DMGCERTCOST      NOT RUN YET (line 03)
   DMGPOD           NOT RUN YET (line 03)
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 22 / FAIL 11 / NO VERDICT 0
