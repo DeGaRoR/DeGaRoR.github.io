@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-21T23:25:29Z
+2026-12-21T23:52:20Z
 RUNNING: ws364-q-1 since 22:24Z (master since 23:08Z)
 QUEUE PLACES: 1 pl-exp-g1 (* Perf Lead; 6d7a61c15, 8 gates; a pl- job, first after the running job) / 2 planes-finkeel-m (* Planes; master 28eb53644, 12 gates) / 3 planes-finkeel-fly (* Planes; 3 circuits --world jolene on 72da83afc and on 28eb53644) / 4 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 5 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 6 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 7 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 8 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 9 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 10 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 11 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 12 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each)
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -22,3 +22,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-wd-1 DROPPED ~22:40Z at * A0 Assist's ask (moved to WORKER-3); never started here
 - planes-finkeel-a planes-finkeel-a on 72da83afc (claude/planes-finkeel-1): PASS 8 / FAIL 7 / NO VERDICT 0 of 15; red: REALBAND,TAKEOFF,STOL,DESIGNCHECK,JOINPA -> claude/ci-results-planes-finkeel-a
 - width-c7-1 DROPPED ~22:50Z at * A0 Assist's ask (superseded by width-c7-2 on W5); never started here. NOTE: ws450-1 is NOT here: its owner (* Planes · fleet fixes) dropped it at ~22:10Z, moving it to WORKER-1 as ws450-2
+- ws364-q-1 DONE ws364-q-1: branch 5357a73d7 PASS 8 / FAIL 2 / NO VERDICT 0; master 6167a7873 PASS 8 / FAIL 2 / NO VERDICT 0; red: ROUNDTRIP,FRAMECOST -> claude/ci-results-ws364-q-1
