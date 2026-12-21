@@ -1,0 +1,17 @@
+RUNNING ws364-q-1: branch 5357a73d7 PASS 0 / FAIL 0 / NO VERDICT 0; master 6167a7873 PASS 0 / FAIL 0 / NO VERDICT 0
+
+ws364-q-1 — WORKER-4, for * World. Both sides built here with node tools/build.js (never committed); commands from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --only=<the 10 gates>.
+With --jobs=1 a gate is not sharded and is cut at 1800 s; a gate so cut (or with no GATE line) is NO VERDICT and runs once more alone with the 3 h copy tools/run_gates_long.js (uncommitted); both reported.
+PASS/FAIL only from each gate's own GATE line; a timeout, crash, kill or missing GATE line is NO VERDICT. Rows compared word for word (exact text).
+HEAD 5357a73d76af2cdf08160b779fa6da053af86cb9, branch side, checked against 5357a73d7 (claude/ws364-retro-ponds-w) (right)
+HEAD 6167a787396a760ac732577eb109f9374f5ebe45, master side, checked against 6167a7873 (master) (right); git rev-parse 5357a73d7^ = 6167a787396a760ac732577eb109f9374f5ebe45
+NOTE: git diff 6167a7873 5357a73d7 touches only flyDiy/src/viewer/ground_v2.js, flyDiy/src/viewer/render_world.js, flyDiy/tools/_splat_check.js
+
+1. BRANCH claude/ws364-retro-ponds-w 5357a73d7 (the bog's ponds on quick+), 10 gates (branch.log):
+  not run yet
+
+2. MASTER 6167a7873 (its parent), 10 gates (master.log):
+  not run yet
+
+3. THE RED GATES (FAIL on either side), word for word: rows on both / only on the branch / only on master:
+  none
