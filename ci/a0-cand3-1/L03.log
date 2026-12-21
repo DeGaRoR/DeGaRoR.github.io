@@ -1,0 +1,246 @@
+=== ROADLOD ===
+GATE ROADLOD
+PASS pavement.js exports ROADLOD, roadLod and roadLodTick
+PASS the two roads merge into one mesh (1 meshes)
+PASS the merged mesh carries its two parts' grids (2)
+PASS 1. roadLod registers it and holds no far index while off (far null, chunks null)
+PASS 2. full: the mesh's own index (80420 triangles), its draw range whole, still no far index built
+PASS 1b. the first tick that turns it on builds it: 126 chunks, far index 32176 of 80420 triangles
+PASS 3a. coarse, 20 km off: the far index alone, 32176 of 80420 triangles (0 far triangles missing, 0 chunks without far triangles)
+PASS 3b. coarse on the crossing, 450 m: 22 of 126 chunks full, the rest far - 40624 triangles drawn, exactly the near chunks' full ones and the others' far ones (40624)
+PASS 4a. a longer distance, 900 m (auto's view factor 2 over 450 m) with the eye unmoved: composed at once, 39 chunks full (450 m: 22), ROADLOD.dist 900
+PASS 4b. back to 450 m: the coarse step's index again (40624 triangles)
+PASS 4c. a 7 m move at the same distance composes nothing (the 40 m wait)
+PASS 5. full again: the mesh's own index and draw range
+PASS 6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near
+PASS 6b. ...from dayApply, before the strips' apply
+PASS 6c. the row reads 'far strips and roads', auto by default
+PASS 6d. ROADLOD.near 450 m, ROADLOD.auto 450 m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view's factor under auto, on every preset - the row is free, auto its default), and 'full' still a step of the row
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+GATE ROADLOD: PASS
+=== HANGARVIEW ===
+PASS 1 THE FACES PAIR: the lookup's face and NDC are the capture camera's own (a turned shed)  [4000 directions, worst 5.88e-15, off-face 0]
+  PASS 2 THE DISTANCE: the resolve inverts three's reversed depth and the logarithmic buffer  [worst relative: reversed 2.22e-16, log 5.68e-16]
+  PASS 3a the boot captures after the warm draw and the stand's grass (under the screen)
+  PASS 3b the view's programs are linked before the reveal
+  PASS 3c a return's recapture is deferred, a face a shed frame
+  PASS 3d the capture keeps the craft's lights in the world (its meshes hidden)
+  PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
+  PASS 3f the build manifest carries hangar_view.js after hangar.js
+  PASS 3g the world hands its eased exposure (the capture is lit as the world shows it)
+  PASS 3h potato / laptop / retro at 768, none on a software renderer
+  PASS 3i the capture is drawn as the world frame is (the linear split: radiance, decoded in the room under the exposure ratio; else display-space)
+  PASS 3j the world is updated and drawn from the capture eye (hvC: the centre, or the doorway with ?hvc=door - the main camera there, put back after every face)
+  PASS 3k the shed frames never capture while the boot does (one set, six faces)
+  PASS 3l the capture target's mode is kept in the view (capLin), never on a target's userData (three r186 has none: the boot's first face threw)
+  PASS 3m the view is OFF by default, on only with ?hview=1 (HANGAR-OUTDOORS, 17 Nov: the user)
+  PASS 3n the room bakes the clouds' noise itself (the world's draw is its only other baker), and re-shoots its probe when done (GARAGE-CLOUDS)
+  PASS 3o no control byte in the view's sources, and ?hvc=door's test is a word boundary (HVC-DOOR: a backspace byte never matched)
+  PASS 3p the plot's ground pad goes with the room's outdoors while the world's view stands in (the Shed's brown band past the door)
+  PASS 3q a live-sky capture hides the world's sky dome too: the capture's sky stays transparent and the room's live clouds show through the door
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+=== ENGINEDIALS ===
+1. EVERY REGISTRY ENGINE IS A POINT ON THE DIALS
+  ok     a point for each of the 53 registry engines
+  ok     a65_sensenich74      <- continental A-65: rpm 2300, geared 0, liquid 0, bmepK 0.923533, massK 1.06811  [cg aft 0.199 m, price 13520 vs 11000]
+  ok     r1830_hs23e50        <- P&W R-1830: rpm 2700, geared 1, gearRatio 1.78, bmepK 0.863858, massK 1.0587, cs 1  [cg aft 0.16 m, price 95698 vs 78000]
+  ok     io360_mccauley       <- lycoming IO-360: rpm 2700, geared 0, liquid 0, bmepK 1.02726, massK 0.957371  [cg aft 0.243 m, price 49233 vs 52000]
+  ok     rotax277_pusher      <- rotax 277: rpm 6250, geared 1, gearRatio 2.58, liquid 0, bore 0.072, bmepK 0.766484, massK 2.06117  [cg aft 0.113 m, price 4476 vs 5300]
+  ok     rotax185_direct      <- rotax 185: rpm 5800, geared 0, liquid 0, bmepK 0.413899, massK 1.69038  [cg aft 0.106 m, price 1265 vs 1200]
+  ok     pioneer55_chainsaw   <- Pioneer chainsaw 5.5 hp: rpm 7500, geared 0, liquid 0, bmepK 0.465365, massK 1.87005  [cg aft 0.097 m, price 684 vs 450]
+  ok     hirthf33_belt        <- Hirth F-33: rpm 6500, geared 1, gearRatio 2.2, liquid 0, bmepK 0.648775, massK 1.1978  [cg aft 0.116 m, price 4451 vs 5900]
+  ok     thor202_belt         <- Polini Thor 202: rpm 9000, geared 1, gearRatio 3.4, liquid 0, bmepK 0.840991, massK 1.41206  [cg aft 0.109 m, price 5369 vs 5700]
+  ok     thor250_belt         <- Polini Thor 250: rpm 8500, geared 1, gearRatio 3.3, liquid 1, bmepK 0.81515, massK 1.12537  [cg aft 0.113 m, price 5925 vs 6750]
+  ok     thor303_belt         <- Polini Thor 303: rpm 8000, geared 1, gearRatio 3.1, liquid 1, bmepK 0.794356, massK 1.14157  [cg aft 0.116 m, price 6308 vs 7800]
+  ok     simonini_mini3       <- Simonini Mini 3: rpm 7000, geared 1, gearRatio 2.6, liquid 0, bmepK 0.825973, massK 1.40278  [cg aft 0.113 m, price 5369 vs 6750]
+  ok     vw2180_wood          <- VW 2180: rpm 3200, geared 0, liquid 0, bmepK 0.770713, massK 1.09312  [cg aft 0.191 m, price 11913 vs 8700]
+  ok     rotax582_ivo         <- rotax 582: rpm 6500, geared 1, gearRatio 2.62, liquid 1, rpmMax 6800, bmepK 0.803209, massK 1.41802  [cg aft 0.168 m, price 11581 vs 8800]
+  ok     jabiru2200_std       <- jabiru 2200: rpm 3300, geared 0, liquid 0, bore 0.0975, bmepK 1.05777, massK 0.983748  [cg aft 0.198 m, price 18996 vs 21800]
+  ok     rotax912_warp        <- rotax 912 (flat): rpm 5800, geared 1, gearRatio 2.27, liquid 1, bore 0.0795, bmepK 1.03717, massK 1.12541  [cg aft 0.228 m, price 17674 vs 22000]
+  ok     rotax912is_warp      <- rotax 912 iS: rpm 5800, geared 1, gearRatio 2.43, liquid 1, bore 0.084, bmepK 1.14568, massK 1.13265  [cg aft 0.236 m, price 23211 vs 22000]
+  ok     o200_eprops          <- continental O-200: rpm 2750, geared 0, liquid 0, bmepK 1.00891, massK 0.983857  [cg aft 0.206 m, price 23664 vs 43000]
+  ok     r985_hs2b20          <- P&W R-985: rpm 2300, geared 0, bmepK 0.925665, massK 0.803741  [cg aft 0.154 m, price 67918 vs 52000]
+  ok     verner7u_wood        <- Verner Scarlett 7U: rpm 2400, geared 0, bmepK 1.80404, massK 1.25806  [cg aft 0.119 m, price 25075 vs 31900]
+  ok     clerget9b_wood       <- Clerget 9B: rpm 1250, geared 0, bmepK 0.595603, massK 0.495546  [cg aft 0.146 m, price 33291 vs 37700]
+  ok     merlin66_rotol4      <- Rolls-Royce Merlin 66: rpm 3000, geared 1, gearRatio 2.096, liquid 1, bmepK 0.900007, massK 1.08509  [cg aft 0.631 m, price 108554 vs 261000]
+  ok     rotec3600_std        <- Rotec R3600: rpm 3600, geared 1, gearRatio 2, bmepK 1.07643, massK 0.928857  [cg aft 0.124 m, price 40133 vs 43500]
+  ok     mikron3_wood         <- Walter Mikron III: rpm 2600, geared 0, liquid 0, bmepK 0.954596, massK 1.08982  [cg aft 0.312 m, price 13339 vs 23200]
+  ok     gipsymajor1_wood     <- DH Gipsy Major: rpm 2350, geared 0, liquid 0, bmepK 0.851372, massK 0.917258  [cg aft 0.389 m, price 33291 vs 55000]
+  ok     hirth508_wood        <- Hirth HM 508D: rpm 3000, geared 1, gearRatio 1.5, liquid 0, bmepK 1.10465, massK 0.905329  [cg aft 0.353 m, price 57520 vs 58000]
+  ok     argus10c_wood        <- Argus As 10C: rpm 2000, geared 0, liquid 0, bmepK 0.877546, massK 0.799892  [cg aft 0.394 m, price 54162 vs 55100]
+  ok     o320_mccauley        <- lycoming O-320: rpm 2700, geared 0, liquid 0, bmepK 0.969391, massK 0.941022  [cg aft 0.243 m, price 40133 vs 52000]
+  ok     o540_hartzell        <- lycoming O-540: rpm 2575, geared 0, liquid 0, bmepK 0.937795, massK 0.856837  [cg aft 0.333 m, price 54054 vs 64000]
+  ok     io550_hartzell3      <- continental IO-550: rpm 2700, geared 0, liquid 0, bore 0.13335, bmepK 1.15812, massK 0.933541  [cg aft 0.339 m, price 59570 vs 60900]
+  ok     io720_hartzell3      <- lycoming IO-720: rpm 2650, geared 0, liquid 0, bmepK 1.1638, massK 0.973161  [cg aft 0.422 m, price 65124 vs 65300]
+  ok     rotax915_carbon      <- rotax 915 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bmepK 1.21435, massK 1.34258  [cg aft 0.236 m, price 36903 vs 51600]
+  ok     rotax916_carbon      <- rotax 916 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bore 0.084, bmepK 1.21782, massK 1.37135  [cg aft 0.236 m, price 42478 vs 55300]
+  ok     ranger440_wood       <- Ranger L-440: rpm 2450, geared 0, liquid 0, bmepK 1.06298, massK 0.970759  [cg aft 0.497 m, price 51095 vs 50800]
+  ok     w670_hs2b            <- Continental W-670: rpm 2075, geared 0, bmepK 0.902708, massK 0.855281  [cg aft 0.153 m, price 52840 vs 52200]
+  ok     r755_hs2b            <- Jacobs R-755: rpm 2200, geared 0, bore 0.13335, bmepK 1.02508, massK 0.835019  [cg aft 0.155 m, price 58932 vs 59500]
+  ok     m14p_v530            <- Vedeneyev M-14P: rpm 2900, geared 1, gearRatio 1.52, bmepK 0.844615, massK 0.773867  [cg aft 0.136 m, price 62750 vs 62400]
+  ok     r1340_hs12d40        <- P&W R-1340: rpm 2250, geared 0, bmepK 0.939759, massK 0.846479  [cg aft 0.164 m, price 75054 vs 75400]
+  ok     rotax503_wood        <- rotax 503: rpm 6800, geared 1, gearRatio 2.58, liquid 0, bmepK 0.586142, massK 1.50474  [cg aft 0.163 m, price 8586 vs 4700]
+  ok     emrax268_carbon      <- EMRAX 268: canD 0.3, rpm 2400, geared 0, liquid 0, bmepK 1.92437, massK 0.628858  [cg aft 0.15 m, price 32100 vs 32000]
+  ok     outrunner2212_9x47   <- RC 2212 outrunner: rpm 9000, geared 0, liquid 0, bmepK 1.09078, massK 1.23884  [cg aft 0.025 m, price 13 vs 25]
+  ok     outrunner3548_12x6   <- RC 2212 outrunner: canD 0.035, canL 0.048, volts 14.8, rpm 11000, geared 0, liquid 0, bmepK 1.35547, massK 1.54776  [cg aft 0.045 m, price 49 vs 55]
+  ok     outrunner6374_18x10  <- RC 6374 outrunner: rpm 6300, geared 0, liquid 0, bmepK 1.30298, massK 0.961259  [cg aft 0.069 m, price 122 vs 130]
+  ok     eppg_direct_130      <- e-PPG 12 kW: rpm 2500, geared 0, liquid 0, bmepK 1.05727, massK 0.986922  [cg aft 0.13 m, price 3600 vs 3800]
+  ok     jobyjm1_direct       <- Joby JM1: rpm 4550, geared 0, liquid 0, bmepK 1.03877, massK 0.85531  [cg aft 0.099 m, price 3000 vs 3000]
+  ok     fes_folding_100      <- FES sustainer: rpm 4500, geared 0, liquid 0, bmepK 1.48826, massK 1.37941  [cg aft 0.123 m, price 6600 vs 9500]
+  ok     emrax228_3blade      <- EMRAX 228: canD 0.26, rpm 2400, geared 0, liquid 0, bmepK 1.51954, massK 0.93005  [cg aft 0.131 m, price 16500 vs 11000]
+  ok     e811_velis           <- pipistrel E-811: rpm 2500, geared 0, liquid 1, bmepK 1.0208, massK 1.83069  [cg aft 0.194 m, price 17280 vs 31500]
+  ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
+  ok     pt6a114a_hartzell3   <- P&W PT6A-114A: tRpm 1900, tCanD 0.4, bmepK 1.00817, massK 1.08392, tCanL 1.192  [cg aft 0.684 m, price 365418 vs 390000]
+  ok     pt6a34_hartzell4     <- P&W PT6A-34: tRpm 2200, bmepK 1.00179, massK 0.923506, tCanL 1.1263  [cg aft 0.68 m, price 411217 vs 420000]
+  ok     pt6a42_hartzell4     <- P&W PT6A-42: tRpm 2000, bmepK 1.00006, massK 1.09143, tCanL 1.24375  [cg aft 0.731 m, price 471371 vs 455000]
+  ok     pt6a60a_hartzell4    <- P&W PT6A-60A: tRpm 1700, bmepK 1.00009, massK 1.17455, tCanL 1.35122  [cg aft 0.796 m, price 594569 vs 590000]
+  ok     pt6a27_hartzell3     <- P&W PT6A-27: tRpm 2200, bmepK 0.999971, massK 1.14111, tCanL 1.20362  [cg aft 0.664 m, price 291934 vs 410000]
+2. EVERY PROPELLER OFFICIAL CONTENT FLIES IS ON THE EDITOR'S ROWS
+  ok     bugReports/cessnaFloatsWOrks.json: 2.06 m, 2-blade alu, standard pitch
+  ok     builds/candidates/B-ITES.json: 1.69 m, 2-blade alu, standard pitch
+  ok     builds/candidates/Twin_busher_floats_4b.json: 1.91 m, 3-blade carbon, climb pitch
+  ok     builds/candidates/build_v7_ultralight_2026-09-05_floats.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/build_v8_pusher_2026-09-11.json: 1.59 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/camel_2026-10.json: 2.59 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/carbon_cub_ss.json: 2.03 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/cub_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/dc3_2026-10.json: 3 m, 3-blade alu, standard pitch
+  ok     builds/candidates/electric_trainer.json: 1.62 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/flydiy-build (4).json: 1.62 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/jodel_geo.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/ls4_2026-11.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/mosquito.json: 2.34 m, 3-blade wood, standard pitch
+  ok     builds/candidates/pa18_floats_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/pawnee (1).json: 1.52 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/pc6_drafting_2026-11-11.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/pc6_floats_2026-11-13.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/ruckus_2026-11-09.json: 1.73 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/ruckus_std_2026-11-09.json: 1.6 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/sailPlane.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/stearman_2026-10.json: 2.5 m, 2-blade alu, standard pitch
+  ok     builds/candidates/stol_cub_showcase.json: 1.8 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/superpetrel_V4_2.json: 1.6 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/tigermoth_2026-10.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/ugly_bi.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/cessna172r_2026-11-08.json: 1.905 m, 2-blade alu, standard pitch
+  ok     builds/cessna_stol_2026-12-07.json: 1.85 m, 3-blade carbon, climb pitch
+  ok     builds/cub_2026-09-20_corrected.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/jodel_2026-09-20_corrected.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     tools/fixtures/build_v7_ultralight_2026-09-05.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane (GEN_PROP_PITCH + auto)
+  ok     the float kit's pitch list is the row's, in its order
+  ok     the float kit sets the pitch through the row's writer
+3. A CUSTOM ENGINE INHERITS NOTHING FROM ITS FALLBACK KEY
+  ok     rotax582_ivo as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (2 cyl), one wing station, one tech stage, one price
+  ok     verner7u_wood as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (7 cyl), one wing station, one tech stage, one price
+  ok     r1830_hs23e50 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (14 cyl), one wing station, one tech stage, one price
+  ok     emrax268_carbon as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+  ok     pt6a114a_hartzell3 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+4. THE LATENT PHYSICS FIELDS: A ROW, OR A CONSTANT THE JOIN WRITES
+  ok     the join's constants are GEN_DEFAULT's: camber 0, crownTop 0.72, crownSide 0.07
+  ok     the mains' stiffness row writes gear.stiffness off its default (1.7 -> 1.7); at 1 it stays absent, the physics' 1
+  ok     the join leaves the camber and the crown absent: the physics flies GEN_DEFAULT's, the constants
+  ok     builds/candidates/dc3_2026-10.json: its stiffness 3 loads onto the row (s1Stiff 3)
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== ROUTES ===
+-- the core (78b_routes.js)
+  ok   a career that never signed a route has no `routes` (nothing added)
+  ok   routeOffer: the terms, the document untouched  []
+  ok   the hand-computed case (G3359 table): 5 km, 90 kg payload -> 480 x the pay scale (680) a round trip, a down payment of 6 trips, 2 160 s flown, 14 400 s timetabled  [{"km":5,"kg":90,"pay":680,"down":4080,"fly":2160,"s":14400}]
+  ok   a bigger plane earns more a trip, a faster one flies its trip quicker: the route rewards the design  [1220 / 14400 s]
+  ok   refused: the same field twice, an unknown field, a plane not in the fleet
+  ok   the gear: wheels refused a water end, floats a land end, an amphibian both
+  ok   a plane whose numbers are not known: refused, never guessed
+  ok   routeSign refuses a pilot not hired, another plane than the offer's, no offer
+  ok   routeSign refuses a plane that stands at neither end
+  ok   routeSign: on a clone (the document handed in unchanged)  []
+  ok   the down payment: +4 080 in the wallet, its ledger line (income)  [4080]
+  ok   the route: the plane, the pilot, A <-> B, signed at the career's instant  [{"id":"rt1","plane":"Cub","pilot":"brian","a":"A","b":"B","home":"B","signedAt":212650963200,"trips":0,"settled":212650963200,"km":5,"cruiseKmh":100,"tripS":14400,"flyS":2160,"pay":680,"down":4080,"earned":4080}]
+  ok   locked: the plane's place is "route" (A, B), the pilot marked with it  [{"kind":"route","hangar":null,"aero":"A","slot":null,"route":"rt1","a":"A","b":"B"}]
+  ok   a plane on a route: no second route
+  ok   playerMove refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerMove long-term refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerSendTo refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   bring it home refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   an arrival (it cannot have flown) refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a store refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a flight from where it stands refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   the stand does not take it (playerFloorSync leaves it on its route)
+  ok   the storage settle keeps a plane on its route (a fixpoint)
+  ok   its pilot: not fired, not picked, not flying the player's flights
+  ok   a flight's end never unbinds the route's pilot
+  ok   the storage view at HOME: the Cub is in no column (its ends are A and B)
+  ok   no sim time since the signing: nothing paid  [0]
+  ok   a round trip not yet complete (2 159 s): nothing paid  [0]
+  ok   three round trips: 3 x 680, on a clone  [2040]
+  ok   one ledger line for the settle
+  ok   the arrival card's line  [Route Field A – Field B (Cub): 3 round trips, +2 040]
+  ok   settled twice at that instant, or at an earlier one: nothing more
+  ok   half a trip later nothing; the fourth trip complete: one trip
+  ok   the instant as a day ({ date, utc }): the same count
+  ok   the plane along its route: out, the turn at B, back, the turn at A  [out 0.00, out 0.50, back 0.50, atA 0.00]
+  ok   saved and reloaded: the document unchanged (the route, the lock, the pilot)
+  ok   a route whose plane left the fleet: ended, its pilot freed
+  ok   a fleet row on a route nobody runs: unlocked, placed again  [away]
+  ok   routeEnd on a clone: the trip flown since the last settle paid first  [680]
+  ok   the plane back at the route's home field (B: the end it was not signed at, with no hangar of yours at either)  [{"kind":"away","hangar":null,"aero":"B","slot":null}]
+  ok   the pilot freed
+  ok   no penalty: the ledger line at 0, the wallet only gains the trip flown
+  ok   an ended route pays nothing more
+  ok   after the end: the storage moves it again (no route refusal)
+  ok   ending an ended route: refused
+  ok   a route to HOME ends inside the HOME hangar (as any arrival)  [{"kind":"inside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the sandbox: no route offered, signed or paid; its document untouched
+  ok   the sandbox's document normalises byte for byte; its storage view lists no route
+  -- the story's T6
+  ok   v2: T7 met on floats at the seaplane base ends on the checkpoint, no route
+  ok   storyApply's routeOffer signs a REAL route: the gift Cub, the companion, water to water - Cedar Harbour <-> the seaplane base, the Cub's home where it landed (no stub)  [{"plane":"Client Cub","pilot":"brian","a":"mk_sea","b":"SEA"}]
+  ok   the story records the route and its down payment; the wallet holds it and T6's commitment fee (G3359)  [5940]
+  ok   "the Cub disappears": locked on its route, never flown by the player
+  ok   the line (arrival card, beat card) names the down payment  [Route signed: Client Cub flies Cedar Harbour Seaplane Base – Annette Dock with Brian. The down payment, 5 940, is in the wallet; then 990 a round trip, paid at your landings and waits.]
+  ok   Tim's band at T7 names the route and the down payment first  [Brian flies the Cub on Cedar Harbour Seaplane Base – Greywater Dock now. The client paid 5 940 down, and every round trip pays 990 when you land or wait.]
+  ok   no free pilot: nothing signed, the offer kept with its reason (never a guess)  [no free hired pilot to fly it]
+  ok   T6b: the pilot you hired flies the route (storyRoutePilot: the latest own hire before the companion)  [{"pick":"bryce","why":"","pilot":"bryce"}]
+  -- the page
+  ok   the module is career-lazy (MANIFEST.core and MANIFEST.career, before the story)
+  ok   app.js: the routes' half sits in the career's, before the story's
+  ok   every call into the routes outside the career's half is behind CAREER_DEV  [2 calls]
+  ok   the storage's route doors are published under CAREER_DEV only
+  ok   the landing settles the routes (before the stop's wallet line), its line on the arrival card
+  ok   a wait settles them (the clock's jump of a wait only: never the 30 s save)
+  ok   a plane on a route never rolls out
+  ok   the storage card: "route…" only with the career's doors, the planes "on route A – B" with End route
+  ok   the map: the route's line and its plane from the record's routes (nothing hover-only)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no italics
+  ok   the map: one route line, the Cub on it, the fleet row "flying the route"  [flying the route Greywater Dock – Jolene AFB 13/31 (end it in Storage)]
+  ok   v2: the page's T7 (storyOnFlightEnd) ends on the checkpoint: no route, the wallet fixed, the client's Cub gone back  [{"beat":"open","wallet":12000}]
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+
+──────── summary ────────
+ROADLOD   PASS     0.6 s
+HANGARVIEW PASS     0.1 s
+ENGINEDIALS PASS     0.3 s
+ROUTES    PASS     0.7 s
+PILOTS    PASS     0.4 s
+total              2.1 s
+wall               1.0 s  (jobs 2)
+
+BATTERY: PASS
