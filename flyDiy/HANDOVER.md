@@ -322932,3 +322932,22 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - **Gate**: GATE EXPERIENCE (tools/_experience_check.js; run_gates core, wall 20).
 - **Not done**: the light experience on a PC keeps the phone's touch layout as the user flew it; the "below minimum = only the
   free online version" product line (the user's (1)) is the Steam split, later.
+
+## WS-453 CERTPACE - THE CERTIFICATE WAITS WHILE THE FLIGHT IS BEHIND REAL TIME (22 Dec 2026, Perf Lead)
+
+- **Why** (the user's EliteBook log, i5-7xxxU 2 cores / 4 threads, HD 620, ?profile=phone, the Cub): the certificate asked at
+  the roll-out (G1831) ran 270 s on the bench's thread (8-24 s in node on the box) and fought the physics worker and the page
+  for the two cores. The first flight's physics step was 95 ms (27 % of real time) from 70 s to 280 s, then 25 ms within the
+  same 15 s as the bench's thread ended; the page's own work fell from 30 to 12 ms a frame. The user's note at that moment:
+  "suddenly got smoother physics when going straight".
+- **What**: app.js certPace, called each frame while a certificate is on its way, holds the job BETWEEN TWO OF ITS CASES
+  (bench_worker.js 'pace': the job kept, its loop on a 250 ms timer) while the physics worker reports a dilation under 0.95;
+  it lets it go in the garage, or after 5 s back at real time (a quick machine runs it as before). The flight already starts
+  on D1a's limits until the stamp lands, so a held certificate is what every flight's first seconds were. A case already
+  running finishes first (one case is the granularity: ~1-2 s on the box, ~20 s on that laptop). The holds go to the flight
+  log ('cert' events) and to CERT_STATE (held, holds, heldMs).
+- **Gate**: GATE CERTPACE (tools/_certpace_check.js; run_gates core, wall 20): the real worker body on fake timers (held: no
+  case moves; let go: one answer), the real certPace on stubs (real time never holds; behind, one hold; 4 s back still held,
+  past 5 s let go; the garage lets go at once; a replaced job held afresh), and the wiring.
+- **Not done**: the step itself on that CPU (19-25 ms airborne for the Cub, so 0.7-0.9 of real time at best) - that is the
+  per-substep cost, a separate item.
