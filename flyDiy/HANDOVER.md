@@ -322881,3 +322881,12 @@ the camera happened to look at them: nothing said whose body, or why one was mis
 - GATE FLIGHTREC (CREW-LOG rows): a real three scene, a live pilot and a baked passenger drawn by the main and a mirror camera: clean =
   100 % both; THE PLANTED FAULT, the pilot's seat hidden, reads 0 % "NOW hidden (flCrew1)"; the main camera looking away while the
   mirror sees the crew reads 0 %; the wiring.
+
+## GRASS-LOG: THE FLIGHT LOG'S 'grass' LINE CARRIES ITS NUMBERS AGAIN (2026-12-20, World ground; branch claude/grass-log-1)
+GRASS-GAPS (03ca09029, 15 Dec) writes one 'grass' event a second while the eye moves: how many of the field's cells are not planted or
+not drawn yet, how near the nearest gap is, the eye's speed and height. It went out EMPTY: the recorder's door is
+FLIGHT_REC.event(kind, ms, detail), and cover_ring.js handed it four values, the numbers in a fourth place nobody reads. So a log saved
+between that landing and this one has the 'grass' lines, each with null where the numbers belong: read nothing about missing grass from
+it, neither "none missing" nor "some". Every other caller of the door was read: none has the slip.
+GATE COVER did not see it because its stand-in recorder had the same fourth place; the stand-in has the real door's order now, and the
+row is red on the old source. Nothing drawn or planted changes; no setting changes.
