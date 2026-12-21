@@ -1,0 +1,17 @@
+b280efcf1eb879d69a120e79fcc52135c5207592
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 2.7 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+
+──────── summary ────────
+BIOME     PASS     4.6 s
+total              4.6 s
+wall               4.6 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
