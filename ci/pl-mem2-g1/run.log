@@ -13,3 +13,5 @@ HEADCHECK after the restart: HEAD 4734b52d9c35171626df4e2d349f65ede5ce7484 is th
 === RESUMED in the same worktree (not a container restart): the kernel log shows 4 out-of-memory kills during line 01 (jobs=4, 05:10-05:20Z: one chrome page 4.6 GB, three node children 4.6-5.6 GB). FRAMECOST (its page killed) and PATCHWORKER already ran once more alone; HOUSEWORKER (cold and warm: the child failed (null)) and TREESHEETS (a page call over 150 s) also ran under that pressure, so each runs once more ALONE, --jobs=1, as the job's rule for a killed page says
 LINE 02 HOUSEWORKER start 05:35:57: node tools/run_gates.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
 LINE 01 HOUSEWORKER alone exit 0 | GATE HOUSEWORKER: PASS | HOUSEWORKER PASS   878.4 s
+LINE 02 TREESHEETS start 05:50:38: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREESHEETS
+LINE 01 TREESHEETS alone exit 1 |  | TREESHEETS FAIL  1800.1 s

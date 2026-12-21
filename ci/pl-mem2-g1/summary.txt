@@ -8,6 +8,8 @@ LINE 01: FRAMECOST has no GATE line or a page killed: run once more ALONE, --job
 LINE 01 FRAMECOST alone exit 1 | GATE FRAMECOST: FAIL (15) | FRAMECOST FAIL   328.4 s
 LINE 02 HOUSEWORKER start 05:35:57: node tools/run_gates.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
 LINE 01 HOUSEWORKER alone exit 0 | GATE HOUSEWORKER: PASS | HOUSEWORKER PASS   878.4 s
+LINE 02 TREESHEETS start 05:50:38: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREESHEETS
+LINE 01 TREESHEETS alone exit 1 |  | TREESHEETS FAIL  1800.1 s
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   KTX2             PASS       line 01: GATE KTX2: PASS
@@ -22,8 +24,7 @@ LINE 01 HOUSEWORKER alone exit 0 | GATE HOUSEWORKER: PASS | HOUSEWORKER PASS   8
   HOUSE            PASS       line 01: GATE HOUSE: PASS
   HOUSEWORKER      PASS       line 01: GATE HOUSEWORKER: FAIL (3) | ALONE again --jobs=1: GATE HOUSEWORKER: PASS (HOUSEWORKER PASS   878.4 s)
   TREES            PASS       line 01: GATE TREES: PASS
-  TREESHEETS       FAIL       line 01: GATE TREESHEETS: FAIL
-        FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+  TREESHEETS       NO VERDICT line 01: GATE TREESHEETS: FAIL | ALONE again --jobs=1: NO VERDICT, no GATE line, REASON no GATE line printed (TREESHEETS FAIL  1800.1 s)
   GFXLOOK          PASS       line 01: GATE GFXLOOK: PASS
   PROGRAMS         PASS       line 01: GATE PROGRAMS: PASS
   LOADS            PASS       line 01: GATE LOADS: PASS
@@ -44,4 +45,4 @@ LINE 01 HOUSEWORKER alone exit 0 | GATE HOUSEWORKER: PASS | HOUSEWORKER PASS   8
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-SO FAR: PASS 13 / FAIL 3 / NO VERDICT 0
+SO FAR: PASS 13 / FAIL 2 / NO VERDICT 1
