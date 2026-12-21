@@ -1,7 +1,7 @@
 job: rg-grasslog-1
 sha: 78591a99d9651d99a122e601a47b2d48cd27f086 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 
 [b1_cover]
 start 2026-12-21T04:56:23Z
@@ -32,4 +32,9 @@ end 2026-12-21T05:05:16Z rc=0
 start 2026-12-21T04:56:17Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
 end 2026-12-21T04:56:21Z rc=0
+
+[s2_parent_build]
+start 2026-12-21T05:05:18Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T05:05:21Z rc=0
 

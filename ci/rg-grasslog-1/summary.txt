@@ -1,4 +1,4 @@
-job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -29,6 +29,10 @@ the gates' own lines:
 == b5_commithygiene: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T05:05:13Z | end 2026-12-21T05:05:16Z rc=0
 the gates' own lines:
    GATE COMMITHYGIENE: PASS
+
+== s2_parent_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T05:05:18Z | end 2026-12-21T05:05:21Z rc=0
+the gates' own lines:
+      NONE
 
 ==== b1_cover ====
 COVER          PASS
@@ -61,5 +65,8 @@ COMMITHYGIENE  PASS
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s1_build ====
+(no gate sections: probe output, see the log)
+
+==== s2_parent_build ====
 (no gate sections: probe output, see the log)
 
