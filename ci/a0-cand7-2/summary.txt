@@ -1,8 +1,14 @@
-job a0-cand7-2 @ 28eb53644d1633992c9a4fd50a2f758dd4221a6e — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job a0-cand7-2 @ 28eb53644d1633992c9a4fd50a2f758dd4221a6e — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-cand7-2 PARTIAL (from A0 Assist; pushed after each part). CLOUDSOFT alone on claude/a0-cand7 = 28eb53644d1633992c9a4fd50a2f758dd4221a6e, clean detached checkout, built as committed (no build here, nothing committed). From flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT (run_gates_long.js = run_gates.js with the 1800 s cut raised to 10800 s, made in the checkout, never committed). A run with no GATE line runs once more (NO VERDICT otherwise).
+a0-cand7-2 DONE 2026-12-21T15:50Z. CLOUDSOFT alone on 28eb53644 (claude/a0-cand7): GATE CLOUDSOFT: PASS, 1348.1 s (15:27:29-15:49:57Z), one run, no FAIL row, "BATTERY: PASS", run_gates exit 0.
+HEAD: git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e = the job's ref (MATCH; also in meta.txt). Built as committed; no build here, nothing committed.
+RAN, not skipped: both cases' Chrome pages loaded index.html, with this gpu string on both:
+  gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ---- potato: load http://localhost:40001/flyDiy/index.html?gfx=potato, "boot gone after 100 s", "PAGE_RIG ok"
+  ---- aaoff:  load http://localhost:33715/flyDiy/index.html?gfx=potato, "boot gone after 87 s", "PAGE_RIG ok"
+No SKIP line.
 HEAD: git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (job ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e) MATCH; run_gates_long exit 0; no build (built ref).
 
 == L0_head: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; git status --short | head | start 2026-12-21T15:27:26Z | end 2026-12-21T15:27:26Z rc=0
