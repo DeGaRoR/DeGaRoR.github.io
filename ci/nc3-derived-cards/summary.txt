@@ -16,8 +16,9 @@ LINE 02 shard 4 alone exit 0, 780 s | GATE DERIVED: PASS | memory kills during i
 LINE 02 shard 6 start 17:44:53: node _derived_check.js --shard=6/18 (alone)
 LINE 02 shard 6 alone exit 0, 1304 s | GATE DERIVED: PASS | memory kills during it: 0
 LINE 02 shard 7 start 18:06:40: node _derived_check.js --shard=7/18 (alone)
+LINE 02 shard 7 alone exit 0, 1152 s | GATE DERIVED: PASS | memory kills during it: 0
 
-DERIVED: FAIL | shards PASS 11 / FAIL 6 / NO VERDICT 1 of 18
+DERIVED: FAIL | shards PASS 12 / FAIL 6 / NO VERDICT 0 of 18
 
 # one row per shard: its verdict from its own GATE DERIVED line (the alone run where there is one), every FAIL row word for word
   shard  0/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
@@ -27,7 +28,7 @@ DERIVED: FAIL | shards PASS 11 / FAIL 6 / NO VERDICT 1 of 18
   shard  4/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
   shard  5/18  PASS       line 01: GATE DERIVED: PASS
   shard  6/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
-  shard  7/18  NO VERDICT line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): no GATE line (?)
+  shard  7/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
   shard  8/18  FAIL       line 01: GATE DERIVED: FAIL
         FAIL list:41 Super Petrel LS: NO VERDICT, its process ended first (signal SIGKILL)
   shard  9/18  PASS       line 01: GATE DERIVED: PASS
