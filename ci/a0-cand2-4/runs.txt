@@ -23,3 +23,4 @@ line 22|exit 0|2026-12-20T22:50:54Z
 line 23|exit 0|2026-12-20T22:55:57Z
 line 24|exit 0|2026-12-20T23:04:06Z
 base|jobs2|exit 1|2026-12-21T00:48:36Z
+base|alone|exit 1|2026-12-21T00:50:20Z
