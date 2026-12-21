@@ -1,5 +1,6 @@
-garageids-1 (Livery, WS-417 + WS-447): LINE A on 923e07ae3 (claude/enggarage-wip) the 9 gates at --jobs=2, expected all PASS; LINE B on the mutant dbf4999f4 (enggarage-mut2) and LINE C on the mutant fa51679be (enggarage-mut3) GARAGEIDS alone, expected FAIL; each built (not committed); in progress.
+DONE garageids-1 (B, C skipped by request): LINE A GARAGEIDS: FAIL (6); LINE B GARAGEIDS: FAIL (8); LINE C GARAGEIDS: ;  LINE A: 8 PASS / 1 FAIL GATE lines
 
+garageids-1 (Livery, WS-417 + WS-447, the user's Finish-page fault). LINE A: the job worktree at 923e07ae3 (claude/enggarage-wip, HEADCHECK in meta.txt), built with node flyDiy/tools/build.js (not committed), then from the repo root node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=GARAGEIDS,ENGID,PARTS,ENGINEDIALS,SAVE,ENGINE,PROPFIT,REFLOCK,JOIN (A.log whole). LINE B: the mutant dbf4999f4 (claude/enggarage-mut2), LINE C: the mutant fa51679be (claude/enggarage-mut3), each in its own detached worktree, HEAD checked, built the same way (B_build.log, C_build.log, not committed), --only=GARAGEIDS --jobs=1 --verbose (B.log, C.log whole), worktree removed. GARAGEIDS' own timeout in run_gates is 1500 s (25 min). Expected: A all PASS, B and C GARAGEIDS FAIL.
 HEADCHECK git rev-parse HEAD = 923e07ae3d469db73edef7ba5632687f82fef005 = the job's ref 923e07ae3d469db73edef7ba5632687f82fef005
 === build exit=0
 LINE A (01/3) start 22:12:57, on 923e07ae3 (built above), from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=GARAGEIDS,ENGID,PARTS,ENGINEDIALS,SAVE,ENGINE,PROPFIT,REFLOCK,JOIN
@@ -14,6 +15,9 @@ BASE HEAD fa51679be412c301aa0b2b58a9d874ce0abad9d9, checked (LINE C, the mutant)
 LINE C build exit 0 | "build":"59f47741b3b4"
 LINE C: from the mutant's repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEIDS
 LINE 03 exit 143, 101 s |  | 0 PASS lines, 0 FAIL lines
+
+B, C skipped by request: B had already run (below); C was stopped 3 min after it started:
+LINE C stopped by request at 2026-12-21T23:03:03Z (Livery: mutants on 923e07ae3 prove nothing after LINE A's reds; replaced by garageids-2 on WORKER-5). C.log is the partial output up to the stop, no verdict.
 
 ## LINE A on 923e07ae3 (expected all PASS): every gate
   GARAGEIDS: GATE GARAGEIDS: FAIL (6)
