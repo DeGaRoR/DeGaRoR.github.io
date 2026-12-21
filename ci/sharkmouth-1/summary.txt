@@ -1,4 +1,4 @@
-sharkmouth-1: line B in 20:59:50
+FAIL  sharkmouth-1: line A has a red gate or one without a verdict
 sharkmouth-1 (* Livery): A 58f27f9d6 (claude/sharkmouth-wip, build.js first in its own tree, not committed) / B 28eb53644 (the base, built as committed); from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE
 verdicts from each gate's own GATE line only; no GATE line = NO VERDICT
 
