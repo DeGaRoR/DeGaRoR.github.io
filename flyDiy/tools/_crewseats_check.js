@@ -138,6 +138,29 @@ function sourceRows() {
   return rows;
 }
 
+// PILOT-SNAP 8d (A0 21 Dec: "a gate row on a card like the user's: a non-default build restored, no edit, roll out -> the copy
+// has its pilot, the base red"). The case is the C172 build restored through the page's own load chain (BUILD, not the
+// default); its held / landed / again stamps go through app.js's OWN snapKey (the roll-out's snapshot step's key, read from the
+// file): the landed key must differ from the held one (the roll-out with no edit snapshots again - and that snapshot has the
+// pilot, 8b) and the again key must equal the landed one (no snapshot every roll-out). The page proof (21 Dec, the user's
+// Skymaster restored, page_rig): base fcc24a5eb flew NO people 3 runs of 3, the fix the pilot 2 of 2.
+function keyRows(appSrc, held) {
+  const rows = [];
+  const row = (id, ok, what, detail) => rows.push({ id, ok: !!ok, what, detail: detail || '' });
+  const i = appSrc.indexOf('  const snapKey = ');
+  let src = null;
+  if (i >= 0) { const nl = appSrc.indexOf('\n', i), line = appSrc.slice(i, nl); src = /;\s*$/.test(line) ? line : appSrc.slice(i, appSrc.indexOf('\n  };\n', i) + 5); }
+  const H = held || {}, win = {};
+  let K = null;
+  try { K = new Function('window', src + '\nreturn snapKey;')(win); } catch (e) { K = null; }
+  const key = st => { win.CAGE_CREW = { bodies: st && st.bodies }; win.FLYDIY_CREW_JOB = null; return K ? K('build#1') : null; };
+  const kw = key(H.wire), kl = key(H.landed), ka = key(H.again);
+  row('8d', K && H.wire && H.landed && H.again && kw !== kl && kl === ka,
+      'a non-default build restored (the C172), no edit, roll out: app.js\'s snapKey moves when the pilot\'s body lands (the copy snapshots again, with its pilot) and holds after',
+      JSON.stringify({ wire: kw, landed: kl, again: ka }));
+  return rows;
+}
+
 // PILOT-SNAP 2: app.js's own crewSeatWait, run on clocks: a crew that lands in 0.4 s is waited for, one that never lands goes at
 // the cap, a crew not pending is no wait at all
 async function waitRows(appSrc) {
@@ -181,6 +204,7 @@ rows = rows.concat(sourceRows());
 let fails = 0;
 (async () => {
 rows = rows.concat(await waitRows(fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8')));
+rows = rows.concat(keyRows(fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8'), R.N && R.N.probe && R.N.probe.held));
 fails = print(rows);
 console.log('  (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
 
@@ -213,6 +237,13 @@ if (process.argv.includes('--selftest')) {
     const caught = r && !r.ok; if (!caught) fails++;
     console.log('  ' + (caught ? 'ok  ' : 'FAIL') + ' ' + what + ' -> row ' + id + (caught ? ' red' : ' stayed green'));
   };
+  {  // 8d: the base's snapKey (fcc24a5eb, blind to the crew's bodies) - the roll-out with no edit keeps the pilotless copy
+    const base = "  const snapKey = k => (k != null && window.FLYDIY_CREW_JOB ? k + '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : k);";
+    const i = src0.indexOf('  const snapKey = '), j = src0.indexOf('\n  };\n', i) + 5;
+    const r = keyRows(src0.slice(0, i) + base + src0.slice(j), R.N && R.N.probe && R.N.probe.held).find(x => x.id === '8d');
+    const caught = r && !r.ok; if (!caught) fails++;
+    console.log('  ' + (caught ? 'ok  ' : 'FAIL') + ' the base\'s snapKey (fcc24a5eb: blind to the bodies) -> row 8d' + (caught ? ' red' : ' stayed green'));
+  }
   await plant('the wait that does not wait for a pending body', '9a', "        if (!pending()) { res({ waited: ms, timedOut: false }); return; }", "        { res({ waited: ms, timedOut: false }); return; }");
   await plant('the cap read three times too long', '9b', "if (ms >= capMs) {", "if (ms >= capMs * 3) {");
   await plant('a wait (and a line) when nothing is pending', '9c', "    if (!pending()) return null;\n", "");
