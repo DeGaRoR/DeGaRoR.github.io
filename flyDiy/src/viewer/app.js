@@ -21189,7 +21189,8 @@
     camera(body) {
       const eyeWhy = flEyeWhy();
       // G3646: the free camera is a developer's (the user 25 Oct: "free goes to dev") - shown with Dev on
-      flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free').map(c => ({ label: c.k, value: c.k,
+      flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free')
+                         .filter(c => !(window.PROFILE && window.PROFILE.wsHide && window.PROFILE.wsHide('cam', c.k))).map(c => ({ label: c.k, value: c.k,
                                        why: c.k === 'cockpit' ? eyeWhy : null })),
               o => o.value === cam.mode, o => flCamMode(o.value));
       // G441 (A4): the head look, as a switch (the L key presses it; Escape leaves it)
@@ -22814,7 +22815,9 @@
       const i = out.findIndex(o => o.k === (a.before || 'main'));
       out.splice(i < 0 ? out.length : i, 0, r);
     }
-    return out;
+    // WS-458: the rows that do nothing in the Workshop (profile.js WORKSHOP.menu.hide)
+    const P = window.PROFILE;
+    return P && P.wsHide ? out.filter(o => !P.wsHide('menu', o.k)) : out;
   }
   const gmEsc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const gmPageOf = k => GM_ADD.filter(a => a.k === k && a.page)[0] || GM_PAGES[k] || null;

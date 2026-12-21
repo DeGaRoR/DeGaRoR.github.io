@@ -1303,6 +1303,9 @@
   const GROUP_PAGE = { perf: 'display', light: 'sky', terrain: 'ground', water: 'water', sky: 'sky', post: 'effects', town: 'town', ui: 'ui' };
   const pages = () => { const named = new Set([].concat(...SCREEN.map(c => c.rows)).concat(['mirror'])), out = SCREEN.map(c => ({ k: c.k, label: c.label, rows: c.rows.slice() }));
     for (const g of GROUPS) for (const k of g.rows) if (!named.has(k)) { const pg = out.find(c => c.k === (GROUP_PAGE[g.k] || 'display')); pg.rows.push(k); named.add(k); }
+    // WS-458: the pages and rows that do nothing in the Workshop (profile.js WORKSHOP.gfxPage / gfxRow)
+    const P = W && W.PROFILE;
+    if (P && P.wsHide && P.workshop && P.workshop()) return out.filter(c => !P.wsHide('gfxPage', c.k)).map(c => Object.assign(c, { rows: c.rows.filter(r => !P.wsHide('gfxRow', r)) }));
     return out; };
   const SCREEN_LABEL = { aa: 'anti-aliasing', ground: 'ground textures', bands: 'forest detail', fps: 'frame rate', eye: 'auto exposure' };
   // the restart a row needs: 'always' (the page is rebuilt), 'on' (only turning it on), or none
