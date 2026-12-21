@@ -1,6 +1,6 @@
-2026-12-21T19:27:21Z
-RUNNING: nc3-node-base since 15:50Z (batch 4 of 5 since 18:56Z; held after it for a0-lights-2)
-QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, 6 shards each alone, 3 h copy; starts when nc3-node-base batch 4 ends) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5, resumes after a0-lights-2)
+2026-12-21T19:35:22Z
+RUNNING: reds-jp-1 since 19:34:59Z (in nc3-node-base's gap after batch 4)
+QUEUE PLACES: 1 reds-jp-1 (3ce52a883, Chromium join-parity capture + jp2 + JOINPARITY file; running, ~10 min) / 2 a0-lights-2 (115870502, LINKFRAME whole, 6 shards each alone; after reds-jp-1) / 3 nc3-node-base (fcc24a5eb, batch 5 of 5; resumes after a0-lights-2)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
