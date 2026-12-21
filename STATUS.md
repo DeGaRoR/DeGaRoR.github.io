@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T18:21:14Z
-RUNNING: none (idle; queue empty)
+2026-12-21T18:43:47Z
+RUNNING: planes-cabin-1-a since 18:43Z (20 gates, --jobs=2; then planes-cabin-1-m)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
