@@ -1,3 +1,4 @@
+ws365-4 DONE: FLIGHTREC PASS, LAZY FAIL (1) / 0 NO VERDICT on 0ed2c2913. LAZY on master 87f68efbb: FAIL (1), the same row word for word: on both 1, only on the branch 0, only on master 0.
 job ws365-4 @ 0ed2c2913bcb4dda7d4d259a3404c2630d74bc7e — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
