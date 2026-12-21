@@ -1,0 +1,59 @@
+a0-cand3-1 (A0 Assist): the release candidate a0-cand3 (the first cut with PLANT-CALM off by default) on fcc24a5eb (claude/a0-cand3, BUILT: no build), list a0-cand3-1.txt of claude/a0-cand3-jobs 084225b01 (README as for a0-cand2); in progress. Logs L<NN>.log per line, base 9e1e85e75 logs B1/B2.log.
+
+LINE 01/15 start 03:20:22, from flyDiy/: test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f066276" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+LINE 01 exit 0, 0 s | 0 GATE lines
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  HANGARVIEW       NOT RUN YET (line 03)
+  ENGINEDIALS      NOT RUN YET (line 03)
+  ROUTES           NOT RUN YET (line 03)
+  PILOTS           NOT RUN YET (line 03)
+  ROADLOD          NOT RUN YET (line 03)
+  UILAYER          NOT RUN YET (line 04)
+  OBSTFRAME        NOT RUN YET (line 04)
+  ATMOS            NOT RUN YET (line 04)
+  MEDIA            NOT RUN YET (line 04)
+  MIRROWN          NOT RUN YET (line 04)
+  TREE             NOT RUN YET (line 04)
+  LOOKS            NOT RUN YET (line 05)
+  LAKEBED          NOT RUN YET (line 05)
+  RWYKIT           NOT RUN YET (line 05)
+  WORLDRENDER      NOT RUN YET (line 05)
+  GAMEPREM         NOT RUN YET (line 05)
+  WETFX            NOT RUN YET (line 05)
+  STRESS           NOT RUN YET (line 06)
+  HYDRODYN         NOT RUN YET (line 06)
+  ECON             NOT RUN YET (line 06)
+  BIOME            NOT RUN YET (line 06)
+  CLIMATE          NOT RUN YET (line 06)
+  CLIP             NOT RUN YET (line 06)
+  MATLIB           NOT RUN YET (line 07)
+  MUDLADDER        NOT RUN YET (line 07)
+  IMPHOLD          NOT RUN YET (line 07)
+  WEARPRICE        NOT RUN YET (line 07)
+  PETRELTRIM       NOT RUN YET (line 08)
+  INPUT            NOT RUN YET (line 08)
+  SEAPLANE         NOT RUN YET (line 08)
+  NEWPLANE-BUILDS  NOT RUN YET (line 08)
+  DRIVE-TRIP       NOT RUN YET (line 08)
+  GE               NOT RUN YET (line 08)
+  UISMOKE-PHONEFLY NOT RUN YET (line 08)
+  UISMOKE          NOT RUN YET (line 08)
+  DESIGNCHECK      NOT RUN YET (line 09)
+  PILOT            NOT RUN YET (line 09)
+  ENGCONFIG        NOT RUN YET (line 09)
+  NIGHTEXPOSURE    NOT RUN YET (line 10)
+  GLLOSS           NOT RUN YET (line 10)
+  LAZY             NOT RUN YET (line 10)
+  LOAD             NOT RUN YET (line 11)
+  CONTACT          NOT RUN YET (line 11)
+  NOCONES          NOT RUN YET (line 12)
+  CLOUD            NOT RUN YET (line 13)
+  TOW              NOT RUN YET (line 14)
+
+# every red gate (FAIL or NO VERDICT on a0-cand3): our rows | the base 9e1e85e75 (built as it is, HEAD checked) | the rows NOT word for word on the base
+
+# all red rows not word for word on the base
+  none
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
