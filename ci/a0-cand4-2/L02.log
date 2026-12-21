@@ -235,3 +235,9 @@ GATE UISMOKE: PASS
   ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
   ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
 GATE SKIS: PASS
+[run_gates] 7/12 jobs done · running COOKRETRY 181 s, SCENERYED 21 s
+=== COMMITHYGIENE ===
+note: 153 commit(s) since origin/master (merge-base 94d5db388)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 11/12 jobs done · running SCENERYED 51 s
