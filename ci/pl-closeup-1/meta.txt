@@ -1,0 +1,8 @@
+job: pl-closeup-1 (* Perf Lead)
+ref: d09c5ae7ef7d4c57abd762c386cf50eef1fda869 (claude/perf-mem-2, built, no build)
+cmd (from flyDiy, exactly as given; capped at 7800 s outside): node tools/perf/mem_pair.js --soft --q gfx=gamer --size 960x540 --only a,b --noplaces --close galv_diff,rocks_cliff,log_log_mat,birchbark,paintwood_diff,steelrust_diff --cap 7200 --boot 2400 --out ../ci/pl-closeup-1/pair
+the output folder (/workspace/wt/ci/pl-closeup-1/pair) emptied first, so close.json is made by this run
+start: 2026-12-21T05:52:17Z
+HEAD d09c5ae7ef7d4c57abd762c386cf50eef1fda869, checked (/workspace/wt)
+NO VERDICT (killed for memory): at about 05:56 the box killed the browser's page twice for memory (OOM count 0 -> 2) while side a was still laying out the world after Go (1 of 8; the cover's last state 'laying out the world: materials: the map'); the GPU process restarted and the page never answered again. Nothing logged after 05:55:53; I stopped mem_pair.js at 05:59:22 and pushed what there is. No close-ups were taken.
+end: 2026-12-21T05:59:24Z

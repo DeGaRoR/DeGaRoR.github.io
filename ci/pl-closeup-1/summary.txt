@@ -1,0 +1,2 @@
+DONE pl-closeup-1 (the run did not end cleanly: ===== EXIT 137 2026-12-21T05:59:22Z; the error is in console.log)
+files: 1 json (0 close.json), 1 shots (copied from ../ci/pl-closeup-1/pair)
