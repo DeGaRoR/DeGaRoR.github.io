@@ -1,0 +1,7 @@
+HEADCHECK git rev-parse HEAD = b3a3a281261c776144e8f19dafb3f176bc9e9078 = the job's ref b3a3a281261c776144e8f19dafb3f176bc9e9078
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5227.1 KB), index.html (21208.2 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4a819ae2a899 (495 named inputs), 2701 ms
+=== build exit=0
+=== CMD 2026-12-21T19:39:09Z: W=$PWD; O=$W/ci/rg-walkcost-2; mkdir -p $O; C='node --max-old-space-size=6144 tools/_probe_walkcost.js laptop'; echo "LINE 01/2 start $(date -u +%T), from flyDiy/, nothing else running on the box: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(grep -c '^COST ' $O/L01.log) COST lines, $(grep -c '^STRIDEMAX' $O/L01.log) STRIDEMAX, $(grep -c "^GC STRIDES" $O/L01.log) GC STRIDES"; bash /tmp/claude-0/s/347597138356/scratchpad/q/r2_push.sh >/dev/null 2>&1; exit $e
+LINE 01/2 start 19:39:09, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js laptop
+LINE 01 exit 0, 219 s | 40 COST lines, 1 STRIDEMAX, 1 GC STRIDES
