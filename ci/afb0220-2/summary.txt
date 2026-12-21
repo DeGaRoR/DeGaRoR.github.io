@@ -1,4 +1,4 @@
-RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 22 PASS / 6 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT, DMGSCAR, SCENERYED)
+RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 33 PASS / 8 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT, DMGSCAR, SCENERYED, COVERGROW, COVERBLOCKS)
 WORKER-4. A = ec535a04ff056db842b09d445ff9539b23709b12 (claude/afb0220-redo-wip, built and cooked, no build); B = 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built, no build). 02/20 merged with tonight's list; replaces afb0220-1's step 2.
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted), --no-build --verbose, node only. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers; no GATE line = NO VERDICT with the reason (run once more alone, both reported). Commands: meta.txt.
 NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup out of memory: Killed process 15653 (node) total-vm:72031424kB, anon-rss:7316608kB' (dmesg, word for word in part), a 7.0 GiB node, while STRIPWORKER (its --child load at 6.3 GiB beside it) and PAVEXACT ran side by side (--jobs=2); right after it TERRAINMATCH took the second slot, so the killed one was most likely PAVEXACT's. Kills on this machine: 8 in all (7 before this job). A gate that gives no GATE line for it is NO VERDICT and runs again alone (step2_again_A).
@@ -354,19 +354,22 @@ NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup
   COMMITHYGIENE: PASS
 
 2c. A, --jobs=2 (step2c_A.log; afb0220-1's remaining gates, added ~18:55Z):
-  ROCKDARK: not run yet
-  ROCKMAP: not run yet
-  WORLDRENDER: not run yet
-  COVERGROW: not run yet
-  COVERBLOCKS: not run yet
-  GRASSSIDES: not run yet
-  GREENGRASS: not run yet
-  LAWN: not run yet
-  AFB0220: not run yet
-  STRIPINC: not run yet
-  STRIPGROUND: not run yet
-  CITYCOOK: not run yet
-  MAPBAKE: not run yet
+  ROCKDARK: PASS
+  ROCKMAP: PASS
+  WORLDRENDER: PASS
+  COVERGROW: FAIL  (GATE COVERGROW: FAIL (2))
+      FAIL 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)
+      FAIL the control: with the old fault put back the grass appears whole, and not in one frame only  (3 popped, 0 frames with over 50)
+  COVERBLOCKS: FAIL  (GATE COVERBLOCKS: FAIL (1))
+      FAIL 7 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)
+  GRASSSIDES: PASS
+  GREENGRASS: PASS
+  LAWN: PASS
+  AFB0220: PASS
+  STRIPINC: PASS
+  STRIPGROUND: PASS
+  CITYCOOK: PASS
+  MAPBAKE: PASS
 
 2, PAVEXACT once more alone on A (--jobs=1; in 2a its child was killed for memory at 02:47:03Z beside STRIPWORKER: its row "the old child: exit null"; its 2a verdict above is its own GATE line and stands; both reported) (rerun_alone_PAVEXACT_A.log):
   PAVEXACT: PASS
@@ -381,4 +384,6 @@ THE REDS ON A THAT B DOES NOT HAVE (by name: the FAIL row text before "  (", " �
   CONTACT: not run on B yet
   DMGSCAR: not run on B yet
   SCENERYED: not run on B yet
+  COVERGROW: not run on B yet
+  COVERBLOCKS: not run on B yet
   rows: on both 0 / on A only 0 / on B only 0
