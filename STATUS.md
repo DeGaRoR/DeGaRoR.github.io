@@ -1,6 +1,6 @@
-2026-12-21T15:27:27Z
+2026-12-21T15:38:01Z
 RUNNING: a0-cand7-2 since 15:27Z
-QUEUE PLACES: 1 a0-cand7-2 (28eb53644, CLOUDSOFT alone, j1; running)
+QUEUE PLACES: 1 a0-cand7-2 (28eb53644, CLOUDSOFT alone; running) / 2 nc3-node-base (fcc24a5eb, 109 node gates, j3, 5 batches)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
