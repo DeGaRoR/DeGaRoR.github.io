@@ -1,0 +1,16 @@
+[run_gates] 0/1 jobs done · running ONEWAYLAND 30 s
+[run_gates] 0/1 jobs done · running ONEWAYLAND 60 s
+[run_gates] 0/1 jobs done · running ONEWAYLAND 90 s
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+
+──────── summary ────────
+ONEWAYLAND PASS   100.2 s
+total            100.2 s
+wall             100.2 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
