@@ -1,12 +1,11 @@
-2026-12-21T19:35:22Z
-RUNNING: reds-jp-1 since 19:34:59Z (in nc3-node-base's gap after batch 4)
-QUEUE PLACES: 1 reds-jp-1 (3ce52a883, Chromium join-parity capture + jp2 + JOINPARITY file; running, ~10 min) / 2 a0-lights-2 (115870502, LINKFRAME whole, 6 shards each alone; after reds-jp-1) / 3 nc3-node-base (fcc24a5eb, batch 5 of 5; resumes after a0-lights-2)
+2026-12-21T19:41:19Z
+RUNNING: a0-lights-2 since 19:40:Z (LINKFRAME whole, 6 shards each alone)
+QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, run_gates_long j1; running) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5; resumes after a0-lights-2)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-(last 36 of 83; every result is on its claude/ci-results-<id> branch)
-engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
+(last 36 of 84; every result is on its claude/ci-results-<id> branch)
 engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
 a0-c8-1 (w 62e4382a6, c 02da6b561): DONE 09:4xZ, C8 craft sums ON=OFF at 48 frames; 960: cub 50/46 (w) 49/46 (c)
 engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or gates ran; only its 07:52Z build had run; nothing more pushed.
@@ -42,3 +41,4 @@ a0-rollanim-1 DONE 2026-12-21T14:43Z bc76b27a6 (ROLLANIM x6: ours P/F/P, base F/
 a0-cand7-2 DONE 2026-12-21T15:50Z (28eb53644 CLOUDSOFT PASS 1348 s, pages ran)
 rg-treerows-2 DROPPED by owner before start, 18:42Z (nothing ran)
 rg-treerows-3 DROPPED by owner before start, 18:42Z (nothing ran)
+reds-jp-1 DONE 2026-12-21T19:41Z (3ce52a883: JOINPARITY 3 FAIL; page ran, google-chrome SwiftShader, page_c7.json pushed)
