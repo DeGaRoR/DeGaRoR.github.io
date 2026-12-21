@@ -8,6 +8,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L3 exit 0 (03:06:58)
 ##### L4 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,MISSIONS,PRICE,NAMES (03:07:00)
 ##### L4 exit 0 (03:07:38)
+##### L5 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LAWN,FLOATS,HOUSE (03:07:40)
+##### L5 exit 0 (03:08:36)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -25,9 +27,9 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   MISSIONS         | PASS
   PRICE            | PASS
   NAMES            | PASS
-  LAWN             | -
-  FLOATS           | -
-  HOUSE            | -
+  LAWN             | PASS
+  FLOATS           | PASS
+  HOUSE            | PASS
   CITYHOST         | -
   NEWPLANE         | -
   MAPBAKE          | -
