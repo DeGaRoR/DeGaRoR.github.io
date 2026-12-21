@@ -406,7 +406,7 @@
   // WS-455: THE EXPERIENCE OFFER - a machine below the full game's minimum, no choice made yet: the light experience
   // recommended, the full game a click away; resolves 'phone' or 'desktop' (profile.js names them: EXP, one place)
   const showExperience = (env, d) => new Promise(res => {
-    const P = W.PROFILE || {}, X = P.EXP || { phone: 'Workshop', desktop: 'Full game' }, XW = P.EXP_WHY || {};
+    const P = W.PROFILE || {}, X = P.EXP || { phone: 'phone', desktop: 'desktop' }, XW = P.EXP_WHY || {};
     const { o, card } = open();
     card.appendChild(el('h1', null, 'Welcome'));
     facts(card, env, d);
