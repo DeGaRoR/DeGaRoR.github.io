@@ -180,3 +180,64 @@
 [run_gates] 7/33 jobs done · running DMGCLUSTERS 105 s
 [run_gates] 7/33 jobs done · running DMGCLUSTERS 135 s
 [run_gates] 7/33 jobs done · running DMGCLUSTERS 165 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 195 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 225 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 255 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 285 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 315 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 345 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 375 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 405 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 435 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 465 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 495 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 525 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 555 s
+[run_gates] 7/33 jobs done · running DMGCLUSTERS 585 s
+[run_gates] 8/33 jobs done · running DMGLOOK 16 s
+[run_gates] 9/33 jobs done · running DMGPLOUGH 5 s
+[run_gates] 9/33 jobs done · running DMGPLOUGH 35 s
+[run_gates] 9/33 jobs done · running DMGPLOUGH 65 s
+[run_gates] 9/33 jobs done · running DMGPLOUGH 95 s
+[run_gates] 9/33 jobs done · running DMGPLOUGH 125 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 23 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 53 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 83 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 113 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 143 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 173 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 203 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 233 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 263 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 293 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 323 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 353 s
+[run_gates] 10/33 jobs done · running DMGOCCUPANT 383 s
+[run_gates] 11/33 jobs done · running DMGFALL 6 s
+[run_gates] 11/33 jobs done · running DMGFALL 36 s
+[run_gates] 11/33 jobs done · running DMGFALL 66 s
+[run_gates] 11/33 jobs done · running DMGFALL 96 s
+[run_gates] 11/33 jobs done · running DMGFALL 126 s
+[run_gates] 11/33 jobs done · running DMGFALL 156 s
+[run_gates] 11/33 jobs done · running DMGFALL 186 s
+[run_gates] 11/33 jobs done · running DMGFALL 216 s
+[run_gates] 12/33 jobs done · running DMGFABRIC 20 s
+[run_gates] 12/33 jobs done · running DMGFABRIC 50 s
+[run_gates] 12/33 jobs done · running DMGFABRIC 80 s
+[run_gates] 13/33 jobs done · running DMGCOMPOSITE 13 s
+[run_gates] 13/33 jobs done · running DMGCOMPOSITE 43 s
+[run_gates] 13/33 jobs done · running DMGCOMPOSITE 73 s
+[run_gates] 13/33 jobs done · running DMGCOMPOSITE 103 s
+[run_gates] 13/33 jobs done · running DMGCOMPOSITE 133 s
+[run_gates] 14/33 jobs done · running PARKED 2 s, DMGNOSEOVER 2 s
+[run_gates] 14/33 jobs done · running PARKED 32 s, DMGNOSEOVER 32 s
+[run_gates] 14/33 jobs done · running PARKED 62 s, DMGNOSEOVER 62 s
+[run_gates] 15/33 jobs done · running PARKED 92 s, DMGINST 15 s
+[run_gates] 15/33 jobs done · running PARKED 122 s, DMGINST 45 s
+[run_gates] 15/33 jobs done · running PARKED 152 s, DMGINST 75 s
+[run_gates] 15/33 jobs done · running PARKED 182 s, DMGINST 105 s
+[run_gates] 15/33 jobs done · running PARKED 212 s, DMGINST 135 s
+[run_gates] 15/33 jobs done · running PARKED 242 s, DMGINST 165 s
+[run_gates] 16/33 jobs done · running PARKED 272 s, DMGDAMP 17 s
+[run_gates] 16/33 jobs done · running PARKED 302 s, DMGDAMP 47 s
+[run_gates] 16/33 jobs done · running PARKED 332 s, DMGDAMP 77 s
