@@ -4,6 +4,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L1 (HEAD check) exit 0 (03:06:51)
 ##### L2 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,SWAY,SHADOWSKY,WS156,GROUNDBOX,SCENERY,ENGINE (03:06:52)
 ##### L2 exit 0 (03:06:52)
+##### L3 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,GENPAIRS,FLAPS,BUILD (03:06:55)
+##### L3 exit 0 (03:06:58)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -13,10 +15,10 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   GROUNDBOX        | PASS
   SCENERY          | PASS
   ENGINE           | PASS
-  MISSIONLIVE      | -
-  GENPAIRS         | -
-  FLAPS            | -
-  BUILD            | -
+  MISSIONLIVE      | PASS
+  GENPAIRS         | PASS
+  FLAPS            | PASS
+  BUILD            | PASS
   FARSLOTS         | -
   MISSIONS         | -
   PRICE            | -
