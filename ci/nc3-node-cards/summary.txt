@@ -101,12 +101,17 @@ LIVERYSTICKERS FAIL (GATE LIVERYSTICKERS: FAIL (1 of 153))
     FAIL builds/player/blue_plane_2026-12-20.json: {"vn":["vn1On","vn1Mk","vn1Col","vn1L","vn1C","vn1H","vn1Rot","vn1Mode","vn1Mir"],"stickers":1,"slots":7,"dropped":0,"p15":1}
 LIVERYTEXT PASS
 LOAD PASS
-MEDIA PENDING (not run yet)
-MICRO PENDING (not run yet)
-MISSIONFEAS PENDING (not run yet)
-MISSIONS PENDING (not run yet)
-MUDCOAT PENDING (not run yet)
-MUDDEPOSIT PENDING (not run yet)
+MEDIA FAIL (GATE MEDIA: FAIL)
+    FAIL list:124 (DC3 v3, original): no thumbs / heroes / fiches - bake it (tools/thumb_bake.js --keys list:124 [--hero]; tools/fiche_bake.js --only list:124)
+    FAIL list:125 (The Bee, original): no thumbs / heroes / fiches - bake it (tools/thumb_bake.js --keys list:125 [--hero]; tools/fiche_bake.js --only list:125)
+MICRO FAIL (GATE MICRO: FAIL)
+    FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w
+MISSIONFEAS FAIL (GATE MISSIONFEAS: FAIL (2))
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (913.6 m)
+MISSIONS PASS
+MUDCOAT PASS
+MUDDEPOSIT PASS
 MUDFLY PENDING (not run yet)
 NACLAG PENDING (not run yet)
 NAMES PENDING (not run yet)
