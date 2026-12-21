@@ -1,4 +1,4 @@
-job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -237,6 +237,51 @@ the gates' own lines:
      FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
      FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 
+== b2: git rev-parse HEAD; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DMGFPS,DMGGEAR,DMGHEAL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGOCCUPANT,DMGPAGEW,DMGPOD,DMGSCAR,DMGSCUFF,DMGSKIN,DMGUPLOAD,DMGWRECK,ECON,ENGCONFIG,ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT; echo "run_gates exit $?" | start 2026-12-21T16:59:38Z | end 2026-12-21T18:44:12Z rc=0
+the gates' own lines:
+   GATE DMGMEMBERS: PASS
+   GATE DMGGEAR: FAIL
+   GATE DMGINST: PASS
+   GATE DMGFPS: PASS
+   GATE DMGINTEGRITY: PASS
+   GATE DMGSKIN: PASS
+   GATE DMGUPLOAD: PASS
+   GATE DMGUPLOAD: PASS
+   GATE DMGUPLOAD: PASS
+   GATE DMGPAGEW: PASS
+   GATE DMGWRECK: PASS
+   GATE DMGHEAL: PASS
+   GATE DMGSCAR: FAIL (2 of 111)
+   GATE DMGOCCUPANT: PASS
+   GATE DMGSCUFF: PASS
+   GATE FIN: PASS
+   GATE ENGINEDIALS: PASS
+   GATE ENGUNITS: PASS
+   GATE FLEET: PASS
+   GATE DMGPOD: PASS
+   GATE ECON: PASS
+   GATE FREIGHT: PASS
+   GATE FLEX: PASS
+   GATE FLEX: PASS
+   GATE FLEX: PASS
+   GATE ENGCONFIG: FAIL
+     FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+     FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+     FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+     FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+     FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+     FAIL  quad level: never wings-level on the downwind
+     FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+     FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+     FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+     FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+     FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+   FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+
 ==== b1 ====
 ALTIPORT       FAIL   (shards: FAIL / FAIL / FAIL / PASS; (exit code 1); (exit code 1); (exit code 1))
 CESSNAVREF     PASS   (shards: PASS / PASS)
@@ -297,6 +342,57 @@ GATE DESIGNSIM: FAIL
   FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
   FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 GATE APSMOOTH: FAIL
+
+==== b2 ====
+DMGMEMBERS     PASS
+DMGGEAR        FAIL   ((exit code 1))
+DMGINST        PASS
+DMGFPS         PASS
+DMGINTEGRITY   PASS
+DMGSKIN        PASS
+DMGUPLOAD      PASS   (shards: PASS / PASS / PASS)
+DMGPAGEW       PASS
+DMGWRECK       PASS
+DMGHEAL        PASS
+DMGSCAR        FAIL   ((exit code 1))
+DMGOCCUPANT    PASS
+DMGSCUFF       PASS
+FIN            PASS
+ENGINEDIALS    PASS
+ENGUNITS       PASS
+FLEET          PASS
+DMGPOD         PASS
+ECON           PASS
+FREIGHT        PASS
+FLEX           PASS   (shards: PASS / PASS / PASS)
+ENGCONFIG      FAIL   ((exit code 1))
+
+counts: PASS 19, FAIL 3, NO VERDICT 0, SKIP 0, total 22
+
+---- DMGGEAR (FAIL): every line with FAIL, word for word ----
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+GATE DMGGEAR: FAIL
+
+---- DMGSCAR (FAIL): every line with FAIL, word for word ----
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+
+---- ENGCONFIG (FAIL): every line with FAIL, word for word ----
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
