@@ -1,0 +1,4 @@
+=== PATCHFAR ===
+! 3 PATCH-FIRST: every patch mesh drawn before the fine tiles under it (-0.42 < -0.4)
+GATE PATCHFAR: FAIL (1)
+(exit code 1)

@@ -1,0 +1,5 @@
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+  FAIL the worker child: exit null 
+GATE PATCHWORKER: FAIL
+(exit code 1)
