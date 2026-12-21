@@ -1,0 +1,17 @@
+ws395-keep-1: the branch side in 21:12:49
+ws395-keep-1 (* World - water): GATE WATER on claude/ws395-mirror-keep fd818b5e7 (source only, master's built files, --no-build) vs master 6167a7873; from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=WATER
+verdicts from the GATE lines only; rows compared word for word (ok and FAIL rows of the WATER section)
+
+GATE WATER  branch: FAIL (1)
+GATE WATER  master: not run yet
+
+the "WS-395 plan B" rows on the branch (1; must be 2, both ok): NOT AS REQUIRED
+  FAIL WS-395 plan B: the reflection's target kept warm only after 300 s without a capture, once per gap, at a quiet frame (8 frames under 40 ms); never on 'off', without a target, or switched off - after the gap 0
+
+FAIL rows, branch:
+  FAIL WS-395 plan B: the reflection's target kept warm only after 300 s without a capture, once per gap, at a quiet frame (8 frames under 40 ms); never on 'off', without a target, or switched off - after the gap 0
+FAIL rows, master:
+  none
+
+rows that differ from master word for word (the plan B rows left out): 0 only on the branch, 0 only on master
+(rows: branch 1, master 0)
