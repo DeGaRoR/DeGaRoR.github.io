@@ -1,0 +1,21 @@
+job rg-treerows-probe @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rg-treerows-probe PARTIAL (a debugging run, no gate verdicts). Probe flyDiy/tools/_probe_fillstat.js from claude/tree-rows-probe fd3dcdd2c, copied once outside the checkouts to /tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js; both trees use that one file.
+A = ea1845e3d (claude/tree-rows-1's code at the job), B = b280efcf1 (claude/tree-walk-2). Each built in its own checkout (node flyDiy/tools/build.js, not committed), then from flyDiy/: FRAMECOST_PROBE=/tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js node tools/_framecost_check.js --census cub --json <out>/<A|B>.json 2> <out>/<A|B>.err, one at a time. The JSON, stderr and stdout files are in ci/rg-treerows-probe/out/.
+
+== b_A_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T11:19:08Z | end 2026-12-21T11:19:12Z rc=0
+the gates' own lines:
+      NONE
+
+== c_A_census: git rev-parse HEAD; cd flyDiy && FRAMECOST_PROBE=/tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js node tools/_framecost_check.js --census cub --json /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.json 2> /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.err > /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.stdout; echo "census exit $?"; ls -la /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.* | start 2026-12-21T11:19:12Z | end 2026-12-21T11:23:27Z rc=0
+the gates' own lines:
+      NONE
+
+==== b_A_build ====
+(no gate sections: probe output, see the log)
+
+==== c_A_census ====
+(no gate sections: probe output, see the log)
+

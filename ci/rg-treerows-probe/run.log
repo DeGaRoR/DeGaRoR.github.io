@@ -1,0 +1,24 @@
+################ b_A_build ################
+start 2026-12-21T11:19:08Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T11:19:12Z rc=0
+
+ea1845e3d12a1e016c89d8286ffa636f4ea1b24f
+tools/flight_core.js (5227.1 KB), index.html (21205.9 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f6fb84994d7c (495 named inputs), 3319 ms
+build exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+
+################ c_A_census ################
+start 2026-12-21T11:19:12Z
+cmd: git rev-parse HEAD; cd flyDiy && FRAMECOST_PROBE=/tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js node tools/_framecost_check.js --census cub --json /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.json 2> /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.err > /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.stdout; echo "census exit $?"; ls -la /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.*
+end 2026-12-21T11:23:27Z rc=0
+
+ea1845e3d12a1e016c89d8286ffa636f4ea1b24f
+census exit 0
+-rw-r--r-- 1 root root  5379 Dec 21 11:23 /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.err
+-rw-r--r-- 1 root root 25779 Dec 21 11:23 /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/A.stdout
+

@@ -1,0 +1,48 @@
+FILLSTAT start frame 0 {"busy":true,"queued":126,"live":247,"gens":205,"walkMs":6870.3,"lastMs":40.3,"trees":765277}
+FILLSTAT BUSY frame 1 {"busy":true,"queued":125,"live":247,"gens":206,"walkMs":6904.2,"lastMs":34.07,"trees":769509}
+FILLSTAT every30 frame 1 {"busy":true,"queued":125,"live":247,"gens":206,"walkMs":6904.2,"lastMs":34.07,"trees":769509}
+FILLSTAT every30 frame 31 {"busy":true,"queued":118,"live":247,"gens":213,"walkMs":7136.7,"lastMs":32.05,"trees":782970}
+FILLSTAT every30 frame 61 {"busy":true,"queued":111,"live":247,"gens":220,"walkMs":7363,"lastMs":34.28,"trees":790580}
+FILLSTAT every30 frame 91 {"busy":true,"queued":104,"live":247,"gens":227,"walkMs":7590.8,"lastMs":32.15,"trees":801346}
+FILLSTAT every30 frame 121 {"busy":true,"queued":99,"live":247,"gens":232,"walkMs":7751.1,"lastMs":32.06,"trees":806306}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 151 {"busy":true,"queued":91,"live":247,"gens":240,"walkMs":8007.5,"lastMs":32.05,"trees":818764}
+FILLSTAT every30 frame 181 {"busy":true,"queued":84,"live":247,"gens":247,"walkMs":8246.1,"lastMs":32.26,"trees":832420}
+FILLSTAT every30 frame 211 {"busy":true,"queued":77,"live":247,"gens":254,"walkMs":8472.4,"lastMs":32.29,"trees":842691}
+FILLSTAT every30 frame 241 {"busy":true,"queued":69,"live":247,"gens":262,"walkMs":8728.7,"lastMs":32.06,"trees":842691}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 271 {"busy":true,"queued":62,"live":247,"gens":269,"walkMs":8958.3,"lastMs":32.68,"trees":859840}
+FILLSTAT every30 frame 301 {"busy":true,"queued":55,"live":247,"gens":276,"walkMs":9187.5,"lastMs":32.06,"trees":869040}
+FILLSTAT every30 frame 331 {"busy":true,"queued":48,"live":247,"gens":283,"walkMs":9413.7,"lastMs":32.31,"trees":883140}
+FILLSTAT every30 frame 361 {"busy":true,"queued":40,"live":247,"gens":291,"walkMs":9672.1,"lastMs":32.06,"trees":889312}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 391 {"busy":true,"queued":34,"live":247,"gens":297,"walkMs":9872.3,"lastMs":32.06,"trees":892211}
+FILLSTAT every30 frame 421 {"busy":true,"queued":26,"live":247,"gens":305,"walkMs":10138.1,"lastMs":32.25,"trees":906563}
+FILLSTAT every30 frame 451 {"busy":true,"queued":19,"live":247,"gens":312,"walkMs":10375.1,"lastMs":42.56,"trees":915163}
+FILLSTAT every30 frame 481 {"busy":true,"queued":12,"live":247,"gens":319,"walkMs":10604.1,"lastMs":32.42,"trees":923364}
+FILLSTAT every30 frame 511 {"busy":true,"queued":5,"live":247,"gens":326,"walkMs":10830.1,"lastMs":33.96,"trees":936868}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT QUIET frame 532 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 541 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 571 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 601 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 631 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 661 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 691 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 721 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 751 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 781 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 811 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 841 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 871 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 901 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT BUSY frame 902 {"busy":true,"queued":8,"live":254,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 931 {"busy":true,"queued":4,"live":254,"gens":336,"walkMs":11150.7,"lastMs":32.06,"trees":943209}
+FILLSTAT QUIET frame 952 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+FILLSTAT every30 frame 961 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+  (framecost: 81 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 991 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+FILLSTAT every30 frame 1021 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
