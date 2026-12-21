@@ -1,8 +1,17 @@
-job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
+job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 18 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-rg-treewalk-2 PARTIAL (pushed after each gate; order TREEWALK, WORLDRENDER, TREES, TREE, BIOME, STAND, RWYTREES, COVER, COVERGROW, GREENGRASS, SCENERYED, FRAMECOST, COMMITHYGIENE, as asked). ref claude/tree-walk-2 = b280efcf1eb879d69a120e79fcc52135c5207592, built here first in its own checkout (not committed); gates with node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<gate>, one at a time. A gate killed for memory or with no GATE line runs once more alone (--jobs=1). Any red gate: the same gate on the base, claude/a0-cand3 fcc24a5eb (as the owner set it; b280efcf1's own first parent is 5ea0c63b9) (built here in its own checkout too, not committed); TREEWALK is new, branch only.
+rg-treewalk-2 DONE 2026-12-21T07:21Z. b280efcf1 (claude/tree-walk-2, build 5801289c7b8b): 11 PASS (TREEWALK, WORLDRENDER, TREES, TREE, BIOME, STAND, RWYTREES, COVER, COVERGROW, GREENGRASS, COMMITHYGIENE) / 2 FAIL (SCENERYED 1, FRAMECOST 15) / 0 NO VERDICT. Every gate printed its own GATE line; none was killed or rerun. RWYTREES ran in 5 shards, each with its own "GATE RWYTREES: PASS" line.
+Base fcc24a5eb (claude/a0-cand3, as the owner set it; build 797ba936f5ae), the 2 red gates only: SCENERYED FAIL (1) / FRAMECOST FAIL (15).
+By-row comparison, branch vs base (rows word for word in the batch sections below):
+- SCENERYED: the same check fails on both sides (it is printed with "!", not "FAIL"); only the time differs:
+    branch: "! 20b ...and with Metlakatla put back under 2500 ms (4863 ms, 442 plots; 3.95 s before G3081 on the flight world)"
+    base:   "! 20b ...and with Metlakatla put back under 2500 ms (3066 ms, 442 plots; 3.95 s before G3081 on the flight world)"
+  This is a wall-clock time on this shared 4-CPU runner; the two runs were 5 minutes apart.
+- FRAMECOST: the 15 rows are identical on both sides, figures included (on both: 15, only on the branch: 0, only on the base: 0).
+- TREEWALK passes on the branch, so it has no failing row (new gate, branch only).
+Both trees were built here first, each in its own checkout, and the builds were not committed. Gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<gate>, one gate a batch.
 build: build 5801289c7b8b, build exit 0; not committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T06:18:49Z | end 2026-12-21T06:18:52Z rc=0
