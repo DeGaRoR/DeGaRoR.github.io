@@ -6215,3 +6215,191 @@ total            540.9 s
 wall             350.8 s  (jobs 3)
 
 BATTERY: PASS
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND
+[run_gates] 0/6 jobs done · running PROFILE 30 s
+[run_gates] 0/6 jobs done · running PROFILE 60 s
+[run_gates] 0/6 jobs done · running PROFILE 90 s
+[run_gates] 0/6 jobs done · running PROFILE 120 s
+[run_gates] 0/6 jobs done · running PROFILE 150 s
+[run_gates] 0/6 jobs done · running PROFILE 180 s
+[run_gates] 0/6 jobs done · running PROFILE 210 s
+[run_gates] 0/6 jobs done · running PROFILE 240 s
+[run_gates] 0/6 jobs done · running PROFILE 270 s
+[run_gates] 0/6 jobs done · running PROFILE 300 s
+[run_gates] 0/6 jobs done · running PROFILE 330 s
+[run_gates] 0/6 jobs done · running PROFILE 360 s
+[run_gates] 0/6 jobs done · running PROFILE 390 s
+[run_gates] 0/6 jobs done · running PROFILE 420 s
+[run_gates] 0/6 jobs done · running PROFILE 450 s
+=== PROFILE ===
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+1 THE CLIMB (HOME, calm; off the wheels to 15 m, then from 15 m to the end of CLIMB)
+  PASS  1 jodel: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.23 Vs (22.4 m/s)
+  PASS  1 jodel: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (25.9 m/s, LIFTOFF 29.8 s), Vs 19, Vy 26.3
+  PASS  1 jodel: the attitude never over the type's cap - max 10.4 deg, cap 18.8
+  PASS  1 jodel: the settled climb attitude inside 2..16 deg - 9.7 deg at 28.9 m/s
+  PASS  1 cub: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.2 Vs (18.6 m/s)
+  PASS  1 cub: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (21.9 m/s, CLIMB 24.2 s), Vs 16, Vy 22.5
+  PASS  1 cub: the attitude never over the type's cap - max 6.3 deg, cap 14.7
+  PASS  1 cub: the settled climb attitude inside 2..16 deg - 5.3 deg at 24.7 m/s
+  PASS  1 cessnaMetal: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.16 Vs (28.8 m/s)
+  PASS  1 cessnaMetal: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.36 Vs (35.1 m/s, CLIMB 43.9 s), Vs 25.8, Vy 36.4
+  PASS  1 cessnaMetal: the attitude never over the type's cap - max 8.1 deg, cap 15.8
+  PASS  1 cessnaMetal: the settled climb attitude inside 2..16 deg - 7 deg at 40 m/s
+2 THE MOUNTAIN TRIP (Jolene, HOME -> Jumbo Mine, 17 km over the 631 m ridge)
+  PASS  2 cessnaMetal: a planned profile on the enroute leg - cruise 791 m, top of climb 8265 m, top of descent 14737 m of 18322 m, plan clears -21 m, climb-limited at 6074 m
+  PASS  2 cessnaMetal: altitude reversals in the cruise near zero - 1 in 403 s (0.15 / min); the reactive guard fired 1x
+  PASS  2 cessnaMetal: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 364 m (hClear 130)
+  PASS  2 cessnaMetal: ... and >= the arrival's 2 hSafe after it - 616 m (46)
+  PASS  2 cessnaMetal: landed at Jumbo Mine - completed
+  PASS  2 jodel: a planned profile on the enroute leg - cruise 682 m, top of climb 7077 m, top of descent 15949 m of 17344 m, plan clears 116 m
+  PASS  2 jodel: altitude reversals in the cruise near zero - 1 in 530 s (0.11 / min); the reactive guard fired 0x
+  PASS  2 jodel: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 161 m (hClear 130)
+  PASS  2 jodel: ... and >= the arrival's 2 hSafe after it - 196 m (40)
+3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
+  PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 256 s, highest 282.4 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(479 s)
+GATE PROFILE: PASS
+[run_gates] 1/6 jobs done · running PROCURE 1 s, ROLLSND 1 s, PROPCLEAR 1 s
+[run_gates] 1/6 jobs done · running PROCURE 31 s, ROLLSND 31 s, PROPCLEAR 31 s
+[run_gates] 1/6 jobs done · running PROCURE 61 s, ROLLSND 61 s, PROPCLEAR 61 s
+[run_gates] 1/6 jobs done · running PROCURE 91 s, ROLLSND 91 s, PROPCLEAR 91 s
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 91.3 s
+GATE ROLLSND: PASS
+=== QSCUT ===
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+  ok   quickshot exits 0 (0)
+  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107656 kept of 206702 clipped, 4550 section edges
+  ok   the pilot (edCrew) drawn whole: 1 meshes
+  ok   the seats (edSeat) drawn whole: 6 meshes
+  ok   the controls (edCtl) drawn whole: 61 meshes
+  ok   the panel (edPanel) drawn whole: 209 meshes
+  ok   the sheet's dash drawn whole: 1672 tris
+  ok   the rest clipped on the plane: 107656 kept of 206702
+  ok   the section line: 4550 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+[run_gates] 3/6 jobs done · running PROCURE 121 s, PROPCLEAR 121 s, PRICE 16 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 151 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 181 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 211 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 241 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 271 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 301 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 331 s
+[run_gates] 5/6 jobs done · running PROPCLEAR 361 s
+=== PROPCLEAR ===
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+ok   cub            disc 0.478 m over the ground, pitch 7.2 deg; needs >= 0.1
+ok   pietenpol      disc 0.277 m over the ground, pitch 5.3 deg; needs >= 0.1
+ok   tigermoth      disc 0.737 m over the ground, pitch 8.8 deg; needs >= 0.1
+ok   stearman       disc 0.469 m over the ground, pitch 8.3 deg; needs >= 0.1
+ok   camel          disc 0.333 m over the ground, pitch 13.0 deg; needs >= 0.1
+ok   pittsAlike     disc -0.652 m over the ground, pitch -33.0 deg, struck (stoppage); PINNED at -0.67 (noses over under the brakes in this rig - WS-335)
+ok   sesqui         disc 0.211 m over the ground, pitch 4.7 deg; needs >= 0.1
+ok   jodel          disc 0.462 m over the ground, pitch 9.6 deg; needs >= 0.1
+ok   c172           disc 0.336 m over the ground, pitch -1.0 deg; needs >= 0.1
+ok   chinook        disc 0.388 m over the ground, pitch 2.0 deg; needs >= 0.1
+ok   caravan        disc -0.312 m over the ground, pitch -2.1 deg, struck (separation); PINNED at -0.32 (struck in the settle (separation) - WS-335)
+ok   rv             disc 0.154 m over the ground, pitch -1.9 deg; needs >= 0.1
+ok   spitfire       disc -0.865 m over the ground, pitch -25.6 deg, struck (stoppage); PINNED at -0.89 (WIP card: its gear lands with the Spitfire match (REF_MATCH s10) - WS-335)
+  --   roadster       a car (CAR-1, no propeller): not this row
+ok   savannah       disc 0.427 m over the ground, pitch 7.4 deg; needs >= 0.1
+ok   ul1            disc 0.337 m over the ground, pitch 8.7 deg; needs >= 0.1
+  --   floatplane     on floats (the water): not this row
+ok   pusherPod      disc 0.517 m over the ground, pitch 0.7 deg; needs >= 0.1
+ok   motorglider    disc 0.306 m over the ground, pitch 5.5 deg; needs >= 0.1
+ok   radial         disc 0.241 m over the ground, pitch 5.6 deg; needs >= 0.1
+ok   etrainer       disc 0.127 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   ttail          disc 0.122 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   vtail          disc 0.112 m over the ground, pitch -2.3 deg; needs >= 0.1
+ok   mw5            disc 0.567 m over the ground, pitch 18.4 deg; needs >= 0.1
+ok   archaeopteryx  disc 0.100 m over the ground, pitch -7.1 deg; needs >= 0.1
+ok   ls4            disc -0.289 m over the ground, pitch 4.2 deg; PINNED at -0.3 (folding prop not modelled, garage gap (A0) - WS-335)
+ok   da62           disc -0.121 / -0.120 m over the ground, pitch -2.6 deg, struck (bent / bent); PINNED at -0.13 (the wing engines' discs (WS-335))
+ok   twinBush       disc 0.937 / 0.934 m over the ground, pitch -1.9 deg; needs >= 0.1
+ok   skymaster      disc 0.439 / -0.028 m over the ground, pitch 8.3 deg; PINNED at -0.03 (the rear (pusher) disc, three-point - WS-335)
+ok   p38            disc 0.298 / 0.298 m over the ground, pitch 12.8 deg; needs >= 0.1
+ok   pushPull       disc 0.133 / 0.280 m over the ground, pitch -1.4 deg; needs >= 0.1
+ok   trimotor       disc 0.144 / 0.436 / 0.434 m over the ground, pitch -3.1 deg; needs >= 0.1
+ok   fourEngine     disc 0.324 / 0.323 / 0.412 / 0.408 m over the ground, pitch -3.0 deg; needs >= 0.1
+ok   beaver         disc 0.245 m over the ground, pitch 6.9 deg; needs >= 0.22 (its type's three-point clearance)
+ok   metal          disc 0.300 m over the ground, pitch 1.1 deg; needs >= 0.1
+  --   floats         on floats (the water): not this row
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== PRICE ===
+Continental A-65                         11000  real 9500-13000     x1.01  shop overhaul (Aviation Consumer)
+  Rotax 503                                 4700  real 4500-5000      x1.01  zero-time rebuild
+  Rotax 582 + gearbox                       8800  real 8200-9500      x1.00  new (afors.uk, Controller)
+  Rotax 912 UL/ULS                         22000  real 20600-23700    x1.00  new (Motive, Six Chuter)
+  Rotax 915 iS                             51600  real 48500-55000    x1.00  new (Motive)
+  Rotax 916 iS                             55300  real 51000-60000    x1.00  new (flying411)
+  Continental O-200                        43000  real 40000-47500    x1.01  rebuilt / new (Air Power)
+  Lycoming O-320                           52000  real 48000-56000    x1.00  overhaul exchange 2024
+  Lycoming IO-360                          52000  real 48000-56000    x1.00  overhaul / rebuilt exchange
+  Lycoming O-540                           64000  real 61000-67000    x1.00  overhaul exchange 2024
+  DH Gipsy Major                           55000  real 43000-70000    x1.00  GBP 34-55k asking (afors.uk)
+  P&W R-985                                52000  real 45000-60000    x1.00  ESTIMATE
+  P&W R-1830                               78000  real 60000-100000   x0.99  ESTIMATE
+  P&W PT6A-114A                           390000  real 350000-433000  x1.00  P&WC flat-rate overhaul 2025
+  P&W PT6A-34                             420000  real 387000-455000  x1.00  P&WC flat rate 2026
+  P&W PT6A-27                             410000  real 372000-450000  x1.00  P&WC flat rate 2026 (PT6A-27)
+  P&W PT6A-42                             455000  real 420000-489000  x1.00  P&WC flat rate 2026
+  prop: fixed wood, Cub 1.88 m              3900  real 3500-4400      x1.01  Sensenich W72 (Univair)
+  prop: fixed metal, C172 1.91 m            9290  real 8200-10800     x1.01  Sensenich 74DM6 / McCauley 1C160
+  prop: composite 3-blade 1.73 m            3302  real 1300-4400      x0.72  Warp Drive / E-Props / IVO
+  prop: constant speed 2-blade 1.93 m      11085  real 10500-11800    x1.00  Hartzell via Van's + governor
+  prop: PT6A 3-blade 2.69 m (CS)           29239  real 18500-45000    x0.99  Hartzell (ESTIMATE today)
+  airspeed                                   350  real 254-374        x0.88  Swift (experimental)
+  altimeter                                  600  real 429-1200       x1.20  Winter
+  attitude, vacuum                          1900  real 1487-2495      x1.01  Falcon / Sigma-Tek
+  attitude, electric                        2800  real 893-4195       x0.69  non-TSO / TSO
+  turn coordinator                          1260  real 1195-1325      x1.00  RC Allen 82A
+  compass                                    630  real 455-883        x1.01  Airpath C2400
+  vacuum pump                                600  real 553-809        x1.11  Rapco
+  battery, lead                              180  real 183-281        x1.26  Odyssey PC680
+  battery, lithium                           520  real 379-450        x0.79  EarthX
+  alternator 60 A                           1150  real 1057-1287      x1.01  Plane-Power
+  starter                                   1100  real 1086-1120      x1.00  Sky-Tec
+  harness                                   1200  real 500-3000       x1.02  ESTIMATE
+  VHF COM                                   1600  real 1364-2110      x1.06  GTR 200 / Trig TY91
+  Mode-S transponder                        3400  real 3053-3893      x1.01  TT21 / GTX 335
+  VOR nav (used)                            2200  real 1995-3000      x1.11  KX 155 listings
+  portable GPS                               900  real 849-1549       x1.27  aera 660 / 760
+  panel GPS                                 6300  real 4995-7995      x1.00  GPS 175 / GNX 375
+  glass EFIS 7 in                           6500  real 3360-6500      x0.72  G3X Touch / SkyView HDX
+  main wheel + tyre + brake                  790  real 680-900        x0.99  Matco + a tyre
+  tailwheel assembly                        1200  real 1000-1410      x0.99  ABI / Scott 3200
+  bungee set                                 250  real 200-260        x0.91  Univair (ESTIMATE for the set)
+  spring-steel legs                         2200  real 2000-2500      x1.02  Grove class
+  lights (nav/strobe + landing)             1500  real 1190-1900      x1.00  AeroLEDs
+  fuel tank, Cub 44 L (alu)                  806  real 400-2274       x1.18  used J-3 tank / new PA-18 wing tank
+  plans: cub                               35517  real 35000-60000    x1.29  materials + engine + panel (ESTIMATE)
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+PROFILE   PASS   479.3 s
+ROLLSND   PASS    91.8 s
+QSCUT     PASS    13.4 s
+PROPCLEAR PASS   370.0 s
+PRICE     PASS    17.9 s
+PROCURE   PASS   138.9 s
+total           1111.3 s
+wall             849.3 s  (jobs 3)
+
+BATTERY: PASS
