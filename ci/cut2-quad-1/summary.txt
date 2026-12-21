@@ -29,3 +29,12 @@ cut2-quad-1 (* A0 Assist): ref = 00ec4fbbf1259c4618d5439aea9f39e81ddc13f9 (claud
     X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
 
 OOM kills since the container restart: 0
+
+== CORRECTION (06:11Z): PILOTMATRIX's red rows include its REGRESSED lines (the 6 its FAIL counts); the list above showed only its X cells. Its REGRESSED rows here, word for word:
+    REGRESSED cub:HOME:x2: verdict true -> warn
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:x4: swing 15 -> 25.1
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+    ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 3 warn
