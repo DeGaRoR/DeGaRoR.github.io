@@ -1,6 +1,6 @@
-2026-12-21T12:05:53Z
-RUNNING: none (idle, ready for jobs)
-QUEUE PLACES: empty
+2026-12-21T13:35:46Z
+RUNNING: ws405-3 since 13:35Z
+QUEUE PLACES: 1 ws405-3 (93f6b3262, CLOUD CLOUDSOFT CLOUDGHOST ASSETS, j1; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
