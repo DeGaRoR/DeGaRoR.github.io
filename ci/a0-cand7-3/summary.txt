@@ -1,4 +1,4 @@
-a0-cand7-3 on 28eb53644: PASS 5 / FAIL 1 / NO VERDICT 0 of 6; red: FRAMECOST  (job still running)
+a0-cand7-3 on 28eb53644: PASS 5 / FAIL 1 / NO VERDICT 0 of 6; red: FRAMECOST
 verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT
 each red row: "same" = word for word in that gate's section of the compare log (FRAMECOST: cand6 61b171d2d, claude/ci-results-a0-cand6-1 run.log; the others: cand5 1f6d12a7f, claude/ci-results-a0-cand5-1 L02.log), else "NOT on cand6"/"NOT on cand5"
 

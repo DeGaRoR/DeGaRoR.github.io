@@ -9,3 +9,4 @@ compare: every red row with cand6 61b171d2d (claude/ci-results-a0-cand6-1, FRAME
 git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (equals the ref, 2026-12-21T15:30:11Z)
 cmp/cand6-1_run.log: claude/ci-results-a0-cand6-1 b06e7ff2d ci/a0-cand6-1/run.log (61b171d2d)
 cmp/cand5-1_L02.log: claude/ci-results-a0-cand5-1 5c7928de3 ci/a0-cand5-1/L02.log (1f6d12a7f)
+end: 2026-12-21T15:35:14Z
