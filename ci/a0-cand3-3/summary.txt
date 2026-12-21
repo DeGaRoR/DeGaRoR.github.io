@@ -24,6 +24,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L11 exit 0 (03:44:24)
 ##### L12 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEN,FLOATSCLASSIC-WATER (03:44:27)
 ##### L12 exit 0 (03:56:34)
+##### L13 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (03:56:38)
+##### L13 exit 1 (04:12:42)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -64,7 +66,7 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   SOAR             | PASS
   GEN              | PASS (4 shards)
   FLOATSCLASSIC-WATER | PASS
-  ROUNDTRIP        | -
+  ROUNDTRIP        | FAIL (5)
   SIMWORKER-EDGES  | -
   DMGDETERMINISM   | -
 
@@ -73,5 +75,11 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
     ! 20b ...and with Metlakatla put back under 2500 ms (2655 ms, 442 plots; 3.95 s before G3081 on the flight world)
 --- OBSTACLE: FAIL
     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+--- ROUNDTRIP: FAIL (5)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 OOM kills since the container restart: 0
