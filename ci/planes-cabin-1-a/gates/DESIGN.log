@@ -1,0 +1,4 @@
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS

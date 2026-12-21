@@ -1,0 +1,10 @@
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+[run_gates] 39/46 jobs done · running DERIVED/17 615 s, JOIN 5 s
+[run_gates] 39/46 jobs done · running DERIVED/17 645 s, JOIN 35 s
+[run_gates] 39/46 jobs done · running DERIVED/17 675 s, JOIN 65 s
+[run_gates] 39/46 jobs done · running DERIVED/17 705 s, JOIN 95 s
+[run_gates] 39/46 jobs done · running DERIVED/17 735 s, JOIN 125 s
+[run_gates] 39/46 jobs done · running DERIVED/17 765 s, JOIN 155 s
+[run_gates] 42/46 jobs done · running JOIN 185 s, PLANELISTS 1 s

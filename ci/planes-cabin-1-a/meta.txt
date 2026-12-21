@@ -1,0 +1,10 @@
+job: planes-cabin-1-a (* Planes)
+ref: 3529231d65a750ec261b499d38d3fc2058f32b02 (claude/planes-cabin-1); built as committed
+git rev-parse HEAD = 3529231d65a750ec261b499d38d3fc2058f32b02 (equals the ref)
+cmd (from flyDiy/, exactly as sent): node tools/run_gates.js --only=GEN,SPECFIX,JOIN,JOINPARITY,DESIGN,DESIGNCHECK,WEIGHT,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,CARDS,PLANELISTS,DERIVED,WINGROWS,UISMOKE,BUILT,COMMITHYGIENE --jobs=2 --verbose
+NOTE: the command has no --no-build, so run_gates.js first rebuilds in the checkout (require('./build.js').build()); nothing is committed or pushed but ci/; 'git status --porcelain' after the run is below
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-21T18:43:47Z; alone, light lane closed
+git status --porcelain after the run (the rebuild's changes, never committed):
+  (end; 0 lines)
+end: 2026-12-21T21:29:30Z
