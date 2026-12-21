@@ -1,3 +1,31 @@
+################ b1_gates ################
+start 2026-12-21T04:22:59Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=CLOUD,CLOUDSOFT,ASSETS; echo "run_gates exit $?"
+end 2026-12-21T04:56:00Z rc=0
+
+bb3568baec3ae4b92842560e679f4187c306f4b8
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDSOFT ===
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 571 s
+GATE CLOUDSOFT: PASS
+=== ASSETS ===
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (22.1 s)
+GATE ASSETS: PASS
+
+──────── summary ────────
+CLOUD     PASS   894.7 s
+CLOUDSOFT PASS  1063.5 s
+ASSETS    PASS    22.2 s
+total           1980.4 s
+
+BATTERY: PASS
+run_gates exit 0
+
 ################ s0_build ################
 start 2026-12-21T04:22:54Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
