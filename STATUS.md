@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-21T20:38:13Z
+2026-12-21T20:39:12Z
 RUNNING: planes-cabin-1-a since 18:43Z (20 gates, --jobs=2; Planes' queued jobs reordered at their ask, other lanes keep their places)
-QUEUE PLACES: 1 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 2 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built) / 3 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 6 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 7 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 8 reds-wd-1 (for * A0 REDS via * A0 Assist; waterdamp 4+4, cand3 vs base) / 9 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built; World asked after ws364-q-1, arrival order puts it here) / 10 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on 94088f85e, up to 60 min)
+QUEUE PLACES: 1 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 2 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built) / 3 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 6 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 7 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 8 reds-wd-1 (for * A0 REDS via * A0 Assist; waterdamp 4+4, cand3 vs base) / 9 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built; World asked after ws364-q-1, arrival order puts it here) / 10 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
