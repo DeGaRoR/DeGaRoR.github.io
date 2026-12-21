@@ -1,0 +1,36 @@
+088dd1e3bd9921590ec60ba7529d7b21f923d488
+[run_gates] 0/1 jobs done · running COVERGROW 30 s
+[run_gates] 0/1 jobs done · running COVERGROW 60 s
+[run_gates] 0/1 jobs done · running COVERGROW 90 s
+[run_gates] 0/1 jobs done · running COVERGROW 120 s
+[run_gates] 0/1 jobs done · running COVERGROW 150 s
+[run_gates] 0/1 jobs done · running COVERGROW 180 s
+[run_gates] 0/1 jobs done · running COVERGROW 210 s
+[run_gates] 0/1 jobs done · running COVERGROW 240 s
+[run_gates] 0/1 jobs done · running COVERGROW 270 s
+[run_gates] 0/1 jobs done · running COVERGROW 300 s
+[run_gates] 0/1 jobs done · running COVERGROW 330 s
+[run_gates] 0/1 jobs done · running COVERGROW 360 s
+[run_gates] 0/1 jobs done · running COVERGROW 390 s
+=== COVERGROW ===
+GATE COVERGROW
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  FAIL 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)
+  ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  FAIL the control: with the old fault put back the grass appears whole, and not in one frame only  (3 popped, 0 frames with over 50)
+GATE COVERGROW: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+COVERGROW FAIL   411.8 s
+total            411.8 s
+wall             411.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
