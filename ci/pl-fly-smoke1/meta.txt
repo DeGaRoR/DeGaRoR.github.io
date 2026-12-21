@@ -1,0 +1,7 @@
+job: pl-fly-smoke1 (* Perf Lead): a dry run of fly_pair.js, software browser, no timings expected
+ref: fac2e4898 = fac2e48987728be907470210d6ba3b4e4bb40864 (fly_pair.js: a flying leg beside mem_pair's still scenes - the metal Cessna from HOME on the autopilot, lighter pictures); no build step given, none run
+read before the run: fly_pair.js (66 lines: page_rig.js page, mkdir --out, writes fly_<side>.json; nothing else); the commit adds only this tool on top of d09c5ae7e (PERF-MEM built)
+cmd (from flyDiy, exactly as given; capped at 6000 s outside): node tools/perf/fly_pair.js --side b --q gfx=retro --size 640x360 --secs 60 --cap 5400 --boot 2400 --out ../ci/pl-fly-smoke1
+start: 2026-12-21T05:59:57Z
+HEAD fac2e48987728be907470210d6ba3b4e4bb40864, checked (/workspace/wt)
+end: 2026-12-21T05:59:58Z

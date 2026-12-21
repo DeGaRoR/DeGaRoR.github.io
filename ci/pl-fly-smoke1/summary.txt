@@ -1,0 +1,5 @@
+DONE pl-fly-smoke1 (the run did not end cleanly: ===== EXIT 1 2026-12-21T05:59:58Z; see console.log)
+fly_b.json: NOT made
+every file the run wrote in ../ci/pl-fly-smoke1 is under out/: 0 entries
+    if (o.needGpu !== false && !o.soft && !REAL_GPU(rig.gpu)) throw new Error('page_rig: not on a real GPU: ' + rig.gpu);
+Error: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)

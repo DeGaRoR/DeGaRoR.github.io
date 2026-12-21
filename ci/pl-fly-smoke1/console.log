@@ -1,0 +1,13 @@
+===== 2026-12-21T05:59:57Z: cd flyDiy && node tools/perf/fly_pair.js --side b --q gfx=retro --size 640x360 --secs 60 --cap 5400 --boot 2400 --out ../ci/pl-fly-smoke1
+[05:59:58] page_rig: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+/workspace/wt/flyDiy/tools/page_rig.js:250
+    if (o.needGpu !== false && !o.soft && !REAL_GPU(rig.gpu)) throw new Error('page_rig: not on a real GPU: ' + rig.gpu);
+                                                                    ^
+
+Error: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    at Object.start (/workspace/wt/flyDiy/tools/page_rig.js:250:69)
+    at async /workspace/wt/flyDiy/tools/perf/fly_pair.js:30:15
+
+Node.js v22.23.5
+Terminated
+===== EXIT 1 2026-12-21T05:59:58Z
