@@ -1,4 +1,4 @@
-a0-cand3-2: line 13/15 in 01:13:58
+a0-cand3-2: line 14/15 in 01:23:35
 a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -43,7 +43,7 @@ L11 GLIDE            4x PASS / PASS / PASS / PASS
 L11 TERRAINMATCH     FAIL
 L12 DMGSCAR          FAIL (2 of 111)
 L13 RETRACT          PASS
-L14 STRIPWORKER      not run yet
+L14 STRIPWORKER      PASS
 L15 TREESHEETS       not run yet
 note: GLIDE print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
@@ -99,5 +99,6 @@ note: GLIDE print two GATE lines, one of information and one "PASS", none FAIL: 
         FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
         FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 == L13.log: ===== LINE 13/15 2026-12-21T01:03:30Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT -> ===== EXIT 0 2026-12-21T01:13:58Z
+== L14.log: ===== LINE 14/15 2026-12-21T01:14:02Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER -> ===== EXIT 0 2026-12-21T01:23:35Z
 
-counts so far: PASS 34 / FAIL 5 / NO VERDICT 0
+counts so far: PASS 35 / FAIL 5 / NO VERDICT 0
