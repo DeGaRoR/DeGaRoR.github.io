@@ -1,12 +1,17 @@
 job: cut2-r43-1
 sha: 5e1038d94a7477f0b67606eb90f715c8185619a5 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [b1_gates]
 start 2026-12-20T21:44:54Z
 cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT,HINGE,CLIP,MICRO,UILAYER,INSTANTREL,SIMWORKER-EDGES,GAMEPREM,BOOTLIFT,ROUNDTRIP,TOUR,ALTIPORT,FRAMECOST; echo "run_gates exit $?"
 end 2026-12-21T01:04:48Z rc=0
+
+[b2_mist]
+start 2026-12-21T01:04:50Z
+cmd: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"
+end 2026-12-21T01:04:50Z rc=0
 
 [s0_head]
 start 2026-12-20T21:44:50Z

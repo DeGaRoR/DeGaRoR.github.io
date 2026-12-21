@@ -1,4 +1,4 @@
-job cut2-r43-1 @ 5e1038d94a7477f0b67606eb90f715c8185619a5 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job cut2-r43-1 @ 5e1038d94a7477f0b67606eb90f715c8185619a5 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -56,11 +56,21 @@ the gates' own lines:
      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
+== b2_mist: cd flyDiy && node tools/_mist_default_check.js; echo "exit $?" | start 2026-12-21T01:04:50Z | end 2026-12-21T01:04:50Z rc=0
+the gates' own lines:
+      NONE
+
 == head.txt:
    HEAD 5e1038d94a7477f0b67606eb90f715c8185619a5, checked (s0_head, 2026-12-20T21:44:50Z)
 
 == again.txt:
    b1_gates once more alone: []
+
+== b2_mist (no GATE line): error / passed / exit lines, then the last lines:
+   1:Approved mist default: cloud/cloudless fallback, explicit/off override, profile/welcome/software selection, live off/on and cloud-method reload passed.
+   2:exit 0
+      Approved mist default: cloud/cloudless fallback, explicit/off override, profile/welcome/software selection, live off/on and cloud-method reload passed.
+      exit 0
 
 ==== b1_gates ====
 TOUR           FAIL   ((exit code 1))
@@ -236,6 +246,9 @@ GATE FRAMECOST: FAIL (15)
   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 GATE ROUNDTRIP: FAIL (3)
+
+==== b2_mist ====
+(no gate sections: probe output, see the log)
 
 ==== s0_head ====
 (no gate sections: probe output, see the log)
