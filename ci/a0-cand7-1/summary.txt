@@ -1,5 +1,7 @@
-a0-cand7-1 (A0 Assist, the first update candidate): on 28eb53644 (claude/a0-cand7, built as committed, no build), the 5 gates of your cmd, --jobs=2; in progress. L02.log the run.
+DONE a0-cand7-1: PASS 5 / FAIL 0 / NO VERDICT 0
 
+a0-cand7-1 (A0 Assist, the next-release candidate cand7 = cand6 61b171d2d + ws405-mtn-1 93f6b3262 + build 4d970a251712): on 28eb53644 (claude/a0-cand7, clean worktree, HEADCHECK in meta.txt; built as committed, no build, nothing committed but ci/). From flyDiy/: line 01 the uncommitted 3 h copy run_gates_long.js (never committed); line 02 your cmd as sent: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUD,CLOUDGHOST,ASSETS,BUILT,COMMITHYGIENE. A gate with no GATE line or a killed page ran once more alone (L02_<GATE>_alone.log). Every red row compared word for word with cand6 (claude/ci-results-a0-cand6-1) and cand5 (claude/ci-results-a0-cand5-1, -2) below.
+HEADCHECK git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e = the job's ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 LINE 01/2 start 15:30:26, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/2 start 15:30:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUD,CLOUDGHOST,ASSETS,BUILT,COMMITHYGIENE
@@ -12,4 +14,10 @@ LINE 02 exit 0, 888 s | 5 GATE lines
   BUILT            PASS       line 02: GATE BUILT: PASS
   COMMITHYGIENE    PASS       line 02: GATE COMMITHYGIENE: PASS
 
-SO FAR: PASS 5 / FAIL 0 / NO VERDICT 0
+DONE a0-cand7-1: PASS 5 / FAIL 0 / NO VERDICT 0
+
+# every red gate of a0-cand7-1 against the same gate on cand6 61b171d2d (claude/ci-results-a0-cand6-1) and cand5 1f6d12a7f (claude/ci-results-a0-cand5-1, -cand5-2); their own-ref logs only (base/ logs, on cand3 fcc24a5eb, left out)
+  no red gate
+
+# red rows NOT on cand6/cand5 (0)
+  none
