@@ -1,5 +1,6 @@
-pl-once-g1 (Perf Lead): on 8c756900d (built in place, uncommitted). Your cmd as sent, from the worktree root; the six checks run one by one with node --max-old-space-size=6144. Per check: its EXIT, its GATE line(s) and every FAIL row word for word. Whole output in run.log.
+pl-once-g1 (Perf Lead): on 8c756900d (built in place, uncommitted). Your cmd as sent, from the worktree root; the six checks run one by one with node --max-old-space-size=6144. Per check: its EXIT, its GATE line(s) and every FAIL row word for word. Whole output in run.log. Paused after _pavexact_check.js for a0-cand2-1 (A0 Assist), then the three checks left ran in the same worktree and run.log.
 HEADCHECK git rev-parse HEAD = 8c756900d4e03f42eb637f0982acf1498b011db2 = the job's ref 8c756900d4e03f42eb637f0982acf1498b011db2
+HEADCHECK after the restart: HEAD 690f64b54531abb29c78beceb3ffa3f25f52b818 is this job's own result commits on top of the ref 8c756900d4e03f42eb637f0982acf1498b011db2 (only ci/ differs; the code is exactly the ref)
 build: 
 
 === _micro_check.js
@@ -15,6 +16,9 @@ build:
   GATE PAVEXACT: PASS
   EXIT 0
 === _pavement_noise_cache_check.js
-
-PAUSED after _pavexact_check.js (A0 Assist: a0-cand2-1 first, now). The three checks left run after it in the same worktree and run.log; this summary is then rewritten whole.
-PAUSED here by the runner (2026-12-20T18:06:50Z) after _pavexact_check.js: A0 Assist's a0-cand2-1 goes first; the three checks left (_pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) run after it, in this same worktree and run.log (the noise_cache header above, if any, was cut at once, before it ran)
+=== _pavement_noise_cache_check.js
+  EXIT 0
+=== _pavement_byte_fields_check.js
+  EXIT 0
+=== _pavement_static_cache_check.js
+  EXIT 0

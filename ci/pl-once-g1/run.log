@@ -291,3 +291,17 @@ EXIT 0
 === _pavement_noise_cache_check.js
 === CMD exit=137 2026-12-20T18:06:50Z
 PAUSED here by the runner (2026-12-20T18:06:50Z) after _pavexact_check.js: A0 Assist's a0-cand2-1 goes first; the three checks left (_pavement_noise_cache, _pavement_byte_fields, _pavement_static_cache) run after it, in this same worktree and run.log (the noise_cache header above, if any, was cut at once, before it ran)
+=== RESUMED 2026-12-21T05:07:25Z after a container restart (finished commands kept, the cut one runs again)
+HEADCHECK after the restart: HEAD 690f64b54531abb29c78beceb3ffa3f25f52b818 is this job's own result commits on top of the ref 8c756900d4e03f42eb637f0982acf1498b011db2 (only ci/ differs; the code is exactly the ref)
+=== CMD 2026-12-21T05:07:25Z: ( last=0; while sleep 30; do n=$(grep -c '^EXIT ' ci/pl-once-g1/run.log); [ "$n" != "$last" ] && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pl-once-g1 >/dev/null 2>&1; last=$n; done ) & PW=$!; echo "=== RESUMED after the pause (a0-cand2-1 went first): the three checks left, from flyDiy/ (the build of the first part still in place)"; cd flyDiy && for g in _pavement_noise_cache_check.js _pavement_byte_fields_check.js _pavement_static_cache_check.js; do echo "=== $g"; node --max-old-space-size=6144 tools/$g; echo "EXIT $?"; done; e=$?; kill $PW 2>/dev/null; exit $e
+=== RESUMED after the pause (a0-cand2-1 went first): the three checks left, from flyDiy/ (the build of the first part still in place)
+=== _pavement_noise_cache_check.js
+{"hashChecks":20000,"exactNoiseSamples":80000,"fields":2,"capacityBytes":2097152,"bakeMs":4.8976970000000115,"weatherAndMaterialMathRetained":true,"budgetFallback":true}
+EXIT 0
+=== _pavement_byte_fields_check.js
+{"checked":445136,"maxError":0.0737132352941181,"half":{"fields":3,"bakeMs":54.823011,"bytes":33554432,"step":0.25,"bits":16,"approximation":"Bilinearly filtered quarter-metre unit relief/curvature fields; image acceptance required"},"byte":{"fields":3,"bakeMs":44.41751000000002,"bytes":16777216,"step":0.25,"bits":8,"approximation":"Bilinearly filtered quarter-metre unit relief/curvature fields, quantized to declared signed ranges; image acceptance required"},"scope":"Bounded quantization/packing check; live field coefficients remain separate. Image acceptance required."}
+EXIT 0
+=== _pavement_static_cache_check.js
+{"holes":5604,"hazards":128,"fields":80,"bytes":524288,"scope":"Descriptors compared with actual STRIP_MICRO hole/hazard geometry across80 fields; Float32 packing checked. Not GPU pixel acceptance."}
+EXIT 0
+=== CMD exit=0 2026-12-21T05:07:26Z

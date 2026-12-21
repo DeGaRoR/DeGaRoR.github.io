@@ -8,3 +8,6 @@ cmd:
 ( last=0; while sleep 30; do n=$(grep -c '^EXIT ' ci/pl-once-g1/run.log); [ "$n" != "$last" ] && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pl-once-g1 >/dev/null 2>&1; last=$n; done ) & PW=$!; cd flyDiy && node tools/build.js && for g in _micro_check.js _pavement_check.js _pavexact_check.js _pavement_noise_cache_check.js _pavement_byte_fields_check.js _pavement_static_cache_check.js; do echo "=== $g"; node --max-old-space-size=6144 tools/$g; echo "EXIT $?"; done; e=$?; kill $PW 2>/dev/null; exit $e
 HEADCHECK git rev-parse HEAD = 8c756900d4e03f42eb637f0982acf1498b011db2 = the job's ref 8c756900d4e03f42eb637f0982acf1498b011db2
 end 2026-12-20T18:06:50Z
+resumed 2026-12-21T05:07:25Z (container restart)
+HEADCHECK after the restart: HEAD 690f64b54531abb29c78beceb3ffa3f25f52b818 is this job's own result commits on top of the ref 8c756900d4e03f42eb637f0982acf1498b011db2 (only ci/ differs; the code is exactly the ref)
+end 2026-12-21T05:07:26Z
