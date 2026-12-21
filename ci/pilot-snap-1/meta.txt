@@ -13,3 +13,4 @@ base: HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (right); built as i
 base: run_gates_long.js made there (never committed)
 base: red gates JOINPARITY,ENGCONFIG,DESIGNCHECK; with --jobs=2: JOINPARITY,ENGCONFIG,DESIGNCHECK; alone (--jobs=1, as the list ran them): none
 end: 2026-12-21T05:50:33Z
+NOTE (WORKER-4, after DONE): the 1 red row NOT word for word on the base is JOINPARITY's 'metal Cessna     node = page ...' row: the same text and numbers on both sides; the base's ends in '  [chain computed]', ours does not (on our side that tag stands on the twin floatplane row only; on the base on both rows). ENGCONFIG (7 rows) and DESIGNCHECK (1 row) are word for word the same on the base.
