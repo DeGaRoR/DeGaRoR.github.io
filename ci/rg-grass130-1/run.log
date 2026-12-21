@@ -1,0 +1,13 @@
+################ s0_build ################
+start 2026-12-21T05:06:44Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T05:06:48Z rc=0
+
+7c115e1e2d166d229a1c031fcbe1b1de477c6e1b
+tools/flight_core.js (5226.1 KB), index.html (21192.0 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ae4fda7268d4 (495 named inputs), 3063 ms
+build exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
