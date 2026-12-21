@@ -322894,3 +322894,10 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
   p95 16.9 -> 13.8 ms, p99 29 -> 20, work 184 -> 171 ms/s, unready within 4 km 63 -> 59 % of the time; low flight (480-570 s)
   longest step 161 -> 28 ms, p95 7.0 -> 6.3, frames over 6 ms 114 -> 93.
 - Not done: b) TREE-SPARE (budget from the frame's spare time) parked - in game at 5K it doubled the frames made late by the fill.
+- TREE-ROWS figures, corrected (A0 21 Dec: the numbers of the SHA that lands): the 1060 replay re-run twice on ea1845e3d (the code
+  of this entry; this commit changes HANDOVER only), with node's GC pauses counted. Three runs, a) alone vs a)+c):
+  after the reveal: p95 16.9 / 16.3 / 16.2 -> 13.8 / 13.8 / 13.9 ms, p99 29 / 26 / 27 -> 20 / 19 / 22, longest 208 / 163 / 85 -> 42 / 40 / 37;
+  low flight: p95 7.0 / 7.7 / 7.3 -> 6.3 / 6.4 / 6.6, p99 12.6 / 14.2 / 14.4 -> 9.5 / 9.7 / 11.3, longest 161 / 211 / 50 -> 28 / 235 / 20.
+  A single longest step is the box's noise in node (235 then 20 ms on the same code, no GC pause inside): read p95/p99.
+  The cost: less work a second after the reveal (182 -> 170 ms/s), so the ring ends a little later - at 475 s 2 parts left vs 17-20 in
+  two runs (14 vs 13 in the first), roughly 0-8 s later of ~180 s; unready within 4 km 60 % of the time on both sides.
