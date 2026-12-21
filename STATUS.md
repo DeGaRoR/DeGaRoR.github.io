@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-21T05:44:40Z
+2026-12-21T05:50:40Z
 RUNNING: pilot-snap-1 (the red gates on the base fcc24a5eb since 05:44Z)
 QUEUE PLACES: 1 cut2-realband-1 (* A0 Assist: REALBAND alone on 9c8faf553, built; asked "after a0-cand3-4": placed by the order a0- / pl- / arrival, after the pl- jobs and afb0220-2, which came earlier; A0 Integration can reorder; after pilot-snap-1) / 2 points36-3 (* World, "after your current places, no hurry": branch 242bf105d [build] 10 gates --jobs=1, master 6167a7873 [build] 5 gates, then FRAMECOST with PAVMEM_Q=pav36=1; ahead of the hunt only because the hunt asked to be lowest) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
@@ -52,3 +52,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-geom-1 DONE pl-geom-1: exit 0; geom_stand.json present (44663 bytes); 1 files under geom/ -> claude/ci-results-pl-geom-1
 - pl-lit-smoke2 DONE: NO VERDICT (the page killed for memory at 02:17Z, 0 pictures) -> claude/ci-results-pl-lit-smoke2
 - afb0220-2 DONE afb0220-2 (* World · airfields, for A0 Integration): A 33 PASS / 8 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, -> claude/ci-results-afb0220-2
+- pilot-snap-1 DONE pilot-snap-1: PASS 24 / FAIL 3 / NO VERDICT 1 (1 of them ARCH: not a gate id, not run); red gates 3, their rows NOT word for word on th -> claude/ci-results-pilot-snap-1
