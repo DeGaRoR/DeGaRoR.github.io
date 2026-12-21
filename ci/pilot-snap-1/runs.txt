@@ -1,3 +1,4 @@
 line 1|exit 0|2026-12-21T05:11:02Z
 line 2|exit 1|2026-12-21T05:44:25Z
 base|jobs2|exit 1|2026-12-21T05:50:30Z
+DONE

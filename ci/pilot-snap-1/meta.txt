@@ -12,3 +12,4 @@ run_gates_long.js made in the checkout before line 2 (2026-12-21T05:11:06Z)
 base: HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (right); built as it is, no build
 base: run_gates_long.js made there (never committed)
 base: red gates JOINPARITY,ENGCONFIG,DESIGNCHECK; with --jobs=2: JOINPARITY,ENGCONFIG,DESIGNCHECK; alone (--jobs=1, as the list ran them): none
+end: 2026-12-21T05:50:33Z
