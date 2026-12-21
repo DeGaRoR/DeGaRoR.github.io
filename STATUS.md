@@ -1,11 +1,11 @@
-2026-12-21T21:39:57Z
+2026-12-21T21:40:05Z
 RUNNING: width-1-ab since 20:56:36Z (FAST TRACK, first half)
 QUEUE PLACES: 1 width-1-ab (A 4ecdcd9a1 built vs B master 6167a7873: first half, 15 gates; second 15 here only if WORKER-1 has not started width-1-ab2; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-- RULE (A0 Assist, 21:1xZ): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
+- RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 
 (last 36 of 88; every result is on its claude/ci-results-<id> branch)
 a0-c8-3 (2801b2dd6): DONE 11:2xZ, CABINFAR x2 FAIL(1) cessna C8 w1 1/0; 960 FAIL(2); counter-test bites (cabinFar 12 ON); LAWN not run
