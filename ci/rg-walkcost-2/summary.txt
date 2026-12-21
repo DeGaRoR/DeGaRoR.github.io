@@ -4,6 +4,8 @@ HEADCHECK git rev-parse HEAD = b3a3a281261c776144e8f19dafb3f176bc9e9078 = the jo
 === build exit=0
 LINE 01/2 start 19:39:09, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js laptop
 LINE 01 exit 0, 219 s | 40 COST lines, 1 STRIDEMAX, 1 GC STRIDES
+LINE 02/2 start 19:42:51, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js gamer (gamer: the laptop result is already pushed, so it costs no wait)
+LINE 02 exit 0, 219 s | 40 COST lines, 1 STRIDEMAX, 1 GC STRIDES
 
 CPU (lscpu Model name): Intel(R) Xeon(R) Processor @ 2.30GHz; nproc 4
 
@@ -20,4 +22,13 @@ the 5 COST lines with the biggest sustained worst (of 40):
   COST near 0,-1 base: reads 530, total 328.3 ms, worst one-point stride 0.02 ms (40,104), sustained (4+ points) c 50th 0.0027 / 99th 0.0704 / worst 0.3753 ms a point (over 5)
 
 ## gamer (L02.log, the output whole)
-  not run
+GC STRIDES (a collection inside, left out of the rest): 163, worst 6: 306.84 ms (GC 303.18, 64 points) near -1,0 base | 23.91 ms (GC 5.44, 42 points) near 0,-1 base | 20.47 ms (GC 6.85, 64 points) near 0,0 base | 19.98 ms (GC 6.23, 64 points) near 0,-1 base | 19.45 ms (GC 7.54, 64 points) near 0,-1 base | 16.86 ms (GC 6.24, 16 points) near 0,0 base; GCs during the whole run 190, longest 296.8 ms
+SPIKES (one point, worst 6): 0.07 ms near -1,0 base at 96,128 | 0.05 ms near 0,-1 base at 70,94 | 0.04 ms near 0,0 base at 60,94 | 0.01 ms near -1,-1 fill at 159,57 | 0.01 ms near -1,-1 base at 0,46 | 0.00 ms near -2,-1 base at 40,141
+SUSTAINED c (ms a point, strides of 4+ points, 16683): 50th 0.0022, 90th 0.0062, 99th 0.0391, worst 0.9014
+STRIDEMAX (gamer, this CPU, strideMs 0.75): floor((2 - 0.75) / worst) = 1; by the 99th: 31
+the 5 COST lines with the biggest sustained worst (of 40):
+  COST near -1,-1 base: reads 490, total 136.2 ms, worst one-point stride 0.01 ms (0,46), sustained (4+ points) c 50th 0.0014 / 99th 0.1235 / worst 0.9014 ms a point (over 8)
+  COST near 0,0 base: reads 523, total 244.9 ms, worst one-point stride 0.04 ms (60,94), sustained (4+ points) c 50th 0.0023 / 99th 0.1069 / worst 0.8823 ms a point (over 6)
+  COST near -1,-1 fill: reads 461, total 154.0 ms, worst one-point stride 0.01 ms (159,57), sustained (4+ points) c 50th 0.0045 / 99th 0.0286 / worst 0.7014 ms a point (over 9)
+  COST near -2,-1 base: reads 498, total 148.4 ms, worst one-point stride 0.00 ms (40,141), sustained (4+ points) c 50th 0.0019 / 99th 0.1951 / worst 0.5169 ms a point (over 22)
+  COST near -1,0 base: reads 481, total 405.1 ms, worst one-point stride 0.07 ms (96,128), sustained (4+ points) c 50th 0.0017 / 99th 0.0995 / worst 0.4754 ms a point (over 15)
