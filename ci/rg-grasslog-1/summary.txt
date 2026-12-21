@@ -1,4 +1,4 @@
-job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -18,6 +18,10 @@ the gates' own lines:
      FAIL 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)
      FAIL the control: with the old fault put back the grass appears whole, and not in one frame only  (3 popped, 0 frames with over 50)
 
+== b3_greengrass: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=GREENGRASS --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T05:04:03Z | end 2026-12-21T05:04:33Z rc=0
+the gates' own lines:
+   GATE GREENGRASS: PASS
+
 ==== b1_cover ====
 COVER          PASS
 
@@ -32,6 +36,11 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)
   FAIL the control: with the old fault put back the grass appears whole, and not in one frame only  (3 popped, 0 frames with over 50)
 GATE COVERGROW: FAIL (2)
+
+==== b3_greengrass ====
+GREENGRASS     PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s1_build ====
 (no gate sections: probe output, see the log)
