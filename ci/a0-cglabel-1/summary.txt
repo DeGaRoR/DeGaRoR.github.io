@@ -4,6 +4,11 @@ LINE 01/3 start 19:46:50, from flyDiy/: node -e "const f=require('fs');const a=f
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 19:46:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,CGBAND,GARAGEBUGS,GARAGEFIRST,GARAGETAPS,UISMOKE,ROUNDTRIP,FRAMECOST,PROGRAMS,HULLWARM,BUILT,COMMITHYGIENE
 LINE 02 exit 1, 1331 s | 12 GATE lines
+LINE 03/3 start 20:09:06: a red gate with no log on cand7 28eb53644 or cand6 61b171d2d runs once on 28eb53644
+LINE 03: needs 28eb53644: GARAGETAPS
+LINE 03 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS
+LINE 03 base exit 0 | 1 GATE lines
+LINE 03 exit 0, 359 s | base done
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   AIDS             PASS       line 02: GATE AIDS: PASS
