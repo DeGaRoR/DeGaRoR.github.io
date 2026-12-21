@@ -5,3 +5,5 @@ node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader); REALBAN
 start: 2026-12-21T05:50:53Z; alone, light lane closed
 tools/run_gates_long.js made in the checkout (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
 cmd (from flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND > line01.log 2>&1 (exit 0)
+end: 2026-12-21T05:54:56Z
+kernel memory kills on this machine so far: 8 (5 at 21:45Z)
