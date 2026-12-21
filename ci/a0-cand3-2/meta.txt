@@ -10,3 +10,4 @@ run_gates_long.js made (2026-12-21T00:20:06Z): node -e "const f=require('fs');co
 lines end: 2026-12-21T01:53:53Z
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (/workspace/wtfix)
 base: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built, no build) in /workspace/wtfix; red gates run once there, grouped as in their own line, with tools/run_gates_long.js; logs B<NN>.log
+end: 2026-12-21T02:18:27Z
