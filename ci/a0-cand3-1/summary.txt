@@ -12,6 +12,7 @@ LINE 05/15 start 03:20:45, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 05 exit 0, 51 s | 6 GATE lines
 LINE 06/15 start 03:21:38, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRESS,HYDRODYN,ECON,BIOME,CLIMATE,CLIP
 LINE 06 exit 0, 169 s | 6 GATE lines
+LINE 07/15 start 03:24:29, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,MUDLADDER,IMPHOLD,WEARPRICE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -37,10 +38,10 @@ LINE 06 exit 0, 169 s | 6 GATE lines
   BIOME            PASS       line 06: GATE BIOME: PASS
   CLIMATE          PASS       line 06: GATE CLIMATE: PASS
   CLIP             PASS       line 06: GATE CLIP: PASS
-  MATLIB           NOT RUN YET (line 07)
-  MUDLADDER        NOT RUN YET (line 07)
-  IMPHOLD          NOT RUN YET (line 07)
-  WEARPRICE        NOT RUN YET (line 07)
+  MATLIB           RUNNING    (line 07)
+  MUDLADDER        RUNNING    (line 07)
+  IMPHOLD          RUNNING    (line 07)
+  WEARPRICE        RUNNING    (line 07)
   PETRELTRIM       NOT RUN YET (line 08)
   INPUT            NOT RUN YET (line 08)
   SEAPLANE         NOT RUN YET (line 08)
