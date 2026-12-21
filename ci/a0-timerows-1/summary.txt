@@ -16,6 +16,7 @@ LINE 04/5 start 03:01:39: round 3, ours 9e1e85e75, from flyDiy/, one gate at a t
 LINE 04 round 3 ours WINCH exit 0 | GATE WINCH: PASS
 LINE 04 round 3 ours BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 04 round 3 ours DMGLOOK exit 1 | GATE DMGLOOK: FAIL
+LINE 04 exit 0, 347 s | round 3 (ours) done
 
 # round 1, ours 9e1e85e75
   WINCH      FAIL       GATE WINCH: FAIL
