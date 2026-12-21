@@ -69,3 +69,9 @@ FRAMECOST: every counter that moved (each line of its section with "a -> b", the
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+notes (worker-2):
+- two memory kills fell in line 01 while PLANELOAD and ROUNDTRIP ran side by side (--jobs=2; PLANELOAD's children 8 GB, ROUNDTRIP's 6 GB on a 16 GB box). ROUNDTRIP's two "(exit null: )" rows in line 01 are those kills, not the card. Alone (--jobs=1, no kill): PLANELOAD PASS; ROUNDTRIP FAIL (5), all five rows word for word as on the base log (cand6-1 on 61b171d2d; the cand7 logs have no ROUNDTRIP).
+- JOINPARITY: the base log used is a0-cand5-2's (1f6d12a7f; cand7 and cand6 have no JOINPARITY). Its "metal Cessna node = page" row is marked NOT on base only because the base copy lacks the trailing "[chain computed]"; the figures are the same. The one row new here: "FAIL no tool flies a validated build raw: _planeload_check.js".
+- COMMITHYGIENE: the 94d5db388 row is NOT on base: a0-cand7-1's L02.log on 28eb53644 has GATE COMMITHYGIENE: PASS.
+- no line 02 run was needed: every red gate has a log on cand7 / cand6 / cand5.
