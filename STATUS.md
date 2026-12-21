@@ -1,6 +1,6 @@
-2026-12-21T03:06:25Z
-RUNNING: pilot-nine-master since ~02:5xZ (pilot-nine-gates' 18 gates all run; both DONEs, with the by-row comparison, once master's last 5 are run: ALTIPORT running, FLIGHTQ, SLOPE, STOL, WS109)
-QUEUE PLACES: 1 pilot-nine-master (running) / 2 ws365-4 / 3 points36-2 / 4 ws405-2 (bb3568bae, replaces ws405-1 which never ran; reds on master 6167a7873) / 5 rg-grasslog-1 / 6 rg-grass130-1 / 7 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 8 rg-treerows-1 (ea1845e3d, base b280efcf1)
+2026-12-21T03:36:47Z
+RUNNING: ws365-4 since 03:35Z
+QUEUE PLACES: 1 ws365-4 (running) / 2 points36-2 / 3 ws405-2 (bb3568bae, replaces ws405-1 which never ran; reds on master 6167a7873) / 4 rg-grasslog-1 / 5 rg-grass130-1 / 6 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 7 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,9 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 67; every result is on its claude/ci-results-<id> branch)
-pilot-ow2-gates, pilot-ow2-master REPLACED ~23:4xZ by * Pilot (neither had started) with pilot-nine-gates, pilot-nine-master
-engunits-e2-1 DROPPED ~23:5xZ by its owner before it started (replaced by engunits-e2-2)
+(last 36 of 69; every result is on its claude/ci-results-<id> branch)
 reds-40-1 DONE 00:49Z (1bb4c5303): GARAGETAPS, ARCHETYPES (2/4 shards), ENGCONFIG, WORLDRENDER (threw) FAIL; 21 PASS; RWYTREES 5/5 shards PASS
 reds-41-1 DONE 00:55Z (48e96d5d6): GARAGETAPS PASS
 a0-reds41-1 DONE 02:26Z (b47b8e6ea): nothing new; ROUNDTRIP FAIL(5) = master; TREEHIT/STRIPWORKER PASS alone after OOM side by side; LINKFRAME no tool
@@ -28,7 +26,7 @@ rg-same-b DONE 02:47Z (3f7b643ee): exit 0, 16 SAME + 16 TIME; SAME lines = rg-sa
 rg-farplan DONE 02:57Z (f9bb7b71b): ROCKMAP, ROCKDARK, COVER, LAWN, COVERBLOCKS, COMMITHYGIENE all PASS
 rg-veg-3 (35a0af177): DONE 03:2xZ, 12 PASS, 3 FAIL (GFX 4, COVER 1, FRAMECOST 18: 2 only here = rollout updateMatrixWorld)
 rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, same 21d row)
-rg-veg-5 (913f9f24d): DONE 03:4xZ, COVER FAIL (1, 21d); replaced by rg-veg-6
+rg-veg-5 (913f9f24d): DONE 03:36Z, COVER FAIL (1, 21d); replaced by rg-veg-6
 rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
 rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
 a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
@@ -53,3 +51,5 @@ a0-late-2 STOPPED 18:03Z by its owner (6f2ea7d22): L1 killed, no GATE line, L2-L
 a0-cand2-5 DONE 21:41Z (9e1e85e75): 7 PASS/1 FAIL (DERIVED list:106 Spitfire WIP, red on base 6167a7873 too)/3 NO VERDICT (mist, LINKFRAME x2 module missing)
 a0-cand3-5 DONE 21:44Z (fcc24a5eb): 3 PASS/0 FAIL/0 NO VERDICT (ROCKDARK, COMMITHYGIENE, BUILT)
 cut2-r43-1 DONE 01:05Z: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) / 0 NV; mist exit 0 -> claude/ci-results-cut2-r43-1 5e9871cf4
+pilot-nine-gates DONE 03:36Z: 4 PASS / 14 FAIL / 0 NV (red only here: ONEWAYLAND, SPAWNSEAT, CITYCOOK, MAPBAKE, WS109) -> claude/ci-results-pilot-nine-gates 827346939
+pilot-nine-master DONE 03:36Z: 9 PASS / 9 FAIL / 0 NV, by-row comparison included -> claude/ci-results-pilot-nine-master b180750c8
