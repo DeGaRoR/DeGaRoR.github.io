@@ -44,6 +44,8 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
 ##### L21 exit 1 (23:33:44)
 ##### L22 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT (23:33:49)
 ##### L22 exit 1 (23:47:07)
+##### L23 (9e1e85e75): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER (23:47:12)
+##### L23 exit 1 (00:20:22)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -167,7 +169,7 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
   SIMWORKER-EDGES  | FAIL (2)
   PILOTMATRIX      | FAIL (6 regressed)
   INSTANT          | FAIL (4 row(s) differ)
-  OPENORDER        | -
+  OPENORDER        | FAIL (9)
   DMGDETERMINISM   | -
 
 == every FAIL row, word for word:
@@ -216,5 +218,15 @@ a0-cand2-3 (* A0 Assist, with A0 Integration): release candidate a0-cand2 (first
     roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.2 s)
     noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.4 s)
     dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (8.6 s)
+--- OPENORDER: FAIL (9)
+    FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+    FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
 
 OOM kills since the container restart: 0
