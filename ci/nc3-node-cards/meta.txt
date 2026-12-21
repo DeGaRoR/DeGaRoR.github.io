@@ -34,3 +34,5 @@ cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=
 batch exit: 1 19:07:42
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=PETRELTRIM,PHONEFX,PHONETRIP,PHYSPAGES,PILLAR,PILOT
 batch exit: 0 19:14:26
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=PILOTCANFLY,PILOTS,PLAN,PLANEFICHE,PLANELISTS,POD
+batch exit: 0 19:20:19
