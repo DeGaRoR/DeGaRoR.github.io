@@ -5,6 +5,7 @@ LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 07:11:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSETTLE,DMGSCAR,DMGFABRIC,DMGMEMBERS,DMGCERT,DMGGEAR,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGINTEGRITY,DMGSKIN,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGWRECK,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE,DMGCOMPOSITE,DMGSCUFF,DMGOCCUPANT,DMGDETERMINISM,BEAMSIMD,SLOPE,PARKED,OBSTACLE,FLOATS,SIMWORKER
 LINE 02 exit 1, 9466 s | 33 GATE lines
 LINE 03/3 start 09:49:26, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH,DMGWALL,DMGCERTCOST,DMGPOD
+LINE 03 exit 1, 2376 s | 6 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   DMGSETTLE        FAIL       line 02: GATE DMGSETTLE: FAIL
@@ -90,9 +91,15 @@ LINE 03/3 start 09:49:26, from flyDiy/: node tools/run_gates_long.js --no-build 
         FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
   FLOATS           PASS       line 02: GATE FLOATS: PASS
   SIMWORKER        PASS       line 02: GATE SIMWORKER: PASS
-  TREECRASH        RUNNING    (line 03)
-  DMGWALL          RUNNING    (line 03)
-  DMGCERTCOST      RUNNING    (line 03)
-  DMGPOD           RUNNING    (line 03)
+  TREECRASH        FAIL       line 03: GATE TREECRASH: FAIL + GATE TREECRASH: FAIL (3 GATE lines, one per shard)
+        FAIL  Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 52 [48-56], pieces 4 [3-5], work 13.4 [13.1-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+        FAIL  cub/trunk25 against the reference: broken MOVED p 0.002, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 52 (pooled p10-p90 spread 8.0); pieces median 2 -> 4 (pooled p10-p90 spread 2.5); work median 14567.8 -> 13407.3 (pooled p10-p90 spread 849.7)
+        FAIL  metal/trunk0 against the reference: broken MOVED p 0.003, pieces MOVED p 0.003, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 139 (pooled p10-p90 spread 77.0); pieces median 8 -> 9 (pooled p10-p90 spread 4.0); work median 36580.55 -> 71781.1 (pooled p10-p90 spread 45177.5)
+        FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  DMGWALL          FAIL       line 03: GATE DMGWALL: FAIL
+        FAIL  metal nosein: the wall out past 1 mm 13.085 % <= 2 % (the base 0.66 %)
+        FAIL  metal nosein: past 1 cm 2999 of 838020 (<= 0.1 %)
+  DMGCERTCOST      PASS       line 03: GATE DMGCERTCOST: PASS
+  DMGPOD           PASS       line 03: GATE DMGPOD: PASS
 
-SO FAR: PASS 22 / FAIL 11 / NO VERDICT 0
+SO FAR: PASS 24 / FAIL 13 / NO VERDICT 0
