@@ -1,0 +1,5 @@
+FAIL Jodel taxi turn, rudder 0.2: R 31.8 m at 2.93 m/s against the old law's 40.5 m (x0.784, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 15.9 m at 3.03 m/s against the old law's 23.9 m (x0.664, 0.80-1.10; the kinematic bicycle 25.8 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 28 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 1.33 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 58.6 deg (<= 15), 0 reversals (<= 3), touchdown 0.7 m off the centre line (<= 3) at 1.49 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (4)

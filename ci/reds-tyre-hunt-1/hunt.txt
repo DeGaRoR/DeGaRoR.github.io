@@ -1,0 +1,49 @@
+#0 30b4ec8ea 2026-10-06 22:46:37 +0000 READY: G2030-G2034 DMG-RECAL - the bundle's reds traced on the game's aeroplane: HULL / PLOUGH / FLOATS re-anchore | build 0 | GATE DMGTYRE: PASS
+#1 2c2a74459 2026-10-22 17:31:33 +0200 train L22c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from c5d000ce2 | build 0 | GATE DMGTYRE: FAIL (4)
+     FAIL Jodel taxi turn, rudder 0.2: R 31.8 m at 2.93 m/s against the old law's 40.5 m (x0.784, 0.80-1.10; the kinematic bicycle 41.3 m)
+     FAIL metal Cessna taxi turn, rudder 0.2: R 15.9 m at 3.03 m/s against the old law's 23.9 m (x0.664, 0.80-1.10; the kinematic bicycle 25.8 m)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 28 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 1.33 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 58.6 deg (<= 15), 0 reversals (<= 3), touchdown 0.7 m off the centre line (<= 3) at 1.49 m/s, rudder peak 0.95
+#2 5c0a14c15 2026-10-12 17:34:44 +0200 Merge origin/master (f09cf417f: trains 44 + 48, CESSNA-VREF G2500's JOIN-PARITY tools) into the train 41 final | build 0 | GATE DMGTYRE: PASS
+#3 92978cc3a 2026-10-19 11:19:34 +0200 Merge claude/ready/cabin-strip (ED-2, w1) into claude/story-core: the story's cabin and its strip land together | build 0 | GATE DMGTYRE: FAIL (2)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 20.4 deg (<= 15), 0 reversals (<= 3), touchdown 1.2 m off the centre line (<= 3) at 1.39 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 36.7 deg (<= 15), 0 reversals (<= 3), touchdown 1.3 m off the centre line (<= 3) at 1.54 m/s, rudder peak 0.95
+#4 d517fb014 2026-10-20 01:05:42 +0200 Merge remote-tracking branch 'origin/claude/t66-int' into claude/ap-adapt | build 0 | GATE DMGTYRE: FAIL (4)
+     FAIL Jodel taxi turn, rudder 0.2: R 31.8 m at 2.93 m/s against the old law's 40.5 m (x0.784, 0.80-1.10; the kinematic bicycle 41.3 m)
+     FAIL metal Cessna taxi turn, rudder 0.2: R 15.9 m at 3.03 m/s against the old law's 23.9 m (x0.664, 0.80-1.10; the kinematic bicycle 25.8 m)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 28 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 1.33 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 58.6 deg (<= 15), 0 reversals (<= 3), touchdown 0.7 m off the centre line (<= 3) at 1.49 m/s, rudder peak 0.95
+#5 7ba96de10 2026-10-19 14:24:16 +0200 t66-int: merge claude/cabin-circuit 8e54386ec (G3321 Cabin Strip climb-out + terrainOk, G3320 --persona on tour_re | build 0 | GATE DMGTYRE: FAIL (4)
+     FAIL Jodel taxi turn, rudder 0.2: R 31.8 m at 2.93 m/s against the old law's 40.5 m (x0.784, 0.80-1.10; the kinematic bicycle 41.3 m)
+     FAIL metal Cessna taxi turn, rudder 0.2: R 15.9 m at 3.03 m/s against the old law's 23.9 m (x0.664, 0.80-1.10; the kinematic bicycle 25.8 m)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 28 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 1.33 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 58.6 deg (<= 15), 0 reversals (<= 3), touchdown 0.7 m off the centre line (<= 3) at 1.49 m/s, rudder peak 0.95
+#6 07504169e 2026-10-18 11:58:13 +0000 G3077 SEAPLANE: in a crosswind the water rudders stay down through the hump while the run accelerates at 0.1 g or  | build 0 | GATE DMGTYRE: FAIL (4)
+     FAIL Jodel taxi turn, rudder 0.2: R 31.8 m at 2.93 m/s against the old law's 40.5 m (x0.784, 0.80-1.10; the kinematic bicycle 41.3 m)
+     FAIL metal Cessna taxi turn, rudder 0.2: R 15.9 m at 3.03 m/s against the old law's 23.9 m (x0.664, 0.80-1.10; the kinematic bicycle 25.8 m)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 28 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 1.33 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 58.6 deg (<= 15), 0 reversals (<= 3), touchdown 0.7 m off the centre line (<= 3) at 1.49 m/s, rudder peak 0.95
+#7 be4aa0a5d 2026-10-12 10:14:18 +0000 G2540 TORQUE-BUNDLE-45: PERSONA-2 G2460 (21aeecd5), its net change over the PILOT-PERSONA probe 5cc6856e: PILOT_ST | build 0 | NO VERDICT
+#8 3255b1db1 2026-10-12 10:15:43 +0000 G2540 TORQUE-BUNDLE-45: EAST-POINT-DEPART G2450 (f13358bb), its net change over its merges 57aeaf39: East Point fr | build 0 | NO VERDICT
+#9 b18014e13 2026-10-12 10:13:37 +0000 G2540 TORQUE-BUNDLE-45: JODEL-PITCH G2470 (10c1bf6e), its net change over pilot-integration 9546d2ee: the Munk bod | build 0 | NO VERDICT
+#10 50cc21452 2026-10-12 23:03:35 +0000 G3072 TORQUE-STEER: merge origin/master (train 44 7ad7e1ee landed + trains 50 / scenery-ship) into pilot-45 - expo | build 0 | NO VERDICT
+#11 a69f31fda 2026-10-13 13:14:59 +0200 pilot-45: merge master 39570350b | build 0 | GATE DMGTYRE: FAIL (2)
+     FAIL Jodel taxi turn, rudder 0.2: R 31.3 m at 2.93 m/s against the old law's 40.5 m (x0.773, 0.80-1.10; the kinematic bicycle 41.3 m)
+     FAIL metal Cessna taxi turn, rudder 0.2: R 15.9 m at 3.02 m/s against the old law's 23.9 m (x0.666, 0.80-1.10; the kinematic bicycle 25.8 m)
+#12 bbd0005e3 2026-10-12 10:13:43 +0000 G2540 TORQUE-BUNDLE-45: HAND-CONTROLS G2480 (8554df05), its net change over pilot-integration 9546d2ee: toe brakes | build 0 | NO VERDICT
+#13 a0aeeeee9 2026-10-12 10:13:26 +0000 G2540 TORQUE-BUNDLE-45: ENGINE-TORQUE G2080 (cb7f0eef), its net change over train 38 (pilot-integration's merge 53 | build 0 | NO VERDICT
+#14 9ad5eaa85 2026-10-12 23:27:34 +0000 G3072 TORQUE-STEER: the ground rudder trim (G2080 steerI) winds only while the line is held - held beyond steerIBa | build 0 | NO VERDICT
+#15 a9afa4967 2026-10-12 10:12:42 +0000 G2540 TORQUE-BUNDLE-45: train 41b's student re-tune (G2510, dc8c2ce8): the student's reaction 0.45 -> 0.35 s | build 0 | NO VERDICT
+== turn: There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+bbd0005e31dc8a753dd997b9f5838b3afc75040a
+be4aa0a5deb90c63815e5eb0f7acf978f4c3d508
+3255b1db149666a52164189f293d39bc5fee2b83
+b18014e13b45758ce3676ab3b180949780586c5f
+50cc21452b91acb8e428905a05b304401c54e855
+a0aeeeee964c39ef37e44c74cb2c3c26e729b8b9
+9ad5eaa850c2655cce2a5bb26d831fe2e78a27b1
+a9afa4967ab3f03423d39f444a33fe22bb055255
+a69f31fda4f22dfd6f76dec1c246b180db9e1a8c
+We cannot bisect more!
+
