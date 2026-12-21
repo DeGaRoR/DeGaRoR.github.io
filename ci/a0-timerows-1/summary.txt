@@ -7,6 +7,8 @@ LINE 02 round 1 ours WINCH exit 1 | GATE WINCH: FAIL
 LINE 02 round 1 ours BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 02 round 1 ours DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 02 exit 0, 395 s | round 1 (ours) done
+LINE 03/5 start 02:55:21: round 2, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
+LINE 03 round 2 base WINCH exit 0 | GATE WINCH: PASS
 
 # round 1, ours 9e1e85e75
   WINCH      FAIL       GATE WINCH: FAIL
@@ -33,7 +35,9 @@ LINE 02 exit 0, 395 s | round 1 (ours) done
       PASSED     PASS metal trunk-2.5 (10 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.20 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}   [worst plan 0.20 ms]
       PASSED     PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.17 ms over 2 events (measure 0.4 ms once); stations {"whole":9,"unparted":0,"station":2}   [worst plan 0.17 ms]
 # round 2, base 6167a7873
-  WINCH      NOT RUN YET
+  WINCH      PASS       GATE WINCH: PASS
+    the time rows ("PERF the glider's frame"): 1
+      PASSED     ok   PERF      the glider's frame 3.233 ms without the line, 4.743 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
   BENCHTIME  NOT RUN YET
   DMGLOOK    NOT RUN YET
 # round 3, ours 9e1e85e75
@@ -45,4 +49,4 @@ LINE 02 exit 0, 395 s | round 1 (ours) done
   BENCHTIME  NOT RUN YET
   DMGLOOK    NOT RUN YET
 
-SO FAR: PASS 1 / FAIL 2 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
+SO FAR: PASS 2 / FAIL 2 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)

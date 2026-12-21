@@ -10,3 +10,8 @@ LINE 02 round 1 ours WINCH exit 1 | GATE WINCH: FAIL
 LINE 02 round 1 ours BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 02 round 1 ours DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 02 exit 0, 395 s | round 1 (ours) done
+=== CMD exit=0 2026-12-21T02:55:21Z
+=== CMD 2026-12-21T02:55:21Z: W=$PWD; O=$W/ci/a0-timerows-1; D=/workspace/wt-job-a0timerows-base; H=$(git -C $D rev-parse HEAD); if [ "$H" != "6167a787396a760ac732577eb109f9374f5ebe45" ]; then echo "ENV: round 2 (base) WRONG HEAD $H, not 6167a787396a760ac732577eb109f9374f5ebe45: stopped" | tee -a $O/meta.txt $O/QUESTION.txt; exit 9; fi; echo "round 2 (base): HEAD $H = the ref 6167a7873, checked $(date -u +%FT%TZ)" | tee -a $O/meta.txt; echo "LINE 03/5 start $(date -u +%T): round 2, base ${H:0:9}, from flyDiy/, one gate at a time --jobs=1"; st=$(date +%s); for G in WINCH BENCHTIME DMGLOOK; do (cd $D/flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=$G) > $O/R2_base_$G.log 2>&1; echo "LINE 03 round 2 base $G exit $? | $(grep -E "^GATE $G: " $O/R2_base_$G.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/q/ta_push.sh >/dev/null 2>&1; done; echo "LINE 03 exit 0, $(( $(date +%s) - st )) s | round 2 (base) done"; bash /tmp/claude-0/s/347597138356/scratchpad/q/ta_push.sh >/dev/null 2>&1; exit 0
+round 2 (base): HEAD 6167a787396a760ac732577eb109f9374f5ebe45 = the ref 6167a7873, checked 2026-12-21T02:55:21Z
+LINE 03/5 start 02:55:21: round 2, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
+LINE 03 round 2 base WINCH exit 0 | GATE WINCH: PASS
