@@ -1,4 +1,4 @@
-a0-cand5-3 on 1f6d12a7f: PASS 8 / FAIL 0 / NO VERDICT 0 of 8  (job still running)
+a0-cand5-3 on 1f6d12a7f: PASS 8 / FAIL 0 / NO VERDICT 0 of 8
 verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT
 
 COVER: PASS
