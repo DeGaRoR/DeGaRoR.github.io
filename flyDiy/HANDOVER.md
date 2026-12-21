@@ -322812,12 +322812,14 @@ Hotfixes 204 to 207 above never went live on their own. They go live with this o
 
 ## ENGINE ROWS 1-2: HONEST ENGINE ROWS AND THE TOP-10 NEW ENGINES (21-22 Dec 2026, * Engine Rows; WS-425, WS-426; WIP)
 
-The engine catalogue (src/core/00_registry.js POWERPLANTS) re-read on primary sources. ONE BASIS for a piston row's
-mass (A0, 21 Dec): the dry engine WITH starter and alternator/generator; a TCDS figure weighed without them gets the
-sheet's own accessory weights, else Continental E-233's (starter 16 lb, generator 10 lb) or Lycoming's +30 lb (d),
-the working in the row's comment. Electric rows stay motor + controller (G25), turbines the TCDS dry weight.
-- WS-425: Verner 7U 88 kg / 91 kW / 2 300; Rotec R3600 125 kg, gear 1.5; EMRAX 228 17.9 kg / 48 kW and 268 26.4 kg / 64
-  kW (air-cooled continuous, + the Emsiso W90 controller); O-540 182, IO-720 273, IO-550-N 208.2, O-200-A 98.0 kg.
+The engine catalogue (src/core/00_registry.js POWERPLANTS) re-read on primary sources. THE MASS CONVENTION (the
+user, 21 Dec): a piston row is the DRY engine WITHOUT starter and WITHOUT alternator/generator, because the electrical
+ledger (60_gen_spec.js) weighs those as its own rows; a Lycoming manual weight (which includes them) takes off 30 lb
+(d), a TCDS "without" figure is taken as printed; written in the POWERPLANTS header. Electric rows stay motor +
+controller (the ledger has no controller row), turbines the TCDS dry weight.
+- WS-425: Verner 7U 83 kg / 91 kW / 2 300; Rotec R3600 120 kg, gear 1.5; EMRAX 228 17.9 kg / 48 kW and 268 26.4 kg / 64
+  kW (air-cooled continuous, + the Emsiso W90 controller); O-540 168.7, IO-720 259.0, IO-550-N 194.6, O-200-A 86.2,
+  IO-360-L2A 121.6, O-320-E2D 108.0 kg (each had carried its starter and alternator, weighed twice).
 - WS-426: 22 new rows (912 ULS, C85, C90, O-235, O-360, CC363i, AEIO-360, IO-390, IO-540 -AB/-D/-K, AEIO-540, AEIO-580,
   IO-360-C, AI-14RA, ASz-62IR, Warner Scarab, Super Scarab 165, PT6A-20/-135A/-140/-25C), drive cylinders (33_drive),
   tech tiers (79b_tech).

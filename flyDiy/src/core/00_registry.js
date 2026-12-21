@@ -641,10 +641,10 @@ const POWERPLANTS = {
   // THE ENGINE ROWS (WS-426, 22 Dec 2026; the user's top-10 of the target study, "1 yes", 21 Dec): the engines the target
   // planes fly that the catalogue lacked. Sources per row, marked (v) seen on a TCDS or the maker's page/manual, (vc) on a
   // copy of a primary (a mirror of the TCDS or manual), (s) secondary only - FLAGGED, (d) derived as written, (k) memory.
-  // `mass` is DRY ENGINE (the convention above); where the source weighs it WITHOUT starter and alternator/generator,
-  // they are added and the row says so: the TCDS's own accessory weights where it lists them (Continental E-233: starter
-  // 16 lb, generator 10 lb), else +30 lb (d: Lycoming's manuals print the AEIO-360 and IO-540-K1A5 30-31 lb above their
-  // TCDS). The props are genPropSynth's output (fm 0.477, +5.5 %/blade, propV0K 1.95) at a typical installation's
+  // `mass` is DRY, WITHOUT starter and alternator/generator (the convention at the top of POWERPLANTS: those are the
+  // electrical ledger's). A TCDS 'without starter and alternator' figure is taken as it is; a Lycoming manual weight
+  // (which includes them, 60297-12 p.2-7) takes off 30 lb (d: the AEIO-360-A1E and IO-360-C1A's TCDS-to-manual gap); a
+  // source that weighs them in without a breakdown takes off the ledger's own rows (d). The props are genPropSynth's output (fm 0.477, +5.5 %/blade, propV0K 1.95) at a typical installation's
   // diameter (k); they fly nothing (the build cuts its own), kept for the certificate keys. Prices: a public price where
   // one exists, else the family's law (genEnginePrice: the four-stroke x1.45 / turbine x1.56 calibration), rounded.
   // Research notes and every URL: D:/Dev/_tmp/engrows/research/ (the lane's), summarised in the lane file ENGINE-ROWS.md.
@@ -652,105 +652,108 @@ const POWERPLANTS = {
   // the Rotax 912 ULS / S: 73.5 kW (100 PS) at 5 800 for 5 min, 69 kW continuous at 5 500; 84 x 61 mm, 1 352 cc; gear
   // 2.4286; 58.3 kg with starter, internal generator, carburettors, oil tank and overload clutch, without muffler,
   // airbox and radiator (v, EASA TCDS E.121 issue 17, the 912 S - the ULS is its uncertified twin, the same figures on
-  // flyrotax.com's datasheet, 56.6 kg + the 1.7 kg clutch). $24 469 new (v, motive.aero)
+  // flyrotax.com's datasheet, 56.6 kg + the 1.7 kg clutch), less the ledger's Rotax-class starter 3.5 kg and integrated
+  // generator 0.9 kg (d, no breakdown published) = 53.9 kg. $24 469 new (v, motive.aero)
   rotax912uls_3blade: {
     price: 24500,
-    engine: { name: 'Rotax 912 ULS', mass: 58.3, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.4286 },
+    engine: { name: 'Rotax 912 ULS', mass: 53.9, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.4286 },
     prop:   { name: 'ground-adjustable 3-blade 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
   },
-  // the Continental C85-12F: 85 hp (63.4 kW) at 2 575, take-off = continuous; 4.062 x 3.625 in; 181 lb without starter and
-  // generator + the TCDS's starter 16 lb and generator 10 lb = 207 lb = 93.9 kg (v / d, FAA TCDS E-233 rev 18, a copy).
+  // the Continental C85-12F: 85 hp (63.4 kW) at 2 575, take-off = continuous; 4.062 x 3.625 in; 181 lb = 82.1 kg without starter
+  // and generator (vc, FAA TCDS E-233 rev 18, a copy).
   // Out of production: the law's price
   c85_wood: {
     price: 19200,
-    engine: { name: 'Continental C85-12F', mass: 93.9, powerW: 63400, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    engine: { name: 'Continental C85-12F', mass: 82.1, powerW: 63400, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
     prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1411, kV2: 0.1839 },
   },
   // the Continental C90-12F: 95 hp (70.8 kW) at 2 625 take-off, 90 hp at 2 475 continuous; 4.0625 x 3.875 in, 201 cu in;
-  // 188 lb without starter and generator + 26 lb (E-233's) = 214 lb = 97.1 kg (v / d, FAA E-252 rev 34 and EASA IM.E.101
-  // agree); 795 x 800 x 730 mm (v, IM.E.101)
+  // 188 lb = 85.3 kg without starter and generator (v, FAA E-252 rev 34 and EASA IM.E.101 agree); 795 x 800 x 730 mm (v, IM.E.101)
   c90_wood: {
     price: 22100,
-    engine: { name: 'Continental C90-12F', mass: 97.1, powerW: 70800, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2625 },
+    engine: { name: 'Continental C90-12F', mass: 85.3, powerW: 70800, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2625 },
     prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1519, kV2: 0.1839 },
   },
   // the Lycoming O-235-L2C (the Cessna 152's): 118 hp (88.0 kW) at 2 800 take-off, 115 hp at 2 700 continuous; 4.375 x
-  // 3.875 in; 249 lb = 112.9 kg WITH starter and generator (v, FAA TCDS E-223 rev 19, a copy; the manual 248 lb)
+  // 3.875 in; 248 lb WITH starter and generator (v, Lycoming manual 60297-9; FAA TCDS
+  // E-223 rev 19, a copy, 249 lb) - 30 lb (d) = 218 lb = 98.9 kg
   o235_mccauley: {
     price: 29300,
-    engine: { name: 'Lycoming O-235-L2C', mass: 112.9, powerW: 88000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
+    engine: { name: 'Lycoming O-235-L2C', mass: 98.9, powerW: 88000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
     prop:   { name: '2-blade alloy 1.75 m', D: 1.75, Tstatic: 1705, kV2: 0.1682 },
   },
-  // the Lycoming O-360-A4M: 180 hp (134.2 kW) at 2 700 (v, Lycoming SSP-110-3); 5.125 x 4.375 in. MASS (s), FLAGGED: 258 lb
-  // dry (Wikipedia citing FAA E-286, no contents line), +30 lb (d) = 288 lb = 130.6 kg; no primary weight opened yet
+  // the Lycoming O-360-A4M: 180 hp (134.2 kW) at 2 700 (v, Lycoming SSP-110-3); 5.125 x 4.375 in; 295 lb with starter and
+  // alternator (v, Lycoming operator manual 60297-12 p.2-8, lycoming.com) - 30 lb (d) = 265 lb = 120.2 kg
   o360_sensenich: {
     price: 49300,
-    engine: { name: 'Lycoming O-360-A4M', mass: 130.6, powerW: 134200, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming O-360-A4M', mass: 120.2, powerW: 134200, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2369, kV2: 0.1941 },
   },
   // the CubCrafters CC363i (the Carbon Cub EX-3 / FX-3's): 186 hp (138.7 kW), fuel injected, experimental; 272.1 lb =
   // 123.4 kg, fixed-pitch build, no contents line (v, cubcrafters.com and its service instruction CK-SI003), taken as
   // WITH starter and alternator (d: CubCrafters calls its CC340, 268.9 lb on the same sheet, 45 lb lighter than an O-320,
-  // which only fits the O-320's figure with starter and alternator). Its rpm is
+  // which only fits the O-320's figure with starter and alternator) - 30 lb (d, the Lycoming family's; FLAGGED, its
+  // lighter starter unpublished) = 242.1 lb = 109.8 kg. Its rpm is
   // not published: 2 700 (k, the O-360 family's rating), FLAGGED
   cc363i_catto: {
     price: 49800,
-    engine: { name: 'CubCrafters CC363i', mass: 123.4, powerW: 138700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'CubCrafters CC363i', mass: 109.8, powerW: 138700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade composite 2.03 m', D: 2.03, Tstatic: 2549, kV2: 0.2263 },
   },
-  // the Lycoming AEIO-360-A1E (the Extra 200's): 200 hp (149 kW) at 2 700 (v, EASA TCDS IM.E.032); 331 lb = 150.1 kg
-  // standard dry, the manual's (v, Lycoming 60297-21; the TCDS's 301 lb is without starter and alternator)
+  // the Lycoming AEIO-360-A1E (the Extra 200's): 200 hp (149 kW) at 2 700 (v, EASA TCDS IM.E.032); 301 lb = 136.5 kg
+  // without starter and alternator (v, IM.E.032; Lycoming's manual 60297-21 prints 331 lb with them)
   aeio360_mt3: {
     price: 51100,
-    engine: { name: 'Lycoming AEIO-360-A1E', mass: 150.1, powerW: 149000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming AEIO-360-A1E', mass: 136.5, powerW: 149000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: 'MT 3-blade 1.80 m', D: 1.80, Tstatic: 2603, kV2: 0.209 },
   },
-  // the Lycoming IO-390-A3A6 (the RV-14's): 210 hp (157 kW) at 2 700; 5.319 x 4.375 in; 307 lb without starter and
-  // alternator (v, EASA TCDS IM.E.097) + 30 lb (d) = 337 lb = 152.9 kg; 780 x 492 x 870 mm (v)
+  // the Lycoming IO-390-A3A6 (the RV-14's): 210 hp (157 kW) at 2 700; 5.319 x 4.375 in; 307 lb = 139.3 kg without
+  // starter and alternator (v, EASA TCDS IM.E.097); 780 x 492 x 870 mm (v)
   io390_hartzell: {
     price: 52000,
-    engine: { name: 'Lycoming IO-390-A3A6', mass: 152.9, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming IO-390-A3A6', mass: 139.3, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2630, kV2: 0.1941 },
   },
   // the Lycoming IO-540s, 5.125 x 4.375 in, 541.5 cu in (v, SSP-110-3 for the ratings; the weights from Lycoming's manual
-  // 60297-10, read on a ManualsLib copy (vc), the manual's standard dry weight as the O-540-B2C5 row's):
-  //   -AB1A5 (the Cessna 182S/T's): 230 hp (171.5 kW) at 2 400, 382 lb = 173.3 kg
-  //   -D4A5 (the RV-10's; the Panthera's -V4A5 the same 260 hp, 414 lb): 260 hp (193.9 kW) at 2 700, 412 lb = 186.9 kg
-  //   -K1B5 (the Wilga 2000's): 300 hp (223.7 kW) at 2 700, 469 lb = 212.7 kg
+  // 60297-10, read on a ManualsLib copy (vc), WITH starter and alternator, - 30 lb (d), as the O-540-B2C5 row):
+  //   -AB1A5 (the Cessna 182S/T's): 230 hp (171.5 kW) at 2 400, 382 - 30 = 352 lb = 159.7 kg
+  //   -D4A5 (the RV-10's; the Panthera's -V4A5 the same 260 hp, 414 lb): 260 hp (193.9 kW) at 2 700, 412 - 30 = 382 lb =
+  //       173.3 kg
+  //   -K1B5 (the Wilga 2000's): 300 hp (223.7 kW) at 2 700, 469 - 30 = 439 lb = 199.1 kg
   io540ab_hartzell3: {
     price: 53700,
-    engine: { name: 'Lycoming IO-540-AB1A5', mass: 173.3, powerW: 171500, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2400 },
+    engine: { name: 'Lycoming IO-540-AB1A5', mass: 159.7, powerW: 171500, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2400 },
     prop:   { name: '3-blade alloy 2.01 m', D: 2.01, Tstatic: 3077, kV2: 0.2606 },
   },
   io540d_hartzell3: {
     price: 56000,
-    engine: { name: 'Lycoming IO-540-D4A5', mass: 186.9, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming IO-540-D4A5', mass: 173.3, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3362, kV2: 0.2658 },
   },
   io540k_hartzell3: {
     price: 58900,
-    engine: { name: 'Lycoming IO-540-K1B5', mass: 212.7, powerW: 223700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming IO-540-K1B5', mass: 199.1, powerW: 223700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3698, kV2: 0.2658 },
   },
-  // the aerobatic Lycomings (the Extras'): AEIO-540-L1B5, 300 hp (224 kW) at 2 700, 476 lb = 215.9 kg standard dry (v,
-  // Lycoming's manual; the rating also EASA TCDS A.362); AEIO-580-B1A, 315 hp (235 kW) at 2 700, 5.319 x 4.375 in, 446 lb
-  // without starter and alternator (v, EASA TCDS IM.E.027) + 30 lb (d) = 476 lb = 215.9 kg, 948 x 625 x 870 mm (v)
+  // the aerobatic Lycomings (the Extras'): AEIO-540-L1B5, 300 hp (224 kW) at 2 700, 476 lb with starter and alternator
+  // (v, Lycoming's manual 60297-21; the rating also EASA TCDS A.362) - 30 lb (d) = 446 lb = 202.3 kg; AEIO-580-B1A, 315 hp
+  // (235 kW) at 2 700, 5.319 x 4.375 in, 446 lb = 202.3 kg without starter and alternator (v, EASA TCDS IM.E.027), 948 x 625 x 870 mm (v)
   aeio540_mt3: {
     price: 58900,
-    engine: { name: 'Lycoming AEIO-540-L1B5', mass: 215.9, powerW: 224000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming AEIO-540-L1B5', mass: 202.3, powerW: 224000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: 'MT 3-blade 2.00 m', D: 2.00, Tstatic: 3665, kV2: 0.258 },
   },
   aeio580_mt4: {
     price: 59900,
-    engine: { name: 'Lycoming AEIO-580-B1A', mass: 215.9, powerW: 235000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming AEIO-580-B1A', mass: 202.3, powerW: 235000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: 'MT 4-blade 1.90 m', D: 1.90, Tstatic: 3847, kV2: 0.2712 },
   },
   // the Continental IO-360 SIX (the Skymaster's -C, the Be-103's -ES): 210 hp (157 kW) at 2 800, take-off = continuous;
-  // 4.438 x 3.875 in, 360 cu in; 298 lb without starter and alternator (v, FAA TCDS E1CE rev 17 (vc) and EASA IM.E.005)
-  // + 30 lb (d) = 328 lb = 148.8 kg; 930 x 840 x 670 mm (v)
+  // 4.438 x 3.875 in, 360 cu in; 298 lb = 135.2 kg without starter and alternator (v, FAA TCDS E1CE rev 17 (vc) and EASA
+  // IM.E.005); 930 x 840 x 670 mm (v)
   io360c_mccauley: {
     price: 52000,
-    engine: { name: 'Continental IO-360-C', mass: 148.8, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
+    engine: { name: 'Continental IO-360-C', mass: 135.2, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
     prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2677, kV2: 0.2046 },
   },
   // THE RADIALS the targets fly:
@@ -764,29 +767,25 @@ const POWERPLANTS = {
   },
   // the PZL ASz-62IR-16 (the Dromader's): 721 kW at 2 200 take-off, 605 kW at 2 100 continuous at 1 500 m, single-speed
   // supercharger; 155.5 x 174.5 mm x 9, 29.87 L; reduction 0.687; 1 302 lb = 590.6 kg max dry; 1 328 mm long, 1 380 mm
-  // across (v, EASA TCDS E.140 and FAA TCDS E10NE). BASIS FLAGGED: E10NE says 'Starter, aircraft accessories, propeller,
-  // and engine oil not included', and prints no starter or generator weight (its accessory table gives torques only), so
-  // this row is LIGHT by its starter and GSN-3000M generator until a weight is read. The cap: below the R-1830 (DC-3 class)
+  // across (v, EASA TCDS E.140 and FAA TCDS E10NE). On the dry convention as printed: E10NE says 'Starter, aircraft
+  // accessories, propeller, and engine oil not included in engine weight'. The cap: below the R-1830 (DC-3 class)
   asz62ir_aw4: {
     price: 88700,
     engine: { name: 'PZL ASz-62IR-16', mass: 590.6, powerW: 721000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2200, gear: 1.4556 },
     prop:   { name: '4-blade alloy 3.30 m', D: 3.30, Tstatic: 11737, kV2: 0.818 },
   },
   // the Warner radials (the Gee Bee Sportsters', the Fairchild 24's), seven cylinders, direct drive, dry WITHOUT starter
-  // and generator, so on the one basis they are ADDED: the Eclipse 396 electric starter 18 lb and the generator 22 lb
-  // (vc, the NOTE 5 accessory lists of FAA TCDS E-104 and E-214, read on OCR copies whose weight column is offset),
-  // +40 lb (d). Scarab (FAA TCDS E-2, a copy, which lists no accessories: the Super Scarab's +40 lb, d): 125 hp (93.2 kW)
-  // at 2 050, 4.25 x 4.25 in, 292 lb dry with magnetos + 40 = 332 lb = 150.6 kg; Super Scarab 165 (FAA TCDS E-214, a
-  // copy): 175 hp (130.5 kW) at 2 250 take-off, 165 hp at 2 100 continuous, 4.625 x 4.25 in, 500 cu in, 341 lb dry + 40
-  // = 381 lb = 172.8 kg
+  // and generator (the TCDSs list them as additions, NOTE 5), the dry convention as printed. Scarab (FAA TCDS E-2, a copy):
+  // 125 hp (93.2 kW) at 2 050, 4.25 x 4.25 in, 292 lb = 132.4 kg with magnetos; Super Scarab 165 (FAA TCDS E-214, a copy):
+  // 175 hp (130.5 kW) at 2 250 take-off, 165 hp at 2 100 continuous, 4.625 x 4.25 in, 500 cu in, 341 lb = 154.7 kg
   scarab_wood: {
     price: 31600,
-    engine: { name: 'Warner Scarab', mass: 150.6, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
+    engine: { name: 'Warner Scarab', mass: 132.4, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
     prop:   { name: '2-blade wood 2.13 m', D: 2.13, Tstatic: 2019, kV2: 0.2492 },
   },
   superscarab165_wood: {
     price: 48800,
-    engine: { name: 'Warner Super Scarab 165', mass: 172.8, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
+    engine: { name: 'Warner Super Scarab 165', mass: 154.7, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
     prop:   { name: '2-blade wood 2.29 m', D: 2.29, Tstatic: 2652, kV2: 0.288 },
   },
   // THE AMATEUR IN-LINES (G165, the other half of the user's "more radial
