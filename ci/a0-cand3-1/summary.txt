@@ -1,7 +1,11 @@
-a0-cand3-1 (A0 Assist): the release candidate a0-cand3 (the first cut with PLANT-CALM off by default) on fcc24a5eb (claude/a0-cand3, BUILT: no build), list a0-cand3-1.txt of claude/a0-cand3-jobs 084225b01 (README as for a0-cand2); in progress. Logs L<NN>.log per line, base 9e1e85e75 logs B1/B2.log.
+DONE a0-cand3-1: PASS 41 / FAIL 5 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 1
+  TOW: FAIL PERF     the glider's frame 3.478 ms without the line, 7.262 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
+a0-cand3-1 (A0 Assist): the release candidate a0-cand3 (the first cut with PLANT-CALM off by default) on fcc24a5eb (claude/a0-cand3, BUILT as committed: no build). The 13 lines of a0-cand3-1.txt (origin/claude/a0-cand3-jobs 084225b01, README as for a0-cand2), each from flyDiy/, in order, one lane: line 01 = your HEAD test (HEAD sha, checked into meta.txt); line 02 = added by the runner: the uncommitted 3 h copy run_gates_long.js (your list calls it but has no line that makes it; never committed); lines 03-14 = your 12 gate lines (46 gates). A gate with no GATE line or a killed page ran once more alone (L<NN>_<GATE>_alone.log). Line 15: every red gate once on the base 9e1e85e75 (built as committed, HEAD checked, B1/B2.log). HEAD checks in meta.txt.
+HEADCHECK git rev-parse HEAD = fcc24a5eba02551db751006e5fe9c8779f066276 = the job's ref fcc24a5eba02551db751006e5fe9c8779f066276
 LINE 01/15 start 03:20:22, from flyDiy/: test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f066276" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
 LINE 01 exit 0, 0 s | 0 GATE lines
+HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (line 01, 2026-12-21T03:20:22Z)
 LINE 02/15 start 03:20:25, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/15 start 03:20:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HANGARVIEW,ENGINEDIALS,ROUTES,PILOTS,ROADLOD
@@ -29,6 +33,7 @@ LINE 13 exit 0, 1225 s | 1 GATE lines
 LINE 14/15 start 04:24:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 LINE 14 exit 1, 993 s | 3 GATE lines
 LINE 15/15 start 04:41:22: the red gates once on the base 9e1e85e75 (the live release, built as it is, no build), jobs=2: DESIGNCHECK,ENGCONFIG,CONTACT; jobs=1: LAZY,TOW
+BASE HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-21T04:41:34Z)
 LINE 15 base: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,ENGCONFIG,CONTACT
 LINE 15 base jobs=2 exit 1 | 3 GATE lines
 LINE 15 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY,TOW
@@ -156,4 +161,4 @@ LINE 15 exit 0, 1553 s | base done
 # all red rows not word for word on the base
   TOW: FAIL PERF     the glider's frame 3.478 ms without the line, 7.262 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
-SO FAR: PASS 41 / FAIL 5 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 1
+DONE a0-cand3-1: PASS 41 / FAIL 5 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 1
