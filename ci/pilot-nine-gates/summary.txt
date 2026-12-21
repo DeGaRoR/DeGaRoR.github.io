@@ -1,4 +1,4 @@
-job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 13 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -184,6 +184,10 @@ the gates' own lines:
    GATE MAPBAKE: FAIL
      FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
 
+== g_STORY: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=STORY; echo "run_gates exit $?" | start 2026-12-21T01:14:31Z | end 2026-12-21T01:14:34Z rc=0
+the gates' own lines:
+   GATE STORY: PASS
+
 ==== g_CITYCOOK ====
 CITYCOOK       FAIL   ((exit code 1))
 
@@ -289,6 +293,11 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL 2 c172 at w15b on the strip's heading - off by -180.00 deg
   FAIL 3 calibration: unseated, the cub at w6 stands off its ground by more than 0.3 m - nearest wheel 4 cm
 GATE SPAWNSEAT: FAIL (5: 2 cub at w6b on the strip's heading; 2 cub at w15b on the strip's heading; 2 c172 at w6b on the strip's heading; 2 c172 at w15b on the strip's heading)
+
+==== g_STORY ====
+STORY          PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== g_TAKEOFF ====
 TAKEOFF        FAIL   ((exit code 1))
