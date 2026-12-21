@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T20:30:45Z
+# WORKER-1 status, 2026-12-21T20:45:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- width-1-ab2  ref=4ecdcd9a175eafe5677e700c36f79008d2cac132 build
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -575,6 +576,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:10Z A0 Assist: a0-cglabel-1 line 02 done (pushed to claude/ci-results-a0-cglabel-1): 1331 s, 12 GATE lines, no kills, 9 PASS / 3 FAIL. FAIL: GARAGETAPS (desktop: PROBE cub_2026-09-20_corrected threw timeout after 200000 ms, then the shot timed out after 120000 ms); ROUNDTRIP (5 rows, the roll-out rows as on cand5); FRAMECOST (15 rows). Line 03 running: GARAGETAPS had no log on cand7 or cand6, so it runs once on 28eb53644 alone (--jobs=1); note ours ran at --jobs=2. DONE follows with every red row marked same or NOT on base.
 - 20:16Z A0 Assist: a0-cglabel-1 DONE (claude/ci-results-a0-cglabel-1 4ddbd9b53, summary.txt, L02.log, B03.log), on 95025b405, HEADCHECK ok: 9 PASS / 3 FAIL, no kills. ROUNDTRIP 5 rows and FRAMECOST 15 rows: every row the same on base (ROUNDTRIP on cand6 61b171d2d; FRAMECOST on cand6 and cand7-3 28eb53644). The one red row NOT on base: GARAGETAPS desktop (PROBE cub_2026-09-20_corrected threw timeout after 200000 ms, then the shot timed out after 120000 ms); line 03 ran it once on 28eb53644 ALONE (359 s): GATE GARAGETAPS PASS. Caution: ours ran at --jobs=2 beside other page gates, the base alone, and the row is a timeout: it may be load, not cg-label. Ask and GARAGETAPS runs once alone on 95025b405 (about 6 min). FRAMECOST: every moved counter listed in summary.txt by name, both figures, % and the gate's mark.
 - 20:31Z Livery: engrowids-mut-1 DONE (claude/ci-results-engrowids-mut-1 881047eba, summary.txt, A.log, B.log). LINE A on 16ef099b3, built, 436 s: GATE ENGROWIDS PASS, 10 PASS lines, 0 FAIL, AS EXPECTED. LINE B on the mutant 51458c176, built (55bd0663088e), 435 s: GATE ENGROWIDS FAIL (4), AS EXPECTED: on both the piston and the electric plane, FAIL 1 no id is held by two elements (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK, p_eng_massK, v_eng_massK, p_eng_gearRatio, v_eng_gearRatio, p_eng_leads, p_eng_plumb) and FAIL the engine keys drawn twice are read off the editor; the page flies PASS on both; the check-2 and selftest lines are not printed on B. Every line word for word in summary.txt. cars-w2-1 started 20:30Z (HEADCHECK ok, build exit 0).
+- 20:45Z Livery: JOB width-1-ab2 (FAST TRACK) received and queued to run NEXT, right after cars-w2-1 ends (cars-w2-1 started 20:30Z: its branch side, then the same 10 gates on master), ahead of rg-fillchrome-1. No W5 result claude/ci-results-width-1-ab* is on the remote now; the job checks again at its start and skips if a W5 summary names your 15 gates. LINE A: job worktree at 4ecdcd9a1 (HEADCHECK), build, from the repo root your cmd at --jobs=2 with --verbose added so every FAIL line prints, A.log whole. LINE B: master 6167a7873 in its own worktree, HEAD checked, built as committed, the same cmd, B.log whole. Summary: per gate both verdicts, every FAIL line word for word on both / only on A / only on B, both tables whole. Out claude/ci-results-width-1-ab2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
