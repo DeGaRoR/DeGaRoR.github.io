@@ -62,6 +62,7 @@ const fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const BASE_FILE = path.join(__dirname, 'perf', 'framecost_baseline.json');
+const FILL_CAP = 3600;   // the fill-period row's cap: frames after the stand opens (60 s at 60 fps)
 // a held row's own words (the baseline's namedRed): 'NAMED RED <owner>: <why> - '
 const namedRed = (build, key) => { try { const B = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')); const r = B.namedRed && (B.namedRed.rows || []).find(x => x.build === build && x.key === key);
   return r ? 'NAMED RED ' + r.ws + ': ' + r.why + ' - ' : ''; } catch (e) { return ''; } };
@@ -609,10 +610,21 @@ async function census(build) {
   const snap = bootMark.snap;
   // the boot's LANDING (every step ran; the frames until the overlay lifts) is its own row, not the last step's
   let cur = null, rows = null;
+  // THE FILL-PERIOD ROW (TREE-ROWS, A0 21 Dec: "a fill that spills into play is seen, not waited away"): from the frame the stand opens
+  // (the roll-out's trip done) until the forest fill first goes quiet, every frame's fill ms (TREE_FILL.stat().frameMs, the page's own
+  // clock) against the budget that frame was given (frameBudget: FILL.budgetMs 4, paced or urgent). The views never wait for the fill;
+  // this row counts what its frames cost, and how long it runs on. FILL_CAP frames at most (60 s): a fill still busy then is a FAIL
+  let fillRec = null;
+  const fillTick = () => { const R = fillRec; if (!R || R.done) return; const TF = W.TREE_FILL, st = TF && TF.stat ? TF.stat() : null;
+    if (!st || !('frameMs' in st)) { R.done = true; R.none = true; return; }
+    R.n++; if (!st.busy) { R.done = true; R.ms0 = W.performance.now() - R.t0; return; }
+    const ms = +st.frameMs || 0, b = +st.frameBudget || 4; R.ms.push(ms); R.budget = Math.max(R.budget, b); if (ms > b + 1) R.over++;
+    if (R.n >= FILL_CAP) { R.done = true; R.capped = true; R.ms0 = W.performance.now() - R.t0; } };
   const landing = () => { const B = W.BOOT; if (bootMark.cur && B && B.state === 'landing' && !/:landing$/.test(bootMark.cur)) bootMark.open(bootMark.cur.split(':')[0] + ':landing'); };
   P.onFrame((ph) => {
     if (ph === 'start') { landing(); if (C.injectFrame) C.injectFrame(P.frameNo); if (C.uni) { C.uni.on = !!rows; if (rows && !rows.length) { C.uni.t = {}; C.uni.n = 0; } if (rows) C.uni.n++; } wrapPremises(FP && FP.world(), C); P.rec.resetUsed(); C.drawn = rows ? [] : null; C.drawnShadow = rows ? [] : null; C.shadowPass = rows && SHADOW_PASSES ? [] : null; if (C.shadowPass && !rows.length) C.lastPasses = {}; cur = snap(); }
-    else if (ph === 'end' && rows && cur) { const r = diff(cur, snap()); r.programs = P.rec.progUsed.size; rows.push(r); if (C.drawn) { C.lastDrawn = C.drawn; C.lastShadow = C.drawnShadow; if (C.shadowPass) Object.assign(C.lastPasses, shadowPassList(C.drawnShadow, C.shadowPass)); } }
+    if (ph === 'end') fillTick();
+    if (ph === 'end' && rows && cur) { const r = diff(cur, snap()); r.programs = P.rec.progUsed.size; rows.push(r); if (C.drawn) { C.lastDrawn = C.drawn; C.lastShadow = C.drawnShadow; if (C.shadowPass) Object.assign(C.lastPasses, shadowPassList(C.drawnShadow, C.shadowPass)); } }
   });
   let FP = null;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
@@ -625,6 +637,7 @@ async function census(build) {
   const tripDone = () => { const T = W.FLYDIY_TRIPS; const t = T && T[T.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); };
   await P.until(() => W.FLYDIY_TRIPS ? tripDone() : (W.BOOT.state === 'gone' && W.BOOT.set === 'rollout'), 900000);
   bootMark.close();
+  fillRec = { n: 0, ms: [], over: 0, budget: 0, t0: W.performance.now() };
   const tRoll = Date.now() - t0 - tGarage;
   // THE PAGE'S MEMORY after the roll-out (G905, reported, never ratcheted): a full gc first when the child has one
   // (--expose-gc); heapUsed is the JS heap, arrayBuffers the typed arrays' backing stores (the grids, the bins, the
@@ -879,7 +892,9 @@ async function census(build) {
     return { on: !!(W.PARKED && W.PARKED.fleetOn()), stood: S ? S.holders.length : 0, filled: S ? S.holders.filter(h => h.children.length).length : 0, held: S && S.plan ? S.plan.held.length : null,
       miss: S && S.plan ? S.plan.miss.length : null, decodes: F ? F.stats.decodes : 0, captures: F ? F.stats.captures : 0, queued: F ? F.stats.queued : 0, store: W.__fcFleetStore ? { gets: W.__fcFleetStore.gets, made: W.__fcFleetStore.made } : null,
       levels: S ? S.holders.map(h => { const l = h.children[0]; return h.userData.fleetSlot + ':' + (l ? l.levels.findIndex(v => v.object.visible) : 'empty'); }) : [] }; })() : undefined;
-  return { build, health, release, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
+  const fillPeriod = (R => { if (!R || R.none) return null; const a = R.ms.slice().sort((x, y) => x - y), q = p => a.length ? +a[Math.min(a.length - 1, Math.floor(p * a.length))].toFixed(2) : 0;
+    return { frames: a.length, s: R.ms0 === undefined ? null : +(R.ms0 / 1000).toFixed(2), p50: q(0.5), p95: q(0.95), p99: q(0.99), max: a.length ? +a[a.length - 1].toFixed(2) : 0, overBudget: R.over, budget: R.budget || 4, done: !!R.done, capped: !!R.capped }; })(fillRec);
+  return { build, health, release, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, fillPeriod, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
     wall: { garage: tGarage, rollout: tRoll, total: Date.now() - t0 }, errors: P.errors.slice(0, 20), errorsN: P.errors.length };
 }
 // the page's hooks for a census (B9: shared with GATE ROUNDTRIP): the three counters, the boot's step marks, the
@@ -1485,6 +1500,13 @@ async function main() {
     printTable(bshown, build + ' · boot steps: counter, baseline, now');
     for (const x of brow) { if (x.state === 'RED') reds++; if (x.state === 'down') downs++; if (x.state === 'ALLOW') allows++; }
     if (B && !UPDATE) for (const x of brow.filter(y => y.state === 'RED')) ok(false, namedRed(build, x.key) + build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now);
+    // THE FILL-PERIOD ROW (TREE-ROWS, A0 21 Dec): the forest fill's frames after the stand opens - p95 within its budget + 1 ms (one
+    // 32-point stop past the deadline), and quiet within FILL_CAP frames; never ratcheted, never exempted
+    const fp = r.fillPeriod;
+    if (fp) { console.log('  ' + build + ' · fill after the stand opens: ' + fp.frames + ' busy frames, ' + (fp.s === null ? '?' : fp.s) + ' s (page clock), fill ms a frame p50 ' + fp.p50 + ' / p95 ' + fp.p95 + ' / p99 ' + fp.p99 + ' / max ' + fp.max + ', ' + fp.overBudget + ' frames over budget + 1 ms (budget ' + fp.budget + ' ms)');
+      ok(fp.p95 <= fp.budget + 1, build + ' fill-period frames: p95 fill ms ' + fp.p95 + ' within the budget ' + fp.budget + ' + 1 ms');
+      ok(!fp.capped, build + ' the fill goes quiet within ' + FILL_CAP + ' frames of the stand opening' + (fp.capped ? ' (still busy)' : ' (' + fp.frames + ')')); }
+    else console.log('  ' + build + ' · fill after the stand opens: no TREE_FILL.stat().frameMs (a tree before TREE-ROWS) - not counted');
   }
   if (flag('json')) { fs.writeFileSync(opt('json'), JSON.stringify(CEN, null, 1)); console.log('  census -> ' + opt('json')); }
   if (flag('update') && fails) console.log('  baseline NOT rewritten: ' + fails + ' checks failed above (a census that did not run whole is no baseline)');

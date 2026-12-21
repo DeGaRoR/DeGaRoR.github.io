@@ -6880,7 +6880,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // THE STREAMER'S OWN CLOCK (W0c.30): what a chunk costs to generate,
       // split between the grid walk (classify, place, draw the species) and
       // the build (the matrices, the meshes) - TREE_FILL.stat() reads it
-      const STAT = { gens: 0, walkMs: 0, buildMs: 0, lastMs: 0, maxMs: 0, frameMax: 0, trees: 0 };
+      const STAT = { gens: 0, walkMs: 0, buildMs: 0, lastMs: 0, maxMs: 0, frameMax: 0, frameMs: 0, frameBudget: 0, trees: 0 };
       // THE WALK IS SLICED (W0c.30): `world.surface` is 2.4 us a call and a
       // chunk is 112 x 112 of them, so the walk alone is ~30 ms - the hitch.
       // It runs in rows, ROWS_PER_FRAME at a time, one frame after another,
@@ -6923,8 +6923,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       };
       // TREE-ROWS (A0 20 Dec, step c): `gx0` the point of row g0 to start at, `deadline` (performance.now) the time past which the walk
-      // stops at the next 8th point of a row (never before its first 8) and returns where it stopped, [gz, gx]; [g1, 0] when it is through.
-      // The same points in the same order whatever the stops: the same records
+      // stops at the next 32nd point of a row (never before its first 32) and returns where it stopped, [gz, gx]; [g1, 0] when it is through.
+      // The same points in the same order whatever the stops: the same records.
+      // TREE-ROWS (A0 21 Dec): every 32nd point, not every 8th - each check is a clock read, 3200 a chunk at every 8th (0.1 ms in Chrome,
+      // 32 ms on the node page's clock, which moves 10 us a read: the fill there walked 12x slower and spilled into GATE FRAMECOST's stand);
+      // 800 now. Not once a row: a row (160 points, 1 km) over ground whose raster tiles bake costs up to 25 ms, 32 points ~5
+      const WALK_STOP = 31;
       function walk(cx, cz, recs, g0, g1, part, gx0, deadline) {
         // WS-171 (7 Dec): NO CONES IN THE GAME. The user: "never those polygonal trees, ever". In the browser a fill without
         // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
@@ -6950,7 +6954,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (part === BASE && g0 === 0 && gx0 === 0 && !PROBE) townInto(cx, cz, recs);   // TOWN-1: the chunk's town trees, with its first row
         for (let gz = g0; gz < g1; gz++) for (let gx = gz === g0 ? gx0 : 0; gx < ng; gx++) {
           // TREE-ROWS: a row over ground whose raster tiles bake on first read (1-1.6 ms a 16 m tile) cost up to 200 ms; it may stop here
-          if (!(gx & 7) && (gz !== g0 || gx !== gx0) && performance.now() > dl) return [gz, gx];
+          if (!(gx & WALK_STOP) && (gz !== g0 || gx !== gx0) && performance.now() > dl) return [gz, gx];
           // the base part is the even sub-lattice; the fill part the rest
           if (part === BASE ? ((gx | gz) & 1) : !((gx | gz) & 1)) continue;
           const ix = cx * ng + gx, iz = cz * ng + gz;
@@ -7624,7 +7628,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           walkTest: (cx, cz, part, o) => { o = o || {}; const recs = SHAPE.list.map(() => []), cap = BIO ? BIO.edgeCap : 0;
             PT.off = o.memo === false; PT.fault = o.fault === 1 ? 1 : 0; if (BIO) { if (o.edgeCap) BIO.edgeCap = o.edgeCap; BIO.edgeFault = o.fault === 2; }
             if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear();
-            // (o.pieces, TREE-ROWS: the part walked by the fill step's own call, stepWalk, each past its deadline - the smallest stops, every 8
+            // (o.pieces, TREE-ROWS: the part walked by the fill step's own call, stepWalk, each past its deadline - the smallest stops, every 32
             // points; the most points one step walked comes back as out.maxPts; o.fault 3: a resumption skips 8 points; o.fault 4: FILL.rowsFault)
             let maxPts = 0;
             try { const pt = part === 'fill' ? FILLP : BASE;
@@ -7730,7 +7734,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
         rdyFrame(eye);
         LAT.frame++;
-        STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);
+        // (TREE-ROWS, A0 21 Dec: the last frame's fill ms and the budget it was given - GATE FRAMECOST's fill-period row reads them)
+        STAT.frameMs = performance.now() - t; STAT.frameBudget = urgentNow ? Math.max(paced, FILL.urgentMs) : paced;
+        STAT.frameMax = Math.max(STAT.frameMax || 0, STAT.frameMs);
       };
       const keyOf = (cx, cz) => cx * 4096 + cz;
       const d2Of = (c2, cg) => { const ax = (c2.cx + 0.5) * CH - cg[0], az = (c2.cz + 0.5) * CH - cg[2]; return ax * ax + az * az; };
