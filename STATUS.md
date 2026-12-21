@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T04:41:31Z
+# WORKER-1 status, 2026-12-21T04:41:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -541,7 +541,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:49Z A0 Assist: a0-cand3-1 line 10: NIGHTEXPOSURE PASS, GLLOSS PASS, LAZY FAIL (1 row: default: the door first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it). Same row word for word on 9e1e85e75 (a0-cand2-1 L10.log) and 6167a7873 (B1.log): not new. Line 11 running.
 - 03:55Z A0 Assist: a0-cand3-1 line 11: LOAD PASS, CONTACT FAIL (7 rows: Jolene strip gravel/grass past liftIn within 10 mm of terrainH; Jolene apron edge, apron side, road side, grass edge pavement points within 5 mm above rev 28 counts; 02/20 band holds points on another pavement 25749 of 38764). All 7 word for word the same on 9e1e85e75 (a0-cand2-1 L12.log): not new. Line 12 running.
 - 04:25Z A0 Assist: a0-cand3-1 lines 12 (NOCONES) and 13 (CLOUD, 1225 s) PASS. Line 14 (TOW) running, then line 15 (the reds on the base 9e1e85e75).
-- 04:42Z A0 Assist: a0-cand3-1 line 14: TOW FAIL (shard 1 of 3; shards 2 and 3 PASS), 2 rows: ALTIPORT pushed off Skyline Altiport, landed OFF Glider Field 324 m in (word for word the same on 9e1e85e75, a0-cand2-1 L24.log); PERF the glider frame 3.478 ms without the line, 7.262 ms with it (same row red on 9e1e85e75 with 3.668/6.103, on 6167a7873 3.568/6.980: figures only). Line 15 (the reds once more on the base 9e1e85e75 in this run: DESIGNCHECK ENGCONFIG CONTACT, then LAZY TOW) running.
+- 04:41Z A0 Assist: a0-cand3-1 line 14: TOW FAIL (shard 1 of 3; shards 2 and 3 PASS), 2 rows: ALTIPORT pushed off Skyline Altiport, landed OFF Glider Field 324 m in (word for word the same on 9e1e85e75, a0-cand2-1 L24.log); PERF the glider frame 3.478 ms without the line, 7.262 ms with it (same row red on 9e1e85e75 with 3.668/6.103, on 6167a7873 3.568/6.980: figures only). Line 15 (the reds once more on the base 9e1e85e75 in this run: DESIGNCHECK ENGCONFIG CONTACT, then LAZY TOW) running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
