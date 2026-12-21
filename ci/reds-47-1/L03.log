@@ -1,0 +1,42 @@
+MUT premraster_nan exit 1 wanted red -> AS WANTED
+   FAIL the raster and the analytic ground both answer, a number at every one of 178341 points
+   PARKED (the user, 20 Dec) the raster against the analytic ground (limits 2 / 10 / 60 mm), 178341 points: p50 0.000 mm, p99 3.11 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+   PARKED ROWS: 1 (the user, 20 Dec 2026)
+   GATE PREMRASTER: FAIL
+MUT premraster_index exit 1 wanted red -> AS WANTED
+   PARKED (the user, 20 Dec) the raster against the analytic ground (limits 2 / 10 / 60 mm), 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+   FAIL the surface and exclude indexes answer as the scans on 1336025 points (851 surface, 0 exclude differ)
+   PARKED ROWS: 1 (the user, 20 Dec 2026)
+   GATE PREMRASTER: FAIL
+MUT premcook_off7cm exit 1 wanted red -> AS WANTED
+     PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+     FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 70.0 mm at (-9109.0, -23580.2))
+   PARKED ROWS: 1 (the user, 20 Dec 2026)
+   GATE PREMCOOK: FAIL
+   err premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dre
+MUT premcook_bumpy30cm exit 0 wanted green -> AS WANTED
+     PARKED (the user, 20 Dec) inside a bumpy strip: worst 300.1 mm at (-8718.5, -19633.4) (<= 120 mm: the bumpiness's named cost)
+   PARKED ROWS: 1 (the user, 20 Dec 2026)
+   err premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dre
+MUT story_places exit 1 wanted red -> AS WANTED
+     FAIL 13 the island's aerodromes and the pack's places are both read  (33 aerodromes, 0 places)
+     PARKED (the user, 20 Dec, while the story is paused) 13 EVERY aerodrome of the island is a place of some mission  (HOME,w2,w3,SEA,mk_sea,mn_strip,nv_strip,tw_ski,w5,w6,w7,w4,w8,w1,cb_sea,mt_strip,xw_rough,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+   PARKED ROWS: 1 (the user, 20 Dec 2026)
+   GATE STORYPACK: FAIL
+MUT look_slot exit 1 wanted red -> AS WANTED
+   FAIL jodel trunk-0 (7 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 4), hide = slots (bad 0), worst plan 0.82 ms over 4 events (measure 1.6 ms once); stations {"whole":16,"unparted":6,"station":4}
+   FAIL jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 2), hide = slots (bad 0), worst plan 0.12 ms over 2 events (measure 0.5 ms once); stations {"whole":16,"unparted":0,"station":1}
+   FAIL jodel noseover (6 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 1), hide = slots (bad 0), worst plan 0.13 ms over 1 events (measure 0.4 ms once); stations {"whole":4,"unparted":0,"station":1}
+   GATE DMGLOOK: FAIL
+MUT look_slow exit 0 wanted green -> AS WANTED
+   PASS jodel trunk-0 (6 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 50.59 ms [over 2 ms, printed only] over 4 events (measure 1.2 ms once); stations {"whole":16,"unparted":6,"station":4}
+   PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 50.20 ms [over 2 ms, printed only] over 2 events (measure 0.7 ms once); stations {"whole":16,"unparted":0,"station":1}
+   PASS jodel noseover (6 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 50.09 ms [over 2 ms, printed only] over 1 events (measure 0.4 ms once); stations {"whole":4,"unparted":0,"station":1}

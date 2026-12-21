@@ -4,6 +4,8 @@ LINE 01/3 start 06:21:02, from flyDiy/: node -e "const f=require('fs');const a=f
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 06:21:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMCOOK,PREMRASTER,STORYPACK,HITBOX,DMGLOOK,COMMITHYGIENE,BUILT
 LINE 02 exit 0, 1391 s | 7 GATE lines
+LINE 03/3 start 06:44:19, from flyDiy/: node ../ci/reds-47/mut.js
+LINE 03 exit 0, 1612 s | 0 GATE lines | 7 MUT lines, 0 NOT AS WANTED, 0 ANCHOR
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   PREMCOOK         PASS       line 02: GATE PREMCOOK: PASS
