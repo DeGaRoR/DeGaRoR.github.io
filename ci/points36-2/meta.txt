@@ -1,7 +1,7 @@
 job: points36-2
 sha: 7e0f68e34be62f60cdba95b0945423dae62e2cf6 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-21T03:38:44Z
@@ -42,6 +42,11 @@ end 2026-12-21T04:06:56Z rc=0
 start 2026-12-21T04:06:58Z
 cmd: cd flyDiy && FRAMECOST_QUERY=pav36=1 node tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST; echo "run_gates exit $?"
 end 2026-12-21T04:11:09Z rc=0
+
+[s4_master]
+start 2026-12-21T04:11:11Z
+cmd: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=1 --only=CONTACT,FRAMECOST,MICRO,PROGRAMS,WORLDRENDER; echo "run_gates exit $?"
+end 2026-12-21T04:22:42Z rc=0
 
 [build]
 build: build 273b3d7ad837 (start 2026-12-21T03:38:44Z, end 2026-12-21T03:38:46Z rc=0); not committed.
