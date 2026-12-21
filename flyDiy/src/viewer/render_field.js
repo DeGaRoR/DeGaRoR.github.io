@@ -84,14 +84,33 @@ const FIELD_VIEW = (() => {
     // ---- the ground: patches at its vertices, so a height reads without a far texture
     // (a smoothed edge's pixel may ask for a colour and a distance past the sheet's own end - at the horizon that is anything at all, and
     // it drew a dashed line of black, white and blue there: both held to what they can be)
-    const held = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= clamp( vColor.rgb, 0.6, 1.4 );')
-      .replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, vFogDepth < 0.0 ? 1.0 : smoothstep( fogNear, fogFar, vFogDepth ) );'); };
-    const mat = map => { const m = MATLIB.make(THREE, 'basic', { map, vertexColors: true, depthWrite: false }, 'terrain / phone field / paved and grass sheets'); m.onBeforeCompile = held; m.customProgramCacheKey = () => 'field'; return m; };   // pre-ok: this field's own fixed day (P stays 1: no night here)
+    // WS-456 FIELD-GRID (the user, 22 Dec: "make even clearer that the phone world version is only a demo version... simply having the
+    // world as a grid, instead of faking greenery. It would also help visualizing movement, because the green looks uniform from the
+    // plane... the grid lines should show, so they look right in flight, for the circuit"): THE GROUND IS A GRID - a green base, a line
+    // every 10 m and a stronger one every 100 m, drawn from the ground's own place (no texture), each line held to about a pixel wide
+    // by its derivative (fwidth: no shimmer, no moire), the 10 m lines fading out where they would crowd a pixel, the 100 m lines
+    // where those would, then the fog as before. The SAME program as the paved sheets (one uniform says grid or picture): no program
+    // more than the field had. ?fieldgrid=0: the grass picture as before (the measure's other arm)
+    // the base, plain (the user 22 Dec: "for base color, try white, sand and greenery green, all plain"): ?fieldgrid=white|sand|green (green
+    // by default), the lines darker of the same hue - the 100 m ones twice the 10 m ones
+    const GQ = /[?&]fieldgrid=([a-z0-9]+)/.exec((window.location && window.location.search) || ''), GRID = !(GQ && GQ[1] === '0');
+    const GBASE = { white: [0.80, 0.80, 0.78], sand: [0.55, 0.42, 0.22], green: [0.12, 0.25, 0.07] }[GQ && GQ[1]] || [0.12, 0.25, 0.07];
+    const gv = (c, k) => 'vec3( ' + c.map(x => (x * k).toFixed(3)).join(', ') + ' )';
+    const held = (sh, m) => {
+      sh.uniforms.uGrid = { value: m.userData.grid ? 1 : 0 };
+      sh.vertexShader = 'varying vec2 vGridXZ;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vGridXZ = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;');
+      sh.fragmentShader = 'uniform float uGrid;\nvarying vec2 vGridXZ;\n' +
+        'float fieldLine( vec2 p, float s ) { vec2 q = p / s, w = fwidth( q ); vec2 d = abs( fract( q - 0.5 ) - 0.5 ) / max( w, 1e-5 ); float l = 1.0 - min( min( d.x, d.y ) / 1.2, 1.0 ); return l * ( 1.0 - smoothstep( 0.12, 0.45, max( w.x, w.y ) ) ); }\n' +
+        sh.fragmentShader
+        .replace('#include <map_fragment>', '#include <map_fragment>\n  if ( uGrid > 0.5 ) { float g10 = fieldLine( vGridXZ, 10.0 ), g100 = fieldLine( vGridXZ, 100.0 ); diffuseColor.rgb = mix( mix( ' + gv(GBASE, 1) + ', ' + gv(GBASE, 0.72) + ', g10 ), ' + gv(GBASE, 0.45) + ', g100 ); }')
+        .replace('#include <color_fragment>', 'if ( uGrid < 0.5 ) diffuseColor.rgb *= clamp( vColor.rgb, 0.6, 1.4 );')
+        .replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, vFogDepth < 0.0 ? 1.0 : smoothstep( fogNear, fogFar, vFogDepth ) );'); };
+    const mat = (map, grid) => { const m = MATLIB.make(THREE, 'basic', { map, vertexColors: true, depthWrite: false }, 'terrain / phone field / paved and grass sheets'); m.userData.grid = !!grid; m.onBeforeCompile = sh => held(sh, m); m.customProgramCacheKey = () => 'field'; return m; };   // pre-ok: this field's own fixed day (P stays 1: no night here)
     const G = new THREE.PlaneGeometry(LOOK.span, LOOK.span, LOOK.cells, LOOK.cells); G.rotateX(-Math.PI / 2);
     const R = rng(23), col = new Float32Array(G.attributes.position.count * 3);
     for (let i = 0; i < col.length; i += 3) { const k = 0.80 + 0.34 * R(), w = R() * 0.14; col[i] = k + w; col[i + 1] = k; col[i + 2] = k - w * 0.7; }
     G.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const ground = new THREE.Mesh(G, mat(texOf(THREE, grassTex(), LOOK.span / 60, LOOK.span / 60, aniso))); ground.name = 'field:ground'; ground.renderOrder = -90; ground.position.set(a.x, 0, a.z); root.add(ground);
+    const ground = new THREE.Mesh(G, mat(texOf(THREE, GRID ? (() => { const c = canvas(4, 4), g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 4, 4); return c; })() : grassTex(), LOOK.span / 60, LOOK.span / 60, aniso), GRID));   // (WS-456: the grid needs no picture - a 4 px one keeps the program's map) ground.name = 'field:ground'; ground.renderOrder = -90; ground.position.set(a.x, 0, a.z); root.add(ground);
     // ---- the paved sheets. Nothing writes the depth below the aeroplane, so the order alone stacks them: no fight at any height
     const nums = typeof runwayDesignators === 'function' ? runwayDesignators(a) : ['09', '27'];
     const strip = sheet(THREE, a.x, a.z, a.len / 2, a.wid / 2, a.hdg, 0, mat(texOf(THREE, runwayTex(a, nums), 1, 1, aniso))); strip.name = 'field:runway'; strip.renderOrder = -70;
