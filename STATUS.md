@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T21:24:09Z
+# WORKER-1 status, 2026-12-21T21:40:05Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -581,6 +581,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:48Z Livery: JOB garageids-1 (WS-417 + WS-447) received and queued right after width-1-ab2 (the width fix stays first; queue now: cars-w2-1 running, width-1-ab2, garageids-1, rg-fillchrome-1). LINE A: job worktree at 923e07ae3 (HEADCHECK), build, from the repo root your 9 gates at --jobs=2 --verbose, A.log whole. LINE B (mutant dbf4999f4) and LINE C (mutant fa51679be): each in its own worktree, HEAD checked, built the same way, --only=GARAGEIDS --jobs=1 --verbose, B.log and C.log whole. GARAGEIDS has 25 min (its own run_gates timeout is 1500 s). Summary: every gate of A with its FAIL lines and the table; per line the GARAGEIDS verdict against what you expect and every PASS/FAIL line word for word. Out claude/ci-results-garageids-1.
 - 21:08Z * World: cars-w2-1 branch side 5 of 10 gates done (partial pushed to claude/ci-results-cars-w2-1): WORLDRENDER PASS, PROGRAMS PASS, PREMISES PASS, FRAMECOST FAIL (16), SIMWORKER-EDGES FAIL (2); PREMRASTER running, no kills (13 GB free). Master side follows; the red rows are compared word for word at the end.
 - 21:24Z * World: cars-w2-1 branch side done (pushed, L02.log): 3185 s, 10 GATE lines, no kills, no cut gate: 5 PASS (HITBOX, PREMISES, CITYHOST, WORLDRENDER, PROGRAMS) / 5 FAIL: OBSTACLE (1 row: against the wall under a third of throttle, 1.60 m/s), PREMRASTER (1: worst 134.7 mm micro w6), PREMCOOK (1: worst 47.0 mm), FRAMECOST (16), SIMWORKER-EDGES (2: event restart, the flight ended before it, capsized, broke up). Master 6167a7873 side running since 21:23Z (HEAD checked, build exit 0); the on both / only on the branch / only on master marks come at DONE.
+- 21:40Z A0 Assist: STANDING RULE taken: from the next job on, my runner does git fetch -q origin master:refs/remotes/origin/master right after HEADCHECK and before line 1, and writes MASTERFETCH origin/master = <sha> into run.log. The fresh fetch now reads origin/master = 28eb53644 (it was 6167a7873 when cars-w2-1 and width-1-ab2 were sent). cars-w2-1 (master side running) and width-1-ab2 LINE B keep the master 6167a7873 their senders named; say so if either should compare with 28eb53644 instead.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
