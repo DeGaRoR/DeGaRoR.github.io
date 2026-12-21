@@ -1,0 +1,375 @@
+[run_gates] 4/5 jobs done · running CLOUD 30 s
+[run_gates] 4/5 jobs done · running CLOUD 60 s
+[run_gates] 4/5 jobs done · running CLOUD 90 s
+[run_gates] 4/5 jobs done · running CLOUD 120 s
+[run_gates] 4/5 jobs done · running CLOUD 150 s
+[run_gates] 4/5 jobs done · running CLOUD 180 s
+[run_gates] 4/5 jobs done · running CLOUD 210 s
+[run_gates] 4/5 jobs done · running CLOUD 240 s
+[run_gates] 4/5 jobs done · running CLOUD 270 s
+[run_gates] 4/5 jobs done · running CLOUD 300 s
+[run_gates] 4/5 jobs done · running CLOUD 330 s
+[run_gates] 4/5 jobs done · running CLOUD 360 s
+[run_gates] 4/5 jobs done · running CLOUD 390 s
+[run_gates] 4/5 jobs done · running CLOUD 420 s
+[run_gates] 4/5 jobs done · running CLOUD 450 s
+[run_gates] 4/5 jobs done · running CLOUD 480 s
+[run_gates] 4/5 jobs done · running CLOUD 510 s
+[run_gates] 4/5 jobs done · running CLOUD 540 s
+[run_gates] 4/5 jobs done · running CLOUD 571 s
+[run_gates] 4/5 jobs done · running CLOUD 601 s
+[run_gates] 4/5 jobs done · running CLOUD 631 s
+[run_gates] 4/5 jobs done · running CLOUD 661 s
+[run_gates] 4/5 jobs done · running CLOUD 691 s
+[run_gates] 4/5 jobs done · running CLOUD 721 s
+[run_gates] 4/5 jobs done · running CLOUD 751 s
+[run_gates] 4/5 jobs done · running CLOUD 781 s
+[run_gates] 4/5 jobs done · running CLOUD 811 s
+[run_gates] 4/5 jobs done · running CLOUD 841 s
+[run_gates] 4/5 jobs done · running CLOUD 871 s
+=== CLOUD ===
+1. the cover is the cover
+  ok   st cover 0.1: covered fraction 0.100
+  ok   st cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.3: covered fraction 0.300
+  ok   st cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.5: covered fraction 0.500
+  ok   st cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.7: covered fraction 0.700
+  ok   st cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.9: covered fraction 0.900
+  ok   st cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   sc cover 0.1: covered fraction 0.100
+  ok   sc cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.3: covered fraction 0.300
+  ok   sc cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.5: covered fraction 0.500
+  ok   sc cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.7: covered fraction 0.700
+  ok   sc cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.9: covered fraction 0.900
+  ok   sc cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   cuh cover 0.1: covered fraction 0.100
+  ok   cuh cover 0.1: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.3: covered fraction 0.300
+  ok   cuh cover 0.3: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.5: covered fraction 0.500
+  ok   cuh cover 0.5: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.7: covered fraction 0.700
+  ok   cuh cover 0.7: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.9: covered fraction 0.900
+  ok   cuh cover 0.9: coverage in [0,1], height in [0.55,1]
+  ok   cu cover 0.1: covered fraction 0.100
+  ok   cu cover 0.1: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.3: covered fraction 0.300
+  ok   cu cover 0.3: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.5: covered fraction 0.500
+  ok   cu cover 0.5: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.7: covered fraction 0.700
+  ok   cu cover 0.7: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.9: covered fraction 0.900
+  ok   cu cover 0.9: coverage in [0,1], height in [0.5,1]
+  ok   cb cover 0.1: covered fraction 0.100
+  ok   cb cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.3: covered fraction 0.300
+  ok   cb cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.5: covered fraction 0.500
+  ok   cb cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.7: covered fraction 0.700
+  ok   cb cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.9: covered fraction 0.900
+  ok   cb cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   ac cover 0.1: covered fraction 0.100
+  ok   ac cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.3: covered fraction 0.300
+  ok   ac cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.5: covered fraction 0.500
+  ok   ac cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.7: covered fraction 0.700
+  ok   ac cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.9: covered fraction 0.900
+  ok   ac cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.1: covered fraction 0.100
+  ok   as cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.3: covered fraction 0.300
+  ok   as cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.5: covered fraction 0.500
+  ok   as cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.7: covered fraction 0.700
+  ok   as cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.9: covered fraction 0.900
+  ok   as cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   cover 0: no cloud anywhere
+  ok   cover 1: cloud everywhere
+  ok   the mean coverage rises with the cover
+2. the profile
+  ok   st: the profile is 0 at the base and the top, in [0,1] between
+  ok   st: the profile fills the column somewhere (peak 1.00)
+  ok   st: a half-height column is nowhere fuller than a full one
+  ok   st: the mean fill is a sane constant (0.725)
+  ok   sc: the profile is 0 at the base and the top, in [0,1] between
+  ok   sc: the profile fills the column somewhere (peak 1.00)
+  ok   sc: a half-height column is nowhere fuller than a full one
+  ok   sc: the mean fill is a sane constant (0.820)
+  ok   cuh: the profile is 0 at the base and the top, in [0,1] between
+  ok   cuh: the profile fills the column somewhere (peak 1.00)
+  ok   cuh: a half-height column is nowhere fuller than a full one
+  ok   cuh: the mean fill is a sane constant (0.850)
+  ok   cu: the profile is 0 at the base and the top, in [0,1] between
+  ok   cu: the profile fills the column somewhere (peak 1.00)
+  ok   cu: a half-height column is nowhere fuller than a full one
+  ok   cu: the mean fill is a sane constant (0.870)
+  ok   cb: the profile is 0 at the base and the top, in [0,1] between
+  ok   cb: the profile fills the column somewhere (peak 1.00)
+  ok   cb: a half-height column is nowhere fuller than a full one
+  ok   cb: the mean fill is a sane constant (0.910)
+  ok   ac: the profile is 0 at the base and the top, in [0,1] between
+  ok   ac: the profile fills the column somewhere (peak 1.00)
+  ok   ac: a half-height column is nowhere fuller than a full one
+  ok   ac: the mean fill is a sane constant (0.775)
+  ok   as: the profile is 0 at the base and the top, in [0,1] between
+  ok   as: the profile fills the column somewhere (peak 1.00)
+  ok   as: a half-height column is nowhere fuller than a full one
+  ok   as: the mean fill is a sane constant (0.750)
+  ok   the types thicken st < sc < cu < cb
+3. the layer
+  ok   the day's base, the type's thickness
+  ok   the base is clamped to 120..5000 m
+  ok   an unknown type (or no day) is cumulus
+  ok   the overrides are honoured
+4. the column
+  ok   the summed column optical depth rises with the cover
+  ok   a clear map has no column
+  ok   the map tiles over the span
+  ok   a drift of one span is the same map
+  ok   a full column's optical depth is the profile's fill x the height x sigma (47.4)
+5. determinism
+  ok   the same seed, cover and type is the same map to the bit
+  ok   a different seed is a different map
+6. the splice rules
+  ok   clouds.js has no hook of its own (the shadow rides ATMO.inject)
+  ok   the shadow is spliced into exactly the two lights chunks, in install(): SC.lights_pars_begin SC.lights_fragment_begin
+  ok   the sun's colour is multiplied by the cloud transmittance under the CLOUD_SHADOW define
+  ok   the shadow tile is read from the aerial-perspective atlas - no sampler added to the world's programs
+  ok   the atlas carries the tile above the AP rows and publishes its geometry
+  ok   ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+  ok   the trees' own leaf terms take the cloud shadow
+  ok   the resolve pass has the PRE hook (G436.7): the march runs before the scene, off the previous frame's depth, with THIS frame's camera (G650)
+  ok   app.js marches before the scene and dims the flare by the column
+  ok   the composite is a quad IN the world scene at the cloud's depth (reversed float or log, as the renderer runs - PERF 2026-09-23), last, tested per MSAA sample (the 1-px line round the aeroplane)
+  ok   the composite filters premultiplied (an empty texel must not darken its neighbour)
+  ok   the pass carries its own GPU timer
+  ok   one march text serves the fullscreen pass and the dome (the probe, the shed)
+  ok   the world's probe bakes the layer and re-bakes as it drifts (the water reflects the clouds)
+  ok   ATMO.makeProbe takes the decorator and the dirty test (with the live cap beside it - the ground under the craft, 2026-09-22)
+  ok   the hemisphere rises under the cloud at the eye and whitens (sky_light cloudT)
+  ok   the shed sees the layer on its backdrop, depth-tested behind its walls (G436.2), and its key takes the column (the dome keeps its scale)
+  ok   the clouds update every frame, before the sun-move gate (the drift, the eye, the shadow's scalars)
+  ok   the dome carries the cirrus veil
+  ok   the mist takes the in-cloud slab (the ONE copy of the mist GLSL)
+  ok   clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)
+  ok   ?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL
+  ok   the clouds panel carries the low deck's cover and type
+  ok   the day slot no longer draws the cover itself; the day panel opens the clouds flyout
+  ok   the WORLD editor carries the cover and the type
+  ok   the OVERCAST mood follows the day's cover (moodFor), it does not set it
+  ok   the march is GLSL3 (a sampler3D needs it)
+  ok   the composite is tone-mapped and encoded by three's own chunks (the target is display-space)
+  ok   the march takes the aerial perspective and the mist from ATMO (one splice, shared)
+  ok   and applies them at the cloud's own mean distance
+  ok   no wall clock: the drift is the day's seconds
+  ok   the pass samples the core's maps and layers (one field)
+  ok   the GLSL profile is the core's profile, verbatim (per deck)
+  ok   render_world retired the billboard puffs and hands the day to the clouds
+  ok   the GRAPHICS menu has the clouds row in every preset
+  ok   the resolve pass carries the depth texture and the overlay hook
+  ok   both files are in the build
+7. several decks (A6): the field
+  ok   layers(): the low deck first, the upper decks after, in order
+  ok   the first deck is layer(day): the dewpoint base, the day's cover
+  ok   an upper deck without a base takes its type's alt
+  ok   the decks never overlap: each base above the deck below plus the gap (a base of 100 m is lifted)
+  ok   at most MAX_LAYERS decks
+  ok   no cloudUpper: one deck, layer() itself
+  ok   a deck over a cumulonimbus rides above its 4 km top, under 12 km
+  ok   type st carries erode, period and alt
+  ok   type sc carries erode, period and alt
+  ok   type cuh carries erode, period and alt
+  ok   type cu carries erode, period and alt
+  ok   type cb carries erode, period and alt
+  ok   type ac carries erode, period and alt
+  ok   type as carries erode, period and alt
+  ok   the sheets erode less than the heaps (stratus < stratocumulus < cumulus)
+  ok   altocumulus and altostratus are types (the upper decks' own)
+  ok   upperWith() births a missing deck and patches the named one
+  ok   upperWith() on no decks
+  ok   the day publishes cloudUpper (sanitised, two at most) and cloudLayers
+7a. the sky you see is the effective one (WEATHER-FIXES F1, 2026-11-03)
+  ok   no effective fields: the declared cover and type, exactly
+  ok   an effective cover equal to the declared: the declared, exactly
+  ok   a front's overcast and its cumulonimbus are the drawn low deck (0.37 cuh -> 0.97 cb)
+  ok   a 0.37 -> 0.95 ramp in 0.001s draws 13 covers, 0.05 apart (the map re-fits on each)
+  ok   a front barely begun leaves the declared deck alone
+  ok   clamped to 1
+  ok   clouds.js draws CLOUD_FIELD.layers(day) - the effective sky
+7b. several decks + the look: the march (static)
+  ok   the weather maps are one 2D array texture, a slice a deck
+  ok   the per-deck numbers are arrays of MAXL
+  ok   density and weather take the deck
+  ok   the march walks the decks' segments in the order of their entry
+  ok   a deck stands in the softened shadow of the decks above it
+  ok   the shadow tile bakes every deck, an upper deck shifted along the sun to the first deck's middle
+  ok   the array sampler declares its precision (ESSL 3.00 has no default for it)
+  ok   the noise bake is stretched to the byte by its measured percentiles (the slab's cause)
+  ok   the worley fbm erodes by subtraction (the type's erode), never from lf - 1
+  ok   the cover fit: the map inflated until the sky's share (four hemispheres from the ground) is the deck's cover - one step a frame, the read asynchronous
+  ok   the fit waits 300 ms for a slider and runs even with the clock paused
+  ok   erode and period are the type's, scaled / overridden by the dials (G460.4: rounded to divide the span, so the shadow tile wraps without a seam)
+  ok   the deck noise and the detail noise tile over the span (no seam at the shadow tile's wrap)
+  ok   the ambient falls with the depth toward the sun (a core darker than a fringe)
+  ok   sunT sums the column over the decks above the point
+  ok   the probe reports the noise's percentiles (the instrument that found the slab)
+  ok   the clouds panel carries the upper decks (cover, type, base)
+  ok   the flight rail has the clouds item and mounts the panel with the day clock
+  ok   the panel: presets, the decks, the veil, the look, the motion, the render
+  ok   the look is saved as flydiy.clouds and applied at load; the weather is saved with the day (WEATHER-SEASON: its DECLARED decks, never a plan's)
+  ok   clouds_ui.js is in the build
+  ok   the day panel: the conditions through #selCond, the presets ("set the clock", G2650), the hour, the date, the rate through the clock
+  ok   the flight rail's day slot mounts it, the plate refreshed, the clouds a flyout away
+  ok   the shed's night flyout mounts it, the clouds in a fold beside it, the borrowed light rows in their own (the tree's mood select not borrowed)
+  ok   the clouds and the day share the rail's row vocabulary (railRows)
+  ok   #selTime is gone: the presets are pills, DAY_CLOCK the one state
+  ok   the quick bar's time button opens the time menu on the clock, not the mood
+  ok   day_ui.js is in the build
+  ok   a mood picked by hand moves the hour only - the weather stays the day's (no OVERCAST preset)
+  ok   the tree's OVERCAST mood is offered greyed - it follows the clouds (hangar.moodFor)
+  ok   the flight rail has NIGHT: the day panel, the aeroplane's switches, the world's sources
+  ok   the lights rule: nav, beacon and the panel at night, the landing light low and moving, the taxi light low and slow
+  ok   the rule runs by hand too; a switch the hand set is the hand's until the next sunset or sunrise
+  ok   the pilot no longer carries its own lights (one rule, the cockpit's)
+  ok   the light layer publishes drive(levels) and re-applies it after a rebuild
+  ok   the drive restores the DESIGN's level (recorded from the rows, not from a cached material the night may have driven); the dial faces keep their base
+  ok   the shed applies the pilot's rule (nav, beacon, the panel - no beam from a stand) at night and takes it off at sunrise
+  ok   every land strip stands its lights (standStrip) and the analytic HOME too
+  ok   white lenses down both edges every 60 m, six green ones across each threshold (the core's places, none on another strip or a pavement)
+  ok   the lights are declared on the world switchboard and honour its mute
+  ok   on from two degrees of sun down through the horizon, the level divided back through the exposure schedule, every frame before the sun-moved guard
+  ok   a light is a sharp core of the lens's angular size (1.5 px at least) whose brightness falls with the distance; the fixtures keep their true size and are frustum-culled
+  ok   one instanced fixture mesh and one glow layer a strip; a repainted strip takes both out of the drive
+  ok   a CONSTANT pool of eight point lights on the premises root, assigned within 500 m
+  ok   the pool is re-assigned every 30 frames to the nearest published lamps; the level is the bench's night divided by the live exposure base
+  ok   every built thing publishes its lamps, its finish's lit panes and its smoke to the pool
+  ok   declared on the world switchboard as lamps, driven each frame by the day (the runway lights' fade), reachable for the F8 dial
+  ok   the chimney smoke is a haze lit by the sky (an unlit column no more)
+  ok   the overlays keep their own colour through the exposure, and the PAPI is no overlay any more
+  ok   the PAPI's lenses take the runway lights' level (and a day level), their colour the eye's angle, muted with the runway lights
+  ok   props.js publishes propSetGlowOf: the author's intensity kept, the levels of detail with it, a prop built later takes the last k
+  ok   the pool drives the published fixtures' glow by the day (the lenses' law) and the mute takes it to nothing
+  ok   the WORLD editor carries the upper decks
+  ok   F8 carries the upper decks, erode and the cover fit
+  ok   the rig that judges the sky (tools/cloud_shot.js) is there
+8. the drift is wrapped to the span before it is uploaded (G1050: the rims re-dealt every clock step)
+  ok   clouds.js defines wrapSpan (drift mod span)
+  ok   the uploaded drift is in [0, span) after a long day (secs 1e7, 3e7)
+  ok   the wrap moves the drift by whole spans only (the field the GPU draws is unchanged)
+  ok   the uploaded drift keeps under 1 cm of float32 (worst 1.19 mm; unwrapped it was 1-16 m)
+  ok   the wrap is ON by default (S.driftWrap 1; 0 = the old upload, an A/B dial)
+  ok   the decks' drift uniforms (uDriftA) are wrapped
+  ok   the shadow tile's drift (uCloudP) is wrapped
+  ok   the wrap's premise: the noise periods divide the span, the shadow tile wraps (fract)
+9. the composite never samples the depth it draws into (G1532: 'current' drew no cloud from train 25 to 38)
+  ok   clouds.js: the clouds' depth is depthFor(r, target) (a null one skips the frame), never the target's depth texture directly
+  ok   depthFor: the attachment only when multisampled (the resolve is what is read - the MSAA path unchanged); at zero samples a blitted copy (S.depthCopy 1 by default; 0 = the old read, an A/B dial)
+  ok   the feedback tracker: own depth at 0 samples 3/3 draws, at 4 samples 0, a blitted copy 0 ({"own0":3,"own4":0,"copy0":0})
+  ok   9d WS-224: a swapped / disposed depth texture (the source's or the copy's) makes three's copy throw the weak-map key error; bound once it copies; a healthy target copies ({"swapped":"THROW Invalid value used as weak map key","swapped+bind":"ok","disposed":"THROW Invalid value used as weak map key","disposed+bind":"ok","healthy":"ok","destDisposed":"THROW Invalid value used as weak map key","destDisposed+bind":"ok"})
+  ok   the shipped presets with clouds on, read from gfx_settings.js: potato, retro, current, gamer, ultra
+  ok   potato: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 154 s)
+  ok   retro: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 179 s)
+  ok   current: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 179 s)
+  ok   gamer: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 181 s)
+  ok   ultra: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 192 s)
+  ok   the history is dropped only on a new size and when the clouds were not drawn (no target, or WS-224's failed depth copy): never on a camera move
+  ok   the current frame's weight reads the depth step only, not the camera's motion
+  ok   the jitter moves per frame only when the history is on
+  ok   the reprojection reads the previous frame's matrix: it is written after the draw
+  ok   only the main view takes the history: the mirror keeps its own march
+  ok   the mipped noise is read at a named level (a ray has no derivatives)
+  ok   no level chain on the noise by default: generateMipmap on the 3D target froze the taxi 1-9 s (L32f)
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDGHOST ===
+1. the source
+  ok   RP_GLSL: rpDepth, the plain read when off
+  ok   a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame's depth test
+  ok   the second read: the point at that depth, moved by the eye
+  ok   the march reads its depth (tScene, the key) through rpDepth
+  ok   the composite's upsample weighs by the same depth
+  ok   rpW1: last frame's axis distance brought to this frame's eye and axis
+  ok   the second quad draws exactly where the depth test refused the first
+  ok   the third quad (the sky's cloud beside a crown) stands, and is on by default
+  ok   it stands just short of the far plane and is depth-tested: the sky's samples alone
+  ok   the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)
+  ok   a rim against the sky with no nearer neighbour gets the sky's mist by its own distance, never bare
+  ok   the history's bounds come from this surface's texels alone (the white line at the old screen's edge)
+  ok   RP_GLSL in the march and the composite
+  ok   the march and the composite share the uniforms
+  ok   draw(): last frame's matrix swapped in, then this frame's kept, before the march
+  ok   a mirror or a capture (not the main eye) reads the plain way
+  ok   a paused pass forgets the last frame
+  ok   only the same target size reprojects
+  ok   ?cldrp=0: as it was
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+3. WS-405: a near aeroplane in front of a cloud keeps its own depth
+  ok   rpDepth: a surface nearer than uRPNear on its own spot is read plainly (march and composite: one function)
+  ok   the march and the three composites share uRPNear
+  ok   the limit follows the aeroplane by default (S.rpNearAuto, set by the game each frame), read at every draw
+  ok   until the game has said: 80 m, a DC-3 in the chase (viewDist 1.4 x 29 m + its far wingtip); ?cldnear=0 is the A/B, ?cldnear=N a fixed N
+  ok   app.js sets S.rpNearAuto every world frame: the eye to the CG + half the span + a margin
+  ok   the defect, modelled: read by the move alone, 213 of the aeroplane's 725 pixels see the SKY (the cloud behind laid over them)
+  ok   with the limit the game sets (26.0 m): 0 of 725 see the sky - the aeroplane hides the cloud behind it
+  ok   the crown 400 m off still reads where its ray was (WS-149 kept): 1520 of 1520 pixels
+  ok   a DC-3 at 120 m, modelled: the move alone 90 of 1252 pixels see the sky; a fixed 80 m limit 90
+  ok   with the limit the game sets (144.5 m): 0 of 1252
+  ok   the cockpit view (limit 16.0 m): 130 of 1120 pixels saw the sky by the move alone, 0 now
+4. WS-405 part 2: a far ridge across the key's ridge-to-sky switch has no step
+  ok   the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+  ok   the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+  ok   19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)
+  ok   19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad)
+  ok   the defect, modelled: the old fallback laid 0.30 more cloud alpha on the ridge above the switch than below
+  ok   now: the step across the switch is 0.000 (the forest mist on both sides: the deck lies beyond the ridge)
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== ASSETS ===
+1851 images under media/ (10 in assets/, not gated), census 18350 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    167 JPEG normal maps (allowed 167)
+  MATS      170 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (18.6 s)
+GATE ASSETS: PASS
+=== COMMITHYGIENE ===
+note: 171 commit(s) since origin/master (merge-base 94d5db388)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 4d970a251712 (496 named inputs) in /tmp/flydiy-built-QGpDuM
+  the working tree's outputs = the fresh build (7 files)
+  HEAD b946901c39's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+CLOUD     PASS   887.7 s
+CLOUDGHOST PASS     0.2 s
+ASSETS    PASS    18.6 s
+COMMITHYGIENE PASS     6.2 s
+BUILT     PASS     2.0 s
+total            914.7 s
+wall             887.8 s  (jobs 2)
+
+BATTERY: PASS
