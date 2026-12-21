@@ -241,3 +241,22 @@
 [run_gates] 16/33 jobs done · running PARKED 272 s, DMGDAMP 17 s
 [run_gates] 16/33 jobs done · running PARKED 302 s, DMGDAMP 47 s
 [run_gates] 16/33 jobs done · running PARKED 332 s, DMGDAMP 77 s
+[run_gates] 16/33 jobs done · running PARKED 362 s, DMGDAMP 107 s
+[run_gates] 17/33 jobs done · running PARKED 392 s, BEAMSIMD 2 s
+[run_gates] 17/33 jobs done · running PARKED 422 s, BEAMSIMD 32 s
+[run_gates] 17/33 jobs done · running PARKED 452 s, BEAMSIMD 62 s
+[run_gates] 17/33 jobs done · running PARKED 482 s, BEAMSIMD 92 s
+[run_gates] 17/33 jobs done · running PARKED 512 s, BEAMSIMD 122 s
+[run_gates] 17/33 jobs done · running PARKED 542 s, BEAMSIMD 152 s
+[run_gates] 17/33 jobs done · running PARKED 572 s, BEAMSIMD 182 s
+[run_gates] 17/33 jobs done · running PARKED 602 s, BEAMSIMD 212 s
+[run_gates] 17/33 jobs done · running PARKED 632 s, BEAMSIMD 242 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 450adae9b080e1af, flat 450adae9b080e1af, plain 450adae9b080e1af
+  ok   Cub, crash (404 members): two at a time bc46087dc2e251f7, flat bc46087dc2e251f7, plain bc46087dc2e251f7
+  ok   Cub: the crash broke parts (29)
+  ok   Cessna 172, take-off (495 members): two at a time 2154a147a3d77cd7, flat 2154a147a3d77cd7, plain 2154a147a3d77cd7
+  ok   Cessna 172, crash (495 members): two at a time 95c102212437c512, flat 95c102212437c512, plain 95c102212437c512
+  ok   Cessna 172: the crash broke parts (62)
+GATE BEAMSIMD: PASS
