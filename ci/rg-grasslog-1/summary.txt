@@ -1,3 +1,4 @@
+rg-grasslog-1 DONE: 78591a99d: COVER PASS, COVERGROW FAIL (2), GREENGRASS PASS, LAWN PASS, COMMITHYGIENE PASS. Parent af6a2fe50: COVER FAIL (1), only on the row GRASS-GAPS, as expected. 0 NO VERDICT.
 job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
