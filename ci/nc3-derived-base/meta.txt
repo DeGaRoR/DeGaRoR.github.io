@@ -1,0 +1,13 @@
+job: nc3-derived-base (Livery: NEW-CARDS-3 roster gates, base side; the cards side is nc3-derived-cards on WORKER-1)
+ref: fcc24a5eba02551db751006e5fe9c8779f066276 (on origin); build: node flyDiy/tools/build.js in the tree first (built files never committed or pushed)
+cmd (from the repo root, nproc 4 -> --jobs=3; capped at 4 h outside): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DERIVED
+verdict from the GATE line only; a missing GATE line = NO VERDICT
+start: 2026-12-21T15:38:26Z
+HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (/workspace/wt)
+build: ===== EXIT 0 2026-12-21T15:38:37Z
+note: the box's OOM killer fired once at about 15:42-15:43 UTC during DERIVED (3 shards, each spawning node --max-old-space-size=6144 children on a 16 GB box); see the log for the row it hit
+note: the kernel killed pid 734 (node, a _derived_check.js --planes list:N --one child, 4.6 GB resident) at 15:42; its row is spoiled by memory, not by the card; if a shard shows it, that shard is rerun alone afterwards (node tools/_derived_check.js --shard=k/18, the gate file directly), kept apart from the line's own GATE verdict
+note: a second kill at about 16:06 UTC (pid 1607, a --one child, 5.5 GB resident); same plan: the hit shards are rerun alone afterwards
+note: a third kill at 16:10:08 UTC (process 1686 (node) total-vm:58790948kB, anon-rss:5461356kB)
+note: a fourth kill at 16:13:28 UTC (process 1903 (node) total-vm:59209816kB, anon-rss:5886328kB)
+STOPPED (by me, 16:26:58 UTC): five OOM kills in 37 min with --jobs=3 (three shards, each spawning --max-old-space-size=6144 children, on a 16 GB box); 6/18 shards done; the log so far is kept as L01_cut1_jobs3.log; rerun with --jobs=2 (the only change)

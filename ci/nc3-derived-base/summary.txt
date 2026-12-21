@@ -1,0 +1,1 @@
+nc3-derived-base: NO VERDICT (cut) so far - stopped by me at 16:26 UTC after five OOM kills with --jobs=3 (6/18 shards done, no GATE line); rerunning with --jobs=2
