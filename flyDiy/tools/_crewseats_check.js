@@ -130,10 +130,11 @@ function sourceRows() {
       'PILOT-SNAP: the snapshot\'s key carries the crew\'s bodies (CAGE_CREW.bodies, each figure and the body it wears)');
   // PILOT-SNAP 2: the roll-out's snapshot step waits for a pending crew (3 s at most) before the snapshot, the line saying so
   const st = app.slice(app.indexOf("    { id: 'snapshot', part: 'craft'"), app.indexOf("    { id: 'bake', part: 'craft'"));
-  row('7i', /crewSeatWait\(\(\) => typeof window\.CAGE_CREW_PENDING === 'function' && !!window\.CAGE_CREW_PENDING\(\)/.test(st) &&
+  row('7i', /crewSeatWait\(\(\) => typeof window\.CAGE_CREW_PENDING === 'function' && !!window\.CAGE_CREW_PENDING\(\) && crewUndressed\(\),/.test(st) &&
+            /const crewUndressed = \(\) => \/:-\(,\|\$\)\/\.test\(String\(window\.CAGE_CREW && window\.CAGE_CREW\.bodies \|\| ''\)\);/.test(app) &&
             /'seating the pilot\\u2026'/.test(st) && /CREW_SEAT_CAP_MS\)/.test(st) && /return w \? w\.then\(r => \{[^}]*return go\(\); \}\) : go\(\);/.test(st) &&
             /const CREW_SEAT_CAP_MS = 3000;/.test(app),
-      'PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots');
+      'PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING and an undressed seat (the stamp\'s ":-") first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots');
   return rows;
 }
 
