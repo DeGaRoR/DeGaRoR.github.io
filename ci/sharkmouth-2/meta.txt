@@ -1,0 +1,7 @@
+job: sharkmouth-2 (* Livery; the shark mouth rerun after the LIVERYSTROKE fix)
+line A: 168a0d9c9298739e5d6b528c4b0c523f14d72880 (claude/sharkmouth-wip) in /workspace/wt: node flyDiy/tools/build.js first (built files not committed)
+line B: not rerun (sharkmouth-1's line B on 28eb53644, all PASS); since sharkmouth-1 only _livery_stroke_check.js changed (check 1 pins stroke at index 15)
+cmd (from the repo root, each capped at 4 h outside): node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE
+start: 2026-12-21T21:18:10Z
+HEAD 168a0d9c9298739e5d6b528c4b0c523f14d72880, checked (/workspace/wt)
+build A: ===== EXIT 0 2026-12-21T21:18:13Z

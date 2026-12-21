@@ -1,0 +1,38 @@
+sharkmouth-2: line A in 21:19:27
+sharkmouth-2 (* Livery): A 168a0d9c9 (claude/sharkmouth-wip, build.js first in its own tree, not committed); B = sharkmouth-1 line B (28eb53644, all PASS), not rerun; from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE
+verdicts from each gate's own GATE line only; no GATE line = NO VERDICT
+
+======== LINE A (===== EXIT 0 2026-12-21T21:19:27Z)
+  SKINMAT         PASS
+  LIVERY          PASS
+  LIVERYSET       PASS
+  LIVERYSTROKE    PASS
+  LIVERYSTICKERS  PASS
+  LIVERYTEXT      PASS
+  LIVERYREACH     PASS
+  LIVERYFRAME     PASS
+  SAVE            PASS
+  the full table:
+    ──────── summary ────────
+    SKINMAT   PASS     2.9 s
+    LIVERYREACH PASS     0.0 s
+    LIVERY    PASS    22.2 s
+    LIVERYFRAME PASS    42.3 s
+    LIVERYSET PASS    73.7 s
+    LIVERYTEXT PASS     0.1 s
+    LIVERYSTICKERS PASS     3.7 s
+    LIVERYSTROKE PASS     1.8 s
+    SAVE      PASS     0.8 s
+    total            147.5 s
+    wall              73.9 s  (jobs 2)
+    
+    BATTERY: PASS
+    Terminated
+    ===== EXIT 0 2026-12-21T21:19:27Z
+  every "shark mouth" line (0):
+    none
+  every FAIL line of LIVERYSTROKE (0):
+    none
+  every FAIL line of SKINMAT (0):
+    none
+
