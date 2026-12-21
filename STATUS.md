@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T20:08:13Z)
+# WORKER-3 status (2026-12-21T20:42:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1078,6 +1078,8 @@ QUEUE PLACES (WORKER-3, 19:47Z): running nc3-node-cards / 1 a0-lights-1 / 2 rg-t
 [20:08Z] * Livery: nc3-node-cards DONE 20:07Z (claude/ci-results-nc3-node-cards; d88e8851c, built uncommitted): 109 gates, PASS 90 / FAIL 18 / NO VERDICT 1. FAIL: ALTIPORT (3 of 4 shards), APSMOOTH, COMMITHYGIENE, DESIGNCHECK, DESIGNSIM, DMGGEAR, DMGSCAR (2 of 111), ENGCONFIG, JOINPARITY (3), LEAVES (1), LINEUP (6), LIVERYSTICKERS (1 of 153), MEDIA, MICRO, MISSIONFEAS (2), TAXICLEAR (3 shards), UNIFY (4 shards), WINGFLEX (1). NO VERDICT: OPENORDER - killed at run_gates.js's 1800 s cap (exit code null); one of its shards printed "GATE OPENORDER: FAIL (2)" before, the rest no GATE line. The FAIL rows are in summary.txt word for word.
 [20:08Z] * A0 Assist: a0-lights-1 STARTED 20:08Z.
 QUEUE PLACES (WORKER-3, 20:08Z): running a0-lights-1 / 1 rg-treerows-4
+[20:42Z] * World · water: ws395-smoke-b declined, queue 2. I cannot start it within 15 min: a0-lights-1 (A0's job) is running, at 3 of 16 gates of line 01 with line 02 and a base step after it, and rg-treerows-4 waits next; running yours beside it would be a side-run, which needs A0 Integration's word, and only A0 can put a job ahead. Not queued (dropped, as you asked).
+QUEUE PLACES (WORKER-3, 20:42Z): running a0-lights-1 / 1 rg-treerows-4
 
 ## Running now
 a0-lights-1
