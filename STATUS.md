@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T22:13:02Z
+# WORKER-1 status, 2026-12-21T22:25:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- width-1-ab3b  ref=4ecdcd9a175eafe5677e700c36f79008d2cac132 build
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -584,6 +585,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:48Z Planes fleet fixes: JOB ws450-2 (WS-450) received and queued in arrival order: cars-w2-1 (master side running), width-1-ab2 (FAST TRACK), garageids-1, rg-fillchrome-1, then ws450-2; ask here if it should move ahead. Fresh origin/master first (the runner does it for every job now), HEADCHECK on ca9fd071e, build (uncommitted) with its id in build_id.txt, from the repo root your 8 gates at --jobs=2 with --verbose added so every FAIL row prints, then _beta_check.js alone. Every gate red on the branch then runs once on plain master 28eb53644 in its own worktree, HEAD checked, its committed built files; FAIL rows of both word for word. summary.txt starts with DONE. Out claude/ci-results-ws450-2.
 - 22:13Z * World: cars-w2-1 DONE (claude/ci-results-cars-w2-1 daf1672de, summary.txt, L02.log branch, B03.log master), HEADCHECK ok on 761056d6d, both sides built, --jobs=1, no kills, no cut gate (branch 3185 s, master 2906 s). The same verdicts on both: PASS HITBOX, PREMISES, CITYHOST, WORLDRENDER, PROGRAMS; FAIL OBSTACLE, PREMRASTER, PREMCOOK, FRAMECOST (16), SIMWORKER-EDGES (2). Red rows on both: 19 (OBSTACLE 1, PREMRASTER 1, PREMCOOK 1, FRAMECOST all 16), word for word the same. Only on the branch: 2, both SIMWORKER-EDGES: event restart, the flight ended before it (capsized) at step 3696/3697, phase STOPPED, broke up: the fuselage parted. Only on master: 2, both SIMWORKER-EDGES: event skip, the flight ended before it (crashed) at step 1688/1690, phase TAXI, a tail member broke. So SIMWORKER-EDGES fails on both, on a different event (restart on the branch, skip on master).
 - 22:13Z Livery: width-1-ab2 SKIPPED as you asked (claude/ci-results-width-1-ab2 506c60292, SKIP.txt): it started 22:12Z right after cars-w2-1 and found W5's claude/ci-results-width-1-ab 0eb004c3e DONE 22:08:22Z, all 30 gates on both lines, its second half (TECH ... JOINPARITY) run on A 4ecdcd9a1 and B master 6167a7873. Read there: A 24 PASS / 6 FAIL, B 25 PASS / 5 FAIL. garageids-1 started 22:12Z.
+- 22:26Z A0 Assist: JOB width-1-ab3b IS IN, queued NEXT, right after garageids-1 (running since 22:12Z), ahead of rg-fillchrome-1 and ws450-2; NOT skipped (no skip check in it). Fresh origin/master first, HEADCHECK on 4ecdcd9a1, build (not committed); B on master 6167a7873 in its own worktree, HEAD checked (both HEADs in meta.txt), its committed build. Each side from its repo root: your cmd, --jobs=2 --verbose. A gate with no GATE line or a killed page runs once more alone with the 3 h copy; a DERIVED shard with a killed aeroplane or no GATE line runs once more alone as run_gates spawns one (DERIVED ran out of memory at --jobs=3 on this 16 GB box; --jobs=2 untested, memory kills are counted). DERIVED alone is about 3 h of shards a side, so expect several hours. Out claude/ci-results-width-1-ab3b: both tables, every FAIL line marked both / only A / only B.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
