@@ -47,7 +47,7 @@ const ENGINE_SOUND_TABLE = {
   thor250_belt:      { cyl: 1,  arch: 'inline', twoStroke: 1, dispL: 0.24 },
   thor303_belt:      { cyl: 1,  arch: 'inline', twoStroke: 1, dispL: 0.28 },
   simonini_mini3:    { cyl: 1,  arch: 'inline', twoStroke: 1, dispL: 0.27 },
-  verner7u_wood:     { cyl: 7,  arch: 'radial', twoStroke: 0, dispL: 4.74 },   // (ENGINE ROWS 22 Dec: 92 x 102 mm, was 80 x 64)
+  verner7u_wood:     { cyl: 7,  arch: 'radial', twoStroke: 0, dispL: 4.75 },   // (ENGINE ROWS 22 Dec: 92 x 102 mm, was 80 x 64)
   rotec3600_std:     { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 3.62 },   // (ENGINE ROWS 22 Dec: 80 x 80 mm, was 88 x 66)
   r985_hs2b20:       { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 16.17 },
   r1830_hs23e50:     { cyl: 14, arch: 'radial', twoStroke: 0, dispL: 29.98 },

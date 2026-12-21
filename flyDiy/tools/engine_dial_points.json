@@ -15,9 +15,9 @@
    "rpm": 2700,
    "geared": 1,
    "gearRatio": 1.78,
+   "cs": 1,
    "bmepK": 0.8638576153301107,
-   "massK": 1.0586999480577626,
-   "cs": 1
+   "massK": 1.0586999480577626
   }
  },
  "io360_mccauley": {
@@ -26,8 +26,9 @@
    "rpm": 2700,
    "geared": 0,
    "liquid": 0,
-   "bmepK": 1.0272576524858303,
-   "massK": 0.9573708215179291
+   "bore": 0.130175,
+   "bmepK": 1.0272576524858301,
+   "massK": 0.8435963180911605
   }
  },
  "rotax277_pusher": {
@@ -147,7 +148,7 @@
    "liquid": 0,
    "bore": 0.09750000000000004,
    "bmepK": 1.0577692949338906,
-   "massK": 0.9837475372340513
+   "massK": 0.9280018434574551
   }
  },
  "rotax912_warp": {
@@ -157,9 +158,9 @@
    "geared": 1,
    "gearRatio": 2.27,
    "liquid": 1,
-   "bore": 0.07949999999999993,
-   "bmepK": 1.0371655816810508,
-   "massK": 1.125413999482435
+   "bore": 0.07950000000000003,
+   "bmepK": 1.037165581681048,
+   "massK": 1.0225744443573141
   }
  },
  "rotax912is_warp": {
@@ -169,9 +170,9 @@
    "geared": 1,
    "gearRatio": 2.43,
    "liquid": 1,
-   "bore": 0.08400000000000003,
-   "bmepK": 1.1456840337702119,
-   "massK": 1.1326505694056663
+   "bore": 0.08400000000000002,
+   "bmepK": 1.1456840337702123,
+   "massK": 1.0542910960505578
   }
  },
  "o200_eprops": {
@@ -181,7 +182,7 @@
    "geared": 0,
    "liquid": 0,
    "bmepK": 1.0089086060958055,
-   "massK": 0.9838574750077987
+   "massK": 0.9977472275961442
   }
  },
  "r985_hs2b20": {
@@ -196,10 +197,10 @@
  "verner7u_wood": {
   "base": "Verner Scarlett 7U",
   "dials": {
-   "rpm": 2400,
+   "rpm": 2300,
    "geared": 0,
-   "bmepK": 1.8040372664922566,
-   "massK": 1.2580613817373063
+   "bmepK": 1.0419810517855672,
+   "massK": 0.6979625987488952
   }
  },
  "clerget9b_wood": {
@@ -227,9 +228,192 @@
   "dials": {
    "rpm": 3600,
    "geared": 1,
-   "gearRatio": 2,
-   "bmepK": 1.0764252194844717,
-   "massK": 0.9288566739552935
+   "gearRatio": 1.5,
+   "bore": 0.07999999999999999,
+   "bmepK": 1.0745414753503741,
+   "massK": 1.0911475055682887
+  }
+ },
+ "rotax912uls_3blade": {
+  "base": "rotax 912 ULS",
+  "dials": {
+   "rpm": 5800,
+   "geared": 1,
+   "gearRatio": 2.4286,
+   "liquid": 1,
+   "bmepK": 1.1475622043173772,
+   "massK": 0.9611350737954627
+  }
+ },
+ "c85_wood": {
+  "base": "continental C85",
+  "dials": {
+   "rpm": 2575,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 0.9791028692424574,
+   "massK": 1.0075105329427068
+  }
+ },
+ "c90_wood": {
+  "base": "continental C90",
+  "dials": {
+   "rpm": 2625,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.0031125015031448,
+   "massK": 0.987329913154885
+  }
+ },
+ "o235_mccauley": {
+  "base": "lycoming O-235",
+  "dials": {
+   "rpm": 2800,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.0078617586336616,
+   "massK": 1.0057334938124334
+  }
+ },
+ "o360_sensenich": {
+  "base": "lycoming O-360",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.028790872862675,
+   "massK": 0.8338838604815586
+  }
+ },
+ "cc363i_catto": {
+  "base": "CubCrafters CC363i",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.0632883313416768,
+   "massK": 0.7617341753816567
+  }
+ },
+ "aeio360_mt3": {
+  "base": "lycoming AEIO-360",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.1422491807491697,
+   "massK": 0.9469646169362125
+  }
+ },
+ "io390_hartzell": {
+  "base": "lycoming IO-390",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.1173828414759046,
+   "massK": 0.9056542185047527
+  }
+ },
+ "io540ab_hartzell3": {
+  "base": "lycoming IO-540 230 hp",
+  "dials": {
+   "rpm": 2400,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 0.9860523548581338,
+   "massK": 0.7774819262727798
+  }
+ },
+ "io540d_hartzell3": {
+  "base": "lycoming IO-540 260 hp",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 0.9909714369005099,
+   "massK": 0.8436920339578757
+  }
+ },
+ "io540k_hartzell3": {
+  "base": "lycoming IO-540 300 hp",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bore": 0.130175,
+   "bmepK": 1.1432713276670654,
+   "massK": 0.9692965029487192
+  }
+ },
+ "aeio540_mt3": {
+  "base": "lycoming AEIO-540",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.1448045480439104,
+   "massK": 0.9848753518158007
+  }
+ },
+ "aeio580_mt4": {
+  "base": "lycoming AEIO-580",
+  "dials": {
+   "rpm": 2700,
+   "geared": 0,
+   "liquid": 0,
+   "bore": 0.13510260000000004,
+   "bmepK": 1.115010478755148,
+   "massK": 0.9229782477919943
+  }
+ },
+ "io360c_mccauley": {
+  "base": "continental IO-360 six",
+  "dials": {
+   "rpm": 2800,
+   "geared": 0,
+   "liquid": 0,
+   "bmepK": 1.1649524717352797,
+   "massK": 0.9410226040565882
+  }
+ },
+ "ai14ra_us122": {
+  "base": "Ivchenko AI-14RA",
+  "dials": {
+   "rpm": 2350,
+   "geared": 1,
+   "gearRatio": 1.2706,
+   "bore": 0.10500000000000001,
+   "bmepK": 1.018041819700667,
+   "massK": 0.7408875528449608
+  }
+ },
+ "asz62ir_aw4": {
+  "base": "PZL ASz-62IR",
+  "dials": {
+   "rpm": 2200,
+   "geared": 1,
+   "gearRatio": 1.4556,
+   "bmepK": 0.9953020571074097,
+   "massK": 0.8374027835531535
+  }
+ },
+ "scarab_wood": {
+  "base": "Warner Scarab",
+  "dials": {
+   "rpm": 2050,
+   "geared": 0,
+   "bmepK": 0.8217055170794472,
+   "massK": 0.8013674210029088
+  }
+ },
+ "superscarab165_wood": {
+  "base": "Warner Super Scarab 165",
+  "dials": {
+   "rpm": 2250,
+   "geared": 0,
+   "bmepK": 0.8851900653788726,
+   "massK": 0.8077542788713831
   }
  },
  "mikron3_wood": {
@@ -280,7 +464,7 @@
    "geared": 0,
    "liquid": 0,
    "bmepK": 0.9693909479404081,
-   "massK": 0.941022328580537
+   "massK": 0.8330361597270328
   }
  },
  "o540_hartzell": {
@@ -290,7 +474,7 @@
    "geared": 0,
    "liquid": 0,
    "bmepK": 0.9377949877786889,
-   "massK": 0.8568366876894756
+   "massK": 0.8212974387114461
   }
  },
  "io550_hartzell3": {
@@ -301,7 +485,7 @@
    "liquid": 0,
    "bore": 0.13334999999999997,
    "bmepK": 1.1581200158591538,
-   "massK": 0.9335411953705522
+   "massK": 0.9316262390723562
   }
  },
  "io720_hartzell3": {
@@ -311,7 +495,7 @@
    "geared": 0,
    "liquid": 0,
    "bmepK": 1.1638010520840596,
-   "massK": 0.9731606118020331
+   "massK": 0.9807338461351228
   }
  },
  "rotax915_carbon": {
@@ -322,7 +506,7 @@
    "gearRatio": 2.54,
    "liquid": 1,
    "bmepK": 1.2143515389601873,
-   "massK": 1.3425846193969855
+   "massK": 1.243489087965303
   }
  },
  "rotax916_carbon": {
@@ -334,7 +518,7 @@
    "liquid": 1,
    "bore": 0.08400000000000002,
    "bmepK": 1.2178211147857878,
-   "massK": 1.3713542898126347
+   "massK": 1.3010284287966023
   }
  },
  "ranger440_wood": {
@@ -399,12 +583,12 @@
  "emrax268_carbon": {
   "base": "EMRAX 268",
   "dials": {
-   "canD": 0.3,
+   "canD": 0.30000000000000004,
    "rpm": 2400,
    "geared": 0,
    "liquid": 0,
-   "bmepK": 1.9243736012295514,
-   "massK": 0.6288579267789611
+   "bmepK": 1.1510272007354319,
+   "massK": 0.9222468614839343
   }
  },
  "outrunner2212_9x47": {
@@ -477,8 +661,8 @@
    "rpm": 2400,
    "geared": 0,
    "liquid": 0,
-   "bmepK": 1.519539600424689,
-   "massK": 0.9300498069901042
+   "bmepK": 1.3261436512797287,
+   "massK": 0.8786734111174911
   }
  },
  "e811_velis": {
@@ -545,6 +729,43 @@
    "bmepK": 0.999971286708567,
    "massK": 1.1411140949321867,
    "tCanL": 1.203616
+  }
+ },
+ "pt6a20_hartzell3": {
+  "base": "P&W PT6A-20",
+  "dials": {
+   "tRpm": 2200,
+   "bmepK": 1.0002995965935295,
+   "massK": 1.1078756580171243,
+   "tCanL": 1.2390720000000002
+  }
+ },
+ "pt6a135a_hartzell3": {
+  "base": "P&W PT6A-135A",
+  "dials": {
+   "tRpm": 1900,
+   "bmepK": 1.000211861784886,
+   "massK": 1.0966662744015474,
+   "tCanL": 1.174812
+  }
+ },
+ "pt6a140_hartzell3": {
+  "base": "P&W PT6A-140",
+  "dials": {
+   "tRpm": 1900,
+   "bmepK": 1.000012565041692,
+   "massK": 1.2035939238767381,
+   "tCanL": 1.198254
+  }
+ },
+ "pt6a25c_hartzell3": {
+  "base": "P&W PT6A-25C",
+  "dials": {
+   "tRpm": 2200,
+   "tCanD": 0.38729999999999987,
+   "bmepK": 1.0002425346348645,
+   "massK": 1.1315609321020983,
+   "tCanL": 1.2029540000000003
   }
  }
 }

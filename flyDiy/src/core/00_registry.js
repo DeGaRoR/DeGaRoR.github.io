@@ -1330,6 +1330,11 @@ const GEN_ENG_CG = {
   sp260d_class: 0.31, emrax268_carbon: 0.14,
   pt6a114a_hartzell3: 0.63, pt6a34_hartzell4: 0.65, pt6a42_hartzell4: 0.71, pt6a27_hartzell3: 0.61,   // (the -27: measured on its preset, 0.606 - GATE ENGID's bench)
   pt6a60a_hartzell4: 0.78,
+  // ENGINE ROWS (WS-426, 22 Dec 2026): the new presets' bench cgZ (GATE ENGID 10, measured on the box 21 Dec 22:01)
+  rotax912uls_3blade: 0.24, c85_wood: 0.21, c90_wood: 0.21, o235_mccauley: 0.22, o360_sensenich: 0.24, cc363i_catto: 0.24,
+  aeio360_mt3: 0.24, io390_hartzell: 0.25, io540ab_hartzell3: 0.33, io540d_hartzell3: 0.33, io540k_hartzell3: 0.33,
+  aeio540_mt3: 0.33, aeio580_mt4: 0.34, io360c_mccauley: 0.30, ai14ra_us122: 0.14, asz62ir_aw4: 0.17, scarab_wood: 0.14,
+  superscarab165_wood: 0.14, pt6a20_hartzell3: 0.59, pt6a135a_hartzell3: 0.62, pt6a140_hartzell3: 0.67, pt6a25c_hartzell3: 0.63,
   outrunner3548_12x6: null,
 };
 // THE SAME ENGINE UNDER ANOTHER KEY (2026-11-12). The per-key tables (GEN_ENG_CG
