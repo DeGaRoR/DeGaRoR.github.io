@@ -10,3 +10,5 @@ batched: the --only list split into batches of 6, the rest of the command unchan
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=ACCEPT,AIDS,ALTIPORT,APSMOOTH,AUDIOENG,BENCH
 batch exit: 1 16:20:30
 out: claude/ci-results-nc3-node-cards (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=BENCHREPORT,BOATLAB,BRAKEDRAW,BUILT,CANDIDATES,CESSNAVREF
+batch exit: 0 16:29:50

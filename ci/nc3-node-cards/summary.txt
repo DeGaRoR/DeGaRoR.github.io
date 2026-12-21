@@ -17,12 +17,12 @@ APSMOOTH FAIL (GATE APSMOOTH: FAIL)
     FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 AUDIOENG PASS
 BENCH PASS
-BENCHREPORT PENDING (not run yet)
-BOATLAB PENDING (not run yet)
-BRAKEDRAW PENDING (not run yet)
-BUILT PENDING (not run yet)
-CANDIDATES PENDING (not run yet)
-CESSNAVREF PENDING (not run yet)
+BENCHREPORT PASS
+BOATLAB PASS
+BRAKEDRAW PASS
+BUILT PASS
+CANDIDATES PASS
+CESSNAVREF PASS
 CLIP PENDING (not run yet)
 COMMITHYGIENE PENDING (not run yet)
 CONTRACTS PENDING (not run yet)
