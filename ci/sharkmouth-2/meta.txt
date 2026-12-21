@@ -5,3 +5,4 @@ cmd (from the repo root, each capped at 4 h outside): node flyDiy/tools/run_gate
 start: 2026-12-21T21:18:10Z
 HEAD 168a0d9c9298739e5d6b528c4b0c523f14d72880, checked (/workspace/wt)
 build A: ===== EXIT 0 2026-12-21T21:18:13Z
+end: 2026-12-21T21:19:29Z

@@ -1,4 +1,4 @@
-sharkmouth-2: line A in 21:19:27
+DONE  sharkmouth-2: line A all PASS
 sharkmouth-2 (* Livery): A 168a0d9c9 (claude/sharkmouth-wip, build.js first in its own tree, not committed); B = sharkmouth-1 line B (28eb53644, all PASS), not rerun; from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE
 verdicts from each gate's own GATE line only; no GATE line = NO VERDICT
 
