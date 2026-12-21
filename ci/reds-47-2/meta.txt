@@ -5,3 +5,6 @@ step 2: from /workspace/wt: bash bis47.sh (cap 7200 s) -> step2.log; bis47.sh = 
 a search: no pass or fail; VAL, BIS and MOVED lines below, empty and ERR values kept
 node v22.23.5; start 2026-12-21T02:23:35Z
 HEAD 641beed08be751c1defa0ef1e20cfec3905acc56, checked (/workspace/wt)
+HEAD 641beed08be751c1defa0ef1e20cfec3905acc56, checked (/workspace/wt)
+bis47 worktree removed 2026-12-21T02:27:43Z
+end 2026-12-21T02:27:43Z

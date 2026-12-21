@@ -1,0 +1,30 @@
+===== STEP 2 2026-12-21T02:23:58Z: (from /workspace/wt) bash bis47.sh
+BIS Sv lo 096013e20 "Sv":1.507622129968726 hi 6167a7873 "Sv":1.4869752760388797
+  afb817d26 "Sv":1.507622129968726
+  6e0c0643f "Sv":1.4869752760388797
+  172211c1c "Sv":1.4869752760388797
+  8d036cae7 "Sv":1.4869752760388797
+  2c88d9bab "Sv":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla"
+  ac01ed0c4 "Sv":1.507622129968726
+  7465cec01 "Sv":1.4869752760388797
+  9208130bb "Sv":1.507622129968726
+  2dbb08aec "Sv":1.507622129968726
+  cb7d86fa4 "Sv":1.4869752760388797
+MOVED Sv at cb7d86fa4 2026-12-08 hotfix 80: merge claude/ready/fin-fold-1 now VAL {"Sv":1.4869752760388797,"rud":0.4529284522435215,"yt1":0.9234222244148403,"w2":0.13529604178799046}
+  (a merge: its own commits)
+cb7d86fa4 hotfix 80: merge claude/ready/fin-fold-1
+7ae14a265 FIN-FOLD: JOINPARITY's Super Petrel page row re-captured - the fold fix removes its 3 fin folds (584.188 -> 584.143 kg), a meant move
+250905612 FIN-FOLD: the guard band rides its root (the refit C172's folded fin root)
+BIS yt1 lo a8cbe6b81 "yt1":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla" hi 6167a7873 "yt1":0.9234222244148403
+  3443800fa "yt1":0.9234222244148403
+  fd6637a6e "yt1":0.9234222244148403
+  d5959a790 "yt1":0.9234222244148403
+  8d56cac43 "yt1":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla"
+  bae984ff8 "yt1":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla"
+  fccd6233d "yt1":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla"
+  c52beccb2 "yt1":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla"
+  f2978ac87 "yt1":"ERR _load_build: the page chain failed (exit 1):     at Object.<anonymous> (/tmp/cla"
+  237aa5754 "yt1":0.9234222244148403
+MOVED yt1 at 237aa5754 2026-11-24 train L40L+M (built): flight_core.js, index.html, dev.html, sw.js, version.json built from f2978ac87 now VAL {"Sv":1.507622129968726,"rud":0.44672560644532583,"yt1":0.9234222244148403,"w2":0.13529604178799046}
+Terminated
+===== EXIT 0 2026-12-21T02:27:41Z
