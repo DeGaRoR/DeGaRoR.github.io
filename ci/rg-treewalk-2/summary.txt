@@ -1,4 +1,4 @@
-job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
+job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -53,6 +53,11 @@ the gates' own lines:
 the gates' own lines:
    GATE GREENGRASS: PASS
 
+== b11_sceneryed: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SCENERYED --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T07:08:25Z | end 2026-12-21T07:09:18Z rc=0
+the gates' own lines:
+   GATE SCENERYED: FAIL (1)
+     ! 20b ...and with Metlakatla put back under 2500 ms (4863 ms, 442 plots; 3.95 s before G3081 on the flight world)
+
 ==== b01_treewalk ====
 TREEWALK       PASS
 
@@ -102,6 +107,14 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 GREENGRASS     PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b11_sceneryed ====
+SCENERYED      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- SCENERYED (FAIL): every line with FAIL, word for word ----
+GATE SCENERYED: FAIL (1)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)

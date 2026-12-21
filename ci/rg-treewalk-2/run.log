@@ -693,6 +693,35 @@ wall              33.0 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ b11_sceneryed ################
+start 2026-12-21T07:08:25Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SCENERYED --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T07:09:18Z rc=0
+
+b280efcf1eb879d69a120e79fcc52135c5207592
+[run_gates] 0/1 jobs done · running SCENERYED 30 s
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 70 ms; 25000 cover / surface / tree samples 87 ms (the walk 8794 ms); the drag's edit 44 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 55 ms, traffic changed 27 ms, a point dragged 19 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 18 ms (editor + the composition a rebuild runs); road keys 26 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 361 ms, with the town 4863 ms; load 119, select 12, roadDrag 93, areaDrag 95, siteDrag 85, objectDrag 0, traffic 81, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (4.6 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (4863 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+SCENERYED FAIL    52.6 s
+total             52.6 s
+wall              52.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
+
 ################ s0_build ################
 start 2026-12-21T06:18:49Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
