@@ -212,8 +212,10 @@ function cageTailCuts(P, M, CORE) {
   return out;
 }
 // CABIN-1 (21 Dec): THE CABIN'S AND THE TAIL ARM'S CUTS SPEAK too, as the wing's and the tail's do: one line for each
-// measured value the flown bounds cut - the core's own (genFieldClamp on a DRAWN value: LIMITS-UP's and CABIN-1's big
-// bounds at any span, the floors below). PURE, for GATE JOIN. CORE null (no core loaded): nothing is said.
+// measured value the flown UPPER bound cuts - the core's own (genFieldClamp on a DRAWN value: LIMITS-UP's and CABIN-1's big
+// bounds at any span). PURE, for GATE JOIN. CORE null (no core loaded): nothing is said. The FLOORS are not said here: a
+// cabin or arm drawn under its floor (the Rod boat's 0.26 m cabin, the twin-boom pusher's 1.85 m arm) is cut as on master,
+// and an ERRS line makes the bench refuse the build - the lower limits are FLOWN-LIMITS' step 2, said there
 function cageCabinCuts(M, CORE) {
   const out = [];
   if (!CORE || typeof CORE.genFieldClamp !== 'function' || !M) return out;
@@ -222,7 +224,7 @@ function cageCabinCuts(M, CORE) {
     const v = M[mk];
     if (!(v > 0)) continue;
     const c = CORE.genFieldClamp(path, v, null, false);
-    if (Math.abs(c - v) > 1e-6)
+    if (c < v - 1e-6)
       out.push(`cabin: the drawn ${what} ${v.toFixed(3)} m flies at ${c.toFixed(3)} m, the flown bound - the drawn ` +
                `${path.startsWith('cabin') ? 'cabin' : 'fuselage'} is not the flown one`);
   }

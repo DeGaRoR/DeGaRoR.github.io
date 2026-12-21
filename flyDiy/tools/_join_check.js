@@ -1008,9 +1008,11 @@ try {
   { const { cageCabinCuts } = require('./_cage_join.js');
     ok(cageCabinCuts({ cabH: 1.64, halfW: 0.82, cabLen: 4.0, tailArm: 7.23 }, C).length === 0,
        'CABIN-1: a drawn Caravan-sized cabin (1.64 m wide, 4.0 m long) and the Beaver\'s 7.23 m arm fly as drawn, no line');
-    const lo = cageCabinCuts({ cabH: 0.50, tailArm: 30 }, C);
-    ok(lo.length === 2 && /cabin height 0.500 m flies at 0.750/.test(lo[0]) && /tail arm 30.000 m flies at 26.000/.test(lo[1]),
-       'CABIN-1: a cabin under its floor and a tail arm past its bound are said, with the flown value', lo.join(' | '));
+    const hi = cageCabinCuts({ cabH: 4.00, tailArm: 30 }, C);
+    ok(hi.length === 2 && /cabin height 4.000 m flies at 3.600/.test(hi[0]) && /tail arm 30.000 m flies at 26.000/.test(hi[1]),
+       'CABIN-1: a cabin and a tail arm past their upper bounds are said, with the flown value');
+    ok(cageCabinCuts({ cabLen: 0.26, tailArm: 1.85 }, C).length === 0,
+       'CABIN-1: a value under its FLOOR is not said here (the Rod boat\'s 0.26 m cabin, the pusher\'s 1.85 m arm: cut as on master, FLOWN-LIMITS step 2)');
     ok(cageCabinCuts({ cabH: 0.50 }, null).length === 0, 'CABIN-1: no core loaded, no claim'); }
   // TAIL-MSG: EVERY OFFICIAL PLANE as the game loads it (the bench refuses on any of these lines): each tail line must
   // name a value the built aeroplane uses - the key at the two ends of the envelope the line quotes builds two planes
