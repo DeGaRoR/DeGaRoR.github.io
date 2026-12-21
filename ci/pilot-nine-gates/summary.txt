@@ -1,4 +1,4 @@
-job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -179,6 +179,11 @@ the gates' own lines:
    GATE CITYCOOK: FAIL
      FAIL the manifest entry as committed (inputs fixture 4046deec, record a330dd18, places 2cbbf5fe, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
 
+== g_MAPBAKE: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=MAPBAKE; echo "run_gates exit $?" | start 2026-12-21T01:13:56Z | end 2026-12-21T01:14:28Z rc=0
+the gates' own lines:
+   GATE MAPBAKE: FAIL
+     FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+
 ==== g_CITYCOOK ====
 CITYCOOK       FAIL   ((exit code 1))
 
@@ -217,6 +222,15 @@ FAIL jolene w16: straight onto the hold (no taxi, no line-up, no replan) - HOLD>
   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
 GATE LINEUP: FAIL (8)
+
+==== g_MAPBAKE ====
+MAPBAKE        FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- MAPBAKE (FAIL): every line with FAIL, word for word ----
+  FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+GATE MAPBAKE: FAIL
 
 ==== g_ONEWAYLAND ====
 ONEWAYLAND     FAIL   ((exit code 1))
