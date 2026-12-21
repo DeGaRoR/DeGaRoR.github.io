@@ -6,3 +6,11 @@ node: v22.23.5; nproc 4
 each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
 line 1 builds in the worktree (uncommitted, never pushed); line 2 makes tools/run_gates_long.js (never committed); both are redone on any restart
 HEAD 67af0908416e66860229f0e143597a3d350435a5, checked (/workspace/wt)
+job: reds-ws189-2
+ref: 67af0908416e66860229f0e143597a3d350435a5 (wt 67af0908416e66860229f0e143597a3d350435a5)
+list: ws189_list.txt (the order of A0 Assist) (4 lines)
+start: 2026-12-21T02:28:04Z
+node: v22.23.5; nproc 4
+each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
+line 1 builds in the worktree (uncommitted, never pushed); line 2 makes tools/run_gates_long.js (never committed); both are redone on any restart
+HEAD 67af0908416e66860229f0e143597a3d350435a5, checked (/workspace/wt)

@@ -1,0 +1,1 @@
+restart 2026-12-21T02:23:33Z: stopped by me 02:22 in line 3 (seconds in) while I checked a full disk; lines 1-2 had ended clean but are redone on the restart as the runner always does; L03_cut1.log is the cut partial

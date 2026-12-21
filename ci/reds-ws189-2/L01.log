@@ -1,5 +1,5 @@
-===== LINE 1/4 2026-12-21T02:21:09Z: node tools/build.js   # the build stays uncommitted
+===== LINE 1/4 2026-12-21T02:28:04Z: node tools/build.js   # the build stays uncommitted
 WARNING: manual edits detected in generated tools/flight_core.js — they are being overwritten. Edit src/core/ instead.
-tools/flight_core.js (5228.5 KB), index.html (21046.6 KB), dev.html (151.6 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 02b31b50e424 (494 named inputs), 2521 ms
+tools/flight_core.js (5228.5 KB), index.html (21046.6 KB), dev.html (151.6 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 02b31b50e424 (494 named inputs), 2047 ms
 Terminated
-===== EXIT 0 2026-12-21T02:21:11Z
+===== EXIT 0 2026-12-21T02:28:06Z
