@@ -610,5 +610,12 @@ function session(script) {
     'CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder\'s frame hook, its events as \'crew\', both log readers print the crew');
 }
 
+// WSLICE (PERF-LEAD 21 Dec, WS-380): the world build's slice over 250 ms writes one 'wslice' event - the step it ended on, the steps so far,
+// the heap - read where the slice's time is taken (app.js's world-build tick), so a step that runs for seconds is named in the user's log
+{ const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8').replace(/\r\n/g, '\n');
+  const i = app.indexOf('worst = Math.max(worst, performance.now() - t0);'), blk = i < 0 ? '' : app.slice(i, i + 900);
+  verdict(i >= 0 && /if \(ms > 250\)/.test(blk) && /FLIGHT_REC\.event\('wslice', Math\.round\(ms\), \{ lab: String\(lab/.test(blk) && /heapMB: pm \? Math\.round\(pm\.usedJSHeapSize/.test(blk) && /\bn, /.test(blk),
+    "WSLICE: the world build's slice over 250 ms is logged with its step's label, the step count and the heap (WS-380)"); }
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
