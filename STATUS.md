@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T05:48:25Z)
+# WORKER-3 status (2026-12-21T06:11:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1053,9 +1053,16 @@ QUEUE PLACES (WORKER-3, 03:06Z): running a0-cand3-3 / 1 cut2-quad-1 / 2 pilot-ni
 QUEUE PLACES (WORKER-3, 04:53Z): running a0-cand3-3 (base step) / 1 cut2-quad-1 / 2 pilot-nine52-wind
 [05:48Z] * A0 Assist: a0-cand3-3 DONE 05:48Z (claude/ci-results-a0-cand3-3): PASS 36 / FAIL 5 / NO VERDICT 0 (41 gates on fcc24a5eb). The 5 red gates ran once on the base 9e1e85e75 (HEAD checked). 4 are red on the base with every row of ours on it word for word: OBSTACLE, ROUNDTRIP (5), SIMWORKER-EDGES (2), DMGDETERMINISM. Not on the base: SCENERYED, red here, PASS on the base: ours "! 20b ...and with Metlakatla put back under 2500 ms (2655 ms, 442 plots; 3.95 s before G3081 on the flight world)". Note: the same row 20b was red ON 9e1e85e75 itself in a0-cand2-3 (2710 ms), so it is a timing row near its 2500 ms bar on this machine, not a change between the two.
 QUEUE PLACES (WORKER-3, 05:48Z): running cut2-quad-1 / 1 pilot-nine52-wind
+[06:11Z] * A0 Assist: cut2-quad-1 DONE 06:11Z (claude/ci-results-cut2-quad-1, 00ec4fbbf, HEAD checked): PASS 0 / FAIL 3 / NO VERDICT 0.
+  - ENGCONFIG FAIL: pushpull, trimotor and four: "the game's load is the saved aeroplane false, join errors 0, design PASS"; "the cards: pushpull / trimotor / four: DIFFERS from the saved file (run --write after a deliberate change)". No --write was run.
+  - ROUTE FAIL (shards 1/3 and 2/3; 1 shard PASS): fly:jodel hands reversals 15.2/min (PILOTACT 12/min); fly:metal WP1 climbs 2.6 m/s (plan limit +2.5); fly:metal hands reversals 23.6/min.
+  - PILOTMATRIX FAIL (6 regressed): REGRESSED cub:HOME:x2 verdict true -> warn; cub:HOME:x4 verdict warn -> false, swing 15 -> 25.1; cub:HOME:calm:hamfist verdict true -> warn, sink 0.82 -> 2.04, swing 2.6 -> 8.2.
+  All rows word for word in summary.txt.
+[06:11Z] * A0 Assist: CORRECTION (pushed to both branches): my red-row reader took PILOTMATRIX's X cells but not its REGRESSED lines (the rows its FAIL counts). Added to cut2-quad-1's summary. For a0-cand2-3 I compared them now: the 6 REGRESSED rows are the same word for word here and on the base 6167a7873, so PILOTMATRIX stays SAME and its DONE line holds. a0-cand3-3 had no PILOTMATRIX red. The reader now takes REGRESSED lines too.
+QUEUE PLACES (WORKER-3, 06:11Z): running pilot-nine52-wind (since 06:11Z) / queue empty behind it
 
 ## Running now
-cut2-quad-1
+pilot-nine52-wind
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1068,8 +1075,7 @@ cut2-quad-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pilot-nine52-wind - 814e8ecf94b8888619831ab184e8f694f566c529 (814e8ecf9), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1294,6 +1300,7 @@ cut2-quad-1
 | a0-next1-1 | 5705d1621 | claude/ci-results-a0-next1-1 |
 | a0-cand2-3 | 9e1e85e75 | claude/ci-results-a0-cand2-3 |
 | a0-cand3-3 | fcc24a5eb | claude/ci-results-a0-cand3-3 |
+| cut2-quad-1 | 00ec4fbbf | claude/ci-results-cut2-quad-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
