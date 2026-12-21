@@ -1,3 +1,4 @@
+cut2-r43-1 DONE: 9 PASS / 4 FAIL (TOUR 4, ALTIPORT 6, FRAMECOST 15, ROUNDTRIP 3) / 0 NO VERDICT; mist default script exit 0 (passed). HEAD 5e1038d94 checked.
 job cut2-r43-1 @ 5e1038d94a7477f0b67606eb90f715c8185619a5 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
