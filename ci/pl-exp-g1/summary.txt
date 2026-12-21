@@ -1,0 +1,13 @@
+pl-exp-g1 on 6d7a61c15 (claude/perf-experience-1): PASS 7 / FAIL 1 / NO VERDICT 0 of 8; red: EXPERIENCE
+FAIL
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's section is in gates/<GATE>.log
+
+EXPERIENCE: FAIL  (GATE EXPERIENCE: FAIL (1))
+    FAIL 2c the two names live in profile.js only (EXP: Workshop / Full game): a rename is one word  (src/viewer/welcome.js)
+GFX: PASS
+HWCOV: PASS
+UISMOKE: PASS
+BOOT: PASS
+PHONETRIP: PASS
+GARAGEFIRST: PASS
+COMMITHYGIENE: PASS
