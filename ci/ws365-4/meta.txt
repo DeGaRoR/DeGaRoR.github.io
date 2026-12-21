@@ -1,7 +1,7 @@
 job: ws365-4
 sha: 0ed2c2913bcb4dda7d4d259a3404c2630d74bc7e (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-21T03:35:26Z
@@ -12,6 +12,11 @@ end 2026-12-21T03:35:28Z rc=0
 start 2026-12-21T03:35:30Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FLIGHTREC,LAZY; echo "run_gates exit $?"
 end 2026-12-21T03:36:59Z rc=0
+
+[s2_master]
+start 2026-12-21T03:37:02Z
+cmd: cd flyDiy && git rev-parse HEAD && node tools/run_gates.js --no-build --jobs=1 --only=LAZY; echo "run_gates exit $?"
+end 2026-12-21T03:38:35Z rc=0
 
 [build]
 build: build 395ed1a037ba (start 2026-12-21T03:35:26Z, end 2026-12-21T03:35:28Z rc=0); not committed.
