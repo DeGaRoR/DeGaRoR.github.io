@@ -7358,8 +7358,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // maps at 240.7 s, the cone bake at 240.6 s) found the fill on cones AND skipped the hook: cones for the whole session.
       treeSettle().then(() => afterBuild(() => { if (!SHAPE.real && setShapes()) { evictAll(); treeRecEvent('the fill takes its real trees (' + (STAT.coneSkips || 0) + ' cone walks skipped)'); } })).catch(() => {});
       FILL.budgetMs = 4;
-      // THE STRIDE (TREE-ROWS, A0 21 Dec; walkRows): a stride's target ms (the overrun bound past a step's deadline) and its most points
-      FILL.strideMs = 0.75; FILL.strideMax = 64;
+      // THE STRIDE (TREE-ROWS, A0 21 Dec; walkRows): a stride's target ms (the overrun bound past a step's deadline) and its most points.
+      // strideMax 8 (A0 21 Dec, from the walk's REAL cost a point, rg-walkcost-2, GCs apart): 0.0023 ms a point at the median, 0.043 at the
+      // 99th - a jump within one stride costs 0.75 + 8 x 0.043 = 1.1 ms; HOME's own chunk has dear patches (0.6-2.1 ms a point, WALK-SPIKE),
+      // where a jump costs up to 8 x 2.1 ms - as the old read every 8th point did - and the stride then falls to 1 point (~0.7 ms, was 5-16)
+      FILL.strideMs = 0.75; FILL.strideMax = 8;
       // THE TREE STATE (S3): the roll-out screen asks whether the payload is in
       // before it grows the ring, or it would grow cones and evict them
       const TREE_STATE = { v: treesSettled() ? 'ready' : 'pending' };
@@ -7654,7 +7657,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                   if (o.fault === 3 && cur.gz < NG) { if (cur.gx + 8 < NG) cur.gx += 8; else { cur.gz++; cur.gx = 0; } } } }
               else walk(cx, cz, recs, 0, NG, pt); }
             finally { WCLK = null; FILL.rowsFault = false; PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
-            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; out.overMs = overMs; return out; },
+            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; out.overMs = overMs; out.stride = [FILL.strideMs, FILL.strideMax]; return out; },
           plants: (x0, z0, x1, z1) => {
             const out = []; PROBE = out;
             try {
