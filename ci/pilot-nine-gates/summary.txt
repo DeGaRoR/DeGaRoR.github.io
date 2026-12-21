@@ -1,3 +1,4 @@
+pilot-nine-gates DONE: 4 PASS / 14 FAIL / 0 NO VERDICT on 036d044e4 (PASS: FINALCLEAR, PREMISES, STORY, STOL). Against master 87f68efbb (9 PASS / 9 FAIL): red here only, PASS on master: ONEWAYLAND, SPAWNSEAT, CITYCOOK, MAPBAKE, WS109. Rows: 23 on both, 121 only here, 10 only on master.
 job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 20 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
