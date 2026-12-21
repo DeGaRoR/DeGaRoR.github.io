@@ -1,4 +1,4 @@
-a0-cand3-2: line 2/15 in 00:20:13
+a0-cand3-2: line 3/15 in 00:20:26
 a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -7,14 +7,14 @@ line 01 (test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f0662)
 L02 STAND            PASS
 L02 LIFE             PASS
 L02 CARS             PASS
-L03 SAVE             not run yet
-L03 HANGAR           not run yet
-L03 FLIGHTREC        not run yet
-L03 SNAPSHOTS        not run yet
-L03 AERO             not run yet
-L03 SKIN             not run yet
-L03 HYDRO            not run yet
-L03 SETTLE           not run yet
+L03 SAVE             PASS
+L03 HANGAR           PASS
+L03 FLIGHTREC        PASS
+L03 SNAPSHOTS        PASS
+L03 AERO             PASS
+L03 SKIN             PASS
+L03 HYDRO            PASS
+L03 SETTLE           PASS
 L04 WEATHERPLAN      not run yet
 L04 DRYHULL          not run yet
 L04 TREES            not run yet
@@ -47,5 +47,6 @@ L14 STRIPWORKER      not run yet
 L15 TREESHEETS       not run yet
 
 == L02.log: ===== LINE 2/15 2026-12-21T00:20:09Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAND,LIFE,CARS -> ===== EXIT 0 2026-12-21T00:20:13Z
+== L03.log: ===== LINE 3/15 2026-12-21T00:20:15Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,AERO,SKIN,HYDRO,SETTLE -> ===== EXIT 0 2026-12-21T00:20:26Z
 
-counts so far: PASS 3 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 11 / FAIL 0 / NO VERDICT 0
