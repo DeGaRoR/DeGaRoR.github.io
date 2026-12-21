@@ -4,6 +4,7 @@ LINE 01/3 start 07:11:34, from flyDiy/: node -e "const f=require('fs');const a=f
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 07:11:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSETTLE,DMGSCAR,DMGFABRIC,DMGMEMBERS,DMGCERT,DMGGEAR,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGINTEGRITY,DMGSKIN,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGWRECK,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE,DMGCOMPOSITE,DMGSCUFF,DMGOCCUPANT,DMGDETERMINISM,BEAMSIMD,SLOPE,PARKED,OBSTACLE,FLOATS,SIMWORKER
 LINE 02 exit 1, 9466 s | 33 GATE lines
+LINE 03/3 start 09:49:26, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH,DMGWALL,DMGCERTCOST,DMGPOD
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   DMGSETTLE        FAIL       line 02: GATE DMGSETTLE: FAIL
@@ -89,9 +90,9 @@ LINE 02 exit 1, 9466 s | 33 GATE lines
         FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
   FLOATS           PASS       line 02: GATE FLOATS: PASS
   SIMWORKER        PASS       line 02: GATE SIMWORKER: PASS
-  TREECRASH        NOT RUN YET (line 03)
-  DMGWALL          NOT RUN YET (line 03)
-  DMGCERTCOST      NOT RUN YET (line 03)
-  DMGPOD           NOT RUN YET (line 03)
+  TREECRASH        RUNNING    (line 03)
+  DMGWALL          RUNNING    (line 03)
+  DMGCERTCOST      RUNNING    (line 03)
+  DMGPOD           RUNNING    (line 03)
 
 SO FAR: PASS 22 / FAIL 11 / NO VERDICT 0
