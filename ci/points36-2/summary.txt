@@ -1,3 +1,4 @@
+points36-2 DONE: 5 PASS (PAVEMENT, STRIPINC, STRIPGROUND, ROADLOD, LOOKS) / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST 16 plain and 16 with pav36=1) / 1 NO VERDICT (PROGRAMS: crash, no GATE PASS/FAIL line, twice) on 7e0f68e34. Master 87f68efbb: the same 4 FAIL with the same rows word for word (none only on one side), PROGRAMS the same crash. Memory count: 4 runs, exit 0, the EDGE lines below.
 job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
