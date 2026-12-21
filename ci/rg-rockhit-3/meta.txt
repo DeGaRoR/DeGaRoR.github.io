@@ -1,0 +1,9 @@
+job: rg-rockhit-3 (* World - rocks & ground; WS-279 rock hitbox, for the second cut)
+A: a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2 = cand7 + the rock hitbox) in /workspace/wt; B: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, the base) in /workspace/wtfix
+each built with node flyDiy/tools/build.js in its own checkout (never committed); gates from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list>; capped at 4 h outside
+1) A: COVER,LAWN,HITBOX,COVERGROW,COVERIDLE,COVERBLOCKS,WORLDRENDER,STAND,TREEHIT,TREECRASH,ROCKMAP,SIMWORKER,FRAMECOST,COMMITHYGIENE; 2) B: every gate red on A, plus ROCKMAP (for its 5 line on both sides)
+start: 2026-12-21T18:48:29Z
+HEAD a49928e2d6d6c86805ce68780d3c9a0407886b1e, checked (/workspace/wt)
+build A: ===== EXIT 0 2026-12-21T18:48:32Z
+A cmd: node tools/run_gates.js --no-build --jobs=2 --verbose --only=COVER,LAWN,HITBOX,COVERGROW,COVERIDLE,COVERBLOCKS,WORLDRENDER,STAND,TREEHIT,TREECRASH,ROCKMAP,SIMWORKER,FRAMECOST,COMMITHYGIENE
+memory kills during A: 0
