@@ -4,6 +4,8 @@ HEADCHECK git rev-parse HEAD = db57c520ecfd32c2d421bf3c66370bef3c41df31 = the jo
 === build exit=0
 LINE 01/2 start 19:23:20, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkrows.js laptop
 LINE 01 exit 0, 230 s | 40 WALK lines, 1 WORST
+LINE 02/2 start 19:27:14, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkrows.js gamer
+LINE 02 exit 0, 223 s | 40 WALK lines, 1 WORST
 
 CPU (lscpu Model name): Intel(R) Xeon(R) Processor @ 2.30GHz; nproc 4
 
@@ -18,4 +20,11 @@ the 5 WALK lines with the biggest worst 32-point stretch (of 40 WALK lines):
 reads per WALK line (min 799, max 2719, mean 1014): near -3,-1 base 799, near -3,-1 fill 799, near -2,-1 base 2411, near -2,-1 fill 801, near -1,-1 base 2719, near -1,-1 fill 1085, near 0,-1 base 1607, near 0,-1 fill 851, near -3,0 base 799, near -3,0 fill 799, near -2,0 base 799, near -2,0 fill 799, near -1,0 base 2199, near -1,0 fill 993, near 0,0 base 2247, near 0,0 fill 839, near -3,1 base 799, near -3,1 fill 799, near -2,1 base 799, near -2,1 fill 799, near -1,1 base 799, near -1,1 fill 799, near 0,1 base 801, near 0,1 fill 801, far 5,0 base 799, far 5,0 fill 799, far -7,0 base 799, far -7,0 fill 799, far -1,6 base 799, far -1,6 fill 799, far -1,-6 base 1639, far -1,-6 fill 811, far 8,9 base 799, far 8,9 fill 799, far -10,9 base 799, far -10,9 fill 799, far 8,-9 base 799, far 8,-9 fill 799, far -10,-9 base 799, far -10,-9 fill 799
 
 ## gamer (L02.log, stdout and stderr whole)
-  not run yet
+WORST line: WORST (gamer, real clock, this CPU): 32-point stretch 26.39 ms (near -2,-1 base), ~row 31.84 ms, a whole chunk part 393.8 ms
+the 5 WALK lines with the biggest worst 32-point stretch (of 40 WALK lines):
+  WALK near -2,-1 base: reads 2411, total 341.1 ms, worst 32-point stretch 26.39 ms, worst 5 in a row (~a row) 31.84 ms, maxPts 32
+  WALK far -10,9 fill: reads 799, total 54.6 ms, worst 32-point stretch 25.95 ms, worst 5 in a row (~a row) 26.20 ms, maxPts 32
+  WALK near 0,0 base: reads 2247, total 250.3 ms, worst 32-point stretch 21.02 ms, worst 5 in a row (~a row) 30.30 ms, maxPts 32
+  WALK near 0,-1 base: reads 1607, total 393.8 ms, worst 32-point stretch 20.72 ms, worst 5 in a row (~a row) 26.72 ms, maxPts 32
+  WALK near -2,-1 fill: reads 801, total 179.1 ms, worst 32-point stretch 15.17 ms, worst 5 in a row (~a row) 16.16 ms, maxPts 32
+reads per WALK line (min 799, max 2719, mean 1014): near -3,-1 base 799, near -3,-1 fill 799, near -2,-1 base 2411, near -2,-1 fill 801, near -1,-1 base 2719, near -1,-1 fill 1085, near 0,-1 base 1607, near 0,-1 fill 851, near -3,0 base 799, near -3,0 fill 799, near -2,0 base 799, near -2,0 fill 799, near -1,0 base 2199, near -1,0 fill 993, near 0,0 base 2247, near 0,0 fill 839, near -3,1 base 799, near -3,1 fill 799, near -2,1 base 799, near -2,1 fill 799, near -1,1 base 799, near -1,1 fill 799, near 0,1 base 801, near 0,1 fill 801, far 5,0 base 799, far 5,0 fill 799, far -7,0 base 799, far -7,0 fill 799, far -1,6 base 799, far -1,6 fill 799, far -1,-6 base 1639, far -1,-6 fill 811, far 8,9 base 799, far 8,9 fill 799, far -10,9 base 799, far -10,9 fill 799, far 8,-9 base 799, far 8,-9 fill 799, far -10,-9 base 799, far -10,-9 fill 799
