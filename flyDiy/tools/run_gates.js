@@ -922,6 +922,7 @@ const GATES = [
   { id: 'QUADWIN', file: '_quadwin_check.js', tier: 'core' },
   { id: 'FIN', file: '_fin_check.js', tier: 'core' },         // fin + stab vs the sketch
   { id: 'COWL', file: '_cowl_check.js', tier: 'core' },       // the cowl, and the engine inside it
+  { id: 'COWLCLIP', file: '_cowlclip_check.js', argv: ['--selftest'], tier: 'full', timeout: 900_000, wall: 60 },   // the user 21 Dec: nothing of the engine outside its cowl (the Cherokee, its cheeks gone after the width fix)
   // G2880 (NACELLE-LAG): a wing-mounted engine stands on THIS build's wing - card A then card B equals card B fresh
   // (the engines, the cowls, the flown spec, CG and SM, to the bit) on three wing-engine pairs, the validated builds
   // register no early reader, the doctored tree (CAGE_WING_EARLY.publish stood down) must reproduce the lag; ~2 min

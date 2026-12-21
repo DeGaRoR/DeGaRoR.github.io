@@ -322815,4 +322815,9 @@ Hotfixes 204 to 207 above never went live on their own. They go live with this o
 - THE FIX: _eng_mesh.js scales the fin top and the head with the reach (cylK / 1.85); _eng_page.js PRESETS give the five their cylK (1.393 / 1.352 / 1.352 / 1.407 / 1.438), each citing the maker's width. Drawn now: 32.2 / 33.4 / 33.4 / 34.0 / 34.2 in. A-65, O-200 and W-670 unchanged; heights move little.
 - THE RULE for a new flat preset (caseK 1, inches): cylK = ((W - 0.137 b)/2 - 1.55 s - 0.51 b) / b, W the maker's width, b the bore, s the stroke (matches the measured values to 0.002).
 - WHAT CHANGES ON SCREEN: the engine, not the cowl. A card's cowl keeps its fitted size, so the noses do not narrow; where the old engine poked out (PA-18 floats: the heads through the cowl sides; Cessna STOL: in the inlets) it now sits inside. Before/after pictures of 7 cards (card turn 21 Dec 21:30).
-- LEFT FOR LATER: the cowl refit per card (narrower noses) after the release (USER via A0); lengths are short (O-320 26.4 against 29.05 in); the IO-550 draws taller than its 20.41 in.
+- NO COWL REFITS (the user, 21 Dec 21:53: "don't refit any cowls"). Left for later: lengths are short (O-320 26.4 against 29.05 in); the IO-550 draws taller than its 20.41 in.
+
+### cherokee-cowl-1: THE CHEROKEE'S CHEEKS GONE, NOTHING CLIPS (the user, 21 Dec 21:53)
+- The user: "don't refit any cowls, just remove the 2 bulges from the cherokee cowl and take a picture ensuring nothing clips out anymore". On the PA-28 Cherokee card only, on top of width-1 (the narrower IO-360 is what lets them go): cw_lobeN 2 -> 0, the two cheeks over the cylinder heads removed; nothing else of the card moves.
+- GATE COWLCLIP (new, _cowlclip_check.js, --selftest): every engine vertex (propeller, spinner, hub excluded) against the cowl skin at its bearing, per 2 cm slab (tools/ref_match/cowl_clip.js); the Cherokee must show 0 outside; the selftest narrows its cowl 25 % at the firewall and must see the engine out. A card is held to it by adding it to CARDS.
+- Pictures (nose, both 3/4, top, close on the cowl): before = master (the old engine, the cheeks), after = width-1 + this.
