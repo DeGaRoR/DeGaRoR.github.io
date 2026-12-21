@@ -1,5 +1,5 @@
-2026-12-21T01:05:53Z
-RUNNING: pilot-nine-gates since 01:1xZ (resumed; FINALCLEAR and SPAWNSEAT done)
+2026-12-21T01:06:04Z
+RUNNING: pilot-nine-gates since 01:05Z (resumed; FINALCLEAR and SPAWNSEAT done)
 QUEUE PLACES: 1 pilot-nine-gates (running) / 2 pilot-nine-master / 3 ws365-4 / 4 points36-2 / 5 rg-grasslog-1 / 6 rg-grass130-1 / 7 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 8 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
@@ -52,4 +52,4 @@ rg-grassask-1 DONE 17:42Z (2b87d470a vs 125ed0c0c): 11 PASS/4 FAIL, reds same on
 a0-late-2 STOPPED 18:03Z by its owner (6f2ea7d22): L1 killed, no GATE line, L2-L4 dropped; covered by a0-cand2-5
 a0-cand2-5 DONE 21:41Z (9e1e85e75): 7 PASS/1 FAIL (DERIVED list:106 Spitfire WIP, red on base 6167a7873 too)/3 NO VERDICT (mist, LINKFRAME x2 module missing)
 a0-cand3-5 DONE 21:44Z (fcc24a5eb): 3 PASS/0 FAIL/0 NO VERDICT (ROCKDARK, COMMITHYGIENE, BUILT)
-cut2-r43-1 DONE 01:1xZ: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) / 0 NV; mist exit 0 -> claude/ci-results-cut2-r43-1 5e9871cf4
+cut2-r43-1 DONE 01:05Z: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) / 0 NV; mist exit 0 -> claude/ci-results-cut2-r43-1 5e9871cf4
