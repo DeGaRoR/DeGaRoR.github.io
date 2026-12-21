@@ -1,4 +1,4 @@
-job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -167,6 +167,13 @@ the gates' own lines:
 the gates' own lines:
    GATE PREMISES: PASS
 
+== g_PREMCOOK: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=PREMCOOK; echo "run_gates exit $?" | start 2026-12-21T01:06:18Z | end 2026-12-21T01:13:36Z rc=0
+the gates' own lines:
+   GATE PREMCOOK: FAIL
+     FAIL default: the record is the one cooked (532488e953b8e084 / f76d6c91f19f5f77)
+     FAIL town: the record is the one cooked (a330dd18696779af / 53a4dad4762c267e)
+     FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+
 ==== g_DESTTO ====
 DESTTO         FAIL   (shards: PASS / FAIL / PASS; (exit code 1))
 
@@ -225,6 +232,17 @@ FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
   FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
   FAIL 2 every case is answered  (7320 cases, 28 strips)
 GATE ONEWAYLAND: FAIL (21)
+
+==== g_PREMCOOK ====
+PREMCOOK       FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- PREMCOOK (FAIL): every line with FAIL, word for word ----
+  FAIL default: the record is the one cooked (532488e953b8e084 / f76d6c91f19f5f77)
+  FAIL town: the record is the one cooked (a330dd18696779af / 53a4dad4762c267e)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+GATE PREMCOOK: FAIL
 
 ==== g_PREMISES ====
 PREMISES       PASS
