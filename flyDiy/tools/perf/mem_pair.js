@@ -7,6 +7,8 @@
 //        [--time]  (card only: the 30 lock off, 8 s at five places, the flight log saved: read_home.js reads the windows)  [--until HH:MM]  (no page is begun that could not end)
 //        [--close galv_diff,rocks_cliff,...]  (a close-up of the nearest surfaces wearing each picture, two a name; the first side's places are the other's: close.json)
 //        [--noplaces]  (the close-ups alone)
+//        [--ends]  (four frames at HOME's two strip ends: end1/end2 from 40 m out on the line, end1_side/end2_side from beside the edge - where a cut skirt would show)
+//        [--looks '[{"n":"x","ex":..,"ez":..,"up":..,"tx":..,"tz":..,"tup":..}]']  (more frames, world metres, or {"n","e":[x,y,z,yaw,pitch]})  [--pick stand,low,final,end1]  (only these places)
 // --only a,a2,b: a2 is side a once more - what two loads of the SAME page differ by, so what a difference of b has to pass
 // Then: python -I tools/perf/still_diff.py <dir>/shots   (a = off, b = on)
 'use strict';
@@ -30,6 +32,9 @@ const POSES = `(() => {
   const L = A.len / 2; look('final', A.x - c * (L + 500), A.z - s * (L + 500), 60, A.x - c * L, A.z - s * L, 0);
   look('low', A.x - c * (L - 60), A.z - s * (L - 60), 2, A.x + c * 50, A.z + s * 50, 0);
   look('pass', A.x - c * 100 + s * 250, A.z - s * 100 - c * 250, 90, A.x, A.z, 0);
+  if (${argv.includes('--ends')}) for (const [k, sg] of [[1, -1], [2, 1]]) { const ex = A.x + sg * c * L, ez = A.z + sg * s * L, ox = -s * (A.wid / 2 + 8), oz = c * (A.wid / 2 + 8);
+    look('end' + k, ex + sg * c * 40, ez + sg * s * 40, 2.5, ex, ez, 0); look('end' + k + '_side', ex + ox - sg * c * 10, ez + oz - sg * s * 10, 1.8, ex + sg * c * 20, ez + sg * s * 20, -1); }
+  for (const q of ${JSON.stringify(JSON.parse(opt('looks', '[]')))}) if (q.e) out.push(q); else look(q.n, q.ex, q.ez, q.up, q.tx, q.tz, q.tup || 0);
   for (const id of ${JSON.stringify(opt('strips', '').split(',').filter(Boolean))}) { const B = w.aerodromes.find(a => a.id === id); if (!B) { out.push({ n: id, miss: 1 }); continue; } const bc = Math.cos(B.hdg), bs = Math.sin(B.hdg), M = B.len / 2;
     look(id + '_low', B.x - bc * (M - 40), B.z - bs * (M - 40), 2, B.x + bc * 50, B.z + bs * 50, 0); look(id + '_final', B.x - bc * (M + 400), B.z - bs * (M + 400), 45, B.x - bc * M, B.z - bs * M, 0);
     look(id + '_edge', B.x - bs * (B.wid / 2 + 6), B.z + bc * (B.wid / 2 + 6), 1.8, B.x + bc * 15, B.z + bs * 15, 0); }
@@ -73,7 +78,7 @@ const ST = "({ tex: window.KTX2 && KTX2.mem || null, ktx2: window.KTX2 ? KTX2.st
       await rig.ev("(() => { try { DAY_CLOCK.preset('afternoon'); DAY_CLOCK.rate(0); } catch (e) {} return 1; })()"); await rig.frames(60); if (TIME) console.log(side, 'pace', JSON.stringify(await rig.J("(() => { const C = window.FLYDIY_PACE; if (C.steady) C.steady(false); C.set('off'); const s = C.state(); return { mode: s.mode, legacy: s.legacy }; })()"))); await dump('stand');
       const CN = opt('close', '').split(',').filter(Boolean), CF = path.join(OUT, 'close.json'); let near = [];
       if (CN.length) { if (fs.existsSync(CF)) near = JSON.parse(fs.readFileSync(CF)); else { const c = await rig.J(CLOSE(CN)); console.log(side, 'close-ups', JSON.stringify(c).slice(0, 2500)); near = c.out; fs.writeFileSync(CF, JSON.stringify(near)); } }
-      for (const p of (argv.includes('--noplaces') ? [] : await rig.J(POSES)).concat(near)) { if (p.miss) { console.log(side, p.n, 'NO SUCH STRIP'); continue; } try { await rig.eye(...p.e); await rig.frames(30); const g = await grown(p.e); if (!g.still) console.log(side, p.n, 'THE FOREST IS NOT FINISHED', JSON.stringify(g)); await rig.frames(60); await new Promise(r => setTimeout(r, 1500)); await shot(p.n);
+      for (const p of (argv.includes('--noplaces') ? [] : (await rig.J(POSES)).filter(p => !opt('pick') || opt('pick').split(',').includes(p.n))).concat(near)) { if (p.miss) { console.log(side, p.n, 'NO SUCH STRIP'); continue; } try { await rig.eye(...p.e); await rig.frames(30); const g = await grown(p.e); if (!g.still) console.log(side, p.n, 'THE FOREST IS NOT FINISHED', JSON.stringify(g)); await rig.frames(60); await new Promise(r => setTimeout(r, 1500)); await shot(p.n);
         if (TIME && /^(stand|plot1|final|low|forest)$/.test(p.n)) { const E = ph => rig.J("(() => { FLIGHT_REC.event('absweep', null, JSON.stringify({ phase: '" + ph + "', cond: '" + side + ' | ' + p.n + "' })); return 1; })()"); await rig.frames(30); await E('start'); await new Promise(r => setTimeout(r, 8000)); await E('end'); } } catch (e) { console.log(side, p.n, String(e).slice(0, 160)); if (e.stop) throw e; } }
       await dump('after_tour');
       if (TIME) fs.writeFileSync(path.join(OUT, side + '.flightlog.json'), (await rig.J("(FLIGHT_REC.rec && typeof FLIGHT_REC.rec.logParts === 'function' ? FLIGHT_REC.rec.logParts().join('') : '')")) || '');
