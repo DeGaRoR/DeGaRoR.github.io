@@ -1105,6 +1105,11 @@
           else if (LAB.groundFirst && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
         catch (e) { console.error('world build:', e); window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null; res(); return; }
         worst = Math.max(worst, performance.now() - t0);
+        // WSLICE (PERF-LEAD 21 Dec, WS-380: the user's first load of 200 crashed the tab behind the garage - after the houses' texture pack the
+        // build's single steps ran 1.5-3.5 s each and the heap went 2.9 -> 11.9 GB, and the log could not say which step): a slice over 250 ms
+        // is written to the flight log with the step it ended on, the steps so far and the heap, so the next sighting names the step
+        { const ms = performance.now() - t0; if (ms > 250) try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) { const pm = performance.memory;
+          window.FLIGHT_REC.event('wslice', Math.round(ms), { lab: String(lab || '(the last)').slice(0, 80), n, heapMB: pm ? Math.round(pm.usedJSHeapSize / 1048576) : null, live: gfLive() ? 1 : 0 }); } } catch (e) {} }
         if (gfLive()) { const G = LAB.gfS, ms = performance.now() - t0; G.slices++; if (ms > G.worstSlice) { G.worstSlice = Math.round(ms); G.worstLab = lab; }   // (the longest slice behind the live garage, and its label)
           // ...and every slice over 50 ms by the label it ended on [count, ms in all, the longest]: the garage's freezes, named for PERF-WORLDBUILD
           if (ms > 50) { const L = G.long || (G.long = {}), k = lab || '(the last)', e = L[k] || (L[k] = [0, 0, 0]); e[0]++; e[1] += Math.round(ms); if (ms > e[2]) e[2] = Math.round(ms);

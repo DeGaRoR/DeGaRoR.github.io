@@ -566,5 +566,12 @@ function session(script) {
     'SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame (' + (err ? err.message : JSON.stringify(seen)) + ')');
   verdict(/const wasLive = !!flight\.live;\n\s+detach\(\);\n\s+if \(why\) \{ tell\(/.test(sl) && /st\.phase = 'live'; tell\(\{ flown: 'worker'/.test(sl), 'SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too'); }
 
+// WSLICE (PERF-LEAD 21 Dec, WS-380): the world build's slice over 250 ms writes one 'wslice' event - the step it ended on, the steps so far,
+// the heap - read where the slice's time is taken (app.js's world-build tick), so a step that runs for seconds is named in the user's log
+{ const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8').replace(/\r\n/g, '\n');
+  const i = app.indexOf('worst = Math.max(worst, performance.now() - t0);'), blk = i < 0 ? '' : app.slice(i, i + 900);
+  verdict(i >= 0 && /if \(ms > 250\)/.test(blk) && /FLIGHT_REC\.event\('wslice', Math\.round\(ms\), \{ lab: String\(lab/.test(blk) && /heapMB: pm \? Math\.round\(pm\.usedJSHeapSize/.test(blk) && /\bn, /.test(blk),
+    "WSLICE: the world build's slice over 250 ms is logged with its step's label, the step count and the heap (WS-380)"); }
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
