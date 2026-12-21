@@ -1,9 +1,19 @@
-job width-1-ab @ 4ecdcd9a175eafe5677e700c36f79008d2cac132 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job width-1-ab @ 4ecdcd9a175eafe5677e700c36f79008d2cac132 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-width-1-ab PARTIAL (pushed after each batch). LINE A = claude/width-wip 4ecdcd9a175eafe5677e700c36f79008d2cac132, built here first (node flyDiy/tools/build.js, not committed). LINE B = master 6167a787396a760ac732577eb109f9374f5ebe45, run as built (no build). Each from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<the half>. AMENDED by the owner (user ruling via A0, FAST TRACK): the FIRST HALF of 15 gates on both lines, then the second 15 only if WORKER-1 has not started them as width-1-ab2 (checked when the first half ends: no claude/ci-results-width-1-ab2 branch and WORKER-1 STATUS.md not naming it outside its queue; the check and its answer are written below). ENGN, in the first list sent, names no gate on either ref (run_gates.js stops with 'unknown gate id(s)' and runs nothing), so the 30 others ran and ENGN has no verdict. A gate with no GATE line runs once more alone (--jobs=1), then NO VERDICT. HEADs: A 4ecdcd9a175eafe5677e700c36f79008d2cac132, B 6167a787396a760ac732577eb109f9374f5ebe45.
-First half done on both lines 21:49:14Z (A_h1 20:56:41Z-21:23:00Z, B_h1 21:23:03Z-21:49:14Z). Second half started here at 21:50:20Z on the same two checkouts: see the second-half decision under the table.
+width-1-ab DONE 2026-12-21T22:08:22Z: all 30 gates on both lines (both halves ran here: WORKER-1 had not started width-1-ab2). A (claude/width-wip 4ecdcd9a1, built) 24 PASS / 6 FAIL; B (master 6167a7873) 25 PASS / 5 FAIL; 0 NO VERDICT. The only gate that differs: PROCURE, FAIL (7 of 3170) on A, PASS on B.
+Red on both, the same GATE line on each side: ENGCONFIG FAIL, ENGTORQUE FAIL (2), DESIGNCHECK FAIL, REALBAND FAIL, JOINPARITY 3 FAIL; the row comparison finds no status change in them (same-status rows with other figures: COWL 1 row's text, DESIGNCHECK 1, ENGCONFIG 4, SIMWORKER 7; listed below).
+PROCURE's 7 FAIL rows on A, word for word (rows by name: only on A):
+   FAIL  engine io360: its dials are the panel's preset (applyEngPreset)
+   FAIL  engine o320: its dials are the panel's preset (applyEngPreset)
+   FAIL  engine o540: its dials are the panel's preset (applyEngPreset)
+   FAIL  meridian|c172|engine=o320: the cage carries the engine's own dials (the panel's audit keeps it lycoming O-320)
+   FAIL  meridian|c172|engine=io360: the cage carries the engine's own dials (the panel's audit keeps it lycoming IO-360)
+   FAIL  meridian|c172f|engine=o320: the cage carries the engine's own dials (the panel's audit keeps it lycoming O-320)
+   FAIL  meridian|c172f|engine=io360: the cage carries the engine's own dials (the panel's audit keeps it lycoming IO-360)
+Runs: A_h1 20:56:41Z-21:23:00Z, B_h1 21:23:03Z-21:49:14Z, A_h2 21:50:07Z-21:58:34Z, B_h2 21:58:37Z-22:07:32Z; each node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<half>, from the repo root; alone, nothing beside it. No gate needed an alone rerun; nothing killed for memory. ENGN (in the first list sent) is not a gate on either ref and has no verdict.
+   (earlier note) First half done on both lines 21:49:14Z (A_h1 20:56:41Z-21:23:00Z, B_h1 21:23:03Z-21:49:14Z). Second half started here at 21:50:20Z on the same two checkouts: see the second-half decision under the table.
 build A: build d280854d40ab, build exit 0, HEAD 4ecdcd9a175eafe5677e700c36f79008d2cac132; not committed. B: no build.
 
 == A_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T20:56:36Z | end 2026-12-21T20:56:39Z rc=0
