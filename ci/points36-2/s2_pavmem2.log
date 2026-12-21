@@ -1,0 +1,60 @@
+== PAVMEM_Q=pav36=1 node --max-old-space-size=8192 tools/_pavmem.js retro
+build 273b3d7ad837 preset retro pavlod auto bumps {"rung":"x4","k":4,"of":{"ultra":"x1","gamer":"x1","current":"x2","retro":"x4","potato":"x4","laptop":"x4"}} stand -152,31,618
+merged | road:merged |  |  | d0 | 0x0 | undefinedxundefined | verts 2891289 | tris 1866488 | 126.48 MB | index 22.40 Uint32Array | past edge 76% | page 126.48 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":false} | grids 75 [[19,65],[19,61],[29,26]] tris 5620000
+merged | pave:merged |  |  | d0 | 0x0 | undefinedxundefined | verts 201830 | tris 383920 | 11.87 MB | index 4.61 Uint32Array | past edge 65% | page 11.87 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d20524 | 0x0 | undefinedxundefined | verts 189557 | tris 372606 | 11.30 MB | index 4.47 Uint32Array | past edge 35% | page 11.30 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d13934 | 0x0 | undefinedxundefined | verts 169354 | tris 333504 | 10.10 MB | index 4.00 Uint32Array | past edge 37% | page 10.10 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+strip | xw_rough | gravel | refined | d591 | 1000x18 | 65x1340 | verts 87100 | tris 171392 | 5.19 MB | index 2.06 Uint32Array | past edge 28% | page 5.19 |  | raw 0.42 | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w2 | concrete | refined | d172 | 1757x15 | 58x1180 | verts 68440 | tris 134406 | 4.08 MB | index 1.61 Uint32Array | past edge 18% | page 4.08 |  | raw 0.50 | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | road:merged |  |  | d15797 | 0x0 | undefinedxundefined | verts 23760 | tris 212284 | 3.40 MB | index 2.55 Uint32Array | past edge 77% | page 3.40 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":false} | grids 3 [[31,141],[43,275],[31,244]] tris 45996
+merged | pave:merged |  |  | d7811 | 0x0 | undefinedxundefined | verts 28270 | tris 55034 | 1.35 MB | index 0.33 Uint16Array | past edge 35% | page 1.35 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+strip | HOME | concrete | refined | d0 | 2325x45 | 62x435 | verts 26970 | tris 52948 | 1.29 MB | index 0.32 Uint16Array | past edge 60% | page 1.29 |  | raw 1.97 | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d7624 | 0x0 | undefinedxundefined | verts 22272 | tris 42178 | 1.05 MB | index 0.25 Uint16Array | past edge 66% | page 1.05 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+strip | w3 | gravel | refined | d2803 | 542x18 | 60x353 | verts 21180 | tris 41536 | 1.01 MB | index 0.25 Uint16Array | past edge 21% | page 1.01 |  | raw 0.18 | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d8177 | 0x0 | undefinedxundefined | verts 17420 | tris 34268 | 0.83 MB | index 0.21 Uint16Array | past edge 29% | page 0.83 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d4468 | 0x0 | undefinedxundefined | verts 14759 | tris 28388 | 0.70 MB | index 0.17 Uint16Array | past edge 60% | page 0.70 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w5 | gravel | refined | d4549 | 310x17 | 59x215 | verts 12685 | tris 24824 | 0.61 MB | index 0.15 Uint16Array | past edge 22% | page 0.61 |  | raw 0.11 | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d15822 | 0x0 | undefinedxundefined | verts 12275 | tris 23126 | 0.58 MB | index 0.14 Uint16Array | past edge 46% | page 0.58 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d11085 | 0x0 | undefinedxundefined | verts 10186 | tris 18950 | 0.48 MB | index 0.11 Uint16Array | past edge 54% | page 0.48 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w20 | asphalt | coarse | d20628 | 1334x30 | 39x239 | verts 9321 | tris 18088 | 0.44 MB | index 0.11 Uint16Array | past edge 68% | page 0.44 | other form 1.96 page 1.96 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d782 | 0x0 | undefinedxundefined | verts 8636 | tris 16878 | 0.41 MB | index 0.10 Uint16Array | past edge 41% | page 0.41 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w9 | gravel | coarse | d20780 | 1565x25 | 31x273 | verts 8463 | tris 16320 | 0.40 MB | index 0.10 Uint16Array | past edge 59% | page 0.40 | other form 6.12 page 6.12 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w15 | grass | coarse | d9239 | 746x42 | 55x145 | verts 7975 | tris 15552 | 0.38 MB | index 0.09 Uint16Array | past edge 69% | page 0.38 | other form 5.03 page 5.03 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w7 | dirt | coarse | d24019 | 1020x5 | 41x190 | verts 7790 | tris 15120 | 0.37 MB | index 0.09 Uint16Array | past edge 84% | page 0.37 | other form 1.70 page 1.70 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w14 | asphalt | coarse | d13992 | 1628x24 | 25x281 | verts 7025 | tris 13440 | 0.33 MB | index 0.08 Uint16Array | past edge 57% | page 0.33 | other form 5.10 page 5.10 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d25424 | 0x0 | undefinedxundefined | verts 6846 | tris 12972 | 0.32 MB | index 0.08 Uint16Array | past edge 65% | page 0.32 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+strip | w21 | sand | coarse | d20773 | 1001x40 | 35x179 | verts 6265 | tris 12104 | 0.30 MB | index 0.07 Uint16Array | past edge 54% | page 0.30 | other form 5.25 page 5.25 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d16622 | 0x0 | undefinedxundefined | verts 6161 | tris 11724 | 0.29 MB | index 0.07 Uint16Array | past edge 61% | page 0.29 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d16106 | 0x0 | undefinedxundefined | verts 4129 | tris 7754 | 0.20 MB | index 0.05 Uint16Array | past edge 67% | page 0.20 |  |  | {"shW":true,"Tx":false,"Tz":false,"sh":true} | 
+strip | w12 | grass | coarse | d16650 | 323x15 | 35x70 | verts 2450 | tris 4692 | 0.12 MB | index 0.03 Uint16Array | past edge 79% | page 0.12 | other form 0.84 page 0.84 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w23 | grass | coarse | d8537 | 377x5 | 31x78 | verts 2418 | tris 4620 | 0.11 MB | index 0.03 Uint16Array | past edge 80% | page 0.11 | other form 0.49 page 0.49 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d17465 | 0x0 | undefinedxundefined | verts 2233 | tris 4208 | 0.11 MB | index 0.03 Uint16Array | past edge 55% | page 0.11 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w8 | dirt | coarse | d17243 | 390x15 | 27x77 | verts 2079 | tris 3952 | 0.10 MB | index 0.02 Uint16Array | past edge 70% | page 0.10 | other form 0.86 page 0.86 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w13 | grass | coarse | d7415 | 344x24 | 29x69 | verts 2001 | tris 3808 | 0.09 MB | index 0.02 Uint16Array | past edge 66% | page 0.09 | other form 0.95 page 0.95 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d24511 | 0x0 | undefinedxundefined | verts 1978 | tris 3768 | 0.09 MB | index 0.02 Uint16Array | past edge 64% | page 0.09 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w11 | grass | coarse | d16402 | 235x7 | 33x55 | verts 1815 | tris 3456 | 0.09 MB | index 0.02 Uint16Array | past edge 83% | page 0.09 | other form 0.43 page 0.43 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w6 | gravel | coarse | d22911 | 294x14 | 29x62 | verts 1798 | tris 3416 | 0.09 MB | index 0.02 Uint16Array | past edge 73% | page 0.09 | other form 0.70 page 0.70 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+merged | pave:merged |  |  | d3043 | 0x0 | undefinedxundefined | verts 1663 | tris 3162 | 0.08 MB | index 0.02 Uint16Array | past edge 63% | page 0.08 |  |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w16 | grass | coarse | d17733 | 176x5 | 35x46 | verts 1610 | tris 3060 | 0.08 MB | index 0.02 Uint16Array | past edge 85% | page 0.08 | other form 0.30 page 0.30 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w1 | gravel | coarse | d16687 | 383x18 | 21x73 | verts 1533 | tris 2880 | 0.07 MB | index 0.02 Uint16Array | past edge 59% | page 0.07 | other form 0.75 page 0.75 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | nv_strip | grass | coarse | d15835 | 150x6 | 33x42 | verts 1386 | tris 2624 | 0.07 MB | index 0.02 Uint16Array | past edge 89% | page 0.07 | other form 0.24 page 0.24 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w24 | grass | coarse | d16639 | 247x5 | 25x54 | verts 1350 | tris 2544 | 0.06 MB | index 0.02 Uint16Array | past edge 76% | page 0.06 | other form 0.32 page 0.32 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w4 | gravel | coarse | d18224 | 216x8 | 27x49 | verts 1323 | tris 2496 | 0.06 MB | index 0.01 Uint16Array | past edge 78% | page 0.06 | other form 0.37 page 0.37 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | tw_ski | grass | coarse | d8170 | 333x6 | 19x67 | verts 1273 | tris 2376 | 0.06 MB | index 0.01 Uint16Array | past edge 77% | page 0.06 | other form 0.34 page 0.34 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | mn_strip | gravel | coarse | d17537 | 250x18 | 19x50 | verts 950 | tris 1764 | 0.04 MB | index 0.01 Uint16Array | past edge 56% | page 0.04 | other form 0.47 page 0.47 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | mt_strip | snow | coarse | d11410 | 210x12 | 21x45 | verts 945 | tris 1760 | 0.04 MB | index 0.01 Uint16Array | past edge 71% | page 0.04 | other form 0.33 page 0.33 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w17 | grass | coarse | d12560 | 216x5 | 19x45 | verts 855 | tris 1584 | 0.04 MB | index 0.01 Uint16Array | past edge 66% | page 0.04 | other form 0.23 page 0.23 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+strip | w18 | sand | coarse | d8184 | 150x5 | 17x33 | verts 561 | tris 1024 | 0.03 MB | index 0.01 Uint16Array | past edge 64% | page 0.03 | other form 0.14 page 0.14 |  | {"shW":true,"Tx":true,"Tz":false,"sh":true} | 
+ATTRIBUTES aPav,aPavT,normal,position
+KIND strip: meshes 27 verts 287561 tris 561786 MB 15.56 index 5.21 waiting in page 36.09
+KIND merged: meshes 18 verts 3612618 tris 3431212 MB 169.65 index 39.60 waiting in page 0.00
+BY ATTRIBUTE {"aPav":31.2,"aPavT":31.2,"normal":31.2,"position":46.8} index 44.81 ALL 185.21 verts 3900179 tris 3992998
+FROM THE STAND 0..500 m: meshes 4 tris 2437762 MB 143.72
+FROM THE STAND 500..1500 m: meshes 2 tris 188270 MB 5.60
+FROM THE STAND 1500..5000 m: meshes 4 tris 97910 MB 2.40
+FROM THE STAND 5000..1000000000 m: meshes 35 tris 1269056 MB 33.49
+STRIPLOD {"mode":"auto","coarse":22,"built":22,"refused":0,"far":5000,"meshes":27}
+ROADLOD {"set":2,"tris":12284,"full":45996,"built":2,"dist":450,"auto":450}
+EDGE {"tris":3992998,"past":1756,"bad":6,"span":6.687999999999995,"deepest":65.534,"where":{"strip pavement:HOME":6}} (read on the 56-byte points: with pav36=1 the depth is already cut)
+PAVMEM DONE meshes 45 errors 42
+pavmem exit 0
