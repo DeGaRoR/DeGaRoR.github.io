@@ -1,0 +1,3 @@
+DONE pl-fly-smoke2
+fly_b.json: /tmp/claude-0/s/227682572163/scratchpad/out-pl-fly-smoke2/out/fly_b.json
+every file the run wrote in ../ci/pl-fly-smoke2 is under out/: 1 entries

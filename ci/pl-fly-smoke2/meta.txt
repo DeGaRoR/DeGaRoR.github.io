@@ -1,0 +1,8 @@
+job: pl-fly-smoke2 (* Perf Lead): the re-run of pl-fly-smoke1 with --soft; a dry run of fly_pair.js, software browser, no timings expected
+ref: 0684a426b = 0684a426b89c60be40a499393b366b661b1c07e9 (fly_pair.js --soft: a software browser for a cloud dry run (pl-fly-smoke1 stopped at once: page_rig refuses SwiftShader ); no build step given, none run
+read before the run: the diff from fac2e4898: fly_pair.js gets --soft (passes soft, needGpu false, headed false to page_rig.start); mem_pair.js changes too (not run here); no build step given, none run
+cmd (from flyDiy, exactly as given; capped at 6000 s outside): node tools/perf/fly_pair.js --soft --side b --q gfx=retro --size 640x360 --secs 60 --cap 5400 --boot 2400 --out ../ci/pl-fly-smoke2
+start: 2026-12-21T06:33:11Z
+HEAD 0684a426b89c60be40a499393b366b661b1c07e9, checked (/workspace/wt)
+end: 2026-12-21T06:41:50Z
+verdict for the commit message: DONE (DONE = exit 0 and fly_b.json made)
