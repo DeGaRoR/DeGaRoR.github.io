@@ -1,0 +1,27 @@
+=== GARAGEIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages  (shape/craft: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/design: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/fuselage: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/nose: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/cabin: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/glazing: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a name, on any page  (shape/craft: construction,type,position,size,shape,glazing,fitted,detail,fasteners,planform,rigging,aerofoil,structure,ailerons,outline points,cut,thickness,station | shape/fuselage: type,position,size,shape,glazing,fitted | shape/cabin: size,glazing,type,position,fitted | shape/glazing: glazing,type | shape/boom: size | shape/wings: type,position,size,planform,rigging,aerofoil,structure,ailerons)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only  (shape: "position" folded 2 | shape: "position" folded 2)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("livery") is caught by 2
+  PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): the walk reached the garage pages (196 view x part pages)
+  FAIL electric (the Pipistrel starter): 1 no id is held by two elements, on any of the 196 pages  (shape/craft: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/design: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/fuselage: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/nose: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/cabin: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/glazing: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK)
+  FAIL electric (the Pipistrel starter): 2 no two shared sections on screen share a name, on any page  (shape/craft: construction,type,position,size,shape,glazing,fitted,flaps,detail,fasteners,outline points,cut,thickness,station,fairing,oleo | shape/fuselage: type,position,size,shape,glazing,fitted | shape/cabin: size,glazing,type,position,fitted | shape/glazing: glazing,type | shape/boom: size | shape/wings: type)
+  FAIL electric (the Pipistrel starter): 3 at the root, each of 268 section headings folds its own section only  (shape: "position" folded 2 | shape: "position" folded 2)
+  FAIL electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least six)
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate id is caught by 1
+  PASS electric (the Pipistrel starter): selftest - a shared section is on screen to copy
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("livery") is caught by 2
+GATE GARAGEIDS: FAIL (8)
+(exit code 1)
+
+──────── summary ────────
+GARAGEIDS FAIL  1413.4 s
+total           1413.4 s
+
+BATTERY: FAIL — never deliver red.
