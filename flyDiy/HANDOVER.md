@@ -322899,3 +322899,28 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - THE FIX: the crew layer stamps who is drawn in which body (CAGE_CREW.bodies: 'edCrew1:ch20', '-' while undressed), and the roll-out's snapshot key (app.js snapKey) carries it. A body that lands changes the key, so the next roll-out takes the snapshot again with the pilot; a crew that did not change keeps the same key, and TANK-LOOP's skip holds.
 - GATE CREWSEATS 8a-8c: the racer held on the wire for one build (8a: stamped undressed, the snapshot flies the co-pilot only - the fault's state), landed (8b: the stamp changes, the snapshot flies the pilot), the same build again (8c: the same stamp). 7h: the key reads the stamp. Four planted readings each turn their row red; without the fix 8a-8c and 7h are red. tools/_load_build.js hands the probe its rebuild (W.__rebuild, only with FLYDIY_JOIN_PROBE).
 - PILOT-SNAP 2 (A0's yes, 21 Dec): a roll-out WHILE the body is still loading (CAGE_CREW_PENDING) waits for it before the snapshot, 3 s at most (CREW_SEAT_CAP_MS), the loading line saying "seating the pilot..."; at the cap it goes as it is (that flight without the body, the next roll-out's key takes it). crewSeatWait returns null when nothing is pending, so the step runs as before. It waits only for a seat still UNDRESSED (crewUndressed: the stamp's ":-") with a character on the wire: CAGE_CREW_PENDING alone stayed true through a roll-out for other bodies (the page proof 21 Dec: 3.4 s waited with the pilot dressed). THE PAGE PROOF (21 Dec, page_rig, the user's Skymaster save restored as the working build, fresh page, roll out with no edit): base fcc24a5eb flew NO people 5 runs of 5 (the garage's snapshot had none from the load and never got them); the fix flew the pilot 5 of 5; the garage usable at the same time (51 s both: the hold sits inside the boot's own wait for the crew). The default Cub kept its pilot on the base (4 runs): on a rig it is the boot's synchronous default, no loadSpec, so its snapshot comes after the crew landed. GATE CREWSEATS 8d: the C172 build restored through the load chain, app.js's OWN snapKey moves when the body lands and holds after; the base's snapKey turns it red (a selftest doctor). Also found: on a slow line the boot gives up on the crew (WS-409). GATE CREWSEATS 7i (the step waits, then snapshots) and 9a-9c (app.js's own crewSeatWait on clocks: a body landing in 0.4 s is waited for, one that never lands goes at 3 s, nothing pending is no wait); three planted waits each red.
+
+## LIGHT-SLOTS: OPENING AN AEROPLANE AND ROLLING OUT LINK FEWER PROGRAMS, AND THE GARAGE LIFTS WHOLE (WS-355; light-slots-3 a2d003dbc by the Garage lane, 16 Dec; landed by A0 Assist on the user's yes, 21 Dec 2026)
+
+The user's 1660 (log of 15 Dec): single frames of 35.7 s and 41 s while an aeroplane was opened, and 87 programs in the minute
+of the second roll-out that differ from ones already there only by their light numbers. three keys every lit program on the
+scene's count of point and spot lights, and that count moved with the aeroplane.
+
+- **The craft's share of the light count is fixed** at 2 point + 1 spot in every scene, for every aeroplane, shown or hidden
+  (app.js `craftShare`): stand-ins at intensity 0 fill what the aeroplane's own lights leave free. `?lightslots=0`: as before.
+- **The garage holds a draw whose program is not linked** and compiles it between frames (`garageGuard`, shader_warm.js
+  `guard`), for the frame on the screen only (the bakes - the boot's reflection cube, the floor's stored shadows - stay whole).
+  The guard asks a held material's own program whether it is ready. `?linkguard=0`: as before. It is OFF during the roll-out's film.
+- **The screen waits for a whole garage** before it lifts, with a cap (`?liftwait=0`: as before). This is the fix of the
+  "parts missing" fault A0 Assist held it for on 16 Dec (the landing frames drew ~28 % of the garage and boot.js lifted on 3 quiet frames).
+- **KNOWN LATE, by name** (LINKFRAME row 12 allows only these): after the boot the door view's shadow; after an aeroplane is
+  opened the design aids' indicator lines and the garage labels; after the roll-out the shadow fold's invisible draw.
+- **GATE LINKFRAME** (new, core; six shards, a part each, so the whole gate passes run_gates' 1800 s cut): nothing links inside a
+  garage frame while another aeroplane is opened; the second roll-out, with fewer lamps, links nothing of the world again; rows
+  14/14b a program that never links; row 15 no draw left out of a picture taken between two frames; the old garage, by the switches, must show the faults.
+- A new light on an aeroplane (over 2 point + 1 spot) is a new share: LINKFRAME rows 7a / 7b name it
+  (flydiy-notes/plans/LIGHT-SLOTS-STUDY.md). Tools: tools/_lift_probe.js names the draws left out after a lift; tools/_loadwait_still.js.
+- **What it does not do:** the JavaScript of an opening stays in one task (PLANE-LOAD, its own ready), and the waits before the film stay.
+- Earlier proof (a0-warm-1, 20 Dec, on the 19 Dec train): no FAIL row master lacked; ROUNDTRIP 5 -> 1; LINKFRAME all parts 0 failed;
+  garage:landing +139 draws = one more slice of the background tree bake inside the counted stretch. On the 3080 (16 Dec, one run each):
+  Go to the screen 103.5 -> 90.3 s, programs 504 -> 440; another aeroplane opened: total frozen 5.3 -> 3.7 s; the way back: longest 265 -> 79 ms.
