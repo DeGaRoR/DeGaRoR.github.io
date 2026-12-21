@@ -70,3 +70,19 @@ total           1098.0 s
 BATTERY: PASS
 run_gates exit 0
 
+################ L2_FLOWNBAKE ################
+start 2026-12-21T11:46:38Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOWNBAKE; echo "run_gates exit $?"
+end 2026-12-21T11:46:38Z rc=0
+
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+
+──────── summary ────────
+FLOWNBAKE PASS     0.2 s
+total              0.2 s
+
+BATTERY: PASS
+run_gates exit 0
+
