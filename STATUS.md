@@ -1,6 +1,6 @@
-2026-12-21T14:44:06Z
-RUNNING: none (idle, ready for jobs)
-QUEUE PLACES: empty
+2026-12-21T15:27:27Z
+RUNNING: a0-cand7-2 since 15:27Z
+QUEUE PLACES: 1 a0-cand7-2 (28eb53644, CLOUDSOFT alone, j1; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
