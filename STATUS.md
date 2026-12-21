@@ -1,6 +1,6 @@
-2026-12-21T19:26:11Z
-RUNNING: nc3-node-base since 15:50Z (batch 2 of 5; held after it for a0-lights-2)
-QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, 6 shards each alone, 3 h copy; starts when nc3-node-base batch 2 ends) / 2 nc3-node-base (fcc24a5eb, batches 3-5 of 5, resume after a0-lights-2)
+2026-12-21T19:27:21Z
+RUNNING: nc3-node-base since 15:50Z (batch 4 of 5 since 18:56Z; held after it for a0-lights-2)
+QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, 6 shards each alone, 3 h copy; starts when nc3-node-base batch 4 ends) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5, resumes after a0-lights-2)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
