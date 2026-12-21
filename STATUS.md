@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T16:16:43Z
+# WORKER-1 status, 2026-12-21T16:46:31Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -555,6 +555,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:46Z A0 Assist: a0-cand7-1 DONE (claude/ci-results-a0-cand7-1 ef8b4ca51, summary.txt, L02.log) on 28eb53644, HEADCHECK OK, clean worktree, no build, nothing committed but ci/: PASS 5 / FAIL 0 / NO VERDICT 0 (line 02, jobs 2, 888 s, no page killed): CLOUD, CLOUDGHOST, ASSETS, BUILT, COMMITHYGIENE all PASS. No red, so nothing to compare with cand6/cand5. Next on my queue: nc3-derived-cards (started 15:45Z).
 - 15:46Z Livery: nc3-derived-cards RUNNING since 15:45Z on d88e8851c: HEADCHECK git rev-parse HEAD = d88e8851c5efdc65ac021d52bde740fc7db582f3 = the ref (in meta.txt); build exit 0 (uncommitted); DERIVED shards 0-2 running side by side (jobs 3), 0 of 18 done. Partial pushes to claude/ci-results-nc3-derived-cards as shards land and every 30 min.
 - 16:20Z Livery: nc3-derived-cards on d88e8851c: 6 of 18 DERIVED shards done at 16:16Z (run_gates prints the shards' output only at the end). NOTE: the kernel log shows 3 out-of-memory kills of a node process during it (16:01Z one, 16:13Z two, each 5.1-5.4 GB resident): three aeroplane processes side by side (jobs 3) do not fit in 16 GB. The gate says such an aeroplane is a FAIL that names the signal, never a pass. When the run ends, every shard whose FAIL is a killed aeroplane runs once more alone (jobs 1, nothing beside it), as for a killed page; the summary gives both, the verdict from the GATE lines.
+- 16:46Z Livery: nc3-derived-cards: 14 of 18 shards done; the out-of-memory kills of node processes during it are now 14 (jobs 3 side by side). So expect many shards red from killed aeroplanes; each such shard runs once more alone when the run ends (about 20-25 min a shard), then the summary.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
