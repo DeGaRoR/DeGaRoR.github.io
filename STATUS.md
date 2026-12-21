@@ -1,6 +1,6 @@
-2026-12-21T20:31:17Z
+2026-12-21T20:45:21Z
 RUNNING: nc3-node-base since 15:50Z (batch 5 of 5 since 20:29:20Z)
-QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, batch 5 of 5; running) / 2 width-1-ab (A 4ecdcd9a1 vs B master, 30 gates; ENGN no gate, left out) / 3 engrows-1-ab (A dc1f340a8, B master; emit, before/after probe 2fa3072f0, 40 gates each)
+QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, batch 5 of 5; running) / 2 width-1-ab FAST TRACK (A 4ecdcd9a1 built vs B master 6167a7873: first half, 15 gates, both lines; second 15 here only if WORKER-1 has not started width-1-ab2) / 3 engrows-1-ab (A dc1f340a8, B master; emit, before/after probe 2fa3072f0, 40 gates each)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
