@@ -1,4 +1,4 @@
-RUNNING points36-3: branch PASS 7 / FAIL 3 / NO VERDICT 0 so far
+DONE points36-3: branch PASS 7 / FAIL 3 / NO VERDICT 0 of 10; red on the branch: CONTACT,MICRO,FRAMECOST
 
 points36-3 — WORKER-4, for * World. Branch claude/pave-points36-w2 at 242bf105d (POINTS36 7e0f68e34 merged with master 6167a7873), built here (not committed); master 6167a7873, built here (not committed).
 Commands from flyDiy/, as sent: node tools/run_gates.js --no-build --jobs=1 --only=... (run_gates.js itself: with --jobs=1 a gate is not sharded and is cut at its 1800 s limit; a gate cut so is NO VERDICT and runs once more alone with the 3 h copy tools/run_gates_long.js, uncommitted; both reported).
