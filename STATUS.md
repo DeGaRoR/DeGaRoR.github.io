@@ -1,6 +1,6 @@
-2026-12-21T03:36:47Z
-RUNNING: ws365-4 since 03:35Z
-QUEUE PLACES: 1 ws365-4 (running) / 2 points36-2 / 3 ws405-2 (bb3568bae, replaces ws405-1 which never ran; reds on master 6167a7873) / 4 rg-grasslog-1 / 5 rg-grass130-1 / 6 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 7 rg-treerows-1 (ea1845e3d, base b280efcf1)
+2026-12-21T03:39:27Z
+RUNNING: points36-2 since 03:38Z
+QUEUE PLACES: 1 points36-2 (running) / 2 ws405-2 (bb3568bae, replaces ws405-1 which never ran; reds on master 6167a7873) / 3 rg-grasslog-1 / 4 rg-grass130-1 / 5 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 6 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 69; every result is on its claude/ci-results-<id> branch)
-reds-40-1 DONE 00:49Z (1bb4c5303): GARAGETAPS, ARCHETYPES (2/4 shards), ENGCONFIG, WORLDRENDER (threw) FAIL; 21 PASS; RWYTREES 5/5 shards PASS
+(last 36 of 70; every result is on its claude/ci-results-<id> branch)
 reds-41-1 DONE 00:55Z (48e96d5d6): GARAGETAPS PASS
 a0-reds41-1 DONE 02:26Z (b47b8e6ea): nothing new; ROUNDTRIP FAIL(5) = master; TREEHIT/STRIPWORKER PASS alone after OOM side by side; LINKFRAME no tool
 rg-veg DROPPED ~02:4xZ by World · rocks & ground before it started (WORKER-3 gets the new commit)
@@ -53,3 +52,4 @@ a0-cand3-5 DONE 21:44Z (fcc24a5eb): 3 PASS/0 FAIL/0 NO VERDICT (ROCKDARK, COMMIT
 cut2-r43-1 DONE 01:05Z: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) / 0 NV; mist exit 0 -> claude/ci-results-cut2-r43-1 5e9871cf4
 pilot-nine-gates DONE 03:36Z: 4 PASS / 14 FAIL / 0 NV (red only here: ONEWAYLAND, SPAWNSEAT, CITYCOOK, MAPBAKE, WS109) -> claude/ci-results-pilot-nine-gates 827346939
 pilot-nine-master DONE 03:36Z: 9 PASS / 9 FAIL / 0 NV, by-row comparison included -> claude/ci-results-pilot-nine-master b180750c8
+ws365-4 DONE 03:38Z: FLIGHTREC PASS, LAZY FAIL (1), same row on master -> claude/ci-results-ws365-4
