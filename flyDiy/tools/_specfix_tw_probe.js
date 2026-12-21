@@ -19,6 +19,8 @@ const snaps = [{ label: 'load', spec: ST.get(), drawn: drawn() }];
 for (const st of seq) {
   ST.update({ cage: Object.assign({}, ST.get().cage, st.set) });
   W.__rebuild();
+  // the layers' late work (the crew layer's cabin floor, G331) drained as _cage_ui.js drains it, in the same task after the build
+  { const PG = W.CAGE_PAGE; if (PG && PG.late) for (const fn of PG.late.splice(0)) try { fn(); } catch (e) {} }
   snaps.push({ label: st.label, spec: ST.get(), drawn: drawn() });
 }
 return snaps;
