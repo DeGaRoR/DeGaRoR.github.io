@@ -10,3 +10,5 @@ run_gates_long.js written in /workspace/wt-afb0220-2/flyDiy/tools (run_gates.js 
 run_gates_long.js written in /workspace/wt-afb0220-2-B/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
 cmd framecost_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_A.log 2>&1 (exit 1)
 cmd framecost_B (B, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_B.log 2>&1 (exit 1)
+framecost_json_A / _B: for 'the counters that differ': a second FRAMECOST run per side as run_gates runs it (node _framecost_check.js from flyDiy/tools, no argv, same env) plus the gate's own --json <file>; its GATE line is data, the verdicts are framecost_A/_B's
+cmd framecost_json_A (A, flyDiy/tools/): node _framecost_check.js --json /workspace/out-afb0220-2/ci/afb0220-2/census_A.json > framecost_json_A.log 2>&1 (exit 1)
