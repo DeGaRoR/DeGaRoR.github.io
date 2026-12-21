@@ -65,3 +65,6 @@ verdicts from each gate's own GATE line only; no GATE line = NO VERDICT
   every FAIL line of SKINMAT (0):
     none
 
+notes (worker-2):
+- LIVERYSTROKE is red on A only: its one FAIL row "FAIL 1 stroke is appended LAST (index 15)  [15]"; on B (28eb53644) GATE LIVERYSTROKE: PASS.
+- no "shark mouth" line in either log: SKINMAT runs tools/test_skinmat.js, whose new shark mouth checks (A only, 58f27f9d6) print only when they fail; SKINMAT PASS on A means they passed. On B the checks do not exist yet.
