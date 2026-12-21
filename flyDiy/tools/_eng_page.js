@@ -16,6 +16,7 @@ const COL = {
   emCase: '#8d949c', emRidge: '#7b828a', emSump: '#6a7078', emAcc: '#666d75',
   emPad: '#79818a',
   emBarrel: '#4a5058', emFin: '#585f67', emHead: '#9aa3ad', emRocker: '#b9a659',
+  emHeadFin: '#585f67',                      // the head's fins: the barrel fins' colour, their own row (21 Dec)
   emRod: '#a3abb4', emIntake: '#7a8a5f', emExhaust: '#4b4844',
   emPlug: '#d8dde4', emCeramic: '#e9e4d8', emLead: '#31363d',
   emMag: '#4a525b', emMagCap: '#2e343b',
@@ -90,15 +91,17 @@ const PRESETS = {
   // ENGINE WIDTH (21 Dec, the user: "they feel a little large ... I couldn't fit the Cherokee's engine in its cowl"):
   // the big-bore Lycomings and Continentals drew 4-5 in wider than their makers' figures (cylK 1.85 was set on the
   // A-65's small bore). Each takes the reach that draws its MAKER'S WIDTH (Lycoming installation manuals / TCDS):
+  // (and THE MAKER'S ROCKER COVER, the user 21 Dec 22:08-22:21, "just a good cylinder plate, as flat as realistic":
+  // coverStyle 1 Lycoming parallel valve, 2 Lycoming angle valve, 3 Continental - _eng_mesh.js COVER_REAL, sourced)
   // IO-360-L2A 33.37 in, O-320-E2D 32.24, O-540-A4E5 33.37 (the B2C5's sibling), IO-550-N 34.04, IO-720-A1A 34.25
   'lycoming IO-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700,
-    injected: 1, rodPos: 1, cylK: 1.352 },
+    injected: 1, rodPos: 1, cylK: 1.352, coverStyle: 1 },
   'jabiru 2200': { bore: 0.0975, stroke: 0.074, rpm: 3300 },
   'VW 2180': { bore: 0.0922, stroke: 0.0818, rpm: 3200, genOn: 0,
     rockerSpan: 1 },
   'flat twin': { cyl: 2 },
   'flat six': { cyl: 6, exStyle: 2 },
-  'rotax 912 (flat)': { bore: 0.0795, stroke: 0.0611, rpm: 5800,
+  'rotax 912 (flat)': { bore: 0.0795, stroke: 0.0611, rpm: 5800, coverStyle: 4,
     liquid: 1, geared: 1, airStyle: 1 },
   'rotax 277': { arch: 'inline', cyl: 1, twoStroke: 1, geared: 1,
     exStyle: 3, bore: 0.072, stroke: 0.068, rpm: 6250, finR: 1.5 },
@@ -160,14 +163,14 @@ const PRESETS = {
   // and their ceiling. The firewalls of the radials follow the R-985's rule
   // of thumb (sized from the heads the resolve builds).
   'lycoming O-320': { bore: 5.125 * IN, stroke: 3.875 * IN, rpm: 2700,
-    rodPos: 1, cylK: 1.393 },
+    rodPos: 1, cylK: 1.393, coverStyle: 1 },
   'lycoming O-540': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2575,
-    rodPos: 1, exStyle: 2, cylK: 1.352 },
+    rodPos: 1, exStyle: 2, cylK: 1.352, coverStyle: 1 },
   'continental IO-550': { cyl: 6, bore: 5.25 * IN, stroke: 4.25 * IN,
-    rpm: 2700, injected: 1, exStyle: 2, cylK: 1.407 },
+    rpm: 2700, injected: 1, exStyle: 2, cylK: 1.407, coverStyle: 3 },
   'lycoming IO-720': { cyl: 8, bore: 5.125 * IN, stroke: 4.375 * IN,
-    rpm: 2650, injected: 1, rodPos: 1, exStyle: 2, cylK: 1.438 },
-  'rotax 915 iS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1,
+    rpm: 2650, injected: 1, rodPos: 1, exStyle: 2, cylK: 1.438, coverStyle: 2 },
+  'rotax 915 iS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1, coverStyle: 4,
     geared: 1, injected: 1, airStyle: 1, blower: 1, boost: 1.35,
     critAlt: 4600 },
   'Ranger L-440': { arch: 'inline', cyl: 6, twoStroke: 0, inlineAim: 0,
@@ -268,11 +271,11 @@ const PRESETS = {
     mountGap: 6.9 },    // the bay behind the banks (blower, header tank): the firewall 2.35 m aft of the prop
   // FLAGSHIP (2 Nov, the user: "add the 916 iS engine row"): the 915's block (84 x 61 mm, 5 800 rpm, flyrotax.com) at
   // 117 kW for the 915's 105; Rotax publishes no boost figure, so the bench's is the 915's 1.35 x 117/105
-  'rotax 916 iS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1,
+  'rotax 916 iS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1, coverStyle: 4,
     geared: 1, injected: 1, airStyle: 1, blower: 1, boost: 1.50,
     critAlt: 4600 },
   // HULL-B49: the 100 hp 912 (the Super Petrel LS's) - the 915's bore and stroke, injected, naturally aspirated
-  'rotax 912 iS': { bore: 0.084, stroke: 0.0611, rpm: 5800, liquid: 1,
+  'rotax 912 iS': { bore: 0.084, stroke: 0.0611, rpm: 5800, liquid: 1, coverStyle: 4,
     geared: 1, injected: 1, airStyle: 1 },
   // THE PC-6's PT6A-27 (12 Nov, FIT-PROCEDURE): the can FITTED to the rating at its flat margin, as the medium PT6s'
   // (ruling 2): 0.3592 m -> 410.1 kW (550 shp) rated at 680/550 = 1.236; the -34's small reduction gearbox (1.15)
@@ -297,7 +300,8 @@ const isPiston = p => p.arch !== 'electric' && p.arch !== 'turbine';
 // key is in NO default dict, so applyEngPreset never writes them and no saved build, preset or join gains a key; the
 // mesh reads an absent key as the drawing before the row existed. These are the values their sliders SHOW while absent
 // (the cage's `absent` row option, the bench page's own state). A key is written only when a page changes it.
-const LATENT = { stackOut: 1, stackLen: 1, stackFlat: 0, stackR: 1, stackDrop: 0, stackSplit: 0, cylK: 1.85 };
+const LATENT = { stackOut: 1, stackLen: 1, stackFlat: 0, stackR: 1, stackDrop: 0, stackSplit: 0, cylK: 1.85, coverStyle: 0,
+                 coverW: 0, coverH: 0, coverD: 0, coverTop: 0, coverScrews: 0 };
 const ENG_GROUPS = [
   // THE TURBOPROP (2026-09-05, TURBOPROP §3): its own keys, so no row is
   // rendered twice; NO aim row — a PT6's two stacks are left and right by
@@ -439,6 +443,16 @@ const ENG_GROUPS = [
     ['finShape', 'barrel fin shape', 'drop', [[0, 'discs'],
                                               [1, 'square (912)']]],
     ['rockerSpan', 'bank rocker cover', 'check'],
+    // THE MAKER'S PLATE (21 Dec, the user: "a good cylinder plate, as flat as realistic"; _eng_mesh.js COVER_REAL): a
+    // flat engine's rocker cover as its maker draws it (latent: absent = the generic cover, as drawn before)
+    // (a slider, not a drop: a latent row has no cage default to hold a drop's index)
+    ['coverStyle', 'cover plate', 0, 4, 1, x => ['generic', 'octagon (Lycoming parallel valve)', 'trapezoid (Lycoming angle valve)', 'long (Continental)', 'Rotax'][Math.round(x)] || 'generic'],
+    // the plate's own sizes (21 Dec, the user: "shape options go in the engine editor"): 0 = the shape's sourced size
+    ['coverW', 'plate width /b', 0, 1.6, 0.01, x => x ? x.toFixed(2) : 'the shape\'s'],
+    ['coverH', 'plate height /b', 0, 1.6, 0.01, x => x ? x.toFixed(2) : 'the shape\'s'],
+    ['coverD', 'plate depth /b', 0, 0.5, 0.005, x => x ? x.toFixed(3) : 'the shape\'s'],
+    ['coverTop', 'plate top / width', 0, 1, 0.01, x => x ? x.toFixed(2) : 'the shape\'s'],
+    ['coverScrews', 'plate screws', 0, 12, 1, x => x ? String(Math.round(x)) : 'the shape\'s'],
     ['baseFins', 'barrel fins on', 'check'],
   ], isPiston],
   ['induction + exhaust', [

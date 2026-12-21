@@ -1615,7 +1615,9 @@ if (process.argv.includes('--selftest')) {
   // the rocker covers as the accent.
   // G156 added a FOURTH, the mount ("Color selection engine braces"), and it
   // is deliberately not a fourth castings group — see below.
-  const engRows = ['engBlock', 'engJug', 'engCover', 'engMount'];
+  // THE HEADS' OWN ROW (the user, 21 Dec 22:11: "the ability to color individually from the finish section"): the
+  // head castings and their fins, under the cylinders so a save that never set it paints them as before.
+  const engRows = ['engBlock', 'engJug', 'engHead', 'engCover', 'engMount'];
   for (const k of engRows)
     check(A.AERO_SEC[k] && A.AERO_SEC[k].layer === 'eng',
           'engine: ' + k + ' is not a declared section on the eng layer');
@@ -1623,6 +1625,10 @@ if (process.argv.includes('--selftest')) {
         A.AERO_SEC.engCover && A.AERO_SEC.engCover.parent === 'engJug',
         'engine: the three groups no longer inherit down the chain — a ' +
         'painted crankcase must reach the cylinders and the covers');
+  check(A.AERO_SEC.engHead && A.AERO_SEC.engHead.parent === 'engJug' && A.AERO_SEC.engHead.fin === 'castAlu',
+        'engine: the heads row must sit under the cylinders (absent = the cylinders\' colour, as before 21 Dec)');
+  check(A.AERO_HARD && A.AERO_HARD.eng && A.AERO_HARD.eng.emHeadFin === 'castAlu',
+        'engine: the head fins (emHeadFin) are not cast alloy in the hardware table');
   // THE MOUNT IS PAINT, NOT CASTINGS. AERO_HARD calls it "a painted steel
   // engine mount, a dielectric", so it must bottom out on `trim` and follow
   // the BODY — putting it under engBlock would make a painted crankcase drag

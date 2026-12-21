@@ -865,7 +865,7 @@ const matCache = {};
 const ENG_SEC = {
   emCase: 'engBlock', emRidge: 'engBlock', emSump: 'engBlock',
   emAcc: 'engBlock', emPad: 'engBlock',
-  emBarrel: 'engJug', emFin: 'engJug', emHead: 'engJug',
+  emBarrel: 'engJug', emFin: 'engJug', emHead: 'engHead', emHeadFin: 'engHead',   // (the heads' own row, 21 Dec)
   emRocker: 'engCover',
   // G156: the braces. `emPuck` stays out — a rubber mount puck is rubber for
   // what it does, and `emFirewall` is the airframe's, not the engine's.
