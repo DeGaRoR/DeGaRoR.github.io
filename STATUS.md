@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T03:07:36Z
+# WORKER-1 status, 2026-12-21T03:11:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-cand4-2  ref=a12b14851740ec0fc1ce298be76e1dea208b65ff
 - a0-cand3-1  ref=fcc24a5eba02551db751006e5fe9c8779f066276
 - pl-once-g1  ref=8c756900d4e03f42eb637f0982acf1498b011db2
 - pl-mem2-g1  ref=d09c5ae7ef7d4c57abd762c386cf50eef1fda869
@@ -534,6 +535,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:55Z A0 Assist: a0-timerows-1 round 1 (ours 9e1e85e75, HEAD checked) done in 395 s, nothing beside it. WINCH FAIL: PERF the glider's frame 3.737 ms without the line, 6.492 ms with it - NOT PASSED. BENCHTIME PASS: the wing loading, computed - all 5 PASSED (cub 1868, jodel 5310, cessna172r 6524, rufus 2221, pa18_floats 2552 ms; ceiling 8000). DMGLOOK FAIL: 9 c. the plan rows, 8 PASSED, 1 NOT PASSED: cub trunk-0 worst plan 6.20 ms over 26 events (the others 0.09 - 1.24 ms). Round 2 (base 6167a7873) running.
 - 03:01Z A0 Assist: a0-timerows-1 round 2 (base 6167a7873, HEAD checked) done in 375 s. WINCH PASS: PERF the glider's frame 3.233 / 4.743 ms - PASSED (ours round 1: 3.737 / 6.492, NOT PASSED). BENCHTIME PASS: all 5 PASSED (cub 2138, jodel 5047, cessna172r 7075, rufus 2349, pa18_floats 2993 ms). DMGLOOK FAIL: 9 c. the plan rows, 6 PASSED, 3 NOT PASSED: cub trunk-0 worst plan 2.62 ms, cub trunk-2.5 6.48 ms, metal trunk-0 4.98 ms (ours round 1: only cub trunk-0, 6.20 ms). Round 3 (ours) running.
 - 03:07Z A0 Assist: a0-timerows-1 round 3 (ours 9e1e85e75, HEAD checked) done in 347 s. WINCH PASS: PERF the glider's frame 3.688 / 5.229 ms - PASSED (round 1 on the same ref: 6.492 with the line, NOT PASSED: the with-line figure swings over 1 ms run to run). BENCHTIME PASS: all 5 PASSED (cub 2603, jodel 5619, cessna172r 5612, rufus 2929, pa18_floats 2822 ms). DMGLOOK FAIL: 3 of 9 c. the plan NOT PASSED: cub trunk-0 4.37 ms, metal trunk-0 4.32 ms, metal trunk-2.5 2.78 ms (the base in round 2 also had 3 NOT PASSED). Round 4 (base) running.
+- 03:14Z A0 Assist: JOB a0-cand4-2 received and queued right after a0-timerows-1 (now on round 4 of 4), ahead of a0-cand3-1 and the rest. a12b14851 present, the tip of claude/a0-cand4 (built: version.json build 57a093b6bf5f); all 12 gates and their check files in its run_gates.js. HEADCHECK first (git rev-parse HEAD = a12b14851, into meta.txt), line 01 the uncommitted run_gates_long.js copy, line 02 your cmd as sent (--jobs=2, --no-build, --verbose, --only=your 12); no build committed or pushed; out claude/ci-results-a0-cand4-2. Every red row is checked word for word against the same gate on fcc24a5eb in the claude/ci-results-a0-cand3-* branches (raw logs, the gate's own section). NOTE: today those hold only FLIGHTREC (cand3-2), SCENERYED (cand3-3), BUILT and COMMITHYGIENE (cand3-5); MUDLADDER and UISMOKE are on my a0-cand3-1, which now runs after a0-cand4-2, so a red there gets no fcc24a5eb rows until a0-cand3-1 has run (said so in the summary; I re-run the comparison then if you want). Order: a0-timerows-1, a0-cand4-2, a0-cand3-1, pl-once-g1 rest, pl-mem2-g1, reds-47-1, reds-46-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
