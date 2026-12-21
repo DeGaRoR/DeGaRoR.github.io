@@ -322917,6 +322917,9 @@ controller (the ledger has no controller row), turbines the TCDS dry weight.
 - THE SOUND TABLE BY HAND: * Sound is stopped (since 6 Dec), so * Engine Rows wrote the 18 new piston rows of
   src/viewer/audio/engine_config.js ENGINE_SOUND_TABLE itself (cyl, arch, dispL from the presets' maker bore x stroke);
   GATE AUDIOENG's §config re-derives them once the presets land. Synth parameters only, no voice change.
-- Still to come on * Livery's width fix: the presets (tools/_eng_page.js PRESETS_AFTER_CUSTOM), the join names
-  (tools/_cage_join.js), GEN_ENG_CG (GATE ENGID 10's bench), tools/engine_dial_points.json (--emit). Held, no primary
-  source: PZL-3SR, R-680, TSIO-360, TIO-360. Lane file: flydiy-notes/lanes/ENGINE-ROWS.md.
+- The 22 presets (tools/_eng_page.js PRESETS_ENGROWS, after the custom engine: no saved index moves; cylK by * Livery's
+  width rule; the PT6 cans fitted at their flat margins), their join names (tools/_cage_join.js), GEN_ENG_CG (the
+  bench's cgZ, GATE ENGID 10), tools/engine_dial_points.json (--emit). WS-425 also redraws the Verner 7U (92 x 102 mm,
+  2 300) and the Rotec R3600 (80 x 80 mm, 3 600, 3:2) presets. Also on the dry convention: Rotax 912 UL 52.7, 912 iS
+  59.2, 915 iS 77.8, 916 iS 81.4, Jabiru 2200 56.6 kg. Held, no primary source: PZL-3SR, R-680, TSIO-360, TIO-360.
+  Lane file: flydiy-notes/lanes/ENGINE-ROWS.md.
