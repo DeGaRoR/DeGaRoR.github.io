@@ -1,6 +1,6 @@
-2026-12-21T21:50:32Z
+2026-12-21T21:59:25Z
 RUNNING: width-1-ab since 20:56:36Z (FAST TRACK; first half done 21:49:14Z, second half since 21:50:07Z: WORKER-1 had not started width-1-ab2)
-QUEUE PLACES: 1 width-1-ab (A 4ecdcd9a1 vs B master 6167a7873; second half, 15 gates, both lines; running)
+QUEUE PLACES: 1 width-1-ab (second half, 15 gates, both lines; running) / 2 engrows-2-ab (A 1fbaa44f4 vs B master 28eb53644: 107 card gates, FLOATDUP and PHONETAP skipped as browser gates; steps 1-2 and 28 engine gates dropped at the owner's change)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
