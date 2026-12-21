@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-20T21:42:16Z)
+# WORKER-3 status (2026-12-21T00:36:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1040,6 +1040,8 @@ QUEUE PLACES (WORKER-3, 21:02Z): running a0-cand2-3 / 1 pilot-nine48-wind
 QUEUE PLACES (WORKER-3, 21:30Z): running a0-cand2-3 / 1 a0-cand3-3 / 2 pilot-nine48-wind
 [21:42Z] * A0 Assist: cut2-quad-1 queued after a0-cand3-3, ahead of pilot-nine48-wind (00ec4fbbf, built, no build; all 3 gates in its gate list). HEAD checked first into meta.txt (again after a restart), run_gates_long.js made (uncommitted), then --jobs=2 --verbose --only=ENGCONFIG,ROUTE,PILOTMATRIX; no --write. Out claude/ci-results-cut2-quad-1.
 QUEUE PLACES (WORKER-3, 21:42Z): running a0-cand2-3 / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine48-wind
+[00:36Z] * A0 Assist: a0-cand2-3: all 24 lines done and pushed (last 00:35Z). Now the base 6167a7873 (HEAD checked, in meta.txt): the red gates of the --jobs=2 lines (SCENERYED, COVERGROW, ENGTORQUE, OBSTACLE, PREMCOOK, SKISARDENT, TREECRASH) run with --jobs=2, then those of the --jobs=1 lines with --jobs=1; then DONE. a0-cand3-3 follows.
+QUEUE PLACES (WORKER-3, 00:36Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine48-wind
 
 ## Running now
 a0-cand2-3
