@@ -167,6 +167,29 @@ console.log('\n3. THE LAWS');
     // there - the reflection changed source at every cloud's edge, a hard line across the water
     verdict(/if \(opts\.sky(?: && \(!RG \|\| MIR\.ringSky\))?\) \{/.test(mp) && /MIR\.skyScene\.add\(sky\);/.test(mp) && /sky\.position\.copy\(mc\.position\);/.test(mp) && /skyPar\.add\(sky\);/.test(mp), 'the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)');
     verdict(/sky: WF\.skyDome/.test(src('src/viewer/app.js')), "app.js hands the world's sky dome to the capture");
+    // WS-395 PLAN B, THE REFLECTION KEPT WARM (?mirkeep=0 = off): the first capture after a long stretch with none froze (0.1 s after ~7.5 min,
+    // 10.5 s after 26 min, the user's logs) - while no capture runs, the target gets a one-pixel draw once KEEP.after s have passed, at a quiet
+    // frame. Driven here with a stand-in renderer: never on 'off', never without a target, never before the gap, once per gap, never in a busy run
+    { const K = W.mirrorKeep, M = W.mirror, step = W.mirrorKeepStep, save = { rt: M.rt, mode: M.mode, K: Object.assign({}, K, { dts: K.dts.slice() }) };
+      let draws = 0; const R = { autoClear: true, shadowMap: { autoUpdate: true }, getRenderTarget: () => null, setRenderTarget() {}, render() { draws++; } };
+      const run = (n, busy) => { K.dts.length = 0; K.tPrev = 0; let fired = 0; for (let i = 0; i < n; i++) { if (busy && i === 2) K.tPrev -= 200; if (step(R, { traverse() {} }, {}, {})) fired++; } return fired; };
+      const fresh = (gapS) => { K.at = 0; K.capT = performance.now() - gapS * 1000; };
+      let ok = typeof step === 'function' && K && K.after >= 120 && K.after <= 450 && K.quietMs > 0 && K.quietN >= 4, why = [];
+      try {
+        M.rt = { scissor: { set() {} }, scissorTest: false }; M.mode = 'auto'; K.on = true;
+        fresh(K.after + 5); const a = run(12); if (a !== 1) { ok = false; why.push('after the gap ' + a); }
+        const b = run(12); if (b !== 0) { ok = false; why.push('twice in a gap ' + b); }
+        fresh(K.after - 30); const c = run(12); if (c !== 0) { ok = false; why.push('before the gap ' + c); }
+        fresh(K.after + 5); const d = run(9, true); if (d !== 0) { ok = false; why.push('in a busy run ' + d); }
+        M.mode = 'off'; fresh(K.after + 5); const e = run(12); if (e !== 0) { ok = false; why.push("on 'off' " + e); }
+        M.mode = 'auto'; M.rt = null; fresh(K.after + 5); const g = run(12); if (g !== 0) { ok = false; why.push('without a target ' + g); }
+        M.rt = { scissor: { set() {} }, scissorTest: false }; K.on = false; fresh(K.after + 5); const h = run(12); if (h !== 0) { ok = false; why.push('switched off ' + h); }
+      } catch (e) { ok = false; why.push(String(e && e.message)); }
+      finally { M.rt = save.rt; M.mode = save.mode; Object.assign(K, save.K); }
+      const w0 = src('src/viewer/water.js'), kp = w0.slice(w0.indexOf('function mirrorKeep('), w0.indexOf('function mirrorCapture('));
+      verdict(ok && draws === 1, "WS-395 plan B: the reflection's target kept warm only after " + K.after + " s without a capture, once per gap, at a quiet frame (" + K.quietN + " frames under " + K.quietMs + " ms); never on 'off', without a target, or switched off" + (why.length ? ' - ' + why.join(', ') : ''));
+      verdict(/mirkeep=0/.test(w0) && /if \(!r\) mirrorKeep\(renderer, scene, camera, opts\);/.test(w0) && /KEEP\.capT = performance\.now\(\);/.test(w0) && /rt\.scissor\.set\(0, 0, 1, 1\); rt\.scissorTest = true;/.test(kp) && /mat\.visible = false/.test(kp) && /MIR\.skip/.test(kp) && /renderer\.setRenderTarget\(prevT\)/.test(kp) && /rt\.scissorTest = sc0/.test(kp),
+        "WS-395 plan B: the keep runs only in a frame with no capture, into one pixel of the reflection's own target, the water and the capture's skips hidden, the target and scissor restored; ?mirkeep=0 turns it off"); }
     // AND IT IS VISIBLE WHILE IT IS DRAWN (G460.11.8): the dome is in opts.hide (it must be out of the SCENE
     // draw, where it rides the main camera) and the hide loop runs FIRST - so for six landings the sky pass
     // rendered an invisible dome, the capture's clear sky stayed alpha 0 and the water read the probe there:

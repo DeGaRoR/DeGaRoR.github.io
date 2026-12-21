@@ -1481,7 +1481,35 @@ const WATER = (() => {
     return yTop;
   }
   const sstep = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  // WS-395 PLAN B: THE REFLECTION KEPT WARM (?mirkeep=0 = off). The user's logs (2, 18, 19 Dec): the first capture after a long stretch with
+  // none froze, longer the longer the stretch - 0.1 s after ~7.5 min, 0.8-0.9 s after 10-22 min, 10.5 s after 26 min (3kqf, 2591 s: the card's
+  // side, gpu 8.7 s, no program built) - while short gaps (< 7 min) cost nothing. So while no capture runs (over land, above the ceiling) the
+  // reflection's own target gets a tiny draw once KEEP.after s have passed since its last use, at a quiet frame (the last quietN frames all under
+  // quietMs): the scene as the capture walks it (the water, the capture's skips, the caller's hides hidden; MIR.capturing on, the capture's own
+  // programs), through the main camera, into ONE pixel of the target (its scissor) - the same resources touched, nothing rasterised to speak of.
+  // Never on 'off', never before a first capture (no target), never in the capture's own frame.
+  const KEEP = { on: !(typeof location !== 'undefined' && /[?&]mirkeep=0(&|$)/.test(location.search)), after: 300, quietMs: 40, quietN: 8, n: 0, ms: 0, msMax: 0, at: 0, capT: 0, tPrev: 0, dts: [] };
   function mirrorRender(THREE, renderer, scene, camera, under, opts) {
+    const r = mirrorCapture(THREE, renderer, scene, camera, under, opts);
+    if (!r) mirrorKeep(renderer, scene, camera, opts);
+    return r;
+  }
+  function mirrorKeep(renderer, scene, camera, opts) {
+    const now = performance.now(); if (KEEP.tPrev) { KEEP.dts.push(now - KEEP.tPrev); if (KEEP.dts.length > KEEP.quietN) KEEP.dts.shift(); } KEEP.tPrev = now;
+    if (!KEEP.on || MIR.mode === 'off' || !MIR.rt || MIR.capturing || now - Math.max(KEEP.capT, KEEP.at) < KEEP.after * 1000) return false;
+    if (KEEP.dts.length < KEEP.quietN || KEEP.dts.some(d => d > KEEP.quietMs)) return false;
+    const rt = MIR.rt, prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate, sc0 = rt.scissorTest, hidden = [];
+    for (const m of (opts && opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
+    for (const o of (opts && opts.hide || [])) if (o && o.visible) { o.visible = false; hidden.push(o); }
+    if (mat && mat.visible !== false) { mat.visible = false; hidden.push(mat); }   // (the water never draws into the target it reads)
+    for (const o of MIR.skip) if (o && o.visible) { o.visible = false; hidden.push(o); }
+    rt.scissor.set(0, 0, 1, 1); rt.scissorTest = true; renderer.shadowMap.autoUpdate = false; renderer.autoClear = false; MIR.capturing = true;
+    try { renderer.setRenderTarget(rt); renderer.render(scene, camera); }
+    finally { MIR.capturing = false; rt.scissorTest = sc0; for (const o of hidden) o.visible = true; renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm; }
+    KEEP.at = performance.now(); KEEP.n++; KEEP.ms = +(KEEP.at - now).toFixed(2); KEEP.msMax = Math.max(KEEP.msMax, KEEP.ms); KEEP.dts.length = 0;
+    return true;
+  }
+  function mirrorCapture(THREE, renderer, scene, camera, under, opts) {
     opts = opts || {};
     if (U) { U.uWSky.value.x = MIR.skyK;   // (G2839: the probe's lobe and level under the mirror's weight; skyGain 0 = 1 / the scene's
       U.uWSky.value.y = MIR.skyGain > 0 ? MIR.skyGain : PROTO.ring && MIR.mode === 'auto' && !MIR.ringSky ? 1 / Math.max(0.05, (scene && scene.environmentIntensity) || 1) : 1; }   // intensity under a sky-less ring, 1 elsewhere)
@@ -1695,7 +1723,7 @@ const WATER = (() => {
     }
     MIR.capturing = true;
     try { renderer.render(scene, mc); } finally { MIR.capturing = false; for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
-    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0;
+    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0; KEEP.capT = performance.now();
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
     for (const m of hidden) m.visible = true;
@@ -2295,7 +2323,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, mirrorKeep: KEEP, mirrorKeepStep: mirrorKeep, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
