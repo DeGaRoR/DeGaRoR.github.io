@@ -1,4 +1,4 @@
-reds-ws189-2: line 3/4 in 03:52:30
+reds-ws189-2: line 4/4 in 04:11:52
 reds-ws189-2 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
@@ -23,10 +23,10 @@ L03 TAXICLEAR        4x FAIL (9) / FAIL (1) / FAIL (1) / PASS
 L03 AFB0220          PASS
 L03 SIMWORKER        PASS
 L03 TREECRASH        3x PASS / FAIL / FAIL
-L04 DMGSETTLE        not run yet
-L04 DMGWALL          not run yet
-L04 HITBOX           not run yet
-L04 PARKED           not run yet
+L04 DMGSETTLE        FAIL
+L04 DMGWALL          FAIL
+L04 HITBOX           PASS
+L04 PARKED           PASS
 
 == L03.log: ===== LINE 3/4 2026-12-21T02:28:11Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGNOSE,DMGCLUSTERS,DMGDAMP,DMGMEMBERS,DMGFABRIC,DMGWRECK,DMGINS -> ===== EXIT 1 2026-12-21T03:52:30Z
   DMGTYRE FAIL rows, word for word:
@@ -73,5 +73,13 @@ L04 PARKED           not run yet
         FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
         FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
         FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+== L04.log: ===== LINE 4/4 2026-12-21T03:52:33Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE,DMGWALL,HITBOX,PARKED -> ===== EXIT 1 2026-12-21T04:11:51Z
+  DMGSETTLE FAIL rows, word for word:
+        FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+        FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+        FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  DMGWALL FAIL rows, word for word:
+        FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+        FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 
-counts so far: PASS 11 / FAIL 8 / NO VERDICT 0
+counts so far: PASS 13 / FAIL 10 / NO VERDICT 0
