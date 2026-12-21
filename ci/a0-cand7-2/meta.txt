@@ -15,3 +15,5 @@ end 2026-12-21T15:49:57Z rc=0
 
 [build]
 HEAD: git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (job ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e) MATCH; run_gates_long exit 0; no build (built ref).
+HEAD HEAD: git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (job ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e) MATCH; run_gates_long exit 0; no build (built ref).
+a0-cand7-2 DONE 2026-12-21T15:50:21Z

@@ -1,3 +1,4 @@
+a0-cand7-2 DONE 2026-12-21T15:50Z: 28eb53644 CLOUDSOFT PASS 1348.1 s; RAN (both pages loaded index.html, PAGE_RIG ok x2, SwiftShader); no FAIL row
 job a0-cand7-2 @ 28eb53644d1633992c9a4fd50a2f758dd4221a6e — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
