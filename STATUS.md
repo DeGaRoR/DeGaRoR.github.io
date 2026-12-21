@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T15:35:43Z
-RUNNING: none (idle; queue empty)
+2026-12-21T17:39:41Z
+RUNNING: points36-on-1 since 17:39Z (setup)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
