@@ -1225,7 +1225,7 @@ function make(THREE, scene, world, rec0, opts) {
               if (R.pav) R.pav[t] = Math.min(255, Math.max(0, Math.floor((Y0[f] - Y[f]) / pS * 255))); }
           });
           const mesh = new THREE.Mesh(new THREE.BufferGeometry(), matOwn(B.k)), t = C * n * n * 2 + nE * n * 2;
-          mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = -0.3; mesh.matrixAutoUpdate = false;
+          mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER; mesh.matrixAutoUpdate = false;   // PATCH-FIRST, as the levels below
           lod.addLevel(mesh, d); lod.userData.near = { rec: R, mesh, g: null, far: null, d: 0, tris: t };
           tris0 += t; trisAll += t;
           continue;
