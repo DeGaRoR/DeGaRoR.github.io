@@ -1,4 +1,4 @@
-job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -326,6 +326,45 @@ the gates' own lines:
    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
+== b4: git rev-parse HEAD; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=MUDFLY,NACLAG,NAMES,NEWPLANE,OPENORDER,PERFBENCH,PETRELTRIM,PHONEFX,PHONETRIP,PHYSPAGES,PILLAR,PILOT,PILOTCANFLY,PILOTS,PLAN,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR; echo "run_gates exit $?" | start 2026-12-21T18:56:47Z | end 2026-12-21T19:33:56Z rc=0
+the gates' own lines:
+   GATE PILOT: PASS
+   GATE PILOT: PASS
+   GATE PILOT: PASS
+   GATE PILOTCANFLY: PASS
+   GATE PLAN: PASS
+   GATE PROFILE: PASS
+   GATE PHONEFX: PASS
+   GATE PHONETRIP: PASS
+   GATE PLANELISTS: PASS
+   GATE PILLAR: PASS
+   GATE NACLAG: PASS
+   GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+   GATE PROPCLEAR: PASS
+   GATE OPENORDER: FAIL (1)
+   GATE OPENORDER: FAIL (2)
+   GATE NEWPLANE: PASS
+   GATE MUDFLY: PASS
+   GATE PETRELTRIM: PASS
+   GATE PLANEFICHE: PASS
+   GATE PHYSPAGES: PASS
+   GATE POD: PASS
+   GATE PERFBENCH: PASS
+   GATE NAMES: PASS
+   GATE PRICE: PASS
+   GATE PROCURE: PASS
+   GATE PILOTS: PASS
+     FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+     FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+     FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+   FAIL 1 the game menu's row "Benchmark"
+     FAIL 1 the resume disarms first (a reload in the run starts nothing)
+     FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+     FAIL 2 until.stoppedAt: STOPPED on that strip
+     FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+     FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+     FAIL 6 cold AND warm: a second launch with the cache kept
+
 ==== b1 ====
 ALTIPORT       FAIL   (shards: FAIL / FAIL / FAIL / PASS; (exit code 1); (exit code 1); (exit code 1))
 CESSNAVREF     PASS   (shards: PASS / PASS)
@@ -500,6 +539,39 @@ FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 k
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 GATE JOINPARITY: 3 FAIL
+
+==== b4 ====
+PILOT          PASS   (shards: PASS / PASS / PASS)
+PILOTCANFLY    PASS
+PLAN           PASS
+PROFILE        PASS
+PHONEFX        PASS
+PHONETRIP      PASS
+PLANELISTS     PASS
+PILLAR         PASS
+NACLAG         PASS
+PROPCLEAR      PASS
+OPENORDER      FAIL   (shards: NO VERDICT / NO VERDICT / FAIL / FAIL; (exit code null); (exit code null); (exit code 1); (exit code 1))
+NEWPLANE       PASS
+MUDFLY         PASS
+PETRELTRIM     PASS
+PLANEFICHE     PASS
+PHYSPAGES      PASS
+POD            PASS
+PERFBENCH      PASS
+NAMES          PASS
+PRICE          PASS
+PROCURE        PASS
+PILOTS         PASS
+
+counts: PASS 21, FAIL 1, NO VERDICT 0, SKIP 0, total 22
+
+---- OPENORDER (FAIL): every line with FAIL, word for word ----
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+GATE OPENORDER: FAIL (1)
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+GATE OPENORDER: FAIL (2)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
