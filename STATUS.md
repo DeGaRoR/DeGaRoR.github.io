@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T07:04:49Z
-RUNNING: reds-tyre-hunt-1 since 06:33Z (the hunt; taxi-turn bisect over at #15: only skipped commits left, 9 candidates between 5c0a14c15 (good) and a69f31fda (bad) on 12-13 Oct, 8 of them NO VERDICT from a check crash; now bisecting the Cub crosswind rows)
+2026-12-21T07:25:24Z
+RUNNING: none (idle; queue empty)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
@@ -17,3 +17,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-snap-1 DONE pilot-snap-1: PASS 24 / FAIL 3 / NO VERDICT 1 (1 of them ARCH: not a gate id, not run); red gates 3, their rows NOT word for word on th -> claude/ci-results-pilot-snap-1
 - cut2-realband-1 DONE cut2-realband-1: PASS 1 / FAIL 0 / NO VERDICT 0 -> claude/ci-results-cut2-realband-1
 - points36-3 DONE points36-3: branch PASS 7 / FAIL 3 / NO VERDICT 0 of 10; red on the branch: CONTACT,MICRO,FRAMECOST -> claude/ci-results-points36-3
+- reds-tyre-hunt-1 DONE: 31 tries (3 PASS / 8 FAIL / 20 NO VERDICT, check crash), no single first bad commit: taxi turn 9 candidates (12-13 Oct), Cub roll-out 13 (G2640, 11-13 Oct) -> claude/ci-results-reds-tyre-hunt-1
