@@ -3015,7 +3015,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   const hV = finTopY - yV0;                                    // the truss's own height
   FIN = N(t.vX + rakeV * hV, finTopY, 0, 'FIN');
   const vTap = t.vTaper == null ? 1 : t.vTaper;
-  const vc = t.Sv / hV;                                        // the mean chord over the truss
+  // FIN-KEEL (21 Dec): the keel tab (tail.keel) flies under the post, where it is drawn; the truss carries the rest
+  // (no keel: Ak 0, the same number as ever)
+  const Ak = t.keel ? t.keel.S : 0;
+  const vc = (t.Sv - Ak) / hV;                                 // the mean chord over the truss
   const cRootV = 2 * vc / (1 + vTap), cTipV = vTap * cRootV;
   const chordV = u => cRootV + (cTipV - cRootV) * u;
   const xFV = u => t.vX + rakeV * hV * u + (sparF - 0.5) * chordV(u);
@@ -3110,8 +3113,19 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G327: the fin as one cluster with the post and the last ring it stands on
   finCluster('FIN', [...VF, ...VR, ...VX, ...VX2, FIN], [TPT, TPB, last.TL, last.TR],
              hV, chordV(0), MB, { front: VF[0], rear: VR[0], tip: FIN });
+  // FIN-KEEL: the tab's quarter-chord point (x aft of the root's mid-chord, under the post's top) as non-negative
+  // weights on three nodes that stand there already - the post's top and bottom and the fin's rear root (no new node:
+  // a light one would set the integrator's step, G457); outside their triangle, its nearest point. Its skin as the
+  // fin's bays bill theirs
+  let keelT = null;
+  if (Ak > 0) {
+    const tx = t.vX + t.keel.dx, ty = lastST.yt - Math.min(lastST.yt - lastST.yb, t.keel.dy);
+    keelT = { S: Ak, c: t.keel.c, w: genBaryW([TPT, TPB, VR[0]].map(i => nodes[i].p), tx, ty).map((w, k) => [[TPT, TPB, VR[0]][k], w]) };
+    cover(1.9 * Ak, [TPT, TPB, VR[0]]);
+  }
   TAIL = { HF, HR, HB, VF, VR, VX, VX2, zsH, semiH, zRootH, chordH, hV, chordV, nV,
            fins: [{ VF, VR, VX, VX2, FIN, side: 1, hV, chordV, nV, uV }],   // G268: one fin here, two on a twin boom (FIN-MOUNT: its rows' heights)
+           keel: keelT,                                                    // FIN-KEEL
            sparFront: sparF, rearH: 1 - CT, rearV: 1 - CR };
   }
 
@@ -5130,4 +5144,32 @@ function genFrame(S) {
   // what a re-fed resolved spec rebuilds from (above; buildGen keeps it)
   out.frameKeep = { gx, tr, kScale, gross: cg[3], gauge: DG.gauge, W0: DG.W0 };
   return out;
+}
+
+// FIN-KEEL (21 Dec): non-negative weights on three points (x, y of each; z ignored, all on the centreline) that put
+// their weighted sum at (tx, ty) - its barycentric coordinates in the triangle, or those of the triangle's nearest
+// point when (tx, ty) falls outside it. A degenerate triangle hangs the whole weight on the nearest point.
+function genBaryW(P3, tx, ty) {
+  const [a, b, c] = P3, v0x = b[0] - a[0], v0y = b[1] - a[1], v1x = c[0] - a[0], v1y = c[1] - a[1];
+  const den = v0x * v1y - v1x * v0y;
+  const near = () => {
+    const d = P3.map(p => Math.hypot(p[0] - tx, p[1] - ty)), k = d.indexOf(Math.min(...d));
+    return [0, 1, 2].map(i => (i === k ? 1 : 0));
+  };
+  if (!(Math.abs(den) > 1e-9)) return near();
+  const bary = (x, y) => {
+    const px = x - a[0], py = y - a[1], u = (px * v1y - v1x * py) / den, v = (v0x * py - px * v0y) / den;
+    return [1 - u - v, u, v];
+  };
+  const w = bary(tx, ty);
+  if (w.every(x => x >= -1e-12)) return w.map(x => Math.max(0, x));
+  // outside: the nearest point on the three edges
+  let best = null, bd = Infinity;
+  for (const [p, q] of [[a, b], [b, c], [c, a]]) {
+    const ex = q[0] - p[0], ey = q[1] - p[1], L = ex * ex + ey * ey;
+    const s = L > 0 ? Math.max(0, Math.min(1, ((tx - p[0]) * ex + (ty - p[1]) * ey) / L)) : 0;
+    const x = p[0] + s * ex, y = p[1] + s * ey, d = Math.hypot(x - tx, y - ty);
+    if (d < bd) { bd = d; best = [x, y]; }
+  }
+  return bary(best[0], best[1]).map(x => Math.max(0, x));
 }

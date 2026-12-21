@@ -1063,6 +1063,7 @@ function cageJoinSpec(P, M, T) {
   if (typeof M.vSweep === 'number' && isFinite(M.vSweep)) tl.vSweep = M.vSweep;   // G2640: the measured rake
   if (typeof M.stabH === 'number' && isFinite(M.stabH)) tl.stabH = M.stabH;
   if (typeof M.vRootDrop === 'number' && isFinite(M.vRootDrop)) tl.vRootDrop = M.vRootDrop;   // G2640: the KEEL row
+  tl.keel = M.keel || null;   // FIN-KEEL: the keel tab where it is drawn (null: the merge takes a stale one off)
   // THE AREAS (TAIL CHANTIER 2 P1): the sheets' own, by assignment like the
   // rows above — resolveSpec's volume rule is `put` and stands down (G115).
   // Sh gross, Sv dorsal-free, Svt a V's panels; the dorsal measured apart.
@@ -2391,6 +2392,20 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
                   M.vX = ma - rake * (0.30 * (finTop - M.tailTop) + M.vRootDrop);
                   M.vSweep = Math.atan(rake) * 180 / Math.PI;
                 }
+              }
+              // FIN-KEEL (21 Dec, the user: "apply the tail fix straight away, confirm OK on jodel, cub cessna"): THE
+              // KEEL TAB FLIES WHERE IT IS DRAWN. Sv counts it (areaTail, ruling (l)) but the frame spread all of Sv
+              // over the proper fin's truss, ABOVE the post, where the tab hangs UNDER it (aft of the post, down the
+              // tail's depth). The layer measures the tab (finMeasure keel: centroid and extent, x FS = the cage's
+              // own frame); here it is said in the fin's terms: S its area, dy its quarter-chord point under the
+              // post's top, dx that point aft of the truss root's mid-chord (vX), c its chord. Sv stays as it is
+              // (Vv, the design checks, the masses do not move); the frame flies Sv - S on the truss and S here
+              if (finM && finM.keel && finM.areaKeel > 0 && M.vX > 0 && !TBj) {
+                const K = finM.keel, cK = Math.max(0, K.z1 - K.z0);
+                const xK = zFw - (K.z1 - 0.25 * cK), yK = K.yc - yD;
+                M.keel = { S: Math.round(finM.areaKeel * 1e5) / 1e5,
+                           dy: Math.round(Math.max(0, Math.min(M.tailTop - M.tailBot, M.tailTop - yK)) * 1e4) / 1e4,
+                           dx: Math.round((xK - M.vX) * 1e4) / 1e4, c: Math.round(cK * 1e4) / 1e4 };
               }
             }
             if (typeof M.stabY === 'number' && finTop > tailYm + 0.1)

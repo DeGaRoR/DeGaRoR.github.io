@@ -481,6 +481,10 @@ function genStrips(S, fr) {
           wash: tailWash * R.finWash });
       }
     }
+    // FIN-KEEL (21 Dec): the keel tab's strip, where it is drawn - under the post, its own area and chord; a fin strip
+    // (the body's side axis as its normal, the rudder swings it: the cutter files the tab with the rudder)
+    if (T.keel) strips.push({ kind: 'fin', part: 'keel', side: 1, t: 0.5, chord: T.keel.c, area: T.keel.S,
+      w: T.keel.w.filter(x => x[1] > 0), wash: tailWash * R.finWash });
     return strips;
   }
   for (const [H, side] of [[P.HTL, -1], [P.HTR, 1]]) {

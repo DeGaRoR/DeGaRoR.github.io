@@ -6830,6 +6830,14 @@ function clampSpec(spec) {
   S.tail.stabH = genClamp(S.tail.stabH == null ? 0 : S.tail.stabH, -0.5, 1);
   S.tail.vSweep = genFieldClamp('tail.vSweep', S.tail.vSweep);
   S.tail.vRootDrop = genClamp(S.tail.vRootDrop == null ? 0 : S.tail.vRootDrop, 0, 1.0);   // G2640
+  // FIN-KEEL (21 Dec): the keel tab's area flown where it is drawn, under the post (the join's tail.keel: S m2 of Sv,
+  // dy m its quarter chord under the post's top, dx m aft of the fin root's mid-chord, c m its chord). Absent or not a
+  // number: deleted - the whole of Sv flies on the fin's truss, as every build before it
+  { const K = S.tail.keel;
+    if (K && typeof K === 'object' && [K.S, K.dy, K.dx, K.c].every(v => v != null && isFinite(+v)) && +K.S > 0 && S.tail.Sv > 0)
+      S.tail.keel = { S: genClamp(+K.S, 0, 0.5 * S.tail.Sv), dy: genClamp(+K.dy, 0, 2), dx: genClamp(+K.dx, -2, 3),
+                      c: genClamp(+K.c, 0.02, 3) };
+    else delete S.tail.keel; }
   const dr = S.tail.dorsal || (S.tail.dorsal = {});
   dr.height = genClamp(dr.height == null ? 0.16 : dr.height, 0, 0.90);
   dr.width  = genClamp(dr.width  == null ? 0.55 : dr.width,  0.15, 1.60);
