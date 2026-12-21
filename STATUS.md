@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-21T05:55:54Z
+2026-12-21T05:56:50Z
 RUNNING: points36-3 since 05:55Z (branch since 05:55Z)
-QUEUE PLACES: 1 points36-3 (* World, "after your current places, no hurry": branch 242bf105d [build] 10 gates --jobs=1, master 6167a7873 [build] 5 gates, then FRAMECOST with PAVMEM_Q=pav36=1; ahead of the hunt only because the hunt asked to be lowest) / 2 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+QUEUE PLACES: 1 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
