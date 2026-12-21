@@ -729,6 +729,24 @@ const engRow = r => {
   return ['eng_' + k, label, m3, a, b];
 };
 const BENCH_SUBS = [];
+// ONE ID A ROW (A0, 21 Dec: two elements with one id let getElementById, a save or a gate read the hidden copy - the
+// electric motor's "reduction ratio" stood under the piston's gearbox ratio as p_eng_gearRatio). A key drawn in more
+// than one engine family's group (rpm, liquid, gearbox, cables, plumbing, tune, build) carries its group's family
+// (opts.fam): the page gives the element id to the copy of the family flown (_cage_ui.js rowIds), and a copy in a group
+// of every family (the mount's plumbing) stands down where a family's own copy shows - one row on screen, one id.
+const FAM_OF = new Map();
+const famOfShow = show => {
+  if (!FAM_OF.has(show)) FAM_OF.set(show, show === EP.isElec ? (P => archOf(P) === 'electric')
+    : show === EP.isTurbine ? (P => archOf(P) === 'turbine')
+    : show === EP.isPiston ? (P => archOf(P) !== 'electric' && archOf(P) !== 'turbine') : null);
+  return FAM_OF.get(show);
+};
+const DUP_SHOWS = {};
+for (const [gn, rows, show] of EP.GROUPS) {
+  if (gn === 'polycount') continue;
+  for (const r of rows) if (!SKIP.has(r[0]) && r[0] !== 'arch') (DUP_SHOWS[r[0]] = DUP_SHOWS[r[0]] || []).push(show);
+}
+for (const k of Object.keys(DUP_SHOWS)) if (DUP_SHOWS[k].length < 2) delete DUP_SHOWS[k];
 for (const g of EP.GROUPS) {
   const [name, rows, show] = g;
   if (name === 'polycount') continue;      // engDetail + screws live in
@@ -774,6 +792,17 @@ for (const g of EP.GROUPS) {
     else if (INSTALL_KEYS.has(k)) { if (own) it.push({ when: own }); continue; }
     it.push(own ? { when: P => own(P) && isCustomEng(P) }
                 : { when: isCustomEng });
+  }
+  for (const it of items) {                       // (ONE ID A ROW, above)
+    const S = DUP_SHOWS[it[0].slice(4)];
+    if (!S) continue;
+    const mine = famOfShow(show), others = S.filter(s => s !== show).map(famOfShow).filter(Boolean);
+    const fam = mine || (P => !others.some(f => f(P)));
+    let o = null;
+    for (const x of it.slice(5)) if (x && typeof x === 'object' && !Array.isArray(x)) o = x;
+    if (!o) { o = {}; it.push(o); }
+    o.fam = fam;
+    if (!mine) { const w = o.when; o.when = w ? (P => w(P) && fam(P)) : fam; }
   }
   BENCH_SUBS.push([name === 'engine' ? 'engine geometry' : name,
                    items, { when }]);

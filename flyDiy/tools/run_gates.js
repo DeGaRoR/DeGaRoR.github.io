@@ -981,6 +981,7 @@ const GATES = [
   // (untouched preset = the certified row; deviated = modified/custom)
   { id: 'ENGINE', file: '_engcustom_check.js', tier: 'core' },
   { id: 'ENGID', file: '_engid_check.js', tier: 'core' },
+  { id: 'ENGROWIDS', file: '_engrowids_check.js', argv: ['--selftest'], tier: 'full', timeout: 900_000, wall: 120 },   // ONE ID A ROW (A0, 21 Dec): no id twice in the garage page; a key drawn in two engine families' groups gives its id to the family flown
   // ENGINE-DIALS (9 Nov): every registry engine a point on the custom engine's dials, to the bit; every official
   // propeller on the cowl page's rows; a custom engine inherits nothing from its fallback key
   { id: 'ENGINEDIALS', file: '_enginedials_check.js', tier: 'core', wall: 3 },
