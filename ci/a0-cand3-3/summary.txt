@@ -10,6 +10,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L4 exit 0 (03:07:38)
 ##### L5 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LAWN,FLOATS,HOUSE (03:07:40)
 ##### L5 exit 0 (03:08:36)
+##### L6 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CITYHOST,NEWPLANE,MAPBAKE,SCENERYED,SPECFIX (03:08:39)
+##### L6 exit 1 (03:10:22)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -30,11 +32,11 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   LAWN             | PASS
   FLOATS           | PASS
   HOUSE            | PASS
-  CITYHOST         | -
-  NEWPLANE         | -
-  MAPBAKE          | -
-  SCENERYED        | -
-  SPECFIX          | -
+  CITYHOST         | PASS
+  NEWPLANE         | PASS
+  MAPBAKE          | PASS
+  SCENERYED        | FAIL (1)
+  SPECFIX          | PASS
   BIPLANE          | -
   COVERGROW        | -
   CANDIDATES       | -
@@ -55,5 +57,7 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   DMGDETERMINISM   | -
 
 == every FAIL row, word for word:
+--- SCENERYED: FAIL (1)
+    ! 20b ...and with Metlakatla put back under 2500 ms (2655 ms, 442 plots; 3.95 s before G3081 on the flight world)
 
 OOM kills since the container restart: 0
