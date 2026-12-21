@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 22:16Z
+# WORKER-2 status, 2026-12-21 22:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -582,11 +582,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws395-keep-2 dropped (not run; replaced by ws395-keep-3, World water); ws395-keep-3 queued after rg-rockhit-4: WATER on e0fcc8b54, rows 'WS-395 (B)'
 - pl-bootbar-g1 (Perf Lead, WS-452) queued after ws395-keep-3, on d26b35659
 - ws395-keep-2 and ws395-keep-3 CANCELLED by World water before they ran (GATE WATER green on the box); pl-bootbar-g1 now right after rg-rockhit-4
+- pl-lite-g1 (Perf Lead, WS-451) queued after pl-bootbar-g1, on 6bef97137
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | q_248b_reds-beta-1.sh |  |
+| 1 | pl-bootbar-g1 |  |
+| 2 | q_248b_reds-beta-1.sh |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
