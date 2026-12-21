@@ -18136,11 +18136,38 @@
     t.rungs = rungStandIns();
     t.rungLinks = t.rungs ? craftInWorld(() => { worldSettle(); return rungPrelink(t.rungs); }) : null;
   }
+  // PILOT-SNAP 2 (A0, 21 Dec 2026, for the user's "the pilot missing in most of my flights"): A ROLL-OUT WHILE THE CREW'S BODY
+  // IS STILL ON THE WIRE (CAGE_CREW_PENDING: a character loading, or its rebuild armed) WAITS FOR IT before the snapshot, so
+  // that flight has its pilot too - never silently (the loading line says "seating the pilot") and never for long: at
+  // CREW_SEAT_CAP_MS it goes as it is (that flight without the body; the next roll-out's key takes it, PILOT-SNAP).
+  // null when nothing is pending (the step runs as before, in the same task); else a promise of { waited, timedOut }
+  const CREW_SEAT_CAP_MS = 3000;
+  function crewSeatWait(pending, phase, capMs) {
+    if (!pending()) return null;
+    const t0 = Date.now();
+    return new Promise(res => {
+      const tick = () => {
+        const ms = Date.now() - t0;
+        if (!pending()) { res({ waited: ms, timedOut: false }); return; }
+        if (ms >= capMs) { res({ waited: ms, timedOut: true }); return; }
+        try { phase(Math.min(0.9, ms / capMs)); } catch (e) {}
+        setTimeout(tick, 50);
+      };
+      try { phase(0); } catch (e) {}
+      setTimeout(tick, 50);
+    });
+  }
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
     { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),
-      fn: () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build') },
+      // PILOT-SNAP 2 (A0 21 Dec, for the user): a body still on the wire is waited for, 3 s at most, the line saying so
+      fn: () => {
+        const go = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
+        const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING(),
+          f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
+        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return go(); }) : go();
+      } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
     // stats | null (null: the live shader flies); the spec is the one that WILL fly (the snapshot's). Between the snapshot

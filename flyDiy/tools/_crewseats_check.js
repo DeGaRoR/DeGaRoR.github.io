@@ -128,6 +128,32 @@ function sourceRows() {
   const sk = app.slice(app.indexOf('  const snapKey = k => {'), app.indexOf('\n  };\n', app.indexOf('  const snapKey = k => {')));
   row('7h', sk.length > 30 && /window\.CAGE_CREW\.bodies/.test(sk) && /return k \+ job \+ bodies;/.test(sk) && /DBG\.bodies = occs\.map\(o => o\.fig\.name \+ ':' \+ \(o\.char \? o\.char\.key : '-'\)\)/.test(crew),
       'PILOT-SNAP: the snapshot\'s key carries the crew\'s bodies (CAGE_CREW.bodies, each figure and the body it wears)');
+  // PILOT-SNAP 2: the roll-out's snapshot step waits for a pending crew (3 s at most) before the snapshot, the line saying so
+  const st = app.slice(app.indexOf("    { id: 'snapshot', part: 'craft'"), app.indexOf("    { id: 'bake', part: 'craft'"));
+  row('7i', /crewSeatWait\(\(\) => typeof window\.CAGE_CREW_PENDING === 'function' && !!window\.CAGE_CREW_PENDING\(\)/.test(st) &&
+            /'seating the pilot\\u2026'/.test(st) && /CREW_SEAT_CAP_MS\)/.test(st) && /return w \? w\.then\(r => \{[^}]*return go\(\); \}\) : go\(\);/.test(st) &&
+            /const CREW_SEAT_CAP_MS = 3000;/.test(app),
+      'PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots');
+  return rows;
+}
+
+// PILOT-SNAP 2: app.js's own crewSeatWait, run on clocks: a crew that lands in 0.4 s is waited for, one that never lands goes at
+// the cap, a crew not pending is no wait at all
+async function waitRows(appSrc) {
+  const rows = [];
+  const row = (id, ok, what, detail) => rows.push({ id, ok: !!ok, what, detail: detail || '' });
+  const i = appSrc.indexOf('  function crewSeatWait('), j = appSrc.indexOf('\n  }\n', i);
+  let W = null;
+  try { W = new Function(appSrc.slice(i, j + 4) + '\nreturn crewSeatWait;')(); } catch (e) { W = null; }
+  if (!W) { row('9', false, 'app.js\'s crewSeatWait read and run'); return rows; }
+  const run = async (landMs, cap) => { const t0 = Date.now(), ph = []; const w = W(() => landMs < 0 || Date.now() - t0 < landMs, f => ph.push(f), cap);
+    const r = w ? await w : null; return { r, ph: ph.length, ms: Date.now() - t0 }; };
+  const a = await run(400, 3000);
+  row('9a', a.r && !a.r.timedOut && a.ms >= 380 && a.ms < 1500 && a.ph >= 2, 'a body that lands in 0.4 s: the copy waits for it (the line spoken while it waits), not to the cap', JSON.stringify(a));
+  const b = await run(-1, 3000);
+  row('9b', b.r && b.r.timedOut && b.ms >= 2950 && b.ms < 4500, 'a body that never lands: the copy goes at the 3 s cap, no hang', JSON.stringify(b));
+  const c = await run(0, 3000);
+  row('9c', c.r === null && c.ph === 0, 'nothing pending: no wait, no line (the step runs as before, in the same task)', JSON.stringify(c));
   return rows;
 }
 
@@ -151,7 +177,10 @@ for (const k of Object.keys(CASES)) {
 const bad = Object.keys(R).filter(k => !R[k].probe || R[k].probe.err);
 let rows = bad.length ? [{ id: '0', ok: false, what: 'every case loaded and probed', detail: bad.join(',') }] : verdicts(R);
 rows = rows.concat(sourceRows());
-let fails = print(rows);
+let fails = 0;
+(async () => {
+rows = rows.concat(await waitRows(fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8')));
+fails = print(rows);
 console.log('  (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
 
 if (process.argv.includes('--selftest') && !bad.length) {
@@ -174,5 +203,19 @@ if (process.argv.includes('--selftest') && !bad.length) {
   doctor('a job\'s passenger missing from the payload', '5a', D => { D.P.probe.snap.people = D.P.probe.snap.people.filter(r => r.idx !== 3); });
   doctor('the build\'s co-pilot still flown under a crates job', '3b', D => { D.E.probe.names.push('edCrew2'); D.E.probe.live.push({ idx: 2, role: 'cop', job: false, dressed: true, inScene: true }); });
 }
+if (process.argv.includes('--selftest')) {
+  // PILOT-SNAP 2: app.js's wait doctored - each must turn its row red
+  const src0 = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8');
+  const plant = async (what, id, from, to) => {
+    if (src0.split(from).length !== 2) { fails++; console.log('  FAIL ' + what + ': its text not found'); return; }
+    const r = (await waitRows(src0.replace(from, () => to))).find(x => x.id === id);
+    const caught = r && !r.ok; if (!caught) fails++;
+    console.log('  ' + (caught ? 'ok  ' : 'FAIL') + ' ' + what + ' -> row ' + id + (caught ? ' red' : ' stayed green'));
+  };
+  await plant('the wait that does not wait for a pending body', '9a', "        if (!pending()) { res({ waited: ms, timedOut: false }); return; }", "        { res({ waited: ms, timedOut: false }); return; }");
+  await plant('the cap read three times too long', '9b', "if (ms >= capMs) {", "if (ms >= capMs * 3) {");
+  await plant('a wait (and a line) when nothing is pending', '9c', "    if (!pending()) return null;\n", "");
+}
 console.log('GATE CREWSEATS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
+})();
