@@ -173,4 +173,4 @@ WEARTAB PASS
 WHEELSIZE PASS
 WINGFLEX FAIL (GATE WINGFLEX: FAIL (1))
     FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
-WINGSTRUCT PENDING (not run yet)
+WINGSTRUCT PASS
