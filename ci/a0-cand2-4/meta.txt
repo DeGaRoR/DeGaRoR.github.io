@@ -7,3 +7,6 @@ start: 2026-12-20T18:03:38Z
 light lane closed for the whole job; nothing beside it
 red gates = a gate whose final verdict is FAIL (a NO VERDICT is neither PASS nor FAIL); they run once more on the base 6167a787396a760ac732577eb109f9374f5ebe45 at the end
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-20T18:03:38Z)
+base: HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (right); built as it is, no build
+base: run_gates_long.js made there (never committed)
+base: red gates FLIGHTQ,DMGTYRE,WINCH,PHONETAP,JOINPARITY,COVERBLOCKS,TAKEOFF,WINGFLEX,TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH,ARCHETYPES; with --jobs=2: FLIGHTQ,DMGTYRE,WINCH,COVERBLOCKS,TAKEOFF,WINGFLEX,TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH,ARCHETYPES; alone (--jobs=1, as the list ran them): PHONETAP,JOINPARITY
