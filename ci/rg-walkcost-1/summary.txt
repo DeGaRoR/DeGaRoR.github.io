@@ -1,0 +1,28 @@
+rg-walkcost-1 (World rocks and ground, TREE-ROWS probe, no gates): on 3dcfd4d58 (claude/tree-rows-probe3), built here (uncommitted, not pushed); in progress.
+
+HEADCHECK git rev-parse HEAD = 3dcfd4d58fa5de377cccb0aa6c3cc3c1b923db60 = the job's ref 3dcfd4d58fa5de377cccb0aa6c3cc3c1b923db60
+=== build exit=0
+LINE 01/2 start 19:31:21, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js laptop
+LINE 01 exit 0, 224 s | 40 COST lines, 1 STRIDEMAX
+
+CPU (lscpu Model name): Intel(R) Xeon(R) Processor @ 2.30GHz; nproc 4
+
+## laptop (L01.log, the output whole)
+SPIKES (one point, worst 6): 8.62 ms near 0,0 base at 60,90 | 0.07 ms near 0,-1 base at 40,94 | 0.04 ms near -3,-1 base at 15,159 | 0.03 ms near -1,-1 base at 0,30 | 0.02 ms near -1,0 base at 72,128 | 0.01 ms near -2,-1 fill at 87,159
+SUSTAINED c (ms a point, strides of 4+ points, 16884): 50th 0.0023, 90th 0.0071, 99th 0.0643, worst 5.4176
+STRIDEMAX (laptop, this CPU, strideMs 0.75): floor((2 - 0.75) / worst) = 0; by the 99th: 19
+the 5 COST lines with the biggest sustained worst (of 40):
+  COST near -1,0 base: reads 485, total 460.9 ms, worst one-point stride 0.02 ms (72,128), sustained (4+ points) c 50th 0.0018 / 99th 0.1820 / worst 5.4176 ms a point (over 64)
+  COST near 0,-1 base: reads 546, total 422.5 ms, worst one-point stride 0.07 ms (40,94), sustained (4+ points) c 50th 0.0032 / 99th 0.6499 / worst 3.2732 ms a point (over 4)
+  COST near -1,-1 base: reads 497, total 152.6 ms, worst one-point stride 0.03 ms (0,30), sustained (4+ points) c 50th 0.0016 / 99th 0.1599 / worst 1.3411 ms a point (over 8)
+  COST near 0,0 base: reads 512, total 243.8 ms, worst one-point stride 8.62 ms (60,90), sustained (4+ points) c 50th 0.0023 / 99th 0.3105 / worst 0.6297 ms a point (over 17)
+  COST near -2,-1 base: reads 511, total 202.3 ms, worst one-point stride 0.01 ms (41,5), sustained (4+ points) c 50th 0.0027 / 99th 0.3597 / worst 0.5411 ms a point (over 37)
+the 5 COST lines with the biggest worst one-point stride:
+  COST near 0,0 base: reads 512, total 243.8 ms, worst one-point stride 8.62 ms (60,90), sustained (4+ points) c 50th 0.0023 / 99th 0.3105 / worst 0.6297 ms a point (over 17)
+  COST near 0,-1 base: reads 546, total 422.5 ms, worst one-point stride 0.07 ms (40,94), sustained (4+ points) c 50th 0.0032 / 99th 0.6499 / worst 3.2732 ms a point (over 4)
+  COST near -3,-1 base: reads 488, total 115.9 ms, worst one-point stride 0.04 ms (15,159), sustained (4+ points) c 50th 0.0017 / 99th 0.0851 / worst 0.1652 ms a point (over 64)
+  COST near -1,-1 base: reads 497, total 152.6 ms, worst one-point stride 0.03 ms (0,30), sustained (4+ points) c 50th 0.0016 / 99th 0.1599 / worst 1.3411 ms a point (over 8)
+  COST near -1,0 base: reads 485, total 460.9 ms, worst one-point stride 0.02 ms (72,128), sustained (4+ points) c 50th 0.0018 / 99th 0.1820 / worst 5.4176 ms a point (over 64)
+
+## gamer (L02.log, the output whole)
+  not run
