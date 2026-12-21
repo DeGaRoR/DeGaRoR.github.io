@@ -598,6 +598,9 @@
   // an aeroplane that is itself inside the box.
   let flShedBox = null;          // {x0,x1,z0,z1,y1}, set on roll-out
   function worldShedBox() {
+    // WS-457 (the user, 22 Dec, the Workshop's test flight: "the camera still 'sees' a hangar hitbox, and avoids that zone"): the box is
+    // HOME's hangar from the site table and the save, not from anything drawn - on the test field (render_field.js: no hangar) there is none
+    if (typeof FIELD_VIEW !== 'undefined' && typeof world !== 'undefined' && FIELD_VIEW.on(world)) return null;
     if (typeof siteOf !== 'function' || typeof siteHangarBox !== 'function') return null;
     const site = siteOf('HOME'), H = site && site.hangar;
     if (!H) return null;
@@ -21186,7 +21189,8 @@
     camera(body) {
       const eyeWhy = flEyeWhy();
       // G3646: the free camera is a developer's (the user 25 Oct: "free goes to dev") - shown with Dev on
-      flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free').map(c => ({ label: c.k, value: c.k,
+      flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free')
+                         .filter(c => !(window.PROFILE && window.PROFILE.wsHide && window.PROFILE.wsHide('cam', c.k))).map(c => ({ label: c.k, value: c.k,
                                        why: c.k === 'cockpit' ? eyeWhy : null })),
               o => o.value === cam.mode, o => flCamMode(o.value));
       // G441 (A4): the head look, as a switch (the L key presses it; Escape leaves it)
@@ -22811,7 +22815,9 @@
       const i = out.findIndex(o => o.k === (a.before || 'main'));
       out.splice(i < 0 ? out.length : i, 0, r);
     }
-    return out;
+    // WS-458: the rows that do nothing in the Workshop (profile.js WORKSHOP.menu.hide)
+    const P = window.PROFILE;
+    return P && P.wsHide ? out.filter(o => !P.wsHide('menu', o.k)) : out;
   }
   const gmEsc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const gmPageOf = k => GM_ADD.filter(a => a.k === k && a.page)[0] || GM_PAGES[k] || null;

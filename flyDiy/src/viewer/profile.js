@@ -122,6 +122,7 @@
         W.addEventListener('pointercancel', up, true);
       }
       if (name === 'phone') P.land();
+      if (name === 'phone' && P.wsStyle) P.wsStyle();   // WS-458: the Workshop's hidden controls
       return true;
     },
     // WS-097 LANDSCAPE IS THE PHONE'S WAY (the user, 29 Nov 20:35, on the loading pictures' phone cut: "orient them landscape
@@ -178,6 +179,39 @@
     landState: () => {
       return Object.assign({}, P.landS || null);
     },
+  };
+  // WS-458 WORKSHOP_HIDE (the user, 22 Dec, on the Workshop - the phone profile, on a phone or a weak PC: "check the UI options in
+  // that mode. Remove from the main interface everything that does not work"; the calls on each doubtful one, the same night: the
+  // hangar switch out - "the phone experience should not care about where planes stand" -, Wear out, Main menu and Skip to line-up
+  // kept, Effects and Colour kept, the minimap, the tower camera and the benchmark out). ONE TABLE, read by the menu (app.js gmRows),
+  // the camera page (app.js FL_CAM pills), the graphics screen (gfx_settings.js pages) and one style for the screen's own buttons
+  // (html.phone, both pages). Nothing of the full game is removed: it is hidden where the Workshop stands. Every key the Workshop
+  // can show is in a 'keep' or a 'hide' list - GATE WORKSHOP is red on a new menu row, camera or graphics page placed in neither
+  P.WORKSHOP = {
+    menu: { hide: ['contracts', 'map', 'controls', 'dest', 'skipTut', 'dev', 'trailer', 'perfbench'],
+            keep: ['resume', 'shed', 'graphics', 'sound', 'cards', 'main', 'testflight', 'restart', 'camera', 'display', 'log', 'updcheck',
+                   'updclean', 'fullscreen', 'gCamera', 'gDisplay', 'gNight', 'gLegend', 'gStudio', 'drive'] },
+    cam: { hide: ['cockpit', 'tower', 'free'], keep: ['chase', 'orbit', 'wing'] },
+    gfxPage: { hide: ['ground', 'trees', 'grass', 'plants', 'sky', 'water', 'town'], keep: ['display', 'effects', 'colour', 'ui'] },
+    gfxRow: { hide: ['drawDist', 'cabinOut'], keep: [] },
+    // the screen's own controls, by selector (why: what it would do, and why not here)
+    dom: [['#gStore', 'storage: inside / outside / long-term places, and a fly that goes to the world'],
+          ['#edHangar', 'the hangar switch: where the planes stand'],
+          ['#edTabWear', 'Wear: the simple material the Workshop draws has no weathering'],
+          ['[data-q="time"]', 'the time of day: the studio and the test field have none'],
+          ['#flRouteB', 'Route: there is no other strip'], ['#flCondB', 'Conditions: the test field is one fair day'],
+          ['#bAP', 'the autopilot switch: the Workshop flies on the autopilot only'], ['#flMapB', 'the map and the contracts'],
+          ['#flEyeB', 'the view switch: only the chase view there'], ['#flMmB', 'the minimap'], ['#mmp', 'the minimap'],
+          ['.rd[data-i="de"]', 'the elevator, a hand control'], ['.rd[data-i="da"]', 'the aileron, a hand control'],
+          ['.rd[data-i="dr"]', 'the rudder, a hand control'], ['#bBring', 'bring it home: the premises\' ledger']]
+  };
+  P.workshop = () => P.name === 'phone';
+  P.wsHide = (kind, k) => { if (!P.workshop()) return false; const L = P.WORKSHOP[kind]; return !!(L && L.hide.indexOf(k) >= 0); };
+  P.wsStyle = () => {
+    const D = W.document; if (!D || !D.createElement || (D.getElementById && D.getElementById('wsHide'))) return;
+    const st = D.createElement('style'); st.id = 'wsHide';
+    st.textContent = P.WORKSHOP.dom.map(d => 'html.phone ' + d[0]).join(',\n') + ' { display: none !important; }';
+    try { (D.head || D.documentElement).appendChild(st); } catch (e) {}
   };
   let q = '';
   try { q = (W.location && W.location.search) || ''; } catch (e) {}
