@@ -1,0 +1,37 @@
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  ok     cub_2026-09-20_corrected: the bench check in 3029 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 95 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 2138 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     jodel_2026-09-20_corrected: the bench check in 3765 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 75 ms (<= 1000)
+  ok     jodel_2026-09-20_corrected: the wing loading, computed, in 5047 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     cessna172r_2026-11-08: the bench check in 5019 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 98 ms (<= 1000)
+  ok     cessna172r_2026-11-08: the wing loading, computed, in 7075 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  ok     rufus_2026-10-18_certified: the bench check in 3148 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 81 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 2349 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     pa18_floats_2026-10-23: the bench check in 4818 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 24 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 2993 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 0 failed
+GATE BENCHTIME: PASS
+
+──────── summary ────────
+BENCHTIME PASS    81.3 s
+total             81.3 s
+
+BATTERY: PASS
