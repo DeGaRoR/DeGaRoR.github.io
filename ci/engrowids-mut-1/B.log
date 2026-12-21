@@ -1,0 +1,15 @@
+=== ENGROWIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements in the page  (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK, p_eng_massK, v_eng_massK, p_eng_gearRatio, v_eng_gearRatio, p_eng_leads, p_eng_plumb)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least the six family pairs)
+  PASS electric (the Pipistrel starter): the page flies the electric engine
+  FAIL electric (the Pipistrel starter): 1 no id is held by two elements in the page  (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK, p_eng_massK, v_eng_massK, p_eng_gearRatio, v_eng_gearRatio, p_eng_leads, p_eng_plumb)
+  FAIL electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least the six family pairs)
+GATE ENGROWIDS: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+ENGROWIDS FAIL   416.9 s
+total            416.9 s
+
+BATTERY: FAIL — never deliver red.

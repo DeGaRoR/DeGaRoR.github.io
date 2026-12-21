@@ -4,6 +4,11 @@ HEADCHECK git rev-parse HEAD = 16ef099b3e1364ce28e56d9c49384c1f80cf7909 = the jo
 === build exit=0
 LINE A (01/2) start 20:15:29, on 16ef099b3 (built above), from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS
 LINE 01 exit 0, 436 s | GATE ENGROWIDS: PASS | 9 PASS lines, 0 FAIL lines
+LINE B (02/2) start 20:22:49: the MUTANT 51458c176 in its own detached worktree, HEAD checked, built, same cmd
+BASE HEAD 51458c176df4c2c00c9f610b64f2088d2c901cf4, checked (the mutant)
+LINE B build exit 0 | "build":"55bd0663088e"
+LINE B: from the mutant's repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS
+LINE 02 exit 1, 435 s | GATE ENGROWIDS: FAIL (4) | 1 PASS lines, 4 FAIL lines
 
 ## LINE A on 16ef099b3 (expected PASS): A.log
   GATE ENGROWIDS: PASS
@@ -21,5 +26,13 @@ LINE 01 exit 0, 436 s | GATE ENGROWIDS: PASS | 9 PASS lines, 0 FAIL lines
     PASS electric (the Pipistrel starter): selftest - a second element with an existing id is caught by 1
 
 ## LINE B on 51458c176 (expected FAIL): B.log
-  not run yet
+  GATE ENGROWIDS: FAIL (4)
+  AS EXPECTED (FAIL)
+  every PASS/FAIL line:
+  PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+    FAIL piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements in the page  (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK, p_eng_massK, v_eng_massK, p_eng_gearRatio, v_eng_gearRatio, p_eng_leads, p_eng_plumb)
+    FAIL piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least the six family pairs)
+    PASS electric (the Pipistrel starter): the page flies the electric engine
+    FAIL electric (the Pipistrel starter): 1 no id is held by two elements in the page  (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK, p_eng_massK, v_eng_massK, p_eng_gearRatio, v_eng_gearRatio, p_eng_leads, p_eng_plumb)
+    FAIL electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least the six family pairs)
 
