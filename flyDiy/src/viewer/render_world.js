@@ -7654,7 +7654,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                   if (o.fault === 3 && cur.gz < NG) { if (cur.gx + 8 < NG) cur.gx += 8; else { cur.gz++; cur.gx = 0; } } } }
               else walk(cx, cz, recs, 0, NG, pt); }
             finally { WCLK = null; FILL.rowsFault = false; PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
-            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; out.overMs = overMs; return out; },
+            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; out.overMs = overMs; out.stride = [FILL.strideMs, FILL.strideMax]; return out; },
           plants: (x0, z0, x1, z1) => {
             const out = []; PROBE = out;
             try {

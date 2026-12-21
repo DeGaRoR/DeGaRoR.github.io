@@ -18,7 +18,7 @@
 //     bounded the overrun at ~1.25 ms over baking tiles, 3200 reads a chunk). Measured on PLANTED clocks (TREE_FILL.walkTest o.clock:
 //     a point -> ms; the node page's own clock moves only on reads): open ground 0.004 ms a point, dear 0.16 (8 points 1.25 ms, the
 //     old figure), a ramp from one to the other along each row - each <= 1 ms past the deadline; and open ground with a dear band
-//     (a jump within one stride: the bound is strideMs + strideMax x the band's ms a point - printed, checked against JUMP_MS);
+//     (a jump within one stride: the bound strideMs + strideMax x the band's ms a point, read off the page, must be <= 2 ms - A0 21 Dec - and the walk within it);
 //     planted (5b): the deadline ignored (FILL.rowsFault) is seen
 // Usage: node --max-old-space-size=6144 tools/_treewalk_check.js. Exit 1 on a FAIL. Ends with: GATE TREEWALK: PASS|FAIL. No --help.
 'use strict';
@@ -62,7 +62,7 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
   ok(r3a.diff > 0, '3a a stale point answer (planted) changes the trees', r3a.diff + ' of ' + L2.length + ' parts differ');
   ok(r3b.diff > 0, '3b the edge field reading the wrong tile (planted) changes the trees', r3b.diff + ' of ' + L2.length + ' parts differ');
   // THE PLANTED CLOCKS (5, and 4's dear stops): ms a point -> a clock of the point (gz, gx), the cost of every point before it
-  const NG = 160, OPEN = 0.004, DEAR = 0.16, JUMP = 0.16, JUMP_MS = 0.75 + 64 * JUMP + 0.01;
+  const NG = 160, OPEN = 0.004, DEAR = 0.16, JUMP = 0.16;
   const clockOf = cost => { const C = new Float64Array(NG * NG + 1); for (let p = 0; p < NG * NG; p++) C[p + 1] = C[p] + cost(p / NG | 0, p % NG); return (gz, gx) => C[Math.min(NG * NG, gz * NG + gx)]; };
   const CK = { open: clockOf(() => OPEN), dear: clockOf(() => DEAR), ramp: clockOf((gz, gx) => OPEN + (DEAR - OPEN) * gx / (NG - 1)),
     band: clockOf((gz, gx) => gx >= 64 && gx < 96 ? JUMP : OPEN) };
@@ -72,9 +72,10 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
   ok(r4b.diff > 0, '4b a resumption that skips 8 points (planted) changes the trees', r4b.diff + ' of ' + L2.length + ' parts differ');
   const over = (L, o) => { let m = -Infinity; for (const [cx, cz, part] of L) m = Math.max(m, TF.walkTest(cx, cz, part, o).overMs); return m; };
   const o5 = {}; for (const k of ['open', 'dear', 'ramp', 'band']) o5[k] = over(L2, { pieces: true, clock: CK[k], budget: 4 });
+  const SD = TF.walkTest(L2[0][0], L2[0][1], L2[0][2], { pieces: true, clock: CK.open, budget: 4 }).stride, JUMP_MS = SD[0] + SD[1] * JUMP;
   const fx = v => v.toFixed(2) + ' ms';
   ok(o5.open <= 1 && o5.dear <= 1 && o5.ramp <= 1, '5 a fill step overruns its 4 ms deadline by 1 ms at most (open ground, dear ground, a ramp)', 'open ' + fx(o5.open) + ', dear ' + fx(o5.dear) + ', ramp ' + fx(o5.ramp) + ' over ' + L2.length + ' parts');
-  ok(o5.band <= JUMP_MS, '5 ... and a jump within one stride (open ground, a band at ' + JUMP + ' ms a point) by strideMs + strideMax x ' + JUMP + ' at most', fx(o5.band) + ' (bound ' + fx(JUMP_MS) + ')');
+  ok(JUMP_MS <= 2 && o5.band <= JUMP_MS, '5 ... and a jump within one stride (open ground, a band at ' + JUMP + ' ms a point): strideMs + strideMax x ' + JUMP + ' <= 2 ms, and the walk within it', fx(o5.band) + ' (bound ' + SD[0] + ' + ' + SD[1] + ' x ' + JUMP + ' = ' + fx(JUMP_MS) + ')');
   const o5b = over(L2.slice(0, 4), { pieces: true, clock: CK.dear, budget: 4, fault: 4 });
   ok(o5b > 1, '5b a step that ignores its deadline (planted) is seen', 'overran by ' + fx(o5b));
   console.log(fails ? 'GATE TREEWALK: FAIL' : 'GATE TREEWALK: PASS');
