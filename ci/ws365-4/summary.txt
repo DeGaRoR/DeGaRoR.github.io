@@ -1,8 +1,14 @@
-job ws365-4 @ 0ed2c2913bcb4dda7d4d259a3404c2630d74bc7e — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job ws365-4 @ 0ed2c2913bcb4dda7d4d259a3404c2630d74bc7e — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-ws365-4 PARTIAL (pushed after each step). Branch claude/ws365-ground-pick-w 0ed2c2913, built here (not committed); master 87f68efbb with its own built files.
+ws365-4 DONE: FLIGHTREC PASS, LAZY FAIL (1) / 0 NO VERDICT on 0ed2c2913. LAZY on master 87f68efbb: FAIL (1), the same row word for word: on both 1, only on the branch 0, only on master 0.
+Software GPU: no gate was skipped. The logs hold no skip, software-GPU or SwiftShader line (the only "skip" word is LAZY's ok row "its promote skips them outside the rule"); both gates ran their checks, LAZY's page boots included.
+By row (FAIL rows, word for word):
+  on both: FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  only on the branch: none
+  only on master: none
+Branch claude/ws365-ground-pick-w 0ed2c2913, node flyDiy/tools/build.js first (build 395ed1a037ba, not committed); cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FLIGHTREC,LAZY. Then on master 87f68efbb (its own built files, HEAD printed in the log): --only=LAZY.
 build: build 395ed1a037ba (start 2026-12-21T03:35:26Z, end 2026-12-21T03:35:28Z rc=0); not committed.
 
 == s0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-21T03:35:26Z | end 2026-12-21T03:35:28Z rc=0
