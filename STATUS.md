@@ -1,6 +1,6 @@
-2026-12-21T19:41:26Z
+2026-12-21T19:49:03Z
 RUNNING: a0-lights-2 since 19:40:50Z (LINKFRAME whole, 6 shards each alone)
-QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, run_gates_long j1; running) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5; resumes after a0-lights-2)
+QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, run_gates_long j1; running) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5; resumes after a0-lights-2) / 3 width-1-ab (A 4ecdcd9a1 built vs B master 6167a7873, 30 gates j3; ENGN names no gate on either ref and is left out)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
