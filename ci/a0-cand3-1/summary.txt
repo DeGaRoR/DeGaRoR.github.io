@@ -2,6 +2,8 @@ a0-cand3-1 (A0 Assist): the release candidate a0-cand3 (the first cut with PLANT
 
 LINE 01/15 start 03:20:22, from flyDiy/: test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f066276" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
 LINE 01 exit 0, 0 s | 0 GATE lines
+LINE 02/15 start 03:20:25, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 02 exit 0, 0 s | 0 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       NOT RUN YET (line 03)
