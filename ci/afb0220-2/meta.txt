@@ -18,3 +18,6 @@ cmd step2a_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --ve
 cmd step2b_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPLAT,GROUNDLIB,PATCHWORKER,MUDLADDER,DUST,DMGSCAR,LIGHT,WATERRAMP,MEDIA,ASSETS,SCENERYED,SMALLFAR,BUILT,COMMITHYGIENE > step2b_A.log 2>&1 (exit 1)
 cmd rerun_alone_PAVEXACT (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT > rerun_alone_PAVEXACT_A.log 2>&1 (exit 0): run by WORKER-4 at the start of step 2c, alone, because PAVEXACT's 2a child was killed for memory; its 2a verdict stands, both reported
 cmd step2c_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKDARK,ROCKMAP,WORLDRENDER,COVERGROW,COVERBLOCKS,GRASSSIDES,GREENGRASS,LAWN,AFB0220,STRIPINC,STRIPGROUND,CITYCOOK,MAPBAKE > step2c_A.log 2>&1 (exit 1)
+NO VERDICT in step 2 (run once more alone, --jobs=1): none
+red on A in step 2 (run on B): PAVEXACT,CONTACT,TERRAINMATCH,MICRO,DMGSCAR,SCENERYED,COVERGROW,COVERBLOCKS
+cmd step3_B (B, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PAVEXACT,CONTACT,TERRAINMATCH,MICRO,DMGSCAR,SCENERYED,COVERGROW,COVERBLOCKS > step3_B.log 2>&1 (exit 1)
