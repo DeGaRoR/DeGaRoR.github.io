@@ -1,0 +1,11 @@
+job: width-1-ab3
+ref: 4ecdcd9a175eafe5677e700c36f79008d2cac132
+sha: 4ecdcd9a175eafe5677e700c36f79008d2cac132
+start: 2026-12-21T21:13:56Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/wab3.sh
+A HEAD 4ecdcd9a175eafe5677e700c36f79008d2cac132, checked (21:14:00)
+out: claude/ci-results-width-1-ab3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
