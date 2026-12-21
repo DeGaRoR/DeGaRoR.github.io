@@ -6,3 +6,4 @@ base for the red rows: fcc24a5eba02551db751006e5fe9c8779f066276; logs on it kept
 start: 2026-12-21T11:19:49Z
 HEAD 1f6d12a7f64c52723fcdd42c423eaddfe0884775, checked (/workspace/wt)
 memory kills during the run: 0
+end: 2026-12-21T11:36:12Z

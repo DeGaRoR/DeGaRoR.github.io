@@ -1,4 +1,4 @@
-a0-cand5-2: the run in (11:36:09); base rows next
+DONE a0-cand5-2  PASS 16 / FAIL 2 / NO VERDICT 0
 a0-cand5-2 (A0 Assist, the first-update candidate): ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (claude/a0-cand5, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=18 gates, from flyDiy/
 verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1
 
