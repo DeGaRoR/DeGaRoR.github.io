@@ -2,12 +2,12 @@ DONE a0-planeload-1  PASS 9 / FAIL 4 / NO VERDICT 0
 a0-planeload-1 (A0 Assist; planeload for the second cut): ref 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1, built, --no-build); line 01: run_gates_long.js --no-build --jobs=2 --verbose --only=13 gates, from flyDiy/
 verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1
 
-PLANELOAD          PASS
+PLANELOAD          PASS  | alone again --jobs=1: PASS
 PLANELISTS         PASS
 GARAGEBUGS         PASS
 GARAGEFIRST        PASS
 UISMOKE            PASS
-ROUNDTRIP          FAIL (2)
+ROUNDTRIP          FAIL (2)  | alone again --jobs=1: FAIL (5)
 FRAMECOST          FAIL (15)
 SAVE               PASS
 FLEET              PASS
@@ -20,12 +20,11 @@ red rows against the base: each FAIL row marked "same on base" (word for word in
 -- ROUNDTRIP: ours FAIL (2); base FAIL (5) (base/b2_a0-cand6-1__run.log)
    NOT on base  | FAIL cub: the page booted and made its five trips  (exit null: )
    NOT on base  | FAIL cessna: the page booted and made its five trips  (exit null: )
-   base rows not in ours (5):
-      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+   same on base | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   same on base | FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+   same on base | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   same on base | FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+   same on base | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 -- FRAMECOST: ours FAIL (15); base FAIL (15) (base/b1_a0-cand7-3__run.log)
    same on base | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
    same on base | FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654

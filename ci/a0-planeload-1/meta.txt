@@ -9,3 +9,7 @@ note: the box's OOM killer fired at about 20:16 UTC (pid 16379, node, 7.9 GB res
 note: a second kill at about 20:21 UTC (pid 16786, node, 8.0 GB resident): PLANELOAD's children run with --max-old-space-size=8192 and ROUNDTRIP's with 6144, side by side on a 16 GB box; PLANELOAD and ROUNDTRIP get one run alone with --jobs=1 after line 01 whatever their GATE lines say (rerun_<gate>.log), and the summary shows both
 memory kills during the run: 2
 end: 2026-12-21T20:31:46Z
+HEAD 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6, checked (/workspace/wt)
+rerun alone PLANELOAD: memory kills during it 0; GATE PLANELOAD: PASS
+rerun alone ROUNDTRIP: memory kills during it 0; GATE ROUNDTRIP: FAIL (5)
+end of the reruns: 2026-12-21T20:56:53Z
