@@ -1,0 +1,14 @@
+===== LINE M 2026-12-21T21:28:18Z: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=LIVERYSTROKE
+=== LIVERYSTROKE ===
+FAIL 1 stroke keeps index 15 (the fifteen older patterns before it)  [16]
+livery stroke: 104 passed, 1 failed
+GATE LIVERYSTROKE: FAIL
+(exit code 1)
+
+──────── summary ────────
+LIVERYSTROKE FAIL     1.7 s
+total              1.7 s
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-21T21:28:20Z

@@ -1,0 +1,12 @@
+mutant caught  sharkmouth-2m: line M (mutant) GATE LIVERYSTROKE: FAIL; the row "1 stroke keeps index 15" is among its FAIL rows
+sharkmouth-2m (* Livery): line M fb7861676 (claude/sharkmouth-mut; a kit pattern inserted before stroke), build.js first in its own tree (not committed); node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=LIVERYSTROKE
+verdict from the GATE line only
+
+== line A (sharkmouth-2, 168a0d9c9): GATE LIVERYSTROKE: PASS
+    every FAIL line of LIVERYSTROKE (0):
+      none
+
+== line M (the mutant, fb7861676): GATE LIVERYSTROKE: FAIL
+  every FAIL line of LIVERYSTROKE:
+      FAIL 1 stroke keeps index 15 (the fifteen older patterns before it)  [16]
+  => mutant caught (the row "1 stroke keeps index 15" is among its FAIL rows)
