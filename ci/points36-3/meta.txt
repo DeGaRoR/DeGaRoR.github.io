@@ -1,0 +1,6 @@
+job: points36-3 (* World)
+HEAD 242bf105de1a1ced38c25dcd33f899256979a727, branch side, checked against 242bf105d (claude/pave-points36-w2) (right)
+HEAD 6167a787396a760ac732577eb109f9374f5ebe45, master side, checked against 6167a7873 (right)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-21T05:55:13Z; alone, light lane closed
+NOTE: PAVMEM_Q is read, at 242bf105d, only by tools/_pavmem.js (git grep); neither run_gates.js nor _framecost_check.js names it, so step 3 (PAVMEM_Q=pav36=1 ... --only=FRAMECOST) is run exactly as sent, and may well be the same FRAMECOST as step 1

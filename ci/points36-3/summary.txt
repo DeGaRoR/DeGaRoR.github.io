@@ -1,0 +1,19 @@
+RUNNING points36-3: branch PASS 0 / FAIL 0 / NO VERDICT 0 so far
+
+points36-3 — WORKER-4, for * World. Branch claude/pave-points36-w2 at 242bf105d (POINTS36 7e0f68e34 merged with master 6167a7873), built here (not committed); master 6167a7873, built here (not committed).
+Commands from flyDiy/, as sent: node tools/run_gates.js --no-build --jobs=1 --only=... (run_gates.js itself: with --jobs=1 a gate is not sharded and is cut at its 1800 s limit; a gate cut so is NO VERDICT and runs once more alone with the 3 h copy tools/run_gates_long.js, uncommitted; both reported).
+PASS/FAIL only from each gate's own GATE line; a timeout, crash, kill or missing GATE line is NO VERDICT. Rows compared word for word (exact text).
+HEAD 242bf105de1a1ced38c25dcd33f899256979a727, branch side, checked against 242bf105d (claude/pave-points36-w2) (right)
+HEAD 6167a787396a760ac732577eb109f9374f5ebe45, master side, checked against 6167a7873 (right)
+NOTE: PAVMEM_Q is read, at 242bf105d, only by tools/_pavmem.js (git grep); neither run_gates.js nor _framecost_check.js names it, so step 3 (PAVMEM_Q=pav36=1 ... --only=FRAMECOST) is run exactly as sent, and may well be the same FRAMECOST as step 1
+
+1. BRANCH 242bf105d, 10 gates (branch.log):
+  not run yet
+
+2. MASTER 6167a7873, 5 gates (master.log):
+  not run yet
+
+3. BRANCH, PAVMEM_Q=pav36=1, FRAMECOST (branch_pavmem.log):
+  not run yet
+
+4. THE RED GATES ON THE BRANCH, against master, word for word (rows on both / only on the branch / only on master):
