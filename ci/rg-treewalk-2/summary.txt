@@ -1,3 +1,4 @@
+rg-treewalk-2 DONE 2026-12-21T07:21Z: b280efcf1 11 PASS / 2 FAIL (SCENERYED 1, FRAMECOST 15) / 0 NO VERDICT; base fcc24a5eb: SCENERYED FAIL (1) same check (3066 ms vs 4863 ms), FRAMECOST FAIL (15) identical rows
 job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 18 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
