@@ -14,3 +14,4 @@ BASE HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (2026-12-21T20:09:22
 LINE 03 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS
 LINE 03 base exit 0 | 1 GATE lines
 LINE 03 exit 0, 359 s | base done
+=== CMD exit=0 2026-12-21T20:15:08Z
