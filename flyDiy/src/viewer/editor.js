@@ -181,6 +181,7 @@ function editorInit(api) {
   };
   const secWire = (head, pk, g) => {
     head.classList.add('edHC');
+    head.dataset.sec = secKey(pk, g);     // the fold's key, on the heading (GATE GARAGEIDS reads it)
     head.onclick = () => {
       secPref.set(secKey(pk, g), !head.classList.contains('shut'));
       saveSec();
@@ -660,7 +661,7 @@ function editorInit(api) {
       // (measured when it is asked, not when the panel is drawn: the column is drawn while the garage still loads)
       const E = () => window.CAGE_UNIT_ENV ? window.CAGE_UNIT_ENV(P) : null, pod = window.CAGE_DESIGN && window.CAGE_DESIGN.NACELLE_POD;
       const keyOf = (k, what) => PT.partByKey[PT.unitPartKey(k, what)] ? PT.unitPartKey(k, what) : PT.partByKey[PT.unitPartKey(k)] ? PT.unitPartKey(k) : 'engine';
-      const msg = document.createElement('div'); msg.className = 'refNote'; msg.id = 'edUnitMsg';
+      const msg = document.createElement('div'); msg.className = 'refNote'; msg.id = 'edUnitMsg_' + p.key;   // (one a panel: the parked panels stay in the page)
       // one edit: the list, the sliders, the build, then the part to stand on (an engine's index, or this one)
       const edit = (fn, go) => { touched = true; const r = fn();
         if (r === false || (typeof r === 'number' && r < 0)) { msg.textContent = r === -2 ? 'No room left on the wing: the propellers would touch.' : 'No more than ' + PT.ENGINES_MAX + ' engines.'; return; }
@@ -1035,21 +1036,27 @@ function editorInit(api) {
         flow.push(id);
       }
       const done = new Set();
+      // ONE FOLD KEY A BLOCK (WS-447, GATE GARAGEIDS 3): the fold is keyed on part + heading, and a part's trunk block
+      // and its own group can carry the same heading (a 'position' trunk and a 'position' group), so pressing one folded
+      // both. The first keeps the heading (every fold remembered so far still reads), a second takes its block's id.
+      const foldUsed = new Set();
       for (const id of (p.order || []).concat(flow)) {
         if (done.has(id) || !blocks.has(id)) continue;
         done.add(id);
         const b = blocks.get(id);
-        emit(p, b[0], b[1], b[2], b[3]);
+        const fk = foldUsed.has(b[0]) ? id : b[0];
+        foldUsed.add(fk);
+        emit(p, b[0], b[1], b[2], b[3], fk);
       }
   }
 
-  function emit(part, name, keys, meta, expert) {
+  function emit(part, name, keys, meta, expert, fold) {
     const h = document.createElement('div');
     h.className = 'edH';
     h.innerHTML = '<span></span><i></i><em></em>';
     h.children[0].textContent = name;
     h.children[2].textContent = meta || '';
-    secWire(h, part.key, name);
+    secWire(h, part.key, fold || name);
     rowsEl.appendChild(h);
     const rows = [];
     const DF = window.DESIGN_FLOW;
@@ -1082,7 +1089,7 @@ function editorInit(api) {
         rows.push(m);
       }
     }
-    groupsOf.push({ head: h, part, group: name, rows, expert: !!expert });
+    groupsOf.push({ head: h, part, group: name, fold: fold || name, rows, expert: !!expert });
   }
 
   // THE AXIS MARKS (G2760, the user's slider review: "We should try having a
@@ -1807,7 +1814,7 @@ function editorInit(api) {
         if (vis) live++;
       }
       const shut = isPartHead ? secShut(g.part.key, null, 0)
-        : (underShut || secShut(g.part.key, g.group, live));
+        : (underShut || secShut(g.part.key, g.fold || g.group, live));
       let lastVis = null;
       for (let i = 0; i < g.rows.length; i++) {
         const m = g.rows[i], vis = vises[i];

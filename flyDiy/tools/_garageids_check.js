@@ -12,7 +12,8 @@
 // electric one and walks EVERY garage page: the four views (shape, finish, design, wear) with every part of the
 // aeroplane selected. On each it checks:
 //   1 no id is held by two elements anywhere in the document;
-//   2 no two shared sections on screen carry the same name (the fold's key);
+//   2 no two shared sections on screen carry the same fold key (part + section, the heading's data-sec: two parts may
+//     both have a 'position', one part may not have two);
 //   3 at the root, in each view: pressing a section's heading folds THAT section and no other;
 //   4 each engine key drawn twice gives its id to the copy of the family flown, exactly one copy of the family flown;
 //   --selftest: a planted duplicate id is caught by 1, a planted duplicate section by 2 (the checks can fail).
@@ -33,7 +34,8 @@ const VIEWS = ['shape', 'finish', 'design', 'wear'];
 const dupIds = D => { const n = {}; for (const e of D.querySelectorAll('[id]')) if (e.id) n[e.id] = (n[e.id] || 0) + 1; return Object.keys(n).filter(k => n[k] > 1); };
 // the shared sections on screen (a part's own block is headed by the part's name and keyed on the part: edHP)
 const heads = D => { const r = D.getElementById('edRows'); return r ? Array.from(r.querySelectorAll('.edH')).filter(h => !h.classList.contains('hide') && h.style.display !== 'none') : []; };
-const sharedName = h => !h.classList.contains('edHP') && h.children[0] ? h.children[0].textContent : null;
+// (the fold's key when the heading carries it - part + section - else its name)
+const sharedName = h => !h.classList.contains('edHP') && h.children[0] ? (h.dataset.sec || h.children[0].textContent) : null;
 const dupHeads = D => { const n = {}; for (const h of heads(D)) { const t = sharedName(h); if (t) n[t] = (n[t] || 0) + 1; } return Object.keys(n).filter(k => n[k] > 1); };
 
 (async () => {
@@ -68,7 +70,7 @@ const dupHeads = D => { const n = {}; for (const h of heads(D)) { const t = shar
       }
       check(pages >= 4 * 8, tag + ': the walk reached the garage pages (' + pages + ' view x part pages)', 'only ' + pages);
       check(!idBad.length, tag + ': 1 no id is held by two elements, on any of the ' + pages + ' pages', idBad.slice(0, 6).join(' | '));
-      check(!nameBad.length, tag + ': 2 no two shared sections on screen share a name, on any page', nameBad.slice(0, 6).join(' | '));
+      check(!nameBad.length, tag + ': 2 no two shared sections on screen share a fold key, on any page', nameBad.slice(0, 6).join(' | '));
 
       // 3: at the root, each view: one heading pressed folds one section
       const foldBad = []; let presses = 0;
