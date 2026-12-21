@@ -18,6 +18,8 @@ const CHANGES = {
   emrax268_carbon:{ engine: { name: 'EMRAX 268 / 64 kW', mass: 26.4, powerW: 64000 }, resynth: true },
   o540_hartzell:  { engine: { mass: 182 }, resynth: false },
   io720_hartzell3:{ engine: { mass: 273 }, resynth: false },
+  io550_hartzell3:{ engine: { mass: 208.2 }, resynth: false },
+  o200_eprops:    { engine: { mass: 98.0 }, resynth: false },
 };
 const keys = Object.keys(CHANGES);
 const ORIG = {};
@@ -72,7 +74,7 @@ for (const A of D.ARCHETYPES) {
   const t = (s.engines || []).map(e => e.type);
   if (t.some(x => keys.includes(x))) cards.push([A.key + ' (' + A.name + ')', s]);
 }
-for (const bf of ['builds/cessna172r_2026-11-08.json', 'builds/cessna_stol_2026-12-07.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/boatlab/pylonTractor.json', 'builds/boatlab/twoStep.json']) {
+for (const bf of ['builds/cessna172r_2026-11-08.json', 'builds/cessna_stol_2026-12-07.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/boatlab/pylonTractor.json', 'builds/boatlab/twoStep.json', 'builds/candidates/ugly_bi.json']) {
   let r; try { r = LB.loadBuild(path.join(FD, bf)); } catch (e) { console.log('SKIP ' + bf + ' ' + e.message); continue; }
   const t = (r.spec.engines || []).map(e => e.type);
   if (t.some(x => keys.includes(x))) cards.push([bf, r.spec]); else console.log('NOT FLYING A CHANGED ROW: ' + bf + ' ' + t.join(','));
