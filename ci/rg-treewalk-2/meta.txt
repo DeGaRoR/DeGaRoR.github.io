@@ -1,7 +1,7 @@
 job: rg-treewalk-2
 sha: b280efcf1eb879d69a120e79fcc52135c5207592 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 13 batch(es) ended (auto-pushed as each ends)
 
 [b01_treewalk]
 start 2026-12-21T06:18:55Z
@@ -57,6 +57,11 @@ end 2026-12-21T07:08:23Z rc=0
 start 2026-12-21T07:08:25Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=SCENERYED --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-21T07:09:18Z rc=0
+
+[b12_framecost]
+start 2026-12-21T07:09:21Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=FRAMECOST --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T07:14:22Z rc=0
 
 [s0_build]
 start 2026-12-21T06:18:49Z
