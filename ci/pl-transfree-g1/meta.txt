@@ -1,0 +1,6 @@
+job: pl-transfree-g1 (* Perf Lead): TRANS-FREE rebased on master 6167a7873; the whole log, the FRAMECOST rows in full, FAIL rows with their detail
+ref: ad0737b2b14e5fdadba73dbd468ce9782d16f8c8 (claude/perf-transfree-2, built as committed, no build) in /workspace/wt
+lines (lines.txt), each from flyDiy/, capped at 4 h; logs L<NN>.log
+the last commit's subject ends DONE when every gate is PASS, else FAIL
+start: 2026-12-21T21:00:14Z
+HEAD ad0737b2b14e5fdadba73dbd468ce9782d16f8c8, checked (/workspace/wt)
