@@ -1,3 +1,4 @@
+width-1-ab DONE 2026-12-21T22:08:22Z: all 30 gates on both lines (both halves ran here: WORKER-1 had not started width-1-ab2). A (claude/width-wip 4ecdcd9a1, built) 24 PASS / 6 FAIL; B (master 6167a7873) 25 PASS / 5 FAIL; 0 NO VERDICT. The only gate that differs: PROCURE, FAIL (7 of 3170) on A, PASS on B.
 job width-1-ab @ 4ecdcd9a175eafe5677e700c36f79008d2cac132 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
