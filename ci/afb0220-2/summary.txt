@@ -1,4 +1,4 @@
-RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 10 PASS / 4 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT)
+RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 22 PASS / 6 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT, DMGSCAR, SCENERYED)
 WORKER-4. A = ec535a04ff056db842b09d445ff9539b23709b12 (claude/afb0220-redo-wip, built and cooked, no build); B = 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built, no build). 02/20 merged with tonight's list; replaces afb0220-1's step 2.
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted), --no-build --verbose, node only. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers; no GATE line = NO VERDICT with the reason (run once more alone, both reported). Commands: meta.txt.
 NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup out of memory: Killed process 15653 (node) total-vm:72031424kB, anon-rss:7316608kB' (dmesg, word for word in part), a 7.0 GiB node, while STRIPWORKER (its --child load at 6.3 GiB beside it) and PAVEXACT ran side by side (--jobs=2); right after it TERRAINMATCH took the second slot, so the killed one was most likely PAVEXACT's. Kills on this machine: 8 in all (7 before this job). A gate that gives no GATE line for it is NO VERDICT and runs again alone (step2_again_A).
@@ -335,20 +335,23 @@ NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
 
 2b. A, --jobs=2 (step2b_A.log):
-  SPLAT: not run yet
-  GROUNDLIB: not run yet
-  PATCHWORKER: not run yet
-  MUDLADDER: not run yet
-  DUST: not run yet
-  DMGSCAR: not run yet
-  LIGHT: not run yet
-  WATERRAMP: not run yet
-  MEDIA: not run yet
-  ASSETS: not run yet
-  SCENERYED: not run yet
-  SMALLFAR: not run yet
-  BUILT: not run yet
-  COMMITHYGIENE: not run yet
+  SPLAT: PASS
+  GROUNDLIB: PASS
+  PATCHWORKER: PASS
+  MUDLADDER: PASS
+  DUST: PASS
+  DMGSCAR: FAIL  (GATE DMGSCAR: FAIL (2 of 111))
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  LIGHT: PASS
+  WATERRAMP: PASS
+  MEDIA: PASS
+  ASSETS: PASS
+  SCENERYED: FAIL  (GATE SCENERYED: FAIL (1))
+      ! 20b ...and with Metlakatla put back under 2500 ms (2625 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  SMALLFAR: PASS
+  BUILT: PASS
+  COMMITHYGIENE: PASS
 
 2c. A, --jobs=2 (step2c_A.log; afb0220-1's remaining gates, added ~18:55Z):
   ROCKDARK: not run yet
@@ -373,4 +376,6 @@ THE REDS ON A THAT B DOES NOT HAVE (by name: the FAIL row text before "  (", " �
   PAVEXACT: not run on B yet
   TERRAINMATCH: not run on B yet
   CONTACT: not run on B yet
+  DMGSCAR: not run on B yet
+  SCENERYED: not run on B yet
   rows: on both 0 / on A only 0 / on B only 0
