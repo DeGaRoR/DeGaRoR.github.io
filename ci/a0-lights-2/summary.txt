@@ -1,8 +1,22 @@
-job a0-lights-2 @ 115870502b95124574995e8e60f797fb2ef64eb9 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job a0-lights-2 @ 115870502b95124574995e8e60f797fb2ef64eb9 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-lights-2 PARTIAL. ref claude/a0-lights-c7 = 115870502b95124574995e8e60f797fb2ef64eb9, a clean checkout run as committed (no build, nothing committed). HEAD 115870502b95124574995e8e60f797fb2ef64eb9 = ref: MATCH run_gates_long.js made (uncommitted 3 h copy): exit 0  git status: ?? flyDiy/tools/run_gates_long.js . Ran in nc3-node-base's batch gap (a0 first). cmd from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINKFRAME
+a0-lights-2 DONE 2026-12-21T20:29:52Z: GATE LINKFRAME: FAIL (run_gates summary: LINKFRAME FAIL 592.3 s [6 shards]). 5 shards PASS; shard 3/6 (part liftctl) FAIL on row 11b, the ?liftwait=0 CONTROL. HEAD MATCH, built ref, nothing built or committed.
+ref claude/a0-lights-c7 = 115870502b95124574995e8e60f797fb2ef64eb9, clean checkout run as committed. HEAD 115870502b95124574995e8e60f797fb2ef64eb9 = ref: MATCH. Run from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINKFRAME (uncommitted 3 h copy; the gate's own file from this ref). 19:40:50Z-20:29:14Z, alone (nothing else ran beside it).
+Per shard, its own GATE line and time (from the '--- shard i/6 (t s) ---' headers):
+   shard 0/6 part main     541.3 s  GATE LINKFRAME: PASS  (PART main DONE 11 rows, 0 failed)
+   shard 1/6 part night    234.5 s  GATE LINKFRAME: PASS  (PART night DONE 1 rows, 0 failed)
+   shard 2/6 part lift     592.3 s  GATE LINKFRAME: PASS  (PART lift DONE 4 rows, 0 failed)
+   shard 3/6 part liftctl  572.0 s  GATE LINKFRAME: FAIL  (PART liftctl DONE 2 rows, 1 failed)
+   shard 4/6 part stuck    440.9 s  GATE LINKFRAME: PASS  (PART stuck DONE 2 rows, 0 failed)
+   shard 5/6 part oldctl   523.3 s  GATE LINKFRAME: PASS  (PART oldctl DONE 2 rows, 0 failed)
+The FAIL rows, word for word:
+     FAIL 11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)  ({"name":"the boot","screenMs":55561,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":8500,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed","ok":true})
+     FAIL part liftctl ran to its end without a failed row  (exit 1, 1 failed)
+The controls: row 9 (?linkguard=0&lightslots=0) ok, '6 in frames; lights 4,6 -> 3,6', so it shows the fault; row 9b (same switches) ok, 'again 237, pavement 2 new'; 14b (the limit taken away) ok; 15b (the guard between frames) ok; 11b (?liftwait=0) FAIL, as above.
+Read from the log, not judged: the figures row 11b prints (screenMs 55561, heldFrames 25, wholeAfterMs 8500, frozenMs 15523, frames 1198) are the same, field for field, as shard 2/6's 'the boot' reading (log line 31) and as shard 3/6's line 55; shard 3/6's line 51 boot reads screenMs 56629, wholeAfterMs 10948, with 'the lift's wait {"ms":564,"links":40,"held":0,"over":0}'.
+Rows 7a, 7b, 10a, 10b (shard 0), 11, 12, 13, 15 (shard 2), 14, 14b (shard 4): all ok. Every row is listed word for word below. Two earlier starts of this job (19:26Z and 19:34Z, by a scheduling slip here) were stopped by PID within 40 s; their logs are not in this result.
 
 == L1_linkframe: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINKFRAME; echo "run_gates exit $?" | start 2026-12-21T19:40:50Z | end 2026-12-21T20:29:14Z rc=0
 the gates' own lines:
