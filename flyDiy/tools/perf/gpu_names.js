@@ -23,6 +23,8 @@ const HOOK = `(() => {
   let unit = 0; const units = []; const bufs = {}; let rb = null;
   const cur = t => { const k = t >= 0x8515 && t <= 0x851A ? 0x8513 : t; return (units[unit] || {})[k]; };
   const rec = (o, kind) => { let r = recs.get(o); if (!r) { r = { kind, w: 0, h: 0, d: 1, f: 0, lv: new Map(), n: null, by: chain(), cube: false, s: 1 }; recs.set(o, r); } return r; };
+  // the arrays sent to the card as a buffer's data and not deleted since (geom_list.js: a walked array on the card, or in the page's memory only)
+  const UP = window.__GN_UP = new WeakSet(), UPB = new WeakMap();
   const wrap = (n, f) => { const o = orig(n); if (!o) return; P[n] = function () { try { f(arguments); } catch (e) { window.__GNE = String(e && e.stack); } return o.apply(this, arguments); }; };
   wrap('activeTexture', a => { unit = a[0] - G.TEXTURE0; });
   wrap('bindTexture', a => { (units[unit] || (units[unit] = {}))[a[0]] = a[1]; });
@@ -38,12 +40,12 @@ const HOOK = `(() => {
   wrap('compressedTexSubImage3D', a => { const o = cur(a[0]); if (o) rec(o, 'texture').n = 'blocks'; });
   wrap('compressedTexImage2D', a => { const o = cur(a[0]); if (!o) return; const r = rec(o, 'texture'); if (a[1] === 0) { r.w = a[3]; r.h = a[4]; } r.f = a[2]; r.n = 'blocks'; r.lv.set(a[0] + ':' + a[1], a[6] ? a[6].byteLength : 0); });
   wrap('generateMipmap', a => { const o = cur(a[0]); if (!o) return; const r = rec(o, 'texture'); if (r.lv.size > 1 && !r.cube) return; const b0 = [...r.lv.values()].reduce((x, y) => x + y, 0); if (!r.mip) { r.mip = true; r.lv.set('mips', b0 / 3); } });
-  wrap('bufferData', a => { const o = bufs[a[0]]; if (!o) return; const r = rec(o, 'buffer'); r.f = a[0] === G.ELEMENT_ARRAY_BUFFER ? 'index' : a[0] === G.ARRAY_BUFFER ? 'vertex' : 'other'; r.lv.set(0, typeof a[1] === 'number' ? a[1] : a[1] ? a[1].byteLength : 0); });
+  wrap('bufferData', a => { const o = bufs[a[0]]; if (!o) return; const r = rec(o, 'buffer'); r.f = a[0] === G.ELEMENT_ARRAY_BUFFER ? 'index' : a[0] === G.ARRAY_BUFFER ? 'vertex' : 'other'; if (a[1] && a[1].buffer) { UP.add(a[1]); UPB.set(o, a[1]); } r.lv.set(0, typeof a[1] === 'number' ? a[1] : a[1] ? a[1].byteLength : 0); });
   wrap('renderbufferStorageMultisample', a => { if (!rb) return; const r = rec(rb, 'target'); r.f = a[2]; r.w = a[3]; r.h = a[4]; r.s = a[1] || 1; r.lv.set(0, a[3] * a[4] * bpp(a[2]) * r.s); });
   wrap('renderbufferStorage', a => { if (!rb) return; const r = rec(rb, 'target'); r.f = a[1]; r.w = a[2]; r.h = a[3]; r.lv.set(0, a[2] * a[3] * bpp(a[1])); });
   wrap('framebufferTexture2D', a => { if (a[3] && recs.has(a[3])) recs.get(a[3]).kind = 'target'; });
   wrap('framebufferTextureLayer', a => { if (a[2] && recs.has(a[2])) recs.get(a[2]).kind = 'target'; });
-  for (const n of ['deleteTexture', 'deleteBuffer', 'deleteRenderbuffer']) wrap(n, a => { if (a[0]) recs.delete(a[0]); });
+  for (const n of ['deleteTexture', 'deleteBuffer', 'deleteRenderbuffer']) wrap(n, a => { if (a[0]) { recs.delete(a[0]); const x = UPB.get(a[0]); if (x) UP.delete(x); } });
   window.__GN = () => { const g = new Map(), tot = {}; for (const r of recs.values()) { let b = 0; for (const v of r.lv.values()) b += v; if (!b) continue; tot[r.kind] = (tot[r.kind] || 0) + b;
     const k = [r.kind, r.w + 'x' + r.h + (r.d > 1 ? 'x' + r.d : '') + (r.s > 1 ? ' s' + r.s : '') + (r.cube ? ' cube' : ''), typeof r.f === 'number' ? '0x' + r.f.toString(16) : r.f, r.n || '-', r.by].join('|'); const e = g.get(k) || [0, 0, k]; e[0]++; e[1] += b; g.set(k, e); }
     for (const k in tot) tot[k] = Math.round(tot[k]); return { tot, err: window.__GNE || null, rows: [...g.values()].map(e => [e[0], Math.round(e[1]), e[2]]).sort((a, b) => b[1] - a[1]) }; };
