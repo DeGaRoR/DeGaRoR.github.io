@@ -3,3 +3,5 @@ sha: e1a1f0111cd9f66743fbe8c97a4ea68c68d60f0c (git rev-parse HEAD, checked again
 node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU (software browser, Chromium from /opt/pw-browsers)
 start: 2026-12-21T01:59:23Z; alone, light lane closed
 cmd (from flyDiy/ of the checkout): node tools/perf/geom_list.js --soft --size 640x360 --cap 7200 --boot 2400 --out ../ci/pl-geom-1/geom > run.log 2>&1, under timeout 8000 s (the page cap 7200 + boot); --out lands in the checkout's ci/pl-geom-1/geom, copied here to geom/
+end: 2026-12-21T02:10:58Z; exit 0
+kernel memory kills on this machine so far: 5 (5 before this job)
