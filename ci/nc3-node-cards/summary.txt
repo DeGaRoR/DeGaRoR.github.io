@@ -51,12 +51,14 @@ DMGINTEGRITY PASS
 DMGMEMBERS PASS
 DMGOCCUPANT PASS
 DMGPAGEW PASS
-DMGPOD PENDING (not run yet)
-DMGSCAR PENDING (not run yet)
-DMGSCUFF PENDING (not run yet)
-DMGSKIN PENDING (not run yet)
-DMGUPLOAD PENDING (not run yet)
-DMGWRECK PENDING (not run yet)
+DMGPOD PASS
+DMGSCAR FAIL (GATE DMGSCAR: FAIL (2 of 111))
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGSCUFF PASS
+DMGSKIN PASS
+DMGUPLOAD PASS
+DMGWRECK PASS
 ECON PENDING (not run yet)
 ENGCONFIG PENDING (not run yet)
 ENGINEDIALS PENDING (not run yet)
