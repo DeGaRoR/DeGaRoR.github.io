@@ -1,0 +1,8 @@
+job: pole-far-2 (* World · airfields, for A0 Integration)
+branch: 01a88abc86cd5fbbecddc8f5c5113b47cc1342af (claude/pole-far-2-wip, built) in /workspace/wt
+master side: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built) in /workspace/wtfix; new pair from * World · airfields before the job began (was 035073de0 / 6167a7873, then 8879e005c / 9e1e85e75; branch 01a88abc8 from its sender before the job began: no census had run on 8879e005c, so both run here)
+no build; node only; --no-build --jobs=2 --verbose
+eyes: eyes.json = git show bdcdca1122c06246235a517cbe1d1a26d570d0e1:ci/pole-far-1/eyes.json (pole-far-1's, from claude/ci-results-pole-far-1)
+start: 2026-12-21T05:26:55Z
+HEAD 01a88abc86cd5fbbecddc8f5c5113b47cc1342af, checked (/workspace/wt)
+HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (/workspace/wtfix)
