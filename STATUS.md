@@ -1,6 +1,6 @@
-2026-12-21T14:19:23Z
-RUNNING: none (idle, ready for jobs)
-QUEUE PLACES: empty
+2026-12-21T14:38:42Z
+RUNNING: a0-rollanim-1 since 14:38Z
+QUEUE PLACES: 1 a0-rollanim-1 (ROLLANIM x6: 61b171d2d / 6167a7873 alternating; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
