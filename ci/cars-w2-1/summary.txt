@@ -3,17 +3,39 @@ cars-w2-1 (* World, WS-286): on 761056d6d (claude/cars-shape-w2 = e4f18d62e merg
 LINE 01/3 start 20:30:27, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 20:30:29, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OBSTACLE,HITBOX,PREMISES,PREMRASTER,PREMCOOK,CITYHOST,WORLDRENDER,FRAMECOST,PROGRAMS,SIMWORKER-EDGES (your cmd, --verbose added for the rows)
+LINE 02 exit 1, 3185 s | 10 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  OBSTACLE         RUNNING    (line 02)
-  HITBOX           RUNNING    (line 02)
-  PREMISES         RUNNING    (line 02)
-  PREMRASTER       RUNNING    (line 02)
-  PREMCOOK         RUNNING    (line 02)
-  CITYHOST         RUNNING    (line 02)
-  WORLDRENDER      RUNNING    (line 02)
-  FRAMECOST        RUNNING    (line 02)
-  PROGRAMS         RUNNING    (line 02)
-  SIMWORKER-EDGES  RUNNING    (line 02)
+  OBSTACLE         FAIL       line 02: GATE OBSTACLE: FAIL
+        FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  HITBOX           PASS       line 02: GATE HITBOX: PASS
+  PREMISES         PASS       line 02: GATE PREMISES: PASS
+  PREMRASTER       FAIL       line 02: GATE PREMRASTER: FAIL
+        FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+  PREMCOOK         FAIL       line 02: GATE PREMCOOK: FAIL
+        FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  CITYHOST         PASS       line 02: GATE CITYHOST: PASS
+  WORLDRENDER      PASS       line 02: GATE WORLDRENDER: PASS
+  FRAMECOST        FAIL       line 02: GATE FRAMECOST: FAIL (16)
+        FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  PROGRAMS         PASS       line 02: GATE PROGRAMS: PASS
+  SIMWORKER-EDGES  FAIL       line 02: GATE SIMWORKER-EDGES: FAIL (2)
+        FAIL inline errors: event restart: the flight ended before it (capsized) at step 3696, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+        FAIL simw errors: event restart: the flight ended before it (capsized) at step 3697, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 5 / FAIL 5 / NO VERDICT 0
