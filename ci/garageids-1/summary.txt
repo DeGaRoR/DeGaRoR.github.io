@@ -9,6 +9,11 @@ BASE HEAD dbf4999f41678199f9e662ee1e74a9ca8a080aed, checked (LINE B, the mutant)
 LINE B build exit 0 | "build":"72f134f323fd"
 LINE B: from the mutant's repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEIDS
 LINE 02 exit 1, 1448 s | GATE GARAGEIDS: FAIL (8) | 10 PASS lines, 8 FAIL lines
+LINE C (03/3) start 23:01:25: the MUTANT fa51679be (claude/enggarage-mut3) in its own detached worktree, HEAD checked, built, GARAGEIDS alone
+BASE HEAD fa51679be412c301aa0b2b58a9d874ce0abad9d9, checked (LINE C, the mutant)
+LINE C build exit 0 | "build":"59f47741b3b4"
+LINE C: from the mutant's repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEIDS
+LINE 03 exit 143, 101 s |  | 0 PASS lines, 0 FAIL lines
 
 ## LINE A on 923e07ae3 (expected all PASS): every gate
   GARAGEIDS: GATE GARAGEIDS: FAIL (6)
@@ -80,5 +85,6 @@ LINE 02 exit 1, 1448 s | GATE GARAGEIDS: FAIL (8) | 10 PASS lines, 8 FAIL lines
     PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("livery") is caught by 2
 
 ## GARAGEIDS, LINE C on fa51679be (expected FAIL): C.log
-  not run yet
+  NO GATE LINE (not finished or cut)
+  every PASS/FAIL line of GARAGEIDS:
 

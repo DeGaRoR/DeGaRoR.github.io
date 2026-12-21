@@ -1,0 +1,1 @@
+LINE C stopped by request at 2026-12-21T23:03:03Z (Livery: mutants on 923e07ae3 prove nothing after LINE A's reds; replaced by garageids-2 on WORKER-5). C.log is the partial output up to the stop, no verdict.
