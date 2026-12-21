@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-21T18:46:09Z
+2026-12-21T18:46:18Z
 RUNNING: planes-cabin-1-a since 18:43Z (20 gates, --jobs=2; then planes-cabin-1-m)
 QUEUE PLACES: 1 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built; after planes-cabin-1-m)
-LIGHT: CLOSED for band25-1 (alone); nothing queued
+LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
