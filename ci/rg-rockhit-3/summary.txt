@@ -1,48 +1,48 @@
-rg-rockhit-3: batch 1 (A) in 19:34:40; B next
+DONE rg-rockhit-3  A: PASS 10 / FAIL 4 / NO VERDICT 0
 rg-rockhit-3 (World - rocks & ground, WS-279 rock hitbox, second cut): A a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, the base); each built with build.js in its own checkout (not committed)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; B runs every gate red on A, and ROCKMAP
 
-COVER          A: PASS
-LAWN           A: PASS
-HITBOX         A: FAIL
-COVERGROW      A: PASS
-COVERIDLE      A: PASS
-COVERBLOCKS    A: PASS
-WORLDRENDER    A: PASS
-STAND          A: PASS
-TREEHIT        A: PASS
-TREECRASH      A: PASS / FAIL / FAIL
-ROCKMAP        A: PASS
-SIMWORKER      A: PASS
-FRAMECOST      A: FAIL (15)
-COMMITHYGIENE  A: FAIL
+COVER          A: PASS   || B: NO VERDICT (no GATE line)
+LAWN           A: PASS   || B: NO VERDICT (no GATE line)
+HITBOX         A: FAIL   || B: PASS
+COVERGROW      A: PASS   || B: NO VERDICT (no GATE line)
+COVERIDLE      A: PASS   || B: NO VERDICT (no GATE line)
+COVERBLOCKS    A: PASS   || B: NO VERDICT (no GATE line)
+WORLDRENDER    A: PASS   || B: NO VERDICT (no GATE line)
+STAND          A: PASS   || B: NO VERDICT (no GATE line)
+TREEHIT        A: PASS   || B: NO VERDICT (no GATE line)
+TREECRASH      A: PASS / FAIL / FAIL   || B: PASS / FAIL / FAIL
+ROCKMAP        A: PASS   || B: PASS
+SIMWORKER      A: PASS   || B: NO VERDICT (no GATE line)
+FRAMECOST      A: FAIL (15)   || B: FAIL (15)
+COMMITHYGIENE  A: FAIL   || B: FAIL
 
 red gates on A, FAIL rows matched by name (numbers blanked): "on both, same", "on both base->now" (B row -> A row) or "ONLY ON A":
--- HITBOX: A FAIL; B not run yet
+-- HITBOX: A FAIL; B PASS
    ONLY ON A           | FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (114 ms against 113 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
--- TREECRASH: A PASS/FAIL/FAIL; B not run yet
-   ONLY ON A           | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
-   ONLY ON A           | FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
-   ONLY ON A           | FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
--- FRAMECOST: A FAIL (15); B not run yet
-   ONLY ON A           | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-   ONLY ON A           | FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-   ONLY ON A           | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-   ONLY ON A           | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
-   ONLY ON A           | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
-   ONLY ON A           | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
-   ONLY ON A           | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
-   ONLY ON A           | FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-   ONLY ON A           | FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-   ONLY ON A           | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-   ONLY ON A           | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
-   ONLY ON A           | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
-   ONLY ON A           | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
-   ONLY ON A           | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
-   ONLY ON A           | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
--- COMMITHYGIENE: A FAIL; B not run yet
-   ONLY ON A           | FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+-- TREECRASH: A PASS/FAIL/FAIL; B PASS / FAIL / FAIL
+   on both, same       | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+   on both, same       | FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+   on both, same       | FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+-- FRAMECOST: A FAIL (15); B FAIL (15)
+   on both, same       | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   on both, same       | FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   on both, same       | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   on both, same       | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+   on both, same       | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+   on both, same       | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+   on both, same       | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+   on both, same       | FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   on both, same       | FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   on both, same       | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   on both, same       | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+   on both, same       | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+   on both, same       | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+   on both, same       | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+   on both, same       | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+-- COMMITHYGIENE: A FAIL; B FAIL
+   on both, same       | FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
 
 ROCKMAP, the 5 line with its ms:
   A: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.80 ms (max 3.8), total 1285 ms, instances 66428]
-  B: not run yet
+  B: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.75 ms (max 3.5), total 1209 ms, instances 66428]
