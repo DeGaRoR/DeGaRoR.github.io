@@ -1,10 +1,16 @@
-job reds-jp-1 @ 3ce52a88369a54d7a772363700bb9ea16a106bcf — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job reds-jp-1 @ 3ce52a88369a54d7a772363700bb9ea16a106bcf — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-reds-jp-1 PARTIAL. ref claude/reds-jp-diag = 3ce52a88369a54d7a772363700bb9ea16a106bcf (cand7 28eb53644 + ci/reds-jp/jp2.js), a clean checkout run as committed (no build; nothing committed but these results). HEAD 3ce52a88369a54d7a772363700bb9ea16a106bcf = ref: MATCH git status before: . The gate file is tools/_joinparity_check.js (the owner's correction; run_gates.js lists JOINPARITY with that file on this ref). Its whole output is kept in out/joinparity_full.log; the grep the job asked for is in J1_page.log.
+reds-jp-1 DONE 2026-12-21T19:40:54Z: GATE JOINPARITY: 3 FAIL (from _joinparity_check.js run directly, as asked). Page capture ran: twinFloats 143 s, metal 155 s, page_c7.json written (73417 bytes, in out/). page+jp2 exit 0; joinparity exit 1. HEAD MATCH.
+ref claude/reds-jp-diag = 3ce52a88369a54d7a772363700bb9ea16a106bcf (cand7 28eb53644 + ci/reds-jp/jp2.js), clean checkout run as committed: no build, nothing committed but these results. HEAD 3ce52a88369a54d7a772363700bb9ea16a106bcf = ref: MATCH. J1 ran 19:34:59Z-19:40:16Z.
+CHROMIUM: it booted, but the tool prints no gpu string, so none is quoted here. join_parity_page.js starts the first browser it finds from its own list; on this box that is /usr/bin/google-chrome (its first choice, /opt/pw-browsers/chromium-1194/chrome-linux/chrome, is not on this box; CHROME unset), with --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader. That the page really ran: the log has the page's own rows "twinFloats  n 123 nb 500 mass 474.573 kg  (143 s)" and "metal       n 117 nb 495 mass 1069.586 kg  (155 s)", and jp2 reads the fresh page's figures as different from node's (metal fresh page 1069.586 vs node 1069.480).
+The three FAIL rows of GATE JOINPARITY, word for word (from the grep in J1_page.log; the whole gate output is out/joinparity_full.log):
+   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+Note: the gate compares against its stored fixture (tools/fixtures/join_parity_page.json, captured 2026-12-08T03:08:25.202Z, as its own line says), not against page_c7.json. jp2's whole output (node vs stored page vs fresh page, per group) is in J1_page.log, which is copied in full under logs.
 note: an a0-lights-2 LINKFRAME run that had started at 19:34:12Z by a scheduling slip was stopped by PID during this job's first seconds (J1 started 19:34:59Z; LINKFRAME gone by about 19:35:05Z). Nothing else ran beside it.
-git status after: ?? ci/reds-jp/page_c7.json 
 
 == J1_page: git rev-parse HEAD; cd flyDiy && node tools/join_parity_page.js --only metal,twinFloats --jobs 2 --out ../ci/reds-jp/page_c7.json && node ../ci/reds-jp/jp2.js ../ci/reds-jp/page_c7.json; echo "page+jp2 exit $?"; node tools/_joinparity_check.js > /tmp/claude-0/s/667929134728/scratchpad/out/reds-jp-1/joinparity_full.log 2>&1; echo "joinparity exit $?"; grep -aE "FAIL|GATE|metal|twin" /tmp/claude-0/s/667929134728/scratchpad/out/reds-jp-1/joinparity_full.log | start 2026-12-21T19:34:59Z | end 2026-12-21T19:40:16Z rc=0
 the gates' own lines:
