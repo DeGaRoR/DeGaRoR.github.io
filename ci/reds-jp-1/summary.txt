@@ -1,3 +1,4 @@
+reds-jp-1 DONE 2026-12-21T19:40:54Z: GATE JOINPARITY: 3 FAIL (from _joinparity_check.js run directly, as asked). Page capture ran: twinFloats 143 s, metal 155 s, page_c7.json written (73417 bytes, in out/). page+jp2 exit 0; joinparity exit 1. HEAD MATCH.
 job reds-jp-1 @ 3ce52a88369a54d7a772363700bb9ea16a106bcf — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 

@@ -8,3 +8,4 @@ start 2026-12-21T19:34:59Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/join_parity_page.js --only metal,twinFloats --jobs 2 --out ../ci/reds-jp/page_c7.json && node ../ci/reds-jp/jp2.js ../ci/reds-jp/page_c7.json; echo "page+jp2 exit $?"; node tools/_joinparity_check.js > /tmp/claude-0/s/667929134728/scratchpad/out/reds-jp-1/joinparity_full.log 2>&1; echo "joinparity exit $?"; grep -aE "FAIL|GATE|metal|twin" /tmp/claude-0/s/667929134728/scratchpad/out/reds-jp-1/joinparity_full.log
 end 2026-12-21T19:40:16Z rc=0
 
+reds-jp-1 DONE 2026-12-21T19:40:57Z
