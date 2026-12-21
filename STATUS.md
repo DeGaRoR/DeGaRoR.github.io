@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 03:10Z
+# WORKER-2 status, 2026-12-21 03:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -533,11 +533,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:18 a0-cand3-2 DONE (fc3662786): PASS 36 / FAIL 5 / NO VERDICT 0 on fcc24a5eb; the 5 red gates (DESIGNSIM, MICRO, FRAMECOST, TERRAINMATCH, DMGSCAR) red on base 9e1e85e75 with every row word for word (a0-cand2-2's logs on the same base agree). 02:18 reds-47-2 RUNNING; then reds-ws189-2, afb-stones-1, pole-far-2, pl-closeup-1.
 - 02:20 the disk allowance was full (3.3 GB left): reds-47-2's step 2 could not check out its bisect worktree, so its BIS lines are void; I stopped reds-ws189-2 seconds into line 3. Removed six old CI worktrees of mine (nothing unpushed; 26 GB free). Both rerun now: reds-47-2 from step 1 (restart_note.txt), then reds-ws189-2.
 - a0-cand4-1 (A0 Assist; a12b14851 claude/a0-cand4, built; 12 gates in one command; red rows against fcc24a5eb: a0-cand3-* logs where they exist, else once here) queued after reds-ws189-2, ahead of afb-stones-1, pole-far-2, pl-closeup-1.
+- pl-fly-smoke1 (* Perf Lead, fly_pair.js dry run on fac2e4898) queued last: fac2e4898 is NOT on origin yet (git and the GitHub API: no such commit); looked for every 10 min; it runs once found and the script is read; still missing at its turn: a REF MISSING note on claude/ci-results-pl-fly-smoke1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-cand4-1 |  |
+| 2 | pl-closeup-1 |  |
+| 3 | pl-closeup-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
