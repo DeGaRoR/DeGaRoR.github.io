@@ -1,6 +1,6 @@
 a0-timerows-1 (A0 Assist): WINCH, BENCHTIME, DMGLOOK one at a time --jobs=1, nothing beside them; ours 9e1e85e75 (claude/a0-prep-next1) and base 6167a7873 (master), both built as committed (no build); rounds ours, base, ours, base; in progress.
 
-LINE 01/5 start 02:46:22: the 3 h copies run_gates_long.js (uncommitted) on ours and on the base worktree /workspace/wt-job-a0timerows-base
+LINE 01/5 start 02:48:15: the 3 h copies run_gates_long.js (uncommitted) on a clean ours worktree /workspace/wt-job-a0timerows-ours (detached at the ref, never committed in, so its HEAD stays exactly the ref; the job worktree only holds ci/) and on the base worktree /workspace/wt-job-a0timerows-base
 LINE 01 exit 0
 
 # round 1, ours 9e1e85e75
