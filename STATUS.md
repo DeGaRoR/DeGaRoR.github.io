@@ -1,6 +1,6 @@
-2026-12-21T01:36:41Z
-RUNNING: pilot-nine-gates since 01:05Z (resumed; FINALCLEAR and SPAWNSEAT done)
-QUEUE PLACES: 1 pilot-nine-gates (running) / 2 pilot-nine-master / 3 ws365-4 / 4 points36-2 / 5 ws405-2 (bb3568bae, replaces ws405-1 which never ran; reds on master 6167a7873) / 6 rg-grasslog-1 / 7 rg-grass130-1 / 8 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 9 rg-treerows-1 (ea1845e3d, base b280efcf1)
+2026-12-21T03:06:25Z
+RUNNING: pilot-nine-master since ~02:5xZ (pilot-nine-gates' 18 gates all run; both DONEs, with the by-row comparison, once master's last 5 are run: ALTIPORT running, FLIGHTQ, SLOPE, STOL, WS109)
+QUEUE PLACES: 1 pilot-nine-master (running) / 2 ws365-4 / 3 points36-2 / 4 ws405-2 (bb3568bae, replaces ws405-1 which never ran; reds on master 6167a7873) / 5 rg-grasslog-1 / 6 rg-grass130-1 / 7 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 8 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
