@@ -4039,6 +4039,9 @@ const GEN_RULES = {
   // GATE MOUNT holds both, on every mount kind, with a negative control.
   mountK:      2.5,
   mountFoot:   true,
+  // WS-404 (20 Dec): a wing nacelle's engine block {nacelle node, foot, CG} fixed to the spar box by exactly as many
+  // members as it has freedoms (61_gen_frame.js) - the wing's bending no longer loads the mount; false = the old fans
+  mountDeterminate: true,
   // THE WING PAIR'S BEARER AT AN AIRLINER'S ENGINE (G3501, DC3-BUILD 2026-10-23).
   // The bearer's members are one steel-tube section (74 mm2) on every wing pair,
   // calibrated on the user's twin: two Rotax 582s, 59 kg a side with the prop
