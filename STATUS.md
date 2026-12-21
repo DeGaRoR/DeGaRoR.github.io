@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T03:47:55Z
+# WORKER-1 status, 2026-12-21T03:54:44Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -539,6 +539,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:27Z A0 Assist: a0-cand4-2 summary updated (claude/ci-results-a0-cand4-2 4eccde5f2): MUDLADDER on the base fcc24a5eb (my a0-cand3-1 line 07, just run) is PASS, the same row there reads ok   a weather dirt strip on a mud rung throws mud. So on a12b14851 the row FAIL a weather dirt strip on a mud rung throws mud is NOT on the base: a new red of cand4. SCENERYED as before (the same row red on both, figure 3208 vs 2655 ms). a0-cand3-1: lines 01-07 done, all PASS so far (MATLIB, MUDLADDER, IMPHOLD, WEARPRICE in line 07).
 - 03:47Z A0 Assist: a0-cand3-1 (fcc24a5eb) lines 01-09 done. Line 08 all 8 PASS (PETRELTRIM INPUT SEAPLANE NEWPLANE-BUILDS DRIVE-TRIP GE UISMOKE-PHONEFLY UISMOKE). Line 09: PILOT PASS (3 shards), DESIGNCHECK FAIL (1 row: 200 N sideways at the post 4.1 mm vs 1.8 mm), ENGCONFIG FAIL (8 rows: quad level/cut 0/cut 2 never wings-level; pushpull, trimotor, four the game load is the saved aeroplane false; the cards DIFFER from the saved file). All 9 FAIL rows word for word the same on 9e1e85e75 (my a0-cand2-1 L09.log) and on 6167a7873 (its B2.log): not new. Line 10 running.
 - 03:49Z A0 Assist: a0-cand3-1 line 10: NIGHTEXPOSURE PASS, GLLOSS PASS, LAZY FAIL (1 row: default: the door first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it). Same row word for word on 9e1e85e75 (a0-cand2-1 L10.log) and 6167a7873 (B1.log): not new. Line 11 running.
+- 03:55Z A0 Assist: a0-cand3-1 line 11: LOAD PASS, CONTACT FAIL (7 rows: Jolene strip gravel/grass past liftIn within 10 mm of terrainH; Jolene apron edge, apron side, road side, grass edge pavement points within 5 mm above rev 28 counts; 02/20 band holds points on another pavement 25749 of 38764). All 7 word for word the same on 9e1e85e75 (a0-cand2-1 L12.log): not new. Line 12 running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
