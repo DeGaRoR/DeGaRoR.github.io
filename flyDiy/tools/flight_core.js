@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: e2a2e0f6d6ff5abb
+// body-sha256: 09dcc3a81143b087
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -20212,7 +20212,9 @@ function makeSim(def, world) {
   // the torque: t = ((rpmK nR)^2 - (nR V / V1)^2) sigma / (powerK nS^2), less the idle's share. 1 below the redline
   // speed, and on every def without V1 (a governed propeller, an old def): the thrust they always had, to the bit.
   // `rpmK` a lower limit than the rated speed (a book's "at 2300 rpm" on a 2500 rpm motor: sim.thrustAt's fourth).
-  const PR_V1 = (PR && PR.V1 > 0 && !(EN && EN.cs)) ? PR.V1 : 0;
+  // (GOVERNED, 21 Dec: the propeller's own choice over the engine's cs - genPropGov; a def without it reads as before)
+  const govK = pr => typeof genPropGov === 'function' ? genPropGov(EN, pr) : !!(EN && EN.cs);
+  const PR_V1 = (PR && PR.V1 > 0 && !govK(PR)) ? PR.V1 : 0;
   // A GOVERNED PROPELLER FLIES THE ACTUATOR DISC (PHYSICS-AUDIT step 6, 2026-11-22; 60_gen_spec genPropGovern): the
   // thrust at full throttle is the disc's at the blade's efficiency, capped standing (params.prop.cs { T0, etaB }) - in
   // this air: the power by the engine's own lapse, the cap by the static scaling (kT). No cs record: the quadratic.
@@ -20241,7 +20243,7 @@ function makeSim(def, world) {
   // every line below is the one propeller's, to the bit
   const PRX = (Array.isArray(P_.props) && P_.props.some(q => q)) ? Array.from({ length: Math.max(1, P_.nEngines || 1) }, (_, k) => {
     const pr = P_.props[k] || PR, A = Math.PI * (pr.D / 2) ** 2;
-    return { PR: pr, A, V1: (pr.V1 > 0 && !(EN && EN.cs)) ? pr.V1 : 0,
+    return { PR: pr, A, V1: (pr.V1 > 0 && !govK(pr)) ? pr.V1 : 0,
              CS: (pr.cs && pr.cs.T0 > 0 && EN && EN.powerW > 0 && typeof genPropDiscT === 'function') ? pr.cs : null,
              kr: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'run') : 0,
              kd: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'dead') : 0,
@@ -26386,7 +26388,7 @@ function genDriveSpec(def) {
   const blades = SP.blades > 0 ? SP.blades : 2, mat = SP.material || 'wood';
   const omegaR = 2 * Math.PI * (rated / gear) / 60;
   const Q = (E.powerW || 0) / (2 * Math.PI * rated / 60);       // the engine's mean torque at rated (N m, crank)
-  return { rated, rpmMax: (custom && E.rpmMax > 0 ? E.rpmMax : row.rpmMax) || rated, gear, cyl, family: E.family || 'four', cs: !!E.cs, powerW: E.powerW || 0,
+  return { rated, rpmMax: (custom && E.rpmMax > 0 ? E.rpmMax : row.rpmMax) || rated, gear, cyl, family: E.family || 'four', cs: (PR.gov === true || PR.gov === false) ? PR.gov : !!E.cs, powerW: E.powerW || 0,
            Q, Qprop: Q * gear, tqK: genDriveTorqueFactor(cyl, E.family), D, R, mass, blades, mat, omegaR,
            I: GEN_DRIVE.Ik * mass * R * R, sepTip: GEN_DRIVE.strike.sep[mat] || GEN_DRIVE.strike.sep.wood,
            hub: GEN_NOSE.hub[mat] != null ? GEN_NOSE.hub[mat] : GEN_NOSE.hub.wood,   // G2035: the hub's depth (the disc's band)
@@ -40781,12 +40783,15 @@ function genPropFit(pr, o) {
 // solved on the same line) and by real_check's glide rows. No propeller (an unpowered build): nothing.
 const GEN_PROP_IDLE = { run: 0.05, dead: 0.10, stopped: 0.04, electric: 0.03, governedDead: 0.02 };
 // `state` 'run' (the engine turning, by its throttle) | 'dead' (windmilling) | 'stopped' (seized)
+// IS THIS PROPELLER GOVERNED (the user, 21 Dec): its own `gov` (64_gen_build: the propeller row's choice, true / false),
+// else the engine's `cs` - every def without `gov` reads as before, to the bit
+function genPropGov(eng, pr) { return pr && (pr.gov === true || pr.gov === false) ? pr.gov : !!(eng && eng.cs); }
 function genPropIdleK(eng, pr, state) {
   if (!pr || !(pr.D > 0) || !(pr.Tstatic > 0)) return 0;
   const K = GEN_PROP_IDLE, e = eng || {};
   if (e.aspiration === 'electric') return K.electric;
   if (state === 'stopped') return K.stopped;
-  if (state === 'dead') return e.cs ? K.governedDead : K.dead;
+  if (state === 'dead') return genPropGov(e, pr) ? K.governedDead : K.dead;
   return K.run;
 }
 
@@ -44825,6 +44830,10 @@ function clampSpec(spec) {
   // genPropSynth / genPropAuto below.
   if (S.prop.pitch !== 'auto' && !GEN_PROP_PITCH[S.prop.pitch])
     S.prop.pitch = 'standard';
+  // GOVERNED (the user, 21 Dec: "variable pitch under the propeller items"): a constant-speed propeller is the PROPELLER's
+  // choice - true / false on the propeller row; ABSENT = what the engine says (its registry row's or its own `cs`), so every
+  // saved card flies as it did. (Not `cs`: genPropGovern writes the governed numbers there)
+  if (S.prop.governed !== true && S.prop.governed !== false) delete S.prop.governed;
   // the shape half — visual only, so the bounds are what reads as a propeller
   // rather than what flies
   S.prop.chord = genClamp(S.prop.chord == null ? 0.10 : S.prop.chord, 0.05, 0.20);
@@ -44844,6 +44853,7 @@ function clampSpec(spec) {
       if (e.prop.blades != null) q.blades = genClamp(Math.round(e.prop.blades) || 2, 2, 6);
       if (GEN_PROP_MATS[e.prop.material]) q.material = e.prop.material;
       if (e.prop.pitch === 'auto' || GEN_PROP_PITCH[e.prop.pitch]) q.pitch = e.prop.pitch;
+      if (e.prop.governed === true || e.prop.governed === false) q.governed = e.prop.governed;
     }
     if (Object.keys(q).length) e.prop = q; else delete e.prop;
   }
@@ -45485,6 +45495,7 @@ function resolveSpec(spec) {
     S.engProps = S.engines.map(e => {
       if (!e || !e.prop) return null;
       const pr = Object.assign(genClone({ D: S.prop.D, blades: S.prop.blades, material: S.prop.material, pitch: S.prop.pitch,
+                                          governed: S.prop.governed,
                                           chord: S.prop.chord, root: S.prop.root, spinner: S.prop.spinner }), e.prop);
       pr.autoPitch = (pr.pitch === 'auto'); pr.powerW = S.prop.powerW;
       genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);
@@ -48350,8 +48361,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   }
   spend((PP.price || 0) * S.engines.length);
   // PRICE-CAL: a propeller per engine (a twin billed one), and a constant-speed hub's premium + governor on each
-  spend(S.engProps ? S.engines.reduce((a, e, k) => a + (S.engProps[k] ? S.engProps[k].price || 0 : S.prop.price || 0), 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0) * S.engines.length
-                    : ((S.prop.price || 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0)) * S.engines.length);
+  // (GOVERNED, 21 Dec: the hub where the PROPELLER is governed - its own prop.governed over the engine's cs)
+  const hubOf = q => ((q && (q.governed === true || q.governed === false)) ? q.governed : !!(PP.engine && PP.engine.cs)) ? GEN_PRICES.csHub : 0;
+  spend(S.engProps ? S.engines.reduce((a, e, k) => a + (S.engProps[k] ? (S.engProps[k].price || 0) + hubOf(S.engProps[k]) : (S.prop.price || 0) + hubOf(S.prop)), 0)
+                    : ((S.prop.price || 0) + hubOf(S.prop)) * S.engines.length);
 
   // which frames straddle a given station, so a component that moves finds new
   // ones to attach to instead of dragging its old ones along
@@ -57889,7 +57902,12 @@ function buildGen(specIn) {
             - (RT && RT.cdA > 0 ? RT.cdA * (RT.frac > 0 && RT.frac < 1 ? RT.frac : 1) : 0);
     const eAR = (S.wings || []).length > 1 ? Math.PI * GEN_PROP_FIT.eBiplane * G_.span * G_.span / G_.Sw : params.polarWing.eAR;
     const AP = { nE: params.nEngines || 1, f, W: gClean.W, S: gClean.Sw, eAR };
-    if (params.engine && params.engine.cs) {
+    // GOVERNED (the user, 21 Dec: "variable pitch under the propeller items"): the propeller's own choice (spec prop.governed)
+    // over the engine's `cs`; written on the params as `gov` only when the propeller chose (absent: the engine's, as before)
+    const engCs = !!(params.engine && params.engine.cs);
+    const govOf = q => (q.governed === true || q.governed === false) ? q.governed : engCs;
+    if (S.prop.governed === true || S.prop.governed === false) params.prop.gov = S.prop.governed;
+    if (govOf(S.prop)) {
       // (step 6: a governed propeller flies the disc - params.prop.cs is the solver's law, the quadratic an estimate)
       if (genPropGovern(S.prop, AP)) { params.prop.Tstatic = S.prop.Tstatic; params.prop.kV2 = S.prop.kV2; params.prop.cs = S.prop.cs; }
     } else if (genPropFit(S.prop, AP)) {
@@ -57899,7 +57917,8 @@ function buildGen(specIn) {
     // governed or the fixed law as the engine says)
     if (S.engProps && params.props) S.engProps.forEach((q, k) => {
       const o = params.props[k]; if (!q || !o) return;
-      if (params.engine && params.engine.cs) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
+      if (q.governed === true || q.governed === false) o.gov = q.governed;
+      if (govOf(q)) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
       else if (genPropFit(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.V1 = q.V1; }
     });
   }
