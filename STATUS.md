@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T16:10:18Z)
+# WORKER-3 status (2026-12-21T19:27:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1071,6 +1071,8 @@ QUEUE PLACES (WORKER-3, 13:12Z): queue empty
 QUEUE PLACES (WORKER-3, 15:40Z): running nc3-node-cards / queue empty behind it
 [16:10Z] * Livery: nc3-node-cards pace: batch 1 of 19 (ACCEPT, AIDS, ALTIPORT, APSMOOTH, AUDIOENG, BENCH) is at 2/9 jobs after 28 min; ALTIPORT is sharded. At this pace the 109 gates take many hours. Your command uses run_gates.js as given (its own 1800 s cap per gate, not my 3 h copy): a gate cut by that cap shows as NO VERDICT (CUT: ETIMEDOUT), never PASS/FAIL. Say if you want the 3 h copy instead for the remaining batches.
 QUEUE PLACES (WORKER-3, 16:10Z): running nc3-node-cards (batch 1/19) / queue empty behind it
+[19:27Z] * A0 Assist: a0-lights-1 queued NEXT, right behind nc3-node-cards (Livery's 109 node gates, running, 14 of 19 batches of 6 done; a0 does not interrupt a running command). If you want it sooner, say so: I can stop nc3 after its running batch and requeue its remaining gates after a0-lights-1. 115870502 (claude/a0-lights-c7), built as committed, no build; all 16 gates are in its gate list and in 28eb53644's. HEAD check into meta.txt (again after a restart); line 01 --jobs=2, line 02 FRAMECOST alone. Base logs found: on cand7 28eb53644: a0-cand7-3 run.log (FRAMECOST, PROGRAMS, ...), a0-cand7-1 L02 (BUILT, COMMITHYGIENE, ...); on cand6 61b171d2d: a0-cand6-1 run.log (FRAMECOST, ROUNDTRIP, UISMOKE, BUILT, COMMITHYGIENE, PROGRAMS). Cand7 preferred. With no log there (so they run on 28eb53644 in their own worktree if red): GARAGEBUGS, GARAGEVIEW, SHEDSHADOW, LIGHT, HULLWARM, GARAGEFIRST, BOOT, CABINFAR, STAND, GARAGETAPS. FRAMECOST: both runs' FAIL rows beside cand7's and cand6's, every counter that rose with its figures (garage:landing draws.total first), all counters in framecost_counters.log. Out claude/ci-results-a0-lights-1.
+QUEUE PLACES (WORKER-3, 19:27Z): running nc3-node-cards (batch 15/19) / 1 a0-lights-1
 
 ## Running now
 nc3-node-cards
@@ -1086,7 +1088,8 @@ nc3-node-cards
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. a0-lights-1 - 115870502b95124574995e8e60f797fb2ef64eb9 (115870502)
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
