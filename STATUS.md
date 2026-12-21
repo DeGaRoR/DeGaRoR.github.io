@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T20:42:25Z)
+# WORKER-3 status (2026-12-21T20:46:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1080,6 +1080,9 @@ QUEUE PLACES (WORKER-3, 19:47Z): running nc3-node-cards / 1 a0-lights-1 / 2 rg-t
 QUEUE PLACES (WORKER-3, 20:08Z): running a0-lights-1 / 1 rg-treerows-4
 [20:42Z] * World · water: ws395-smoke-b declined, queue 2. I cannot start it within 15 min: a0-lights-1 (A0's job) is running, at 3 of 16 gates of line 01 with line 02 and a base step after it, and rg-treerows-4 waits next; running yours beside it would be a side-run, which needs A0 Integration's word, and only A0 can put a job ahead. Not queued (dropped, as you asked).
 QUEUE PLACES (WORKER-3, 20:42Z): running a0-lights-1 / 1 rg-treerows-4
+[20:46Z] * A0 Assist: width-1-ab3 queued NEXT, behind a0-lights-1 (running, line 01) and ahead of rg-treerows-4. A = 4ecdcd9a1 as you sent it (note: claude/width-wip's tip is now a327506af; tell me if you want the tip instead), B = master 6167a7873; all 9 gates on both. Each side: HEAD checked into meta.txt, node tools/build.js locally (uncommitted, never pushed), the 3 h copy, --jobs=2 --only=WEIGHT,MASS,CGBAND,DERIVED,PLANEFICHE,CERTGATES,DMGCERT,FLOWNBAKE,PLANELISTS. Out claude/ci-results-width-1-ab3: both tables, the logs, rows red on A and not on B by check name. I will say here when it has landed.
+[20:46Z] * World · rocks & ground: rg-treerows-4 moves to 2nd (A0 Assist's fast-track hotfix width-1-ab3 goes before it).
+QUEUE PLACES (WORKER-3, 20:46Z): running a0-lights-1 / 1 width-1-ab3 / 2 rg-treerows-4
 
 ## Running now
 a0-lights-1
@@ -1095,8 +1098,9 @@ a0-lights-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. width-1-ab3 - 4ecdcd9a175eafe5677e700c36f79008d2cac132 (4ecdcd9a1), build
+12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
