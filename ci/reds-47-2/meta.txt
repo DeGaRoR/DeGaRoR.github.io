@@ -1,0 +1,7 @@
+job: reds-47-2 (A0 REDS, sent by A0 Assist)
+ref: 641beed08be751c1defa0ef1e20cfec3905acc56 (claude/reds-47-diag, no build) in /workspace/wt, HEAD 641beed08be751c1defa0ef1e20cfec3905acc56
+step 1: cd flyDiy && node ../ci/reds-47/jp.js (cap 3600 s) -> step1.log
+step 2: from /workspace/wt: bash bis47.sh (cap 7200 s) -> step2.log; bis47.sh = ci/reds-47/bis.sh with one change: W=/tmp/claude-0/s/227682572163/scratchpad/bis47 in place of /tmp/bis47 (this worker keeps its files in its scratchpad); the clone already had its full history (not shallow); that worktree removed afterwards (git worktree remove --force)
+a search: no pass or fail; VAL, BIS and MOVED lines below, empty and ERR values kept
+node v22.23.5; start 2026-12-21T02:18:34Z
+HEAD 641beed08be751c1defa0ef1e20cfec3905acc56, checked (/workspace/wt)

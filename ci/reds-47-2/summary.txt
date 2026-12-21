@@ -1,0 +1,5 @@
+reds-47-2: step 1 in
+reds-47-2: ref 641beed08be751c1defa0ef1e20cfec3905acc56; a search, no verdict; every VAL, BIS and MOVED line word for word (empty and ERR values kept); full logs step1.log, step2.log
+
+step 1 (jp.js): ===== EXIT 0 2026-12-21T02:18:54Z
+  (jp.js prints no VAL/BIS/MOVED lines of its own; its whole output is step1.log)

@@ -1,0 +1,25 @@
+===== STEP 1 2026-12-21T02:18:34Z: cd flyDiy && node ../ci/reds-47/jp.js
+chainSig here 58b1a51f1329ee1df55e22bc48e926979fe09e9a fresh page e57331899df5aea2fb0db363c5101e7c618519fd
+## metal node 1069.480 stored page 1061.801 fresh page 1069.586
+ node against fresh page, 3 fields: finish.decals.regW 1.369/1.1703341287962148 | finish.wear 0/undefined | fuselage.cowlDeck 0.6780604099799514/0.6846560517846721
+  stored with the fresh cage: 1061.801 (0.000)
+  stored with the fresh bracing: 1061.801 (0.000)
+  stored with the fresh controls: 1061.795 (-0.006)
+  stored with the fresh systems: 1069.719 (7.918)
+  stored with the fresh finish: 1061.801 (0.000)
+  stored with the fresh tail: 1061.673 (-0.127)
+## twinFloats node 474.573 stored page 474.525 fresh page 474.354
+ node against fresh page, 3 fields: gear.floats.y -0.4550813392651606/-0.4423070803898289 | gear.floats.x 1.219677444996055/1.292256258253933 | finish.decals.regW 0.9839998626708983/1.440575439453125
+  stored with the fresh bracing: 474.525 (0.000)
+  stored with the fresh fuselage: 474.593 (0.068)
+  stored with the fresh gear: 474.286 (-0.239)
+  stored with the fresh tail: 474.525 (0.000)
+  stored with the fresh finish: 474.525 (0.000)
+raw cub engine x -0.892 page -0.892 mass 476.138 / 477.299 file engines[0].x -0.8919589349855195
+raw jodel engine x -0.986 page -0.986 mass 463.847 / 469.732 file engines[0].x -0.9855131445824625
+raw metal engine x -0.604 page -0.604 mass 1006.056 / 1061.801 file engines[0].x -0.6035106668015553
+raw floats engine x -0.510 page -1.162 mass 1017.648 / 951.334 file engines[0].x undefined
+raw twinFloats engine x 0.425 page 0.424 mass 465.099 / 474.525 file engines[0].x 0.42465499433493914
+raw petrel engine x 2.404 page 2.404 mass 592.754 / 584.143 file engines[0].x 2.404386306947095
+Terminated
+===== EXIT 0 2026-12-21T02:18:54Z
