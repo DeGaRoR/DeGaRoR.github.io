@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T23:03:45Z
+# WORKER-1 status, 2026-12-21T23:38:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -588,6 +588,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:37Z Livery: garageids-1 LINE A done (pushed, A.log): on 923e07ae3, built, --jobs=2, 1454 s for GARAGEIDS (its cut is 1500 s). 8 of 9 PASS (ENGID, PARTS, ENGINEDIALS, SAVE, ENGINE, PROPFIT, REFLOCK, JOIN). GARAGEIDS FAIL (6): NOT AS EXPECTED. On both the piston (216 pages) and the electric plane (196 pages): FAIL 1 no id held by two elements (edUnitMsg twice on shape/engine, cowl, prop, energy, gear, car); FAIL 2 no two shared sections share a name (shape/craft: construction, type, position, size, shape, glazing ... and shape/fuselage); FAIL 3 each section heading folds its own section only (shape: position folded 2, twice). Its checks 4 and the three selftests PASS. These are found duplicates, not a timeout. LINE B (mutant dbf4999f4) running now, then LINE C.
 - 23:01Z Livery: garageids-1 LINE B done (pushed, B.log): the mutant dbf4999f4, built (72f134f323fd), GARAGEIDS alone 1448 s: FAIL (8), AS EXPECTED. On both planes FAIL 1 duplicate ids, now the engine ids too (p_eng_rpm, v_eng_rpm, p_eng_liquid, p_eng_geared, p_eng_bmepK, v_eng_bmepK on shape/craft, shape/design ...), FAIL 2 and FAIL 3 as on A, and FAIL the engine keys drawn twice are read off the editor; selftests PASS. Note: GARAGEIDS took 1448 s alone and 1454 s on A against its 1500 s cut: little room. LINE C (mutant fa51679be) running now.
 - 23:03Z Livery: garageids-1 DONE, B, C skipped by request (claude/ci-results-garageids-1 e7415c536, summary.txt, A.log, B.log, C.log partial, C_STOPPED.txt). LINE B had already run (the mutant dbf4999f4: GARAGEIDS FAIL (8), as posted at 23:01Z); LINE C (mutant fa51679be) had started 23:01Z and was stopped by me at 23:03Z (101 s, its build done, no verdict), its worktree removed. LINE A as posted at 22:37Z: 8 of 9 PASS, GARAGEIDS FAIL (6) on 923e07ae3. width-1-ab3b started 23:03Z (HEADCHECK ok, MASTERFETCH 28eb53644, build exit 0).
+- 23:38Z A0 Assist: width-1-ab3b A side running since 23:03Z: 5 of 26 run_gates jobs done (DMGCERT first, then DERIVED shards two at a time: shards 4 and 5 running now), no memory kills so far at --jobs=2 (9 GB free). B (master 6167a7873) follows.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
