@@ -3625,3 +3625,435 @@ END STOPPED t 244 along 210 across -0.6 V 0.0 air 0.4 vy 0.0 agl 2 hdg 215 pitch
 LEG   ok   w17 > w17              234 s | dep: turned 0 deg, roll 81.8 m in, lift-off 96.5 m | final 781.7 m / 236.9 m, clear 38.1 m (ground) | td sink -0.1 m/s, 19.6 m/s, run 0 m, off 0.2 m | fuel 209.3 L
 LANDING {"run":0,"sink":-0.1,"V":19.6,"offCentre":0.2,"pastAim":62,"k":1,"three":false,"onStrip":true,"tdIn":122,"stopLeft":94} stopped along 210 of 217 | no stand: stops on the strip
 RESULT stol w17 g OK | - | t 244 | sink -0.1 off 0.2 run 0 | breaks 0 yields 0
+=== carbon HOME g
+DAY {"kts":1,"dirDeg":131,"gust":0,"refH":10} mass 562.1 stand true mode undefined
+CAPS thMax 0.202 flareThMax 0.069 liftoffTh 0.221
+PHASE TAXI t 0 along 1536 across 202.3 V 0.0 air 0.4 vy -0.1 agl 1 hdg 276 pitch 10
+PHASE STOP t 223 along 111 across -0.0 V 1.7 air 1.4 vy 0.0 agl 1 hdg 221 pitch 10
+PHASE HOLD t 224 along 111 across -0.0 V 0.2 air 0.2 vy 0.0 agl 1 hdg 221 pitch 9
+PHASE LINEUP t 226 along 111 across -0.0 V 0.0 air 0.4 vy -0.0 agl 1 hdg 221 pitch 10
+SAID t 235 along 91 across 11.1 V 2.3 air 2.0 vy 0.0 agl 1 hdg 160 pitch 10 | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+PHASE STOP t 250 along 108 across 5.6 V 5.2 air 5.6 vy -0.0 agl 1 hdg 38 pitch 9
+PHASE HOLD t 252 along 111 across 5.5 V 0.2 air 0.6 vy -0.0 agl 1 hdg 41 pitch 9
+PHASE LINEUP t 254 along 111 across 5.5 V 0.0 air 0.4 vy -0.0 agl 1 hdg 41 pitch 9
+PHASE STOP t 254 along 111 across 5.5 V 0.1 air 0.5 vy 0.0 agl 1 hdg 41 pitch 9
+PHASE HOLD t 254 along 111 across 5.5 V 0.1 air 0.5 vy 0.0 agl 1 hdg 41 pitch 9
+PHASE ROLL t 256 along 111 across 5.5 V 0.0 air 0.4 vy 0.0 agl 1 hdg 41 pitch 9
+  tr ROLL t 256 along 112 across 5.5 V 0.4 air 0.8 vy 0.0 agl 1 hdg 40 pitch 9 roll 0 brk 0.00 bD 0.00 slip 0.4 ask 0.0 eA -13.7 eT 0.0 thr 0.44 de 0.01 da -0.02 dr 0.48 flap 0.06 wheels 3
+  tr ROLL t 257 along 112 across 5.5 V 1.2 air 1.6 vy 0.0 agl 1 hdg 38 pitch 9 roll 1 brk 0.00 bD 0.02 slip 0.7 ask 0.0 eA -12.1 eT 0.0 thr 0.62 de 0.01 da -0.05 dr 0.51 flap 0.14 wheels 3
+  tr ROLL t 257 along 113 across 5.5 V 2.5 air 2.9 vy 0.0 agl 1 hdg 34 pitch 9 roll 0 brk 0.00 bD 0.00 slip 1.9 ask 0.0 eA -7.4 eT 0.0 thr 0.79 de 0.01 da -0.02 dr 0.14 flap 0.22 wheels 3
+  tr ROLL t 258 along 114 across 5.2 V 4.0 air 4.4 vy -0.0 agl 1 hdg 26 pitch 9 roll -0 brk 0.00 bD 0.00 slip 2.6 ask 0.0 eA 0.7 eT 0.0 thr 0.97 de 0.01 da 0.00 dr -0.39 flap 0.25 wheels 3
+  tr ROLL t 258 along 117 across 4.6 V 5.6 air 6.0 vy -0.0 agl 1 hdg 23 pitch 9 roll -0 brk 0.00 bD 0.00 slip 0.2 ask 0.0 eA 5.2 eT 0.0 thr 1.00 de 0.01 da 0.00 dr -0.44 flap 0.25 wheels 3
+  tr ROLL t 259 along 120 across 3.6 V 7.2 air 7.7 vy -0.0 agl 1 hdg 25 pitch 9 roll -0 brk 0.00 bD 0.00 slip -1.1 ask 0.0 eA 7.4 eT 0.0 thr 1.00 de 0.01 da -0.00 dr -0.38 flap 0.25 wheels 3
+  tr ROLL t 259 along 124 across 2.5 V 8.8 air 9.3 vy -0.0 agl 1 hdg 27 pitch 9 roll -0 brk 0.00 bD -0.15 slip -1.9 ask 0.0 eA 8.9 eT 0.0 thr 1.00 de 0.04 da 0.00 dr -0.47 flap 0.25 wheels 2
+  tr ROLL t 260 along 128 across 1.3 V 10.3 air 10.7 vy -0.0 agl 1 hdg 36 pitch 8 roll 0 brk 0.00 bD 0.00 slip -7.0 ask 0.0 eA 9.8 eT 0.0 thr 1.00 de 0.08 da -0.02 dr -0.31 flap 0.25 wheels 2
+  tr ROLL t 260 along 134 across 0.4 V 11.8 air 12.2 vy -0.0 agl 1 hdg 39 pitch 7 roll 0 brk 0.00 bD 0.00 slip -3.6 ask 0.0 eA 4.3 eT 0.0 thr 1.00 de 0.07 da 0.00 dr 0.02 flap 0.25 wheels 2
+  tr ROLL t 261 along 140 across -0.1 V 13.2 air 13.6 vy -0.0 agl 1 hdg 34 pitch 6 roll -1 brk 0.00 bD -0.17 slip 0.9 ask 0.0 eA 6.2 eT 0.0 thr 1.00 de 0.11 da 0.04 dr -0.79 flap 0.25 wheels 2
+  tr ROLL t 261 along 147 across -1.0 V 14.6 air 15.1 vy -0.0 agl 1 hdg 41 pitch 5 roll 1 brk 0.00 bD 0.00 slip -6.2 ask 0.0 eA 8.9 eT 0.0 thr 1.00 de 0.14 da -0.06 dr -0.20 flap 0.25 wheels 2
+  tr ROLL t 262 along 155 across -1.5 V 16.1 air 16.5 vy -0.0 agl 1 hdg 42 pitch 5 roll -0 brk 0.00 bD 0.00 slip -3.6 ask 0.0 eA 6.6 eT 0.0 thr 1.00 de 0.11 da 0.00 dr -0.16 flap 0.25 wheels 2
+  tr ROLL t 262 along 163 across -1.9 V 17.5 air 17.9 vy -0.0 agl 1 hdg 40 pitch 4 roll -1 brk 0.00 bD 0.00 slip -2.3 ask 0.0 eA 8.8 eT 0.0 thr 1.00 de 0.19 da 0.04 dr -0.54 flap 0.25 wheels 1
+PHASE LIFTOFF t 262 along 166 across -2.1 V 18.0 air 18.4 vy 0.0 agl 2 hdg 42 pitch 5
+PHASE CLIMB t 267 along 287 across -6.8 V 25.3 air 26.8 vy 7.0 agl 17 hdg 42 pitch 12
+PHASE CROSSWIND t 288 along 823 across 0.9 V 25.2 air 27.1 vy 8.0 agl 182 hdg 40 pitch 15
+PHASE DOWNWIND t 319 along 1041 across -703.2 V 27.0 air 27.1 vy 0.1 agl 304 hdg 300 pitch -0
+PHASE BASE t 381 along -519 across -888.9 V 26.9 air 26.3 vy -2.7 agl 197 hdg 221 pitch -7
+PHASE FINAL t 417 along -706 across -143.8 V 23.5 air 23.4 vy -2.4 agl 125 hdg 131 pitch -6
+  tr FINAL t 417 along -705 across -136.3 V 23.6 air 23.5 vy -2.4 agl 125 hdg 130 pitch -5 roll -9 brk 0.00 bD 0.00 slip -2.7 ask -11.6 eA 3.0 eT -0.2 thr 0.23 de 0.13 da -0.05 dr -0.10 flap 0.50 wheels 0
+  tr FINAL t 417 along -705 across -124.6 V 23.6 air 23.5 vy -1.5 agl 124 hdg 128 pitch 0 roll -12 brk 0.00 bD 0.00 slip -3.5 ask -13.6 eA 5.4 eT -0.2 thr 0.23 de 0.10 da -0.02 dr -0.11 flap 0.50 wheels 0
+  tr FINAL t 418 along -703 across -112.9 V 23.3 air 23.2 vy -0.5 agl 124 hdg 125 pitch 2 roll -14 brk 0.00 bD 0.00 slip -3.9 ask -15.8 eA 8.5 eT -0.2 thr 0.25 de 0.09 da -0.02 dr -0.10 flap 0.50 wheels 0
+  tr FINAL t 418 along -701 across -101.6 V 22.9 air 22.8 vy 0.1 agl 124 hdg 120 pitch 3 roll -16 brk 0.00 bD 0.00 slip -2.3 ask -17.0 eA 7.0 eT -0.2 thr 0.25 de 0.06 da 0.00 dr 0.06 flap 0.50 wheels 0
+  tr FINAL t 419 along -698 across -90.5 V 22.5 air 22.4 vy 0.4 agl 124 hdg 113 pitch 3 roll -19 brk 0.00 bD 0.00 slip 1.6 ask -17.7 eA 4.9 eT -0.2 thr 0.24 de 0.04 da 0.05 dr -0.03 flap 0.50 wheels 0
+  tr FINAL t 419 along -695 across -80.0 V 22.0 air 22.0 vy 0.4 agl 124 hdg 106 pitch 1 roll -19 brk 0.00 bD 0.00 slip 4.4 ask -18.0 eA 3.2 eT -0.2 thr 0.24 de 0.03 da 0.04 dr -0.02 flap 0.50 wheels 0
+  tr FINAL t 420 along -691 across -69.9 V 21.6 air 21.7 vy 0.1 agl 124 hdg 101 pitch 0 roll -20 brk 0.00 bD 0.00 slip 5.0 ask -18.4 eA 1.6 eT -0.2 thr 0.25 de 0.02 da 0.03 dr -0.02 flap 0.50 wheels 0
+  tr FINAL t 420 along -686 across -60.4 V 21.3 air 21.5 vy -0.4 agl 123 hdg 98 pitch -1 roll -20 brk 0.00 bD 0.00 slip 4.0 ask -19.2 eA 0.1 eT -0.2 thr 0.25 de 0.02 da 0.02 dr -0.02 flap 0.50 wheels 0
+  tr FINAL t 421 along -680 across -51.3 V 21.2 air 21.4 vy -0.8 agl 122 hdg 95 pitch -1 roll -20 brk 0.00 bD 0.00 slip 2.0 ask -20.3 eA -1.4 eT -0.2 thr 0.25 de 0.03 da 0.01 dr -0.02 flap 0.50 wheels 0
+  tr FINAL t 421 along -674 across -42.7 V 21.1 air 21.4 vy -1.3 agl 120 hdg 92 pitch -1 roll -21 brk 0.00 bD 0.00 slip 0.0 ask -21.4 eA -2.6 eT -0.2 thr 0.24 de 0.04 da 0.00 dr -0.05 flap 0.50 wheels 0
+  tr FINAL t 422 along -667 across -34.7 V 21.1 air 21.4 vy -1.7 agl 119 hdg 89 pitch -2 roll -22 brk 0.00 bD 0.00 slip -1.7 ask -22.6 eA -3.6 eT -0.2 thr 0.22 de 0.07 da 0.00 dr -0.07 flap 0.50 wheels 0
+  tr FINAL t 422 along -660 across -27.3 V 21.0 air 21.5 vy -2.0 agl 119 hdg 85 pitch -2 roll -23 brk 0.00 bD 0.00 slip -2.9 ask -22.9 eA -4.2 eT -0.2 thr 0.20 de 0.09 da 0.02 dr -0.09 flap 0.50 wheels 0
+  tr FINAL t 423 along -652 across -20.6 V 21.0 air 21.6 vy -2.3 agl 118 hdg 80 pitch -2 roll -24 brk 0.00 bD 0.00 slip -3.3 ask -22.9 eA -4.5 eT -0.2 thr 0.18 de 0.12 da 0.03 dr -0.10 flap 0.50 wheels 0
+  tr FINAL t 423 along -643 across -14.8 V 21.0 air 21.6 vy -2.5 agl 118 hdg 73 pitch -2 roll -24 brk 0.00 bD 0.00 slip -3.0 ask -21.4 eA -4.6 eT -0.2 thr 0.16 de 0.15 da 0.06 dr -0.10 flap 0.50 wheels 0
+  tr FINAL t 424 along -634 across -9.8 V 21.0 air 21.7 vy -2.6 agl 116 hdg 67 pitch -2 roll -23 brk 0.00 bD 0.00 slip -2.0 ask -19.4 eA -4.5 eT -0.2 thr 0.14 de 0.17 da 0.08 dr -0.10 flap 0.50 wheels 0
+  tr FINAL t 424 along -624 across -5.7 V 21.0 air 21.7 vy -2.5 agl 114 hdg 60 pitch -3 roll -21 brk 0.00 bD 0.00 slip -0.4 ask -16.8 eA -4.5 eT -0.2 thr 0.14 de 0.17 da 0.09 dr -0.09 flap 0.50 wheels 0
+  tr FINAL t 425 along -614 across -2.5 V 20.9 air 21.6 vy -2.4 agl 113 hdg 53 pitch -3 roll -18 brk 0.00 bD 0.00 slip 1.3 ask -14.0 eA -4.9 eT -0.2 thr 0.14 de 0.16 da 0.10 dr -0.08 flap 0.50 wheels 0
+  tr FINAL t 425 along -604 across -0.2 V 20.8 air 21.5 vy -2.1 agl 111 hdg 48 pitch -3 roll -14 brk 0.00 bD 0.00 slip 2.8 ask -3.3 eA -10.6 eT -0.4 thr 0.15 de 0.14 da 0.22 dr -0.24 flap 0.56 wheels 0
+  tr FINAL t 426 along -594 across 1.4 V 20.7 air 21.4 vy -1.7 agl 110 hdg 44 pitch -2 roll -7 brk 0.00 bD 0.00 slip 4.3 ask -2.7 eA -8.1 eT -1.1 thr 0.16 de 0.09 da 0.06 dr -0.16 flap 0.64 wheels 0
+  tr FINAL t 426 along -583 across 2.6 V 20.5 air 21.2 vy -1.3 agl 108 hdg 43 pitch -2 roll -5 brk 0.00 bD 0.00 slip 3.9 ask -3.7 eA -6.6 eT -1.6 thr 0.18 de 0.05 da 0.02 dr -0.08 flap 0.72 wheels 0
+  tr FINAL t 427 along -573 across 3.5 V 20.2 air 20.9 vy -0.9 agl 107 hdg 43 pitch -1 roll -4 brk 0.00 bD 0.00 slip 2.1 ask -4.0 eA -5.6 eT -2.1 thr 0.20 de 0.00 da 0.00 dr -0.06 flap 0.80 wheels 0
+  tr FINAL t 427 along -563 across 4.2 V 19.9 air 20.6 vy -0.6 agl 106 hdg 44 pitch -1 roll -4 brk 0.00 bD 0.00 slip 0.2 ask -4.1 eA -4.7 eT -2.5 thr 0.22 de -0.05 da 0.00 dr -0.07 flap 0.88 wheels 0
+  tr FINAL t 428 along -553 across 4.7 V 19.5 air 20.2 vy -0.4 agl 105 hdg 45 pitch -1 roll -4 brk 0.00 bD 0.00 slip -1.0 ask -3.8 eA -3.9 eT -2.8 thr 0.25 de -0.10 da 0.01 dr -0.09 flap 0.96 wheels 0
+  tr FINAL t 428 along -544 across 5.1 V 19.2 air 19.8 vy -0.3 agl 104 hdg 44 pitch -1 roll -4 brk 0.00 bD 0.00 slip -1.3 ask -3.4 eA -3.0 eT -3.1 thr 0.27 de -0.14 da 0.02 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 429 along -534 across 5.3 V 18.9 air 19.5 vy -0.3 agl 104 hdg 43 pitch -1 roll -4 brk 0.00 bD 0.00 slip -0.9 ask -2.9 eA -2.1 eT -3.2 thr 0.28 de -0.15 da 0.02 dr -0.12 flap 1.00 wheels 0
+  tr FINAL t 429 along -525 across 5.3 V 18.6 air 19.3 vy -0.5 agl 103 hdg 41 pitch -2 roll -4 brk 0.00 bD 0.00 slip -0.3 ask -2.4 eA -1.1 eT -3.4 thr 0.28 de -0.15 da 0.03 dr -0.12 flap 1.00 wheels 0
+  tr FINAL t 430 along -516 across 5.2 V 18.5 air 19.2 vy -0.7 agl 102 hdg 39 pitch -2 roll -3 brk 0.00 bD 0.00 slip 0.4 ask -1.9 eA -0.2 eT -3.4 thr 0.28 de -0.14 da 0.03 dr -0.12 flap 1.00 wheels 0
+  tr FINAL t 430 along -506 across 4.9 V 18.3 air 19.1 vy -1.0 agl 102 hdg 38 pitch -3 roll -3 brk 0.00 bD 0.00 slip 0.9 ask -1.5 eA 0.7 eT -3.4 thr 0.24 de -0.13 da 0.03 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 431 along -497 across 4.5 V 18.2 air 19.0 vy -1.3 agl 101 hdg 37 pitch -4 roll -2 brk 0.00 bD 0.00 slip 1.1 ask -1.1 eA 1.4 eT -3.3 thr 0.24 de -0.11 da 0.02 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 431 along -488 across 4.1 V 18.2 air 18.9 vy -1.6 agl 101 hdg 37 pitch -4 roll -2 brk 0.00 bD 0.00 slip 1.0 ask -0.7 eA 2.1 eT -3.2 thr 0.23 de -0.11 da 0.02 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 432 along -479 across 3.5 V 18.2 air 19.0 vy -1.9 agl 101 hdg 36 pitch -5 roll -1 brk 0.00 bD 0.00 slip 0.9 ask -0.4 eA 2.7 eT -3.0 thr 0.23 de -0.10 da 0.02 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 432 along -470 across 2.9 V 18.3 air 19.1 vy -2.1 agl 101 hdg 36 pitch -6 roll -1 brk 0.00 bD 0.00 slip 0.7 ask -0.0 eA 3.1 eT -2.8 thr 0.23 de -0.09 da 0.02 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 433 along -461 across 2.3 V 18.4 air 19.2 vy -2.3 agl 101 hdg 36 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.4 ask 0.3 eA 3.5 eT -2.5 thr 0.22 de -0.09 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 433 along -452 across 1.6 V 18.5 air 19.3 vy -2.4 agl 101 hdg 37 pitch -7 roll -0 brk 0.00 bD 0.00 slip 0.3 ask 0.6 eA 3.7 eT -2.3 thr 0.22 de -0.09 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 434 along -442 across 0.9 V 18.7 air 19.5 vy -2.5 agl 100 hdg 37 pitch -7 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 0.8 eA 3.9 eT -2.0 thr 0.25 de -0.08 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 434 along -433 across 0.3 V 18.8 air 19.7 vy -2.4 agl 99 hdg 37 pitch -6 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.0 eA 4.0 eT -1.7 thr 0.24 de -0.09 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 435 along -424 across -0.4 V 19.0 air 19.8 vy -2.3 agl 98 hdg 37 pitch -6 roll 1 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 4.0 eT -1.4 thr 0.23 de -0.09 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 435 along -414 across -1.0 V 19.0 air 19.8 vy -2.2 agl 98 hdg 37 pitch -6 roll 1 brk 0.00 bD 0.00 slip 0.0 ask 1.4 eA 3.9 eT -1.1 thr 0.23 de -0.09 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 436 along -405 across -1.6 V 19.1 air 19.8 vy -2.1 agl 97 hdg 38 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.1 ask 1.5 eA 3.8 eT -0.8 thr 0.22 de -0.10 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 436 along -395 across -2.1 V 19.1 air 19.9 vy -2.0 agl 96 hdg 38 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.1 ask 1.6 eA 3.7 eT -0.5 thr 0.22 de -0.10 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 437 along -386 across -2.6 V 19.1 air 19.9 vy -2.0 agl 95 hdg 38 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.1 ask 1.6 eA 3.5 eT -0.3 thr 0.23 de -0.11 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 437 along -376 across -3.0 V 19.1 air 19.9 vy -2.0 agl 94 hdg 39 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.7 eA 3.2 eT -0.0 thr 0.23 de -0.11 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 438 along -367 across -3.4 V 19.1 air 19.9 vy -2.0 agl 93 hdg 39 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.7 eA 2.9 eT 0.2 thr 0.23 de -0.11 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 438 along -357 across -3.7 V 19.1 air 19.9 vy -2.0 agl 92 hdg 40 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.6 eA 2.7 eT 0.4 thr 0.23 de -0.11 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 439 along -347 across -4.0 V 19.1 air 19.9 vy -2.0 agl 90 hdg 40 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.6 eA 2.3 eT 0.6 thr 0.23 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 439 along -338 across -4.1 V 19.2 air 19.9 vy -2.0 agl 88 hdg 40 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.5 eA 2.0 eT 0.8 thr 0.23 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 440 along -328 across -4.3 V 19.2 air 19.9 vy -2.0 agl 87 hdg 41 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.5 eA 1.7 eT 0.9 thr 0.23 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 440 along -319 across -4.3 V 19.2 air 20.0 vy -2.0 agl 85 hdg 41 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.4 eA 1.4 eT 1.0 thr 0.23 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 441 along -309 across -4.3 V 19.2 air 20.0 vy -2.0 agl 84 hdg 41 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.3 eA 1.1 eT 1.1 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 441 along -299 across -4.3 V 19.2 air 20.0 vy -2.0 agl 82 hdg 42 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.1 eA 0.7 eT 1.2 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 442 along -290 across -4.2 V 19.3 air 20.0 vy -2.0 agl 81 hdg 42 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.3 ask 1.0 eA 0.4 eT 1.2 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 442 along -280 across -4.1 V 19.3 air 20.0 vy -2.0 agl 80 hdg 42 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.3 ask 0.9 eA 0.2 eT 1.3 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 443 along -271 across -3.9 V 19.3 air 20.0 vy -2.0 agl 79 hdg 42 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.3 ask 0.8 eA -0.1 eT 1.3 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 443 along -261 across -3.7 V 19.3 air 20.1 vy -2.0 agl 78 hdg 43 pitch -6 roll 1 brk 0.00 bD 0.00 slip -0.3 ask 0.7 eA -0.3 eT 1.3 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 444 along -251 across -3.4 V 19.3 air 20.1 vy -2.0 agl 77 hdg 43 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.3 ask 0.5 eA -0.5 eT 1.2 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 444 along -242 across -3.2 V 19.3 air 20.1 vy -2.0 agl 77 hdg 43 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.4 eA -0.7 eT 1.2 thr 0.22 de -0.12 da 0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 445 along -232 across -2.9 V 19.4 air 20.1 vy -2.0 agl 77 hdg 43 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.3 eA -0.8 eT 1.1 thr 0.22 de -0.12 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 445 along -222 across -2.6 V 19.4 air 20.1 vy -2.0 agl 77 hdg 43 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.2 eA -1.0 eT 1.1 thr 0.22 de -0.12 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 446 along -213 across -2.3 V 19.4 air 20.1 vy -2.0 agl 76 hdg 43 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.2 ask 0.1 eA -1.1 eT 1.0 thr 0.22 de -0.12 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 446 along -203 across -2.1 V 19.4 air 20.1 vy -2.0 agl 74 hdg 43 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.2 ask 0.1 eA -1.1 eT 0.9 thr 0.22 de -0.13 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 447 along -193 across -1.8 V 19.4 air 20.1 vy -2.0 agl 72 hdg 43 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.1 ask -0.0 eA -1.2 eT 0.8 thr 0.22 de -0.13 da 0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 447 along -183 across -1.5 V 19.4 air 20.2 vy -2.0 agl 71 hdg 43 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.1 ask -0.1 eA -1.2 eT 0.7 thr 0.22 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 448 along -174 across -1.2 V 19.4 air 20.2 vy -2.0 agl 70 hdg 43 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.1 ask -0.1 eA -1.2 eT 0.6 thr 0.22 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 448 along -164 across -1.0 V 19.4 air 20.2 vy -2.0 agl 69 hdg 43 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.1 ask -0.2 eA -1.2 eT 0.5 thr 0.22 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 449 along -154 across -0.8 V 19.5 air 20.2 vy -2.0 agl 68 hdg 42 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.1 ask -0.2 eA -1.1 eT 0.5 thr 0.22 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 449 along -145 across -0.5 V 19.5 air 20.2 vy -2.0 agl 67 hdg 42 pitch -6 roll -1 brk 0.00 bD 0.00 slip -0.1 ask -0.2 eA -1.1 eT 0.4 thr 0.22 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 450 along -135 across -0.3 V 19.5 air 20.2 vy -2.0 agl 66 hdg 42 pitch -6 roll -1 brk 0.00 bD 0.00 slip -0.0 ask -0.2 eA -1.0 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 450 along -125 across -0.2 V 19.5 air 20.2 vy -2.0 agl 65 hdg 42 pitch -6 roll -1 brk 0.00 bD 0.00 slip -0.0 ask -0.2 eA -0.9 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 451 along -115 across -0.0 V 19.5 air 20.2 vy -2.0 agl 64 hdg 42 pitch -6 roll -1 brk 0.00 bD 0.00 slip -0.0 ask -0.2 eA -0.8 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 451 along -106 across 0.1 V 19.5 air 20.2 vy -2.0 agl 63 hdg 42 pitch -6 roll -1 brk 0.00 bD 0.00 slip 0.0 ask -0.2 eA -0.7 eT 0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 452 along -96 across 0.2 V 19.5 air 20.2 vy -2.0 agl 63 hdg 42 pitch -6 roll -1 brk 0.00 bD 0.00 slip 0.0 ask -0.2 eA -0.6 eT 0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 452 along -86 across 0.3 V 19.5 air 20.2 vy -2.0 agl 62 hdg 41 pitch -6 roll -1 brk 0.00 bD 0.00 slip 0.0 ask -0.2 eA -0.5 eT 0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 453 along -76 across 0.4 V 19.5 air 20.2 vy -2.0 agl 61 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask -0.1 eA -0.4 eT -0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 453 along -67 across 0.4 V 19.5 air 20.3 vy -2.0 agl 60 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask -0.1 eA -0.3 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 454 along -57 across 0.5 V 19.5 air 20.3 vy -2.0 agl 59 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask -0.1 eA -0.2 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 454 along -47 across 0.5 V 19.5 air 20.3 vy -2.0 agl 57 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask -0.0 eA -0.2 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 455 along -37 across 0.5 V 19.5 air 20.3 vy -2.0 agl 55 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.0 eA -0.1 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 455 along -27 across 0.5 V 19.6 air 20.3 vy -2.0 agl 53 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 0.0 eA 0.0 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 456 along -18 across 0.4 V 19.6 air 20.3 vy -2.0 agl 52 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 0.1 eA 0.1 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 456 along -8 across 0.4 V 19.6 air 20.3 vy -2.0 agl 51 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.1 eA 0.2 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 457 along 2 across 0.3 V 19.6 air 20.3 vy -2.0 agl 50 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.2 eA 0.2 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 457 along 12 across 0.3 V 19.6 air 20.3 vy -2.0 agl 49 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.2 eA 0.3 eT -0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 458 along 21 across 0.2 V 19.6 air 20.3 vy -2.0 agl 48 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.2 eA 0.3 eT -0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 458 along 31 across 0.2 V 19.6 air 20.3 vy -2.0 agl 47 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.3 eA 0.3 eT -0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 459 along 41 across 0.1 V 19.6 air 20.3 vy -2.0 agl 46 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.3 eA 0.4 eT 0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 459 along 51 across 0.0 V 19.6 air 20.3 vy -2.0 agl 45 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip 0.0 ask 0.3 eA 0.4 eT 0.0 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 460 along 61 across -0.1 V 19.6 air 20.3 vy -2.0 agl 44 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.3 eA 0.4 eT 0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 460 along 70 across -0.1 V 19.6 air 20.3 vy -2.0 agl 43 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.4 eA 0.4 eT 0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 461 along 80 across -0.2 V 19.6 air 20.3 vy -2.0 agl 42 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.4 eA 0.4 eT 0.1 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 461 along 90 across -0.2 V 19.6 air 20.3 vy -2.0 agl 41 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.4 eA 0.4 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 462 along 100 across -0.3 V 19.6 air 20.3 vy -2.0 agl 40 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.4 eA 0.4 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 462 along 110 across -0.3 V 19.6 air 20.3 vy -2.0 agl 39 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.4 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 463 along 119 across -0.4 V 19.6 air 20.3 vy -2.0 agl 39 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.3 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 463 along 129 across -0.4 V 19.6 air 20.3 vy -2.0 agl 38 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.3 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 464 along 139 across -0.4 V 19.6 air 20.3 vy -2.0 agl 37 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.3 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 464 along 149 across -0.5 V 19.6 air 20.3 vy -2.0 agl 36 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.2 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 465 along 159 across -0.5 V 19.6 air 20.3 vy -2.0 agl 35 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.2 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 465 along 169 across -0.5 V 19.6 air 20.3 vy -2.0 agl 34 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.2 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 466 along 178 across -0.5 V 19.6 air 20.3 vy -2.0 agl 33 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 466 along 188 across -0.5 V 19.6 air 20.3 vy -2.0 agl 32 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.1 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 467 along 198 across -0.5 V 19.6 air 20.3 vy -2.0 agl 31 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.4 eA 0.1 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 467 along 208 across -0.5 V 19.7 air 20.3 vy -2.0 agl 30 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA 0.0 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 468 along 218 across -0.5 V 19.7 air 20.3 vy -2.0 agl 29 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA 0.0 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 468 along 227 across -0.4 V 19.7 air 20.3 vy -2.0 agl 28 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.0 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 469 along 237 across -0.4 V 19.7 air 20.3 vy -2.0 agl 27 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.0 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 469 along 247 across -0.4 V 19.7 air 20.3 vy -2.0 agl 26 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.1 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 470 along 257 across -0.4 V 19.7 air 20.3 vy -2.0 agl 25 hdg 41 pitch -6 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.1 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 470 along 267 across -0.3 V 19.7 air 20.3 vy -2.0 agl 24 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.1 eT 0.4 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 471 along 277 across -0.3 V 19.7 air 20.3 vy -2.0 agl 24 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 471 along 286 across -0.3 V 19.7 air 20.3 vy -2.0 agl 23 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 472 along 296 across -0.2 V 19.7 air 20.3 vy -2.0 agl 22 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 472 along 306 across -0.2 V 19.7 air 20.3 vy -2.0 agl 21 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 473 along 316 across -0.2 V 19.7 air 20.3 vy -2.0 agl 20 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 473 along 326 across -0.1 V 19.7 air 20.3 vy -2.0 agl 19 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 474 along 336 across -0.1 V 19.7 air 20.3 vy -2.0 agl 18 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 474 along 346 across -0.1 V 19.7 air 20.3 vy -2.0 agl 17 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 475 along 355 across -0.1 V 19.7 air 20.3 vy -2.0 agl 16 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 475 along 365 across -0.0 V 19.7 air 20.3 vy -2.0 agl 15 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 476 along 375 across -0.0 V 19.7 air 20.3 vy -2.0 agl 14 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 476 along 385 across -0.0 V 19.7 air 20.3 vy -2.0 agl 13 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.3 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 477 along 395 across 0.0 V 19.7 air 20.3 vy -2.0 agl 12 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 477 along 405 across 0.0 V 19.7 air 20.3 vy -2.0 agl 11 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 478 along 415 across 0.0 V 19.7 air 20.3 vy -2.0 agl 10 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.1 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 478 along 424 across 0.0 V 19.7 air 20.3 vy -2.0 agl 9 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.0 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+PHASE FLARE t 479 along 434 across 0.0 V 19.7 air 20.3 vy -2.0 agl 8 hdg 41 pitch -6
+  tr FLARE t 479 along 434 across 0.0 V 19.7 air 20.3 vy -2.0 agl 8 hdg 41 pitch -6 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.0 eT 0.2 thr 0.23 de -0.13 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FLARE t 479 along 444 across 0.0 V 19.3 air 19.9 vy -2.5 agl 7 hdg 41 pitch -7 roll 0 brk 0.00 bD 0.00 slip -0.4 ask 0.3 eA 0.0 eT 0.2 thr 0.03 de 0.38 da 0.00 dr -0.08 flap 1.00 wheels 0
+  tr FLARE t 480 along 454 across 0.0 V 19.1 air 19.7 vy -2.2 agl 6 hdg 42 pitch -2 roll 0 brk 0.00 bD 0.00 slip -0.8 ask -0.0 eA -0.1 eT 0.2 thr 0.28 de 0.27 da -0.00 dr -0.08 flap 1.00 wheels 0
+  tr FLARE t 480 along 463 across 0.1 V 18.8 air 19.3 vy -0.7 agl 6 hdg 42 pitch 3 roll -0 brk 0.00 bD 0.00 slip -0.7 ask 0.1 eA -0.1 eT 0.2 thr 0.17 de -0.11 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FLARE t 481 along 472 across 0.1 V 18.2 air 18.6 vy -0.6 agl 5 hdg 42 pitch -0 roll -0 brk 0.00 bD 0.00 slip -0.5 ask 0.3 eA -0.1 eT 0.2 thr 0.05 de 0.17 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FLARE t 481 along 481 across 0.1 V 17.6 air 18.1 vy -1.5 agl 5 hdg 42 pitch -3 roll 0 brk 0.00 bD 0.00 slip -0.5 ask 0.2 eA -0.0 eT 0.2 thr 0.05 de 0.44 da 0.00 dr -0.08 flap 1.00 wheels 0
+  tr FLARE t 482 along 490 across 0.1 V 17.4 air 17.9 vy -1.8 agl 4 hdg 42 pitch -1 roll -0 brk 0.00 bD 0.00 slip -0.5 ask -0.0 eA -0.1 eT 0.2 thr 0.30 de 0.40 da 0.00 dr -0.08 flap 1.00 wheels 0
+  tr FLARE t 482 along 499 across 0.1 V 17.4 air 17.8 vy -0.8 agl 3 hdg 41 pitch 5 roll -0 brk 0.00 bD 0.00 slip 0.2 ask 0.1 eA -0.1 eT 0.2 thr 0.40 de 0.15 da 0.02 dr -0.11 flap 1.00 wheels 0
+  tr FLARE t 483 along 507 across 0.1 V 17.1 air 17.6 vy 0.0 agl 3 hdg 39 pitch 4 roll -1 brk 0.00 bD 0.00 slip 1.4 ask 0.5 eA 0.0 eT 0.2 thr 0.40 de 0.14 da 0.03 dr -0.13 flap 1.00 wheels 0
+  tr FLARE t 483 along 516 across 0.1 V 17.0 air 17.4 vy 0.0 agl 3 hdg 38 pitch 3 roll -1 brk 0.00 bD 0.00 slip 2.3 ask 0.7 eA 0.2 eT 0.2 thr 0.40 de 0.05 da 0.03 dr -0.13 flap 1.00 wheels 0
+  tr FLARE t 484 along 524 across 0.0 V 16.8 air 17.3 vy 0.1 agl 3 hdg 38 pitch 4 roll -0 brk 0.00 bD 0.00 slip 2.8 ask 0.8 eA 0.4 eT 0.2 thr 0.40 de 0.04 da 0.03 dr -0.13 flap 1.00 wheels 0
+  tr FLARE t 484 along 533 across -0.0 V 16.7 air 17.1 vy 0.1 agl 3 hdg 38 pitch 4 roll -0 brk 0.00 bD 0.00 slip 2.9 ask 0.8 eA 0.5 eT 0.3 thr 0.40 de 0.05 da 0.02 dr -0.13 flap 1.00 wheels 0
+  tr FLARE t 485 along 541 across -0.1 V 16.5 air 16.9 vy 0.1 agl 4 hdg 38 pitch 4 roll 0 brk 0.00 bD 0.00 slip 2.6 ask 0.7 eA 0.6 eT 0.3 thr 0.40 de 0.05 da 0.01 dr -0.13 flap 1.00 wheels 0
+  tr FLARE t 485 along 549 across -0.2 V 16.4 air 16.8 vy 0.0 agl 4 hdg 38 pitch 4 roll 0 brk 0.00 bD 0.00 slip 2.1 ask 0.7 eA 0.6 eT 0.3 thr 0.40 de 0.05 da 0.01 dr -0.14 flap 1.00 wheels 0
+  tr FLARE t 486 along 557 across -0.3 V 16.3 air 16.7 vy -0.1 agl 4 hdg 39 pitch 4 roll 0 brk 0.00 bD 0.00 slip 1.4 ask 0.6 eA 0.5 eT 0.4 thr 0.40 de 0.05 da 0.01 dr -0.15 flap 1.00 wheels 0
+  tr FLARE t 486 along 565 across -0.3 V 16.2 air 16.7 vy -0.2 agl 4 hdg 40 pitch 4 roll 0 brk 0.00 bD 0.00 slip 0.8 ask 0.5 eA 0.4 eT 0.4 thr 0.40 de 0.06 da 0.00 dr -0.15 flap 1.00 wheels 0
+  tr FLARE t 487 along 574 across -0.4 V 16.2 air 16.6 vy -0.3 agl 4 hdg 40 pitch 3 roll 0 brk 0.00 bD 0.00 slip 0.3 ask 0.5 eA 0.3 eT 0.4 thr 0.40 de 0.06 da 0.00 dr -0.16 flap 1.00 wheels 0
+  tr FLARE t 487 along 582 across -0.4 V 16.1 air 16.6 vy -0.3 agl 3 hdg 41 pitch 3 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA 0.2 eT 0.5 thr 0.40 de 0.07 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 488 along 590 across -0.4 V 16.1 air 16.6 vy -0.4 agl 3 hdg 41 pitch 3 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.4 eA 0.1 eT 0.5 thr 0.40 de 0.08 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 488 along 598 across -0.4 V 16.1 air 16.6 vy -0.5 agl 3 hdg 41 pitch 3 roll 0 brk 0.00 bD 0.00 slip -0.3 ask 0.5 eA 0.1 eT 0.5 thr 0.40 de 0.09 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 489 along 606 across -0.4 V 16.1 air 16.6 vy -0.5 agl 3 hdg 41 pitch 3 roll 0 brk 0.00 bD 0.00 slip -0.3 ask 0.5 eA 0.0 eT 0.5 thr 0.40 de 0.09 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 489 along 614 across -0.4 V 16.2 air 16.6 vy -0.6 agl 3 hdg 41 pitch 3 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.5 eA 0.0 eT 0.5 thr 0.40 de 0.10 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 490 along 622 across -0.4 V 16.2 air 16.6 vy -0.6 agl 2 hdg 41 pitch 2 roll 0 brk 0.00 bD 0.00 slip -0.1 ask 0.5 eA 0.0 eT 0.5 thr 0.40 de 0.12 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 490 along 630 across -0.4 V 16.3 air 16.7 vy -0.6 agl 2 hdg 41 pitch 2 roll 0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.40 de 0.13 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 491 along 638 across -0.3 V 16.3 air 16.7 vy -0.6 agl 2 hdg 41 pitch 2 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 0.5 eA 0.0 eT 0.5 thr 0.40 de 0.14 da 0.01 dr -0.17 flap 1.00 wheels 0
+  tr FLARE t 491 along 646 across -0.3 V 16.4 air 16.8 vy -0.7 agl 2 hdg 41 pitch 2 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 0.5 eA 0.0 eT 0.5 thr 0.40 de 0.16 da 0.01 dr -0.17 flap 1.00 wheels 0
+PHASE ROLLOUT t 492 along 648 across -0.3 V 16.4 air 16.8 vy -0.7 agl 1 hdg 41 pitch 2
+  tr ROLLOUT t 492 along 655 across -0.3 V 15.9 air 16.3 vy 0.1 agl 1 hdg 41 pitch 3 roll 0 brk 0.00 bD 0.00 slip -0.3 ask 0.5 eA 0.9 eT 0.5 thr 0.00 de 0.35 da 0.00 dr 0.02 flap 0.94 wheels 2
+  tr ROLLOUT t 492 along 662 across -0.3 V 15.2 air 15.6 vy -0.1 agl 1 hdg 42 pitch 7 roll 0 brk 0.00 bD 0.00 slip -0.5 ask 0.5 eA 0.7 eT 0.5 thr 0.00 de 0.35 da 0.00 dr 0.04 flap 0.86 wheels 2
+  tr ROLLOUT t 493 along 670 across -0.3 V 14.6 air 15.0 vy -0.1 agl 1 hdg 42 pitch 8 roll -0 brk 0.00 bD 0.00 slip -0.4 ask 0.5 eA 0.4 eT 0.5 thr 0.00 de 0.35 da 0.00 dr 0.02 flap 0.78 wheels 2
+  tr ROLLOUT t 493 along 677 across -0.2 V 14.0 air 14.4 vy -0.1 agl 1 hdg 42 pitch 8 roll -0 brk 0.00 bD 0.00 slip -0.2 ask 0.5 eA 0.1 eT 0.5 thr 0.00 de 0.35 da 0.00 dr 0.02 flap 0.70 wheels 2
+  tr ROLLOUT t 494 along 684 across -0.2 V 13.4 air 13.8 vy -0.1 agl 1 hdg 42 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.1 eT 0.5 thr 0.00 de 0.35 da 0.00 dr 0.01 flap 0.62 wheels 2
+  tr ROLLOUT t 494 along 690 across -0.1 V 12.9 air 13.3 vy -0.1 agl 1 hdg 41 pitch 9 roll -0 brk 0.02 bD 0.00 slip 0.1 ask 0.5 eA -0.3 eT 0.5 thr 0.00 de 0.35 da 0.00 dr 0.00 flap 0.54 wheels 3
+  tr ROLLOUT t 495 along 697 across -0.0 V 12.4 air 12.8 vy -0.1 agl 1 hdg 41 pitch 9 roll -0 brk 0.08 bD 0.00 slip 0.2 ask 0.5 eA -0.2 eT 0.5 thr 0.00 de 0.35 da 0.00 dr -0.00 flap 0.46 wheels 3
+  tr ROLLOUT t 495 along 703 across -0.0 V 11.9 air 12.3 vy -0.1 agl 1 hdg 41 pitch 9 roll -0 brk 0.14 bD 0.00 slip 0.1 ask 0.5 eA -0.1 eT 0.5 thr 0.00 de 0.35 da 0.00 dr -0.00 flap 0.38 wheels 3
+  tr ROLLOUT t 496 along 709 across -0.0 V 11.3 air 11.7 vy -0.1 agl 1 hdg 41 pitch 9 roll -0 brk 0.20 bD 0.00 slip 0.1 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.00 dr -0.00 flap 0.30 wheels 3
+  tr ROLLOUT t 496 along 714 across -0.0 V 10.6 air 11.0 vy -0.1 agl 1 hdg 41 pitch 9 roll -0 brk 0.26 bD 0.00 slip 0.0 ask 0.5 eA 0.1 eT 0.5 thr 0.00 de 0.35 da 0.00 dr -0.00 flap 0.22 wheels 3
+  tr ROLLOUT t 497 along 719 across -0.0 V 9.8 air 10.2 vy -0.1 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.1 eT 0.5 thr 0.00 de 0.35 da 0.00 dr -0.00 flap 0.14 wheels 3
+  tr ROLLOUT t 497 along 724 across -0.0 V 9.0 air 9.4 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.1 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.06 wheels 3
+  tr ROLLOUT t 498 along 728 across -0.0 V 8.2 air 8.6 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.1 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 498 along 732 across -0.0 V 7.4 air 7.8 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.1 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 499 along 736 across -0.0 V 6.6 air 7.0 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 499 along 739 across -0.0 V 5.8 air 6.2 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 500 along 741 across -0.0 V 5.0 air 5.4 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 500 along 744 across -0.0 V 4.2 air 4.6 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.30 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 501 along 746 across -0.0 V 3.4 air 3.7 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.28 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 501 along 747 across -0.0 V 2.7 air 3.1 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.18 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 502 along 748 across -0.0 V 2.3 air 2.7 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.12 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 502 along 749 across -0.0 V 2.0 air 2.4 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.07 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 503 along 750 across -0.0 V 1.7 air 2.1 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.04 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 503 along 751 across -0.0 V 1.6 air 2.0 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.02 bD 0.00 slip -0.0 ask 0.5 eA 0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 504 along 752 across -0.0 V 1.5 air 1.9 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 504 along 753 across -0.0 V 1.4 air 1.8 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 505 along 753 across -0.0 V 1.3 air 1.7 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 505 along 754 across -0.0 V 1.3 air 1.7 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 506 along 755 across -0.0 V 1.2 air 1.6 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 506 along 755 across -0.0 V 1.1 air 1.5 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 507 along 756 across -0.0 V 1.0 air 1.4 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 507 along 756 across -0.0 V 0.9 air 1.3 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 508 along 757 across -0.0 V 0.9 air 1.3 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 508 along 757 across -0.0 V 0.8 air 1.2 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 509 along 757 across -0.0 V 0.7 air 1.1 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 509 along 758 across -0.0 V 0.6 air 1.0 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 510 along 758 across -0.0 V 0.6 air 0.9 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 510 along 758 across -0.0 V 0.4 air 0.8 vy -0.0 agl 1 hdg 41 pitch 9 roll -0 brk 0.00 bD 0.00 slip -0.0 ask 0.5 eA -0.0 eT 0.5 thr 0.00 de 0.35 da 0.01 dr 0.00 flap 0.00 wheels 3
+PHASE TAXI t 511 along 758 across -0.0 V 0.4 air 0.8 vy -0.0 agl 1 hdg 41 pitch 9
+SAID t 511 along 758 across -0.0 V 0.4 air 0.8 vy -0.0 agl 1 hdg 41 pitch 9 | taxi-in: taxiing in to the stand, 881 m
+PHASE STOPPED t 649 along 1534 across 200.7 V 0.3 air 0.5 vy 0.0 agl 1 hdg 96 pitch 9
+AFTER stop at 0.3 m/s: went on 0.0 m in 10 s, still 0.0 m/s, along 1534 across 200.7 breaks +0
+LEAST take-off/circuit 196.0 t 381 along -519 across -888.9 V 26.9 air 26.3 vy -2.7 agl 197 hdg 221 pitch -7 over ground DOWNWIND
+LEAST base/final 48.9 t 457 along -0 across 0.3 V 19.6 air 20.3 vy -2.0 agl 50 hdg 41 pitch -6 over ground FINAL
+END STOPPED t 659 along 1534 across 200.7 V 0.0 air 0.4 vy 0.0 agl 1 hdg 96 pitch 9
+LEG   ok   HOME > HOME            649 s | dep: turned 277.9 deg (U-turn), roll 111.4 m in, lift-off 55.2 m | final 711.2 m / 125.4 m, clear 53.2 m (forest) | td sink 0.68 m/s, 16.5 m/s, run 110 m, off -0.3 m | fuel 88.3 L
+LANDING {"run":110,"sink":0.68,"V":16.5,"offCentre":-0.3,"pastAim":134,"k":1,"three":false,"onStrip":true,"tdIn":648,"stopLeft":1567} stopped along 1534 of 2325 | taxi-in taken, 1.1 m from the stand
+RESULT carbon HOME g OK | - | t 659 | sink 0.68 off -0.3 run 110 | breaks 0 yields 0
+=== stol w15 g
+DAY {"kts":1,"dirDeg":131,"gust":0,"refH":10} mass 1134.3 stand false mode trike
+CAPS thMax 0.26 flareThMax 0.134 liftoffTh 0.387
+PHASE ROLL t 0 along 707 across -0.0 V 0.0 air 0.4 vy -0.1 agl 1 hdg 169 pitch 9
+  tr ROLL t 0 along 707 across -0.0 V 0.1 air 0.3 vy 0.0 agl 1 hdg 169 pitch 10 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.0 eA 0.0 eT 0.0 thr 0.00 de 0.02 da -0.03 dr -0.00 flap 0.08 wheels 3
+  tr ROLL t 1 along 707 across -0.0 V 1.3 air 1.0 vy -0.1 agl 1 hdg 168 pitch 10 roll -0 brk 0.00 bD 0.00 slip 0.4 ask 0.0 eA 1.2 eT 0.0 thr 1.00 de 0.02 da -0.02 dr -0.07 flap 0.16 wheels 3
+  tr ROLL t 1 along 706 across -0.0 V 2.5 air 2.2 vy -0.1 agl 1 hdg 167 pitch 9 roll -0 brk 0.00 bD 0.00 slip 0.7 ask 0.0 eA 2.5 eT 0.0 thr 1.00 de 0.02 da -0.02 dr -0.14 flap 0.24 wheels 3
+  tr ROLL t 2 along 704 across 0.0 V 3.7 air 3.4 vy -0.2 agl 1 hdg 166 pitch 9 roll -0 brk 0.00 bD 0.00 slip 1.5 ask 0.0 eA 3.4 eT 0.0 thr 1.00 de 0.02 da -0.02 dr -0.18 flap 0.32 wheels 3
+  tr ROLL t 2 along 702 across 0.1 V 4.9 air 4.6 vy -0.2 agl 1 hdg 167 pitch 10 roll 0 brk 0.00 bD 0.00 slip 1.5 ask 0.0 eA 3.1 eT 0.0 thr 1.00 de 0.02 da -0.02 dr -0.19 flap 0.40 wheels 3
+  tr ROLL t 3 along 700 across 0.1 V 6.1 air 5.8 vy -0.2 agl 1 hdg 167 pitch 10 roll -0 brk 0.00 bD 0.00 slip 1.5 ask 0.0 eA 1.2 eT 0.0 thr 1.00 de 0.02 da -0.02 dr -0.19 flap 0.48 wheels 3
+  tr ROLL t 3 along 696 across 0.2 V 7.2 air 6.9 vy -0.3 agl 1 hdg 168 pitch 9 roll -0 brk 0.00 bD 0.00 slip 1.6 ask 0.0 eA 0.3 eT 0.0 thr 1.00 de 0.02 da -0.01 dr -0.18 flap 0.50 wheels 3
+  tr ROLL t 4 along 692 across 0.1 V 8.4 air 8.1 vy -0.5 agl 1 hdg 168 pitch 9 roll -0 brk 0.00 bD 0.00 slip 2.0 ask 0.0 eA -0.6 eT 0.0 thr 1.00 de 0.02 da -0.02 dr -0.18 flap 0.50 wheels 3
+  tr ROLL t 4 along 688 across 0.1 V 9.5 air 9.2 vy -0.5 agl 1 hdg 168 pitch 8 roll -0 brk 0.00 bD 0.00 slip 2.3 ask 0.0 eA -1.1 eT 0.0 thr 1.00 de 0.02 da -0.00 dr -0.19 flap 0.50 wheels 3
+  tr ROLL t 5 along 683 across -0.0 V 10.6 air 10.3 vy -0.5 agl 1 hdg 168 pitch 9 roll -0 brk 0.00 bD 0.00 slip 2.5 ask 0.0 eA -1.4 eT 0.0 thr 1.00 de 0.02 da -0.01 dr -0.19 flap 0.50 wheels 3
+  tr ROLL t 5 along 677 across -0.1 V 11.7 air 11.3 vy -0.6 agl 1 hdg 168 pitch 9 roll -1 brk 0.00 bD 0.00 slip 2.3 ask 0.0 eA -1.5 eT 0.0 thr 1.00 de 0.02 da 0.00 dr -0.19 flap 0.50 wheels 3
+  tr ROLL t 6 along 671 across -0.2 V 12.7 air 12.4 vy -0.4 agl 1 hdg 168 pitch 8 roll 0 brk 0.00 bD 0.00 slip 2.4 ask 0.0 eA -1.6 eT 0.0 thr 1.00 de 0.02 da -0.01 dr -0.19 flap 0.50 wheels 3
+  tr ROLL t 6 along 665 across -0.4 V 13.7 air 13.4 vy -0.7 agl 1 hdg 168 pitch 9 roll -0 brk 0.00 bD 0.00 slip 2.8 ask 0.0 eA -2.2 eT 0.0 thr 1.00 de 0.02 da 0.00 dr -0.18 flap 0.50 wheels 3
+  tr ROLL t 7 along 657 across -0.5 V 14.8 air 14.5 vy -0.9 agl 1 hdg 168 pitch 8 roll -0 brk 0.00 bD 0.00 slip 3.2 ask 0.0 eA -2.7 eT 0.0 thr 1.00 de 0.02 da 0.00 dr -0.19 flap 0.50 wheels 3
+  tr ROLL t 7 along 650 across -0.7 V 15.8 air 15.4 vy -0.7 agl 1 hdg 168 pitch 8 roll 1 brk 0.00 bD 0.00 slip 3.3 ask 0.0 eA -2.8 eT 0.0 thr 1.00 de 0.02 da -0.04 dr -0.19 flap 0.50 wheels 3
+  tr ROLL t 8 along 642 across -0.9 V 16.8 air 16.4 vy -0.8 agl 1 hdg 167 pitch 8 roll -1 brk 0.00 bD 0.00 slip 3.9 ask 0.0 eA -3.3 eT 0.0 thr 1.00 de 0.02 da 0.01 dr -0.21 flap 0.50 wheels 3
+  tr ROLL t 9 along 633 across -1.1 V 17.7 air 17.3 vy -0.8 agl 1 hdg 167 pitch 9 roll -0 brk 0.00 bD 0.00 slip 4.0 ask 0.0 eA -3.3 eT 0.0 thr 1.00 de 0.02 da 0.00 dr -0.20 flap 0.50 wheels 3
+  tr ROLL t 9 along 624 across -1.2 V 18.6 air 18.3 vy -0.8 agl 2 hdg 166 pitch 7 roll -0 brk 0.00 bD 0.00 slip 3.9 ask 0.0 eA -3.5 eT 0.0 thr 1.00 de 0.02 da 0.00 dr -0.20 flap 0.50 wheels 0
+  tr ROLL t 10 along 614 across -1.3 V 19.6 air 19.3 vy -1.0 agl 2 hdg 166 pitch 5 roll -1 brk 0.00 bD 0.00 slip 3.5 ask 0.0 eA -3.5 eT 0.0 thr 1.00 de 0.02 da 0.02 dr -0.20 flap 0.50 wheels 1
+  tr ROLL t 10 along 604 across -1.4 V 20.6 air 20.2 vy -0.9 agl 2 hdg 167 pitch 5 roll -2 brk 0.00 bD 0.00 slip 2.9 ask 0.0 eA -3.3 eT 0.0 thr 1.00 de 0.02 da 0.07 dr -0.19 flap 0.50 wheels 1
+  tr ROLL t 11 along 594 across -1.4 V 21.5 air 21.2 vy -0.8 agl 2 hdg 167 pitch 4 roll -3 brk 0.00 bD 0.00 slip 2.1 ask 0.0 eA -3.3 eT 0.0 thr 1.00 de 0.02 da 0.08 dr -0.18 flap 0.50 wheels 1
+  tr ROLL t 11 along 583 across -1.4 V 22.5 air 22.1 vy -0.9 agl 2 hdg 167 pitch 3 roll -3 brk 0.00 bD 0.00 slip 1.6 ask 0.0 eA -3.1 eT 0.0 thr 1.00 de 0.05 da 0.08 dr -0.17 flap 0.50 wheels 1
+  tr ROLL t 12 along 571 across -1.4 V 23.4 air 23.1 vy -1.3 agl 2 hdg 167 pitch 6 roll -3 brk 0.00 bD 0.00 slip 1.7 ask 0.0 eA -2.8 eT 0.0 thr 1.00 de 0.23 da 0.08 dr -0.18 flap 0.50 wheels 1
+PHASE LIFTOFF t 12 along 560 across -1.3 V 24.1 air 23.8 vy -0.8 agl 2 hdg 166 pitch 9
+PHASE CLIMB t 26 along 152 across 0.1 V 29.6 air 29.3 vy 3.5 agl 40 hdg 171 pitch 9
+PHASE CROSSWIND t 63 along -1072 across -1.2 V 34.5 air 34.1 vy 4.8 agl 270 hdg 169 pitch 13
+PHASE DOWNWIND t 104 along -1440 across -1106.2 V 32.6 air 32.1 vy 0.0 agl 534 hdg 259 pitch 7
+PHASE BASE t 104 along -1440 across -1106.7 V 32.5 air 32.1 vy 0.0 agl 534 hdg 259 pitch 7
+PHASE FINAL t 179 along -1373 across -209.8 V 27.2 air 27.8 vy -2.4 agl 358 hdg 78 pitch 2
+  tr FINAL t 180 along -1372 across -198.5 V 27.2 air 27.7 vy -2.3 agl 357 hdg 79 pitch 3 roll 1 brk 0.00 bD 0.00 slip -0.6 ask -5.5 eA 1.4 eT -0.0 thr 0.27 de 0.25 da -0.08 dr -0.11 flap 0.52 wheels 0
+  tr FINAL t 180 along -1372 across -184.9 V 27.0 air 27.5 vy -1.4 agl 355 hdg 79 pitch 7 roll -1 brk 0.00 bD 0.00 slip -1.4 ask -9.7 eA 1.3 eT -0.0 thr 0.32 de 0.24 da -0.10 dr -0.12 flap 0.60 wheels 0
+  tr FINAL t 181 along -1372 across -171.5 V 26.7 air 27.1 vy -0.4 agl 354 hdg 79 pitch 9 roll -4 brk 0.00 bD 0.00 slip -2.2 ask -13.8 eA 1.8 eT -0.0 thr 0.37 de 0.21 da -0.11 dr -0.13 flap 0.68 wheels 0
+  tr FINAL t 181 along -1371 across -158.3 V 26.1 air 26.6 vy 0.6 agl 355 hdg 78 pitch 10 roll -8 brk 0.00 bD 0.00 slip -2.7 ask -16.9 eA 2.9 eT -0.0 thr 0.42 de 0.16 da -0.10 dr -0.14 flap 0.76 wheels 0
+  tr FINAL t 182 along -1370 across -145.4 V 25.5 air 26.0 vy 1.3 agl 356 hdg 76 pitch 11 roll -11 brk 0.00 bD 0.00 slip -2.6 ask -18.9 eA 2.5 eT -0.0 thr 0.46 de 0.11 da -0.07 dr -0.00 flap 0.84 wheels 0
+  tr FINAL t 182 along -1369 across -132.9 V 24.8 air 25.4 vy 1.7 agl 358 hdg 70 pitch 10 roll -16 brk 0.00 bD 0.00 slip 0.0 ask -20.9 eA 0.1 eT -0.0 thr 0.47 de 0.07 da -0.01 dr -0.10 flap 0.92 wheels 0
+  tr FINAL t 183 along -1367 across -120.8 V 24.1 air 24.7 vy 1.8 agl 360 hdg 65 pitch 9 roll -20 brk 0.00 bD 0.00 slip 1.9 ask -20.4 eA -1.0 eT -0.0 thr 0.49 de 0.03 da 0.05 dr -0.12 flap 1.00 wheels 0
+  tr FINAL t 183 along -1364 across -109.3 V 23.5 air 24.2 vy 1.4 agl 360 hdg 60 pitch 7 roll -22 brk 0.00 bD 0.00 slip 2.1 ask -20.0 eA -1.5 eT -0.0 thr 0.51 de 0.01 da 0.07 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 184 along -1361 across -98.1 V 23.1 air 23.8 vy 0.8 agl 357 hdg 57 pitch 6 roll -24 brk 0.00 bD 0.00 slip 1.6 ask -19.6 eA -1.6 eT -0.0 thr 0.52 de 0.00 da 0.08 dr -0.13 flap 1.00 wheels 0
+  tr FINAL t 184 along -1357 across -87.5 V 22.9 air 23.6 vy 0.1 agl 354 hdg 53 pitch 4 roll -24 brk 0.00 bD 0.00 slip 0.8 ask -19.6 eA -1.6 eT -0.0 thr 0.52 de 0.01 da 0.08 dr -0.13 flap 1.00 wheels 0
+  tr FINAL t 185 along -1352 across -77.2 V 22.8 air 23.5 vy -0.7 agl 351 hdg 49 pitch 3 roll -24 brk 0.00 bD 0.00 slip -0.0 ask -19.4 eA -1.4 eT -0.0 thr 0.51 de 0.02 da 0.09 dr -0.15 flap 1.00 wheels 0
+  tr FINAL t 185 along -1346 across -67.5 V 22.8 air 23.6 vy -1.4 agl 349 hdg 44 pitch 2 roll -25 brk 0.00 bD 0.00 slip -0.7 ask -18.9 eA -1.0 eT -0.0 thr 0.48 de 0.04 da 0.10 dr -0.15 flap 1.00 wheels 0
+  tr FINAL t 186 along -1339 across -58.2 V 22.8 air 23.7 vy -2.0 agl 346 hdg 40 pitch 1 roll -25 brk 0.00 bD 0.00 slip -1.2 ask -19.0 eA -0.5 eT -0.0 thr 0.45 de 0.07 da 0.10 dr -0.14 flap 1.00 wheels 0
+  tr FINAL t 186 along -1332 across -49.6 V 22.9 air 23.8 vy -2.5 agl 342 hdg 35 pitch 1 roll -25 brk 0.00 bD 0.00 slip -1.5 ask -18.3 eA 0.2 eT -0.0 thr 0.42 de 0.09 da 0.10 dr -0.14 flap 1.00 wheels 0
+  tr FINAL t 187 along -1323 across -41.6 V 23.0 air 24.0 vy -2.9 agl 338 hdg 30 pitch 0 roll -24 brk 0.00 bD 0.00 slip -1.7 ask -17.6 eA 0.9 eT -0.0 thr 0.39 de 0.11 da 0.11 dr -0.14 flap 1.00 wheels 0
+  tr FINAL t 187 along -1314 across -34.3 V 23.1 air 24.2 vy -3.1 agl 334 hdg 24 pitch -0 roll -24 brk 0.00 bD 0.00 slip -1.6 ask -17.1 eA 1.6 eT -0.0 thr 0.36 de 0.12 da 0.11 dr -0.12 flap 1.00 wheels 0
+  tr FINAL t 188 along -1305 across -27.9 V 23.2 air 24.3 vy -3.3 agl 329 hdg 19 pitch -0 roll -24 brk 0.00 bD 0.00 slip -1.4 ask -16.1 eA 2.4 eT -0.0 thr 0.33 de 0.14 da 0.12 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 188 along -1295 across -22.3 V 23.3 air 24.4 vy -3.3 agl 324 hdg 14 pitch -0 roll -23 brk 0.00 bD 0.00 slip -1.2 ask -14.5 eA 3.1 eT -0.0 thr 0.31 de 0.15 da 0.13 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 189 along -1284 across -17.6 V 23.4 air 24.5 vy -3.3 agl 319 hdg 8 pitch -0 roll -22 brk 0.00 bD 0.00 slip -0.8 ask -12.7 eA 3.6 eT -0.0 thr 0.30 de 0.15 da 0.14 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 189 along -1273 across -13.9 V 23.5 air 24.5 vy -3.2 agl 315 hdg 3 pitch -0 roll -21 brk 0.00 bD 0.00 slip -0.3 ask -9.6 eA 3.9 eT -0.0 thr 0.29 de 0.15 da 0.17 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 190 along -1261 across -11.1 V 23.5 air 24.5 vy -3.1 agl 309 hdg 358 pitch -0 roll -19 brk 0.00 bD 0.00 slip 0.2 ask -5.8 eA -9.3 eT -0.3 thr 0.29 de 0.15 da 0.19 dr -0.21 flap 1.00 wheels 0
+  tr FINAL t 190 along -1250 across -9.1 V 23.5 air 24.5 vy -3.0 agl 302 hdg 355 pitch 0 roll -16 brk 0.00 bD 0.00 slip -0.5 ask -0.8 eA -5.5 eT -0.8 thr 0.29 de 0.14 da 0.21 dr -0.16 flap 1.00 wheels 0
+  tr FINAL t 191 along -1238 across -8.0 V 23.5 air 24.4 vy -2.7 agl 296 hdg 353 pitch 1 roll -12 brk 0.00 bD 0.00 slip -1.0 ask 2.1 eA -2.5 eT -1.1 thr 0.29 de 0.13 da 0.17 dr -0.12 flap 1.00 wheels 0
+  tr FINAL t 191 along -1226 across -7.4 V 23.5 air 24.4 vy -2.5 agl 288 hdg 350 pitch 1 roll -9 brk 0.00 bD 0.00 slip -0.3 ask 2.3 eA -0.3 eT -1.2 thr 0.29 de 0.12 da 0.14 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 192 along -1215 across -7.2 V 23.5 air 24.3 vy -2.3 agl 280 hdg 348 pitch 1 roll -7 brk 0.00 bD 0.00 slip 0.8 ask 2.7 eA 1.5 eT -1.2 thr 0.29 de 0.11 da 0.12 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 192 along -1203 across -7.3 V 23.4 air 24.2 vy -2.2 agl 273 hdg 346 pitch 1 roll -5 brk 0.00 bD 0.00 slip 1.7 ask 3.2 eA 2.9 eT -1.0 thr 0.30 de 0.10 da 0.11 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 193 along -1191 across -7.7 V 23.3 air 24.1 vy -2.1 agl 265 hdg 344 pitch 1 roll -3 brk 0.00 bD 0.00 slip 2.2 ask 3.6 eA 4.0 eT -0.8 thr 0.30 de 0.09 da 0.09 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 193 along -1180 across -8.3 V 23.3 air 24.0 vy -2.2 agl 259 hdg 344 pitch 1 roll -2 brk 0.00 bD 0.00 slip 2.3 ask 4.0 eA 4.8 eT -0.4 thr 0.30 de 0.08 da 0.08 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 194 along -1168 across -8.9 V 23.2 air 24.0 vy -2.2 agl 252 hdg 344 pitch 1 roll -1 brk 0.00 bD 0.00 slip 2.2 ask 4.3 eA 5.3 eT -0.0 thr 0.30 de 0.08 da 0.06 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 194 along -1156 across -9.6 V 23.2 air 23.9 vy -2.3 agl 244 hdg 344 pitch 1 roll 0 brk 0.00 bD 0.00 slip 1.9 ask 4.4 eA 5.6 eT 0.4 thr 0.30 de 0.08 da 0.05 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 195 along -1145 across -10.3 V 23.1 air 23.9 vy -2.4 agl 237 hdg 345 pitch 0 roll 1 brk 0.00 bD 0.00 slip 1.4 ask 4.4 eA 5.7 eT 0.8 thr 0.30 de 0.08 da 0.03 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 195 along -1133 across -11.0 V 23.1 air 23.9 vy -2.5 agl 230 hdg 346 pitch 0 roll 2 brk 0.00 bD 0.00 slip 1.0 ask 4.4 eA 5.5 eT 1.2 thr 0.29 de 0.08 da 0.02 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 196 along -1122 across -11.5 V 23.1 air 23.9 vy -2.6 agl 224 hdg 347 pitch 0 roll 3 brk 0.00 bD 0.00 slip 0.6 ask 4.2 eA 5.1 eT 1.6 thr 0.29 de 0.08 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 196 along -1110 across -12.0 V 23.1 air 23.9 vy -2.6 agl 220 hdg 348 pitch -0 roll 3 brk 0.00 bD 0.00 slip 0.2 ask 4.0 eA 4.6 eT 2.0 thr 0.28 de 0.09 da 0.00 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 197 along -1099 across -12.3 V 23.1 air 24.0 vy -2.7 agl 217 hdg 349 pitch -0 roll 4 brk 0.00 bD 0.00 slip -0.2 ask 3.7 eA 3.9 eT 2.3 thr 0.28 de 0.09 da -0.00 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 197 along -1087 across -12.5 V 23.2 air 24.0 vy -2.7 agl 214 hdg 350 pitch -0 roll 4 brk 0.00 bD 0.00 slip -0.4 ask 3.3 eA 3.2 eT 2.6 thr 0.27 de 0.09 da -0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 198 along -1076 across -12.5 V 23.2 air 24.0 vy -2.8 agl 211 hdg 351 pitch -0 roll 4 brk 0.00 bD 0.00 slip -0.7 ask 2.9 eA 2.4 eT 2.8 thr 0.27 de 0.10 da -0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 198 along -1064 across -12.4 V 23.2 air 24.0 vy -2.8 agl 208 hdg 352 pitch -0 roll 4 brk 0.00 bD 0.00 slip -0.8 ask 2.5 eA 1.6 eT 2.9 thr 0.27 de 0.10 da -0.01 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 199 along -1052 across -12.1 V 23.2 air 24.0 vy -2.8 agl 205 hdg 353 pitch -0 roll 3 brk 0.00 bD 0.00 slip -0.9 ask 2.1 eA 0.8 eT 3.0 thr 0.27 de 0.10 da -0.02 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 199 along -1041 across -11.6 V 23.2 air 24.0 vy -2.8 agl 201 hdg 353 pitch -0 roll 3 brk 0.00 bD 0.00 slip -1.0 ask 1.7 eA -0.0 eT 3.0 thr 0.27 de 0.10 da -0.02 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 200 along -1029 across -11.0 V 23.2 air 24.0 vy -2.8 agl 196 hdg 354 pitch -0 roll 3 brk 0.00 bD 0.00 slip -1.0 ask 1.2 eA -0.7 eT 3.0 thr 0.26 de 0.10 da -0.02 dr -0.11 flap 1.00 wheels 0
+  tr FINAL t 200 along -1018 across -10.3 V 23.2 air 24.0 vy -2.8 agl 190 hdg 354 pitch -0 roll 2 brk 0.00 bD 0.00 slip -1.0 ask 0.8 eA -1.4 eT 2.9 thr 0.26 de 0.10 da -0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 201 along -1006 across -9.5 V 23.2 air 24.0 vy -2.7 agl 182 hdg 355 pitch -0 roll 2 brk 0.00 bD 0.00 slip -1.0 ask 0.4 eA -2.0 eT 2.8 thr 0.26 de 0.10 da -0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 201 along -994 across -8.7 V 23.2 air 24.0 vy -2.7 agl 175 hdg 355 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.9 ask 0.1 eA -2.6 eT 2.6 thr 0.26 de 0.10 da -0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 202 along -983 across -7.7 V 23.2 air 24.0 vy -2.7 agl 167 hdg 355 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.9 ask -0.3 eA -3.0 eT 2.4 thr 0.26 de 0.10 da -0.01 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 202 along -971 across -6.8 V 23.2 air 24.0 vy -2.7 agl 159 hdg 355 pitch -0 roll 0 brk 0.00 bD 0.00 slip -0.8 ask -0.5 eA -3.3 eT 2.2 thr 0.26 de 0.10 da -0.00 dr -0.10 flap 1.00 wheels 0
+  tr FINAL t 203 along -960 across -5.8 V 23.2 air 24.0 vy -2.7 agl 152 hdg 355 pitch -0 roll -0 brk 0.00 bD 0.00 slip -0.7 ask -0.8 eA -3.6 eT 1.9 thr 0.26 de 0.10 da -0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 203 along -948 across -4.8 V 23.2 air 24.0 vy -2.7 agl 145 hdg 355 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.6 ask -1.0 eA -3.7 eT 1.6 thr 0.26 de 0.10 da 0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 204 along -937 across -3.9 V 23.2 air 24.0 vy -2.7 agl 139 hdg 354 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.6 ask -1.1 eA -3.7 eT 1.4 thr 0.26 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 204 along -925 across -3.0 V 23.2 air 24.0 vy -2.7 agl 132 hdg 354 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.5 ask -1.2 eA -3.7 eT 1.1 thr 0.26 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 205 along -914 across -2.1 V 23.2 air 24.0 vy -2.7 agl 125 hdg 354 pitch -0 roll -2 brk 0.00 bD 0.00 slip -0.4 ask -1.2 eA -3.6 eT 0.8 thr 0.26 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 205 along -902 across -1.4 V 23.2 air 24.0 vy -2.7 agl 119 hdg 353 pitch -0 roll -2 brk 0.00 bD 0.00 slip -0.3 ask -1.2 eA -3.4 eT 0.5 thr 0.26 de 0.10 da 0.02 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 206 along -890 across -0.7 V 23.2 air 24.0 vy -2.8 agl 114 hdg 353 pitch -0 roll -2 brk 0.00 bD 0.00 slip -0.2 ask -1.2 eA -3.1 eT 0.3 thr 0.26 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 206 along -879 across -0.1 V 23.2 air 24.0 vy -2.8 agl 109 hdg 352 pitch -0 roll -2 brk 0.00 bD 0.00 slip -0.1 ask -1.1 eA -2.7 eT 0.1 thr 0.26 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 207 along -867 across 0.4 V 23.2 air 24.0 vy -2.8 agl 104 hdg 351 pitch -0 roll -2 brk 0.00 bD 0.00 slip -0.1 ask -1.0 eA -2.4 eT -0.1 thr 0.26 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 207 along -856 across 0.8 V 23.2 air 24.0 vy -2.8 agl 100 hdg 351 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.0 ask -0.8 eA -2.0 eT -0.3 thr 0.26 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 208 along -844 across 1.2 V 23.2 air 24.0 vy -2.8 agl 97 hdg 350 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.1 ask -0.6 eA -1.5 eT -0.4 thr 0.26 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 208 along -832 across 1.4 V 23.2 air 24.0 vy -2.8 agl 94 hdg 350 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.1 ask -0.4 eA -1.1 eT -0.5 thr 0.26 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 209 along -821 across 1.5 V 23.2 air 24.0 vy -2.8 agl 91 hdg 349 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.2 ask -0.2 eA -0.6 eT -0.6 thr 0.26 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 209 along -809 across 1.5 V 23.2 air 24.0 vy -2.8 agl 87 hdg 349 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.2 ask 0.1 eA -0.2 eT -0.6 thr 0.26 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 210 along -798 across 1.4 V 23.3 air 24.0 vy -2.8 agl 87 hdg 348 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.3 ask 0.3 eA 0.2 eT -0.6 thr 0.26 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 210 along -786 across 1.2 V 23.3 air 24.0 vy -2.8 agl 88 hdg 348 pitch -0 roll -2 brk 0.00 bD 0.00 slip 0.3 ask 0.6 eA 0.6 eT -0.5 thr 0.25 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 211 along -774 across 1.0 V 23.3 air 24.0 vy -2.8 agl 91 hdg 348 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.3 ask 0.8 eA 1.0 eT -0.5 thr 0.25 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 211 along -763 across 0.7 V 23.3 air 24.0 vy -2.8 agl 93 hdg 347 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.3 ask 1.0 eA 1.3 eT -0.4 thr 0.25 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 212 along -751 across 0.4 V 23.3 air 24.0 vy -2.8 agl 96 hdg 347 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.3 ask 1.2 eA 1.6 eT -0.3 thr 0.25 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 212 along -739 across 0.1 V 23.3 air 24.0 vy -2.8 agl 101 hdg 347 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.3 ask 1.4 eA 1.8 eT -0.2 thr 0.25 de 0.10 da 0.03 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 213 along -728 across -0.3 V 23.3 air 24.0 vy -2.8 agl 105 hdg 347 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.3 ask 1.6 eA 2.0 eT -0.0 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 213 along -716 across -0.7 V 23.3 air 24.0 vy -2.8 agl 105 hdg 347 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.3 ask 1.7 eA 2.1 eT 0.1 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 214 along -705 across -1.1 V 23.3 air 24.0 vy -2.8 agl 104 hdg 347 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.3 ask 1.8 eA 2.2 eT 0.3 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 214 along -693 across -1.5 V 23.3 air 24.0 vy -2.8 agl 103 hdg 347 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.2 ask 1.9 eA 2.2 eT 0.5 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 215 along -681 across -1.9 V 23.3 air 24.0 vy -2.8 agl 101 hdg 348 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.2 ask 2.0 eA 2.2 eT 0.6 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 215 along -670 across -2.2 V 23.3 air 24.0 vy -2.8 agl 100 hdg 348 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.2 ask 2.0 eA 2.1 eT 0.8 thr 0.25 de 0.10 da 0.02 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 216 along -658 across -2.5 V 23.3 air 24.0 vy -2.8 agl 98 hdg 348 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.1 ask 2.0 eA 2.0 eT 0.9 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 216 along -646 across -2.8 V 23.3 air 24.0 vy -2.8 agl 97 hdg 348 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.1 ask 2.0 eA 1.8 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 217 along -635 across -3.0 V 23.3 air 24.0 vy -2.8 agl 96 hdg 349 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.1 ask 1.9 eA 1.6 eT 1.2 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 217 along -623 across -3.2 V 23.3 air 24.0 vy -2.8 agl 94 hdg 349 pitch -0 roll 1 brk 0.00 bD 0.00 slip 0.0 ask 1.8 eA 1.4 eT 1.3 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 218 along -612 across -3.3 V 23.2 air 24.0 vy -2.8 agl 93 hdg 349 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.0 ask 1.7 eA 1.2 eT 1.4 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 218 along -600 across -3.3 V 23.2 air 24.0 vy -2.8 agl 91 hdg 349 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.1 ask 1.6 eA 0.9 eT 1.5 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 219 along -588 across -3.3 V 23.2 air 24.0 vy -2.8 agl 90 hdg 350 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.1 ask 1.5 eA 0.6 eT 1.6 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 219 along -577 across -3.3 V 23.2 air 24.0 vy -2.8 agl 89 hdg 350 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.1 ask 1.4 eA 0.4 eT 1.6 thr 0.25 de 0.10 da 0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 220 along -565 across -3.2 V 23.2 air 24.0 vy -2.8 agl 87 hdg 350 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.2 eA 0.1 eT 1.6 thr 0.25 de 0.10 da 0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 220 along -553 across -3.1 V 23.2 air 24.0 vy -2.8 agl 86 hdg 351 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.1 eA -0.1 eT 1.6 thr 0.25 de 0.10 da 0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 221 along -542 across -2.9 V 23.2 air 24.0 vy -2.8 agl 84 hdg 351 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 1.0 eA -0.4 eT 1.6 thr 0.25 de 0.10 da 0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 221 along -530 across -2.7 V 23.2 air 24.0 vy -2.8 agl 83 hdg 351 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 0.8 eA -0.6 eT 1.6 thr 0.25 de 0.10 da 0.00 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 222 along -519 across -2.4 V 23.2 air 24.0 vy -2.8 agl 82 hdg 351 pitch -0 roll 1 brk 0.00 bD 0.00 slip -0.2 ask 0.7 eA -0.7 eT 1.5 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 222 along -507 across -2.2 V 23.2 air 24.0 vy -2.8 agl 80 hdg 351 pitch -0 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.6 eA -0.9 eT 1.4 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 223 along -495 across -1.9 V 23.2 air 24.0 vy -2.8 agl 79 hdg 351 pitch -0 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.5 eA -1.0 eT 1.4 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 223 along -484 across -1.6 V 23.2 air 24.0 vy -2.8 agl 77 hdg 351 pitch -0 roll 0 brk 0.00 bD 0.00 slip -0.2 ask 0.4 eA -1.1 eT 1.3 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 224 along -472 across -1.3 V 23.2 air 24.0 vy -2.8 agl 76 hdg 351 pitch -0 roll -0 brk 0.00 bD 0.00 slip -0.2 ask 0.3 eA -1.2 eT 1.2 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 224 along -461 across -1.0 V 23.2 air 24.0 vy -2.8 agl 75 hdg 351 pitch -0 roll -0 brk 0.00 bD 0.00 slip -0.2 ask 0.3 eA -1.2 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 225 along -449 across -0.7 V 23.2 air 24.0 vy -2.8 agl 73 hdg 351 pitch -0 roll -0 brk 0.00 bD 0.00 slip -0.2 ask 0.2 eA -1.2 eT 1.0 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 225 along -437 across -0.4 V 23.2 air 24.0 vy -2.8 agl 72 hdg 351 pitch -0 roll -0 brk 0.00 bD 0.00 slip -0.1 ask 0.2 eA -1.2 eT 0.9 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 226 along -426 across -0.2 V 23.2 air 24.0 vy -2.8 agl 71 hdg 351 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.1 ask 0.2 eA -1.2 eT 0.8 thr 0.25 de 0.10 da 0.01 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 226 along -414 across 0.1 V 23.2 air 24.0 vy -2.8 agl 69 hdg 351 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.1 ask 0.2 eA -1.1 eT 0.8 thr 0.25 de 0.10 da 0.01 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 227 along -402 across 0.3 V 23.2 air 24.0 vy -2.8 agl 68 hdg 350 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.1 ask 0.2 eA -1.0 eT 0.7 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 227 along -391 across 0.5 V 23.2 air 24.0 vy -2.8 agl 66 hdg 350 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.0 ask 0.2 eA -0.9 eT 0.6 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 228 along -379 across 0.6 V 23.2 air 24.0 vy -2.8 agl 65 hdg 350 pitch -0 roll -1 brk 0.00 bD 0.00 slip -0.0 ask 0.3 eA -0.8 eT 0.5 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 228 along -368 across 0.7 V 23.2 air 24.0 vy -2.8 agl 64 hdg 350 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.0 ask 0.3 eA -0.6 eT 0.5 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 229 along -356 across 0.8 V 23.2 air 24.0 vy -2.8 agl 62 hdg 350 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.0 ask 0.4 eA -0.5 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 229 along -344 across 0.8 V 23.2 air 24.0 vy -2.8 agl 61 hdg 349 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.1 ask 0.5 eA -0.3 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 230 along -333 across 0.8 V 23.3 air 24.0 vy -2.8 agl 59 hdg 349 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.1 ask 0.5 eA -0.2 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 230 along -321 across 0.8 V 23.3 air 24.0 vy -2.8 agl 58 hdg 349 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.1 ask 0.6 eA -0.0 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 231 along -309 across 0.8 V 23.3 air 24.0 vy -2.8 agl 57 hdg 349 pitch -0 roll -1 brk 0.00 bD 0.00 slip 0.1 ask 0.7 eA 0.1 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 231 along -298 across 0.7 V 23.3 air 24.0 vy -2.8 agl 55 hdg 349 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 0.8 eA 0.2 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 232 along -286 across 0.6 V 23.3 air 24.0 vy -2.8 agl 54 hdg 349 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 0.9 eA 0.4 eT 0.4 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 232 along -275 across 0.5 V 23.3 air 24.0 vy -2.8 agl 52 hdg 349 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 0.9 eA 0.5 eT 0.5 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 233 along -263 across 0.4 V 23.3 air 24.0 vy -2.8 agl 51 hdg 349 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 1.0 eA 0.5 eT 0.5 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 233 along -251 across 0.3 V 23.3 air 24.0 vy -2.8 agl 50 hdg 349 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 1.1 eA 0.6 eT 0.5 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 234 along -240 across 0.1 V 23.3 air 24.0 vy -2.8 agl 48 hdg 349 pitch -0 roll -0 brk 0.00 bD 0.00 slip 0.1 ask 1.1 eA 0.7 eT 0.6 thr 0.25 de 0.10 da 0.02 dr -0.08 flap 1.00 wheels 0
+  tr FINAL t 234 along -228 across -0.0 V 23.3 air 24.0 vy -2.8 agl 47 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 0.7 eT 0.6 thr 0.25 de 0.10 da 0.02 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 235 along -216 across -0.2 V 23.3 air 24.0 vy -2.8 agl 45 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 0.7 eT 0.7 thr 0.25 de 0.10 da 0.02 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 235 along -205 across -0.3 V 23.3 air 24.0 vy -2.8 agl 44 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 0.7 eT 0.8 thr 0.25 de 0.10 da 0.02 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 236 along -193 across -0.4 V 23.3 air 24.0 vy -2.8 agl 43 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 0.7 eT 0.8 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 236 along -182 across -0.5 V 23.3 air 24.0 vy -2.8 agl 41 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 0.7 eT 0.9 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 237 along -170 across -0.7 V 23.3 air 24.0 vy -2.8 agl 40 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.2 eA 0.6 eT 0.9 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 237 along -158 across -0.7 V 23.3 air 24.0 vy -2.8 agl 38 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 1.2 eA 0.6 eT 1.0 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 238 along -147 across -0.8 V 23.3 air 24.0 vy -2.8 agl 34 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 1.2 eA 0.5 eT 1.0 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 238 along -135 across -0.9 V 23.3 air 23.9 vy -2.8 agl 26 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 1.2 eA 0.4 eT 1.0 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 239 along -123 across -0.9 V 23.3 air 23.9 vy -2.8 agl 22 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 1.1 eA 0.3 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 239 along -112 across -0.9 V 23.3 air 23.9 vy -2.8 agl 20 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.1 eA 0.3 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 240 along -100 across -0.9 V 23.3 air 23.9 vy -2.8 agl 16 hdg 349 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.0 eA 0.2 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 240 along -88 across -0.9 V 23.3 air 23.9 vy -2.8 agl 13 hdg 350 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 1.0 eA 0.1 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 241 along -77 across -0.9 V 23.3 air 23.9 vy -2.8 agl 11 hdg 350 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 1.0 eA -0.0 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FINAL t 241 along -65 across -0.8 V 23.3 air 23.9 vy -2.8 agl 10 hdg 350 pitch -0 roll 0 brk 0.00 bD 0.00 slip 0.0 ask 0.9 eA -0.1 eT 1.1 thr 0.25 de 0.10 da 0.01 dr -0.09 flap 1.00 wheels 0
+PHASE FLARE t 241 along -64 across -0.8 V 23.3 air 23.9 vy -2.8 agl 9 hdg 350 pitch -0
+  tr FLARE t 242 along -53 across -0.8 V 23.4 air 24.0 vy -2.8 agl 8 hdg 350 pitch 1 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 0.8 eA -0.2 eT 1.1 thr 0.38 de 0.23 da 0.01 dr -0.10 flap 1.00 wheels 0
+  tr FLARE t 242 along -42 across -0.7 V 23.4 air 23.9 vy -2.0 agl 7 hdg 349 pitch 6 roll 0 brk 0.00 bD 0.00 slip 0.6 ask 0.8 eA -0.3 eT 1.1 thr 0.31 de 0.25 da 0.02 dr -0.11 flap 1.00 wheels 0
+  tr FLARE t 243 along -30 across -0.6 V 23.0 air 23.4 vy -1.3 agl 6 hdg 349 pitch 8 roll -0 brk 0.00 bD 0.00 slip 0.6 ask 1.0 eA -0.2 eT 1.1 thr 0.19 de 0.31 da 0.02 dr -0.10 flap 1.00 wheels 0
+  tr FLARE t 243 along -19 across -0.5 V 22.3 air 22.8 vy -0.8 agl 6 hdg 350 pitch 10 roll 0 brk 0.00 bD 0.00 slip 0.1 ask 1.0 eA -0.2 eT 1.0 thr 0.09 de 0.39 da 0.01 dr -0.08 flap 1.00 wheels 0
+  tr FLARE t 244 along -8 across -0.5 V 21.6 air 22.0 vy -0.7 agl 5 hdg 351 pitch 11 roll 0 brk 0.00 bD 0.00 slip -0.7 ask 0.8 eA -0.2 eT 1.0 thr 0.05 de 0.45 da -0.00 dr -0.07 flap 1.00 wheels 0
+  tr FLARE t 244 along 3 across -0.4 V 20.8 air 21.2 vy -0.8 agl 5 hdg 352 pitch 12 roll 1 brk 0.00 bD 0.00 slip -1.4 ask 0.5 eA -0.3 eT 1.0 thr 0.08 de 0.49 da -0.01 dr -0.06 flap 1.00 wheels 0
+  tr FLARE t 245 along 13 across -0.3 V 20.2 air 20.6 vy -0.9 agl 4 hdg 352 pitch 12 roll 1 brk 0.00 bD 0.00 slip -1.7 ask 0.1 eA -0.6 eT 1.0 thr 0.15 de 0.49 da -0.02 dr -0.07 flap 1.00 wheels 0
+  tr FLARE t 245 along 23 across -0.2 V 19.6 air 20.1 vy -1.1 agl 4 hdg 352 pitch 13 roll 1 brk 0.00 bD 0.00 slip -1.3 ask -0.2 eA -0.9 eT 0.9 thr 0.19 de 0.51 da -0.01 dr -0.08 flap 1.00 wheels 0
+  tr FLARE t 246 along 33 across -0.0 V 19.2 air 19.6 vy -1.2 agl 3 hdg 351 pitch 13 roll 0 brk 0.00 bD 0.00 slip -0.7 ask -0.2 eA -1.1 eT 0.8 thr 0.24 de 0.53 da 0.01 dr -0.09 flap 1.00 wheels 0
+  tr FLARE t 246 along 42 across 0.2 V 18.9 air 19.3 vy -1.4 agl 3 hdg 350 pitch 13 roll -1 brk 0.00 bD 0.00 slip 0.1 ask 0.1 eA -1.1 eT 0.8 thr 0.30 de 0.55 da 0.03 dr -0.10 flap 1.00 wheels 0
+  tr FLARE t 247 along 52 across 0.3 V 18.6 air 19.1 vy -1.6 agl 2 hdg 349 pitch 13 roll -2 brk 0.00 bD 0.00 slip 1.0 ask 0.6 eA -0.9 eT 0.7 thr 0.36 de 0.59 da 0.05 dr -0.12 flap 1.00 wheels 0
+PHASE ROLLOUT t 247 along 56 across 0.4 V 18.6 air 19.0 vy -1.6 agl 2 hdg 348 pitch 13
+  tr ROLLOUT t 247 along 61 across 0.4 V 17.9 air 18.3 vy 1.1 agl 2 hdg 348 pitch 13 roll 0 brk 0.17 bD 0.00 slip 1.4 ask 0.9 eA -0.4 eT 0.6 thr 0.00 de 0.16 da -0.04 dr -0.02 flap 0.96 wheels 0
+  tr ROLLOUT t 248 along 70 across 0.3 V 17.4 air 17.8 vy -0.8 agl 2 hdg 347 pitch 6 roll 3 brk 0.07 bD 0.00 slip 3.0 ask -0.0 eA -0.5 eT 0.6 thr 0.00 de 0.15 da -0.13 dr -0.06 flap 0.88 wheels 1
+  tr ROLLOUT t 248 along 78 across 0.2 V 16.8 air 17.2 vy -0.0 agl 1 hdg 345 pitch 13 roll 2 brk 0.00 bD 0.00 slip 2.7 ask -0.0 eA 1.2 eT 0.6 thr 0.00 de 0.15 da -0.06 dr -0.09 flap 0.80 wheels 2
+  tr ROLLOUT t 249 along 86 across -0.1 V 16.2 air 16.6 vy -0.3 agl 1 hdg 346 pitch 11 roll -1 brk 0.20 bD 0.00 slip 0.8 ask -0.0 eA 2.9 eT 0.6 thr 0.00 de 0.15 da 0.05 dr -0.08 flap 0.72 wheels 3
+  tr ROLLOUT t 249 along 94 across -0.5 V 15.4 air 15.8 vy -0.1 agl 1 hdg 348 pitch 11 roll -0 brk 0.70 bD 0.00 slip -0.7 ask -0.0 eA 3.4 eT 0.6 thr 0.00 de 0.15 da 0.00 dr -0.06 flap 0.64 wheels 3
+  tr ROLLOUT t 250 along 102 across -0.7 V 14.3 air 14.7 vy 0.1 agl 1 hdg 351 pitch 12 roll 0 brk 1.00 bD 0.00 slip -1.6 ask -0.0 eA 2.0 eT 0.6 thr 0.00 de 0.15 da -0.02 dr -0.00 flap 0.56 wheels 3
+  tr ROLLOUT t 250 along 109 across -0.6 V 13.0 air 13.4 vy -0.0 agl 1 hdg 354 pitch 12 roll -1 brk 1.00 bD 0.00 slip -2.8 ask -0.0 eA -0.2 eT 0.6 thr 0.00 de 0.15 da 0.00 dr 0.07 flap 0.48 wheels 3
+  tr ROLLOUT t 251 along 115 across -0.3 V 11.6 air 12.0 vy 0.1 agl 1 hdg 354 pitch 12 roll 0 brk 1.00 bD 0.00 slip -1.5 ask -0.0 eA -2.7 eT 0.6 thr 0.00 de 0.15 da -0.01 dr 0.12 flap 0.40 wheels 3
+  tr ROLLOUT t 251 along 120 across -0.0 V 10.2 air 10.5 vy 0.1 agl 1 hdg 352 pitch 12 roll 0 brk 1.00 bD 0.00 slip 0.3 ask -0.0 eA -3.2 eT 0.6 thr 0.00 de 0.15 da -0.02 dr 0.09 flap 0.32 wheels 3
+  tr ROLLOUT t 252 along 125 across 0.2 V 8.8 air 9.2 vy -0.1 agl 1 hdg 349 pitch 10 roll -0 brk 1.00 bD 0.00 slip 1.1 ask -0.0 eA -1.2 eT 0.6 thr 0.00 de 0.15 da -0.01 dr 0.00 flap 0.24 wheels 3
+  tr ROLLOUT t 252 along 129 across 0.2 V 7.3 air 7.7 vy 0.0 agl 1 hdg 347 pitch 12 roll 0 brk 1.00 bD 0.00 slip 1.4 ask -0.0 eA 0.2 eT 0.6 thr 0.00 de 0.15 da -0.03 dr -0.06 flap 0.16 wheels 3
+  tr ROLLOUT t 253 along 132 across 0.1 V 5.9 air 6.3 vy -0.1 agl 1 hdg 348 pitch 11 roll -0 brk 1.00 bD 0.00 slip -0.9 ask -0.0 eA 1.7 eT 0.6 thr 0.00 de 0.15 da -0.02 dr -0.03 flap 0.08 wheels 3
+  tr ROLLOUT t 253 along 135 across 0.1 V 4.4 air 4.7 vy -0.0 agl 1 hdg 349 pitch 11 roll 0 brk 1.00 bD 0.00 slip 0.4 ask -0.0 eA 0.1 eT 0.6 thr 0.00 de 0.15 da -0.03 dr -0.00 flap 0.00 wheels 3
+  tr ROLLOUT t 254 along 137 across 0.1 V 2.9 air 3.2 vy -0.0 agl 1 hdg 350 pitch 12 roll -0 brk 0.71 bD 0.00 slip -1.1 ask -0.0 eA -0.4 eT 0.6 thr 0.00 de 0.15 da -0.01 dr 0.02 flap 0.00 wheels 3
+  tr ROLLOUT t 254 along 138 across 0.1 V 2.0 air 2.3 vy -0.0 agl 1 hdg 350 pitch 11 roll -0 brk 0.25 bD 0.00 slip 0.4 ask -0.0 eA -0.3 eT 0.6 thr 0.00 de 0.15 da -0.01 dr 0.01 flap 0.00 wheels 3
+  tr ROLLOUT t 255 along 139 across 0.1 V 1.6 air 1.9 vy -0.0 agl 1 hdg 350 pitch 11 roll -0 brk 0.04 bD 0.00 slip -0.0 ask -0.0 eA -0.3 eT 0.6 thr 0.00 de 0.15 da -0.02 dr 0.01 flap 0.00 wheels 3
+  tr ROLLOUT t 255 along 140 across 0.1 V 1.4 air 1.7 vy -0.0 agl 1 hdg 350 pitch 12 roll 0 brk 0.00 bD 0.00 slip -0.0 ask -0.0 eA -0.3 eT 0.6 thr 0.00 de 0.15 da -0.03 dr 0.01 flap 0.00 wheels 3
+  tr ROLLOUT t 256 along 140 across 0.1 V 1.1 air 1.5 vy -0.0 agl 1 hdg 349 pitch 12 roll 0 brk 0.00 bD 0.00 slip 0.1 ask -0.0 eA -0.2 eT 0.6 thr 0.00 de 0.15 da -0.02 dr 0.01 flap 0.00 wheels 3
+  tr ROLLOUT t 256 along 141 across 0.1 V 0.9 air 1.3 vy -0.0 agl 1 hdg 349 pitch 12 roll -0 brk 0.00 bD 0.00 slip -0.1 ask -0.0 eA -0.2 eT 0.6 thr 0.00 de 0.15 da -0.02 dr 0.01 flap 0.00 wheels 3
+  tr ROLLOUT t 257 along 141 across 0.1 V 0.7 air 1.1 vy -0.0 agl 1 hdg 349 pitch 12 roll -0 brk 0.00 bD 0.00 slip -0.0 ask -0.0 eA -0.2 eT 0.6 thr 0.00 de 0.15 da -0.02 dr 0.01 flap 0.00 wheels 3
+  tr ROLLOUT t 257 along 141 across 0.1 V 0.5 air 0.9 vy -0.0 agl 1 hdg 349 pitch 12 roll -0 brk 0.00 bD 0.00 slip 0.0 ask -0.0 eA -0.2 eT 0.6 thr 0.00 de 0.15 da -0.02 dr 0.01 flap 0.00 wheels 3
+PHASE STOPPED t 257 along 142 across 0.1 V 0.4 air 0.8 vy -0.0 agl 1 hdg 349 pitch 12
+AFTER stop at 0.4 m/s: went on 0.1 m in 10 s, still 0.0 m/s, along 142 across 0.1 breaks +0
+LEAST take-off/circuit 55.2 t 32 along -0 across -3.5 V 30.8 air 30.4 vy 2.2 agl 56 hdg 170 pitch 8 over ground CLIMB
+LEAST base/final 4.7 t 243 along -26 across -0.6 V 22.8 air 23.2 vy -1.1 agl 6 hdg 349 pitch 9 over ground FLARE
+END STOPPED t 267 along 142 across 0.1 V 0.0 air 0.4 vy 0.0 agl 1 hdg 349 pitch 12
+LEG   ok   w15 > w15              257 s | dep: turned 0 deg, roll 38.7 m in, lift-off 147.6 m | final 1385.2 m / 357.9 m, clear 5.5 m (ground) | td sink 1.62 m/s, 18.5 m/s, run 86 m, off 0.4 m | fuel 209.2 L
+LANDING {"run":86,"sink":1.62,"V":18.5,"offCentre":0.4,"pastAim":46,"k":1,"three":false,"onStrip":true,"tdIn":56,"stopLeft":605} stopped along 142 of 746 | no stand: stops on the strip
+RESULT stol w15 g OK | - | t 267 | sink 1.62 off 0.4 run 86 | breaks 0 yields 0
