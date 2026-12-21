@@ -1,4 +1,4 @@
-RUNNING ws364-q-1: branch 5357a73d7 PASS 8 / FAIL 2 / NO VERDICT 0; master 6167a7873 PASS 8 / FAIL 2 / NO VERDICT 0; red: ROUNDTRIP,FRAMECOST
+DONE ws364-q-1: branch 5357a73d7 PASS 8 / FAIL 2 / NO VERDICT 0; master 6167a7873 PASS 8 / FAIL 2 / NO VERDICT 0; red: ROUNDTRIP,FRAMECOST
 
 ws364-q-1 — WORKER-4, for * World. Both sides built here with node tools/build.js (never committed); commands from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --only=<the 10 gates>.
 With --jobs=1 a gate is not sharded and is cut at 1800 s; a gate so cut (or with no GATE line) is NO VERDICT and runs once more alone with the 3 h copy tools/run_gates_long.js (uncommitted); both reported.
