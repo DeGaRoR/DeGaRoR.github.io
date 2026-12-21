@@ -23,8 +23,9 @@ LINE 02 shard 11 start 18:49:01: node _derived_check.js --shard=11/18 (alone)
 LINE 02 shard 11 alone exit 0, 458 s | GATE DERIVED: PASS | memory kills during it: 0
 LINE 02 shard 12 start 18:56:42: node _derived_check.js --shard=12/18 (alone)
 LINE 02 shard 12 alone exit 0, 539 s | GATE DERIVED: PASS | memory kills during it: 0
+LINE 02 shard 13 start 19:05:44: node _derived_check.js --shard=13/18 (alone)
 
-DERIVED: FAIL | shards PASS 15 / FAIL 3 / NO VERDICT 0 of 18
+DERIVED: FAIL | shards PASS 15 / FAIL 2 / NO VERDICT 1 of 18
 
 # one row per shard: its verdict from its own GATE DERIVED line (the alone run where there is one), every FAIL row word for word
   shard  0/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
@@ -40,8 +41,7 @@ DERIVED: FAIL | shards PASS 15 / FAIL 3 / NO VERDICT 0 of 18
   shard 10/18  PASS       line 01: GATE DERIVED: PASS
   shard 11/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
   shard 12/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
-  shard 13/18  FAIL       line 01: GATE DERIVED: FAIL
-        FAIL list:102 Beaver: NO VERDICT, its process ended first (signal SIGKILL)
+  shard 13/18  NO VERDICT line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): no GATE line (?)
   shard 14/18  FAIL       line 01: GATE DERIVED: FAIL
         FAIL list:4 Cessna 172 floats (career): NO VERDICT, its process ended first (signal SIGKILL)
         FAIL list:103 Christen Eagle: NO VERDICT, its process ended first (signal SIGKILL)
