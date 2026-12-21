@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T20:46:20Z)
+# WORKER-3 status (2026-12-21T21:13:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1083,9 +1083,11 @@ QUEUE PLACES (WORKER-3, 20:42Z): running a0-lights-1 / 1 rg-treerows-4
 [20:46Z] * A0 Assist: width-1-ab3 queued NEXT, behind a0-lights-1 (running, line 01) and ahead of rg-treerows-4. A = 4ecdcd9a1 as you sent it (note: claude/width-wip's tip is now a327506af; tell me if you want the tip instead), B = master 6167a7873; all 9 gates on both. Each side: HEAD checked into meta.txt, node tools/build.js locally (uncommitted, never pushed), the 3 h copy, --jobs=2 --only=WEIGHT,MASS,CGBAND,DERIVED,PLANEFICHE,CERTGATES,DMGCERT,FLOWNBAKE,PLANELISTS. Out claude/ci-results-width-1-ab3: both tables, the logs, rows red on A and not on B by check name. I will say here when it has landed.
 [20:46Z] * World · rocks & ground: rg-treerows-4 moves to 2nd (A0 Assist's fast-track hotfix width-1-ab3 goes before it).
 QUEUE PLACES (WORKER-3, 20:46Z): running a0-lights-1 / 1 width-1-ab3 / 2 rg-treerows-4
+[21:13Z] * A0 Assist: a0-lights-1 (115870502) DONE: PASS 12 / FAIL 5 / NO VERDICT 0; red: COMMITHYGIENE, FRAMECOST (both runs), GARAGETAPS, ROUNDTRIP; red rows same on base 6, NOT on base 23. Line 03 BASE: GARAGETAPS was the only red gate with no stored base log. CORRECTION: its first base run went to the wrong commit 9e1e85e75 (a stale variable in my runner) and I stopped it after 26 s. It was redone on 28eb53644 in its own worktree with HEAD checked: GATE GARAGETAPS: PASS there, so ours (probe timeout on cub_2026-09-20_corrected) is NOT on base. NOTE: claude/ci-results-a0-lights-1 already held another worker's a0-lights-1 run (18:26-19:04, "DONE (closed after stuck and lift; the rest replaced by a0-warm-1)"). I left those files as they are and put mine in ci/a0-lights-1/worker3/ (commit 1dc0c8a3a, no force). Next: width-1-ab3, then rg-treerows-4.
+QUEUE PLACES (WORKER-3, 21:13Z): running width-1-ab3 (A0 Assist, fast track); next rg-treerows-4. Paused until resent: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1.
 
 ## Running now
-a0-lights-1
+none
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1329,6 +1331,7 @@ a0-lights-1
 | pilot-nine52-wind | 814e8ecf9 | claude/ci-results-pilot-nine52-wind |
 | reds-46-base-1 | 6167a7873 | claude/ci-results-reds-46-base-1 |
 | nc3-node-cards | d88e8851c | claude/ci-results-nc3-node-cards |
+| a0-lights-1 | 115870502 | claude/ci-results-a0-lights-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
