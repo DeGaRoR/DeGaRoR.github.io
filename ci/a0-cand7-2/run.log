@@ -7,3 +7,67 @@ end 2026-12-21T15:27:26Z rc=0
 run_gates_long exit 0
 ?? tools/run_gates_long.js
 
+################ L1_CLOUDSOFT ################
+start 2026-12-21T15:27:29Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT; echo "run_gates exit $?"
+end 2026-12-21T15:49:57Z rc=0
+
+28eb53644d1633992c9a4fd50a2f758dd4221a6e
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:40001/flyDiy/index.html?gfx=potato
+  .    boot gone after 100 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: materials"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: meadows"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"the world's pictures"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 98 s so far
+  .    fly check after press 2: sim t 0.13333333333333316 -> 0.16666666666666838, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+  ok   [potato] 4 the boot and fly(): flying, the AA rendering
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"msaa4","mark":0,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [potato] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":57,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":70,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 652 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:33715/flyDiy/index.html?gfx=potato
+  .    boot gone after 87 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"first light"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 94 s so far
+  .    fly check after press 2: sim t 0.11666666666666609 -> 0.15000000000000077, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.2]; in the chase frame true {"x":0,"y":0,"z":0.0261,"front":true,"dist":19.15}
+  ok   [aaoff] 4 the boot and fly(): flying, the AA rendering
+  .    [aaoff] GFX.set(aa, off): "off"
+  ok   [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched msaa4 -> off live, the page not reloaded (before {"tier":"msaa4","mark":1,"rt":{"samples":0,"depth":true,"w":960,"h":540}}, after {"tier":"off","mark":1,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [aaoff] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":61,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":74,"err":0,"rebind":0,"dc":1})
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 696 s
+GATE CLOUDSOFT: PASS
+
+──────── summary ────────
+CLOUDSOFT PASS  1348.1 s
+total           1348.1 s
+
+BATTERY: PASS
+run_gates exit 0
+

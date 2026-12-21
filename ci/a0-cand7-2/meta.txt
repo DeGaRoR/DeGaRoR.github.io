@@ -1,12 +1,17 @@
 job: a0-cand7-2
 sha: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [L0_head]
 start 2026-12-21T15:27:26Z
 cmd: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; git status --short | head
 end 2026-12-21T15:27:26Z rc=0
+
+[L1_CLOUDSOFT]
+start 2026-12-21T15:27:29Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT; echo "run_gates exit $?"
+end 2026-12-21T15:49:57Z rc=0
 
 [build]
 HEAD: git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (job ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e) MATCH; run_gates_long exit 0; no build (built ref).
