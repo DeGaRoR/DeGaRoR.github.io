@@ -42,3 +42,5 @@ cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=
 batch exit: 0 19:39:30
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=STOL,STORY,STRUTOPT,TAILSKIN,TAXICLEAR,TECH
 batch exit: 1 19:53:02
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=TIPROW,UNIFY,WEARPRICE,WEARTAB,WHEELSIZE,WINGFLEX
+batch exit: 1 20:07:44
