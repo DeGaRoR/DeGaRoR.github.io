@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-21T06:33:18Z
+2026-12-21T06:33:51Z
 RUNNING: reds-tyre-hunt-1 since 06:33Z (the hunt since 06:33Z)
-QUEUE PLACES: 1 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
+QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
