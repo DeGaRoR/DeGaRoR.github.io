@@ -1,4 +1,4 @@
-job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -9,6 +9,55 @@ build: build 273b3d7ad837 (start 2026-12-21T03:38:44Z, end 2026-12-21T03:38:46Z 
 the gates' own lines:
       NONE
 
+== s1_gates: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=PAVEMENT,STRIPINC,STRIPGROUND,ROADLOD,WORLDRENDER,PROGRAMS,LOOKS,MICRO,CONTACT; echo "run_gates exit $?" | start 2026-12-21T03:38:48Z | end 2026-12-21T03:51:24Z rc=0
+the gates' own lines:
+   GATE WORLDRENDER: FAIL
+   GATE ROADLOD: PASS
+   GATE STRIPINC: PASS
+   GATE CONTACT: FAIL
+   GATE LOOKS: PASS
+   GATE PAVEMENT: PASS
+   GATE MICRO: FAIL
+   GATE STRIPGROUND: PASS
+     FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+     FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+     FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+     FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+     FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+     FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+     FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+   FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+
 ==== s0_build ====
 (no gate sections: probe output, see the log)
+
+==== s1_gates ====
+WORLDRENDER    FAIL   ((exit code 1))
+PROGRAMS       NO VERDICT   ((exit code 1))
+ROADLOD        PASS
+STRIPINC       PASS
+CONTACT        FAIL   ((exit code 1))
+LOOKS          PASS
+PAVEMENT       PASS
+MICRO          FAIL   ((exit code 1))
+STRIPGROUND    PASS
+
+counts: PASS 5, FAIL 3, NO VERDICT 1, SKIP 0, total 9
+
+---- WORLDRENDER (FAIL): every line with FAIL, word for word ----
+GATE WORLDRENDER: FAIL
+
+---- CONTACT (FAIL): every line with FAIL, word for word ----
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+GATE CONTACT: FAIL
+
+---- MICRO (FAIL): every line with FAIL, word for word ----
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+GATE MICRO: FAIL
 
