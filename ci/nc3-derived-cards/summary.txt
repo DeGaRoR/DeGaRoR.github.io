@@ -1,5 +1,6 @@
-nc3-derived-cards (Livery, NEW-CARDS-3 cards side): on d88e8851c (claude/newcards3-wip), built here (uncommitted, not pushed); your cmd from the worktree root; in progress. L01.log the run.
+DONE nc3-derived-cards: DERIVED: FAIL | shards PASS 17 / FAIL 1 / NO VERDICT 0 of 18
 
+nc3-derived-cards (Livery, NEW-CARDS-3 roster gates, cards side): on d88e8851c (claude/newcards3-wip, HEADCHECK in meta.txt), built here (node flyDiy/tools/build.js, uncommitted, never pushed). Your cmd as sent, from the worktree root, jobs = nproc-1 = 3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DERIVED. The verdict only from GATE DERIVED lines (18 shards); a missing GATE line is NO VERDICT. L01.log the whole run. Line 01 ran 3 shards side by side and the kernel killed aeroplane processes for memory (out-of-memory kills, the gate names each SIGKILL); every shard with a killed aeroplane ran once more ALONE in the same worktree and build (line 02: from flyDiy/tools, node _derived_check.js --shard=<i>/18, as run_gates spawns a shard, cut at 1800 s; L01_shard<i>_alone.log), and its verdict below is the alone run.
 HEADCHECK git rev-parse HEAD = d88e8851c5efdc65ac021d52bde740fc7db582f3 = the job's ref d88e8851c5efdc65ac021d52bde740fc7db582f3
 === build exit=0
 LINE 01/1 start 15:45:43, from the worktree root (jobs = nproc-1 = 3): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DERIVED
