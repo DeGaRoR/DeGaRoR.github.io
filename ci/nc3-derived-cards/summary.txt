@@ -9,15 +9,15 @@ LINE 02 shard 0 start 16:58:47: node _derived_check.js --shard=0/18 (alone)
 LINE 02 shard 0 alone exit 0, 684 s | GATE DERIVED: PASS | memory kills during it: 0
 LINE 02 shard 2 start 17:10:14: node _derived_check.js --shard=2/18 (alone)
 LINE 02 shard 2 alone exit 0, 705 s | GATE DERIVED: PASS | memory kills during it: 0
+LINE 02 shard 3 start 17:22:02: node _derived_check.js --shard=3/18 (alone)
 
-DERIVED: FAIL | shards PASS 8 / FAIL 10 / NO VERDICT 0 of 18
+DERIVED: FAIL | shards PASS 8 / FAIL 9 / NO VERDICT 1 of 18
 
 # one row per shard: its verdict from its own GATE DERIVED line (the alone run where there is one), every FAIL row word for word
   shard  0/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
   shard  1/18  PASS       line 01: GATE DERIVED: PASS
   shard  2/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
-  shard  3/18  FAIL       line 01: GATE DERIVED: FAIL
-        FAIL list:9 Stearman-alike: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  3/18  NO VERDICT line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): no GATE line (?)
   shard  4/18  FAIL       line 01: GATE DERIVED: FAIL
         FAIL list:111 Risen: NO VERDICT, its process ended first (signal SIGKILL)
   shard  5/18  PASS       line 01: GATE DERIVED: PASS
