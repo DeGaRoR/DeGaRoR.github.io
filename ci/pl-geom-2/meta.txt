@@ -1,0 +1,7 @@
+job: pl-geom-2 (* Perf Lead): the vertex-buffer list again, with ONE VALUE's census (each constant per owner and attribute; materials seeing more than one); software browser, counts only
+ref: f01e1be92 = f01e1be9215fc63ba15f5ba9f5b5b61ef58467c6 (geom_list.js: ONE VALUE's census - each constant per owner and attribute, and whether every material it is drawn with se); index.html as committed, no build
+read before the run: tools/perf/geom_list.js (42 lines): page_rig start (soft), fly, frames, a page-side walk of the renderer's scenes and draws (counts only), writes geom_stand.json, prints the tables
+cmd (from flyDiy, exactly as given; capped at 6000 s outside): node tools/perf/geom_list.js --soft --q 'gfx=retro&vram=3' --size 640x360 --cap 7200 --boot 2400 --out ../ci/pl-geom-2/geom
+start: 2026-12-21T13:28:09Z
+HEAD f01e1be9215fc63ba15f5ba9f5b5b61ef58467c6, checked (/workspace/wt)
+end: 2026-12-21T13:38:54Z

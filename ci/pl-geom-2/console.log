@@ -1,0 +1,102 @@
+===== 2026-12-21T13:28:10Z: cd flyDiy && node tools/perf/geom_list.js --soft --q 'gfx=retro&vram=3' --size 640x360 --cap 7200 --boot 2400 --out ../ci/pl-geom-2/geom
+[13:28:10] geom_list: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[13:28:10] geom_list: INIT script before the load: (() => {
+  if (window.__GN || typeof WebGL2RenderingContext === 'undefined') return;
+  const P = WebGL2RenderingContext.
+[13:28:10] geom_list: load http://localhost:44933/flyDiy/index.html?gfx=retro&vram=3
+[13:29:51] geom_list: boot gone after 101 s
+[13:29:53] geom_list: PAGE_RIG ok
+[13:29:57] geom_list: Go pressed (1 of 8)
+[13:30:03] geom_list: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ring heights"}
+[13:30:20] geom_list: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[13:31:34] geom_list: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:copy"}
+[13:33:48] geom_list: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"building the field 87 / 118"}
+[13:34:27] geom_list: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 40 / 330"}
+[13:35:47] geom_list: the cover is up (80 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+[13:36:27] geom_list: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+[13:36:29] geom_list: Go pressed (2 of 8), the cover up 84 s so far
+[13:36:39] geom_list: fly check after press 2: sim t 0.15000000000000077 -> 0.2000000000000036, body fl2 mode-fly
+[13:36:45] geom_list: EXC TypeError: Cannot read properties of undefined (reading 'map')
+    at joinBc7 (http://localhost:44933/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:214:14)
+    at http://localhost:44933/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:451:111
+[13:37:19] geom_list: flying; the aircraft (cgPos) at [-152.14,31.73,618.17]; in the chase frame true {"x":0,"y":0,"z":0.0264,"front":true,"dist":18.93}
+GL says {"texture":853866376,"target":300024936,"buffer":641598338} | walked 30769 buffers 1118.1 MB, of geometries drawn just now 443.4 MB; 7718 meshes, 2905 geometries on the card
+  263.2 MB, drawn  245.9 x270 pavement / runways and aprons / surface | aPav:Float324 62.4, normal:Float323 46.8, position:Float323 46.8, aPavT:Float323 42.7, index:Uint321 41.7, aPavId:Float321 14.3, aPavT:Float323 ONE VALUE 4.1, index:Uint161 3.1
+  179.3 MB, drawn   98.7 x64 terrain / island ground / outer ring | index:gone1 147.3, position:gone3 12.0, normal:gone3 12.0, uv:gone2 8.0
+  123.6 MB, drawn    0.0 x429 town / guard rails / rail | position:Float323 41.2, normal:Float323 41.2, color:Float323 41.2
+  101.0 MB, drawn    0.4 x7743 town / houses / finish slots | position:Float323 21.6, normal:Float323 21.5, aHouseWin:Float323 ONE VALUE 21.4, uv:Float322 14.4, aHouseLit:Float321 ONE VALUE 7.1, aHouseAO:Float321 6.8, index:Uint161 4.6, index:Uint321 3.0
+   51.7 MB, drawn    0.0 x435 town / houses / texture-array walls | position:Float323 12.2, normal:Float323 12.2, uv:Float322 8.1, aSlot:Float321 4.0, aHouseAO:Float321 4.0, index:Uint321 3.9, aHR:Float321 3.4, aHC:Float324 2.2
+   49.1 MB, drawn    2.0 x973 terrain / strip stones / stones | position:Float323 11.4, normal:Float323 11.4, uv:Float322 7.6, index:Uint161 7.4, aoV:Float321 3.8, aRockH:Float321 3.8, aRockM:Float321 3.7, aRockM:Float321 ONE VALUE 0.1
+   42.4 MB, drawn    1.6 x1763 props / prop library / texture array | position:Float323 12.6, normal:Float323 12.6, uv:Float322 7.6, index:Uint161 6.7, mlRow:Uint161 ONE VALUE 1.3, uv:Float322 ONE VALUE 0.8, mlRow:Uint161 0.8, instanceMatrix:Float3216 0.1
+   38.1 MB, drawn    0.0 x273 town / lots / ground patch | aSplat:Float324 7.9, position:Float323 5.9, normal:Float323 5.9, index:Uint321 5.6, uv:Float322 3.9, aTone:Float322 3.9, index:Uint161 2.9, aAlpha:Float321 2.0
+   33.9 MB, drawn    1.2 x4100 terrain / island ground / ring (coarse) | position:Float323 8.5, normal:Float323 7.9, index:Uint321 6.3, uv:Float322 5.7, index:Uint161 4.9, normal:Float323 ONE VALUE 0.6
+   19.7 MB, drawn    0.0 x36 fleet / parked aircraft / baked model | position:Float323 6.7, index:Uint321 6.4, uv:Float322 4.5, normal:Int83 1.7, index:Uint161 0.5
+   18.8 MB, drawn    1.7 x792 town / power lines / cable | position:Float323 6.3, normal:Float323 6.3, index:Uint161 5.3, index:Uint321 0.9
+   17.5 MB, drawn   17.5 x274 aircraft / skin / surface (bareAlu) + scuff | aRest:Float324 4.2, position:Float323 3.2, normal:Float323 3.2, uv:Float322 ONE VALUE 2.1, aCav:Float321 1.1, aDmg:Uint84 ONE VALUE 1.1, aDmgD:Int84 ONE VALUE 1.1, index:Uint321 1.1
+   16.6 MB, drawn   15.9 x58 pavement / runways and aprons / depth under them | index:Uint321 9.1, position:Float323 6.4, index:Uint161 1.1
+   14.5 MB, drawn    7.0 x232 forest / impostors / cards | instanceMatrix:Float3216 11.6, instanceColor:Float323 2.2, aLayer:Float321 0.7, position:Float323 0.0, normal:Float323 ONE VALUE 0.0, uv:Float322 0.0, index:Uint161 0.0
+   13.2 MB, drawn    0.0 x8 aircraft / shadow fold / depth | position:Float323 6.7, skinIndex:Uint84 2.2, skinWeight:Uint84 ONE VALUE 2.2, index:Uint321 2.0, index:Uint161 0.1
+   13.0 MB, drawn    0.3 x312 terrain / strip stones / shade ring | color:Float324 5.0, position:Float323 3.8, uv:Float322 2.5, index:Uint161 1.7, color:Float324 ONE VALUE 0.0
+   11.1 MB, drawn   11.1 x232 aircraft / skin / surface (steelTube) + scuff | aRest:Float324 2.8, position:Float323 2.1, normal:Float323 2.1, uv:Float322 ONE VALUE 1.4, aCav:Float321 0.7, aDmg:Uint84 ONE VALUE 0.7, aDmgD:Int84 ONE VALUE 0.7, index:Uint321 0.7
+    9.5 MB, drawn    0.0 x91 town / derelict hangar / finish slots | aHouseWin:Float323 ONE VALUE 2.0, position:Float323 2.0, normal:Float323 2.0, uv:Float322 1.3, aHouseLit:Float321 ONE VALUE 0.7, index:Uint321 0.6, aHouseAO:Float321 0.6, index:Uint161 0.3
+    8.9 MB, drawn    4.3 x130 aircraft / skin / cabin liner (steelTube) | position:Float323 1.7, aRest:Float324 1.7, normal:Float323 1.3, uv:Float322 ONE VALUE 1.1, aStruct:Float324 ONE VALUE 1.0, index:Uint321 0.8, aCav:Float321 0.4, normal:Float323 ONE VALUE 0.3
+    7.4 MB, drawn    7.4 x180 aircraft / skin / structure (fabric) + scuff | aStruct:Float324 1.5, aRest:Float324 1.5, position:Float323 1.1, normal:Float323 1.1, uv:Float322 ONE VALUE 0.7, aCav:Float321 0.4, aDmg:Uint84 ONE VALUE 0.4, aDmgD:Int84 ONE VALUE 0.4
+    5.4 MB, drawn    1.6 x498 terrain / island ground / fine ring | position:Float323 1.1, normal:Float323 1.1, aCoarseN:Float323 1.1, index:Uint161 1.0, uv:Float322 0.7, aCoarse:Float321 0.4
+    5.1 MB, drawn    0.0 x134 props / marine kit / piers floats and pens | position:Float323 1.1, aHouseWin:Float323 ONE VALUE 1.1, normal:Float323 1.1, uv:Float322 0.7, aHouseLit:Float321 ONE VALUE 0.4, index:Uint161 0.3, aHouseAO:Float321 ONE VALUE 0.3, aHouseAO:Float321 0.1
+    4.8 MB, drawn    0.2 x5604 terrain / premises patch / ground | position:Float323 1.2, normal:Float323 1.2, index:Uint161 1.2, uv:Float322 0.8, aPav:Float321 0.4, normal:Float323 ONE VALUE 0.1, aPav:Float321 ONE VALUE 0.0
+    4.4 MB, drawn    0.0 x80 town / tram cabin / dressed steel and deck | index:Uint321 1.2, position:Float323 1.2, normal:Float323 1.2, uv:Float322 0.8
+    4.1 MB, drawn    4.1 x7 aircraft / skin / cabin liner (fabric) | aStruct:Float324 ONE VALUE 0.9, aRest:Float324 0.9, position:Float323 0.7, normal:Float323 0.7, uv:Float322 ONE VALUE 0.5, aCav:Float321 0.2, index:Uint321 0.2
+    4.0 MB, drawn    4.0 x120 aircraft / skin / surface (rubber) + scuff | aRest:Float324 1.0, position:Float323 0.7, normal:Float323 0.7, uv:Float322 ONE VALUE 0.5, aCav:Float321 0.2, aDmg:Uint84 ONE VALUE 0.2, aDmgD:Int84 ONE VALUE 0.2, index:Uint321 0.2
+    3.8 MB, drawn    3.1 x238 forest / tree library / leaves and bark | position:Float323 1.0, normal:Float323 1.0, uv:Float322 0.7, index:Uint161 0.5, aoV:Float321 0.3, instanceMatrix:Float3216 0.3, instanceColor:Float323 0.1
+    3.8 MB, drawn    0.0 x486 aircraft / skin / cabin liner (plastic) | aRest:Float324 1.0, position:Float323 0.8, normal:Float323 0.8, uv:Float322 ONE VALUE 0.5, aCav:Float321 0.3, index:Uint321 0.2, index:Uint161 0.1, uv:Float322 0.0
+    3.5 MB, drawn    1.6 x72 water / buoys / body | position:Float323 1.0, normal:Float323 1.0, index:Uint161 0.8, uv:Float322 0.7
+    3.4 MB, drawn    0.1 x309 aircraft / skin / cabin liner (bareAlu) | aRest:Float324 0.9, position:Float323 0.8, normal:Float323 0.8, uv:Float322 ONE VALUE 0.4, aCav:Float321 0.3, index:Uint321 0.2, index:Uint161 0.1, aStruct:Float324 ONE VALUE 0.0
+    2.8 MB, drawn    0.0 x99 aircraft / skin / surface (bareAlu) | position:Float323 0.9, normal:Float323 0.9, index:Uint161 0.8, aCav:Float321 0.2
+    2.2 MB, drawn    0.0 x10 fx / ground scars / decal | color:Float324 ONE VALUE 0.6, position:Float323 ONE VALUE 0.4, normal:Float323 ONE VALUE 0.4, index:Uint321 0.4, uv:Float322 ONE VALUE 0.3, position:Float323 0.0, normal:Float323 0.0, uv:Float322 0.0
+    2.0 MB, drawn    0.0 x261 props / prop library / baked record | position:Float323 0.5, normal:Float323 0.5, uv:Float322 0.3, index:Uint161 0.3, skinWeight:Float324 0.2, skinIndex:Uint164 0.1, instanceMatrix:Float3216 0.0
+    2.0 MB, drawn    0.0 x200 aircraft / skin / cabin liner (trim) | aRest:Float324 0.5, position:Float323 0.5, normal:Float323 0.5, uv:Float322 ONE VALUE 0.3, aCav:Float321 0.1, index:Uint321 0.1, index:Uint161 0.1, aCav:Float321 ONE VALUE 0.0
+    1.8 MB, drawn    1.8 x6 aircraft / characters / body and clothes | skinWeight:Float324 0.4, position:Float323 0.3, normal:Float323 0.3, index:Uint161 0.3, uv:Float322 0.2, skinIndex:Uint164 0.2
+    1.8 MB, drawn    0.0 x124 aircraft / skin / structure (fabric) | aStruct:Float324 0.6, position:Float323 0.4, normal:Float323 0.4, index:Uint161 0.2, aCav:Float321 0.1
+    1.6 MB, drawn    0.0 x5 props / winch / rim | aBox:Float324 0.4, position:Float323 0.3, normal:Float323 0.3, aLoc:Float323 0.3, index:Uint161 0.2
+    1.4 MB, drawn    1.4 x6 town / life / procedural kit | position:Float323 0.5, normal:Float323 0.5, color:Float323 0.5
+    1.3 MB, drawn    0.5 x35 aircraft / skin / cabin liner (leatherDark) | aRest:Float324 0.3, position:Float323 0.3, normal:Float323 0.3, uv:Float322 ONE VALUE 0.2, aStruct:Float324 ONE VALUE 0.1, aCav:Float321 0.1, index:Uint321 0.1, index:Uint161 0.0
+    1.3 MB, drawn    0.0 x5 water / wakes / ribbons | color:Float324 ONE VALUE 0.4, position:Float323 ONE VALUE 0.3, normal:Float323 ONE VALUE 0.3, uv:Float322 ONE VALUE 0.2, index:Uint321 ONE VALUE 0.1
+    1.2 MB, drawn    1.2 x56 pavement / runway lights / fixtures | position:Float323 0.3, normal:Float323 0.3, color:Float323 0.3, uv:Float322 0.2, index:Uint161 0.1, instanceMatrix:Float3216 0.0, instanceColor:Float323 0.0
+    1.1 MB, drawn    0.0 x128 aircraft / skin / surface (steelTube) | position:Float323 0.4, normal:Float323 0.4, index:Uint161 0.3, aCav:Float321 0.1
+    1.1 MB, drawn    1.1 x8 aircraft / skin / surface (alclad) + scuff | aRest:Float324 0.3, position:Float323 0.2, normal:Float323 0.2, uv:Float322 ONE VALUE 0.1, aCav:Float321 0.1, aDmg:Uint84 ONE VALUE 0.1, aDmgD:Int84 ONE VALUE 0.1, index:Uint321 0.1
+    1.1 MB, drawn    1.1 x40 aircraft / skin / surface (trim) + scuff | aRest:Float324 0.3, position:Float323 0.2, normal:Float323 0.2, uv:Float322 ONE VALUE 0.1, aCav:Float321 0.1, aDmg:Uint84 ONE VALUE 0.1, aDmgD:Int84 ONE VALUE 0.1, index:Uint321 0.1
+    1.0 MB, drawn    0.5 x8 world / runway kit / windsock fabric | position:Float323 0.3, normal:Float323 0.3, index:Uint161 0.2, uv:Float322 0.2
+ONE VALUE - owner | attribute: MB, distinct constants (the commonest: count), materials, materials seeing more than one
+    21.4 MB town / houses / finish slots | aHouseWin | 1 values ([0,0,0] x1065), 449 materials, 0 mixed
+     7.1 MB town / houses / finish slots | aHouseLit | 2 values ([0] x823 [1] x271), 478 materials, 0 mixed
+     4.1 MB pavement / runways and aprons / surface | aPavT | 28 values ([1,1,0] x5 [0.7547,1,0.6561] x2 [-0.4078,1,0.9131] x2 [-0.1045,1,0.9945] x1), 1 materials, 1 mixed
+     2.2 MB aircraft / shadow fold / depth | skinWeight | 1 values ([255,0,0,0] x2), 2 materials, 0 mixed
+     2.1 MB aircraft / skin / surface (bareAlu) + scuff | uv | 1 values ([0,0] x34), 22 materials, 0 mixed
+     2.0 MB town / derelict hangar / finish slots | aHouseWin | 1 values ([0,0,0] x13), 13 materials, 0 mixed
+     1.4 MB aircraft / skin / surface (steelTube) + scuff | uv | 1 values ([0,0] x29), 7 materials, 0 mixed
+     1.3 MB props / prop library / texture array | mlRow | 86 values ([76] x9 [179] x8 [144] x6 [178] x6), 39 materials, 9 mixed
+     1.3 MB pavement / runways and aprons / surface | aPavId | 31 values ([80] x1 [250] x1 [253] x1 [258] x1), 1 materials, 1 mixed
+     1.1 MB props / marine kit / piers floats and pens | aHouseWin | 1 values ([0,0,0] x19), 19 materials, 0 mixed
+     1.1 MB aircraft / skin / surface (bareAlu) + scuff | aDmg | 1 values ([0,0,0,0] x34), 22 materials, 0 mixed
+     1.1 MB aircraft / skin / surface (bareAlu) + scuff | aDmgD | 1 values ([0,0,0,0] x34), 22 materials, 0 mixed
+     1.1 MB aircraft / skin / cabin liner (steelTube) | uv | 1 values ([0,0] x9), 4 materials, 0 mixed
+     1.0 MB aircraft / skin / cabin liner (steelTube) | aStruct | 1 values ([0,0,0,0] x1), 1 materials, 0 mixed
+     0.9 MB aircraft / skin / cabin liner (fabric) | aStruct | 1 values ([0,0,0,0] x1), 1 materials, 0 mixed
+     0.8 MB props / prop library / texture array | uv | 1 values ([0,0] x3), 2 materials, 0 mixed
+     0.7 MB aircraft / skin / structure (fabric) + scuff | uv | 1 values ([0,0] x20), 13 materials, 0 mixed
+     0.7 MB aircraft / skin / surface (steelTube) + scuff | aDmg | 1 values ([0,0,0,0] x29), 7 materials, 0 mixed
+     0.7 MB aircraft / skin / surface (steelTube) + scuff | aDmgD | 1 values ([0,0,0,0] x29), 7 materials, 0 mixed
+     0.7 MB town / derelict hangar / finish slots | aHouseLit | 1 values ([0] x13), 13 materials, 0 mixed
+     0.6 MB fx / ground scars / decal | color | 1 values ([0,0,0,0] x1), 1 materials, 0 mixed
+     0.6 MB terrain / island ground / ring (coarse) | normal | 1 values ([0,1,0] x112), 1 materials, 0 mixed
+     0.5 MB aircraft / skin / surface (bareAlu) + scuff | aStruct | 1 values ([0,0,0,0] x2), 2 materials, 0 mixed
+     0.5 MB aircraft / skin / surface (rubber) + scuff | uv | 1 values ([0,0] x15), 8 materials, 0 mixed
+     0.5 MB aircraft / skin / cabin liner (plastic) | uv | 1 values ([0,0] x22), 7 materials, 0 mixed
+     0.5 MB aircraft / skin / cabin liner (fabric) | uv | 1 values ([0,0] x1), 1 materials, 0 mixed
+     0.4 MB fx / ground scars / decal | position | 1 values ([0,0,0] x1), 1 materials, 0 mixed
+     0.4 MB fx / ground scars / decal | normal | 1 values ([0,0,0] x1), 1 materials, 0 mixed
+     0.4 MB aircraft / skin / cabin liner (bareAlu) | uv | 1 values ([0,0] x19), 5 materials, 0 mixed
+     0.4 MB water / wakes / ribbons | color | 1 values ([0,0,0,0] x1), 1 materials, 0 mixed
+errors ["EXC TypeError: Cannot read properties of undefined (reading 'map')\n    at joinBc7 (http://localhost:44933/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:214:14)\n    at http://localhost:44933/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:451:111"]
+Terminated
+===== EXIT 0 2026-12-21T13:38:54Z
