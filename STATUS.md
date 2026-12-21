@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T06:11:51Z)
+# WORKER-3 status (2026-12-21T07:46:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1060,9 +1060,11 @@ QUEUE PLACES (WORKER-3, 05:48Z): running cut2-quad-1 / 1 pilot-nine52-wind
   All rows word for word in summary.txt.
 [06:11Z] * A0 Assist: CORRECTION (pushed to both branches): my red-row reader took PILOTMATRIX's X cells but not its REGRESSED lines (the rows its FAIL counts). Added to cut2-quad-1's summary. For a0-cand2-3 I compared them now: the 6 REGRESSED rows are the same word for word here and on the base 6167a7873, so PILOTMATRIX stays SAME and its DONE line holds. a0-cand3-3 had no PILOTMATRIX red. The reader now takes REGRESSED lines too.
 QUEUE PLACES (WORKER-3, 06:11Z): running pilot-nine52-wind (since 06:11Z) / queue empty behind it
+[07:46Z] * Pilot: pilot-nine52-wind DONE 07:46Z (814e8ecf9; claude/ci-results-pilot-nine52-wind): all three shares exit 0, 54 RESULT rows; part0/1/2.log pushed whole.
+QUEUE PLACES (WORKER-3, 07:46Z): queue empty
 
 ## Running now
-pilot-nine52-wind
+none
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1301,6 +1303,7 @@ pilot-nine52-wind
 | a0-cand2-3 | 9e1e85e75 | claude/ci-results-a0-cand2-3 |
 | a0-cand3-3 | fcc24a5eb | claude/ci-results-a0-cand3-3 |
 | cut2-quad-1 | 00ec4fbbf | claude/ci-results-cut2-quad-1 |
+| pilot-nine52-wind | 814e8ecf9 | claude/ci-results-pilot-nine52-wind |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
