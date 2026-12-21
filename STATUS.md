@@ -1,6 +1,6 @@
-2026-12-21T17:43:24Z
+2026-12-21T17:44:06Z
 RUNNING: nc3-node-base since 15:50Z
-QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, 109 node gates, j3, batch 2 of 5; running) / 2 rg-treerows-2 (A 31b079d8c + B b280efcf1 FRAMECOST + probes db57c520e; starts after nc3-node-base)
+QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, 109 node gates, j3, batch 2 of 5; running) / 2 rg-treerows-2 AMENDED (FRAMECOST on B b280efcf1 + walkrows laptop/gamer on A 31b079d8c; gates on A and census skipped as asked; starts after nc3-node-base)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
