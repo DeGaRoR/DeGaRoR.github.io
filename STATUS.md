@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T22:24:29Z
-RUNNING: ws364-q-1 since 22:24Z (build_branch since 22:24Z)
+2026-12-21T22:24:35Z
+RUNNING: ws364-q-1 since 22:24Z (build_master since 22:24Z)
 QUEUE PLACES: 1 planes-finkeel-m (* Planes; master 28eb53644, 12 gates) / 2 planes-finkeel-fly (* Planes; 3 circuits --world jolene on 72da83afc and on 28eb53644) / 3 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 4 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 5 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 6 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 7 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 8 width-c7-1 (* A0 Assist hotfix; 5 gates on e72cf5f28) / 9 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 10 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 11 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
