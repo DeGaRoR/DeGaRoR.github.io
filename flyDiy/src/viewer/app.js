@@ -17969,6 +17969,19 @@
     return warmDrawSliced(scene, aa && aa.target ? aa.target() : null, 'world buffers', all, craftInWorldNow)
       .then(n => { LAB.gfS.bufDrawn = [all.length, n, Math.round(performance.now() - t0)]; return n; });
   }
+  // WS-395: THE REFLECTION'S TARGETS GET THEIR FIRST DRAW TOO. The water's capture draws the scene into a target of its own kind (half
+  // float, a float depth texture with stencil, its own samples), and ANGLE makes each program's executables for a target kind at its first
+  // draw there (G879's ~16 ms a program). Only the frame's target was warmed, so the first capture after a settings change paid every
+  // re-keyed program at once: 10.5 s in the user's log 3kqf (19 Dec, 2591 s). This is warmDrawSliced into a 4x4 target of each kind the
+  // capture uses (WATER.warmTargets: none while the reflection is off), without the eye's frustum, a slice a task, under the screen.
+  // ?mirwarm=0: not drawn (the A/B)
+  function mirrorWarmDraw(label) {
+    if (inGarage || !WF || typeof WATER === 'undefined' || typeof WATER.warmTargets !== 'function' || /[?&]mirwarm=0(&|$)/.test(location.search)) return Promise.resolve(0);
+    let T = []; try { T = WATER.warmTargets(THREE, renderer); } catch (e) { console.warn('mirror warm:', e && e.message); }
+    const free = () => { for (const t of T) { try { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); } catch (e) {} } };
+    return T.reduce((p, t) => p.then(n => warmDrawSliced(scene, t, label, null, null, { noFrustum: true }).then(d => n + d)), Promise.resolve(0))
+      .then(n => { free(); return n; }, e => { free(); console.warn('mirror warm:', e && e.message); return 0; });
+  }
   function worldWarmDraw() {
     const a = standAnchor(); if (!a || !WF) return;
     const cam = camera.clone(), D = (def && def.params && def.params.viewDist) || 12;
@@ -18287,8 +18300,8 @@
         .then(() => { if (inGarage && gfLive()) { const t0 = performance.now();
             return (LAB.gfS.warm ? worldViewWarmDraw(craftInWorldNow).then(n => { LAB.gfS.warmDrawn = n; return shadowWarm(); }).then(() => LAB.gfS.bufWarm ? worldBuffersWarm() : null).then(() => { LAB.gfS.cloudLate = Math.round(performance.now()); cloudsWarm(); LAB.gfS.warmMs = Math.round(performance.now() - t0); })
               .catch(e => { LAB.gfS.warmErr = String(e && e.message); }) : Promise.resolve()).then(() => hviewBoot()); }
-          if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage)).then(() => hviewBoot());
-          return shadowWarm().then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
+          if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(() => mirrorWarmDraw('first light')).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage)).then(() => hviewBoot());
+          return shadowWarm().then(() => mirrorWarmDraw('first light')).then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }); }));   // (WS-395: the reflection's targets' first draws)   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
     } },
   ];
   // PHONE-LIGHT (WS-391): the field has nothing that streams, parks, grows or settles - its whole world is there after 'world'
@@ -18521,6 +18534,7 @@
             .catch(e => console.warn('settings catch-up compile:', e && e.message)), 'world', 60000))
           .then(() => garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => warmDrawSliced(sc, aa && aa.target ? aa.target() : null, 'first light'))
+          .then(() => garage ? null : mirrorWarmDraw('first light'))   // WS-395: and the reflection's targets'
           .then(() => garage ? null : worldViewWarmDraw())
           .catch(e => console.warn('settings warm draw:', e && e.message))
           .then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }) },   // G732 (G1998e: the clouds' march, a cloud row may have rebuilt it)
@@ -25061,7 +25075,7 @@
       if (o.isLight) { lights.push(o); return; }
       if (!(o.isMesh || o.isPoints || o.isLine) || !o.material || !o.geometry || !o.geometry.attributes) return;
       if (shadowW && !casts(o)) return;
-      if (!only && !shadowW && o.frustumCulled && !o.isBatchedMesh) { try { if (!fr.intersectsObject(o)) return; } catch (e) {} }
+      if (!only && !shadowW && !(wopt && wopt.noFrustum) && o.frustumCulled && !o.isBatchedMesh) { try { if (!fr.intersectsObject(o)) return; } catch (e) {} }   // (WS-395: noFrustum, the reflection's: it sees what the eye does not)
       const g = o.geometry;
       // G1998 (HWCOV): THE LAYOUT IS THE FORMAT, NOT THE NAMES. ANGLE (D3D11) builds a draw-time variant per vertex
       // format - a Float32 normal and an Int8 normalized one are two variants of one program - so the key carries each

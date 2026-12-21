@@ -1481,6 +1481,25 @@ const WATER = (() => {
     return yTop;
   }
   const sstep = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  // THE REFLECTION'S TARGET, made in one place: the capture's (mirrorRender) and the warm targets (warmTargets) are the same kind
+  function mirrorTarget(THREE, renderer, w, h, smp) {
+    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, depthBuffer: true, stencilBuffer: true, samples: smp,
+      depthTexture: THREE.DepthTexture ? new THREE.DepthTexture(w, h, renderer.capabilities && renderer.capabilities.reversedDepthBuffer ? THREE.FloatType : THREE.UnsignedInt248Type) : null });   // float under the reversed buffer (app.js, PERF 2026-09-23)
+    if (rt.depthTexture) { rt.depthTexture.format = THREE.DepthStencilFormat; rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.NearestFilter; }
+    rt.texture.name = 'water mirror';   // PERF-TRACE: the target's name in the programs' table (metadata: a texture's name is in no program key)
+    rt.resolveStencilBuffer = false;   // the capture's depth is read, its stencil never (aa_resolve.js: PERF 2026-09-23)
+    rt.texture.wrapS = rt.texture.wrapT = THREE.ClampToEdgeWrapping;
+    return rt;
+  }
+  // WS-395 (the user's log 3kqf, 19 Dec: ONE 10.5 s frame, the reflection's first capture after a shadows change, 26 min without water -
+  // the mirror slot 10.2 s, the card 8.7 s, no program made, no texture sent): ANGLE (D3D11) makes a program's executables for each target
+  // KIND at its first draw there (G879: ~16 ms a program on the reference box), and the settings screen's first draws went to the frame's
+  // target alone - so the capture paid ~160 programs' first draws in one frame. These are 4x4 targets of each kind the capture draws
+  // into (the sea's ring and a lake's sample counts) for app.js mirrorWarmDraw; [] while the reflection is off. The caller disposes them
+  function warmTargets(THREE, renderer) {
+    if (MIR.mode === 'off') return [];
+    return [...new Set([PROTO.ring && MIR.mode === 'auto' ? MIR.ringSamples | 0 : 2, 2])].map(s => mirrorTarget(THREE, renderer, 4, 4, s));
+  }
   function mirrorRender(THREE, renderer, scene, camera, under, opts) {
     opts = opts || {};
     if (U) { U.uWSky.value.x = MIR.skyK;   // (G2839: the probe's lobe and level under the mirror's weight; skyGain 0 = 1 / the scene's
@@ -1577,12 +1596,7 @@ const WATER = (() => {
       // MULTISAMPLED x2 so that texture is the RESOLVE of the depth, not the attachment itself: the clouds' composite
       // samples it while drawing into the capture, and on a single-sampled target that is a feedback loop WebGL
       // drops the draw of - no cloud in any mirror, G460.11.1)
-      MIR.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, depthBuffer: true, stencilBuffer: true, samples: smp,
-        depthTexture: THREE.DepthTexture ? new THREE.DepthTexture(w, h, renderer.capabilities && renderer.capabilities.reversedDepthBuffer ? THREE.FloatType : THREE.UnsignedInt248Type) : null });   // float under the reversed buffer (app.js, PERF 2026-09-23)
-      if (MIR.rt.depthTexture) { MIR.rt.depthTexture.format = THREE.DepthStencilFormat; MIR.rt.depthTexture.minFilter = MIR.rt.depthTexture.magFilter = THREE.NearestFilter; }
-      MIR.rt.texture.name = 'water mirror';   // PERF-TRACE: the target's name in the programs' table (metadata: a texture's name is in no program key)
-      MIR.rt.resolveStencilBuffer = false;   // the capture's depth is read, its stencil never (aa_resolve.js: PERF 2026-09-23)
-      MIR.rt.texture.wrapS = MIR.rt.texture.wrapT = THREE.ClampToEdgeWrapping;
+      MIR.rt = mirrorTarget(THREE, renderer, w, h, smp);
     }
     if (!MIR.cam) MIR.cam = new THREE.PerspectiveCamera();
     const mc = MIR.cam;
@@ -2295,7 +2309,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, warmTargets, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
