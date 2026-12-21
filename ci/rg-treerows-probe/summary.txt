@@ -1,3 +1,4 @@
+rg-treerows-probe DONE 2026-12-21T11:28Z: stand window (probe frames 127-138): A ea1845e3d fill BUSY (QUIET first at 532), B b280efcf1 fill QUIET from frame 0; stand grHeight A 1435.5 / B no key, terrainH A 140.5 / B 135; taxi terrainH 138 both, no grHeight key; no SETTLE line (FRAMECOST_SETTLE not set)
 job rg-treerows-probe @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 

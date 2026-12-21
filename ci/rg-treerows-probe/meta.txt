@@ -23,3 +23,4 @@ start 2026-12-21T11:23:32Z
 cmd: git rev-parse HEAD; cd flyDiy && FRAMECOST_PROBE=/tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js node tools/_framecost_check.js --census cub --json /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/B.json 2> /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/B.err > /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/B.stdout; echo "census exit $?"; ls -la /tmp/claude-0/s/667929134728/scratchpad/out/rg-treerows-probe/B.*
 end 2026-12-21T11:27:53Z rc=0
 
+rg-treerows-probe DONE 2026-12-21T11:29:06Z
