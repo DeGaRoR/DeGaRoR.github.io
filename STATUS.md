@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-21T18:46:18Z
-RUNNING: planes-cabin-1-a since 18:43Z (20 gates, --jobs=2; then planes-cabin-1-m)
-QUEUE PLACES: 1 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built; after planes-cabin-1-m)
+2026-12-21T19:13:17Z
+RUNNING: planes-cabin-1-a since 18:43Z (20 gates, --jobs=2; then planes-cabin-1-m on master with BOATLAB added, at * Planes' ask)
+QUEUE PLACES: 1 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built; after planes-cabin-1-m) / 2 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB; replaces -a, which runs to its end)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
