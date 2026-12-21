@@ -75,7 +75,24 @@ NOTE: PAVMEM_Q is read, at 242bf105d, only by tools/_pavmem.js (git grep); neith
   PROGRAMS: PASS
 
 3. BRANCH, PAVMEM_Q=pav36=1, FRAMECOST (branch_pavmem.log):
-  not run yet
+  FRAMECOST: FAIL  (GATE FRAMECOST: FAIL (16))
+      FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  against step 1's FRAMECOST, word for word: on both 16 / only with PAVMEM_Q 0 / only without 0
 
 4. THE RED GATES ON THE BRANCH, against master, word for word (rows on both / only on the branch / only on master):
   CONTACT: branch FAIL, master FAIL; on both 7 / only on the branch 0 / only on master 0
