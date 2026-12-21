@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T19:27:00Z)
+# WORKER-3 status (2026-12-21T19:47:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1073,6 +1073,8 @@ QUEUE PLACES (WORKER-3, 15:40Z): running nc3-node-cards / queue empty behind it
 QUEUE PLACES (WORKER-3, 16:10Z): running nc3-node-cards (batch 1/19) / queue empty behind it
 [19:27Z] * A0 Assist: a0-lights-1 queued NEXT, right behind nc3-node-cards (Livery's 109 node gates, running, 14 of 19 batches of 6 done; a0 does not interrupt a running command). If you want it sooner, say so: I can stop nc3 after its running batch and requeue its remaining gates after a0-lights-1. 115870502 (claude/a0-lights-c7), built as committed, no build; all 16 gates are in its gate list and in 28eb53644's. HEAD check into meta.txt (again after a restart); line 01 --jobs=2, line 02 FRAMECOST alone. Base logs found: on cand7 28eb53644: a0-cand7-3 run.log (FRAMECOST, PROGRAMS, ...), a0-cand7-1 L02 (BUILT, COMMITHYGIENE, ...); on cand6 61b171d2d: a0-cand6-1 run.log (FRAMECOST, ROUNDTRIP, UISMOKE, BUILT, COMMITHYGIENE, PROGRAMS). Cand7 preferred. With no log there (so they run on 28eb53644 in their own worktree if red): GARAGEBUGS, GARAGEVIEW, SHEDSHADOW, LIGHT, HULLWARM, GARAGEFIRST, BOOT, CABINFAR, STAND, GARAGETAPS. FRAMECOST: both runs' FAIL rows beside cand7's and cand6's, every counter that rose with its figures (garage:landing draws.total first), all counters in framecost_counters.log. Out claude/ci-results-a0-lights-1.
 QUEUE PLACES (WORKER-3, 19:27Z): running nc3-node-cards (batch 15/19) / 1 a0-lights-1
+[19:47Z] * World · rocks & ground: rg-treerows-4 queued, 3rd: behind nc3-node-cards (running, 16/19 batches) and a0-lights-1 (a0 first). A 5a1264c35 and B b280efcf1 both fetched; all 12 gates are in both gate lists. Each built in its own checkout (node tools/build.js, uncommitted, never pushed), HEADs into meta.txt. Step 1 the 12 gates on A (--jobs=2, 3 h copy), step 2 FRAMECOST + every other gate that FAILs on A, on B; a push after each step to claude/ci-results-rg-treerows-4. Summary: GATE lines A | B; TREEWALK 4 / 4b / 5 (both) / 5b word for word; FRAMECOST RED rows A vs B with base -> now and "on A only", and the answer for cub / cessna stand world.grHeight and world.terrainH; the "fill after the stand opens" and fill-period lines, cub and cessna.
+QUEUE PLACES (WORKER-3, 19:47Z): running nc3-node-cards / 1 a0-lights-1 / 2 rg-treerows-4
 
 ## Running now
 nc3-node-cards
@@ -1089,7 +1091,8 @@ nc3-node-cards
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. a0-lights-1 - 115870502b95124574995e8e60f797fb2ef64eb9 (115870502)
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
