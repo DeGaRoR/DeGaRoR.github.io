@@ -24,6 +24,8 @@ LINE 11/15 start 03:47:36, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 11 exit 1, 418 s | 2 GATE lines
 LINE 12/15 start 03:54:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
 LINE 12 exit 0, 577 s | 1 GATE lines
+LINE 13/15 start 04:04:18, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+LINE 13 exit 0, 1225 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -87,7 +89,7 @@ LINE 12 exit 0, 577 s | 1 GATE lines
         FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
         FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
   NOCONES          PASS       line 12: GATE NOCONES: PASS
-  CLOUD            NOT RUN YET (line 13)
+  CLOUD            PASS       line 13: GATE CLOUD: PASS
   TOW              NOT RUN YET (line 14)
 
 # every red gate (FAIL or NO VERDICT on a0-cand3): our rows | the base 9e1e85e75 (built as it is, HEAD checked) | the rows NOT word for word on the base
@@ -116,4 +118,4 @@ LINE 12 exit 0, 577 s | 1 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 40 / FAIL 4 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0 (the base not run yet)
+SO FAR: PASS 41 / FAIL 4 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0 (the base not run yet)
