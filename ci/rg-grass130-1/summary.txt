@@ -1,4 +1,4 @@
-job rg-grass130-1 @ 7c115e1e2d166d229a1c031fcbe1b1de477c6e1b — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+job rg-grass130-1 @ 7c115e1e2d166d229a1c031fcbe1b1de477c6e1b — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -13,10 +13,24 @@ the gates' own lines:
 the gates' own lines:
    GATE GFX: PASS
 
+== b2_cover: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVER --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T05:06:53Z | end 2026-12-21T05:07:51Z rc=0
+the gates' own lines:
+   GATE COVER: FAIL (1)
+     FAIL 8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched  (menu default 0.35; reach full 130 lean 50; rungs changed otherwise: none)
+
 ==== b1_gfx ====
 GFX            PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b2_cover ====
+COVER          FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- COVER (FAIL): every line with FAIL, word for word ----
+  FAIL 8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched  (menu default 0.35; reach full 130 lean 50; rungs changed otherwise: none)
+GATE COVER: FAIL (1)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
