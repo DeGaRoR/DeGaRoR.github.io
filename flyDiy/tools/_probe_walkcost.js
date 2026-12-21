@@ -23,20 +23,28 @@
   const L = [];
   for (let dz = -1; dz <= 1; dz++) for (let dx = -2; dx <= 1; dx++) L.push([c0x + dx, c0z + dz, 'near']);
   for (const [dx, dz] of [[6, 0], [-6, 0], [0, 6], [0, -6], [9, 9], [-9, 9], [9, -9], [-9, -9]]) L.push([c0x + dx, c0z + dz, 'far']);
-  const hr = () => Number(process.hrtime.bigint()) / 1e6;
+  // GC APART (v2): the clock is perf_hooks' performance.now, and every garbage collection's [start, end] on it is kept (a PerformanceObserver);
+  // a stride that overlaps one is a GC stride, counted apart - the walk's own cost is the rest
+  const PH = require('perf_hooks'), hr = () => PH.performance.now(), GCS = [];
+  const obs = new PH.PerformanceObserver(l => { for (const e of l.getEntries()) GCS.push([e.startTime, e.startTime + e.duration, e.duration]); }); obs.observe({ entryTypes: ['gc'] });
+  const gcIn = (a, b) => { let d = 0; for (const g of GCS) if (g[1] > a && g[0] < b) d += g[2]; return d; };
+  const gcStr = []; let gcN = 0;
   const spikes = [], sus = [], q = (a, p) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(p * b.length))] : 0; };
   let SD = null;
   for (const [cx, cz, tag] of L) for (const part of ['base', 'fill']) {
     const R = []; const clock = (gz, gx) => { const t = hr(); R.push([gz * NG + gx, t]); return t; };
     const t0 = hr(); const out = TF.walkTest(cx, cz, part, { pieces: true, clock, budget: 1e9 }); const tot = hr() - t0; SD = out.stride || SD;
+    await new Promise(res => setTimeout(res, 50));   // (the GC entries are delivered after the walk)
     let w1 = 0, w1at = '', ws = 0, wsk = 0; const cs = [];
     for (let i = 1; i < R.length; i++) { const k = R[i][0] - R[i - 1][0], dt = R[i][1] - R[i - 1][1]; if (k <= 0) continue;   // (k <= 0: a new step's start read)
+      const gd = gcIn(R[i - 1][1], R[i][1]); if (gd > 0) { gcN++; gcStr.push([dt, gd, k, tag + ' ' + cx + ',' + cz + ' ' + part]); continue; }
       if (k === 1 && dt > w1) { w1 = dt; w1at = (R[i - 1][0] / NG | 0) + ',' + (R[i - 1][0] % NG); }
       if (k >= 4) { const c = dt / k; cs.push(c); sus.push(c); if (c > ws) { ws = c; wsk = k; } } }
     if (w1 > 0) spikes.push([w1, tag + ' ' + cx + ',' + cz + ' ' + part + ' at ' + w1at]);
     console.log('COST ' + tag + ' ' + cx + ',' + cz + ' ' + part + ': reads ' + R.length + ', total ' + tot.toFixed(1) + ' ms, worst one-point stride ' + w1.toFixed(2) + ' ms (' + w1at + '), sustained (4+ points) c 50th ' + q(cs, 0.5).toFixed(4) + ' / 99th ' + q(cs, 0.99).toFixed(4) + ' / worst ' + ws.toFixed(4) + ' ms a point (over ' + wsk + ')');
   }
-  spikes.sort((a, b) => b[0] - a[0]);
+  spikes.sort((a, b) => b[0] - a[0]); gcStr.sort((a, b) => b[0] - a[0]);
+  console.log('GC STRIDES (a collection inside, left out of the rest): ' + gcN + ', worst 6: ' + gcStr.slice(0, 6).map(g => g[0].toFixed(2) + ' ms (GC ' + g[1].toFixed(2) + ', ' + g[2] + ' points) ' + g[3]).join(' | ') + '; GCs during the whole run ' + GCS.length + ', longest ' + (GCS.length ? Math.max(...GCS.map(g => g[2])).toFixed(1) : 0) + ' ms');
   const worst = sus.length ? Math.max(...sus) : 0, sMs = SD ? SD[0] : 0.75;
   console.log('SPIKES (one point, worst 6): ' + spikes.slice(0, 6).map(s => s[0].toFixed(2) + ' ms ' + s[1]).join(' | '));
   console.log('SUSTAINED c (ms a point, strides of 4+ points, ' + sus.length + '): 50th ' + q(sus, 0.5).toFixed(4) + ', 90th ' + q(sus, 0.9).toFixed(4) + ', 99th ' + q(sus, 0.99).toFixed(4) + ', worst ' + worst.toFixed(4));
