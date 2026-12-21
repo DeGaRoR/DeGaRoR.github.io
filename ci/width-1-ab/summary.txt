@@ -1,0 +1,48 @@
+job width-1-ab @ 4ecdcd9a175eafe5677e700c36f79008d2cac132 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+width-1-ab PARTIAL (pushed after each batch). LINE A = claude/width-wip 4ecdcd9a175eafe5677e700c36f79008d2cac132, built here first (node flyDiy/tools/build.js, not committed). LINE B = master 6167a787396a760ac732577eb109f9374f5ebe45, run as built (no build). Each from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<the half>. AMENDED by the owner (user ruling via A0, FAST TRACK): the FIRST HALF of 15 gates on both lines, then the second 15 only if WORKER-1 has not started them as width-1-ab2 (checked when the first half ends: no claude/ci-results-width-1-ab2 branch and WORKER-1 STATUS.md not naming it outside its queue; the check and its answer are written below). ENGN, in the first list sent, names no gate on either ref (run_gates.js stops with 'unknown gate id(s)' and runs nothing), so the 30 others ran and ENGN has no verdict. A gate with no GATE line runs once more alone (--jobs=1), then NO VERDICT. HEADs: A 4ecdcd9a175eafe5677e700c36f79008d2cac132, B 6167a787396a760ac732577eb109f9374f5ebe45.
+build A: build d280854d40ab, build exit 0, HEAD 4ecdcd9a175eafe5677e700c36f79008d2cac132; not committed. B: no build.
+
+== A_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T20:56:36Z | end 2026-12-21T20:56:39Z rc=0
+the gates' own lines:
+      NONE
+
+== the table, A (branch 4ecdcd9a1, built here) | B (base master 6167a7873, as built): each gate's own GATE line (an alone rerun's line where the batch gave none)
+   GATE          half  | A                        | B
+   ENGMESH       h1    | (not run yet)            | (not run yet)
+   ENGINE        h1    | (not run yet)            | (not run yet)
+   ENGID         h1    | (not run yet)            | (not run yet)
+   ENGINEDIALS   h1    | (not run yet)            | (not run yet)
+   ENGUNITS      h1    | (not run yet)            | (not run yet)
+   ENGDRAWN      h1    | (not run yet)            | (not run yet)
+   ENGCONFIG     h1    | (not run yet)            | (not run yet)
+   ENGTORQUE     h1    | (not run yet)            | (not run yet)
+   COWL          h1    | (not run yet)            | (not run yet)
+   FRAMES        h1    | (not run yet)            | (not run yet)
+   ARCHETYPES    h1    | (not run yet)            | (not run yet)
+   PARTS         h1    | (not run yet)            | (not run yet)
+   SAVE          h1    | (not run yet)            | (not run yet)
+   DESIGNCHECK   h1    | (not run yet)            | (not run yet)
+   PROCURE       h1    | (not run yet)            | (not run yet)
+   TECH          h2    | (not run yet)            | (not run yet)
+   STARTER       h2    | (not run yet)            | (not run yet)
+   SPITFIX       h2    | (not run yet)            | (not run yet)
+   GPSFACE       h2    | (not run yet)            | (not run yet)
+   ROLLANIM      h2    | (not run yet)            | (not run yet)
+   SUBSTEP       h2    | (not run yet)            | (not run yet)
+   SIMWORKER     h2    | (not run yet)            | (not run yet)
+   WEATHER       h2    | (not run yet)            | (not run yet)
+   PROPCLEAR     h2    | (not run yet)            | (not run yet)
+   PROPFIT       h2    | (not run yet)            | (not run yet)
+   CARDDRAG      h2    | (not run yet)            | (not run yet)
+   REALBAND      h2    | (not run yet)            | (not run yet)
+   REALREFS      h2    | (not run yet)            | (not run yet)
+   JOIN          h2    | (not run yet)            | (not run yet)
+   JOINPARITY    h2    | (not run yet)            | (not run yet)
+   ENGN          -     | not a gate on this ref   | not a gate on this ref
+
+==== A_build ====
+(no gate sections: probe output, see the log)
+
