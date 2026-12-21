@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 18:48Z
+# WORKER-2 status, 2026-12-21 18:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -560,6 +560,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-beta-1 (A0 Assist) queued after nc3-derived-base; its ref e1b5c2a5b is not on origin yet (no branch claude/reds-beta-bake), the waiter starts it once it is
 - nc3-derived-base FAIL (82db61112): DERIVED 17 shards PASS, shard 17/18 FAIL: list:106 Spitfire (WIP), s1X -> 0 objects DIFFER 3 (AEROSKIN_SURF on 0 / off 1); no OOM kills in the jobs=2 run
 - rg-rockhit-3 (World rocks & ground) started: A a49928e2d (14 gates), then B 28eb53644 (reds + ROCKMAP); reds-beta-1 still waits for its ref
+- pl-transfree-g1 (Perf Lead) queued after rg-rockhit-3, on ad0737b2b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
