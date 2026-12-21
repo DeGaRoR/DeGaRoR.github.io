@@ -1,0 +1,13 @@
+===== LINE 8/15 2026-12-21T00:27:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+PROCURE   PASS     2.9 s
+total              2.9 s
+wall               2.9 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-21T00:27:15Z
