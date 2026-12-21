@@ -1,6 +1,6 @@
-2026-12-21T15:38:01Z
-RUNNING: a0-cand7-2 since 15:27Z
-QUEUE PLACES: 1 a0-cand7-2 (28eb53644, CLOUDSOFT alone; running) / 2 nc3-node-base (fcc24a5eb, 109 node gates, j3, 5 batches)
+2026-12-21T15:50:37Z
+RUNNING: nc3-node-base since 15:50Z
+QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, 109 node gates, j3, batch 1 of 5; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 80; every result is on its claude/ci-results-<id> branch)
-rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
+(last 36 of 81; every result is on its claude/ci-results-<id> branch)
 a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
 a0-whole-1 (62e4382a6): DONE 06:xxZ, 35 PASS, 4 FAIL (FRAMECOST 16 exp, ROUNDTRIP 5 exp, BOOTLIFT 1 = reds-full, CABINFAR 2 NOT exp)
 engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
@@ -53,3 +52,4 @@ rg-treerows-probe DONE 2026-12-21T11:28Z c42c9cb97 (stand: A fill BUSY, B QUIET;
 a0-cand5-4 DONE 2026-12-21T12:04Z 6a4ad4518 (1f6d12a7f: 4 PASS / 2 FAIL ROLLANIM 1, INSTANT 4; nothing skipped)
 ws405-3 DONE 2026-12-21T14:18Z (93f6b3262: 4 PASS; CLOUDSOFT page ran)
 a0-rollanim-1 DONE 2026-12-21T14:43Z bc76b27a6 (ROLLANIM x6: ours P/F/P, base F/P/P; each FAIL 64.1 vs 64)
+a0-cand7-2 DONE 2026-12-21T15:50Z (28eb53644 CLOUDSOFT PASS 1348 s, pages ran)
