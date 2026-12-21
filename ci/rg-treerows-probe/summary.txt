@@ -1,9 +1,123 @@
-job rg-treerows-probe @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job rg-treerows-probe @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-rg-treerows-probe PARTIAL (a debugging run, no gate verdicts). Probe flyDiy/tools/_probe_fillstat.js from claude/tree-rows-probe fd3dcdd2c, copied once outside the checkouts to /tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js; both trees use that one file.
-A = ea1845e3d (claude/tree-rows-1's code at the job), B = b280efcf1 (claude/tree-walk-2). Each built in its own checkout (node flyDiy/tools/build.js, not committed), then from flyDiy/: FRAMECOST_PROBE=/tmp/claude-0/s/667929134728/scratchpad/probe/_probe_fillstat.js node tools/_framecost_check.js --census cub --json <out>/<A|B>.json 2> <out>/<A|B>.err, one at a time. The JSON, stderr and stdout files are in ci/rg-treerows-probe/out/.
+rg-treerows-probe DONE 2026-12-21T11:28Z (a debugging run; no gate verdicts). Both censuses exited 0 (A 11:19:12-11:23:27Z, B 11:23:32-11:27:53Z).
+A = ea1845e3d (build f6fb84994d7c), B = b280efcf1 (build 5801289c7b8b); each built in its own checkout, not committed. Probe = fd3dcdd2c:flyDiy/tools/_probe_fillstat.js, one copy outside both checkouts, used by both.
+Two things about the command as sent:
+- --json <file> wrote no file in --census mode. The census JSON is stdout's last line; it is kept as out/A.census.json and out/B.census.json (the whole stdout as out/<A|B>.stdout, stderr as out/<A|B>.err).
+- No SETTLE line on either side: _framecost_check.js prints "SETTLE <view> ..." only when FRAMECOST_SETTLE=<max frames> is set (line 650-652: "if (!SETTLE) return;"), and the job did not set it. The census's settled map is {} on both. To get them, send the job again with FRAMECOST_SETTLE=<N>.
+No "PROBE threw" line on either side. Each stderr holds only FILLSTAT and "(framecost:" lines (48 lines each), all copied below.
+
+(1)+(2) The stand window, A vs B. Probe frame n counts from the probe's install, which is the line just before "views.stand = await measure()" (line 680-681 on both trees). measure() = WARM 6 frames, then settleUploads (the first "(framecost: 120 more warm frames ...)" line), then FRAMES 12 counted frames. So by this code order the stand's counted window is probe frames 127-138 on both sides (this frame range is read from the code, not printed by the census).
+  A: fill BUSY through the stand window: "FILLSTAT every30 frame 121 {busy:true, queued 99}" before it and "frame 151 {busy:true, queued 91}" after it. First QUIET at frame 532 (queued 0, gens 332, walkMs 11022.4). BUSY again at frame 902 (queued 8, live 247 -> 254), QUIET at 952.
+  B: fill QUIET from the start: "FILLSTAT start frame 0 {busy:false, queued 0, gens 332, walkMs 930.8}", "QUIET frame 1". Quiet through the stand window; BUSY only at frame 908 (queued 7, live 254), QUIET at 913.
+  Both sides end with the same fill: gens 341, live 254, trees 951807. A's walkMs 11311 vs B's 945.3; A's lastMs ~32 vs B's ~1.6-1.8.
+
+(3) World rows from the census JSON (views.<view>; a key not listed is not in the JSON):
+              stand world.grHeight   stand world.terrainH   taxi world.grHeight   taxi world.terrainH
+  A ea1845e3d     1435.5                 140.5                  (no key)              138
+  B b280efcf1     (no key)               135                    (no key)              138
+
+FILLSTAT and "(framecost:" lines word for word, A then B:
+---- A (A.err)
+FILLSTAT start frame 0 {"busy":true,"queued":126,"live":247,"gens":205,"walkMs":6870.3,"lastMs":40.3,"trees":765277}
+FILLSTAT BUSY frame 1 {"busy":true,"queued":125,"live":247,"gens":206,"walkMs":6904.2,"lastMs":34.07,"trees":769509}
+FILLSTAT every30 frame 1 {"busy":true,"queued":125,"live":247,"gens":206,"walkMs":6904.2,"lastMs":34.07,"trees":769509}
+FILLSTAT every30 frame 31 {"busy":true,"queued":118,"live":247,"gens":213,"walkMs":7136.7,"lastMs":32.05,"trees":782970}
+FILLSTAT every30 frame 61 {"busy":true,"queued":111,"live":247,"gens":220,"walkMs":7363,"lastMs":34.28,"trees":790580}
+FILLSTAT every30 frame 91 {"busy":true,"queued":104,"live":247,"gens":227,"walkMs":7590.8,"lastMs":32.15,"trees":801346}
+FILLSTAT every30 frame 121 {"busy":true,"queued":99,"live":247,"gens":232,"walkMs":7751.1,"lastMs":32.06,"trees":806306}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 151 {"busy":true,"queued":91,"live":247,"gens":240,"walkMs":8007.5,"lastMs":32.05,"trees":818764}
+FILLSTAT every30 frame 181 {"busy":true,"queued":84,"live":247,"gens":247,"walkMs":8246.1,"lastMs":32.26,"trees":832420}
+FILLSTAT every30 frame 211 {"busy":true,"queued":77,"live":247,"gens":254,"walkMs":8472.4,"lastMs":32.29,"trees":842691}
+FILLSTAT every30 frame 241 {"busy":true,"queued":69,"live":247,"gens":262,"walkMs":8728.7,"lastMs":32.06,"trees":842691}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 271 {"busy":true,"queued":62,"live":247,"gens":269,"walkMs":8958.3,"lastMs":32.68,"trees":859840}
+FILLSTAT every30 frame 301 {"busy":true,"queued":55,"live":247,"gens":276,"walkMs":9187.5,"lastMs":32.06,"trees":869040}
+FILLSTAT every30 frame 331 {"busy":true,"queued":48,"live":247,"gens":283,"walkMs":9413.7,"lastMs":32.31,"trees":883140}
+FILLSTAT every30 frame 361 {"busy":true,"queued":40,"live":247,"gens":291,"walkMs":9672.1,"lastMs":32.06,"trees":889312}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 391 {"busy":true,"queued":34,"live":247,"gens":297,"walkMs":9872.3,"lastMs":32.06,"trees":892211}
+FILLSTAT every30 frame 421 {"busy":true,"queued":26,"live":247,"gens":305,"walkMs":10138.1,"lastMs":32.25,"trees":906563}
+FILLSTAT every30 frame 451 {"busy":true,"queued":19,"live":247,"gens":312,"walkMs":10375.1,"lastMs":42.56,"trees":915163}
+FILLSTAT every30 frame 481 {"busy":true,"queued":12,"live":247,"gens":319,"walkMs":10604.1,"lastMs":32.42,"trees":923364}
+FILLSTAT every30 frame 511 {"busy":true,"queued":5,"live":247,"gens":326,"walkMs":10830.1,"lastMs":33.96,"trees":936868}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT QUIET frame 532 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 541 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 571 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 601 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 631 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 661 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 691 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 721 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 751 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 781 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 811 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 841 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 871 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 901 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT BUSY frame 902 {"busy":true,"queued":8,"live":254,"gens":332,"walkMs":11022.4,"lastMs":32.24,"trees":938786}
+FILLSTAT every30 frame 931 {"busy":true,"queued":4,"live":254,"gens":336,"walkMs":11150.7,"lastMs":32.06,"trees":943209}
+FILLSTAT QUIET frame 952 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+FILLSTAT every30 frame 961 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+  (framecost: 81 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 991 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+FILLSTAT every30 frame 1021 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":11311,"lastMs":32.06,"trees":951807}
+---- B (B.err)
+FILLSTAT start frame 0 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT QUIET frame 1 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 1 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 31 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 61 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 91 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 121 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 151 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 181 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 211 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 241 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 271 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 301 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 331 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 361 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 391 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 421 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 451 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 481 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 511 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 541 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 571 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 601 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 631 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 661 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 691 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 721 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 751 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 781 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 811 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 841 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT every30 frame 871 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+  (framecost: 120 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 901 {"busy":false,"queued":0,"live":247,"gens":332,"walkMs":930.8,"lastMs":1.81,"trees":938786}
+FILLSTAT BUSY frame 908 {"busy":true,"queued":7,"live":254,"gens":333,"walkMs":932.4,"lastMs":1.62,"trees":938786}
+FILLSTAT QUIET frame 913 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":945.3,"lastMs":1.62,"trees":951807}
+FILLSTAT every30 frame 931 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":945.3,"lastMs":1.62,"trees":951807}
+FILLSTAT every30 frame 961 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":945.3,"lastMs":1.62,"trees":951807}
+FILLSTAT every30 frame 991 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":945.3,"lastMs":1.62,"trees":951807}
+  (framecost: 98 more warm frames for both cover rings to go idle)
+FILLSTAT every30 frame 1021 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":945.3,"lastMs":1.62,"trees":951807}
+FILLSTAT every30 frame 1051 {"busy":false,"queued":0,"live":254,"gens":341,"walkMs":945.3,"lastMs":1.62,"trees":951807}
 
 == b_A_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T11:19:08Z | end 2026-12-21T11:19:12Z rc=0
 the gates' own lines:
