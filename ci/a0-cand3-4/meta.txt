@@ -1,0 +1,10 @@
+job: a0-cand3-4 (release candidate a0-cand3, the first cut with PLANT-CALM off by default; sent by * A0 Assist)
+sha: fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3; git rev-parse HEAD, checked against the job's ref)
+list: a0-cand3-4.txt on origin/claude/a0-cand3-jobs 084225b01 (copied here); rules: README.txt there, 'as for a0-cand2' (copied here)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (software GPU, SwiftShader)
+BUILT: no build. The list has no line making tools/run_gates_long.js: the driver makes it before line 2 (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'), never committed
+start: 2026-12-21T00:50:54Z
+light lane closed for the whole job; nothing beside it
+red gates = a gate whose final verdict is FAIL (a NO VERDICT is neither PASS nor FAIL); they run once more on the base 9e1e85e75e8f72c11dd86366d66e185f70fd410f at the end, as the job asks
+NOTE: the base 9e1e85e75 is a0-cand2-4's own commit: its full run tonight (same machine) is on claude/ci-results-a0-cand2-4, ci/a0-cand2-4/; the red gates are still run once more on the base here, as the job asks
+HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (2026-12-21T00:50:54Z)
