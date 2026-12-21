@@ -19,6 +19,7 @@ LINE 04 round 3 ours DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 04 exit 0, 347 s | round 3 (ours) done
 LINE 05/5 start 03:07:29: round 4, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
 LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
+LINE 05 round 4 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
 
 # round 1, ours 9e1e85e75
   WINCH      FAIL       GATE WINCH: FAIL
@@ -98,7 +99,13 @@ LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
   WINCH      PASS       GATE WINCH: PASS
     the time rows ("PERF the glider's frame"): 1
       PASSED     ok   PERF      the glider's frame 3.751 ms without the line, 4.327 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
-  BENCHTIME  NOT RUN YET
+  BENCHTIME  PASS       GATE BENCHTIME: PASS
+    the time rows ("the wing loading, computed"): 5
+      PASSED     ok     cub_2026-09-20_corrected: the wing loading, computed, in 1863 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+      PASSED     ok     jodel_2026-09-20_corrected: the wing loading, computed, in 5544 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+      PASSED     ok     cessna172r_2026-11-08: the wing loading, computed, in 6949 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+      PASSED     ok     rufus_2026-10-18_certified: the wing loading, computed, in 2679 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+      PASSED     ok     pa18_floats_2026-10-23: the wing loading, computed, in 3554 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
   DMGLOOK    NOT RUN YET
 
-SO FAR: PASS 6 / FAIL 4 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
+SO FAR: PASS 7 / FAIL 4 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)

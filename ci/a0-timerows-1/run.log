@@ -31,3 +31,4 @@ LINE 04 exit 0, 347 s | round 3 (ours) done
 round 4 (base): HEAD 6167a787396a760ac732577eb109f9374f5ebe45 = the ref 6167a7873, checked 2026-12-21T03:07:29Z
 LINE 05/5 start 03:07:29: round 4, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
 LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
+LINE 05 round 4 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
