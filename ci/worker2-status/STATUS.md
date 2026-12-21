@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 21:12Z
+# WORKER-2 status, 2026-12-21 21:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **ws395-keep-1**, started 21:12Z: ws395-keep-1: the branch side in 21:12:49; ws395-keep-1 (* World - water): GATE WATER on claude/ws395-mirror-keep fd818b5e7 (source only, master's built files, --no-build) vs master 6167a7873; from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -571,6 +570,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - sharkmouth-1 FAIL: A 8 PASS / LIVERYSTROKE FAIL (1 stroke is appended LAST (index 15)), B all 9 PASS; SKINMAT PASS on A (shark checks silent on pass)
 - pl-transfree-g1 FAIL (ad0737b2b): PASS 3 / FAIL 2: COMMITHYGIENE; FRAMECOST 16 (adds cub firstFrame/bytes.uniforms 676536 -> 686252; landing uniforms/gl.calls higher than crew2-g1's)
 - pl-wguard-g1 FAIL (e3782e87b): PASS 6 / FAIL 2: COMMITHYGIENE (94d5db388); FRAMECOST 16, the same 16 rows and figures as pl-transfree-g1
+- ws395-keep-1 FAIL: branch GATE WATER FAIL (1) vs master PASS; plan B rows: 1 FAIL (kept warm only after 300 s ... - after the gap 0), 1 PASS; the other 144 rows the same as master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -580,6 +580,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws395-keep-1 | 21:13 | end | FAIL  ws395-keep-1: see below; ws395-keep-1 (* World - water): GATE WATER on claude/ws395-mirror-keep fd818b5e7 (source only, master's built files, --no-build) vs master 6167a7873; from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=WATER; verdicts from the GATE lines only; rows compared word for word (ok/PASS and FAIL rows of the WATER section); GATE WATER  branch: FAIL (1); GATE WATER  master: PASS; the "WS-395 plan B" rows on the branch (2; must be 2, both ok): NOT AS REQUIRED; FAIL rows, branch:; FAIL rows, master:; rows that di |
 | pl-wguard-g1 | 21:12 | end | FAIL  PASS 6 / FAIL 2 / NO VERDICT 0; pl-wguard-g1 (* Perf Lead): ref e3782e87b83bf0660950536b1203d2245e3bc0b2 (claude/perf-wslice-1, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 FLIGHTREC      PASS; L01 GARAGEFIRST    PASS; L01 PHONETRIP      PASS; L01 BOOT           PASS; L01 UISMOKE        PASS; L01 FRAMECOST      FAIL (16); FAIL rows with their detail (the lines after each up to the next ok/FAIL  |
 | pl-transfree-g1 | 21:06 | end | FAIL  PASS 3 / FAIL 2 / NO VERDICT 0; pl-transfree-g1 (* Perf Lead): ref ad0737b2b14e5fdadba73dbd468ce9782d16f8c8 (claude/perf-transfree-2, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 FRAMECOST      FAIL (16); L01 UISMOKE        PASS; L01 GFX            PASS; FRAMECOST: the whole section in full is framecost_rows.txt (453 lines); its FAIL rows (16) with the lines that follow each (detail): |
 | sharkmouth-1 | 20:59 | end | FAIL  sharkmouth-1: line A has a red gate or one without a verdict; sharkmouth-1 (* Livery): A 58f27f9d6 (claude/sharkmouth-wip, build.js first in its own tree, not committed) / B 28eb53644 (the base, built as committed); from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE; verdicts from each gate's own GATE line only; no GATE line = NO VERDICT; notes (worker-2):; - LIVERYSTROKE is red on A only: its one FAIL row "FAIL 1 stroke is appended LAST (index 15)  [15]"; on  |
