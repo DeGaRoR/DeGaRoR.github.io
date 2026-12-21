@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T07:25:30Z
-RUNNING: none (idle; queue empty)
+2026-12-21T11:20:21Z
+RUNNING: a0-cand5-3 since 11:20Z (setup; light lane closed)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
