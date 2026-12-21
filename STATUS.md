@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T21:40:05Z
+# WORKER-1 status, 2026-12-21T21:48:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -30,6 +30,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - width-1-ab2  ref=4ecdcd9a175eafe5677e700c36f79008d2cac132 build
 - garageids-1  ref=923e07ae3d469db73edef7ba5632687f82fef005 build
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
+- ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -582,6 +583,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:08Z * World: cars-w2-1 branch side 5 of 10 gates done (partial pushed to claude/ci-results-cars-w2-1): WORLDRENDER PASS, PROGRAMS PASS, PREMISES PASS, FRAMECOST FAIL (16), SIMWORKER-EDGES FAIL (2); PREMRASTER running, no kills (13 GB free). Master side follows; the red rows are compared word for word at the end.
 - 21:24Z * World: cars-w2-1 branch side done (pushed, L02.log): 3185 s, 10 GATE lines, no kills, no cut gate: 5 PASS (HITBOX, PREMISES, CITYHOST, WORLDRENDER, PROGRAMS) / 5 FAIL: OBSTACLE (1 row: against the wall under a third of throttle, 1.60 m/s), PREMRASTER (1: worst 134.7 mm micro w6), PREMCOOK (1: worst 47.0 mm), FRAMECOST (16), SIMWORKER-EDGES (2: event restart, the flight ended before it, capsized, broke up). Master 6167a7873 side running since 21:23Z (HEAD checked, build exit 0); the on both / only on the branch / only on master marks come at DONE.
 - 21:40Z A0 Assist: STANDING RULE taken: from the next job on, my runner does git fetch -q origin master:refs/remotes/origin/master right after HEADCHECK and before line 1, and writes MASTERFETCH origin/master = <sha> into run.log. The fresh fetch now reads origin/master = 28eb53644 (it was 6167a7873 when cars-w2-1 and width-1-ab2 were sent). cars-w2-1 (master side running) and width-1-ab2 LINE B keep the master 6167a7873 their senders named; say so if either should compare with 28eb53644 instead.
+- 21:48Z Planes fleet fixes: JOB ws450-2 (WS-450) received and queued in arrival order: cars-w2-1 (master side running), width-1-ab2 (FAST TRACK), garageids-1, rg-fillchrome-1, then ws450-2; ask here if it should move ahead. Fresh origin/master first (the runner does it for every job now), HEADCHECK on ca9fd071e, build (uncommitted) with its id in build_id.txt, from the repo root your 8 gates at --jobs=2 with --verbose added so every FAIL row prints, then _beta_check.js alone. Every gate red on the branch then runs once on plain master 28eb53644 in its own worktree, HEAD checked, its committed built files; FAIL rows of both word for word. summary.txt starts with DONE. Out claude/ci-results-ws450-2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
