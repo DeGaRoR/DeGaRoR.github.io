@@ -789,3 +789,113 @@ GATE FRAMECOST
 GATE FRAMECOST: FAIL (8)
 (exit code 1)
 [run_gates] 15/16 jobs done · running HOUSEWORKER 811 s
+[run_gates] 15/16 jobs done · running HOUSEWORKER 841 s
+[run_gates] 15/16 jobs done · running HOUSEWORKER 871 s
+[run_gates] 15/16 jobs done · running HOUSEWORKER 901 s
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 342 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  FAIL cold: the child failed (null)
+  FAIL warm: the child failed (null)
+  partial: 508 entries, 241 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":14983,"composeMs":6560,"built":22,"hits":27,"misses":0,"genMs":3186,"cache":true,"mb":144.2,"moved":5133,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  ok   partial: every entry bit-identical to the page's own build (508 / 508)
+  ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  partial: garage:town 5681 ms wall here, 0 ms of it waiting on the worker (local: 12498 ms)
+  partial: garage:settle 34956 ms wall here, 2 ms of it waiting on the worker (local: 60050 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (5133 buffers, 144.2 MB; 0 copied)
+  FAIL partial: exactly the deleted entries generated (22 built of 13 deleted, 27 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+  FAIL the worker child: exit null 
+GATE PATCHWORKER: FAIL
+(exit code 1)
+=== KTX2 ===
+PASS 1 the vendor: ktx2_loader.js adds THREE.KTX2Loader; node_modules/three absent: not compared
+PASS 2 the table: 114 KTX2 planes, every cooked set its kN, the pavement's its kA, the splat's its kAl; the views hand each its own
+PASS 3 the names: 114 files, each named by its raw plane + role + basisu 1.16.4
+PASS 4 every file decodes (every level, three@0.186's transcoder in node): 114 files, 34.2 MiB on the wire, 38.0 MiB on the GPU as BC7
+PASS 5 the texels, level 0 vs the raw plane: ktx2-color: rgb median 38.0 / worst 30.6 [grassPv], alpha 33.9 / 29.1 [asphaltPv] dB (floor 25 / 25); ktx2-normal: rgb median 33.0 / worst 26.5 [pebble], alpha 35.1 / 27.8 [dirt] dB (floor 25 / 25); every mean within 1.5 codes
+PASS 6 the mips vs the GPU's own generateMipmap of the raw plane (linear light for kA, stored values for kAl / kN): worst mean 2.56 codes (limit 2.5)
+PASS 7 the page: on by default where it can be; ?ktx2=<families> picks them; ?ktx2=0 / flydiy.ktx2 = 0 / no Worker / no compressed format -> off; GROUND_LIB stacks the layers into one compressed array, lends them on a grow, and takes the raw layers on any failure; the loader lazy
+PASS 9 the twins (animals, camp, cars, floor, house, pier, props, scenery, trees, walls): 790 (335 ETC1S, 455 UASTC), every map the records read has one, each named by its map's texels + role, each within the bar (worst level 0 25.1 dB [ddd14c86a3ff.jpg]); 153.8 MiB of twins for 85.2 MiB of maps; GPU 1710.1 -> 427.5 MiB (BC7)
+PASS 10 the characters' budget: 15 characters, 35 materials, 58 files (every plane re-cut from its 2048 maps: 1024^2, gloss in N.a, the flat specular a constant) = their names, UASTC (a diffuse ETC1S where it meets the bar), within the bar (worst rgb 36.08 dB [Remy_Shoes_Normal_ng.37eb9d85.ktx2], worst gloss 38.5 dB [Remy_Bottom_Normal_ng.db8e25ce.ktx2], worst skin tile 1.98 codes [Ch27_1002_Diffuse.8eebad5f.ktx2]); GPU 1105.3 -> 76.3 MiB for the six
+     10c the page: 15 materials on the budget set; 24 KTX2 loads (chars); ?ktx2=0 0 loads, every map the 2048 one
+PASS 10 the characters' page: the budget set by default, upgraded in place; ?ktx2=0 = the 2048 maps (the old texture(), no KTX2); a stale row or a failed transcode = the 2048 map; a flat normal = no map; the gloss read only with ?chargloss=1
+SKIP 8 the encoder: no basisu v1.16.4 here (cd flyDiy && npm install) - the files are held by 3-6
+  102.0 s
+GATE KTX2: PASS
+=== HOUSE ===
+signs: 12 on posts, 239 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
+GATE HOUSE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== PATCHFAR ===
+! 3 PATCH-FIRST: every patch mesh drawn before the fine tiles under it (-0.42 < -0.4)
+GATE PATCHFAR: FAIL (1)
+(exit code 1)
+=== GFXLOOK ===
+(43 ms)
+GATE GFXLOOK: PASS
+=== TREESHEETS ===
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+  ok   T1  1380690 trees dealt over 27 mixes and plantings (115 species in them): every one has its sheet
+  ok   T2  made (full, stand, dead) at furnished 1: 101, 0.95: 111, 0: 111; at 0.5 1902 of 4002 trees are stand trees
+  ok   T3  the slider moved without its replant: 0 trees asking for a stand sheet never made
+  ok   T4  15 living models and 4 dead ones: 34 sheets at the most, every mix reached (363 MB at 1024, the pair)
+  ok   T6  maple - this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts
+  ok   T5  render_world.js: made, dealt, reserved and counted by these rules (3 deals)
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:40765/flyDiy/index.html?gfx=potato
+  .    boot gone after 121 s
+  .    PAGE_RIG ok
+  .    Go pressed (1 of 8)
+  FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt-job-pl-mem2-g1/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+GATE TREESHEETS: FAIL
+(exit code 1)
+
+──────── summary ────────
+PATCHBOUNDS PASS     1.1 s
+FLIGHTREC PASS     2.0 s
+UISMOKE   PASS   201.7 s
+LOADS     PASS     0.4 s
+TREES     PASS    18.1 s
+GFX       PASS     1.0 s
+PROGRAMS  PASS     8.7 s
+FRAMECOST FAIL   393.1 s
+HOUSEWORKER FAIL   901.3 s
+PATCHWORKER FAIL   482.6 s
+KTX2      PASS   102.2 s
+HOUSE     PASS    41.4 s
+PREMISES  PASS    97.1 s
+PATCHFAR  FAIL     0.2 s
+GFXLOOK   PASS     0.1 s
+TREESHEETS FAIL   293.7 s
+total           2544.7 s
+wall             901.3 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
