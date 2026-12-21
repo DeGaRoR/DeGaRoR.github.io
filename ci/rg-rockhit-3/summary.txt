@@ -2,18 +2,18 @@ DONE rg-rockhit-3  A: PASS 10 / FAIL 4 / NO VERDICT 0
 rg-rockhit-3 (World - rocks & ground, WS-279 rock hitbox, second cut): A a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, the base); each built with build.js in its own checkout (not committed)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; B runs every gate red on A, and ROCKMAP
 
-COVER          A: PASS   || B: NO VERDICT (no GATE line)
-LAWN           A: PASS   || B: NO VERDICT (no GATE line)
+COVER          A: PASS
+LAWN           A: PASS
 HITBOX         A: FAIL   || B: PASS
-COVERGROW      A: PASS   || B: NO VERDICT (no GATE line)
-COVERIDLE      A: PASS   || B: NO VERDICT (no GATE line)
-COVERBLOCKS    A: PASS   || B: NO VERDICT (no GATE line)
-WORLDRENDER    A: PASS   || B: NO VERDICT (no GATE line)
-STAND          A: PASS   || B: NO VERDICT (no GATE line)
-TREEHIT        A: PASS   || B: NO VERDICT (no GATE line)
+COVERGROW      A: PASS
+COVERIDLE      A: PASS
+COVERBLOCKS    A: PASS
+WORLDRENDER    A: PASS
+STAND          A: PASS
+TREEHIT        A: PASS
 TREECRASH      A: PASS / FAIL / FAIL   || B: PASS / FAIL / FAIL
 ROCKMAP        A: PASS   || B: PASS
-SIMWORKER      A: PASS   || B: NO VERDICT (no GATE line)
+SIMWORKER      A: PASS
 FRAMECOST      A: FAIL (15)   || B: FAIL (15)
 COMMITHYGIENE  A: FAIL   || B: FAIL
 
