@@ -1,0 +1,9 @@
+job: a0-cand5-3 (the first-update candidate a0-cand5; sent by * A0 Assist)
+ref: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (claude/a0-cand5, built: no build, nothing committed)
+cmd (from flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVER,COVERGROW,COVERBLOCKS,GREENGRASS,LAWN,FLIGHTREC,MUDLADDER,DUST
+tools/run_gates_long.js: made in the checkout from run_gates.js ('job.gate.timeout || 1800_000' -> '10800_000'), never committed
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (software GPU, SwiftShader)
+start: 2026-12-21T11:22:02Z
+light lane closed for the whole job; nothing beside it
+base for red rows: cand3 fcc24a5eb, its logs on claude/ci-results-a0-cand3-1..5 (copied to base/); a red gate with no base log runs once on fcc24a5eb (base_run.log)
+git rev-parse HEAD = 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (equals the ref, 2026-12-21T11:22:02Z)

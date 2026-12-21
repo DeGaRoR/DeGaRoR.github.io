@@ -1,0 +1,165 @@
+a0-cand5-3 on 1f6d12a7f: PASS 8 / FAIL 0 / NO VERDICT 0 of 8  (job still running)
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT
+
+COVER: PASS
+COVERGROW: PASS
+COVERBLOCKS: PASS
+GREENGRASS: PASS
+LAWN: PASS
+FLIGHTREC: PASS
+MUDLADDER: PASS
+DUST: PASS
+
+== COVERGROW, every row, ours (1f6d12a7f) and cand3's (fcc24a5eb) side by side, paired by the row's text without its figures:
+   ours: run.log (PASS); cand3: base/a0-cand3-3__L7.log (GATE COVERGROW: PASS)
+   ok   PLANT-CALM off: the cover's rings with no URL flag have CALM.on false
+        ours  ok   (false)
+        cand3 ok   (false)   [same]
+   ok   PLANT-CALM off: the far trees' FILL.calm and the rings are false with no flag, true only on ?plantcalm=1
+        ours  ok   (fill false,true, ring false,true)
+        cand3 ok   (fill false,true, ring false,true)   [same]
+   ok   25 m/s, late: no plant of the cover appears whole
+        ours  ok   (0 popped, the most in a frame 0)
+        cand3 ok   (0 popped, the most in a frame 0)   [same]
+   ok   ...and a rebuilt block starts no grow again (cover)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   25 m/s, late: no plant of the grass appears whole
+        ours  ok   (3 popped, the most in a frame 1)
+        cand3 ok   (3 popped, the most in a frame 1)   [same]
+   ok   ...and a rebuilt block starts no grow again (grass)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   25 m/s, a simulated slow machine: the field's planting does run late here
+        ours  ok   (58898 plants)
+        cand3 ok   (58898 plants)   [same]
+   ok   25 m/s, a simulated slow machine: no plant of the cover appears whole
+        ours  ok   (0 popped, the most in a frame 0)
+        cand3 ok   (0 popped, the most in a frame 0)   [same]
+   ok   ...and there too a rebuilt block starts no grow again (cover)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   25 m/s, a simulated slow machine: no plant of the grass appears whole
+        ours  ok   (3 popped, the most in a frame 1)
+        cand3 ok   (3 popped, the most in a frame 1)   [same]
+   ok   ...and there too a rebuilt block starts no grow again (grass)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   the control: with the old fault put back the grass appears whole, and not in one frame only
+        ours  ok   (58901 popped, 14 frames with over 50)
+        cand3 ok   (58901 popped, 14 frames with over 50)   [same]
+
+== COVERBLOCKS, every row, ours (1f6d12a7f) and cand3's (fcc24a5eb) side by side, paired by the row's text without its figures:
+   ours: run.log (PASS); cand3: base/a0-cand3-4__line11.log (GATE COVERBLOCKS: PASS)
+   ok   1 5 m/s, cover: what is drawn is what a fresh planting shows
+        ours  ok   (shown 122354, missing 0.00, extra 0)
+        cand3 ok   (shown 122354, missing 0.00, extra 0)   [same]
+   ok   1 5 m/s, grass: what is drawn is what a fresh planting shows
+        ours  ok   (shown 4019507, missing 0.00, extra 0)
+        cand3 ok   (shown 4019507, missing 0.00, extra 0)   [same]
+   ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows
+        ours  ok   (shown 1364396, missing 0.00, extra 0)
+        cand3 ok   (shown 1364396, missing 0.00, extra 0)   [same]
+   ok   1 20 m/s, cover: what is drawn is what a fresh planting shows
+        ours  ok   (shown 122349, missing 0.00, extra 0)
+        cand3 ok   (shown 122349, missing 0.00, extra 0)   [same]
+   ok   1 20 m/s, grass: what is drawn is what a fresh planting shows
+        ours  ok   (shown 3974616, missing 0.00, extra 0)
+        cand3 ok   (shown 3974616, missing 0.00, extra 0)   [same]
+   ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows
+        ours  ok   (shown 1363197, missing 0.00, extra 0)
+        cand3 ok   (shown 1363197, missing 0.00, extra 0)   [same]
+   ok   1 40 m/s, cover: what is drawn is what a fresh planting shows
+        ours  ok   (shown 122063, missing 0.00, extra 0)
+        cand3 ok   (shown 122063, missing 0.00, extra 0)   [same]
+   ok   1 40 m/s, grass: what is drawn is what a fresh planting shows
+        ours  ok   (shown 3980539, missing 0.00, extra 0)
+        cand3 ok   (shown 3980539, missing 0.00, extra 0)   [same]
+   ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows
+        ours  ok   (shown 1337432, missing 0.00, extra 0)
+        cand3 ok   (shown 1337432, missing 0.00, extra 0)   [same]
+   ok   2 the memory is steady over 480 m
+        ours  ok   (173.9..192.6 MB)
+        cand3 ok   (173.9..192.6 MB)   [same]
+   ok   2 no block left behind
+        ours  ok   (0)
+        cand3 ok   (0)   [same]
+   ok   1 descent, cover: what is drawn is what a fresh planting shows
+        ours  ok   (shown 81744, missing 0.00, extra 0)
+        cand3 ok   (shown 81744, missing 0.00, extra 0)   [same]
+   ok   1 descent, grass: what is drawn is what a fresh planting shows
+        ours  ok   (shown 1773273, missing 0.00, extra 0)
+        cand3 ok   (shown 1773273, missing 0.00, extra 0)   [same]
+   ok   1 descent, lawn: what is drawn is what a fresh planting shows
+        ours  ok   (shown 330410, missing 0.00, extra 0)
+        cand3 ok   (shown 330410, missing 0.00, extra 0)   [same]
+   ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows
+        ours  ok   (shown 21563, missing 0.00, extra 0)
+        cand3 ok   (shown 21563, missing 0.00, extra 0)   [same]
+   ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows
+        ours  ok   (shown 58695, missing 0.00, extra 0)
+        cand3 ok   (shown 58695, missing 0.00, extra 0)   [same]
+   ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows
+        ours  ok   (shown 906038, missing 0.00, extra 0)
+        cand3 ok   (shown 906038, missing 0.00, extra 0)   [same]
+   ok   2 the memory is steady on the budgets of the game at 40 m/s
+        ours  ok   (166 MB at first, at most 148)
+        cand3 ok   (166 MB at first, at most 150)
+   ok   2 frames where cells only leave write no instance
+        ours  ok   (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+        cand3 ok   (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)   [same]
+   ok   3 a standing eye settles: nothing queued or dirty, no rebuild
+        ours  ok   (0/0/0 0/0/3 0/0/2)
+        cand3 ok   (0/0/0 0/0/3 0/0/2)   [same]
+   ok   4 a cell in the making is in no block; every plant drawn has its birth
+        ours  ok   (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+        cand3 ok   (343 frames mid-cell, up to 13050 plants drawn, 0 without)   [same]
+   ok   5 a block let go frees its own buffers alone
+        ours  ok   (1020 wrappers, 0 with the prototype's)
+        cand3 ok   (1023 wrappers, 0 with the prototype's)
+   ok   6 a shed's floor: no block keeps a far cell's grass under it
+        ours  ok   (0)
+        cand3 ok   (0)   [same]
+   ok   6 ...and back there, cover is a fresh planting's
+        ours  ok   (missing 0.00, extra 0)
+        cand3 ok   (missing 0.00, extra 0)   [same]
+   ok   6 ...and back there, grass is a fresh planting's
+        ours  ok   (missing 0.00, extra 0)
+        cand3 ok   (missing 0.00, extra 0)   [same]
+   ok   6 ...and back there, lawn is a fresh planting's
+        ours  ok   (missing 0.00, extra 0)
+        cand3 ok   (missing 0.00, extra 0)   [same]
+   ok   7 25 m/s, late: no plant of the cover appears whole
+        ours  ok   (0 popped, the most in a frame 0)
+        cand3 ok   (0 popped, the most in a frame 0)   [same]
+   ok   7 ...and a rebuilt block starts no grow again (cover)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   7 25 m/s, late: no plant of the grass appears whole
+        ours  ok   (3 popped, the most in a frame 1)
+        cand3 ok   (3 popped, the most in a frame 1)   [same]
+   ok   7 ...and a rebuilt block starts no grow again (grass)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   7 25 m/s, a simulated slow machine: the field's planting does run late here
+        ours  ok   (58898 plants)
+        cand3 ok   (58898 plants)   [same]
+   ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole
+        ours  ok   (0 popped, the most in a frame 0)
+        cand3 ok   (0 popped, the most in a frame 0)   [same]
+   ok   7 ...and there too a rebuilt block starts no grow again (cover)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole
+        ours  ok   (3 popped, the most in a frame 1)
+        cand3 ok   (3 popped, the most in a frame 1)   [same]
+   ok   7 ...and there too a rebuilt block starts no grow again (grass)
+        ours  ok   (0 shrank)
+        cand3 ok   (0 shrank)   [same]
+   ok   8 planted finer again and again before the rebuild: every plant drawn has its birth
+        ours  ok   (88983 drawn, 0 without, 120 cells planted meanwhile)
+        cand3 ok   (88983 drawn, 0 without, 120 cells planted meanwhile)   [same]
+   ok   8 the control: the first swap forgotten, and plants are drawn with no birth
+        ours  ok   (249 of 88983)
+        cand3 ok   (249 of 88983)   [same]
+

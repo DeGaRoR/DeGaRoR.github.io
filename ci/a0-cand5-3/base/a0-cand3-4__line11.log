@@ -1,0 +1,86 @@
+===== 2026-12-21T01:19:45Z START line 11 (flyDiy/, bash): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,TAKEOFF
+[run_gates] 0/2 jobs done · running TAKEOFF 30 s, COVERBLOCKS 30 s
+[run_gates] 0/2 jobs done · running TAKEOFF 60 s, COVERBLOCKS 60 s
+[run_gates] 0/2 jobs done · running TAKEOFF 90 s, COVERBLOCKS 90 s
+[run_gates] 0/2 jobs done · running TAKEOFF 120 s, COVERBLOCKS 120 s
+[run_gates] 0/2 jobs done · running TAKEOFF 150 s, COVERBLOCKS 150 s
+[run_gates] 0/2 jobs done · running TAKEOFF 180 s, COVERBLOCKS 180 s
+[run_gates] 0/2 jobs done · running TAKEOFF 210 s, COVERBLOCKS 210 s
+[run_gates] 0/2 jobs done · running TAKEOFF 240 s, COVERBLOCKS 240 s
+[run_gates] 0/2 jobs done · running TAKEOFF 270 s, COVERBLOCKS 270 s
+[run_gates] 0/2 jobs done · running TAKEOFF 300 s, COVERBLOCKS 300 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 16.5 s CPU, 16.1 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 1/2 jobs done · running COVERBLOCKS 330 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 360 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 390 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 420 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 450 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 480 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 510 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 541 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 571 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 601 s
+[run_gates] 1/2 jobs done · running COVERBLOCKS 631 s
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 4019507, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 3974616, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 3980539, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (173.9..192.6 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 1773273, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 330410, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows  (shown 21563, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows  (shown 58695, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows  (shown 906038, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (166 MB at first, at most 150)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/3 0/0/2)
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1023 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+  ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (88983 drawn, 0 without, 120 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (249 of 88983)
+GATE COVERBLOCKS: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   304.2 s
+COVERBLOCKS PASS   641.5 s
+total            945.7 s
+wall             641.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== 2026-12-21T01:30:27Z EXIT 1
