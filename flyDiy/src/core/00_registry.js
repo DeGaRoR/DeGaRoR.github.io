@@ -549,23 +549,33 @@ const POWERPLANTS = {
     engine: { name: 'Rotax 582 + 2.62 red.', mass: 43, powerW: 48000, aspiration: 'na', family: 'two', cooling: 'liquid', rpm: 6500, gear: 2.62 },
     prop:   { name: 'IVO 3-pale 1.68 m', D: 1.68, Tstatic: 1168, kV2: 0.182 },
   },
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 61 kg 'ramp weight' with exhaust, carburettor, starter motor, alternator
+  // and ignition (vc, Jabiru's installation and maintenance manuals, on manual mirrors) less the ledger's ultralight
+  // starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown published, d) = 56.6 kg. Was 60 kg.
   jabiru2200_std: {
     price: 21800,   // PRICE-CAL: 15000 -> 21800 (the four-stroke median x1.45)
-    engine: { name: 'Jabiru 2200A', mass: 60, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
+    engine: { name: 'Jabiru 2200A', mass: 56.6, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
     prop:   { name: '2-pale bois 1.52 m', D: 1.52, Tstatic: 1242, kV2: 0.1269 },
   },
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 55.4 kg with the 2.27 gearbox (v, flyrotax.com/products/912-ul-a-f),
+  // 57.1 kg with the overload clutch (vc, the 912 UL operator's manual: electric starter, carburettors, internal
+  // generator, ignition and oil tank in), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 52.7 kg. Was 58 kg.
   rotax912_warp: {
     price: 22000,   // PRICE-CAL: 18000 -> 22000 (new $20.6-23.7k)
-    engine: { name: 'Rotax 912 UL', mass: 58, powerW: 59600, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.27 },
+    engine: { name: 'Rotax 912 UL', mass: 52.7, powerW: 59600, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.27 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1376, kV2: 0.193 },
   },
   // HULL-B49 (the user: "you may add the 912iS"): THE 100 hp 912 - the Super Petrel LS's engine. Rotax 912 iS Sport:
-  // 73.5 kW (100 hp) at 5 800 rpm, 1 352 cm3 (84 x 61 mm), fuel-injected, gearbox i = 2.43, 63.6 kg with its ECU and
-  // generator (flyrotax.com, as recalled - INFERRED to the 912 UL's scope). The prop is the 912 UL's Warp Drive at the
+  // 73.5 kW (100 hp) at 5 800 rpm, 1 352 cm3 (84 x 61 mm), fuel-injected, gearbox i = 2.43, 63.6 kg 'engine with
+  // propeller speed reduction gearbox i = 2,43 with overload clutch' (v, flyrotax.com/products/912-is-sport-isc-sport;
+  // the fuel pumps 1.6 kg and an external alternator listed apart), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 59.2 kg (ENGINE ROWS, 22 Dec
+  // 2026, the dry convention; was 63.6). The prop is the 912 UL's Warp Drive at the
   // new power through genPropSynth (the same call gives the UL row's 1376 / 0.193 exactly). Price: the ladder, +22 %
   rotax912is_warp: {
     price: 22000,
-    engine: { name: 'Rotax 912 iS', mass: 63.6, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
+    engine: { name: 'Rotax 912 iS', mass: 59.2, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
@@ -877,10 +887,14 @@ const POWERPLANTS = {
     engine: { name: 'Lycoming IO-720-A1A', mass: 259.0, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 4477, kV2: 0.2658 },
   },
-  // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m
+  // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m. ENGINE ROWS (22 Dec 2026, the dry convention):
+  // 82.2 kg 'engine with propeller speed reduction gearbox i = 2,54 with overload clutch, turbocharger, intercooler,
+  // exhaust system' (v, flyrotax.com/products/915-is-a-isc-a; an older brochure's 84 kg added the ECU and injection) less
+  // the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 77.8 kg. Was 84 kg.
   rotax915_carbon: {
     price: 51600,   // PRICE-CAL: 34000 -> 51600 (new $48.5-55k)
-    engine: { name: 'Rotax 915 iS', mass: 84, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
+    engine: { name: 'Rotax 915 iS', mass: 77.8, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
     prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2061, kV2: 0.2090 },
   },
   // THE 915's BIG BROTHER (FLAGSHIP, the user 2 Nov: "add the 916 iS engine row" - four aboard on floats wanted more
@@ -892,9 +906,12 @@ const POWERPLANTS = {
   // (10-20 % under the 915's at the same continuous power, the same page) is not a row: the family's SFC law reads
   // 'four' for both. The prop is genPropSynth's at 1.80 m, 3 carbon blades, standard pitch, 117 kW (the 915's row
   // through the same call gives its 2061 / 0.2090 exactly). Price: the game's ladder, the 915's +12 % with the power.
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 85.8 kg, the same scope as the 915's 82.2 (v, flyrotax.com/products/
+  // 916-is-c), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 81.4 kg. Was 85.8 kg.
   rotax916_carbon: {
     price: 55300,   // PRICE-CAL: 38000 -> 55300 (new $51-60k)
-    engine: { name: 'Rotax 916 iS', mass: 85.8, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
+    engine: { name: 'Rotax 916 iS', mass: 81.4, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
     prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2216, kV2: 0.2090 },
   },
   // THE IN-LINE'S CEILING: the inverted six of the PT-19 trainer
