@@ -159,7 +159,7 @@ const COMMS_AERIALS = COMMS_SET.map(r => r.aerial);
 const ACC_LIGHT_KEYS = ACC_FIT_KEYS.filter(k => k === 'beacon');
 const ACC_HOME_KEYS = ACC_FIT_KEYS.filter(k => !COMMS_AERIALS.includes(k) && !ACC_LIGHT_KEYS.includes(k));
 const accHand = keys => keys.filter(k => !(typeof GEN_ACCESS !== 'undefined' && GEN_ACCESS[k] && GEN_ACCESS[k].on === 'cowl'))
-  .reduce((a2, k) => a2.concat(['acc_' + k + '_z', 'acc_' + k + '_h']), []);
+  .reduce((a2, k) => a2.concat(['acc_' + k + '_z', 'acc_' + k + '_h', 'acc_' + k + '_x']), []);   // (_x: WS-231's "across" row)
 const accFine = keys => keys.reduce((a2, k) => a2.concat(['acc_' + k + '_sL', 'acc_' + k + '_lv']), []);
 
 const CAGE_PARTS = [

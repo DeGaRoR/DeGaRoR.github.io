@@ -33,6 +33,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2);
+const TALL = 8;   // m: a trunk an aeroplane flying 4 m up cannot pass over (census, the flight row)
 
 // ---- the page child (G1330): the census round the aeroplane on HOME's stand, JSON on stdout's last line ----------
 if (argv[0] === '--page') {
@@ -65,12 +66,14 @@ if (argv[0] === '--page') {
       K.prem[0]++; if ((was && solidNow) || TH.at(p[0], y, p[1]) > 0) K.prem[1]++; if (was) K.prem[2]++;
     }
     // the fill trunk nearest the stand, as the page registered it
-    let best = null, bd = Infinity;
+    // (and the nearest that stands well over an aeroplane flying 4 m up: the flight row needs a trunk it can meet)
+    let best = null, bd = Infinity, tall = null, td = Infinity;
     for (const key of TH.keys()) { if (key.indexOf('fill:') !== 0) continue; const a = TH.get(key);
-      for (let o = 0; o < a.length; o += 5) { const d = Math.hypot(a[o] - cg[0], a[o + 1] - cg[2]); if (d < bd) { bd = d; best = Array.from(a.subarray(o, o + 5)); } } }
+      for (let o = 0; o < a.length; o += 5) { const d = Math.hypot(a[o] - cg[0], a[o + 1] - cg[2]); if (d < bd) { bd = d; best = Array.from(a.subarray(o, o + 5)); }
+        if (d < td && a[o + 4] - a[o + 2] >= TALL) { td = d; tall = Array.from(a.subarray(o, o + 5)); } } }
     const phys = w.trees.filter(T => (T.x - cg[0]) ** 2 + (T.z - cg[2]) ** 2 <= R * R).length;   // the woodland's physics trees (drawn or not)
     const out = { world: W.FLYDIY_WORLD, phys, cg: Array.from(cg), R, K, sets: TH.sets, keys: TH.keys().length, count: TH.count, fillSets: TH.keys().filter(k => k.indexOf('fill:') === 0).length,
-                  wood: TH.has('wood'), prem: TH.has('prem'), trunk: best, trunkD: bd, woodSolid: w.woodSolid,
+                  wood: TH.has('wood'), prem: TH.has('prem'), trunk: best, trunkD: bd, tall, tallD: td, woodSolid: w.woodSolid,
                   errors: P.errors.filter(e => /^(script |timer: |frame: )/.test(e)).slice(0, 5) };
     process.stdout.write('\nPAGE ' + JSON.stringify(out) + '\n');
     process.exit(0);
@@ -212,7 +215,7 @@ function flyAt(trunk, o) {
   const dmg = D ? { crashed: D.crashed, reason: D.reason, members: D.members, wing: D.broken.filter(i => sim.beams[i].cls === 'wing').length, breaks: D.breaks } : null;
   return { bad, reach, hits, vPass, dmg, atDist };
 }
-function flightChecks(trunk, tag) {
+function flightChecks(trunk, tag, flown, flownTag) {   // (flown: the trunk of the flight row, when the first is shorter than the aeroplane is high)
   const D = 60, TOUCH = 6;
   // the taxi: the old gate's run (full power to get rolling, then a third), stopped by the trunk alone
   const free = flyAt(null, { elev: 300, D, thr: 1, rollThen: 0.35, secs: 14 }), taxi = flyAt(trunk, { elev: 300, D, thr: 1, rollThen: 0.35, secs: 14, at: free.atDist });
@@ -225,9 +228,9 @@ function flightChecks(trunk, tag) {
   // the aeroplane goes on past (a crash, its own verdict) - what the trunk may no longer do is let a whole wing through
   const held = r => r.reach < D + 5, tore = r => !!(r.dmg && r.dmg.crashed && r.dmg.wing > 0);
   yes(side.every(r => !r.bad && r.hits > 0 && (held(r) || tore(r))), tag + ': across the span, ' + offs.map((off, i) => off + ' m -> ' + side[i].reach.toFixed(0) + (held(side[i]) ? '' : ' (the wing broke on it: ' + side[i].dmg.wing + ' members, a crash)')).join(', ') + ' m (the CG past the trunk\'s line by 5 m at most, or the wing broken on it)');
-  const Df = 40, a = flyAt(null, { elev: 300, agl: 4, V: 30, D: Df, thr: 1, secs: 4 }), b = flyAt(trunk, { elev: 300, agl: 4, V: 30, D: Df, thr: 1, secs: 4 });
+  const Df = 40, a = flyAt(null, { elev: 300, agl: 4, V: 30, D: Df, thr: 1, secs: 4 }), b = flyAt(flown || trunk, { elev: 300, agl: 4, V: 30, D: Df, thr: 1, secs: 4 });
   yes(!a.bad && !b.bad && a.hits === 0 && a.vPass !== null && b.hits > 0 && (b.vPass === null || a.vPass - b.vPass > 5),
-    tag + ': flown at it (4 m AGL, 30 m/s): ' + b.hits + ' beam contacts, ' + (b.vPass === null ? 'stopped by it (the CG to ' + b.reach.toFixed(1) + ' m, the trunk at ' + Df + (b.dmg && b.dmg.crashed ? '; a crash: ' + b.dmg.breaks + ' members broken' : '') + ')' : (a.vPass - b.vPass).toFixed(1) + ' m/s lost passing it')
+    (flownTag || tag) + ': flown at it (4 m AGL, 30 m/s): ' + b.hits + ' beam contacts, ' + (b.vPass === null ? 'stopped by it (the CG to ' + b.reach.toFixed(1) + ' m, the trunk at ' + Df + (b.dmg && b.dmg.crashed ? '; a crash: ' + b.dmg.breaks + ' members broken' : '') + ')' : (a.vPass - b.vPass).toFixed(1) + ' m/s lost passing it')
     + '; with no trunk it flies on past at ' + a.vPass.toFixed(1) + ' m/s, nothing touched');
 }
 {
@@ -262,7 +265,11 @@ if (FULL) {
     if (pg.trunk) {
       const a = pg.trunk, ground = pg.cg[1];   // (the sink: the drawn foot under the ground it stands on is not known here; the trunk's own length is)
       console.log('       the page\'s fill trunk nearest the stand (' + pg.trunkD.toFixed(0) + ' m): r ' + a[3].toFixed(2) + ' m, ' + (a[4] - a[2]).toFixed(1) + ' m long');
-      flightChecks({ r: a[3], h: a[4] - a[2], sink: 0 }, 'the page\'s own fill trunk');
+      // (REDS, 19 Dec: the fill tree nearest the stand is a small one now, its trunk 3.7 m: an aeroplane 4 m up passes over it, so
+      // the flight row takes the nearest trunk of TALL m or more; its bar - over 5 m/s lost - is the one it always had)
+      const t = pg.tall; yes(!!t, 'a fill trunk of ' + TALL + ' m or more round the stand');
+      if (t) console.log('       the nearest of ' + TALL + ' m or more (' + pg.tallD.toFixed(0) + ' m): r ' + t[3].toFixed(2) + ' m, ' + (t[4] - t[2]).toFixed(1) + ' m long');
+      flightChecks({ r: a[3], h: a[4] - a[2], sink: 0 }, 'the page\'s own fill trunk', t && { r: t[3], h: t[4] - t[2], sink: 0 }, t && 'the page\'s own ' + (t[4] - t[2]).toFixed(1) + ' m fill trunk');
     } else yes(false, 'a fill trunk near the stand');
   }
 }

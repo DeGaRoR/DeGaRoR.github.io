@@ -600,6 +600,7 @@ const MANIFEST = {
               'post_fx.js', 'shadow_near.js',
               'shed_shadow.js',   // G2070: the shed's shadow cache (app.js: SHED_SHADOW.pre / post round the garage's render)
               'studio.js',   // G3726 (PHONE-GARAGE): the black studio in the shed's place (app.js getHangar; the phone's room, a desktop option)
+              'cabin_far.js',   // CABIN-FAR (WS-299): the cabin seen from outside (app.js cabinFar, before the render)
               'prop_disc.js',   // G672: the propeller's disc, measured off its blades (app.js makes one per prop part)
               'contact_shadow.js',   // G1002: the tyres' contact shadows (app.js contactShadows, after poseModel)
               'shader_warm.js',   // G584: the programs the compile step warms beyond the scene (the shadow pass's depth, the full-screen passes)
@@ -626,6 +627,7 @@ const MANIFEST = {
               'trees_pack.js', 'trees.js', 'cover_ring.js', 'ground_scar.js', 'stand_cards.js', 'rock_map.js', 'cliffs.js',
               'rwy_kit.js',   // WS-138: THE RUNWAY KIT (the sock's model and law, the merged pools) - before render_world.js, hangar.js and pattern_vis.js, which stand through it
               'imp_hold.js',   // WS-171: a species' far cards held hidden till its impostor sheet reads back good (render_world IMPA.H)
+              'render_field.js',   // WS-391: the phone's test field, the whole of its world - render_world.js hands over to it on its first line
               'render_world.js',
               'hangar_floor.js', 'hangar_walls.js',
               'hangar_sky.js', 'props.js', 'wood_tex.js', 'skin_tex.js',
@@ -1452,11 +1454,14 @@ window.FLYDIY_BOOT.then(function () {
       var u = SRC[n]; if (!u) return Promise.resolve(false);
       busy++;
       return (got[n] = new Promise(function (res) {
-        var s = document.createElement('script'); s.async = false; s.setAttribute('data-lazy', n);
-        s.onload = function () { busy--; res(true); };
-        s.onerror = function () { busy--; console.warn('flyDiy: ' + u + ' did not load'); res(false); };
-        s.src = u; s.setAttribute('src', u);
-        (document.body || document.head).appendChild(s);
+        var put = function (k) {   // (PACK-WAIT: a file that fails is asked for twice more before its feature is absent)
+          var s = document.createElement('script'); s.async = false; s.setAttribute('data-lazy', n);
+          s.onload = function () { busy--; res(true); };
+          s.onerror = function () { if (k < 2) { setTimeout(function () { put(k + 1); }, 400 * (k + 1)); return; } busy--; console.warn('flyDiy: ' + u + ' did not load'); res(false); };
+          s.src = u; s.setAttribute('src', u);
+          (document.body || document.head).appendChild(s);
+        };
+        put(0);
       }));
     }));
   };
@@ -1725,7 +1730,21 @@ window.FLYDIY_BOOT.then(function () {
         catch (e) { console.warn('flyDiy: the world composition (app.js composes it again)', e); window.FLYDIY_WORLD_MADE = null; }
         later(function () {
           while (i < tags.length) one();
-          for (var j = 0; j < ext.length; j++) { var e = document.createElement('script'); e.src = ext[j]; e.async = false; document.body.appendChild(e); }
+          // PACK-WAIT (19 Dec, the user: "the pavement is not drawn ... not the first time"): HOW MUCH OF THE WORLD PACK IS IN. The files run
+          // after app.js, whenever the network hands them over; a world built before render_premises.js was in had no apron, no road and no
+          // town for the session. render_world waits on FLYDIY_WORLDPACK.p before its first step; a file that fails is asked for twice more
+          var WP = window.FLYDIY_WORLDPACK = { left: ext.length, n: ext.length, failed: [], retried: 0, done: !ext.length }, wpRes;
+          WP.p = new Promise(function (res) { wpRes = res; }); if (WP.done) wpRes();
+          var put = function (u, k) {
+            var e = document.createElement('script'), end = function () { if (!--WP.left) { WP.done = true; wpRes(); } };
+            e.onload = end;
+            e.onerror = function () {
+              if (k < 2) { WP.retried++; setTimeout(function () { put(u, k + 1); }, 400 * (k + 1)); return; }
+              WP.failed.push(u); console.warn('flyDiy: ' + u + ' did not load (3 tries)'); end();
+            };
+            e.src = u; e.async = false; document.body.appendChild(e);
+          };
+          for (var j = 0; j < ext.length; j++) put(ext[j], 0);
         });
       });
     });

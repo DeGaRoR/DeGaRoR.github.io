@@ -57,5 +57,12 @@ for (const fps of [60, 'off']) { const y = run({ on: true, work: mixed, fps }); 
 const ho = run({ on: false, work: () => 40 }), hn = run({ on: true, work: () => 40 });
 verdict(hn.fps >= ho.fps - 0.05, 'work past 33 ms is not made worse (' + ho.fps.toFixed(1) + ' to ' + hn.fps.toFixed(1) + ' fps)');
 verdict(run({ on: true, work: mixed, rig: true }).timers === 0, 'a rig\'s clock is never touched');
+// the menu's row (the user, 16 Dec): 'smoother timing', free, off by default; the real apply line run on a stand-in clock
+{ const g = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+  verdict(/\{ k: 'evenwait', label: 'smoother timing', free: true, def: 'off'/.test(g) && (g.match(/rows: \[[^\]]*'evenwait'/g) || []).length === 2, 'the graphics menu has the row in both its lists, off by default');
+  const line = (g.match(/^ *if \(W\.FLYDIY_PACE && typeof W\.FLYDIY_PACE\.evenWait.*$/m) || [''])[0], calls = [], S = { evenwait: 'off' };
+  const go = new Function('W', 'S', 'applied', line), ap = {}, W = { FLYDIY_PACE: { evenWait: x => calls.push(x) } };
+  for (const v of ['off', 'off', 'on', 'on', 'off']) { S.evenwait = v; go(W, S, ap); }
+  verdict(JSON.stringify(calls) === '[true,false]', 'picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 (' + JSON.stringify(calls) + ')'); }
 console.log('GATE EVENWAIT: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

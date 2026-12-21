@@ -293,6 +293,7 @@
   // G1460 (SOFT-GPU) NO ANISOTROPY ON A SOFTWARE RENDERER: SwiftShader filters on the CPU, an anisotropic fetch up to 16
   // bilinear taps - and the ground, the pavement and the props ask for 8-16. three clamps every texture's anisotropy to
   // capabilities.getMaxAnisotropy() at upload, so the rung answers 1 there; on a card nothing changes
+  const PHONE_FLY = (() => { try { return !!(window.PROFILE && window.PROFILE.flight); } catch (e) { return false; } })();
   if (typeof window !== 'undefined' && window.GFX && window.GFX.soft && window.GFX.soft()) renderer.capabilities.getMaxAnisotropy = () => 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -303,10 +304,10 @@
   setExp(1.12);
   // THE ATMOSPHERE (SKY S3/S5): the two day-only tables bake here (~300 ms, once), so the shed's
   // backdrop can take the dome before the world is built; render_world's own init call is a no-op after this
-  if (typeof ATMO !== 'undefined') ATMO.init(renderer);
-  renderer.shadowMap.enabled = true;
+  if (typeof ATMO !== 'undefined' && !PHONE_FLY) ATMO.init(renderer);   // (PHONE-LIGHT, WS-391: render_field.js has its own plain sky - no tables, no splice in every shader)
+  renderer.shadowMap.enabled = !PHONE_FLY;
   renderer.shadowMap.type = THREE.PCFShadowMap;   // PCFSoft is gone in r186 (W0.5a): PCF, the fallback it names
-  if (window.SHADOW_NEAR && SHADOW_NEAR.hook) SHADOW_NEAR.hook(renderer);   // G1125: the shadow pass wrapped - what the near map's viewports and the far map hide for their walks is shown again as it ends (shadow_near.js)
+  if (window.SHADOW_NEAR && SHADOW_NEAR.hook && !PHONE_FLY) SHADOW_NEAR.hook(renderer);   // G1125: the shadow pass wrapped - what the near map's viewports and the far map hide for their walks is shown again as it ends (shadow_near.js)
   // THE RESOLVE PASS (G144) takes the main render off the default framebuffer
   // so it can have eight MSAA samples instead of the four `antialias: true`
   // hands out, a downsample filter that is ours rather than the compositor's,
@@ -338,7 +339,7 @@
   }
   // THE CLOUDS (CLOUDS C1): the volumetric layer draws over the scene inside the resolve pass, before
   // the resolve, reading its depth; the world only (the shed sees the dome; the layer in it is C3's)
-  if (typeof CLOUDS !== 'undefined' && aa && aa.setOverlay) {
+  if (typeof CLOUDS !== 'undefined' && aa && aa.setOverlay && !PHONE_FLY) {   // (PHONE-LIGHT: no clouds)
     CLOUDS.init(renderer);
     // A6 (G436.7): the march runs BEFORE the scene (the previous frame's depth ends its rays) and the
     // composite is a quad in the world scene at the cloud's own depth - the silhouettes per MSAA sample
@@ -1246,7 +1247,6 @@
   // G3791 (PHONE-TESTFLIGHT): THE PHONE'S TEST FLIGHT - a phone page booted with the test-flight intent (profile.js
   // PROFILE.flight: boot 'testfield'). It rolls out on the pilot's circuit as the boot lifts (bootOpts.done), the hand is
   // not offered (setManual), and every way back to the shed is the garage page again (rollInScreen -> PROFILE.flyEnd)
-  const PHONE_FLY = (() => { try { return !!(window.PROFILE && window.PROFILE.flight); } catch (e) { return false; } })();
   if (typeof window !== 'undefined') window.FLYDIY_SHED = () => hangar;   // G1522: the garage's shed (its materials), for the menu's live rows
   // WHERE THE REFLECTIONS COME FROM (user: "can we get lighting from HDRI? Try
   // that as a new option"). Two sources, one target:
@@ -1428,6 +1428,7 @@
     return Promise.all([pmremWarm('room', 256), sky && sky.image && sky.image.width ? pmremWarm('sky', sky.image.width / 4) : null]);
   };
   function bakeHangarEnv(o) {
+    if (PHONE_FLY) return;   // PHONE-LIGHT: that page's garage is never on the screen
     if (envDeferred || envAway) { envDirty = true; return; }
     if (!hangar || !THREE.PMREMGenerator || !renderer.setRenderTarget) return;
     // GARAGE-VIEW: the room's probe is shot at the ROOM's level (a cooked scene shows the outdoors at the game's exposure: the walls and
@@ -3088,6 +3089,23 @@
   // root has no parent, so three's world IS the aeroplane's frame), fed the
   // controls' grp-local transforms through shadow groups; the drawn skeleton
   // under grp takes the solved joint locals, and is what `dress` reads.
+  // PHONE-LIGHT (WS-391, the user 19 Dec: "maybe no interior view in that mode and no gauges drawn?"): the phone's test flight is watched from
+  // outside. The first cut dropped everything marked 'inside' and went too far (the user, the same day: "seats and controls should be drawn
+  // ... and definitely the bulkheads and firewalls. The stearman for example is see-through now, open at the engine end"): a firewall, a
+  // bulkhead and a liner wear that mark too. What goes now is only what costs a program of its own and cannot be read from outside: the
+  // dials (their atlas faces and needles), the lamps (21 draws, and the three lights they stand in every lit program) and the people
+  // (?phonecrew=1 keeps them). In place: that page never comes back to its shed (PROFILE.flyEnd reloads it)
+  function phoneOutsideOnly(data) {
+    if (data.phoneLight) return;
+    const M = data.mats || {}, crew = /[?&]phonecrew=1(&|$)/.test(location.search || '');
+    const gone = k => { const m = M[k]; return !!(m && ((m.char && !crew) || m.panel || m.lamp || m.lampCup)); };
+    const keep = G => { const o = {}; for (const k in G) if (!gone(k)) o[k] = G[k]; return o; };
+    data.groups = keep(data.groups);
+    data.parts = (data.parts || []).filter(p => p.kind !== 'gauge')
+      .map(p => Object.assign({}, p, { groups: keep(p.groups) })).filter(p => Object.keys(p.groups).length);
+    if (!crew) data.people = null;
+    data.phoneLight = 1;
+  }
   function buildPeople(data, grp, ctlMoves) {
     const recs = data && data.cage && data.people;
     const CC = window.CAGE_CHAR, CW = window.CAGE_CREW;
@@ -3315,7 +3333,7 @@
   // aeroplane casts with, on the fold's own material: compileCraftLinks compiles them with the craft. Never drawn
   function shadowFoldProto(mdl) {
     const G = new THREE.Group();
-    if (!mdl || !mdl.grp || mdl.fbBuilt || mdl.shadowFold || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton) return G;
+    if (PHONE_FLY || !mdl || !mdl.grp || mdl.fbBuilt || mdl.shadowFold || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton) return G;
     const seen = new Set();
     mdl.grp.traverse(o => { const mt = o.material; if (!o.isMesh || !o.castShadow || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || !mt || Array.isArray(mt)) return;
       const k = mt.side + '|' + mt.shadowSide; if (seen.has(k)) return; seen.add(k);
@@ -3327,7 +3345,7 @@
     return G;
   }
   function shadowFoldBuild(mdl) {
-    if (!mdl || !mdl.grp || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton || !THREE.BufferGeometry || !THREE.Sphere) return null;
+    if (PHONE_FLY || !mdl || !mdl.grp || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton || !THREE.BufferGeometry || !THREE.Sphere) return null;
     if (mdl.shadowFold) return mdl.shadowFold;
     const grp = mdl.grp;
     const written = new Set();
@@ -3468,6 +3486,7 @@
     // one decode and the b64 drop; the cage and the generated skin are already
     // decoded groups and never had a b64 to lose.
     let dec;
+    if (PHONE_FLY && data.cage) phoneOutsideOnly(data);   // PHONE-LIGHT
     if (data.cage || data.generated) dec = data.groups;
     else {
       dec = window.MODEL_DECODE(key);
@@ -5374,6 +5393,7 @@
   // recorder's 'diverged' event says what broke (endFlight). One pass over the nodes a frame; FLYDIY_NANGUARD_OFF: the old page
   const POSE_MAX = 1e7;
   const poseLast = { t: null, v: null };              // the last sound frame of the flight: its time, the CG's speed (the recorder's line)
+  let poseHeld = false;                               // this frame's pose is the held one (poseModel): the cabin's switch holds with it
   function poseSound() {
     const p = sim && sim.p;
     if (!p || window.FLYDIY_NANGUARD_OFF) return true;
@@ -5387,7 +5407,8 @@
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
-    if (!poseSound()) return;                           // POSE-HOLD
+    poseHeld = !poseSound();
+    if (poseHeld) return;                               // POSE-HOLD
     if (!inGarage && !model.restBaked) restBake();      // G2750: the first flight frame, before its pose writes
     // G179: THE POSE IS PINNED TO THE STRUCTURE. `cg` here is sim.bodyOrigin()
     // — the firewall ring, the datum the axes are already taken from — not
@@ -7807,7 +7828,7 @@
   // solver's own DMG_ON rule), off with ?scuff=0 (FLYDIY_SCUFF = false: the A/B, no wrapper made). null = off: the model
   // carries no scuff state, buildModel wraps nothing, scuffFrame returns on its first test
   function scuffFor(d) {
-    if (!window.SKIN_SCUFF || window.FLYDIY_SCUFF === false) return null;
+    if (!window.SKIN_SCUFF || window.FLYDIY_SCUFF === false || PHONE_FLY) return null;   // (PHONE-LIGHT: one program a finish, not two)
     const on = ((d && d.params && d.params.damage) ?? (typeof window.FLYDIY_DAMAGE === 'boolean' ? window.FLYDIY_DAMAGE
                : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT))) === true;
     if (!on) return null;
@@ -8175,6 +8196,7 @@
   const SCARS = { st: null, vS: -1, on: false, last: null };
   const scarPageOn = () => (typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT === true));
   function groundScars() {
+    if (PHONE_FLY) return;   // PHONE-LIGHT
     const D = !inGarage && sim && world && scarPageOn() ? dmgNow() : null;
     // SCAR-LIVE: the strokes since the last frame laid now (the seal or a reset first lets the trail go); a frame's work
     // is bounded by the hop (liveFrame strokes)
@@ -8499,6 +8521,7 @@
     try { return patOn; } catch (e) { return { graph: false, slope: false, targets: false, map: false }; }
   };
   function patternVisFor(from, st) {
+    if (PHONE_FLY) return;   // PHONE-LIGHT: no ribbons
     // Keep one retired overlay until its replacement has had a chance to use
     // the warmed programs. Disposing the last holder before rebuilding releases
     // all three guide programs, so the first rollout links identical GLSL again.
@@ -8922,6 +8945,7 @@
   const WET_N = 1500;
   let wetPool = null;
   function wetPoolGet() {
+    if (PHONE_FLY) return null;   // PHONE-LIGHT: no water on the field
     if (typeof location !== 'undefined' && /[?&]waterfx=0(?:&|$)/.test(location.search)) return null;
     if (wetPool || !window.SPRAY || !THREE.InstancedBufferGeometry) return wetPool;
     wetPool = SPRAY.make(THREE, FX_FEW() ? WET_N >> 1 : WET_N); wetPool.mesh.visible = false;   // (WS-091: halved on the phone's few)
@@ -9407,7 +9431,7 @@
     AEROWX.aeroWxSetMud(THREE, GDX.G ? 0 : mudCoat);   // (GROUND-FX: with the computed grid the live term draws the mud; the cone stays the fallback)
   }
   function dustMake() {
-    if (dustFx || DUST_Q === 0 || typeof DUST === 'undefined' || !THREE.InstancedBufferGeometry) return dustFx;
+    if (PHONE_FLY || dustFx || DUST_Q === 0 || typeof DUST === 'undefined' || !THREE.InstancedBufferGeometry) return dustFx;
     const G = window.GFX && window.GFX.get ? window.GFX.get() : null;
     const sys = DUST.makeSystem(FX_FEW() ? 'few' : ((G && (G.build || G.preset)) || 'gamer'));   // (WS-091: the phone's few)
     const draw = DUST.make(THREE, sys);
@@ -9536,6 +9560,7 @@
     AEROWX.aeroWxSetRain(THREE, glassWet, V, RAIN_ST.t, g);
   }
   function syncRainFx(dt) {
+    if (PHONE_FLY) return;   // PHONE-LIGHT: one fair day drawn
     const R = typeof CLOUDS !== 'undefined' && CLOUDS.ready ? CLOUDS.rain : 0, G = window.GFX && window.GFX.get ? window.GFX.get() : null;
     const pick = RAIN_Q === 0 ? 'off' : FX_FEW() ? 'off' : ((G && G.rain) || 'auto');   // (WS-091: no streaks on the phone's few)
     const tier = pick === 'auto' ? (G && /^(laptop|potato|retro)$/.test(G.preset || '') ? 'lean' : 'full') : pick;   // auto: lean on the light presets
@@ -9815,6 +9840,7 @@
     buildShadowProxy();
     curKey = key;
     if (model) {
+      if (window.CABIN_FAR) CABIN_FAR.drop(model);
       craft.remove(model.grp);
       // G2400 (FREIGHT-STRAP): the strapped load's group is not the model's to give back (fsSync hangs it on the new one)
       try { if (FST.flight && FST.flight.parent) FST.flight.parent.remove(FST.flight); } catch (e) {}
@@ -14407,8 +14433,9 @@
     // berth's lane (laneD: the lane's d, inboard < 0) - on the finger's far half: a guide pile stands on its near half at
     // the root (x -5.0 .. -4.2, z 1.2 .. 3.0 in the collider), and the main float's flank piles reach z 1.0
     berth: { o: [-4.2, 1.6], u: [0, 1], n: [1, 0], at: 9, s: [0, 13], laneD: -1.2, via: [[2.5, 0.6], [-5.4, 0.6]] },
-    clear: 0.60,             // its hull / floats this far off the DRAWN edge: the float's collider (1 m cells on the item's
-                             // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
+    clear: 0.76,             // its hull / floats this far off the DRAWN edge (at 0.30 they sat in the float's collider and were shoved
+                             // up the side, 8 Dec). 0.60 -> 0.76, 19 Dec: WS-190's float has a mooring ball at the finger's end, its
+                             // collider 0.70 m out, 4.4 m fore of the station (GATE SCENES)
     // the cargo, deck-local (x along, z across: +-1.6 the flanks), on the main float's +x reach out from under the trestle
     // and off the walkers' lane
     cargo: [['pallets_stack', 6.4, 0.7, 0.2], ['crate_wood_a', 7.9, 0.8, 1.4], ['crate_wood_b', 7.7, -0.1, 0.6],
@@ -14900,7 +14927,7 @@
       if (!this.on || inGarage || !ap) return;
       const ph = ap.phase;
       if (ph === this.phase) return;
-      const m = DIRECTOR_CUTS[ph];
+      const cut = DIRECTOR_CUTS[ph], m = PHONE_FLY && cut === 'tower' ? 'chase' : cut;   // (WS-391: the tower stands 500 m from the aeroplane - a dot on a phone)
       this.phase = ph;
       if (!m || m === cam.mode) return;
       if (cam.mode === 'cockpit' || cam.mode === 'free') { this.stop(); return; }   // the player's own eye
@@ -17039,7 +17066,7 @@
     }
     const trip = tripOpen('rollout');
     tripSync = null;                   // this trip's export, read once by the aircraft's keys
-    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { tripClose(trip); reveal(); }); };
+    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { cabinReady(); tripClose(trip); reveal(); }); };   // (the screen still up: no frame is drawn before it lifts)
     const anim = () => { if (sync) rollAnim(trip, toWorld); else toWorld(); };
     if (sync && window.CAGE_UI) tripPhase(trip, 'craft', anim); else anim();
   }
@@ -17185,7 +17212,7 @@
     // past R_ACT): +5 impostor draws at the stand. The eye goes round the aeroplane now, as this frame's own camera pass would put it
     { const c = cgFinite(sim.cgPos()); target.set(c[0], c[1], c[2]); placeCamera(); }
   }
-  let frameWait = null, holdRender = false, worldPrelink = null;
+  let frameWait = null, holdRender = PHONE_FLY, worldPrelink = null;   // (PHONE-LIGHT: the flight page draws nothing before its field is ready - its 'frames' step lets go)
   // NEW-PLANE (3 Nov): AN OPAQUE PANEL OVER THE SHED HOLDS ITS FRAMES. The full-screen new-aeroplane chooser covers the
   // whole page while it is up (the user: "No calculations or rendering while choosing"), so the loop draws nothing
   // behind it; the chooser releases the hold on Generate or Cancel (src/viewer/new_plane.js). The loop ALSO asks the
@@ -17378,7 +17405,7 @@
     const was = holdRender;
     holdRender = gfLive() ? was : true;   // (?boot=garagefirst: behind a live garage the picture is never held)
     const release = () => { holdRender = was; };
-    return compileCraftLinks().then(() => craftHullWarm()).then(() => hybridWarm()).then(release, e => { release(); throw e; });
+    return compileCraftLinks().then(() => PHONE_FLY ? null : craftHullWarm()).then(() => PHONE_FLY ? null : hybridWarm()).then(release, e => { release(); throw e; });
   }
   // G1121: THE HYBRID'S KEPT LIVE MESHES are out of the graph (flown_bake.js park) and three's compile walks the graph -
   // so the craft's compile takes them by stand-in (their programs and their depth variants, in the world's lights)
@@ -17516,6 +17543,10 @@
   function compileCraftLinks() {
     const inW = craftInWorldNow, KG =(window.FLOWN_BAKE && FLOWN_BAKE.FB.noKeptCompile) ? new THREE.Group() : keptGroup().KG;   // (?fbake=nokeptcompile)
     const jobs = [compileSliced(craft, aa && aa.target ? aa.target() : null, scene, false, inW)];
+    // PHONE-LIGHT (WS-391, the user 19 Dec, off a phone's log: 51 s from Go to flying, two freezes of 21.5 and 8.3 s on a queue of 163
+    // programs, 95 of them never drawn): the phone's test flight never comes back to this page's garage (PROFILE.flyEnd reloads it), so
+    // nothing is linked for the shed's lights, the reflection probe, the scuff awake or a crash
+    if (PHONE_FLY) return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000);
     try { for (const q of shadowFoldProto(model).children.slice()) KG.add(q); } catch (e) { console.warn('craft compile: the shadow fold', e && e.message); }   // (the fold's own programs: shadowFoldProto)
     if (KG.children.length) jobs.push(compileSliced(KG, aa && aa.target ? aa.target() : null, scene, false, inW));
     if (typeof PROG_WARM !== 'undefined' && PROG_WARM.depthVariants) {
@@ -17541,7 +17572,7 @@
     craftEarly = compileCraftLinks().catch(e => console.warn('craft early:', e && e.message));
     // ...and as the shed's own compile step keys it, undressed (the mesh behind the cage, its lights uncounted): the
     // model built here is new to the room (the node census: its ~25 CRAFT_NEAR_ONLY programs were that step's links)
-    if (inGarage && hangar && craft.parent === hangarScene) {
+    if (!PHONE_FLY && inGarage && hangar && craft.parent === hangarScene) {   // (PHONE-LIGHT: no way back to this shed)
       const shed = () => compileSliced(craft, ensureEnvRT(), hangarScene)
         .then(() => compileSliced(craft, aa && aa.target ? aa.target() : null, hangarScene))
         .then(() => { const { helper } = PROG_WARM.depthVariants(THREE, renderer, [craft]); return compileSliced(helper, PLAIN_RT(), hangarScene, true); })
@@ -17695,7 +17726,7 @@
     return p + ',' + sp;
   }
   function craftLightsKeep() { const sg = craftLightSig(); if (sg) try { localStorage.setItem(CRAFT_LIGHTS, sg); } catch (e) {} }
-  function craftLightsWant() { let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {} return want; }
+  function craftLightsWant() { if (PHONE_FLY) return '0,0'; let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {} return want; }
   // THE STAND-INS, ONE GROUP PER SCENE (lever 2): made with the aircraft's light signature (intensity 0, no shadow: no light, only
   // the program key's counts). Their VISIBILITY IS READ LIVE (the 14:01 census: a group left in the shed while the aircraft was
   // hidden, then paths that show it for one call - the roll-out shot, the craft step's compile - drew stand-ins AND lights, 5 point
@@ -18091,7 +18122,7 @@
     // W6 (GPS-STALL): the roll-out shot's shadow pass, its first draws and every program's first use under this screen
     // (shedShadowWarm), once per aeroplane and graphics; only where the shot plays. ?shadowwarm=0: off (the A/B)
     { id: 'shedWarm', part: 'craft', label: "your aeroplane's shaders", w: 2, key: () => modelId() + '|' + gfxKey(), deps: ['craft'],
-      when: () => !SHADOW_WARM_OFF && RA_Q !== '0' && typeof ROLLANIM !== 'undefined' && inGarage && !!WF && typeof renderer.compileAsync === 'function',
+      when: () => !PHONE_FLY && !SHADOW_WARM_OFF && RA_Q !== '0' && typeof ROLLANIM !== 'undefined' && inGarage && !!WF && typeof renderer.compileAsync === 'function',
       fn: () => shedShadowWarm() },
     // ---- THE WORLD: built once (the boot), then only what a new stand or new graphics need
     { id: 'world', part: 'world', label: 'laying out the world', w: 20, key: () => WF ? 'built' : null,
@@ -18260,6 +18291,8 @@
           return shadowWarm().then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
     } },
   ];
+  // PHONE-LIGHT (WS-391): the field has nothing that streams, parks, grows or settles - its whole world is there after 'world'
+  if (PHONE_FLY) for (const s of TRIP_STEPS) if (['stages', 'restore', 'town', 'parking', 'trees', 'ring', 'settle', 'images'].includes(s.id)) s.when = () => false;
   const TRIP_BY = {}; for (const s of TRIP_STEPS) TRIP_BY[s.id] = s;
   const PK_ASYNC = () => !!(typeof window !== 'undefined' && window.PARKED && typeof renderer.compileAsync === 'function');
   // does step s run in trip t? (`ran`: what ran before it in this trip - a plan simulates it)
@@ -22107,6 +22140,7 @@
   // the eye is published in the shed's frame and has to be walked into the
   // flying model's; see flyEyeAt().
   function flEyeWhy() {
+    if (PHONE_FLY) return 'No cockpit view in the phone’s test flight.';   // PHONE-LIGHT: its cabin is not drawn
     if (curKey !== 'gen') return 'The cockpit view is your own build’s.';
     if (!window.CAGE_CREW_EYE)
       return 'No pilot in this build — turn the crew layer on (Cabin fit → fitted)';
@@ -22231,6 +22265,28 @@
     return FL_REVEAL_K;
   }
   const flUp = new THREE.Vector3();
+  // CABIN-FAR (WS-299, the user 15 Dec): outside the cockpit view the cabin is drawn simplified (src/viewer/cabin_far.js:
+  // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
+  // in the shed, and from a broken or lastingly bent member round the cabin until the repair. No gauge is drawn then; GAUGECULL, below, works whenever the whole cabin is the one drawn outside.
+  const cabinToDef = v => wreckToDef()(v);
+  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); } }   // made under the roll-out's screen (~0.15 s)
+  // (A0 ASSIST, 19 Dec, GATE LINKFRAME 12: its material is a new copy of the dials', so the link guard left its first draw out - and the
+  // whole cabin was hidden that same frame: one frame of flight with no cabin at all. Compiled here, still under the screen, the craft in
+  // the world as the frame will find it; the program is the dials' own, already linked.
+  // Then one triangle of it drawn off screen: its 0.6 MB of buffers and its picture go up here, not in the flight - GATE ROUNDTRIP's
+  // 'no background loading in flight': 15.3 -> 15.9 MB on the first plane. Compiled first, or the guard would leave this draw out too)
+  function cabinWarm() {
+    const F = model.cabinFar; if (!F || typeof PROG_WARM === 'undefined' || typeof renderer.compileAsync !== 'function') return;
+    try { const G = new THREE.Group(); for (const o of F.far) G.add(PROG_WARM.standIn(o, o.material));
+      const T = aa && aa.target ? aa.target() : null; craftInWorldNow(() => compilePass(G, T, scene)).catch(() => {});
+      warmDrawSliced(scene, T, null, F.far, craftInWorldNow); } catch (e) { console.warn('cabin far warm:', e && e.message); }
+  }
+  function cabinFar() {
+    // (PHONE-LIGHT, WS-391: not on the phone's test flight - its cabin has no dials to picture, and the simple one wears the dials' program, dropped there)
+    if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
+    const D = inGarage ? null : dmgNow();
+    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
+  }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
   // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
@@ -22279,6 +22335,7 @@
   function gaugeShowAll(m) { for (const g of m.gauges) if (g.gcHid) { g.obj.visible = true; g.gcHid = false; } GAUGE_CULL.last = null; }
   function gaugeCull() {
     const m = model; if (!m || !m.gauges || !m.gauges.length || !m.grp) return;
+    if (m.cabinFar && m.cabinFar.simple) return;   // CABIN-FAR draws no gauge at all; the frame the whole cabin is back, this decides again
     if (GAUGE_CULL.model !== m) gaugeCullPrep(m);
     if (!GAUGE_CULL.on || inGarage || cam.mode === 'cockpit' || !camera.isPerspectiveCamera) { if (GAUGE_CULL.last !== 'all') { gaugeShowAll(m); GAUGE_CULL.last = 'all'; } return; }
     m.grp.updateWorldMatrix(true, false);
@@ -24263,6 +24320,7 @@
     placeCamera();
     if (typeof ROLLANIM !== 'undefined') ROLLANIM.camera();   // B10: the shot's eye over the orbit's
     if (CAREER_DEV && introAt) storyIntroPlace();             // G3380: the opening's eye over the orbit's
+    cabinFar();                                               // CABIN-FAR: the eye is placed, the render is next
     gaugeCull();                                              // WS-299 GAUGECULL: the eye is placed, the render is next
     // (The part callout used to be re-projected here every other frame. It is
     // gone — it sat on the one thing it was naming — and the frame loop got
@@ -24867,6 +24925,13 @@
   // cached programs (a stand-in whose key three already holds: ~0.1 ms) and then meets a run of NEW ones - the studio's
   // lights re-key every lit program of the plane - 64 new sources in one task. `gmax` caps the group for a path whose sets
   // are mostly new (the thumb's and the fiche's screen compile: 2 - a new AEROSKIN source alone is 0.1-0.3 s)
+  // PHONE-LIGHT (WS-391): a program is made for what the flight draws, and for nothing that stays hidden (the truss, the proxy, the
+  // design aids) - but the propeller's disc, hidden until the engine turns
+  function phoneDraws(o) {
+    if (o.userData && o.userData.propDisc) return true;
+    for (let p = o; p; p = p.parent) if (!p.visible && p !== craft && !(model && p === model.grp)) return false;
+    return true;
+  }
   function compileSliced(sc, target, lit, fogless, dress, gmax) {
     const D = dress || (f => f());
     if (typeof renderer.compile !== 'function' || typeof renderer.compileAsync !== 'function' || typeof PROG_WARM === 'undefined' || !PROG_WARM.standIn)
@@ -24878,6 +24943,7 @@
     D(() => sc.traverse(o => {
       if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return;
       if (lean && lean.has(o)) { LAB.cubeSkipped++; return; }
+      if (PHONE_FLY && !phoneDraws(o)) return;
       const g = o.geometry;
       const gk = g && g.attributes ? Object.keys(g.attributes).join(',') + '|' + Object.keys(g.morphAttributes || {}).join(',') + (g.morphTargetsRelative ? 'r' : '') : '';
       const ok = (o.isInstancedMesh ? 'I' + (o.instanceColor ? 'c' : '') + (o.morphTexture ? 'm' : '') : '') + (o.isSkinnedMesh ? 'S' : '') + (o.isBatchedMesh ? 'B' : '')
@@ -25262,6 +25328,7 @@
   }
   bootStep('compile', 'compiling the shaders', 14, () => {
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
+    if (PHONE_FLY) return;   // PHONE-LIGHT: that page's garage is never on the screen
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
     if (inGarage) shedDayTick();   // C0c: the day first - the passes compile what first light draws, the bake shoots it once
     if (inGarage) syncLightLayout(garageScene());   // (lever 2, 29 Nov: the shed compiles with the light layout its frames draw)
@@ -25300,7 +25367,7 @@
     // G441: the see-through programs, after the room is up. G1027 (B8B9 on train 14): UNDER THE SCREEN, a task after first
     // light, not on a 1.5 s timer - "no background loading in the garage" (B9), and the timer fired into the first
     // roll-out's shot when Roll out came quickly (22 links counted in roll-out 1 by the page in node)
-    if (typeof renderer.compileAsync !== 'function' || !hangar) return;   // (the harness: nothing to warm, the boot stays synchronous)
+    if (typeof renderer.compileAsync !== 'function' || !hangar || PHONE_FLY) return;   // (the harness: nothing to warm, the boot stays synchronous)
     return new Promise(res => setTimeout(res, 0)).then(() => compileXrayVariants());
   });
   if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('frames');   // B9: the world from the stand, drawn once under the overlay
