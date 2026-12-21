@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-21T21:57:35Z
+2026-12-21T22:23:57Z
 RUNNING: planes-finkeel-a since 21:30Z (15 gates, --jobs=2; then planes-finkeel-m after ws364-q-1)
-QUEUE PLACES: 1 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built) / 2 planes-finkeel-m (* Planes; master 28eb53644, 12 gates) / 3 planes-finkeel-fly (* Planes; 3 circuits --world jolene on 72da83afc and on 28eb53644) / 4 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 5 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 6 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 7 reds-wd-1 (for * A0 REDS via * A0 Assist; waterdamp 4+4, cand3 vs base) / 8 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 9 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 10 width-c7-1 (* A0 Assist hotfix; 5 gates on e72cf5f28) / 11 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 12 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 13 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
+QUEUE PLACES: 1 ws364-q-1 (* World; branch 5357a73d7 + master 6167a7873, built) / 2 planes-finkeel-m (* Planes; master 28eb53644, 12 gates) / 3 planes-finkeel-fly (* Planes; 3 circuits --world jolene on 72da83afc and on 28eb53644) / 4 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 5 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 6 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 7 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 8 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 9 width-c7-1 (* A0 Assist hotfix; 5 gates on e72cf5f28) / 10 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 11 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 12 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -19,3 +19,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - NOTE ~21:45Z (* A0 Assist's standing rule): every job now starts with git fetch origin master:refs/remotes/origin/master; its SHA goes to ci/<id>/origin_master.txt. Here origin/master was already 28eb53644 (21 Dec, = remote); only local master was old (c1d0e0def, 15 Dec), and COMMITHYGIENE uses that only if origin/master is missing. width-c7-1 has not run yet: it fetches first.
 - ws450-1 DROPPED ~22:10Z at the owner's ask (moved to WORKER-1 as ws450-2); never started here
 - engrows-2-ab (and engrows-2-bench) DROPPED ~22:15Z at * Engine Rows' ask via A0 Integration (moved to WORKER-5); never started here
+- reds-wd-1 DROPPED ~22:40Z at * A0 Assist's ask (moved to WORKER-3); never started here
