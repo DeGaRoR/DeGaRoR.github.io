@@ -1,4 +1,4 @@
-job rg-treerows-1 @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
+job rg-treerows-1 @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -68,6 +68,10 @@ the gates' own lines:
      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
+== b10_commithygiene: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T08:20:26Z | end 2026-12-21T08:20:30Z rc=0
+the gates' own lines:
+   GATE COMMITHYGIENE: PASS
+
 ==== b01_treewalk ====
 TREEWALK       PASS
 
@@ -134,6 +138,11 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (19)
+
+==== b10_commithygiene ====
+COMMITHYGIENE  PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
