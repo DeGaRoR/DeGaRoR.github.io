@@ -1,4 +1,4 @@
-job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -53,6 +53,10 @@ the gates' own lines:
    GATE DESTTO: PASS
      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 
+== g_FINALCLEAR: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=FINALCLEAR; echo "run_gates exit $?" | start 2026-12-21T02:39:53Z | end 2026-12-21T02:41:03Z rc=0
+the gates' own lines:
+   GATE FINALCLEAR: PASS
+
 ==== g_DESTTO ====
 DESTTO         FAIL   (shards: PASS / FAIL / PASS; (exit code 1))
 
@@ -61,6 +65,11 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 ---- DESTTO (FAIL): every line with FAIL, word for word ----
   FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 GATE DESTTO: FAIL
+
+==== g_FINALCLEAR ====
+FINALCLEAR     PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== g_LINEUP ====
 LINEUP         FAIL   ((exit code 1))

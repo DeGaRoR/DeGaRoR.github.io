@@ -1,0 +1,13 @@
+[run_gates] 0/1 jobs done · running FINALCLEAR 30 s
+[run_gates] 0/1 jobs done · running FINALCLEAR 60 s
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 65 s
+GATE FINALCLEAR: PASS
+
+──────── summary ────────
+FINALCLEAR PASS    69.8 s
+total             69.8 s
+wall              69.8 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
