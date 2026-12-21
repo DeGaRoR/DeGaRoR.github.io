@@ -14,6 +14,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L6 exit 1 (03:10:22)
 ##### L7 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,CANDIDATES,KTX2,OBSTACLE (03:10:25)
 ##### L7 exit 1 (03:20:04)
+##### L8 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER (03:20:07)
+##### L8 exit 0 (03:23:16)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -44,7 +46,7 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   CANDIDATES       | PASS
   KTX2             | PASS
   OBSTACLE         | FAIL
-  TRAILER          | -
+  TRAILER          | PASS
   SPLAT            | -
   GARAGEVIEW       | -
   ROOMMERGE        | -
