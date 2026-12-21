@@ -12,6 +12,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L5 exit 0 (03:08:36)
 ##### L6 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CITYHOST,NEWPLANE,MAPBAKE,SCENERYED,SPECFIX (03:08:39)
 ##### L6 exit 1 (03:10:22)
+##### L7 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,CANDIDATES,KTX2,OBSTACLE (03:10:25)
+##### L7 exit 1 (03:20:04)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -37,11 +39,11 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   MAPBAKE          | PASS
   SCENERYED        | FAIL (1)
   SPECFIX          | PASS
-  BIPLANE          | -
-  COVERGROW        | -
-  CANDIDATES       | -
-  KTX2             | -
-  OBSTACLE         | -
+  BIPLANE          | PASS
+  COVERGROW        | PASS
+  CANDIDATES       | PASS
+  KTX2             | PASS
+  OBSTACLE         | FAIL
   TRAILER          | -
   SPLAT            | -
   GARAGEVIEW       | -
@@ -59,5 +61,7 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 == every FAIL row, word for word:
 --- SCENERYED: FAIL (1)
     ! 20b ...and with Metlakatla put back under 2500 ms (2655 ms, 442 plots; 3.95 s before G3081 on the flight world)
+--- OBSTACLE: FAIL
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 
 OOM kills since the container restart: 0
