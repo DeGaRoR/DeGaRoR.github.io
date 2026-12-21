@@ -581,12 +581,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws395-keep-2 (World water) queued after rg-rockhit-4: WATER on de41e759e, rows vs ws395-keep-1's master side
 - ws395-keep-2 dropped (not run; replaced by ws395-keep-3, World water); ws395-keep-3 queued after rg-rockhit-4: WATER on e0fcc8b54, rows 'WS-395 (B)'
 - pl-bootbar-g1 (Perf Lead, WS-452) queued after ws395-keep-3, on d26b35659
+- ws395-keep-2 and ws395-keep-3 CANCELLED by World water before they ran (GATE WATER green on the box); pl-bootbar-g1 now right after rg-rockhit-4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | q_248b_reds-beta-1.sh |  |
-| 2 | ws395-keep-3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
