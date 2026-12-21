@@ -1,5 +1,6 @@
-rg-walkrows-1 (World rocks and ground, TREE-ROWS probe, no gates): on db57c520e (claude/tree-rows-probe2), built here (uncommitted, not pushed); in progress.
+DONE rg-walkrows-1
 
+rg-walkrows-1 (World rocks and ground, TREE-ROWS; a debugging probe, no gates): on db57c520e (claude/tree-rows-probe2, HEADCHECK in meta.txt), built here (node flyDiy/tools/build.js, uncommitted, never pushed). From flyDiy/, one after the other, nothing else running on the box (one lane): node --max-old-space-size=6144 tools/_probe_walkrows.js laptop (L01.log), then gamer (L02.log); both outputs whole.
 HEADCHECK git rev-parse HEAD = db57c520ecfd32c2d421bf3c66370bef3c41df31 = the job's ref db57c520ecfd32c2d421bf3c66370bef3c41df31
 === build exit=0
 LINE 01/2 start 19:23:20, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkrows.js laptop
