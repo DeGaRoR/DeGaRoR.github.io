@@ -62,8 +62,10 @@ const KEYS = ['bloom', 'look', 'lens', 'rays', 'eye'];
 const PRESETS = (() => { const w = { localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, requestAnimationFrame: () => 1 }; w.window = w;
   require('vm').runInNewContext(gfx, Object.assign({ window: w, setInterval: () => 0, clearInterval() {} }, w)); return w.GFX ? w.GFX.PRESETS : {}; })();
 const presetRows = Object.keys(PRESETS);
-// every post row OFF in every preset but the soft bloom, allowed from 'current' up (the default look, 2026-09-23: 0.25 ms)
-const everyPresetOff = presetRows.length === 6 && presetRows.every(p => KEYS.every(k => PRESETS[p][k] === 'off' || (k === 'bloom' && PRESETS[p][k] === 'soft' && p !== 'laptop' && p !== 'potato' && p !== 'retro')));   // (G1524: six tiers, the laptop rung under potato)
+// THE POST ROWS OF EVERY PRESET, EXACTLY (re-pinned 19 Dec 2026: the old row allowed the soft bloom from 'current' up and nothing else; THE
+// LADDER 0-5, the user 9 Dec, e81361c63: "bloom soft from 1 up", "sun rays on from 2 up", the rest off). Not named here = must be 'off'
+const POST_LADDER = { laptop: {}, potato: { bloom: 'soft' }, retro: { bloom: 'soft', rays: 'on' }, current: { bloom: 'soft', rays: 'on' }, gamer: { bloom: 'soft', rays: 'on' }, ultra: { bloom: 'soft', rays: 'on' } };
+const presetsAsRuled = presetRows.length === 6 && presetRows.every(p => POST_LADDER[p] && KEYS.every(k => PRESETS[p][k] === (POST_LADDER[p][k] || 'off')));   // (G1524: six tiers, the laptop rung under potato)
 const optionRows = KEYS.every(k => new RegExp("\\{ k: '" + k + "', label: '[^']+', steps: \\[\\s*\\{ v: 'off'").test(gfx));
 
 
@@ -146,7 +148,7 @@ const checks = {
   // --- the state ------------------------------------------------------------
   'post_fx.js loads on a bare window without throwing': !threw && !!API,
   'the module starts with every effect off': !!API && API.KEYS.every(k => API.S[k] === 'off') && !API.active(),
-  'every preset says off for all five rows (the soft bloom allowed from current up)': everyPresetOff,
+  "every preset's five post rows are the user's ladder of 9 Dec exactly (bloom soft from 1 up, sun rays from 2 up, the rest off)": presetsAsRuled,
   'WS-249 (the user 7 Dec): no ambient occlusion - not a module key, not settable, no AO program in post_fx.js': !!API && !API.KEYS.includes('ao') && API.set('ao', 'on') === false && !/ambient occlusion \/|AO_APPLY|function ao\(/.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'post_fx.js'), 'utf8')),
   "every post row's first step is 'off'": optionRows,
   'the menu hands each row to the module (GFX.apply -> POST_FX.set)': /W\.POST_FX\.set\(k, S\[k\]\)/.test(gfx),
