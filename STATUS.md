@@ -1,5 +1,5 @@
-2026-12-21T21:50:23Z
-RUNNING: width-1-ab since 20:56:36Z (FAST TRACK; first half done 21:49Z, second half since 21:5xZ: WORKER-1 had not started width-1-ab2)
+2026-12-21T21:50:32Z
+RUNNING: width-1-ab since 20:56:36Z (FAST TRACK; first half done 21:49:14Z, second half since 21:50:07Z: WORKER-1 had not started width-1-ab2)
 QUEUE PLACES: 1 width-1-ab (A 4ecdcd9a1 vs B master 6167a7873; second half, 15 gates, both lines; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
