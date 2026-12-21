@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-21T07:25:24Z
+2026-12-21T07:25:30Z
 RUNNING: none (idle; queue empty)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
@@ -7,9 +7,6 @@ LIGHT: CLOSED for band25-1 (alone); nothing queued
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- a0-late-1 DONE (STOPPED after line 3) a0-late-1: line 3: PASS 25 / FAIL 5 / NO VERDICT 0 -> claude/ci-results-a0-late-1
-- afb0220-1 DROPPED (the owner ~18:55Z: nothing of it ran; afb0220-2 takes its remaining gates) -> claude/ci-results-afb0220-1
-- a0-cand2-4 DONE a0-cand2-4: PASS 110 / FAIL 13 / NO VERDICT 0; red gates 13, their rows NOT word for word on the base 6167a7873: 4 (listed at the end) -> claude/ci-results-a0-cand2-4
 - a0-cand3-4 DONE a0-cand3-4: PASS 40 / FAIL 2 / NO VERDICT 0; red gates 2, their rows NOT word for word on the base 9e1e85e75: 1 (listed at the end) -> claude/ci-results-a0-cand3-4
 - pl-geom-1 DONE pl-geom-1: exit 0; geom_stand.json present (44663 bytes); 1 files under geom/ -> claude/ci-results-pl-geom-1
 - pl-lit-smoke2 DONE: NO VERDICT (the page killed for memory at 02:17Z, 0 pictures) -> claude/ci-results-pl-lit-smoke2
