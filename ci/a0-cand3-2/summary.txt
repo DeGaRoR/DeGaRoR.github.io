@@ -1,4 +1,4 @@
-a0-cand3-2: line 10/15 in 00:40:40
+a0-cand3-2: line 11/15 in 00:52:41
 a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -39,12 +39,13 @@ L09 FMIST            PASS
 L09 LIGHT            PASS
 L10 SIMDIVERGE       PASS
 L10 FRAMECOST        FAIL (15)
-L11 GLIDE            not run yet
-L11 TERRAINMATCH     not run yet
+L11 GLIDE            4x PASS / PASS / PASS / PASS
+L11 TERRAINMATCH     FAIL
 L12 DMGSCAR          not run yet
 L13 RETRACT          not run yet
 L14 STRIPWORKER      not run yet
 L15 TREESHEETS       not run yet
+note: GLIDE print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L02.log: ===== LINE 2/15 2026-12-21T00:20:09Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAND,LIFE,CARS -> ===== EXIT 0 2026-12-21T00:20:13Z
 == L03.log: ===== LINE 3/15 2026-12-21T00:20:15Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,AERO,SKIN,HYDRO,SETTLE -> ===== EXIT 0 2026-12-21T00:20:26Z
@@ -76,5 +77,22 @@ L15 TREESHEETS       not run yet
         FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+== L11.log: ===== LINE 11/15 2026-12-21T00:40:43Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,TERRAINMATCH -> ===== EXIT 1 2026-12-21T00:52:41Z
+  TERRAINMATCH FAIL rows, word for word:
+        FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+        FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+        FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+        FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+        FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+        FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+        FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+        FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+        FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+        FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+        FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+        FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+        FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+        FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+        FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 
-counts so far: PASS 32 / FAIL 3 / NO VERDICT 0
+counts so far: PASS 33 / FAIL 4 / NO VERDICT 0
