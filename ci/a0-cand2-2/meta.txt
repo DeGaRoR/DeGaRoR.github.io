@@ -9,3 +9,4 @@ HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (/workspace/wt)
 lines end: 2026-12-20T22:44:17Z
 HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (/workspace/wtfix)
 base: 6167a787396a760ac732577eb109f9374f5ebe45 (origin/master, built as it is, no build) in /workspace/wtfix; red gates run once there, grouped as in their own line, with tools/run_gates_long.js; logs B<NN>.log
+end: 2026-12-21T00:19:48Z
