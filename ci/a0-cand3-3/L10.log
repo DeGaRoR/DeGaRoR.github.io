@@ -1,0 +1,73 @@
+##### L10 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEHIT,COMPSTEPS (03:26:07)
+=== TREEHIT ===
+1. the island's collidable woodland
+  ok   Jolene composes in node
+  ok   trees rooted over the analytic treeline (165 m) are collidable: 5417 of 24636
+  ok   every collidable tree stands on the tree map's TREE class (0 off it)
+  ok   HOME stands over 24 m (31.7 m): the case the old altitude gate missed
+2. the solver meets a trunk at any elevation
+  ok   the three runs finite and rolling (8.5 m/s at the most)
+  ok   with no tree the aeroplane rolls through the place (83.4 m)
+  ok   at 0 m the trunk stops it (the CG got to 58.3 m of 60)
+  ok   at 300 m the trunk stops it too (58.3 m of 60) - the altitude gate is gone
+  ok   with the woodland cylinders off (world.woodSolid false: the game page and its worker) the same tree is not met (83.4 m)
+3. the trunk rule, the bins, the worker's world
+  ok   a 15 m realistic fir (crown 0.28 H): r 0.3 m, the trunk to 10.05 m
+  ok   a 25 m maple (crown 0.45 H): r 0.5 m, the trunk splits at 12.5 m
+  ok   20 000 points (half beside a trunk) against the brute force: 0 differ; 3400 trunks in 2 sets, the island-wide set on 64 m cells
+  ok   a set dropped goes whole (400 left)
+  ok   the worker's world takes the page's tset / tdrop (3000 trunks, version 1)
+  ok   and its tclear
+  ok   the worker world takes wsolid (woodSolid false); a world no viewer stands on keeps its cylinders
+4. a flight into a forest-fill trunk
+  ok   the fill's rule, a 15 m fir: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
+  ok   the page booted and rolled out (213 s)
+       kind       drawn   collidable now   before
+       fill       44402            44402        3
+       wood           0                0        0
+       prem          30               30        0
+  ok   every fill tree drawn is collidable (44402 of 44402; before: 3)
+  ok   every woodland tree drawn - its neighbours and the placed ones too - is collidable (0 of 0; before: 0)
+  ok   every premises tree drawn is collidable (30 of 30; before: 0)
+  ok   the world holds 160698 trunks in 22 sets (20 fill chunk parts round the aeroplane, the premises)
+  ok   no woodland cylinder collides unseen (112 physics seeds within 1000 m, woodSolid false, 0 woodland trees drawn)
+  ok   no page error
+       the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long
+  ok   a fill trunk of 8 m or more round the stand
+       the nearest of 8 m or more (76 m): r 0.30 m, 8.0 m long
+  ok   the page's own fill trunk: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the page's own fill trunk: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== COMPSTEPS ===
+GATE COMPSTEPS - build 797ba936f5ae; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      697569     1352440   335f5fc6fdba6e0e   335f5fc6fdba6e0e
+   pavement             56     2004425     2142351   7fb7234a9934aa35   7fb7234a9934aa35
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   a5649bfb9e1b0eb1   a5649bfb9e1b0eb1
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 780b59d99cbde72f, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 25808215dbf012ea, 3095x3920 48529600 4f1e60d510fe5e2b)
+4. REPORT (node ms): inline, the one task 7702.8 ms | in steps: 572 steps, 7022 ms in all, the longest 229 ms (a site), 73 over 20 ms, 13 over 50 ms
+   by label (n, sum, longest): a site 153 / 1563 / 229 | the roads 1 / 175 / 175 | a station 6 / 743 / 171 | the shelves 1 / 163 / 163 | the swap 1 / 115 / 115 | plots 186 / 1421 / 41 | a wood 209 / 2739 / 35 | the overlay 1 / 31 / 31 | the built links 7 / 43 / 14 | the renderer (make) 1 / 12 / 12 | the runways 1 / 11 / 11 | the records 1 / 5 / 5 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+
+──────── summary ────────
+TREEHIT   PASS   263.3 s
+COMPSTEPS PASS   379.9 s
+total            643.2 s
+
+BATTERY: PASS
+##### L10 exit 0 (03:36:51)
