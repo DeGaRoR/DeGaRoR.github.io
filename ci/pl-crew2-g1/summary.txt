@@ -1,4 +1,4 @@
-pl-crew2-g1: line 2/2 in 12:35:34
+FAIL  PASS 4 / FAIL 2 / NO VERDICT 0
 pl-crew2-g1 (* Perf Lead): ref 09e8c0fbf7d22cad39f2570d3c141a482e8aea6f (claude/ready/crew-log-2, built, no build); two lines from flyDiy/ (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -29,3 +29,9 @@ L02 FRAMECOST      FAIL (15)
         FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+the two FRAMECOST rows of a0-cand4-1 (a12b14851, claude/ci-results-a0-cand4-1 run.log), here:
+  cessna stand/cb.onBeforeRender: GONE (no FAIL row with that counter)
+  cessna taxi/cb.onBeforeRender: GONE (no FAIL row with that counter)
+  any FAIL row naming onBeforeRender: 0
+  FRAMECOST FAIL rows in all: 15 (every one word for word above)

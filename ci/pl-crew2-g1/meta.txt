@@ -4,3 +4,4 @@ lines (lines.txt), each from flyDiy/, capped at 4 h; logs L<NN>.log
 the last commit's subject ends DONE when every gate is PASS, else FAIL
 start: 2026-12-21T12:28:47Z
 HEAD 09e8c0fbf7d22cad39f2570d3c141a482e8aea6f, checked (/workspace/wt)
+end: 2026-12-21T12:35:37Z
