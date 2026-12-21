@@ -8,3 +8,5 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/c3_3.sh
 HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (03:06:51)
 out: claude/ci-results-a0-cand3-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 base HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (04:52:59)
+exit: 0
+end: 2026-12-21T05:48:16Z
