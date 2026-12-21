@@ -1,6 +1,7 @@
-RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 0 PASS / 0 FAIL / 0 NO VERDICT of 41
+RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 10 PASS / 4 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT)
 WORKER-4. A = ec535a04ff056db842b09d445ff9539b23709b12 (claude/afb0220-redo-wip, built and cooked, no build); B = 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built, no build). 02/20 merged with tonight's list; replaces afb0220-1's step 2.
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted), --no-build --verbose, node only. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers; no GATE line = NO VERDICT with the reason (run once more alone, both reported). Commands: meta.txt.
+NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup out of memory: Killed process 15653 (node) total-vm:72031424kB, anon-rss:7316608kB' (dmesg, word for word in part), a 7.0 GiB node, while STRIPWORKER (its --child load at 6.3 GiB beside it) and PAVEXACT ran side by side (--jobs=2); right after it TERRAINMATCH took the second slot, so the killed one was most likely PAVEXACT's. Kills on this machine: 8 in all (7 before this job). A gate that gives no GATE line for it is NO VERDICT and runs again alone (step2_again_A).
 
 1. FRAMECOST alone (--jobs=1): A (framecost_A.log), then B (framecost_B.log):
   A: FAIL  (GATE FRAMECOST: FAIL (15))
@@ -294,20 +295,44 @@ Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cu
     cessna  views/taxi/tris.main                                               15323741 -> 15339047
 
 2a. A, --jobs=2 (step2a_A.log):
-  PAVEMENT: not run yet
-  MICRO: not run yet
-  PAVEXACT: not run yet
-  TERRAINMATCH: not run yet
-  STRIPWORKER: not run yet
-  ROADLOD: not run yet
-  RWYTREES: not run yet
-  RWYLIGHTS: not run yet
-  PREMISES: not run yet
-  LAKEBED: not run yet
-  COVER: not run yet
-  LOOKS: not run yet
-  MATLIB: not run yet
-  CONTACT: not run yet
+  PAVEMENT: PASS
+  MICRO: FAIL  (GATE MICRO: FAIL)
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  PAVEXACT: FAIL  (GATE PAVEXACT: FAIL)
+      FAIL the old child: exit null
+  TERRAINMATCH: FAIL  (GATE TERRAINMATCH: FAIL)
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+  STRIPWORKER: PASS
+  ROADLOD: PASS
+  RWYTREES: PASS
+  RWYLIGHTS: PASS
+  PREMISES: PASS
+  LAKEBED: PASS
+  COVER: PASS
+  LOOKS: PASS
+  MATLIB: PASS
+  CONTACT: FAIL  (GATE CONTACT: FAIL)
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
 
 2b. A, --jobs=2 (step2b_A.log):
   SPLAT: not run yet
@@ -344,4 +369,8 @@ Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cu
   not run yet
 
 THE REDS ON A THAT B DOES NOT HAVE (by name: the FAIL row text before "  (", " — " or "  [", numbers as #):
+  MICRO: not run on B yet
+  PAVEXACT: not run on B yet
+  TERRAINMATCH: not run on B yet
+  CONTACT: not run on B yet
   rows: on both 0 / on A only 0 / on B only 0
