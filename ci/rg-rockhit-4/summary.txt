@@ -1,4 +1,4 @@
-rg-rockhit-4: round 1 of 3 in 21:58:25
+rg-rockhit-4: round 2 of 3 in 22:08:48
 rg-rockhit-4 (* World - rocks & ground, WS-279): HITBOX alone (--jobs=1), A a49928e2d (claude/rock-hitbox-2) and B 28eb53644 (cand7) alternating; verdicts from the GATE lines only; the e lines word for word
 
 == A1 (A1 2026-12-21T21:48: .. EXIT 0 2026-12-21T21:53:28Z)
@@ -11,7 +11,19 @@ rg-rockhit-4 (* World - rocks & ground, WS-279): HITBOX alone (--jobs=1), A a499
     ok   arch:cub e: the spec shape costs less than the raster it replaces  (69 ms against 97 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
     ok   arch:c172 e: the spec shape costs less than the raster it replaces  (22 ms against 90 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
     ok   arch:jodel e: the spec shape costs less than the raster it replaces  (27 ms against 102 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+== A2 (A2 2026-12-21T21:58: .. EXIT 0 2026-12-21T22:03:30Z)
+  GATE HITBOX: PASS
+    ok   arch:cub e: the spec shape costs less than the raster it replaces  (83 ms against 99 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+    ok   arch:c172 e: the spec shape costs less than the raster it replaces  (24 ms against 97 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+    ok   arch:jodel e: the spec shape costs less than the raster it replaces  (28 ms against 98 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+== B2 (B2 2026-12-21T22:03: .. EXIT 0 2026-12-21T22:08:48Z)
+  GATE HITBOX: PASS
+    ok   arch:cub e: the spec shape costs less than the raster it replaces  (48 ms against 109 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+    ok   arch:c172 e: the spec shape costs less than the raster it replaces  (25 ms against 106 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+    ok   arch:jodel e: the spec shape costs less than the raster it replaces  (30 ms against 105 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
 
 the jodel e line's ms (spec against raster), run by run:
   A1: 30 ms against 92 ms
   B1: 27 ms against 102 ms
+  A2: 28 ms against 98 ms
+  B2: 30 ms against 105 ms
