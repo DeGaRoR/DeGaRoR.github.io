@@ -1,10 +1,13 @@
-cars-w2-1 (* World, WS-286): on 761056d6d (claude/cars-shape-w2 = e4f18d62e merged with master 6167a7873), built; the 10 gates, --jobs=1; in progress. L02.log the branch; B03.log the same 10 on master 6167a7873, built the same way.
+DONE cars-w2-1: PASS 5 / FAIL 5 / NO VERDICT 0
 
+cars-w2-1 (* World, WS-286): on 761056d6d (claude/cars-shape-w2 = CAR-SHAPE e4f18d62e merged with master 6167a7873; clean worktree, HEADCHECK in meta.txt; built with node flyDiy/tools/build.js, the build not committed). From flyDiy/. The runner numbers its lines: LINE 01 = the uncommitted 3 h copy run_gates_long.js (never committed); LINE 02 = your cmd: node tools/run_gates.js --no-build --jobs=1 --verbose --only=<your 10> (--verbose added so the red rows print; a cut gate, one with no GATE line or a killed page ran once more alone with the 3 h copy, L02_<GATE>_alone.log); LINE 03 = the same 10 on master 6167a7873 in its own detached worktree, HEAD checked, built the same way (B03_build.log), the same cmd and the same rule (B03.log, B03_<GATE>_alone.log), worktree removed. Then every red row word for word: on both / only on the branch / only on master.
+HEADCHECK git rev-parse HEAD = 761056d6dc0d6b7841fa21a8fbc1541139b03e28 = the job's ref 761056d6dc0d6b7841fa21a8fbc1541139b03e28
 LINE 01/3 start 20:30:27, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 20:30:29, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OBSTACLE,HITBOX,PREMISES,PREMRASTER,PREMCOOK,CITYHOST,WORLDRENDER,FRAMECOST,PROGRAMS,SIMWORKER-EDGES (your cmd, --verbose added for the rows)
 LINE 02 exit 1, 3185 s | 10 GATE lines
 LINE 03/3 start 21:23:37: the same 10 gates on master 6167a7873, built the same way, in its own detached worktree
+BASE HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (2026-12-21T21:23:50Z)
 LINE 03 base build exit 0
 LINE 03 base: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OBSTACLE,HITBOX,PREMISES,PREMRASTER,PREMCOOK,CITYHOST,WORLDRENDER,FRAMECOST,PROGRAMS,SIMWORKER-EDGES
 LINE 03 base exit 1 | 10 GATE lines
@@ -43,4 +46,69 @@ LINE 03 exit 0, 2906 s | master done
         FAIL inline errors: event restart: the flight ended before it (capsized) at step 3696, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
         FAIL simw errors: event restart: the flight ended before it (capsized) at step 3697, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
 
-SO FAR: PASS 5 / FAIL 5 / NO VERDICT 0
+DONE cars-w2-1: PASS 5 / FAIL 5 / NO VERDICT 0
+
+# cars-w2-1: the 10 gates, branch 761056d6d (L02) vs master 6167a7873 (B03, built the same way); red rows word for word
+  OBSTACLE         branch FAIL / master FAIL
+      on both:           FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  HITBOX           branch PASS / master PASS
+  PREMISES         branch PASS / master PASS
+  PREMRASTER       branch FAIL / master FAIL
+      on both:           FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+  PREMCOOK         branch FAIL / master FAIL
+      on both:           FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  CITYHOST         branch PASS / master PASS
+  WORLDRENDER      branch PASS / master PASS
+  FRAMECOST        branch FAIL / master FAIL
+      on both:           FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      on both:           FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      on both:           FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      on both:           FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      on both:           FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+      on both:           FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      on both:           FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+      on both:           FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      on both:           FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      on both:           FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      on both:           FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      on both:           FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+      on both:           FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      on both:           FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+      on both:           FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      on both:           FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  PROGRAMS         branch PASS / master PASS
+  SIMWORKER-EDGES  branch FAIL / master FAIL
+      ONLY ON THE BRANCH: FAIL inline errors: event restart: the flight ended before it (capsized) at step 3696, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+      ONLY ON THE BRANCH: FAIL simw errors: event restart: the flight ended before it (capsized) at step 3697, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+      only on master:    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+      only on master:    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+
+# red rows ONLY ON THE BRANCH (2)
+  SIMWORKER-EDGES: FAIL inline errors: event restart: the flight ended before it (capsized) at step 3696, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+  SIMWORKER-EDGES: FAIL simw errors: event restart: the flight ended before it (capsized) at step 3697, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+
+# red rows only on master (2)
+  SIMWORKER-EDGES: FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  SIMWORKER-EDGES: FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+
+# red rows on both (19)
+  OBSTACLE: FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  PREMRASTER: FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+  PREMCOOK: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  FRAMECOST: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FRAMECOST: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FRAMECOST: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FRAMECOST: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FRAMECOST: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+  FRAMECOST: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FRAMECOST: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+  FRAMECOST: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FRAMECOST: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FRAMECOST: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FRAMECOST: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FRAMECOST: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+  FRAMECOST: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FRAMECOST: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+  FRAMECOST: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FRAMECOST: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
