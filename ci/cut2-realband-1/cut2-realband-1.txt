@@ -1,0 +1,2 @@
+# JOB cut2-realband-1 (* A0 Assist): ref=9c8faf5536b8e378a7e39e033fa1c8e8d966a2b6 (claude/cut2-realband, built: --no-build); from flyDiy/
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND

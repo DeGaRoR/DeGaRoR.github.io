@@ -1,0 +1,6 @@
+job: cut2-realband-1 (* A0 Assist): REALBAND alone
+HEAD 9c8faf5536b8e378a7e39e033fa1c8e8d966a2b6, checked against the job's ref 9c8faf5536b8e378a7e39e033fa1c8e8d966a2b6 (equal) (2026-12-21T05:51:07Z)
+built: no build (--no-build)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader); REALBAND's _realband_check.js names no page_rig/playwright/puppeteer/chromium (no browser)
+start: 2026-12-21T05:50:53Z; alone, light lane closed
+tools/run_gates_long.js made in the checkout (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
