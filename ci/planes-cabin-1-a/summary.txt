@@ -1,4 +1,4 @@
-planes-cabin-1-a on 3529231d6 (claude/planes-cabin-1): PASS 11 / FAIL 9 / NO VERDICT 0 of 20; red: JOINPARITY,DESIGNCHECK,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,DERIVED  (running)
+planes-cabin-1-a on 3529231d6 (claude/planes-cabin-1): PASS 11 / FAIL 9 / NO VERDICT 0 of 20; red: JOINPARITY,DESIGNCHECK,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,DERIVED
 verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's full section is in gates/<GATE>.log (run.log holds all)
 
 GEN: PASS
