@@ -1,0 +1,14 @@
+job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+nc3-node-base PARTIAL (from * Livery, NEW-CARDS-3 roster gates, base side; pushed after every batch). ref fcc24a5eba02551db751006e5fe9c8779f066276, built here first in its own checkout (node flyDiy/tools/build.js, not committed). The 109 gates asked, all run, in 5 batches of 22/22/22/22/21 in the order given: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<batch> (4 CPUs, so nproc-1 = 3). A gate killed for memory or with no GATE line runs once more alone (--jobs=1). No other side run here (the cards side is WORKER-3's).
+build: build 797ba936f5ae, build exit 0; HEAD fcc24a5eba02551db751006e5fe9c8779f066276; not committed.
+
+== s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T15:50:02Z | end 2026-12-21T15:50:06Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
