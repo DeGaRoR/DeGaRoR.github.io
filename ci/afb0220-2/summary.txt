@@ -1,0 +1,75 @@
+RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 0 PASS / 0 FAIL / 0 NO VERDICT of 41
+WORKER-4. A = ec535a04ff056db842b09d445ff9539b23709b12 (claude/afb0220-redo-wip, built and cooked, no build); B = 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built, no build). 02/20 merged with tonight's list; replaces afb0220-1's step 2.
+Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted), --no-build --verbose, node only. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers; no GATE line = NO VERDICT with the reason (run once more alone, both reported). Commands: meta.txt.
+
+1. FRAMECOST alone (--jobs=1): A (framecost_A.log), then B (framecost_B.log):
+  A: FAIL  (GATE FRAMECOST: FAIL (15))
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  B: not run yet
+
+2a. A, --jobs=2 (step2a_A.log):
+  PAVEMENT: not run yet
+  MICRO: not run yet
+  PAVEXACT: not run yet
+  TERRAINMATCH: not run yet
+  STRIPWORKER: not run yet
+  ROADLOD: not run yet
+  RWYTREES: not run yet
+  RWYLIGHTS: not run yet
+  PREMISES: not run yet
+  LAKEBED: not run yet
+  COVER: not run yet
+  LOOKS: not run yet
+  MATLIB: not run yet
+  CONTACT: not run yet
+
+2b. A, --jobs=2 (step2b_A.log):
+  SPLAT: not run yet
+  GROUNDLIB: not run yet
+  PATCHWORKER: not run yet
+  MUDLADDER: not run yet
+  DUST: not run yet
+  DMGSCAR: not run yet
+  LIGHT: not run yet
+  WATERRAMP: not run yet
+  MEDIA: not run yet
+  ASSETS: not run yet
+  SCENERYED: not run yet
+  SMALLFAR: not run yet
+  BUILT: not run yet
+  COMMITHYGIENE: not run yet
+
+2c. A, --jobs=2 (step2c_A.log; afb0220-1's remaining gates, added ~18:55Z):
+  ROCKDARK: not run yet
+  ROCKMAP: not run yet
+  WORLDRENDER: not run yet
+  COVERGROW: not run yet
+  COVERBLOCKS: not run yet
+  GRASSSIDES: not run yet
+  GREENGRASS: not run yet
+  LAWN: not run yet
+  AFB0220: not run yet
+  STRIPINC: not run yet
+  STRIPGROUND: not run yet
+  CITYCOOK: not run yet
+  MAPBAKE: not run yet
+
+3. The gates red on A in step 2, on B (step3_B.log, --jobs=2):
+  not run yet
+
+THE REDS ON A THAT B DOES NOT HAVE (by name: the FAIL row text before "  (", " — " or "  [", numbers as #):
+  rows: on both 0 / on A only 0 / on B only 0

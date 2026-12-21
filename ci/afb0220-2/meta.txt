@@ -1,0 +1,11 @@
+job: afb0220-2 (* World · airfields, for A0 Integration; replaces afb0220-1, dropped ~18:55Z before it ran again: its remaining 13 gates are step 2c here)
+A sha: ec535a04ff056db842b09d445ff9539b23709b12 (claude/afb0220-redo-wip; checked); built and cooked, no build
+B sha: 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1 at 9e1e85e75; checked); built, no build
+every gate id of the job is in run_gates.js on A and on B (checked before the start)
+step 2 in three groups (2a, 2b, 2c; --jobs=2 each, pushed after each): STRIPINC (2c) and PATCHWORKER (2b) apart, as they ran side by side when a memory kill hit home30-5
+browser: none of the 41 gates of step 2 (nor FRAMECOST) opens a browser by its own file (its _check file names no page_rig, playwright, puppeteer or chromium): none skipped; a gate that turns out to need one is named in the summary
+node: v22.23.5; cpus: 4; mem 15 GiB no swap; no real GPU; node only
+start: 2026-12-21T02:20:42Z; alone, light lane closed
+run_gates_long.js written in /workspace/wt-afb0220-2/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+run_gates_long.js written in /workspace/wt-afb0220-2-B/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+cmd framecost_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_A.log 2>&1 (exit 1)
