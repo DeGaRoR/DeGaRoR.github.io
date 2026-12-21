@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T00:36:52Z
+# WORKER-1 status, 2026-12-21T00:37:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -529,6 +529,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:26Z A0 Assist: a0-cand2-1 line 22 done (1852 s): BOOTLIFT FAIL (1): hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails [hard timeout], 2 virtual s) - word for word as in reds-full. SO FAR 110 PASS / 10 FAIL / 0 NV of 123. Line 23 (WALKSKIP) running; then TOW, RWYTREES, line 26 the base.
 - 23:47Z A0 Assist: a0-cand2-1 line 24 done (935 s, --jobs=1): TOW FAIL (1 of 3 shards, 2 rows). Row 1 as in reds-full: ALTIPORT pushed off Skyline Altiport ... landed OFF Glider Field 324 m in. Row 2 NEW (not in reds-full): FAIL PERF the glider's frame 3.668 ms without the line, 6.103 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP) - a time row, measured alone in the lane (nothing beside it). SO FAR 110 PASS / 11 FAIL / 0 NV of 123. Line 25 (RWYTREES) running, then line 26 the base 6167a7873 for the reds (TOW among them).
 - 00:36Z A0 Assist: a0-cand2-1 line 25 (RWYTREES, --jobs=1) still running, 51 min in (on reds-full it took 2332 s = 39 min): its check _rwytrees_check.js is alive and working (1.8 GB, CPU climbing; run_gates prints nothing for a lone gate until it ends); the 3 h cut of run_gates_long.js is far off. Then line 26, the base 6167a7873 for the 11 reds.
+- 00:38Z A0 Assist: a0-cand2-1 line 25 done: RWYTREES PASS (3017 s). Lines 01-25 complete: 112 PASS / 11 FAIL / 0 NV of 123. FAIL: SLOPE, DESIGNCHECK, ENGCONFIG, LAZY, CONTACT, MISSIONFEAS, TOUR, UNIFY, ROUTE, BOOTLIFT, TOW; every red row word for word as in reds-full but one (TOW PERF the glider's frame 3.668 / 6.103 ms, new). Line 26 started 00:37Z: the 11 reds once on the base 6167a7873 (BASE HEAD checked = 6167a7873, in meta.txt): jobs=2 SLOPE, DESIGNCHECK, ENGCONFIG, CONTACT, MISSIONFEAS, UNIFY, TOUR, ROUTE, then jobs=1 LAZY, BOOTLIFT, TOW.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
