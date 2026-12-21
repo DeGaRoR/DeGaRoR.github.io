@@ -1,21 +1,10 @@
-2026-12-21T18:42:45Z
+2026-12-21T18:42:58Z
 RUNNING: nc3-node-base since 15:50Z
 QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, 109 node gates, j3, batch 2 of 5; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-- TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
-- A0 ~11:25Z: the simple-cabin bench (cabinfar-12 crash probe, then cabinfar-13, now cabinfar-14 which replaces 13) at tree-sheets-2's step boundary after its dump on N2; tree-sheets-2's remaining steps wait for it. cabinfar-14 runs in two lanes.
-- engunits-ab-2 (* Livery ~12:10Z): replaces engunits-ab-1 part 2 (dropped, never ran); normal order, after presetnote-1.
-- RULE (12:1xZ, after 3 OOM kills): memory limit 13.35 GiB (cgroup); a page process takes 2.5-5.4 GB; a CABINFAR run opens two. Nothing beside a CABINFAR run; page jobs one at a time.
-- tree-sheets-3 (* World · piers ~12:45Z) replaces tree-sheets-2's rest (dropped); after cabinfar-14, before draw-who-1.
-- pilot-tips-b (* Pilot ~14:25Z, 'tonight'): arrival order, last (after engunits-ab-2), alone; no a0-/pl-/perf- id or A0 order to move it. A0 can move it.
-- a0-sheets (A0 Assist ~15:08Z) replaces tree-sheets-4 (withdrawn by piers): right after draw-who-1 (running, left to end), then progsort-p1 (held).
-- cabinfar-17: dropped by its owner ~15:22Z before it started.
-- draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
-- run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
-
 (last 36 of 83; every result is on its claude/ci-results-<id> branch)
 engunits-e2-3 (8bc80ca54): DONE 07:xxZ, three 3/3; ab NO VERDICT (base unbuilt); gates 22 PASS 4 FAIL (2 PARTS rows not master's)
 engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
