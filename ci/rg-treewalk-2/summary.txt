@@ -1,4 +1,4 @@
-job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job rg-treewalk-2 @ b280efcf1eb879d69a120e79fcc52135c5207592 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -41,6 +41,10 @@ the gates' own lines:
    GATE RWYTREES: PASS
    GATE RWYTREES: PASS
 
+== b08_cover: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVER --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T06:59:08Z | end 2026-12-21T07:00:00Z rc=0
+the gates' own lines:
+   GATE COVER: PASS
+
 ==== b01_treewalk ====
 TREEWALK       PASS
 
@@ -73,6 +77,11 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== b07_rwytrees ====
 RWYTREES       PASS   (shards: PASS / PASS / PASS / PASS / PASS)
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== b08_cover ====
+COVER          PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
