@@ -1,8 +1,31 @@
-job a0-rollanim-1 @ 61b171d2da6fe6300c601ea231a2d03b5003f9b1 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job a0-rollanim-1 @ 61b171d2da6fe6300c601ea231a2d03b5003f9b1 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-rollanim-1 PARTIAL (from A0 Assist; pushed after every round). ROLLANIM alone, 6 alternating rounds: ours, base, ours, base, ours, base. ours = 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (claude/a0-cand6, built as committed), base = 6167a787396a760ac732577eb109f9374f5ebe45 (master, release 208, built as committed); each in its own clean detached worktree; no build run here, nothing committed. Each round from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM (run_gates_long.js = run_gates.js with the 1800 s cut raised to 10800 s, made in each checkout, never committed), with nothing else of this runner's running. Each round's log starts with that side's git rev-parse HEAD; it is checked against the ref and written into meta.txt.
+a0-rollanim-1 DONE 2026-12-21T14:43Z. ROLLANIM alone, 6 alternating rounds, 14:38:45-14:43:20Z, nothing else of this runner's running. Each round's HEAD matched its side's ref (lines below; also in meta.txt).
+ours = 61b171d2d (claude/a0-cand6), base = 6167a7873 (master, release 208); both built as committed, no build here, nothing committed.
+Per round: the gate's own verdict line, then the G1115 row word for word where the gate printed one.
+  round 1 ours (2026-12-21T14:38:45Z): GATE ROLLANIM: PASS
+  round 2 base (2026-12-21T14:39:30Z): GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+      FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+  round 3 ours (2026-12-21T14:40:17Z): GATE ROLLANIM: PASS
+  round 4 base (2026-12-21T14:41:04Z): GATE ROLLANIM: PASS
+  round 5 ours (2026-12-21T14:41:49Z): GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+      FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+  round 6 base (2026-12-21T14:42:36Z): GATE ROLLANIM: PASS
+The six G1115 figures side by side (bound 64 bytes / frame):
+  round:      1 ours   2 base   3 ours   4 base   5 ours   6 base
+  verdict:    PASS     FAIL     PASS     PASS     FAIL     PASS
+  bytes/frame <=64*    64.1     <=64*    <=64*    64.1     <=64*
+  * On a PASS round the gate prints no G1115 row, even with --verbose (only "941 checks" and "GATE ROLLANIM: PASS"), so the figure is not in the log; it can only be read as within the bound.
+So G1115 failed once on each side (ours round 5, base round 2), each time at 64.1 against 64, and passed on the other two rounds of each side.
+HEAD checks:
+  round 1 ours: git rev-parse HEAD = 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (ref 61b171d2da6fe6300c601ea231a2d03b5003f9b1) MATCH 2026-12-21T14:38:45Z
+  round 2 base: git rev-parse HEAD = 6167a787396a760ac732577eb109f9374f5ebe45 (ref 6167a787396a760ac732577eb109f9374f5ebe45) MATCH 2026-12-21T14:39:30Z
+  round 3 ours: git rev-parse HEAD = 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (ref 61b171d2da6fe6300c601ea231a2d03b5003f9b1) MATCH 2026-12-21T14:40:17Z
+  round 4 base: git rev-parse HEAD = 6167a787396a760ac732577eb109f9374f5ebe45 (ref 6167a787396a760ac732577eb109f9374f5ebe45) MATCH 2026-12-21T14:41:04Z
+  round 5 ours: git rev-parse HEAD = 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (ref 61b171d2da6fe6300c601ea231a2d03b5003f9b1) MATCH 2026-12-21T14:41:49Z
+  round 6 base: git rev-parse HEAD = 6167a787396a760ac732577eb109f9374f5ebe45 (ref 6167a787396a760ac732577eb109f9374f5ebe45) MATCH 2026-12-21T14:42:36Z
 prep: ours 61b171d2da6fe6300c601ea231a2d03b5003f9b1 run_gates_long exit 0; base 6167a787396a760ac732577eb109f9374f5ebe45 run_gates_long exit 0; no build (built refs).
 
 == r0_ours_prep: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; git status --short | head | start 2026-12-21T14:38:41Z | end 2026-12-21T14:38:41Z rc=0
