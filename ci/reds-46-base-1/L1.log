@@ -1,0 +1,3 @@
+##### L1 (HEAD check) (6167a7873): cd flyDiy && test "$(git rev-parse HEAD)" = "6167a787396a760ac732577eb109f9374f5ebe45" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; } (11:24:32)
+HEAD checked
+##### L1 (HEAD check) exit 0 (11:24:32)
