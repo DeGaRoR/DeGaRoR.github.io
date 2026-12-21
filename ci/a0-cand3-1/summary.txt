@@ -16,6 +16,7 @@ LINE 07/15 start 03:24:29, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 07 exit 0, 112 s | 4 GATE lines
 LINE 08/15 start 03:26:23, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PETRELTRIM,INPUT,SEAPLANE,NEWPLANE-BUILDS,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
 LINE 08 exit 0, 503 s | 8 GATE lines
+LINE 09/15 start 03:34:49, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,PILOT,ENGCONFIG
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -53,9 +54,9 @@ LINE 08 exit 0, 503 s | 8 GATE lines
   GE               PASS       line 08: GATE GE: PASS
   UISMOKE-PHONEFLY PASS       line 08: GATE UISMOKE-PHONEFLY: PASS
   UISMOKE          PASS       line 08: GATE UISMOKE: PASS
-  DESIGNCHECK      NOT RUN YET (line 09)
-  PILOT            NOT RUN YET (line 09)
-  ENGCONFIG        NOT RUN YET (line 09)
+  DESIGNCHECK      RUNNING    (line 09)
+  PILOT            RUNNING    (line 09)
+  ENGCONFIG        RUNNING    (line 09)
   NIGHTEXPOSURE    NOT RUN YET (line 10)
   GLLOSS           NOT RUN YET (line 10)
   LAZY             NOT RUN YET (line 10)
