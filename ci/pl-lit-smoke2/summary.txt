@@ -1,4 +1,4 @@
-DONE pl-lit-smoke2: exit 1; 0 png, 0 json, 0 files under pairs/
+DONE pl-lit-smoke2: NO VERDICT: the page was killed for memory (kernel, 02:17:38Z: the renderer and the GPU process, ~6.4 GiB each, while the world was laying out); strip_pair then threw 'page_rig: a page call took over 150 s' and exited 1 at 497 s; 0 png, 0 json (no pairs/ written)
 
 pl-lit-smoke2 — WORKER-4, for * Perf Lead. 870cddff8, from flyDiy/: node tools/build.js (exit 0, not committed), then node tools/perf/strip_pair.js --soft --lit --size 640x360 --strips w2 --views low,orbit --cap 5400 --boot 2400 --out ../ci/pl-lit-smoke2/pairs
 Software browser: pictures only, no milliseconds. Whole console output: run.log. Times: meta.txt.
