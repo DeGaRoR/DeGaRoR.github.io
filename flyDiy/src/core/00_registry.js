@@ -428,6 +428,9 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-1830 Twin Wasp', mass: 750, powerW: 895000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2700, gear: 1.78, cs: true },
     prop:   { name: 'Hamilton Standard 23E50', D: 3.4, Tstatic: 11000, kV2: 0.543 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): CHECKED, UNCHANGED. EASA TCDS IM.E.032 gives the IO-360-L2A 268 lb = 122 kg
+  // with no contents line (v); the same TCDS prints the AEIO-360 30 lb under Lycoming's own manual, i.e. without starter
+  // and alternator, so with them ~298 lb = 135 kg (d) - the row's 138 kg within that reading.
   io360_mccauley: {
     price: 52000,   // PRICE-CAL: 38000 -> 52000 (overhaul / rebuilt exchange $48-56k)
     engine: { name: 'Lycoming IO-360-L2A', mass: 138, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
@@ -686,9 +689,13 @@ const POWERPLANTS = {
     engine: { name: 'Lycoming O-320-E2D', mass: 122, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2137, kV2: 0.2046 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): 402 lb = 182.3 kg for the O-540-B2C5 / -E4A5, Lycoming's operator manual 60297-10
+  // weight table (read on a ManualsLib copy of the maker's manual, p.22). The manual's figures are WITH starter and
+  // alternator, the registry's convention (d: the AEIO-360 and IO-540-K1A5 sit ~30 lb above their TCDS figures in the
+  // same manuals). Was 176 kg.
   o540_hartzell: {
     price: 64000,   // PRICE-CAL: 38000 -> 64000 (overhaul exchange $61-67k)
-    engine: { name: 'Lycoming O-540-B2C5', mass: 176, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    engine: { name: 'Lycoming O-540-B2C5', mass: 182, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
     prop:   { name: '2-blade alloy 2.13 m', D: 2.13, Tstatic: 3073, kV2: 0.2492 },
   },
   io550_hartzell3: {
@@ -696,9 +703,12 @@ const POWERPLANTS = {
     engine: { name: 'Continental IO-550-N', mass: 195, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 1.98 m', D: 1.98, Tstatic: 3716, kV2: 0.2528 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): 601 lb = 272.6 kg dry, A1A / A1B, including the starter, the alternator, the
+  // injection, magnetos, harness, plugs and baffles (v, Lycoming IO-720 operator manual 60297-19, 'Detail weights',
+  // lycoming.com). Was 257 kg.
   io720_hartzell3: {
     price: 65300,   // PRICE-CAL: 45000 -> 65300 (the four-stroke median x1.45)
-    engine: { name: 'Lycoming IO-720-A1A', mass: 257, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
+    engine: { name: 'Lycoming IO-720-A1A', mass: 273, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 4477, kV2: 0.2658 },
   },
   // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m
