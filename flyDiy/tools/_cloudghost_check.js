@@ -36,7 +36,8 @@ yes(/depthFunc: THREE\.GreaterDepth/.test(cj), 'the second quad draws exactly wh
 yes(/overMesh\.name = 'cloudOver'; compMesh\.add\(overMesh\)/.test(cj) && /overMesh\.visible = S\.depthSel > 3\.5/.test(cj) && /S\.depthSel = 4;/.test(cj), 'the third quad (the sky\'s cloud beside a crown) stands, and is on by default');
 yes(/gl_Position = vec4\(position\.xy, uDZ\.x > 0\.5 \? 1e-7 : 0\.99998, 1\.0\)/.test(cj) && /vertexShader: OVER_VERT, fragmentShader: COMP_FRAG\('OVER'\), depthTest: true/.test(cj), 'it stands just short of the far plane and is depth-tested: the sky\'s samples alone');
 yes(/float W = dzW1\(uDZ\.x > 0\.5 \? 0\.0 : 1\.0\);\s*c = best >= 0\.0 \? u4 : kSel < 0\.0009 \* W \? c :/.test(cj) && /float kSky = 0\.0009 \* dzW1\(/.test(cj), 'the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)');
-yes(/clamp\(dm \/ W, 0\.0, 1\.0\)\)\) \/ max\(c\.a, 1e-3\)\); \}/.test(cj), 'a rim against the sky with no nearer neighbour gets the sky\'s mist by its own distance, never bare');
+// (WS-405 part 2, 21 Dec: the same row in the new words - the share by its own distance stays, now only for the cloud IN FRONT of the pixel, section 4)
+yes(/clamp\(dm \/ W, 0\.0, 1\.0\)\)\) \/ max\(c\.a, 1e-3\) \* clamp\(\(dm - 0\.5 \* tk\) \/ max\(0\.5 \* tk, 1\.0\), 0\.0, 1\.0\)\); \}/.test(cj), 'a rim against the sky with no nearer neighbour gets the sky\'s mist by its own distance, never bare');
 yes(/if \(k\.x > 2\.0 \* kc \|\| k\.x < 0\.5 \* kc\) continue;/.test(cj), 'the history\'s bounds come from this surface\'s texels alone (the white line at the old screen\'s edge)');
 yes((cj.match(/\$\{RP_GLSL\}/g) || []).length === 2, 'RP_GLSL in the march and the composite');
 yes(/uni\.uRP = uRP; uni\.uPrevD = uPrevD;/.test(cj) && /uCamMat: U\.uCamMat, uRP: uRP, uPrevD: uPrevD(, uRPNear: uRPNear)? \}/.test(cj), 'the march and the composite share the uniforms');
@@ -116,6 +117,36 @@ const autoNear = (dEye, span) => mA ? dEye + +mA[1] * Math.max(+mA[2], span) + +
   parts = [{ x0: -0.9, x1: -0.8, y0: -0.5, y1: 0.6, w: 1.2 }, { x0: -0.6, x1: 0.6, y0: -0.6, y1: -0.35, w: 0.9 }, { x0: 0.8, x1: 5.2, y0: 0.45, y1: 0.6, w: 1.4 }];
   const cOld = run(0), cNow = run(A3);
   yes(cOld.skyN > 0 && cNow.n === cOld.n && cNow.skyN === 0, 'the cockpit view (limit ' + A3.toFixed(1) + ' m): ' + cOld.skyN + ' of ' + cOld.n + ' pixels saw the sky by the move alone, ' + cNow.skyN + ' now');
+}
+// 4. WS-405 PART 2 (the user, 21 Dec: "same for the mountains" - a pale band on far ridges, cut along a fixed line). FOG-UNDER's
+//    sky fallback (a pixel whose key saw the far plane W) painted the sky texel's colour x max(the forest mist share, the share
+//    of the whole column the pixel's distance earns: (1 - (1 - a)^(dm/W)) / a). A ridge 25-40 km off under an 82 km far plane
+//    earned 30-50 % of a column that lies BEYOND the ridge, so the ridge turned pale where the key turns from ridge to sky
+//    (a fixed angle, ~0.5 deg up from 333 m) and kept its own colour below: the line. Measured in the game (diag 21 Dec 14:22,
+//    the fallbacks painted in colour, live shader swaps): every pixel of the band was that fallback; the forest mist share
+//    alone left the ridges one colour, but dropped what the share was for on 19 Dec (a rim far off in a shower, "never bare",
+//    section 2). Now the share counts only the cloud IN FRONT of the pixel: none nearer than half the sky texel's cloud's mean
+//    distance (key.g, the march's gTm), all from that distance on. What FOG-UNDER was added for on 19 Dec stays.
+console.log('4. WS-405 part 2: a far ridge across the key\'s ridge-to-sky switch has no step');
+{ const i = cj.indexOf('#ifdef UNDER'), j = cj.indexOf('#endif', i), U = i >= 0 && j > i ? cj.slice(i, j) : '';
+  yes(/float tk = texture2D\(uKeyTex, vUv\)\.g \* 1000\.0;/.test(U) && /outK = vec4\(\(thru \? [^,]+ : w1\) \* 0\.001, gTm \* 0\.001,/.test(cj), 'the sky fallback reads the cloud\'s mean distance (key.g = gTm, the march\'s own)');
+  yes(/\/ max\(c\.a, 1e-3\) \* clamp\(\(dm - 0\.5 \* tk\) \/ max\(0\.5 \* tk, 1\.0\), 0\.0, 1\.0\)\)/.test(U), 'the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on');
+  yes(/if \(uKSel > 2\.5 && rd > 0\.5\) w \*= 0\.05;/.test(cj) && /if \(uKSel > 2\.5 && rTop > 0\.5\) c = sTop;/.test(cj), '19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)');
+  yes(/if \(k < lim\) \{ best = k; u4 = texture2D\(uCloudTex, uv\);/.test(U) && /depthFunc: THREE\.GreaterDepth/.test(cj), '19 Dec kept: the strip a turn brings in takes the nearer neighbour\'s mist (the GreaterDepth quad)');
+  // THE MODEL: the user's view - eye 333 m, deck base 1200 m, far plane 82.4 km, the sky column's alpha 0.6, the forest mist's share 0.1,
+  // ridges 25-40 km at 0.3-0.7 deg. Below the switch the ridge's own march: no deck in front of it, the forest mist alone. Above it the
+  // sky texel at the same elevation: its cloud starts where its ray meets the base, so its mean distance tk is at least that far.
+  const h = 333, B = 1200, W = 82408, a = 0.6, mist = 0.1;
+  const share = dm => (1 - Math.pow(1 - a, Math.min(1, dm / W))) / a, ramp = (dm, tk) => Math.min(1, Math.max(0, (dm - 0.5 * tk) / Math.max(0.5 * tk, 1)));
+  let worstOld = 0, worstNow = 0;
+  for (let dm = 25000; dm <= 40000; dm += 2500) for (let e = 0.3; e <= 0.71; e += 0.1) {
+    const tn = Math.tan(e * Math.PI / 180); if (h + dm * tn >= B) continue;
+    const own = a * mist, tk = (B - h) / tn;
+    worstOld = Math.max(worstOld, Math.abs(a * Math.max(mist, share(dm)) - own)); worstNow = Math.max(worstNow, Math.abs(a * Math.max(mist, share(dm) * ramp(dm, tk)) - own)); }
+  yes(worstOld >= 0.1, 'the defect, modelled: the old fallback laid ' + worstOld.toFixed(2) + ' more cloud alpha on the ridge above the switch than below');
+  yes(worstNow < 0.005, 'now: the step across the switch is ' + worstNow.toFixed(3) + ' (the forest mist on both sides: the deck lies beyond the ridge)');
+  // ... and what the share was there for stays: a ridge 3 km off in a shower whose cloud is 1 km off keeps the whole share by its distance
+  const dm2 = 3000, tk2 = 1000; yes(ramp(dm2, tk2) === 1 && share(dm2) * ramp(dm2, tk2) === share(dm2), 'a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge\'s distance, as on 19 Dec');
 }
 console.log((checks - fails) + '/' + checks + ' checks');
 console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS'));
