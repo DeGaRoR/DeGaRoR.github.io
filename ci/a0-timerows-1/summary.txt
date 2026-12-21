@@ -10,6 +10,7 @@ LINE 02 exit 0, 395 s | round 1 (ours) done
 LINE 03/5 start 02:55:21: round 2, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
 LINE 03 round 2 base WINCH exit 0 | GATE WINCH: PASS
 LINE 03 round 2 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
+LINE 03 round 2 base DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 
 # round 1, ours 9e1e85e75
   WINCH      FAIL       GATE WINCH: FAIL
@@ -46,7 +47,20 @@ LINE 03 round 2 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
       PASSED     ok     cessna172r_2026-11-08: the wing loading, computed, in 7075 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
       PASSED     ok     rufus_2026-10-18_certified: the wing loading, computed, in 2349 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
       PASSED     ok     pa18_floats_2026-10-23: the wing loading, computed, in 2993 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
-  DMGLOOK    NOT RUN YET
+  DMGLOOK    FAIL       GATE DMGLOOK: FAIL
+        FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.62 ms over 26 events (measure 4.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+        FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.48 ms over 7 events (measure 1.9 ms once); stations {"whole":2,"unparted":2,"station":6}
+        FAIL metal trunk-0 (14 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.98 ms over 19 events (measure 0.6 ms once); stations {"whole":34,"unparted":18,"station":39}
+    the time rows ("c. the plan"): 9
+      NOT PASSED FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.62 ms over 26 events (measure 4.3 ms once); stations {"whole":3,"unparted":6,"station":57}   [worst plan 2.62 ms]
+      NOT PASSED FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.48 ms over 7 events (measure 1.9 ms once); stations {"whole":2,"unparted":2,"station":6}   [worst plan 6.48 ms]
+      PASSED     PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.14 ms over 7 events (measure 6.4 ms once); stations {"whole":9,"unparted":0,"station":9}   [worst plan 0.14 ms]
+      PASSED     PASS jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 1.53 ms over 4 events (measure 1.5 ms once); stations {"whole":16,"unparted":6,"station":4}   [worst plan 1.53 ms]
+      PASSED     PASS jodel trunk-2.5 (9 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.21 ms over 2 events (measure 0.5 ms once); stations {"whole":16,"unparted":0,"station":1}   [worst plan 0.21 ms]
+      PASSED     PASS jodel noseover (9 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.14 ms over 1 events (measure 0.6 ms once); stations {"whole":4,"unparted":0,"station":1}   [worst plan 0.14 ms]
+      NOT PASSED FAIL metal trunk-0 (14 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.98 ms over 19 events (measure 0.6 ms once); stations {"whole":34,"unparted":18,"station":39}   [worst plan 4.98 ms]
+      PASSED     PASS metal trunk-2.5 (10 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.24 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}   [worst plan 0.24 ms]
+      PASSED     PASS metal noseover (10 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.35 ms over 2 events (measure 0.4 ms once); stations {"whole":9,"unparted":0,"station":2}   [worst plan 0.35 ms]
 # round 3, ours 9e1e85e75
   WINCH      NOT RUN YET
   BENCHTIME  NOT RUN YET
@@ -56,4 +70,4 @@ LINE 03 round 2 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
   BENCHTIME  NOT RUN YET
   DMGLOOK    NOT RUN YET
 
-SO FAR: PASS 3 / FAIL 2 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
+SO FAR: PASS 3 / FAIL 3 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
