@@ -23,12 +23,13 @@ BRAKEDRAW PASS
 BUILT PASS
 CANDIDATES PASS
 CESSNAVREF PASS
-CLIP PENDING (not run yet)
-COMMITHYGIENE PENDING (not run yet)
-CONTRACTS PENDING (not run yet)
-COOL PENDING (not run yet)
-CREWSEATS PENDING (not run yet)
-CTXRESTORE PENDING (not run yet)
+CLIP PASS
+COMMITHYGIENE FAIL (GATE COMMITHYGIENE: FAIL)
+    FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+CONTRACTS PASS
+COOL PASS
+CREWSEATS PASS
+CTXRESTORE PASS
 DASH PENDING (not run yet)
 DESIGNCHECK PENDING (not run yet)
 DESIGNSIM PENDING (not run yet)
