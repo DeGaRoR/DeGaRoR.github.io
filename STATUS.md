@@ -1,6 +1,6 @@
-2026-12-21T04:24:18Z
-RUNNING: ws405-2 since 04:24Z
-QUEUE PLACES: 1 ws405-2 (running; bb3568bae, reds on master 6167a7873) / 2 rg-grasslog-1 / 3 rg-grass130-1 / 4 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 5 rg-treerows-1 (ea1845e3d, base b280efcf1)
+2026-12-21T04:57:11Z
+RUNNING: rg-grasslog-1 since 04:56Z
+QUEUE PLACES: 1 rg-grasslog-1 (running) / 2 rg-grass130-1 / 3 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 4 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 71; every result is on its claude/ci-results-<id> branch)
-a0-reds41-1 DONE 02:26Z (b47b8e6ea): nothing new; ROUNDTRIP FAIL(5) = master; TREEHIT/STRIPWORKER PASS alone after OOM side by side; LINKFRAME no tool
+(last 36 of 72; every result is on its claude/ci-results-<id> branch)
 rg-veg DROPPED ~02:4xZ by World · rocks & ground before it started (WORKER-3 gets the new commit)
 rg-same-a DONE 02:43Z (60b1f895a): _same_marks exit 0, 16 SAME + 16 TIME lines
 rg-same-b DONE 02:47Z (3f7b643ee): exit 0, 16 SAME + 16 TIME; SAME lines = rg-same-a's word for word
@@ -52,4 +51,5 @@ cut2-r43-1 DONE 01:05Z: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) /
 pilot-nine-gates DONE 03:36Z: 4 PASS / 14 FAIL / 0 NV (red only here: ONEWAYLAND, SPAWNSEAT, CITYCOOK, MAPBAKE, WS109) -> claude/ci-results-pilot-nine-gates 827346939
 pilot-nine-master DONE 03:36Z: 9 PASS / 9 FAIL / 0 NV, by-row comparison included -> claude/ci-results-pilot-nine-master b180750c8
 ws365-4 DONE 03:38Z: FLIGHTREC PASS, LAZY FAIL (1), same row on master -> claude/ci-results-ws365-4
-points36-2 DONE 04:2xZ: 5 PASS / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST) / 1 NV (PROGRAMS crash), same on master -> claude/ci-results-points36-2 e362c968b
+points36-2 DONE 04:23Z: 5 PASS / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST) / 1 NV (PROGRAMS crash), same on master -> claude/ci-results-points36-2 e362c968b
+ws405-2 DONE 04:56Z: 3 PASS (CLOUD, CLOUDSOFT, ASSETS) -> claude/ci-results-ws405-2
