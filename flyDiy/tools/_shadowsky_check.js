@@ -286,7 +286,10 @@ const SN = new Function('THREE', src('src/viewer/shadow_near.js') + '\nreturn SH
   ok(!empty.far && empty.v1 === 'craft,hangar' && /craft/.test(empty.v0) && hidden() === 'none' && N.FARH.empty > 0, '5 G1126: a far camera on an empty layer draws nothing (the \'near\' tier); the near map as before; all shown again', `far ${empty.far || 'nothing'}, v1 ${empty.v1}, hidden ${hidden()}`);
   N.S.farEmpty = false; const drew = frame(true, near); N.S.farEmpty = true;
   ok(drew.far === was.far, '5 G1126 (as it was, farEmpty off): the empty layer filtered nothing - the whole world into the far map', 'far ' + drew.far);
-  ok(/if \(window\.SHADOW_NEAR && SHADOW_NEAR\.hook\) SHADOW_NEAR\.hook\(renderer\);/.test(src('src/viewer/app.js')), '5 G1125: app.js hooks the renderer\'s shadow pass');
+  // (REDS, 19 Dec 2026: WS-391, the user's bare phone field, has no near shadow map - its sun casts none - so that ONE page skips the
+  // hook, by that ONE switch; on every other page the hook is unconditional, as before. The field is held to casting no shadow)
+  ok(/if \(window\.SHADOW_NEAR && SHADOW_NEAR\.hook(?: && !PHONE_FLY)?\) SHADOW_NEAR\.hook\(renderer\);/.test(src('src/viewer/app.js')), '5 G1125: app.js hooks the renderer\'s shadow pass (every page but the phone\'s bare field)');
+  ok(/const PHONE_FLY = \(\(\) => \{ try \{ return !!\(window\.PROFILE && window\.PROFILE\.flight\); \}/.test(src('src/viewer/app.js')) && /sun\.castShadow = false;/.test(src('src/viewer/render_field.js')) && !/castShadow = true/.test(src('src/viewer/render_field.js')), '5 WS-391: the page that skips the hook is the phone\'s flight page alone, and its field casts no shadow');
 }
 
 // ---- 6 G1359.1: THE NEAR UNIFORMS ARE BOUND, NOT THREE'S CLONE ---------------------------------------------------

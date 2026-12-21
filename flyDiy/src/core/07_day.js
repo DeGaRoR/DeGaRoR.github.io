@@ -177,9 +177,17 @@ var DAY = (function () {
         T += 0.5 * swing * CORE_MATH.cos(2 * Math.PI * (utc - peak) / 86400);
       }
       if (d.storm) T += d.storm.dTemp;
+      // A MOVING DAY'S AIR STEPS WITH ITS KEY (DAY-AIR, 15 Dec; GATEs SIMWORKER-EDGES / -PLACE / -PAGE red since 4 Dec, when
+      // the game's day got its 8 C swing). `airKey` below is ROUNDED and the world keeps the air it built at the first
+      // moment the key was met, from that moment's exact temperature: the page (its day ticked in the shed) and the physics
+      // worker (its day set at the roll-out) held one key and two airs, 2e-6 apart in density, and no flight out of the shed
+      // was the same to the bit. So the temperature, the pressure and the dew point take the key's own steps (0.001 C,
+      // 0.1 Pa, 09_climate's 0.01 C): the air is a function of the key, whoever builds it and when. A still day is untouched
+      const moves = swing > 0 || !!d.storm || !!d.plan, stepOf = (x, n) => (moves ? Math.round(x * n) / n : x);
+      T = stepOf(T, 1000);
       d.oatEff = T;
-      d.qnhEff = (e.qnhPa != null ? e.qnhPa : 101325) + (d.storm ? d.storm.dQnh : 0);
-      const Td = e.dewC != null ? e.dewC : dewFromRh(T, e.rh != null ? e.rh : DEFAULT.rh);
+      d.qnhEff = stepOf((e.qnhPa != null ? e.qnhPa : 101325) + (d.storm ? d.storm.dQnh : 0), 10);
+      const Td = stepOf(e.dewC != null ? e.dewC : dewFromRh(T, e.rh != null ? e.rh : DEFAULT.rh), 100);
       d.oatC = T; d.dewC = Td; d.rh = e.dewC != null ? rhFromDew(T, Td) : (e.rh != null ? e.rh : DEFAULT.rh);
       // THE BASE MOVES ONLY WHEN THE DAY MOVES IT, and then it is QUANTISED to
       // 20 m: the cloud renderer keys its weather-map fit on the deck's base

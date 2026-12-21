@@ -80,6 +80,11 @@ function rockBiasStart(world, BUD) {
   return job;
 }
 function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
+  if (typeof FIELD_VIEW !== 'undefined' && FIELD_VIEW.on(world)) return FIELD_VIEW.build(scene, world, renderer);   // WS-391: the phone's test field (render_field.js) - nothing below runs
+  // PACK-WAIT (19 Dec, the user: "the pavement is not drawn ... not the first time it happens"): THE WORLD IS NOT LAID OUT BEFORE ITS CODE IS IN.
+  // The log: render_premises.js asked for at 19.5 s and handed over at 96 s, behind a stuck connection; the world built at 78 s, with no
+  // apron, no road, no town. The sliced build (the screen's, the garage-first one) sleeps on the pack's promise (build.js promote); 3 min at most
+  for (const WP = typeof window !== 'undefined' ? window.FLYDIY_WORLDPACK : null, t0 = performance.now(); WP && !WP.done && window.FLYDIY_WORLD_ASYNC && performance.now() - t0 < 180000;) { window.FLYDIY_WORLD_WAIT = WP.p; yield 'its files'; }
   // G1230 (MEM-BUDGET): the build budget of the player's preset (gfx_settings.js BUDGETS) - what this build makes and
   // holds; null (a gate's stub, no GFX): everything at full
   const BUD = (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function') ? window.GFX.budget() : null;
@@ -818,7 +823,20 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // as the sheet's third column): where the world casts tree shadows, treeShadowed() below sets this to 0.9 AND puts the
   // shade compensation x1.38 on both tiers' tint (trees.js SHADE) - the far forest stays where it was approved, the near
   // trees are lifted to it; the presets without tree shadows keep 0.9 x 1.38 and no compensation.
-  const uILit = { value: 0.9 * 1.38 };
+  // RE-MEASURED 19 DEC (the user: "clearly showing the line between 3d models and impostors, 3d being darker, redder"): the same stand by The
+  // Ridge drawn all as geometry and all as impostors, sun 16 deg, shadows OFF: 0.9 x 1.38 stood 1.5 x too bright (mean 97/101/62 against
+  // 80/82/49 front-lit, 57/66/40 against 48/53/32 back-lit); 0.8 matches both. With tree shadows on 0.9 still holds (76/84/54 : 76/80/50).
+  // The dark foot (uIRoot 0.6) takes 17 % of the mean, given back here: 0.95 without tree shadows, 1.05 with (TREE_SHADED below)
+  const uILit = { value: 0.95 };
+  // THE FAR TREES' FOOT (the user 19 Dec: "a slight dark to transparent gradient to the impostors, like we do for the bushes and flowers,
+  // and grass ... simulate better the look of forests"): x = how much darker the foot is (0 = none), y = where it ends, as a share of the
+  // tree's height. By the height over the foot, not the picture's: seen from above a crown keeps its colour. TREE_LOD.imp({ root, rootH })
+  const uIRoot = { value: new THREE.Vector2(0.6, 0.75) };
+  // THE FAR TREES' ROUND LIGHT (the user 19 Dec: "the same sort of shading as for the bushes and flowers ... they too look odd when hard
+  // shaded"): how far the baked normal leans to the crown's own (trees.js CROWN_VS: out from the trunk, up at the middle). TREE_LOD.imp({ crown })
+  // A QUARTER on the far trees, HALF on the 3D ones (the user, 19 Dec evening, from the pictures; LEAFK below, trees.js CROWN_FS turns the backs
+  // right): full made the conifers smooth cones, half keeps their branches and loses the burnt white patches. TREE_LOD.imp({ crown, leaf })
+  const uICrown = { value: 0.25 }, LEAFK = { crown: 0.5 };
   // the impostor's own contrast term (see impostorMat), and the per-tree lightness the bake threw away.
   const uIFlat = { value: 1.30 }, uIFlatMean = { value: 0.05 };
   // G1975: a BARK-ONLY sheet's own terms (impostorMat): the leaf wrap and translucency as a share of the leaves', its
@@ -1050,20 +1068,58 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }) });
     }
     out.bury = bury; out.footed = footed;
-    // THE RING ON THE GROUND (the user, 9 Nov 21:50: "a little dark edge on the ground where the stones lie ... retrofit that
-    // for the ones on the border of the runway"): a disc draped on the ground under each stone, black, opaque to its foot and
-    // gone at 1.6 x its half-width - the ground's own share of the occlusion (the foot on the stone is the stone's share)
+    // ONE DRAW FOR THE SEVEN PICTURES (STRIP-STONES, A0 / Perf Lead 15 Dec: 30 draws a frame for w3's stones on the 1660). A batch was one
+    // material, so one picture: seven a cell, twice with the casters'. Now one material binds the pack's pictures (the same textures, no
+    // copy) and each part's geometry carries the number of its own (aRockM): the fragment reads that ONE, behind branches and with the
+    // gradients taken before them (an implicit-gradient read under a branch makes the compiler read all seven). ?rockmaps=N: at most N
+    // pictures a material (2 groups at 4; 1 = a batch a picture, as before: the A/B)
+    const maps = []; for (const P of out) for (const q of P.parts) if (!maps.includes(q.mat.map)) maps.push(q.mat.map);
+    let per = 8; try { const m = /[?&]rockmaps=(\d+)/.exec(location.search || ''); if (m) per = Math.max(1, Math.min(8, +m[1])); } catch (e) {}
+    if (per > 1 && maps.length > 1 && maps.every(Boolean)) {
+      const mats = [], NL = String.fromCharCode(10);
+      for (let g = 0; g * per < maps.length; g++) {
+        const own = maps.slice(g * per, (g + 1) * per), m = MATLIB.make(THREE, 'std', { map: own[0], roughness: 1, metalness: 0 }, 'terrain / strip stones / stones');
+        const read = i => 'sampledDiffuseColor = textureGrad(' + (i ? 'rockMap' + i : 'map') + ', vMapUv, rgx, rgy);';
+        const hook = function (sh) {
+          foot(sh);
+          own.forEach((t, i) => { if (i) sh.uniforms['rockMap' + i] = { value: t }; });
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + NL + 'attribute float aRockM;' + NL + 'flat varying float vRockM;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>' + NL + 'vRockM = aRockM;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + NL + 'flat varying float vRockM;' + NL + own.map((t, i) => i ? 'uniform sampler2D rockMap' + i + ';' : '').join(''))
+            .replace('#include <map_fragment>', 'vec2 rgx = dFdx(vMapUv), rgy = dFdy(vMapUv);' + NL + 'vec4 sampledDiffuseColor;' + NL +
+              own.map((t, i) => (i ? 'else ' : '') + (i < own.length - 1 ? 'if (vRockM < ' + i + '.5) ' : '') + '{ ' + read(i) + ' }').join(NL) + NL + 'diffuseColor *= sampledDiffuseColor;');
+        };
+        hook.toString = () => foot.toString() + '.maps' + own.length;
+        m.onBeforeCompile = hook; m.userData.rockMaps = own; mats.push(m);
+      }
+      for (const P of out) for (const q of P.parts) { const i = maps.indexOf(q.mat.map);
+        q.geo.setAttribute('aRockM', new THREE.Float32BufferAttribute(new Array(q.geo.attributes.position.count).fill(i % per), 1)); q.one = mats[Math.floor(i / per)]; }
+    }
+    // THE SHADE ON THE GROUND (the user, 9 Nov 21:50: "a little dark edge on the ground where the stones lie ... retrofit that
+    // for the ones on the border of the runway"; 19 Dec: "very dark patches are drawn below stones, and the size is not matching well"):
+    // was a black round disc of 0.5, 1.6 x the stone's longer half with its buried skirt in it. Now each stone's shade is the outline it
+    // has AT THE GROUND (P.foot: its box where the ground line cuts it, and all above), turned with it, a broken soft edge past that,
+    // and `out.shade` dark at most - black at that alpha IS that share off the ground's own light, on any ground
     {
-      const N = 64, d = new Uint8Array(N * N * 4);
+      const N = 64, d = new Uint8Array(N * N * 4), hh = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const n2 = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (hh(i, j) * (1 - a) + hh(i + 1, j) * a) * (1 - b) + (hh(i, j + 1) * (1 - a) + hh(i + 1, j + 1) * a) * b; };
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        const r = Math.hypot((x + 0.5) / N * 2 - 1, (y + 0.5) / N * 2 - 1), s = Math.min(1, Math.max(0, (r - 0.5) / 0.5));
-        const a = r >= 1 ? 0 : Math.pow(1 - s * s * (3 - 2 * s), 1.5), k = (y * N + x) * 4;
+        const u = (x + 0.5) / N * 2 - 1, v = (y + 0.5) / N * 2 - 1, r = Math.hypot(u, v), e = r + (n2(u * 3 + 9, v * 3 + 9) - 0.5) * 0.35, t = Math.min(1, Math.max(0, (e - 0.55) / 0.45));
+        const a = r >= 1 ? 0 : (1 - t * t * (3 - 2 * t)) * Math.min(1, (1 - r) / 0.12), k = (y * N + x) * 4;
         d[k] = d[k + 1] = d[k + 2] = Math.round(255 * a); d[k + 3] = 255;
       }
-      const tex = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.UnsignedByteType); tex.needsUpdate = true;
-      out.ring = MATLIB.make(THREE, 'basic', { color: 0x000000, alphaMap: tex, transparent: true, opacity: 0.5, depthWrite: false, // pre-ok: a black shade ring under the stones (alpha only), writes no light
+      const tex = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.UnsignedByteType); tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.needsUpdate = true;
+      out.shade = 0.12; out.shadeWide = 1.35;   // (the quad over the outline)
+      out.ring = MATLIB.make(THREE, 'basic', { color: 0x000000, alphaMap: tex, transparent: true, opacity: out.shade, vertexColors: true, depthWrite: false, // pre-ok: a black shade under the stones (alpha only), writes no light
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }, 'terrain / strip stones / shade ring');
       out.ring.name = 'rocks:ring';
+      for (const P of out) {   // [x0, z0, x1, z1] in the subject's own units
+        const h0 = Math.max(1e-3, P.bb[4] - P.bb[1]), yg = P.bb[1] + bury * h0, f = [Infinity, Infinity, -Infinity, -Infinity], put = (x, z) => { f[0] = Math.min(f[0], x); f[1] = Math.min(f[1], z); f[2] = Math.max(f[2], x); f[3] = Math.max(f[3], z); };
+        for (const q of P.parts) { const A = q.geo.attributes.position, I = q.geo.index, n = I ? I.count : A.count;
+          for (let t = 0; t + 2 < n; t += 3) for (let e = 0; e < 3; e++) { const a = I ? I.getX(t + e) : t + e, b = I ? I.getX(t + (e + 1) % 3) : t + (e + 1) % 3, ya = A.getY(a) - yg, yb = A.getY(b) - yg;
+            if (ya >= 0) put(A.getX(a), A.getZ(a)); if (ya * yb < 0) { const w = ya / (ya - yb); put(A.getX(a) + (A.getX(b) - A.getX(a)) * w, A.getZ(a) + (A.getZ(b) - A.getZ(a)) * w); } } }
+        P.foot = f[0] < f[2] && f[1] < f[3] ? f : [P.bb[0], P.bb[2], P.bb[3], P.bb[5]];
+      }
     }
     return (rockParts = out);
   };
@@ -1108,12 +1164,19 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // cells, each part of each cell its own mesh at the cell's centre with an honest sphere
     // (frustum-culled in every pass), and a cell is a LOD whose second level is nothing: gone where
     // its largest stone is under ~1.5 px at 1080p (730 x its size, past the cell's own reach).
-    // A CELL'S STONES ARE BATCHES (AS4a M3, G923; G585's pattern): one THREE.BatchedMesh per (map, casts or not)
-    // in a cell, holding every part that wears the map, where each part x size class was an InstancedMesh of its
+    // A CELL'S STONES ARE BATCHES (AS4a M3, G923; G585's pattern): one THREE.BatchedMesh per (material, casts or not)
+    // in a cell (one material for the pack's seven pictures since STRIP-STONES, rockPartsOf), holding every part that wears it, where each part x size class was an InstancedMesh of its
     // own - 148 main draws at the taxi. three culls each stone against each camera and shadow camera (the cell's
     // honest sphere was the instanced mesh's whole test); the same geometry, material values and matrices, in the
     // same cells, gone at the same distance. `?rockbatch=0` stands them the instanced way (the A/B).
     const ROCK_BATCH = !(typeof location !== 'undefined' && /[?&]rockbatch=0/.test(location.search || '')) && !!THREE.BatchedMesh;
+    // a stone's shade: its outline at the ground (P.foot) as it stands - scaled, turned - and how many shades lie over one another there: each
+    // takes its share, so two stones side by side are never darker than one
+    const shadeOf = r => { const P = parts[r[4]], sc = r[3] / Math.max(0.05, P.bb[4] - P.bb[1]), s = svOf(P, r, sc), f = P.foot, co = Math.cos(r[2]), si = Math.sin(r[2]), ux = (f[0] + f[2]) / 2 * s.x, uz = (f[1] + f[3]) / 2 * s.z;
+      return { x: r[0] + ux * co + uz * si, z: r[1] - ux * si + uz * co, co, si, hx: (f[2] - f[0]) / 2 * s.x * parts.shadeWide, hz: (f[3] - f[1]) / 2 * s.z * parts.shadeWide }; };
+    const shadeN = new Map();
+    if (parts.ring) { const A = rows.map(r => { const s = shadeOf(r); return { r, x: s.x, z: s.z, R: Math.max(s.hx, s.hz) }; }).sort((a, b) => a.x - b.x); let big = 0; for (const a of A) big = Math.max(big, a.R);
+      for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length && A[j].x - A[i].x < A[i].R + big; j++) if (Math.hypot(A[j].x - A[i].x, A[j].z - A[i].z) < A[i].R + A[j].R) for (const q of [A[i].r, A[j].r]) shadeN.set(q, (shadeN.get(q) || 1) + 1); }
     const ROCK_CELL = 400, cellsOf = new Map();
     for (const r of rows) { const k = Math.floor(r[0] / ROCK_CELL) + ',' + Math.floor(r[1] / ROCK_CELL); let a = cellsOf.get(k); if (!a) cellsOf.set(k, a = []); a.push(r); }
     for (const cellRows of cellsOf.values()) {
@@ -1122,21 +1185,20 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const ys = cellRows.map(r => { const y = yOf(r); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); z0 = Math.min(z0, r[1]); z1 = Math.max(z1, r[1]); y0 = Math.min(y0, y); y1 = Math.max(y1, y); big = Math.max(big, r[3]); return y; });
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, reach = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2;
       const grp = new THREE.Group();
-      // the rings (THE RING ON THE GROUND, rockPartsOf): one mesh a cell, each a 3 x 3 grid draped on terrainH, 2 cm over it,
+      // the rings (THE RING ON THE GROUND, rockPartsOf): one mesh a cell, each a 3 x 3 grid draped on terrainH, 2 cm over it, turned and sized to its stone (shadeOf),
       // drawn after the strips (their renderOrder ~2: the pavement is a blended draw)
       if (parts.ring) {
-        const pos = [], uv = [], idx = [];
+        const pos = [], uv = [], col = [], idx = [];
         cellRows.forEach(r => {
-          const P = parts[r[4]], h0 = Math.max(0.05, P.bb[4] - P.bb[1]), sc = r[3] / h0;
-          const R = 1.6 * (r[5] ? r[5] / 2 : Math.max(P.bb[3] - P.bb[0], P.bb[5] - P.bb[2]) / 2 * sc), b = pos.length / 3;
+          const s = shadeOf(r), b = pos.length / 3, a = 1 / Math.max(1, shadeN.get(r) || 1);
           for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
-            const x = r[0] + (i - 1) * R, z = r[1] + (j - 1) * R;
-            pos.push(x - cx, groundH(x, z) + 0.02 - cy, z - cz); uv.push(i / 2, j / 2);
+            const u = (i - 1) * s.hx, v = (j - 1) * s.hz, x = s.x + u * s.co + v * s.si, z = s.z - u * s.si + v * s.co;
+            pos.push(x - cx, groundH(x, z) + 0.02 - cy, z - cz); uv.push(i / 2, j / 2); col.push(1, 1, 1, a);
           }
           for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const a = b + j * 3 + i; idx.push(a, a + 3, a + 1, a + 1, a + 3, a + 4); }
         });
         const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex(idx);
         g.computeBoundingSphere();
         const ringM = new THREE.Mesh(g, parts.ring); ringM.renderOrder = 3; ringM.name = 'rocks:ring:' + o.id; ringM.castShadow = false; ringM.receiveShadow = false;
         grp.add(ringM);
@@ -1145,13 +1207,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // of either map, and every stone was a caster in both - the ones of 0.5 m and more (the 5 % drawn 2.5x,
       // about 2 % of them) keep theirs, in a mesh of their own
       if (ROCK_BATCH) {
-        const bat = new Map();   // (material, casts) -> { mat, cast, geos: Set, list: [[geo, matrix]] }
+        const bat = new Map();   // (material, casts) -> { mat, one: it binds the pack's pictures, cast, geos: Set, list: [[geo, matrix]] }
         cellRows.forEach((r, ri) => {
           const P = parts[r[4]], h0 = Math.max(0.05, P.bb[4] - P.bb[1]), sc = r[3] / h0, cast = r[3] >= 0.5;
           q.setFromAxisAngle(up, r[2]); p.set(r[0] - cx, ys[ri] - cy, r[1] - cz); svOf(P, r, sc); mtx.compose(p, q, sv);
           for (const part of P.parts) {
-            const k = part.mat.uuid + (cast ? '|c' : '|n');
-            let B = bat.get(k); if (!B) bat.set(k, B = { mat: part.mat, cast, geos: [], list: [] });
+            const mat = part.one || part.mat, k = mat.uuid + (cast ? '|c' : '|n');
+            let B = bat.get(k); if (!B) bat.set(k, B = { mat, one: !!part.one, cast, geos: [], list: [] });
             if (!B.geos.includes(part.geo)) B.geos.push(part.geo);
             B.list.push([part.geo, mtx.clone()]);
           }
@@ -1159,7 +1221,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const made = [];
         for (const B of bat.values()) {
           let nv = 0, ni = 0; for (const g of B.geos) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
-          const bm = new THREE.BatchedMesh(B.list.length, nv, ni, parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
+          const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
           const ids = new Map(B.geos.map(g => [g, bm.addGeometry(g)]));
           for (const [g, m4] of B.list) bm.setMatrixAt(bm.addInstance(ids.get(g)), m4);
           bm.perObjectFrustumCulled = true; bm.sortObjects = false;   // three's per-stone culling, each camera; opaque, no sort
@@ -2643,7 +2705,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         uTier: { value: new THREE.Vector4(0, 0, 0, 0) },     // G2115: the contact tier's sink - off here (TIER_U: the patch's and the fine tiles' own)
         // THE ROCK MAP (rock_map.js): the rocks' top view over 2 km round the eye, read where the cover ring's meshes have faded
         uRockMap: { value: (() => { const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType); t.needsUpdate = true; return t; })() },
-        uRockRect: { value: new THREE.Vector4(0, 0, 1, 0) }, uRockFade: { value: new THREE.Vector4(50, 220, 0.5, 1) },
+        uRockRect: { value: new THREE.Vector4(0, 0, 1, 0) }, uRockFade: { value: new THREE.Vector4(50, 220, 0.5, 1) }, uRockTone: { value: new THREE.Vector2(0.85, 0.8) },
         uRingF: { value: new THREE.Vector4(0.55, 450, 90, 0) },   // ROCK-STUDY: the relief's fold (rock_ring.js sets it)
       });
       GROUND.on = true;
@@ -2665,8 +2727,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const GPLAIN0 = typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().ground === 'plain';
       // G2075 (GROUND-COST): ...and the LEAN program at the build (retro: one set a type compiled in) - the row's own key from the first compile
       const GLEAN0 = typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().ground === 'lean';
+      // WS-378: ...and the TEXTURED grounds (the default since hotfix 195): the row's strip from the build on, so the programs linked
+      // early at 'ground programs' are the drawn ones (GATE STRIPWORKER 2c) - gfx_settings' apply finds it set and re-keys nothing
+      const GV20 = { v2: 'v2s0', v2b: 'v2s1', v2c: 'v2s2' }[typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().ground : ''] || null;
       if (HOSTB) yield 'island ground: the sets';
-      SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0 }) : null;
+      SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0, v2: GV20 }) : null;
       // THE FINE RING (TERRAIN FOLLOW-UP 2, 2026-09-22): `side` says what a material does at the disc
       // of fine tiles round the eye - the near ring (-1) DISCARDS its fragments inside the disc's
       // radius, a fine tile (+1) discards outside it and GEOMORPHS its rim to the ring's own surface
@@ -2732,7 +2797,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             '{ vec2 tD = abs(vWPi.xz - uTier.xy); if (max(tD.x, tD.y) < uTier.z) { transformed.y -= uTier.w; vWPi.y -= uTier.w; } }');
         sh.fragmentShader = sh.fragmentShader
           .replace('#include <common>', '#include <common>\nvarying vec3 vWPi;\nuniform vec4 uFine;\nvarying float vPav;\nvarying vec4 vRM, vRX;\n' + (sharedDisc ? 'uniform float uGroundDiscSide;\n' : '') +
-            (rock ? 'uniform sampler2D uRockMap; uniform vec4 uRockRect, uRockFade;\n' : '') +
+            (rock ? 'uniform sampler2D uRockMap; uniform vec4 uRockRect, uRockFade; uniform vec2 uRockTone;\n' : '') +
             'uniform sampler2D uGTint, uGPackA, uGPackB, uGW1, uGW2; uniform vec4 uGGrid;\n' +
             'uniform float uGBlur, uGWobble, uGWaterMap, uGCell;\n' +
             // the packed fields: A = (ori, canopy, coast, lake), B = (ndvi, terrain type); the type at its texel's CENTRE (a nearest read off a linear texture)
@@ -2850,7 +2915,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                     // mean 26,19,12 - three blends src.rgb * src.a into the target, so mixing by alpha again darkened
                     // every rock twice and the shore read as a smudge instead of a rocky speckle): divided out here
                     '      vec3 rkc = rk.rgb / max(rk.a, 0.004);\n' +
-                    '      t = mix(t, rkc, rk.a * (1.0 - meshK) * redge); } }\n' : '') +
+                    // ROCK-DARK (the user, 19 Dec: "a blended color, a much lighter color"): a stone's mark is grey, a bush's sprite is not
+                    // (gS 1 / 0 by the saturation). The stone takes the ground's OWN brightness x uRockTone.x, its colour most of the way to the stones'
+                    // warm grey (that tint's brightness is 1), and the ground goes uRockTone.y of the way: never darker than 1 - y (1 - x) of it
+                    '      float rkM = max(rkc.r, max(rkc.g, rkc.b)), gS = 1.0 - smoothstep(0.25, 0.4, (rkM - min(rkc.r, min(rkc.g, rkc.b))) / max(rkM, 0.004));\n' +
+                    '      vec3 rkt = mix(t, dot(t, vec3(0.2126, 0.7152, 0.0722)) * vec3(1.083, 0.985, 0.904), 0.7) * uRockTone.x;\n' +
+                    '      t = mix(t, mix(rkc, rkt, gS), rk.a * mix(1.0, uRockTone.y, gS) * (1.0 - meshK) * redge); } }\n' : '') +
             '  float sd = (gA.b * 255.0 - 128.0) * 4.0;\n' +
             // (G413: the paint is the BED under the surface, inside the line only - a deep rim
             // outside the surface's edge was the "deep blue vs pale blue battle")
@@ -2894,6 +2964,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + SP.glslNormal)
           // the sets' roughness (a Standard ring only: a Lambert has no roughnessmap_fragment and the line is a no-op)
           .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + SP.glslRough);
+        if (V2T && SP.v2Rough) sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + SP.v2Rough);   // WS-364: the ponds' gloss (ground_v2.js, textured)
         // THE IBL'S DIFFUSE STAYS OUT (the near ring is a Standard, above): r186 hands scene.environment
         // to every lit material as irradiance AND radiance; the world's ambient is the hemisphere,
         // so the irradiance line is cut and the probe reaches the ground as its reflection only
@@ -2938,7 +3009,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       tier: () => groundTier,   // G2115: the contact tier (its dials S, mode, centre, stats) for the rigs and F8
       ringLod: () => ringLod,   // the inner ring's chunks: tolPx / minQuads / rimE dials, stats (PERF 2026-09-23)
       farLod: () => farLod,   // the far terrain's cut: tolPx / budget dials, stats (nodes, tris, rebuilds)
-      rockMap: () => (rockMap ? rockMap.api : null), rockMapWhy: () => rockMapWhy,
+      rockMap: () => (rockMap ? rockMap.api : null), rockMapWhy: () => rockMapWhy, rockRect: () => (groundU && groundU.uRockRect ? groundU.uRockRect.value : null),
       cliffs: () => (cliffs ? cliffs.api : null),
       on: () => GROUND.on,
       get: () => Object.assign({}, GROUND),
@@ -3067,7 +3138,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           '    float tx = 1.0 / 2048.0, zb = fp.z ' + (DEPTH_RZ ? '+' : '-') + ' 0.0004, lit = 0.0;\n' +
           [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([a, b]) => { const t = 'unpackRGBAToDepth(texture2D(uFarMap, fp.xy + vec2(' + a.toFixed(1) + ', ' + b.toFixed(1) + ') * tx))';
             return '    lit += ' + (DEPTH_RZ ? 'step(' + t + ', zb)' : 'step(zb, ' + t + ')') + ';\n'; }).join('') +
-          '    reflectedLight.directDiffuse *= 0.25 * lit;\n' +
+          // FAR-EDGE (WS-394, the user 19 Dec: "top view shows that line extremely clearly"): the trees' shade ended on the map's square edge, a
+          // line that moved with the aeroplane; it thins out over the outer 45 % of the way now, round, not square
+          '    float fe = smoothstep(0.55, 0.98, length(fp.xy * 2.0 - 1.0));\n' +
+          '    reflectedLight.directDiffuse *= mix(0.25 * lit, 1.0, fe);\n' +
           '  }\n' +
           '}')
         .replace('#include <map_fragment>', '#include <map_fragment>\n' +
@@ -4398,6 +4472,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // kept for the life of the page; the cone's atlases key on their
     // geometry and are the only other entries.
     const ATLAS = new Map();
+    const SHEET_BY_RUNG = new Map();   // IMP-SHARE: the geometry record -> the first sheet baked from it (bakeImpostorAtlas)
     // grid cell -> view direction: the exact inverse of the hemi-octahedral fold
     // the fragment shader does. These two must agree or every tile reads rotated.
     const impDir = (i, j) => {
@@ -4494,11 +4569,22 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     function bakeImpostorAtlas(src, tag) {
       const hit = ATLAS.get(src);
       if (hit) return hit;
+      // IMP-SHARE: the same geometry record in the same materials as a series already baked is the same picture: no bake, a row
+      // of its own on that sheet
+      const rung = IMP_SHARE && Array.isArray(src) ? src.rung : null, M = rung && SHEET_BY_RUNG.get(rung);
+      if (M && M.atlas.layer >= 0 && M.src.length === src.length && src.every((q, i) => q.mat === M.src[i].mat)) {
+        const layer = IMPA.share(M.atlas.layer);
+        if (layer >= 0) {
+          const a = Object.assign({}, M.atlas, { layer, key: tag ? tag.key : undefined, series: tag ? tag.series : undefined, shares: M.atlas.layer });
+          Object.defineProperty(a, 'check', { get: () => M.atlas.check, enumerable: true });
+          ATLAS.set(src, a); return a;
+        }
+      }
       const atlas = bakeImpostorAtlasNow(src, tag);
       if (tag) { atlas.key = tag.key; atlas.series = tag.series; }
       // a refused bake (a map not yet decoded) is NOT cached: the next call,
       // after the maps land, bakes for real (TREE-IMPORT.md section 6 trap 1)
-      if (atlas.tex && !atlas.refused) ATLAS.set(src, atlas);
+      if (atlas.tex && !atlas.refused) { ATLAS.set(src, atlas); if (rung && !M) SHEET_BY_RUNG.set(rung, { atlas, src }); }
       return atlas;
     }
     // the drawn fraction and the mean byte of the drawn texels of a sheet
@@ -4604,7 +4690,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const list = [];
       pick.forEach((a, k) => {
         const t = IMPA.tintU[a.layer];
-        U.uLayer.value = a.layer; U.uHue.value = t ? t.uHue.value : 0; U.uSat.value = t ? t.uSat.value : 1; U.uLight.value = t ? (t.uLightB || t.uLight).value : 1;
+        U.uLayer.value = IMPA.sheetOf(a.layer); U.uHue.value = t ? t.uHue.value : 0; U.uSat.value = t ? t.uSat.value : 1; U.uLight.value = t ? (t.uLightB || t.uLight).value : 1;
         renderer.setViewport(k * T, 0, T, T); renderer.render(sc, cam);
         list.push({ u0: k / K, u1: (k + 1) / K, cy: a.cy, diam: a.diam, key: a.key });
       });
@@ -4663,6 +4749,18 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     };
     // no array textures to be had (the headless stub, GATE WORLDRENDER): the layers are counted, nothing allocated
     IMPA.stub = !(THREE.DataArrayTexture && renderer && renderer.initTexture);
+    // IMP-SHARE (Perf Lead 16 Dec, the 1060's memory list): A LAYER NUMBER IS A ROW OF THE TABLE, NOT A SHEET. The four dead
+    // species carry one set of geometry, so their stand and snag series fall back to the rungs (trees.js treeBuild) and were
+    // baked three times over - the same parts in the same materials - and only the row's own numbers differ (the cut, IMP_CUT).
+    // Such a row now points at the sheet already baked (sheetOf; row 2 .z for the merged meshes), and follows its hold. The
+    // arrays are sized once for the rows' distinct sheets: one by one they grew 8, 13, 18 .. 59, 74 for 61, a copy each time.
+    // On Retro at 1080p: 74 layers -> 49, 280 MB at a 1024 px sheet, 70 MB on a 3 GB card's. ?impshare=0: as before
+    const IMP_SHARE = !(typeof location !== 'undefined' && /[?&]impshare=0(?:&|$)/.test(location.search || ''));
+    IMPA.sheets = 0; IMPA.sheet = [];
+    IMPA.sheetOf = l => (IMPA.sheet[l] === undefined ? l : IMPA.sheet[l]);
+    // IMP-SHARE: the cones' own sheets (four) are not baked where no cone is ever drawn (WS-171: the browser, GATE NOCONES) - a
+    // refused atlas, as one whose maps are out: its material draws nothing
+    const noConeSheet = () => (HOSTB && IMP_SHARE) ? { cy: 0, diam: 1, tex: null, nrm: null, layer: -1, refused: true } : null;
     // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
     // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
     // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
@@ -4675,6 +4773,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         IMPA.rqNext(); });
     };
     IMPA.H = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).make({
+      sheetOf: l => IMPA.sheetOf(l),
       apply: (l, shown, diam) => { if (!IMPA.tbl || diam === null) return; IMPA.tbl.image.data[l * 4 + 1] = shown ? diam : 0; IMPA.tbl.needsUpdate = true; },
       // THE RETRIES ONE A FRAME (PERF-LEAD 9 Dec, hotfix 131's SHEDSHADOW red): sheets baked together that read back bad
       // together retry together - each timer at its own 2 / 4 / 8 / 16 s, but all of them in one task: 5344 ortho renders in
@@ -4684,15 +4783,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       log: (kind, text) => { console.warn('impostor bake: ' + text);
         try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
       retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
-    IMPA.grow = need => {
+    IMPA.grow = (need, exact) => {   // exact: the sheets are counted (a pool's), no room over
       if (need <= IMPA.cap) return true;
       if (need > IMPA_MAX) { console.error('impostor layers: ' + need + ' wanted, ' + IMPA_MAX + ' the most'); return false; }
       if (IMPA.stub) { IMPA.cap = need; return true; }
-      const cap = Math.min(IMPA_MAX, Math.max(need + 4, Math.ceil(IMPA.cap * 1.25), 8));
+      const cap = (exact && IMP_SHARE) ? need : Math.min(IMPA_MAX, Math.max(need + 4, Math.ceil(IMPA.cap * 1.25), 8));
       const col = impaArr(cap, true), nrm = impaArr(cap, false);
-      if (IMPA.col && IMPA.used) {
+      if (IMPA.col && IMPA.sheets) {
         const N = IMP_G * IMP_TILE, box = new THREE.Box3(), at = new THREE.Vector3();
-        for (let l = 0; l < IMPA.used; l++) {
+        for (let l = 0; l < IMPA.sheets; l++) {
           box.min.set(0, 0, l); box.max.set(N, N, l + 1); at.set(0, 0, l);
           renderer.copyTextureToTexture(IMPA.col, col, box, at);
           renderer.copyTextureToTexture(IMPA.nrm, nrm, box, at);
@@ -4709,7 +4808,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       return true;
     };
-    IMPA.take = () => (IMPA.grow(IMPA.used + 1) ? IMPA.used++ : -1);
+    // a row of its own sheet; share(m): a row that draws row m's sheet (no bake, no layer), held and shown with it
+    IMPA.take = () => { if (IMPA.used >= IMPA_MAX || !IMPA.grow(IMPA.sheets + 1)) return -1; const l = IMPA.used++; IMPA.sheet[l] = IMPA.sheets++; return l; };
+    IMPA.share = m => { if (IMPA.used >= IMPA_MAX) return -1; const l = IMPA.used++; IMPA.sheet[l] = IMPA.sheetOf(m); IMPA.H.follow(l, m); return l; };
+    // the sheets a pool will take (the series' parts not baked yet, a shared series once): one grow up front
+    IMPA.room = pool => { if (!canBake) return; let want = IMP_SHARE ? IMPA.sheets : IMPA.used; const seen = new Set();
+      for (const H of pool) for (const S of H.series) { if (S.made === false) continue;   // (TREE-SHEETS: a series never dealt takes none)
+        if (ATLAS.get(S.parts)) continue;
+        const k = (IMP_SHARE && S.parts.rung) || S.parts;
+        if (seen.has(k) || (IMP_SHARE && SHEET_BY_RUNG.has(k))) continue; seen.add(k); want++; }
+      IMPA.grow(want, true); };
     // a layer's own numbers (row 0: cy, diam, gain, cut; row 1: the tint's hue, sat, light, and 1 for a bark-only
     // sheet - G1975; row 2: the BARK's light and the sheet's level - G2590), from its series' material
     // G2591 (IMPOSTOR-MATCH): THE SHEET'S LEVEL - a factor on the tier gain per baked sheet ('key|series'), measured
@@ -4743,7 +4851,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       d[o2 + 3] = tintU && tintU.bark ? 1 : 0;
       if (key) IMPA.levelKey[layer] = key;
       const o3 = (2 * IMPA_MAX + layer) * 4;
-      d[o3] = tintU ? (tintU.uLightB || tintU.uLight).value : 1; d[o3 + 1] = impLevelOf(IMPA.levelKey[layer]);
+      d[o3] = tintU ? (tintU.uLightB || tintU.uLight).value : 1; d[o3 + 1] = impLevelOf(IMPA.levelKey[layer]); d[o3 + 2] = IMPA.sheetOf(layer);   // .z: the sheet the row draws (IMP-SHARE)
       IMPA.tbl.needsUpdate = true;
     };
     // once a frame: the mips of what was baked since, and the tint dials (live, F8's) into the table
@@ -4922,7 +5030,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           ' bake ' + (atlas.bakeMs != null ? atlas.bakeMs.toFixed(1) : '?') + ' ms read ' + (bakeNow() - tRead0).toFixed(1) + ' ms try ' + (tries || 0));
         if (--BAKE_EV.inFlight <= 0) {
           BAKE_EV.inFlight = 0; const st = IMPA.H.stat();
-          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers (of ' + IMPA.cap + ' held, ' + (IMP_G * IMP_TILE) + ' px), ' + BAKE_EV.judged + ' sheets judged, bake ' +
+          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.sheets + ' layers (of ' + IMPA.cap + ' held, ' + IMPA.used + ' series, ' + (IMP_G * IMP_TILE) + ' px), ' + BAKE_EV.judged + ' sheets judged, bake ' +
             BAKE_EV.bakeMs.toFixed(0) + ' ms in all, ' + st.retries + ' retries, ' + st.held + ' held, ' + st.gaveUp + ' given up');
         }
       };
@@ -4952,7 +5060,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const layer = intoLayer >= 0 ? intoLayer : IMPA.take();
       if (layer < 0) { atlas.refused = true; return atlas; }
       if (IMPA.stub) { atlas.layer = layer; atlas.tex = atlas.nrm = new THREE.DataTexture(null, 1, 1); holdOrJudge(layer); return atlas; }   // headless: the loop ran, there is nothing to copy
-      const at0 = new THREE.Vector3(0, 0, layer);
+      const sheet = IMPA.sheetOf(layer), at0 = new THREE.Vector3(0, 0, sheet);
       renderer.copyTextureToTexture(rt.texture, IMPA.col, null, at0);
       renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
@@ -4963,7 +5071,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // target and read (readRenderTargetPixels needs a framebuffer; the array has none)
       atlas.N = N;
       atlas.read = (px, which) => { const T = which === 'nrm' ? IMPA.nrm : IMPA.col, R = which === 'nrm' ? rtN : rt;
-        renderer.copyTextureToTexture(T, R.texture, new THREE.Box3(new THREE.Vector3(0, 0, atlas.layer), new THREE.Vector3(N, N, atlas.layer + 1)), null);
+        renderer.copyTextureToTexture(T, R.texture, new THREE.Box3(new THREE.Vector3(0, 0, sheet), new THREE.Vector3(N, N, sheet + 1)), null);
         renderer.readRenderTargetPixels(R, 0, 0, N, N, px); return px; };
       return atlas;
     }
@@ -5031,7 +5139,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1);
       g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
       const n = E.length, P3 = new Float32Array(n * 3), S1 = new Float32Array(n), L1 = new Float32Array(n), C1 = new Float32Array(n), D1 = new Float32Array(n), V1 = new Float32Array(n);
-      E.forEach(({ e, a }, i) => { P3[i * 3] = e.x; P3[i * 3 + 1] = 0; P3[i * 3 + 2] = e.z; S1[i] = e.s; L1[i] = a.layer; C1[i] = a.cy; D1[i] = a.diam; V1[i] = impLevelOf(a.key + '|rungs'); });
+      E.forEach(({ e, a }, i) => { P3[i * 3] = e.x; P3[i * 3 + 1] = 0; P3[i * 3 + 2] = e.z; S1[i] = e.s; L1[i] = IMPA.sheetOf(a.layer); C1[i] = a.cy; D1[i] = a.diam; V1[i] = impLevelOf(a.key + '|rungs'); });
       g.setAttribute('aPos', new THREE.InstancedBufferAttribute(P3, 3)); g.setAttribute('aS', new THREE.InstancedBufferAttribute(S1, 1));
       g.setAttribute('aL', new THREE.InstancedBufferAttribute(L1, 1)); g.setAttribute('aCy', new THREE.InstancedBufferAttribute(C1, 1));
       g.setAttribute('aDiam', new THREE.InstancedBufferAttribute(D1, 1)); g.setAttribute('aLev', new THREE.InstancedBufferAttribute(V1, 1));
@@ -5062,12 +5170,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.toneMapping = pTM; renderer.setViewport(pVP); renderer.setScissor(pSC); renderer.setRenderTarget(pRT); renderer.autoClear = pAC; renderer.setClearColor(pCol, pA);
       g.dispose();
       const layer = IMPA.take(); if (layer < 0) { atlas.refused = true; return atlas; }
-      const at0 = new THREE.Vector3(0, 0, layer);
+      const sheet = IMPA.sheetOf(layer), at0 = new THREE.Vector3(0, 0, sheet);
       renderer.copyTextureToTexture(rt.texture, IMPA.col, null, at0); renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
       atlas.layer = layer; atlas.tex = IMPA.col; atlas.nrm = IMPA.nrm; atlas.N = N;
       atlas.read = (px, which) => { const T = which === 'nrm' ? IMPA.nrm : IMPA.col, R2 = which === 'nrm' ? rtN : rt;
-        renderer.copyTextureToTexture(T, R2.texture, new THREE.Box3(new THREE.Vector3(0, 0, atlas.layer), new THREE.Vector3(N, N, atlas.layer + 1)), null);
+        renderer.copyTextureToTexture(T, R2.texture, new THREE.Box3(new THREE.Vector3(0, 0, sheet), new THREE.Vector3(N, N, sheet + 1)), null);
         renderer.readRenderTargetPixels(R2, 0, 0, N, N, px); return px; };
       ATLAS.set('card:' + (tag ? tag.key : n), atlas);   // the audit's and sheetMean's list (WORLD.treeAtlases)
       return atlas;
@@ -5081,7 +5189,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     let IMPM_ = null;
     const IMPM = () => {
       if (IMPM_) return IMPM_;
-      if (canBake) IMPA.grow(Math.max(1, IMPA.used));
+      if (canBake) IMPA.grow(Math.max(1, IMPA.sheets));
       // the shadow and far-cascade materials only where there are arrays to read (headless: none - GATE WORLDRENDER)
       const far = IMPA.col ? impostorDepth(null, 0, true, 6, true) : null;
       if (far) (far.userData = far.userData || {}).cover = impostorDepth(null, 0, 'cover', 6, true);
@@ -5170,7 +5278,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uNearB, uFadeW, uShadowR;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           .replace('#include <project_vertex>', [
-            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer;' : 'vImpL = uLayer;',
+            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z;' : 'vImpL = uLayer;',   // row 2 .z: the row's sheet (IMP-SHARE)
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
             'vec3 ctr = iPos + vec3(0.0, uCy * sY, 0.0);',
@@ -5256,7 +5364,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         } else sh.uniforms.uImpTbl = IMPA.U.tbl;
         sh.uniforms.uImpC = IMPA.U.col; sh.uniforms.uImpN = IMPA.U.nrm;
         sh.uniforms.uG = { value: IMP_G };
-        sh.uniforms.uILit = uILit; sh.uniforms.uTrunkOn = uTrunkOn;
+        sh.uniforms.uILit = uILit; sh.uniforms.uIRoot = uIRoot; sh.uniforms.uICrown = uICrown; sh.uniforms.uTrunkOn = uTrunkOn;
         sh.uniforms.uIFar = uIFar; sh.uniforms.uISoft = uISoft; sh.uniforms.uFarOn = FAR.on; sh.uniforms.uFarMap = FAR.map; sh.uniforms.uFarVP = FAR.vp; sh.uniforms.uKeyD = { value: SUN };
         sh.uniforms.uIGainK = uIGainK; sh.uniforms.uISolid = uISolid;
         sh.uniforms.uSoftT = (typeof window !== 'undefined' && window.TREE_SOFT) || uSoftT0;
@@ -5313,7 +5421,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\n' +
             'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
-            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
+            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           // The quad is built around the instance's own axes, NOT the screen's.
@@ -5325,7 +5433,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <project_vertex>', [
             // the layer: the instance's (merged) or the material's; its numbers from the table (merged)
             inst ? 'int impL = int(max(aLayer, 0.0) + 0.5); vec4 impP0 = texelFetch(uImpTbl, ivec2(impL, 0), 0), impP1 = texelFetch(uImpTbl, ivec2(impL, 1), 0), impP2 = texelFetch(uImpTbl, ivec2(impL, 2), 0);\n' +
-                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer;' : 'vImpL = uLayer;',
+                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' : 'vImpL = uLayer;',
             'vUvI = uv;',
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
@@ -5363,6 +5471,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // inside the near band the 3D tier draws these trees for real;
             // the window before it is shared with the last rung (dithered)
             'vImpD = dCam;',
+            'vImpH = 0.5 + 0.5 * upv.y * position.y * uDiam / max(uCy, 0.01);',   // the point's height, a share of the tree's (its centre stands at half): uIRoot
             // G2930 (TREE-STREAM, the user: "far away everything is OK, then a transition with nothing"): A STAND CARD
             // STANDS IN for the fill inside the ring's edge until the fill's chunk under it is BUILT. The cell's readiness
             // (0 nothing built .. 1 built, rising over FILL.rdyS) against the card's own hash: a built chunk dissolves its
@@ -5380,7 +5489,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uNearB, uFadeW, uIGainK, uISolid, uTile;\n' +
             (inst ? 'flat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uIGain, uICut, uHue, uSat, uLight, uLightB, uLayerK;\n' : 'uniform float uIGain, uICut, uHue, uSat, uLight, uBark, uLightB, uLayerK;\n') +
             '#include <packing>\nuniform float uTrunkOn, uIFar, uFarOn, uISoft;\nuniform vec4 uSoftT;\nuniform sampler2D uFarMap;\nuniform mat4 uFarVP;\nvarying vec3 vFarP;\n' +
-            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
+            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\nuniform vec2 uIRoot;\nuniform float uICrown;\n' +
             // (impSRGB is kept for the bench's dials; the sheet itself is decoded by
             // the sampler since r186 - see the map_fragment replacement)
             'vec3 impSRGB(vec3 c) { return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045))); }')
@@ -5439,11 +5548,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // the realistic fir 1.30 against 0.64), its hue and saturation and the foliage contrast - on the trunk too. The
             // bark geometry is hue 0, sat 1, contrast 1 at its own light (trees.js retint): so is its texel here
             'diffuseColor.rgb = mix(clamp(_raw * uLightB, 0.0, 1.0), diffuseColor.rgb, _lf);',
+            'diffuseColor.rgb *= 1.0 - uIRoot.x * (1.0 - smoothstep(0.0, uIRoot.y, vImpH));',   // the foot in the forest's own shade (uIRoot)
             // the other half of the G-buffer, un-premultiplied by the albedo's coverage (G2590; sampled above)
             'float nW = _cov;',   // (G2590: the normal's alpha is the leaf fraction now; the mask is the albedo's)
             'vec3 nBake = (n0.rgb * wB.x + n1.rgb * wB.y + n2.rgb * wB.z) / max(nW, 1e-4) * 2.0 - 1.0;',
             'if (dot(nBake, nBake) < 1e-4) nBake = dI;',
-            'vec3 nImpV = normalize((viewMatrix * vec4(normalize(nBake), 0.0)).xyz);',
+            'nBake = normalize(nBake);',
+            // (the crown as a cylinder of 0.45 of the card's half width, seen from dI: the point's place round the trunk)
+            'if (uICrown > 0.0) { vec3 _d = normalize(dI), _rg = normalize(cross(abs(_d.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0), _d)), _up = cross(_d, _rg); vec2 _q = vUvI * 2.0 - 1.0;',
+            '  vec3 _p = _rg * _q.x + _up * _q.y + _d * sqrt(max(0.0, 0.2 - _q.x * _q.x)); nBake = normalize(mix(nBake, normalize(vec3(_p.x, length(_p.xz) * 0.55 + 0.01, _p.z)), uICrown * _lf)); }',
+            'vec3 nImpV = normalize((viewMatrix * vec4(nBake, 0.0)).xyz);',
           ].join('\n'))
           // the substitution that buys the rig; both: r186 declares geometryNormal
           // from `normal` in lights_fragment_begin, and nonPerturbedNormal is what
@@ -5462,7 +5576,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             (DEPTH_RZ ? 'vec3 fp = vec3(fc.xy / fc.w * 0.5 + 0.5, fc.z / fc.w);' : 'vec3 fp = fc.xyz / fc.w * 0.5 + 0.5;') + '\n' +
             '  if (fp.x > 0.0 && fp.x < 1.0 && fp.y > 0.0 && fp.y < 1.0) { float tx = 1.0 / 2048.0, zb = fp.z ' + (DEPTH_RZ ? '+' : '-') + ' 0.0004, lit = 0.0;\n' +
             [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([a, b]) => { const t = 'unpackRGBAToDepth(texture2D(uFarMap, fp.xy + vec2(' + a.toFixed(1) + ', ' + b.toFixed(1) + ') * tx))'; return '    lit += ' + (DEPTH_RZ ? 'step(' + t + ', zb)' : 'step(zb, ' + t + ')') + ';\n'; }).join('') +
-            '    reflectedLight.directDiffuse *= mix(1.0, 0.25 * lit, uIFar); } }\n' +
+            '    reflectedLight.directDiffuse *= mix(1.0, 0.25 * lit, uIFar * (1.0 - smoothstep(0.55, 0.98, length(fp.xy * 2.0 - 1.0)))); } }\n' +   // FAR-EDGE: the ground's own fade
             // (G1975: _iLit - a bark-only sheet's is IMPK.barkLit, set with the sheet's other terms)
             'reflectedLight.directDiffuse *= _iLit;\nreflectedLight.indirectDiffuse *= _iLit;\n' +
             'reflectedLight.directSpecular *= _iLit;\nreflectedLight.indirectSpecular *= _iLit;');
@@ -5492,13 +5606,28 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // edges, the partition's table and the impostor's inner edge together,
     // and forces a re-partition. [150, 150, 150] is "L0 then impostor".
     let lodAt = null;                       // the partition's last CG (see lodUpdate)
+    // TREE-CAP (A0 15 Dec, from the user's 5K log: 'leaves and bark' 24-35 M triangles at a strip edge vs 3.47 M at the
+    // SUZANNE bench). The rungs are dealt by DISTANCE (the bands row: gamer L0 to 50 m, L1 to 120 m), so how many trees a
+    // rung draws is the forest's, not the screen's: a dense edge, density 160 and a 3.6:1 frustum put hundreds of level-0
+    // trees on screen. The cap is a TRIANGLE BUDGET per rung, counted at each partition refresh from the eye: when the
+    // trees within the row's L0 edge would carry more than tris[0] triangles at L0, the L0 edge comes in to where the
+    // budget is spent (never under 10 m), the L1 edge the same with tris[1] from there, and the near tier's edge (uNear:
+    // the impostors' inner edge) with tris[2] for the last rung; the trees past a pulled edge go down one rung - past
+    // uNear to the impostor cards - through the same fade window as at the row's edges. (Pulling L0/L1 alone only moved
+    // trees to L2 at ~3.7 k triangles each: the 'far' row's 60-270 m L1 band was the user's 35 M at a strip edge.) The edges only ever come IN (the row's are
+    // the most), move by more than 'hold' metres or back to the row's, and the resolution is never touched (the user's
+    // no-dynamic-resolution rule). tris Infinity = off (the default until a bands row gives a budget, gfx_settings
+    // CAPS); ?treecap=0 = off for the A/B. TREE_LOD.cap([t0, t1]) sets it live; TREE_LOD.census().eff = the drawn edges.
+    const TREE_CAP = { on: !(typeof location !== 'undefined' && /[?&]treecap=0(?:&|$)/.test(location.search || '')),
+                       tris: [Infinity, Infinity, Infinity], nom: null, hold: 2, last: null, h: null };
     const treeLod = {
       fade: v => { if (v !== undefined) { uFadeW.value = Math.max(0, +v); lodAt = null; } return uFadeW.value; },
-      get: () => [LOD_U[0].value, LOD_U[1].value, uNear.value],
+      get: () => TREE_CAP.nom ? TREE_CAP.nom.slice() : [LOD_U[0].value, LOD_U[1].value, uNear.value],   // (the row's edges; census().eff the drawn ones)
       set: a => {
         const l0 = Math.max(10, +a[0] || LOD_U[0].value), l1 = Math.max(l0, +a[1] || LOD_U[1].value);
-        const nr = Math.max(l1, +a[2] || uNear.value);
+        const nr = Math.max(l1, +a[2] || (TREE_CAP.nom ? TREE_CAP.nom[2] : uNear.value));
         LOD_U[0].value = LOD_R[0] = l0; LOD_U[1].value = LOD_R[1] = l1; uNear.value = LOD_R[2] = nr;
+        TREE_CAP.nom = [l0, l1, nr]; TREE_CAP.last = null;   // TREE-CAP: the row's edges, the most the cap may give
         lodAt = null;
         return treeLod.get();
       },
@@ -5509,7 +5638,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // and the card share the instance colour), so a crown that is dark up close is dark as a card too.
     const treeVary = (x, z) => { const v = IMPK.vary; if (!(v > 0)) return 1;
       const h = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return 1 + (2 * (h - Math.floor(h)) - 1) * v; };
-    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft;
+    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.y = +o.rootH; if (o.lit !== undefined) uILit.value = +o.lit;
         if (o.trunk !== undefined) uTrunkOn.value = +o.trunk ? 1 : 0;   // G2590
         for (const k of ['flat', 'mean', 'vary', 'barkWrap', 'barkSSS', 'barkFlat', 'barkSolid', 'barkCut', 'barkLit']) if (o[k] !== undefined) IMPK[k] = +o[k];
         uIFlat.value = IMPK.flat; uIFlatMean.value = IMPK.mean;
@@ -5547,6 +5676,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const rec of ladderChunks) for (const S of rec.rungs) S.forEach((parts, b) => { for (const m of parts) { if (!m.count) continue;
         if (m === parts[0]) inst[b] += m.count; draws[b]++; const g = m.geometry; tris[b] += m.count * (g.index ? g.index.count : g.attributes.position.count) / 3; } });
       return { inst, tris: tris.map(Math.round), draws, bands: treeLod.get(), fade: uFadeW.value }; };
+    const capOn = () => TREE_CAP.on && TREE_CAP.tris.some(t => t < Infinity);
+    treeLod.cap = a => { if (a) { TREE_CAP.tris = [0, 1, 2].map(k => +a[k] > 0 ? +a[k] : Infinity); lodAt = null;
+        if (!capOn() && TREE_CAP.nom) { LOD_U[0].value = TREE_CAP.nom[0]; LOD_U[1].value = TREE_CAP.nom[1]; uNear.value = TREE_CAP.nom[2]; TREE_CAP.last = null; } }
+      return TREE_CAP.tris.slice(); };
+    { const c0 = treeLod.census; treeLod.census = () => Object.assign(c0(), { eff: [LOD_U[0].value, LOD_U[1].value, uNear.value], cap: TREE_CAP.tris.slice(), capLast: TREE_CAP.last }); }
     if (typeof window !== 'undefined') window.TREE_LOD = treeLod;
     // ================= W0c.5: THE MIX ======================================
     // Which SERIES a tree is drawn as. The bench's rule, ported: a fraction is
@@ -5574,7 +5708,20 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const sizeOf = (base, w) => (base || 1) * (1 + TREE_MIX.spread * (2 * w - 0.9));
     if (typeof window !== 'undefined') window.TREE_MIX = TREE_MIX;
     const SERIES = ['rungs', 'stand', 'snag'];        // index = series id
-    const seriesOf = (r, dead) => r < dead ? 2 : (r - dead) / Math.max(1e-6, 1 - dead) < TREE_MIX.furnished ? 0 : 1;
+    // TREE-SHEETS (A0 15 Dec): the deal and the sheets made are one rule (imp_hold.js made / deal). `stand`: the tree's list was
+    // made with its stand sheets (TREE_MIX.furnished < 1 when it was planted; TREE_MIX.apply replants both layers)
+    const IH = typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD;
+    const standsMade = () => IH.made('stand', TREE_MIX.furnished);
+    const seriesOf = (r, dead, stand) => IH.deal(r, dead, TREE_MIX.furnished, stand);
+    // NO TREE WITHOUT ITS SHEET: a tree dealt a series whose sheet was not made has no picture past the near bands - it would
+    // simply not be there. Counted (TREE_FILL.sheetStat) and said once a species and series; GATE TREESHEETS fails on one
+    const SHEETMISS = new Map();
+    const sheetNeed = (key, si, n, layer) => {
+      if (!n || layer >= 0 || !canBake || IMPA.stub) return;
+      const k = key + ' ' + SERIES[si], was = SHEETMISS.get(k) || 0; SHEETMISS.set(k, was + n);
+      if (!was) { const t = 'a planted tree has no far picture: ' + k + ' (' + n + ' trees)'; console.error('trees: ' + t);
+        try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('tree', null, t); } catch (e) {} }
+    };
     // reachable from the console so the bands can be tuned and A/B'd live:
     // TREE_LOD_R[0] = 450 puts every near tree on L0, which is the "before"
     if (typeof window !== 'undefined') window.TREE_LOD_R = LOD_R;
@@ -5840,7 +5987,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           depth: once('d' + q.mat.uuid + '|' + r + '|' + n, () => bandDepth(q.mat, r, n)) })) });
       }
       const B0 = treeBuild(THREE, key, 0, ser);
-      return { name: ser, ladder, parts: B0.parts, scaleY: B0.scaleY || 1 };
+      return { name: ser, ladder, parts: B0.parts, scaleY: B0.scaleY || 1, made: IH.made(ser, TREE_MIX.furnished) };   // made: is its sheet made (TREE-SHEETS)
     };
     // The streamed fill below dresses its own material with this too, so it
     // lives outside the replant, with the registers.
@@ -6128,7 +6275,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const withLadder = key => {
             const col = treeList().find(e => e.key === key).col;
             const out = { series: SERIES.map(ser => ladderFor(key, ser, memo)),
-                          dead: (col.place && col.place.dead) || 0,
+                          dead: (col.place && col.place.dead) || 0, stand: standsMade(),
                           sink: (col.place && col.place.sink) || 0,
                           size: (col.place && col.place.size) || 1 };
             return Object.assign(out, { parts: out.series[0].parts });
@@ -6177,10 +6324,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const impQuadW = impQuad(CHW);
     // one atlas per SERIES per side: the far band of a dead tree is a dead tree
     const impMatsFor = (P, fallbackGeo) => {
-      const srcs = P ? P.series.map(S => S.parts) : [fallbackGeo];
-      return srcs.map((src, si) => {
+      const srcs = P ? P.series.map(S => S.parts) : [fallbackGeo], out = [];
+      srcs.forEach((src, si) => {
+        if (P && !P.series[si].made) { out.push(null); return; }   // TREE-SHEETS: no sheet for a series that is never dealt
         const gain = P ? impaOf(P.key) : 6;
-        const at = bakeImpostorAtlas(src, P ? { key: P.key, series: SERIES[si] } : null),
+        const at = (!P && noConeSheet()) || bakeImpostorAtlas(src, P ? { key: P.key, series: SERIES[si] } : null),
               m = impostorMat(at, FAR_WOOD, si, P ? tintUniformsOf(src) : null, gain);
         m.userData.depth = impostorDepth(at, si, false, gain);
         m.userData.farDepth = impostorDepth(at, si, true, gain);
@@ -6189,10 +6337,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         plantedKit.push(m);                                            // the atlas is the cache's
         if (m.userData.depth) plantedKit.push(m.userData.depth);
         if (m.userData.farDepth) plantedKit.push(m.userData.farDepth);
-        return m;
+        out.push(m);
       });
+      return out;
     };
     // one group per prototype (the fallback keeps its two: cone and blob)
+    if (PROTO) IMPA.room(PROTO);   // IMP-SHARE: the woodland plants first, so it makes the room
     const GROUPS = PROTO
       ? PROTO.map((P, gi) => ({ P, imp: impMatsFor(P, null), geo: null }))
       : [{ P: null, imp: impMatsFor(null, coneGeo), geo: coneGeo },
@@ -6251,7 +6401,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
         const ser = new Uint8Array(n);
         const cnt = [0, 0, 0];
-        list.forEach((T, i) => { ser[i] = seriesOf(T.r, TREE_MIX.mixDead && T.mixDead >= 0 ? T.mixDead : P.dead); cnt[ser[i]]++; });
+        list.forEach((T, i) => { ser[i] = seriesOf(T.r, TREE_MIX.mixDead && T.mixDead >= 0 ? T.mixDead : P.dead, P.stand); cnt[ser[i]]++; });
+        cnt.forEach((c, si) => sheetNeed(P.key, si, c, layerOf(impM[si])));
         const rec = { n, mats: new Float32Array(n * 16), pos: new Float32Array(n * 3), ser,
                       buf: [], rungs: [], x: ox, z: oz, own: true, key: P.key };   // key: TREE_LOD.find's (G1110)
         const meshes = [], imps = [];
@@ -6361,6 +6512,47 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     }                                     // ---- end plantWoodland
 
     let lodTick = 0, lodVer = -1;
+    // TREE-CAP: a record's triangles per tree of the rung each edge ends, per series: L0's edge ends rung 0 (2+ rungs),
+    // L1's rung 1 (3 rungs), uNear the series' last rung (any: a 1-rung series spans the near tier, a 2-rung one's L1
+    // runs to uNear)
+    const recTris = rec => rec.capTris || (rec.capTris = rec.rungs.map(L => {
+      const t = b => { let s2 = 0; for (const m of L[b] || []) { const g = m.geometry; s2 += (g.index ? g.index.count : g.attributes.position.count) / 3; } return s2; };
+      return [L.length >= 2 ? t(0) : 0, L.length >= 3 ? t(1) : 0, L.length ? t(L.length - 1) : 0]; }));
+    const capApply = eye => {
+      const C = TREE_CAP, t0 = performance.now();
+      if (!C.nom) C.nom = [LOD_U[0].value, LOD_U[1].value, uNear.value];
+      const reach = C.nom[2] + uFadeW.value * 0.5, NB = Math.ceil(reach) + 1;   // (the row's reach: a pulled edge must see what would bring it back)
+      if (!C.h || C.h[0].length < NB) C.h = [0, 1, 2].map(() => new Float64Array(NB)); else for (const a of C.h) a.fill(0);
+      const h0 = C.h[0], h1 = C.h[1], h2 = C.h[2];
+      // the triangles each rung would carry, by 1 m of distance from the eye (the partition's 3-D distance, its cells)
+      for (const rec of ladderChunks) {
+        const G = recGrid(rec); if (recNear(G, eye) > reach) continue;
+        const T = recTris(rec), pos = rec.pos, ser = rec.ser;
+        const cx0 = Math.max(0, Math.floor((eye[0] - reach - G.x0) / PCELL)), cx1 = Math.min(G.nx - 1, Math.floor((eye[0] + reach - G.x0) / PCELL));
+        const cz0 = Math.max(0, Math.floor((eye[2] - reach - G.z0) / PCELL)), cz1 = Math.min(G.nz - 1, Math.floor((eye[2] + reach - G.z0) / PCELL));
+        for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
+          const c = cz * G.nx + cx;
+          for (let o = G.start[c], oe = G.start[c + 1]; o < oe; o++) {
+            const i = G.order[o], w = T[ser[i]]; if (!w) continue;
+            const dx = pos[i * 3] - eye[0], dy = pos[i * 3 + 1] - eye[1], dz = pos[i * 3 + 2] - eye[2];
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d >= NB) continue;
+            h0[d | 0] += w[0]; h1[d | 0] += w[1]; h2[d | 0] += w[2];
+          }
+        }
+      }
+      // each edge: where its rung's budget is spent, counted from the edge before (the row's edge when it is not)
+      const N = C.nom, e = N.slice(), H = [h0, h1, h2];
+      for (let k = 0; k < 3; k++) {
+        const from = k ? Math.floor(e[k - 1]) : 0;
+        if (C.tris[k] < Infinity) { let cum = 0; for (let b = from; b < Math.min(NB, Math.ceil(N[k])); b++) { cum += H[k][b]; if (cum > C.tris[k]) { e[k] = Math.max(10, b); break; } } }
+        if (k) e[k] = Math.max(e[k - 1], e[k]);
+      }
+      const U = [LOD_U[0], LOD_U[1], uNear];
+      for (let k = 0; k < 3; k++) { const cur = U[k].value; if (Math.abs(e[k] - cur) > C.hold || (e[k] === N[k] && cur !== N[k])) U[k].value = e[k]; }
+      if (LOD_U[1].value < LOD_U[0].value) LOD_U[1].value = LOD_U[0].value;
+      if (uNear.value < LOD_U[1].value) uNear.value = LOD_U[1].value;
+      C.last = { want: e, ms: +(performance.now() - t0).toFixed(3) };
+    };
     lodUpdate = cg => {
       IMPA.frame();   // the arrays' mips after a bake, the tint dials into the layer table (PERF 2026-09-23)
       const ex = uCam.value.x, ez = uCam.value.z;
@@ -6386,6 +6578,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // G1114.1: a record is in reach when its trees' box comes within uNear + the window of the eye (it was the
         // chunk's CENTRE within uNear + the woodland's 2 km half-diagonal - every chunk within ~1.5 km walked whole),
         // and one out of reach is parked ONCE (it was re-parked, every mesh of it, at every refresh)
+        if (capOn()) capApply(eye);   // TREE-CAP (before the deal: spanFor reads the edges)
         const reach = uNear.value + uFadeW.value * 0.5;
         for (const rec of ladderChunks) {
           if (recNear(recGrid(rec), eye) > reach) { if (!rec.parked) { parkChunk(rec); rec.parked = true; } continue; }
@@ -6414,6 +6607,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const seenT = new Set(), seenG = new Set(); let batch = [], bb = 0;
       const gbytes = g => { let b = 0; for (const k in g.attributes) { const at = g.attributes[k]; if (at && at.array) b += at.array.byteLength; } if (g.index && g.index.array) b += g.index.array.byteLength; return b; };
       for (const p of treePool()) for (const ser of SERIES) {
+        if (!standsMade() && ser === 'stand') continue;   // TREE-SHEETS: not baked, not drawn - not uploaded either
         let B0 = null; try { B0 = treeBuild(THREE, p.key, 0, ser); } catch (e) { B0 = null; }
         if (!B0 || !B0.parts) continue;
         tw.packs++;
@@ -6592,7 +6786,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the fill's near band draws the CHEAPEST rung of whichever series the
       // instance was dealt, and its far band that series' own atlas
       const SHAPE = { list: [], real: false, kit: [] };
-      const shapeFallback = geo => { const at = bakeImpostorAtlas(geo); return {
+      const shapeFallback = geo => { const at = noConeSheet() || bakeImpostorAtlas(geo); return {
         dead: 0, series: [{ parts: [{ geo, mat: matF }],
                             imp: impostorMat(at, FAR_FILL), scaleY: 1, atlas: at }],
         white: false,
@@ -6612,7 +6806,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const forKey = key => {
               const col = treeList().find(e => e.key === key).col;
               const sub = treeList().find(e => e.key === key).sub;
-              return { dead: (col.place && col.place.dead) || 0, white: true,
+              return { dead: (col.place && col.place.dead) || 0, stand: standsMade(), white: true,
                        sink: (col.place && col.place.sink) || 0,
                        size: (col.place && col.place.size) || 1,
                        h: (sub && sub.h) || 15,                    // the model's height, metres (W2: the canopy sizes it)
@@ -6631,12 +6825,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log): the series of a tree without a stand / snag set of its own share
           // the rungs' parts, and bakeImpostorAtlas caches by parts - so the layers taken are the DISTINCT parts not baked yet, not
           // one a series. Counting one a series sized the arrays for 118 layers and 61 were taken: 2 x 651 MB at a 1024 sheet
-          if (canBake) { let want = IMPA.used; const seen = new Set();
-            for (const H of real) for (const S of H.series) if (!seen.has(S.parts) && !ATLAS.get(S.parts)) { seen.add(S.parts); want++; }
-            IMPA.grow(want); }
+          IMPA.room(real);
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
+              if (!S.made) return;                       // TREE-SHEETS: never dealt, no sheet (S.imp stays null)
               const at = bakeImpostorAtlas(S.parts, { key: H.key, series: SERIES[si] });
               const gain = impaOf(H.key);
               S.imp = impostorMat(at, FAR_FILL, si, tintUniformsOf(S.parts), gain);
@@ -6889,7 +7082,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const ser = new Uint8Array(n), cnt = SH.series.map(() => 0);
           for (let i = 0; i < n; i++) {
             const md = r[i * FILL_REC + 6];
-            ser[i] = SH.series.length > 1 ? seriesOf(r[i * FILL_REC + 4], TREE_MIX.mixDead && md >= 0 ? md : SH.dead) : 0;
+            ser[i] = SH.series.length > 1 ? seriesOf(r[i * FILL_REC + 4], TREE_MIX.mixDead && md >= 0 ? md : SH.dead, SH.stand) : 0;
             cnt[ser[i]]++;
           }
           // one InstancedMesh per PART per series: a real tree is a bark part
@@ -6919,6 +7112,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               m.count = 0; m.visible = false; return m; }); }),
             at: 0 } : null);
           const lay = SH.series.map(S => layerOf(S.imp));   // each series' sheet in the arrays
+          if (SH.key) lay.forEach((l, si) => sheetNeed(SH.key, si, cnt[si], l));
           // G2932: a rung's parts share ONE matrix and ONE colour attribute (rungShared), so the build writes each tree once a
           // RUNG (P.one, its first part), not once a part - the same bytes, a half to a third of the writes
           for (const P of perSer) if (P) { P.ms = [].concat(...P.byRung); P.one = P.byRung.map(L => L[0]).filter(Boolean); }
@@ -7035,7 +7229,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the mix dials (furnished, spread) are dealt at plant time: applying
       // them is a replant of both layers (W0c.31 - "furnished does not seem
       // to work": the dial moved a number nothing re-read)
-      TREE_MIX.apply = () => { plantWoodland(); staleAll(); };
+      // TREE-SHEETS: `furnished` taken below 1 (or back) changes which sheets the lists have - the fill's shapes are made again
+      // (the stand sheets bake then), and its chunks with them
+      TREE_MIX.apply = () => { plantWoodland();
+        if (SHAPE.real && SHAPE.list[0] && SHAPE.list[0].stand !== standsMade()) { if (setShapes()) evictAll(); } else staleAll(); };
       // G2890: THE EXCLUSIONS THE RING WAS WALKED WITH (27_premises.js treeExRegions: key -> world box). exRegrow() reads the
       // overlay's list now, and every chunk a region added or removed touches is walked again (the queue's head); returns
       // how many. The first call only takes the list.
@@ -7126,6 +7323,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const GF = (typeof GROUND_FIELDS !== 'undefined') ? GROUND_FIELDS : null; if (!GF || !GF.poolAt) return 0;
             const sp = groundApi.splat ? groundApi.splat() : null; const K = (sp && sp.knobsLive) ? sp.knobsLive() : (sp && sp.knobs) ? sp.knobs() : GF.RECIPE.knobs;   // the splat's live knobs (the terrain block's), else the recipe's (REVEAL-HITCH: read, never copied - a call a sample)
             if (!(K.pudCover > 0)) return 0;
+            if (sp && sp.pools && !sp.pools()) return 0;   // a ground that paints no pool (plain, quick, quick+; textured draws them since WS-364): no log floats there, and the grass covers the place
             let m = GF.poolAt((x + K.pudCell) * K.pudSlope, (z + K.pudCell) * K.pudSlope, K.pudCover, K.pudEdge);
             // A PUDDLE NEEDS A LEVEL PLACE (2026-09-23): the same ramp the shader runs (splat_ground sMat,
             // uSPud2.w), so a tuft is refused and a log floats exactly where water is DRAWN - 42 % of the
@@ -7212,7 +7410,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // coastal rocks do. I had asked this already"): AWAKE again on its own switch - PERF-CODEX 6963a7236 (21 Nov) had put it behind
           // ROCK-STUDY's ?rocks=1 with R1, and the coast's far rocks, the mountain's and the far bushes went with it. ?rockmap=0 (rock_map.js)
           // and ?perftrim=1 turn it off; the GRAPHICS row's plain ground has none, its lean ground a 1024 px map (2 m a texel)
-          const rmGq = (typeof window !== 'undefined' && window.GFX && window.GFX.get) ? window.GFX.get().ground : null;
+          const rmGq = (typeof window !== 'undefined' && window.GFX && window.GFX.get) ? (window.GFX.groundTier ? window.GFX.groundTier() : window.GFX.get().ground) : null;
           // (rockMapWhy: why there is none - the gate's and the inspector's read)
           rockMapWhy = (typeof location !== 'undefined' && /[?&]perftrim=1(?:&|$)/.test(location.search)) ? 'perftrim' : rmGq === 'plain' ? 'plain ground'
             : typeof ROCK_MAP === 'undefined' ? 'no ROCK_MAP' : !(groundU && groundU.uRockMap) ? 'no island ground uniforms' : !(renderer && renderer.setRenderTarget) ? 'no renderer' : null;
@@ -7296,6 +7494,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // THE BIOMES' HANDLE (G454.12): the code -> mix map, the mixes, the export F8 offers
           biomes: () => BIO,
           cover: () => coverRing,
+          scar: prims => COVER_RING.scarAll([coverRing, grassField, lawnField], prims),   // CRASH-GRASS: a crash's marks, or null to take them back
           // G2563: the grass field (cover_ring.js, layer 'grass'). field(on) switches it: off gives the reed back to the cover ring
           // (today's patches - the A/B), and both replant
           grass: () => grassField,
@@ -7413,7 +7612,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                     for (let o = 0; o < r.length; o += FILL_REC) {
                       const x = r[o], z = r[o + 2]; if (x < x0 || x > x1 || z < z0 || z > z1) continue;
                       const sp = r[o + 3], w = r[o + 4], can = r[o + 5], md = r[o + 6];
-                      const si = SH.series.length > 1 ? seriesOf(w, TREE_MIX.mixDead && md >= 0 ? md : SH.dead) : 0;
+                      const si = SH.series.length > 1 ? seriesOf(w, TREE_MIX.mixDead && md >= 0 ? md : SH.dead, SH.stand) : 0;
                       const s = fillSize(SH, kSz, sp, w, can), sy = s * (SH.white ? 1 : 0.9 + w * 0.25) * ((SH.series[si] && SH.series[si].scaleY) || 1);
                       out.push({ key: SH.key || '', ser: si, x, y: r[o + 1] - 0.05 - (SH.sink || 0) * sy, z, yaw: w * 6.283, s, sy, h: SH.h || 0, town: can < 0 ? 1 : 0 });
                     }
@@ -7428,6 +7627,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             for (const a of ATLAS.values()) { if (!a || !(a.layer >= 0) || a.refused || !a.key) continue; const t = IMPA.tintU[a.layer];
               out.push({ key: a.key, series: a.series, layer: a.layer, N: a.N, grid: IMP_G, tile: IMP_TILE, cy: a.cy, diam: a.diam,
                 tint: t ? { hue: num(t.uHue), sat: num(t.uSat), light: num(t.uLightB || t.uLight), flat: num(t.uFlat) } : null }); }
+            return out; },
+          // TREE-SHEETS: the sheets made and held, and the planted trees that asked for one not made (none, ever)
+          sheetStat: () => ({ used: IMPA.sheets, rows: IMPA.used, held: IMPA.cap, px: IMP_G * IMP_TILE, stand: standsMade(), missing: Array.from(SHEETMISS, ([k, n]) => [k, n]) }),
+          // IMP-SHARE (GATE IMPSHARE): the rows and the sheets they draw; proof(): every shared series baked afresh, as ?impshare=0
+          // does, and both its maps compared byte for byte with the sheet it draws
+          impShare: () => { const d = IMPA.tbl && IMPA.tbl.image.data;
+            return { on: IMP_SHARE, rows: IMPA.used, sheets: IMPA.sheets, cap: IMPA.cap, px: IMP_G * IMP_TILE,
+              list: [...ATLAS.values()].filter(a => a && a.layer >= 0).map(a => ({ key: a.key || 'cone', series: a.series || '', row: a.layer, sheet: IMPA.sheetOf(a.layer),
+                z: d ? d[(2 * IMPA_MAX + a.layer) * 4 + 2] : null, cut: d ? +d[a.layer * 4 + 3].toFixed(3) : null, diam: d ? d[a.layer * 4 + 1] : null, want: a.diam, held: IMPA.H.held(a.layer), shares: a.shares === undefined ? null : a.shares })) }; },
+          impShareProof: () => { const out = [], N = IMP_G * IMP_TILE;
+            for (const [src, a] of [...ATLAS.entries()]) { if (!a || a.shares === undefined) continue;
+              const b = bakeImpostorAtlasNow(src, { key: a.key, series: a.series }), r = { key: a.key, series: a.series, sheet: IMPA.sheetOf(a.layer), fresh: b.layer >= 0 ? IMPA.sheetOf(b.layer) : -1, cy: a.cy === b.cy, diam: a.diam === b.diam };
+              for (const w of ['col', 'nrm']) { const p = new Uint8Array(N * N * 4), q = new Uint8Array(N * N * 4); a.read(p, w); b.read(q, w);
+                let diff = 0, drawn = 0; for (let i = 0; i < p.length; i++) { if (p[i] !== q[i]) diff++; if (p[i]) drawn++; } r[w] = { diff, drawn }; }
+              out.push(r); }
             return out; },
           sheetRead: (layer, which) => { for (const a of ATLAS.values()) if (a && a.layer === layer && a.read) { const px = new Uint8Array(a.N * a.N * 4); a.read(px, which); return px; } return null; },
           set: ng => { FILL.ng = NG = Math.max(16, Math.min(400, ng | 0)); SP2 = CH / NG; staleAll(); return NG; },
@@ -8943,7 +9157,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       //  STRIPINC reads them; a strip >= SOCK2.twinMin stands two, near each end - step 4's switch reads the record's kit)
       const nS = typeof runwayKitOf === 'function' ? runwayKitOf(a).sock : (a.len >= KIT.SOCK2.twinMin ? 2 : 1);
       for (const [px2, pz2] of KIT.sockPlaces(a, nS)) {
-        const sk = kitSock([px2, a.elev, pz2], a.id); stood.push(sk);   // W13 wind-driven
+        const sk = kitSock([px2, world.terrainH(px2, pz2), pz2], a.id); stood.push(sk);   // W13 wind-driven (its foot on the ground under IT, not at the strip's one height: on a sloping strip - The Ridge - it hung in the air, the user 19 Dec)
         aimSock(sk, KSOCK.wind[0], KSOCK.wind[2]);   // (aimed at once in the last wind)
       }
     };
@@ -9636,7 +9850,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // LOOK-1 2c: the impostors' soft coverage needs samples in the frame's target
       if (TREE_SOFT_U) { const aa = typeof window !== 'undefined' ? window.FLYDIY_AA : null, tg = aa && aa.target && aa.target(); TREE_SOFT_U.value = L1_OFF || !tg || !(tg.samples >= 4) ? 0 : IMPK.soft; }
       // LOOK-1 D3: the crowns take the moon as one shape once the moon is the key and the sky's light is going (trees.js U_CROWN); 0 under the sun
-      if (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.crownN) TREE_LEAF.crownN(L1_OFF || !(rL && rL.isMoon) ? 0 : Math.max(0, Math.min(1, (-day.sunEl - 1.2) / 3)));
+      if (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.crownN) { const moon = L1_OFF || !(rL && rL.isMoon) ? 0 : Math.max(0, Math.min(1, (-day.sunEl - 1.2) / 3)); TREE_LEAF.crownN(L1_OFF ? 0 : Math.max(LEAFK.crown, moon), moon); }   // (by day the 3D trees' own share, 19 Dec)
       if (LE.on && rL) lightTake(rL.exposure); else LE.init = false;   // G1352: the new light is the target, eased to
     } else {
       // INTERIM S2 DIMMER — the fallback when the atmosphere is off (the TSL flag)
@@ -9805,7 +10019,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // SHADE_K: the near trees' lift on those presets - 1.38 = the sheet's third column (darker far + near x1.38); 1 = the
   // second (darker far only). THE ONE NUMBER the user's answer sets (A0 relays it)
   const SHADE_K = 1.38;
-  const TREE_SHADED = { on: false, lit: [0.9 * 1.38, 0.9], k: [1, SHADE_K] };
+  const TREE_SHADED = { on: false, lit: [0.95, 1.05], k: [1, SHADE_K] };   // (19 Dec: were 0.9 x 1.38 and 0.9 - see uILit)
   const treeShadowed = on => {
     if (on === undefined) return TREE_SHADED.on;
     TREE_SHADED.on = !!on; const i = TREE_SHADED.on ? 1 : 0;
@@ -9821,6 +10035,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const h = world.waterH ? world.waterH(x, z) : NaN;
     if (Number.isFinite(h) && Math.abs(h) < 3) return seaPlaneY;   // the sea's plane
     return null;
+  }
+  // overWaterDraw(x, z): is this spot over the DRAWN water itself? waterDrawY answers for a lake's whole box (its bounding rectangle): right
+  // for the mirror's plane, wrong as "over the water" - the big lake's box on Jolene is 4.8 x 3.2 km, with The Pass's strip in it on dry land
+  // 175 m higher. The drawn lakes' own field (+ inside), one 10 m texel of margin; the sea as waterDrawY says it
+  function overWaterDraw(x, z) {
+    const y = waterDrawY(x, z); if (y === null || !Number.isFinite(y)) return false;
+    for (let i = 0; i < lakeQuads.length; i++) { const q = lakeQuads[i]; if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) { const sd = drawnLakeSD(x, z); return sd < -1e8 ? true : sd > -10; } }   // (no field: the box, as before)
+    return true;
   }
   // G680: the callbacks held while the build was in slices (only a sliced build holds any: a synchronous one runs no
   // .then before it returns), each in a task of its own after the last slice - the cover ring's make, a rock job
@@ -9841,7 +10063,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
-      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },

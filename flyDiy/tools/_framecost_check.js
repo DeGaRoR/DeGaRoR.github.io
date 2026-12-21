@@ -303,6 +303,12 @@ const ALLOW = [
     .map(e => ({ key: e.split(':')[0], build: '*', upTo: +e.split(':')[1], why: 'the outbuildings at lod 1: another bag set, their programs interleave (+12 switches)', g: 'G800' })),
   //  - the band's three programs (the lod-1 town arriving at 150 m, the town material's plain and glass leaving there) and
   //    the lod-1 houses' G566 clone, linked by hlodWarm as the village's cells bake, in the frames before the lift;
+  // CABINFAR (WS-299, A0 ASSIST 19 Dec): the simple cabin is readied behind the roll-out's screen (app.js cabinWarm). To the byte what left the
+  // first flight frames (GATE ROUNDTRIP, first 40 frames: Cub 15 936 186 -> 15 305 594, Cessna 23 889 282 -> 23 116 446 = master's own)
+  { key: 'boot/rollout:landing/bytes.bufferData', build: 'cub', upTo: 630592, why: 'the simple cabin\'s mesh goes up behind the roll-out\'s screen, not in flight', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/bytes.bufferData', build: 'cessna', upTo: 772836, why: 'the simple cabin\'s mesh goes up behind the roll-out\'s screen, not in flight', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cub', upTo: 11036, why: 'that one off-screen draw walks the world scene once, behind the screen', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cessna', upTo: 11743, why: 'that one off-screen draw walks the world scene once, behind the screen', g: 'CABINFAR' },
   { key: 'boot/rollout:landing/links', build: '*', upTo: 4, why: 'the band\'s programs linked as the cells bake, under the screen', g: 'G801' },
   //  - THE VIRTUAL CLOCK: the town step's 84 lod-1 house builds take harness time, and what the page budgets in milliseconds
   //    (the ring's planting, the forest fill, the cover's grow) lands in other frames: the rest. With 40 warm-up frames the
@@ -373,6 +379,11 @@ const ALLOW = [
   { key: 'stand/gl.bindVertexArray', build: 'cub', upTo: 1021, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +39 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/gl.calls', build: 'cub', upTo: 8073, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +186.5 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/draws.shadow', build: 'cub', upTo: 139, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +13 over \'minimum\' (census pair)', g: 'G1114.2' },
+  // DEFAULTS-1 (World, 16 Dec 2026; A0's ruling): the new rocks are every preset's style. The ground cover's stones draw as one batch per (rock kind,
+  // picture, casts a shadow or not), and a batch draws only while one of its stones is in view. The new style lays its stones elsewhere (clusters), so
+  // at the stand one more batch has a stone in view: 1044 -> 1045 in every frame of the median, on one tree, rock style classic against new - with
+  // 119 297 FEWER triangles (18 485 149 -> 18 365 852), so nothing is drawn twice. At the taxi the same law goes the other way: 1120 -> 1119
+  { key: 'stand/draws.main', build: 'cub', upTo: 1045, why: 'DEFAULTS-1: the new rock style lies in other places - one more batch of stones has a stone in view at the stand (119 297 fewer triangles; taxi one draw fewer)', g: 'DEFAULTS-1' },
   { key: 'stand/draws.main', build: 'cub', upTo: 934, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +26 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/draws.total', build: 'cub', upTo: 1104, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +39 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/tris.shadow', build: 'cub', upTo: 1761950, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +324652 over \'minimum\' (census pair)', g: 'G1114.2' },

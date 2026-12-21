@@ -13,6 +13,11 @@
 //   5 THE COST (the user's "performance does not suffer"): the 2 km square round mt_strip, its live cells' mean plan <= 1.5 ms and
 //     the map's instances (rocks + bush sprites) <= 80 000 - by value, printed
 //   6 THE MAP PAINTS: after the eye stands at mt_strip and the page runs, the map has planned cells and rendered (its rect is live)
+//   7 NO MAP WITH THE COVER OFF (DEFAULTS-1, A0 16 Dec): the menu's cover row on 'off' - the map's rect is dead, nothing planned or
+//     rendered at a fresh place, no programs warmed; the row back on, live - it plans, renders and its rect is live again
+//   8 THE ROCKS' RING ASKS THE GROUND UNDER ITS STONES ONLY (ROCK-GRID, 20 Dec; the 55 m/s pass at HOME left 254 of its cells waiting): the ring
+//     as it ships against every node asked (the dial everyNode), round six airfields of different ground - 8a every rock the same, value for value
+//     (shape, place, size, turn, lean, colour, fade draw); 8b at most 40 of a 64 m cell's 289 nodes asked, round each of them
 // Usage: node --max-old-space-size=6144 tools/_rockmap_check.js. Exit 1 on a FAIL. Ends with: GATE ROCKMAP: PASS|FAIL. No --help.
 'use strict';
 const path = require('path');
@@ -38,7 +43,9 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
       '1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame',
       g ? 'on ' + g.on + ', px ' + g.px + ', atlas ' + g.atlasPx + ', budget ' + g.budgetMs : 'no rock map in this page: ' + why); }
   const C = 32, strip = id => Wd.aerodromes.find(a => a.id === id);
-  const K = m => { const F = BIO.mixes[m] && BIO.mixes[m].forest; return F && F.rockMapK ? F.rockMapK : 1; };
+  // (ROCK-DARK, 19 Dec: the new rock look thins by the ring's own rockFarK, 2, where the mix says 8 - one stone in eight, 2.8 x too wide, ran its
+  //  clusters into the dark blots the user circled. The number held to here is the one in force, exactly: was the mix's alone)
+  const CG = cov.get(), K = m => { const F = BIO.mixes[m] && BIO.mixes[m].forest, k = F && F.rockMapK ? F.rockMapK : 1; return CG.rockNew > 0 ? Math.min(k, CG.rockFarK || 1) : k; };
   const cellsRound = (a, half) => { const out = [], n = Math.ceil(half / C), cx = Math.floor(a.x / C), cz = Math.floor(a.z / C);
     for (let dz = -n; dz <= n; dz++) for (let dx = -n; dx <= n; dx++) out.push([cx + dx, cz + dz]); return out; };
   const key = r => r.p.key + '|' + r.x.toFixed(3) + '|' + r.z.toFixed(3);
@@ -88,6 +95,35 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
       for (let i = 0; i < 60; i++) { await P.frames(10); st = RM.stat(); if (st.renders > 0 && st.rocks > 0) break; } }
     ok(!!(st && st.renders > 0 && st.rocks > 0 && st.planned > 0), '6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered',
       st ? 'planned ' + st.planned + ', rocks ' + st.rocks + ', renders ' + st.renders + ', sprites ' + st.sprites + ', last plan ' + (+st.lastPlanMs).toFixed(2) + ' ms' : 'no map'); }
+  // 7 the cover row off, and on again, live
+  { const a = strip('tw_ski'), was = W.GFX.get().cover, rect = () => { const u = W.WORLD.ground.rockRect ? W.WORLD.ground.rockRect() : null; return u ? u.w : null; };
+    let off = null, on = null;
+    if (RM && a) { const go = async s => { W.FLIGHT_PROBE.devFree(s.x, Wd.terrainH(s.x, s.z) + 60, s.z, 0, -0.3); };
+      W.GFX.set('cover', 'off'); await P.frames(5); const s0 = RM.stat(); await go(a); await P.frames(60); const s1 = RM.stat();
+      off = { asleep: s1.asleep, planned: s1.planned - s0.planned, renders: s1.renders - s0.renders, rect: rect(), warm: RM.warm() };
+      W.GFX.set('cover', was); for (let i = 0; i < 60; i++) { await P.frames(10); const s = RM.stat(); if (s.renders > s1.renders && s.planned > s1.planned) break; }
+      const s2 = RM.stat(); on = { asleep: s2.asleep, planned: s2.planned - s1.planned, renders: s2.renders - s1.renders, rect: rect(), warm: !!RM.warm() }; }
+    ok(!!off && off.asleep === true && off.planned === 0 && off.renders === 0 && off.rect === 0 && off.warm === null,
+      "7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed", JSON.stringify(off));
+    ok(!!on && on.asleep === false && on.planned > 0 && on.renders > 0 && on.rect === 1 && on.warm, '7b ...the row back on (live, no reload): the map plans, renders and is read again', JSON.stringify(on)); }
+  // 8 (the drawn instances read back off the ring's batches, not a copy kept by the code under test)
+  { const RL = W.TREE_FILL.rockLayer ? W.TREE_FILL.rockLayer() : null, rows = [], bad = []; let total = 0, worst = 0, control = 0;
+    if (RL) { const dials = RL.get(), M = new W.THREE.Matrix4(), V = new W.THREE.Vector4();
+      RL.set({ on: true, maxCells: 99999 });
+      const drawn = () => { const out = []; RL.root.traverse(b => { if (!b.isBatchedMesh) return; const n = b.maxInstanceCount;
+        for (let i = 0; i < n; i++) { let g; try { g = b.getGeometryIdAt(i); } catch (e) { continue; }   // (a free slot)
+          b.getMatrixAt(i, M); b.getColorAt(i, V); out.push([b.material.uuid, b.castShadow ? 1 : 0, g, ...M.elements, V.x, V.y, V.z, V.w].join(',')); } }); return out.sort(); };
+      const plant = (a, every) => { RL.set({ everyNode: every }); RL.replant(); const s0 = RL.stat().nodes, r = RL.plantNear(a.x, Wd.terrainH(a.x, a.z) + 60, a.z, 500, 1e9);
+        return { L: drawn(), cells: r.built, nodes: (RL.stat().nodes - s0) / Math.max(1, r.built) }; };
+      for (const id of ['HOME', 'mt_strip', 'nv_strip', 'w2', 'w11', 'w14']) { const a = strip(id); if (!a) { bad.push(id + ' is missing'); continue; }
+        const now = plant(a, dials.everyNode), ref = plant(a, 1); let diff = Math.abs(now.L.length - ref.L.length);
+        for (let i = 0; i < Math.min(now.L.length, ref.L.length); i++) if (now.L[i] !== ref.L[i]) diff++;
+        if (diff) bad.push(id + ' ' + diff + ' differ'); if (!ref.L.length) bad.push(id + ' has no rock');
+        total += ref.L.length; worst = Math.max(worst, now.nodes); control = Math.max(control, ref.nodes);
+        rows.push(id + ' ' + now.L.length + ' rocks, ' + now.nodes.toFixed(1) + ' nodes a cell'); }
+      RL.set(dials); RL.replant(); }
+    ok(!!RL && !bad.length && total > 500, "8a THE ROCKS' RING, ITS GROUND ASKED UNDER THE STONES ONLY: every rock the one planted with every node asked, value for value, round six airfields", bad.length ? bad.join('; ') : total + ' rocks');
+    ok(!!RL && rows.length === 6 && worst > 0 && worst <= 40 && control > 280, '8b ...and at most 40 nodes a cell asked round each (all of them: ' + control.toFixed(0) + ')', rows.join('; ')); }
   const cerr2 = cerr.filter(x => !/sheet EMPTY/.test(x)); if (cerr2.length) console.log('page console: ' + cerr2.slice(0, 5).map(x => x.slice(0, 300)).join(' | '));
   const errs = P.errors.filter(x => !/sheet EMPTY/.test(x)); if (errs.length) console.log('page errors: ' + errs.slice(0, 3).join(' | '));
   console.log('GATE ROCKMAP: ' + (fails ? 'FAIL' : 'PASS'));

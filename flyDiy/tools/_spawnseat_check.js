@@ -96,5 +96,6 @@ for (const key of ['cub', 'c172']) {
 }
 
 if (SHOW || F.length) for (const l of lines) console.log(l);
-console.log('GATE SPAWNSEAT: ' + (F.length ? 'FAIL (' + F.length + ': ' + F.slice(0, 4).join('; ') + ')' : 'PASS') + ' - ' + lines.length + ' checks');
+console.log(lines.length + ' checks, ' + F.length + ' failed');
+console.log('GATE SPAWNSEAT: ' + (F.length ? 'FAIL (' + F.length + ': ' + F.slice(0, 4).join('; ') + ')' : 'PASS'));   // (run_gates takes a line that ends here, nothing after PASS)
 process.exit(F.length ? 1 : 0);

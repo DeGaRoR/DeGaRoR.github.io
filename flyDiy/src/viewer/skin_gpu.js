@@ -233,6 +233,10 @@
     gl.uniform3f(L.down, F.down[0], F.down[1], F.down[2]);
     gl.uniform1i(L.nd, 0); L.tx.forEach((u, k) => gl.uniform1i(u, 1 + k)); gl.uniform1i(L.mode, 0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.nd);
+    // TF-BOUND (20 Dec): what three last bound as ARRAY_BUFFER stays bound here (kept() gives it back after), and its last can be a
+    // drawer's own posBuf / nrmBuf: WebGL then refuses the feedback draw ("also bound to a non-transform-feedback target") and that
+    // drawer's skin misses a frame. Only a drawer with views cleared it
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
     gl.enable(gl.RASTERIZER_DISCARD);
     let draws = 0;
     // G3022 (DMG-IMPACT-LAG): THE TEAR'S READ IS ONE FOR ALL THE DRAWERS. The places passes asked this frame are copied side

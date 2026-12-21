@@ -28,6 +28,15 @@
 //           every check synced it again - 4 whole-spec updates, 5 commits, 6 bench passes after one drag), the window after
 //           it is still (no build, update or commit), and `see inside` stays what its box says, drawn (on the master the
 //           sliced snapshot's view restore was lost: the box ticked, VIEW.xray 0, the skin back)
+//   GARAGE-CAM (the user 15 Dec, via A0: the garage opened with the eye against a corrugated wall) THE OPENING EYE IS IN THE
+//           ROOM: app.js garageEyeFit, taken from the file, over every shed size the shells allow, the room moved under the
+//           stand up to 6 m and the spans to the DC-3's 29 m - the eye placed as placeCamera places it is inside the walls,
+//           the club's own framing (14 m, -2.5) is untouched. The window's size is no input of it. The old test (sin for
+//           cos, a moved room only) is run beside it as the control and must leave the room. And THE ROLL-OUT SHOT's own
+//           fixed eye (rollanim.js plan, the aeroplane a box) in the player's sheds: inside the door plane, with the garage's
+//           framing, with the bare 14 m one, and in the club with its kit in the way. On the master: 1.7 m OUT of the club, right
+//           behind its parked door leaves (the picture: a corrugated leaf up close, the room past its edge), and 1.2-2.2 m out
+//           of a 9 or 10 m deep timber shed, beside its door
 //
 //   node tools/_garagebugs_check.js [--only=node|page] [--verbose]
 'use strict';
@@ -39,6 +48,59 @@ const ONLY = (args.find(a => a.startsWith('--only=')) || '').slice(7) || null;
 let fails = 0;
 const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; return !!c; };
 const f3 = v => (v == null || !isFinite(v)) ? '-' : (+v).toFixed(3);
+
+// ---- GARAGE-CAM: the opening eye inside the room (node, no build) -----------------------------------------------------
+if (process.argv.includes('--child=shot')) {   // (its own process: rollanim.js reads a global THREE)
+  global.window = global; const THREE = global.THREE = require(path.join(ROOT, 'vendor/three.min.js')), RA = require(path.join(ROOT, 'src/viewer/rollanim.js'));
+  const m = /\n  function garageEyeFit\([\s\S]*?\n  \}\n/.exec(fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8').replace(/\r/g, ''));
+  const fit = new Function(m[0] + 'return garageEyeFit;')(), rows = [];
+  // the sheds a player holds: HW, HD, EAVE, the door's width and height
+  const rooms = { 'club 15 x 12.5': [15, 12.5, 7, 25, 5.6], 'timber 9 x 11': [9, 11, 4, 13, 3.5], 'timber 9 x 10': [9, 10, 4, 13, 3.5], 'timber 8.5 x 9': [8.5, 9, 3.6, 12, 3.1], 'large 22 x 30': [22, 30, 9.5, 33, 7.6] };
+  const planes = { Cub: [10.7, 6.8, 2], Cessna: [11, 8.3, 2.7], 'DC-3': [29, 19.7, 6] };   // span, length, height
+  // (bare 2: the club with its kit across the picture - the clutter sent the old shot to 1.3 x 14 m, behind the parked leaves)
+  const kit = () => { const g = new THREE.Group(); for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.6, 3, 0.6), new THREE.MeshBasicMaterial()); b.position.set(-10 + i * 0.9, 1.5, -8 + i * 0.3); g.add(b); } return g; };
+  for (const [rn, [HW, HD, EAVE, dw, dh]] of Object.entries(rooms)) for (const [pn, [sp, len, h]] of Object.entries(planes)) for (const bare of rn.startsWith('club') ? [0, 1, 2] : [0, 1]) {
+    if (sp > dw) continue;
+    const craft = new THREE.Group(), me = new THREE.Mesh(new THREE.BoxGeometry(len, h, sp), new THREE.MeshBasicMaterial()), cg = [0, 1.1, 0];
+    me.position.set(1.2, h / 2, 0); craft.add(me);
+    const F = { az: -2.5, el: 0.22, dist: sp > 18 ? 14 * sp / 18 : 14 };
+    if (EAVE < 5) F.el = Math.max(0.03, Math.min(0.22, Math.asin((EAVE - 1.4 - cg[1]) / F.dist)));
+    if (bare !== 1) fit(F, cg[0], cg[2], { HW, HD }, 0, 0);
+    const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 500);
+    cam.position.set(F.dist * Math.cos(F.el) * Math.cos(F.az), cg[1] + F.dist * Math.sin(F.el), F.dist * Math.cos(F.el) * Math.sin(F.az)); cam.lookAt(cg[0], cg[1], cg[2]); cam.updateMatrixWorld(true);
+    const P = RA.plan({ craft, camera: cam, hangar: { dims: { HW, HD, EAVE }, group: new THREE.Group(), doorAxis: -1, floorY: 0, door: { w: dw, h: dh, z: 0 } }, scene: bare === 2 ? kit() : new THREE.Group(), cg,
+      wheels: [{ x: 0, y: 0, z: 1.2, R: 0.3 }, { x: 0, y: 0, z: -1.2, R: 0.3 }, { x: 4, y: 0, z: 0, R: 0.1 }], front: F, follow: false });
+    const e = P.fixed && P.fixed.eye;
+    rows.push({ room: rn, plane: pn, bare, into: e ? +(e[0] + HD).toFixed(2) : null, side: e ? +(HW - Math.abs(e[2])).toFixed(2) : null, out: P.fixed && P.fixed.out, tip: e ? +(Math.abs(e[2]) - sp / 2).toFixed(2) : null, over: e ? +(e[1] - h).toFixed(2) : null });
+  }
+  console.log('SHOT ' + JSON.stringify(rows)); process.exit(0);
+}
+if (!ONLY || ONLY === 'node') {
+  console.log('GARAGE-CAM the garage opens with the eye in the room');
+  const src = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8').replace(/\r/g, '');
+  const m = /\n  function garageEyeFit\([\s\S]*?\n  \}\n/.exec(src);
+  const fit = m ? new Function(m[0] + 'return garageEyeFit;')() : null;
+  ok(fit && /\n    if \(hangar && hangar\.dims && hangar\.group\) \{\n[^\n]*\n      garageEyeFit\(F, /.test(src), 'app.js has garageEyeFit, and garageFraming calls it in every room', m ? 'found' : 'missing');
+  ok(/x = target\.x \+ dist \* Math\.cos\(el\) \* Math\.cos\(az\)/.test(src) && /z = target\.z \+ dist \* Math\.cos\(el\) \* Math\.sin\(az\)/.test(src), 'placeCamera still orbits x on cos(az) and z on sin(az) (the axes this row uses)');
+  const old = (F, tx, tz, d, gx, gz) => { if (gx || gz) { const I = ds => { const r = ds * Math.cos(F.el); return Math.abs(tx + r * Math.sin(F.az) - gx) <= d.HD - 2.5 && Math.abs(tz + r * Math.cos(F.az) - gz) <= d.HW - 2.5; }; while (F.dist > 8 && !I(F.dist)) F.dist -= 0.5; } return F; };
+  const sweep = f => { let n = 0, out = 0, worst = null, near = Infinity;
+    for (const HW of [4, 7, 9, 12, 15, 18, 22, 24]) for (const HD of [5, 6, 9, 11, 12.5, 16, 20, 30]) for (const gx of [0, 2.2, 4.3, -3]) for (const gz of [0, -2.5, 3, -6]) for (const span of [8, 11, 18, 24, 29]) for (const tx of [0, 2.2]) {
+      if (Math.abs(tx - gx) > HD - 1.5 || Math.abs(gz) > HW - 1.5) continue;        // (no stand outside its room)
+      const F = f({ az: -2.5, el: 0.22, dist: span > 18 ? 14 * span / 18 : 14 }, tx, 0, { HW, HD }, gx, gz), r = F.dist * Math.cos(F.el);
+      const x = tx + r * Math.cos(F.az) - gx, z = r * Math.sin(F.az) - gz, clear = Math.min(HD - Math.abs(x), HW - Math.abs(z)); n++; near = Math.min(near, F.dist);
+      if (!(clear >= 1.2 - 1e-6)) { out++; if (!worst || clear < worst.clear) worst = { clear: +clear.toFixed(2), HW, HD, gx, gz, span }; } }
+    return { n, out, worst, near }; };
+  if (fit) { const S = sweep(fit), C = sweep(old), F0 = fit({ az: -2.5, el: 0.22, dist: 14 }, 2.2, 0, { HW: 15, HD: 12.5 }, 0, 0);
+    ok(S.n > 1000 && S.out === 0, 'the eye is 1.2 m or more inside every wall, in every shed', S.n + ' rooms, ' + S.out + ' outside' + (S.worst ? ' ' + JSON.stringify(S.worst) : '') + ', nearest eye ' + f3(S.near) + ' m');
+    ok(F0.az === -2.5 && F0.dist === 14, 'the club\'s own framing is as it was', JSON.stringify(F0));
+    ok(C.out > 0, 'CONTROL the old test leaves the room (the row sees the fault)', C.out + ' of ' + C.n + ', worst ' + JSON.stringify(C.worst)); }
+  const r = spawnSync(process.execPath, [__filename, '--child=shot'], { encoding: 'utf8' }), L = /^SHOT (.*)$/m.exec(r.stdout || ''), rows = L ? JSON.parse(L[1]) : [];
+  // (the wing sweeping past on the roll: the eye 0.6 m beyond its tip, or 0.6 m over the whole aeroplane)
+  const cut = rows.filter(x => x.bare !== 1 && x.tip < 0.6 && x.over < 0.6 && /timber|club/.test(x.room));
+  const bad = rows.filter(x => !(x.into >= 0.6 && x.side >= 0.6)), near = rows.reduce((a, x) => Math.min(a, x.into), Infinity);
+  ok(rows.length >= 20 && !bad.length, 'the roll-out shot\'s eye is inside the shed, not out beside its door', rows.length + ' shots' + (bad.length ? ', bad ' + JSON.stringify(bad) : '') + ', the nearest to the door plane ' + f3(near) + ' m' + (L ? '' : ' ' + String(r.stderr).slice(0, 300)));
+  ok(rows.length >= 20 && !cut.length, 'the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)', cut.length ? JSON.stringify(cut) : 'the nearest tip ' + f3(Math.min(...rows.filter(x => !x.bare && /timber|club/.test(x.room)).map(x => Math.max(x.tip, x.over)))) + ' m');
+}
 
 // ---- WS-148: the yoke's height (node) --------------------------------------------------------------------------------
 if (!ONLY || ONLY === 'node') {

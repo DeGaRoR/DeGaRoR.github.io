@@ -50,13 +50,19 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   // (RE-PINNED 30 Nov, SCENERY-SHIP-23: the user's Jolene AFB (23) save adds three grass strips at the editor's default, the user's
   //  own rule of 16 Nov - "dirt runways come with a default 2 as base bumpiness": w11 strip 20, w12 The Ridge, w13 Bear Hilltop 0.4,
   //  the user's numbers, not flown yet; its paved w9 / w14 and the lane w10 flat - the editor's rule, the manifest's fieldPatches)
-  const VET = { w1: 0.6, w2: 0.4, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.2, mt_strip: 0.2, xw_rough: 0.55,
-                w11: 0.45, w12: 0.49, w13: 0.39, w15: 0.25, w16: 0.67, w17: 0.64, w18: 0.7 };   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
+  // (RE-PINNED 15 Dec for map rev 39, hotfix 168 - the user's Jolene AFB (39) save, fixtures/scenery_user_jolene_afb39.json, value for value:
+  //  tw_ski 0.2 -> 0.55, w2 0.4 -> 0.6, w15 0.25 -> 0.6, and six strips new to the list: w9 0.45, w14 0.25, w20 0.05, w21 0.4, w22 0.4, w23
+  //  0.25. HOME stays off it: the save has 0.05 there, the user, 10 Dec via A0: 'Leave the home runway flat' (scenery_ship_afb39.json). w22
+  //  Long Lake is WATER (surface 4): its bumps are in the record and none is built - so the published list is the record's less the water strips)
+  const VET = { w1: 0.6, w2: 0.6, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.55, mt_strip: 0.2, xw_rough: 0.55,
+                w11: 0.45, w12: 0.49, w13: 0.39, w15: 0.6, w16: 0.67, w17: 0.64, w18: 0.7,
+                w9: 0.45, w14: 0.25, w20: 0.05, w21: 0.4, w22: 0.4, w23: 0.25 }, WET = ['w22'];   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
   // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)
   const want = Object.keys(VET).map(k => k + ':' + VET[k]).sort().join(', ');
-  verdict(recs === want && pub === Object.keys(VET).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (16 Nov) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published; the mine strip and the rest flat`);
+  const wet = FIX.layers.runways.filter(r => r.micro && +r.surface === 4).map(r => r.id).sort().join(', ');
+  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;
 const withMicro = (id, micro) => { const J = JSON.parse(JSON.stringify(FIX0)); const r = J.layers.runways.find(q => q.id === id); r.micro = micro; return J; };
@@ -342,6 +348,65 @@ const W8 = world(withMicro('w7', MICRO8));
   let flip = 0, nn = 0; const pos = g.attributes.position.array, pav = g.attributes.aPav.array;
   if (L) for (let i = 0; i < pav.length / 4; i += 7) { const q = L.toLocal(pos[i * 3], pos[i * 3 + 2]), uv = L.f.toUV(q[0], q[1]); nn++; if (Math.abs(uv[0] - pav[i * 4]) > 0.01 || Math.abs(uv[1] + pav[i * 4 + 1]) > 0.01) flip++; }
   verdict(L && nn > 20 && flip === 0, `the ribbon's (u, v) is the field's (u, -v) at ${nn} vertices of w7 (${flip} off by more than 1 cm)`);
+}
+// ---- 9b. THE DETAIL RUNG (PAVE-MIN, A0 for the user, 15 Dec) -----------------------------------------------------------
+// Section 9 above reads PAVEMENT.GLSL, the FULL rung's text: the drawn = felt twin holds on 'full'. The graphics row 'road and runway
+// detail' (min by default) cuts whole functions out of what the two hooks hand to the compiler, so on low / min the wheels feel ruts and holes that
+// are not drawn - said here, in the row's text and in GATE GFX, never hidden. Pinned: full is the shader's text byte for byte; low and min
+// differ from it in exactly their own functions, each a bare "nothing here" return, the signatures and every other line the same; the
+// program key tells the rungs apart (two rungs under one key would draw whichever compiled first)
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location;
+  const CUT = { full: [], low: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles'], min: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles', 'pvWays'] };
+  const blank = (t, names) => { let o = t; const bodies = {}; for (const n of names) { const m = new RegExp('\\n(?:float|vec4) ' + n + '\\([^)]*\\) *\\{').exec(o); if (!m) return { o: n + ' missing', bodies };
+    let b = m.index + m[0].length, d = 1; const a0 = b; for (; d && b < o.length; b++) d += o[b] === '{' ? 1 : o[b] === '}' ? -1 : 0; bodies[n] = o.slice(a0, b - 1).trim(); o = o.slice(0, a0) + o.slice(b - 1); } return { o, bodies }; };
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const bad = [], keys = {}, sizes = {};
+  for (const rung of ['full', 'low', 'min']) {
+    delete require.cache[file]; global.location = { search: '?pavdetail=' + rung };
+    const P = require(file), THREE = require('../vendor/three.min.js');
+    if (P.detail() !== rung) bad.push(rung + ': the rig gives ' + P.detail());
+    for (const [nm, hk, base] of [['table', P.hookT, P.tableGLSL().common], ['per strip', P.hook, P.GLSL.common]]) {
+      const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh);
+      const end = sh.fragmentShader.indexOf('\n#include <begin_vertex>'), got = sh.fragmentShader.slice(0, end);
+      if (nm === 'table') sizes[rung] = got.length;
+      if (rung === 'full') { if (got !== base) bad.push('full (' + nm + ') is not the shader\'s text'); continue; }
+      const g = blank(got, CUT[rung]), b = blank(base, CUT[rung]);
+      if (g.o !== b.o) bad.push(rung + ' (' + nm + ') moved more than its functions');
+      for (const n of CUT[rung]) if (!/^return [^;]*;$/.test(g.bodies[n] || '') || !((b.bodies[n] || '').length > 20)) bad.push(rung + ' (' + nm + '): ' + n + ' is ' + g.bodies[n]);
+    }
+    keys[rung] = P.tableMat(THREE).customProgramCacheKey();
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  verdict(!bad.length && new Set(Object.values(keys)).size === 3, `the detail rung: full is the shader's text byte for byte, low cuts ${CUT.low.join(', ')}, min those and pvWays, nothing else moves (the table's text ${sizes.full} / ${sizes.low} / ${sizes.min} characters), three program keys${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''} - on low / min the wheels feel what is not drawn`);
+}
+// ---- 9c. EXIT AND LEAN (PAVE-EXIT, World, 16 Dec) ---------------------------------------------------------------------
+// Two cuts of work that shows nowhere (pavement.js CUTS_DEF), constants of the program's text. Pinned: both on by default; ?pavexit=0 / ?pavlean=0
+// take one out and nothing else of the text moves; off, the early leave is not in the program (PV_EXIT_IN 0) and no uniform is declared; the uniform
+// only under ?pavcuts=live; a program key per text (two texts under one key would draw whichever compiled first). And the early leave's own law: the
+// bound is tested with its change across the 2 x 2 quad, outside every branch, before the first texture read - a pixel that left beside one that
+// stayed gave it a garbage texture level (6-7 pixels at w15)
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const WANT = { '': [1, 1], '?pavexit=0': [0, 1], '?pavlean=0': [1, 0], '?pavexit=0&pavlean=0': [0, 0], '?pavcuts=live': 'live' }, bad = [], keys = new Set(), rest = { table: new Set(), strip: new Set() };
+  for (const [q, w] of Object.entries(WANT)) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    keys.add(P.tableMat(THREE).customProgramCacheKey());
+    for (const [nm, hk] of [['table', P.hookT], ['strip', P.hook]]) {
+      const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); const t = sh.fragmentShader;
+      const d = k => { const m = new RegExp('^#define ' + k + ' (.*)$', 'gm'), a = [...t.matchAll(m)]; return a.length === 1 ? a[0][1].trim() : a.length + ' times'; };
+      const got = [d('PV_EXIT_IN'), d('PV_EXIT'), d('PV_LEAN')].join(' | '), uni = /uniform vec2 uPavCut;/.test(t), at = q || 'default';
+      const exp = w === 'live' ? '1 | (uPavCut.x > 0.5) | (uPavCut.y > 0.5)' : [w[0], !!w[0], !!w[1]].join(' | ');
+      if (got !== exp) bad.push(at + ' (' + nm + '): ' + got); if (uni !== (w === 'live')) bad.push(at + ' (' + nm + '): the uniform ' + (uni ? 'declared' : 'missing'));
+      rest[nm].add(t.replace(/^#define PV_(EXIT_IN|EXIT|LEAN) .*$/gm, '').replace(/uniform vec2 uPavCut;\n/, ''));
+      const a = t.indexOf('#if PV_EXIT_IN'), b = t.indexOf('#endif', a), blk = t.slice(a, b).replace(/\/\/.*$/gm, '');
+      if (a < 0 || !/\n    out0 = most \+ 1\.5 \* fwidth\(most\) < 0\.299;/.test(blk) || /texture|pvSet\(/.test(blk)) bad.push(at + ' (' + nm + '): the early leave is not the quad law');
+      if (t.indexOf('Smp base = pvSet(0, uvS);') < b) bad.push(at + ' (' + nm + '): a texture is read before the early leave');
+    }
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  verdict(!bad.length && keys.size === 5 && rest.table.size === 1 && rest.strip.size === 1, `exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (${rest.table.size} / ${rest.strip.size} texts without the switches), ${keys.size} program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''}`);
 }
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the

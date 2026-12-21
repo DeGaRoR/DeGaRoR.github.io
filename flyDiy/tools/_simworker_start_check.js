@@ -95,5 +95,6 @@ if (!want) {
     for (let i = 0; i < B.page.n * 3; i++) if (!Object.is(B.page.p[i], B.host.p[i])) { told++; break; } }
   ok(told > 0, '3 calibration: seated without the roll, the cub stands elsewhere', told + ' of ' + land.length + ' strips');
 }
-console.log('GATE SIMWORKER-START: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS') + ' - ' + n + ' checks');
+console.log(n + ' checks, ' + fails + ' failed');
+console.log('GATE SIMWORKER-START: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));   // (run_gates takes a line that ends here, nothing after PASS)
 process.exit(fails ? 1 : 0);

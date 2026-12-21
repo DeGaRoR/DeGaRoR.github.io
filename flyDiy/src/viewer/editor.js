@@ -619,12 +619,14 @@ function editorInit(api) {
   // and the reason the tree narrows the panel rather than being the only way
   // to reach a row: "we should still have a top layer where everything is
   // visible".
-  // memoised: the answer is the table's SHAPE, which never changes at runtime
-  // (what changes is which of those parts exists, and that is `exists`). Every
-  // tree line asks for it on every build, and a build happens on every pixel of
-  // a slider drag.
-  const shownCache = new Map();
+  // memoised: the answer is the table's SHAPE, which changes only with the
+  // engines (ENGUNITS E0: the units' parts are spliced in, CAGE_PARTS.rev
+  // counts it - a remembered Engine 2 headed the next plane's section).
+  // Every tree line asks for it on every build, and a build happens on every
+  // pixel of a slider drag.
+  const shownCache = new Map(); let shownRev;
   const partsShown = key => {
+    if (PT.CAGE_PARTS.rev !== shownRev) { shownCache.clear(); shownRev = PT.CAGE_PARTS.rev; }
     if (shownCache.has(key)) return shownCache.get(key);
     const p = PT.partByKey[key];
     let out = [];
@@ -645,6 +647,69 @@ function editorInit(api) {
     while (p && p.parent) { p = PT.partByKey[p.parent]; if (p) out.unshift(p.name); }
     return out.length ? out.join(' / ') + ' /' : '';
   };
+
+  // ENGUNITS E0: AN ENGINE UNIT'S COLUMN, read-only - its seven sections in the user's order (CONFIG-GENERIC-STUDY v3:
+  // "the steps should really only be the slider section order"). The rows themselves stay the shared ones on Engine 1
+  // until the units get their own (E1); a section says where its rows are meanwhile.
+  window.CAGE_ENGUNIT_PANEL = {
+    panel(p) {
+      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], u = p && units[p.unit];
+      if (!u) return null;
+      const CARRIER = { direct: 'bolted on', nacelle: 'in a nacelle', pylon: 'on a pylon', pylon2: 'on two pylon legs (a V)' };
+      const KIND = { nose: 'nose', back: 'back (the aft bulkhead)', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
+                     wing: 'wing', fin: 'fin' };
+      const per = Math.max(1, Math.round(+u.count || 1));
+      const one = PT.partByKey.engine ? PT.partByKey.engine.name.split(' · ')[0] : 'Engine 1';
+      const S = [
+        ['mounting point', (KIND[u.kind] || u.kind) + ', ' + (CARRIER[u.carrier] || u.carrier)],
+        ['simple or mirror', u.mirror ? 'mirror (one each side)' : 'simple'],
+        ['pusher, puller or both', u.stack === 'both' ? 'both (push-pull, in line)' : u.stack === 'push' ? 'pusher' : 'puller'],
+        ['what it wears', 'the cowl and mount of ' + one + ' for now'],
+        ['number of engines', u.mirror ? per + ' per wing' : u.stack === 'both' ? '2 (one pulls, one pushes)' : '1'],
+        ['type of engine', one + "'s (one engine type per aeroplane)"],
+        ['tuning', "on " + one + "'s part for now (the engine mount tile and its rows)"],
+      ];
+      const box = document.createElement('div');
+      box.className = 'edUnitPanel';
+      S.forEach(([h, v], i) => {
+        const hd = document.createElement('div'); hd.className = 'edUnitH';
+        hd.textContent = (i + 1) + ' · ' + h;
+        hd.style.cssText = 'opacity:.6;font-size:.85em;margin:.6em 0 .15em;text-transform:lowercase';
+        const vl = document.createElement('div'); vl.className = 'edUnitV'; vl.textContent = v;
+        box.append(hd, vl);
+      });
+      return box;
+    },
+  };
+
+  // THE PANEL FOLLOWS THE ENGINES (the first E0 stills: another plane loaded with Engine 2 selected kept the old plane's
+  // Engine 2 on screen). `unitDrawn` is the list the panel was drawn for; when it changed (a load, a tile, an undo) the
+  // selection is made again - title, panel and tree - and a unit that went away hands its selection to Engine 1. A single
+  // engine is '' whatever its mount: its panel is the one it always had. A slider in hand is never pulled out from under
+  // the pointer (the nacelle's lift renames its engines on the way): that redraw waits for the release.
+  let unitDrawn = '', unitHeld = false, unitLate = false;
+  const unitState = () => {
+    if (!CU || !PT.refreshUnitParts) return '';
+    const sig = PT.refreshUnitParts(CU.P);
+    return sig && PT.engineCount(CU.P) > 1 ? sig : '';
+  };
+  const unitSync = () => {                 // true = the panel was drawn again (and the caller is done)
+    const s = unitState();
+    if (/^engine#/.test(sel) && !PT.partByKey[sel]) { select('engine'); return true; }
+    if (s === unitDrawn) return false;
+    if (unitHeld) { unitLate = true; return false; }
+    unitDrawn = s;
+    if (!PT.partByKey[sel]) return false;
+    select(sel, rootPicked);
+    return true;
+  };
+  const unitHold = on => e => {            // (a slider only: a menu's press may never be released to the page)
+    unitHeld = on && !!(e && e.target && e.target.type === 'range');
+    if (!on && unitLate) { unitLate = false; setTimeout(applyVis, 0); }
+  };
+  window.addEventListener('pointerdown', unitHold(true), true);
+  window.addEventListener('pointerup', unitHold(false), true);
+  window.addEventListener('pointercancel', unitHold(false), true);
 
   const nameOf = p => {
     if (!p.count || !CU) return p.name;
@@ -725,6 +790,7 @@ function editorInit(api) {
     // a child of this column, so the parking loop below cannot see it — and
     // returning it later would drop it into a column that has moved on.
     returnRows();
+    unitDrawn = unitState();               // (ENGUNITS E0: what this panel is drawn for)
     groupsOf.length = 0;
     headParts.clear();
     // rows are PARKED, never destroyed: they are _cage_ui's elements and its
@@ -806,7 +872,7 @@ function editorInit(api) {
       // the same element again: detached, never destroyed.
       if (p.panel) {
         const prov = window[p.panel];
-        const el = prov && prov.panel && prov.panel();
+        const el = prov && prov.panel && prov.panel(p);
         if (el) emitEls(p, nameOf(p), [el], null, true);
         continue;
       }
@@ -1571,6 +1637,7 @@ function editorInit(api) {
   // the part table, which is what `don't touch` became).
   function applyVis() {
     if (!CU) return;
+    if (unitSync()) return;                // (ENGUNITS E0: the engines changed - drawn again, and this pass ran in there)
     rebaseCheck();
     const P = CU.P, ex = CU.EXPERT && CU.EXPERT.on;
     // TWO WRITES, AND ONLY WHEN THE LAST ROW MOVED. applyVis runs at the end
@@ -1731,6 +1798,8 @@ function editorInit(api) {
   // slider drag.
   function paintTree() {
     if (!CU || !treeEl) return;
+    // ENGUNITS E0: the engine units' parts follow the list (_cage_parts.js refreshUnitParts: a no-op while it is unchanged)
+    if (unitSync()) return;
     const rows = [];
     // THE ROOTS ARE THE TREE'S TOP LEVEL, in registration order, and each
     // one that says so brings its branch with it. They were two hard-coded

@@ -116,6 +116,12 @@
     const live = new Map(), textures = new Map(), buffers = new Map(), elements = new Map();
     const arrays = new WeakMap();
     const totals = { textures: 0, buffers: 0, targets: 0 };
+    // ?recmem=1 (the user, 19 Dec, on the 3 GB card: "can we get laptop or retro to operate on less than 3 GB?"): the whole account, each
+    // piece with who asked for it (the call stack at its birth), on window.GPU_MEM() - the log's own rows keep the 20 largest. Off: nothing is added
+    const WHOMADE = /[?&]recmem=1(?:&|$)/.test((W.location && W.location.search) || '');
+    if (WHOMADE) Error.stackTraceLimit = 48;
+    if (WHOMADE) W.GPU_MEM = () => [...live.values()].filter(r => r.bytes).map(r => { let f; for (const l of r.levels.values()) if (!f || l.n < f.n) f = l;
+      return { kind: r.kind, bytes: r.bytes, w: f && f.w, h: f && f.h, d: f && f.d, f: f && f.f ? '0x' + f.f.toString(16) : '', owner: r.owner, by: r.by }; });
     let unit = 0x84C0, vao = null, rb = null, peak = 0;
     const cube = 0x8513, array2D = 0x8C1A, element = 0x8893;
     const sized = new Map();
@@ -166,7 +172,8 @@
     function record(key, kind) {
       if (!key) return null;
       let r = live.get(key);
-      if (!r) { r = { kind, bytes: 0, owner: 'unowned', levels: new Map() }; live.set(key, r); }
+      if (!r) { r = { kind, bytes: 0, owner: 'unowned', levels: new Map() }; live.set(key, r);
+        if (WHOMADE) r.by = (new Error().stack || '').split('\n').slice(3, 40).map(l => (/at (?:async )?([\w$.<> ]+)/.exec(l) || [0, '?'])[1].trim()).join(' < '); }
       return r;
     }
     function resize(r, bytes) {
@@ -297,7 +304,7 @@
       }
     }
     function snapshot(reason) {
-      const owners = new Map(), top = [];
+      const owners = new Map(), top = [], sizes = new Map();   // sizes: the render targets by size and format, however small ([how many, bytes, owner])
       let unknownLevels = 0;
       for (const r of live.values()) {
         for (const l of r.levels.values()) if (l.bytes == null) unknownLevels++;
@@ -306,12 +313,17 @@
         if (r.kind !== 'buffers') {
           let first;
           for (const l of r.levels.values()) if (!first || l.n < first.n) first = l;
+          if (first && r.kind === 'targets') {
+            const k = first.w + 'x' + first.h + (first.d > 1 ? 'x' + first.d : '') + ' 0x' + first.f.toString(16) + (r.levels.size > 1 ? ' mips' : ''), g = sizes.get(k) || [0, 0, r.owner];
+            g[0]++; g[1] += r.bytes; if (g[2] === 'unowned') g[2] = r.owner; sizes.set(k, g);
+          }
           if (first) top.push({ kind: r.kind, bytes: r.bytes, width: first.w, height: first.h, depth: first.d,
             format: '0x' + first.f.toString(16), owner: r.owner });
         }
       }
       top.sort((a, b) => b.bytes - a.bytes);
-      return { reason, live: Object.assign({}, totals), peak, owners: Object.fromEntries(owners), top: top.slice(0, 20), unknownLevels };
+      return { reason, live: Object.assign({}, totals), peak, owners: Object.fromEntries(owners), top: top.slice(0, 20),
+        targets: Array.from(sizes, ([k, g]) => [k].concat(g)).sort((a, b) => b[2] - a[2]).slice(0, 40), unknownLevels };
     }
     function reset() {
       live.clear(); textures.clear(); buffers.clear(); elements.clear();
@@ -756,7 +768,7 @@
     const PASS = PASS_EVERY ? { every: PASS_EVERY, labels: SLOTS.slice(), ids: new Map(), on: false, cur: null, over: -1, mark: -1, sceneId: -2, sp: new Uint8Array(9), why: -1, lostBy: [0, 0, 0, 0, 0, 0, 0], segMax: 0, spoiled: false, ending: false, k: 0,
       segQ: new Array(PSEG).fill(null), segL: new Int16Array(PSEG), segC: new Float64Array(PSEG), segT: new Float64Array(PSEG), v: new Float64Array(2),
       flQ: new Array(PFR * PSEG).fill(null), flL: new Int16Array(PFR * PSEG), flC: new Float64Array(PFR * PSEG), flT: new Float64Array(PFR * PSEG), flN: new Int16Array(PFR), flF: new Float64Array(PFR), flTs: new Float64Array(PFR), head: 0, tail: 0,
-      cap: opt.gpuPassRows || 4096, rows: null, n: 0, ok: 0, lost: 0, bad: 0 } : null;
+      cap: opt.gpuPassRows || 16384, rows: null, n: 0, ok: 0, lost: 0, bad: 0 } : null;
     if (PASS) PASS.rows = new Float64Array(PASS.cap * PW);
     function pId(name) { let i = PASS.ids.get(name); if (i === undefined) { if (PASS.labels.length >= PLAB) return S.other; i = PASS.labels.length; PASS.labels.push(String(name)); PASS.ids.set(name, i); if (name === 'scene pass') PASS.sceneId = i; } return i; }
     function pBeginSeg(over) {
@@ -1523,11 +1535,15 @@
     const PC = W.FLYDIY_PACE, P = PC && PC.state ? PC.state() : null;
     const cap = !P ? '' : P.legacy ? 'rig clock' : P.mode === 'auto' ? 'auto ' + P.cap : P.mode === 'off' ? 'uncapped' : 'cap ' + P.cap;
     const fr = PC && PC.freezes ? PC.freezes() : null;
+    // WS-391 (the user, 19 Dec: "cpu is at 12-15ms only, room to spare, no?"): THE PHYSICS HAS ITS OWN PROCESSOR CORE, and this line its
+    // step's cost against the 16.7 ms a step may take, and the flight's speed when it cannot keep up
+    const lf = REC.frame - 1, wm = lf >= 0 && REC.C.wms != null ? REC.val(lf, REC.C.wms) : NaN, wd = wm > 0 ? REC.val(lf, REC.C.wdil) : NaN;
+    const phys = wm > 0 ? '\nphysics ' + f0(wm) + ' of 16.7 ms' + (wd > 0 && wd < 0.97 ? '  speed ' + Math.round(wd * 100) + ' %' : '') : '';
     hudTxt.textContent =
       (s.n ? s.fps.toFixed(0) : '--') + ' fps  ' + cap + '  ' + s.steps + ' step' + (s.steps === 1 ? '' : 's') + '\n' +
       'frame ms  med ' + f0(s.med) + '  p90 ' + f0(s.p90) + '  max ' + f0(s.max) + '\n' +
       'cpu ' + f0(s.work) + (s.gpu === s.gpu ? '  gpu ' + f0(s.gpu) : '  gpu n/a') + ' ms' +
-      (fr && fr.n ? '  freezes ' + fr.n : '');
+      (fr && fr.n ? '  freezes ' + fr.n : '') + phys;
     // the sparkline: the last 120 frames' intervals, 0-50 ms; 16.7 / 33.3 ms lines; over 100 ms red to the top
     const g = hudCv.getContext('2d'), w = hudCv.width, h = hudCv.height;
     g.clearRect(0, 0, w, h);

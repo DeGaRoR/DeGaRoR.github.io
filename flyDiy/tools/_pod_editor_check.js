@@ -242,7 +242,12 @@ function run(src, quiet) {
   ok(/window\.CAGE_POD\.frame\(def\)/.test(app) && /window\.CAGE_POD\.refresh\(\)/.test(app) && /window\.FLYDIY_POD = \{\s+shake:[^\n]+\n\s+need: \(\) => \{ if \(curKey === .gen. && inGarage && !shakeKnown\(\)\) shakeSoon\(\); \}/.test(app) && /window\.CAGE_POD\.setOn\(!!on\)/.test(app),
      'app.js: the garage\'s def handed over, the readouts refreshed when the sheet lands, the bench\'s toggle through the section');
   ok(/window\.CAGE_POD\.fromSpec\(spec\)/.test(ui), '_cage_ui.js applySpec: the pod comes with the aeroplane');
-  const podCss = css.slice(css.indexOf('THE BELLY POD\'S SECTION'));
+  // (REDS, 19 Dec 2026: the pod's OWN section, to the next section's header comment - the slice ran to the file's end, so
+  // an italic of the history list (EDITOR-WINS 1a) and a `sans-serif` of the menu failed the pod's row. The rule is as it was)
+  const podAt = css.indexOf('THE BELLY POD\'S SECTION'), podEnd = css.indexOf('\n/* ', podAt);
+  ok(podAt > 0 && podEnd > podAt && /\.podWhy\b/.test(css.slice(podAt, podEnd)) && !/\.pod[A-Z]\w*/.test(css.slice(podEnd)),
+     'editor.css: the pod\'s section is found whole, and no pod rule stands outside it');
+  const podCss = css.slice(podAt, podEnd);
   ok(podCss.length > 100 && !/serif|italic|oblique/i.test(podCss.replace(/IBM Plex Sans/g, '')) && /IBM Plex Sans/.test(podCss) && /var\(--ed-bad\)/.test(podCss) && /var\(--ed-warn\)/.test(podCss),
      'editor.css: the section in IBM Plex Sans, no serif, no italic; red / amber the --ed-bad / --ed-warn tokens');
   return { checks, fails, lines };

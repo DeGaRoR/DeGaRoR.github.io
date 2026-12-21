@@ -11,6 +11,7 @@
 //   3 A PROP MOVED (0.3 m): that frame re-bakes ('moved') without it, it draws live, the union still the full pass's;
 //     still again, it joins the static depth ('joined') within 2 x 2K frames
 //   4 A PROP HIDDEN: re-baked at once ('gone'); drawn nowhere; shown again, drawn live, then joined
+//  10 ANOTHER SCENE DRAWN FIRST in the frame (the clouds through the door): the bake still holds the shed's casters
 //   5 A LAMP MOVED (5 cm): that light alone re-bakes ('light'); the other maps keep their static depth (one binding)
 //   6 THE KEY HELD: the day moved 2 s (0.01 deg of sun) - the key's pose and its static depth kept; a jump of 30 min re-bakes it
 //   7 OFF (?shedshadow=0 / S.on false): the full pass every frame, the static depths released
@@ -18,7 +19,9 @@
 //   9 THE GLASS PASS (G2072, shed_shadow.js G): the transmission target takes under half its draws; INDEPENDENTLY, rays from
 //     the eye through ten points of every transmissive triangle cross no object left out past the pane; the outdoors still
 //     drawn; a transmissive card stood in the room: what is behind it drawn again (the same ray check); the eye on a pane:
-//     the full pass
+//     the full pass. Retro's own panes transmit nothing since SHED-GLASS (2ab16e5e8, the user 14 Dec: "new hangar windows look ok"):
+//     a row holds that, then the shed's glass is set to what gamer and ultra build (0.90, gfx_settings.js) and the rows above are
+//     read on it as before; put back after
 // Usage: node tools/_shedshadow_check.js [--build jodel] (it re-runs itself with a 6 GB heap). Exit 1 on any FAIL. No --help.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -130,6 +133,15 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
     ok(live > 0, '4 shown again: it draws live at once', live + ' live draws');
     const j = await untilBake('joined', 40); ok(!!j, '4 ...and joins the static depth');
   }
+  // 10 ANOTHER SCENE DRAWN FIRST IN THE FRAME (the clouds through the door, the world loaded: app.js gviewCloudPre): the bake is the
+  //    shed's, never that scene's - it was spent on it, every static depth stored empty (16 Dec, the floor without a shadow)
+  { const pre0 = SS.pre, other = new W.THREE.Scene(), ocam = new W.THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); let first = 0;
+    other.add(new W.THREE.Mesh(new W.THREE.PlaneGeometry(2, 2), new W.THREE.MeshBasicMaterial()));
+    SS.pre = function () { const r = pre0.apply(this, arguments); first++; R.render(other, ocam); return r; };
+    try { const F = await fullSets(), r = await untilBake('joined', 60); ok(!!r && first > 0, '10 a full-screen scene rendered before the shed in every frame: the cache still bakes', first + ' such renders');
+      if (r) exact(r, F, '10 EXACT with another scene drawn first'); }
+    finally { SS.pre = pre0; }
+    await untilBake('joined', 60); }
   // 5 A LAMP MOVED
   { const spots = lightsNow().filter(L => L.isSpotLight);
     ok(spots.length >= 5, '5 the shed\'s lamps cast', spots.length + ' spot lights');
@@ -189,7 +201,13 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
           // (intersectBox gives the near hit; a box the ray is inside of at the pane gives the pane's point: test its far side too)
           for (const [o, bx] of boxes) if (!hits.has(o) && bx.containsPoint(q.clone().addScaledVector(ray.direction, 1e-3))) hits.add(o); } }
       return [...hits].map(nameOf); };
-    if (room) {
+    const glassM = W.FLYDIY_SHED && W.FLYDIY_SHED() && W.FLYDIY_SHED().mats ? W.FLYDIY_SHED().mats.glass : null;
+    ok(!!glassM, '9 the shed hands its window glass');
+    if (room && glassM) {
+      // retro's shed as the player has it: no transmission, so no second pass over the room
+      const tr0 = glassM.transmission; SS.G.on = false; await P.frames(2); const plain = await transDraws();
+      ok(!(tr0 > 0) && plain.cnt === 0, '9 retro\'s plain shed glass: nothing drawn into the transmission target', 'transmission ' + tr0 + ', ' + plain.cnt + ' draws');
+      glassM.transmission = 0.90; glassM.needsUpdate = true; await P.frames(2);   // gamer's and ultra's panes (gfx_settings.js apply)
       SS.G.on = false; await P.frames(2); const full = await transDraws();
       SS.G.on = true; await P.frames(2); const skip = await transDraws(); const gs = SS.glassStat();
       ok(full.cnt > 200 && skip.cnt < 0.5 * full.cnt && gs.ok > 0 && !gs.why, '9 the glass pass: what no pane shows left out of the transmission target', full.cnt + ' -> ' + skip.cnt + ' draws (skipped ' + gs.skipped + ', ' + gs.panes + ' panes, why "' + gs.why + '")');
@@ -213,6 +231,8 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
       if (tri) { const camIn = FP.camera().clone(); camIn.position.copy(tri[0]).lerp(tri[1], .5).lerp(tri[2], .2); camIn.updateMatrixWorld(true);
         SS.pre(R, SC, camIn, room); const gs3 = SS.glassStat(); SS.post();
         ok(/^eye (in a pane|past)/.test(gs3.why), '9 the eye on a pane: the full transmission pass', 'why "' + gs3.why + '"'); }
+      else ok(false, '9 the eye on a pane: the full transmission pass', 'no pane found');
+      glassM.transmission = tr0; glassM.needsUpdate = true; await P.frames(2);
     }
   }
   // 8 THE COUNT
