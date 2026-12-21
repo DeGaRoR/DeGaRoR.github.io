@@ -105,3 +105,5 @@ LINE 26/26 start 00:37:21: the red gates once on the base 6167a7873 (the live re
 BASE HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (2026-12-21T00:37:34Z)
 LINE 26 base: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SLOPE,DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE
 LINE 26 base jobs=2 exit 1 | 16 GATE lines
+LINE 26 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY,BOOTLIFT,TOW
+LINE 26 base jobs=1 exit 1 | 5 GATE lines

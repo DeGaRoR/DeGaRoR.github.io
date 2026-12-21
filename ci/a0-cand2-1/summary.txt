@@ -53,6 +53,8 @@ LINE 25 exit 0, 3017 s | 1 GATE lines
 LINE 26/26 start 00:37:21: the red gates once on the base 6167a7873 (the live release, built as it is, no build), jobs=2: SLOPE,DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE; jobs=1: LAZY,BOOTLIFT,TOW
 LINE 26 base: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SLOPE,DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE
 LINE 26 base jobs=2 exit 1 | 16 GATE lines
+LINE 26 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY,BOOTLIFT,TOW
+LINE 26 base jobs=1 exit 1 | 5 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 03: GATE BOOT: PASS
@@ -250,8 +252,10 @@ LINE 26 base jobs=2 exit 1 | 16 GATE lines
         base FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         base FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         not word for word on the base: none
-  LAZY             ours FAIL       | base not run yet
+  LAZY             ours FAIL       | base FAIL: GATE LAZY: FAIL (1)
         ours FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+        base FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+        not word for word on the base: none
   CONTACT          ours FAIL       | base FAIL: GATE CONTACT: FAIL
         ours FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
         ours FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
@@ -310,13 +314,19 @@ LINE 26 base jobs=2 exit 1 | 16 GATE lines
         base FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
         base FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
         not word for word on the base: none
-  BOOTLIFT         ours FAIL       | base not run yet
+  BOOTLIFT         ours FAIL       | base FAIL: GATE BOOTLIFT: FAIL (1)
         ours FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
-  TOW              ours FAIL       | base not run yet
+        base FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+        not word for word on the base: none
+  TOW              ours FAIL       | base FAIL: GATE TOW: FAIL (3 GATE lines, one per shard)
         ours FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
         ours FAIL PERF     the glider's frame 3.668 ms without the line, 6.103 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+        base FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+        base FAIL PERF     the glider's frame 3.568 ms without the line, 6.980 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+        not word for word on the base: 1
+        NEW  FAIL PERF     the glider's frame 3.668 ms without the line, 6.103 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
 # all red rows not word for word on the base
-  none
+  TOW: FAIL PERF     the glider's frame 3.668 ms without the line, 6.103 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
-SO FAR: PASS 112 / FAIL 11 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 0
+SO FAR: PASS 112 / FAIL 11 / NO VERDICT 0 (of 123 gates) | red rows NOT word for word on the base 6167a7873: 1
