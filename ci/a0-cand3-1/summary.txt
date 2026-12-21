@@ -8,6 +8,8 @@ LINE 03/15 start 03:20:27, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 03 exit 0, 2 s | 5 GATE lines
 LINE 04/15 start 03:20:31, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UILAYER,OBSTFRAME,ATMOS,MEDIA,MIRROWN,TREE
 LINE 04 exit 0, 12 s | 6 GATE lines
+LINE 05/15 start 03:20:45, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOOKS,LAKEBED,RWYKIT,WORLDRENDER,GAMEPREM,WETFX
+LINE 05 exit 0, 51 s | 6 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -21,12 +23,12 @@ LINE 04 exit 0, 12 s | 6 GATE lines
   MEDIA            PASS       line 04: GATE MEDIA: PASS
   MIRROWN          PASS       line 04: GATE MIRROWN: PASS
   TREE             PASS       line 04: GATE TREE: PASS
-  LOOKS            NOT RUN YET (line 05)
-  LAKEBED          NOT RUN YET (line 05)
-  RWYKIT           NOT RUN YET (line 05)
-  WORLDRENDER      NOT RUN YET (line 05)
-  GAMEPREM         NOT RUN YET (line 05)
-  WETFX            NOT RUN YET (line 05)
+  LOOKS            PASS       line 05: GATE LOOKS: PASS
+  LAKEBED          PASS       line 05: GATE LAKEBED: PASS
+  RWYKIT           PASS       line 05: GATE RWYKIT: PASS
+  WORLDRENDER      PASS       line 05: GATE WORLDRENDER: PASS
+  GAMEPREM         PASS       line 05: GATE GAMEPREM: PASS
+  WETFX            PASS       line 05: GATE WETFX: PASS
   STRESS           NOT RUN YET (line 06)
   HYDRODYN         NOT RUN YET (line 06)
   ECON             NOT RUN YET (line 06)
@@ -62,4 +64,4 @@ LINE 04 exit 0, 12 s | 6 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 11 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
+SO FAR: PASS 17 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
