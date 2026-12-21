@@ -1,4 +1,4 @@
-job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -65,6 +65,11 @@ the gates' own lines:
 the gates' own lines:
    GATE PREMISES: PASS
 
+== g_PREMCOOK: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=PREMCOOK; echo "run_gates exit $?" | start 2026-12-21T02:42:29Z | end 2026-12-21T02:49:46Z rc=0
+the gates' own lines:
+   GATE PREMCOOK: FAIL
+     FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+
 ==== g_DESTTO ====
 DESTTO         FAIL   (shards: PASS / FAIL / PASS; (exit code 1))
 
@@ -97,6 +102,15 @@ GATE LINEUP: FAIL (6)
 ONEWAYLAND     PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== g_PREMCOOK ====
+PREMCOOK       FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- PREMCOOK (FAIL): every line with FAIL, word for word ----
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+GATE PREMCOOK: FAIL
 
 ==== g_PREMISES ====
 PREMISES       PASS
