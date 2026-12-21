@@ -1257,6 +1257,7 @@ const SPLAT_GROUND = (() => {
     const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0|v2s1|v2s2)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
     let strips = [];
     try { const m = /[?&]gstrip=([^&]*)/.exec(location.search); if (m) strips = decodeURIComponent(m[1]).split(',').filter(x => GS_OK.test(x)); } catch (e) {}
+    if (opts && opts.v2 && GS_OK.test(opts.v2) && !strips.some(x => /^v2s\d+$/.test(x))) strips = strips.concat(opts.v2).sort();   // WS-378: the GRAPHICS row's ground v2 strip, from the build on (what gfx_settings' apply would set later)
     // WS-216 GROUND v2 (ground_v2.js): the stage drawn in place of the splat's text - ?ground=v2s<N> at the load, or the strip
     // 'v2s<N>' live (the measuring rig's form, tools/perf/ground_cost.js --variants "base=;v2s0=v2s0"); -1 = the splat as it was.
     // DORMANT: on no GRAPHICS step until * Perf Lead measures it and the user sees it (WORLD.md WS-216). It needs the arrays
@@ -1509,6 +1510,8 @@ const SPLAT_GROUND = (() => {
       rocks: v => { if (v === undefined) return !!R.knobs.rocks; const was = !!R.knobs.rocks; R.knobs.rocks = v ? 1 : 0; grow(); push();
         if (was !== !!R.knobs.rocks && api.onInspect) api.onInspect(); return !!R.knobs.rocks; },
       set: o => { for (const k in o) { if (k === 'on') R.on = o[k] ? 1 : 0; else if (k in R.knobs) R.knobs[k] = +o[k]; } push(); save(R); return api.knobs(); },
+      // WS-392: the textured ground's detail ahead (ground_v2.js uV2O), live: { on, px, k, max }
+      farDetail: o => { const v = U.uV2O && U.uV2O.value; if (!v) return null; if (o) { if (o.on !== undefined) v.x = +o.on; if (o.px !== undefined) v.y = +o.px; if (o.k !== undefined) v.z = +o.k; if (o.max !== undefined) v.w = +o.max; } return { on: v.x, px: v.y, k: v.z, max: v.w }; },
       // the sets a type blends and where its near sets give way to the far one (GRAPHICS 'ground blend', PERF 2026-09-23):
       // from / to 0 = the recipe's detailFrom / detailTo. 'lean far' pulls the fade in to 100-400 m: with one far set,
       // the screenshots at 30 / 100 / 300 m showed no difference from the recipe's 150-900 m, and 1-2 ms more came back

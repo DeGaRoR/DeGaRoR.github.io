@@ -912,9 +912,14 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
   const FX = path.join(__dirname, 'fixtures'), carry = [];
   for (const fn of fs.readdirSync(FX)) if (/\.json$/.test(fn)) { const t = fs.readFileSync(path.join(FX, fn), 'utf8'); if (/"(rutBand|bareSide)"/.test(t)) carry.push(fn); }
   const J = PG.unwrap(require('./fixtures/island_jolene.json')).rec, RW = (J.layers && J.layers.runways) || [];
-  const libs = {}; let moved = [], nSoft = 0;
+  // (AFB41, map rev 40, 14 Dec: the user's AFB (41) save is the first to SET the two rows - Cabin Lake Meadow w11, rutBand 2, bareSide 0.5,
+  //  in the editor. That strip by name, at exactly those values, in the record and the save beside it; every other strip as it was)
+  const USER_ROWS = { w11: { rutBand: 2, bareSide: 0.5 } }, USER_FILES = ['island_jolene.json', 'scenery_user_jolene_afb41.json'];
+  const libs = {}; let moved = [], nSoft = 0, userOk = 0;
   for (const rw of RW) {
     const L = PG.RUNWAY_LOOKS[rw.look], RS = P.resolve(rw, J, L), cls = RS.cls;
+    const U0 = USER_ROWS[rw.id];
+    if (U0) { if (RS.recipe.rutBand === U0.rutBand && RS.recipe.bareSide === U0.bareSide) userOk++; else moved.push(rw.id + ' (not the user\'s rows)'); continue; }
     if (RS.recipe.rutBand !== 0 || RS.recipe.bareSide !== -1) { moved.push(rw.id + ' (recipe)'); continue; }
     const lib = libs[cls] || (libs[cls] = P.library(THREE, P.keysFor([cls])));
     const m = P.make(THREE, { lib, cls, recipe: RS.recipe, band: 2 }), U = m.uniforms;
@@ -922,8 +927,9 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
     if (cls !== 'concrete' && cls !== 'asphalt') nSoft++;
     P.dispose(m);
   }
-  verdict(carry.length === 0 && moved.length === 0 && RW.length > 20 && nSoft > 5,
-    `no shipped strip moves: no fixture carries rutBand / bareSide${carry.length ? ' (CARRIED: ' + carry.join(', ') + ')' : ''}; all ${RW.length} Jolene runways (${nSoft} soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0${moved.length ? ' - MOVED: ' + moved.join(', ') : ''}`);
+  const carryX = carry.filter(fn => !USER_FILES.includes(fn));
+  verdict(carryX.length === 0 && moved.length === 0 && userOk === Object.keys(USER_ROWS).length && RW.length > 20 && nSoft > 5,
+    `no shipped strip moves but the user's: no fixture but the record and the AFB (41) save carries rutBand / bareSide${carryX.length ? ' (CARRIED: ' + carryX.join(', ') + ')' : ''}; w11 at the user's 2 / 0.5 (${userOk} of 1); the other Jolene runways of ${RW.length} (${nSoft} soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0${moved.length ? ' - MOVED: ' + moved.join(', ') : ''}`);
   // (b) THE LAW: today's at 0; the viewer's rutLaw = the felt laneLaw (26b) = the shader's pvRutLaw (read in GLSL); the twins'
   // branches and the shader's present
   const SM = CORE.STRIP_MICRO, cases = [[7.5, 0], [7.5, 2], [7.5, 6], [10, 12], [15, 30], [4, 40]];
