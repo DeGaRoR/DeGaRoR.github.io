@@ -1,0 +1,51 @@
+a0-cand3-2: line 1/15 in 00:20:06
+a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
+tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
+
+line 01 (test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f0662): HEAD checked | Terminated | ===== EXIT 0 2026-12-21T00:20:06Z
+L02 STAND            not run yet
+L02 LIFE             not run yet
+L02 CARS             not run yet
+L03 SAVE             not run yet
+L03 HANGAR           not run yet
+L03 FLIGHTREC        not run yet
+L03 SNAPSHOTS        not run yet
+L03 AERO             not run yet
+L03 SKIN             not run yet
+L03 HYDRO            not run yet
+L03 SETTLE           not run yet
+L04 WEATHERPLAN      not run yet
+L04 DRYHULL          not run yet
+L04 TREES            not run yet
+L04 SITE             not run yet
+L04 HONEST           not run yet
+L05 FOG              not run yet
+L05 PATCHFAR         not run yet
+L05 ASSETS           not run yet
+L05 WINGROWS         not run yet
+L06 CONTRACTS        not run yet
+L06 TOWNKIT          not run yet
+L06 COVER            not run yet
+L06 GREENGRASS       not run yet
+L07 DESIGNSIM        not run yet
+L07 MICRO            not run yet
+L07 COOL             not run yet
+L07 STABILATOR       not run yet
+L08 PROCURE          not run yet
+L09 GFX              not run yet
+L09 ATMO             not run yet
+L09 FMIST            not run yet
+L09 LIGHT            not run yet
+L10 SIMDIVERGE       not run yet
+L10 FRAMECOST        not run yet
+L11 GLIDE            not run yet
+L11 TERRAINMATCH     not run yet
+L12 DMGSCAR          not run yet
+L13 RETRACT          not run yet
+L14 STRIPWORKER      not run yet
+L15 TREESHEETS       not run yet
+
+
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0
