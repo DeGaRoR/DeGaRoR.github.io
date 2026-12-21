@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T05:56:50Z
-RUNNING: points36-3 since 05:55Z (branch since 05:55Z)
+2026-12-21T06:16:17Z
+RUNNING: points36-3 since 05:55Z (master since 06:16Z)
 QUEUE PLACES: 1 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
