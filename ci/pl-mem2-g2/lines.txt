@@ -1,0 +1,3 @@
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHFAR,PREMISES,PATCHBOUNDS,BUILD,COMMITHYGIENE,UISMOKE,KTX2,GFX
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=PATCHWORKER,FRAMECOST
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
