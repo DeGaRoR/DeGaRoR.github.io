@@ -40,3 +40,4 @@ end 2026-12-21T12:04:23Z rc=0
 
 [build]
 HEAD: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (job ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775); run_gates_long exit 0; no build (built ref).
+a0-cand5-4 DONE 2026-12-21T12:05:43Z

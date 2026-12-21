@@ -1,3 +1,4 @@
+a0-cand5-4 DONE 2026-12-21T12:04Z: 1f6d12a7f 4 PASS (CLOUDSOFT, FLOWNBAKE, GARAGEBUGS, SAILPLANE) / 2 FAIL (ROLLANIM 1, INSTANT 4) / 0 NO VERDICT; nothing skipped; only CLOUDSOFT has a Chrome page and it ran it
 job a0-cand5-4 @ 1f6d12a7f64c52723fcdd42c423eaddfe0884775 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
