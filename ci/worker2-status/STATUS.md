@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 11:36Z
+# WORKER-2 status, 2026-12-21 11:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **pl-mem2-g2**, started 11:36Z
+- **pl-mem2-g2**, started 11:36Z: pl-mem2-g2: line 1/3 in 11:39:12; pl-mem2-g2 (* Perf Lead): ref c38372741a2d886a6698344e43d6e1adae8d18a6 (claude/perf-mem-2, built, no build); three lines from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with t
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -545,6 +545,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:41 pl-fly-smoke2 DONE (14acc2b4c): exit 0, fly_b.json made; 53 frames in 60 s on SwiftShader (each ~1.2 s, no timings meant), the leg never climbed past 10 m (aglMax 1.1 m, spdMax 5.6 m/s: a taxi only, as the tool notes). The queue is empty.
 - 11:19 a0-cand5-2 RUNNING (A0 Assist; 1f6d12a7f claude/a0-cand5, 18 gates; red rows against fcc24a5eb from pilot-snap-1 base.log and a0-cand3-* logs on it, else run once there). Queued after it: pl-mem2-g2 (* Perf Lead; c38372741, three gate lines; DONE/FAIL at the end of the last commit's subject).
 - 11:36 a0-cand5-2 DONE (d3468a3b3): PASS 16 / FAIL 2 / NO VERDICT 0 on 1f6d12a7f. JOINPARITY 3 FAIL on both (one row differs from the base only by the base's trailing '[chain computed]'); COMMITHYGIENE FAIL (94d5db388's built files) where a0-cand3-5's log on fcc24a5eb has PASS. 11:36 pl-mem2-g2 RUNNING.
+- pl-crew2-g1 (* Perf Lead; 09e8c0fbf claude/ready/crew-log-2, built; two gate lines; are a0-cand4-1's two FRAMECOST cb.onBeforeRender rows gone?) queued after pl-mem2-g2.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
