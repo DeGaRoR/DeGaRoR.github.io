@@ -1,4 +1,4 @@
-job rg-treerows-1 @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
+job rg-treerows-1 @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -72,6 +72,10 @@ the gates' own lines:
 the gates' own lines:
    GATE COMMITHYGIENE: PASS
 
+== m0_base_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T08:20:33Z | end 2026-12-21T08:20:36Z rc=0
+the gates' own lines:
+      NONE
+
 ==== b01_treewalk ====
 TREEWALK       PASS
 
@@ -143,6 +147,9 @@ GATE FRAMECOST: FAIL (19)
 COMMITHYGIENE  PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== m0_base_build ====
+(no gate sections: probe output, see the log)
 
 ==== s0_build ====
 (no gate sections: probe output, see the log)
