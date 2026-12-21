@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 21:00Z
+# WORKER-2 status, 2026-12-21 21:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -568,17 +568,18 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - sharkmouth-1 (Livery, short; asked sooner) queued right after a0-planeload-1's reruns, before pl-transfree-g1: A 58f27f9d6 (built here) vs B 28eb53644
 - a0-planeload-1 DONE: PASS 9 / FAIL 4; PLANELOAD PASS (alone too); ROUNDTRIP alone FAIL (5) same on base cand6 (line 01's 2 exit-null rows = memory kills); FRAMECOST 15 same on base; JOINPARITY new row: no tool flies a validated build raw: _planeload_check.js; COMMITHYGIENE 94d5db388 row NOT on base (cand7-1 PASS)
 - sharkmouth-1 FAIL: A 8 PASS / LIVERYSTROKE FAIL (1 stroke is appended LAST (index 15)), B all 9 PASS; SKINMAT PASS on A (shark checks silent on pass)
+- pl-transfree-g1 FAIL (ad0737b2b): PASS 3 / FAIL 2: COMMITHYGIENE; FRAMECOST 16 (adds cub firstFrame/bytes.uniforms 676536 -> 686252; landing uniforms/gl.calls higher than crew2-g1's)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-transfree-g1 |  |
-| 2 | pl-wguard-g1 |  |
-| 3 | q_248b_reds-beta-1.sh |  |
+| 1 | pl-wguard-g1 |  |
+| 2 | q_248b_reds-beta-1.sh |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-transfree-g1 | 21:06 | end | FAIL  PASS 3 / FAIL 2 / NO VERDICT 0; pl-transfree-g1 (* Perf Lead): ref ad0737b2b14e5fdadba73dbd468ce9782d16f8c8 (claude/perf-transfree-2, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 FRAMECOST      FAIL (16); L01 UISMOKE        PASS; L01 GFX            PASS; FRAMECOST: the whole section in full is framecost_rows.txt (453 lines); its FAIL rows (16) with the lines that follow each (detail): |
 | sharkmouth-1 | 20:59 | end | FAIL  sharkmouth-1: line A has a red gate or one without a verdict; sharkmouth-1 (* Livery): A 58f27f9d6 (claude/sharkmouth-wip, build.js first in its own tree, not committed) / B 28eb53644 (the base, built as committed); from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE; verdicts from each gate's own GATE line only; no GATE line = NO VERDICT; notes (worker-2):; - LIVERYSTROKE is red on A only: its one FAIL row "FAIL 1 stroke is appended LAST (index 15)  [15]"; on  |
 | a0-planeload-1 | 20:31 | end | DONE a0-planeload-1  PASS 9 / FAIL 4 / NO VERDICT 0; a0-planeload-1 (A0 Assist; planeload for the second cut): ref 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1, built, --no-build); line 01: run_gates_long.js --no-build --jobs=2 --verbose --only=13 gates, from flyDiy/; verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; PLANELOAD          PASS  / alone again --jobs=1: PASS; PLANELISTS         PASS; GARAGEBUGS       |
 | rg-rockhit-3 | 20:10 | end | DONE rg-rockhit-3  A: PASS 10 / FAIL 4 / NO VERDICT 0; rg-rockhit-3 (World - rocks & ground, WS-279 rock hitbox, second cut): A a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, the base); each built with build.js in its own checkout (not committed); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; B runs every gate red on A, and ROCKMAP; COVER          A: PASS; LAWN           A: PASS; HITBOX         A: FAIL   // B: PASS; COVERGROW      A: PASS; COVERIDLE |
