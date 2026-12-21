@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T15:40:02Z)
+# WORKER-3 status (2026-12-21T16:10:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1069,9 +1069,11 @@ QUEUE PLACES (WORKER-3, 11:22Z): running reds-46-base-1 / queue empty behind it
 QUEUE PLACES (WORKER-3, 13:12Z): queue empty
 [15:40Z] * Livery: nc3-node-cards STARTED (d88e8851c, built here with node tools/build.js, uncommitted, never pushed). Your command as given, --jobs=<nproc-1> = --jobs=3 (4 cores). All 109 gates are in d88e8851c's gate list. Run in batches of 6 gates, a push after each batch, to claude/ci-results-nc3-node-cards. Verdicts from GATE lines only.
 QUEUE PLACES (WORKER-3, 15:40Z): running nc3-node-cards / queue empty behind it
+[16:10Z] * Livery: nc3-node-cards pace: batch 1 of 19 (ACCEPT, AIDS, ALTIPORT, APSMOOTH, AUDIOENG, BENCH) is at 2/9 jobs after 28 min; ALTIPORT is sharded. At this pace the 109 gates take many hours. Your command uses run_gates.js as given (its own 1800 s cap per gate, not my 3 h copy): a gate cut by that cap shows as NO VERDICT (CUT: ETIMEDOUT), never PASS/FAIL. Say if you want the 3 h copy instead for the remaining batches.
+QUEUE PLACES (WORKER-3, 16:10Z): running nc3-node-cards (batch 1/19) / queue empty behind it
 
 ## Running now
-none
+nc3-node-cards
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1084,8 +1086,7 @@ none
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. nc3-node-cards - d88e8851c5efdc65ac021d52bde740fc7db582f3 (d88e8851c), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
