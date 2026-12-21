@@ -1,0 +1,17 @@
+RUNNING points36-on-1: branch 5854483da PASS 0 / FAIL 0 / NO VERDICT 0; parent 0214ef252 PASS 0 / FAIL 0 / NO VERDICT 0
+
+points36-on-1 — WORKER-4, for * World. Both sides built here with node tools/build.js (never committed); commands from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --only=<the 10 gates>.
+With --jobs=1 a gate is not sharded and is cut at 1800 s; a gate so cut (or with no GATE line) is NO VERDICT and runs once more alone with the 3 h copy tools/run_gates_long.js (uncommitted); both reported.
+PASS/FAIL only from each gate's own GATE line; a timeout, crash, kill or missing GATE line is NO VERDICT. Rows compared word for word (exact text).
+HEAD 5854483da6d438e7888b8006a6ddad2276b85cfe, branch side, checked against 5854483da (claude/pave-points36-on) (right)
+HEAD 0214ef2523b2830ec71c01fcb6177fbfe63cf2b9, parent side, checked against 0214ef252 (claude/pave-points36-w3) (right); git rev-parse 5854483da^ = 0214ef2523b2830ec71c01fcb6177fbfe63cf2b9
+NOTE: git diff 0214ef252 5854483da touches only flyDiy/src/viewer/pavement.js, flyDiy/tools/_pavement_check.js, flyDiy/tools/_pavmem.js
+
+1. BRANCH claude/pave-points36-on 5854483da (POINTS36 on by default), 10 gates (branch.log):
+  not run yet
+
+2. PARENT claude/pave-points36-w3 0214ef252, 10 gates (parent.log):
+  not run yet
+
+3. THE RED GATES (FAIL on either side), word for word: rows on both / only on the branch / only on the parent:
+  none
