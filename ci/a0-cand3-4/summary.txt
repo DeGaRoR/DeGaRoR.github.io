@@ -1,4 +1,4 @@
-RUNNING a0-cand3-4: lines done 14 of 14; PASS 40 / FAIL 2 / NO VERDICT 0 so far
+DONE a0-cand3-4: PASS 40 / FAIL 2 / NO VERDICT 0; red gates 2, their rows NOT word for word on the base 9e1e85e75: 1 (listed at the end)
 
 a0-cand3-4 — WORKER-4, release candidate a0-cand3 (the first cut with PLANT-CALM off by default), for * A0 Assist. Ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3), BUILT: no build. Job list: a0-cand3-4.txt on claude/a0-cand3-jobs (084225b01), each line run with bash from flyDiy/, in order; rules: README.txt there (as for a0-cand2). The red gates once more on the base 9e1e85e75 (built as it is, HEAD checked) at the end.
 NOTE: the base 9e1e85e75 is a0-cand2-4's own commit: its full run tonight (same machine) is on claude/ci-results-a0-cand2-4, ci/a0-cand2-4/; the red gates are still run once more on the base here, as the job asks

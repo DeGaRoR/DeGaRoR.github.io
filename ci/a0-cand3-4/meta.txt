@@ -12,3 +12,4 @@ run_gates_long.js made in the checkout before line 2 (2026-12-21T00:51:00Z)
 base: HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (right); built as it is, no build
 base: run_gates_long.js made there (never committed)
 base: red gates WATERDAMP,TAKEOFF; with --jobs=2: WATERDAMP,TAKEOFF; alone (--jobs=1, as the list ran them): none
+end: 2026-12-21T01:59:08Z
