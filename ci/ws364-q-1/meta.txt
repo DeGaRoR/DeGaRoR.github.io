@@ -5,3 +5,4 @@ NOTE: git diff 6167a7873 5357a73d7 touches only flyDiy/src/viewer/ground_v2.js, 
 node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
 start: 2026-12-21T22:24:01Z; alone, light lane closed
 cmd build_branch (flyDiy/ of 5357a73d7): node tools/build.js > build_branch.log 2>&1 (exit 0)
+cmd build_master (flyDiy/ of 6167a7873): node tools/build.js > build_master.log 2>&1 (exit 0)
