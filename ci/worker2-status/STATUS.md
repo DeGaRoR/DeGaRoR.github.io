@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 04:30Z
+# WORKER-2 status, 2026-12-21 04:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-cand4-1**, started 04:12Z
+- **a0-cand4-1**, started 04:12Z: a0-cand4-1: the run in (04:32:02); base rows next; a0-cand4-1 (A0 Assist, first update candidate): ref a12b14851740ec0fc1ce298be76e1dea208b65ff (claude/a0-cand4, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=12 gates, from flyDiy/; verdicts from each gate's own GAT
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -535,6 +535,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-cand4-1 (A0 Assist; a12b14851 claude/a0-cand4, built; 12 gates in one command; red rows against fcc24a5eb: a0-cand3-* logs where they exist, else once here) queued after reds-ws189-2, ahead of afb-stones-1, pole-far-2, pl-closeup-1.
 - pl-fly-smoke1 (* Perf Lead, fly_pair.js dry run on fac2e4898) queued last: fac2e4898 is NOT on origin yet (git and the GitHub API: no such commit); looked for every 10 min; it runs once found and the script is read; still missing at its turn: a REF MISSING note on claude/ci-results-pl-fly-smoke1.
 - 04:11 reds-ws189-2 DONE: PASS 13 / FAIL 10 / NO VERDICT 0 on 67af09084 (reds-ws189-1's void run replaced). 04:12 a0-cand4-1 RUNNING (HEAD a12b14851 checked); its base logs were first copied from the wrong fetch, put right by hand at 04:13 (meta).
+- pl-fly-smoke1: fac2e4898 reached origin 04:36 (full fac2e48987728be907470210d6ba3b4e4bb40864); fly_pair.js read (66 lines, page_rig page, writes fly_<side>.json only); still last in the queue.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
