@@ -1,4 +1,4 @@
-afb-stones-1: gates on After in; red: COMMITHYGIENE
+DONE afb-stones-1  red on After: COMMITHYGIENE
 afb-stones-1: before dce45b6dcc51fbacb615f23d5e578281468bee8b, after eb3025a5bda14f928dd817a92a31b184d14194b2 (both built, no build); census alone, order before, after, after, before; verdicts from GATE lines only
 
 census_b1: exit 0 in 540 s, HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b
@@ -197,10 +197,12 @@ every row whose name holds "rocks" (draws: the names table; tris: the tris table
 gates on After (and on Before where After is red):
   PAVEMENT       after: PASS                                     before: -
   LOOKS          after: PASS                                     before: -
-  COMMITHYGIENE  after: FAIL                                     before: -
+  COMMITHYGIENE  after: FAIL                                     before: FAIL
   ROCKDARK       after: PASS                                     before: -
   RWYTREES       after: PASS                                     before: -
   COMMITHYGIENE FAIL rows on after, word for word:
         FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  COMMITHYGIENE FAIL rows on before, word for word:
+        FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
 
-
+afb-stones-1 DONE

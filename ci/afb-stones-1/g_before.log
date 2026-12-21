@@ -1,0 +1,16 @@
+===== 2026-12-21T05:26:22Z in /workspace/wtfix (dce45b6dc): node tools/run_gates.js --no-build --jobs=2 --verbose --only=COMMITHYGIENE
+=== COMMITHYGIENE ===
+note: 170 commit(s) since origin/master (merge-base 61fe2c4d3)
+  FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  1 finding(s)
+GATE COMMITHYGIENE: FAIL
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE FAIL     3.3 s
+total              3.3 s
+wall               3.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-21T05:26:25Z
