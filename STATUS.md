@@ -1,6 +1,6 @@
-2026-12-21T11:20:08Z
-RUNNING: rg-treerows-probe since 11:19Z
-QUEUE PLACES: 1 rg-treerows-probe (A ea1845e3d / B b280efcf1 census probe; running) / 2 a0-cand5-4 (1f6d12a7f, 6 browser gates; starts next)
+2026-12-21T11:29:19Z
+RUNNING: a0-cand5-4 since 11:28Z
+QUEUE PLACES: 1 a0-cand5-4 (1f6d12a7f, CLOUDSOFT FLOWNBAKE GARAGEBUGS ROLLANIM INSTANT SAILPLANE, j1; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 76; every result is on its claude/ci-results-<id> branch)
-rg-veg-3 (35a0af177): DONE 03:2xZ, 12 PASS, 3 FAIL (GFX 4, COVER 1, FRAMECOST 18: 2 only here = rollout updateMatrixWorld)
+(last 36 of 77; every result is on its claude/ci-results-<id> branch)
 rg-veg-4 (f3be09da6): DONE 03:3xZ, GFX PASS, COMMITHYGIENE PASS, COVER FAIL (1, same 21d row)
 rg-veg-5 (913f9f24d): DONE 03:36Z, COVER FAIL (1, 21d); replaced by rg-veg-6
 rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
@@ -53,3 +52,4 @@ rg-grasslog-1 DONE 05:06Z: 78591a99d COVER/GREENGRASS/LAWN/COMMITHYGIENE PASS, C
 rg-grass130-1 DONE 2026-12-21T06:18Z 0e39bbf0f (7c115e1e2: 5 PASS / 4 FAIL COVER 1, COVERGROW 2, COVERBLOCKS 1, FRAMECOST 16; base 088dd1e3b: COVER PASS, others same reds)
 rg-treewalk-2 DONE 2026-12-21T07:21Z c8efa81c1 (b280efcf1: 11 PASS / 2 FAIL SCENERYED 1, FRAMECOST 15; base fcc24a5eb: same reds)
 rg-treerows-1 DONE 2026-12-21T08:26Z 09bab1ea0 (ea1845e3d: 9 PASS / 1 FAIL FRAMECOST 19; base b280efcf1 FRAMECOST 15; 4 rows branch only: stand/world grHeight+terrainH)
+rg-treerows-probe DONE 2026-12-21T11:28Z c42c9cb97 (stand: A fill BUSY, B QUIET; grHeight A 1435.5 / B none; no SETTLE, not set)
