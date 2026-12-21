@@ -2,9 +2,14 @@ a0-timerows-1 (A0 Assist): WINCH, BENCHTIME, DMGLOOK one at a time --jobs=1, not
 
 LINE 01/5 start 02:48:15: the 3 h copies run_gates_long.js (uncommitted) on a clean ours worktree /workspace/wt-job-a0timerows-ours (detached at the ref, never committed in, so its HEAD stays exactly the ref; the job worktree only holds ci/) and on the base worktree /workspace/wt-job-a0timerows-base
 LINE 01 exit 0
+LINE 02/5 start 02:48:44: round 1, ours 9e1e85e75, from flyDiy/, one gate at a time --jobs=1
+LINE 02 round 1 ours WINCH exit 1 | GATE WINCH: FAIL
 
 # round 1, ours 9e1e85e75
-  WINCH      NOT RUN YET
+  WINCH      FAIL       GATE WINCH: FAIL
+        FAIL PERF      the glider's frame 3.737 ms without the line, 6.492 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+    the time rows ("PERF the glider's frame"): 1
+      NOT PASSED FAIL PERF      the glider's frame 3.737 ms without the line, 6.492 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
   BENCHTIME  NOT RUN YET
   DMGLOOK    NOT RUN YET
 # round 2, base 6167a7873
@@ -20,4 +25,4 @@ LINE 01 exit 0
   BENCHTIME  NOT RUN YET
   DMGLOOK    NOT RUN YET
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
+SO FAR: PASS 0 / FAIL 1 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
