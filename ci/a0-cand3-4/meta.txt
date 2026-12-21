@@ -9,3 +9,6 @@ red gates = a gate whose final verdict is FAIL (a NO VERDICT is neither PASS nor
 NOTE: the base 9e1e85e75 is a0-cand2-4's own commit: its full run tonight (same machine) is on claude/ci-results-a0-cand2-4, ci/a0-cand2-4/; the red gates are still run once more on the base here, as the job asks
 HEAD fcc24a5eba02551db751006e5fe9c8779f066276, checked (2026-12-21T00:50:54Z)
 run_gates_long.js made in the checkout before line 2 (2026-12-21T00:51:00Z)
+base: HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (right); built as it is, no build
+base: run_gates_long.js made there (never committed)
+base: red gates WATERDAMP,TAKEOFF; with --jobs=2: WATERDAMP,TAKEOFF; alone (--jobs=1, as the list ran them): none

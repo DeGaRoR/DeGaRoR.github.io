@@ -81,5 +81,17 @@ line 14 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
 lines done: 14 of 14; gates so far: PASS 40 / FAIL 2 / NO VERDICT 0
 
 THE RED GATES ON THE BASE 9e1e85e75 (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
-  WATERDAMP: ours GATE WATERDAMP: FAIL (1); base: not run yet
-  TAKEOFF: ours GATE TAKEOFF: FAIL; base: not run yet
+  WATERDAMP: ours GATE WATERDAMP: FAIL (1); base GATE WATERDAMP: PASS
+    our rows:
+      FAIL the user's Cub: no runaway cost - the median frame sinking 3.07 ms within 2 x the floating ditch's 1.50 ms
+    the base's rows:
+      (none)
+    NOT word for word on the base (1):
+      FAIL the user's Cub: no runaway cost - the median frame sinking 3.07 ms within 2 x the floating ditch's 1.50 ms
+  TAKEOFF: ours GATE TAKEOFF: FAIL; base GATE TAKEOFF: FAIL
+    our rows:
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+    the base's rows:
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+    NOT word for word on the base (0):
+      (none)
