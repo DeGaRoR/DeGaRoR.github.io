@@ -1,0 +1,103 @@
+[run_gates] 0/4 jobs done · running WS109/0 30 s, WS109/1 30 s
+[run_gates] 0/4 jobs done · running WS109/0 60 s, WS109/1 60 s
+[run_gates] 0/4 jobs done · running WS109/0 90 s, WS109/1 90 s
+[run_gates] 0/4 jobs done · running WS109/0 120 s, WS109/1 120 s
+[run_gates] 0/4 jobs done · running WS109/0 150 s, WS109/1 150 s
+[run_gates] 0/4 jobs done · running WS109/0 180 s, WS109/1 180 s
+[run_gates] 0/4 jobs done · running WS109/0 210 s, WS109/1 210 s
+[run_gates] 0/4 jobs done · running WS109/0 240 s, WS109/1 240 s
+[run_gates] 1/4 jobs done · running WS109/1 270 s, WS109/2 25 s
+[run_gates] 1/4 jobs done · running WS109/1 300 s, WS109/2 55 s
+[run_gates] 1/4 jobs done · running WS109/1 330 s, WS109/2 85 s
+[run_gates] 1/4 jobs done · running WS109/1 360 s, WS109/2 115 s
+[run_gates] 1/4 jobs done · running WS109/1 390 s, WS109/2 145 s
+[run_gates] 1/4 jobs done · running WS109/1 420 s, WS109/2 175 s
+[run_gates] 1/4 jobs done · running WS109/1 450 s, WS109/2 205 s
+[run_gates] 1/4 jobs done · running WS109/1 480 s, WS109/2 235 s
+[run_gates] 1/4 jobs done · running WS109/1 510 s, WS109/2 265 s
+[run_gates] 1/4 jobs done · running WS109/1 540 s, WS109/2 295 s
+[run_gates] 1/4 jobs done · running WS109/1 571 s, WS109/2 325 s
+[run_gates] 1/4 jobs done · running WS109/1 601 s, WS109/2 355 s
+[run_gates] 1/4 jobs done · running WS109/1 631 s, WS109/2 385 s
+[run_gates] 1/4 jobs done · running WS109/1 661 s, WS109/2 415 s
+[run_gates] 2/4 jobs done · running WS109/2 445 s, WS109/3 7 s
+[run_gates] 2/4 jobs done · running WS109/2 475 s, WS109/3 37 s
+[run_gates] 2/4 jobs done · running WS109/2 505 s, WS109/3 67 s
+[run_gates] 3/4 jobs done · running WS109/3 97 s
+[run_gates] 3/4 jobs done · running WS109/3 127 s
+[run_gates] 3/4 jobs done · running WS109/3 157 s
+[run_gates] 3/4 jobs done · running WS109/3 187 s
+[run_gates] 3/4 jobs done · running WS109/3 217 s
+[run_gates] 3/4 jobs done · running WS109/3 247 s
+[run_gates] 3/4 jobs done · running WS109/3 277 s
+[run_gates] 3/4 jobs done · running WS109/3 307 s
+=== WS109 ===
+--- shard 0/4 (245.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (102 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (40 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (103 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (683.7 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (150 s)
+  .. jodel:w4:expert: completed, 0 GA (266 s)
+  .. jodel:w4:student: completed, 0 GA (268 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":87}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (518.1 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (144 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (192 s)
+  .. jodel:tw_ski:student: completed, 0 GA (183 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":79}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (328.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (74 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (254 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+
+──────── summary ────────
+WS109     PASS   683.7 s  [4 shards]
+total            683.7 s
+wall            1012.0 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
