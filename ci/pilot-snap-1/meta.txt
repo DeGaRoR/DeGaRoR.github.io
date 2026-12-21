@@ -1,0 +1,10 @@
+job: pilot-snap-1 (* A0 Assist, for REDS: the missing-pilot fix)
+sha: 9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d (claude/pilot-snap; git rev-parse HEAD, checked against the job's ref)
+list: the job's one command, as jobs/pilot-snap-1.list (copied here as pilot-snap-1.txt), from flyDiy/
+NOTE: ARCH is not a gate id in run_gates.js at 9ee53b3aa (nor at fcc24a5eb); with it, --only makes run_gates exit 2 and run nothing ('run_gates: unknown gate id(s) in --only'), so it is taken out: ARCH = NO VERDICT (not a gate id, not run). The nearest id is ARCHETYPES, not asked for, not run.
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (software GPU, SwiftShader); of the 27 gates only JOINPARITY's file names the page rig (it ran here before and gave rows of its own)
+built: no build; tools/run_gates_long.js made by the driver before the gates line (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'), never committed
+start: 2026-12-21T05:11:00Z
+light lane closed for the whole job; nothing beside it
+red gates = a gate whose final verdict is FAIL (a NO VERDICT is neither PASS nor FAIL); they run once more on the base fcc24a5eba02551db751006e5fe9c8779f066276 (a0-cand3) at the end
+HEAD 9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d, checked (2026-12-21T05:11:00Z)

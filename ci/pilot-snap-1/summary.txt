@@ -1,0 +1,14 @@
+RUNNING pilot-snap-1: lines done 1 of 2; PASS 0 / FAIL 0 / NO VERDICT 1 so far (1 of them ARCH: not a gate id, not run)
+
+pilot-snap-1 — WORKER-4, for * A0 Assist (for REDS: the missing-pilot fix). Ref 9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d (claude/pilot-snap), built: no build. The job's one command, run from flyDiy/, with ARCH taken out of --only: ARCH is not a gate id in run_gates.js at 9ee53b3aa nor at fcc24a5eb (run_gates exits 2 and runs nothing on an unknown id); ARCH = NO VERDICT (not a gate id, not run); the nearest id, ARCHETYPES, was not asked for and not run. The red gates once more on the base fcc24a5eb (a0-cand3, built, HEAD checked) at the end.
+NOTE: ARCH is not a gate id in run_gates.js at 9ee53b3aa (nor at fcc24a5eb); with it, --only makes run_gates exit 2 and run nothing ('run_gates: unknown gate id(s) in --only'), so it is taken out: ARCH = NO VERDICT (not a gate id, not run). The nearest id is ARCHETYPES, not asked for, not run.
+HEAD 9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d, checked (2026-12-21T05:11:00Z)
+One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
+
+line 1 (exit 0): test "$(git rev-parse HEAD)" = "9ee53b3aa8bddad87de1ac013031af2b6c7e7b5d" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+  (HEAD check) HEAD checked
+
+line 2: not run yet: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CREWSEATS,CREWLOAD,CREWSYM,PILOTS,NODUMMY,SEATS,SAVE,DASH,PANEL,TANKMOUNT,WATERTANK,STARTER,SK
+lines done: 1 of 2; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+
+THE RED GATES ON THE BASE fcc24a5eb (base.log / base_alone.log; HEAD checked): for every red gate our rows, the base's rows, and our rows that are NOT word for word on the base:
