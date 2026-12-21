@@ -5,3 +5,4 @@ NOTE: git diff 0214ef252 5854483da touches only flyDiy/src/viewer/pavement.js, f
 node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
 start: 2026-12-21T17:39:41Z; alone, light lane closed
 cmd build_branch (flyDiy/ of 5854483da): node tools/build.js > build_branch.log 2>&1 (exit 0)
+cmd build_parent (flyDiy/ of 0214ef252): node tools/build.js > build_parent.log 2>&1 (exit 0)
