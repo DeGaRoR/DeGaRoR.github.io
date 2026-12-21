@@ -561,9 +561,12 @@ const POWERPLANTS = {
     engine: { name: 'Rotax 912 iS', mass: 63.6, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the one-basis ruling): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
+  // IM.E.101), the C90's basis on the same sheets - without starter and generator (the C90-8F, built with neither, is
+  // only 4 lb lighter) - + E-233's starter 16 lb and generator 10 lb (d) = 216 lb = 98.0 kg. Was 85 kg.
   o200_eprops: {
     price: 43000,   // PRICE-CAL: 24000 -> 43000 (rebuilt / new $40-47.5k)
-    engine: { name: 'Continental O-200-A', mass: 85, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
+    engine: { name: 'Continental O-200-A', mass: 98.0, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
     prop:   { name: 'E-Props Durandal carbone', D: 1.73, Tstatic: 1700, kV2: 0.177 },
   },
   // THE AMATEUR RADIALS (G157, the user: "More radial engines and inline for
@@ -698,9 +701,13 @@ const POWERPLANTS = {
     engine: { name: 'Lycoming O-540-B2C5', mass: 182, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
     prop:   { name: '2-blade alloy 2.13 m', D: 2.13, Tstatic: 3073, kV2: 0.2492 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; A0's ruling: every row on ONE basis, with starter and alternator): 428.97 lb =
+  // 194.6 kg 'weight without starter and alternator' (v, EASA TCDS IM.E.100) + 30 lb (d: Lycoming's manuals print the
+  // AEIO-360 and IO-540-K1A5 30-31 lb above their TCDS; Continental's E-233 lists a starter 16 lb + generator 10-16 lb)
+  // = 459 lb = 208.2 kg. Was 195 kg.
   io550_hartzell3: {
     price: 60900,   // PRICE-CAL: 42000 -> 60900 (the four-stroke median x1.45)
-    engine: { name: 'Continental IO-550-N', mass: 195, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Continental IO-550-N', mass: 208.2, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 1.98 m', D: 1.98, Tstatic: 3716, kV2: 0.2528 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026): 601 lb = 272.6 kg dry, A1A / A1B, including the starter, the alternator, the
