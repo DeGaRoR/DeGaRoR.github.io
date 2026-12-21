@@ -1,0 +1,13 @@
+job: a0-lights-1
+ref: 115870502b95124574995e8e60f797fb2ef64eb9
+sha: 115870502b95124574995e8e60f797fb2ef64eb9
+start: 2026-12-21T20:08:20Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/lights.sh
+HEAD 115870502b95124574995e8e60f797fb2ef64eb9, checked (20:08:20)
+out: claude/ci-results-a0-lights-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+base HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (21:00:17) -- WRONG COMMIT (stale variable); that run was stopped at 21:00:44, kept as base_run_stopped_9e1e85e75.log
+exit: 0
+end: 2026-12-21T21:02:03Z
+base HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (21:06:28) (redo in /workspace/wt-l1-base)

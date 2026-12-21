@@ -1,0 +1,370 @@
+FRAMECOST, every counter (key = plane view/counter): baseline -> now [flag], per run: run1 | run2 | cand7 | cand6
+cub stand/bytes.bufferSubData  19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down
+cub stand/bytes.texSubImage2D  124992 -> 72828 down | 124992 -> 72828 down | 124992 -> 69116 down | 124992 -> 69116 down
+cub stand/bytes.uniforms  414928 -> 332618 down | 414928 -> 332618 down | 414928 -> 331806 down | 414928 -> 331806 down
+cub stand/cb.onAfterRender  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cub stand/cb.onBeforeRender  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cub stand/draws.main  1034 -> 844 down | 1034 -> 844 down | 1034 -> 846 down | 1034 -> 846 down
+cub stand/draws.other  17 -> 17 | 17 -> 17 | 17 -> 17 | 17 -> 17
+cub stand/draws.total  1097 -> 907 down | 1097 -> 907 down | 1097 -> 886 down | 1097 -> 886 down
+cub stand/gl.bindTexture  745 -> 660 down | 745 -> 660 down | 745 -> 659 down | 745 -> 659 down
+cub stand/gl.bindVertexArray  1079 -> 892 down | 1079 -> 892 down | 1079 -> 871 down | 1079 -> 871 down
+cub stand/gl.bufferSubData  13 -> 13 | 13 -> 13 | 13 -> 13 | 13 -> 13
+cub stand/gl.calls  9033.5 -> 7553.5 down | 9033.5 -> 7553.5 down | 9033.5 -> 7434 down | 9033.5 -> 7434 down
+cub stand/gl.texSubImage2D  71 -> 48 down | 71 -> 48 down | 71 -> 47 down | 71 -> 47 down
+cub stand/gl.uniform1f  498 -> 421 down | 498 -> 421 down | 498 -> 419.5 down | 498 -> 419.5 down
+cub stand/gl.uniform1fv  24 -> 24 | 24 -> 24 | 24 -> 24 | 24 -> 24
+cub stand/gl.uniform1i  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cub stand/gl.uniform2f  130 -> 100 down | 130 -> 100 down | 130 -> 100 down | 130 -> 100 down
+cub stand/gl.uniform3f  128 -> 225.5 ALLOW | 128 -> 225.5 ALLOW | 128 -> 225.5 ALLOW | 128 -> 225.5 ALLOW
+cub stand/gl.uniform4f  193 -> 133 down | 193 -> 133 down | 193 -> 133 down | 193 -> 133 down
+cub stand/gl.uniform4fv  2268 -> 1732 down | 2268 -> 1732 down | 2268 -> 1732 down | 2268 -> 1732 down
+cub stand/gl.uniformMatrix3fv  140 -> 67 down | 140 -> 67 down | 140 -> 67 down | 140 -> 67 down
+cub stand/gl.uniformMatrix4fv  1222 -> 916.5 down | 1222 -> 916.5 down | 1222 -> 889 down | 1222 -> 889 down
+cub stand/gl.useProgram  169 -> 167 | 169 -> 167 | 169 -> 166.5 down | 169 -> 166.5 down
+cub stand/grow.texSubImage2D  1.04597e+08 -> 1.57489e+07 down | 1.04597e+08 -> 1.57489e+07 down | 1.04597e+08 -> 1.59404e+07 down | 1.04597e+08 -> 1.59404e+07 down
+cub stand/programs  96 -> 98 | 96 -> 98 | 96 -> 97.5 | 96 -> 97.5
+cub stand/three.frustumTests  1336 -> 1108 down | 1336 -> 1108 down | 1336 -> 1111 down | 1336 -> 1111 down
+cub stand/three.renders  18 -> 18 | 18 -> 18 | 18 -> 18 | 18 -> 18
+cub stand/three.updateMatrix  4277 -> 4009 down | 4277 -> 4009 down | 4277 -> 4010 down | 4277 -> 4010 down
+cub stand/three.updateMatrixWorld  10269.5 -> 10031 down | 10269.5 -> 10031 down | 10269.5 -> 10042.5 down | 10269.5 -> 10042.5 down
+cub stand/tris.main  2.2692e+07 -> 1.68292e+07 down | 2.2692e+07 -> 1.68292e+07 down | 2.2692e+07 -> 1.69627e+07 down | 2.2692e+07 -> 1.69627e+07 down
+cub stand/world.grHeight  2 -> 0 | 2 -> 0 | 2 -> 0 | 2 -> 0
+cub stand/world.terrainH  137.5 -> 135 down | 137.5 -> 135 down | 137.5 -> 135.5 | 137.5 -> 135.5
+cub taxi/bytes.bufferSubData  19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down
+cub taxi/bytes.texSubImage2D  129852 -> 87192 down | 129852 -> 87192 down | 129852 -> 87192 down | 129852 -> 87192 down
+cub taxi/bytes.uniforms  451352 -> 327652 down | 451352 -> 327652 down | 451352 -> 327652 down | 451352 -> 327652 down
+cub taxi/cb.onAfterRender  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cub taxi/cb.onBeforeRender  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cub taxi/draws.main  1135 -> 823 down | 1135 -> 823 down | 1135 -> 823 down | 1135 -> 823 down
+cub taxi/draws.other  16 -> 16 | 16 -> 16 | 16 -> 16 | 16 -> 16
+cub taxi/draws.total  1173 -> 861 down | 1173 -> 861 down | 1173 -> 861 down | 1173 -> 861 down
+cub taxi/gl.bindTexture  925 -> 597 down | 925 -> 597 down | 925 -> 597 down | 925 -> 597 down
+cub taxi/gl.bindVertexArray  1161 -> 851 down | 1161 -> 851 down | 1161 -> 851 down | 1161 -> 851 down
+cub taxi/gl.bufferSubData  13 -> 13 | 13 -> 13 | 13 -> 13 | 13 -> 13
+cub taxi/gl.calls  10255 -> 7001 down | 10255 -> 7001 down | 10255 -> 7001 down | 10255 -> 7001 down
+cub taxi/gl.texSubImage2D  87 -> 54 down | 87 -> 54 down | 87 -> 54 down | 87 -> 54 down
+cub taxi/gl.uniform1f  637 -> 386 down | 637 -> 386 down | 637 -> 386 down | 637 -> 386 down
+cub taxi/gl.uniform1fv  24 -> 24 | 24 -> 24 | 24 -> 24 | 24 -> 24
+cub taxi/gl.uniform1i  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cub taxi/gl.uniform2f  187 -> 96 down | 187 -> 96 down | 187 -> 96 down | 187 -> 96 down
+cub taxi/gl.uniform3f  138 -> 105 down | 138 -> 105 down | 138 -> 105 down | 138 -> 105 down
+cub taxi/gl.uniform4f  194 -> 133 down | 194 -> 133 down | 194 -> 133 down | 194 -> 133 down
+cub taxi/gl.uniform4fv  2386 -> 1714 down | 2386 -> 1714 down | 2386 -> 1714 down | 2386 -> 1714 down
+cub taxi/gl.uniformMatrix3fv  325 -> 48 down | 325 -> 48 down | 325 -> 48 down | 325 -> 48 down
+cub taxi/gl.uniformMatrix4fv  1377 -> 928 down | 1377 -> 928 down | 1377 -> 928 down | 1377 -> 928 down
+cub taxi/gl.useProgram  168.5 -> 144.5 down | 168.5 -> 144.5 down | 168.5 -> 144.5 down | 168.5 -> 144.5 down
+cub taxi/grow.texSubImage2D  9.4361e+07 -> 6.40048e+07 down | 9.4361e+07 -> 6.40048e+07 down | 9.4361e+07 -> 6.2568e+07 down | 9.4361e+07 -> 6.2568e+07 down
+cub taxi/programs  80.5 -> 77.5 down | 80.5 -> 77.5 down | 80.5 -> 77.5 down | 80.5 -> 77.5 down
+cub taxi/three.frustumTests  1376 -> 1094 down | 1376 -> 1094 down | 1376 -> 1094 down | 1376 -> 1094 down
+cub taxi/three.renders  17 -> 17 | 17 -> 17 | 17 -> 17 | 17 -> 17
+cub taxi/three.updateMatrix  4294 -> 4378 ALLOW | 4294 -> 4378 ALLOW | 4294 -> 4378 ALLOW | 4294 -> 4378 ALLOW
+cub taxi/three.updateMatrixWorld  10349.5 -> 10462.5 ALLOW | 10349.5 -> 10462.5 ALLOW | 10349.5 -> 10471.5 ALLOW | 10349.5 -> 10471.5 ALLOW
+cub taxi/tris.main  2.1913e+07 -> 1.52306e+07 down | 2.1913e+07 -> 1.52306e+07 down | 2.1913e+07 -> 1.52306e+07 down | 2.1913e+07 -> 1.52306e+07 down
+cub taxi/world.grHeight  0 -> 2 | 0 -> 2 | - | -
+cub taxi/world.terrainH  141.5 -> 138 down | 141.5 -> 138 down | 141.5 -> 138.5 down | 141.5 -> 138.5 down
+cub craftsh/draws  94 -> 94 | 94 -> 94 | 94 -> 94 | 94 -> 94
+cub craftsh/draws.fold  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cub craftsh/draws.own  90 -> 90 | 90 -> 90 | 90 -> 90 | 90 -> 90
+cub craftsh/pass.sunNear:0  47 -> 47 | 47 -> 47 | 47 -> 47 | 47 -> 47
+cub craftsh/pass.sunNear:1  47 -> 47 | 47 -> 47 | 47 -> 47 | 47 -> 47
+cub boot/garage:aircraft/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cub boot/garage:bake/gl.calls  1716 -> 1651 down | 1716 -> 1651 down | 1716 -> 1761 ALLOW | 1716 -> 1761 ALLOW
+cub boot/garage:bake/links  109 -> 103 down | 109 -> 103 down | 109 -> 113 ALLOW | 109 -> 113 ALLOW
+cub boot/garage:compile/gl.calls  38428 -> 37691 down | 38428 -> 37691 down | 38428 -> 38250 | 38428 -> 38250
+cub boot/garage:compile/links  85 -> 13 down | 85 -> 13 down | 85 -> 64 down | 85 -> 64 down
+cub boot/garage:craft/bytes.uniforms  199112 -> 191068 down | 199112 -> 191068 down | 199112 -> 191068 down | 199112 -> 191068 down
+cub boot/garage:craft/gl.calls  2603 -> 2532 down | 2603 -> 2532 down | 2603 -> 2554 down | 2603 -> 2554 down
+cub boot/garage:craft/links  2 -> 5 ALLOW | 2 -> 5 ALLOW | 2 -> 7 ALLOW | 2 -> 7 ALLOW
+cub boot/garage:craft/three.updateMatrixWorld  64151 -> 40647 down | 64151 -> 40647 down | 64151 -> 40647 down | 64151 -> 40647 down
+cub boot/garage:craft/world.terrainH  15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW
+cub boot/garage:editor/bytes.uniforms  32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW
+cub boot/garage:editor/gl.calls  2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW
+cub boot/garage:firstFrame/bytes.bufferData  1.29628e+07 -> 1.31355e+07 ALLOW | 1.29628e+07 -> 1.31355e+07 ALLOW | 1.29628e+07 -> 1.31355e+07 ALLOW | 1.29628e+07 -> 1.31355e+07 ALLOW
+cub boot/garage:firstFrame/bytes.uniforms  676536 -> 588720 down | 676536 -> 588720 down | - | -
+cub boot/garage:firstFrame/draws.total  4098 -> 1763 down | 4098 -> 1763 down | 4098 -> 4180 RED | 4098 -> 4180 RED
+cub boot/garage:firstFrame/gl.calls  41889 -> 29911 down | 41889 -> 29911 down | 41889 -> 42853 ALLOW | 41889 -> 42853 ALLOW
+cub boot/garage:firstFrame/three.frustumTests  4557 -> 4654 RED | 4557 -> 4654 RED | 4557 -> 4654 RED | 4557 -> 4654 RED
+cub boot/garage:firstFrame/world.grHeight  5 -> 0 down | 5 -> 0 down | 5 -> 0 down | 5 -> 0 down
+cub boot/garage:frames/bytes.bufferData  6.44518e+08 -> 4.9096e+08 down | 6.44518e+08 -> 4.9096e+08 down | 6.44518e+08 -> 4.9096e+08 down | 6.44518e+08 -> 4.9096e+08 down
+cub boot/garage:frames/draws.total  8981 -> 9073 ALLOW | 8981 -> 9073 ALLOW | 8981 -> 9073 ALLOW | 8981 -> 9073 ALLOW
+cub boot/garage:frames/gl.calls  136307 -> 131644 down | 136307 -> 131644 down | 136307 -> 131892 down | 136307 -> 131892 down
+cub boot/garage:frames/links  7 -> 7 | 7 -> 7 | 7 -> 7 | 7 -> 7
+cub boot/garage:frames/three.frustumTests  9224 -> 7546 down | 9224 -> 7546 down | 9224 -> 7546 down | 9224 -> 7546 down
+cub boot/garage:frames/three.updateMatrixWorld  220745 -> 135243 down | 220745 -> 135243 down | 220745 -> 135243 down | 220745 -> 135243 down
+cub boot/garage:frames/world.grHeight  44822 -> 23944 down | 44822 -> 23944 down | 44822 -> 23944 down | 44822 -> 23944 down
+cub boot/garage:frames/world.terrainH  104344 -> 18899 down | 104344 -> 18899 down | 104344 -> 18899 down | 104344 -> 18899 down
+cub boot/garage:garage/gl.calls  2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084
+cub boot/garage:garage/links  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cub boot/garage:images/gl.calls  54 -> 71 ALLOW | 54 -> 71 ALLOW | 54 -> 71 ALLOW | 54 -> 71 ALLOW
+cub boot/garage:images/three.updateMatrixWorld  262 -> 265 ALLOW | 262 -> 265 ALLOW | 262 -> 265 ALLOW | 262 -> 265 ALLOW
+cub boot/garage:images/world.terrainH  26 -> 21 down | 26 -> 21 down | 26 -> 21 down | 26 -> 21 down
+cub boot/garage:landing/bytes.bufferData  83912 -> 262144 RED | 83912 -> 262144 RED | 83912 -> 196608 RED | 83912 -> 196608 RED
+cub boot/garage:landing/bytes.uniforms  1.94979e+06 -> 2.06293e+06 RED | 1.94979e+06 -> 2.06293e+06 RED | 1.94979e+06 -> 2.0402e+06 RED | 1.94979e+06 -> 2.0402e+06 RED
+cub boot/garage:landing/draws.total  12304 -> 13328 RED | 12304 -> 13328 RED | 12304 -> 13189 RED | 12304 -> 13189 RED
+cub boot/garage:landing/gl.calls  61478 -> 69963 RED | 61478 -> 69963 RED | 61478 -> 68405 RED | 61478 -> 68405 RED
+cub boot/garage:landing/links  1 -> 0 | 1 -> 0 | 1 -> 0 | 1 -> 0
+cub boot/garage:landing/three.frustumTests  13681 -> 14730 RED | 13681 -> 14730 RED | 13681 -> 14602 RED | 13681 -> 14602 RED
+cub boot/garage:landing/world.grHeight  5 -> 1 down | 5 -> 1 down | 5 -> 1 down | 5 -> 1 down
+cub boot/garage:parked/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cub boot/garage:parking/bytes.bufferData  0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW
+cub boot/garage:parking/bytes.uniforms  0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW
+cub boot/garage:parking/draws.total  0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW
+cub boot/garage:parking/gl.calls  0 -> 4724 ALLOW | 0 -> 4724 ALLOW | 0 -> 4698 ALLOW | 0 -> 4698 ALLOW
+cub boot/garage:parking/links  0 -> 2 | 0 -> 2 | - | -
+cub boot/garage:parking/three.frustumTests  0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW
+cub boot/garage:parking/three.updateMatrixWorld  2846 -> 4580 ALLOW | 2846 -> 4580 ALLOW | 2846 -> 4580 ALLOW | 2846 -> 4580 ALLOW
+cub boot/garage:recheck/draws.total  1512 -> 1547 ALLOW | 1512 -> 1547 ALLOW | 1512 -> 1547 ALLOW | 1512 -> 1547 ALLOW
+cub boot/garage:recheck/gl.calls  6548 -> 6723 ALLOW | 6548 -> 6723 ALLOW | 6548 -> 6727 ALLOW | 6548 -> 6727 ALLOW
+cub boot/garage:recheck/three.updateMatrixWorld  17173 -> 17379 ALLOW | 17173 -> 17379 ALLOW | 17173 -> 17379 ALLOW | 17173 -> 17379 ALLOW
+cub boot/garage:restore/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cub boot/garage:restore/three.updateMatrixWorld  684 -> 703 ALLOW | 684 -> 703 ALLOW | 684 -> 703 ALLOW | 684 -> 703 ALLOW
+cub boot/garage:ring/bytes.uniforms  32240 -> 32600 ALLOW | 32240 -> 32600 ALLOW | 32240 -> 32600 ALLOW | 32240 -> 32600 ALLOW
+cub boot/garage:ring/gl.calls  1005 -> 1043 ALLOW | 1005 -> 1043 ALLOW | 1005 -> 1043 ALLOW | 1005 -> 1043 ALLOW
+cub boot/garage:ring/three.updateMatrixWorld  6646 -> 6740 ALLOW | 6646 -> 6740 ALLOW | 6646 -> 6730 ALLOW | 6646 -> 6730 ALLOW
+cub boot/garage:ring/world.grHeight  596577 -> 809612 ALLOW | 596577 -> 809612 ALLOW | 596577 -> 809612 ALLOW | 596577 -> 809612 ALLOW
+cub boot/garage:ring/world.terrainH  948144 -> 1.47708e+06 ALLOW | 948144 -> 1.47708e+06 ALLOW | 948144 -> 1.47708e+06 ALLOW | 948144 -> 1.47708e+06 ALLOW
+cub boot/garage:scripts/gl.calls  39 -> 39 | 39 -> 39 | 39 -> 39 | 39 -> 39
+cub boot/garage:scripts/world.grHeight  41574 -> 2712 down | 41574 -> 2712 down | 41574 -> 2712 down | 41574 -> 2712 down
+cub boot/garage:seed/gl.calls  0 -> 270 ALLOW | 0 -> 270 ALLOW | 0 -> 0 | 0 -> 0
+cub boot/garage:seed/links  0 -> 18 ALLOW | 0 -> 18 ALLOW | - | -
+cub boot/garage:seed/three.updateMatrixWorld  26753 -> 27935 ALLOW | 26753 -> 27935 ALLOW | 26753 -> 27310 ALLOW | 26753 -> 27310 ALLOW
+cub boot/garage:settle/bytes.bufferData  1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW
+cub boot/garage:settle/bytes.uniforms  555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW
+cub boot/garage:settle/draws.total  6385 -> 7534 ALLOW | 6385 -> 7534 ALLOW | 6385 -> 7533 ALLOW | 6385 -> 7533 ALLOW
+cub boot/garage:settle/gl.calls  40211 -> 55875 ALLOW | 40211 -> 55875 ALLOW | 40211 -> 55854 ALLOW | 40211 -> 55854 ALLOW
+cub boot/garage:settle/links  25 -> 25 | 25 -> 25 | 25 -> 25 | 25 -> 25
+cub boot/garage:settle/three.frustumTests  268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW
+cub boot/garage:settle/three.updateMatrixWorld  35814 -> 39553 ALLOW | 35814 -> 39553 ALLOW | 35814 -> 39545 ALLOW | 35814 -> 39545 ALLOW
+cub boot/garage:settle/world.grHeight  9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW
+cub boot/garage:settle/world.terrainH  8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW
+cub boot/garage:snapshot/gl.calls  992 -> 1068 ALLOW | 992 -> 1068 ALLOW | 992 -> 1080 ALLOW | 992 -> 1080 ALLOW
+cub boot/garage:snapshot/links  86 -> 94 ALLOW | 86 -> 94 ALLOW | 86 -> 94 ALLOW | 86 -> 94 ALLOW
+cub boot/garage:snapshot/three.updateMatrixWorld  67946 -> 3516 down | 67946 -> 3516 down | 67946 -> 3516 down | 67946 -> 3516 down
+cub boot/garage:spec/bytes.bufferData  5.40122e+07 -> 5.48219e+07 ALLOW | 5.40122e+07 -> 5.48219e+07 ALLOW | 5.40122e+07 -> 5.48219e+07 ALLOW | 5.40122e+07 -> 5.48219e+07 ALLOW
+cub boot/garage:spec/bytes.uniforms  572992 -> 566308 down | 572992 -> 566308 down | 572992 -> 566308 down | 572992 -> 566308 down
+cub boot/garage:spec/gl.calls  20602 -> 20485 | 20602 -> 20485 | 20602 -> 21464 ALLOW | 20602 -> 21464 ALLOW
+cub boot/garage:spec/links  141 -> 98 down | 141 -> 98 down | 141 -> 187 ALLOW | 141 -> 187 ALLOW
+cub boot/garage:spec/three.updateMatrixWorld  181334 -> 115147 down | 181334 -> 115147 down | 181334 -> 115147 down | 181334 -> 115147 down
+cub boot/garage:town/bytes.uniforms  32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW
+cub boot/garage:town/gl.calls  1982 -> 1921 down | 1982 -> 1921 down | 1982 -> 1921 down | 1982 -> 1921 down
+cub boot/garage:town/links  58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW
+cub boot/garage:town/three.updateMatrixWorld  6764 -> 7395 ALLOW | 6764 -> 7395 ALLOW | 6764 -> 7390 ALLOW | 6764 -> 7390 ALLOW
+cub boot/garage:town/world.grHeight  134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW
+cub boot/garage:town/world.terrainH  125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW
+cub boot/garage:treeBins/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cub boot/garage:trees/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cub boot/garage:upload/gl.calls  3744 -> 3775 | 3744 -> 3775 | 3744 -> 3775 | 3744 -> 3775
+cub boot/garage:world/bytes.bufferData  5.81917e+08 -> 4.13678e+08 down | 5.81917e+08 -> 4.13678e+08 down | 5.81917e+08 -> 4.13678e+08 down | 5.81917e+08 -> 4.13678e+08 down
+cub boot/garage:world/bytes.uniforms  2.06302e+06 -> 1.20562e+06 down | 2.06302e+06 -> 1.20562e+06 down | 2.06302e+06 -> 1.20562e+06 down | 2.06302e+06 -> 1.20562e+06 down
+cub boot/garage:world/draws.total  13392 -> 8686 down | 13392 -> 8686 down | 13392 -> 8686 down | 13392 -> 8686 down
+cub boot/garage:world/gl.calls  169866 -> 117697 down | 169866 -> 117697 down | 169866 -> 117637 down | 169866 -> 117637 down
+cub boot/garage:world/links  17 -> 21 ALLOW | 17 -> 21 ALLOW | 17 -> 18 | 17 -> 18
+cub boot/garage:world/three.frustumTests  12079 -> 7087 down | 12079 -> 7087 down | 12079 -> 7087 down | 12079 -> 7087 down
+cub boot/garage:world/three.updateMatrixWorld  106510 -> 98011 down | 106510 -> 98011 down | 106510 -> 98611 down | 106510 -> 98611 down
+cub boot/garage:world/world.grHeight  1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW
+cub boot/garage:world/world.terrainH  4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW
+cub boot/garage:worldCompile/bytes.uniforms  4224 -> 128 down | 4224 -> 128 down | 4224 -> 128 down | 4224 -> 128 down
+cub boot/garage:worldCompile/draws.total  48 -> 3 down | 48 -> 3 down | 48 -> 3 down | 48 -> 3 down
+cub boot/garage:worldCompile/gl.calls  279 -> 110 down | 279 -> 110 down | 279 -> 110 down | 279 -> 110 down
+cub boot/garage:worldCompile/links  4 -> 3 | 4 -> 3 | 4 -> 3 | 4 -> 3
+cub boot/garage:worldCompile/three.updateMatrixWorld  464 -> 265 down | 464 -> 265 down | 464 -> 265 down | 464 -> 265 down
+cub boot/garage:worldCompile/world.terrainH  27 -> 21 down | 27 -> 21 down | 27 -> 21 down | 27 -> 21 down
+cub boot/rollout:click/bytes.bufferData  147664 -> 7.27804e+06 ALLOW | 147664 -> 7.27804e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW
+cub boot/rollout:click/bytes.uniforms  3.4636e+08 -> 3.41912e+08 down | 3.4636e+08 -> 3.41912e+08 down | 3.4636e+08 -> 3.41926e+08 down | 3.4636e+08 -> 3.41926e+08 down
+cub boot/rollout:click/draws.total  950164 -> 976753 ALLOW | 950164 -> 976753 ALLOW | 950164 -> 976511 ALLOW | 950164 -> 976511 ALLOW
+cub boot/rollout:click/gl.calls  6.50267e+06 -> 6.61843e+06 ALLOW | 6.50267e+06 -> 6.61843e+06 ALLOW | 6.50267e+06 -> 6.62307e+06 ALLOW | 6.50267e+06 -> 6.62307e+06 ALLOW
+cub boot/rollout:click/links  3 -> 1 | 3 -> 1 | 3 -> 1 | 3 -> 1
+cub boot/rollout:click/three.frustumTests  253333 -> 272675 ALLOW | 253333 -> 272675 ALLOW | 253333 -> 272533 ALLOW | 253333 -> 272533 ALLOW
+cub boot/rollout:click/three.updateMatrixWorld  1.9163e+06 -> 1.98142e+06 ALLOW | 1.9163e+06 -> 1.98142e+06 ALLOW | 1.9163e+06 -> 1.97227e+06 ALLOW | 1.9163e+06 -> 1.97227e+06 ALLOW
+cub boot/rollout:click/world.grHeight  2625 -> 2248 down | 2625 -> 2248 down | 2625 -> 2247 down | 2625 -> 2247 down
+cub boot/rollout:click/world.terrainH  5743 -> 5487 down | 5743 -> 5487 down | 5743 -> 5486 down | 5743 -> 5486 down
+cub boot/rollout:landing/bytes.uniforms  11104 -> 0 down | 11104 -> 0 down | 11104 -> 6612 down | 11104 -> 6612 down
+cub boot/rollout:landing/draws.total  90 -> 0 down | 90 -> 0 down | 90 -> 48 down | 90 -> 48 down
+cub boot/rollout:landing/gl.calls  1162 -> 0 down | 1162 -> 0 down | 1162 -> 448 down | 1162 -> 448 down
+cub boot/rollout:landing/three.frustumTests  40 -> 0 down | 40 -> 0 down | 40 -> 0 down | 40 -> 0 down
+cub boot/rollout:landing/three.updateMatrixWorld  1844 -> 0 down | 1844 -> 0 down | 1844 -> 10689 ALLOW | 1844 -> 10689 ALLOW
+cub boot/rollout:landing/world.grHeight  132212 -> 0 down | 132212 -> 0 down | 132212 -> 20096 down | 132212 -> 20096 down
+cub boot/rollout:landing/world.terrainH  219757 -> 0 down | 219757 -> 0 down | 219757 -> 48738 down | 219757 -> 48738 down
+cub boot/rollout:restore/gl.calls  116 -> 0 down | 116 -> 0 down | 116 -> 116 | 116 -> 116
+cessna stand/bytes.bufferSubData  19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down
+cessna stand/bytes.texSubImage2D  131392 -> 84252 down | 131392 -> 84252 down | 131392 -> 84252 down | 131392 -> 84252 down
+cessna stand/bytes.uniforms  439396 -> 350416 down | 439396 -> 350416 down | 439396 -> 351730 down | 439396 -> 351730 down
+cessna stand/cb.onAfterRender  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cessna stand/cb.onBeforeRender  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cessna stand/draws.main  1065 -> 850 down | 1065 -> 850 down | 1065 -> 852 down | 1065 -> 852 down
+cessna stand/draws.other  17 -> 17 | 17 -> 17 | 17 -> 17 | 17 -> 17
+cessna stand/draws.total  1105 -> 890 down | 1105 -> 890 down | 1105 -> 892 down | 1105 -> 892 down
+cessna stand/gl.bindTexture  770 -> 664 down | 770 -> 664 down | 770 -> 664 down | 770 -> 664 down
+cessna stand/gl.bindVertexArray  1087 -> 875 down | 1087 -> 875 down | 1087 -> 877 down | 1087 -> 877 down
+cessna stand/gl.bufferSubData  13 -> 13 | 13 -> 13 | 13 -> 13 | 13 -> 13
+cessna stand/gl.calls  9449 -> 7605 down | 9449 -> 7605 down | 9449 -> 7695 down | 9449 -> 7695 down
+cessna stand/gl.texSubImage2D  72 -> 48 down | 72 -> 48 down | 72 -> 48 down | 72 -> 48 down
+cessna stand/gl.uniform1f  538 -> 461 down | 538 -> 461 down | 538 -> 459.5 down | 538 -> 459.5 down
+cessna stand/gl.uniform1fv  24 -> 24 | 24 -> 24 | 24 -> 24 | 24 -> 24
+cessna stand/gl.uniform1i  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cessna stand/gl.uniform2f  140 -> 110 down | 140 -> 110 down | 140 -> 110 down | 140 -> 110 down
+cessna stand/gl.uniform3f  133 -> 228.5 ALLOW | 133 -> 228.5 ALLOW | 133 -> 228.5 ALLOW | 133 -> 228.5 ALLOW
+cessna stand/gl.uniform4f  208 -> 149 down | 208 -> 149 down | 208 -> 149 down | 208 -> 149 down
+cessna stand/gl.uniform4fv  2414 -> 1860 down | 2414 -> 1860 down | 2414 -> 1860 down | 2414 -> 1860 down
+cessna stand/gl.uniformMatrix3fv  164 -> 77 down | 164 -> 77 down | 164 -> 77 down | 164 -> 77 down
+cessna stand/gl.uniformMatrix4fv  1254 -> 907 down | 1254 -> 907 down | 1254 -> 907 down | 1254 -> 907 down
+cessna stand/gl.useProgram  176.5 -> 171.5 down | 176.5 -> 171.5 down | 176.5 -> 171.5 down | 176.5 -> 171.5 down
+cessna stand/grow.texSubImage2D  1.05152e+08 -> 1.88822e+07 down | 1.05152e+08 -> 1.88822e+07 down | 1.05152e+08 -> 1.85958e+07 down | 1.05152e+08 -> 1.85958e+07 down
+cessna stand/programs  99.5 -> 98.5 | 99.5 -> 98.5 | 99.5 -> 98.5 | 99.5 -> 98.5
+cessna stand/three.frustumTests  1335 -> 1105 down | 1335 -> 1105 down | 1335 -> 1108 down | 1335 -> 1108 down
+cessna stand/three.renders  18 -> 18 | 18 -> 18 | 18 -> 18 | 18 -> 18
+cessna stand/three.updateMatrix  5653 -> 5384 down | 5653 -> 5384 down | 5653 -> 5386 down | 5653 -> 5386 down
+cessna stand/three.updateMatrixWorld  10851.5 -> 10605.5 down | 10851.5 -> 10605.5 down | 10851.5 -> 10617.5 down | 10851.5 -> 10617.5 down
+cessna stand/tris.main  2.28225e+07 -> 1.69188e+07 down | 2.28225e+07 -> 1.69188e+07 down | 2.28225e+07 -> 1.70518e+07 down | 2.28225e+07 -> 1.70518e+07 down
+cessna stand/world.terrainH  137.5 -> 135 down | 137.5 -> 135 down | 137.5 -> 135.5 | 137.5 -> 135.5
+cessna taxi/bytes.bufferSubData  19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down | 19072 -> 15296 down
+cessna taxi/bytes.texSubImage2D  136252 -> 93592 down | 136252 -> 93592 down | 136252 -> 93592 down | 136252 -> 93592 down
+cessna taxi/bytes.uniforms  475910 -> 347574 down | 475910 -> 347574 down | 475910 -> 347574 down | 475910 -> 347574 down
+cessna taxi/cb.onAfterRender  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cessna taxi/cb.onBeforeRender  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cessna taxi/draws.main  1164 -> 830 down | 1164 -> 830 down | 1164 -> 830 down | 1164 -> 830 down
+cessna taxi/draws.other  16 -> 16 | 16 -> 16 | 16 -> 16 | 16 -> 16
+cessna taxi/draws.total  1202 -> 868 down | 1202 -> 868 down | 1202 -> 868 down | 1202 -> 868 down
+cessna taxi/gl.bindTexture  942 -> 593 down | 942 -> 593 down | 942 -> 593 down | 942 -> 593 down
+cessna taxi/gl.bindVertexArray  1190 -> 858 down | 1190 -> 858 down | 1190 -> 858 down | 1190 -> 858 down
+cessna taxi/gl.bufferSubData  13 -> 13 | 13 -> 13 | 13 -> 13 | 13 -> 13
+cessna taxi/gl.calls  10661.5 -> 7298.5 down | 10661.5 -> 7298.5 down | 10661.5 -> 7298.5 down | 10661.5 -> 7298.5 down
+cessna taxi/gl.texSubImage2D  88 -> 55 down | 88 -> 55 down | 88 -> 55 down | 88 -> 55 down
+cessna taxi/gl.uniform1f  671 -> 420 down | 671 -> 420 down | 671 -> 420 down | 671 -> 420 down
+cessna taxi/gl.uniform1fv  24 -> 24 | 24 -> 24 | 24 -> 24 | 24 -> 24
+cessna taxi/gl.uniform1i  4 -> 4 | 4 -> 4 | 4 -> 4 | 4 -> 4
+cessna taxi/gl.uniform2f  197 -> 106 down | 197 -> 106 down | 197 -> 106 down | 197 -> 106 down
+cessna taxi/gl.uniform3f  140 -> 104 down | 140 -> 104 down | 140 -> 104 down | 140 -> 104 down
+cessna taxi/gl.uniform4f  209 -> 149 down | 209 -> 149 down | 209 -> 149 down | 209 -> 149 down
+cessna taxi/gl.uniform4fv  2528 -> 1838 down | 2528 -> 1838 down | 2528 -> 1838 down | 2528 -> 1838 down
+cessna taxi/gl.uniformMatrix3fv  352 -> 57 down | 352 -> 57 down | 352 -> 57 down | 352 -> 57 down
+cessna taxi/gl.uniformMatrix4fv  1441 -> 942 down | 1441 -> 942 down | 1441 -> 942 down | 1441 -> 942 down
+cessna taxi/gl.useProgram  175.5 -> 147.5 down | 175.5 -> 147.5 down | 175.5 -> 147.5 down | 175.5 -> 147.5 down
+cessna taxi/grow.texSubImage2D  9.49188e+07 -> 7.09552e+07 down | 9.49188e+07 -> 7.09552e+07 down | 9.49188e+07 -> 7.02898e+07 down | 9.49188e+07 -> 7.02898e+07 down
+cessna taxi/programs  84.5 -> 78.5 down | 84.5 -> 78.5 down | 84.5 -> 78.5 down | 84.5 -> 78.5 down
+cessna taxi/three.frustumTests  1382 -> 1096 down | 1382 -> 1096 down | 1382 -> 1096 down | 1382 -> 1096 down
+cessna taxi/three.renders  17 -> 17 | 17 -> 17 | 17 -> 17 | 17 -> 17
+cessna taxi/three.updateMatrix  5670 -> 5754 ALLOW | 5670 -> 5754 ALLOW | 5670 -> 5754 ALLOW | 5670 -> 5754 ALLOW
+cessna taxi/three.updateMatrixWorld  10930.5 -> 11041.5 ALLOW | 10930.5 -> 11041.5 ALLOW | 10930.5 -> 11050.5 ALLOW | 10930.5 -> 11050.5 ALLOW
+cessna taxi/tris.main  2.20408e+07 -> 1.53238e+07 down | 2.20408e+07 -> 1.53238e+07 down | 2.20408e+07 -> 1.53238e+07 down | 2.20408e+07 -> 1.53238e+07 down
+cessna taxi/world.terrainH  141.5 -> 138 down | 141.5 -> 138 down | 141.5 -> 138.5 down | 141.5 -> 138.5 down
+cessna craftsh/draws  90 -> 90 | 90 -> 90 | 90 -> 90 | 90 -> 90
+cessna craftsh/draws.fold  6 -> 6 | 6 -> 6 | 6 -> 6 | 6 -> 6
+cessna craftsh/draws.own  84 -> 84 | 84 -> 84 | 84 -> 84 | 84 -> 84
+cessna craftsh/pass.sunNear:0  45 -> 45 | 45 -> 45 | 45 -> 45 | 45 -> 45
+cessna craftsh/pass.sunNear:1  45 -> 45 | 45 -> 45 | 45 -> 45 | 45 -> 45
+cessna boot/garage:aircraft/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cessna boot/garage:bake/gl.calls  1793 -> 1673 down | 1793 -> 1673 down | 1793 -> 1794 | 1793 -> 1794
+cessna boot/garage:bake/links  116 -> 105 down | 116 -> 105 down | 116 -> 116 | 116 -> 116
+cessna boot/garage:compile/gl.calls  38588 -> 37767 down | 38588 -> 37767 down | 38588 -> 38337 | 38588 -> 38337
+cessna boot/garage:compile/links  92 -> 14 down | 92 -> 14 down | 92 -> 66 down | 92 -> 66 down
+cessna boot/garage:craft/bytes.uniforms  218232 -> 209196 down | 218232 -> 209196 down | 218232 -> 209196 down | 218232 -> 209196 down
+cessna boot/garage:craft/gl.calls  2816 -> 2740 down | 2816 -> 2740 down | 2816 -> 2762 down | 2816 -> 2762 down
+cessna boot/garage:craft/links  2 -> 5 ALLOW | 2 -> 5 ALLOW | 2 -> 7 ALLOW | 2 -> 7 ALLOW
+cessna boot/garage:craft/three.updateMatrixWorld  66034 -> 43586 down | 66034 -> 43586 down | 66034 -> 43586 down | 66034 -> 43586 down
+cessna boot/garage:craft/world.terrainH  15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW
+cessna boot/garage:editor/bytes.uniforms  32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW
+cessna boot/garage:editor/gl.calls  2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW
+cessna boot/garage:firstFrame/bytes.uniforms  729640 -> 618696 down | 729640 -> 618696 down | 729640 -> 721016 down | 729640 -> 721016 down
+cessna boot/garage:firstFrame/draws.total  4726 -> 1909 down | 4726 -> 1909 down | 4726 -> 4840 RED | 4726 -> 4840 RED
+cessna boot/garage:firstFrame/gl.calls  49052 -> 33594 down | 49052 -> 33594 down | 49052 -> 49751 ALLOW | 49052 -> 49751 ALLOW
+cessna boot/garage:firstFrame/three.frustumTests  5363 -> 5489 RED | 5363 -> 5489 RED | 5363 -> 5489 RED | 5363 -> 5489 RED
+cessna boot/garage:firstFrame/world.grHeight  5 -> 0 down | 5 -> 0 down | 5 -> 0 down | 5 -> 0 down
+cessna boot/garage:frames/bytes.bufferData  6.4725e+08 -> 4.93645e+08 down | 6.4725e+08 -> 4.93645e+08 down | 6.4725e+08 -> 4.93645e+08 down | 6.4725e+08 -> 4.93645e+08 down
+cessna boot/garage:frames/bytes.uniforms  2.87606e+06 -> 2.82881e+06 down | 2.87606e+06 -> 2.82881e+06 down | 2.87606e+06 -> 2.82873e+06 down | 2.87606e+06 -> 2.82873e+06 down
+cessna boot/garage:frames/gl.calls  140836 -> 135024 down | 140836 -> 135024 down | 140836 -> 135271 down | 140836 -> 135271 down
+cessna boot/garage:frames/links  7 -> 7 | 7 -> 7 | 7 -> 7 | 7 -> 7
+cessna boot/garage:frames/three.frustumTests  9224 -> 7546 down | 9224 -> 7546 down | 9224 -> 7546 down | 9224 -> 7546 down
+cessna boot/garage:frames/three.updateMatrixWorld  222899 -> 137323 down | 222899 -> 137323 down | 222899 -> 137323 down | 222899 -> 137323 down
+cessna boot/garage:frames/world.grHeight  44334 -> 25839 down | 44334 -> 25839 down | 44334 -> 25839 down | 44334 -> 25839 down
+cessna boot/garage:frames/world.terrainH  101079 -> 19495 down | 101079 -> 19495 down | 101079 -> 19495 down | 101079 -> 19495 down
+cessna boot/garage:garage/gl.calls  2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084
+cessna boot/garage:garage/links  2 -> 2 | 2 -> 2 | 2 -> 2 | 2 -> 2
+cessna boot/garage:images/gl.calls  44 -> 61 ALLOW | 44 -> 61 ALLOW | 44 -> 61 ALLOW | 44 -> 61 ALLOW
+cessna boot/garage:images/world.terrainH  26 -> 21 down | 26 -> 21 down | 26 -> 21 down | 26 -> 21 down
+cessna boot/garage:landing/bytes.bufferData  0 -> 262144 RED | 0 -> 262144 RED | 0 -> 196608 RED | 0 -> 196608 RED
+cessna boot/garage:landing/bytes.uniforms  2.09373e+06 -> 2.20346e+06 RED | 2.09373e+06 -> 2.20346e+06 RED | 2.09373e+06 -> 2.18044e+06 RED | 2.09373e+06 -> 2.18044e+06 RED
+cessna boot/garage:landing/draws.total  14178 -> 15308 RED | 14178 -> 15308 RED | 14178 -> 15169 RED | 14178 -> 15169 RED
+cessna boot/garage:landing/gl.calls  69641 -> 78743 RED | 69641 -> 78743 RED | 69641 -> 77141 RED | 69641 -> 77141 RED
+cessna boot/garage:landing/three.frustumTests  16089 -> 17235 RED | 16089 -> 17235 RED | 16089 -> 17107 RED | 16089 -> 17107 RED
+cessna boot/garage:landing/three.updateMatrixWorld  9804 -> 12050 ALLOW | 9804 -> 12050 ALLOW | 9804 -> 11293 ALLOW | 9804 -> 11293 ALLOW
+cessna boot/garage:landing/world.grHeight  5 -> 1 down | 5 -> 1 down | 5 -> 1 down | 5 -> 1 down
+cessna boot/garage:parked/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cessna boot/garage:parking/bytes.bufferData  0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW
+cessna boot/garage:parking/bytes.uniforms  0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW
+cessna boot/garage:parking/draws.total  0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW
+cessna boot/garage:parking/gl.calls  0 -> 4698 ALLOW | 0 -> 4698 ALLOW | 0 -> 4698 ALLOW | 0 -> 4698 ALLOW
+cessna boot/garage:parking/three.frustumTests  0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW
+cessna boot/garage:parking/three.updateMatrixWorld  2034 -> 3606 ALLOW | 2034 -> 3606 ALLOW | 2034 -> 3606 ALLOW | 2034 -> 3606 ALLOW
+cessna boot/garage:recheck/gl.calls  6838 -> 6869 | 6838 -> 6869 | 6838 -> 6873 | 6838 -> 6873
+cessna boot/garage:restore/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cessna boot/garage:restore/three.updateMatrixWorld  944 -> 962 RED | 944 -> 962 RED | 944 -> 962 RED | 944 -> 962 RED
+cessna boot/garage:ring/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cessna boot/garage:ring/world.grHeight  593865 -> 806897 ALLOW | 593865 -> 806897 ALLOW | 593865 -> 806897 ALLOW | 593865 -> 806897 ALLOW
+cessna boot/garage:ring/world.terrainH  945196 -> 1.47413e+06 ALLOW | 945196 -> 1.47413e+06 ALLOW | 945196 -> 1.47413e+06 ALLOW | 945196 -> 1.47413e+06 ALLOW
+cessna boot/garage:scripts/gl.calls  39 -> 39 | 39 -> 39 | 39 -> 39 | 39 -> 39
+cessna boot/garage:scripts/world.grHeight  41574 -> 2712 down | 41574 -> 2712 down | 41574 -> 2712 down | 41574 -> 2712 down
+cessna boot/garage:seed/gl.calls  0 -> 292 ALLOW | 0 -> 292 ALLOW | 0 -> 0 | 0 -> 0
+cessna boot/garage:seed/links  0 -> 20 ALLOW | 0 -> 20 ALLOW | - | -
+cessna boot/garage:seed/three.updateMatrixWorld  30937 -> 32402 ALLOW | 30937 -> 32402 ALLOW | 30937 -> 31598 ALLOW | 30937 -> 31598 ALLOW
+cessna boot/garage:settle/bytes.bufferData  1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW
+cessna boot/garage:settle/bytes.uniforms  555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW
+cessna boot/garage:settle/draws.total  6385 -> 7533 ALLOW | 6385 -> 7533 ALLOW | 6385 -> 7532 ALLOW | 6385 -> 7532 ALLOW
+cessna boot/garage:settle/gl.calls  40211 -> 55854 ALLOW | 40211 -> 55854 ALLOW | 40211 -> 55833 ALLOW | 40211 -> 55833 ALLOW
+cessna boot/garage:settle/links  25 -> 25 | 25 -> 25 | 25 -> 25 | 25 -> 25
+cessna boot/garage:settle/three.frustumTests  268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW
+cessna boot/garage:settle/three.updateMatrixWorld  37089 -> 40845 ALLOW | 37089 -> 40845 ALLOW | 37089 -> 40837 ALLOW | 37089 -> 40837 ALLOW
+cessna boot/garage:settle/world.grHeight  9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW
+cessna boot/garage:settle/world.terrainH  8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW
+cessna boot/garage:snapshot/gl.calls  981 -> 1051 ALLOW | 981 -> 1051 ALLOW | 981 -> 1069 ALLOW | 981 -> 1069 ALLOW
+cessna boot/garage:snapshot/links  85 -> 93 ALLOW | 85 -> 93 ALLOW | 85 -> 93 ALLOW | 85 -> 93 ALLOW
+cessna boot/garage:snapshot/three.updateMatrixWorld  89788 -> 4821 down | 89788 -> 4821 down | 89788 -> 4821 down | 89788 -> 4821 down
+cessna boot/garage:spec/bytes.uniforms  628164 -> 603588 down | 628164 -> 603588 down | 628164 -> 603588 down | 628164 -> 603588 down
+cessna boot/garage:spec/gl.calls  22822 -> 21930 down | 22822 -> 21930 down | 22822 -> 22931 | 22822 -> 22931
+cessna boot/garage:spec/links  156 -> 101 down | 156 -> 101 down | 156 -> 192 ALLOW | 156 -> 192 ALLOW
+cessna boot/garage:spec/three.updateMatrixWorld  201771 -> 130456 down | 201771 -> 130456 down | 201771 -> 130456 down | 201771 -> 130456 down
+cessna boot/garage:town/bytes.uniforms  32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW
+cessna boot/garage:town/gl.calls  1982 -> 1921 down | 1982 -> 1921 down | 1982 -> 1921 down | 1982 -> 1921 down
+cessna boot/garage:town/links  58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW
+cessna boot/garage:town/three.updateMatrixWorld  11320 -> 12035 ALLOW | 11320 -> 12035 ALLOW | 11320 -> 12030 ALLOW | 11320 -> 12030 ALLOW
+cessna boot/garage:town/world.grHeight  134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW
+cessna boot/garage:town/world.terrainH  125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW
+cessna boot/garage:treeBins/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cessna boot/garage:trees/gl.calls  0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0
+cessna boot/garage:upload/gl.calls  3745 -> 3776 | 3745 -> 3776 | 3745 -> 3776 | 3745 -> 3776
+cessna boot/garage:world/bytes.bufferData  5.81917e+08 -> 4.13678e+08 down | 5.81917e+08 -> 4.13678e+08 down | 5.81917e+08 -> 4.13678e+08 down | 5.81917e+08 -> 4.13678e+08 down
+cessna boot/garage:world/bytes.uniforms  2.06302e+06 -> 1.20562e+06 down | 2.06302e+06 -> 1.20562e+06 down | 2.06302e+06 -> 1.20562e+06 down | 2.06302e+06 -> 1.20562e+06 down
+cessna boot/garage:world/draws.total  13392 -> 8686 down | 13392 -> 8686 down | 13392 -> 8686 down | 13392 -> 8686 down
+cessna boot/garage:world/gl.calls  169866 -> 117719 down | 169866 -> 117719 down | 169866 -> 117637 down | 169866 -> 117637 down
+cessna boot/garage:world/links  17 -> 23 ALLOW | 17 -> 23 ALLOW | 17 -> 18 | 17 -> 18
+cessna boot/garage:world/three.frustumTests  12079 -> 7087 down | 12079 -> 7087 down | 12079 -> 7087 down | 12079 -> 7087 down
+cessna boot/garage:world/three.updateMatrixWorld  128523 -> 120141 down | 128523 -> 120141 down | 128523 -> 120920 down | 128523 -> 120920 down
+cessna boot/garage:world/world.grHeight  1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW
+cessna boot/garage:world/world.terrainH  4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW
+cessna boot/garage:worldCompile/bytes.uniforms  4224 -> 128 down | 4224 -> 128 down | 4224 -> 128 down | 4224 -> 128 down
+cessna boot/garage:worldCompile/draws.total  48 -> 3 down | 48 -> 3 down | 48 -> 3 down | 48 -> 3 down
+cessna boot/garage:worldCompile/gl.calls  268 -> 99 down | 268 -> 99 down | 268 -> 99 down | 268 -> 99 down
+cessna boot/garage:worldCompile/links  3 -> 2 | 3 -> 2 | 3 -> 2 | 3 -> 2
+cessna boot/garage:worldCompile/three.updateMatrixWorld  733 -> 534 down | 733 -> 534 down | 733 -> 534 down | 733 -> 534 down
+cessna boot/garage:worldCompile/world.terrainH  27 -> 21 down | 27 -> 21 down | 27 -> 21 down | 27 -> 21 down
+cessna boot/rollout:click/bytes.bufferData  147664 -> 7.42028e+06 ALLOW | 147664 -> 7.42028e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW
+cessna boot/rollout:click/bytes.uniforms  3.86615e+08 -> 3.77939e+08 down | 3.86615e+08 -> 3.77939e+08 down | 3.86615e+08 -> 3.77958e+08 down | 3.86615e+08 -> 3.77958e+08 down
+cessna boot/rollout:click/draws.total  1.07207e+06 -> 1.08654e+06 ALLOW | 1.07207e+06 -> 1.08654e+06 ALLOW | 1.07207e+06 -> 1.08631e+06 ALLOW | 1.07207e+06 -> 1.08631e+06 ALLOW
+cessna boot/rollout:click/gl.calls  7.32513e+06 -> 7.32743e+06 | 7.32513e+06 -> 7.32743e+06 | 7.32513e+06 -> 7.33272e+06 | 7.32513e+06 -> 7.33272e+06
+cessna boot/rollout:click/links  3 -> 1 | 3 -> 1 | 3 -> 1 | 3 -> 1
+cessna boot/rollout:click/three.frustumTests  258783 -> 278107 ALLOW | 258783 -> 278107 ALLOW | 258783 -> 277983 ALLOW | 258783 -> 277983 ALLOW
+cessna boot/rollout:click/three.updateMatrixWorld  2.52496e+06 -> 2.58987e+06 ALLOW | 2.52496e+06 -> 2.58987e+06 ALLOW | 2.52496e+06 -> 2.58059e+06 ALLOW | 2.52496e+06 -> 2.58059e+06 ALLOW
+cessna boot/rollout:click/world.grHeight  2643 -> 2312 down | 2643 -> 2312 down | 2643 -> 2312 down | 2643 -> 2312 down
+cessna boot/rollout:click/world.terrainH  5811 -> 5559 down | 5811 -> 5559 down | 5811 -> 5558 down | 5811 -> 5558 down
+cessna boot/rollout:landing/bytes.uniforms  11104 -> 0 down | 11104 -> 0 down | 11104 -> 6612 down | 11104 -> 6612 down
+cessna boot/rollout:landing/draws.total  90 -> 0 down | 90 -> 0 down | 90 -> 48 down | 90 -> 48 down
+cessna boot/rollout:landing/gl.calls  1162 -> 0 down | 1162 -> 0 down | 1162 -> 448 down | 1162 -> 448 down
+cessna boot/rollout:landing/three.frustumTests  40 -> 0 down | 40 -> 0 down | 40 -> 0 down | 40 -> 0 down
+cessna boot/rollout:landing/three.updateMatrixWorld  2425 -> 0 down | 2425 -> 0 down | 2425 -> 11396 ALLOW | 2425 -> 11396 ALLOW
+cessna boot/rollout:landing/world.grHeight  131944 -> 0 down | 131944 -> 0 down | 131944 -> 20123 down | 131944 -> 20123 down
+cessna boot/rollout:landing/world.terrainH  219600 -> 0 down | 219600 -> 0 down | 219600 -> 48738 down | 219600 -> 48738 down
+cessna boot/rollout:restore/gl.calls  116 -> 0 down | 116 -> 0 down | 116 -> 116 | 116 -> 116
+cub boot/garage:landing/three.updateMatrixWorld  - | - | 10104 -> 9565 down | 10104 -> 9565 down
+cub boot/rollout:landing/bytes.bufferData  - | - | 0 -> 630592 ALLOW | 0 -> 630592 ALLOW
+cessna boot/rollout:landing/bytes.bufferData  - | - | 0 -> 772836 ALLOW | 0 -> 772836 ALLOW

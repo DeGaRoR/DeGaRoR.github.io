@@ -1,0 +1,287 @@
+DONE a0-lights-1: PASS 12 / FAIL 5 / NO VERDICT 0 (17 runs: 16 gates + FRAMECOST's second); red: COMMITHYGIENE,FRAMECOST,GARAGETAPS,ROUNDTRIP; red rows same on base: 6, NOT on base: 23
+CORRECTION (21:13Z, WORKER-3): the first base run of GARAGETAPS went to the wrong commit (9e1e85e75, a stale variable) and was stopped after 26 s (kept: base_run_stopped_9e1e85e75.log). Redone on 28eb53644 in its own worktree, HEAD checked: GATE GARAGETAPS: PASS there. So GARAGETAPS (here a probe timeout on cub_2026-09-20_corrected) is NOT on base.
+a0-lights-1 (A0 Assist; LIGHT SLOTS for the second cut, the user's yes). ref = 115870502b95124574995e8e60f797fb2ef64eb9 (claude/a0-lights-c7 = cand7 28eb53644 + light-slots-3 a2d003dbc + LINKFRAME shards + HANDOVER + build a4110119b18e; built as committed, not built here, nothing committed). HEAD checked first (meta.txt), tools/run_gates_long.js made (run_gates.js with a 3 h timer, uncommitted, never committed); from flyDiy/: line 01 (--jobs=2, 16 gates), line 02 FRAMECOST alone (--jobs=1) as its second run, line 03 BASE (below). The base logs used: claude/ci-results-a0-cand7-3 run.log, a0-cand7-1 L02.log, a0-cand7-2 L1_CLOUDSOFT.log (all on cand7 28eb53644), a0-cand6-1 run.log (cand6 61b171d2d; used only where cand7 has none); a red gate with none of them ran once on 28eb53644 (base_run.log). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason, never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported. Red rows = rows with FAIL or ✗, and the red-row marks of SCENERYED (!), PILOTMATRIX (X cells) and INSTANT (DIFFER).
+
+##### L1 (HEAD check) (115870502): cd flyDiy && test "$(git rev-parse HEAD)" = "115870502b95124574995e8e60f797fb2ef64eb9" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; } (20:08:20)
+##### L1 (HEAD check) exit 0 (20:08:20)
+##### L2 (115870502): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMECOST,ROUNDTRIP,GARAGEBUGS,GARAGEVIEW,UISMOKE,BUILT,COMMITHYGIENE,SHEDSHADOW,LIGHT,HULLWARM,GARAGEFIRST,PROGRAMS,BOOT,CABINFAR,STAND,GARAGETAPS (20:08:20)
+##### L2 exit 1 (20:53:33)
+##### L3 (115870502): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST (20:54:07)
+##### L3 exit 1 (20:59:39)
+
+== one row per gate (own GATE line):
+  FRAMECOST        | FAIL (13)
+  ROUNDTRIP        | FAIL (1)
+  GARAGEBUGS       | PASS
+  GARAGEVIEW       | PASS
+  UISMOKE          | PASS
+  BUILT            | PASS
+  COMMITHYGIENE    | FAIL
+  SHEDSHADOW       | PASS
+  LIGHT            | PASS
+  HULLWARM         | PASS
+  GARAGEFIRST      | PASS
+  PROGRAMS         | PASS
+  BOOT             | PASS
+  CABINFAR         | PASS
+  STAND            | PASS
+  GARAGETAPS       | FAIL
+  FRAMECOST        | FAIL (13)
+
+== every FAIL row, word for word:
+--- FRAMECOST: FAIL (13)
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2062932
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 69963
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2203460
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 78743
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- ROUNDTRIP: FAIL (1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- COMMITHYGIENE: FAIL
+    FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+--- GARAGETAPS: FAIL
+    FAIL GARAGETAPS desktop: the garage booted and the probe ran  ([ 360.6 s] PROBE cub_2026-09-20_corrected threw timeout after 200000 ms | [ 480.7 s] FAIL cub_2026-09-20_corrected s: timeout after 120000 ms | PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","t":120.1,"fail":"timeout after 120000 ms"}],"cageRows":884,"cageSame":873,"box":[-6,-0.243,-6,6,2.512,6],"t":19.1}],"errors":[],"fails":[{"code":1,"why":"cub_2026-09-20_corrected s: timeout after 120000 ms"}],"t":{"boot":127.8,"all":602.6},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"desktop","room":"shed","preset":"laptop","soft":true,"bootSteps":12,"hardTimeout":false,"dialogs":[]})
+--- FRAMECOST: FAIL (13)
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2062932
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 69963
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2203460
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 78743
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+OOM kills since the container restart: 4
+  [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
+  [12373.641612] Memory cgroup out of memory: Killed process 7298 (node) total-vm:60643092kB, anon-rss:7439708kB, file-rss:33300kB, shmem-rss:0kB, UID:0 pgtables:79456kB oom_score_adj:0
+  [16604.967903] Memory cgroup out of memory: Killed process 13041 (chrome) total-vm:1539091852kB, anon-rss:4853580kB, file-rss:2244kB, shmem-rss:73048kB, UID:0 pgtables:26892kB oom_score_adj:300
+
+== each red row, word for word, marked same on base / NOT on base (leading spaces and a trailing '(N s)' time left out of the comparison; the base log named per gate):
+--- vs FRAMECOST (L2): here FAIL (13) | base FAIL (15), from a0-cand7-3 run (on 28eb53644)
+    same on base:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    NOT on base:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    NOT on base:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2062932
+    NOT on base:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    NOT on base:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 69963
+    NOT on base:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    same on base:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    NOT on base:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    NOT on base:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2203460
+    NOT on base:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    NOT on base:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 78743
+    NOT on base:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    same on base:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- vs ROUNDTRIP (L2): here FAIL (1) | base FAIL (5), from a0-cand6-1 run (on 61b171d2d)
+    NOT on base:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- vs COMMITHYGIENE (L2): here FAIL | base PASS, from a0-cand7-1 L02 (on 28eb53644)
+    NOT on base:   FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+--- vs GARAGETAPS (L2): here FAIL | base PASS, from base_run.log (run here on 28eb53644)
+    NOT on base:   FAIL GARAGETAPS desktop: the garage booted and the probe ran  ([ 360.6 s] PROBE cub_2026-09-20_corrected threw timeout after 200000 ms | [ 480.7 s] FAIL cub_2026-09-20_corrected s: timeout after 120000 ms | PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","t":120.1,"fail":"timeout after 120000 ms"}],"cageRows":884,"cageSame":873,"box":[-6,-0.243,-6,6,2.512,6],"t":19.1}],"errors":[],"fails":[{"code":1,"why":"cub_2026-09-20_corrected s: timeout after 120000 ms"}],"t":{"boot":127.8,"all":602.6},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"desktop","room":"shed","preset":"laptop","soft":true,"bootSteps":12,"hardTimeout":false,"dialogs":[]})
+--- vs FRAMECOST (L3): here FAIL (13) | base FAIL (15), from a0-cand7-3 run (on 28eb53644)
+    same on base:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    NOT on base:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    NOT on base:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2062932
+    NOT on base:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    NOT on base:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 69963
+    NOT on base:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    same on base:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    NOT on base:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    NOT on base:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2203460
+    NOT on base:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    NOT on base:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 78743
+    NOT on base:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    same on base:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+== FRAMECOST: run 1 (line 01) | run 2 (line 02, alone) | base (cand7 28eb53644, a0-cand7-3; cand6 61b171d2d, a0-cand6-1). Verdicts: run 1 FAIL (13) | run 2 FAIL (13) | cand7 FAIL (15) | cand6 FAIL (15)
+  -- FAIL rows, run 1:
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2062932
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 69963
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2203460
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 78743
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  -- FAIL rows, run 2:
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 262144
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2062932
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13328
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 69963
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14730
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 262144
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2203460
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15308
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 78743
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17235
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  -- FAIL rows, base cand7 28eb53644:
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  -- FAIL rows, base cand6 61b171d2d:
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  every counter that rose in run 1 or run 2 (baseline -> now, flag), with the base's figures: run1 | run2 | cand7 | cand6
+    cub boot/garage:landing/draws.total  12304 -> 13328 RED | 12304 -> 13328 RED | 12304 -> 13189 RED | 12304 -> 13189 RED
+    cessna boot/garage:landing/draws.total  14178 -> 15308 RED | 14178 -> 15308 RED | 14178 -> 15169 RED | 14178 -> 15169 RED
+    cub stand/gl.uniform3f  128 -> 225.5 ALLOW | 128 -> 225.5 ALLOW | 128 -> 225.5 ALLOW | 128 -> 225.5 ALLOW
+    cub stand/programs  96 -> 98 | 96 -> 98 | 96 -> 97.5 | 96 -> 97.5
+    cub taxi/three.updateMatrix  4294 -> 4378 ALLOW | 4294 -> 4378 ALLOW | 4294 -> 4378 ALLOW | 4294 -> 4378 ALLOW
+    cub taxi/three.updateMatrixWorld  10349.5 -> 10462.5 ALLOW | 10349.5 -> 10462.5 ALLOW | 10349.5 -> 10471.5 ALLOW | 10349.5 -> 10471.5 ALLOW
+    cub taxi/world.grHeight  0 -> 2 | 0 -> 2 | - | -
+    cub boot/garage:craft/links  2 -> 5 ALLOW | 2 -> 5 ALLOW | 2 -> 7 ALLOW | 2 -> 7 ALLOW
+    cub boot/garage:craft/world.terrainH  15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW
+    cub boot/garage:editor/bytes.uniforms  32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW
+    cub boot/garage:editor/gl.calls  2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW
+    cub boot/garage:firstFrame/bytes.bufferData  1.29628e+07 -> 1.31355e+07 ALLOW | 1.29628e+07 -> 1.31355e+07 ALLOW | 1.29628e+07 -> 1.31355e+07 ALLOW | 1.29628e+07 -> 1.31355e+07 ALLOW
+    cub boot/garage:firstFrame/three.frustumTests  4557 -> 4654 RED | 4557 -> 4654 RED | 4557 -> 4654 RED | 4557 -> 4654 RED
+    cub boot/garage:frames/draws.total  8981 -> 9073 ALLOW | 8981 -> 9073 ALLOW | 8981 -> 9073 ALLOW | 8981 -> 9073 ALLOW
+    cub boot/garage:garage/gl.calls  2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084
+    cub boot/garage:images/gl.calls  54 -> 71 ALLOW | 54 -> 71 ALLOW | 54 -> 71 ALLOW | 54 -> 71 ALLOW
+    cub boot/garage:images/three.updateMatrixWorld  262 -> 265 ALLOW | 262 -> 265 ALLOW | 262 -> 265 ALLOW | 262 -> 265 ALLOW
+    cub boot/garage:landing/bytes.bufferData  83912 -> 262144 RED | 83912 -> 262144 RED | 83912 -> 196608 RED | 83912 -> 196608 RED
+    cub boot/garage:landing/bytes.uniforms  1.94979e+06 -> 2.06293e+06 RED | 1.94979e+06 -> 2.06293e+06 RED | 1.94979e+06 -> 2.0402e+06 RED | 1.94979e+06 -> 2.0402e+06 RED
+    cub boot/garage:landing/gl.calls  61478 -> 69963 RED | 61478 -> 69963 RED | 61478 -> 68405 RED | 61478 -> 68405 RED
+    cub boot/garage:landing/three.frustumTests  13681 -> 14730 RED | 13681 -> 14730 RED | 13681 -> 14602 RED | 13681 -> 14602 RED
+    cub boot/garage:parking/bytes.bufferData  0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW
+    cub boot/garage:parking/bytes.uniforms  0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW
+    cub boot/garage:parking/draws.total  0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW
+    cub boot/garage:parking/gl.calls  0 -> 4724 ALLOW | 0 -> 4724 ALLOW | 0 -> 4698 ALLOW | 0 -> 4698 ALLOW
+    cub boot/garage:parking/links  0 -> 2 | 0 -> 2 | - | -
+    cub boot/garage:parking/three.frustumTests  0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW
+    cub boot/garage:parking/three.updateMatrixWorld  2846 -> 4580 ALLOW | 2846 -> 4580 ALLOW | 2846 -> 4580 ALLOW | 2846 -> 4580 ALLOW
+    cub boot/garage:recheck/draws.total  1512 -> 1547 ALLOW | 1512 -> 1547 ALLOW | 1512 -> 1547 ALLOW | 1512 -> 1547 ALLOW
+    cub boot/garage:recheck/gl.calls  6548 -> 6723 ALLOW | 6548 -> 6723 ALLOW | 6548 -> 6727 ALLOW | 6548 -> 6727 ALLOW
+    cub boot/garage:recheck/three.updateMatrixWorld  17173 -> 17379 ALLOW | 17173 -> 17379 ALLOW | 17173 -> 17379 ALLOW | 17173 -> 17379 ALLOW
+    cub boot/garage:restore/three.updateMatrixWorld  684 -> 703 ALLOW | 684 -> 703 ALLOW | 684 -> 703 ALLOW | 684 -> 703 ALLOW
+    cub boot/garage:ring/bytes.uniforms  32240 -> 32600 ALLOW | 32240 -> 32600 ALLOW | 32240 -> 32600 ALLOW | 32240 -> 32600 ALLOW
+    cub boot/garage:ring/gl.calls  1005 -> 1043 ALLOW | 1005 -> 1043 ALLOW | 1005 -> 1043 ALLOW | 1005 -> 1043 ALLOW
+    cub boot/garage:ring/three.updateMatrixWorld  6646 -> 6740 ALLOW | 6646 -> 6740 ALLOW | 6646 -> 6730 ALLOW | 6646 -> 6730 ALLOW
+    cub boot/garage:ring/world.grHeight  596577 -> 809612 ALLOW | 596577 -> 809612 ALLOW | 596577 -> 809612 ALLOW | 596577 -> 809612 ALLOW
+    cub boot/garage:ring/world.terrainH  948144 -> 1.47708e+06 ALLOW | 948144 -> 1.47708e+06 ALLOW | 948144 -> 1.47708e+06 ALLOW | 948144 -> 1.47708e+06 ALLOW
+    cub boot/garage:seed/gl.calls  0 -> 270 ALLOW | 0 -> 270 ALLOW | 0 -> 0 | 0 -> 0
+    cub boot/garage:seed/links  0 -> 18 ALLOW | 0 -> 18 ALLOW | - | -
+    cub boot/garage:seed/three.updateMatrixWorld  26753 -> 27935 ALLOW | 26753 -> 27935 ALLOW | 26753 -> 27310 ALLOW | 26753 -> 27310 ALLOW
+    cub boot/garage:settle/bytes.bufferData  1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW
+    cub boot/garage:settle/bytes.uniforms  555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW
+    cub boot/garage:settle/draws.total  6385 -> 7534 ALLOW | 6385 -> 7534 ALLOW | 6385 -> 7533 ALLOW | 6385 -> 7533 ALLOW
+    cub boot/garage:settle/gl.calls  40211 -> 55875 ALLOW | 40211 -> 55875 ALLOW | 40211 -> 55854 ALLOW | 40211 -> 55854 ALLOW
+    cub boot/garage:settle/three.frustumTests  268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW
+    cub boot/garage:settle/three.updateMatrixWorld  35814 -> 39553 ALLOW | 35814 -> 39553 ALLOW | 35814 -> 39545 ALLOW | 35814 -> 39545 ALLOW
+    cub boot/garage:settle/world.grHeight  9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW
+    cub boot/garage:settle/world.terrainH  8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW
+    cub boot/garage:snapshot/gl.calls  992 -> 1068 ALLOW | 992 -> 1068 ALLOW | 992 -> 1080 ALLOW | 992 -> 1080 ALLOW
+    cub boot/garage:snapshot/links  86 -> 94 ALLOW | 86 -> 94 ALLOW | 86 -> 94 ALLOW | 86 -> 94 ALLOW
+    cub boot/garage:spec/bytes.bufferData  5.40122e+07 -> 5.48219e+07 ALLOW | 5.40122e+07 -> 5.48219e+07 ALLOW | 5.40122e+07 -> 5.48219e+07 ALLOW | 5.40122e+07 -> 5.48219e+07 ALLOW
+    cub boot/garage:town/bytes.uniforms  32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW
+    cub boot/garage:town/links  58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW
+    cub boot/garage:town/three.updateMatrixWorld  6764 -> 7395 ALLOW | 6764 -> 7395 ALLOW | 6764 -> 7390 ALLOW | 6764 -> 7390 ALLOW
+    cub boot/garage:town/world.grHeight  134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW
+    cub boot/garage:town/world.terrainH  125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW
+    cub boot/garage:upload/gl.calls  3744 -> 3775 | 3744 -> 3775 | 3744 -> 3775 | 3744 -> 3775
+    cub boot/garage:world/links  17 -> 21 ALLOW | 17 -> 21 ALLOW | 17 -> 18 | 17 -> 18
+    cub boot/garage:world/world.grHeight  1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW
+    cub boot/garage:world/world.terrainH  4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW
+    cub boot/rollout:click/bytes.bufferData  147664 -> 7.27804e+06 ALLOW | 147664 -> 7.27804e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW
+    cub boot/rollout:click/draws.total  950164 -> 976753 ALLOW | 950164 -> 976753 ALLOW | 950164 -> 976511 ALLOW | 950164 -> 976511 ALLOW
+    cub boot/rollout:click/gl.calls  6.50267e+06 -> 6.61843e+06 ALLOW | 6.50267e+06 -> 6.61843e+06 ALLOW | 6.50267e+06 -> 6.62307e+06 ALLOW | 6.50267e+06 -> 6.62307e+06 ALLOW
+    cub boot/rollout:click/three.frustumTests  253333 -> 272675 ALLOW | 253333 -> 272675 ALLOW | 253333 -> 272533 ALLOW | 253333 -> 272533 ALLOW
+    cub boot/rollout:click/three.updateMatrixWorld  1.9163e+06 -> 1.98142e+06 ALLOW | 1.9163e+06 -> 1.98142e+06 ALLOW | 1.9163e+06 -> 1.97227e+06 ALLOW | 1.9163e+06 -> 1.97227e+06 ALLOW
+    cessna stand/gl.uniform3f  133 -> 228.5 ALLOW | 133 -> 228.5 ALLOW | 133 -> 228.5 ALLOW | 133 -> 228.5 ALLOW
+    cessna taxi/three.updateMatrix  5670 -> 5754 ALLOW | 5670 -> 5754 ALLOW | 5670 -> 5754 ALLOW | 5670 -> 5754 ALLOW
+    cessna taxi/three.updateMatrixWorld  10930.5 -> 11041.5 ALLOW | 10930.5 -> 11041.5 ALLOW | 10930.5 -> 11050.5 ALLOW | 10930.5 -> 11050.5 ALLOW
+    cessna boot/garage:craft/links  2 -> 5 ALLOW | 2 -> 5 ALLOW | 2 -> 7 ALLOW | 2 -> 7 ALLOW
+    cessna boot/garage:craft/world.terrainH  15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW | 15 -> 27 ALLOW
+    cessna boot/garage:editor/bytes.uniforms  32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW | 32304 -> 32664 ALLOW
+    cessna boot/garage:editor/gl.calls  2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW | 2483 -> 2521 ALLOW
+    cessna boot/garage:firstFrame/three.frustumTests  5363 -> 5489 RED | 5363 -> 5489 RED | 5363 -> 5489 RED | 5363 -> 5489 RED
+    cessna boot/garage:garage/gl.calls  2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084 | 2080 -> 2084
+    cessna boot/garage:images/gl.calls  44 -> 61 ALLOW | 44 -> 61 ALLOW | 44 -> 61 ALLOW | 44 -> 61 ALLOW
+    cessna boot/garage:landing/bytes.bufferData  0 -> 262144 RED | 0 -> 262144 RED | 0 -> 196608 RED | 0 -> 196608 RED
+    cessna boot/garage:landing/bytes.uniforms  2.09373e+06 -> 2.20346e+06 RED | 2.09373e+06 -> 2.20346e+06 RED | 2.09373e+06 -> 2.18044e+06 RED | 2.09373e+06 -> 2.18044e+06 RED
+    cessna boot/garage:landing/gl.calls  69641 -> 78743 RED | 69641 -> 78743 RED | 69641 -> 77141 RED | 69641 -> 77141 RED
+    cessna boot/garage:landing/three.frustumTests  16089 -> 17235 RED | 16089 -> 17235 RED | 16089 -> 17107 RED | 16089 -> 17107 RED
+    cessna boot/garage:landing/three.updateMatrixWorld  9804 -> 12050 ALLOW | 9804 -> 12050 ALLOW | 9804 -> 11293 ALLOW | 9804 -> 11293 ALLOW
+    cessna boot/garage:parking/bytes.bufferData  0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW | 0 -> 262144 ALLOW
+    cessna boot/garage:parking/bytes.uniforms  0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW | 0 -> 90628 ALLOW
+    cessna boot/garage:parking/draws.total  0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW | 0 -> 524 ALLOW
+    cessna boot/garage:parking/gl.calls  0 -> 4698 ALLOW | 0 -> 4698 ALLOW | 0 -> 4698 ALLOW | 0 -> 4698 ALLOW
+    cessna boot/garage:parking/three.frustumTests  0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW | 0 -> 512 ALLOW
+    cessna boot/garage:parking/three.updateMatrixWorld  2034 -> 3606 ALLOW | 2034 -> 3606 ALLOW | 2034 -> 3606 ALLOW | 2034 -> 3606 ALLOW
+    cessna boot/garage:recheck/gl.calls  6838 -> 6869 | 6838 -> 6869 | 6838 -> 6873 | 6838 -> 6873
+    cessna boot/garage:restore/three.updateMatrixWorld  944 -> 962 RED | 944 -> 962 RED | 944 -> 962 RED | 944 -> 962 RED
+    cessna boot/garage:ring/world.grHeight  593865 -> 806897 ALLOW | 593865 -> 806897 ALLOW | 593865 -> 806897 ALLOW | 593865 -> 806897 ALLOW
+    cessna boot/garage:ring/world.terrainH  945196 -> 1.47413e+06 ALLOW | 945196 -> 1.47413e+06 ALLOW | 945196 -> 1.47413e+06 ALLOW | 945196 -> 1.47413e+06 ALLOW
+    cessna boot/garage:seed/gl.calls  0 -> 292 ALLOW | 0 -> 292 ALLOW | 0 -> 0 | 0 -> 0
+    cessna boot/garage:seed/links  0 -> 20 ALLOW | 0 -> 20 ALLOW | - | -
+    cessna boot/garage:seed/three.updateMatrixWorld  30937 -> 32402 ALLOW | 30937 -> 32402 ALLOW | 30937 -> 31598 ALLOW | 30937 -> 31598 ALLOW
+    cessna boot/garage:settle/bytes.bufferData  1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW | 1.88967e+07 -> 2.71947e+07 ALLOW
+    cessna boot/garage:settle/bytes.uniforms  555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW | 555916 -> 850684 ALLOW
+    cessna boot/garage:settle/draws.total  6385 -> 7533 ALLOW | 6385 -> 7533 ALLOW | 6385 -> 7532 ALLOW | 6385 -> 7532 ALLOW
+    cessna boot/garage:settle/gl.calls  40211 -> 55854 ALLOW | 40211 -> 55854 ALLOW | 40211 -> 55833 ALLOW | 40211 -> 55833 ALLOW
+    cessna boot/garage:settle/three.frustumTests  268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW | 268 -> 308 ALLOW
+    cessna boot/garage:settle/three.updateMatrixWorld  37089 -> 40845 ALLOW | 37089 -> 40845 ALLOW | 37089 -> 40837 ALLOW | 37089 -> 40837 ALLOW
+    cessna boot/garage:settle/world.grHeight  9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW | 9.11748e+06 -> 1.15499e+07 ALLOW
+    cessna boot/garage:settle/world.terrainH  8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW | 8.19764e+06 -> 1.20909e+07 ALLOW
+    cessna boot/garage:snapshot/gl.calls  981 -> 1051 ALLOW | 981 -> 1051 ALLOW | 981 -> 1069 ALLOW | 981 -> 1069 ALLOW
+    cessna boot/garage:snapshot/links  85 -> 93 ALLOW | 85 -> 93 ALLOW | 85 -> 93 ALLOW | 85 -> 93 ALLOW
+    cessna boot/garage:town/bytes.uniforms  32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW | 32156 -> 32516 ALLOW
+    cessna boot/garage:town/links  58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW | 58 -> 61 ALLOW
+    cessna boot/garage:town/three.updateMatrixWorld  11320 -> 12035 ALLOW | 11320 -> 12035 ALLOW | 11320 -> 12030 ALLOW | 11320 -> 12030 ALLOW
+    cessna boot/garage:town/world.grHeight  134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW | 134696 -> 319856 ALLOW
+    cessna boot/garage:town/world.terrainH  125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW | 125613 -> 293612 ALLOW
+    cessna boot/garage:upload/gl.calls  3745 -> 3776 | 3745 -> 3776 | 3745 -> 3776 | 3745 -> 3776
+    cessna boot/garage:world/links  17 -> 23 ALLOW | 17 -> 23 ALLOW | 17 -> 18 | 17 -> 18
+    cessna boot/garage:world/world.grHeight  1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW | 1.33667e+07 -> 2.01665e+07 ALLOW
+    cessna boot/garage:world/world.terrainH  4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW | 4.73675e+06 -> 9.12363e+06 ALLOW
+    cessna boot/rollout:click/bytes.bufferData  147664 -> 7.42028e+06 ALLOW | 147664 -> 7.42028e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW | 147664 -> 6.71298e+06 ALLOW
+    cessna boot/rollout:click/draws.total  1.07207e+06 -> 1.08654e+06 ALLOW | 1.07207e+06 -> 1.08654e+06 ALLOW | 1.07207e+06 -> 1.08631e+06 ALLOW | 1.07207e+06 -> 1.08631e+06 ALLOW
+    cessna boot/rollout:click/gl.calls  7.32513e+06 -> 7.32743e+06 | 7.32513e+06 -> 7.32743e+06 | 7.32513e+06 -> 7.33272e+06 | 7.32513e+06 -> 7.33272e+06
+    cessna boot/rollout:click/three.frustumTests  258783 -> 278107 ALLOW | 258783 -> 278107 ALLOW | 258783 -> 277983 ALLOW | 258783 -> 277983 ALLOW
+    cessna boot/rollout:click/three.updateMatrixWorld  2.52496e+06 -> 2.58987e+06 ALLOW | 2.52496e+06 -> 2.58987e+06 ALLOW | 2.52496e+06 -> 2.58059e+06 ALLOW | 2.52496e+06 -> 2.58059e+06 ALLOW
+  (every counter of every run: framecost_counters.log)
