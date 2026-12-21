@@ -1,4 +1,4 @@
-a0-planeload-1: the run in (20:31:43); base rows next
+DONE a0-planeload-1  PASS 9 / FAIL 4 / NO VERDICT 0
 a0-planeload-1 (A0 Assist; planeload for the second cut): ref 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1, built, --no-build); line 01: run_gates_long.js --no-build --jobs=2 --verbose --only=13 gates, from flyDiy/
 verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1
 
