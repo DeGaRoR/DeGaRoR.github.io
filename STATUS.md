@@ -1,5 +1,5 @@
-2026-12-21T22:09:05Z
-RUNNING: engrows-2-ab since 22:09Z (builds, then 7 batches a side, A and B alternating)
+2026-12-21T22:09:12Z
+RUNNING: engrows-2-ab since 22:08:06Z (built both; batch 1 of 7, line A)
 QUEUE PLACES: 1 engrows-2-ab (A 1fbaa44f4 vs B master 28eb53644: 107 card gates; FLOATDUP and PHONETAP skipped as browser gates; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
