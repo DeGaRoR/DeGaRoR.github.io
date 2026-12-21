@@ -34,3 +34,4 @@ LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
 LINE 05 round 4 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 05 round 4 base DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 05 exit 0, 349 s | round 4 (base) done
+=== CMD exit=0 2026-12-21T03:13:27Z

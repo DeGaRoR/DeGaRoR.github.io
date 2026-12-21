@@ -1,22 +1,28 @@
-a0-timerows-1 (A0 Assist): WINCH, BENCHTIME, DMGLOOK one at a time --jobs=1, nothing beside them; ours 9e1e85e75 (claude/a0-prep-next1) and base 6167a7873 (master), both built as committed (no build); rounds ours, base, ours, base; in progress.
+DONE a0-timerows-1: PASS 7 / FAIL 5 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
 
+a0-timerows-1 (A0 Assist): WINCH, BENCHTIME, DMGLOOK, one gate at a time with --jobs=1 and nothing else on the machine; ours 9e1e85e75 (claude/a0-prep-next1) and base 6167a7873 (master), both built as committed, no build; rounds ours, base, ours, base, HEAD checked before each round (meta.txt). Ours runs in a clean worktree detached at 9e1e85e75 (never committed in), the base in one detached at 6167a7873. A first start at 02:46Z was stopped by the runner after its round-1 HEAD check failed on the runner's own result commit (the job worktree had moved one ci/ commit past the ref; nothing of ours measured, round 2 cut short); this is the clean restart (the first start's partial push stays in the branch history). run_gates_long.js = the uncommitted 3 h copy of each side's run_gates.js (never committed). Per round: the GATE line, every FAIL row word for word, and the time rows: WINCH PERF the glider's frame, BENCHTIME the wing loading computed (every plane), DMGLOOK every c. the plan row with its worst plan in ms.
+HEADCHECK git rev-parse HEAD = 9e1e85e75e8f72c11dd86366d66e185f70fd410f = the job's ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f
 LINE 01/5 start 02:48:15: the 3 h copies run_gates_long.js (uncommitted) on a clean ours worktree /workspace/wt-job-a0timerows-ours (detached at the ref, never committed in, so its HEAD stays exactly the ref; the job worktree only holds ci/) and on the base worktree /workspace/wt-job-a0timerows-base
 LINE 01 exit 0
+round 1 (ours): HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f = the ref 9e1e85e75, checked 2026-12-21T02:48:44Z
 LINE 02/5 start 02:48:44: round 1, ours 9e1e85e75, from flyDiy/, one gate at a time --jobs=1
 LINE 02 round 1 ours WINCH exit 1 | GATE WINCH: FAIL
 LINE 02 round 1 ours BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 02 round 1 ours DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 02 exit 0, 395 s | round 1 (ours) done
+round 2 (base): HEAD 6167a787396a760ac732577eb109f9374f5ebe45 = the ref 6167a7873, checked 2026-12-21T02:55:21Z
 LINE 03/5 start 02:55:21: round 2, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
 LINE 03 round 2 base WINCH exit 0 | GATE WINCH: PASS
 LINE 03 round 2 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 03 round 2 base DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 03 exit 0, 375 s | round 2 (base) done
+round 3 (ours): HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f = the ref 9e1e85e75, checked 2026-12-21T03:01:39Z
 LINE 04/5 start 03:01:39: round 3, ours 9e1e85e75, from flyDiy/, one gate at a time --jobs=1
 LINE 04 round 3 ours WINCH exit 0 | GATE WINCH: PASS
 LINE 04 round 3 ours BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 04 round 3 ours DMGLOOK exit 1 | GATE DMGLOOK: FAIL
 LINE 04 exit 0, 347 s | round 3 (ours) done
+round 4 (base): HEAD 6167a787396a760ac732577eb109f9374f5ebe45 = the ref 6167a7873, checked 2026-12-21T03:07:29Z
 LINE 05/5 start 03:07:29: round 4, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
 LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
 LINE 05 round 4 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
@@ -122,4 +128,4 @@ LINE 05 exit 0, 349 s | round 4 (base) done
       PASSED     PASS metal trunk-2.5 (9 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.23 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}   [worst plan 0.23 ms]
       PASSED     PASS metal noseover (10 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.19 ms over 2 events (measure 0.3 ms once); stations {"whole":9,"unparted":0,"station":2}   [worst plan 0.19 ms]
 
-SO FAR: PASS 7 / FAIL 5 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
+DONE a0-timerows-1: PASS 7 / FAIL 5 / NO VERDICT 0 (12 runs: 3 gates x 4 rounds)
