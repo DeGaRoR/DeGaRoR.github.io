@@ -1,7 +1,7 @@
 job: points36-2
 sha: 7e0f68e34be62f60cdba95b0945423dae62e2cf6 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 
 [s0_build]
 start 2026-12-21T03:38:44Z
@@ -22,6 +22,11 @@ end 2026-12-21T03:53:49Z rc=0
 start 2026-12-21T03:53:51Z
 cmd: cd flyDiy && echo "== PAVMEM_Q=pav36=1 node --max-old-space-size=8192 tools/_pavmem.js retro" && env PAVMEM_Q=pav36=1 node --max-old-space-size=8192 tools/_pavmem.js retro; echo "pavmem exit $?"
 end 2026-12-21T03:56:25Z rc=0
+
+[s2_pavmem3]
+start 2026-12-21T03:56:27Z
+cmd: cd flyDiy && echo "==  node --max-old-space-size=8192 tools/_pavmem.js gamer" && env  node --max-old-space-size=8192 tools/_pavmem.js gamer; echo "pavmem exit $?"
+end 2026-12-21T03:59:35Z rc=0
 
 [build]
 build: build 273b3d7ad837 (start 2026-12-21T03:38:44Z, end 2026-12-21T03:38:46Z rc=0); not committed.

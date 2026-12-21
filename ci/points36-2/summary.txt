@@ -1,4 +1,4 @@
-job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -36,12 +36,20 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== s2_pavmem3: cd flyDiy && echo "==  node --max-old-space-size=8192 tools/_pavmem.js gamer" && env  node --max-old-space-size=8192 tools/_pavmem.js gamer; echo "pavmem exit $?" | start 2026-12-21T03:56:27Z | end 2026-12-21T03:59:35Z rc=0
+the gates' own lines:
+      NONE
+
 == memory count 1:  node --max-old-space-size=8192 tools/_pavmem.js retro -- the EDGE line(s), word for word:
    EDGE {"tris":3992998,"past":1756,"bad":6,"span":6.686626434326172,"deepest":88.22559356689453,"where":{"strip pavement:HOME":6}} (read on the 56-byte points: with pav36=1 the depth is already cut)
    pavmem exit 0
 
 == memory count 2: PAVMEM_Q=pav36=1 node --max-old-space-size=8192 tools/_pavmem.js retro -- the EDGE line(s), word for word:
    EDGE {"tris":3992998,"past":1756,"bad":6,"span":6.687999999999995,"deepest":65.534,"where":{"strip pavement:HOME":6}} (read on the 56-byte points: with pav36=1 the depth is already cut)
+   pavmem exit 0
+
+== memory count 3:  node --max-old-space-size=8192 tools/_pavmem.js gamer -- the EDGE line(s), word for word:
+   EDGE {"tris":6345916,"past":1756,"bad":6,"span":6.686626434326172,"deepest":88.22559356689453,"where":{"strip pavement:HOME":6}} (read on the 56-byte points: with pav36=1 the depth is already cut)
    pavmem exit 0
 
 ==== s0_build ====
@@ -81,5 +89,8 @@ GATE MICRO: FAIL
 (no gate sections: probe output, see the log)
 
 ==== s2_pavmem2 ====
+(no gate sections: probe output, see the log)
+
+==== s2_pavmem3 ====
 (no gate sections: probe output, see the log)
 
