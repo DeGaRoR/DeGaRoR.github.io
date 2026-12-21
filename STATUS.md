@@ -1,5 +1,5 @@
-2026-12-21T19:41:19Z
-RUNNING: a0-lights-2 since 19:40:Z (LINKFRAME whole, 6 shards each alone)
+2026-12-21T19:41:26Z
+RUNNING: a0-lights-2 since 19:40:50Z (LINKFRAME whole, 6 shards each alone)
 QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole, run_gates_long j1; running) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5; resumes after a0-lights-2)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
