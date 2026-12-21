@@ -29,7 +29,7 @@
 
   function make(o) {
     const THREE = o.THREE || W.THREE;
-    if (!THREE) return null;
+    if (!THREE || !THREE.Frustum || !THREE.Matrix4 || !THREE.Vector3) return null;   // (the smoke test's stub THREE: no crew log)
     const S = { n: 0, on: false, uuid: null, mode: null, bodies: [], sig: '', tLast: 0, f: 0, fCock: 0, cam: null };
     const frustum = new THREE.Frustum(), PS = new THREE.Matrix4(), v = new THREE.Vector3(), v2 = new THREE.Vector3();
     // the main pass's draw: the stamp of the frame it drew in (the shared handler: `this` is the mesh)
