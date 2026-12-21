@@ -59,12 +59,19 @@ DMGSCUFF PASS
 DMGSKIN PASS
 DMGUPLOAD PASS
 DMGWRECK PASS
-ECON PENDING (not run yet)
-ENGCONFIG PENDING (not run yet)
-ENGINEDIALS PENDING (not run yet)
-ENGUNITS PENDING (not run yet)
-FIN PENDING (not run yet)
-FLEET PENDING (not run yet)
+ECON PASS
+ENGCONFIG FAIL (GATE ENGCONFIG: FAIL)
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+ENGINEDIALS PASS
+ENGUNITS PASS
+FIN PASS
+FLEET PASS
 FLEX PENDING (not run yet)
 FREIGHT PENDING (not run yet)
 GEOPARITY PENDING (not run yet)
