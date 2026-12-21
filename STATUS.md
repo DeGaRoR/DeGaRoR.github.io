@@ -1,6 +1,6 @@
-2026-12-21T22:09:12Z
-RUNNING: engrows-2-ab since 22:08:06Z (built both; batch 1 of 7, line A)
-QUEUE PLACES: 1 engrows-2-ab (A 1fbaa44f4 vs B master 28eb53644: 107 card gates; FLOATDUP and PHONETAP skipped as browser gates; running)
+2026-12-21T22:29:23Z
+RUNNING: engrows-2-ab since 22:08:06Z (batch 1 of 7, line A; held after it for width-c7-2)
+QUEUE PLACES: 1 width-c7-2 FAST TRACK (A f621667b1 committed build vs B master 28eb53644, 15 gates; starts when engrows-2-ab's running batch ends) / 2 engrows-2-ab (A 1fbaa44f4 vs B master 28eb53644: 107 card gates; resumes after width-c7-2)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
