@@ -4,6 +4,8 @@ HEADCHECK git rev-parse HEAD = 3dcfd4d58fa5de377cccb0aa6c3cc3c1b923db60 = the jo
 === build exit=0
 LINE 01/2 start 19:31:21, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js laptop
 LINE 01 exit 0, 224 s | 40 COST lines, 1 STRIDEMAX
+LINE 02/2 start 19:35:08, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js gamer
+LINE 02 exit 0, 218 s | 40 COST lines, 1 STRIDEMAX
 
 CPU (lscpu Model name): Intel(R) Xeon(R) Processor @ 2.30GHz; nproc 4
 
@@ -25,4 +27,18 @@ the 5 COST lines with the biggest worst one-point stride:
   COST near -1,0 base: reads 485, total 460.9 ms, worst one-point stride 0.02 ms (72,128), sustained (4+ points) c 50th 0.0018 / 99th 0.1820 / worst 5.4176 ms a point (over 64)
 
 ## gamer (L02.log, the output whole)
-  not run
+SPIKES (one point, worst 6): 0.05 ms near 0,0 base at 60,76 | 0.04 ms near 0,-1 base at 70,92 | 0.02 ms near -2,-1 base at 40,146 | 0.00 ms near -1,0 fill at 142,0
+SUSTAINED c (ms a point, strides of 4+ points, 16816): 50th 0.0021, 90th 0.0060, 99th 0.0557, worst 3.2297
+STRIDEMAX (gamer, this CPU, strideMs 0.75): floor((2 - 0.75) / worst) = 0; by the 99th: 22
+the 5 COST lines with the biggest sustained worst (of 40):
+  COST near 0,0 base: reads 518, total 255.9 ms, worst one-point stride 0.05 ms (60,76), sustained (4+ points) c 50th 0.0023 / 99th 0.5279 / worst 3.2297 ms a point (over 10)
+  COST near 0,-1 base: reads 524, total 311.0 ms, worst one-point stride 0.04 ms (70,92), sustained (4+ points) c 50th 0.0029 / 99th 0.4610 / worst 0.9847 ms a point (over 12)
+  COST near -1,0 fill: reads 467, total 205.6 ms, worst one-point stride 0.00 ms (142,0), sustained (4+ points) c 50th 0.0049 / 99th 0.0940 / worst 0.5764 ms a point (over 10)
+  COST near -2,-1 base: reads 493, total 132.8 ms, worst one-point stride 0.02 ms (40,146), sustained (4+ points) c 50th 0.0018 / 99th 0.1866 / worst 0.4369 ms a point (over 24)
+  COST near -1,0 base: reads 520, total 189.0 ms, worst one-point stride 0.00 ms (), sustained (4+ points) c 50th 0.0017 / 99th 0.2074 / worst 0.3014 ms a point (over 41)
+the 5 COST lines with the biggest worst one-point stride:
+  COST near 0,0 base: reads 518, total 255.9 ms, worst one-point stride 0.05 ms (60,76), sustained (4+ points) c 50th 0.0023 / 99th 0.5279 / worst 3.2297 ms a point (over 10)
+  COST near 0,-1 base: reads 524, total 311.0 ms, worst one-point stride 0.04 ms (70,92), sustained (4+ points) c 50th 0.0029 / 99th 0.4610 / worst 0.9847 ms a point (over 12)
+  COST near -2,-1 base: reads 493, total 132.8 ms, worst one-point stride 0.02 ms (40,146), sustained (4+ points) c 50th 0.0018 / 99th 0.1866 / worst 0.4369 ms a point (over 24)
+  COST near -3,-1 base: reads 481, total 99.8 ms, worst one-point stride 0.00 ms (), sustained (4+ points) c 50th 0.0014 / 99th 0.0802 / worst 0.1244 ms a point (over 64)
+  COST near -3,-1 fill: reads 452, total 111.6 ms, worst one-point stride 0.00 ms (), sustained (4+ points) c 50th 0.0035 / 99th 0.0488 / worst 0.0891 ms a point (over 64)
