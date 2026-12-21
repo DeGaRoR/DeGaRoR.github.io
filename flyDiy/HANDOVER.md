@@ -322809,3 +322809,21 @@ Hotfixes 204 to 207 above never went live on their own. They go live with this o
 - Counted in node (3a90d3e17, before ROCK-GRID): draws a frame 2 to 6 % down, GL calls 8 to 10 % down; the tree rungs' shadow draws up (36 to 52 standing, 64 to 96 taxiing, the Cub). Once at the roll-out's landing step, more matrix updates and 2.1 MB of texture (WS-401).
 - GATES COVERGROW and COVERBLOCKS 7: the user's grass is no longer thinned by distance, so at 25 m/s its planting hardly runs late (71 or 436 plants as the machine pleased, 104388 before) and the row 'does run late here' flipped. It is now asked of a second run on a simulated clock (0.5 ms a look, 58898 late on any machine); the limits stay (100 late, 20 whole). Both directions: 3 plants whole as shipped, 58901 with the old fault put back, which COVERGROW now does itself. Slower still (1 ms a look) the finer tiers are never planted in flight and the old fault cannot show.
 - Gates: the whole set by name on b6bf9edd5 (435 pass), then each later part's own gates on its sources. DERIVED 41 of 42. Red as on the live version: FRAMECOST's 16 rows word for word, Spitfire (WIP) in DERIVED, and the live version's red list; nothing red on the release alone is left unexplained. tools/_mist_default_check.js (in no battery) is out of date, its fix comes with reds-43.
+
+## ENGINE ROWS 1-2: HONEST ENGINE ROWS AND THE TOP-10 NEW ENGINES (21-22 Dec 2026, * Engine Rows; WS-425, WS-426; WIP)
+
+The engine catalogue (src/core/00_registry.js POWERPLANTS) re-read on primary sources. ONE BASIS for a piston row's
+mass (A0, 21 Dec): the dry engine WITH starter and alternator/generator; a TCDS figure weighed without them gets the
+sheet's own accessory weights, else Continental E-233's (starter 16 lb, generator 10 lb) or Lycoming's +30 lb (d),
+the working in the row's comment. Electric rows stay motor + controller (G25), turbines the TCDS dry weight.
+- WS-425: Verner 7U 88 kg / 91 kW / 2 300; Rotec R3600 125 kg, gear 1.5; EMRAX 228 17.9 kg / 48 kW and 268 26.4 kg / 64
+  kW (air-cooled continuous, + the Emsiso W90 controller); O-540 182, IO-720 273, IO-550-N 208.2, O-200-A 98.0 kg.
+- WS-426: 22 new rows (912 ULS, C85, C90, O-235, O-360, CC363i, AEIO-360, IO-390, IO-540 -AB/-D/-K, AEIO-540, AEIO-580,
+  IO-360-C, AI-14RA, ASz-62IR, Warner Scarab, Super Scarab 165, PT6A-20/-135A/-140/-25C), drive cylinders (33_drive),
+  tech tiers (79b_tech).
+- THE SOUND TABLE BY HAND: * Sound is stopped (since 6 Dec), so * Engine Rows wrote the 18 new piston rows of
+  src/viewer/audio/engine_config.js ENGINE_SOUND_TABLE itself (cyl, arch, dispL from the presets' maker bore x stroke);
+  GATE AUDIOENG's §config re-derives them once the presets land. Synth parameters only, no voice change.
+- Still to come on * Livery's width fix: the presets (tools/_eng_page.js PRESETS_AFTER_CUSTOM), the join names
+  (tools/_cage_join.js), GEN_ENG_CG (GATE ENGID 10's bench), tools/engine_dial_points.json (--emit). Held, no primary
+  source: PZL-3SR, R-680, TSIO-360, TIO-360. Lane file: flydiy-notes/lanes/ENGINE-ROWS.md.

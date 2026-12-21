@@ -71,6 +71,26 @@ const ENGINE_SOUND_TABLE = {
   // NEW-SHAPES-1: the Camel's rotary and the Spitfire's V-12 (their presets in tools/_eng_page.js)
   clerget9b_wood:    { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 16.29 },
   merlin66_rotol4:   { cyl: 12, arch: 'vee',    twoStroke: 0, dispL: 27.04 },
+  // ENGINE ROWS (WS-426, 22 Dec 2026; * Sound stopped, entered by * Engine Rows): the top-10 rows, cylinders and
+  // displacement from their presets' maker bore x stroke (tools/_eng_page.js, landing with the width fix)
+  rotax912uls_3blade: { cyl: 4, arch: 'flat',   twoStroke: 0, dispL: 1.35 },
+  c85_wood:          { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 3.08 },
+  c90_wood:          { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 3.29 },
+  o235_mccauley:     { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 3.82 },
+  o360_sensenich:    { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 5.92 },
+  cc363i_catto:      { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 5.92 },
+  aeio360_mt3:       { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 5.92 },
+  io390_hartzell:    { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 6.37 },
+  io540ab_hartzell3: { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  io540d_hartzell3:  { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  io540k_hartzell3:  { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  aeio540_mt3:       { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  aeio580_mt4:       { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 9.56 },
+  io360c_mccauley:   { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 5.89 },
+  ai14ra_us122:      { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 10.13 },
+  asz62ir_aw4:       { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 29.83 },
+  scarab_wood:       { cyl: 7,  arch: 'radial', twoStroke: 0, dispL: 6.92 },
+  superscarab165_wood: { cyl: 7, arch: 'radial', twoStroke: 0, dispL: 8.19 },
 };
 const ENGINE_SOUND_DEFAULT = { cyl: 4, arch: 'flat', twoStroke: 0, dispL: 2.8 };
 const ENGINE_SOUND_ARCHS = ['flat', 'inline', 'vee', 'radial'];
