@@ -283,6 +283,8 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   // (benchLive + benchD: the join's export and garage.js cageDefaults, what the page's bench fingerprints: GATE BENCH's shipped-certificate row)
   const out = { spec, errors: W.CAGE_JOIN.errors(), notes: W.CAGE_JOIN.notes(), sceneErrors: r.errors, steps, benchLive: W.CAGE_JOIN.export(), benchD: Object.assign(W.CAGE2.cageDefaults(), (W.CAGE_PAGE && W.CAGE_PAGE.defaults) || {}) };
   // (a diagnostic: FLYDIY_JOIN_PROBE=<file> runs that function body in the page context after the last build)
+  // (PILOT-SNAP, GATE CREWSEATS 8: the probe builds again as the page's charRebuild does - the build and its sync, the scene handed back)
+  if (process.env.FLYDIY_JOIN_PROBE) W.__rebuild = () => { buildAndJoin(); W.__scene = r.scene; return r.scene; };
   if (process.env.FLYDIY_JOIN_PROBE) { W.__scene = r.scene; W.__probeEnv = { QV_HIDE: process.env.QV_HIDE || '' }; try { out.probe = vm.runInContext('(function(){' + fs.readFileSync(process.env.FLYDIY_JOIN_PROBE, 'utf8') + '})()', W); } catch (e) { out.probe = 'ERR ' + e.message; } }
   // (exit once the pipe has taken it all: a large probe answer was cut at the pipe's 64 KB by an immediate exit)
   process.stdout.write('\u0001' + JSON.stringify(out), () => process.exit(0));
