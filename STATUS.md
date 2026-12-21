@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T06:40:05Z
-RUNNING: reds-tyre-hunt-1 since 06:33Z (the hunt; tries #0 PASS on 30b4ec8ea, #1 FAIL (4) on 2c2a74459: the first two PASS then FAIL, as the hunt needs; bisecting)
+2026-12-21T07:04:49Z
+RUNNING: reds-tyre-hunt-1 since 06:33Z (the hunt; taxi-turn bisect over at #15: only skipped commits left, 9 candidates between 5c0a14c15 (good) and a69f31fda (bad) on 12-13 Oct, 8 of them NO VERDICT from a check crash; now bisecting the Cub crosswind rows)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
