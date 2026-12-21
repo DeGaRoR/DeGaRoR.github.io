@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 05:59Z
+# WORKER-2 status, 2026-12-21 06:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **pl-fly-smoke1**, started 05:59Z: DONE pl-fly-smoke1 (the run did not end cleanly: ===== EXIT 1 2026-12-21T05:59:58Z; see console.log); fly_b.json: NOT made; every file the run wrote in ../ci/pl-fly-smoke1 is under out/: 0 entries; Error: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -540,6 +539,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:26 afb-stones-1 DONE (f242dc17c): 4 census runs exit 0 (before/after pairs identical run to run; 20 rock rows differ before vs after); After gates PASS but COMMITHYGIENE, which fails the same row on Before (commit 94d5db388's built files). Next: pole-far-2 (01a88abc8 vs 9e1e85e75), pl-closeup-1, pl-fly-smoke1 (ref found, script read).
 - 05:51 pole-far-2 DONE (1ae599d8e): branch 01a88abc8 vs master side 9e1e85e75; OBSTACLE and COMMITHYGIENE red on both with the same rows (NEW 0, GONE 0); the 13 other branch gates PASS; census both sides exit 0: same draw counts, triangles down ~1.0 M at stand and taxi on the branch; 87 of the pole_ rows differ.
 - 05:59 pl-closeup-1: NO VERDICT (killed for memory): the box killed the browser page twice (OOM 0 -> 2) during side a's world layout at gfx=gamer 960x540; the page never answered again, I stopped mem_pair.js at 05:59; log and partials pushed, no close-ups taken. Next: pl-fly-smoke1.
+- 06:00 pl-fly-smoke1: ENV, no verdict: fly_pair.js has no soft option for page_rig ('not on a real GPU: SwiftShader'), so it cannot run on this box's software browser as written; log pushed. The queue is empty.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -548,6 +548,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-fly-smoke1 | 06:00 | end | ENV (no verdict): fly_pair.js stopped at once - page_rig.js refuses a software GPU unless told soft: 'page_rig: not on a real GPU: ANGLE (... SwiftShader ...)'. The command was run exactly as given (no --soft), and fly_pair.js passes no soft or needGpu option to page_rig.start at all (the word 'soft' is not in the file), so no flag can make it run on this box's software browser; it needs that option in fly_pair.js (as mem_pair.js has) or a real GPU. fly_b.json not made. HEAD fac2e48987728be907470210d6ba3b4e4bb40864 checked.; DONE pl-fly-smoke1 (the run did not end cleanly: ===== EXIT 1 2026-12 |
 | pl-closeup-1 | 05:59 | end | NO VERDICT (killed for memory): at about 05:56 the box killed the browser's page twice for memory (OOM count 0 -> 2) while side a was still laying out the world after Go (1 of 8; the cover's last state 'laying out the world: materials: the map'); the GPU process restarted and the page never answered again. Nothing logged after 05:55:53; I stopped mem_pair.js at 05:59:22 and pushed what there is. No close-ups were taken.; DONE pl-closeup-1 (the run did not end cleanly: ===== EXIT 137 2026-12-21T05:59:22Z; the error is in console.log); files: 1 json (0 close.json), 1 shots (copied from ../ci/pl- |
 | pole-far-2 | 05:51 | end | DONE pole-far-2; branch 01a88abc86cd5fbbecddc8f5c5113b47cc1342af; master side 9e1e85e75e8f72c11dd86366d66e185f70fd410f; pole-far-2: branch against master side; gates with --no-build --jobs=2 --verbose; verdicts from GATE lines only, no GATE line = NO VERDICT; gate           branch 01a88abc8         master 9e1e85e75; OBSTACLE       1 FAIL                   1 FAIL; ASSETS         1 PASS                   1 PASS; COMMITHYGIENE  1 FAIL                   1 FAIL; ASSETBUDGET    1 PASS                   -; PROPS          1 PASS                   -; HOUSE          1 PASS                   -; GEO       |
 | afb-stones-1 | 05:26 | end | DONE afb-stones-1  red on After: COMMITHYGIENE; afb-stones-1: before dce45b6dcc51fbacb615f23d5e578281468bee8b, after eb3025a5bda14f928dd817a92a31b184d14194b2 (both built, no build); census alone, order before, after, after, before; verdicts from GATE lines only; census_b1: exit 0 in 540 s, HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b; census_a1: exit 0 in 530 s, HEAD eb3025a5bda14f928dd817a92a31b184d14194b2; census_a2: exit 0 in 513 s, HEAD eb3025a5bda14f928dd817a92a31b184d14194b2; census_b2: exit 0 in 524 s, HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b; runs, in the order run: before 1 (ok) |
