@@ -191,7 +191,7 @@
     menu: { hide: ['contracts', 'map', 'controls', 'dest', 'skipTut', 'dev', 'trailer', 'perfbench'],
             keep: ['resume', 'shed', 'graphics', 'sound', 'cards', 'main', 'testflight', 'restart', 'camera', 'display', 'log', 'updcheck',
                    'updclean', 'fullscreen', 'gCamera', 'gDisplay', 'gNight', 'gLegend', 'gStudio', 'drive'] },
-    cam: { hide: ['cockpit', 'tower', 'free'], keep: ['chase', 'orbit', 'wing'] },
+    cam: { hide: ['tower', 'free'], keep: ['chase', 'cockpit', 'orbit', 'wing'] },   // (the user 22 Dec: the view icon stays - behind / inside)
     gfxPage: { hide: ['ground', 'trees', 'grass', 'plants', 'sky', 'water', 'town'], keep: ['display', 'effects', 'colour', 'ui'] },
     gfxRow: { hide: ['drawDist', 'cabinOut'], keep: [] },
     // the screen's own controls, by selector (why: what it would do, and why not here)
@@ -201,9 +201,10 @@
           ['[data-q="time"]', 'the time of day: the studio and the test field have none'],
           ['#flRouteB', 'Route: there is no other strip'], ['#flCondB', 'Conditions: the test field is one fair day'],
           ['#bAP', 'the autopilot switch: the Workshop flies on the autopilot only'], ['#flMapB', 'the map and the contracts'],
-          ['#flEyeB', 'the view switch: only the chase view there'], ['#flMmB', 'the minimap'], ['#mmp', 'the minimap'],
+          ['#flShotB', 'photo mode (the user 22 Dec: "you\'ve left photo mode, and deleted the view icon" - photo mode out, the view back)'], ['#flMmB', 'the minimap'], ['#mmp', 'the minimap'],
           ['.rd[data-i="de"]', 'the elevator, a hand control'], ['.rd[data-i="da"]', 'the aileron, a hand control'],
-          ['.rd[data-i="dr"]', 'the rudder, a hand control'], ['#bBring', 'bring it home: the premises\' ledger']]
+          ['.rd[data-i="dr"]', 'the rudder, a hand control'], ['#bBring', 'bring it home: the premises\' ledger'],
+          ['#flBar', 'the top bar: with Route, Conditions and the autopilot switch gone only The shed was left (the user 22 Dec: "get rid of the top bar of the HUD"); The shed is a corner icon there (#flShedB)']]
   };
   P.workshop = () => P.name === 'phone';
   P.wsHide = (kind, k) => { if (!P.workshop()) return false; const L = P.WORKSHOP[kind]; return !!(L && L.hide.indexOf(k) >= 0); };

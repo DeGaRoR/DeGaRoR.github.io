@@ -47,7 +47,7 @@ const mkWin = () => { const els = []; const doc = { documentElement: { classList
 let PR = null, styleTxt = '';
 try { const { W, els } = mkWin(); W.window = W; vm.runInNewContext(prof, W); PR = W.PROFILE; PR.land = () => {}; PR.set('desktop', 't');
   const deskHides = PR.wsHide('menu', 'map'); PR.set('phone', 't'); styleTxt = (els.find(e => e.id === 'wsHide') || {}).textContent || '';
-  ok(!deskHides && PR.wsHide('menu', 'map') && PR.wsHide('cam', 'cockpit') && !PR.wsHide('menu', 'resume'), '3a profile.js WORKSHOP: hides only in the Workshop (the phone profile), nothing on the full game'); }
+  ok(!deskHides && PR.wsHide('menu', 'map') && PR.wsHide('cam', 'tower') && !PR.wsHide('cam', 'cockpit') && !PR.wsHide('menu', 'resume'), '3a profile.js WORKSHOP: hides only in the Workshop (the phone profile), nothing on the full game'); }
 catch (e) { ok(false, '3a profile.js runs on stubs', e.message); }
 const T = PR && PR.WORKSHOP;
 const placed = (kind, keys, what) => {

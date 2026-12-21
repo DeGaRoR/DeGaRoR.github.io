@@ -22929,7 +22929,7 @@
     gmBtn.hidden = off || alt;
     if (off) { gmOpen(false); return; }
     const fl2 = FL2 && document.body.classList.contains('fl2') && !inGarage;   // G3645: the flight's corner
-    const fr = $('frEntry'), row = (fl2 ? [gmBtn, $('flMapB'), $('flShotB'), $('flEyeB')] : [alt ? null : gmBtn, $('mapEntry'), inGarage && fr && !fr.hidden ? fr : null]).filter(Boolean), gap = 8;   // (G3728: the burger stands in for the pill)
+    const fr = $('frEntry'), row = (fl2 ? [gmBtn, $('flMapB'), $('flShotB'), $('flEyeB'), ($('flShedB') && !$('flShedB').hidden ? $('flShedB') : null)] : [alt ? null : gmBtn, $('mapEntry'), inGarage && fr && !fr.hidden ? fr : null]).filter(Boolean), gap = 8;   // (G3728: the burger stands in for the pill)
     const word = fl2 ? 'II' : 'MENU'; if (gmBtn.textContent !== word) gmBtn.textContent = word;
     const w = row.map(e => e.offsetWidth || 0), tot = w.reduce((a, b) => a + b, 0) + gap * (row.length - 1);
     // the shed: one row under the shed's top bar, from its left edge (the 25 Oct stills: centred at the top it covered
@@ -23111,6 +23111,13 @@
     bEye.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
     bMap.onclick = () => { gmOpen(false); if (!gmMap($('mapEntry') ? 'contracts' : null)) gmTab(); };
     bEye.onclick = () => flCamNext();
+    // WS-458 (the user 22 Dec: "Have back to the shed in a similar look at the view icon"): the Workshop's way back, a corner icon like the view's - the
+    // top bar it lived in is hidden there (profile.js WORKSHOP); it presses the bar's own The shed, so the two can never differ. The full game keeps the bar
+    const bShedC = mk('button', 'flShedB', 'flCornB', '', 'Back to the shed');
+    // (the user 22 Dec: "looks too much like a home icon. Use the hangar icon we had plus an arrow back"): the hangar switch's arch (hangar_switch.js 'works'), a back arrow in its door
+    bShedC.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 20V11C2.5 6.6 6.8 3.8 12 3.8s9.5 2.8 9.5 7.2V20"/><path d="M1.5 20h21"/><path d="M16.5 15H7.5"/><path d="M10.5 12 7.5 15l3 3"/></svg>';
+    bShedC.onclick = () => { const b = $('bHangar2'); if (b) b.click(); };
+    bShedC.hidden = !(window.PROFILE && window.PROFILE.workshop && window.PROFILE.workshop());
     // G3648 PHOTO MODE (the user 25 Oct: 'a button for photo mode, on the top left, next to the contract access') and G3741
     // (the user: "clicking on it hides all but the button, reclicking on it automatically screenshot, dl the screenshot in
     // PNG and re displays the interface"): the first press is the screenshot mode (shotSet) with this button left on the
@@ -23210,7 +23217,7 @@
     bShot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.2h3.6l1.6-2.4h6.6l1.6 2.4h3.6v10.6H3.5Z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
     bShot.onclick = () => { gmOpen(false); shotSet(true); };   // photo mode (photoHook): the bar has the shutter and Done
     window.FLYDIY_PHOTO = { take: photoTake, name: photoName, on: () => photoOn, done: () => shotSet(false) };
-    document.body.appendChild(bMap); document.body.appendChild(bShot); document.body.appendChild(bEye);
+    document.body.appendChild(bMap); document.body.appendChild(bShot); document.body.appendChild(bEye); document.body.appendChild(bShedC);
     // the minimap: a button while it is put away, an x on it to put it away
     const bMm = mk('button', 'flMmB', 'flCornB', '', 'The minimap: show');
     bMm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>';
