@@ -6750,21 +6750,7 @@ function syncFollow() {
     if (meta.vf) meta.vf.value = fmtV(+v);
   }
 }
-// ONE ID A ROW (A0, 21 Dec): a key drawn in more than one engine family's group (_cage_eng.js opts.fam) gives its
-// element ids - 'p_' and 'v_' + key - to the copy of the family flown; the other copies carry '~n'. So
-// getElementById, the gates and the hosts read the row on screen, never the hidden one.
-function rowIds() {
-  const by = {};
-  for (const m of ROWMETA) if (m.el && m.opts && typeof m.opts.fam === 'function') (by[m.k] = by[m.k] || []).push(m);
-  for (const k in by) {
-    const L = by[k];
-    let live = L.findIndex(m => { try { return !!m.opts.fam(rowP()); } catch (e) { return false; } });
-    if (live < 0) live = 0;
-    L.forEach((m, i) => { const s = i === live ? '' : '~' + i; m.el.id = 'p_' + k + s; const v = m.vf || m.vs; if (v) v.id = 'v_' + k + s; });
-  }
-}
 function syncSliders() {
-  rowIds();
   for (const meta of ROWMETA) {
     const { k, kind, names, opts } = meta;
     const el = meta.el;
@@ -6921,7 +6907,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)
