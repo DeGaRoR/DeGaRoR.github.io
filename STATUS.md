@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 22:52Z
+# WORKER-2 status, 2026-12-21 22:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -586,11 +586,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rg-rockhit-4 DONE: HITBOX alone 6x, all PASS (A x3, B x3); jodel e spec/raster A 30/92, 28/98, 31/103; B 27/102, 30/105, 91/108 (B3 spec 91 ms: noise on the base side too)
 - reds-beta-1: its ref reached origin 22:23; runs after pl-bootbar-g1 (lane), before pl-lite-g1
 - pl-bootbar-g1 FAIL pushed: PASS 6 / FAIL 3; INSTANT alone FAIL 4 rows (same rows as a0-cand5-4); ROUNDTRIP 4 incl. a kill (exit null) -> rerun alone after reds-beta-1; FRAMECOST 15. reds-beta-1 running since 22:52
+- pl-cand7-rt (Perf Lead) queued: ROUNDTRIP,INSTANT on cand7 28eb53644 (--jobs=2 as asked; killed gates rerun alone); after pl-bootbar-g1's ROUNDTRIP rerun, before pl-lite-g1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pl-bootbar-rerun |  |
+| 2 | pl-cand7-rt |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
