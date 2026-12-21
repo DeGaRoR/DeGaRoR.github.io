@@ -120,12 +120,12 @@ OPENORDER NO VERDICT (ETIMEDOUT/killed: (exit code null)); 1 GATE line(s): GATE 
     FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
     FAIL 21 pusherLight: the same after the page's own and after twinBoomFail - spec 1, errors 0, notes 0, drawn 2 differ
 PERFBENCH PASS
-PETRELTRIM PENDING (not run yet)
-PHONEFX PENDING (not run yet)
-PHONETRIP PENDING (not run yet)
-PHYSPAGES PENDING (not run yet)
-PILLAR PENDING (not run yet)
-PILOT PENDING (not run yet)
+PETRELTRIM PASS
+PHONEFX PASS
+PHONETRIP PASS
+PHYSPAGES PASS
+PILLAR PASS
+PILOT PASS
 PILOTCANFLY PENDING (not run yet)
 PILOTS PENDING (not run yet)
 PLAN PENDING (not run yet)
