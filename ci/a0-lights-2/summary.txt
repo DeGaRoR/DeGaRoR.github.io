@@ -1,0 +1,6 @@
+job a0-lights-2 @ 115870502b95124574995e8e60f797fb2ef64eb9 — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-lights-2 PARTIAL. ref claude/a0-lights-c7 = 115870502b95124574995e8e60f797fb2ef64eb9, a clean checkout run as committed (no build, nothing committed). HEAD 115870502b95124574995e8e60f797fb2ef64eb9 = ref: MATCH run_gates_long.js made (uncommitted 3 h copy): exit 0  git status: ?? flyDiy/tools/run_gates_long.js . Ran in nc3-node-base's batch gap (a0 first). cmd from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINKFRAME
+

@@ -1,0 +1,5 @@
+job: a0-lights-2
+sha: 115870502b95124574995e8e60f797fb2ef64eb9 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+
