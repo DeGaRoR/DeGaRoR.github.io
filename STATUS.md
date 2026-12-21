@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 21:13Z
+# WORKER-2 status, 2026-12-21 21:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **sharkmouth-2**, started 21:18Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -571,6 +572,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-transfree-g1 FAIL (ad0737b2b): PASS 3 / FAIL 2: COMMITHYGIENE; FRAMECOST 16 (adds cub firstFrame/bytes.uniforms 676536 -> 686252; landing uniforms/gl.calls higher than crew2-g1's)
 - pl-wguard-g1 FAIL (e3782e87b): PASS 6 / FAIL 2: COMMITHYGIENE (94d5db388); FRAMECOST 16, the same 16 rows and figures as pl-transfree-g1
 - ws395-keep-1 FAIL: branch GATE WATER FAIL (1) vs master PASS; plan B rows: 1 FAIL (kept warm only after 300 s ... - after the gap 0), 1 PASS; the other 144 rows the same as master
+- sharkmouth-2 (Livery) started on 168a0d9c9 (line A only)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
