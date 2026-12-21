@@ -21,3 +21,5 @@ cmd step2c_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --ve
 NO VERDICT in step 2 (run once more alone, --jobs=1): none
 red on A in step 2 (run on B): PAVEXACT,CONTACT,TERRAINMATCH,MICRO,DMGSCAR,SCENERYED,COVERGROW,COVERBLOCKS
 cmd step3_B (B, flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PAVEXACT,CONTACT,TERRAINMATCH,MICRO,DMGSCAR,SCENERYED,COVERGROW,COVERBLOCKS > step3_B.log 2>&1 (exit 1)
+NO VERDICT in step 3 on B (run once more alone): none
+end: 2026-12-21T05:10:22Z

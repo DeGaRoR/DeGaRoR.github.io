@@ -1,4 +1,4 @@
-RUNNING afb0220-2 (* World · airfields, for A0 Integration): A 33 PASS / 8 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT, DMGSCAR, SCENERYED, COVERGROW, COVERBLOCKS)
+DONE afb0220-2 (* World · airfields, for A0 Integration): A 33 PASS / 8 FAIL / 0 NO VERDICT of 41 (red on A: MICRO, PAVEXACT, TERRAINMATCH, CONTACT, DMGSCAR, SCENERYED, COVERGROW, COVERBLOCKS)
 WORKER-4. A = ec535a04ff056db842b09d445ff9539b23709b12 (claude/afb0220-redo-wip, built and cooked, no build); B = 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, built, no build). 02/20 merged with tonight's list; replaces afb0220-1's step 2.
 Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cut raised to 10800 s, uncommitted), --no-build --verbose, node only. PASS/FAIL only from each gate's own GATE line; every FAIL row word for word with its numbers; no GATE line = NO VERDICT with the reason (run once more alone, both reported). Commands: meta.txt.
 NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup out of memory: Killed process 15653 (node) total-vm:72031424kB, anon-rss:7316608kB' (dmesg, word for word in part), a 7.0 GiB node, while STRIPWORKER (its --child load at 6.3 GiB beside it) and PAVEXACT ran side by side (--jobs=2); right after it TERRAINMATCH took the second slot, so the killed one was most likely PAVEXACT's. Kills on this machine: 8 in all (7 before this job). A gate that gives no GATE line for it is NO VERDICT and runs again alone (step2_again_A).
@@ -426,3 +426,5 @@ THE REDS ON A THAT B DOES NOT HAVE (by name: the FAIL row text before "  (", " �
   COVERGROW: A FAIL, B FAIL; rows on both 2
   COVERBLOCKS: A FAIL, B FAIL; rows on both 1
   rows: on both 29 / on A only 1 / on B only 0
+
+afb0220-2 DONE

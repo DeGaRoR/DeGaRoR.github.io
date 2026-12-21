@@ -7,3 +7,4 @@ step2b_A|A|exit 1|2026-12-21T03:57:48Z
 rerun_alone_PAVEXACT|A|exit 0|2026-12-21T04:05:32Z
 step2c_A|A|exit 1|2026-12-21T04:32:13Z
 step3_B|B|exit 1|2026-12-21T05:10:20Z
+DONE
