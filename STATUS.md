@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T00:36:10Z)
+# WORKER-3 status (2026-12-21T00:37:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1042,6 +1042,8 @@ QUEUE PLACES (WORKER-3, 21:30Z): running a0-cand2-3 / 1 a0-cand3-3 / 2 pilot-nin
 QUEUE PLACES (WORKER-3, 21:42Z): running a0-cand2-3 / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine48-wind
 [00:36Z] * A0 Assist: a0-cand2-3: all 24 lines done and pushed (last 00:35Z). Now the base 6167a7873 (HEAD checked, in meta.txt): the red gates of the --jobs=2 lines (SCENERYED, COVERGROW, ENGTORQUE, OBSTACLE, PREMCOOK, SKISARDENT, TREECRASH) run with --jobs=2, then those of the --jobs=1 lines with --jobs=1; then DONE. a0-cand3-3 follows.
 QUEUE PLACES (WORKER-3, 00:36Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine48-wind
+[00:37Z] * Pilot: pilot-nine48-wind had not started: withdrawn, nothing ran. pilot-nine52-wind (814e8ecf9, build, the same command: three shares, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine52-wind) takes its place: 3rd, behind a0-cand2-3 (running, base step), a0-cand3-3 and cut2-quad-1.
+QUEUE PLACES (WORKER-3, 00:37Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine52-wind
 
 ## Running now
 a0-cand2-3
@@ -1059,7 +1061,7 @@ a0-cand2-3
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. a0-cand3-3 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb)
 12. cut2-quad-1 - 00ec4fbbf1259c4618d5439aea9f39e81ddc13f9 (00ec4fbbf)
-13. pilot-nine48-wind - 7ed2a4549c2125de62adb1984660d18ffc6ed828 (7ed2a4549), build
+13. pilot-nine52-wind - 814e8ecf94b8888619831ab184e8f694f566c529 (814e8ecf9), build
 14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
