@@ -1,0 +1,11 @@
+################ s0_build ################
+start 2026-12-21T03:38:44Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50
+end 2026-12-21T03:38:46Z rc=0
+
+tools/flight_core.js (5226.1 KB), index.html (21069.0 KB), dev.html (151.6 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 273b3d7ad837 (494 named inputs), 2008 ms
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+

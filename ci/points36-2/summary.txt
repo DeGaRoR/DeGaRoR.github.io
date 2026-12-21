@@ -1,0 +1,14 @@
+job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+points36-2 PARTIAL (pushed after each step). Branch claude/pave-points36-w 7e0f68e34 (replaced 69b0514b0 and 8d8a3e090 before any step ran), built here (not committed). Every gate named in step 1 is in this runner's list (none dropped). Master for step 4: 87f68efbb with its own built files (no build).
+build: build 273b3d7ad837 (start 2026-12-21T03:38:44Z, end 2026-12-21T03:38:46Z rc=0); not committed.
+
+== s0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-21T03:38:44Z | end 2026-12-21T03:38:46Z rc=0
+the gates' own lines:
+      NONE
+
+==== s0_build ====
+(no gate sections: probe output, see the log)
+
