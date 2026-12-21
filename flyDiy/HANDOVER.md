@@ -322899,3 +322899,29 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - THE FIX: the crew layer stamps who is drawn in which body (CAGE_CREW.bodies: 'edCrew1:ch20', '-' while undressed), and the roll-out's snapshot key (app.js snapKey) carries it. A body that lands changes the key, so the next roll-out takes the snapshot again with the pilot; a crew that did not change keeps the same key, and TANK-LOOP's skip holds.
 - GATE CREWSEATS 8a-8c: the racer held on the wire for one build (8a: stamped undressed, the snapshot flies the co-pilot only - the fault's state), landed (8b: the stamp changes, the snapshot flies the pilot), the same build again (8c: the same stamp). 7h: the key reads the stamp. Four planted readings each turn their row red; without the fix 8a-8c and 7h are red. tools/_load_build.js hands the probe its rebuild (W.__rebuild, only with FLYDIY_JOIN_PROBE).
 - PILOT-SNAP 2 (A0's yes, 21 Dec): a roll-out WHILE the body is still loading (CAGE_CREW_PENDING) waits for it before the snapshot, 3 s at most (CREW_SEAT_CAP_MS), the loading line saying "seating the pilot..."; at the cap it goes as it is (that flight without the body, the next roll-out's key takes it). crewSeatWait returns null when nothing is pending, so the step runs as before. It waits only for a seat still UNDRESSED (crewUndressed: the stamp's ":-") with a character on the wire: CAGE_CREW_PENDING alone stayed true through a roll-out for other bodies (the page proof 21 Dec: 3.4 s waited with the pilot dressed). THE PAGE PROOF (21 Dec, page_rig, the user's Skymaster save restored as the working build, fresh page, roll out with no edit): base fcc24a5eb flew NO people 5 runs of 5 (the garage's snapshot had none from the load and never got them); the fix flew the pilot 5 of 5; the garage usable at the same time (51 s both: the hold sits inside the boot's own wait for the crew). The default Cub kept its pilot on the base (4 runs): on a rig it is the boot's synchronous default, no loadSpec, so its snapshot comes after the crew landed. GATE CREWSEATS 8d: the C172 build restored through the load chain, app.js's OWN snapKey moves when the body lands and holds after; the base's snapKey turns it red (a selftest doctor). Also found: on a slow line the boot gives up on the crew (WS-409). GATE CREWSEATS 7i (the step waits, then snapshots) and 9a-9c (app.js's own crewSeatWait on clocks: a body landing in 0.4 s is waited for, one that never lands goes at 3 s, nothing pending is no wait); three planted waits each red.
+
+## WS-455 EXPERIENCE - THE LIGHT EXPERIENCE AND THE FULL GAME ARE A CHOICE, NOT A GRAPHICS RUNG (22 Dec 2026, Perf Lead)
+
+- **The user, 22 Dec** (via A0): "offer the phone version on weak PCs, I agree" - "the phone experience is not a graphic
+  setting, but the whole experience. It needs update of the welcome screen, and an option in the menu for now, so it can be
+  switched back (or changed to other settings). Maybe we need to rename that?" (after flying ?profile=phone on the EliteBook:
+  "much more adapted").
+- **The names**: profile.js `PROFILE.EXP` = { phone: 'Workshop', desktop: 'Full game' } (A0's proposal, waiting for the
+  user) and `EXP_WHY`; nothing else spells them (GATE EXPERIENCE 2c), so a rename is one word.
+- **Remembered**: `flydiy.experience` = 'phone' | 'desktop'. profile.js makes a page with a stored 'phone' the phone profile
+  before anything boots (?profile= still wins for the page).
+- **The welcome** (welcome.js decide -> out.offer): a machine BELOW THE FULL GAME'S MINIMUM (`belowMin`: the GPU table's
+  'laptop' class - integrated and phone parts - or 2 threads or fewer) with no choice yet is offered the light experience
+  first, once, even on a card already seen (the EliteBook's own case). "Start the Workshop" is the phone profile at once (its
+  own preset, no welcome, no menu); "Play the full game anyway" goes on to the welcome and the menu as before. Never on a rig,
+  localhost, ?gfx= or ?profile=. A phone stays the phone profile unless its player chose the full game. A player who took
+  the light one and then switched to the full game is asked the full game's graphics once.
+- **GRAPHICS**: a head button "Switch to the Workshop" / "Switch to the Full game" (profile.js expSwitch: remembered, the page
+  loaded again, ?profile= dropped), kept on the sideways phone's head.
+- **The full game's lists**: the phone rung (laptop, "0 phone") leaves the welcome's pills and the graphics rungs, shown only
+  while it is the current choice (a player already on it sees where they are); the welcome lifts a 'laptop' suggestion to
+  1 Laptop; the runtime step-down stops at 1 Laptop (HW decide's `floor`). GATE GFX's class table and GATE HWCOV's rows are
+  unchanged (the class suggestion stays 'laptop'; the floor only when given).
+- **Gate**: GATE EXPERIENCE (tools/_experience_check.js; run_gates core, wall 20).
+- **Not done**: the light experience on a PC keeps the phone's touch layout as the user flew it; the "below minimum = only the
+  free online version" product line (the user's (1)) is the Steam split, later.

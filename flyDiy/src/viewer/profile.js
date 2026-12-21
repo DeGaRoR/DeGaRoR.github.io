@@ -179,8 +179,32 @@
       return Object.assign({}, P.landS || null);
     },
   };
+  // WS-455 THE EXPERIENCE (the user, 22 Dec: "offer the phone version on weak PCs, I agree" - "the phone experience is not a
+  // graphic setting, but the whole experience. It needs update of the welcome screen, and an option in the menu for now, so
+  // it can be switched back"): the phone profile on ANY device is the light experience (build planes in the garage, test-fly
+  // them on the test field), the trunk the full game. THE NAMES LIVE HERE ONLY (EXP; "Workshop" is A0's proposal, waiting
+  // for the user: a one-word change). The player's choice is remembered (flydiy.experience: 'phone' | 'desktop'); it is
+  // offered by welcome.js on a machine below the full game's minimum, and switched either way from GRAPHICS (gfx_settings.js).
+  // ?profile= still wins for the page; a stored 'phone' makes this page the phone profile before anything boots
+  const EXP_KEY = 'flydiy.experience';
+  P.EXP = { phone: 'Workshop', desktop: 'Full game' };
+  P.EXP_WHY = { phone: 'build planes in the garage and test-fly them on the test field',
+                desktop: 'the island and its airfields, the career, hand flying' };
+  P.EXP_KEY = EXP_KEY;
+  P.expGet = () => { try { const v = W.localStorage && W.localStorage.getItem(EXP_KEY); return v === 'phone' || v === 'desktop' ? v : null; } catch (e) { return null; } };
+  P.expSet = name => { if (!TABLE[name]) return false; try { W.localStorage.setItem(EXP_KEY, name); return true; } catch (e) { return false; } };
+  // the switch from the menu: remembered, and the page loaded again in it (a ?profile= dropped, or it would win)
+  P.expSwitch = name => {
+    if (!P.expSet(name)) return false;
+    try {
+      const L = W.location, q2 = (L.search || '').replace(/([?&])profile=(phone|desktop)(&|$)/, (x, a, b) => (b ? a : '')).replace(/[?&]$/, '');
+      if (q2 !== (L.search || '')) L.replace(L.pathname + q2 + (L.hash || '')); else L.reload();
+    } catch (e) { return false; }
+    return true;
+  };
   let q = '';
   try { q = (W.location && W.location.search) || ''; } catch (e) {}
   const m = /[?&]profile=(phone|desktop)(&|$)/.exec(q);
   if (m) P.set(m[1], '?profile=' + m[1]);
+  else if (P.expGet() === 'phone') P.set('phone', 'the player chose the ' + P.EXP.phone + ' (' + EXP_KEY + ')');
 })();
