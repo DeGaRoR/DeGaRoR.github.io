@@ -878,10 +878,14 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // the depth's read. rpN 0 (the first frame, a pause of the pass, a new target size): the plain read. ?cldrp=0: off, for an A/B
   const uRP = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null }, uPrevD = { value: (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null };
   // (S.depthRP: live, a rig's A/B in one page)
-  // WS-405 (rpDepth): the plain read nearer than S.rpNear metres - the aeroplane and the cockpit, which ride with the eye (the chase sits at
-  // viewDist = 1.4 spans, 41 m for a DC-3, plus the far wingtip). 0 or ?cldnear=0: every depth moved, as before (the A/B)
-  S.rpNear = 80; try { const v = new URLSearchParams(location.search).get('cldnear'); if (v !== null) S.rpNear = +v; } catch (e) {}
-  const uRPNear = { value: S.rpNear };
+  // WS-405 (rpDepth): the plain read nearer than a limit - the aeroplane and the cockpit, which ride with the eye. S.rpNear -1 (the default):
+  // the limit FOLLOWS THE AEROPLANE - S.rpNearAuto, which the game sets every frame to the eye's distance to it plus its half-span plus a
+  // margin (A0 21 Dec: a DC-3 zoomed out to 120 m is covered, the cockpit too); RP_NEAR_DEF (80 m: a DC-3's chase + its far wingtip) until
+  // the game has said. 0 or ?cldnear=0: every depth moved, as before (the A/B); ?cldnear=N: a fixed N metres
+  const RP_NEAR_DEF = 80;
+  S.rpNear = -1; S.rpNearAuto = 0; try { const v = new URLSearchParams(location.search).get('cldnear'); if (v !== null) S.rpNear = +v; } catch (e) {}
+  const rpNearOf = () => (S.rpNear < 0 ? (S.rpNearAuto > 0 ? S.rpNearAuto : RP_NEAR_DEF) : Math.max(0, +S.rpNear || 0));
+  const uRPNear = { value: rpNearOf() };
   let rpN = 0, rpW = 0, rpH = 0; const rpEye = [0, 0, 0];
   S.depthRP = 1; try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
   // WS-304 (COMP_FRAG kSel): the composite's depth from the texel its colour leans on; ?cldsel=0 (or S.depthSel 0, live) the nearest texel's, as before; 1: no FOG-DISC, 2: no FOG-UNDER, 3: no FOG-OVER - the A/B
@@ -1329,7 +1333,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     if (main) {
       const e = U.uCamPos.value, rpOk = !!S.depthRP && rpN > 0 && rpW === target.width && rpH === target.height;
       if (rpOk) uPrevD.value.copy(_rpM);
-      uRP.value.set(rpOk ? 1 : 0, e.x - rpEye[0], e.y - rpEye[1], e.z - rpEye[2]); uRPNear.value = Math.max(0, +S.rpNear || 0);
+      uRP.value.set(rpOk ? 1 : 0, e.x - rpEye[0], e.y - rpEye[1], e.z - rpEye[2]); uRPNear.value = rpNearOf();
       _rpM.copy(camera.matrixWorld); _rpM.setPosition(0, 0, 0); _rpM.invert(); _rpM.premultiply(camera.projectionMatrix);
       rpEye[0] = e.x; rpEye[1] = e.y; rpEye[2] = e.z; rpW = target.width; rpH = target.height; rpN++;
     } else uRP.value.x = 0;

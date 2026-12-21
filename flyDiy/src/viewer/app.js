@@ -24410,6 +24410,12 @@
       if (recD) WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p);
       else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
     }
+    // WS-405 (the user, 21 Dec: clouds laid over the aeroplane): the clouds read the depth plainly - not moved as if the world stood still -
+    // as near as the aeroplane reaches, wherever the eye is (chase, zoomed out, the cockpit): the eye's distance to it, its half-span, 10 m
+    if (typeof CLOUDS !== 'undefined' && CLOUDS.S && sim && sim.cgPos && !inGarage) {
+      const cN = sim.cgPos(), spN = def && def.params && def.params.gen && def.params.gen.span > 0 ? def.params.gen.span : 12;
+      CLOUDS.S.rpNearAuto = Math.hypot(camera.position.x - cN[0], camera.position.y - cN[1], camera.position.z - cN[2]) + 0.5 * Math.max(12, spN) + 10;
+    }
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit
       // 0.6 m over the DEM lake the renderer draws, and a plane mirror 0.6 m off stretches the reflection (the
