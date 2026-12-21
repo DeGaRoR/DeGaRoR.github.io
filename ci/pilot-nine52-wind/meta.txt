@@ -1,0 +1,10 @@
+job: pilot-nine52-wind
+ref: 814e8ecf94b8888619831ab184e8f694f566c529
+sha: 814e8ecf94b8888619831ab184e8f694f566c529
+start: 2026-12-21T06:11:22Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pnine52.sh
+out: claude/ci-results-pilot-nine52-wind (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
