@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 20:54Z
+# WORKER-2 status, 2026-12-21 20:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **sharkmouth-1**, started 20:57Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -566,6 +567,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rg-rockhit-3 DONE: A PASS 10 / FAIL 4; only HITBOX's row (arch:jodel e) is only on A (B PASS); TREECRASH 3, FRAMECOST 15, COMMITHYGIENE 1 same on B; ROCKMAP 5 line A 0.80 ms mean / 1285 ms total vs B 0.75 / 1209
 - ws395-keep-1 (World water) queued after pl-wguard-g1: WATER on fd818b5e7 vs master 6167a7873
 - sharkmouth-1 (Livery, short; asked sooner) queued right after a0-planeload-1's reruns, before pl-transfree-g1: A 58f27f9d6 (built here) vs B 28eb53644
+- a0-planeload-1 DONE: PASS 9 / FAIL 4; PLANELOAD PASS (alone too); ROUNDTRIP alone FAIL (5) same on base cand6 (line 01's 2 exit-null rows = memory kills); FRAMECOST 15 same on base; JOINPARITY new row: no tool flies a validated build raw: _planeload_check.js; COMMITHYGIENE 94d5db388 row NOT on base (cand7-1 PASS)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -573,16 +575,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 1 | pl-transfree-g1 |  |
 | 2 | pl-wguard-g1 |  |
 | 3 | q_248b_reds-beta-1.sh |  |
-| 4 | q_254_a0-planeload-1-rerun.sh |  |
-| 5 | q_254_a0-planeload-1-rerun.sh |  |
-| 6 | q_254_a0-planeload-1-rerun.sh |  |
-| 7 | sharkmouth-1 |  |
-| 8 | sharkmouth-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| a0-planeload-1 | 20:31 | end | DONE a0-planeload-1  PASS 9 / FAIL 4 / NO VERDICT 0; a0-planeload-1 (A0 Assist; planeload for the second cut): ref 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1, built, --no-build); line 01: run_gates_long.js --no-build --jobs=2 --verbose --only=13 gates, from flyDiy/; verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; PLANELOAD          PASS; PLANELISTS         PASS; GARAGEBUGS         PASS; GARAGEFIRST        PA |
+| a0-planeload-1 | 20:31 | end | DONE a0-planeload-1  PASS 9 / FAIL 4 / NO VERDICT 0; a0-planeload-1 (A0 Assist; planeload for the second cut): ref 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1, built, --no-build); line 01: run_gates_long.js --no-build --jobs=2 --verbose --only=13 gates, from flyDiy/; verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; PLANELOAD          PASS  / alone again --jobs=1: PASS; PLANELISTS         PASS; GARAGEBUGS       |
 | rg-rockhit-3 | 20:10 | end | DONE rg-rockhit-3  A: PASS 10 / FAIL 4 / NO VERDICT 0; rg-rockhit-3 (World - rocks & ground, WS-279 rock hitbox, second cut): A a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, the base); each built with build.js in its own checkout (not committed); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; B runs every gate red on A, and ROCKMAP; COVER          A: PASS; LAWN           A: PASS; HITBOX         A: FAIL   // B: PASS; COVERGROW      A: PASS; COVERIDLE |
 | nc3-derived-base | 18:08 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; nc3-derived-base (Livery, NEW-CARDS-3 base): ref fcc24a5eba02551db751006e5fe9c8779f066276, built in the tree (not committed); from the repo root; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 DERIVED        PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL |
 | pl-geom-4 | 14:14 | end | DONE  pl-geom-4: both runs (DONE = each exit 0, geom_stand.json made, no FAILED line); whole console logs console_mem0.log / console_mem1.log; GL says {"texture":1452630968,"target":300024936,"buffer":867284058} / walked 32255 buffers 983.1 MB, of geometries drawn just now 384.6 MB, on the card 513.5 MB; 7743 meshes, 3193 geometries on the card; errors ["EXC TypeError: Cannot read properties of undefined (reading 'map')\n    at joinBc7 (http://localhost:39479/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:214:14)\n    at http://localhost:39479/flyDiy/src/viewer/house_tarr.js?v=98c9a46e:451:111"];  |
