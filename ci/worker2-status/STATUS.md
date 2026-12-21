@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 19:28Z
+# WORKER-2 status, 2026-12-21 19:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -562,11 +562,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rg-rockhit-3 (World rocks & ground) started: A a49928e2d (14 gates), then B 28eb53644 (reds + ROCKMAP); reds-beta-1 still waits for its ref
 - pl-transfree-g1 (Perf Lead) queued after rg-rockhit-3, on ad0737b2b
 - a0-planeload-1 (A0 Assist) queued after rg-rockhit-3 (before pl-transfree-g1; after reds-beta-1 if its ref reaches origin first), on 6651f9bc0
+- pl-wslice-g1 (Perf Lead) queued after pl-transfree-g1, on f8faa018d
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | q_248b_reds-beta-1.sh |  |
+| 1 | pl-transfree-g1 |  |
+| 2 | q_248b_reds-beta-1.sh |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
