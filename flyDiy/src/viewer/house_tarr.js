@@ -426,7 +426,12 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       const file = x => typeof x.src === 'string' && x.src && x.naturalWidth > 0 && x.naturalWidth <= px && x.naturalHeight <= px && typeof fetch === 'function';
       // A normal/rough map may feed several layer pairs. Prepare each input once
       // per pack, preserving the page's exact resize bytes without retaining a cache.
-      const zip = !!stats.bc7Want && !CHECK, freshA = zip ? A.filter(x => !KEEP.has(x)) : A;   // HOUSE-BC7: the layers not compressed yet (all of them on the first pack)
+      // HOUSE-BC7: the layers not compressed yet (all of them on the first pack). The kept ones are taken HERE, as the pack
+      // starts: the last pack's two-minute timer may empty KEEP while this one is in the worker (a slow card, a pack just under
+      // 2 min after the last; Perf Lead 21 Dec, soft Chrome: joinBc7 threw on keep.get(A[0]) undefined), and the join uses these
+      const zip = !!stats.bc7Want && !CHECK, kept = new Map();
+      if (zip) A.forEach(x => { const v = KEEP.get(x); if (v) kept.set(x, v); });
+      const freshA = zip ? A.filter(x => !kept.has(x)) : A;
       const prepared = new Map();
       const bm = x => {
         if (!x || Array.isArray(x)) return Promise.resolve(x || null);
@@ -447,7 +452,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       })).then(D => {
         stats.where = 'worker'; stats.packMs = Math.round(now() - t0);   // (the wall: the worker's draws, not the page's time)
         mk.t0 = Math.round(t0);
-        if (zip && D.dA.mips) { mk.bc7New = freshA.length; mk.bc7Kept = A.length - freshA.length; D.dA.mips = joinBc7(A, KEEP, freshA, D.dA.mips); if (keepT) clearTimeout(keepT); keepT = setTimeout(() => { keepT = 0; KEEP.clear(); }, 120000); if (keepT && keepT.unref) keepT.unref(); }
+        if (zip && D.dA.mips) { mk.bc7New = freshA.length; mk.bc7Kept = A.length - freshA.length; D.dA.mips = joinBc7(A, kept, freshA, D.dA.mips); kept.forEach((v, x) => KEEP.set(x, v)); if (keepT) clearTimeout(keepT); keepT = setTimeout(() => { keepT = 0; KEEP.clear(); }, 120000); if (keepT && keepT.unref) keepT.unref(); }
         if (CHECK) {
           const L = local(), S = px * px * 4, wh = x => Array.isArray(x) ? 'flat' : x ? (x.naturalWidth || x.width) + ' ' + String(x.src || '').split('/').pop() : '-';
           const diff = (a, b, src) => { let n = 0; const lay = []; for (let o = 0; o < a.length; o += S) { let c = 0, mx = 0; for (let i = o; i < o + S; i++) { const v = Math.abs(a[i] - b[i]); if (v) { c++; if (v > mx) mx = v; } } n += c; if (c) lay.push([o / S, c, mx, src(o / S)]); } return { n, lay }; };
