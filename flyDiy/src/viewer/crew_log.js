@@ -17,7 +17,7 @@
 // the seat point (live: Hips sit on the seat's figure by construction - a body adrift reads metres), its distance from the camera,
 // on screen (its seat point inside the camera's frustum), and the counters since the start: frames, drawn, on screen, drawn while
 // on screen (the pilot's 'on screen' leaves out the cockpit view, where it is hidden on purpose).
-// EXPECTED, from the build: the spec's seats / occupied / pilots / pax (the join's, as flown) and the card's crew rows (pilOn,
+// EXPECTED, from the build: the spec's cabin.seats / occupied / pilots / pax (the join's, as flown) and the card's crew rows (pilOn,
 // cabOcc, paxOcc1-6; absent = the default).
 // THE COST: a frame = one stamp compare per body mesh and one frustum point a body (no allocation); the walk, the signature and
 // the event once a second / on a change / every 10 s. ?reccrew=0 turns it off.
@@ -133,9 +133,11 @@
       return r;
     }
     function expected() {
-      const sp = (o.spec && o.spec()) || {}, p = (o.params && o.params()) || {}, c = p.cage && typeof p.cage === 'object' ? p.cage : p;
-      const e = { seats: sp.seats != null ? sp.seats : null, occupied: Array.isArray(sp.occupied) ? sp.occupied.slice() : null,
-                  pilots: sp.pilots != null ? sp.pilots : null, pax: sp.pax != null ? sp.pax : null };
+      // the spec as flown keeps the seats in its cabin (the join's seats / occupied / pilots / pax) and the crew rows in its cage
+      const sp = (o.spec && o.spec()) || {}, cab = sp.cabin && typeof sp.cabin === 'object' ? sp.cabin : sp, p = (o.params && o.params()) || {};
+      const c = sp.cage && typeof sp.cage === 'object' ? sp.cage : p.cage && typeof p.cage === 'object' ? p.cage : p;
+      const e = { seats: cab.seats != null ? cab.seats : null, occupied: Array.isArray(cab.occupied) ? cab.occupied.slice() : null,
+                  pilots: cab.pilots != null ? cab.pilots : null, pax: cab.pax != null ? cab.pax : null };
       for (const k of ['pilOn', 'cabOcc', 'paxOcc1', 'paxOcc2', 'paxOcc3', 'paxOcc4', 'paxOcc5', 'paxOcc6']) if (c[k] != null) e[k] = c[k];
       return e;
     }

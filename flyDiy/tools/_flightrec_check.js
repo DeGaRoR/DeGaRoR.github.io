@@ -586,7 +586,7 @@ function session(script) {
     if (o.hide) fig.visible = false;
     const seen = []; let mode = 'orbit', t = 0, flying = true;
     const C = CL.make({ THREE, model: () => model, camera: () => camera, mode: () => mode, scene: () => scene, flying: () => flying, now: () => t,
-      spec: () => ({ seats: 2, occupied: [1, 1], pilots: 1, pax: 1 }), params: () => ({ pilOn: 1 }), event: d => seen.push([t, 'crew', null, d]) });
+      spec: () => ({ cabin: { seats: 2, occupied: [1, 1], pilots: 1, pax: 1 }, cage: { pilOn: 1 } }), params: () => ({}), event: d => seen.push([t, 'crew', null, d]) });
     const draw = cam => { scene.updateMatrixWorld(); const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
       scene.traverseVisible(x => { if (x.isMesh && (!x.frustumCulled || fr.intersectsObject(x))) x.onBeforeRender(null, scene, cam, x.geometry, x.material, null); }); };
     for (let i = 0; i < 400; i++) { t += 33; C.tick(); draw(camera); draw(mirror); if (i === 350) mode = 'chase'; }

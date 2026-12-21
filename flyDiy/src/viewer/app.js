@@ -23988,7 +23988,7 @@
   // garage is not a flight); a new flown model (its group) is a new flight. ?reccrew=0 turns it off
   if (FR && window.CREW_LOG && !window.CREW_LOG.off && window.FLIGHT_REC.event)
     CREWL = window.CREW_LOG.make({ THREE, model: () => model, extra: () => FST.pax, jobHidden: () => FST.hidden, camera: () => camera,
-      mode: () => cam.mode, pilotKey: () => (CK && CK.pilotKey) || null, spec: () => genSpec, params: () => (def && def.params) || null,
+      mode: () => cam.mode, pilotKey: () => (CK && CK.pilotKey) || null, spec: () => (def && def.spec) || genSpec, params: () => (def && def.params) || null,
       scene: () => scene, flying: () => !inGarage && !!model, now: () => performance.now(),
       event: d => window.FLIGHT_REC.event('crew', null, d) });
   // G815 (C1b): ?simw=1 - THE SOLVER ON ITS OWN THREAD (sim_link.js over sim_host.js / sim_view.js).
