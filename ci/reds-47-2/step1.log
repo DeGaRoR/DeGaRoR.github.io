@@ -1,4 +1,4 @@
-===== STEP 1 2026-12-21T02:18:34Z: cd flyDiy && node ../ci/reds-47/jp.js
+===== STEP 1 2026-12-21T02:23:35Z: cd flyDiy && node ../ci/reds-47/jp.js
 chainSig here 58b1a51f1329ee1df55e22bc48e926979fe09e9a fresh page e57331899df5aea2fb0db363c5101e7c618519fd
 ## metal node 1069.480 stored page 1061.801 fresh page 1069.586
  node against fresh page, 3 fields: finish.decals.regW 1.369/1.1703341287962148 | finish.wear 0/undefined | fuselage.cowlDeck 0.6780604099799514/0.6846560517846721
@@ -22,4 +22,4 @@ raw floats engine x -0.510 page -1.162 mass 1017.648 / 951.334 file engines[0].x
 raw twinFloats engine x 0.425 page 0.424 mass 465.099 / 474.525 file engines[0].x 0.42465499433493914
 raw petrel engine x 2.404 page 2.404 mass 592.754 / 584.143 file engines[0].x 2.404386306947095
 Terminated
-===== EXIT 0 2026-12-21T02:18:54Z
+===== EXIT 0 2026-12-21T02:23:56Z

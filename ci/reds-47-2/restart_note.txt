@@ -1,0 +1,1 @@
+restart 2026-12-21T02:23:33Z: the first run's step 2 (02:18-02:20) failed at once - the disk allowance was full, so the bisect worktree could not be checked out ('unable to write file', then 'cd: .../bis47: No such file'); its BIS lines were empty and are void (step2_cut1.log). Space freed (old worktrees removed); the whole job runs again from step 1.
