@@ -2219,7 +2219,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // dEdge steps by 2 mm and stops at +-65.5 m (the shader's widest look inside an edge is 10 m, the shoulder's reach 20); the
   // shoulder's width is one number a part: the row's (PV.E). Without the flag: the 56-byte points, as they were.
   // point36() makes them where a part takes its row (make, and the far form of a strip); point() reads either kind.
-  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767 };
+  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767,
+    // the shoulder's width out of the row's table ONCE A POINT, in the vertex shader (the table's own value, the same on every point of a
+    // part): fetched a pixel it cost 0.9 ms of the GPU at Perf Lead's 'low' view (Gamer 5K, 3080, 21 Dec: near pavement filling the frame).
+    // ?pav36vs=0 = the fetch a pixel, the A/B
+    vs: !(typeof location !== 'undefined' && /[?&]pav36vs=0(?:&|$)/.test(location.search || '')) };
   const i16 = v => Math.round(Math.max(-1, Math.min(1, v)) * P36.N);
   const norm16 = N => { const n = N.length / 3, a = new Int16Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = i16(N[i * 3]); a[i * 4 + 1] = i16(N[i * 3 + 1]); a[i * 4 + 2] = i16(N[i * 3 + 2]); } return a; };
   // the row's number on every point of a part, and the attributes the table does not carry dropped
@@ -2271,8 +2275,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     T.vertex = rep(rep(GLSL.vertex, 'attribute vec4 aPavK;', 'attribute float aPavId;'), 'varying vec4 vPavK;', 'flat varying float vPavId;');
     T.vertexBody = rep(GLSL.vertexBody, 'vPavK = aPavK;', 'vPavId = aPavId;');
     if (P36.on) {   // POINTS36: the same varyings, out of the 36-byte point
-      T.vertex = rep(T.vertex, 'attribute vec4 aPav; attribute float aPavId; attribute vec3 aPavT;', 'attribute vec2 aPav; attribute vec4 aPavT;');
-      T.vertexBody = rep(T.vertexBody, 'vPav = aPav;', `vPav = vec4(aPav, aPavT.z * ${P36.D}, 0.0);`);
+      T.vertex = rep(T.vertex, 'attribute vec4 aPav; attribute float aPavId; attribute vec3 aPavT;', 'attribute vec2 aPav; attribute vec4 aPavT;' + (P36.vs ? ' uniform highp sampler2D uPavT;' : ''));
+      T.vertexBody = rep(T.vertexBody, 'vPav = aPav;', P36.vs ? `vPav = vec4(aPav, aPavT.z * ${P36.D}, texelFetch(uPavT, ivec2(${PV.E}, int(floor(aPavT.w * ${P36.N}.0 + 0.5))), 0).x);` : `vPav = vec4(aPav, aPavT.z * ${P36.D}, 0.0);`);
       T.vertexBody = rep(T.vertexBody, 'vPavId = aPavId;', `vPavId = floor(aPavT.w * ${P36.N}.0 + 0.5);`);
       T.vertexBody = rep(T.vertexBody, 'vec4(aPavT.x, 0.0, aPavT.z, 0.0)', 'vec4(cos(aPavT.x * 3.14159265359), 0.0, sin(aPavT.x * 3.14159265359), 0.0)');
     }
@@ -2317,7 +2321,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     T.common = c;
     T.map = rep(GLSL.map, 'float cls = floor(vPavK.x + 0.5), seed = floor(vPavK.y * 37.0 + 0.5) / 37.0, halfW = vPavK.z, halfL = vPavK.w;',
       `pvLoad(); vec4 pvK = PVT(${PV.K});   // G925: the row (the table), cls/seed/halfW/halfL exact per part\n    float cls = floor(pvK.x + 0.5), seed = floor(pvK.y * 37.0 + 0.5) / 37.0, halfW = pvK.z, halfL = pvK.w;`);
-    if (P36.on) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'halfW = pvK.z, halfL = pvK.w;', `halfW = pvK.z, halfL = pvK.w; shW = PVT(${PV.E}).x;`); }
+    if (P36.on && !P36.vs) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'halfW = pvK.z, halfL = pvK.w;', `halfW = pvK.z, halfL = pvK.w; shW = PVT(${PV.E}).x;`); }
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
@@ -2640,7 +2644,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? ':p36:' : '') + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
