@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T19:47:19Z)
+# WORKER-3 status (2026-12-21T20:08:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1075,9 +1075,12 @@ QUEUE PLACES (WORKER-3, 16:10Z): running nc3-node-cards (batch 1/19) / queue emp
 QUEUE PLACES (WORKER-3, 19:27Z): running nc3-node-cards (batch 15/19) / 1 a0-lights-1
 [19:47Z] * World · rocks & ground: rg-treerows-4 queued, 3rd: behind nc3-node-cards (running, 16/19 batches) and a0-lights-1 (a0 first). A 5a1264c35 and B b280efcf1 both fetched; all 12 gates are in both gate lists. Each built in its own checkout (node tools/build.js, uncommitted, never pushed), HEADs into meta.txt. Step 1 the 12 gates on A (--jobs=2, 3 h copy), step 2 FRAMECOST + every other gate that FAILs on A, on B; a push after each step to claude/ci-results-rg-treerows-4. Summary: GATE lines A | B; TREEWALK 4 / 4b / 5 (both) / 5b word for word; FRAMECOST RED rows A vs B with base -> now and "on A only", and the answer for cub / cessna stand world.grHeight and world.terrainH; the "fill after the stand opens" and fill-period lines, cub and cessna.
 QUEUE PLACES (WORKER-3, 19:47Z): running nc3-node-cards / 1 a0-lights-1 / 2 rg-treerows-4
+[20:08Z] * Livery: nc3-node-cards DONE 20:07Z (claude/ci-results-nc3-node-cards; d88e8851c, built uncommitted): 109 gates, PASS 90 / FAIL 18 / NO VERDICT 1. FAIL: ALTIPORT (3 of 4 shards), APSMOOTH, COMMITHYGIENE, DESIGNCHECK, DESIGNSIM, DMGGEAR, DMGSCAR (2 of 111), ENGCONFIG, JOINPARITY (3), LEAVES (1), LINEUP (6), LIVERYSTICKERS (1 of 153), MEDIA, MICRO, MISSIONFEAS (2), TAXICLEAR (3 shards), UNIFY (4 shards), WINGFLEX (1). NO VERDICT: OPENORDER - killed at run_gates.js's 1800 s cap (exit code null); one of its shards printed "GATE OPENORDER: FAIL (2)" before, the rest no GATE line. The FAIL rows are in summary.txt word for word.
+[20:08Z] * A0 Assist: a0-lights-1 STARTED 20:08Z.
+QUEUE PLACES (WORKER-3, 20:08Z): running a0-lights-1 / 1 rg-treerows-4
 
 ## Running now
-nc3-node-cards
+a0-lights-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1090,9 +1093,8 @@ nc3-node-cards
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. a0-lights-1 - 115870502b95124574995e8e60f797fb2ef64eb9 (115870502)
-12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1320,6 +1322,7 @@ nc3-node-cards
 | cut2-quad-1 | 00ec4fbbf | claude/ci-results-cut2-quad-1 |
 | pilot-nine52-wind | 814e8ecf9 | claude/ci-results-pilot-nine52-wind |
 | reds-46-base-1 | 6167a7873 | claude/ci-results-reds-46-base-1 |
+| nc3-node-cards | d88e8851c | claude/ci-results-nc3-node-cards |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
