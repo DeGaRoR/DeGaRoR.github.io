@@ -22,6 +22,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L10 exit 0 (03:36:51)
 ##### L11 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR (03:36:54)
 ##### L11 exit 0 (03:44:24)
+##### L12 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEN,FLOATSCLASSIC-WATER (03:44:27)
+##### L12 exit 0 (03:56:34)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -60,8 +62,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   COMPSTEPS        | PASS
   FREIGHT          | PASS
   SOAR             | PASS
-  GEN              | -
-  FLOATSCLASSIC-WATER | -
+  GEN              | PASS (4 shards)
+  FLOATSCLASSIC-WATER | PASS
   ROUNDTRIP        | -
   SIMWORKER-EDGES  | -
   DMGDETERMINISM   | -
