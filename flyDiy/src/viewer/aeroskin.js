@@ -3022,6 +3022,7 @@ const AERO_KIT = [
   // METRES (`asp`): widths are fractions of the layer's DEPTH, the corner's angle is square on the aeroplane whatever
   // the box. Geometry in aeroStrokeGeom (pure, GATE LIVERYSTROKE), drawn as polygons (GATE SKINMAT's recording context).
   // LAST IN THE LIST: a saved layer's pattern is its index (stroke = 15).
+  { name: 'MUTANT inserted before stroke', cn: ['a', 'b'], asp: 1, fit: 0, k: [], draw() {} },   // MUTANT (never lands)
   { name: 'stroke', cn: ['lines', 'every other line'], asp: 1, fit: 0, fx: 1,
     help: 'one to six lines along the layer that can narrow, widen (past a width of 1 the end fills the layer: a ' +
           'line that swallows the cowl) or turn one corner - sharp outside, rounded inside; past 90 degrees it turns ' +
