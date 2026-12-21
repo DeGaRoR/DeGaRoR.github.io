@@ -26,3 +26,4 @@ LINE 02 shard 8 start 18:25:55: node _derived_check.js --shard=8/18 (alone)
 LINE 02 shard 8 alone exit 0, 1383 s | GATE DERIVED: PASS | memory kills during it: 0
 LINE 02 shard 11 start 18:49:01: node _derived_check.js --shard=11/18 (alone)
 LINE 02 shard 11 alone exit 0, 458 s | GATE DERIVED: PASS | memory kills during it: 0
+LINE 02 shard 12 start 18:56:42: node _derived_check.js --shard=12/18 (alone)
