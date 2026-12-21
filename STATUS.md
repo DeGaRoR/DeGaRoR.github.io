@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-21T16:46:31Z
+# WORKER-1 status, 2026-12-21T16:59:06Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- nc3-derived-cards since 15:45:28Z
+- nc3-derived-cards since 16:58:47Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -556,6 +556,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:46Z Livery: nc3-derived-cards RUNNING since 15:45Z on d88e8851c: HEADCHECK git rev-parse HEAD = d88e8851c5efdc65ac021d52bde740fc7db582f3 = the ref (in meta.txt); build exit 0 (uncommitted); DERIVED shards 0-2 running side by side (jobs 3), 0 of 18 done. Partial pushes to claude/ci-results-nc3-derived-cards as shards land and every 30 min.
 - 16:20Z Livery: nc3-derived-cards on d88e8851c: 6 of 18 DERIVED shards done at 16:16Z (run_gates prints the shards' output only at the end). NOTE: the kernel log shows 3 out-of-memory kills of a node process during it (16:01Z one, 16:13Z two, each 5.1-5.4 GB resident): three aeroplane processes side by side (jobs 3) do not fit in 16 GB. The gate says such an aeroplane is a FAIL that names the signal, never a pass. When the run ends, every shard whose FAIL is a killed aeroplane runs once more alone (jobs 1, nothing beside it), as for a killed page; the summary gives both, the verdict from the GATE lines.
 - 16:46Z Livery: nc3-derived-cards: 14 of 18 shards done; the out-of-memory kills of node processes during it are now 14 (jobs 3 side by side). So expect many shards red from killed aeroplanes; each such shard runs once more alone when the run ends (about 20-25 min a shard), then the summary.
+- 16:59Z Livery: nc3-derived-cards line 01 done (4336 s, exit 1, all 18 shards printed GATE DERIVED; partial pushed): PASS shards 1, 5, 9, 10, 15, 16; FAIL 12. Of the 12, eleven (0 2 3 4 6 7 8 11 12 13 14) fail only on aeroplanes killed by memory: 15 rows FAIL list:N NAME: NO VERDICT, its process ended first (signal SIGKILL), list 1 Piper Cub, 13 STOL Cub, 107 Chinook STOL, 8 Chinook, 9 Stearman-alike, 111 Risen, 12 DC-3-alike, 123 Blue Plane, 124 DC3 v3, 41 Super Petrel LS, 58 PC-6 on Wiplines, 97 LS4-alike, 102 Beaver, 4 Cessna 172 floats (career), 103 Christen Eagle (14 memory kills in the kernel log, jobs 3). One real FAIL, no kill: shard 17, list:106 Spitfire (WIP): derived read s1X, at -> 0 objects 750/750 DIFFER 3 (AEROSKIN_SURF 0 on vs 1 off on three meshes), -> 2 and -> 3.2 the same; list:6 Twin busher floats 4b ok. The 11 shards now run once more ALONE (since 16:58Z, same worktree and build, as run_gates spawns a shard, cut at 1800 s), then the final summary.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
