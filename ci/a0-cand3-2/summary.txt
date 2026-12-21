@@ -1,4 +1,4 @@
-a0-cand3-2: line 5/15 in 00:22:22
+a0-cand3-2: line 6/15 in 00:23:25
 a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -24,10 +24,10 @@ L05 FOG              PASS
 L05 PATCHFAR         PASS
 L05 ASSETS           PASS
 L05 WINGROWS         PASS
-L06 CONTRACTS        not run yet
-L06 TOWNKIT          not run yet
-L06 COVER            not run yet
-L06 GREENGRASS       not run yet
+L06 CONTRACTS        PASS
+L06 TOWNKIT          PASS
+L06 COVER            PASS
+L06 GREENGRASS       PASS
 L07 DESIGNSIM        not run yet
 L07 MICRO            not run yet
 L07 COOL             not run yet
@@ -50,5 +50,6 @@ L15 TREESHEETS       not run yet
 == L03.log: ===== LINE 3/15 2026-12-21T00:20:15Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,AERO,SKIN,HYDRO,SETTLE -> ===== EXIT 0 2026-12-21T00:20:26Z
 == L04.log: ===== LINE 4/15 2026-12-21T00:20:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,DRYHULL,TREES,SITE,HONEST -> ===== EXIT 0 2026-12-21T00:21:07Z
 == L05.log: ===== LINE 5/15 2026-12-21T00:21:09Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,PATCHFAR,ASSETS,WINGROWS -> ===== EXIT 0 2026-12-21T00:22:22Z
+== L06.log: ===== LINE 6/15 2026-12-21T00:22:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTRACTS,TOWNKIT,COVER,GREENGRASS -> ===== EXIT 0 2026-12-21T00:23:25Z
 
-counts so far: PASS 20 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 24 / FAIL 0 / NO VERDICT 0
