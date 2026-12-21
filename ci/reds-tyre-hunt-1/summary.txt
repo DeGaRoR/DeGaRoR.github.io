@@ -1,0 +1,72 @@
+reds-tyre-hunt-1 on b0a7d1e44: hunt exit 0, HUNT END reached. NO SINGLE FIRST BAD COMMIT: both bisects stopped with only skipped (NO VERDICT) commits left.
+tries: 31; GATE DMGTYRE: PASS 3 / FAIL 8 / NO VERDICT 20 (the check crashed: 20 logs carry "TypeError: Cannot read properties of undefined (reading 'standard')"; a skipped commit is a NO VERDICT one)
+the script bisects only commits touching flyDiy/src/core (git bisect start BAD GOOD -- flyDiy/src/core)
+
+the ends (tries #0 and #1):
+#0 30b4ec8ea 2026-10-06 22:46:37 +0000 READY: G2030-G2034 DMG-RECAL - the bundle's reds traced on the game's aeroplane: HULL / PLOUGH / FLOATS re-anchore | build 0 | GATE DMGTYRE: PASS
+#1 2c2a74459 2026-10-22 17:31:33 +0200 train L22c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from c5d000ce2 | build 0 | GATE DMGTYRE: FAIL (4)
+
+== turn (the taxi-turn rows), as hunt.txt prints it:
+== turn: There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+bbd0005e31dc8a753dd997b9f5838b3afc75040a
+be4aa0a5deb90c63815e5eb0f7acf978f4c3d508
+3255b1db149666a52164189f293d39bc5fee2b83
+b18014e13b45758ce3676ab3b180949780586c5f
+50cc21452b91acb8e428905a05b304401c54e855
+a0aeeeee964c39ef37e44c74cb2c3c26e729b8b9
+9ad5eaa850c2655cce2a5bb26d831fe2e78a27b1
+a9afa4967ab3f03423d39f444a33fe22bb055255
+a69f31fda4f22dfd6f76dec1c246b180db9e1a8c
+We cannot bisect more!
+
+== roll (the Cub crosswind roll-out rows), as hunt.txt prints it:
+== roll: There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+afae416beee94501b905085f5499d2218b34403e
+fd094fcc3c993b00dbdcd27e8d5e76546e21aef6
+1c92bf20d3413b0716ac389166c9882a559c892c
+da283d30fa883fdaca7e6a1db4ea36e46fc65d63
+6b22c04aedef40ef92f0ba9e8fd00c4c3b4f811b
+ab62b7d6efe9c1a7b34987e653b9755ed929b109
+cfa7cfe9b953f825e9213dddde48ff4530c3e32c
+d41d2c206a9bd009b061b72ee31efa1d926eb420
+2ad7b1595021c7c16a1fc54ef36a421f4908692e
+6a35818e9aff1e7c42b968a779a62503f762148e
+71aee1e8d8d84c6dbfff0549d970852eda47b9a4
+9d7ad1ee7e336daf5d1d1c486d14a037af568057
+f0ca258774deea563989c32f656354533b8c474c
+We cannot bisect more!
+
+every try (verdict lines; the FAIL rows word for word are in hunt.txt under each):
+#0 30b4ec8ea 2026-10-06 22:46:37 +0000 READY: G2030-G2034 DMG-RECAL - the bundle's reds traced on the game's aeroplane: HULL / PLOUGH / FLOATS re-anchore | build 0 | GATE DMGTYRE: PASS
+#1 2c2a74459 2026-10-22 17:31:33 +0200 train L22c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from c5d000ce2 | build 0 | GATE DMGTYRE: FAIL (4)
+#2 5c0a14c15 2026-10-12 17:34:44 +0200 Merge origin/master (f09cf417f: trains 44 + 48, CESSNA-VREF G2500's JOIN-PARITY tools) into the train 41 final | build 0 | GATE DMGTYRE: PASS
+#3 92978cc3a 2026-10-19 11:19:34 +0200 Merge claude/ready/cabin-strip (ED-2, w1) into claude/story-core: the story's cabin and its strip land together | build 0 | GATE DMGTYRE: FAIL (2)
+#4 d517fb014 2026-10-20 01:05:42 +0200 Merge remote-tracking branch 'origin/claude/t66-int' into claude/ap-adapt | build 0 | GATE DMGTYRE: FAIL (4)
+#5 7ba96de10 2026-10-19 14:24:16 +0200 t66-int: merge claude/cabin-circuit 8e54386ec (G3321 Cabin Strip climb-out + terrainOk, G3320 --persona on tour_re | build 0 | GATE DMGTYRE: FAIL (4)
+#6 07504169e 2026-10-18 11:58:13 +0000 G3077 SEAPLANE: in a crosswind the water rudders stay down through the hump while the run accelerates at 0.1 g or  | build 0 | GATE DMGTYRE: FAIL (4)
+#7 be4aa0a5d 2026-10-12 10:14:18 +0000 G2540 TORQUE-BUNDLE-45: PERSONA-2 G2460 (21aeecd5), its net change over the PILOT-PERSONA probe 5cc6856e: PILOT_ST | build 0 | NO VERDICT
+#8 3255b1db1 2026-10-12 10:15:43 +0000 G2540 TORQUE-BUNDLE-45: EAST-POINT-DEPART G2450 (f13358bb), its net change over its merges 57aeaf39: East Point fr | build 0 | NO VERDICT
+#9 b18014e13 2026-10-12 10:13:37 +0000 G2540 TORQUE-BUNDLE-45: JODEL-PITCH G2470 (10c1bf6e), its net change over pilot-integration 9546d2ee: the Munk bod | build 0 | NO VERDICT
+#10 50cc21452 2026-10-12 23:03:35 +0000 G3072 TORQUE-STEER: merge origin/master (train 44 7ad7e1ee landed + trains 50 / scenery-ship) into pilot-45 - expo | build 0 | NO VERDICT
+#11 a69f31fda 2026-10-13 13:14:59 +0200 pilot-45: merge master 39570350b | build 0 | GATE DMGTYRE: FAIL (2)
+#12 bbd0005e3 2026-10-12 10:13:43 +0000 G2540 TORQUE-BUNDLE-45: HAND-CONTROLS G2480 (8554df05), its net change over pilot-integration 9546d2ee: toe brakes | build 0 | NO VERDICT
+#13 a0aeeeee9 2026-10-12 10:13:26 +0000 G2540 TORQUE-BUNDLE-45: ENGINE-TORQUE G2080 (cb7f0eef), its net change over train 38 (pilot-integration's merge 53 | build 0 | NO VERDICT
+#14 9ad5eaa85 2026-10-12 23:27:34 +0000 G3072 TORQUE-STEER: the ground rudder trim (G2080 steerI) winds only while the line is held - held beyond steerIBa | build 0 | NO VERDICT
+#15 a9afa4967 2026-10-12 10:12:42 +0000 G2540 TORQUE-BUNDLE-45: train 41b's student re-tune (G2510, dc8c2ce8): the student's reaction 0.45 -> 0.35 s | build 0 | NO VERDICT
+#16 32d5c364b 2026-10-13 18:56:04 +0200 train t52c: merge origin/claude/design-trust-g2640 | build 0 | GATE DMGTYRE: FAIL (2)
+#17 52de4c583 2026-10-13 11:33:53 +0200 TRAIN 52a: merge RUNWAY-ED-PERF (G2960 the zones' memo, G2961 the pattern-vis cache, G2963) | build 0 | GATE DMGTYRE: PASS
+#18 2ad7b1595 2026-10-12 11:48:06 +0200 G2640: merge origin/master 31803829d (train 47) - HANDOVER both sides; exports master's + genDesignCheck/genDesign | build 0 | NO VERDICT
+#19 ab62b7d6e 2026-10-11 19:05:44 +0200 G2640: merge origin/master c12f0490c (train 44.4) - HANDOVER both sides | build 0 | NO VERDICT
+#20 6a35818e9 2026-10-11 08:26:03 +0200 G2640: THE DESIGN CHECK - derivatives off the built aeroplane (stability axes, probe rates), lateral 4-state + sho | build 0 | NO VERDICT
+#21 f0ca25877 2026-10-13 05:19:20 +0200 G2640: merge origin/master 39570350b (train 41b) - DMGSKIN's end loop is 41b's (mine dropped; the row's lost-flush | build 0 | GATE DMGTYRE: FAIL (2)
+#22 afae416be 2026-10-11 09:38:18 +0200 G2640: the shell's buckling stress from SP-8007's R/t knockdown (Deform's review), not a constant | build 0 | NO VERDICT
+#23 6b22c04ae 2026-10-11 08:26:21 +0200 G2640: the KEEL row - a fin drawn rooting below the tail post's top roots its truss and strips there (tail.vRootDr | build 0 | NO VERDICT
+#24 fd094fcc3 2026-10-11 09:35:45 +0200 G2640 (on train 43): the split's piece omega capped at 3x and restored on reset (Deform's review; DMGCLUSTERS row) | build 0 | NO VERDICT
+#25 d41d2c206 2026-10-11 08:26:03 +0200 G2640: a stressed-skin boom is a shell - covered lofted booms of carbon / alloy / plywood fly on the tube element  | build 0 | NO VERDICT
+#26 1c92bf20d 2026-10-11 09:38:57 +0200 G2640: the shell's buckling stress at the mid-span station's own ring (Deform's review) | build 0 | NO VERDICT
+#27 cfa7cfe9b 2026-10-11 23:35:26 +0200 G2640: merge origin/master f353a0f89 (trains 44.1 + 44.3) - exports: master's list + genDesignCheck/genDesignDeriv | build 0 | NO VERDICT
+#28 da283d30f 2026-10-11 08:27:04 +0200 G2640: a piece of a split tube cluster is a shorter tube - its omega from its own length and mass (clOmegaPiece in | build 0 | NO VERDICT
+#29 71aee1e8d 2026-10-12 15:08:09 +0200 G2640: merge origin/master f09cf417f (train 44) - exports master's + genDesignCheck/genDesignDerivs (name-diff che | build 0 | NO VERDICT
+#30 9d7ad1ee7 2026-10-11 08:25:30 +0200 G2640 DESIGN-TRUST wip: the join measures a turtledeck's tail (post, profile, fin, stab), the fin's drawn mid-chor | build 0 | NO VERDICT
