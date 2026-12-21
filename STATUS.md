@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-21T15:30:12Z
+2026-12-21T15:35:19Z
 RUNNING: a0-cand7-3 since 15:30Z (the 6 gates on 28eb53644, --jobs=2; light lane closed)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
@@ -15,3 +15,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-tyre-hunt-1 DONE: 31 tries (3 PASS / 8 FAIL / 20 NO VERDICT, check crash), no single first bad commit: taxi turn 9 candidates (12-13 Oct), Cub roll-out 13 (G2640, 11-13 Oct) -> claude/ci-results-reds-tyre-hunt-1
 - a0-cand5-3 a0-cand5-3 on 1f6d12a7f: PASS 8 / FAIL 0 / NO VERDICT 0 of 8 -> claude/ci-results-a0-cand5-3
 - a0-cand6-1 DONE on 61b171d2d: PASS 5 / FAIL 2 / NO VERDICT 0 of 7; red: FRAMECOST,ROUNDTRIP; the two cessna onBeforeRender rows GONE; every red row word for word on cand3 -> claude/ci-results-a0-cand6-1
+- a0-cand7-3 a0-cand7-3 on 28eb53644: PASS 5 / FAIL 1 / NO VERDICT 0 of 6; red: FRAMECOST -> claude/ci-results-a0-cand7-3
