@@ -2016,6 +2016,13 @@ PAGE.post = (ctx) => {
   }
   // G2787: which of them are in the count. `LINKED` (module scope, it outlives a rebuild) holds the light sets the
   // shed has programs for, by their point / spot count; the dimmers-at-0 set is the boot's own
+  { // (the craft share's count, app.js craftDrawn: every cage light alive, lit or not - the drawn ones count; a build forgets
+    //  the lights that no longer hang under a scene)
+    const reg = window.CAGE_LIGHT_SET || (window.CAGE_LIGHT_SET = new Set());
+    const inScene = l => { let q = l; while (q.parent) q = q.parent; return !!q.isScene; };
+    for (const l of reg) if (!inScene(l)) reg.delete(l);
+    for (const [, l] of lit) reg.add(l);
+  }
   {
     const on = lit.filter(([k]) => level(P, k) > 0).map(x => x[1]);
     const sig = on.filter(l => l.isPointLight).length + ',' + on.filter(l => l.isSpotLight).length;
