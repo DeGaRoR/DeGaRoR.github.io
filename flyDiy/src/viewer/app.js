@@ -598,6 +598,9 @@
   // an aeroplane that is itself inside the box.
   let flShedBox = null;          // {x0,x1,z0,z1,y1}, set on roll-out
   function worldShedBox() {
+    // WS-457 (the user, 22 Dec, the Workshop's test flight: "the camera still 'sees' a hangar hitbox, and avoids that zone"): the box is
+    // HOME's hangar from the site table and the save, not from anything drawn - on the test field (render_field.js: no hangar) there is none
+    if (typeof FIELD_VIEW !== 'undefined' && typeof world !== 'undefined' && FIELD_VIEW.on(world)) return null;
     if (typeof siteOf !== 'function' || typeof siteHangarBox !== 'function') return null;
     const site = siteOf('HOME'), H = site && site.hangar;
     if (!H) return null;
