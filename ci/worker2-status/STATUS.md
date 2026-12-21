@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 21:34Z
+# WORKER-2 status, 2026-12-21 21:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -576,6 +576,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-transfree-g2 (e7315f8df) then pl-wslice-g2 (f52fb49dd), Perf Lead, on cand7; FRAMECOST against a0-cand7-3's table
 - sharkmouth-2m: mutant caught (GATE LIVERYSTROKE: FAIL, row '1 stroke keeps index 15 ... [16]'). pl-transfree-g2 FAIL (e7315f8df): PASS 3 / FAIL 2: COMMITHYGIENE; FRAMECOST 15, every row and every counter line word for word as a0-cand7-3
 - pl-wslice-g2 FAIL (f52fb49dd): PASS 6 / FAIL 2: COMMITHYGIENE (94d5db388); FRAMECOST 15, every row and counter line word for word as a0-cand7-3
+- A0 Assist's standing rule (21 Dec): every job now fetches origin/master fresh first (in hchk.sh, before line 1; its SHA in meta.txt). Earlier COMMITHYGIENE rows naming 94d5db388 may come from a stale origin/master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
