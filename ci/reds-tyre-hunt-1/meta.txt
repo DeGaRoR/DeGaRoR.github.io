@@ -6,3 +6,4 @@ start: 2026-12-21T06:33:18Z
 cmd (repo root of the job's worktree): node flyDiy/tools/_diag/reds_tyre_hunt.js ci/reds-tyre-hunt-1 > /workspace/reds-tyre-hunt-1.run.log 2>&1 (stdout kept here, not pushed)
 the script makes worktrees ci/reds-tyre-hunt-1/wt and ci/reds-tyre-hunt-1/bis and builds there (never committed); only hunt.txt, the numbered logs and meta/runs are pushed
 alone, light lane closed
+hunt exit 0 at 2026-12-21T07:24:27Z; HUNT END line: 1

@@ -47,3 +47,40 @@ a9afa4967ab3f03423d39f444a33fe22bb055255
 a69f31fda4f22dfd6f76dec1c246b180db9e1a8c
 We cannot bisect more!
 
+#16 32d5c364b 2026-10-13 18:56:04 +0200 train t52c: merge origin/claude/design-trust-g2640 | build 0 | GATE DMGTYRE: FAIL (2)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 20.4 deg (<= 15), 0 reversals (<= 3), touchdown 1.2 m off the centre line (<= 3) at 1.39 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 36.7 deg (<= 15), 0 reversals (<= 3), touchdown 1.3 m off the centre line (<= 3) at 1.54 m/s, rudder peak 0.95
+#17 52de4c583 2026-10-13 11:33:53 +0200 TRAIN 52a: merge RUNWAY-ED-PERF (G2960 the zones' memo, G2961 the pattern-vis cache, G2963) | build 0 | GATE DMGTYRE: PASS
+#18 2ad7b1595 2026-10-12 11:48:06 +0200 G2640: merge origin/master 31803829d (train 47) - HANDOVER both sides; exports master's + genDesignCheck/genDesign | build 0 | NO VERDICT
+#19 ab62b7d6e 2026-10-11 19:05:44 +0200 G2640: merge origin/master c12f0490c (train 44.4) - HANDOVER both sides | build 0 | NO VERDICT
+#20 6a35818e9 2026-10-11 08:26:03 +0200 G2640: THE DESIGN CHECK - derivatives off the built aeroplane (stability axes, probe rates), lateral 4-state + sho | build 0 | NO VERDICT
+#21 f0ca25877 2026-10-13 05:19:20 +0200 G2640: merge origin/master 39570350b (train 41b) - DMGSKIN's end loop is 41b's (mine dropped; the row's lost-flush | build 0 | GATE DMGTYRE: FAIL (2)
+     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 20.4 deg (<= 15), 0 reversals (<= 3), touchdown 1.2 m off the centre line (<= 3) at 1.39 m/s, rudder peak 0.95
+     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 36.7 deg (<= 15), 0 reversals (<= 3), touchdown 1.3 m off the centre line (<= 3) at 1.54 m/s, rudder peak 0.95
+#22 afae416be 2026-10-11 09:38:18 +0200 G2640: the shell's buckling stress from SP-8007's R/t knockdown (Deform's review), not a constant | build 0 | NO VERDICT
+#23 6b22c04ae 2026-10-11 08:26:21 +0200 G2640: the KEEL row - a fin drawn rooting below the tail post's top roots its truss and strips there (tail.vRootDr | build 0 | NO VERDICT
+#24 fd094fcc3 2026-10-11 09:35:45 +0200 G2640 (on train 43): the split's piece omega capped at 3x and restored on reset (Deform's review; DMGCLUSTERS row) | build 0 | NO VERDICT
+#25 d41d2c206 2026-10-11 08:26:03 +0200 G2640: a stressed-skin boom is a shell - covered lofted booms of carbon / alloy / plywood fly on the tube element  | build 0 | NO VERDICT
+#26 1c92bf20d 2026-10-11 09:38:57 +0200 G2640: the shell's buckling stress at the mid-span station's own ring (Deform's review) | build 0 | NO VERDICT
+#27 cfa7cfe9b 2026-10-11 23:35:26 +0200 G2640: merge origin/master f353a0f89 (trains 44.1 + 44.3) - exports: master's list + genDesignCheck/genDesignDeriv | build 0 | NO VERDICT
+#28 da283d30f 2026-10-11 08:27:04 +0200 G2640: a piece of a split tube cluster is a shorter tube - its omega from its own length and mass (clOmegaPiece in | build 0 | NO VERDICT
+#29 71aee1e8d 2026-10-12 15:08:09 +0200 G2640: merge origin/master f09cf417f (train 44) - exports master's + genDesignCheck/genDesignDerivs (name-diff che | build 0 | NO VERDICT
+#30 9d7ad1ee7 2026-10-11 08:25:30 +0200 G2640 DESIGN-TRUST wip: the join measures a turtledeck's tail (post, profile, fin, stab), the fin's drawn mid-chor | build 0 | NO VERDICT
+== roll: There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+afae416beee94501b905085f5499d2218b34403e
+fd094fcc3c993b00dbdcd27e8d5e76546e21aef6
+1c92bf20d3413b0716ac389166c9882a559c892c
+da283d30fa883fdaca7e6a1db4ea36e46fc65d63
+6b22c04aedef40ef92f0ba9e8fd00c4c3b4f811b
+ab62b7d6efe9c1a7b34987e653b9755ed929b109
+cfa7cfe9b953f825e9213dddde48ff4530c3e32c
+d41d2c206a9bd009b061b72ee31efa1d926eb420
+2ad7b1595021c7c16a1fc54ef36a421f4908692e
+6a35818e9aff1e7c42b968a779a62503f762148e
+71aee1e8d8d84c6dbfff0549d970852eda47b9a4
+9d7ad1ee7e336daf5d1d1c486d14a037af568057
+f0ca258774deea563989c32f656354533b8c474c
+We cannot bisect more!
+
+HUNT END
