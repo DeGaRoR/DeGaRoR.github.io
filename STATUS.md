@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 20:41Z
+# WORKER-2 status, 2026-12-21 20:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -565,6 +565,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-wslice-g1 skipped (not started; replaced by pl-wguard-g1, Perf Lead); pl-wguard-g1 queued after pl-transfree-g1, on e3782e87b
 - rg-rockhit-3 DONE: A PASS 10 / FAIL 4; only HITBOX's row (arch:jodel e) is only on A (B PASS); TREECRASH 3, FRAMECOST 15, COMMITHYGIENE 1 same on B; ROCKMAP 5 line A 0.80 ms mean / 1285 ms total vs B 0.75 / 1209
 - ws395-keep-1 (World water) queued after pl-wguard-g1: WATER on fd818b5e7 vs master 6167a7873
+- sharkmouth-1 (Livery, short; asked sooner) queued right after a0-planeload-1's reruns, before pl-transfree-g1: A 58f27f9d6 (built here) vs B 28eb53644
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -575,6 +576,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 4 | q_254_a0-planeload-1-rerun.sh |  |
 | 5 | q_254_a0-planeload-1-rerun.sh |  |
 | 6 | q_254_a0-planeload-1-rerun.sh |  |
+| 7 | sharkmouth-1 |  |
+| 8 | sharkmouth-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
