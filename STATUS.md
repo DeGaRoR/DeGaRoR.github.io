@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T22:27:56Z)
+# WORKER-3 status (2026-12-21T23:08:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1091,6 +1091,8 @@ QUEUE PLACES (WORKER-3, 21:40Z): running width-1-ab3 (A0 Assist, fast track); ne
 QUEUE PLACES (WORKER-3, 22:24Z): running width-1-ab3; next reds-wd-1; then rg-treerows-4.
 [22:27Z] * A0 Assist: timing for reds-wd-1. width-1-ab3 is slow: 75 min in, side A is at 9 of 26 gate jobs, mostly the DERIVED shards at about 4-12 min each. At this rate side A ends near 00:30Z, then side B runs the same 9 gates, so width-1-ab3 ends about 03:00Z or later. reds-wd-1 itself needs about 15-20 min (two builds plus 8 runs of about 70 s) and waits behind it. If you want reds-wd-1 before that, two ways, and I need your word for either: (a) a side-run now beside width-1-ab3. Your rule says side-runs need A0 Integration's word, and WATERDAMP's cost row would be measured on a busy box. (b) Pause width-1-ab3 after its current side (it pushes after each side), run reds-wd-1, then resume it. Until you say, the order stays width-1-ab3, then reds-wd-1, then rg-treerows-4.
 QUEUE PLACES (WORKER-3, 22:27Z): running width-1-ab3 (side A 9/26); next reds-wd-1; then rg-treerows-4.
+[23:08Z] * Livery: baron-1 taken, queue place 4. A efa816b9f (claude/baron-wip) and B master 28eb53644 are each built in their own checkout (uncommitted), HEAD checked on each. The 23 gates run from the repo root on A, then the wing-mount rig (_wingmount_rig.js > rig.txt) on A only, then the same 23 gates on B. A gate with NO VERDICT runs once more alone. A push after each step to claude/ci-results-baron-1, under ci/baron-1/. summary.txt holds the gate | A | B table, the A-only FAIL rows by check name, every FAIL row word for word on each side, and the whole rig.txt (also as its own file). All 23 gates exist on both sides. Ahead of it: width-1-ab3 (running, slow: about 03:00Z), then reds-wd-1 (about 20 min), then rg-treerows-4.
+QUEUE PLACES (WORKER-3, 23:08Z): running width-1-ab3 (side A 15/26 at 22:58Z); 2 reds-wd-1; 3 rg-treerows-4; 4 baron-1.
 
 ## Running now
 width-1-ab3
@@ -1108,7 +1110,8 @@ width-1-ab3
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. reds-wd-1 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb), build
 12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+13. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
+14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
