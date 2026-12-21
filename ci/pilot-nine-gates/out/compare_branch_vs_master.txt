@@ -1,0 +1,174 @@
+BY GATE (verdict from the GATE lines; a gate with several GATE lines is sharded: FAIL if any shard says FAIL):
+gate        branch     master     branch/master run_gates summary row
+ONEWAYLAND  FAIL       PASS       FAIL 116.3 s | PASS 100.2 s
+TAKEOFF     FAIL       FAIL       FAIL 310.8 s | FAIL 297.5 s
+LINEUP      FAIL       FAIL       FAIL 315.2 s | FAIL 319.1 s
+TAXICLEAR   FAIL       FAIL       FAIL 470.2 s  [4 shards] | FAIL 448.6 s  [4 shards]
+DESTTO      FAIL       FAIL       FAIL 820.5 s  [3 shards] | FAIL 1107.1 s  [3 shards]
+FINALCLEAR  PASS       PASS       PASS 123.4 s | PASS 69.8 s
+SPAWNSEAT   FAIL       PASS       FAIL 14.2 s | PASS 13.9 s
+PREMISES    PASS       PASS       PASS 65.0 s | PASS 65.1 s
+PREMCOOK    FAIL       FAIL       FAIL 438.2 s | FAIL 437.1 s
+CITYCOOK    FAIL       PASS       FAIL 15.2 s | PASS 15.3 s
+MAPBAKE     FAIL       PASS       FAIL 32.0 s | PASS 31.0 s
+STORY       PASS       PASS       PASS 2.9 s | PASS 2.7 s
+STORYPACK   FAIL       FAIL       FAIL 13.2 s | FAIL 12.9 s
+ALTIPORT    FAIL       FAIL       FAIL 681.6 s  [4 shards] | FAIL 684.3 s  [4 shards]
+WS109       FAIL       PASS       FAIL 626.2 s  [4 shards] | PASS 683.7 s  [4 shards]
+SLOPE       FAIL       FAIL       FAIL 64.0 s | FAIL 67.8 s
+STOL        PASS       PASS       PASS 260.1 s | PASS 264.8 s
+FLIGHTQ     FAIL       FAIL       FAIL 48.7 s | FAIL 52.6 s
+branch 036d044e4: 4 PASS / 14 FAIL / 0 NO VERDICT;  master 87f68efbb: 9 PASS / 9 FAIL / 0 NO VERDICT
+
+BY ROW (FAIL and "! " rows, compared word for word, per gate):
+== ONEWAYLAND: 0 on both, 21 only on the branch, 0 only on master
+   only on the branch (x10): FAIL 7 w16 starts at its closed end, facing the open one  (108 m in of 176)
+   only on the branch (x10): FAIL 7 w17 starts at its closed end, facing the open one  (134 m in of 217)
+   only on the branch: FAIL 2 every case is answered  (7320 cases, 28 strips)
+== TAKEOFF: 0 on both, 1 only on the branch, 1 only on master
+   only on the branch: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -19.3 m past an end
+   only on master: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+== LINEUP: 3 on both, 5 only on the branch, 3 only on master
+   on both: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+   on both: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+   on both: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+   only on the branch: FAIL jolene w16: straight onto the hold (no taxi, no line-up, no replan) - HOLD>DEPART>TAXI
+   only on the branch: FAIL jolene w16: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>DEPART>TAXI
+   only on the branch: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>DEPART>TAXI
+   only on the branch: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>DEPART>TAXI
+   only on the branch: FAIL jolene w17: no drop and no bounce after the first second - 0.37 m/s
+   only on master: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+   only on master: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+   only on master: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+== TAXICLEAR: 10 on both, 75 only on the branch, 1 only on master
+   on both: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+   on both: FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   on both: FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+   only on the branch: FAIL 9 the Jodel taxied from the mill and took off  (t 69 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>ABORT>STOPPED | out of runway: 107 m left, Vr in 51 m, V=15.1 of 18.8 needed)
+   only on the branch: FAIL 6 Jolene w7 stock build stand keeps 8.00 m  (4.26 m to prop ob:o151 at (-3905.7, -23646.4))
+   only on the branch: FAIL 6 Jolene w7 stock build route out[1] keeps 8.00 m  (4.26 m to prop ob:o151 at (-3905.7, -23646.4))
+   only on the branch: FAIL 6 Jolene w7 stock build route back[1] keeps 8.00 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+   only on the branch: FAIL 6 Jolene w7 Cessna 172 (F-HCSN) stand keeps 8.50 m  (4.26 m to prop ob:o151 at (-3905.7, -23646.4))
+   only on the branch: FAIL 6 Jolene w7 Cessna 172 (F-HCSN) route out[1] keeps 8.50 m  (4.26 m to prop ob:o151 at (-3905.7, -23646.4))
+   only on the branch: FAIL 6 Jolene w7 Cessna 172 (F-HCSN) route back[1] keeps 8.50 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+   only on the branch: FAIL 6 Jolene w7 the user's Cub stand keeps 8.35 m  (4.26 m to prop ob:o151 at (-3905.7, -23646.4))
+   only on the branch: FAIL 6 Jolene w7 the user's Cub route out[1] keeps 8.35 m  (4.26 m to prop ob:o151 at (-3905.7, -23646.4))
+   only on the branch: FAIL 6 Jolene w7 the user's Cub route back[1] keeps 8.35 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+   only on the branch: FAIL 10 w2 apron:22:105 [cub] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [pietenpol] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [tigermoth] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [stearman] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [pittsAlike] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [sesqui] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [jodel] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [c172] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [chinook] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [caravan] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [rv] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [savannah] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [ul1] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [floatplane] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [pusherPod] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [motorglider] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [radial] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [etrainer] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [ttail] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [vtail] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [mw5] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [archaeopteryx] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [da62] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [skymaster] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [p38] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [beaver] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [pushPull] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [trimotor] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [fourEngine] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [ls4] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [camel] dry
+   only on the branch: FAIL 10 w2 apron:22:105 [default] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [pietenpol] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [tigermoth] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [stearman] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [pittsAlike] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [sesqui] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [jodel] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [chinook] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [rv] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [savannah] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [ul1] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [pusherPod] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [radial] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [etrainer] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [ttail] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [vtail] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [mw5] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [skymaster] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [p38] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [pushPull] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [trimotor] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [fourEngine] dry
+   only on the branch: FAIL 10 w2 apron:58:75 [camel] dry
+   only on the branch: FAIL 10 every spot x every archetype footprint that fits: in the field, flat, dry / afloat, clear; no overlap  (52377 rows, 54 failing)
+   only on the branch: FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+   only on the branch: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 12.87 m (item tw_s_summit/pilothut), driven 1.94 m (item tw_s_summit/pilothut))
+   only on the branch: FAIL 11b the altiport pose, the pilot seeing: the turn on the spot there  (@p>@h | @p>@h | disc 7.87 m (prop tw_s_summit/pilothut#bin_metal2))
+   only on the branch: FAIL 11a w16 end0 -45 m the user's Cub the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.95 m (prop? ob:o167), driven -5.08 m (prop? ob:o166))
+   only on the branch: FAIL 11a w16 end0 -60 m the user's Cub the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.95 m (prop? ob:o167), driven -5.08 m (prop? ob:o166))
+   only on the branch: FAIL 11a w16 end0 -90 m the user's Cub the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.95 m (prop? ob:o167), driven -5.08 m (prop? ob:o166))
+   only on the branch: FAIL 11c the user's Cub from the altiport apron after the slope roll-on: airborne  (t 150 s, TAXI)
+   only on the branch: FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne  (t 59 s, TAXI>STOP>HOLD>DEPART>TAXI)
+   only on the branch: FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+   only on the branch: FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the wing 1.5 m off every footprint  (-0.01 m, item tw_s_summit/pilothut at (318.9, -7852.7) in TAXI, t 58 s)
+   only on master: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+== DESTTO: 1 on both, 0 only on the branch, 0 only on master
+   on both: FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+== SPAWNSEAT: 0 on both, 5 only on the branch, 0 only on master
+   only on the branch: FAIL 2 cub at w6b on the strip's heading - off by -180.00 deg
+   only on the branch: FAIL 2 cub at w15b on the strip's heading - off by -180.00 deg
+   only on the branch: FAIL 2 c172 at w6b on the strip's heading - off by -180.00 deg
+   only on the branch: FAIL 2 c172 at w15b on the strip's heading - off by -180.00 deg
+   only on the branch: FAIL 3 calibration: unseated, the cub at w6 stands off its ground by more than 0.3 m - nearest wheel 4 cm
+== PREMCOOK: 1 on both, 2 only on the branch, 0 only on master
+   on both: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+   only on the branch: FAIL default: the record is the one cooked (532488e953b8e084 / f76d6c91f19f5f77)
+   only on the branch: FAIL town: the record is the one cooked (a330dd18696779af / 53a4dad4762c267e)
+== CITYCOOK: 0 on both, 1 only on the branch, 0 only on master
+   only on the branch: FAIL the manifest entry as committed (inputs fixture 4046deec, record a330dd18, places 2cbbf5fe, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+== MAPBAKE: 0 on both, 1 only on the branch, 0 only on master
+   only on the branch: FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+== STORYPACK: 1 on both, 0 only on the branch, 0 only on master
+   on both: FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+== ALTIPORT: 3 on both, 5 only on the branch, 5 only on master
+   on both: FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+   on both: FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+   on both: FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+   only on the branch: FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1383.6 m out (112.4 m over the strip's highest ground; the circuit 305 m))
+   only on the branch: FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755 m MSL (the strip 687..709 m); no flare-guard said | )
+   only on the branch: FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":998,"breaks":11,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1137.5); dent: the airframe dented; obstacle: a node inside an obstacle on 22 steps (max 17 nodes))
+   only on the branch: FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1137.5); dent: the airframe dented; obstacle: a node inside an obstacle on 22 steps (max 17 nodes))
+   only on the branch: FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (324.3 m)
+   only on master: FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+   only on master: FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+   only on master: FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+   only on master: FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+   only on master: FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+== WS109: 0 on both, 5 only on the branch, 0 only on master
+   only on the branch: FAIL 4 the Expert Jodel rolls on power to the top of Mountainside  (null, capsized)
+   only on the branch: FAIL 4 jodel:w4:expert completed (no capsize)  (capsized)
+   only on the branch: FAIL 4 jodel:w4:student never rolls back more than 3 m
+   only on the branch: FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+   only on the branch: FAIL 5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  (null, back 0 m)
+== SLOPE: 3 on both, 0 only on the branch, 0 only on master
+   on both: FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+   on both: FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+   on both: FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+== FLIGHTQ: 1 on both, 0 only on the branch, 0 only on master
+   on both: FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+TOTAL rows: 23 on both, 121 only on the branch, 10 only on master
