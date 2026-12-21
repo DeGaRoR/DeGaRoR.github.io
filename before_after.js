@@ -22,6 +22,11 @@ const CHANGES = {
   o200_eprops:    { engine: { mass: 86.2 }, resynth: false },
   io360_mccauley: { engine: { mass: 121.6 }, resynth: false },
   o320_mccauley:  { engine: { mass: 108.0 }, resynth: false },
+  rotax912_warp:  { engine: { mass: 52.7 }, resynth: false },
+  rotax912is_warp:{ engine: { mass: 59.2 }, resynth: false },
+  rotax915_carbon:{ engine: { mass: 77.8 }, resynth: false },
+  rotax916_carbon:{ engine: { mass: 81.4 }, resynth: false },
+  jabiru2200_std: { engine: { mass: 56.6 }, resynth: false },
 };
 const keys = Object.keys(CHANGES);
 const ORIG = {};
@@ -76,7 +81,7 @@ for (const A of D.ARCHETYPES) {
   const t = (s.engines || []).map(e => e.type);
   if (t.some(x => keys.includes(x))) cards.push([A.key + ' (' + A.name + ')', s]);
 }
-for (const bf of ['builds/cessna172r_2026-11-08.json', 'builds/cessna_stol_2026-12-07.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/boatlab/pylonTractor.json', 'builds/boatlab/twoStep.json', 'builds/candidates/ugly_bi.json', 'builds/candidates/B-ITES.json', 'builds/pa18_floats_2026-10-23.json', 'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json']) {
+for (const bf of ['builds/cessna172r_2026-11-08.json', 'builds/cessna_stol_2026-12-07.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/boatlab/pylonTractor.json', 'builds/boatlab/twoStep.json', 'builds/candidates/ugly_bi.json', 'builds/candidates/B-ITES.json', 'builds/pa18_floats_2026-10-23.json', 'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json', 'builds/boatlab/aftBlade.json','builds/boatlab/be103.json','builds/boatlab/pushAft.json','builds/boatlab/rodBoat.json','builds/boatlab/seawind.json','builds/boatlab/tandem.json','builds/candidates/buggy_2026-11.json','builds/candidates/stol_cub_showcase.json','builds/candidates/superpetrel_V4_2.json','builds/candidates/Twin_busher_floats_4b.json','builds/client_cub_floats_2026-11-13.json','builds/client_cub_upgraded_2026-11-13.json','builds/player/risen_2026-12-04.json','builds/rufus_2026-10-18_certified.json']) {
   let r; try { r = LB.loadBuild(path.join(FD, bf)); } catch (e) { console.log('SKIP ' + bf + ' ' + e.message); continue; }
   const t = (r.spec.engines || []).map(e => e.type);
   if (t.some(x => keys.includes(x))) cards.push([bf, r.spec]); else console.log('NOT FLYING A CHANGED ROW: ' + bf + ' ' + t.join(','));
