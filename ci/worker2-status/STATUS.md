@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 23:24Z
+# WORKER-2 status, 2026-12-21 23:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **pl-cand7-rt**, started 23:12Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -590,15 +589,19 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-beta-1 DONE (A0 Assist): BETA, COMMITHYGIENE, PLANEFICHE all PASS on e1b5c2a5b (HEAD checked)
 - pl-bootbar-g1 reruns pushed: ROUNDTRIP alone FAIL (5), no kills, rows word for word as a0-planeload-1's ROUNDTRIP alone; pl-cand7-rt running since 23:12
 - pl-ws458-g1 (Perf Lead, WS-458) queued after pl-lite-g1 on d0a7c21d2; its mutant's source commit 08d542c6f is NOT on origin yet (checked again when the step runs; else ENV:08d542c6f)
+- width-c7-3 (A0 Assist, FAST TRACK) next: A 3e4479a25 / B 28eb53644, 10 gates each, one at a time; pl-lite-g1 and pl-ws458-g1 after it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-lite-g1 |  |
+| 1 | pl-cand7-rt |  |
+| 2 | pl-lite-g1 |  |
+| 3 | width-c7-3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-cand7-rt | 23:41 | end | FAIL  PASS 0 / FAIL 2 / NO VERDICT 0; pl-cand7-rt (* Perf Lead): ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master cand7, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ROUNDTRIP      FAIL (4); L01 INSTANT        NO VERDICT (no GATE line)  / alone again --jobs=1: FAIL (4 row(s) differ); the whole FRAMECOST section: framecost_rows.txt (1 lines); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; FRAMECOST again |
 | reds-beta-1 | 22:57 | end | DONE  PASS 3 / FAIL 0 / NO VERDICT 0; reds-beta-1 (* A0 Assist): ref e1b5c2a5b7421cdbeb5a88c69cbfeddc9585219c (claude/reds-beta-bake); one line from flyDiy/; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BETA           PASS; L01 COMMITHYGIENE  PASS; L01 PLANEFICHE     PASS |
 | pl-bootbar-g1 | 22:52 | end | FAIL  PASS 6 / FAIL 3 / NO VERDICT 0; pl-bootbar-g1 (* Perf Lead): ref d26b356597b1555253aa0e38824bee5ffdd11e4e (claude/perf-bootbar-1, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  PASS; L01 BOOT           PASS; L01 UISMOKE        PASS; L01 INSTANT        NO VERDICT (no GATE line)  / alone again --jobs=1: FAIL (4 row(s) differ); L01 GARAGEFIRST    PASS; L01 PHONETRIP      PASS; L01 ROUNDTRIP      FAIL (4)  / a |
 | rg-rockhit-4 | 22:19 | end | DONE rg-rockhit-4: six runs; rg-rockhit-4 (* World - rocks & ground, WS-279): HITBOX alone (--jobs=1), A a49928e2d (claude/rock-hitbox-2) and B 28eb53644 (cand7) alternating; verdicts from the GATE lines only; the e lines word for word; the jodel e line's ms (spec against raster), run by run: |
