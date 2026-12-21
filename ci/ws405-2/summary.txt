@@ -1,3 +1,4 @@
+ws405-2 DONE: 3 PASS (CLOUD, CLOUDSOFT, ASSETS) / 0 FAIL / 0 NO VERDICT on bb3568bae (built here, build 58a55afd86f5, not committed). No red, so nothing ran on master 6167a7873.
 job ws405-2 @ bb3568baec3ae4b92842560e679f4187c306f4b8 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
