@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 18:08Z
+# WORKER-2 status, 2026-12-21 18:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **rg-rockhit-3**, started 18:48Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -558,6 +559,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - nc3-derived-base: jobs=3 run cut by 5 OOM kills (16:26); rerun with --jobs=2, partials pushed
 - reds-beta-1 (A0 Assist) queued after nc3-derived-base; its ref e1b5c2a5b is not on origin yet (no branch claude/reds-beta-bake), the waiter starts it once it is
 - nc3-derived-base FAIL (82db61112): DERIVED 17 shards PASS, shard 17/18 FAIL: list:106 Spitfire (WIP), s1X -> 0 objects DIFFER 3 (AEROSKIN_SURF on 0 / off 1); no OOM kills in the jobs=2 run
+- rg-rockhit-3 (World rocks & ground) started: A a49928e2d (14 gates), then B 28eb53644 (reds + ROCKMAP); reds-beta-1 still waits for its ref
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
