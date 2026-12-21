@@ -1,4 +1,4 @@
-RUNNING ws364-q-1: branch 5357a73d7 PASS 8 / FAIL 2 / NO VERDICT 0; master 6167a7873 PASS 0 / FAIL 0 / NO VERDICT 0; red: ROUNDTRIP,FRAMECOST
+RUNNING ws364-q-1: branch 5357a73d7 PASS 8 / FAIL 2 / NO VERDICT 0; master 6167a7873 PASS 8 / FAIL 2 / NO VERDICT 0; red: ROUNDTRIP,FRAMECOST
 
 ws364-q-1 — WORKER-4, for * World. Both sides built here with node tools/build.js (never committed); commands from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --only=<the 10 gates>.
 With --jobs=1 a gate is not sharded and is cut at 1800 s; a gate so cut (or with no GATE line) is NO VERDICT and runs once more alone with the 3 h copy tools/run_gates_long.js (uncommitted); both reported.
@@ -41,29 +41,59 @@ NOTE: git diff 6167a7873 5357a73d7 touches only flyDiy/src/viewer/ground_v2.js, 
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 2. MASTER 6167a7873 (its parent), 10 gates (master.log):
-  not run yet
+  SPLAT: PASS
+  GFX: PASS
+  COVER: PASS
+  LAWN: PASS
+  COVERBLOCKS: PASS
+  STRIPWORKER: PASS
+  ROCKMAP: PASS
+  PROGRAMS: PASS
+  ROUNDTRIP: FAIL  (GATE ROUNDTRIP: FAIL (5))
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  FRAMECOST: FAIL  (GATE FRAMECOST: FAIL (16))
+      FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 3. THE RED GATES (FAIL on either side), word for word: rows on both / only on the branch / only on master:
-  ROUNDTRIP: branch FAIL, master None; on both 0 / only on the branch 5 / only on master 0
-      only on the branch: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-      only on the branch: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-      only on the branch: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-      only on the branch: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-      only on the branch: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-  FRAMECOST: branch FAIL, master None; on both 0 / only on the branch 16 / only on master 0
-      only on the branch: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-      only on the branch: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-      only on the branch: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-      only on the branch: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-      only on the branch: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
-      only on the branch: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
-      only on the branch: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
-      only on the branch: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
-      only on the branch: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-      only on the branch: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-      only on the branch: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-      only on the branch: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
-      only on the branch: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
-      only on the branch: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
-      only on the branch: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
-      only on the branch: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  ROUNDTRIP: branch FAIL, master FAIL; on both 5 / only on the branch 0 / only on master 0
+      on both: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      on both: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      on both: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      on both: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      on both: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  FRAMECOST: branch FAIL, master FAIL; on both 16 / only on the branch 0 / only on master 0
+      on both: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      on both: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      on both: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      on both: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      on both: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+      on both: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      on both: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+      on both: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      on both: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      on both: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      on both: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      on both: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+      on both: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      on both: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+      on both: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      on both: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
