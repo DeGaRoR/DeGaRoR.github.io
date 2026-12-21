@@ -1,0 +1,2 @@
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,FLIGHTREC,UISMOKE,PROGRAMS
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST

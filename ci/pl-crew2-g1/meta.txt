@@ -1,0 +1,6 @@
+job: pl-crew2-g1 (* Perf Lead): crew-log-2 without the per-mesh hook (ffa2e2a76); are the two FRAMECOST rows of a0-cand4-1 (cessna stand/taxi cb.onBeforeRender rose 4 -> 11) gone?
+ref: 09e8c0fbf7d22cad39f2570d3c141a482e8aea6f (claude/ready/crew-log-2, built as committed, no build) in /workspace/wt
+lines (lines.txt), each from flyDiy/, capped at 4 h; logs L<NN>.log
+the last commit's subject ends DONE when every gate is PASS, else FAIL
+start: 2026-12-21T12:28:47Z
+HEAD 09e8c0fbf7d22cad39f2570d3c141a482e8aea6f, checked (/workspace/wt)
