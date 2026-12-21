@@ -368,6 +368,9 @@ NOTE: kernel memory kill at 2026-12-21T02:47:03Z in step 2a on A: 'Memory cgroup
   CITYCOOK: not run yet
   MAPBAKE: not run yet
 
+2, PAVEXACT once more alone on A (--jobs=1; in 2a its child was killed for memory at 02:47:03Z beside STRIPWORKER: its row "the old child: exit null"; its 2a verdict above is its own GATE line and stands; both reported) (rerun_alone_PAVEXACT_A.log):
+  PAVEXACT: PASS
+
 3. The gates red on A in step 2, on B (step3_B.log, --jobs=2):
   not run yet
 
