@@ -1,7 +1,7 @@
 job: a0-cand5-4
 sha: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [L0_head]
 start 2026-12-21T11:28:13Z
@@ -17,6 +17,11 @@ end 2026-12-21T11:46:34Z rc=0
 start 2026-12-21T11:46:38Z
 cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOWNBAKE; echo "run_gates exit $?"
 end 2026-12-21T11:46:38Z rc=0
+
+[L3_GARAGEBUGS]
+start 2026-12-21T11:46:41Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS; echo "run_gates exit $?"
+end 2026-12-21T11:47:34Z rc=0
 
 [build]
 HEAD: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (job ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775); run_gates_long exit 0; no build (built ref).

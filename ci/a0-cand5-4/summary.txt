@@ -1,4 +1,4 @@
-job a0-cand5-4 @ 1f6d12a7f64c52723fcdd42c423eaddfe0884775 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-cand5-4 @ 1f6d12a7f64c52723fcdd42c423eaddfe0884775 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -17,6 +17,10 @@ the gates' own lines:
 the gates' own lines:
    GATE FLOWNBAKE: PASS
 
+== L3_GARAGEBUGS: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS; echo "run_gates exit $?" | start 2026-12-21T11:46:41Z | end 2026-12-21T11:47:34Z rc=0
+the gates' own lines:
+   GATE GARAGEBUGS: PASS
+
 ==== L0_head ====
 (no gate sections: probe output, see the log)
 
@@ -27,6 +31,11 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== L2_FLOWNBAKE ====
 FLOWNBAKE      PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== L3_GARAGEBUGS ====
+GARAGEBUGS     PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
