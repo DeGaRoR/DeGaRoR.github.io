@@ -15,3 +15,4 @@ LINE 02 HOUSEWORKER start 05:35:57: node tools/run_gates.js --no-build --jobs=1 
 LINE 01 HOUSEWORKER alone exit 0 | GATE HOUSEWORKER: PASS | HOUSEWORKER PASS   878.4 s
 LINE 02 TREESHEETS start 05:50:38: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREESHEETS
 LINE 01 TREESHEETS alone exit 1 |  | TREESHEETS FAIL  1800.1 s
+=== CMD exit=0 2026-12-21T06:20:41Z

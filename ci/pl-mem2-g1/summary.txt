@@ -1,11 +1,14 @@
-pl-mem2-g1 (Perf Lead, for the second cut): on d09c5ae7e (claude/perf-mem-2, built as committed, no build); your cmd with --verbose added (every gate's full output); in progress. L01.log the whole run, gates/<GATE>.log each gate's own section.
+DONE pl-mem2-g1: PASS 13 / FAIL 2 / NO VERDICT 1
 
+pl-mem2-g1 (Perf Lead, for the second cut): on d09c5ae7e (claude/perf-mem-2, HEADCHECK in meta.txt; built as committed, no build). From flyDiy/: your cmd node tools/run_gates.js --no-build --only=<your 16> with ONE flag added, --verbose, so every gate's full output is kept (run_gates hides passing gates without it); jobs as you sent it (the default, 4). L01.log is the whole run; gates/<GATE>.log is each gate's own section (and <GATE>_alone.log where a gate with no GATE line or a killed page ran once more alone, --jobs=1). Line 01 ran under memory pressure (5 out-of-memory kills in the kernel log, 05:10-05:20Z, jobs=4: one chrome page 4.6 GB, four node 4.6-5.6 GB; my run.log line 02 says 4 and three node, a miscount): besides FRAMECOST and PATCHWORKER (a killed page), HOUSEWORKER and TREESHEETS also ran once more alone (line 02, the same worktree and build); a verdict below is the alone run where there is one.
+HEADCHECK git rev-parse HEAD = d09c5ae7ef7d4c57abd762c386cf50eef1fda869 = the job's ref d09c5ae7ef7d4c57abd762c386cf50eef1fda869
 LINE 01/1 start 05:07:44, from flyDiy/: node tools/run_gates.js --no-build --verbose --only=KTX2,GFX,UISMOKE,FLIGHTREC,PREMISES,PATCHBOUNDS,PATCHWORKER,PATCHFAR,HOUSE,HOUSEWORKER,TREES,TREESHEETS,GFXLOOK,PROGRAMS,LOADS,FRAMECOST
 LINE 01 exit 1, 901 s | 16 GATE lines
 LINE 01: PATCHWORKER has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 01 PATCHWORKER alone exit 0 | GATE PATCHWORKER: PASS | PATCHWORKER PASS   453.0 s
 LINE 01: FRAMECOST has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 01 FRAMECOST alone exit 1 | GATE FRAMECOST: FAIL (15) | FRAMECOST FAIL   328.4 s
+HEADCHECK after the restart: HEAD 4734b52d9c35171626df4e2d349f65ede5ce7484 is this job's own result commits on top of the ref d09c5ae7ef7d4c57abd762c386cf50eef1fda869 (only ci/ differs; the code is exactly the ref)
 LINE 02 HOUSEWORKER start 05:35:57: node tools/run_gates.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
 LINE 01 HOUSEWORKER alone exit 0 | GATE HOUSEWORKER: PASS | HOUSEWORKER PASS   878.4 s
 LINE 02 TREESHEETS start 05:50:38: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREESHEETS
@@ -45,4 +48,4 @@ LINE 01 TREESHEETS alone exit 1 |  | TREESHEETS FAIL  1800.1 s
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-SO FAR: PASS 13 / FAIL 2 / NO VERDICT 1
+DONE pl-mem2-g1: PASS 13 / FAIL 2 / NO VERDICT 1
