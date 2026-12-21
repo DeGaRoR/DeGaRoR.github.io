@@ -95,6 +95,15 @@ function verdicts(R) {
   // 6
   row('6', Array.isArray(P.lp) && J(P.lp.map(r => r.idx).sort()) === '[2,3]' && P.lp.every(r => r.job && r.figM === 16) && Array.isArray(N.lp) && !N.lp.length,
       'the stop\'s door (CAGE_JOIN.livePeople, the job\'s alone) hands P\'s two passengers and nothing in the sandbox', J({ P: P.lp, N: N.lp }));
+  // 8 PILOT-SNAP (21 Dec 2026, the user: "the pilot missing in most of my flights")
+  const H = N.held || {}, w = H.wire || {}, l = H.landed || {}, a = H.again || {};
+  const pil = x => Array.isArray(x.people) && x.people.some(s => /^pilot:/.test(s));
+  row('8a', !H.err && typeof w.bodies === 'string' && /(^|,)edCrew1:-(,|$)/.test(w.bodies) && !pil(w),
+      'the racer still on the wire: the crew stamps its pilot undressed (edCrew1:-) and a snapshot then flies no pilot (the fault\'s state)', J(w));
+  row('8b', typeof l.bodies === 'string' && l.bodies !== w.bodies && /(^|,)edCrew1:[^-,]/.test(l.bodies) && pil(l),
+      'the body landed: the stamp changes (so the roll-out\'s snapshot key changes and it snapshots again) and the snapshot flies the pilot', J(l));
+  row('8c', typeof a.bodies === 'string' && a.bodies === l.bodies && pil(a),
+      'the same build again: the same stamp (TANK-LOOP\'s skip still holds for a crew that did not change)', J(a));
   return rows;
 }
 
@@ -116,6 +125,9 @@ function sourceRows() {
       'the tank fit walks the build\'s crew (the job\'s figures skipped, the ghost read) in its points and its key');
   row('7g', /window\.CAGE_CREW_JOB = \(job, now\) =>/.test(crew) && /\(out \? ghostOf\(\) : group\)\.add\(sg\)/.test(crew) && /markLive\(occ, CH, role, idx, s, jobs, ctx, job\)/.test(crew),
       'the crew layer: the door, the chair built off the layer, the job\'s passenger forced live');
+  const sk = app.slice(app.indexOf('  const snapKey = k => {'), app.indexOf('\n  };\n', app.indexOf('  const snapKey = k => {')));
+  row('7h', sk.length > 30 && /window\.CAGE_CREW\.bodies/.test(sk) && /return k \+ job \+ bodies;/.test(sk) && /DBG\.bodies = occs\.map\(o => o\.fig\.name \+ ':' \+ \(o\.char \? o\.char\.key : '-'\)\)/.test(crew),
+      'PILOT-SNAP: the snapshot\'s key carries the crew\'s bodies (CAGE_CREW.bodies, each figure and the body it wears)');
   return rows;
 }
 
@@ -155,6 +167,10 @@ if (process.argv.includes('--selftest') && !bad.length) {
   doctor('the chair left on the layer', '4', D => { D.P.probe.names.push('edSeat4'); D.P.probe.seatVerts[3].onLayer = D.N.probe.seatVerts[3].onLayer; });
   doctor('a passenger baked into the flown mesh', '5b', D => { D.Q.probe.snap.nv += 1200; });
   doctor('the spec moved by the job (a tank refitted round a passenger)', '2a', D => { D.P.spec = Object.assign({}, D.P.spec, { energy: { doctored: 1 } }); });
+  doctor('the stamp blind to a landed body (the fault as found: the roll-out skipped its snapshot)', '8b', D => { D.N.probe.held.landed.bodies = D.N.probe.held.wire.bodies; });
+  doctor('the landed snapshot still without its pilot', '8b', D => { D.N.probe.held.landed.people = []; });
+  doctor('a stamp that moves on every build (a snapshot every roll-out)', '8c', D => { D.N.probe.held.again.bodies += '|x'; });
+  doctor('a held pilot not stamped undressed', '8a', D => { D.N.probe.held.wire.bodies = D.N.probe.held.landed.bodies; });
   doctor('a job\'s passenger missing from the payload', '5a', D => { D.P.probe.snap.people = D.P.probe.snap.people.filter(r => r.idx !== 3); });
   doctor('the build\'s co-pilot still flown under a crates job', '3b', D => { D.E.probe.names.push('edCrew2'); D.E.probe.live.push({ idx: 2, role: 'cop', job: false, dressed: true, inScene: true }); });
 }

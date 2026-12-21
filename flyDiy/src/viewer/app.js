@@ -17354,7 +17354,16 @@
   });
   const buildKey = () => { if (!tripSync) tripSync = tripExport(); return tripSync ? tripSync.key : null; };
   // G2715 (CREW-SEATS): the snapshot's key = the build's + the job the crew layer seats (none: the build's key alone)
-  const snapKey = k => (k != null && window.FLYDIY_CREW_JOB ? k + '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : k);
+  // PILOT-SNAP (REDS, 21 Dec 2026, the user: "the pilot missing in most of my flights"): ...and the crew's BODIES (the crew
+  // layer's CAGE_CREW.bodies): a character that lands after the snapshot changes the key, so the next roll-out takes the
+  // snapshot again with the pilot dressed - the same build whose crew stood undressed at its load's sync no longer flies
+  // that frozen payload (TANK-LOOP's skip keeps holding for a build whose crew did not change)
+  const snapKey = k => {
+    if (k == null) return k;
+    const job = window.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : '';
+    const bodies = window.CAGE_CREW && typeof window.CAGE_CREW.bodies === 'string' ? '|bodies ' + window.CAGE_CREW.bodies : '';
+    return k + job + bodies;
+  };
   // THE STAND, off the route's inputs (applyRoute's own reading, the sim untouched): where the boot grows the ring and
   // the town before the aeroplane has left the shed, and the world's key after
   // G2630: the last finite CG the frame drew (a NaN pose keeps it; the stand, else the origin, before any)
