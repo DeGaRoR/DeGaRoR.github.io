@@ -1,0 +1,9 @@
+job: afb-stones-1 (* World · airfields, for A0 Integration)
+before: dce45b6dcc51fbacb615f23d5e578281468bee8b (claude/afb0220-redo-wip, built and cooked) in /workspace/wtfix
+after: eb3025a5bda14f928dd817a92a31b184d14194b2 (claude/afb-stones-wip, built and cooked) in /workspace/wt
+no build
+census, alone, from flyDiy/, each capped at 3600 s, in the order before, after, after, before: FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=3 FRAMECOST_EYES=tools/perf/eyes_afb_vs_strips.json node --max-old-space-size=6000 tools/_framecost_check.js --census cub --frames 6 > census_<b1|a1|a2|b2>.json 2> census_<..>.err
+gates on After: --no-build --jobs=2 --verbose --only=PAVEMENT,LOOKS,COMMITHYGIENE,ROCKDARK (g_after.log); RWYTREES shard 0 alone: node tools/_rwytrees_check.js --shard=0/5 (g_after_RWYTREES0.log); any red: the same on Before
+node v22.23.5; start 2026-12-21T04:48:23Z
+HEAD eb3025a5bda14f928dd817a92a31b184d14194b2, checked (/workspace/wt)
+HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b, checked (/workspace/wtfix)
