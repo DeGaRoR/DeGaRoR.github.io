@@ -1,5 +1,6 @@
-rg-walkcost-2 (World rocks and ground, TREE-ROWS probe, no gates): on b3a3a2812 (claude/tree-rows-probe3 v2, GC apart), built here (uncommitted, not pushed); in progress (laptop first, then gamer).
+DONE rg-walkcost-2
 
+rg-walkcost-2 (World rocks and ground, TREE-ROWS; a debugging probe, no gates): on b3a3a2812 (claude/tree-rows-probe3 = rg-walkcost-1 plus garbage collections counted apart, HEADCHECK in meta.txt), built here (node flyDiy/tools/build.js, uncommitted, never pushed). From flyDiy/, one after the other, nothing else running on the box (one lane): node --max-old-space-size=6144 tools/_probe_walkcost.js laptop (L01.log), then gamer (L02.log, run after the laptop result was pushed); both outputs whole.
 HEADCHECK git rev-parse HEAD = b3a3a281261c776144e8f19dafb3f176bc9e9078 = the job's ref b3a3a281261c776144e8f19dafb3f176bc9e9078
 === build exit=0
 LINE 01/2 start 19:39:09, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkcost.js laptop
