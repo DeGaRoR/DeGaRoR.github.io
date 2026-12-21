@@ -1,0 +1,18 @@
+=== ENGROWIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements in the page
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least the six family pairs)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 each key drawn twice gives its id to the copy of the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a second element with an existing id is caught by 1
+  PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): 1 no id is held by two elements in the page
+  PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least the six family pairs)
+  PASS electric (the Pipistrel starter): 2 each key drawn twice gives its id to the copy of the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS electric (the Pipistrel starter): selftest - a second element with an existing id is caught by 1
+GATE ENGROWIDS: PASS
+
+──────── summary ────────
+ENGROWIDS PASS   436.4 s
+total            436.4 s
+
+BATTERY: PASS

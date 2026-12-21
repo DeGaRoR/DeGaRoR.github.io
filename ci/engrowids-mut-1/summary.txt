@@ -1,0 +1,25 @@
+engrowids-mut-1 (Livery, for A0: GATE ENGROWIDS must fail where it should): LINE A on 16ef099b3 (claude/enggarage-wip) expected PASS, LINE B on the mutant 51458c176 (claude/enggarage-mut) expected FAIL; each built (not committed), from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS; in progress.
+
+HEADCHECK git rev-parse HEAD = 16ef099b3e1364ce28e56d9c49384c1f80cf7909 = the job's ref 16ef099b3e1364ce28e56d9c49384c1f80cf7909
+=== build exit=0
+LINE A (01/2) start 20:15:29, on 16ef099b3 (built above), from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS
+LINE 01 exit 0, 436 s | GATE ENGROWIDS: PASS | 9 PASS lines, 0 FAIL lines
+
+## LINE A on 16ef099b3 (expected PASS): A.log
+  GATE ENGROWIDS: PASS
+  AS EXPECTED (PASS)
+  every PASS/FAIL line:
+  PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+    PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements in the page
+    PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least the six family pairs)
+    PASS piston (the Christen Eagle, Lycoming IO-360): 2 each key drawn twice gives its id to the copy of the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a second element with an existing id is caught by 1
+    PASS electric (the Pipistrel starter): the page flies the electric engine
+    PASS electric (the Pipistrel starter): 1 no id is held by two elements in the page
+    PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least the six family pairs)
+    PASS electric (the Pipistrel starter): 2 each key drawn twice gives its id to the copy of the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+    PASS electric (the Pipistrel starter): selftest - a second element with an existing id is caught by 1
+
+## LINE B on 51458c176 (expected FAIL): B.log
+  not run yet
+
