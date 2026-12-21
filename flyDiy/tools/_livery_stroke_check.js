@@ -10,7 +10,7 @@
 // a whitelisted formula parser (aeroFxParse). Plus the chequer's counts 2..64 x 1..32 and the layer's 12 m x 4 m.
 //
 // WHAT IS PROVEN, in node (the geometry is pure; the draw is run against a recording context, as GATE SKINMAT):
-//   1  the kit's order: stroke LAST (index 15), every older pattern at the index a saved layer names
+//   1  the kit's order: stroke at index 15, newer patterns after it, every older pattern at the index a saved layer names
 //   2  the parser: a whitelist table evaluates to the right numbers, a refuse table is refused whole (and a refused
 //      formula draws the linear curve), the parser's source holds no eval / Function / with
 //   3  polygons: every point finite and near the page, a straight line's top edge above its bottom edge, the width
@@ -68,7 +68,12 @@ const OLD = ['cheat line', 'twin stripe', 'sweep', 'flash', 'chequer', 'fade', '
              'bands', 'pattern', 'tartan', 'flag', 'sweep stripes', 'mountains'];
 check(OLD.every((n, i) => A.AERO_KIT[i] && A.AERO_KIT[i].name === n),
   '1 every older pattern keeps the index a saved layer names', A.AERO_KIT.map(k => k.name).join(','));
-check(ST === 15 && ST === A.AERO_KIT.length - 1, '1 stroke is appended LAST (index 15)', ST);
+// (SHARK MOUTH, 21 Dec: "stroke LAST" held while nothing came after it; what a saved layer needs is that stroke KEEPS
+// index 15 and that a newer pattern is appended AFTER it - never inserted before - so the two are checked, not "last")
+check(ST === 15 && A.AERO_KIT.findIndex(k => k.name === 'stroke') === 15,
+  '1 stroke keeps index 15 (the fifteen older patterns before it)', ST);
+check(A.AERO_KIT.slice(16).every(k => k && k.name && k.draw && !OLD.includes(k.name)),
+  '1 every pattern newer than stroke is appended after it (index 16 on)', A.AERO_KIT.slice(16).map(k => k.name).join(','));
 const SP = A.AERO_KIT[ST] || { k: [] };
 check(SP.asp === 1 && SP.fx === 1 && SP.k.length === 11 && SP.k.length <= A.AERO_KIT_KNOBS && SP.cn.length === 2,
   '1 stroke: metric (asp), reads a formula (fx), eleven knobs within AERO_KIT_KNOBS, two colours');
