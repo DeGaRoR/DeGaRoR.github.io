@@ -322899,3 +322899,22 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - THE FIX: the crew layer stamps who is drawn in which body (CAGE_CREW.bodies: 'edCrew1:ch20', '-' while undressed), and the roll-out's snapshot key (app.js snapKey) carries it. A body that lands changes the key, so the next roll-out takes the snapshot again with the pilot; a crew that did not change keeps the same key, and TANK-LOOP's skip holds.
 - GATE CREWSEATS 8a-8c: the racer held on the wire for one build (8a: stamped undressed, the snapshot flies the co-pilot only - the fault's state), landed (8b: the stamp changes, the snapshot flies the pilot), the same build again (8c: the same stamp). 7h: the key reads the stamp. Four planted readings each turn their row red; without the fix 8a-8c and 7h are red. tools/_load_build.js hands the probe its rebuild (W.__rebuild, only with FLYDIY_JOIN_PROBE).
 - PILOT-SNAP 2 (A0's yes, 21 Dec): a roll-out WHILE the body is still loading (CAGE_CREW_PENDING) waits for it before the snapshot, 3 s at most (CREW_SEAT_CAP_MS), the loading line saying "seating the pilot..."; at the cap it goes as it is (that flight without the body, the next roll-out's key takes it). crewSeatWait returns null when nothing is pending, so the step runs as before. It waits only for a seat still UNDRESSED (crewUndressed: the stamp's ":-") with a character on the wire: CAGE_CREW_PENDING alone stayed true through a roll-out for other bodies (the page proof 21 Dec: 3.4 s waited with the pilot dressed). THE PAGE PROOF (21 Dec, page_rig, the user's Skymaster save restored as the working build, fresh page, roll out with no edit): base fcc24a5eb flew NO people 5 runs of 5 (the garage's snapshot had none from the load and never got them); the fix flew the pilot 5 of 5; the garage usable at the same time (51 s both: the hold sits inside the boot's own wait for the crew). The default Cub kept its pilot on the base (4 runs): on a rig it is the boot's synchronous default, no loadSpec, so its snapshot comes after the crew landed. GATE CREWSEATS 8d: the C172 build restored through the load chain, app.js's OWN snapKey moves when the body lands and holds after; the base's snapKey turns it red (a selftest doctor). Also found: on a slow line the boot gives up on the crew (WS-409). GATE CREWSEATS 7i (the step waits, then snapshots) and 9a-9c (app.js's own crewSeatWait on clocks: a body landing in 0.4 s is waited for, one that never lands goes at 3 s, nothing pending is no wait); three planted waits each red.
+
+## WS-453 CERTPACE - THE CERTIFICATE WAITS WHILE THE FLIGHT IS BEHIND REAL TIME (22 Dec 2026, Perf Lead)
+
+- **Why** (the user's EliteBook log, i5-7xxxU 2 cores / 4 threads, HD 620, ?profile=phone, the Cub): the certificate asked at
+  the roll-out (G1831) ran 270 s on the bench's thread (8-24 s in node on the box) and fought the physics worker and the page
+  for the two cores. The first flight's physics step was 95 ms (27 % of real time) from 70 s to 280 s, then 25 ms within the
+  same 15 s as the bench's thread ended; the page's own work fell from 30 to 12 ms a frame. The user's note at that moment:
+  "suddenly got smoother physics when going straight".
+- **What**: app.js certPace, called each frame while a certificate is on its way, holds the job BETWEEN TWO OF ITS CASES
+  (bench_worker.js 'pace': the job kept, its loop on a 250 ms timer) while the physics worker reports a dilation under 0.95;
+  it lets it go in the garage, or after 5 s back at real time (a quick machine runs it as before). The flight already starts
+  on D1a's limits until the stamp lands, so a held certificate is what every flight's first seconds were. A case already
+  running finishes first (one case is the granularity: ~1-2 s on the box, ~20 s on that laptop). The holds go to the flight
+  log ('cert' events) and to CERT_STATE (held, holds, heldMs).
+- **Gate**: GATE CERTPACE (tools/_certpace_check.js; run_gates core, wall 20): the real worker body on fake timers (held: no
+  case moves; let go: one answer), the real certPace on stubs (real time never holds; behind, one hold; 4 s back still held,
+  past 5 s let go; the garage lets go at once; a replaced job held afresh), and the wiring.
+- **Not done**: the step itself on that CPU (19-25 ms airborne for the Cub, so 0.7-0.9 of real time at best) - that is the
+  per-substep cost, a separate item.

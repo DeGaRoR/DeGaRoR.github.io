@@ -17078,7 +17078,32 @@
       } else compute();
     } catch (e) { console.warn('certificate:', e && e.message); }
   }
-  if (typeof window !== 'undefined') window.CERT_STATE = () => ({ last: certLast, pending: !!certJob, cached: certCache.size,
+  // WS-453 (the user's EliteBook, i5-7xxxU 2 cores / 4 threads, 22 Dec log): THE CERTIFICATE WAITS WHILE THE FLIGHT IS BEHIND
+  // REAL TIME. Asked at the roll-out, it took 270 s on that CPU (8-24 s on the box) and fought the physics worker for the
+  // two cores: the first flight's step 95 ms (27 % of real time) until it finished, then 25 ms within the same 15 s ("suddenly
+  // got smoother physics"). The flight starts on D1a's limits until the stamp lands anyway (above), so the job is only
+  // PACED: held between two of its cases (bench_worker.js 'pace') while the physics worker reports a dilation under 0.95,
+  // let go in the garage, or after 5 s at real time (a quick machine: as before). A machine at real time never holds it
+  let certHeld = false, certHeldJob = null, certFastT = 0, certHolds = 0, certHeldMs = 0, certHeldT = 0;
+  function certPace() {
+    const job = certJob;
+    if (certHeld && (!job || !job.w || certHeldJob !== job)) { certHeld = false; certHeldJob = null; certHeldMs += perfNow() - certHeldT; }   // (a job done, killed or replaced: its thread is gone, a new one starts unheld)
+    if (!job || !job.w) return;
+    const wp = (!inGarage && typeof SIMW !== 'undefined' && SIMW) ? SIMW.perf() : null;
+    const live = !!(wp && wp.live), now = perfNow();
+    let hold = certHeld;
+    if (live && wp.dil < 0.95) { hold = true; certFastT = 0; }
+    else if (certHeld) {
+      if (!live) hold = false;
+      else { if (!certFastT) certFastT = now; if (now - certFastT > 5000) hold = false; }
+    }
+    if (hold === certHeld) return;
+    certHeld = hold;
+    if (hold) { certHolds++; certHeldT = now; certHeldJob = job; } else { certHeldMs += now - certHeldT; certHeldJob = null; }
+    job.w.post({ kind: 'pace', hold });
+    try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('cert', hold ? null : Math.round(now - certHeldT), hold ? 'held: the flight is behind real time (dilation ' + (live ? wp.dil.toFixed(2) : '-') + ')' : 'let go' + (inGarage ? ' (the garage)' : ' (the flight at real time)')); } catch (e) {}
+  }
+  if (typeof window !== 'undefined') window.CERT_STATE = () => ({ last: certLast, pending: !!certJob, cached: certCache.size, held: certHeld, holds: certHolds, heldMs: Math.round(certHeldMs),
     stamped: !!(sim && typeof sim.cert === 'function' && sim.cert()) });
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
     if (GARAGE_ONLY) return;           // G2100: the phone garage has no world to roll out into
@@ -24143,6 +24168,7 @@
     const fdt = pc.dt, tLoop0 = perfNow();
     let physMs = 0, simDt = 0, ran = 0;
     simwRan = -1;                      // G820: -1 = no worker frame this frame (the page's own, or nothing flies)
+    if (certJob) certPace();           // WS-453: the certificate held while the flight is behind real time
     // MANUAL CONTROLS (G200): the hand is read FIRST, every frame, in the shed
     // and in the air — the toggle and the view keys work under the AP, and
     // a stand with a real hand on it shows THAT instead of the sweep below.
