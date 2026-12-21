@@ -1,0 +1,27 @@
+93f6b3262a20c79dfddaeeafc2a6fc5534236473
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDSOFT ===
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 718 s
+GATE CLOUDSOFT: PASS
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== ASSETS ===
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (33.7 s)
+GATE ASSETS: PASS
+
+──────── summary ────────
+CLOUD     PASS  1186.9 s
+CLOUDSOFT PASS  1346.9 s
+CLOUDGHOST PASS     0.3 s
+ASSETS    PASS    33.8 s
+total           2567.9 s
+
+BATTERY: PASS
+run_gates exit 0
