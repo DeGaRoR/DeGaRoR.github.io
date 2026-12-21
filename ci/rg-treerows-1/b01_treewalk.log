@@ -1,0 +1,31 @@
+ea1845e3d12a1e016c89d8286ffa636f4ea1b24f
+[run_gates] 0/1 jobs done · running TREEWALK 30 s
+[run_gates] 0/1 jobs done · running TREEWALK 60 s
+[run_gates] 0/1 jobs done · running TREEWALK 90 s
+[run_gates] 0/1 jobs done · running TREEWALK 120 s
+[run_gates] 0/1 jobs done · running TREEWALK 150 s
+[run_gates] 0/1 jobs done · running TREEWALK 180 s
+[run_gates] 0/1 jobs done · running TREEWALK 210 s
+[run_gates] 0/1 jobs done · running TREEWALK 240 s
+[run_gates] 0/1 jobs done · running TREEWALK 270 s
+[run_gates] 0/1 jobs done · running TREEWALK 300 s
+[run_gates] 0/1 jobs done · running TREEWALK 330 s
+[run_gates] 0/1 jobs done · running TREEWALK 360 s
+=== TREEWALK ===
+ok   1 the same trees round HOME, as shipped and the old way  [24 parts, 184868 trees, 0 differ ]
+ok   2 the same trees after edits (code 6 conifer_steep -> conifer_scrub, a no-trees square, a polygon of conifer_scrub)  [18 parts, 135396 trees, 0 differ ]
+ok   3a a stale point answer (planted) changes the trees  [18 of 18 parts differ]
+ok   3b the edge field reading the wrong tile (planted) changes the trees  [18 of 18 parts differ]
+ok   4 the same trees walked in 8-point stops as walked whole  [24 parts, 180839 trees, 0 differ ]
+ok   4b a resumption that skips 8 points (planted) changes the trees  [18 of 18 parts differ]
+ok   5 a fill step past its deadline walks at most 8 more points  [the most one step walked: 8 points, over 18 parts]
+ok   5b a step that ignores its deadline (planted) is seen  [the most one step walked: 1280 points]
+GATE TREEWALK: PASS
+
+──────── summary ────────
+TREEWALK  PASS   381.6 s
+total            381.6 s
+wall             381.6 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
