@@ -6,3 +6,6 @@ start: 2026-12-21T05:55:13Z; alone, light lane closed
 NOTE: PAVMEM_Q is read, at 242bf105d, only by tools/_pavmem.js (git grep); neither run_gates.js nor _framecost_check.js names it, so step 3 (PAVMEM_Q=pav36=1 ... --only=FRAMECOST) is run exactly as sent, and may well be the same FRAMECOST as step 1
 cmd build_branch (flyDiy/ of 242bf105d): node tools/build.js > build_branch.log 2>&1 (exit 0)
 cmd build_master (flyDiy/ of 6167a7873): node tools/build.js > build_master.log 2>&1 (exit 0)
+run_gates_long.js made in /workspace/wt-points36-3/flyDiy/tools (only for a rerun of a gate cut at 1800 s; uncommitted)
+run_gates_long.js made in /workspace/wt-points36-3-m/flyDiy/tools (only for a rerun of a gate cut at 1800 s; uncommitted)
+cmd branch (flyDiy/ of 242bf105d): node tools/run_gates.js --no-build --jobs=1 --only=PAVEMENT,STRIPINC,STRIPGROUND,ROADLOD,LOOKS,WORLDRENDER,CONTACT,MICRO,FRAMECOST,PROGRAMS > branch.log 2>&1 (exit 1)
