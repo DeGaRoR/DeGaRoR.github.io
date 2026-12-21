@@ -1,3 +1,4 @@
+a0-lights-2 DONE 2026-12-21T20:29:52Z: GATE LINKFRAME: FAIL (run_gates summary: LINKFRAME FAIL 592.3 s [6 shards]). 5 shards PASS; shard 3/6 (part liftctl) FAIL on row 11b, the ?liftwait=0 CONTROL. HEAD MATCH, built ref, nothing built or committed.
 job a0-lights-2 @ 115870502b95124574995e8e60f797fb2ef64eb9 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 

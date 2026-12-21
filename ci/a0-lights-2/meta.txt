@@ -8,3 +8,4 @@ start 2026-12-21T19:40:50Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINKFRAME; echo "run_gates exit $?"
 end 2026-12-21T20:29:14Z rc=0
 
+a0-lights-2 DONE 2026-12-21T20:29:55Z; git rev-parse HEAD in the checkout: 115870502b95124574995e8e60f797fb2ef64eb9 (= ref)
