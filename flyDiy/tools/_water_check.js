@@ -167,29 +167,31 @@ console.log('\n3. THE LAWS');
     // there - the reflection changed source at every cloud's edge, a hard line across the water
     verdict(/if \(opts\.sky(?: && \(!RG \|\| MIR\.ringSky\))?\) \{/.test(mp) && /MIR\.skyScene\.add\(sky\);/.test(mp) && /sky\.position\.copy\(mc\.position\);/.test(mp) && /skyPar\.add\(sky\);/.test(mp), 'the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)');
     verdict(/sky: WF\.skyDome/.test(src('src/viewer/app.js')), "app.js hands the world's sky dome to the capture");
-    // WS-395 PLAN B, THE REFLECTION KEPT WARM (?mirkeep=0 = off): the first capture after a long stretch with none froze (0.1 s after ~7.5 min,
-    // 10.5 s after 26 min, the user's logs) - while no capture runs, the target gets a one-pixel draw once KEEP.after s have passed, at a quiet
-    // frame. Driven here with a stand-in renderer: never on 'off', never without a target, never before the gap, once per gap, never in a busy run
+    // WS-395 (B), THE REFLECTION'S NEW PROGRAMS WARMED AS THEY ARE BORN (?mirkeep=0 = off): the user's 10.5 s freeze and the rig's 15.7 s
+    // repro came at the first capture over content the reflection had never drawn. Driven here with a stand-in renderer and a counting draw:
+    // fires once per batch of births at a quiet frame, not without births, not inside its spacing, not in a busy run, never on 'off', without a
+    // target or switched off
     { const K = W.mirrorKeep, M = W.mirror, step = W.mirrorKeepStep, save = { rt: M.rt, mode: M.mode, K: Object.assign({}, K, { dts: K.dts.slice() }) };
-      let draws = 0; const R = { autoClear: true, shadowMap: { autoUpdate: true }, getRenderTarget: () => null, setRenderTarget() {}, render() { draws++; } };
-      const run = (n, busy) => { K.dts.length = 0; K.tPrev = 0; let fired = 0; for (let i = 0; i < n; i++) { if (busy && i === 2) K.tPrev -= 200; if (step(R, { traverse() {} }, {}, {})) fired++; } return fired; };
-      const fresh = (gapS) => { K.capT = performance.now() - gapS * 1000; K.at = K.capT - 1; };   // (K.at older than the capture: a fresh node process is under 300 s old, so 0 would read as a recent touch)
-      let ok = typeof step === 'function' && K && K.after >= 120 && K.after <= 450 && K.quietMs > 0 && K.quietN >= 4, why = [];
+      let draws = 0; const P = [{ id: 1 }, { id: 2 }], R = { info: { programs: P } };
+      const run = (n, busy) => { K.dts.length = 0; K.tPrev = 0; let fired = 0; for (let i = 0; i < n; i++) { if (busy && i === 2) K.tPrev -= 200; if (step(null, R, {}, {}, {})) fired++; } return fired; };
+      let ok = typeof step === 'function' && K && K.spacing > 0 && K.spacing <= 10 && K.quietMs > 0 && K.quietN >= 4, why = [];
       try {
-        M.rt = { scissor: { set() {} }, scissorTest: false }; M.mode = 'auto'; K.on = true;
-        fresh(K.after + 5); const a = run(12); if (a !== 1) { ok = false; why.push('after the gap ' + a); }
-        const b = run(12); if (b !== 0) { ok = false; why.push('twice in a gap ' + b); }
-        fresh(K.after - 30); const c = run(12); if (c !== 0) { ok = false; why.push('before the gap ' + c); }
-        fresh(K.after + 5); const d = run(9, true); if (d !== 0) { ok = false; why.push('in a busy run ' + d); }
-        M.mode = 'off'; fresh(K.after + 5); const e = run(12); if (e !== 0) { ok = false; why.push("on 'off' " + e); }
-        M.mode = 'auto'; M.rt = null; fresh(K.after + 5); const g = run(12); if (g !== 0) { ok = false; why.push('without a target ' + g); }
-        M.rt = { scissor: { set() {} }, scissorTest: false }; K.on = false; fresh(K.after + 5); const h = run(12); if (h !== 0) { ok = false; why.push('switched off ' + h); }
+        K.drawFn = () => { draws++; }; M.rt = { scissor: { set() {} }, scissorTest: false }; M.mode = 'auto'; K.on = true;
+        K.seenId = 0; K.at = -1e12; const a = run(12); if (a !== 1 || K.seenId !== 2 || K.warmed < 2) { ok = false; why.push('births ' + a + ' seen ' + K.seenId); }
+        K.at = -1e12; const b = run(12); if (b !== 0) { ok = false; why.push('no births ' + b); }
+        P.push({ id: 3 }); const c = run(12); if (c !== 0) { ok = false; why.push('inside the spacing ' + c); }
+        K.at = -1e12; const d = run(9, true); if (d !== 0) { ok = false; why.push('in a busy run ' + d); }
+        K.at = -1e12; M.mode = 'off'; const e = run(12); if (e !== 0) { ok = false; why.push("on 'off' " + e); }
+        M.mode = 'auto'; M.rt = null; const g = run(12); if (g !== 0) { ok = false; why.push('without a target ' + g); }
+        M.rt = { scissor: { set() {} }, scissorTest: false }; K.on = false; const h = run(12); if (h !== 0) { ok = false; why.push('switched off ' + h); }
+        K.on = true; const i = run(12); if (i !== 1 || K.seenId !== 3) { ok = false; why.push('the next birth ' + i); }
       } catch (e) { ok = false; why.push(String(e && e.message)); }
       finally { M.rt = save.rt; M.mode = save.mode; Object.assign(K, save.K); }
-      const w0 = src('src/viewer/water.js'), kp = w0.slice(w0.indexOf('function mirrorKeep('), w0.indexOf('function mirrorCapture('));
-      verdict(ok && draws === 1, "WS-395 plan B: the reflection's target kept warm only after " + K.after + " s without a capture, once per gap, at a quiet frame (" + K.quietN + " frames under " + K.quietMs + " ms); never on 'off', without a target, or switched off" + (why.length ? ' - ' + why.join(', ') : ''));
-      verdict(/mirkeep=0/.test(w0) && /if \(!r\) mirrorKeep\(renderer, scene, camera, opts\);/.test(w0) && /KEEP\.capT = performance\.now\(\);/.test(w0) && /rt\.scissor\.set\(0, 0, 1, 1\); rt\.scissorTest = true;/.test(kp) && /mat\.visible = false/.test(kp) && /MIR\.skip/.test(kp) && /renderer\.setRenderTarget\(prevT\)/.test(kp) && /rt\.scissorTest = sc0/.test(kp),
-        "WS-395 plan B: the keep runs only in a frame with no capture, into one pixel of the reflection's own target, the water and the capture's skips hidden, the target and scissor restored; ?mirkeep=0 turns it off"); }
+      const w0 = src('src/viewer/water.js'), kd = w0.slice(w0.indexOf('function keepDraw('), w0.indexOf('function mirrorCapture('));
+      verdict(ok && draws === 2, "WS-395 (B): the reflection's new programs warmed once per batch of births, at a quiet frame (" + K.quietN + " frames under " + K.quietMs + " ms), " + K.spacing + " s apart; never without births, on 'off', without a target, or switched off" + (why.length ? ' - ' + why.join(', ') : ''));
+      verdict(/mirkeep=0/.test(w0) && /if \(r\) KEEP\.seenId = progTop\(renderer\); else mirrorKeep\(THREE, renderer, scene, camera, opts\);/.test(w0) && /mc\.position\.set\(pos\.x, 2 \* wy - pos\.y, pos\.z\);/.test(kd) && /obliqueClip\(THREE, mc, wy, RZ\);/.test(kd)
+        && /rt\.scissor\.set\(0, 0, 1, 1\); rt\.scissorTest = true;/.test(kd) && /MIR\.capturing = true;/.test(kd) && /mat\.visible = false/.test(kd) && /MIR\.ringSkip/.test(kd) && /renderer\.setRenderTarget\(prevT\)/.test(kd) && /rt\.scissorTest = sc0/.test(kd) && /scene\.background = bg/.test(kd),
+        "WS-395 (B): the keep draws as a capture does - the eye mirrored about the sea, the oblique clip, the capture's skips, the water hidden, MIR.capturing on - into one pixel of the reflection's own target, everything restored; a capture marks its programs seen; ?mirkeep=0 turns it off"); }
     // AND IT IS VISIBLE WHILE IT IS DRAWN (G460.11.8): the dome is in opts.hide (it must be out of the SCENE
     // draw, where it rides the main camera) and the hide loop runs FIRST - so for six landings the sky pass
     // rendered an invisible dome, the capture's clear sky stayed alpha 0 and the water read the probe there:

@@ -1481,33 +1481,50 @@ const WATER = (() => {
     return yTop;
   }
   const sstep = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-  // WS-395 PLAN B: THE REFLECTION KEPT WARM (?mirkeep=0 = off). The user's logs (2, 18, 19 Dec): the first capture after a long stretch with
-  // none froze, longer the longer the stretch - 0.1 s after ~7.5 min, 0.8-0.9 s after 10-22 min, 10.5 s after 26 min (3kqf, 2591 s: the card's
-  // side, gpu 8.7 s, no program built) - while short gaps (< 7 min) cost nothing. So while no capture runs (over land, above the ceiling) the
-  // reflection's own target gets a tiny draw once KEEP.after s have passed since its last use, at a quiet frame (the last quietN frames all under
-  // quietMs): the scene as the capture walks it (the water, the capture's skips, the caller's hides hidden; MIR.capturing on, the capture's own
-  // programs), through the main camera, into ONE pixel of the target (its scissor) - the same resources touched, nothing rasterised to speak of.
-  // Never on 'off', never before a first capture (no target), never in the capture's own frame.
-  const KEEP = { on: !(typeof location !== 'undefined' && /[?&]mirkeep=0(&|$)/.test(location.search)), after: 300, quietMs: 40, quietN: 8, n: 0, ms: 0, msMax: 0, at: 0, capT: 0, tPrev: 0, dts: [] };
+  // WS-395 (B): THE REFLECTION'S NEW PROGRAMS WARMED AS THEY ARE BORN (?mirkeep=0 = off). The user's 10.5 s freeze (3kqf, 2591 s) and the
+  // rig's 15.7 s repro of it: the first capture after a long stretch with none, over content the reflection had never drawn - the GPU process
+  // busy with the capture's commands (no program built on our side, card memory flat, the target the same). A keep that drew through the MAIN
+  // camera every 300 s did not help (15.5 s). So: whenever programs were born since the last capture or keep (the settings screen, the world
+  // streaming in), the next quiet frame draws the scene as a capture sees it - the mirrored eye about the sea's plane, the guard band, the oblique
+  // clip, the capture's skips and hides, MIR.capturing on - into ONE pixel of the reflection's own target, so each program's first use in that
+  // target happens then, a few at a time, never at the capture. Never on 'off', never before a first capture (no target), never in a capture's frame.
+  const KEEP = { on: !(typeof location !== 'undefined' && /[?&]mirkeep=0(&|$)/.test(location.search)), spacing: 2, quietMs: 40, quietN: 8, n: 0, ms: 0, msMax: 0, at: -1e12, seenId: -1, born: 0, warmed: 0, tPrev: 0, dts: [], drawFn: null };
+  const progTop = renderer => { const P = renderer && renderer.info && renderer.info.programs; let m = -1; if (P) for (const p of P) if (p && p.id > m) m = p.id; return m; };
+  const progBorn = (renderer, id) => { const P = renderer && renderer.info && renderer.info.programs; let n = 0; if (P) for (const p of P) if (p && p.id > id) n++; return n; };
   function mirrorRender(THREE, renderer, scene, camera, under, opts) {
     const r = mirrorCapture(THREE, renderer, scene, camera, under, opts);
-    if (!r) mirrorKeep(renderer, scene, camera, opts);
+    if (r) KEEP.seenId = progTop(renderer); else mirrorKeep(THREE, renderer, scene, camera, opts);
     return r;
   }
-  function mirrorKeep(renderer, scene, camera, opts) {
+  function mirrorKeep(THREE, renderer, scene, camera, opts) {
     const now = performance.now(); if (KEEP.tPrev) { KEEP.dts.push(now - KEEP.tPrev); if (KEEP.dts.length > KEEP.quietN) KEEP.dts.shift(); } KEEP.tPrev = now;
-    if (!KEEP.on || MIR.mode === 'off' || !MIR.rt || MIR.capturing || now - Math.max(KEEP.capT, KEEP.at) < KEEP.after * 1000) return false;
+    if (!KEEP.on || MIR.mode === 'off' || !MIR.rt || MIR.capturing || now - KEEP.at < KEEP.spacing * 1000) return false;
+    const born = progBorn(renderer, KEEP.seenId); KEEP.born = born; if (!born) return false;
     if (KEEP.dts.length < KEEP.quietN || KEEP.dts.some(d => d > KEEP.quietMs)) return false;
-    const rt = MIR.rt, prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate, sc0 = rt.scissorTest, hidden = [];
+    const top = progTop(renderer);
+    (KEEP.drawFn || keepDraw)(THREE, renderer, scene, camera, opts);
+    KEEP.at = performance.now(); KEEP.n++; KEEP.warmed += born; KEEP.seenId = top; KEEP.ms = +(KEEP.at - now).toFixed(2); KEEP.msMax = Math.max(KEEP.msMax, KEEP.ms); KEEP.dts.length = 0;
+    return true;
+  }
+  // keepDraw: the capture's own walk, one pixel of it - mirrorCapture's eye (mirrored about the sea), guard band, far limit, oblique clip, skips
+  function keepDraw(THREE, renderer, scene, camera, opts) {
+    const mc = MIR.keepCam || (MIR.keepCam = new THREE.PerspectiveCamera()), RZ = !!(renderer.capabilities && renderer.capabilities.reversedDepthBuffer), wy = MIR.seaY;
+    if (typeof UI_LAYER !== 'undefined') UI_LAYER.blind(mc); if (RZ) mc._reversedDepth = true;
+    const fwd = mirrorTmp.kf || (mirrorTmp.kf = new THREE.Vector3()), up = mirrorTmp.ku || (mirrorTmp.ku = new THREE.Vector3()), tgt = mirrorTmp.kt || (mirrorTmp.kt = new THREE.Vector3()), pos = camera.position;
+    camera.getWorldDirection(fwd); up.set(0, 1, 0).applyQuaternion(camera.quaternion);
+    mc.position.set(pos.x, 2 * wy - pos.y, pos.z); fwd.y = -fwd.y; up.y = -up.y; tgt.copy(mc.position).add(fwd); mc.up.copy(up); mc.lookAt(tgt);
+    const G = Math.max(1, MIR.guard || 1), tv = Math.tan(Math.PI / 360 * camera.fov);
+    mc.fov = 360 / Math.PI * Math.atan(tv * G); mc.aspect = camera.aspect; mc.near = camera.near; mc.far = Math.min(camera.far, PROTO.ring && MIR.mode === 'auto' ? MIR.ringFar : MIR.far);
+    mc.updateProjectionMatrix(); mc.updateMatrixWorld(true); obliqueClip(THREE, mc, wy, RZ);
+    const rt = MIR.rt, prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate, sc0 = rt.scissorTest, hidden = [], bg = scene.background;
     for (const m of (opts && opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
     for (const o of (opts && opts.hide || [])) if (o && o.visible) { o.visible = false; hidden.push(o); }
     if (mat && mat.visible !== false) { mat.visible = false; hidden.push(mat); }   // (the water never draws into the target it reads)
-    for (const o of MIR.skip) if (o && o.visible) { o.visible = false; hidden.push(o); }
-    rt.scissor.set(0, 0, 1, 1); rt.scissorTest = true; renderer.shadowMap.autoUpdate = false; renderer.autoClear = false; MIR.capturing = true;
-    try { renderer.setRenderTarget(rt); renderer.render(scene, camera); }
-    finally { MIR.capturing = false; rt.scissorTest = sc0; for (const o of hidden) o.visible = true; renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm; }
-    KEEP.at = performance.now(); KEEP.n++; KEEP.ms = +(KEEP.at - now).toFixed(2); KEEP.msMax = Math.max(KEEP.msMax, KEEP.ms); KEEP.dts.length = 0;
-    return true;
+    const skipList = PROTO.ring && MIR.ringSkip ? MIR.skip.concat(scene.children.filter(o => /^(coverRing|patternVis|grassField|grass)/.test(o.name || ''))) : MIR.skip;
+    for (const o of skipList) if (o && o.visible) { o.visible = false; hidden.push(o); }
+    scene.background = null; rt.scissor.set(0, 0, 1, 1); rt.scissorTest = true; renderer.shadowMap.autoUpdate = false; renderer.autoClear = false; MIR.capturing = true;
+    try { renderer.setRenderTarget(rt); renderer.render(scene, mc); }
+    finally { MIR.capturing = false; rt.scissorTest = sc0; scene.background = bg; for (const o of hidden) o.visible = true; renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm; }
   }
   function mirrorCapture(THREE, renderer, scene, camera, under, opts) {
     opts = opts || {};
@@ -1723,7 +1740,7 @@ const WATER = (() => {
     }
     MIR.capturing = true;
     try { renderer.render(scene, mc); } finally { MIR.capturing = false; for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
-    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0; KEEP.capT = performance.now();
+    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
     for (const m of hidden) m.visible = true;
