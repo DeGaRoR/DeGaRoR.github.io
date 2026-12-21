@@ -23911,7 +23911,7 @@
   let frAp = null;
   // WS-160b: the hooks handed to the recorder, kept - endFlight raises the 'flight' event itself for an ending the frame's
   // hook never saw running (a divergence in the flight's first frames)
-  let FR_HOOKS = null;
+  let FR_HOOKS = null, CREWL = null;
   const FR_R2D = 180 / Math.PI;
   let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
@@ -23948,6 +23948,7 @@
       R.pilot = ap && typeof ap.profile === 'string' ? ap.profile : '';
       R.windSpec = (world && world.day) ? world.day.wind : null;   // the day's declared wind (a reference; the recorder compares it every 64th frame)
       if (ap && ap !== frAp && running && !inGarage) { frAp = ap; R.newFlight = true; }   // a new pilot flying: the 'flight' event
+      if (CREWL) CREWL.tick();   // CREW-LOG: the crew's 'crew' events (crew_log.js)
     },
     // G3322: THE FLIGHT, AS IT BEGINS (the recorder's 'flight' event and its header; tools/log_replay.js turns it into a
     // run): the build's identity (the spec's name and an FNV-1a hash of it as loaded - tools/log_replay.js hashes the
@@ -23981,6 +23982,15 @@
       return out;
     },
   }) : null;
+  // CREW-LOG (A0 21 Dec; the user: "the log should be able to tell if the pilot is rendered, and the passengers"): crew_log.js's
+  // 'crew' events - per body aboard (the live people, a load's passengers seated after a stop, the bake's crew buckets) built,
+  // visible, drawn by the main pass, adrift from its seat, and the counters since the flight's start. In the world only (the
+  // garage is not a flight); a new flown model (its group) is a new flight. ?reccrew=0 turns it off
+  if (FR && window.CREW_LOG && !window.CREW_LOG.off && window.FLIGHT_REC.event)
+    CREWL = window.CREW_LOG.make({ THREE, model: () => model, extra: () => FST.pax, jobHidden: () => FST.hidden, camera: () => camera,
+      mode: () => cam.mode, pilotKey: () => (CK && CK.pilotKey) || null, spec: () => (def && def.spec) || genSpec, params: () => (def && def.params) || null,
+      scene: () => scene, flying: () => !inGarage && !!model, now: () => performance.now(),
+      event: d => window.FLIGHT_REC.event('crew', null, d) });
   // G815 (C1b): ?simw=1 - THE SOLVER ON ITS OWN THREAD (sim_link.js over sim_host.js / sim_view.js).
   // G820 (C1c): THE DEFAULT CANDIDATE. SIMW_DEFAULT is the one line that decides what a page without a word gets
   // (the coordinator's box measurement - HANDOVER G820-G829 - decides it); `?simw=0` / `?simw=1` or localStorage
