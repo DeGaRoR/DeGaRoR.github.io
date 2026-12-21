@@ -1,5 +1,6 @@
-engrowids-mut-1 (Livery, for A0: GATE ENGROWIDS must fail where it should): LINE A on 16ef099b3 (claude/enggarage-wip) expected PASS, LINE B on the mutant 51458c176 (claude/enggarage-mut) expected FAIL; each built (not committed), from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS; in progress.
+DONE engrowids-mut-1: LINE A: GATE ENGROWIDS: PASS; LINE B: GATE ENGROWIDS: FAIL (4); 
 
+engrowids-mut-1 (Livery, for A0: GATE ENGROWIDS must fail where it should). LINE A: the job worktree at 16ef099b3 (claude/enggarage-wip, HEADCHECK in meta.txt), built with node flyDiy/tools/build.js (not committed), then from the repo root node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS (A.log, whole). LINE B: the mutant 51458c176 (claude/enggarage-mut) in its own detached worktree, HEAD checked, built the same way (B_build.log, not committed), the same command from its root (B.log, whole), worktree removed. Expected: A PASS, B FAIL.
 HEADCHECK git rev-parse HEAD = 16ef099b3e1364ce28e56d9c49384c1f80cf7909 = the job's ref 16ef099b3e1364ce28e56d9c49384c1f80cf7909
 === build exit=0
 LINE A (01/2) start 20:15:29, on 16ef099b3 (built above), from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGROWIDS
