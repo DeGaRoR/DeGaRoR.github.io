@@ -1,0 +1,3 @@
+##### L1 (HEAD check) (fcc24a5eb): cd flyDiy && test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f066276" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job (03:06:51)
+HEAD checked
+##### L1 (HEAD check) exit 0 (03:06:51)

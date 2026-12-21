@@ -1,0 +1,53 @@
+a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-CALM off by default). ref = fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: not built here). The lines of a0-cand3-3.txt on claude/a0-cand3-jobs (084225b01), each with bash from flyDiy/, in order, nothing beside them; a push after every line. tools/run_gates_long.js = run_gates.js with a 3 h timer (the list has no line making it: made right after the HEAD line, uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason, never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported. Red rows = rows with FAIL or ✗, and the red-row marks of SCENERYED (!), PILOTMATRIX (X cells) and INSTANT (DIFFER).
+
+##### L1 (HEAD check) (fcc24a5eb): cd flyDiy && test "$(git rev-parse HEAD)" = "fcc24a5eba02551db751006e5fe9c8779f066276" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job (03:06:51)
+##### L1 (HEAD check) exit 0 (03:06:51)
+##### L2 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,SWAY,SHADOWSKY,WS156,GROUNDBOX,SCENERY,ENGINE (03:06:52)
+##### L2 exit 0 (03:06:52)
+
+== one row per gate (own GATE line):
+  NIGHTVISIBILITY  | PASS
+  SWAY             | PASS
+  SHADOWSKY        | PASS
+  WS156            | PASS
+  GROUNDBOX        | PASS
+  SCENERY          | PASS
+  ENGINE           | PASS
+  MISSIONLIVE      | -
+  GENPAIRS         | -
+  FLAPS            | -
+  BUILD            | -
+  FARSLOTS         | -
+  MISSIONS         | -
+  PRICE            | -
+  NAMES            | -
+  LAWN             | -
+  FLOATS           | -
+  HOUSE            | -
+  CITYHOST         | -
+  NEWPLANE         | -
+  MAPBAKE          | -
+  SCENERYED        | -
+  SPECFIX          | -
+  BIPLANE          | -
+  COVERGROW        | -
+  CANDIDATES       | -
+  KTX2             | -
+  OBSTACLE         | -
+  TRAILER          | -
+  SPLAT            | -
+  GARAGEVIEW       | -
+  ROOMMERGE        | -
+  TREEHIT          | -
+  COMPSTEPS        | -
+  FREIGHT          | -
+  SOAR             | -
+  GEN              | -
+  FLOATSCLASSIC-WATER | -
+  ROUNDTRIP        | -
+  SIMWORKER-EDGES  | -
+  DMGDETERMINISM   | -
+
+== every FAIL row, word for word:
+
+OOM kills since the container restart: 0
