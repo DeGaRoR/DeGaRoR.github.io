@@ -4,3 +4,4 @@ lines (lines_all.txt), each from flyDiy/, capped at 4 h; logs L01.log, L02.log; 
 line 2 is a planted fault: 'mutant caught' if it ends GATE SPECFIX: FAIL, 'mutant NOT caught' if PASS
 start: 2026-12-21T12:41:17Z
 HEAD fba5405af4bd27474602296aefc7bb6ac97fe8af, checked (/workspace/wt)
+end: 2026-12-21T12:45:08Z

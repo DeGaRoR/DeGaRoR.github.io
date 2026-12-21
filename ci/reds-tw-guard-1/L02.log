@@ -1,0 +1,8 @@
+===== LINE 2/2 2026-12-21T12:44:48Z: node tools/_specfix_check.js --tail-mutant
+-- TAIL-GUARD: the Chinook STOL's tail wheel, blade -> PC-6 strut -> blade -> strut, by the garage's row (THE MUTANT: the merge keeps twOleo) --
+  FAIL   TAIL-GUARD blade -> strut -> blade: the spec as before [76: gear.twOleo.rake: undefined -> 8; gear.twOleo.hd: undefined -> 0.085; gear.twOleo.Lc: undefined -> 0.31663654935256946; gear.twOleo.S: undefined -> 0; gear.twOleo.sSt: undefined -> 0; gear.twOleo.dPiston: undefined -> 0.0504]
+
+  1 check(s) failed (the mutant is caught)
+GATE SPECFIX: FAIL
+Terminated
+===== EXIT 1 2026-12-21T12:45:08Z

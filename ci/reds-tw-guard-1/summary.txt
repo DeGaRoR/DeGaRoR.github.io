@@ -1,4 +1,4 @@
-reds-tw-guard-1: line 1/2 in 12:44:45
+FAIL  PASS 3 / FAIL 2 / NO VERDICT 0
 reds-tw-guard-1 (* A0 Assist): ref fba5405af4bd27474602296aefc7bb6ac97fe8af (claude/reds-tw-guard); line 1 from flyDiy/ below; line 2 (the mutant) at the end
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -15,3 +15,10 @@ L01 BUILT          PASS
       FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
   COMMITHYGIENE FAIL rows, word for word:
         FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+
+== line 2/2 (the planted fault): node tools/_specfix_check.js --tail-mutant
+  ===== LINE 2/2 2026-12-21T12:44:48Z: node tools/_specfix_check.js --tail-mutant -> ===== EXIT 1 2026-12-21T12:45:08Z
+  its GATE line: GATE SPECFIX: FAIL
+  => mutant caught
+  its FAIL rows, word for word:
+        FAIL   TAIL-GUARD blade -> strut -> blade: the spec as before [76: gear.twOleo.rake: undefined -> 8; gear.twOleo.hd: undefined -> 0.085; gear.twOleo.Lc: undefined -> 0.31663654935256946; gear.twOleo.S: undefined -> 0; gear.twOleo.sSt: undefined -> 0; gear.twOleo.dPiston: undefined -> 0.0504]
