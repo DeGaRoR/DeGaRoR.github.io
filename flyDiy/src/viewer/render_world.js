@@ -6923,38 +6923,50 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       };
       // TREE-ROWS (A0 20 Dec, step c): `gx0` the point of row g0 to start at, `deadline` (performance.now) the time past which the walk
-      // stops at the next 32nd point of a row (never before its first 32) and returns where it stopped, [gz, gx]; [g1, 0] when it is through.
+      // stops at its next clock read (never before its first point) and returns where it stopped, [gz, gx]; [g1, 0] when it is through.
       // The same points in the same order whatever the stops: the same records.
-      // TREE-ROWS (A0 21 Dec): every 32nd point, not every 8th - each check is a clock read, 3200 a chunk at every 8th (0.1 ms in Chrome,
-      // 32 ms on the node page's clock, which moves 10 us a read: the fill there walked 12x slower and spilled into GATE FRAMECOST's stand);
-      // 800 now. Not once a row: a row (160 points, 1 km) over ground whose raster tiles bake costs up to 25 ms, 32 points ~5
-      const WALK_STOP = 31;
-      function walk(cx, cz, recs, g0, g1, part, gx0, deadline) {
+      // THE STRIDE (TREE-ROWS, A0 21 Dec): the walk reads the clock every N points, N sized from the ms a point cost over the last stride
+      // so that one stride costs ~FILL.strideMs - a step past its deadline overruns by ~one stride, as the old every-8th-point read
+      // bounded it, without 3200 reads a chunk (~30 ns each in Chrome, but 10 us on the node page's clock: the fill there walked 12x
+      // slower and spilled into GATE FRAMECOST's stand). N = strideMs / c, c = max(the last stride's ms a point, half the one before) -
+      // N at most doubles a read and falls at once; 1 <= N <= FILL.strideMax. `st` ({ n, c }) carries it from step to step of a part;
+      // no deadline (a whole walk) reads no clock at all. WCLK: GATE TREEWALK's planted clock (point -> ms), null in the game
+      let WCLK = null;
+      function walk(cx, cz, recs, g0, g1, part, gx0, deadline, st) {
         // WS-171 (7 Dec): NO CONES IN THE GAME. The user: "never those polygonal trees, ever". In the browser a fill without
         // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
         // and blob stay for the node gates' payload-less world only (HOSTB false there)
         if (HOSTB && !SHAPE.real) { STAT.coneSkips = (STAT.coneSkips || 0) + 1; return [g1, 0]; }
         PT.on = true;   // TREE-WALK: one point's answers asked once (PT), for this walk only
         try {
-          if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline);
+          if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline, st);
           world.buildReads(1);
-          try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline); } finally { world.buildReads(-1); }
+          try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline, st); } finally { world.buildReads(-1); }
         } finally { PT.on = false; PT.x = NaN; }
       }
       // TREE-ROWS: a fill step's one walk - up to 8 rows from where the part stopped, stopping past `deadline` (GATE TREEWALK 4/5 walk
       // through this very call; FILL.rowsFault, planted: the deadline ignored, the old whole-rows step)
       function stepWalk(cur, deadline) {
-        const at = walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, Math.min(NG, cur.gz + 8), cur.part, cur.gx || 0, FILL.rowsFault ? Infinity : deadline);
+        const at = walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, Math.min(NG, cur.gz + 8), cur.part, cur.gx || 0, FILL.rowsFault ? Infinity : deadline, cur.st || (cur.st = { n: 8, c: 0 }));
         cur.gz = at[0]; cur.gx = at[1];
       }
-      function walkRows(cx, cz, recs, g0, g1, part, gx0, deadline) {
-        if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
+      function walkRows(cx, cz, recs, g0, g1, part, gx0, deadline, st) {
+        if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part, gx0, deadline, st); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
         const ng = NG, spc = CH / ng;
         gx0 = gx0 || 0; const dl = deadline === undefined ? Infinity : deadline;
+        // the stride (above): k points walked since the last read, n the points to the next; no deadline, no reads
+        const S = st || { n: 8, c: 0 }, timed = dl !== Infinity, T = FILL.strideMs, NMAX = FILL.strideMax;
+        let n = timed ? Math.max(1, S.n | 0) : Infinity, k = 0, tL = timed ? (WCLK ? WCLK(g0, gx0) : performance.now()) : 0;
         if (part === BASE && g0 === 0 && gx0 === 0 && !PROBE) townInto(cx, cz, recs);   // TOWN-1: the chunk's town trees, with its first row
         for (let gz = g0; gz < g1; gz++) for (let gx = gz === g0 ? gx0 : 0; gx < ng; gx++) {
-          // TREE-ROWS: a row over ground whose raster tiles bake on first read (1-1.6 ms a 16 m tile) cost up to 200 ms; it may stop here
-          if (!(gx & WALK_STOP) && (gz !== g0 || gx !== gx0) && performance.now() > dl) return [gz, gx];
+          // TREE-ROWS: a step may stop here, at its stride's clock read (the stride above)
+          if (k >= n) {
+            const t = WCLK ? WCLK(gz, gx) : performance.now(), c = (t - tL) / k;
+            S.c = Math.max(c, S.c * 0.5); S.n = n = S.c > 0 ? Math.max(1, Math.min(NMAX, Math.floor(T / S.c))) : NMAX;
+            if (t > dl) return [gz, gx];
+            tL = t; k = 0;
+          }
+          k++;
           // the base part is the even sub-lattice; the fill part the rest
           if (part === BASE ? ((gx | gz) & 1) : !((gx | gz) & 1)) continue;
           const ix = cx * ng + gx, iz = cz * ng + gz;
@@ -7346,6 +7358,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // maps at 240.7 s, the cone bake at 240.6 s) found the fill on cones AND skipped the hook: cones for the whole session.
       treeSettle().then(() => afterBuild(() => { if (!SHAPE.real && setShapes()) { evictAll(); treeRecEvent('the fill takes its real trees (' + (STAT.coneSkips || 0) + ' cone walks skipped)'); } })).catch(() => {});
       FILL.budgetMs = 4;
+      // THE STRIDE (TREE-ROWS, A0 21 Dec; walkRows): a stride's target ms (the overrun bound past a step's deadline) and its most points
+      FILL.strideMs = 0.75; FILL.strideMax = 64;
       // THE TREE STATE (S3): the roll-out screen asks whether the payload is in
       // before it grows the ring, or it would grow cones and evict them
       const TREE_STATE = { v: treesSettled() ? 'ready' : 'pending' };
@@ -7628,16 +7642,19 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           walkTest: (cx, cz, part, o) => { o = o || {}; const recs = SHAPE.list.map(() => []), cap = BIO ? BIO.edgeCap : 0;
             PT.off = o.memo === false; PT.fault = o.fault === 1 ? 1 : 0; if (BIO) { if (o.edgeCap) BIO.edgeCap = o.edgeCap; BIO.edgeFault = o.fault === 2; }
             if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear();
-            // (o.pieces, TREE-ROWS: the part walked by the fill step's own call, stepWalk, each past its deadline - the smallest stops, every 32
-            // points; the most points one step walked comes back as out.maxPts; o.fault 3: a resumption skips 8 points; o.fault 4: FILL.rowsFault)
-            let maxPts = 0;
+            // (o.pieces, TREE-ROWS: the part walked by the fill step's own call, stepWalk, each past its deadline - with no o.clock the smallest
+            // stops, one a stride; o.clock (point (gz, gx) -> ms, GATE TREEWALK's planted cost) + o.budget: each step's deadline on that clock,
+            // its worst overrun past it as out.overMs; the most points one step walked comes back as out.maxPts; o.fault 3: a resumption skips 8 points; o.fault 4: FILL.rowsFault)
+            let maxPts = 0, overMs = 0;
             try { const pt = part === 'fill' ? FILLP : BASE;
-              if (o.pieces) { FILL.rowsFault = o.fault === 4; const cur = { c2: { cx, cz }, recs, gz: 0, gx: 0, part: pt };
-                while (cur.gz < NG) { const p0 = cur.gz * NG + cur.gx; stepWalk(cur, -Infinity); maxPts = Math.max(maxPts, Math.min(NG * NG, cur.gz * NG + cur.gx) - p0);
+              if (o.pieces) { FILL.rowsFault = o.fault === 4; const cur = { c2: { cx, cz }, recs, gz: 0, gx: 0, part: pt }; WCLK = o.clock || null;
+                while (cur.gz < NG) { const p0 = cur.gz * NG + cur.gx, dl = WCLK ? WCLK(cur.gz, cur.gx) + (o.budget || 0) : -Infinity; stepWalk(cur, dl);
+                  if (WCLK && cur.gz < NG) overMs = Math.max(overMs, WCLK(cur.gz, cur.gx) - dl);
+                  maxPts = Math.max(maxPts, Math.min(NG * NG, cur.gz * NG + cur.gx) - p0);
                   if (o.fault === 3 && cur.gz < NG) { if (cur.gx + 8 < NG) cur.gx += 8; else { cur.gz++; cur.gx = 0; } } } }
               else walk(cx, cz, recs, 0, NG, pt); }
-            finally { FILL.rowsFault = false; PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
-            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; return out; },
+            finally { WCLK = null; FILL.rowsFault = false; PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
+            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); out.maxPts = maxPts; out.overMs = overMs; return out; },
           plants: (x0, z0, x1, z1) => {
             const out = []; PROBE = out;
             try {
@@ -7874,7 +7891,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // G1194 (METLA-RETURN): up to 8 rows, the budget read after EACH - a row over ground the premises cook does not
           // ship (the 9 km ring's edge over Metlakatla, the town on) bakes its raster tiles lazily, ~190 of them in 8
           // rows: one 100+ ms frame. The same rows in the same order (walk's points do not depend on the slicing)
-          // TREE-ROWS (step c): ONE walk call a step, which stops at the step's deadline on an 8th point of a row - never a whole row past it
+          // TREE-ROWS (step c): ONE walk call a step, which stops at its first clock read past the step's deadline (the stride) - never a whole row past it
           // (a started part always walks its next 8 points); the same rows, the same points in the same order
           if (cur.gz < NG) { stepWalk(cur, t0 + budgetMs); cur.walkMs += performance.now() - t; }
           const g1 = cur.gz;

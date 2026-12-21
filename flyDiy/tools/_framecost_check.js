@@ -1501,7 +1501,7 @@ async function main() {
     for (const x of brow) { if (x.state === 'RED') reds++; if (x.state === 'down') downs++; if (x.state === 'ALLOW') allows++; }
     if (B && !UPDATE) for (const x of brow.filter(y => y.state === 'RED')) ok(false, namedRed(build, x.key) + build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now);
     // THE FILL-PERIOD ROW (TREE-ROWS, A0 21 Dec): the forest fill's frames after the stand opens - p95 within its budget + 1 ms (one
-    // 32-point stop past the deadline), and quiet within FILL_CAP frames; never ratcheted, never exempted
+    // stride past the deadline), and quiet within FILL_CAP frames; never ratcheted, never exempted
     const fp = r.fillPeriod;
     if (fp) { console.log('  ' + build + ' · fill after the stand opens: ' + fp.frames + ' busy frames, ' + (fp.s === null ? '?' : fp.s) + ' s (page clock), fill ms a frame p50 ' + fp.p50 + ' / p95 ' + fp.p95 + ' / p99 ' + fp.p99 + ' / max ' + fp.max + ', ' + fp.overBudget + ' frames over budget + 1 ms (budget ' + fp.budget + ' ms)');
       ok(fp.p95 <= fp.budget + 1, build + ' fill-period frames: p95 fill ms ' + fp.p95 + ' within the budget ' + fp.budget + ' + 1 ms');
