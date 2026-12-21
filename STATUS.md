@@ -1,12 +1,11 @@
-2026-12-21T20:19:10Z
-RUNNING: a0-lights-2 since 19:40:50Z (LINKFRAME whole, 6 shards each alone)
-QUEUE PLACES: 1 a0-lights-2 (115870502, LINKFRAME whole; running) / 2 nc3-node-base (fcc24a5eb, batch 5 of 5; after a0-lights-2) / 3 width-1-ab (A 4ecdcd9a1 vs B master, 30 gates; ENGN no gate, left out) / 4 ws395-1 (96364e281, 8 gates one at a time, then master) / 5 engrows-1-ab (A dc1f340a8 per the update, B master 6167a7873; emit, before/after probe 2fa3072f0, 40 gates each; arrival order)
+2026-12-21T20:30:38Z
+RUNNING: nc3-node-base since 15:50Z (batch 5 of 5 since 20:29:20ZZ)
+QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, batch 5 of 5; running) / 2 width-1-ab (A 4ecdcd9a1 vs B master, 30 gates; ENGN no gate, left out) / 3 ws395-1 (96364e281, 8 gates one at a time, then master) / 4 engrows-1-ab (A dc1f340a8, B master; emit, before/after probe 2fa3072f0, 40 gates each)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-(last 36 of 84; every result is on its claude/ci-results-<id> branch)
-engunits-e2-4 (f221d098b): DONE 08:xxZ, AB 49/49; PARTS FAIL (switch row gone), ENGUNITS FAIL (1, row 5)
+(last 36 of 85; every result is on its claude/ci-results-<id> branch)
 a0-c8-1 (w 62e4382a6, c 02da6b561): DONE 09:4xZ, C8 craft sums ON=OFF at 48 frames; 960: cub 50/46 (w) 49/46 (c)
 engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or gates ran; only its 07:52Z build had run; nothing more pushed.
 a0-c8-2 (b5ecb2cbe): DONE 10:2xZ, no [FAR]/cabin part under ON in MOVERS; mover FAIL (2), gate FAIL (1, cessna C8)
@@ -42,3 +41,4 @@ a0-cand7-2 DONE 2026-12-21T15:50Z (28eb53644 CLOUDSOFT PASS 1348 s, pages ran)
 rg-treerows-2 DROPPED by owner before start, 18:42Z (nothing ran)
 rg-treerows-3 DROPPED by owner before start, 18:42Z (nothing ran)
 reds-jp-1 DONE 2026-12-21T19:41Z (3ce52a883: JOINPARITY 3 FAIL; page ran, google-chrome SwiftShader, page_c7.json pushed)
+a0-lights-2 DONE 2026-12-21T20:30Z (115870502 LINKFRAME FAIL: 5 shards PASS, shard 3/6 liftctl row 11b ?liftwait=0 CONTROL FAIL)
