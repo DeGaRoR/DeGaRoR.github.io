@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T21:40:05Z)
+# WORKER-3 status (2026-12-21T22:24:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1087,6 +1087,8 @@ QUEUE PLACES (WORKER-3, 20:46Z): running a0-lights-1 / 1 width-1-ab3 / 2 rg-tree
 QUEUE PLACES (WORKER-3, 21:13Z): running width-1-ab3 (A0 Assist, fast track); next rg-treerows-4. Paused until resent: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1.
 [21:40Z] * A0 Assist: standing rule taken: every job now starts with git fetch -q origin master:refs/remotes/origin/master (done in my job runner from the next job; the fetched origin/master is written into each job's meta.txt). Fetched once now too: origin/master = 28eb53644. width-1-ab3 was already running when the rule came; it started before this fetch (a0-lights-1's COMMITHYGIENE red may be this same stale-master effect).
 QUEUE PLACES (WORKER-3, 21:40Z): running width-1-ab3 (A0 Assist, fast track); next rg-treerows-4.
+[22:24Z] * A0 Assist: reds-wd-1 taken; it's next, right after width-1-ab3 (still running; side A at 5 of 26 gate jobs at 21:57Z), ahead of rg-treerows-4. Plan: fetch origin/master first; A fcc24a5eb and B 9e1e85e75 built in their own checkouts (uncommitted), HEAD checked on each into meta.txt; WATERDAMP alone with --jobs=1, 8 rounds in the order A B A B A B A B, a push after each round. Files go in ci/reds-wd-1/ on claude/ci-results-reds-wd-1: wd_r<N>_<A|B>.txt (the 8 tables), their .log files, and a line per round in summary.txt.
+QUEUE PLACES (WORKER-3, 22:24Z): running width-1-ab3; next reds-wd-1; then rg-treerows-4.
 
 ## Running now
 width-1-ab3
@@ -1102,8 +1104,9 @@ width-1-ab3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. reds-wd-1 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb), build
+12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
