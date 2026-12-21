@@ -10,3 +10,7 @@ note: the box's OOM killer fired at 22:26:27 UTC (process 32733 (node) total-vm:
 note: plan: if ROUNDTRIP or INSTANT shows a killed child ('exit null', SIGKILL) it is run once more alone with --jobs=1 after the line (rerun_<gate>.log), the summary shows both
 note: a second kill at 22:30:28 UTC; reruns alone queued after reds-beta-1 (bbrerun.sh)
 end: 2026-12-21T22:52:16Z
+note: INSTANT alone FAIL (4 row(s) differ): halfW, roofY, noseDroop, dashBack 'DIFFER 311' - the same 4 rows, same counts, on a0-cand5-4's INSTANT run (no INSTANT run on cand7 here); ROUNDTRIP has a killed child ('exit null') in the line and runs alone after reds-beta-1
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD d26b356597b1555253aa0e38824bee5ffdd11e4e, checked (/workspace/wt)
+rerun alone ROUNDTRIP (a killed child or no GATE line in the line): memory kills during it 0; GATE ROUNDTRIP: FAIL (5)
