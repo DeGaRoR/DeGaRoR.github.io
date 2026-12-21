@@ -1,3 +1,5 @@
+ENV (no verdict): fly_pair.js stopped at once - page_rig.js refuses a software GPU unless told soft: 'page_rig: not on a real GPU: ANGLE (... SwiftShader ...)'. The command was run exactly as given (no --soft), and fly_pair.js passes no soft or needGpu option to page_rig.start at all (the word 'soft' is not in the file), so no flag can make it run on this box's software browser; it needs that option in fly_pair.js (as mem_pair.js has) or a real GPU. fly_b.json not made. HEAD fac2e48987728be907470210d6ba3b4e4bb40864 checked.
+
 DONE pl-fly-smoke1 (the run did not end cleanly: ===== EXIT 1 2026-12-21T05:59:58Z; see console.log)
 fly_b.json: NOT made
 every file the run wrote in ../ci/pl-fly-smoke1 is under out/: 0 entries
