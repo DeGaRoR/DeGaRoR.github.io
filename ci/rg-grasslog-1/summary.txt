@@ -1,4 +1,4 @@
-job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job rg-grasslog-1 @ 78591a99d9651d99a122e601a47b2d48cd27f086 — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -7,6 +7,15 @@ rg-grasslog-1 PARTIAL (pushed after each gate). ref claude/grass-log-1. 1) 78591
 == s1_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T04:56:17Z | end 2026-12-21T04:56:21Z rc=0
 the gates' own lines:
       NONE
+
+== b1_cover: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVER --jobs=2 --verbose; echo "run_gates exit $?" | start 2026-12-21T04:56:23Z | end 2026-12-21T04:57:14Z rc=0
+the gates' own lines:
+   GATE COVER: PASS
+
+==== b1_cover ====
+COVER          PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s1_build ====
 (no gate sections: probe output, see the log)
