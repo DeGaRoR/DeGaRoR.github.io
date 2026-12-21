@@ -1,0 +1,8 @@
+job: a0-cand5-2 (A0 Assist; the first-update candidate)
+ref: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (claude/a0-cand5, built: --no-build) in /workspace/wt
+cmd (from flyDiy, capped at 4 h): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CREWSEATS,CREWLOAD,CREWSYM,PILOTS,NODUMMY,SEATS,SAVE,INSTANTREL,SIMWORKER,JOINPARITY,DASH,PANEL,SKINMAT,PARTS,FRAMES,UISMOKE,BUILT,COMMITHYGIENE
+tools/run_gates_long.js: made in the worktree as for a0-cand2/3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (never committed)
+base for the red rows: fcc24a5eba02551db751006e5fe9c8779f066276; logs on it kept in base/ from the result branches ( pilot-snap-1@4ead18f50 a0-cand3-2@fc3662786 a0-cand3-3@252dcfbd9 a0-cand3-4@25f110469 a0-cand3-5@f425263db): pilot-snap-1 base.log, a0-cand3-2 L*.log, a0-cand3-3 L*.log and run.log, a0-cand3-4 line*.log, a0-cand3-5 L0*.log and run.log (their files that ran on another commit left out); a red gate with no log on it there runs once here on fcc24a5eba02551db751006e5fe9c8779f066276 in /workspace/wtfix (base/run_base.log)
+start: 2026-12-21T11:19:49Z
+HEAD 1f6d12a7f64c52723fcdd42c423eaddfe0884775, checked (/workspace/wt)
+memory kills during the run: 0

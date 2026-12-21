@@ -1,0 +1,181 @@
+===== LINE 4/15 2026-12-21T00:20:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,DRYHULL,TREES,SITE,HONEST
+=== WEATHERPLAN ===
+1. the pack
+  ok   src/core/07c_weather_days.js is the 42 JSONs of src/weather/days (weather_days_pack: the pack is the JSONs)
+  ok   three blocks of 14 days (early 14, high 14, late 14)
+2. the blocks
+  ok   2026-05-20 is early day 1 (got early 1: cool-northwesterly)
+  ok   2026-07-02 is early day 2 (got early 2: calm-and-bright)
+  ok   2026-07-03 is high day 3 (got high 3: morning-fog)
+  ok   2026-07-15 is high day 1 (got high 1: fair-cumulus)
+  ok   2026-08-15 is high day 4 (got high 4: warm-hazy)
+  ok   2026-08-16 is late day 1 (got late 1: late-summer-high)
+  ok   2026-09-30 is late day 4 (got late 4: southerly-freshening)
+  ok   2026-03-01 is early (got early 5: valley-fog)
+  ok   2026-11-10 is late (got late 3: golden-september)
+  ok   the career's first day (15 Jul 16:00) is the high block's day 1, the game's own fair-weather cumulus
+  ok   the season is 20 May - 30 Sep
+3. the days (the authoring rules)
+  ok   early: 87 % of daylight easy (the bar: 60 %)
+  ok   high: 79 % of daylight easy (the bar: 60 %)
+  ok   late: 72 % of daylight easy (the bar: 60 %)
+  ok   all 42 days keep the rules (unique ids, the fields, clear dawns, forecast storms, honest windows, no type change under cover, easy days easy)
+4. one source (the page and the worker)
+  ok   the same instant is the same day, to the bit (a storm day at 12:00 local)
+  ok   a day ADVANCED to an instant is the day SET at it (the tick and the jump, the page and the worker)
+  ok   the plan moves the weather without a version bump (the LUTs and probes re-bake on version only)
+5. smooth (the season, every 2 min)
+  ok   T: the largest step 0.0755 a minute (bar 0.15) at 2026-09-25 12.5h late/equinox-gale
+  ok   Td: the largest step 0.1400 a minute (bar 0.25) at 2026-07-13 3.5h high/sea-fog
+  ok   qnh: the largest step 0.1500 a minute (bar 0.25) at 2026-08-24 3.5h late/still-and-fair
+  ok   kts: the largest step 0.1500 a minute (bar 0.25) at 2026-07-11 3.4h high/ridge-day
+  ok   cover: the largest step 0.0300 a minute (bar 0.04) at 2026-08-25 3.3h late/grey-drizzle
+  ok   base: the largest step 20.0000 a minute (bar 25) at 2026-06-03 3.5h early/midsummer-blue
+  ok   mist: the largest step 0.1215 a minute (bar 0.2) at 2026-07-27 3.3h high/sea-fog
+  ok   rain: the largest step 0.0087 a minute (bar 0.02) at 2026-05-27 13.9h early/spring-gale
+  ok   kp: the largest step 0.0999 a minute (bar 0.15) at 2026-05-30 3.5h early/crisp-dawn
+  ok   the low deck's cover changes at most 97 times a day (quantum 0.02; the clouds re-fit per change)
+  ok   the turbidity changes at most once a night, at 02:00 (the sky's tables re-bake on it): 1, 0 at another hour
+  ok   96120 steps walked, 20 May - 30 Sep
+6. the world
+  ok   the solver's air is the plan's (15.44 C, ridge-day)
+  ok   the wind follows the plan through the day (9:00 8.5 m/s -> 15:00 10.6)
+  ok   a world ticked there and a world set there blow the same wind (the page and the worker)
+  ok   the sea walks after the plan's wind (seaTau 900, target A 0.153)
+  ok   a plan lifted gives the declared wind back, to the bit
+7. the forecast
+  ok   today: the crafted day, its words and the reading now (High cloud coming, easy)
+  ok   the outlook names the storm two days ahead (Overcast calm / The storm STORM / Showers and sunshine)
+  ok   the TIME menu's lines: today and three days (07-21 The storm (STORM): STORM WARNING, NO VFR 07:00-18:00....)
+  ok   across a block edge the outlook reads the next block (2 Jul -> 3 Jul Morning fog on the sound)
+  ok   the hours ahead, every 3 h (10h 17.8C, 13h 19.6C, 16h 19.9C)
+8. the layup
+  ok   inside the season: untouched
+  ok   past the close: the next opening at civil dawn (2027-05-20 03:39:51 AKDT, sun -6.0 deg)
+  ok   30 Sep 22:00 local (1 Oct UT) is still the season: the LOCAL date decides
+  ok   a wait past the close lands the document on the next opening, forward (dt 308 days)
+  ok   an old save after the season is lifted to the next opening by the normaliser
+  ok   a new career starts inside the season
+9. no plan
+  ok   a day with no plan is the day it always was (no plan meta, no rain, no aurora)
+  ok   a world with no plan flies the standard day (the bench's and the certificate's world)
+10. the sources
+  ok   src/core/07d_weather_plan.js is pure (no Date, random, THREE, DOM)
+  ok   src/core/07c_weather_days.js is pure (no Date, random, THREE, DOM)
+  ok   both are in the core, after the day
+  ok   the career sets the plan, leaving the career lifts it (day_clock.js)
+  ok   the pref keeps the sandbox's DECLARED decks, never the plan's
+  ok   the TIME menu's forecast door is the plan's lines
+  ok   a career wait past the close is the layup jump (and its event, for the story)
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 6.5 s
+GATE WEATHERPLAN: PASS
+=== HONEST ===
+-- S1: the undercarriage has drag --
+  ok     gear: the stock build is the reference — its drag delta is ~zero (0.0000 m²)
+  ok     gear: spats BUY drag back (0.380 < 0.475 m² axial)
+  ok     gear: doubling the tyres COSTS drag (0.676 m²)
+  ok     gear: dropping the lift struts shows up (0.442 m²)
+  ok     gear: a nosewheel spat buys drag on a trike (0.475 < 0.488 m²)
+  ok     gear: a tailwheel spat buys drag now the castor draws one (0.470 < 0.475 m²)
+  ok     gear: a leg fairing alone buys drag (0.429 < 0.475 m²)
+  ok     gear: the tail droplet shades the spat's own Cd (0.432 < 0.436 m²)
+  ok     gear: spats weigh (465.0 vs 459.9 kg) and carbon is lighter (463.0)
+-- S2: the ground has a surface --
+  ok     surface: the same aeroplane accelerates further on pavement (69 m vs 64 m grass in 8 s)
+  ok     surface: all eight ground classes, the five soft ones and the two wet rungs carry a row (15), the weather codes their dry rung's (true)
+  ok     surface: scree rolls hard, water harder, and brakes do NOTHING in water
+  ok     surface: the same run over scree falls short of the grass datum (42 m vs 64 m)
+  ok     surface: and a lakebed run barely moves at all (2 m) — ditching decelerates like it means it
+  ok     surface: HOME rolls like its declared grass, not like the forest (64 m vs stub 64 m)
+-- S4: the fin is real --
+  ok     fin: its own lift slope, off its own AR (3.03 < the stab's 3.34)
+  ok     fin: a taller fin has the steeper slope (3.80)
+  ok     fin: the stock weathervane number is in the fleet's band (0.114)
+  ok     fin: halving the fin area weakens the weathervane (0.066 < 0.114)
+-- S9: the truss pays (G185) --
+  ok     brace: a wired biplane pays its truss (0.194 m² > 0.10)
+  ok     brace: no wires, less drag (0.098 < 0.194 - 0.05)
+  ok     brace: an I-strut is cleaner than an N (0.075 < 0.098)
+  ok     brace: the sesquiplane's short plane flies its own lower slope (4.18 < 4.25)
+  ok     brace: a monoplane pays nothing here (0)
+-- S7/S8: the plaque agrees with itself --
+  ok     plaque: TORun IS roll + air, no padding factor (148 + 68 = 216)
+  ok     plaque: a weak climber pays a LONGER air segment (178 m vs 68 m)
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+[run_gates] 3/5 jobs done · running TREES 16 s, SITE 7 s
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== DRYHULL ===
+PASS the Super Petrel V4.2 has its hull record (table 13 + 7 rows, tetra 157,151,158,159)
+   the hull: 4.02 m, stations -2.59 .. 1.43 m (aft of the step), beam 1.25 m, gunwale 0.51 m over the step keel; inset 0.02 m, 16 stations
+
+1-3. THE BOAT AT REST (the frame builder's nodes)
+PASS rest: setHullMask took the hull
+PASS rest INSIDE: 45 of 45 cabin points dropped
+PASS rest OUTSIDE: 250 of 250 sea points kept
+PASS rest COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+4. MOVED (heeled 20 deg, pitched 10, turned 37, 12 km off)
+PASS moved: setHullMask took the hull
+PASS moved INSIDE: 45 of 45 cabin points dropped
+PASS moved OUTSIDE: 250 of 250 sea points kept
+PASS moved COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+5. OFF
+PASS a null table from another owner leaves it (true), the owner's own clears it (true -> false)
+PASS an owner silent for 2 s is dropped by frame()
+PASS a degenerate tetra (all nodes on one point) is refused
+
+6. THE DRAWN SKIN
+PASS the drawn sheet registers on the table's keel (37172 triangles, z0 0.825, y0 -0.456, rms 3.2 mm < 6)
+PASS no sea outside the drawn skin is dropped (207504 points, over 5 mm outside: 0)
+PASS and the hull is still dry: 99.9 % of the points 4 cm and more inside the drawn skin dropped (>= 95 %)
+PASS CONTROL: the straight V of hotfix 56 put back drops 5334 points of sea outside the skin, the worst by 258 mm - this row sees it
+PASS the table keeps its bow rows without a ridge (the mask fills them in its own copy, the hydro's table is untouched)
+
+7. THE CABIN ON REAL WATERPLANES
+PASS heeled 6 deg to one side: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 6 trim -6 depth 0.12 (<= 40; 135436 points)
+PASS heeled 6 deg to one side: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS heeled 6 deg to the other: the cabin's bottom is dry to the pilot's eye, the worst film 4 cm2 at heel -6 trim -6 depth 0.12 (<= 40; 135440 points)
+PASS heeled 6 deg to the other: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS level: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 0 trim 6 depth 0.16 (<= 40; 138038 points)
+PASS level: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS CONTROL: with the outside eye's margin the cabin shows a film of 2692 cm2 at heel 6 trim -3 depth 0.16 - this row sees it
+
+8. A PLAIN V (the ridges taken out of the table)
+PASS the bottom is the straight V: 0 of 20284 points under it dropped, 10711 of 10711 over it by 20 mm dropped
+
+9. RULES
+PASS the fragment declares the dry hull's uniforms at DRY_N 16
+PASS the shader's station range is DRY_N's
+PASS the shader and its CPU twin hold the same bottom margins: an inset down for an eye aboard, three quarters of one up from outside
+PASS and round the ridge alike
+PASS and call the same eye aboard
+PASS the water pass discards on wDryIn(vWP) (the drawn, displaced point)
+PASS the uniforms are made at DRY_N
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+
+──────── summary ────────
+WEATHERPLAN PASS     6.7 s
+HONEST    PASS    15.9 s
+TREES     PASS    16.5 s
+SITE      PASS    15.6 s
+DRYHULL   PASS    14.3 s
+total             69.0 s
+wall              38.3 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-21T00:21:07Z

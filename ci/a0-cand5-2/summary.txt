@@ -1,0 +1,34 @@
+a0-cand5-2: the run in (11:36:09); base rows next
+a0-cand5-2 (A0 Assist, the first-update candidate): ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (claude/a0-cand5, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=18 gates, from flyDiy/
+verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1
+
+CREWSEATS          PASS
+CREWLOAD           PASS
+CREWSYM            PASS
+PILOTS             PASS
+NODUMMY            PASS
+SEATS              PASS
+SAVE               PASS
+INSTANTREL         PASS / PASS / PASS
+SIMWORKER          PASS
+JOINPARITY         3 FAIL
+DASH               PASS
+PANEL              PASS
+SKINMAT            PASS
+PARTS              PASS
+FRAMES             PASS
+UISMOKE            PASS
+BUILT              PASS
+COMMITHYGIENE      FAIL
+
+red rows against the base fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3): each FAIL row marked "same on base" (word for word in that gate's log on the base) or "NOT on base":
+-- JOINPARITY: ours 3 FAIL; base fcc24a5eb 3 FAIL (base/snap1_base.log)
+   NOT on base  | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+   same on base | FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+   same on base | FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+   base rows not in ours (1):
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+-- COMMITHYGIENE: ours FAIL; base fcc24a5eb PASS (base/c35_L02_gates.log)
+   NOT on base  | FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+
+base logs (all on fcc24a5eb, from the result branches; files there that ran on another commit left out): base/snap1_base.log (claude/ci-results-pilot-snap-1 base.log), base/c32_L*.log, base/c33_*.log, base/c34_line*.log, base/c35_*.log (claude/ci-results-a0-cand3-2/3/4/5); a red gate with none ran once on fcc24a5eb here: base/run_base.log
