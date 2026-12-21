@@ -1,8 +1,44 @@
-job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job points36-2 @ 7e0f68e34be62f60cdba95b0945423dae62e2cf6 — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-points36-2 PARTIAL (pushed after each step). Branch claude/pave-points36-w 7e0f68e34 (replaced 69b0514b0 and 8d8a3e090 before any step ran), built here (not committed). Every gate named in step 1 is in this runner's list (none dropped). Master for step 4: 87f68efbb with its own built files (no build).
+points36-2 DONE: 5 PASS (PAVEMENT, STRIPINC, STRIPGROUND, ROADLOD, LOOKS) / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST 16 plain and 16 with pav36=1) / 1 NO VERDICT (PROGRAMS: crash, no GATE PASS/FAIL line, twice) on 7e0f68e34. Master 87f68efbb: the same 4 FAIL with the same rows word for word (none only on one side), PROGRAMS the same crash. Memory count: 4 runs, exit 0, the EDGE lines below.
+Notes:
+- WORLDRENDER: its own line says "GATE WORLDRENDER: FAIL", printed after "world build threw: TypeError: THREE.Vector2 is not a constructor" (test_world_render.js:294). Same throw and line on master.
+- PROGRAMS: "GATE PROGRAMS" then 21 ok rows, then a crash: "ReferenceError: PHONE_FLY is not defined at Object.patternVisFor ... tools/_program_check.js:267:39". There is no "GATE PROGRAMS: PASS/FAIL" line, so it is NO VERDICT (run_gates' summary row says FAIL 0.3 s). It ran once more alone (--jobs=1, batch s5_programs_alone): the same crash. On master (s4 and once more alone, s5m): the same crash.
+- FRAMECOST with FRAMECOST_QUERY=pav36=1 (3b): FAIL (16), the same 16 rows word for word as plain (3a).
+- Step 4 ran on master the reds of 1 and 3a: CONTACT,FRAMECOST,MICRO,PROGRAMS,WORLDRENDER (HEAD 87f68efbb printed in the log).
+By row, branch (1 and 3a) against master (4), word for word:
+== WORLDRENDER: 0 on both, 0 only on the branch, 0 only on master
+== PROGRAMS: 0 on both, 0 only on the branch, 0 only on master
+== CONTACT: 7 on both, 0 only on the branch, 0 only on master
+   on both: FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+   on both: FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+   on both: FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+   on both: FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+   on both: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+   on both: FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+   on both: FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+== MICRO: 1 on both, 0 only on the branch, 0 only on master
+   on both: FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+== FRAMECOST: 16 on both, 0 only on the branch, 0 only on master
+   on both: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+   on both: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   on both: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   on both: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   on both: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075752
+   on both: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+   on both: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68864
+   on both: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+   on both: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   on both: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   on both: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   on both: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214476
+   on both: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+   on both: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77570
+   on both: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+   on both: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+== FRAMECOST on the branch, plain (3a) against FRAMECOST_QUERY=pav36=1 (3b): 16 on both, 0 only plain, 0 only pav36
 build: build 273b3d7ad837 (start 2026-12-21T03:38:44Z, end 2026-12-21T03:38:46Z rc=0); not committed.
 
 == s0_build: node flyDiy/tools/build.js 2>&1 | tail -5; git status --short | head -50 | start 2026-12-21T03:38:44Z | end 2026-12-21T03:38:46Z rc=0
@@ -114,6 +150,14 @@ the gates' own lines:
      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
    FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+
+== s5_programs_alone: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=PROGRAMS; echo "run_gates exit $?" | start 2026-12-21T04:23:21Z | end 2026-12-21T04:23:22Z rc=0
+the gates' own lines:
+      NONE
+
+== s5m_programs_alone_master: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=PROGRAMS; echo "run_gates exit $?" | start 2026-12-21T04:23:22Z | end 2026-12-21T04:23:22Z rc=0
+the gates' own lines:
+      NONE
 
 == memory count 1:  node --max-old-space-size=8192 tools/_pavmem.js retro -- the EDGE line(s), word for word:
    EDGE {"tris":3992998,"past":1756,"bad":6,"span":6.686626434326172,"deepest":88.22559356689453,"where":{"strip pavement:HOME":6}} (read on the 56-byte points: with pav36=1 the depth is already cut)
@@ -268,4 +312,14 @@ GATE CONTACT: FAIL
 ---- MICRO (FAIL): every line with FAIL, word for word ----
 FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 GATE MICRO: FAIL
+
+==== s5_programs_alone ====
+PROGRAMS       NO VERDICT   ((exit code 1))
+
+counts: PASS 0, FAIL 0, NO VERDICT 1, SKIP 0, total 1
+
+==== s5m_programs_alone_master ====
+PROGRAMS       NO VERDICT   ((exit code 1))
+
+counts: PASS 0, FAIL 0, NO VERDICT 1, SKIP 0, total 1
 
