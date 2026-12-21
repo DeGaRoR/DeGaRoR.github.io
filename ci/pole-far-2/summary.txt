@@ -1,4 +1,4 @@
-pole-far-2: step 2 branch in; red or no verdict: none
+pole-far-2: census master in
 branch 01a88abc86cd5fbbecddc8f5c5113b47cc1342af
 master side 9e1e85e75e8f72c11dd86366d66e185f70fd410f
 pole-far-2: branch against master side; gates with --no-build --jobs=2 --verbose; verdicts from GATE lines only, no GATE line = NO VERDICT
@@ -41,5 +41,199 @@ BUILT          1 PASS                   -
     COMMITHYGIENE: 1 FAIL row(s) now, 1 in the reference; the same word for word: 1; NEW 0; GONE 0
 
 census (FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=3 FRAMECOST_EYES=eyes.json node --max-old-space-size=6000 tools/_framecost_check.js --census cub --frames 6), alone, master then branch:
+  census_master.json 238066 bytes, census_master.err 950 lines, exit 0 in 561 s
+runs, in the order run: master (ok), branch (no JSON)
+
+per view and per eye: main draws, main triangles, shadow draws, shadow triangles; each cell "master / branch" (- = the census has no such counter there)
+                       main draws                         main tris                          shadow draws                       shadow tris                       
+stand                  846 / x                            16962687 / x                       - / x                              - / x                             
+taxi                   823 / x                            15230855 / x                       - / x                              - / x                             
+afb1331_thr0 chase     589 / x                            12724649 / x                       - / x                              - / x                             
+afb1331_thr0 air       287.5 / x                          6936652 / x                        - / x                              - / x                             
+afb1331_thr1 chase     807 / x                            15793400 / x                       - / x                              - / x                             
+afb1331_thr1 air       270 / x                            6327537 / x                        - / x                              - / x                             
+afb0220_thr0 chase     711 / x                            15126385 / x                       - / x                              - / x                             
+afb0220_thr0 air       284 / x                            6781090 / x                        - / x                              - / x                             
+afb0220_mid chase      648 / x                            15036177 / x                       - / x                              - / x                             
+afb0220_mid air        277 / x                            7125176 / x                        - / x                              - / x                             
+afb0220_thr1 chase     687 / x                            16662629 / x                       - / x                              - / x                             
+afb0220_thr1 air       285 / x                            6949317 / x                        - / x                              - / x                             
+w12_thr0 chase         592 / x                            18308212 / x                       49 / x                             363446 / x                        
+w12_thr0 air           234 / x                            5648482 / x                        - / x                              - / x                             
+w12_thr1 chase         742 / x                            24116133 / x                       - / x                              - / x                             
+w12_thr1 air           238 / x                            5922614 / x                        - / x                              - / x                             
+w9_thr0 chase          568 / x                            18856113 / x                       47 / x                             335546 / x                        
+w9_thr0 air            225 / x                            4422307 / x                        - / x                              - / x                             
+w9_thr1 chase          558 / x                            14876370 / x                       47 / x                             335546 / x                        
+w9_thr1 air            222 / x                            4542329 / x                        - / x                              - / x                             
+w3_thr0 chase          574 / x                            21921439 / x                       - / x                              - / x                             
+w3_thr0 air            292 / x                            7016810 / x                        - / x                              - / x                             
+w3_thr1 chase          826 / x                            19478260 / x                       - / x                              - / x                             
+w3_thr1 air            279 / x                            6787028 / x                        47 / x                             382748 / x                        
+w5_thr0 chase          802 / x                            20507777 / x                       - / x                              - / x                             
+w5_thr0 air            279 / x                            6171599 / x                        - / x                              - / x                             
+w5_thr1 chase          657 / x                            15873251 / x                       - / x                              - / x                             
+w5_thr1 air            290 / x                            6270299 / x                        - / x                              - / x                             
+w20_thr0 chase         539 / x                            11393646 / x                       - / x                              - / x                             
+w20_thr0 air           238 / x                            5164291 / x                        - / x                              - / x                             
+w20_thr1 chase         754 / x                            15070116 / x                       - / x                              - / x                             
+w20_thr1 air           244 / x                            5224653 / x                        - / x                              - / x                             
+
+every row whose name holds "pole_" (draws: the names table; tris: the tris table), "master / branch":
+  detail > stand > tris > propInstances/propInst:pole_a_l2#0                                 338042 / -   <- differs
+  detail > stand > tris > propInstances/propInst:pole_b_l2#0                                 481000 / -   <- differs
+  detail > stand > tris > propInstances/propInst:pole_c_l2#0                                 342080 / -   <- differs
+  detail > taxi > tris > propInstances/propInst:pole_a_l2#0                                  332180 / -   <- differs
+  detail > taxi > tris > propInstances/propInst:pole_b_l2#0                                  492375 / -   <- differs
+  detail > taxi > tris > propInstances/propInst:pole_c_l2#0                                  352770 / -   <- differs
+  eyes > afb0220_mid > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr               1 / -   <- differs
+  eyes > afb0220_mid > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr               1 / -   <- differs
+  eyes > afb0220_mid > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr               1 / -   <- differs
+  eyes > afb0220_mid > airDetail > tris > propInstances/propInst:pole_a_l2#0                 377122 / -   <- differs
+  eyes > afb0220_mid > airDetail > tris > propInstances/propInst:pole_b_l2#0                 591500 / -   <- differs
+  eyes > afb0220_mid > airDetail > tris > propInstances/propInst:pole_c_l2#0                 408358 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > tris > propInstances/propInst:pole_a_l2#0               371260 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > tris > propInstances/propInst:pole_b_l2#0               581750 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > tris > propInstances/propInst:pole_c_l2#0               401944 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > tris > propInstances/propInst:pole_a_l2#0                441604 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > tris > propInstances/propInst:pole_b_l2#0                703625 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > tris > propInstances/propInst:pole_c_l2#0                478912 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0              437696 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0              692250 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0              476774 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > tris > propInstances/propInst:pole_a_l2#0                338042 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > tris > propInstances/propInst:pole_b_l2#0                523250 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > tris > propInstances/propInst:pole_c_l2#0                369874 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0              338042 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0              528125 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0              374150 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > tris > propInstances/propInst:pole_a_l2#0                425972 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > tris > propInstances/propInst:pole_b_l2#0                638625 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > tris > propInstances/propInst:pole_c_l2#0                442566 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0              422064 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0              635375 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0              442566 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr              1 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > tris > propInstances/propInst:pole_a_l2#0                287238 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > tris > propInstances/propInst:pole_b_l2#0                430625 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > tris > propInstances/propInst:pole_c_l2#0                301458 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr            1 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0              304824 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0              451750 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0              307872 / -   <- differs
+  eyes > w12_thr0 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w12_thr0 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w12_thr0 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w12_thr0 > airDetail > tris > propInstances/propInst:pole_a_l2#0                    203216 / -   <- differs
+  eyes > w12_thr0 > airDetail > tris > propInstances/propInst:pole_b_l2#0                    331500 / -   <- differs
+  eyes > w12_thr0 > airDetail > tris > propInstances/propInst:pole_c_l2#0                    200972 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                  211032 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                  339625 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                  198834 / -   <- differs
+  eyes > w12_thr1 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w12_thr1 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w12_thr1 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w12_thr1 > airDetail > tris > propInstances/propInst:pole_a_l2#0                    230572 / -   <- differs
+  eyes > w12_thr1 > airDetail > tris > propInstances/propInst:pole_b_l2#0                    351000 / -   <- differs
+  eyes > w12_thr1 > airDetail > tris > propInstances/propInst:pole_c_l2#0                    207386 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                  230572 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                  351000 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                  205248 / -   <- differs
+  eyes > w20_thr0 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w20_thr0 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w20_thr0 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w20_thr0 > airDetail > tris > propInstances/propInst:pole_a_l2#0                    164136 / -   <- differs
+  eyes > w20_thr0 > airDetail > tris > propInstances/propInst:pole_b_l2#0                    232375 / -   <- differs
+  eyes > w20_thr0 > airDetail > tris > propInstances/propInst:pole_c_l2#0                    132556 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                1 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                  164136 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                  234000 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                  134694 / -   <- differs
+  eyes > w20_thr1 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w20_thr1 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w20_thr1 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                  1 / -   <- differs
+  eyes > w20_thr1 > airDetail > tris > propInstances/propInst:pole_a_l2#0                    209078 / -   <- differs
+  eyes > w20_thr1 > airDetail > tris > propInstances/propInst:pole_b_l2#0                    313625 / -   <- differs
+  eyes > w20_thr1 > airDetail > tris > propInstances/propInst:pole_c_l2#0                    190282 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                  207124 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                  316875 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                  190282 / -   <- differs
+  eyes > w3_thr0 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w3_thr0 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w3_thr0 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w3_thr0 > airDetail > tris > propInstances/propInst:pole_a_l2#0                     490454 / -   <- differs
+  eyes > w3_thr0 > airDetail > tris > propInstances/propInst:pole_b_l2#0                     810875 / -   <- differs
+  eyes > w3_thr0 > airDetail > tris > propInstances/propInst:pole_c_l2#0                     536638 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                   490454 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                   810875 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                   536638 / -   <- differs
+  eyes > w3_thr1 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w3_thr1 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w3_thr1 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w3_thr1 > airDetail > tris > propInstances/propInst:pole_a_l2#0                     484592 / -   <- differs
+  eyes > w3_thr1 > airDetail > tris > propInstances/propInst:pole_b_l2#0                     791375 / -   <- differs
+  eyes > w3_thr1 > airDetail > tris > propInstances/propInst:pole_c_l2#0                     528086 / -   <- differs
+  eyes > w3_thr1 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                   486546 / -   <- differs
+  eyes > w3_thr1 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                   799500 / -   <- differs
+  eyes > w3_thr1 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                   528086 / -   <- differs
+  eyes > w5_thr0 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w5_thr0 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w5_thr0 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w5_thr0 > airDetail > tris > propInstances/propInst:pole_a_l2#0                     279422 / -   <- differs
+  eyes > w5_thr0 > airDetail > tris > propInstances/propInst:pole_b_l2#0                     391625 / -   <- differs
+  eyes > w5_thr0 > airDetail > tris > propInstances/propInst:pole_c_l2#0                     280078 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                   298962 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                   424125 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                   310010 / -   <- differs
+  eyes > w5_thr1 > airDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w5_thr1 > airDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w5_thr1 > airDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                   1 / -   <- differs
+  eyes > w5_thr1 > airDetail > tris > propInstances/propInst:pole_a_l2#0                     363444 / -   <- differs
+  eyes > w5_thr1 > airDetail > tris > propInstances/propInst:pole_b_l2#0                     495625 / -   <- differs
+  eyes > w5_thr1 > airDetail > tris > propInstances/propInst:pole_c_l2#0                     378426 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > names > I:propInst:pole_b#0 | matlib:arr                    1 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                   343904 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > tris > propInstances/propInst:pole_b#0                      26466 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                   474500 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                   361322 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > names > I:propInst:pole_a_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > names > I:propInst:pole_b_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > names > I:propInst:pole_c_l2#0 | matlib:arr                 1 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > tris > propInstances/propInst:pole_a_l2#0                   48850 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > tris > propInstances/propInst:pole_b_l2#0                   78000 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > tris > propInstances/propInst:pole_c_l2#0                   42760 / -   <- differs
 
 notes:
