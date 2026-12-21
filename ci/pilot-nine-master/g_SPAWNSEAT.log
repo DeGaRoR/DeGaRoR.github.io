@@ -1,0 +1,11 @@
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+
+──────── summary ────────
+SPAWNSEAT PASS    13.9 s
+total             13.9 s
+wall              13.9 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0

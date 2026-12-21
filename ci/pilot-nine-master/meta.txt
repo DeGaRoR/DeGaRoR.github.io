@@ -1,7 +1,7 @@
 job: pilot-nine-master
 sha: 87f68efbb54adaedd3d813ac33e9a415eb08c020 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [g_DESTTO]
 start 2026-12-21T02:21:24Z
@@ -22,6 +22,11 @@ end 2026-12-21T02:08:58Z rc=0
 start 2026-12-21T01:56:57Z
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=ONEWAYLAND; echo "run_gates exit $?"
 end 2026-12-21T01:58:37Z rc=0
+
+[g_SPAWNSEAT]
+start 2026-12-21T02:41:05Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=SPAWNSEAT; echo "run_gates exit $?"
+end 2026-12-21T02:41:19Z rc=0
 
 [g_TAKEOFF]
 start 2026-12-21T01:58:39Z

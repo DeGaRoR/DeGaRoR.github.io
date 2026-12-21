@@ -148,6 +148,23 @@ wall             100.2 s  (jobs 2)
 BATTERY: PASS
 run_gates exit 0
 
+################ g_SPAWNSEAT ################
+start 2026-12-21T02:41:05Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=SPAWNSEAT; echo "run_gates exit $?"
+end 2026-12-21T02:41:19Z rc=0
+
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+
+──────── summary ────────
+SPAWNSEAT PASS    13.9 s
+total             13.9 s
+wall              13.9 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
+
 ################ g_TAKEOFF ################
 start 2026-12-21T01:58:39Z
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TAKEOFF; echo "run_gates exit $?"
