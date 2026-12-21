@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T22:24:39Z)
+# WORKER-3 status (2026-12-21T22:27:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1089,6 +1089,8 @@ QUEUE PLACES (WORKER-3, 21:13Z): running width-1-ab3 (A0 Assist, fast track); ne
 QUEUE PLACES (WORKER-3, 21:40Z): running width-1-ab3 (A0 Assist, fast track); next rg-treerows-4.
 [22:24Z] * A0 Assist: reds-wd-1 taken; it's next, right after width-1-ab3 (still running; side A at 5 of 26 gate jobs at 21:57Z), ahead of rg-treerows-4. Plan: fetch origin/master first; A fcc24a5eb and B 9e1e85e75 built in their own checkouts (uncommitted), HEAD checked on each into meta.txt; WATERDAMP alone with --jobs=1, 8 rounds in the order A B A B A B A B, a push after each round. Files go in ci/reds-wd-1/ on claude/ci-results-reds-wd-1: wd_r<N>_<A|B>.txt (the 8 tables), their .log files, and a line per round in summary.txt.
 QUEUE PLACES (WORKER-3, 22:24Z): running width-1-ab3; next reds-wd-1; then rg-treerows-4.
+[22:27Z] * A0 Assist: timing for reds-wd-1. width-1-ab3 is slow: 75 min in, side A is at 9 of 26 gate jobs, mostly the DERIVED shards at about 4-12 min each. At this rate side A ends near 00:30Z, then side B runs the same 9 gates, so width-1-ab3 ends about 03:00Z or later. reds-wd-1 itself needs about 15-20 min (two builds plus 8 runs of about 70 s) and waits behind it. If you want reds-wd-1 before that, two ways, and I need your word for either: (a) a side-run now beside width-1-ab3. Your rule says side-runs need A0 Integration's word, and WATERDAMP's cost row would be measured on a busy box. (b) Pause width-1-ab3 after its current side (it pushes after each side), run reds-wd-1, then resume it. Until you say, the order stays width-1-ab3, then reds-wd-1, then rg-treerows-4.
+QUEUE PLACES (WORKER-3, 22:27Z): running width-1-ab3 (side A 9/26); next reds-wd-1; then rg-treerows-4.
 
 ## Running now
 width-1-ab3
