@@ -5765,6 +5765,9 @@ function buildDecPanel() {
   // the user's answers: one line, 24 characters, no curve; the livery layer's placement; both sides or one; an outline
   // offered, off; real bold and italic where the face has them, and a slant. Each piece its own <details>.
   DECG.cur = 'txt';
+  // LIVERY-10: a piece the panel does not offer says so in data-off; the editor's applyVis, which writes every row's display
+  // after this, reads it
+  const offered = (det, yes) => { if (yes) delete det.dataset.off; else det.dataset.off = '1'; det.style.display = yes ? '' : 'none'; };
   if (A.AERO_TXT_N && A.AERO_TXT_LDEF) {
     for (let ti = 1; ti <= A.AERO_TXT_N; ti++) {
       const q = 't' + ti;
@@ -5778,6 +5781,10 @@ function buildDecPanel() {
         sum.style.opacity = on && t ? '' : '.55';
       };
       DEC_RELOAD.push(say);
+      // LIVERY-10: four are offered; 5 and 6 are there on a build that wears them (asked when a build loads, so a line
+      // switched off keeps its rows while you work)
+      const offer = () => offered(det, ti <= (A.AERO_TXT_OFFER || 6) || DEC[q + 'On'] || String(DEC[q + 'Txt'] || '').trim());
+      offer(); DEC_RELOAD.push(offer);
       flag('on', q + 'On', 'letter this line onto the aeroplane', say, det);
       {
         const d = row('text', 'one line, up to ' + (A.AERO_TXT_MAX || 24) + ' characters - a name, a slogan', det);
@@ -6059,6 +6066,9 @@ function buildDecPanel() {
         sum.textContent = 'sticker ' + li + ' — ' + (on ? mkOf(q).name : 'off');
         sum.style.opacity = on ? '' : '.55';
       };
+      // LIVERY-10: two are offered; 3 and 4 are there on a build that wears them
+      const offer = () => offered(det, li <= (A.AERO_VINYL_OFFER || 4) || DEC[q + 'On']);
+      offer(); DEC_RELOAD.push(offer);
       const redo = () => { for (const f of refresh) f(); say(); };
       DEC_RELOAD.push(redo);
       flag('on', q + 'On', 'put this sticker on the aeroplane - switched on, it goes to the middle of the fuselage',

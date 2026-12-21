@@ -21,6 +21,8 @@
 //   6. THE FREEZES (over 1 s): how many, how long in all, the ten longest with their situation.
 //   7. THE STEADY 20 ('pace' events, app.js STEADY-20): the time the fallback held the frame at an even 20 - A COST, never a
 //      pass (the user, 14 Dec: "steady 30 remains our global objective"): the figure to drive to zero, per machine.
+//   8. THE CREW ('crew' events, crew_log.js): the pilot and each passenger, the share of the flight's frames the main pass drew them,
+//      and why not (tools/crew_read.js).
 // The later export of a session holds the earlier ones: read the last. The logs are private: never committed, never
 // sent to the cloud. Frames flagged boot, away, held or not rendered are left out of 2, 3 and 5.
 'use strict';
@@ -196,5 +198,8 @@ out.freezes = { over1s: fz.length, secs: r(fz.reduce((s, e) => s + e[2], 0) / 10
     ? (held).toFixed(0) + ' s at an even 20 (' + (100 * held / span).toFixed(1) + ' % of the session), ' + spells + ' spell(s), ' + trials + ' failed trial(s) of 30'
     : 'never engaged (or a log from before 14 Dec)'));
 }
+
+// ---- 8. THE CREW (CREW-LOG, A0 21 Dec: the pilot missing in most of the user's flights): tools/crew_read.js on the 'crew' events -
+{ const C = require('../crew_read.js').read(log); out.crew = C; console.log('\n## THE CREW: ' + (C.summary || C.lines[0])); if (C.summary) for (const l of C.lines) console.log('  ' + l); }
 
 if (JSON_OUT) { fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1)); console.log('\n(written ' + JSON_OUT + ')'); }

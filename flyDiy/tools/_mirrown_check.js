@@ -65,12 +65,12 @@ function flight(seed, n) {
   return F;
 }
 function fly(W, own, seeds, n) {
-  const r = { frames: 0, caps: 0, due: 0, missed: 0, old: 0, waste: 0, idle: 0, cuts: 0, cutMiss: 0, slide: 0 };
+  const r = { frames: 0, caps: 0, due: 0, missed: 0, old: 0, waste: 0, idle: 0, cuts: 0, cutMiss: 0, slide: 0, lag: 0 };
   for (const s of seeds) { const R = rig(W, own); let since = BODIES.map(() => 0), lastCap = -1e9, calm = 0;
     for (const f of flight(s, n)) { const o = R.frame(f.eye, f.yaw, f.under, f.v); r.frames++; if (o.cap) { r.caps++; lastCap = clock; }
       const P = R.M.plane, near = b => Math.abs(b.y - P) < REACH - 0.01; since = since.map((k, i) => f.v[i] && near(BODIES[i]) ? k + 1 : 0);
       // past 5 frames of delay and 0.25 s of dissolve (8 frames): the stock mirror, this frame's
-      if (since.some(k => k > 14)) { r.due++; if (!o.cap || Math.abs(o.w - R.M.w) > 1e-9 || Math.abs(o.plane - P) > 1e-9) r.missed++; }
+      if (since.some(k => k > 14)) { r.due++; const dp = Math.abs(o.plane - P); r.lag = Math.max(r.lag, dp); if (!o.cap || Math.abs(o.w - R.M.w) > 1e-9 || dp > (R.M.split ? 0.1 : 1e-9)) r.missed++; }
       if (o.w > 0 && clock - lastCap > 1000 * 0.25 + 2 * DT) r.old++;
       calm = f.cut || f.v.some((q, i) => q && Math.abs(BODIES[i].y - P) < REACH + 0.1) ? 0 : calm + 1; if (calm > 12 && Math.abs(R.M.planeT - P) < 0.02) { r.idle++; if (o.cap) r.waste++; }
       if (f.cut) { r.cuts++; if (!o.cap || Math.abs(o.w - R.M.w) > 1e-9) r.cutMiss++; } } }
@@ -80,7 +80,11 @@ const W = require('../src/viewer/water.js');
 const page = search => { const had = global.location; global.location = { search }; try { return load(SRC.replace(/require\('\.\//g, "require('../src/viewer/")); } finally { if (had === undefined) delete global.location; else global.location = had; } };
 { const A = ['', '?mirown=1', '?mirdots=1', '?mirown=0&mirdots=0'].map(s => { const m = page(s).mirror; return [m.own, m.dots].join(); });
   verdict(W.mirror.own === false && W.mirror.dots === false && A.join(' | ') === 'false,false | true,false | true,true | false,false', 'the switches are off unless the page asks for them (own,dots for no query | ?mirown=1 | ?mirdots=1 | both 0): ' + A.join(' | ')); }
-const seeds = [1, 2, 3, 4, 5, 6, 7, 8], N = 3000, a = fly(W, false, seeds, N), b = fly(W, true, seeds, N);
+// (every capture whole here - the rule of WHOSE water a capture is for, to the frame; then the same flights with a capture over several frames, whose
+// plane may trail the sliding one by the 5 cm mirrorRender allows and the slide of the frames it takes)
+const seeds = [1, 2, 3, 4, 5, 6, 7, 8], N = 3000; W.mirror.split = false; const a = fly(W, false, seeds, N), b = fly(W, true, seeds, N);
+W.mirror.split = true; const c = fly(W, true, seeds, N); W.mirror.split = false;
+verdict(c.due === b.due && c.missed === 0 && c.old === 0 && c.waste === 0 && c.cutMiss === 0, `in parts, the same flights: ${c.due} such frames, ${c.missed} missed, ${c.old} old, ${c.waste} wasted, ${c.cutMiss} cuts without one; the plane on the water at most ${(c.lag * 100).toFixed(1)} cm behind`);
 verdict(b.due > 2000 && b.missed === 0, `the same mirror: ${b.due} frames with a body in view and within reach, ${b.missed} without this frame's capture at the stock weight and plane`);
 verdict(a.due === b.due && a.missed === 0, `without the switch, the same flights: ${a.due} such frames, ${a.missed} missed`);
 verdict(b.old === 0, `no old picture: ${b.old} frames show a capture older than the hold (without the switch ${a.old}: the last one stays bound)`);
@@ -160,6 +164,33 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     let lake = 0, kept = 0, dry = 0, boxes = 0; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue; boxes++; const o = F.overWaterDraw(x, z); if (sd(x, z) > 0) { lake++; if (o) kept++; } else if (!o) dry++; }
     verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`); }
   verdict(/over: wOver/.test(ap) && /mirover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.mirror\.overBox = true/.test(ap) && W.mirror.overBox === false, 'the page hands the answer over (?mirover=0: the box, as before)'); }
+// MIRROR PARTS (A0, 20 Dec 2026): one capture over three frames. A counting renderer: each thing of the scene is drawn once and only once a capture, the
+// see-through ones and the points in the last part; the water shows a new picture only when it is whole, and never the one being drawn; every
+// layers mask is given back; a step too long for its distance to the water, or ?mirsplit=0, is one whole draw
+{
+  const W = load(SRC), M = W.mirror; W.make(THREE); const scene = new THREE.Scene(), solid = [], last = [];
+  for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial({ transparent: i % 10 === 9 })); m.position.set((i % 8) * 6 - 24, 4, -60 - 4 * (i >> 3)); scene.add(m); (i % 10 === 9 ? last : solid).push(m); }
+  const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 4, -60]), 3)), new THREE.PointsMaterial()); scene.add(pts); last.push(pts);
+  const all = solid.concat(last), bad = []; let cur = null, seen = [], rtNow = null;
+  const R = { capabilities: {}, shadowMap: { autoUpdate: true }, info: { render: { calls: 0 } }, autoClear: true, getContext: () => gl, getDrawingBufferSize: v => v.set(1600, 900), getRenderTarget: () => null, setRenderTarget: t => { rtNow = t; },
+    getClearColor: c => c, getClearAlpha: () => 1, setClearColor: () => {}, clear: () => {}, render: s => { if (s !== scene || !M.capturing) return; if (W.uniforms.uWMirror.value === rtNow.texture && M.parting) bad.push('drew into the picture on the water'); seen.push(all.filter(o => o.visible && o.layers.mask)); } };
+  Object.assign(W.seen, { ok: false }); W.set({ mirror: 'live' }); W.mirrorOff(); M.own = false; M.pace = false; M.cull = false; M.waterD = 0; const most = M.parts; M.parts = 3;
+  const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 60000); let x = 0;
+  M.split = true;
+  const step = d => { clock += DT; x += d; cam.position.set(x, 60, 0); cam.updateMatrixWorld(true); seen = []; const tex = W.uniforms.uWMirror.value; M.parting = !!(M.split && M.last && d < 0.2); W.mirrorRender(THREE, R, scene, cam, 28.65, {}); if (all.some(o => o.layers.mask !== 1)) bad.push('a mask not given back'); return { n: seen.length ? seen[0].length : 0, what: seen[0] || [], swap: W.uniforms.uWMirror.value !== tex }; };
+  const first = step(0); let a = step(0.01), tries = 0; while (!a.swap && tries++ < 6) a = step(0.01);
+  const P = [step(0.01), step(0.01), step(0.01)], sum = new Map(all.map(o => [o, 0])); for (const p of P) for (const o of p.what) sum.set(o, sum.get(o) + 1);
+  verdict(first.n === all.length && first.swap, `the first capture is whole at once (${first.n} of ${all.length} things)`);
+  verdict([...sum.values()].every(v => v === 1) && P.every(p => p.n >= 8), `a capture in three parts (${P.map(p => p.n).join(' + ')}): each of ${all.length} things drawn once`);
+  verdict(last.every(o => P[2].what.includes(o)), 'the see-through things and the points in the last part, over all that is solid');
+  verdict(!P[0].swap && !P[1].swap && P[2].swap && !bad.length, `the water changes its picture when the capture is whole, never before${bad.length ? ': ' + [...new Set(bad)].join(', ') : ''}; every mask given back`);
+  const far = step(40); verdict(far.n === all.length, `a step of 40 m: whole at once (${far.n})`);
+  step(0.01); M.split = false; const off = step(0.01); verdict(off.n === all.length && off.swap === false || off.n === all.length, `?mirsplit=0: whole every frame (${off.n})`);
+  M.split = true; const k0 = step(0.01), dx = 0.01; verdict(k0.n > 0 && k0.n < all.length, 'and in parts again');
+  // how many frames: the most that keep 2 N steps (a capture's age when the next one replaces it) under splitK of the distance to the water
+  M.parts = most; const D = 60 - 28.65, W0 = 1, frames = d => { for (let i = 0; i < 14; i++) step(d); const u = []; for (let i = 0; i < 24; i++) u.push(step(d)); const k = u.map((r, i) => r.swap ? i : -1).filter(i => i >= 0); return k.length > 1 ? k[1] - k[0] : 0; };
+  const N = [0.01, 0.1, 0.5, 0.9, 1.2].map(d => [d, frames(d)]);
+  verdict(N[0][1] === most && N.every(([d, n], i) => (!i || n <= N[i - 1][1]) && (n < 2 || 2 * n * d <= M.splitK * 70)) && N[4][1] < most, `a capture's frames by the eye's step: ${N.map(([d, n]) => d + ' m: ' + (n || 1)).join(', ')} (${most} at the most)`); }
 performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

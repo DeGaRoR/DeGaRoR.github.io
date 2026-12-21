@@ -61,6 +61,11 @@
     { k: 'steady', label: 'steady 20', free: true, steps: [
         { v: 'on',  label: 'on', why: 'at the 30 cap, when most frames miss 33 ms for 10 s, every frame is held to 50 ms (an even 20) instead of 33 / 50 by turns; 30 is tried again after 10 s, doubling to 5 min - the default' },
         { v: 'off', label: 'off', why: 'the 30 cap stays: frames that miss 33 ms show at 50, the others at 33' } ] },
+    // EVEN-WAIT's row (the user, 16 Dec: "make it an option in the graphics, so I can test without the flag"): app.js PACE.waitMs. Off by
+    // default until the user has judged it on their screen; ?evenwait=1 still turns it on (apply leaves the flag alone until the row is picked)
+    { k: 'evenwait', label: 'smoother timing', free: true, def: 'off', steps: [
+        { v: 'off', label: 'off', why: 'under the 30 cap a frame that just misses the screen\u2019s beat is shown one beat late - the default' },
+        { v: 'on',  label: 'on', why: 'under the 30 cap the next frame is started on time instead of one screen beat late, so the frames are spaced more evenly; nothing changes at 60 or uncapped' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
@@ -91,6 +96,7 @@
         { v: 'near', label: 'impostors', why: 'the full tree to 10 m, its light rung to 30 m, pictures of trees beyond - in flight nearly every tree is a picture (2 triangles), which is what buys the density' },
         { v: 'minimum', label: 'close trees', why: 'the full tree to 30 m, its light rung to 60 m, pictures beyond: the trees by the aeroplane whole, the rest pictures - the cheaper step toward near trees' },
         { v: 'mid',  label: 'near trees', why: 'the full tree to 50 m, its light rung to 120 m, pictures beyond: the trees round the aeroplane and a close camera are whole trees, the stands you fly over pictures' },
+        { v: 'mid80', label: 'near trees, light edge', why: 'the full tree to 50 m, its light rung to 80 m, its half-foliage rung to 120 m, pictures beyond: as near trees, for fewer triangles in a forest' },
         { v: 'far',  label: 'real trees', why: 'real trees to 270 m (the bands before 2026-09-21); the frame is 1.3-2x dearer in a dense stand' } ] },
     { k: 'shadows', label: 'shadows', steps: [
         { v: 'off',   label: 'off', why: 'no shadow at all' },
@@ -123,11 +129,14 @@
     // THE GROUND'S BLEND (PERF 2026-09-23): a terrain type mixes 2-3 texture sets in blotches (grass giving way to
     // rock, mud to moss), each hex-tiled, colour + normal - the dearest pixels of the frame. Past the detail fade
     // (~900 m) a blotch is a few pixels: 'lean far' draws one set there (8 ms of 44 at 300 m on the wide screen)
-    { k: 'ground', label: 'ground blend', steps: [
+    { k: 'ground', label: 'ground textures', steps: [
+        // THE FIVE (the user, 19 Dec: "plain - quick + - texture new - lean far - full renamed as lowest - low - medium - high - highest"): the ids
+        // stay; 'lean' and 'quick' left the menu (a saved pick moves once, pv 18). Card ms on a 3080 at 1440p, three places at home, 19 Dec:
+        // 13.2 / 13.1 / 12.9 / 17.2 / 17.1 (lean 14.4, quick 12.6)
         // (the user's ladder, A0 9 Dec: TERRAIN STEP 0 = plain, 1 = quick, 2 = quick+, 3 = today's look - full / lean far / lean by preset)
-        { v: 'full', label: 'full', why: 'TERRAIN STEP 3, today\'s look: every terrain type blends its 2-3 texture sets at every distance' },
-        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3, today\'s look: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
-        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3, today\'s look as "current" draws it: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
+        { v: 'full', label: 'highest', why: 'every ground type blends its 2-3 textures, with their relief, at every distance' },
+        { v: 'far1', label: 'high', why: 'the same near you, one texture a ground type past ~400 m' },
+        // ('lean': one set per terrain type everywhere; out of the menu since 19 Dec)
         // G1521 (POTATO-DEEP, the user on the GTX 660: "detailed ground textures were still present" - 'lean' is the same
         // splat program with one set a type: the 5 x 5 code vote, hex-tiled colour + normal fetches, the IBL'd roughness)
         // TERRAIN STEP 1 (the user 8 Dec, 20:35: S0.1 'ok for the performance and should be kept in the ladder'): the ground v2 program
@@ -138,10 +147,10 @@
         // TERRAIN STEP 2, textured (the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
         // v2 stage 2 (the strip 'v2s2') - quick+ with the dominant type's texture in its own colours near (the same 3 fetches at
         // the 256 px level, no normal map, no 5 x 5 vote, no second set's texture): the textures back at quick+'s cost
-        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
-        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
-        { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
-        { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
+        { v: 'v2c', label: 'medium', why: 'one texture a ground type in its own colours, near and far, no relief - about a quarter less work for the graphics card than high' },
+        { v: 'v2b', label: 'low', why: 'each ground type in soft patches of colour with a light grain - fewer textures to load than medium' },
+        // ('quick', v2: one colour a ground type with a light grain; out of the menu since 19 Dec)
+        { v: 'plain', label: 'lowest', why: 'no ground textures: the satellite colour with a fine grain - the quickest to load' } ] },
     { k: 'terrain', label: 'terrain detail', steps: [
         { v: 1, label: 'exact', why: 'every ridge and bank to a pixel (the whole ring, the far terrain at 1 px)' },
         { v: 2, label: 'fine', why: 'the terrain within 2 px of its true shape - a far ridge may shift by a pixel as you fly' },
@@ -249,7 +258,7 @@
         { v: 'auto', label: 'auto', why: 'the forest detail edges come in only where the trees around you would go past the budget (a dense forest edge, a wide screen); everywhere else the forest detail row is drawn as set' },
         { v: 'off', label: 'off', why: 'the forest detail row is drawn as set everywhere, however many trees stand near you (a dense forest edge on the far row can cost the frame several times over)' } ] },
     { k: 'cover', label: 'ground cover', steps: [
-        { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
+        { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm; the bigger rocks to 800 m, the grass to 100 m' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
         { v: 'off',  label: 'off', why: 'no ground cover (the ground and the forest as they are)' } ] },
     // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE, so I can
@@ -308,15 +317,24 @@
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // CABIN-FAR (WS-299, the user 15 Dec: "it gets a graphics option"): cabin_far.js, live, no reload; ?cabinfar= a rig over the row
+    { k: 'cabinOut', label: 'cabin from outside', free: true, def: 'simple', steps: [
+        { v: 'simple', label: 'simple', why: 'outside the cockpit view the instruments are one picture on the dash, the seats are simpler and only the stick or yoke, the pedals and the throttle move' },
+        { v: 'full', label: 'full', why: 'the whole cabin, every instrument, switch and lever, from outside too' } ] },
     // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
     // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
     // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
     // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
     // the preset's own on potato / laptop; the player's pick always wins
+    // FAR-TREES-2K (the user, 20 Dec, sizes switched live in one page: "double looks best, add it to the menu, and make it default from current
+    // onwards"): 1536 and 2048, auto = 2048 on current / gamer / ultra. Measured at 5120 x 1440 on the 3080: no GPU or CPU time (the mips are the
+    // same), memory 2 arrays x 34 sheets on gamer: 1024 0.38 GB, 1536 0.86 GB, 2048 1.52 GB
     { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
-        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
-        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
-        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
+        { v: 'auto', label: 'auto', why: '2048 px cards from current up, 1024 on retro; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards: ~1.1 GB less graphics memory than 2048, the nearest pictures blockier - RELOADS the page' },
+        { v: '1536', label: '1536', why: 'between the two: ~0.5 GB more graphics memory than 1024 - RELOADS the page' },
+        { v: '2048', label: '2048', why: 'the sharpest far trees: ~1.1 GB more graphics memory than 1024, the same speed - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: the least graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -372,6 +390,11 @@
         // "If it ever gets good enough, it becomes default again"
         { v: 'auto',     label: 'auto', why: 'the reflection over the water, captured every frame; it switches off over land and fades out from 500 to 900 m up (the default on gamer and ultra)' },
         { v: 'live',     label: 'on', why: 'the reflection captured every frame wherever you are - never switched by the game (a second scene draw at 0.4 of the frame each way)' } ] },
+    // LAKE-REACH (the user, 20 Dec, of the lake's mirror gone by 105 m from its shore instead of 150: "105 m ok for now. Have an option in the UI"):
+    // how far from a lake's shore its mirror is still captured (water.js MIR.lakeIn); live, the sea's and the bays' own law untouched
+    { k: 'lakeReach', label: 'lake reflections', free: true, def: 'near', steps: [
+        { v: 'near', label: 'near', why: 'the shore and the trees reflected in a lake until 105 m from it, then the sky alone (the default: a pond far behind you costs nothing)' },
+        { v: 'far',  label: 'far', why: 'until 150 m from the lake: a second, smaller picture of the world is drawn for longer as you fly away from it' } ] },
     // (NO-SKY, the user 12 Dec: the 'lighting' row - sunset / afternoon, the alps bench's sky - RETIRED: "very old sandbox,
     //  to be properly retired"; an island boots in its own rig, anywhere else the world's golden hour)
     // THE COLOUR ROWS (W0.5a, the user: "can we play with that with sliders?").
@@ -405,19 +428,19 @@
   ];
   const TONE = { aces: 'ACESFilmicToneMapping', agx: 'AgXToneMapping', neutral: 'NeutralToneMapping',
                  reinhard: 'ReinhardToneMapping', cineon: 'CineonToneMapping', linear: 'LinearToneMapping' };
-  const BANDS = { near: [10, 30, 30], minimum: [30, 60, 60], mid: [50, 120, 120], far: [60, 270, 270] };   // 2026-09-21 impostor-first: L0 to 10 m, L1 to 30 m, pictures beyond; 'far' is W0c.32's near (L1 to 270)
+  const BANDS = { near: [10, 30, 30], minimum: [30, 60, 60], mid: [50, 120, 120], mid80: [50, 80, 120], far: [60, 270, 270] };   // (mid80: the user 20 Dec, live on Gamer - the half-foliage rung back from 80 m; Gamer's, 'mid' stays Retro's and Current's)   // 2026-09-21 impostor-first: L0 to 10 m, L1 to 30 m, pictures beyond; 'far' is W0c.32's near (L1 to 270)
   // THE DITHER WINDOW PER STEP (G1110): the metres about each edge where both representations are drawn through
   // complementary screen-door stipples. 30 m about a 30 m edge (the impostor-first bands) stippled every tree from
   // 15 to 45 m - and the L0/L1 window (-5..25 m) overlapped it: the "dotted transition sprite" the user saw in almost
   // every view. 12 m keeps the seam (the partition refreshes every window/3 m, render_world lodMove) and shows it
   // only on the trees that really stand at an edge.
-  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };
+  const FADE = { near: 12, minimum: 15, mid: 12, mid80: 12, far: 30 };
   // TREE-CAP (A0 15 Dec, the user's 5K log): the most triangles each near rung may carry around the eye - L0, L1, and the
   // last rung before the impostors - past which render_world pulls that rung's edge in (TREE_LOD.cap; 0 = no cap). The
   // rows' edges stay the most a tree gets. 'far' at a forest-edge strip (-1614, -7910), density 128, node census: 18.3 M
   // dealt -> 8.2 M, the edges 60/270/270 -> 60/147/193 (never under the 'mid' row's 50/120/120 there); 'mid' only bites
   // past its own worst seen (HOME taxi at density 160: 1.82 / 2.66 M); near / minimum: none
-  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
+  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], mid80: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
   const SHADOWS = { off: { on: false, map: 1024, far: false }, near: { on: true, map: 2048, far: false, world: false },   // near: map 2048 = the craft's 1024 (G655)
                     full: { on: true, map: 2048, far: true }, ultra: { on: true, map: 4096, far: true } };
 
@@ -456,9 +479,17 @@
     laptop:  Object.assign({ ground: 'plain', scale: 0.5, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'off',   density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'off',  water: 'simple', mirror: 'off' },  COLOUR, POST_OFF),
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     // (retro's ground: quick+ - the user via A0, 16 Dec; plain since 4 Dec)
-    retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
-    current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
-    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (retro's shadows: off, from near - the user 19 Dec: "We should aim to have them on for gamer and ultra, and if possible current too"; near costs
+    // what full does on the card, ~4 ms on a 3080 at 1440p)
+    retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'off',   canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
+    // (current's ground: textured with the ponds too, from lean - proposal E2, A0 16 Dec on Perf Lead's figures: lean here would look richer than gamer above
+    //  it. Standing at Plateau Wild Strip, 1440p 22.0 -> 19.6 ms a frame, 1080p 18.1 -> 16.6)
+    current: Object.assign({ ground: 'v2c',   scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (gamer's ground: textured, from lean far - DEFAULTS-2, proposal E, A0 16 Dec under the user's 'updated defaults for our preset configs': one texture a
+    //  terrain type near you, the bog's ponds drawn since WS-364, the full shadows kept; the ground's relief is not drawn. 3080, 5K, Plateau Wild Strip's
+    //  approach at 60 m: 25.2 ms a frame against lean's 31.1)
+    // (high again - the user, 19 Dec: "gamer goes to high": +4.3 ms of card at 1440p on a 3080 over medium, three places at home)
+    gamer:   Object.assign({ ground: 'far1',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid80',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -517,26 +548,36 @@
     // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
     // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
     retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
-    gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
-    ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256, shedGlass: false },   // (impTile 256: FAR-TREES-2K, the user 20 Dec)
+    gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
+    ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
   };
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
+  // DEFAULTS-2: WHAT GOES WITH THE GROUND besides its program - the far rocks' map (render_world) and how deep the mud is drawn (pavement
+  // mudTier) follow the ground row: 'plain', 'lean' or 'full'. Gamer and ultra keep full's on any ground but plain; on the
+  // other presets lean and the quick grounds (v2, v2b, v2c) take lean's: current and gamer as they were; retro lean's (A0, 16 Dec: plain had neither, and quick+ had brought full's unseen); a
+  // custom mix by the preset it was built on
+  const groundTier = () => S.ground === 'plain' ? 'plain' : S.build === 'gamer' || S.build === 'ultra' ? 'full' : S.ground === 'lean' || /^v2/.test(S.ground) ? 'lean' : 'full';
+  // the ground's and the shadows' words come from the preset's own rows, so a description can't say what the preset no longer does
+  const GROUND_WORDS = { plain: 'plain ground', v2: 'simple ground, one colour a terrain type', v2b: 'simple ground in soft patches of colour', v2c: 'one ground texture a terrain type near you',
+    lean: 'one ground texture a terrain type with its relief, near and far', far1: 'every ground texture near you, one a terrain type past 400 m', full: 'every ground texture at every distance' };
+  const SHADOW_WORDS = { off: 'no shadows', near: 'near shadows', full: 'full shadows', ultra: '4096 shadows' };
+  const gw = p => GROUND_WORDS[PRESETS[p].ground], sw = p => SHADOW_WORDS[PRESETS[p].shadows];
   const PRESET_WHY = {
     laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
     potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
-    retro:   '2 Retro - GTX 1060 / RX 580 class: simple ground in soft patches of colour, near trees and near shadows, the mist on the land, bloom and sun rays',
-    current: '3 Current - RTX 3060 class: lean ground textures and ground cover, near shadows, smooth AA, water reflections',
-    gamer:   '4 Gamer - RTX 3080 class: detailed ground out to the visible distance, the full ground cover, a dense forest, full shadows, smooth AA',
-    ultra:   '5 Ultra - everything at its maximum: real trees, the densest forest, 4096 shadows, the mown lawn, full water, full draw distance, smoothest AA',
+    retro:   '2 Retro - GTX 1060 / RX 580 class: ' + gw('retro') + ', near trees, ' + sw('retro') + ', the mist on the land, bloom and sun rays',
+    current: '3 Current - RTX 3060 class: ' + gw('current') + ', a light ground cover, ' + sw('current') + ', smooth AA, water reflections',
+    gamer:   '4 Gamer - RTX 3080 class: ' + gw('gamer') + ', the full ground cover, a dense forest, ' + sw('gamer') + ', smooth AA',
+    ultra:   '5 Ultra - everything at its maximum: ' + gw('ultra') + ', real trees, the densest forest, ' + sw('ultra') + ', the mown lawn, full water, full draw distance, smoothest AA',
   };
 
   // ---- the state ----------------------------------------------------------
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 16, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 20, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (20: VEG-FAR, gamer's tree edges; 17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -610,6 +651,24 @@
         if (v.rockLook === 'classic') v.rockLook = 'new';
         v.pv = 16;
       }
+      // pv 16 -> 17 (DEFAULTS-2, the user via A0, 16 Dec): current's and gamer's ground moved. A player ON either takes the new one once
+      // (picking another ground there had made the mix custom, so the saved one was the default; picking the same one by hand leaves no
+      // trace and moves too). A custom mix keeps its ground: whether it was picked or came with the preset cannot be told
+      if (v && !(v.pv >= 17)) {
+        if (v.preset === 'current' || v.preset === 'gamer') Object.assign(v, PRESETS[v.preset]);
+        v.pv = 17;
+      }
+      // pv 17 -> 18 (THE FIVE GROUNDS, the user 19 Dec): 'lean' and 'quick' left the menu - a saved one takes the step that looks and costs
+      // nearest, on any mix; a player ON retro takes its shadows off once (near was its default, not a pick)
+      if (v && !(v.pv >= 18)) {
+        if (v.ground === 'lean') v.ground = 'v2c'; else if (v.ground === 'v2') v.ground = 'v2b';
+        if (v.preset === 'retro') Object.assign(v, PRESETS.retro);
+        v.pv = 18;
+      }
+      // pv 18 -> 19 (the user, 19 Dec: "gamer goes to high"): a player ON gamer had medium as the default, not a pick - takes high once
+      if (v && !(v.pv >= 19)) { if (v.preset === 'gamer') v.ground = PRESETS.gamer.ground; v.pv = 19; }
+      // pv 19 -> 20 (VEG-FAR, the user 20 Dec): a player ON gamer had 'near trees' as the default, not a pick - takes its lighter edge once
+      if (v && !(v.pv >= 20)) { if (v.preset === 'gamer') v.bands = PRESETS.gamer.bands; v.pv = 20; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -636,7 +695,16 @@
     try { const pp = W.PROFILE && W.PROFILE.get && W.PROFILE.get('preset');
           if (pp && PRESETS[pp] && !/[?&]gfx=/.test((W.location && W.location.search) || '')) { Object.assign(S, PRESETS[pp]); S.preset = pp; S.build = pp; if (!S.fpsOwn) S.fps = FPS_OF(pp);
             // WS-091 (MOBILE-LOOP 2): the profile's render scale over its preset's (profile.js 'scale'; null = the preset's)
-            const ps = W.PROFILE.get('scale'); if (ps != null && (OPTIONS.find(o => o.k === 'scale') || { steps: [] }).steps.some(t => t.v === ps)) S.scale = ps; } } catch (e) {}
+            const ps = W.PROFILE.get('scale'); if (ps != null && (OPTIONS.find(o => o.k === 'scale') || { steps: [] }).steps.some(t => t.v === ps)) S.scale = ps;
+            // PHONE-GFX (the user 19 Dec: "can't change the options anymore, like the resolution scale"): the phone's own picks, kept under their
+            // own key (save() below) and read back OVER its preset - the test flight is a reload, so a pick not read back was a pick lost.
+            // A step the menu no longer has keeps the preset's
+            S.phone = true;
+            const own = JSON.parse(W.localStorage.getItem(KEY + '.phone') || 'null');
+            if (own && typeof own === 'object') {
+              for (const o of OPTIONS) if (o.k in own && o.steps.some(t => t.v === own[o.k])) S[o.k] = own[o.k];
+              S.fpsOwn = own.fpsOwn === true; S.preset = presetOf(); if (PRESETS[S.preset]) S.build = S.preset;
+            } } } catch (e) {}
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
@@ -667,13 +735,16 @@
     const gb = cardGB(), ft = S.farTrees || 'auto';
     if (gb > 0 && gb <= 3) b.card = gb;
     if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '2048') b.impTile = 256;
+    else if (ft === '1536') b.impTile = 192;
     else if (ft === '1024') b.impTile = 128;
     else if (ft === '512') b.impTile = 64;
     b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
     return b;
   };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
-  const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  // (PHONE-GFX: on the phone profile the phone's own key - a computer that looks at ?profile=phone keeps its choice, as before)
+  const save = () => { try { W.localStorage.setItem(S.phone ? KEY + '.phone' : KEY, JSON.stringify(S)); } catch (e) {} };
   // AA-AUTO (the user 15 Dec): 'auto' is 8x up to 2560 x 1440 drawing-buffer pixels, 4x above (the scene target's samples at 5K
   // were 88 % of the frame at tw_ski); the drawing buffer from aa_resolve (app.js sizes it), else the window's x the pixel ratio
   const AA_AUTO_PX = 2560 * 1440;
@@ -706,8 +777,10 @@
   const LAWN_OF = { ultra: 'D', gamer: 'off', current: 'off', retro: 'off', potato: 'off', laptop: 'off' };
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
+    if (W.CABIN_FAR) W.CABIN_FAR.S.mode = S.cabinOut === 'full' ? 'full' : 'simple';   // CABIN-FAR: read each frame
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
     if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
+    if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.evenWait === 'function' && applied.evenwait !== S.evenwait) { if (S.evenwait === 'on' || applied.evenwait !== undefined) W.FLYDIY_PACE.evenWait(S.evenwait === 'on'); applied.evenwait = S.evenwait; }   // EVEN-WAIT: an untouched 'off' leaves ?evenwait=1 alone
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
     // live when the preset changes in the shed (three re-keys the material when transmission crosses 0)
     { const H = typeof W.FLYDIY_SHED === 'function' ? W.FLYDIY_SHED() : null, g = H && H.mats && H.mats.glass;
@@ -802,7 +875,7 @@
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
-        const plain0 = !!(sp.plain && sp.plain());
+        const plain0 = !!(sp.plain && sp.plain()), pools0 = !sp.pools || sp.pools();
         if (sp.plain) sp.plain(S.ground === 'plain');
         // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
         // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
@@ -810,7 +883,8 @@
           const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
           if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
         // PLAIN-TUFTS: the grass wears the ground as drawn (render_world groundMeanAt) - planted again when the plain ground comes or goes
-        if (sp.plain && !!sp.plain() !== plain0 && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
+        // (and when the quick grounds come or go: the bog's pools are drawn or not, render_world poolAt)
+        if ((sp.plain && !!sp.plain() !== plain0 || sp.pools && sp.pools() !== pools0) && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();
@@ -837,6 +911,7 @@
     if (W.GUARDRAIL && applied.rails !== S.rails) { W.GUARDRAIL.setOn(S.rails !== 'off'); applied.rails = S.rails; }
     if (W.POWERLINE && applied.poles !== S.poles) { W.POWERLINE.setOn(S.poles !== 'off'); applied.poles = S.poles; }
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
+    if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
     if (AA && AA.setLinear && applied.compositing !== S.compositing) {
@@ -944,10 +1019,10 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
-    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
+    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
@@ -1211,10 +1286,15 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
-    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
+    // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options in the graphics menu"): 'Ground & forest' had grown to 24
+    // rows, so it is four pages of nine rows at most; GATE GFX holds the count
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut'] },
+    { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps'] },
+    { k: 'trees',   label: 'Trees', rows: ['density', 'bands', 'treecap', 'farTrees', 'canopy', 'sway'] },
+    { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
+    { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
-    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
+    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
@@ -1296,7 +1376,33 @@
 #gfxScreen .gsBtn[disabled]{opacity:.4;cursor:default}
 @media (max-width:760px){#gfxScreen .gsRungs{grid-template-columns:repeat(3,minmax(0,1fr))}#gfxScreen .gsCustom{grid-column:1/-1;justify-content:center;padding:6px}
   #gfxScreen .gsBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#gfxScreen .gsNav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--g-hair);padding:6px}
-  #gfxScreen .gsNav button{width:auto;white-space:nowrap}#gfxScreen .gsRow{grid-template-columns:1fr;gap:6px}#gfxScreen .gsRung small{display:none}}`;
+  #gfxScreen .gsNav button{width:auto;white-space:nowrap}#gfxScreen .gsRow{grid-template-columns:1fr;gap:6px}#gfxScreen .gsRung small{display:none}}
+/* PHONE-GFX (the user 19 Dec: "the new graphics menu does not render correctly on the phone"): on a phone's screen, upright or sideways, the
+   head, the six rungs and the foot took the whole height and the options had none. One line each; the options get the rest */
+@media (max-width:760px),(max-height:520px){
+  #gfxScreen .gsPanel{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #gfxScreen .gsHead{padding:8px 12px 6px;gap:8px}#gfxScreen .gsHead h2{font-size:16px}#gfxScreen .gsX{width:44px;height:40px}
+  #gfxScreen .gsRungs{display:flex;overflow-x:auto;gap:6px;padding:2px 12px 8px}
+  #gfxScreen .gsRung{flex:1 0 auto;min-height:40px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+  #gfxScreen .gsRung b{font-size:14px}#gfxScreen .gsRung span{margin-top:0;font-size:13px}#gfxScreen .gsRung small,#gfxScreen .gsRung i{display:none}
+  #gfxScreen .gsCustom{flex:none;padding:0 12px}
+  #gfxScreen .gsBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #gfxScreen .gsNav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--g-hair);padding:4px 8px}
+  #gfxScreen .gsNav button{width:auto;white-space:nowrap;min-height:40px;align-items:center;gap:6px}
+  #gfxScreen .gsRows{padding:4px 12px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #gfxScreen .gsSeg button{min-height:40px;min-width:52px}
+  #gfxScreen .gsFoot{padding:6px 12px;gap:8px}#gfxScreen .gsHelp,#gfxScreen .gsCaches{display:none}
+  #gfxScreen .gsFoot .gsBtn{flex:1;min-width:0;min-height:42px;padding:6px 4px;font-size:12px;letter-spacing:0;white-space:nowrap}}
+/* sideways (how the game is held): the rungs and the cross on one line, the categories down the left - the options get the height */
+@media (max-height:520px) and (min-width:560px){
+  #gfxScreen .gsPanel{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  #gfxScreen .gsHead{grid-area:1/2;padding:6px 12px 6px 0;border-bottom:1px solid var(--g-hair)}#gfxScreen .gsHead h2,#gfxScreen .gsHead .gsBtn{display:none}
+  #gfxScreen .gsRungs{grid-area:1/1;padding:6px 8px 6px 12px}
+  #gfxScreen .gsBody{grid-area:2/1/3/-1;grid-template-columns:136px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#gfxScreen .gsFoot{grid-area:3/1/4/-1}
+  #gfxScreen .gsNav{display:block;overflow:hidden auto;border-right:1px solid var(--g-hair);border-bottom:0;padding:4px 6px}
+  #gfxScreen .gsNav button{width:100%;min-height:36px;padding:6px 8px;font-size:12px;letter-spacing:0;white-space:normal}
+  #gfxScreen .gsRow{grid-template-columns:130px minmax(0,1fr);gap:10px;padding:7px 0}}
+html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxScreen :is(.gsRungs,.gsNav)::-webkit-scrollbar{display:none}`;
   const SCR = (() => {
     let root = null, P = null, cat = 'display', opts = {};
     const D = () => W.document;
@@ -1404,7 +1510,7 @@
       const showReadout = el('div', 'gsHelp', frameText());
       foot.appendChild(showReadout);
       if (W.STORAGE && !opts.noReload) {
-        const refresh = el('button', 'gsBtn', 'Refresh caches');
+        const refresh = el('button', 'gsBtn gsCaches', 'Refresh caches');
         const tip = () => { refresh.title = W.STORAGE.line(); };
         refresh.type = 'button'; refresh.onclick = () => W.STORAGE.refresh();
         tip();
@@ -1431,8 +1537,9 @@
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
   W.GFX = {
-    OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
+    OPTIONS, PRESETS, PRESET_LABEL, PRESET_WHY, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
+    groundTier: () => groundTier(),   // DEFAULTS-2: 'plain' | 'lean' | 'full', what the far rocks' map and the mud's depth follow
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())

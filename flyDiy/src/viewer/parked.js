@@ -1747,6 +1747,7 @@ self.onmessage = function (e) {
   // THE ONE UPFRONT LOAD: every key the manifest names (not only those this world placed so far), so a placement
   // made later - the stream, the world editor - finds its record and never captures or fetches in flight
   function cookAll() {
+    if (W.PROFILE && W.PROFILE.flight) return;   // PHONE-LIGHT (WS-391): the phone's test field stands no parked aeroplane - 11 MB fetched for nothing
     if (COOK.all || COOK.allDone || !cookable('arch:')) return;
     const fin = () => { COOK.all = null; COOK.allDone = true; };
     COOK.all = cookManifest().then(man => Promise.all((STATIC_TRIO ? TRIO_KEYS : Object.keys(man.keys).filter(cookable))

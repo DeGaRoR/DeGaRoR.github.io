@@ -566,5 +566,49 @@ function session(script) {
     'SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame (' + (err ? err.message : JSON.stringify(seen)) + ')');
   verdict(/const wasLive = !!flight\.live;\n\s+detach\(\);\n\s+if \(why\) \{ tell\(/.test(sl) && /st\.phase = 'live'; tell\(\{ flown: 'worker'/.test(sl), 'SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too'); }
 
+// CREW-LOG (A0 21 Dec; the user, 02:40: "the log should be able to tell if the pilot is rendered, and the passengers"): crew_log.js on a
+// real three scene - a live pilot (its seat figure 'flCrew1', a body whose Hips sit on it) and a baked passenger (a bucket under its
+// character key), drawn each frame by the main camera and by a mirror camera (each mesh's onBeforeRender called, as three does; the log
+// must not hang a callback of its own on a crew mesh - GATE FRAMECOST counts them - so it redoes three's test for the main camera). The
+// clean flight reads 100 % for both; the PLANTED FAULT - the pilot's seat hidden - reads 0 % and says by what; the main camera looking
+// away while the mirror sees the crew reads 0 % (only the main pass counts). Then the wiring: the build, app.js's hook, the readers
+{ const THREE = require(path.join(ROOT, 'vendor', 'three.min.js')), CL = require(path.join(ROOT, 'src', 'viewer', 'crew_log.js')), CR = require(path.join(ROOT, 'tools', 'crew_read.js'));
+  const run = (o) => {
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1.6, 0.5, 7000), mirror = new THREE.PerspectiveCamera(46, 1, 0.5, 7000);
+    camera.position.set(0, 2, 12); camera.lookAt(0, o.away ? 2 : 1, o.away ? 40 : 0); camera.updateMatrixWorld();
+    mirror.position.set(0, 2, 12); mirror.lookAt(0, 1, 0); mirror.updateMatrixWorld();
+    const grp = new THREE.Group(), frame = new THREE.Group(), fig = new THREE.Group(), hips = new THREE.Bone(); scene.add(grp); grp.add(frame);
+    fig.name = 'flCrew1'; fig.position.set(0, 1, 0); frame.add(fig); hips.name = 'mixamorig:Hips'; fig.add(hips);
+    const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.9, 0.3), new THREE.MeshBasicMaterial()), m2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), new THREE.MeshBasicMaterial());
+    hips.add(m1); hips.add(m2);
+    const bake = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.9, 0.3).translate(0, 1, -1.2), new THREE.MeshBasicMaterial()); grp.add(bake);
+    const model = { grp, people: [{ key: 'ch01', crew: { fig }, inst: { meshes: [m1, m2], skeleton: { bones: [hips] } } }], meshes: { b1: bake }, mats: { b1: { char: 'ch20' } },
+                    data: { people: [{ idx: 1, role: 'pilot', key: 'ch01' }] } };
+    if (o.hide) fig.visible = false;
+    const seen = []; let mode = 'orbit', t = 0, flying = true;
+    const C = CL.make({ THREE, model: () => model, camera: () => camera, mode: () => mode, scene: () => scene, flying: () => flying, now: () => t,
+      spec: () => ({ cabin: { seats: 2, occupied: [1, 1], pilots: 1, pax: 1 }, cage: { pilOn: 1 } }), params: () => ({}), event: d => seen.push([t, 'crew', null, d]) });
+    const draw = cam => { scene.updateMatrixWorld(); const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+      scene.traverseVisible(x => { if (x.isMesh && (!x.frustumCulled || fr.intersectsObject(x))) x.onBeforeRender(null, scene, cam, x.geometry, x.material, null); }); };
+    for (let i = 0; i < 400; i++) { t += 33; C.tick(); draw(camera); draw(mirror); if (i === 350) mode = 'chase'; }
+    flying = false; C.tick();
+    return { seen, R: CR.read({ events: seen }), own: [m1, m2, bake].some(m => Object.prototype.hasOwnProperty.call(m, 'onBeforeRender')) };
+  };
+  let A = null, B = null, M = null, err = null;
+  try { A = run({}); B = run({ hide: true }); M = run({ away: true }); } catch (e) { err = e; }
+  const whys = A ? A.seen.map(e => e[3].why).join(',') : '';
+  verdict(!err && A.R.summary === 'pilot drawn 100 % of flight frames, passengers 100 % (1 bodies)' && whys === 'start,every 10 s,camera,end'
+    && A.seen[A.seen.length - 1][3].seats.every(r => r.built === 1 && r.vis === 1 && r.mat === 'ok' && r.layer === 1) && A.seen[0][3].seats[0].off === 0 && A.seen[0][3].exp.pilOn === 1 && !A.own,
+    'CREW-LOG: a clean flight reads the pilot and the baked passenger drawn 100 %, the events at the start, every 10 s, the camera change and the end, and no crew mesh wears a callback of the log\'s (' + (err ? err.stack : (A && A.R.summary) + ' / ' + whys + (A.own ? ' / OWN onBeforeRender on a crew mesh' : '')) + ')');
+  verdict(!err && B.R.summary === 'pilot drawn 0 % of flight frames, passengers 100 % (1 bodies)' && B.R.lines.some(l => /pilot seat 1 \(live ch01\): drawn 0 %.* - NOW hidden \(flCrew1\)/.test(l)),
+    'CREW-LOG (the planted fault): the pilot\'s seat hidden reads 0 % and says it is hidden by flCrew1 (' + (B ? B.R.summary + ' | ' + B.R.lines.join(' | ') : '') + ')');
+  verdict(!err && M.R.summary === 'pilot drawn 0 % of flight frames, passengers 0 % (1 bodies)',
+    'CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (' + (M && M.R.summary) + ')');
+  const bj = fs.readFileSync(path.join(ROOT, 'tools', 'build.js'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
+  verdict(/'flight_recorder\.js', 'crew_log\.js',/.test(bj) && /\n      if \(CREWL\) CREWL\.tick\(\);/.test(app) && /CREWL = window\.CREW_LOG\.make\(\{[\s\S]{0,700}event: d => window\.FLIGHT_REC\.event\('crew', null, d\) \}\);/.test(app)
+    && /require\('\.\/crew_read\.js'\)\.read\(log\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'analyze_log.js'), 'utf8')) && /require\('\.\.\/crew_read\.js'\)\.read\(log\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'perf', 'log_read.js'), 'utf8')),
+    'CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder\'s frame hook, its events as \'crew\', both log readers print the crew');
+}
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

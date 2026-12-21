@@ -49,6 +49,52 @@ function boot(store) {
   return w;
 }
 
+// THE ONE TABLE OF DEFAULTS (DEFAULTS-2, A0 16 Dec, the user: "Ensure that Dylan ships with updated defaults for our preset configs"): what
+// every preset sets, row by row, as decided. A default that moves in gfx_settings.js without moving here fails by name, so no default
+// drifts from a decision again; a decision that moves one changes BOTH, with who decided it and when in the last column
+const TABLE = [
+  //  row           0 phone     1 laptop    2 retro     3 current   4 gamer     5 ultra     decided
+  ['ground',      'plain',    'plain',    'v2b',      'v2c',     'far1',    'full',     'the user 4 Dec (plain) / via A0 16 Dec (retro quick+; current textured with the bog ponds (WS-364)) / the user 19 Dec: gamer goes to high'],
+  ['scale',       0.5,        1,          1,          1,          1,          1,          'the user 10 Dec: 50 % on the phone only'],
+  ['cover',       'off',      'off',      'off',      'lean',     'full',     'full',     'the ladder, the user 9 Dec'],
+  ['scenery',     'low',      'low',      'lean',     'full',     'full',     'full',     'the ladder, the user 9 Dec'],
+  ['drawDist',    'vis',      'vis',      'vis',      'vis',      'vis',      'full',     'the ladder, the user 9 Dec'],
+  ['terrain',     6,          6,          2,          2,          1,          1,          'the ladder, the user 9 Dec'],
+  ['aa',          'off',      'msaa4',    'msaa4',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec'],
+  ['density',     100,        100,        100,        128,        160,        200,        'the user 9 Dec: dense on gamer'],
+  ['bands',       'near',     'near',     'mid',      'mid',      'mid80',    'far',      'the ladder, the user 9 Dec; gamer 50 / 80 / 120 m (was 50 / 120 / 120), the user 20 Dec, live (VEG-FAR)'],
+  ['shadows',     'off',      'off',      'off',      'near',    'full',    'ultra',    'the ladder, the user 9 Dec; retro off, the user 19 Dec (on for gamer and ultra, if possible current)'],
+  ['canopy',      'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['rails',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['poles',       'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['glare',       'off',      'off',      'on',       'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['sway',        'off',      'off',      'off',      'on',       'on',       'on',       'the ladder, the user 9 Dec'],
+  ['mist',        'on',       'on',       'land',     'land',     'banks',    'banks',    'the ladder, the user 9 Dec'],
+  ['clouds',      'off',      'half',     'half',     'half',     'half',     'full',     'the user 4 Dec'],
+  ['water',       'simple',   'simple',   'simple',   'simple',   'simple',   'full',     'the ladder, the user 9 Dec'],
+  ['mirror',      'off',      'off',      'off',      'auto',     'auto',     'auto',     'the user 13 Oct and 9 Dec'],
+  ['lighting',    'sunset',   'sunset',   'sunset',   'sunset',   'sunset',   'sunset',   ''],
+  ['tone',        'cineon',   'cineon',   'cineon',   'cineon',   'cineon',   'cineon',   'the user 13 Sep'],
+  ['exposure',    1,          1,          1,          1,          1,          1,          ''],
+  ['colour',      'managed',  'managed',  'managed',  'managed',  'managed',  'managed',  'the user 13 Sep'],
+  ['bloom',       'off',      'soft',     'soft',     'soft',     'soft',     'soft',     'the ladder, the user 9 Dec'],
+  ['look',        'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
+  ['lens',        'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
+  ['rays',        'off',      'off',      'on',       'on',       'on',       'on',       'the user 9 Dec'],
+  ['eye',         'off',      'off',      'off',      'off',      'off',      'off',      'the user 9 Dec'],
+  ['compositing', 'linear',   'linear',   'linear',   'linear',   'linear',   'linear',   ''],
+  // ...and what an 'auto' row resolves to on each (the rows below are in no preset's own list)
+  ['(frame rate)', 30,        30,         30,         30,         30,         'auto',     'G1295'],
+  ['(road and runway detail)', 'min', 'min', 'min',   'min',      'min',      'full',     'the user 16 Dec: minimal up to gamer, full on ultra'],
+  ['(strip bump detail)', 'x4', 'x4',     'x4',       'x2',       'x1',       'x1',       'WS-298'],
+  ['(far rocks and mud)', 'plain', 'plain', 'lean',   'lean',     'full',     'full',     'current and gamer as before 16 Dec; retro: A0 16 Dec, the user still to confirm it on the pictures'],
+], TIERS = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];
+// the rows no preset sets: one default for everyone
+const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
+  rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', debrisLook: 'classic', lakeReach: 'near', covReach: 1, town: 'all', ctlstrip: 'on', evenwait: 'off',
+  cabinOut: 'simple' };   // WS-299, the user 15 Dec: "it gets a graphics option"; their yes: 16 Dec 20:39, "totally OK, can't see the difference"
+const FROZEN = {}; TIERS.forEach((p, i) => { const r = FROZEN[p] = {}; for (const row of TABLE) if (row[0][0] !== '(') r[row[0]] = row[i + 1]; });
+
 console.log('GATE GFX');
 // 1. the presets are complete
 {
@@ -93,14 +139,15 @@ console.log('GATE GFX');
   // (G1524, POTATO-DEEP: the laptop rung under potato - six tiers)
   ok(Object.keys(G.PRESETS).join(',') === 'laptop,potato,retro,current,gamer,ultra' && G.DEFAULT === 'gamer',
      'six tiers, laptop .. ultra, gamer the default (' + Object.keys(G.PRESETS).join(',') + ')');
-  const OLD_MEDIUM = { ground: 'far1', terrain: 1, scale: 1, drawDist: 'vis', aa: 'msaa', density: 128, bands: 'near', shadows: 'full', canopy: 'on', rails: 'on', poles: 'on', lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed', glare: 'on', sway: 'on', mist: 'land', clouds: 'half', bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear', water: 'simple', mirror: 'off' };
+  const OLD_MEDIUM = { ground: FROZEN.gamer.ground, terrain: 1, scale: 1, drawDist: 'vis', aa: 'msaa', density: 128, bands: 'near', shadows: 'full', canopy: 'on', rails: 'on', poles: 'on', lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed', glare: 'on', sway: 'on', mist: 'land', clouds: 'half', bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear', water: 'simple', mirror: 'off' };
   OLD_MEDIUM.aa = 'msaa'; // USER 4 Dec: the new base of the ladder; LADDER-1 (the user 9 Dec): gamer back to smooth (8x, no supersample)
   OLD_MEDIUM.aa = 'auto'; // AA-AUTO (the user 15 Dec ~11:50 via A0: "yes, 4x auto on gamer at 5K, keep 8x selectable"): gamer's 'auto' = 8x up to 2560 x 1440, 4x above
+  OLD_MEDIUM.shadows = FROZEN.gamer.shadows;   // DEFAULTS-2 (the user via A0, 16 Dec): gamer's ground and shadows are the one table's
   OLD_MEDIUM.mirror = 'auto';   // G2830 (WATER-STEADY, the user 13 Oct: AUTO the default on gamer and ultra - master's behaviour)
   OLD_MEDIUM.cover = 'full'; OLD_MEDIUM.scenery = 'full';   // G570's rows: gamer keeps the whole of both
   OLD_MEDIUM.bloom = 'soft';   // the default look (2026-09-23): the soft bloom from 'current' up
   OLD_MEDIUM.density = 160; OLD_MEDIUM.mist = 'banks'; OLD_MEDIUM.rays = 'on';   // THE LADDER 0-5 (the user 9 Dec: "we could do dense on gamer"; the mist more generous; sun rays "if we can have them, we should")
-  OLD_MEDIUM.bands = 'mid';   // G1113 'minimum', G1114.2 'mid': gamer's trees whole to 50 m, the light rung to 120 m (TREES-NEAR, the user's call)
+  OLD_MEDIUM.bands = 'mid80';   // (VEG-FAR, the user 20 Dec, live: the half-foliage rung back from 80 m; was 'mid')   // G1113 'minimum', G1114.2 'mid': gamer's trees whole to 50 m, the light rung to 120 m (TREES-NEAR, the user's call)
   ok(G.OPTIONS.every(o => G.PRESETS.gamer[o.k] === OLD_MEDIUM[o.k]), 'USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)');
   const w2 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({ preset: 'medium' }, OLD_MEDIUM)) });
   ok(w2.GFX.get().preset === 'gamer', 'a choice saved as medium reads as gamer');
@@ -133,17 +180,20 @@ console.log('GATE GFX');
   const w = boot(store);
   const G = w.GFX;
   G.onWorld();
-  ok(w.FLYDIY_AA.tier() === 'msaa' && w.rig.shadowMap === 2048 && w.rig.farShadow === true && w.rig.floor === 0.30,
-     'USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on');
+  // DEFAULTS-2: the far cascade and the world's own shadows by the one table's shadows row for gamer (full: both on, as it was; near: both off)
+  const farOn = { near: false, full: true }[FROZEN.gamer.shadows];
+  ok(w.FLYDIY_AA.tier() === 'msaa' && w.rig.shadowMap === 2048 && w.rig.farShadow === farOn && w.rig.worldShadow === farOn && w.rig.floor === 0.30,
+     'USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade and world shadows ' + (farOn ? 'on' : 'off') + ', floor on');
   const nBefore = w.log.filter(e => e[0] === 'fill').length;
   ok(nBefore === 0, 'the boot did not re-grid a fill already at gamer’s density (' + nBefore + ' re-grids)');
   G.set('preset', 'retro');
   ok(w.FLYDIY_AA.tier() === 'msaa4' && w.TREE_FILL.get() === 100 && w.TREE_LOD.get().join('/') === '50/120/120' &&
-     w.rig.shadowMap === 2048 && w.rig.worldShadow === false && w.rig.farShadow === false && w.rig.floor === 1.0 && w.WORLD.sun.castShadow === true,
-     'USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts');
+     w.rig.farShadow === false && w.rig.floor === 1.0 && w.WORLD.sun.castShadow === false,
+     'USER 4 Dec + THE LADDER 0-5 + 19 Dec (retro without shadows): retro uses soft AA (4x), 100 fill, near trees, no shadows, no cascade and floor off; the sun casts none');
   ok(w.TREE_LOD.cap().join('/') === '2000000/3000000/2000000', 'TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (' + w.TREE_LOD.cap().join('/') + ')');
+  G.set('shadows', 'near');
+  ok(G.get().preset === 'custom' && w.WORLD.sun.castShadow === true && w.rig.shadowMap === 2048, 'one option changed under a preset makes it custom (near shadows on retro: the sun casts again)');
   G.set('shadows', 'off');
-  ok(G.get().preset === 'custom', 'one option changed under a preset makes it custom');
   ok(w.WORLD.sun.castShadow === false && w.rig.farShadow === false, 'shadows off: the sun stops casting and the cascade is off');
   G.set('preset', 'ultra');
   const s = G.get();
@@ -213,6 +263,10 @@ console.log('GATE GFX');
     const twice = inS.filter((k, i) => inS.indexOf(k) !== i), none = keys.filter(k => !inS.includes(k)), alien = inS.filter(k => !keys.includes(k));
     ok(!twice.length && !none.length && !alien.length, 'the screen: every option on exactly one page' + (twice.length ? ' - twice: ' + twice.join(', ') : '') +
        (none.length ? ' - on none: ' + none.join(', ') : '') + (alien.length ? ' - not an option: ' + alien.join(', ') : ''));
+    // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options"): a page is read at a glance. A new row past nine
+    // goes to a page of its own kind, never to the end of a long one
+    const big = S.pages().filter(c => c.rows.length > 9);
+    ok(!big.length, 'the screen: no page over nine rows (' + S.pages().map(c => c.label + ' ' + c.rows.length).join(', ') + ')');
     ok(S.WATER.map(x => x.v + '=' + x.set.water + '/' + x.set.mirror).join() === 'simple=simple/off,auto=simple/auto,full=full/auto' &&
        S.waterOf({ water: 'full', mirror: 'auto' }) === 'full' && S.waterOf({ water: 'simple', mirror: 'live' }) === 'custom',
        'the screen: one water row, simple / auto / full (a saved live mirror reads custom)');
@@ -321,6 +375,10 @@ console.log('GATE GFX');
     ['AMD Radeon(TM) Graphics', 'laptop'],
     ['Google SwiftShader', 'potato'], ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'potato'],
     ['Apple M2 Pro', 'current'], ['', 'current'], ['Some Future Card 9000', 'current'],
+    // FIREFOX-NAME (WS-382): Firefox names a family by one old model, ", or similar" - an RTX 5060 Ti read as a GTX 600-900
+    ['ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', 'current', 'NVIDIA GeForce GTX 980, or similar'],
+    ['GeForce GTX 980, or similar', 'current'], ['ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar', 'current', 'Radeon R9 200 Series, or similar'],
+    ['ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar', 'laptop'], ['GeForce GTX 480, or similar', 'potato'],
     // LADDER-1 (the user 9 Dec via A0): a laptop part one rung lower than its desktop name; the bench machines (BENCH-MACHINES.md)
     ['ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'current', 'NVIDIA GeForce RTX 4070 Laptop GPU'],
     ['NVIDIA GeForce RTX 3060 Laptop GPU', 'retro'], ['NVIDIA GeForce RTX 4080', 'gamer'],
@@ -353,6 +411,10 @@ console.log('GATE GFX');
   const seen = { 'flydiy.welcome': JSON.stringify({ gpu: 'NVIDIA GeForce RTX 3080', preset: 'ultra' }) };
   ok(D(desk('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)'), seen).screen === 'none', 'remembered per card: the same card (its ANGLE name) is not asked again');
   ok(D(desk('NVIDIA GeForce RTX 4090'), seen).screen === 'welcome', '...a new card is');
+  { const FX = 'ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', was = g => ({ 'flydiy.welcome': JSON.stringify({ gpu: g, preset: 'potato' }) });
+    const a = D(desk(FX, { mem: 0 })), b = D(desk(FX, { mem: 0 }), was('ANGLE (NVIDIA, NVIDIA GeForce GTX 980')), c = D(desk(FX, { mem: 0 }), was(WL.cleanGpu(FX)));
+    ok(a.screen === 'welcome' && a.suggest === 'current' && a.gpu.hidden === true && b.screen === 'welcome' && c.screen === 'none' && !D(desk('NVIDIA GeForce GTX 980')).gpu.hidden,
+       "FIREFOX-NAME: a card hidden behind 'or similar' is the middle and says so; who was given the old answer is asked once more, then never; a real GTX 980 is read as before"); }
   ok(D(desk('NVIDIA GeForce RTX 3080'), { 'flydiy.gfx': '{"preset":"retro"}' }).screen === 'none' && D(desk('NVIDIA GeForce RTX 3080'), { 'flydiy.gfx': '{"preset":"retro"}' }).adopt,
      "the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)");
   ok(D(desk('NVIDIA GeForce RTX 3080'), {}, '?gfx=potato').screen === 'none', '?gfx= skips it');
@@ -475,28 +537,64 @@ console.log('GATE GFX');
   // shadows near on current, the mist more generous, bloom and sun rays wherever affordable, the lawn on ultra): AA off / soft / soft /
   // smooth / smooth / smoothest, current's cover lean, the rows above; the budgets did not move
   // RE-PINNED 16 Dec (DEFAULTS-1, the user via A0: "Retro = quick+"): retro's ground row moved from plain to v2b, nothing else
-  const FROZEN = {"retro":{"ground":"v2b","scale":1,"cover":"off","scenery":"lean","drawDist":"vis","terrain":2,"aa":"msaa4","density":100,"bands":"mid","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"land","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"current":{"ground":"lean","scale":1,"cover":"lean","scenery":"full","drawDist":"vis","terrain":2,"aa":"msaa","density":128,"bands":"mid","shadows":"near","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":160,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear"}};
-  FROZEN.gamer.aa = 'auto';   // AA-AUTO (G4181; the user 15 Dec ~11:50 via A0: "yes, 4x auto on gamer at 5K, keep 8x selectable"): gamer's AA row moved from smooth to auto (the one change to the frozen rows)
   // (G1529, A0's call 2026-10-05: retro's BUILD budget moved - no flown bake - after the user's i5-9300H / GTX 1660 Ti laptop loaded
   // the garage in 120.5 s on retro (the bake 38.5 s + 31.3 s at the roll-out); townBoot stays 4000 (1500 streamed houses into the
   // taxi: 217-250 ms hitches); retro's drawn ROWS are untouched, current / gamer / ultra's budgets too)
   // RE-PINNED 15 Dec (EDITOR-WINS, SHED-GLASS, the user 14 Dec via A0: "new hangar windows look ok"): retro and current gain
   // shedGlass false (the plain panes, no transmission pass - the potato/laptop lever of G1522); no other value moved, gamer and ultra untouched
-  const FROZEN_B = {"retro":{"heapMB":1500,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1,"flownBake":false,"shedGlass":false},"current":{"heapMB":1500,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1,"shedGlass":false},"gamer":{"heapMB":2000,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1},"ultra":{"heapMB":2000,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1}};
+  // impTile 256 from current up: the user's pick of 20 Dec 2026 ("double looks best ... make it default from current onwards", FAR-TREES-2K)
+  const FROZEN_B = {"retro":{"heapMB":1500,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1,"flownBake":false,"shedGlass":false},"current":{"heapMB":1500,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1,"impTile":256,"shedGlass":false},"gamer":{"heapMB":2000,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1,"impTile":256},"ultra":{"heapMB":2000,"mipSkip":0,"townBoot":4000,"townReach":6000,"parked":true,"forestK":1,"impTile":256}};
   const G = boot({}).GFX;
-  ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.PRESETS[k]) === JSON.stringify(FROZEN[k])), 'retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)');
+  { const off = [], say = v => JSON.stringify(v);
+    for (const p of TIERS) { const R = G.PRESETS[p] || {}; for (const k of new Set(Object.keys(R).concat(Object.keys(FROZEN[p])))) if (R[k] !== FROZEN[p][k]) off.push(p + ' ' + k + ' is ' + say(R[k]) + ', the table says ' + say(FROZEN[p][k])); }
+    const wR = boot({}), real = { '(frame rate)': p => wR.GFX.set('preset', p).fps, '(road and runway detail)': p => G.pavdetail().of[p], '(strip bump detail)': p => G.bumps().of[p],
+      '(far rocks and mud)': p => { wR.GFX.set('preset', p); return wR.GFX.groundTier ? wR.GFX.groundTier() : 'none'; } };
+    for (const row of TABLE) if (row[0][0] === '(') TIERS.forEach((p, i) => { const v = real[row[0]](p); if (v !== row[i + 1]) off.push(p + ' ' + row[0] + ' is ' + say(v) + ', the table says ' + say(row[i + 1])); });
+    const free = G.OPTIONS.filter(o => o.free && !/^cov[A-Z]/.test(o.k) && o.k !== 'fps' && o.k !== 'steady'), dft = o => o.def !== undefined ? o.def : o.steps[0].v;
+    for (const o of free) if (dft(o) !== FREE[o.k]) off.push(o.k + ' defaults to ' + say(dft(o)) + ', the table says ' + say(FREE[o.k]));
+    for (const k in FREE) if (!G.OPTIONS.some(o => o.k === k && o.free)) off.push(k + ' is in the table, not in the menu');
+    for (const o of G.OPTIONS) if (o.free && /^cov[A-Z]/.test(o.k) && dft(o) !== 1) off.push(o.k + ' defaults to ' + say(dft(o)) + ', not 1');
+    ok(!off.length, 'DEFAULTS-2: every preset sets what the one table says, row by row (' + TIERS.length + ' presets x ' + TABLE.length + ' rows, ' + free.length + ' rows of the player’s own)' + (off.length ? ' BUT ' + off.join(' | ') : '')); }
   ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.BUDGETS[k]) === JSON.stringify(FROZEN_B[k])), '...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)');
   ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'v2b', 'USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)');
   // DEFAULTS-1 (the user via A0, 16 Dec): the presets select what the user decided, for a new player and, once, for a saved one
   { const full = p => Object.assign({}, G.PRESETS[p], { preset: p, build: p }), say = o => { const g = boot(o ? { 'flydiy.gfx': JSON.stringify(o) } : {}).GFX.get(); return [g.preset, g.ground, g.rockLook, g.debrisLook, g.pavdetail].join(' '); };
-    const want = { laptop: 'plain', potato: 'plain', retro: 'v2b', current: 'lean', gamer: 'far1', ultra: 'full' }, bad = [];
+    const OPTS = Object.keys(FROZEN.gamer), want = {}, NG = FROZEN.gamer.ground; for (const p of TIERS) want[p] = FROZEN[p].ground;
+    const bad = [];
     const is = (what, got, exp) => { if (got !== exp) bad.push(what + ': ' + got + ', not ' + exp); };
-    is('a new player', say(null), 'gamer far1 new classic auto');
+    is('a new player', say(null), 'gamer ' + NG + ' new classic auto');
     for (const p in want) { is('a new pick of ' + p, say(full(p)).split(' ').slice(0, 2).join(' '), p + ' ' + want[p]);
       for (const pv of [12, 14, 15]) is(p + ' saved at pv ' + pv, say(Object.assign(full(p), p === 'retro' ? { ground: 'plain' } : {}, { rockLook: 'classic', debrisLook: 'classic', pv })), [p, want[p], 'new', 'classic', 'auto'].join(' ')); }
     is('a custom mix on retro', say(Object.assign(full('retro'), { ground: 'plain', scale: 0.85, preset: 'custom', rockLook: 'classic', pv: 14 })), 'custom plain new classic auto');
     is('classic rocks picked since', say(Object.assign(full('retro'), { rockLook: 'classic', pv: 16 })), 'retro v2b classic classic auto');
-    is('new fallen wood and full roads picked', say(Object.assign(full('gamer'), { rockLook: 'classic', debrisLook: 'new', pavdetail: 'full', pv: 14 })), 'gamer far1 new new full');
+    is('new fallen wood and full roads picked', say(Object.assign(full('gamer'), { rockLook: 'classic', debrisLook: 'new', pavdetail: 'full', pv: 14 })), 'gamer ' + NG + ' new new full');
+    // DEFAULTS-2 (pv 17): a player ON current or gamer had the old rows as the default - the new ones once; a custom mix, another preset and a later pick stay
+    const WAS = { current: 'lean', gamer: 'far1' };
+    // THE FIVE GROUNDS (pv 18, the user 19 Dec): 'lean' left the menu, so a saved one takes 'v2c' (medium) on any mix; 'far1' (high) stays
+    const NOW = g => ({ lean: 'v2c', v2: 'v2b' })[g] || g;
+    for (const p in WAS) { const old = Object.assign(full(p), { ground: WAS[p], rockLook: 'new', pv: 16 });
+      is(p + ' saved at pv 16', say(old), p + ' ' + want[p] + ' new classic auto');
+      if (want[p] === WAS[p]) continue;   // (the ground stayed: its old value is the preset's own)
+      is('a custom mix on ' + p + ' at pv 16', say(Object.assign({}, old, { density: 200, preset: 'custom' })), 'custom ' + NOW(WAS[p]) + ' new classic auto');
+      is(p + "'s old ground picked since", say(Object.assign({}, old, { preset: 'custom', pv: 17 })), (NOW(WAS[p]) === want[p] ? p : 'custom') + ' ' + NOW(WAS[p]) + ' new classic auto'); }
+    { const g = G.OPTIONS.find(o => o.k === 'ground').steps.map(t => t.label + ':' + t.v).join(' '); is('the five grounds, the user’s ladder', g, 'highest:full high:far1 medium:v2c low:v2b lowest:plain'); }
+    is('quick saved at pv 17', say(Object.assign(full('gamer'), { ground: 'v2', preset: 'custom', pv: 17 })), 'custom v2b new classic auto');
+    { const r0 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign(full('retro'), { shadows: 'near', pv: 17 })) }).GFX.get(); is('a retro saved with near shadows at pv 17', r0.preset + ' ' + r0.shadows, 'retro off'); }
+    { const s16 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign(full('gamer'), { ground: 'far1', shadows: 'full', pv: 16 })) }).GFX.get(); is('every row of a gamer saved at pv 16', OPTS.filter(k => s16[k] !== FROZEN.gamer[k]).join() + s16.preset, 'gamer'); }
+    { const W = G.PRESET_WHY || {}, words = { v2c: /near you/, lean: /with its relief/, far1: /one a terrain type past 400 m/ }, sh = { near: /near shadows/, full: /full shadows/ };
+      for (const p of ['current', 'gamer']) is(p + "'s words match its rows", words[want[p]].test(W[p]) && sh[FROZEN[p].shadows].test(W[p]), true); }
+    is('quick+ on gamer at pv 16', say(Object.assign(full('gamer'), { ground: 'v2b', preset: 'custom', pv: 16 })), 'custom v2b new classic auto');
+    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('high picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'gamer far1 20'); }
+    // VEG-FAR (pv 20, the user 20 Dec): a player ON gamer takes the trees' lighter edge once; the old step on a custom mix, or on another preset, stays
+    { const b = o => { const g = boot({ 'flydiy.gfx': JSON.stringify(o) }).GFX.get(); return g.preset + ' ' + g.bands; };
+      is('a gamer saved on near trees at pv 19', b(Object.assign(full('gamer'), { bands: 'mid', pv: 19 })), 'gamer mid80');
+      is('near trees on a custom mix at pv 19', b(Object.assign(full('gamer'), { bands: 'mid', shadows: 'off', preset: 'custom', pv: 19 })), 'custom mid');
+      is('near trees picked since', b(Object.assign(full('gamer'), { bands: 'mid', preset: 'custom', pv: 20 })), 'custom mid');
+      is('a current saved at pv 19', b(Object.assign(full('current'), { pv: 19 })), 'current mid'); is('an ultra saved at pv 19', b(Object.assign(full('ultra'), { pv: 19 })), 'ultra far'); }
+    // GAMER HIGH (pv 19, the user 19 Dec: "gamer goes to high"): a player ON gamer had medium as the default and takes high once; medium picked since, or on a mix, stays
+    is('a gamer saved on medium at pv 18', say(Object.assign(full('gamer'), { ground: 'v2c', pv: 18 })), 'gamer far1 new classic auto');
+    is('medium on a custom mix at pv 18', say(Object.assign(full('gamer'), { ground: 'v2c', shadows: 'off', preset: 'custom', pv: 18 })), 'custom v2c new classic auto');
+    { const st3 = {}, w3 = boot(st3); w3.GFX.set('ground', 'v2c'); const g3 = boot(st3).GFX.get(); is('medium picked in the menu, next load', g3.preset + ' ' + g3.ground, 'custom v2c'); }
     const st = {}, w = boot(st); w.GFX.set('rockLook', 'classic'); const again = boot(st).GFX.get();
     is('classic picked in the menu, next load', again.rockLook + ' ' + again.pv, 'classic ' + w.GFX.get().pv);
     ok(!bad.length, 'DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays' + (bad.length ? ' BUT ' + bad.join(' | ') : '')); }
@@ -659,13 +757,16 @@ console.log('GATE GFX');
      `VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (${small.map(b => b.preset + ' ' + b.impTile + '/' + b.aeroAtlas).join(', ')})`);
   const big = P4.map(p => bud('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)', '?gfx=' + p)),
         four = bud('NVIDIA GeForce GTX 1050 Ti 4GB', '?gfx=retro'), forced = bud('NVIDIA GeForce RTX 3080', '?gfx=gamer&vram=3');
-  ok(big.every(b => b.impTile === undefined && b.aeroAtlas === undefined && b.card === undefined) && four.impTile === undefined && forced.impTile === 64 && forced.card === 3,
+  ok(big.every(b => b.impTile === (b.preset === 'retro' ? undefined : 256) && b.aeroAtlas === undefined && b.card === undefined) && four.impTile === undefined && forced.impTile === 64 && forced.card === 3,
      'VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset\'s levers; ?vram=3 forces the small card (a test)');
   ok(['potato', 'laptop'].every(p => { const b = bud(G1060, '?gfx=' + p); return b.impTile === 64 && b.aeroAtlas === 2048; }), 'VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)');
   // VRAM-3b (the user 14 Dec: the 512 cards an OPTION, not forced): the 'far trees' row - auto (above), 1024 and 512 the player's on any card
   const g1024 = bud(G1060, '?gfx=retro', '1024'), b512 = bud('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)', '?gfx=gamer', '512'), pot1024 = bud(G1060, '?gfx=potato', '1024');
   ok(g1024.impTile === 128 && g1024.aeroAtlas === undefined && g1024.farTrees === '1024' && b512.impTile === 64 && b512.farTrees === '512' && pot1024.impTile === 128,
      `VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (${g1024.impTile}), 512 picked on a 3080 the 512 (${b512.impTile}), 1024 on potato the 1024`);
+  // FAR-TREES-2K (the user 20 Dec: "double looks best ... default from current onwards"): the default above (big), and the picks on any preset
+  const R80 = 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)', pk = ['1024', '1536', '2048'].map(v => [bud(R80, '?gfx=gamer', v).impTile, bud(R80, '?gfx=retro', v).impTile]);
+  ok(JSON.stringify(pk) === '[[128,128],[192,192],[256,256]]', `FAR-TREES-2K: 1024 / 1536 / 2048 picked build their own sheet on gamer and on retro (${JSON.stringify(pk)}); auto is 2048 from current up, 1024 on retro`);
   const gsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), frsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'flight_recorder.js'), 'utf8');
   ok(/\{ k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto'/.test(gsrc) && /BOOT_FT !== \(S\.farTrees \|\| 'auto'\)\) \{ W\.location\.reload\(\)/.test(gsrc) && /H\.farTrees = \{ px: 8 \* /.test(frsrc),
      "VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB");
