@@ -1,5 +1,7 @@
-a0-cand4-2 (A0 Assist, the first update candidate): on a12b14851 (claude/a0-cand4, built as committed, no build), the 12 gates of your cmd, --jobs=2; in progress. L02.log the run.
+DONE a0-cand4-2: PASS 10 / FAIL 2 / NO VERDICT 0
 
+a0-cand4-2 (A0 Assist, the first update candidate): on a12b14851 (claude/a0-cand4, HEADCHECK in meta.txt; built as committed, no build). From flyDiy/: line 01 the uncommitted 3 h copy run_gates_long.js (never committed); line 02 your cmd as sent: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<your 12>. A gate with no GATE line or a killed page ran once more alone (L02_<GATE>_alone.log).
+HEADCHECK git rev-parse HEAD = a12b14851740ec0fc1ce298be76e1dea208b65ff = the job's ref a12b14851740ec0fc1ce298be76e1dea208b65ff
 LINE 01/2 start 03:13:44, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/2 start 03:13:47, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DUST,FLIGHTREC,SNOWMUDFX,SOFTGROUND,MUDDEPOSIT,MUDLADDER,SKIS,SCENERYED,COOKRETRY,UISMOKE,BUILT,COMMITHYGIENE
@@ -20,4 +22,11 @@ LINE 02 exit 1, 373 s | 12 GATE lines
   BUILT            PASS       line 02: GATE BUILT: PASS
   COMMITHYGIENE    PASS       line 02: GATE COMMITHYGIENE: PASS
 
-SO FAR: PASS 10 / FAIL 2 / NO VERDICT 0
+DONE a0-cand4-2: PASS 10 / FAIL 2 / NO VERDICT 0
+
+# every red gate of a0-cand4-2 against the same gate on the base fcc24a5eb, from the claude/ci-results-a0-cand3-* branches (claude/ci-results-a0-cand3-2, claude/ci-results-a0-cand3-3, claude/ci-results-a0-cand3-4, claude/ci-results-a0-cand3-5), each log that holds the gate's section with a GATE line
+  MUDLADDER: ours FAIL, 1 FAIL rows
+    the base fcc24a5eb: NO LOG of MUDLADDER in any claude/ci-results-a0-cand3-* branch so far (its list not run yet or still running)
+      ours (no base to compare) FAIL a weather dirt strip on a mud rung throws mud
+  SCENERYED: ours FAIL, 0 FAIL rows
+    base log claude/ci-results-a0-cand3-3 ci/a0-cand3-3/L6.log (4bbf57502): GATE SCENERYED: FAIL (1)
