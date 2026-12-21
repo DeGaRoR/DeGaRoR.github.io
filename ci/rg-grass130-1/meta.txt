@@ -1,7 +1,7 @@
 job: rg-grass130-1
 sha: 7c115e1e2d166d229a1c031fcbe1b1de477c6e1b (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 
 [b1_gfx]
 start 2026-12-21T05:06:50Z
@@ -42,6 +42,11 @@ end 2026-12-21T05:49:41Z rc=0
 start 2026-12-21T05:49:43Z
 cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=FRAMECOST --jobs=2 --verbose; echo "run_gates exit $?"
 end 2026-12-21T05:55:14Z rc=0
+
+[b9_commithygiene]
+start 2026-12-21T05:55:17Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T05:55:20Z rc=0
 
 [s0_build]
 start 2026-12-21T05:06:44Z
