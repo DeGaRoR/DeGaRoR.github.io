@@ -30,12 +30,21 @@ CONTRACTS PASS
 COOL PASS
 CREWSEATS PASS
 CTXRESTORE PASS
-DASH PENDING (not run yet)
-DESIGNCHECK PENDING (not run yet)
-DESIGNSIM PENDING (not run yet)
-DMGCERT PENDING (not run yet)
-DMGFPS PENDING (not run yet)
-DMGGEAR PENDING (not run yet)
+DASH PASS
+DESIGNCHECK FAIL (GATE DESIGNCHECK: FAIL)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNSIM FAIL (GATE DESIGNSIM: FAIL)
+    FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+    FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+DMGCERT PASS
+DMGFPS PASS
+DMGGEAR FAIL (GATE DMGGEAR: FAIL)
+    FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+    FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+    FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
 DMGHEAL PENDING (not run yet)
 DMGINST PENDING (not run yet)
 DMGINTEGRITY PENDING (not run yet)

@@ -14,3 +14,5 @@ cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=
 batch exit: 0 16:29:50
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=CLIP,COMMITHYGIENE,CONTRACTS,COOL,CREWSEATS,CTXRESTORE
 batch exit: 1 16:31:17
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DASH,DESIGNCHECK,DESIGNSIM,DMGCERT,DMGFPS,DMGGEAR
+batch exit: 1 17:01:31
