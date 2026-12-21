@@ -391,16 +391,16 @@ const ENG_GROUPS = [
   ['architecture', [
     ['twoStroke', 'two-stroke',    'check'],
     ['liquid',    'liquid cooled', 'check'],
-    ['geared',    'gearbox',       'check'],
+    ['geared',    'gearbox (reduction drive)', 'check'],
     // ENGINE-DIALS: the gearbox's ratio (crank over prop: the 912's 2.27, the
     // 582's 2.62, the Twin Wasp's 16:9) - absent 1, what a geared custom
     // engine flew before the row; read only with the gearbox on (the row
     // stands beside it: a `when` on the gearbox made it a switch GATE PARTS'
     // reach probe cannot turn on from the stock aeroplane)
-    ['gearRatio', 'reduction ratio (crank / prop)', 1.0, 3.5, 0.001, x => x.toFixed(3)],
+    ['gearRatio', 'gearbox ratio (engine turns per propeller turn)', 1.0, 3.5, 0.001, x => x.toFixed(3)],
     // the drivetrain's maximum (33_drive overspeed bands): 0 = the rated rpm;
     // the 582's 6 800 over its 6 500 rated
-    ['rpmMax',  'max rpm, 5 min (0 = rated)', 0, 9000, 50, x => x > 0 ? x.toFixed(0) : 'rated'],
+    ['rpmMax',  'maximum rpm for 5 minutes (0 = the rated rpm)', 0, 9000, 50, x => x > 0 ? x.toFixed(0) : 'rated'],
     // a governed propeller (the panel arc's cs: the shaft held at rated)
     ['cs',      'constant-speed propeller', 'check'],
     // THE BLOWER (2026-09-05): what holds the rating up to `critAlt`

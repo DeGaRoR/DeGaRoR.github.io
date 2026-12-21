@@ -3226,12 +3226,15 @@ function genPropFit(pr, o) {
 // solved on the same line) and by real_check's glide rows. No propeller (an unpowered build): nothing.
 const GEN_PROP_IDLE = { run: 0.05, dead: 0.10, stopped: 0.04, electric: 0.03, governedDead: 0.02 };
 // `state` 'run' (the engine turning, by its throttle) | 'dead' (windmilling) | 'stopped' (seized)
+// IS THIS PROPELLER GOVERNED (the user, 21 Dec): its own `gov` (64_gen_build: the propeller row's choice, true / false),
+// else the engine's `cs` - every def without `gov` reads as before, to the bit
+function genPropGov(eng, pr) { return pr && (pr.gov === true || pr.gov === false) ? pr.gov : !!(eng && eng.cs); }
 function genPropIdleK(eng, pr, state) {
   if (!pr || !(pr.D > 0) || !(pr.Tstatic > 0)) return 0;
   const K = GEN_PROP_IDLE, e = eng || {};
   if (e.aspiration === 'electric') return K.electric;
   if (state === 'stopped') return K.stopped;
-  if (state === 'dead') return e.cs ? K.governedDead : K.dead;
+  if (state === 'dead') return genPropGov(e, pr) ? K.governedDead : K.dead;
   return K.run;
 }
 
@@ -7270,6 +7273,10 @@ function clampSpec(spec) {
   // genPropSynth / genPropAuto below.
   if (S.prop.pitch !== 'auto' && !GEN_PROP_PITCH[S.prop.pitch])
     S.prop.pitch = 'standard';
+  // GOVERNED (the user, 21 Dec: "variable pitch under the propeller items"): a constant-speed propeller is the PROPELLER's
+  // choice - true / false on the propeller row; ABSENT = what the engine says (its registry row's or its own `cs`), so every
+  // saved card flies as it did. (Not `cs`: genPropGovern writes the governed numbers there)
+  if (S.prop.governed !== true && S.prop.governed !== false) delete S.prop.governed;
   // the shape half — visual only, so the bounds are what reads as a propeller
   // rather than what flies
   S.prop.chord = genClamp(S.prop.chord == null ? 0.10 : S.prop.chord, 0.05, 0.20);
@@ -7289,6 +7296,7 @@ function clampSpec(spec) {
       if (e.prop.blades != null) q.blades = genClamp(Math.round(e.prop.blades) || 2, 2, 6);
       if (GEN_PROP_MATS[e.prop.material]) q.material = e.prop.material;
       if (e.prop.pitch === 'auto' || GEN_PROP_PITCH[e.prop.pitch]) q.pitch = e.prop.pitch;
+      if (e.prop.governed === true || e.prop.governed === false) q.governed = e.prop.governed;
     }
     if (Object.keys(q).length) e.prop = q; else delete e.prop;
   }
@@ -7930,6 +7938,7 @@ function resolveSpec(spec) {
     S.engProps = S.engines.map(e => {
       if (!e || !e.prop) return null;
       const pr = Object.assign(genClone({ D: S.prop.D, blades: S.prop.blades, material: S.prop.material, pitch: S.prop.pitch,
+                                          governed: S.prop.governed,
                                           chord: S.prop.chord, root: S.prop.root, spinner: S.prop.spinner }), e.prop);
       pr.autoPitch = (pr.pitch === 'auto'); pr.powerW = S.prop.powerW;
       genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);

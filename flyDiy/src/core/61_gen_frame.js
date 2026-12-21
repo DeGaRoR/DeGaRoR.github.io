@@ -1158,8 +1158,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   }
   spend((PP.price || 0) * S.engines.length);
   // PRICE-CAL: a propeller per engine (a twin billed one), and a constant-speed hub's premium + governor on each
-  spend(S.engProps ? S.engines.reduce((a, e, k) => a + (S.engProps[k] ? S.engProps[k].price || 0 : S.prop.price || 0), 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0) * S.engines.length
-                    : ((S.prop.price || 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0)) * S.engines.length);
+  // (GOVERNED, 21 Dec: the hub where the PROPELLER is governed - its own prop.governed over the engine's cs)
+  const hubOf = q => ((q && (q.governed === true || q.governed === false)) ? q.governed : !!(PP.engine && PP.engine.cs)) ? GEN_PRICES.csHub : 0;
+  spend(S.engProps ? S.engines.reduce((a, e, k) => a + (S.engProps[k] ? (S.engProps[k].price || 0) + hubOf(S.engProps[k]) : (S.prop.price || 0) + hubOf(S.prop)), 0)
+                    : ((S.prop.price || 0) + hubOf(S.prop)) * S.engines.length);
 
   // which frames straddle a given station, so a component that moves finds new
   // ones to attach to instead of dragging its old ones along
