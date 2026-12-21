@@ -372,3 +372,20 @@ ok   1 a pack with rules { jobs: none } validates  ()
 132 checks, 0 failed
 PARKED ROWS: 1 (the user, 20 Dec 2026)
 GATE STORYPACK: PASS
+=== BUILT ===
+fresh build 797ba936f5ae (495 named inputs) in /tmp/flydiy-built-JVED8O
+  the working tree's outputs = the fresh build (7 files)
+  HEAD b0384c0755's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+DMGLOOK   PASS    52.1 s
+COMMITHYGIENE PASS     3.1 s
+PREMRASTER PASS   281.4 s  [1 row PARKED]
+PREMCOOK  PASS   579.7 s  [1 row PARKED]
+HITBOX    PASS   455.7 s
+STORYPACK PASS    15.5 s  [1 row PARKED]
+BUILT     PASS     3.9 s
+total           1391.4 s
+
+BATTERY: PASS
