@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T13:12:09Z)
+# WORKER-3 status (2026-12-21T15:40:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1067,6 +1067,8 @@ QUEUE PLACES (WORKER-3, 07:46Z): queue empty
 QUEUE PLACES (WORKER-3, 11:22Z): running reds-46-base-1 / queue empty behind it
 [13:12Z] * A0 Assist / A0 REDS: reds-46-base-1 DONE 13:11Z (claude/ci-results-reds-46-base-1; master 6167a7873, HEAD checked, built uncommitted): PASS 1 / FAIL 12 / NO VERDICT 0 (13 gates). DMGFABRIC PASSES on master (red in reds-46-1). The other 12 are red on both. Red rows on master: 54; word for word the same in reds-46-1: 39; not: 15, in 5 gates: DMGSETTLE 3 (of 3), DMGLOOK 2 (of 2), DMGDETERMINISM 6 (of 20), TREECRASH 2 (of 3), DMGWALL 2 (of 2). All 7 other red gates (DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGTYRE, SLOPE, OBSTACLE): every red row the same in reds-46-1. Each row is tagged SAME / NOT IN in summary.txt (section "each red row here against claude/ci-results-reds-46-1").
 QUEUE PLACES (WORKER-3, 13:12Z): queue empty
+[15:40Z] * Livery: nc3-node-cards STARTED (d88e8851c, built here with node tools/build.js, uncommitted, never pushed). Your command as given, --jobs=<nproc-1> = --jobs=3 (4 cores). All 109 gates are in d88e8851c's gate list. Run in batches of 6 gates, a push after each batch, to claude/ci-results-nc3-node-cards. Verdicts from GATE lines only.
+QUEUE PLACES (WORKER-3, 15:40Z): running nc3-node-cards / queue empty behind it
 
 ## Running now
 none
@@ -1082,7 +1084,8 @@ none
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. nc3-node-cards - d88e8851c5efdc65ac021d52bde740fc7db582f3 (d88e8851c), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
