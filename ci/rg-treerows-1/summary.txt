@@ -1,3 +1,4 @@
+rg-treerows-1 DONE 2026-12-21T08:26Z: ea1845e3d 9 PASS / 1 FAIL (FRAMECOST 19) / 0 NO VERDICT; base b280efcf1: FRAMECOST FAIL (15); 15 rows on both, 4 only on the branch (stand/world.grHeight and terrainH, cub and cessna), 0 only on the base
 job rg-treerows-1 @ ea1845e3d12a1e016c89d8286ffa636f4ea1b24f — PARTIAL: 14 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
