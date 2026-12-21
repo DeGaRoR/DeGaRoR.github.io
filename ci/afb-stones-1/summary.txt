@@ -1,196 +1,197 @@
-afb-stones-1: census after 1 in
+afb-stones-1: census after 2 in
 afb-stones-1: before dce45b6dcc51fbacb615f23d5e578281468bee8b, after eb3025a5bda14f928dd817a92a31b184d14194b2 (both built, no build); census alone, order before, after, after, before; verdicts from GATE lines only
 
 census_b1: exit 0 in 540 s, HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b
 census_a1: exit 0 in 530 s, HEAD eb3025a5bda14f928dd817a92a31b184d14194b2
+census_a2: exit 0 in 513 s, HEAD eb3025a5bda14f928dd817a92a31b184d14194b2
 
-runs, in the order run: before 1 (ok), after 1 (ok), after 2 (no JSON), before 2 (no JSON)
+runs, in the order run: before 1 (ok), after 1 (ok), after 2 (ok), before 2 (no JSON)
 
 per view and per eye: main draws, main triangles, shadow draws, shadow triangles; each cell "before 1 / after 1 / after 2 / before 2" (- = the census has no such counter there)
                        main draws                         main tris                          shadow draws                       shadow tris                       
-stand                  986 / 985 / x / x                  18619672 / 18633992 / x / x        73.5 / 73.5 / x / x                365909 / 365909 / x / x           
-taxi                   1048 / 1043 / x / x                18056525 / 17641340 / x / x        - / - / x / x                      - / - / x / x                     
-afb1331_thr0 chase     623 / 623 / x / x                  14566160 / 14509984 / x / x        - / - / x / x                      - / - / x / x                     
-afb1331_thr0 air       286 / 286 / x / x                  7680192 / 7658473 / x / x          42.5 / 42.5 / x / x                335631 / 335631 / x / x           
-afb1331_thr1 chase     917 / 916 / x / x                  18921856 / 18915161 / x / x        - / - / x / x                      - / - / x / x                     
-afb1331_thr1 air       264 / 261 / x / x                  7849578 / 7832083 / x / x          - / - / x / x                      - / - / x / x                     
-afb0220_thr0 chase     735 / 738 / x / x                  17903610 / 18492152 / x / x        - / - / x / x                      - / - / x / x                     
-afb0220_thr0 air       286 / 286 / x / x                  8820894 / 8820894 / x / x          - / - / x / x                      - / - / x / x                     
-afb0220_mid chase      668 / 668 / x / x                  17412152 / 17173259 / x / x        - / - / x / x                      - / - / x / x                     
-afb0220_mid air        280 / 279 / x / x                  9361439 / 9192947 / x / x          - / - / x / x                      - / - / x / x                     
-afb0220_thr1 chase     687 / 686 / x / x                  17525915 / 17492386 / x / x        - / - / x / x                      - / - / x / x                     
-afb0220_thr1 air       284 / 282 / x / x                  8952588 / 8981915 / x / x          49 / 49 / x / x                    363446 / 363446 / x / x           
-w12_thr0 chase         657.5 / 657.5 / x / x              18510730 / 18510730 / x / x        - / - / x / x                      - / - / x / x                     
-w12_thr0 air           233 / 233 / x / x                  5518590 / 5518590 / x / x          - / - / x / x                      - / - / x / x                     
-w12_thr1 chase         962 / 962 / x / x                  24607045 / 24607045 / x / x        - / - / x / x                      - / - / x / x                     
-w12_thr1 air           237 / 237 / x / x                  5798354 / 5798354 / x / x          26 / 26 / x / x                    335546 / 335546 / x / x           
-w9_thr0 chase          632 / 632 / x / x                  20889077 / 20889077 / x / x        - / - / x / x                      - / - / x / x                     
-w9_thr0 air            223 / 223 / x / x                  6001175 / 6001175 / x / x          - / - / x / x                      - / - / x / x                     
-w9_thr1 chase          570 / 570 / x / x                  16644664 / 16644664 / x / x        - / - / x / x                      - / - / x / x                     
-w9_thr1 air            220 / 220 / x / x                  6121197 / 6121197 / x / x          - / - / x / x                      - / - / x / x                     
-w3_thr0 chase          575 / 575 / x / x                  22583356 / 22583356 / x / x        - / - / x / x                      - / - / x / x                     
-w3_thr0 air            290 / 290 / x / x                  6918192 / 6918192 / x / x          - / - / x / x                      - / - / x / x                     
-w3_thr1 chase          972 / 972 / x / x                  19854713 / 19854713 / x / x        - / - / x / x                      - / - / x / x                     
-w3_thr1 air            276 / 276 / x / x                  6688007 / 6688007 / x / x          48 / 48 / x / x                    382748 / 382748 / x / x           
-w5_thr0 chase          1098 / 1098 / x / x                20673387 / 20673387 / x / x        - / - / x / x                      - / - / x / x                     
-w5_thr0 air            278 / 278 / x / x                  6007951 / 6007951 / x / x          - / - / x / x                      - / - / x / x                     
-w5_thr1 chase          660 / 660 / x / x                  15807897 / 15807897 / x / x        - / - / x / x                      - / - / x / x                     
-w5_thr1 air            287 / 287 / x / x                  6100469 / 6100469 / x / x          - / - / x / x                      - / - / x / x                     
-w20_thr0 chase         612 / 612 / x / x                  12158911 / 12158911 / x / x        - / - / x / x                      - / - / x / x                     
-w20_thr0 air           234 / 234 / x / x                  5829482 / 5829482 / x / x          - / - / x / x                      - / - / x / x                     
-w20_thr1 chase         1128 / 1128 / x / x                16382112 / 16382112 / x / x        - / - / x / x                      - / - / x / x                     
-w20_thr1 air           240 / 240 / x / x                  5859270 / 5859270 / x / x          - / - / x / x                      - / - / x / x                     
+stand                  986 / 985 / 985 / x                18619672 / 18633992 / 18633992 / x 73.5 / 73.5 / 73.5 / x             365909 / 365909 / 365909 / x      
+taxi                   1048 / 1043 / 1043 / x             18056525 / 17641340 / 17641340 / x - / - / - / x                      - / - / - / x                     
+afb1331_thr0 chase     623 / 623 / 623 / x                14566160 / 14509984 / 14509984 / x - / - / - / x                      - / - / - / x                     
+afb1331_thr0 air       286 / 286 / 286 / x                7680192 / 7658473 / 7658473 / x    42.5 / 42.5 / 42.5 / x             335631 / 335631 / 335631 / x      
+afb1331_thr1 chase     917 / 916 / 916 / x                18921856 / 18915161 / 18915161 / x - / - / - / x                      - / - / - / x                     
+afb1331_thr1 air       264 / 261 / 261 / x                7849578 / 7832083 / 7832083 / x    - / - / - / x                      - / - / - / x                     
+afb0220_thr0 chase     735 / 738 / 738 / x                17903610 / 18492152 / 18492152 / x - / - / - / x                      - / - / - / x                     
+afb0220_thr0 air       286 / 286 / 286 / x                8820894 / 8820894 / 8820894 / x    - / - / - / x                      - / - / - / x                     
+afb0220_mid chase      668 / 668 / 668 / x                17412152 / 17173259 / 17173259 / x - / - / - / x                      - / - / - / x                     
+afb0220_mid air        280 / 279 / 279 / x                9361439 / 9192947 / 9192947 / x    - / - / - / x                      - / - / - / x                     
+afb0220_thr1 chase     687 / 686 / 686 / x                17525915 / 17492386 / 17492386 / x - / - / - / x                      - / - / - / x                     
+afb0220_thr1 air       284 / 282 / 282 / x                8952588 / 8981915 / 8981915 / x    49 / 49 / 49 / x                   363446 / 363446 / 363446 / x      
+w12_thr0 chase         657.5 / 657.5 / 657.5 / x          18510730 / 18510730 / 18510730 / x - / - / - / x                      - / - / - / x                     
+w12_thr0 air           233 / 233 / 233 / x                5518590 / 5518590 / 5518590 / x    - / - / - / x                      - / - / - / x                     
+w12_thr1 chase         962 / 962 / 962 / x                24607045 / 24607045 / 24607045 / x - / - / - / x                      - / - / - / x                     
+w12_thr1 air           237 / 237 / 237 / x                5798354 / 5798354 / 5798354 / x    26 / 26 / 26 / x                   335546 / 335546 / 335546 / x      
+w9_thr0 chase          632 / 632 / 632 / x                20889077 / 20889077 / 20889077 / x - / - / - / x                      - / - / - / x                     
+w9_thr0 air            223 / 223 / 223 / x                6001175 / 6001175 / 6001175 / x    - / - / - / x                      - / - / - / x                     
+w9_thr1 chase          570 / 570 / 570 / x                16644664 / 16644664 / 16644664 / x - / - / - / x                      - / - / - / x                     
+w9_thr1 air            220 / 220 / 220 / x                6121197 / 6121197 / 6121197 / x    - / - / - / x                      - / - / - / x                     
+w3_thr0 chase          575 / 575 / 575 / x                22583356 / 22583356 / 22583356 / x - / - / - / x                      - / - / - / x                     
+w3_thr0 air            290 / 290 / 290 / x                6918192 / 6918192 / 6918192 / x    - / - / - / x                      - / - / - / x                     
+w3_thr1 chase          972 / 972 / 972 / x                19854713 / 19854713 / 19854713 / x - / - / - / x                      - / - / - / x                     
+w3_thr1 air            276 / 276 / 276 / x                6688007 / 6688007 / 6688007 / x    48 / 48 / 48 / x                   382748 / 382748 / 382748 / x      
+w5_thr0 chase          1098 / 1098 / 1098 / x             20673387 / 20673387 / 20673387 / x - / - / - / x                      - / - / - / x                     
+w5_thr0 air            278 / 278 / 278 / x                6007951 / 6007951 / 6007951 / x    - / - / - / x                      - / - / - / x                     
+w5_thr1 chase          660 / 660 / 660 / x                15807897 / 15807897 / 15807897 / x - / - / - / x                      - / - / - / x                     
+w5_thr1 air            287 / 287 / 287 / x                6100469 / 6100469 / 6100469 / x    - / - / - / x                      - / - / - / x                     
+w20_thr0 chase         612 / 612 / 612 / x                12158911 / 12158911 / 12158911 / x - / - / - / x                      - / - / - / x                     
+w20_thr0 air           234 / 234 / 234 / x                5829482 / 5829482 / 5829482 / x    - / - / - / x                      - / - / - / x                     
+w20_thr1 chase         1128 / 1128 / 1128 / x             16382112 / 16382112 / 16382112 / x - / - / - / x                      - / - / - / x                     
+w20_thr1 air           240 / 240 / 240 / x                5859270 / 5859270 / 5859270 / x    - / - / - / x                      - / - / - / x                     
 
 every row whose name holds "rocks" (draws: the names table; tris: the tris table), "before 1 / after 1 / after 2 / before 2":
-  detail > scene > byFam > rocks                                                             [2, 2] / [2, 2] / - / -   <- differs
-  detail > stand > main > rocks                                                              3 / 3 / - / -   <- differs
-  detail > stand > mats > byFam > rocks                                                      [1, 1] / [1, 1] / - / -   <- differs
-  detail > stand > names > rocks:ring:HOME | rocks:ring                                      3 / 3 / - / -   <- differs
-  detail > stand > tris > rocks:HOME/rocks:ring:HOME                                         7520 / 7552 / - / -   <- differs
-  detail > taxi > main > rocks                                                               6 / 4 / - / -   <- differs
-  detail > taxi > mats > byFam > rocks                                                       [1, 1] / [1, 1] / - / -   <- differs
-  detail > taxi > names > rocks:ring:HOME | rocks:ring                                       3 / 2 / - / -   <- differs
-  detail > taxi > names > rocks:ring:w2 | rocks:ring                                         2 / 2 / - / -   <- differs
-  detail > taxi > tris > rocks:HOME/rocks:ring:HOME                                          10264 / 6136 / - / -   <- differs
-  detail > taxi > tris > rocks:w2/rocks:ring:w2                                              11088 / 11088 / - / -   <- differs
+  detail > scene > byFam > rocks                                                             [2, 2] / [2, 2] / [2, 2] / -   <- differs
+  detail > stand > main > rocks                                                              3 / 3 / 3 / -   <- differs
+  detail > stand > mats > byFam > rocks                                                      [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  detail > stand > names > rocks:ring:HOME | rocks:ring                                      3 / 3 / 3 / -   <- differs
+  detail > stand > tris > rocks:HOME/rocks:ring:HOME                                         7520 / 7552 / 7552 / -   <- differs
+  detail > taxi > main > rocks                                                               6 / 4 / 4 / -   <- differs
+  detail > taxi > mats > byFam > rocks                                                       [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  detail > taxi > names > rocks:ring:HOME | rocks:ring                                       3 / 2 / 2 / -   <- differs
+  detail > taxi > names > rocks:ring:w2 | rocks:ring                                         2 / 2 / 2 / -   <- differs
+  detail > taxi > tris > rocks:HOME/rocks:ring:HOME                                          10264 / 6136 / 6136 / -   <- differs
+  detail > taxi > tris > rocks:w2/rocks:ring:w2                                              11088 / 11088 / 11088 / -   <- differs
   detail > taxi > tris > rocks:xw_rough/rocks:ring:xw_rough                                  7120 / - / - / -   <- differs
-  eyes > afb0220_mid > airDetail > main > rocks                                              4 / 4 / - / -   <- differs
-  eyes > afb0220_mid > airDetail > mats > byFam > rocks                                      [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb0220_mid > airDetail > names > rocks:ring:w2 | rocks:ring                        2 / 2 / - / -   <- differs
-  eyes > afb0220_mid > airDetail > names > rocks:ring:xw_rough | rocks:ring                  2 / 2 / - / -   <- differs
-  eyes > afb0220_mid > airDetail > tris > rocks:w2/rocks:ring:w2                             13024 / 13024 / - / -   <- differs
-  eyes > afb0220_mid > airDetail > tris > rocks:xw_rough/rocks:ring:xw_rough                 16992 / 13064 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > main > rocks                                            4 / 4 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > mats > byFam > rocks                                    [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > names > I:trees:cell | coast_land_rocks_03 map          1 / 1 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > names > I:trees:cell | coast_rocks_05 map               1 / 1 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > names > I:trees:cell | sand_rocks_small_01 map          1 / 1 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > names > rocks:ring:w2 | rocks:ring                      2 / 2 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > names > rocks:ring:xw_rough | rocks:ring                2 / 2 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > tris > rocks:w2/rocks:ring:w2                           13024 / 13024 / - / -   <- differs
-  eyes > afb0220_mid > chaseDetail > tris > rocks:xw_rough/rocks:ring:xw_rough               16992 / 13064 / - / -   <- differs
-  eyes > afb0220_thr0 > airDetail > main > rocks                                             2 / 2 / - / -   <- differs
-  eyes > afb0220_thr0 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb0220_thr0 > airDetail > names > rocks:ring:w2 | rocks:ring                       2 / 2 / - / -   <- differs
-  eyes > afb0220_thr0 > airDetail > tris > rocks:w2/rocks:ring:w2                            7968 / 7968 / - / -   <- differs
-  eyes > afb0220_thr0 > chaseDetail > main > rocks                                           5 / 6 / - / -   <- differs
-  eyes > afb0220_thr0 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb0220_thr0 > chaseDetail > names > rocks:ring:w2 | rocks:ring                     3 / 3 / - / -   <- differs
-  eyes > afb0220_thr0 > chaseDetail > names > rocks:ring:xw_rough | rocks:ring               2 / 3 / - / -   <- differs
-  eyes > afb0220_thr0 > chaseDetail > tris > rocks:w2/rocks:ring:w2                          11416 / 11416 / - / -   <- differs
-  eyes > afb0220_thr0 > chaseDetail > tris > rocks:xw_rough/rocks:ring:xw_rough              5832 / 11800 / - / -   <- differs
-  eyes > afb0220_thr1 > airDetail > main > rocks                                             7 / 5 / - / -   <- differs
-  eyes > afb0220_thr1 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb0220_thr1 > airDetail > names > rocks:ring:HOME | rocks:ring                     5 / 3 / - / -   <- differs
-  eyes > afb0220_thr1 > airDetail > names > rocks:ring:w2 | rocks:ring                       2 / 2 / - / -   <- differs
-  eyes > afb0220_thr1 > airDetail > tris > rocks:HOME/rocks:ring:HOME                        9016 / 7944 / - / -   <- differs
-  eyes > afb0220_thr1 > airDetail > tris > rocks:w2/rocks:ring:w2                            11088 / 11088 / - / -   <- differs
-  eyes > afb0220_thr1 > chaseDetail > main > rocks                                           4 / 4 / - / -   <- differs
-  eyes > afb0220_thr1 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb0220_thr1 > chaseDetail > names > rocks:ring:HOME | rocks:ring                   3 / 3 / - / -   <- differs
-  eyes > afb0220_thr1 > chaseDetail > tris > rocks:HOME/rocks:ring:HOME                      10264 / 10376 / - / -   <- differs
-  eyes > afb0220_thr1 > chaseDetail > tris > rocks:w2/rocks:ring:w2                          5152 / 5152 / - / -   <- differs
-  eyes > afb1331_thr0 > airDetail > main > rocks                                             2 / 2 / - / -   <- differs
-  eyes > afb1331_thr0 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb1331_thr0 > airDetail > names > rocks:ring:HOME | rocks:ring                     2 / 2 / - / -   <- differs
-  eyes > afb1331_thr0 > airDetail > tris > rocks:HOME/rocks:ring:HOME                        5192 / 4784 / - / -   <- differs
-  eyes > afb1331_thr0 > chaseDetail > main > rocks                                           3 / 3 / - / -   <- differs
-  eyes > afb1331_thr0 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb1331_thr0 > chaseDetail > names > rocks:ring:HOME | rocks:ring                   3 / 3 / - / -   <- differs
-  eyes > afb1331_thr0 > chaseDetail > tris > rocks:HOME/rocks:ring:HOME                      8624 / 7936 / - / -   <- differs
-  eyes > afb1331_thr1 > airDetail > main > rocks                                             4 / 3 / - / -   <- differs
-  eyes > afb1331_thr1 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb1331_thr1 > airDetail > names > rocks:ring:HOME | rocks:ring                     4 / 3 / - / -   <- differs
-  eyes > afb1331_thr1 > airDetail > tris > rocks:HOME/rocks:ring:HOME                        7752 / 7944 / - / -   <- differs
-  eyes > afb1331_thr1 > chaseDetail > main > rocks                                           5 / 5 / - / -   <- differs
-  eyes > afb1331_thr1 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / - / -   <- differs
-  eyes > afb1331_thr1 > chaseDetail > names > rocks:ring:HOME | rocks:ring                   4 / 4 / - / -   <- differs
-  eyes > afb1331_thr1 > chaseDetail > tris > rocks:HOME/rocks:ring:HOME                      7752 / 8000 / - / -   <- differs
-  eyes > afb1331_thr1 > chaseDetail > tris > rocks:w2/rocks:ring:w2                          5152 / 5152 / - / -   <- differs
-  eyes > w12_thr0 > airDetail > main > rocks                                                 1 / 1 / - / -   <- differs
-  eyes > w12_thr0 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w12_thr0 > airDetail > names > rocks:ring:w12 | rocks:ring                          1 / 1 / - / -   <- differs
-  eyes > w12_thr0 > airDetail > tris > rocks:w12/rocks:ring:w12                              6504 / 6504 / - / -   <- differs
-  eyes > w12_thr0 > chaseDetail > main > rocks                                               1 / 1 / - / -   <- differs
-  eyes > w12_thr0 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w12_thr0 > chaseDetail > tris > rocks:w12/rocks:ring:w12                            6504 / 6504 / - / -   <- differs
-  eyes > w12_thr1 > airDetail > main > rocks                                                 1 / 1 / - / -   <- differs
-  eyes > w12_thr1 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w12_thr1 > airDetail > names > rocks:ring:w12 | rocks:ring                          1 / 1 / - / -   <- differs
-  eyes > w12_thr1 > airDetail > tris > rocks:w12/rocks:ring:w12                              6504 / 6504 / - / -   <- differs
-  eyes > w12_thr1 > chaseDetail > main > rocks                                               1 / 1 / - / -   <- differs
-  eyes > w12_thr1 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w12_thr1 > chaseDetail > tris > rocks:w12/rocks:ring:w12                            6504 / 6504 / - / -   <- differs
-  eyes > w20_thr0 > airDetail > main > rocks                                                 2 / 2 / - / -   <- differs
-  eyes > w20_thr0 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w20_thr0 > airDetail > names > rocks:ring:w20 | rocks:ring                          1 / 1 / - / -   <- differs
-  eyes > w20_thr0 > airDetail > names > rocks:ring:w21 | rocks:ring                          1 / 1 / - / -   <- differs
-  eyes > w20_thr0 > airDetail > tris > rocks:w20/rocks:ring:w20                              584 / 584 / - / -   <- differs
-  eyes > w20_thr0 > airDetail > tris > rocks:w21/rocks:ring:w21                              8712 / 8712 / - / -   <- differs
-  eyes > w20_thr0 > chaseDetail > main > rocks                                               4 / 4 / - / -   <- differs
-  eyes > w20_thr0 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w20_thr0 > chaseDetail > names > rocks:ring:w21 | rocks:ring                        3 / 3 / - / -   <- differs
-  eyes > w20_thr0 > chaseDetail > tris > rocks:w20/rocks:ring:w20                            584 / 584 / - / -   <- differs
-  eyes > w20_thr0 > chaseDetail > tris > rocks:w21/rocks:ring:w21                            24040 / 24040 / - / -   <- differs
-  eyes > w20_thr1 > airDetail > main > rocks                                                 2 / 2 / - / -   <- differs
-  eyes > w20_thr1 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w20_thr1 > airDetail > names > rocks:ring:w20 | rocks:ring                          1 / 1 / - / -   <- differs
-  eyes > w20_thr1 > airDetail > names > rocks:ring:w21 | rocks:ring                          1 / 1 / - / -   <- differs
-  eyes > w20_thr1 > airDetail > tris > rocks:w20/rocks:ring:w20                              496 / 496 / - / -   <- differs
-  eyes > w20_thr1 > airDetail > tris > rocks:w21/rocks:ring:w21                              9616 / 9616 / - / -   <- differs
-  eyes > w20_thr1 > chaseDetail > main > rocks                                               4 / 4 / - / -   <- differs
-  eyes > w20_thr1 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w20_thr1 > chaseDetail > names > rocks:ring:w20 | rocks:ring                        2 / 2 / - / -   <- differs
-  eyes > w20_thr1 > chaseDetail > names > rocks:ring:w21 | rocks:ring                        2 / 2 / - / -   <- differs
-  eyes > w20_thr1 > chaseDetail > tris > rocks:w21/rocks:ring:w21                            17776 / 17776 / - / -   <- differs
-  eyes > w3_thr0 > airDetail > main > rocks                                                  3 / 3 / - / -   <- differs
-  eyes > w3_thr0 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w3_thr0 > airDetail > names > rocks:ring:w3 | rocks:ring                            3 / 3 / - / -   <- differs
-  eyes > w3_thr0 > airDetail > tris > rocks:w3/rocks:ring:w3                                 8928 / 8928 / - / -   <- differs
-  eyes > w3_thr0 > chaseDetail > main > rocks                                                3 / 3 / - / -   <- differs
-  eyes > w3_thr0 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w3_thr0 > chaseDetail > names > rocks:ring:w3 | rocks:ring                          3 / 3 / - / -   <- differs
-  eyes > w3_thr0 > chaseDetail > tris > rocks:w3/rocks:ring:w3                               8928 / 8928 / - / -   <- differs
-  eyes > w3_thr1 > airDetail > main > rocks                                                  2 / 2 / - / -   <- differs
-  eyes > w3_thr1 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w3_thr1 > airDetail > names > rocks:ring:w3 | rocks:ring                            2 / 2 / - / -   <- differs
-  eyes > w3_thr1 > airDetail > tris > rocks:w3/rocks:ring:w3                                 8568 / 8568 / - / -   <- differs
-  eyes > w3_thr1 > chaseDetail > main > rocks                                                3 / 3 / - / -   <- differs
-  eyes > w3_thr1 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w3_thr1 > chaseDetail > names > rocks:ring:w3 | rocks:ring                          3 / 3 / - / -   <- differs
-  eyes > w3_thr1 > chaseDetail > tris > rocks:w3/rocks:ring:w3                               8928 / 8928 / - / -   <- differs
-  eyes > w5_thr0 > airDetail > main > rocks                                                  2 / 2 / - / -   <- differs
-  eyes > w5_thr0 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w5_thr0 > airDetail > names > rocks:ring:w5 | rocks:ring                            2 / 2 / - / -   <- differs
-  eyes > w5_thr0 > airDetail > tris > rocks:w5/rocks:ring:w5                                 4992 / 4992 / - / -   <- differs
-  eyes > w5_thr0 > chaseDetail > main > rocks                                                2 / 2 / - / -   <- differs
-  eyes > w5_thr0 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w5_thr0 > chaseDetail > names > rocks:ring:w5 | rocks:ring                          2 / 2 / - / -   <- differs
-  eyes > w5_thr0 > chaseDetail > tris > rocks:w5/rocks:ring:w5                               4992 / 4992 / - / -   <- differs
-  eyes > w5_thr1 > airDetail > main > rocks                                                  1 / 1 / - / -   <- differs
-  eyes > w5_thr1 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w5_thr1 > airDetail > names > rocks:ring:w5 | rocks:ring                            1 / 1 / - / -   <- differs
-  eyes > w5_thr1 > airDetail > tris > rocks:w5/rocks:ring:w5                                 4568 / 4568 / - / -   <- differs
-  eyes > w5_thr1 > chaseDetail > main > rocks                                                2 / 2 / - / -   <- differs
-  eyes > w5_thr1 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w5_thr1 > chaseDetail > names > rocks:ring:w5 | rocks:ring                          2 / 2 / - / -   <- differs
-  eyes > w5_thr1 > chaseDetail > tris > rocks:w5/rocks:ring:w5                               4992 / 4992 / - / -   <- differs
-  eyes > w9_thr0 > airDetail > main > rocks                                                  2 / 2 / - / -   <- differs
-  eyes > w9_thr0 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w9_thr0 > airDetail > names > rocks:ring:w9 | rocks:ring                            2 / 2 / - / -   <- differs
-  eyes > w9_thr0 > airDetail > tris > rocks:w9/rocks:ring:w9                                 26416 / 26416 / - / -   <- differs
-  eyes > w9_thr0 > chaseDetail > main > rocks                                                3 / 3 / - / -   <- differs
-  eyes > w9_thr0 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w9_thr0 > chaseDetail > names > rocks:ring:w9 | rocks:ring                          3 / 3 / - / -   <- differs
-  eyes > w9_thr0 > chaseDetail > tris > rocks:w9/rocks:ring:w9                               27320 / 27320 / - / -   <- differs
-  eyes > w9_thr1 > airDetail > main > rocks                                                  3 / 3 / - / -   <- differs
-  eyes > w9_thr1 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w9_thr1 > airDetail > names > rocks:ring:w9 | rocks:ring                            3 / 3 / - / -   <- differs
-  eyes > w9_thr1 > airDetail > tris > rocks:w9/rocks:ring:w9                                 26576 / 26576 / - / -   <- differs
-  eyes > w9_thr1 > chaseDetail > main > rocks                                                3 / 3 / - / -   <- differs
-  eyes > w9_thr1 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / - / -   <- differs
-  eyes > w9_thr1 > chaseDetail > names > rocks:ring:w9 | rocks:ring                          3 / 3 / - / -   <- differs
-  eyes > w9_thr1 > chaseDetail > tris > rocks:w9/rocks:ring:w9                               26576 / 26576 / - / -   <- differs
+  eyes > afb0220_mid > airDetail > main > rocks                                              4 / 4 / 4 / -   <- differs
+  eyes > afb0220_mid > airDetail > mats > byFam > rocks                                      [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb0220_mid > airDetail > names > rocks:ring:w2 | rocks:ring                        2 / 2 / 2 / -   <- differs
+  eyes > afb0220_mid > airDetail > names > rocks:ring:xw_rough | rocks:ring                  2 / 2 / 2 / -   <- differs
+  eyes > afb0220_mid > airDetail > tris > rocks:w2/rocks:ring:w2                             13024 / 13024 / 13024 / -   <- differs
+  eyes > afb0220_mid > airDetail > tris > rocks:xw_rough/rocks:ring:xw_rough                 16992 / 13064 / 13064 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > main > rocks                                            4 / 4 / 4 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > mats > byFam > rocks                                    [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb0220_mid > chaseDetail > names > I:trees:cell | coast_land_rocks_03 map          1 / 1 / 1 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > names > I:trees:cell | coast_rocks_05 map               1 / 1 / 1 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > names > I:trees:cell | sand_rocks_small_01 map          1 / 1 / 1 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > names > rocks:ring:w2 | rocks:ring                      2 / 2 / 2 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > names > rocks:ring:xw_rough | rocks:ring                2 / 2 / 2 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > tris > rocks:w2/rocks:ring:w2                           13024 / 13024 / 13024 / -   <- differs
+  eyes > afb0220_mid > chaseDetail > tris > rocks:xw_rough/rocks:ring:xw_rough               16992 / 13064 / 13064 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > main > rocks                                             2 / 2 / 2 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb0220_thr0 > airDetail > names > rocks:ring:w2 | rocks:ring                       2 / 2 / 2 / -   <- differs
+  eyes > afb0220_thr0 > airDetail > tris > rocks:w2/rocks:ring:w2                            7968 / 7968 / 7968 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > main > rocks                                           5 / 6 / 6 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > names > rocks:ring:w2 | rocks:ring                     3 / 3 / 3 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > names > rocks:ring:xw_rough | rocks:ring               2 / 3 / 3 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > tris > rocks:w2/rocks:ring:w2                          11416 / 11416 / 11416 / -   <- differs
+  eyes > afb0220_thr0 > chaseDetail > tris > rocks:xw_rough/rocks:ring:xw_rough              5832 / 11800 / 11800 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > main > rocks                                             7 / 5 / 5 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb0220_thr1 > airDetail > names > rocks:ring:HOME | rocks:ring                     5 / 3 / 3 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > names > rocks:ring:w2 | rocks:ring                       2 / 2 / 2 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > tris > rocks:HOME/rocks:ring:HOME                        9016 / 7944 / 7944 / -   <- differs
+  eyes > afb0220_thr1 > airDetail > tris > rocks:w2/rocks:ring:w2                            11088 / 11088 / 11088 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > main > rocks                                           4 / 4 / 4 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > names > rocks:ring:HOME | rocks:ring                   3 / 3 / 3 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > tris > rocks:HOME/rocks:ring:HOME                      10264 / 10376 / 10376 / -   <- differs
+  eyes > afb0220_thr1 > chaseDetail > tris > rocks:w2/rocks:ring:w2                          5152 / 5152 / 5152 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > main > rocks                                             2 / 2 / 2 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb1331_thr0 > airDetail > names > rocks:ring:HOME | rocks:ring                     2 / 2 / 2 / -   <- differs
+  eyes > afb1331_thr0 > airDetail > tris > rocks:HOME/rocks:ring:HOME                        5192 / 4784 / 4784 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > main > rocks                                           3 / 3 / 3 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > names > rocks:ring:HOME | rocks:ring                   3 / 3 / 3 / -   <- differs
+  eyes > afb1331_thr0 > chaseDetail > tris > rocks:HOME/rocks:ring:HOME                      8624 / 7936 / 7936 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > main > rocks                                             4 / 3 / 3 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > mats > byFam > rocks                                     [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb1331_thr1 > airDetail > names > rocks:ring:HOME | rocks:ring                     4 / 3 / 3 / -   <- differs
+  eyes > afb1331_thr1 > airDetail > tris > rocks:HOME/rocks:ring:HOME                        7752 / 7944 / 7944 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > main > rocks                                           5 / 5 / 5 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > mats > byFam > rocks                                   [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > names > rocks:ring:HOME | rocks:ring                   4 / 4 / 4 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > tris > rocks:HOME/rocks:ring:HOME                      7752 / 8000 / 8000 / -   <- differs
+  eyes > afb1331_thr1 > chaseDetail > tris > rocks:w2/rocks:ring:w2                          5152 / 5152 / 5152 / -   <- differs
+  eyes > w12_thr0 > airDetail > main > rocks                                                 1 / 1 / 1 / -   <- differs
+  eyes > w12_thr0 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w12_thr0 > airDetail > names > rocks:ring:w12 | rocks:ring                          1 / 1 / 1 / -   <- differs
+  eyes > w12_thr0 > airDetail > tris > rocks:w12/rocks:ring:w12                              6504 / 6504 / 6504 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > main > rocks                                               1 / 1 / 1 / -   <- differs
+  eyes > w12_thr0 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w12_thr0 > chaseDetail > tris > rocks:w12/rocks:ring:w12                            6504 / 6504 / 6504 / -   <- differs
+  eyes > w12_thr1 > airDetail > main > rocks                                                 1 / 1 / 1 / -   <- differs
+  eyes > w12_thr1 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w12_thr1 > airDetail > names > rocks:ring:w12 | rocks:ring                          1 / 1 / 1 / -   <- differs
+  eyes > w12_thr1 > airDetail > tris > rocks:w12/rocks:ring:w12                              6504 / 6504 / 6504 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > main > rocks                                               1 / 1 / 1 / -   <- differs
+  eyes > w12_thr1 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w12_thr1 > chaseDetail > tris > rocks:w12/rocks:ring:w12                            6504 / 6504 / 6504 / -   <- differs
+  eyes > w20_thr0 > airDetail > main > rocks                                                 2 / 2 / 2 / -   <- differs
+  eyes > w20_thr0 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w20_thr0 > airDetail > names > rocks:ring:w20 | rocks:ring                          1 / 1 / 1 / -   <- differs
+  eyes > w20_thr0 > airDetail > names > rocks:ring:w21 | rocks:ring                          1 / 1 / 1 / -   <- differs
+  eyes > w20_thr0 > airDetail > tris > rocks:w20/rocks:ring:w20                              584 / 584 / 584 / -   <- differs
+  eyes > w20_thr0 > airDetail > tris > rocks:w21/rocks:ring:w21                              8712 / 8712 / 8712 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > main > rocks                                               4 / 4 / 4 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w20_thr0 > chaseDetail > names > rocks:ring:w21 | rocks:ring                        3 / 3 / 3 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > tris > rocks:w20/rocks:ring:w20                            584 / 584 / 584 / -   <- differs
+  eyes > w20_thr0 > chaseDetail > tris > rocks:w21/rocks:ring:w21                            24040 / 24040 / 24040 / -   <- differs
+  eyes > w20_thr1 > airDetail > main > rocks                                                 2 / 2 / 2 / -   <- differs
+  eyes > w20_thr1 > airDetail > mats > byFam > rocks                                         [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w20_thr1 > airDetail > names > rocks:ring:w20 | rocks:ring                          1 / 1 / 1 / -   <- differs
+  eyes > w20_thr1 > airDetail > names > rocks:ring:w21 | rocks:ring                          1 / 1 / 1 / -   <- differs
+  eyes > w20_thr1 > airDetail > tris > rocks:w20/rocks:ring:w20                              496 / 496 / 496 / -   <- differs
+  eyes > w20_thr1 > airDetail > tris > rocks:w21/rocks:ring:w21                              9616 / 9616 / 9616 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > main > rocks                                               4 / 4 / 4 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > mats > byFam > rocks                                       [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w20_thr1 > chaseDetail > names > rocks:ring:w20 | rocks:ring                        2 / 2 / 2 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > names > rocks:ring:w21 | rocks:ring                        2 / 2 / 2 / -   <- differs
+  eyes > w20_thr1 > chaseDetail > tris > rocks:w21/rocks:ring:w21                            17776 / 17776 / 17776 / -   <- differs
+  eyes > w3_thr0 > airDetail > main > rocks                                                  3 / 3 / 3 / -   <- differs
+  eyes > w3_thr0 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w3_thr0 > airDetail > names > rocks:ring:w3 | rocks:ring                            3 / 3 / 3 / -   <- differs
+  eyes > w3_thr0 > airDetail > tris > rocks:w3/rocks:ring:w3                                 8928 / 8928 / 8928 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > main > rocks                                                3 / 3 / 3 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w3_thr0 > chaseDetail > names > rocks:ring:w3 | rocks:ring                          3 / 3 / 3 / -   <- differs
+  eyes > w3_thr0 > chaseDetail > tris > rocks:w3/rocks:ring:w3                               8928 / 8928 / 8928 / -   <- differs
+  eyes > w3_thr1 > airDetail > main > rocks                                                  2 / 2 / 2 / -   <- differs
+  eyes > w3_thr1 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w3_thr1 > airDetail > names > rocks:ring:w3 | rocks:ring                            2 / 2 / 2 / -   <- differs
+  eyes > w3_thr1 > airDetail > tris > rocks:w3/rocks:ring:w3                                 8568 / 8568 / 8568 / -   <- differs
+  eyes > w3_thr1 > chaseDetail > main > rocks                                                3 / 3 / 3 / -   <- differs
+  eyes > w3_thr1 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w3_thr1 > chaseDetail > names > rocks:ring:w3 | rocks:ring                          3 / 3 / 3 / -   <- differs
+  eyes > w3_thr1 > chaseDetail > tris > rocks:w3/rocks:ring:w3                               8928 / 8928 / 8928 / -   <- differs
+  eyes > w5_thr0 > airDetail > main > rocks                                                  2 / 2 / 2 / -   <- differs
+  eyes > w5_thr0 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w5_thr0 > airDetail > names > rocks:ring:w5 | rocks:ring                            2 / 2 / 2 / -   <- differs
+  eyes > w5_thr0 > airDetail > tris > rocks:w5/rocks:ring:w5                                 4992 / 4992 / 4992 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > main > rocks                                                2 / 2 / 2 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w5_thr0 > chaseDetail > names > rocks:ring:w5 | rocks:ring                          2 / 2 / 2 / -   <- differs
+  eyes > w5_thr0 > chaseDetail > tris > rocks:w5/rocks:ring:w5                               4992 / 4992 / 4992 / -   <- differs
+  eyes > w5_thr1 > airDetail > main > rocks                                                  1 / 1 / 1 / -   <- differs
+  eyes > w5_thr1 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w5_thr1 > airDetail > names > rocks:ring:w5 | rocks:ring                            1 / 1 / 1 / -   <- differs
+  eyes > w5_thr1 > airDetail > tris > rocks:w5/rocks:ring:w5                                 4568 / 4568 / 4568 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > main > rocks                                                2 / 2 / 2 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w5_thr1 > chaseDetail > names > rocks:ring:w5 | rocks:ring                          2 / 2 / 2 / -   <- differs
+  eyes > w5_thr1 > chaseDetail > tris > rocks:w5/rocks:ring:w5                               4992 / 4992 / 4992 / -   <- differs
+  eyes > w9_thr0 > airDetail > main > rocks                                                  2 / 2 / 2 / -   <- differs
+  eyes > w9_thr0 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w9_thr0 > airDetail > names > rocks:ring:w9 | rocks:ring                            2 / 2 / 2 / -   <- differs
+  eyes > w9_thr0 > airDetail > tris > rocks:w9/rocks:ring:w9                                 26416 / 26416 / 26416 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > main > rocks                                                3 / 3 / 3 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w9_thr0 > chaseDetail > names > rocks:ring:w9 | rocks:ring                          3 / 3 / 3 / -   <- differs
+  eyes > w9_thr0 > chaseDetail > tris > rocks:w9/rocks:ring:w9                               27320 / 27320 / 27320 / -   <- differs
+  eyes > w9_thr1 > airDetail > main > rocks                                                  3 / 3 / 3 / -   <- differs
+  eyes > w9_thr1 > airDetail > mats > byFam > rocks                                          [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w9_thr1 > airDetail > names > rocks:ring:w9 | rocks:ring                            3 / 3 / 3 / -   <- differs
+  eyes > w9_thr1 > airDetail > tris > rocks:w9/rocks:ring:w9                                 26576 / 26576 / 26576 / -   <- differs
+  eyes > w9_thr1 > chaseDetail > main > rocks                                                3 / 3 / 3 / -   <- differs
+  eyes > w9_thr1 > chaseDetail > mats > byFam > rocks                                        [1, 1] / [1, 1] / [1, 1] / -   <- differs
+  eyes > w9_thr1 > chaseDetail > names > rocks:ring:w9 | rocks:ring                          3 / 3 / 3 / -   <- differs
+  eyes > w9_thr1 > chaseDetail > tris > rocks:w9/rocks:ring:w9                               26576 / 26576 / 26576 / -   <- differs
 
 gates on After (and on Before where After is red):
   PAVEMENT       after: -                                        before: -
