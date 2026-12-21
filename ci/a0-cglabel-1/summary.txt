@@ -3,19 +3,41 @@ a0-cglabel-1 (A0 Assist, the first update candidate): on 95025b405 (claude/a0-cg
 LINE 01/3 start 19:46:50, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 19:46:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,CGBAND,GARAGEBUGS,GARAGEFIRST,GARAGETAPS,UISMOKE,ROUNDTRIP,FRAMECOST,PROGRAMS,HULLWARM,BUILT,COMMITHYGIENE
+LINE 02 exit 1, 1331 s | 12 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  AIDS             RUNNING    (line 02)
-  CGBAND           RUNNING    (line 02)
-  GARAGEBUGS       RUNNING    (line 02)
-  GARAGEFIRST      RUNNING    (line 02)
-  GARAGETAPS       RUNNING    (line 02)
-  UISMOKE          RUNNING    (line 02)
-  ROUNDTRIP        RUNNING    (line 02)
-  FRAMECOST        RUNNING    (line 02)
-  PROGRAMS         RUNNING    (line 02)
-  HULLWARM         RUNNING    (line 02)
-  BUILT            RUNNING    (line 02)
-  COMMITHYGIENE    RUNNING    (line 02)
+  AIDS             PASS       line 02: GATE AIDS: PASS
+  CGBAND           PASS       line 02: GATE CGBAND: PASS
+  GARAGEBUGS       PASS       line 02: GATE GARAGEBUGS: PASS
+  GARAGEFIRST      PASS       line 02: GATE GARAGEFIRST: PASS
+  GARAGETAPS       FAIL       line 02: GATE GARAGETAPS: FAIL
+        FAIL GARAGETAPS desktop: the garage booted and the probe ran  ([ 328.4 s] PROBE cub_2026-09-20_corrected threw timeout after 200000 ms | [ 448.5 s] FAIL cub_2026-09-20_corrected s: timeout after 120000 ms | PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","t":120.1,"fail":"timeout after 120000 ms"}],"cageRows":884,"cageSame":873,"box":[-6,-0.243,-6,6,2.512,6],"t":17.3}],"errors":[],"fails":[{"code":1,"why":"cub_2026-09-20_corrected s: timeout after 120000 ms"}],"t":{"boot":99.7,"all":570.3},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"desktop","room":"shed","preset":"laptop","soft":true,"bootSteps":12,"hardTimeout":false,"dialogs":[]})
+  UISMOKE          PASS       line 02: GATE UISMOKE: PASS
+  ROUNDTRIP        FAIL       line 02: GATE ROUNDTRIP: FAIL (5)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  FRAMECOST        FAIL       line 02: GATE FRAMECOST: FAIL (15)
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  PROGRAMS         PASS       line 02: GATE PROGRAMS: PASS
+  HULLWARM         PASS       line 02: GATE HULLWARM: PASS
+  BUILT            PASS       line 02: GATE BUILT: PASS
+  COMMITHYGIENE    PASS       line 02: GATE COMMITHYGIENE: PASS
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 9 / FAIL 3 / NO VERDICT 0
