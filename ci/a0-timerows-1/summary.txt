@@ -21,6 +21,7 @@ LINE 05/5 start 03:07:29: round 4, base 6167a7873, from flyDiy/, one gate at a t
 LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
 LINE 05 round 4 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
 LINE 05 round 4 base DMGLOOK exit 1 | GATE DMGLOOK: FAIL
+LINE 05 exit 0, 349 s | round 4 (base) done
 
 # round 1, ours 9e1e85e75
   WINCH      FAIL       GATE WINCH: FAIL
