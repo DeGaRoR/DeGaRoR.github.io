@@ -9,3 +9,6 @@ HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (/workspace/wt)
 note: a memory kill at 23:19:19 UTC during the line (ROUNDTRIP + INSTANT at --jobs=2); a gate with a killed child or no GATE line runs once more alone after the line (krerun.sh)
 note: a second memory kill at 23:22:39 UTC
 end: 2026-12-21T23:41:48Z
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (/workspace/wt)
+rerun alone ROUNDTRIP (a killed child or no GATE line in the line): memory kills during it 0; GATE ROUNDTRIP: FAIL (5)
