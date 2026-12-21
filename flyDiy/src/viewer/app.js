@@ -1268,7 +1268,17 @@
   // shed's place (studio.js) - the phone's room (PROFILE room 'studio'); on the desktop an option, OFF by default (the
   // user: "an option only if it comes for free"): the default garage pays three boolean reads and nothing else
   const STUDIO_PHONE = (() => { try { return !!(window.PROFILE && window.PROFILE.is && window.PROFILE.is('room', 'studio')); } catch (e) { return false; } })();
-  let studioOn = STUDIO_PHONE || prefGet('flydiy.garageStudio', '0') === '1', studio = null;
+  // WS-451 (the user on an Intel HD 620 laptop, 22 Dec, after ?profile=phone: "Garage was great, and on phone settings, it
+  // should always be this version"): THE PHONE PRESET'S GARAGE ON A PC - the desktop profile on the '0 Phone' preset (gfx
+  // 'laptop') stands the studio by default (the player's own choice in MENU > View, once made, wins: the pref) and holds the
+  // world until Go (gfHeld: nothing built behind the garage; Go builds it under the roll-out's screen, as the phone page does
+  // on a driver without parallel compile). Subtraction only: the island, the roll-out, hand flying and the desktop's layout
+  // stay; every other preset is as it was. ?litegarage=0 turns it off for this page (the measure's other arm)
+  const LITE_GARAGE = (() => { try {
+    if (/[?&]litegarage=0(&|$)/.test(location.search || '')) return false;
+    if (window.PROFILE && window.PROFILE.name === 'phone') return false;   // (the phone's own profile has its studio and its hold)
+    return !!(window.GFX && window.GFX.get && window.GFX.get().preset === 'laptop'); } catch (e) { return false; } })();
+  let studioOn = STUDIO_PHONE || prefGet('flydiy.garageStudio', LITE_GARAGE ? '1' : '0') === '1', studio = null;
   // G3791 (PHONE-TESTFLIGHT): THE PHONE'S TEST FLIGHT - a phone page booted with the test-flight intent (profile.js
   // PROFILE.flight: boot 'testfield'). It rolls out on the pilot's circuit as the boot lifts (bootOpts.done), the hand is
   // not offered (setManual), and every way back to the shed is the garage page again (rollInScreen -> PROFILE.flyEnd)
@@ -18441,13 +18451,15 @@
   // world stays built for every later trip. ?phbehind=1 builds behind the garage anyway (the measure's other arm);
   // ?phbehind=0 holds on any driver (GATE PHONETRIP: the node page links "in parallel" and runs garage-first only on ?boot=garagefirst).
   function gfHeld() {
+    if (typeof LITE_GARAGE !== 'undefined' && LITE_GARAGE) return 'held for Go (the Phone preset\'s garage, WS-451)';   // WS-451: nothing built behind a Phone preset's garage
     if (typeof PHONE_PAGE === 'undefined' || !PHONE_PAGE) return false;   // (GATE GARAGEFIRST's sandbox has no PHONE_PAGE)
     try { const m = /[?&]phbehind=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '0'; } catch (e) {}   // (?phbehind=0 holds on any driver: the node gate)
     try { return !(renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile')); } catch (e) { return true; }
   }
   function gfArm() {
     const G = LAB.gfS; if (G.armed) return; G.armed = true;
-    if (gfHeld()) { G.held = true; G.why = 'held for the first Test (no parallel shader compile)'; gfEvent(null, 'the world held for the first Test - this driver links on the page'); return; }
+    const hw = gfHeld();
+    if (hw) { G.held = true; G.why = typeof hw === 'string' ? hw : 'held for the first Test (no parallel shader compile)'; gfEvent(null, typeof hw === 'string' ? 'the world held for Go - the Phone preset\'s garage builds nothing behind it (WS-451)' : 'the world held for the first Test - this driver links on the page'); return; }
     try { for (const k of ['pointerdown', 'pointermove', 'wheel', 'keydown']) window.addEventListener(k, () => { G.inputAt = performance.now(); }, { capture: true, passive: true }); } catch (e) {}
     const wait = () => {
       if (G.done || G.running) return;
