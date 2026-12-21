@@ -1,12 +1,11 @@
-2026-12-21T20:58:34Z
-RUNNING: width-1-ab since 20:56:36Z (FAST TRACK, first half, line A)
-QUEUE PLACES: 1 width-1-ab (A 4ecdcd9a1 built vs B master 6167a7873: first half, 15 gates; second 15 here only if WORKER-1 has not started width-1-ab2; running) / 2 engrows-1-ab (UPDATE 3: A 23774e356 vs B master 28eb53644, probe cb394789c; emit, before/after, 40 gates each)
+2026-12-21T21:05:52Z
+RUNNING: width-1-ab since 20:56:36Z (FAST TRACK, first half)
+QUEUE PLACES: 1 width-1-ab (A 4ecdcd9a1 built vs B master 6167a7873: first half, 15 gates; second 15 here only if WORKER-1 has not started width-1-ab2; running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-(last 36 of 87; every result is on its claude/ci-results-<id> branch)
-a0-c8-2 (b5ecb2cbe): DONE 10:2xZ, no [FAR]/cabin part under ON in MOVERS; mover FAIL (2), gate FAIL (1, cessna C8)
+(last 36 of 88; every result is on its claude/ci-results-<id> branch)
 a0-c8-3 (2801b2dd6): DONE 11:2xZ, CABINFAR x2 FAIL(1) cessna C8 w1 1/0; 960 FAIL(2); counter-test bites (cabinFar 12 ON); LAWN not run
 a0-cand1-5 (b6bf9edd5): DONE 12:2xZ, 8 PASS / 0 FAIL / 1 NV (mist); DERIVED 41, 2 PASS; 8 planes -> a0-derived-3
 livery-10-ten-2 (c8bc155f9): CANCELLED by its owner before it started; nothing run or pushed.
@@ -42,3 +41,4 @@ reds-jp-1 DONE 2026-12-21T19:41Z (3ce52a883: JOINPARITY 3 FAIL; page ran, google
 a0-lights-2 DONE 2026-12-21T20:30Z (115870502 LINKFRAME FAIL: 5 shards PASS, shard 3/6 liftctl row 11b ?liftwait=0 CONTROL FAIL)
 ws395-1 CANCELLED by owner before start, 20:31Z (nothing ran, nothing pushed)
 nc3-node-base DONE 2026-12-21T20:58Z (fcc24a5eb 109 node gates: 94 PASS / 15 FAIL / 0 NO VERDICT)
+engrows-1-ab CANCELLED by owner before start, 21:05Z (superseded by engrows-2-ab on WORKER-4; nothing ran, nothing pushed)
