@@ -28,6 +28,10 @@
 //          [--label <tree>] [--q gfx=retro] [--cpu-throttle 3] [--gpux 6] [--reps 2] [--after 180] [--size 1920x1080]
 //          [--sport 8693] [--dport 9693] [--udd D:/scg] [--fresh] [--deadline <ms>] [--lut-ms] [--root <repo root>]
 // Rigs have no --help.
+// NO SHOT_MODE (A0 21 Dec): since G3742 SHOT_MODE.enter() is the photo mode and PAUSES a flight (shotSet -> photoBegin -> gmHold).
+// This rig used it to hide the UI for its stills, so between G3742 and 21 Dec every still in the world was taken on a FROZEN sim
+// (the timed windows never called it: the jumps' figures were not frozen, but read any run of that period with that in mind).
+// The UI is now hidden by hand: every element beside the game's canvas up its parent chain made invisible, then put back.
 'use strict';
 const { spawn, execSync } = require('child_process');
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -136,7 +140,7 @@ const STATE = `(() => { const w = FLIGHT_PROBE.world(), d = w && w.day, R = FLIG
   };
   // a still: the UI hidden, the label in the corner, only on a loaded page (before AND after the capture)
   const shoot = async (name, text, settleMs) => {
-    await run(`if (window.SHOT_MODE) SHOT_MODE.enter(); let d = document.getElementById('__scLbl'); if (!d) { d = document.createElement('div'); d.id = '__scLbl'; d.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483647;font:600 15px/1.3 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:4px;pointer-events:none'; document.body.appendChild(d); } d.textContent = ${JSON.stringify(text)}; return 1;`);
+    await run(`(() => { const c = FLIGHT_PROBE.renderer().domElement, keep = new Set(); for (let p = c; p; p = p.parentElement) keep.add(p); window.__scHid = window.__scHid || []; for (const p of keep) for (const el of p.children || []) if (!keep.has(el) && el.id !== '__scLbl') { window.__scHid.push([el, el.style.visibility]); el.style.visibility = 'hidden'; } })(); let d = document.getElementById('__scLbl'); if (!d) { d = document.createElement('div'); d.id = '__scLbl'; d.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483647;font:600 15px/1.3 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:4px;pointer-events:none'; document.body.appendChild(d); } d.textContent = ${JSON.stringify(text)}; return 1;`);
     await sleep(settleMs || 0);
     for (let k = 0; k < 3; k++) {
       try { await until(LOADED, 60000, 'a loaded page'); } catch (e) { res.discarded.push({ name, why: 'never loaded' }); continue; }
@@ -148,10 +152,10 @@ const STATE = `(() => { const w = FLIGHT_PROBE.world(), d = w && w.day, R = FLIG
       const ri = await run('const R = FLIGHT_PROBE.renderer(); return { calls: R.info.render.calls, tris: R.info.render.triangles };');
       res.stills.push({ name, text, state: st, info: ri }); save();
       note('still ' + name + ' ' + JSON.stringify(st));
-      await run('if (window.SHOT_MODE) SHOT_MODE.exit(); const d = document.getElementById("__scLbl"); if (d) d.remove(); return 1;');
+      await run("(() => { for (const [el, v] of window.__scHid || []) el.style.visibility = v; window.__scHid = []; })(); const d = document.getElementById('__scLbl'); if (d) d.remove(); return 1;");
       return st;
     }
-    await run('if (window.SHOT_MODE) SHOT_MODE.exit(); const d = document.getElementById("__scLbl"); if (d) d.remove(); return 1;');
+    await run("(() => { for (const [el, v] of window.__scHid || []) el.style.visibility = v; window.__scHid = []; })(); const d = document.getElementById('__scLbl'); if (d) d.remove(); return 1;");
     return null;
   };
   const tag = (where, what) => [LABEL + ' ' + sha + ' (build ' + build + ')', 'retro' === (/gfx=(\w+)/.exec(Q) || [])[1] ? 'retro' : Q, 'sandbox', where, what].join(' · ');
