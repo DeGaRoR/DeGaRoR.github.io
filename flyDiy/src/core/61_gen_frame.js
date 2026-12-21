@@ -1022,6 +1022,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G445.8: the engine's INSTALLED mass — the row's dry engine plus its
   // installation (resolveSpec's S.engInstallM: cowl, exhaust, mount, oil...)
   const engDryM = PP.engine.mass + (S.engInstallM || 0);
+  // PROPELLER n (the user, 21 Dec): an engine with its own propeller hangs ITS blades (60_gen_spec S.engProps[k]); the
+  // aeroplane's propeller on every other
+  const propMassOf = k => (S.engProps && S.engProps[k] ? S.engProps[k].mass : S.prop.mass);
   // THE MOUNT (2026-09-04): a nose engine is the firewall pair below, byte for
   // byte; every other mount needs the wing's spar nodes and is built in 2b,
   // after the wing — so the default aeroplane's node order never moves.
@@ -1093,7 +1096,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // added by hand. Each bearer there holds GEN_RULES.mountTubeG times the engine's weight at ITS length, in Euler's load
       // (30_solver dmgMember's own) and in its material's: a short tube under a light engine keeps its section, to the bit. The
       // isolators likewise. A LONE nose engine keeps the mount it had: those aeroplanes do not move)
-      const needN = EAT.length > 1 ? (R.mountTubeG || 0) * 9.81 * (engDryM + S.prop.mass) : 0, phT = GEN_MATERIALS.tubeFabric.phys, crT = GEN_CRASH.tubeFabric || {};
+      const needN = EAT.length > 1 ? (R.mountTubeG || 0) * 9.81 * (engDryM + propMassOf(0)) : 0, phT = GEN_MATERIALS.tubeFabric.phys, crT = GEN_CRASH.tubeFabric || {};
       const aYield = needN > 0 && crT.cy > 0 ? needN / crT.cy : 0;
       const tubeFor = (c, f) => {
         if (!(needN > 0)) return TUBE;
@@ -1115,8 +1118,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
                             [RBL, F[0].BL], [RBL, F[0].BR], [RBL, F[0].TL], [RBR, F[0].BR], [RBR, F[0].BL], [RBR, F[0].TR]])
         B(c, f, 'fus', false, null, true, tubeFor(c, f));
       pt(CG, engDryM);
-      pt(EL, 0.5 * S.prop.mass);
-      pt(ER, 0.5 * S.prop.mass);
+      pt(EL, 0.5 * propMassOf(0));
+      pt(ER, 0.5 * propMassOf(0));
     } else {
     BM(EL, ER);
     BM(EL, F[0].TL); BM(EL, F[0].BL); BM(EL, F[0].BR);
@@ -1145,17 +1148,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       for (const q of [EL, ER, F[0].TL, F[0].TR, F[0].BL, F[0].BR])
         if (farN(CG, q)) B(CG, q, 'fus', false, 'inner', true, { noMass: true });
       pt(CG, engDryM);
-      pt(EL, 0.5 * S.prop.mass);
-      pt(ER, 0.5 * S.prop.mass);
+      pt(EL, 0.5 * propMassOf(0));
+      pt(ER, 0.5 * propMassOf(0));
     } else {
-      pt(EL, 0.5 * (engDryM + S.prop.mass));
-      pt(ER, 0.5 * (engDryM + S.prop.mass));
+      pt(EL, 0.5 * (engDryM + propMassOf(0)));
+      pt(ER, 0.5 * (engDryM + propMassOf(0)));
     }
     }
   }
   spend((PP.price || 0) * S.engines.length);
   // PRICE-CAL: a propeller per engine (a twin billed one), and a constant-speed hub's premium + governor on each
-  spend(((S.prop.price || 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0)) * S.engines.length);
+  spend(S.engProps ? S.engines.reduce((a, e, k) => a + (S.engProps[k] ? S.engProps[k].price || 0 : S.prop.price || 0), 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0) * S.engines.length
+                    : ((S.prop.price || 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0)) * S.engines.length);
 
   // which frames straddle a given station, so a component that moves finds new
   // ones to attach to instead of dragging its old ones along
@@ -2151,7 +2155,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         BT(PL, PR);
         BT(PL, back[0]); BT(PL, back[1]); BT(PL, back[2]); BT(PL, back[3]);
         BT(PR, back[1]); BT(PR, back[0]); BT(PR, back[3]); BT(PR, back[2]);
-        hangEngine(e, [PL, PR], back, 0, engDryM, S.prop.mass);
+        hangEngine(e, [PL, PR], back, 0, engDryM, propMassOf(iE));
         engNodes.push(PL, PR); engIdx.push(iE, iE);
         if (LAYF) engCowl.push([PL, PR]);
       } else if (e.mount === 'pusher') {
@@ -2185,7 +2189,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           }
         }
         hangEngine(e, [PL, PR], [rg.TL, rg.TR, rg.BL, rg.BR], 0,
-                   engDryM, S.prop.mass);
+                   engDryM, propMassOf(iE));
         engNodes.push(PL, PR); engIdx.push(iE, iE);
         if (LAYF) engCowl.push([PL, PR]);
       } else if (e.mount === 'wingTop') {
@@ -2241,11 +2245,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           BM(n, rg['T' + o]);                            // pylon leg, roof
         }
         hangEngine(e, [WL, WR], e.pylonAt === 'roof' ? [cgRing.TL, cgRing.TR] : [wf.L.F[0], wf.R.F[0], wf.L.R[0], wf.R.R[0]], 0,
-                   engDryM, S.prop.mass);
+                   engDryM, propMassOf(iE));
         engNodes.push(WL, WR); engIdx.push(iE, iE);   // (HULL-B15: a tandem's two entries, 0 and 1; a single mount 0)
         if (LAYF) engCowl.push([WL, WR]);
       } else if (e.mount === 'fin') {
-        finEng.push({ e, iE, m: engDryM + S.prop.mass });   // (HULL-B22: below, on the fin)
+        finEng.push({ e, iE, m: engDryM + propMassOf(iE) });   // (HULL-B22: below, on the fin)
       } else if (e.mount === 'wing') {
         // THE BEARER HAS DEPTH (G179). One node on the four spar nodes of
         // its bay is a node IN THE PLANE OF ITS ANCHORS — rule 1's mechanism
@@ -2274,7 +2278,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           for (const [n, o] of [[NL, 'L'], [NR, 'R']]) {
             const anc = [rA['T' + o], rA['B' + o], rB['T' + o], rB['B' + o]].filter(q => q != null);
             for (const q of anc) BM(n, q);
-            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, S.prop.mass);
+            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)));
           }
           engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
           if (LAYF) engCowl.push([NL, NL], [NR, NR]);
@@ -2291,7 +2295,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         const feet = R.mountFoot
           ? NM(xFoot, ySp + (above ? -depth : depth), e.z, 'MNT') : null;
         // G3501: the bearer's section factor (1 = today's members)
-        const mSide = engDryM + S.prop.mass;
+        const mSide = engDryM + Math.max(propMassOf(iE), propMassOf(LAYF ? i + 1 : 1));
         // (ENGUNITS E2: an engine placed by itself - the free list - has its bearer in proportion from the reference up: a 160 kg
         // engine hung on the 59 kg one's tubes broke two of them as the aeroplane settled on its wheels. The fixed layouts
         // keep the rule they were built by)
@@ -2325,7 +2329,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           // a whole engine a side — at its CG when the row knows one, on the
           // nacelle node otherwise (the mirror's z is the node's own)
           hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], ring,
-                     P[n][2], engDryM, S.prop.mass, bearA);
+                     P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)), bearA);
         }
         engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
         if (LAYF) engCowl.push([NL, NL], [NR, NR]);

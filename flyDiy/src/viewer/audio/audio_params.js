@@ -152,9 +152,11 @@ var AUDIO_PARAMS = (function () {
       const se = ses[i] || ses[0] || null, sd = (se && se.sound) || null;
       out.cyl[i] = sd && sd.cyl > 0 ? sd.cyl : cylFallback(EN, se);
       out.twoStroke[i] = sd && sd.twoStroke != null ? (sd.twoStroke ? 1 : 0) : (fam === 'two' ? 1 : 0);
-      out.blades[i] = (sd && sd.blades > 0) ? sd.blades : (spec.prop && spec.prop.blades > 0) ? spec.prop.blades
+      // (PROPELLER n: an engine's own propeller - spec.engines[i].prop, its disc def.params.props[i] - before the aeroplane's)
+      out.blades[i] = (sd && sd.blades > 0) ? sd.blades : (se && se.prop && se.prop.blades > 0) ? se.prop.blades : (spec.prop && spec.prop.blades > 0) ? spec.prop.blades
                     : (PR.blades > 0 ? PR.blades : AP_FALLBACK.blades);
-      out.D[i] = PR.D > 0 ? PR.D : AP_FALLBACK.D;
+      const PRi = (def && def.params && def.params.props && def.params.props[i]) || PR;
+      out.D[i] = PRi.D > 0 ? PRi.D : AP_FALLBACK.D;
       out.gear[i] = EN.gear > 0 ? EN.gear : 1;
       out.family[i] = AP_FAMILY[fam] != null ? AP_FAMILY[fam] : 0;
     }

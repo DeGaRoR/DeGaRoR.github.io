@@ -706,7 +706,14 @@ function editorInit(api) {
           for (const k in w) P[PT.unitKey(i, k)] = w[k]; }), p.name + ': its shape')));
         return box;
       }
-      if (p.what === 'prop') { line('propeller', 'same as Engine 1'); note('An aeroplane flies one propeller for now: change it on Propeller 1 and every engine has it.'); return box; }
+      // PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): "identical to Propeller 1" -
+      // on, it wears that one's rows; off, its own (the propeller's rows follow, scoped to this engine)
+      if (p.what === 'prop') {
+        const pOne = 'Propeller ' + (PT.copyOf(P, i) + 1), mine = PT.propOwns(P, i);
+        line('identical to ' + pOne, sw('edPropSame', !mine, v => edit(() => { PT.propOwn(P, i, !v); }), 'identical to ' + pOne));
+        if (!mine) note('Switch it off to give this engine its own propeller: diameter, blades, material, nose cone. It flies as drawn.');
+        return box;
+      }
       // ENGINE n
       if (e.pair) line('mounting point', where(i));
       else {
@@ -947,6 +954,7 @@ function editorInit(api) {
         // (ENGUNITS E2: its tuning rows first - the user's seventh section - then the look's)
         if (p.unit && !many && !p.what) { const e = PT.engNodes(CU.P)[p.unit]; if (e && !e.pair) emitPart(PT.unitTuning(p)); }
         if (p.what === 'cowl' && !many && CU.unit === p.unit) emitPart(PT.unitPart(p));
+        if (p.what === 'prop' && !many && CU.unit === p.unit && PT.propOwns(CU.P, p.unit)) emitPart(PT.unitPropPart(p));
         continue;
       }
       // ENGUNITS E2: Engine 1 has the same sections, over its rows
@@ -2129,7 +2137,9 @@ function editorInit(api) {
   function resetPart() {
     if (!CU || !myBase) return;
     const u = CU.unit;
-    const keys = u ? PT.unitLook().filter(k => (rowsFor.get(k) || []).some(m => unitMoved(m, CU.P))).map(k => PT.unitKey(u, k))
+    // (Propeller n selected: its own rows, the propeller part's)
+    const pp = PT.partByKey[sel] && PT.partByKey[sel].what === 'prop';
+    const keys = u ? (pp ? PT.propLook() : PT.unitLook()).filter(k => (rowsFor.get(k) || []).some(m => unitMoved(m, CU.P))).map(k => PT.unitKey(u, k))
       : changedKeys(sel);
     if (!keys.length) return;
     // (a unit given its own cowl since the load has no loaded value: its rows go back to Engine 1's loaded ones)

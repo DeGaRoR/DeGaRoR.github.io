@@ -7280,6 +7280,18 @@ function clampSpec(spec) {
   // respectively — again fractions, so a bigger propeller gets a bigger nose
   sn.len = genClamp(sn.len == null ? 2.2  : sn.len, 0.6,  4.0);
   sn.dia = genClamp(sn.dia == null ? 0.17 : sn.dia, 0.08, 0.32);
+  // PROPELLER n (the user, 21 Dec): an engine's OWN propeller (the join's engines[k].prop - only what differs from the
+  // aeroplane's: D, blades, material, pitch), bounded as the aeroplane's is. Absent on every entry that shares it
+  for (const e of S.engines || []) if (e && e.prop) {
+    const q = {};
+    if (typeof e.prop === 'object') {
+      if (+e.prop.D > 0) q.D = genFieldClamp('prop.D', +e.prop.D);
+      if (e.prop.blades != null) q.blades = genClamp(Math.round(e.prop.blades) || 2, 2, 6);
+      if (GEN_PROP_MATS[e.prop.material]) q.material = e.prop.material;
+      if (e.prop.pitch === 'auto' || GEN_PROP_PITCH[e.prop.pitch]) q.pitch = e.prop.pitch;
+    }
+    if (Object.keys(q).length) e.prop = q; else delete e.prop;
+  }
   cb.noseGap = genClamp(cb.noseGap, 0.40, 1.10);
   S.gear.stiffness = genClamp(S.gear.stiffness == null ? 1 : S.gear.stiffness, 0.35, 3.0);
   S.gear.place.dx = genFieldClamp('gear.place.dx', S.gear.place.dx);
@@ -7909,6 +7921,20 @@ function resolveSpec(spec) {
     genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);
     // (ENGINELESS: a propeller of nothing - no blades, no thrust, no price; the disc's D stays the clamp's least, unread)
     if (genUnpowered(S)) { pr.powerW = 0; pr.Tstatic = 0; pr.kV2 = 0; pr.V0 = 0; pr.VPeak = 0; pr.mass = 0; pr.price = 0; pr.none = true; pr.name = 'none'; }
+  }
+  // PROPELLER n: each engine with its own propeller gets ITS synthesis - the aeroplane's propeller with that engine's
+  // disc, blades and material laid over, on the same engine and pitch (S.engProps[k]; null where it shares). No engine
+  // with its own: S.engProps is absent and nothing below reads it
+  delete S.engProps;
+  if (!genUnpowered(S) && (S.engines || []).some(e => e && e.prop)) {
+    S.engProps = S.engines.map(e => {
+      if (!e || !e.prop) return null;
+      const pr = Object.assign(genClone({ D: S.prop.D, blades: S.prop.blades, material: S.prop.material, pitch: S.prop.pitch,
+                                          chord: S.prop.chord, root: S.prop.root, spinner: S.prop.spinner }), e.prop);
+      pr.autoPitch = (pr.pitch === 'auto'); pr.powerW = S.prop.powerW;
+      genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);
+      return pr;
+    });
   }
   const propR = S.prop.D / 2;
   S.propR = propR;

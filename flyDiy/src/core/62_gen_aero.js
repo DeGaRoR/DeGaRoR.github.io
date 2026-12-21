@@ -2249,6 +2249,9 @@ function genParams(S, fr, strips) {
     // G2080: + I, the disc's polar moment (the gyroscopic couple), from the blades' own mass
     prop: { D: S.prop.D, Tstatic: S.prop.Tstatic, kV2: S.prop.kV2,
             I: S.prop.mass > 0 ? GEN_PROP_IK * S.prop.mass * (S.prop.D / 2) * (S.prop.D / 2) : 0 },
+    // PROPELLER n: an engine's own propeller (60_gen_spec S.engProps), per engine, null where it shares; absent otherwise
+    ...(S.engProps ? { props: S.engProps.map(q => q ? { D: q.D, Tstatic: q.Tstatic, kV2: q.kV2,
+                                                          I: q.mass > 0 ? GEN_PROP_IK * q.mass * (q.D / 2) * (q.D / 2) : 0 } : null) } : {}),
     // THE PANEL ARC (session 1): what the burn drains and the fuel gauge
     // reads in. A liquid aeroplane's litres come out of the drained `mFuel`
     // through its fuel's density; a pack has a capacity and a state of

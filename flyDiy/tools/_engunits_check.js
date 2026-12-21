@@ -18,6 +18,8 @@
 //   3 THE TREE: the Powerplant holds the engines and the presets, Engine n its Cowl n and Propeller n; a further engine's
 //     parts come after Engine 1's, claim no row, and go when the engine does
 //   3b THE PANEL FOLLOWS: a changed engine list redraws the selection (never under a slider in hand); a lost engine's goes to Engine 1
+//   4d PROPELLER n (21 Dec): its own rows (eu<n>_propOwn), saved, listed, switched back; the join hands what differs to the
+//     spec, the core flies each disc (params.props), and a propeller alike or not its own builds bit for bit as before
 //   4 NEVER WRITTEN: no code writes a cage's engUnits (a static scan), and no card's spec carries one
 //   6 (E2) THE FREE LIST: Add / Remove / one on each side / one behind / a kind changed, spaced clear, saved and loaded, dropped whole when a
 //     tile is picked; the core flies any mounts in any number, and every list without units as before
@@ -292,6 +294,51 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(a1.length === 12 && Math.max(...a1) < 95, '7 ...and a lone one keeps the mount it had', a1.map(Math.round).join()); }
   if (was == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = was;
   try { fs.unlinkSync(probe); } catch (e) {}
+}
+
+// ---- 4d PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): its own rows, its own physics -----
+{
+  const G = require(path.join(T, '_cage_gen.js')), LOOK = PT.unitLook(), PL = PT.propLook();
+  check(PL.includes('cw_propD') && PL.includes('cw_bladeN') && PL.includes('cw_material') && PL.includes('cw_spinR') && PL.includes('propPitch') && !PL.includes('propOn')
+        && !PL.some(k => LOOK.includes(k)), "4d a propeller's own rows: the propeller part's (disc, blades, material, pitch, cone, design point), not 'fitted', none of the cowl's");
+  const P0 = { engOn: 1, engMount: 4, cowlOn: 1, propOn: 1, cw_propD: 1.6, cw_bladeN: 2, cw_material: 0, cw_spinR: 0.1 };
+  { const P = Object.assign({}, P0); PT.propOwn(P, 1, true);
+    check(!Object.keys(P).some(k => PT.UNIT_KEY_RE.test(k)) && !PT.propOwns(P, 1), "4d an engine identical to Engine 1 has no propeller of its own (no key written)"); }
+  const P = Object.assign({}, P0); PT.unitOwn(P, 1, true); PT.propOwn(P, 1, true);
+  check(PT.propOwns(P, 1) && PL.every(k => PT.unitP(P, 1)[k] === P0[k]), '4d "its own" starts at the propeller it wears, row for row');
+  P.eu2_cw_propD = 1.9; P.eu2_cw_bladeN = 3; P.cw_propD = 1.7;
+  check(PT.unitP(P, 1).cw_propD === 1.9 && PT.unitP(P, 1).cw_bladeN === 3 && PT.unitP(P, 0).cw_propD === 1.7, "4d Propeller 2's rows move alone, and stay when Propeller 1's move");
+  const back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
+  check(PT.propOwns(back, 1) && PL.every(k => PT.unitP(back, 1)[k] === PT.unitP(P, 1)[k]), '4d saved and loaded: the same propeller');
+  const L = PT.unitsMake(JSON.parse(JSON.stringify(P)));
+  check(PT.unitsFree(L) && PT.propOwns(L, 1) && PT.unitP(L, 1).cw_propD === 1.9, '4d the list written out (an engine added or moved) keeps it');
+  const s1 = PT.refreshUnitParts(P), Q = Object.assign({}, P); PT.propOwn(Q, 1, false); const s2 = PT.refreshUnitParts(Q);
+  check(s1 !== s2 && /\+/.test(s1) && !/\+/.test(s2), "4d the tree's signature says which propellers are their own", s1 + ' / ' + s2);
+  check(!PL.some(k => Q[PT.unitKey(1, k)] !== undefined) && Q.eu2_propOwn === undefined && Q.eu2_own === 1 && PT.unitP(Q, 1).cw_propD === 1.7,
+    '4d "identical to Propeller 1" again: its rows go, its cowl stays its own, it wears Propeller 1');
+  { const R = JSON.parse(JSON.stringify(P)); PT.unitOwn(R, 1, false);
+    check(!Object.keys(R).some(k => PT.UNIT_KEY_RE.test(k)), '4d "identical to Engine 1" takes the propeller with it'); }
+  { const up = PT.unitPropPart({ key: 'prop#2', name: 'Propeller 2', unit: 1 }), rows = up.groups.flatMap(g => g[1]);
+    check(rows.length === PL.length && rows.every(k => PL.includes(k)) && up.ofUnit === 1 && !up.panel, "4d Propeller 2's part shows its own rows, scoped to it (" + rows.length + ')'); }
+  // through the game's load chain and into the flight model (the push-pull starter, as 4c)
+  const LB = require(path.join(T, '_load_build.js')), C = require(path.join(T, 'flight_core.js'));
+  const go = rows => { const j = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'test_copies', 'build_v10_engcfg_pushpull_2026-10-22.json'), 'utf8')), sp = j.spec || j;
+    sp.cage = Object.assign({}, sp.cage, { engMount: 4, cowlOn: 1 }, rows); return LB.loadBuild(j).spec; };
+  const same = go({}), alike = go({ eu2_own: 1, eu2_propOwn: 1 }), own = go({ eu2_own: 1, eu2_propOwn: 1, eu2_cw_propD: 2.0, eu2_cw_bladeN: 3, eu2_cw_material: 2, eu2_propPitch: 1 });
+  check(!same.engines.some(e => e.prop) && !alike.engines.some(e => e.prop), '4d a propeller its own but alike, or none of its own: no key on the spec', JSON.stringify(alike.engines.map(e => e.prop)));
+  check(!own.engines[0].prop && JSON.stringify(own.engines[1].prop) === '{"D":2,"blades":3,"material":"alu","pitch":"climb"}', "4d its own: the spec's Engine 2 carries what differs (its disc, blades, material and its own pitch, fine)", JSON.stringify(own.engines.map(e => e.prop)));
+  const H = d => crypto.createHash('sha1').update(JSON.stringify({ n: d.nodes.map(n => [n.p, n.m]), b: d.beams.map(b => [b.a, b.b, b.k]), p: d.params })).digest('hex');
+  { const po = go({ eu2_own: 1, eu2_propOwn: 1, eu2_propPitch: 3 }), dP = C.buildGen(JSON.parse(JSON.stringify(po))), q = (dP.params.props || [])[1];
+    check(JSON.stringify(po.engines[1].prop) === '{"pitch":"cruise"}' && q && q.D === dP.params.prop.D && q.kV2 !== dP.params.prop.kV2,
+      "4d Propeller 2 coarse on the same disc: only its pitch is its own, and its thrust law follows it", JSON.stringify(po.engines[1].prop) + ' ' + JSON.stringify(q) + ' vs ' + JSON.stringify(dP.params.prop)); }
+  const dS = C.buildGen(JSON.parse(JSON.stringify(same))), dA = C.buildGen(JSON.parse(JSON.stringify(alike))), dO = C.buildGen(JSON.parse(JSON.stringify(own)));
+  check(H(dS) === H(dA) && !dS.params.props, '4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)');
+  const pp = dO.params.props || [];
+  check(!pp[0] && pp[1] && pp[1].D === 2 && pp[1].Tstatic > dO.params.prop.Tstatic && pp[1].I > dO.params.prop.I,
+    "4d the flight model gets Engine 2's own disc: a bigger one pulls harder standing and weighs more in the hand", JSON.stringify(pp[1]) + ' vs ' + JSON.stringify(dO.params.prop));
+  const m = d => d.nodes.reduce((a, n) => a + n.m, 0), sO = C.makeSim(dO), sS = C.makeSim(dS);
+  check(m(dO) > m(dS) + 1 && sO.thrustAt(0) > sS.thrustAt(0) * 1.02, '4d its blades are weighed and its thrust is flown (static thrust, both engines: one 2.0 m disc for a 1.6 adds about 4 %)',
+    m(dO).toFixed(1) + ' kg vs ' + m(dS).toFixed(1) + ', ' + sO.thrustAt(0).toFixed(0) + ' N vs ' + sS.thrustAt(0).toFixed(0));
 }
 
 // ---- 6 (E2) the free list: engines placed one by one, flat eu<n>_* keys --------------------------------------------------

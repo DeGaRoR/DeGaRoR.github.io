@@ -1130,6 +1130,13 @@ function buildGen(specIn) {
     S._auto['prop.pitch'] = true;
     params.prop = { D: S.prop.D, Tstatic: S.prop.Tstatic, kV2: S.prop.kV2 };
   }
+  // PROPELLER n: an engine's own propeller on 'auto' picks its class for the same wing (its own pitch, whatever
+  // Propeller 1's is)
+  if (S.engProps && params.props) {
+    const VsE = Math.sqrt(2 * gClean.W / (RHO * gClean.Sw * Math.max(1e-6, gClean.CLmax)));
+    S.engProps.forEach((q, k) => { if (!q || !q.autoPitch || !params.props[k]) return;
+      genPropAuto(q, VsE); q.pitch = q.pitchAuto; Object.assign(params.props[k], { D: q.D, Tstatic: q.Tstatic, kV2: q.kV2 }); });
+  }
   // THE PROPELLER IS CUT FOR THE AEROPLANE (PHYSICS-AUDIT step 3, 2026-11-21; 60_gen_spec genPropFit): here for the
   // same reason the class is chosen here - the drag is known now (genParams' body row, the surfaces' polars, the
   // struts' blobs) and the design weight is `gClean`'s. Wheels up on a retractable (the top speed is flown clean). A
@@ -1152,6 +1159,13 @@ function buildGen(specIn) {
     } else if (genPropFit(S.prop, AP)) {
       params.prop.Tstatic = S.prop.Tstatic; params.prop.kV2 = S.prop.kV2; params.prop.V1 = S.prop.V1;
     }
+    // PROPELLER n: each own propeller cut for the same aeroplane (the fit's drag and weight are the aeroplane's; the
+    // governed or the fixed law as the engine says)
+    if (S.engProps && params.props) S.engProps.forEach((q, k) => {
+      const o = params.props[k]; if (!q || !o) return;
+      if (params.engine && params.engine.cs) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
+      else if (genPropFit(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.V1 = q.V1; }
+    });
   }
   if (params.flaps) {
     const g = genClMax(def, params.flaps.ldg ?? 1);

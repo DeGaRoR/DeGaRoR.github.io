@@ -1665,6 +1665,7 @@ const leadOf = (P, i) => { const e = engNodes(P)[i]; return e ? e.lead : i; };
 // front of it, every other engine Engine 1
 const copyOf = (P, i) => { const e = engNodes(P)[i]; return !(i > 0) || !e ? 0 : e.pair === 1 ? i - 1 : e.pair === 2 ? e.lead : 0; };
 const unitOwns = (P, i) => i > 0 && !!(P && +P[unitKey(i, 'own')] > 0);
+const propOwns = (P, i) => unitOwns(P, i) && +P[unitKey(i, 'propOwn')] > 0;
 // the engine whose rows engine i wears: itself, or the first one up its copies that has its own (0 = the aeroplane's rows)
 const anyOwn = P => { for (let i = 1; i < ENGINES_MAX; i++) if (unitOwns(P, i)) return true; return false; };
 const wears = (P, i) => { if (!(i > 0) || !anyOwn(P)) return 0; while (i > 0 && !unitOwns(P, i)) i = copyOf(P, i); return i; };
@@ -1678,8 +1679,15 @@ const unitsOnWing = P => unitsFree(P) ? engUnitsOf(P).some(u => u.src && (u.src.
                                       : [2, 3, 5, 6, 7].includes(Math.round(+(P && P.engMount) || 0));
 // AN ENGINE'S OWN P: the aeroplane's rows with its mounting point's and its own look's laid over (CAGE_CHAIN.over, so the
 // chain records the rows read and not a copy of all); P itself when it has neither. UNIT_LOOK: the rows an engine may own -
-// the cowl's part. The engine's type and its propeller are the aeroplane's: the flight model has one of each (E4 is held)
+// the cowl's part. The engine's type is the aeroplane's.
+// PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): an engine of its own look may have its
+// own PROPELLER too - 'eu<n>_propOwn' 1, and then 'eu<n>_<row>' stands for the propeller part's rows on it (PROP_LOOK:
+// the disc, the blades, the pitch, the cone and the design point; not 'propOn', fitted or not is the aeroplane's).
+// Propeller 1's pitch is a view of spec.prop.pitch (_cage_eng.js, never saved); a further propeller's own is a row of
+// its own, 'eu<n>_propPitch' (the pitch row's index), saved like the others. Without propOwn it is IDENTICAL to the propeller of the engine it copies, to the bit: every saved
+// card reads as before. The flight model flies each propeller as drawn (the join's engines[k].prop, 60_gen_spec engProps)
 const unitLook = () => cagePartParams(partByKey.cowl);
+const propLook = () => cagePartParams(partByKey.prop).filter(k => k !== 'propOn');
 function unitP(P, i, over) {
   const free = unitsFree(P) && hasUnit(P, i), own = wears(P, i);
   if (!own && !free) return P;
@@ -1693,6 +1701,7 @@ function unitP(P, i, over) {
   // row it does not carry is the one's it was a copy of)
   const chain = []; for (let k = own; k > 0; k = wears(P, copyOf(P, k))) chain.unshift(k);
   for (const k of chain) for (const row of unitLook()) { const v = P[unitKey(k, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
+  for (const k of chain) if (propOwns(P, k)) for (const row of propLook()) { const v = P[unitKey(k, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
   return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
 }
 // an engine beyond the first in a cowl of its own
@@ -1711,6 +1720,18 @@ function unitOwn(P, i, on) {
   P[unitKey(i, 'own')] = 1;
   return P;
 }
+// PROPELLER n's "identical" switch: off, it starts from the propeller drawn on it now (every row at the value it wears);
+// on again, its own rows go and it wears the propeller of the engine it copies. Only on an engine of its own look
+function propOwn(P, i, on) {
+  if (!(i > 0) || !unitOwns(P, i)) return P;
+  if (!on) { for (const row of propLook()) delete P[unitKey(i, row)]; delete P[unitKey(i, 'propOwn')]; return P; }
+  const B = unitP(P, i);
+  for (const row of propLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = B[row] == null ? null : B[row];
+  P[unitKey(i, 'propOwn')] = 1;
+  return P;
+}
+// a propeller's physics, as the join hands it on (D, blades, material): the rows it wears
+const propPhys = Q => ({ D: +Q.cw_propD, blades: Math.round(+Q.cw_bladeN), material: Math.round(+Q.cw_material), pitch: Math.round(+Q.propPitch) });
 
 // THE LIST, EDITED: read as entries, changed, written back whole (so a number is always the engine's place in the list).
 // The station of a wing engine is spaced from the disc (`env`: the wing's semispan, the disc's radius, the body's half-width,
@@ -1721,7 +1742,8 @@ function listRead(P) {
     const q = { kind: e.kind, pair: e.pair, push: e.push, place: {}, look: null };
     if (!e.pair) for (const row of UNIT_PLACE) { const v = free ? P[unitKey(i, row)] : row === 'engAim' ? null : P[row]; if (v != null) q.place[row] = v; }
     if (!e.pair && !free && e.at != null) q.place.engNacAt = e.at;
-    if (unitOwns(P, i)) { q.look = {}; for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) q.look[row] = v; } }
+    if (unitOwns(P, i)) { q.look = {}; for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) q.look[row] = v; }
+      if (propOwns(P, i)) { q.prop = {}; for (const row of propLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) q.prop[row] = v; } } }
     return q;
   });
 }
@@ -1729,11 +1751,13 @@ function listWrite(P, L) {
   for (const k of Object.keys(P)) if (UNIT_KEY_RE.test(k)) delete P[k];
   // (Engine 1's look is the aeroplane's rows: an engine that becomes the first brings its own there)
   if (L[0].look) { for (const row in L[0].look) { const v = L[0].look[row]; if (v === null) delete P[row]; else P[row] = v; } L[0].look = null; }
+  if (L[0].prop) { for (const row in L[0].prop) { const v = L[0].prop[row]; if (v === null) delete P[row]; else P[row] = v; } L[0].prop = null; }
   L.forEach((q, i) => {
     P[unitKey(i, 'kind')] = Math.max(0, UNIT_KINDS.indexOf(q.kind));
     if (q.pair) P[unitKey(i, 'pair')] = q.pair;
     else { if (q.push) P[unitKey(i, 'push')] = 1; for (const row in q.place) P[unitKey(i, row)] = q.place[row]; }
     if (q.look) { P[unitKey(i, 'own')] = 1; for (const row in q.look) P[unitKey(i, row)] = q.look[row]; }
+    if (q.look && q.prop) { P[unitKey(i, 'propOwn')] = 1; for (const row in q.prop) P[unitKey(i, row)] = q.prop[row]; }
   });
   P.engFree = 2; P.engMount = freeMount(P);
   return P;
@@ -1892,6 +1916,9 @@ function wearWrites(Q, u, kind, pod) {
 // returns the list's signature. A further engine's cowl and propeller are there once it is no longer identical to another.
 // None of them claims a row: an engine's cowl shows the cowl part's rows, the same widgets, scoped to it (_cage_ui.js setUnit)
 const unitPart = p => Object.assign({}, partByKey.cowl, { key: p.key, name: p.name, ofUnit: p.unit, panel: null });
+// PROPELLER n's rows: the propeller part's, scoped to its engine (_cage_ui.js rowKey), less 'fitted'
+const unitPropPart = p => Object.assign({}, partByKey.prop, { key: p.key, name: p.name, ofUnit: p.unit, panel: null, gate: null,
+  groups: partByKey.prop.groups.map(g => [g[0], g[1].filter(k => k !== 'propOn')].concat(g.slice(2))).filter(g => g[1].length) });
 const UNIT_TUNING = ['engNacAt', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair',
                      'engPylonTube', 'engSparMount', 'engFinAt', 'engFinFwd', 'engBlockZ', 'engBlockY', 'engY', 'engTilt'];
 const unitTuning = p => ({ key: p.key, name: p.name, parent: 'power', layer: 'eng', ofUnit: p.unit || 0, groups: [['position', UNIT_TUNING]] });
@@ -1899,7 +1926,7 @@ const unitPartKey = (i, what) => i > 0 ? (what || 'engine') + '#' + (i + 1) : wh
 let unitSig = '';
 function refreshUnitParts(P) {
   const N = P && +P.engOn ? engNodes(P) : [];
-  const sig = N.map((e, i) => e.kind + e.pair + (e.push ? 'p' : '') + (unitOwns(P, i) ? '*' : '')).join('|');
+  const sig = N.map((e, i) => e.kind + e.pair + (e.push ? 'p' : '') + (unitOwns(P, i) ? '*' : '') + (propOwns(P, i) ? '+' : '')).join('|');
   if (sig === unitSig) return sig;
   unitSig = sig;
   CAGE_PARTS.rev = (CAGE_PARTS.rev || 0) + 1;                               // (editor.js partsShown remembers by it)
@@ -1923,7 +1950,7 @@ const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
               engUnitsOf, unitEngines, engineCount, engNodes, leadOf, copyOf, wears, ENGINES_MAX, ENG_KIND_NAMES, refreshUnitParts,
-              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, UNIT_KEY_RE, unitPartKey,
+              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, ownCowl, propLook, propOwns, propOwn, propPhys, unitPropPart, UNIT_KEY_RE, unitPartKey,
               WEAR_KINDS, wearKind, wearWrites, unitOffBody,
               UNIT_KINDS, UNIT_PLACE, UNIT_PLACE_SET, unitsFree, kindMirror, kindStacks, kindWhyNot, freeMount, unitsOnWing,
               unitsMake, unitRowsP, unitsClear, unitsReconcile, nextStation, nextUnitKind, unitAdd, unitRemove, unitSet, unitTuning };

@@ -1105,6 +1105,26 @@ function cageJoinSpec(P, M, T) {
   if (M.systems !== undefined) spec.systems = M.systems;
   // WEIGHT STUDY: the instrument pod (the cage's instPod) - no dash, the dials on a pod (GEN_INSTR_POD)
   if (+P.instPod) spec.systems = Object.assign({}, spec.systems || {}, { mount: 'pod' });
+  // PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): an engine with its own propeller
+  // (_cage_parts.js propOwns, on it or up the engines it copies) flies it - engines[k].prop carries what differs from the
+  // aeroplane's (D, blades, material: the rows the thrust model reads, as spec.prop above; and the pitch - Propeller 1's is
+  // the pitch row, a view of spec.prop.pitch, a further one's its own eu<n>_propPitch). The entries stand in the
+  // engines' order (engNodes). No engine with its own propeller: no key, every spec as it was
+  { const PTJ = typeof window !== 'undefined' && window.CAGE_PARTS;
+    if (PTJ && PTJ.propOwns && Array.isArray(spec.engines) && spec.engines.length > 1 && !spec.engines[0].none) {
+      const mats = q => CAGE_JOIN_PROP_MATS[Math.round(q.cw_material)], PK = window.CAGE_PROP_PITCH && window.CAGE_PROP_PITCH.KEYS;
+      const phys = q => Object.assign({}, +q.cw_propD > 0 ? { D: +q.cw_propD } : {}, Math.round(q.cw_bladeN) >= 2 ? { blades: Math.round(q.cw_bladeN) } : {},
+                                      mats(q) ? { material: mats(q) } : {},
+                                      PK && PK[Math.round(+q.propPitch)] ? { pitch: PK[Math.round(+q.propPitch)] } : {});
+      const base = phys(P), n = Math.min(spec.engines.length, PTJ.engineCount(P));
+      for (let k = 1; k < n; k++) {
+        let own = 0; for (let w = PTJ.wears(P, k); w > 0; w = PTJ.wears(P, PTJ.copyOf(P, w))) if (PTJ.propOwns(P, w)) { own = w; break; }
+        if (!own) continue;
+        const q = phys(PTJ.unitP(P, k)), d = {};
+        for (const key in q) if (q[key] !== base[key]) d[key] = q[key];
+        if (Object.keys(d).length) spec.engines[k] = Object.assign({}, spec.engines[k], { prop: d });
+      }
+    } }
   return spec;
 }
 

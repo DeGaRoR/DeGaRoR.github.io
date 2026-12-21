@@ -1780,7 +1780,7 @@ function engPlace(ctx, prev) {
   // runs behind it. Group k > 0 names its spinner/prop with a '#k' suffix so
   // the join can spin each one about its own hub.
   const unitOut = [], unitG = [];
-  const spinGeo = (() => {
+  const mkSpinGeo = () => {
     const d2 = Math.max(0.35, Math.min(2, CW.P.detail || 1));
     const NS = Math.max(10, Math.round(16 * d2));
     const SA = Math.max(20, Math.round(40 * d2));
@@ -1852,7 +1852,8 @@ function engPlace(ctx, prev) {
     geo.setIndex(idx);
     geo.computeVertexNormals();
     return geo;
-  })();
+  };
+  const spinGeo = mkSpinGeo();
   const propInfo = P.propOn ? CW.propGeometry() : null;
   const ex = Math.max(0, P.explodeD || 0) * FS;
   // WING-BARE: a nacelle on the wing itself (not a pod housing the engine, not a pylon) - drawn without the bench mount
@@ -1873,7 +1874,28 @@ function engPlace(ctx, prev) {
     for (const p of f.spar) mountMember('leg', [o[0], o[1], f.z], p);
     return m;
   };
+  // PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): an engine with its own propeller
+  // (_cage_parts.js propOwns, on it or up the engines it copies) draws ITS cone and blades - the cowl tool's rows set from
+  // its own for that unit, the cone and the blade built again, then the aeroplane's put back. Every other unit shares
+  // the one built above, as before
+  const PTP = window.CAGE_PARTS;
+  const propOf = u => {
+    const i = (u && u.look) || 0;
+    if (!i || !PTP || !PTP.propOwns) return 0;
+    for (let q = PTP.wears(P, i); q > 0; q = PTP.wears(P, PTP.copyOf(P, q))) if (PTP.propOwns(P, q)) return q;
+    return 0;
+  };
   units.forEach((u, k) => {
+    let uSpin = spinGeo, uProp = propInfo, propBack = null;
+    { const q = propOf(u);
+      if (q) {
+        const Q = PTP.unitP(P, u.look), was = {}, pc = PCUR;
+        for (const k2 of SPINPROP_KEYS) { was[k2] = CW.P[k2]; if (Q['cw_' + k2] !== undefined && CW.P[k2] !== undefined) CW.P[k2] = Q['cw_' + k2]; }
+        PCUR = Q;
+        uSpin = mkSpinGeo(); uProp = P.propOn ? CW.propGeometry() : null;
+        propBack = () => { for (const k2 of SPINPROP_KEYS) CW.P[k2] = was[k2]; PCUR = pc; };
+      } }
+    try {
     const f = u.face, sfx = k ? '#' + k : '';
     const ug = new THREE.Group();
     // G179.2: NAMED at the source, so the join makes the whole unit ONE
@@ -1908,7 +1930,7 @@ function engPlace(ctx, prev) {
     const engMesh = meshFrom(MU);
     ug.add(engMesh);
     const ng = new THREE.Group();
-    if (P.spinOn == null || +P.spinOn) ng.add(new THREE.Mesh(spinGeo, propMat('spinner')));   // CAR-1: the cone may be off
+    if (P.spinOn == null || +P.spinOn) ng.add(new THREE.Mesh(uSpin, propMat('spinner')));   // CAR-1: the cone may be off
     ng.position.set(0, k ? 0 : SDY, nOff);   // cone base -> flange + dial (SPIT-SHAFT: on the raised shaft)
     // G55: NAMED for the join's snapshot (G47.2's prescription) — the parts
     // that turn with the propeller carry their identity at the source
@@ -1924,9 +1946,9 @@ function engPlace(ctx, prev) {
       const pm = propMat();
       for (let b0 = 0; b0 < Math.round(CW.P.bladeN); b0++) {
         const b = new THREE.Group();
-        b.add(new THREE.Mesh(propInfo.geom, pm));
-        b.add(new THREE.Mesh(propInfo.root, pm));
-        b.add(new THREE.Mesh(propInfo.tip, pm));
+        b.add(new THREE.Mesh(uProp.geom, pm));
+        b.add(new THREE.Mesh(uProp.root, pm));
+        b.add(new THREE.Mesh(uProp.tip, pm));
         b.rotation.z = b0 / Math.round(CW.P.bladeN) * Math.PI * 2;
         pg.add(b);
       }
@@ -2045,6 +2067,7 @@ function engPlace(ctx, prev) {
                    at: [ug.position.x, ug.position.y, ug.position.z],
                    prop: pg ? { hub: propHub, R: 0.5 * Math.max(0.2, +CW.P.propD || 1.5), group: pg } : null,
                    propFit: null });
+    } finally { if (propBack) propBack(); }
   });
   scene.add(group);
   const exhaustAt = unitOut[0].exhaustAt;
