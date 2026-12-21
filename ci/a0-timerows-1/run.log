@@ -32,3 +32,4 @@ round 4 (base): HEAD 6167a787396a760ac732577eb109f9374f5ebe45 = the ref 6167a787
 LINE 05/5 start 03:07:29: round 4, base 6167a7873, from flyDiy/, one gate at a time --jobs=1
 LINE 05 round 4 base WINCH exit 0 | GATE WINCH: PASS
 LINE 05 round 4 base BENCHTIME exit 0 | GATE BENCHTIME: PASS
+LINE 05 round 4 base DMGLOOK exit 1 | GATE DMGLOOK: FAIL
