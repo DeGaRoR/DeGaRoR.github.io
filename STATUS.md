@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T05:10:38Z
-RUNNING: pilot-snap-1 since 05:10Z (setup; light lane closed)
+2026-12-21T05:11:00Z
+RUNNING: pilot-snap-1 since 05:11Z (line 1 of 2 since 05:11Z; light lane closed)
 QUEUE PLACES: 1 pilot-snap-1 (* A0 Assist, for REDS, the missing-pilot fix, "A0's priority for the first update": 27 gates on 9ee53b3aa, built; ARCH NOT RUN: not a gate id; then the red gates on the base fcc24a5eb; next after the running afb0220-2, ahead of everything queued. To put it in at afb0220-2's next step boundary instead, A0 Integration or A0 Assist can say NOW) / 2 cut2-realband-1 (* A0 Assist: REALBAND alone on 9c8faf553, built; asked "after a0-cand3-4": placed by the order a0- / pl- / arrival, after the pl- jobs and afb0220-2, which came earlier; A0 Integration can reorder; after pilot-snap-1) / 3 points36-3 (* World, "after your current places, no hurry": branch 242bf105d [build] 10 gates --jobs=1, master 6167a7873 [build] 5 gates, then FRAMECOST with PAVMEM_Q=pav36=1; ahead of the hunt only because the hunt asked to be lowest) / 4 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
