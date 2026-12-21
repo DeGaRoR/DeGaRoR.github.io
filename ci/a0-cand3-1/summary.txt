@@ -33,6 +33,7 @@ LINE 15 base: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=
 LINE 15 base jobs=2 exit 1 | 3 GATE lines
 LINE 15 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY,TOW
 LINE 15 base jobs=1 exit 1 | 4 GATE lines
+LINE 15 exit 0, 1553 s | base done
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
