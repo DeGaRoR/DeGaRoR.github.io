@@ -1,9 +1,13 @@
-a0-cand5-1 (A0 Assist, the first update candidate): on 1f6d12a7f (claude/a0-cand5, built as committed, no build), the 11 gates of your cmd, --jobs=2; in progress. L02.log the run; B03.log the red gates with no log on cand4 or cand3, once on a12b14851.
+DONE a0-cand5-1: PASS 9 / FAIL 2 / NO VERDICT 0
 
+a0-cand5-1 (A0 Assist, the first-update candidate): on 1f6d12a7f (claude/a0-cand5, HEADCHECK in meta.txt; built as committed, no build). From flyDiy/: line 01 the uncommitted 3 h copy run_gates_long.js (never committed); line 02 your cmd as sent: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<your 11>. A gate with no GATE line or a killed page ran once more alone (L02_<GATE>_alone.log). Line 03: a red gate with no log on cand4 a12b14851 (claude/ci-results-a0-cand4-1 and -cand4-2) or on cand3 fcc24a5eb (claude/ci-results-a0-cand3-*, own-ref logs only) ran once on a12b14851 (B03.log, its HEAD checked, built as committed, no build). Every red row compared word for word below.
+HEADCHECK git rev-parse HEAD = 1f6d12a7f64c52723fcdd42c423eaddfe0884775 = the job's ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775
 LINE 01/3 start 11:20:45, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 01 exit 0, 0 s | 0 GATE lines
 LINE 02/3 start 11:20:48, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMECOST,ROUNDTRIP,PROGRAMS,GFX,GFXLOOK,ATMO,FMIST,SHADOWSKY,CLOUD,CLOUDGHOST,ASSETS
 LINE 02 exit 1, 1675 s | 11 GATE lines
+LINE 03/3 start 11:48:46: a red gate with no log on cand4 a12b14851 or cand3 fcc24a5eb runs once on a12b14851
+LINE 03 exit 0, 2 s | none needed: every red gate has a log on cand4 or cand3
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   FRAMECOST        FAIL       line 02: GATE FRAMECOST: FAIL (17)
@@ -40,4 +44,23 @@ LINE 02 exit 1, 1675 s | 11 GATE lines
   CLOUDGHOST       PASS       line 02: GATE CLOUDGHOST: PASS
   ASSETS           PASS       line 02: GATE ASSETS: PASS
 
-SO FAR: PASS 9 / FAIL 2 / NO VERDICT 0
+DONE a0-cand5-1: PASS 9 / FAIL 2 / NO VERDICT 0
+
+# every red gate of a0-cand5-1 against the same gate on cand4 a12b14851 (claude/ci-results-a0-cand4-1, -cand4-2, and B03.log here) and on cand3 fcc24a5eb (claude/ci-results-a0-cand3-*, their own-ref logs; base logs on 9e1e85e75 left out; and cand4-1 base/)
+  FRAMECOST: ours FAIL, 17 FAIL rows
+    fcc24a5eb log claude/ci-results-a0-cand3-2 ci/a0-cand3-2/L10.log fc3662786: GATE FRAMECOST: FAIL (15)
+    fcc24a5eb log claude/ci-results-a0-cand4-1 ci/a0-cand4-1/base/cand3-2_L10.log 8a7968a39: GATE FRAMECOST: FAIL (15)
+    a12b14851 log claude/ci-results-a0-cand4-1 ci/a0-cand4-1/run.log 8a7968a39: GATE FRAMECOST: FAIL (17)
+    on a12b14851: 17 of 17 ours word for word the same, 0 not
+    on fcc24a5eb: 15 of 17 ours word for word the same, 2 not
+      NOT word for word on fcc24a5eb: FAIL cessna stand/cb.onBeforeRender rose 4 -> 11 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      NOT word for word on fcc24a5eb: FAIL cessna taxi/cb.onBeforeRender rose 4 -> 11 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  ROUNDTRIP: ours FAIL, 5 FAIL rows
+    fcc24a5eb log claude/ci-results-a0-cand3-3 ci/a0-cand3-3/L13.log 252dcfbd9: GATE ROUNDTRIP: FAIL (5)
+    fcc24a5eb log claude/ci-results-a0-cand4-1 ci/a0-cand4-1/base/run_base.log 8a7968a39: GATE ROUNDTRIP: FAIL (5)
+    a12b14851 log claude/ci-results-a0-cand4-1 ci/a0-cand4-1/run.log 8a7968a39: GATE ROUNDTRIP: FAIL (5)
+    on a12b14851: 5 of 5 ours word for word the same, 0 not
+    on fcc24a5eb: 5 of 5 ours word for word the same, 0 not
+
+# red rows word for word on NEITHER cand4 nor cand3 (0)
+  none
