@@ -1,0 +1,7 @@
+job: sharkmouth-1 (* Livery; a short light job, the shark mouth)
+line A: 58f27f9d658d5b5ed44f84cf3073b98e5085ce10 (claude/sharkmouth-wip) in /workspace/wt: node flyDiy/tools/build.js first (built files not committed)
+line B: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (the base, called master in the job; it is claude/a0-cand7's tip) in /workspace/wtfix: built files as committed, no build
+cmd (from the repo root, each capped at 4 h outside): node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE
+start: 2026-12-21T20:57:13Z
+HEAD 58f27f9d658d5b5ed44f84cf3073b98e5085ce10, checked (/workspace/wt)
+build A: ===== EXIT 0 2026-12-21T20:57:16Z
