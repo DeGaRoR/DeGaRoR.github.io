@@ -1,0 +1,18 @@
+################ r0_base_prep ################
+start 2026-12-21T14:38:41Z
+cmd: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; git status --short | head
+end 2026-12-21T14:38:42Z rc=0
+
+6167a787396a760ac732577eb109f9374f5ebe45
+run_gates_long exit 0
+?? tools/run_gates_long.js
+
+################ r0_ours_prep ################
+start 2026-12-21T14:38:41Z
+cmd: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; git status --short | head
+end 2026-12-21T14:38:41Z rc=0
+
+61b171d2da6fe6300c601ea231a2d03b5003f9b1
+run_gates_long exit 0
+?? tools/run_gates_long.js
+
