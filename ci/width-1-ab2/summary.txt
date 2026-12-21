@@ -1,0 +1,9 @@
+DONE width-1-ab2: A  | B 
+
+width-1-ab2 (Livery, the second half of width-1-ab; FAST TRACK by the user ruling via A0, run next after cars-w2-1). First a check that no W5 result (claude/ci-results-width-1-ab*) holds a summary naming these 15 gates. LINE A: the job worktree at 4ecdcd9a1 (claude/width-wip, HEADCHECK in meta.txt), built with node flyDiy/tools/build.js (not committed), then from the repo root node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<your 15> (A.log whole; --verbose added so every FAIL line prints). LINE B: master 6167a7873 in its own detached worktree, HEAD checked, its built files as committed (no build), the same command from its root (B.log whole), worktree removed. Below: each gate's verdict on A and B, every FAIL line word for word marked on both / only on A / only on B, then each run_gates table whole.
+HEADCHECK git rev-parse HEAD = 4ecdcd9a175eafe5677e700c36f79008d2cac132 = the job's ref 4ecdcd9a175eafe5677e700c36f79008d2cac132
+=== build exit=0
+LINE 01 exit 0, 0 s | SKIPPED: W5 has run these 15 gates: SKIP claude/ci-results-width-1-ab 0eb004c3e ci/width-1-ab/summary.txt
+LINE 02 exit 0, 0 s | SKIPPED (see SKIP.txt)
+
+SKIPPED: SKIP claude/ci-results-width-1-ab 0eb004c3e ci/width-1-ab/summary.txt
