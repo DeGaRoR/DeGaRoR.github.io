@@ -20,6 +20,7 @@ LINE 09/15 start 03:34:49, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 09 exit 1, 660 s | 5 GATE lines
 LINE 10/15 start 03:45:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,GLLOSS,LAZY
 LINE 10 exit 1, 101 s | 3 GATE lines
+LINE 11/15 start 03:47:36, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOAD,CONTACT
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -73,8 +74,8 @@ LINE 10 exit 1, 101 s | 3 GATE lines
   GLLOSS           PASS       line 10: GATE GLLOSS: PASS
   LAZY             FAIL       line 10: GATE LAZY: FAIL (1)
         FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
-  LOAD             NOT RUN YET (line 11)
-  CONTACT          NOT RUN YET (line 11)
+  LOAD             RUNNING    (line 11)
+  CONTACT          RUNNING    (line 11)
   NOCONES          NOT RUN YET (line 12)
   CLOUD            NOT RUN YET (line 13)
   TOW              NOT RUN YET (line 14)
