@@ -1,3 +1,4 @@
+rg-grass130-1 DONE 2026-12-21T06:18Z: 7c115e1e2 5 PASS / 4 FAIL (COVER 1, COVERGROW 2, COVERBLOCKS 1, FRAMECOST 16) / 0 NO VERDICT; base 088dd1e3b: COVER PASS, COVERGROW FAIL (2), COVERBLOCKS FAIL (1), FRAMECOST FAIL (16)
 job rg-grass130-1 @ 7c115e1e2d166d229a1c031fcbe1b1de477c6e1b — PARTIAL: 16 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
