@@ -677,6 +677,7 @@ const GATES = [
   // build, the end state one refined mesh a strip, unmerged. Two page processes one after the other
   { id: 'STRIPWORKER', file: '_stripworker_check.js', tier: 'core', wall: 480 },
   { id: 'ROADLOD', file: '_roadlod_check.js', tier: 'core' },   // ROAD-FAR-LOD (13 Dec): the merged road's index composed far/near under the far-strip law's three steps (full / coarse 450 m / auto 450 m x the view's factor); node only
+  { id: 'SMALLFAR', file: '_smallfar_check.js', tier: 'core' },   // SMALL-FAR (20 Dec): a guard rail, a house's trim, a yard's prop too small to be seen is not drawn (its layer, never visible); node only
   { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
   // byte for byte, every chunk read from the worker; the other families untouched. Two page processes one after the other
@@ -791,6 +792,9 @@ const GATES = [
   // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
   // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 64
   { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
+  // TEN LAYERS (LIVERY-10, 16 Dec): 22 slots of three vec4, where layers 6-10 are drawn (a page the aeroplane leaves unused, cut
+  // in four when they run out) over every combination, nothing dropped, the packing, a page changing hands; eleven mutants
+  { id: 'LIVERY10', file: '_livery10_check.js', tier: 'core', wall: 30 },
   // THE WEATHERING (G345): the module's GLSL rules, its tables, its load order
   { id: 'WEATHER', file: '_weather_check.js', tier: 'core' },
   // THE SURFACE FIELD (G66): the coordinate AEROSKIN tiles and structures on
@@ -1243,6 +1247,9 @@ const GATES = [
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
   // cooked raster loads under the flag and reads the lazy raster to 0.05 mm, a stale cell is refused (~3 min)
   { id: 'PREMCOOK', file: '_premcook_check.js', tier: 'core', wall: 200 },
+  // A REFUSED FILE COSTS THAT FILE (WS-402): the page's island loader and both workers over a scripted server (503, a cut body, 404, every
+  // cell refused), and the ground with one cooked cell missing against the full cook and the ground without one (~2 min, reads the BUILT page)
+  { id: 'COOKRETRY', file: '_cookretry_check.js', tier: 'core', wall: 200 },
   // THE TOWN ON TEXTURE ARRAYS (G574): house_tarr.js's shader edits on r186's own program after the house
   // generator's real hooks, the classify by hook identity, the merge (world, the sag baked, one slot a finish), the
   // host's wiring (~2 s)
