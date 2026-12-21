@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 04:47Z
+# WORKER-2 status, 2026-12-21 05:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **pole-far-2**, started 05:26Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -536,6 +537,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:11 reds-ws189-2 DONE: PASS 13 / FAIL 10 / NO VERDICT 0 on 67af09084 (reds-ws189-1's void run replaced). 04:12 a0-cand4-1 RUNNING (HEAD a12b14851 checked); its base logs were first copied from the wrong fetch, put right by hand at 04:13 (meta).
 - pl-fly-smoke1: fac2e4898 reached origin 04:36 (full fac2e48987728be907470210d6ba3b4e4bb40864); fly_pair.js read (66 lines, page_rig page, writes fly_<side>.json only); still last in the queue.
 - 04:47 a0-cand4-1 DONE (8a7968a39): PASS 10 / FAIL 2 / NO VERDICT 0 on a12b14851. Not word for word on fcc24a5eb: FRAMECOST 2 rows (cessna stand and taxi cb.onBeforeRender rose 4 -> 11); its other 15 rows and all 5 ROUNDTRIP rows are on the base. Next: afb-stones-1, pole-far-2, pl-closeup-1, pl-fly-smoke1.
+- 05:26 afb-stones-1 DONE (f242dc17c): 4 census runs exit 0 (before/after pairs identical run to run; 20 rock rows differ before vs after); After gates PASS but COMMITHYGIENE, which fails the same row on Before (commit 94d5db388's built files). Next: pole-far-2 (01a88abc8 vs 9e1e85e75), pl-closeup-1, pl-fly-smoke1 (ref found, script read).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -545,6 +547,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| afb-stones-1 | 05:26 | end | DONE afb-stones-1  red on After: COMMITHYGIENE; afb-stones-1: before dce45b6dcc51fbacb615f23d5e578281468bee8b, after eb3025a5bda14f928dd817a92a31b184d14194b2 (both built, no build); census alone, order before, after, after, before; verdicts from GATE lines only; census_b1: exit 0 in 540 s, HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b; census_a1: exit 0 in 530 s, HEAD eb3025a5bda14f928dd817a92a31b184d14194b2; census_a2: exit 0 in 513 s, HEAD eb3025a5bda14f928dd817a92a31b184d14194b2; census_b2: exit 0 in 524 s, HEAD dce45b6dcc51fbacb615f23d5e578281468bee8b; runs, in the order run: before 1 (ok) |
 | a0-cand4-1 | 04:47 | end | DONE a0-cand4-1  PASS 10 / FAIL 2 / NO VERDICT 0; a0-cand4-1 (A0 Assist, first update candidate): ref a12b14851740ec0fc1ce298be76e1dea208b65ff (claude/a0-cand4, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=12 gates, from flyDiy/; verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; FRAMECOST          FAIL (17); ROUNDTRIP          FAIL (5); PROGRAMS           PASS; GFX                PASS; GFXLOOK            PASS; GLLOSS            |
 | reds-ws189-2 | 04:11 | end | DONE reds-ws189-2  PASS 13 / FAIL 10 / NO VERDICT 0; reds-ws189-2 (A0 REDS, sent by A0 Assist): ref 67af0908416e66860229f0e143597a3d350435a5 (WS-189 on 94d5db388; line 1 builds, the build stays uncommitted); list ws189_list.txt (the four lines of the order), every line from flyDiy/ in order; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown); line 01 (node tools/build.js): ===== EXIT 0 2026-12-21T02:28:06Z; line 02 (node -e "const f=require('fs');const a=f.readFileSync('too |
 | a0-cand3-2 | 02:18 | end | DONE a0-cand3-2  PASS 36 / FAIL 5 / NO VERDICT 0; a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box; tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate |
