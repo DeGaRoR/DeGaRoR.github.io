@@ -88,12 +88,19 @@ KNIFE PASS
 LAWN PASS
 LEAVES FAIL (GATE LEAVES: FAIL (1))
     FAIL 5 the cards that move are the named ones - unnamed: builds/player/dc3_v3_2026-12-21.json
-LINEUP PENDING (not run yet)
-LIVERY PENDING (not run yet)
-LIVERYSET PENDING (not run yet)
-LIVERYSTICKERS PENDING (not run yet)
-LIVERYTEXT PENDING (not run yet)
-LOAD PENDING (not run yet)
+LINEUP FAIL (GATE LINEUP: FAIL (6))
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+LIVERY PASS
+LIVERYSET PASS
+LIVERYSTICKERS FAIL (GATE LIVERYSTICKERS: FAIL (1 of 153))
+    FAIL builds/player/blue_plane_2026-12-20.json: {"vn":["vn1On","vn1Mk","vn1Col","vn1L","vn1C","vn1H","vn1Rot","vn1Mode","vn1Mir"],"stickers":1,"slots":7,"dropped":0,"p15":1}
+LIVERYTEXT PASS
+LOAD PASS
 MEDIA PENDING (not run yet)
 MICRO PENDING (not run yet)
 MISSIONFEAS PENDING (not run yet)
