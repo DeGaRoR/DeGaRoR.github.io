@@ -1,6 +1,6 @@
-2026-12-21T13:35:46Z
-RUNNING: ws405-3 since 13:35Z
-QUEUE PLACES: 1 ws405-3 (93f6b3262, CLOUD CLOUDSOFT CLOUDGHOST ASSETS, j1; running)
+2026-12-21T14:19:23Z
+RUNNING: none (idle, ready for jobs)
+QUEUE PLACES: empty
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 78; every result is on its claude/ci-results-<id> branch)
-rg-veg-5 (913f9f24d): DONE 03:36Z, COVER FAIL (1, 21d); replaced by rg-veg-6
+(last 36 of 79; every result is on its claude/ci-results-<id> branch)
 rg-veg-6 (9ed90ba30): DONE 03:5xZ, 5 PASS, COVER FAIL (1), FRAMECOST FAIL (16, all on master)
 rg-veg-7 (73220248f): DONE 04:1xZ, COVER PASS, COMMITHYGIENE PASS
 a0-low-1 (f6c44ea2a): DONE 04:2xZ, lines 1-4 only (5-7 left out for a0-whole-1): 13 PASS, 4 FAIL (GFX, COVER, ASSETS known, FRAMECOST 16+2 known)
@@ -53,3 +52,4 @@ rg-treewalk-2 DONE 2026-12-21T07:21Z c8efa81c1 (b280efcf1: 11 PASS / 2 FAIL SCEN
 rg-treerows-1 DONE 2026-12-21T08:26Z 09bab1ea0 (ea1845e3d: 9 PASS / 1 FAIL FRAMECOST 19; base b280efcf1 FRAMECOST 15; 4 rows branch only: stand/world grHeight+terrainH)
 rg-treerows-probe DONE 2026-12-21T11:28Z c42c9cb97 (stand: A fill BUSY, B QUIET; grHeight A 1435.5 / B none; no SETTLE, not set)
 a0-cand5-4 DONE 2026-12-21T12:04Z 6a4ad4518 (1f6d12a7f: 4 PASS / 2 FAIL ROLLANIM 1, INSTANT 4; nothing skipped)
+ws405-3 DONE 2026-12-21T14:18Z (93f6b3262: 4 PASS; CLOUDSOFT page ran)
