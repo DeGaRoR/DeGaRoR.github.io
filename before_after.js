@@ -12,14 +12,16 @@ const { D } = BJ.loadPanel();
 
 // THE CHANGES (each figure's source is in D:/Dev/_tmp/engrows/suspect_rows.md)
 const CHANGES = {
-  verner7u_wood:  { engine: { name: 'Verner Scarlett 7U', mass: 88, powerW: 91000, rpm: 2300 }, resynth: true },
-  rotec3600_std:  { engine: { mass: 125, gear: 1.5 }, resynth: false },
+  verner7u_wood:  { engine: { name: 'Verner Scarlett 7U', mass: 83, powerW: 91000, rpm: 2300 }, resynth: true },
+  rotec3600_std:  { engine: { mass: 120, gear: 1.5 }, resynth: false },
   emrax228_3blade:{ engine: { name: 'EMRAX 228 / 48 kW', mass: 17.9, powerW: 48000 }, resynth: true },
   emrax268_carbon:{ engine: { name: 'EMRAX 268 / 64 kW', mass: 26.4, powerW: 64000 }, resynth: true },
-  o540_hartzell:  { engine: { mass: 182 }, resynth: false },
-  io720_hartzell3:{ engine: { mass: 273 }, resynth: false },
-  io550_hartzell3:{ engine: { mass: 208.2 }, resynth: false },
-  o200_eprops:    { engine: { mass: 98.0 }, resynth: false },
+  o540_hartzell:  { engine: { mass: 168.7 }, resynth: false },
+  io720_hartzell3:{ engine: { mass: 259.0 }, resynth: false },
+  io550_hartzell3:{ engine: { mass: 194.6 }, resynth: false },
+  o200_eprops:    { engine: { mass: 86.2 }, resynth: false },
+  io360_mccauley: { engine: { mass: 121.6 }, resynth: false },
+  o320_mccauley:  { engine: { mass: 108.0 }, resynth: false },
 };
 const keys = Object.keys(CHANGES);
 const ORIG = {};
@@ -74,7 +76,7 @@ for (const A of D.ARCHETYPES) {
   const t = (s.engines || []).map(e => e.type);
   if (t.some(x => keys.includes(x))) cards.push([A.key + ' (' + A.name + ')', s]);
 }
-for (const bf of ['builds/cessna172r_2026-11-08.json', 'builds/cessna_stol_2026-12-07.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/boatlab/pylonTractor.json', 'builds/boatlab/twoStep.json', 'builds/candidates/ugly_bi.json']) {
+for (const bf of ['builds/cessna172r_2026-11-08.json', 'builds/cessna_stol_2026-12-07.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/boatlab/pylonTractor.json', 'builds/boatlab/twoStep.json', 'builds/candidates/ugly_bi.json', 'builds/candidates/B-ITES.json', 'builds/pa18_floats_2026-10-23.json', 'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json']) {
   let r; try { r = LB.loadBuild(path.join(FD, bf)); } catch (e) { console.log('SKIP ' + bf + ' ' + e.message); continue; }
   const t = (r.spec.engines || []).map(e => e.type);
   if (t.some(x => keys.includes(x))) cards.push([bf, r.spec]); else console.log('NOT FLYING A CHANGED ROW: ' + bf + ' ' + t.join(','));
