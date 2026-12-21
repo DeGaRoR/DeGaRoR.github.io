@@ -1,0 +1,8 @@
+job: pl-transfree-g2 (* Perf Lead): TRANS-FREE on cand7 28eb53644
+ref: e7315f8df4687572803309def704ea2a0d17d858 (claude/perf-transfree-3, built as committed, no build; on cand7 28eb53644) in /workspace/wt
+cmd (from flyDiy, capped at 4 h outside): node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,FRAMECOST,UISMOKE,GFX
+FRAMECOST compared with a0-cand7-3's table: claude/ci-results-a0-cand7-3 0570d905f ci/a0-cand7-3/run.log (on 28eb53644), copied as cand7-3_run.log
+the last commit's subject ends DONE when every gate is PASS, else FAIL
+start: 2026-12-21T21:22:45Z
+HEAD e7315f8df4687572803309def704ea2a0d17d858, checked (/workspace/wt)
+end: 2026-12-21T21:28:28Z
