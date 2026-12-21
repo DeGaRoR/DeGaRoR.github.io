@@ -1,12 +1,11 @@
-2026-12-21T20:55:13Z
-RUNNING: nc3-node-base since 15:50Z (batch 5 of 5 since 20:29:20Z)
-QUEUE PLACES: 1 nc3-node-base (fcc24a5eb, batch 5 of 5; running) / 2 width-1-ab FAST TRACK (A 4ecdcd9a1 built vs B master 6167a7873: first half, 15 gates, both lines; second 15 here only if WORKER-1 has not started width-1-ab2) / 3 engrows-1-ab (UPDATE 3: A 23774e356 vs B master 28eb53644, probe cb394789c; emit, before/after, 40 gates each)
+2026-12-21T20:58:26Z
+RUNNING: width-1-ab since 20:56:36ZZ (FAST TRACK, first half, line A)
+QUEUE PLACES: 1 width-1-ab (A 4ecdcd9a1 built vs B master 6167a7873: first half, 15 gates; second 15 here only if WORKER-1 has not started width-1-ab2; running) / 2 engrows-1-ab (UPDATE 3: A 23774e356 vs B master 28eb53644, probe cb394789c; emit, before/after, 40 gates each)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-(last 36 of 86; every result is on its claude/ci-results-<id> branch)
-engunits-e3-1 (f8cd2d40f): CANCELLED by its owner (Livery ~09:5xZ) before ab or gates ran; only its 07:52Z build had run; nothing more pushed.
+(last 36 of 87; every result is on its claude/ci-results-<id> branch)
 a0-c8-2 (b5ecb2cbe): DONE 10:2xZ, no [FAR]/cabin part under ON in MOVERS; mover FAIL (2), gate FAIL (1, cessna C8)
 a0-c8-3 (2801b2dd6): DONE 11:2xZ, CABINFAR x2 FAIL(1) cessna C8 w1 1/0; 960 FAIL(2); counter-test bites (cabinFar 12 ON); LAWN not run
 a0-cand1-5 (b6bf9edd5): DONE 12:2xZ, 8 PASS / 0 FAIL / 1 NV (mist); DERIVED 41, 2 PASS; 8 planes -> a0-derived-3
@@ -42,3 +41,4 @@ rg-treerows-3 DROPPED by owner before start, 18:42Z (nothing ran)
 reds-jp-1 DONE 2026-12-21T19:41Z (3ce52a883: JOINPARITY 3 FAIL; page ran, google-chrome SwiftShader, page_c7.json pushed)
 a0-lights-2 DONE 2026-12-21T20:30Z (115870502 LINKFRAME FAIL: 5 shards PASS, shard 3/6 liftctl row 11b ?liftwait=0 CONTROL FAIL)
 ws395-1 CANCELLED by owner before start, 20:31Z (nothing ran, nothing pushed)
+nc3-node-base DONE 2026-12-21T20:58Z (fcc24a5eb 109 node gates: 94 PASS / 15 FAIL / 0 NO VERDICT)
