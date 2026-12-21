@@ -2,7 +2,7 @@
 // fly_pair.js - A FLYING LEG beside mem_pair.js's still scenes (PERF-LEAD 21 Dec; A0: "lighter pictures change how textures arrive -
 // transcode at load and while streaming - and a still scene can't show a streaming hitch").
 //
-//   node tools/perf/fly_pair.js --side a|b --out <dir> [--q gfx=gamer] [--size 5120x1440] [--secs 180] [--build builds/cessna172r_2026-11-08.json]
+//   node tools/perf/fly_pair.js --side a|b --out <dir> [--q gfx=gamer] [--size 5120x1440] [--secs 180] [--build builds/cessna172r_2026-11-08.json] [--soft]  (a software browser, for a cloud dry run: no milliseconds)
 //        [--cap 1500] [--boot 900] [--qb mem=1] [--qa mem=0]
 //
 // One page: the metal Cessna (master_bench's 'metal') on HOME, the route HOME -> CIRCUIT, the autopilot flying (flManual 0), ?pace=1 (the
@@ -19,7 +19,7 @@
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const ROOT = path.join(__dirname, '..', '..');
-const SIDE = opt('side', 'a'), OUT = opt('out', null), SECS = +opt('secs', 180);
+const SOFT = argv.includes('--soft'), SIDE = opt('side', 'a'), OUT = opt('out', null), SECS = +opt('secs', 180);
 if (!OUT || !/^[ab]2?$/.test(SIDE)) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 20).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }
 const Q = [opt('q', 'gfx=gamer'), 'pace=1', SIDE[0] === 'a' ? opt('qa', 'mem=0') : opt('qb', 'mem=1')].filter(Boolean).join('&');
 const BUILD = fs.readFileSync(path.join(ROOT, opt('build', 'builds/cessna172r_2026-11-08.json')), 'utf8');
@@ -27,7 +27,7 @@ const log = (...a) => console.log('[' + new Date().toTimeString().slice(0, 8) + 
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const rig = await require('../page_rig.js').start({ cap: +opt('cap', 1500), boot: +opt('boot', 900), q: Q, size: opt('size', '5120x1440'), page: 'index.html',
+  const rig = await require('../page_rig.js').start({ cap: +opt('cap', 1500), boot: +opt('boot', 900), q: Q, size: opt('size', '5120x1440'), page: 'index.html', soft: SOFT, needGpu: !SOFT, headed: !SOFT,
     seed: { 'flydiy.wip': BUILD, 'flydiy.route': JSON.stringify({ from: 'HOME', dest: 'CIRCUIT' }), 'flydiy.flManual': '0' } });
   const res = { side: SIDE, q: Q, gpu: rig.gpu, secs: SECS };
   try {
