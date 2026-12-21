@@ -1,4 +1,4 @@
-job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 13 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 14 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -82,6 +82,11 @@ the gates' own lines:
 the gates' own lines:
    GATE STORY: PASS
 
+== g_STORYPACK: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=STORYPACK; echo "run_gates exit $?" | start 2026-12-21T02:50:45Z | end 2026-12-21T02:50:58Z rc=0
+the gates' own lines:
+   GATE STORYPACK: FAIL
+     FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+
 ==== g_CITYCOOK ====
 CITYCOOK       PASS
 
@@ -148,6 +153,15 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 STORY          PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== g_STORYPACK ====
+STORYPACK      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- STORYPACK (FAIL): every line with FAIL, word for word ----
+  FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+GATE STORYPACK: FAIL
 
 ==== g_TAKEOFF ====
 TAKEOFF        FAIL   ((exit code 1))
