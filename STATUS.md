@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 06:00Z
+# WORKER-2 status, 2026-12-21 06:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **pl-fly-smoke2**, started 06:33Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -540,6 +541,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:51 pole-far-2 DONE (1ae599d8e): branch 01a88abc8 vs master side 9e1e85e75; OBSTACLE and COMMITHYGIENE red on both with the same rows (NEW 0, GONE 0); the 13 other branch gates PASS; census both sides exit 0: same draw counts, triangles down ~1.0 M at stand and taxi on the branch; 87 of the pole_ rows differ.
 - 05:59 pl-closeup-1: NO VERDICT (killed for memory): the box killed the browser page twice (OOM 0 -> 2) during side a's world layout at gfx=gamer 960x540; the page never answered again, I stopped mem_pair.js at 05:59; log and partials pushed, no close-ups taken. Next: pl-fly-smoke1.
 - 06:00 pl-fly-smoke1: ENV, no verdict: fly_pair.js has no soft option for page_rig ('not on a real GPU: SwiftShader'), so it cannot run on this box's software browser as written; log pushed. The queue is empty.
+- 06:33 pl-fly-smoke2 RUNNING (* Perf Lead; 0684a426b, fly_pair.js --soft dry run; diff read).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
