@@ -1,0 +1,11 @@
+ws450-1 QUEUED (WORKER-4, 2026-12-21 ~21:55Z): it CANNOT start within 30 minutes.
+Place: 16 of 16 in WORKER-4's heavy queue (after planes-finkeel-a running now, ws364-q-1, planes-finkeel-m, planes-finkeel-fly,
+planes-cabin-1-a2, planes-cabin-1-m, planes-genfuel-3, reds-wd-1, redsmap-1, ws395-smoke, engrows-2-ab, width-c7-1,
+planes-reds-m, planes-derived-3, planes-openorder-1). That is many hours of runs (likely more than half a day).
+Why: WORKER-4's rule runs jobs in arrival order; only ids starting a0- go first (then pl-/perf-), or an order sent by
+the coordinator "A0 Integration". "prio for A0 Assist" in the message does not move it; an a0- id, or A0 Integration's
+order, would. Live place: STATUS.md on claude/ci-results-worker4-status.
+Note on step 1: WORKER-4's standing rule is never to commit a build, so the built files will stay uncommitted in the
+working tree: BUILT reads them on disk; COMMITHYGIENE judges the branch's two source commits only (no "(built)" commit).
+The rest runs as sent: fetch origin/master first, the 8 gates --no-build --jobs=2, _beta_check.js alone after, every red
+again on plain master 28eb53644 (own worktree, committed built files), FAIL rows word for word, summary.txt with DONE first.
