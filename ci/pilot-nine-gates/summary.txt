@@ -1,4 +1,4 @@
-job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 14 batch(es) ended (auto-pushed as each ends)
+job pilot-nine-gates @ 036d044e4c649b4e2c3d6d9cc4c254e1ae7a52a2 — PARTIAL: 15 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -192,6 +192,41 @@ the gates' own lines:
 the gates' own lines:
    GATE STORYPACK: FAIL
      FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+
+== g_ALTIPORT: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=ALTIPORT; echo "run_gates exit $?" | start 2026-12-21T01:14:52Z | end 2026-12-21T01:34:44Z rc=0
+the gates' own lines:
+   GATE ALTIPORT: FAIL (2)
+   GATE ALTIPORT: FAIL (1)
+   GATE ALTIPORT: FAIL (4)
+   GATE ALTIPORT: FAIL (1)
+     FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+     FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1383.6 m out (112.4 m over the strip's highest ground; the circuit 305 m))
+     FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755 m MSL (the strip 687..709 m); no flare-guard said | )
+     FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":998,"breaks":11,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1137.5); dent: the airframe dented; obstacle: a node inside an obstacle on 22 steps (max 17 nodes))
+     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1137.5); dent: the airframe dented; obstacle: a node inside an obstacle on 22 steps (max 17 nodes))
+     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+     FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (324.3 m)
+
+==== g_ALTIPORT ====
+ALTIPORT       FAIL   (shards: FAIL / FAIL / FAIL / FAIL; (exit code 1); (exit code 1); (exit code 1); (exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- ALTIPORT (FAIL): every line with FAIL, word for word ----
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1383.6 m out (112.4 m over the strip's highest ground; the circuit 305 m))
+GATE ALTIPORT: FAIL (2)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755 m MSL (the strip 687..709 m); no flare-guard said | )
+GATE ALTIPORT: FAIL (1)
+the metal Cessna: FAIL HOME > tw_ski         1139 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672})); break (11 member(s) broke); prop-strike (the propeller struck (ground, t 1137.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 22 steps (max 17 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (533 s)
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":998,"breaks":11,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1137.5); dent: the airframe dented; obstacle: a node inside an obstacle on 22 steps (max 17 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 998 member(s) yielded (first: {"beam":147,"cls":"wing","t":1138.7448609207672}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1137.5); dent: the airframe dented; obstacle: a node inside an obstacle on 22 steps (max 17 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+GATE ALTIPORT: FAIL (4)
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (324.3 m)
+GATE ALTIPORT: FAIL (1)
 
 ==== g_CITYCOOK ====
 CITYCOOK       FAIL   ((exit code 1))
