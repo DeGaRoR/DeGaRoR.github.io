@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 21:29Z
+# WORKER-2 status, 2026-12-21 21:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **pl-wslice-g2**, started 21:28Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -576,6 +575,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - sharkmouth-2 DONE (f4b51301e): line A all 9 PASS on 168a0d9c9 (LIVERYSTROKE now PASS); no FAIL lines in LIVERYSTROKE or SKINMAT
 - pl-transfree-g2 (e7315f8df) then pl-wslice-g2 (f52fb49dd), Perf Lead, on cand7; FRAMECOST against a0-cand7-3's table
 - sharkmouth-2m: mutant caught (GATE LIVERYSTROKE: FAIL, row '1 stroke keeps index 15 ... [16]'). pl-transfree-g2 FAIL (e7315f8df): PASS 3 / FAIL 2: COMMITHYGIENE; FRAMECOST 15, every row and every counter line word for word as a0-cand7-3
+- pl-wslice-g2 FAIL (f52fb49dd): PASS 6 / FAIL 2: COMMITHYGIENE (94d5db388); FRAMECOST 15, every row and counter line word for word as a0-cand7-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -585,6 +585,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-wslice-g2 | 21:34 | end | FAIL  PASS 6 / FAIL 2 / NO VERDICT 0; pl-wslice-g2 (* Perf Lead): ref f52fb49dd78b983f5301c31a26546e2a27abb2b9 (claude/perf-wslice-2, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 FLIGHTREC      PASS; L01 GARAGEFIRST    PASS; L01 PHONETRIP      PASS; L01 BOOT           PASS; L01 UISMOKE        PASS; L01 FRAMECOST      FAIL (15); the whole FRAMECOST section: framecost_rows.txt (454 lines); FAIL rows wi |
 | sharkmouth-2m | 21:28 | end | mutant caught  sharkmouth-2m: line M (mutant) GATE LIVERYSTROKE: FAIL; the row "1 stroke keeps index 15" is among its FAIL rows; sharkmouth-2m (* Livery): line M fb7861676 (claude/sharkmouth-mut; a kit pattern inserted before stroke), build.js first in its own tree (not committed); node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=LIVERYSTROKE; verdict from the GATE line only |
 | pl-transfree-g2 | 21:28 | end | FAIL  PASS 3 / FAIL 2 / NO VERDICT 0; pl-transfree-g2 (* Perf Lead): ref e7315f8df4687572803309def704ea2a0d17d858 (claude/perf-transfree-3, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 FRAMECOST      FAIL (15); L01 UISMOKE        PASS; L01 GFX            PASS; the whole FRAMECOST section: framecost_rows.txt (456 lines); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), pe |
 | sharkmouth-2 | 21:19 | end | DONE  sharkmouth-2: line A all PASS; sharkmouth-2 (* Livery): A 168a0d9c9 (claude/sharkmouth-wip, build.js first in its own tree, not committed); B = sharkmouth-1 line B (28eb53644, all PASS), not rerun; from the repo root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERY,LIVERYSET,LIVERYSTROKE,LIVERYSTICKERS,LIVERYTEXT,LIVERYREACH,LIVERYFRAME,SAVE; verdicts from each gate's own GATE line only; no GATE line = NO VERDICT |
