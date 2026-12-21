@@ -1,0 +1,6 @@
+job reds-jp-1 @ 3ce52a88369a54d7a772363700bb9ea16a106bcf — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+reds-jp-1 PARTIAL. ref claude/reds-jp-diag = 3ce52a88369a54d7a772363700bb9ea16a106bcf (cand7 28eb53644 + ci/reds-jp/jp2.js), a clean checkout run as committed (no build; nothing committed but these results). HEAD 3ce52a88369a54d7a772363700bb9ea16a106bcf = ref: MATCH git status before: . The gate file is tools/_joinparity_check.js (the owner's correction; run_gates.js lists JOINPARITY with that file on this ref). Its whole output is kept in out/joinparity_full.log; the grep the job asked for is in J1_page.log.
+
