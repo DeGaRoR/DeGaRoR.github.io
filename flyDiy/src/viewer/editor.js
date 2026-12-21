@@ -1241,7 +1241,9 @@ function editorInit(api) {
         if (by.shd.length) emitEls(p0, 'drop shadow', by.shd, 'a copy of the letters under them, set down and to the right');
         // LIVERY-TEXT (9 Nov): the six text pieces - a name, a slogan - under their own heading
         if (by.txt.length) emitEls(p0, 'lettering', by.txt, 'up to four lines of text — a name, a slogan');
-        emitEls(p0, 'livery', by.kit, 'the marking kit — ten layers, the first painted first');
+        // ONE NAME A SECTION (the user, 21 Dec, WS-447: "livery" stood twice - the whole aeroplane's at the top and the
+        // kit's - and opening one opened the other: the fold is keyed on the name). The kit is the livery's LAYERS.
+        emitEls(p0, 'livery layers', by.kit, 'the marking kit — ten layers, the first painted first');
         // LIVERY-STICKERS: the twelve Alaska marks, four slots
         if (by.vny.length)
           emitEls(p0, 'stickers', by.vny, 'vinyl marks — two slots, one colour each, placed like a livery layer');
