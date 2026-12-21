@@ -45,12 +45,12 @@ DMGGEAR FAIL (GATE DMGGEAR: FAIL)
     FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
     FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
-DMGHEAL PENDING (not run yet)
-DMGINST PENDING (not run yet)
-DMGINTEGRITY PENDING (not run yet)
-DMGMEMBERS PENDING (not run yet)
-DMGOCCUPANT PENDING (not run yet)
-DMGPAGEW PENDING (not run yet)
+DMGHEAL PASS
+DMGINST PASS
+DMGINTEGRITY PASS
+DMGMEMBERS PASS
+DMGOCCUPANT PASS
+DMGPAGEW PASS
 DMGPOD PENDING (not run yet)
 DMGSCAR PENDING (not run yet)
 DMGSCUFF PENDING (not run yet)
