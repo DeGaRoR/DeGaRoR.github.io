@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 5ece75172d8f5473
+// body-sha256: e2a2e0f6d6ff5abb
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -19420,7 +19420,7 @@ function makeSim(def, world) {
     gF += (gC - gF) * Math.min(1, dtFrame / 0.05);
     if (noseGnd) {
       const g = noseGnd; noseGnd = 0;
-      for (let k = 0; k < eng.length; k++) if (((g & 1) && NOSE_ENG.includes(k)) || (g & (2 << k))) propStrike(k, 'ground', PR.D / 2, 'soft');
+      for (let k = 0; k < eng.length; k++) if (((g & 1) && NOSE_ENG.includes(k)) || (g & (2 << k))) propStrike(k, 'ground', propRK(k), 'soft');
     }
     if (gF > DMG.gPeak) DMG.gPeak = gF;
     // a holed hull slice (GEAR-WATER 2's S8.br: the slam past its skin's breach pressure) is skin damage - a dent
@@ -19575,8 +19575,8 @@ function makeSim(def, world) {
         const e = ax > a1 ? ax - a1 : ax < a0 ? a0 - ax : 0, h = e < rT ? Math.sqrt(rT * rT - e * e) : 0;
         const lat = Math.hypot(dx - ax * hx, dz - ax * hz), ly = Math.max(0, lat - h);
         const vy = _tk[o+2] > cy ? _tk[o+2] - cy : _tk[o+4] < cy ? cy - _tk[o+4] : 0, dmin = Math.hypot(ly, vy);
-        if (dmin >= Rp) continue;
-        propStrike(k, 'trunk', Rp - dmin, 'rigid');   // the blade's span the trunk meets (G1826's grade on it)
+        if (dmin >= (PRX ? propRK(k) : Rp)) continue;
+        propStrike(k, 'trunk', (PRX ? propRK(k) : Rp) - dmin, 'rigid');   // the blade's span the trunk meets (G1826's grade on it)
         break;
       }
     }
@@ -19623,7 +19623,7 @@ function makeSim(def, world) {
       let cx = 0, cy = 0, cz = 0, c = 0;
       for (let j = 0; j < ENG_N.length; j++) if ((ENG_K[j] | 0) === k) { const q = ENG_N[j] * 3; cx += p[q]; cy += p[q+1]; cz += p[q+2]; c++; }
       if (!c) { e.drown = false; continue; }
-      const lx = cx / c + Rp * dx, ly = cy / c + Rp * dy, lz = cz / c + Rp * dz, w = world.waterH(lx, lz, simT);
+      const Rk = PRX ? propRK(k) : Rp, lx = cx / c + Rk * dx, ly = cy / c + Rk * dy, lz = cz / c + Rk * dz, w = world.waterH(lx, lz, simT);
       e.drown = w > -1e8 && w > ly;
       if (!e.drown) continue;
       mask |= 1 << k;
@@ -20001,7 +20001,7 @@ function makeSim(def, world) {
     const e = eng[i]; if (!e) return;
     if (e.seized) { out.rpm[i] = 0; out.rpmEng[i] = 0; return; }
     if (DRV.st[i].gearbox === 'failed') {
-      out.rpm[i] = genShaftRpm(EN, PR, 0, V, sig, pk, false);
+      out.rpm[i] = genShaftRpm(EN, PRX && PRX[i] ? PRX[i].PR : PR, 0, V, sig, pk, false);
       out.rpmEng[i] = e.running ? DRV.sp.rpmMax * GEN_DRIVE.gear.runaway * Math.sqrt(thrEffOf(i)) : 0;
     }
   }
@@ -20235,10 +20235,32 @@ function makeSim(def, world) {
   const KW_DEAD = typeof genPropIdleK === 'function' ? genPropIdleK(EN, PR, 'dead') : 0;
   const KW_STOP = typeof genPropIdleK === 'function' ? genPropIdleK(EN, PR, 'stopped') : 0;
   const KW_ON = KW_RUN > 0 || KW_DEAD > 0;
+  // PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): an engine with its own propeller
+  // (def.params.props[k], 64_gen_build) flies ITS disc - its thrust law, its redline, its idle drag, its shaft speed, its
+  // inertia, its P-factor, its wash and its swirl. props absent (every aeroplane whose propellers are one): PRX null and
+  // every line below is the one propeller's, to the bit
+  const PRX = (Array.isArray(P_.props) && P_.props.some(q => q)) ? Array.from({ length: Math.max(1, P_.nEngines || 1) }, (_, k) => {
+    const pr = P_.props[k] || PR, A = Math.PI * (pr.D / 2) ** 2;
+    return { PR: pr, A, V1: (pr.V1 > 0 && !(EN && EN.cs)) ? pr.V1 : 0,
+             CS: (pr.cs && pr.cs.T0 > 0 && EN && EN.powerW > 0 && typeof genPropDiscT === 'function') ? pr.cs : null,
+             kr: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'run') : 0,
+             kd: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'dead') : 0,
+             ks: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'stopped') : 0 };
+  }) : null;
+  const tcapK = (c, V, rhoA, kT, kV, pk) => c.CS ? Math.min(c.CS.T0 * kT, genPropDiscT(EN.powerW * pk, c.A, V, c.CS.etaB, rhoA))
+                                                 : Math.max(0, c.PR.Tstatic * kT - c.PR.kV2 * kV * V * V);
+  const tlimK = (c, V, sg, pk, rpmK) => {
+    if (c.V1 === 0) return 1;
+    const x = V / c.V1, r = rpmK > 0 ? rpmK : 1;
+    const t = ((r * r - x * x) * sg / (Math.max(1e-6, pk) * SHAFT_K2) - IDLE_T) / (1 - IDLE_T);
+    return t >= 1 ? 1 : t > 0 ? t : 0;
+  };
+  const propRK = k => (PRX && PRX[k] ? PRX[k].PR.D : PR.D) / 2;      // (a disc's radius: the strikes, the trunks, the water)
   // the idling propellers' drag (N, every engine turning, throttles closed) at V in the probe's air: the trim's reading
   function idleDragAt(V, hAlt) {
     if (!KW_ON) return 0;
     const A = airOf();
+    if (PRX) { let q = 0; for (const c of PRX) q += c.kr * c.A; return q * 0.5 * A.rho(hAlt == null ? hProbe : hAlt) * V * V; }
     return (def.params.nEngines || 1) * KW_RUN * 0.5 * A.rho(hAlt == null ? hProbe : hAlt) * V * V * PROPA;
   }
   function thrEffOf(i) {
@@ -20782,14 +20804,18 @@ function makeSim(def, world) {
   const OMEGA_R = 2 * Math.PI * ((EN && EN.rpm > 0 ? EN.rpm : 2300) / GEAR) / 60;
   const Q_R = ((EN && EN.powerW > 0) ? EN.powerW : 0) / OMEGA_R;
   // the P-factor's blade constant K . p at the datum air, off the static full-throttle point
-  const PF_KP = (() => {
-    if (!(PR && PR.Tstatic > 0 && PR.kV2 > 0) || typeof genShaftRpm !== 'function') return 0;
-    const n0 = genShaftRpm(EN, PR, 1, 0, 1, 1, true) / 60, nR = OMEGA_R / (2 * Math.PI);
-    const pitch = Math.sqrt(PR.Tstatic / PR.kV2) / nR;
-    const vi0 = 0.5 * Math.sqrt(2 * PR.Tstatic / (RHO * PROPA));
+  const pfKp = (pr, A) => {
+    if (!(pr && pr.Tstatic > 0 && pr.kV2 > 0) || typeof genShaftRpm !== 'function') return 0;
+    const n0 = genShaftRpm(EN, pr, 1, 0, 1, 1, true) / 60, nR = OMEGA_R / (2 * Math.PI);
+    const pitch = Math.sqrt(pr.Tstatic / pr.kV2) / nR;
+    const vi0 = 0.5 * Math.sqrt(2 * pr.Tstatic / (RHO * A));
     const den = 2 * Math.PI * n0 * Math.max(0.2 * pitch * n0, pitch * n0 - vi0);
-    return den > 0 ? PR.Tstatic * pitch / den : 0;
-  })();
+    return den > 0 ? pr.Tstatic * pitch / den : 0;
+  };
+  const PF_KP = pfKp(PR, PROPA);
+  // (PROPELLER n: each engine's own inertia and blade constant; one propeller's for all without PRX)
+  const I_PK = PRX ? PRX.map(c => (c.PR && c.PR.I > 0) ? c.PR.I : 0) : null;
+  const PF_K = PRX ? PRX.map(c => pfKp(c.PR, c.A)) : null;
   // each engine's node set: its mount nodes and every node one beam away
   const ENG_SET = (() => {
     const sets = [], adj = new Map();
@@ -20902,7 +20928,7 @@ function makeSim(def, world) {
   function propMoments(nE, Ti, Vf, rho, sig, wx, wy, wz, powerK) {
     const nk = Math.min(nE, SENSE.length);
     let wb = null;
-    if (FX_GY && I_PROP > 0) { wb = bodyRate(_wb); PFO.rate[0] = wb[0]; PFO.rate[1] = wb[1]; PFO.rate[2] = wb[2]; }
+    if (FX_GY && (I_PK ? I_PK.some(q => q > 0) : I_PROP > 0)) { wb = bodyRate(_wb); PFO.rate[0] = wb[0]; PFO.rate[1] = wb[1]; PFO.rate[2] = wb[2]; }
     swirlOn = false;
     for (let k = 0; k < nk; k++) {
       const sn = SENSE[k], rp = PFO.rpm[k], Om = 2 * Math.PI * rp / 60, Q = PFO.Q[k], T = Ti[k];
@@ -20919,7 +20945,7 @@ function makeSim(def, world) {
       if (FX_TQ && Q) { Mx += sn * Q * xAft[0]; My += sn * Q * xAft[1]; Mz += sn * Q * xAft[2]; }
       PFO.tq[k*3] = FX_TQ ? sn * Q : 0; PFO.tq[k*3+1] = 0; PFO.tq[k*3+2] = 0;
       // GYROSCOPIC: H = I Om sense (-xAft); M = H x w
-      const H = I_PROP * Om; PFO.H[k] = H;
+      const H = (I_PK ? I_PK[k] || 0 : I_PROP) * Om; PFO.H[k] = H;
       if (wb && H) {
         const hX = -sn * H * xAft[0], hY = -sn * H * xAft[1], hZ = -sn * H * xAft[2];
         const gx = hY * wb[2] - hZ * wb[1], gy = hZ * wb[0] - hX * wb[2], gz = hX * wb[1] - hY * wb[0];
@@ -20931,7 +20957,7 @@ function makeSim(def, world) {
         let ux = wx - vx, uy = wy - vy, uz = wz - vz;
         const ua = ux*xAft[0] + uy*xAft[1] + uz*xAft[2];
         ux -= ua * xAft[0]; uy -= ua * xAft[1]; uz -= ua * xAft[2];
-        const kf = sn * (PF_KP * sig * (rp / 60) * 0.5 + T / (2 * Om));
+        const kf = sn * ((PF_K ? PF_K[k] || 0 : PF_KP) * sig * (rp / 60) * 0.5 + T / (2 * Om));
         Mx += kf * ux; My += kf * uy; Mz += kf * uz;
         PFO.pf[k*3] = kf*(ux*xAft[0]+uy*xAft[1]+uz*xAft[2]); PFO.pf[k*3+1] = kf*(ux*yUp[0]+uy*yUp[1]+uz*yUp[2]); PFO.pf[k*3+2] = kf*(ux*zRt[0]+uy*zRt[1]+uz*zRt[2]);
       } else { PFO.pf[k*3] = PFO.pf[k*3+1] = PFO.pf[k*3+2] = 0; }
@@ -20942,8 +20968,9 @@ function makeSim(def, world) {
       if (FX_SW && T > 0 && Q_R > 0) {
         const lev = Math.max(0, Math.min(1, ctl.thr * LEV(k)));
         const Qs = lev * powerK * Q_R;
-        const wsh = Math.sqrt(Vf * Vf + 2 * T / (rho * PROPA)) - Vf;
-        const Vw = Math.max(1, Vf + wsh), Rw = (PR.D / 2) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh));
+        const Ak = PRX && PRX[k] ? PRX[k].A : PROPA;
+        const wsh = Math.sqrt(Vf * Vf + 2 * T / (rho * Ak)) - Vf;
+        const Vw = Math.max(1, Vf + wsh), Rw = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh));
         if (Qs > 0 && Rw > 0.05) {
           SW_W[k] = sn * 2 * Qs / (rho * Vw * Math.PI * Rw * Rw * Rw * Rw); SW_R[k] = Rw; swirlOn = true;
         }
@@ -21084,18 +21111,20 @@ function makeSim(def, world) {
         // the panel arc: a stopped engine pulls nothing (every engine runs
         // unless the key or the tanks say otherwise — bit-identical before)
         const run = !eng[i] || eng[i].running;
-        Ti[i] = run ? (TLIM < 1 ? Math.min(TLIM, ctl.thr * lev(i)) : ctl.thr * lev(i)) * Tcap * DK[i] : 0;
-        if (KW_ON) {                                 // (PHYSICS-AUDIT step 4: the propeller that is not driven is a brake)
-          const kw = run ? KW_RUN * (1 - Math.max(0, Math.min(TLIM, ctl.thr * lev(i))))
-                         : (eng[i] && eng[i].seized ? KW_STOP : KW_DEAD);
-          if (kw > 0) Ti[i] -= kw * 0.5 * rho * Vfwd * Vfwd * PROPA;
+        const C_ = PRX ? PRX[i] || PRX[0] : null;
+        const TLi = C_ ? tlimK(C_, Vfwd, sig, PS.power, 1) : TLIM, Tci = C_ ? tcapK(C_, Vfwd, rho, PS.kT, PS.kV, PS.power) : Tcap;
+        Ti[i] = run ? (TLi < 1 ? Math.min(TLi, ctl.thr * lev(i)) : ctl.thr * lev(i)) * Tci * DK[i] : 0;
+        if (C_ ? (C_.kr > 0 || C_.kd > 0) : KW_ON) {    // (PHYSICS-AUDIT step 4: the propeller that is not driven is a brake)
+          const kw = run ? (C_ ? C_.kr : KW_RUN) * (1 - Math.max(0, Math.min(TLi, ctl.thr * lev(i))))
+                         : (eng[i] && eng[i].seized ? (C_ ? C_.ks : KW_STOP) : (C_ ? C_.kd : KW_DEAD));
+          if (kw > 0) Ti[i] -= kw * 0.5 * rho * Vfwd * Vfwd * (C_ ? C_.A : PROPA);
         }
         T += Ti[i];   // (DK: G1826's factor, 1 unless the drive is hurt)
         // and the shaft speed the tacho reads: prop rpm, then through the
         // reduction unit (00_registry.js genShaftRpm, the one law)
         if (typeof genShaftRpm === 'function') {
-          const thrE = run ? Math.max(0, Math.min(TLIM, ctl.thr * lev(i))) : 0;
-          const rp = genShaftRpm(EN, PR, thrE, Vfwd, sig, PS.power, run);
+          const thrE = run ? Math.max(0, Math.min(TLi, ctl.thr * lev(i))) : 0;
+          const rp = genShaftRpm(EN, C_ ? C_.PR : PR, thrE, Vfwd, sig, PS.power, run);
           out.rpm[i] = rp; out.rpmEng[i] = genEngineRpm(EN, rp);
           // G2080: the shaft's torque (the law's own Qe) and speed, per engine
           if (i < PFO.Q.length) { PFO.rpm[i] = rp; PFO.Q[i] = run ? (IDLE_T + (1 - IDLE_T) * thrE) * PS.power * Q_R : 0; }
@@ -21109,7 +21138,7 @@ function makeSim(def, world) {
         let Tc = 0;
         for (let k = 0; k < WASH_E.length - 1; k++) {
           const Tk = k < nE ? Ti[k] : 0;
-          WASH_E[k] = Math.sqrt(Vfwd * Vfwd + 2 * Tk / (rho * PROPA)) - Vfwd;
+          WASH_E[k] = Math.sqrt(Vfwd * Vfwd + 2 * Tk / (rho * (PRX && PRX[k] ? PRX[k].A : PROPA))) - Vfwd;
           if (WE_C[k]) Tc += Tk;
         }
         WASH_E[WASH_E.length - 1] = Math.sqrt(Vfwd * Vfwd + 2 * Tc / (rho * PROPA)) - Vfwd;
@@ -22711,6 +22740,10 @@ function makeSim(def, world) {
   function thrustAt(V, floor = 0, hAlt, rpmK) {
     const A = airOf(), sg = A.sigma(hAlt == null ? hProbe : hAlt);
     const PS = atmosPropScale(sg, ASP, FLAT, CRIT);
+    // (PROPELLER n: each disc's, summed)
+    if (PRX) { const rhoA = A.rho(hAlt == null ? hProbe : hAlt); let q = 0;
+      for (const c of PRX) q += Math.max(floor, tcapK(c, V, rhoA, PS.kT, PS.kV, PS.power) * (c.CS ? 1 : tlimK(c, V, sg, PS.power, rpmK)));
+      return q; }
     // (step 6: a governed propeller's is the disc's)
     if (PR_CS !== null) return Math.max(floor, csThrust(V, A.rho(hAlt == null ? hProbe : hAlt), PS.kT, PS.power)) * (def.params.nEngines || 1);
     // (step 3: at full throttle the redline holds the thrust past the propeller's redline speed; rpmK a lower limit)
@@ -44802,6 +44835,18 @@ function clampSpec(spec) {
   // respectively — again fractions, so a bigger propeller gets a bigger nose
   sn.len = genClamp(sn.len == null ? 2.2  : sn.len, 0.6,  4.0);
   sn.dia = genClamp(sn.dia == null ? 0.17 : sn.dia, 0.08, 0.32);
+  // PROPELLER n (the user, 21 Dec): an engine's OWN propeller (the join's engines[k].prop - only what differs from the
+  // aeroplane's: D, blades, material, pitch), bounded as the aeroplane's is. Absent on every entry that shares it
+  for (const e of S.engines || []) if (e && e.prop) {
+    const q = {};
+    if (typeof e.prop === 'object') {
+      if (+e.prop.D > 0) q.D = genFieldClamp('prop.D', +e.prop.D);
+      if (e.prop.blades != null) q.blades = genClamp(Math.round(e.prop.blades) || 2, 2, 6);
+      if (GEN_PROP_MATS[e.prop.material]) q.material = e.prop.material;
+      if (e.prop.pitch === 'auto' || GEN_PROP_PITCH[e.prop.pitch]) q.pitch = e.prop.pitch;
+    }
+    if (Object.keys(q).length) e.prop = q; else delete e.prop;
+  }
   cb.noseGap = genClamp(cb.noseGap, 0.40, 1.10);
   S.gear.stiffness = genClamp(S.gear.stiffness == null ? 1 : S.gear.stiffness, 0.35, 3.0);
   S.gear.place.dx = genFieldClamp('gear.place.dx', S.gear.place.dx);
@@ -45431,6 +45476,20 @@ function resolveSpec(spec) {
     genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);
     // (ENGINELESS: a propeller of nothing - no blades, no thrust, no price; the disc's D stays the clamp's least, unread)
     if (genUnpowered(S)) { pr.powerW = 0; pr.Tstatic = 0; pr.kV2 = 0; pr.V0 = 0; pr.VPeak = 0; pr.mass = 0; pr.price = 0; pr.none = true; pr.name = 'none'; }
+  }
+  // PROPELLER n: each engine with its own propeller gets ITS synthesis - the aeroplane's propeller with that engine's
+  // disc, blades and material laid over, on the same engine and pitch (S.engProps[k]; null where it shares). No engine
+  // with its own: S.engProps is absent and nothing below reads it
+  delete S.engProps;
+  if (!genUnpowered(S) && (S.engines || []).some(e => e && e.prop)) {
+    S.engProps = S.engines.map(e => {
+      if (!e || !e.prop) return null;
+      const pr = Object.assign(genClone({ D: S.prop.D, blades: S.prop.blades, material: S.prop.material, pitch: S.prop.pitch,
+                                          chord: S.prop.chord, root: S.prop.root, spinner: S.prop.spinner }), e.prop);
+      pr.autoPitch = (pr.pitch === 'auto'); pr.powerW = S.prop.powerW;
+      genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);
+      return pr;
+    });
   }
   const propR = S.prop.D / 2;
   S.propR = propR;
@@ -48155,6 +48214,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G445.8: the engine's INSTALLED mass — the row's dry engine plus its
   // installation (resolveSpec's S.engInstallM: cowl, exhaust, mount, oil...)
   const engDryM = PP.engine.mass + (S.engInstallM || 0);
+  // PROPELLER n (the user, 21 Dec): an engine with its own propeller hangs ITS blades (60_gen_spec S.engProps[k]); the
+  // aeroplane's propeller on every other
+  const propMassOf = k => (S.engProps && S.engProps[k] ? S.engProps[k].mass : S.prop.mass);
   // THE MOUNT (2026-09-04): a nose engine is the firewall pair below, byte for
   // byte; every other mount needs the wing's spar nodes and is built in 2b,
   // after the wing — so the default aeroplane's node order never moves.
@@ -48226,7 +48288,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // added by hand. Each bearer there holds GEN_RULES.mountTubeG times the engine's weight at ITS length, in Euler's load
       // (30_solver dmgMember's own) and in its material's: a short tube under a light engine keeps its section, to the bit. The
       // isolators likewise. A LONE nose engine keeps the mount it had: those aeroplanes do not move)
-      const needN = EAT.length > 1 ? (R.mountTubeG || 0) * 9.81 * (engDryM + S.prop.mass) : 0, phT = GEN_MATERIALS.tubeFabric.phys, crT = GEN_CRASH.tubeFabric || {};
+      const needN = EAT.length > 1 ? (R.mountTubeG || 0) * 9.81 * (engDryM + propMassOf(0)) : 0, phT = GEN_MATERIALS.tubeFabric.phys, crT = GEN_CRASH.tubeFabric || {};
       const aYield = needN > 0 && crT.cy > 0 ? needN / crT.cy : 0;
       const tubeFor = (c, f) => {
         if (!(needN > 0)) return TUBE;
@@ -48248,8 +48310,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
                             [RBL, F[0].BL], [RBL, F[0].BR], [RBL, F[0].TL], [RBR, F[0].BR], [RBR, F[0].BL], [RBR, F[0].TR]])
         B(c, f, 'fus', false, null, true, tubeFor(c, f));
       pt(CG, engDryM);
-      pt(EL, 0.5 * S.prop.mass);
-      pt(ER, 0.5 * S.prop.mass);
+      pt(EL, 0.5 * propMassOf(0));
+      pt(ER, 0.5 * propMassOf(0));
     } else {
     BM(EL, ER);
     BM(EL, F[0].TL); BM(EL, F[0].BL); BM(EL, F[0].BR);
@@ -48278,17 +48340,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       for (const q of [EL, ER, F[0].TL, F[0].TR, F[0].BL, F[0].BR])
         if (farN(CG, q)) B(CG, q, 'fus', false, 'inner', true, { noMass: true });
       pt(CG, engDryM);
-      pt(EL, 0.5 * S.prop.mass);
-      pt(ER, 0.5 * S.prop.mass);
+      pt(EL, 0.5 * propMassOf(0));
+      pt(ER, 0.5 * propMassOf(0));
     } else {
-      pt(EL, 0.5 * (engDryM + S.prop.mass));
-      pt(ER, 0.5 * (engDryM + S.prop.mass));
+      pt(EL, 0.5 * (engDryM + propMassOf(0)));
+      pt(ER, 0.5 * (engDryM + propMassOf(0)));
     }
     }
   }
   spend((PP.price || 0) * S.engines.length);
   // PRICE-CAL: a propeller per engine (a twin billed one), and a constant-speed hub's premium + governor on each
-  spend(((S.prop.price || 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0)) * S.engines.length);
+  spend(S.engProps ? S.engines.reduce((a, e, k) => a + (S.engProps[k] ? S.engProps[k].price || 0 : S.prop.price || 0), 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0) * S.engines.length
+                    : ((S.prop.price || 0) + (PP.engine && PP.engine.cs ? GEN_PRICES.csHub : 0)) * S.engines.length);
 
   // which frames straddle a given station, so a component that moves finds new
   // ones to attach to instead of dragging its old ones along
@@ -49284,7 +49347,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         BT(PL, PR);
         BT(PL, back[0]); BT(PL, back[1]); BT(PL, back[2]); BT(PL, back[3]);
         BT(PR, back[1]); BT(PR, back[0]); BT(PR, back[3]); BT(PR, back[2]);
-        hangEngine(e, [PL, PR], back, 0, engDryM, S.prop.mass);
+        hangEngine(e, [PL, PR], back, 0, engDryM, propMassOf(iE));
         engNodes.push(PL, PR); engIdx.push(iE, iE);
         if (LAYF) engCowl.push([PL, PR]);
       } else if (e.mount === 'pusher') {
@@ -49318,7 +49381,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           }
         }
         hangEngine(e, [PL, PR], [rg.TL, rg.TR, rg.BL, rg.BR], 0,
-                   engDryM, S.prop.mass);
+                   engDryM, propMassOf(iE));
         engNodes.push(PL, PR); engIdx.push(iE, iE);
         if (LAYF) engCowl.push([PL, PR]);
       } else if (e.mount === 'wingTop') {
@@ -49374,11 +49437,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           BM(n, rg['T' + o]);                            // pylon leg, roof
         }
         hangEngine(e, [WL, WR], e.pylonAt === 'roof' ? [cgRing.TL, cgRing.TR] : [wf.L.F[0], wf.R.F[0], wf.L.R[0], wf.R.R[0]], 0,
-                   engDryM, S.prop.mass);
+                   engDryM, propMassOf(iE));
         engNodes.push(WL, WR); engIdx.push(iE, iE);   // (HULL-B15: a tandem's two entries, 0 and 1; a single mount 0)
         if (LAYF) engCowl.push([WL, WR]);
       } else if (e.mount === 'fin') {
-        finEng.push({ e, iE, m: engDryM + S.prop.mass });   // (HULL-B22: below, on the fin)
+        finEng.push({ e, iE, m: engDryM + propMassOf(iE) });   // (HULL-B22: below, on the fin)
       } else if (e.mount === 'wing') {
         // THE BEARER HAS DEPTH (G179). One node on the four spar nodes of
         // its bay is a node IN THE PLANE OF ITS ANCHORS — rule 1's mechanism
@@ -49407,7 +49470,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           for (const [n, o] of [[NL, 'L'], [NR, 'R']]) {
             const anc = [rA['T' + o], rA['B' + o], rB['T' + o], rB['B' + o]].filter(q => q != null);
             for (const q of anc) BM(n, q);
-            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, S.prop.mass);
+            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)));
           }
           engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
           if (LAYF) engCowl.push([NL, NL], [NR, NR]);
@@ -49424,7 +49487,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         const feet = R.mountFoot
           ? NM(xFoot, ySp + (above ? -depth : depth), e.z, 'MNT') : null;
         // G3501: the bearer's section factor (1 = today's members)
-        const mSide = engDryM + S.prop.mass;
+        const mSide = engDryM + Math.max(propMassOf(iE), propMassOf(LAYF ? i + 1 : 1));
         // (ENGUNITS E2: an engine placed by itself - the free list - has its bearer in proportion from the reference up: a 160 kg
         // engine hung on the 59 kg one's tubes broke two of them as the aeroplane settled on its wheels. The fixed layouts
         // keep the rule they were built by)
@@ -49458,7 +49521,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           // a whole engine a side — at its CG when the row knows one, on the
           // nacelle node otherwise (the mirror's z is the node's own)
           hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], ring,
-                     P[n][2], engDryM, S.prop.mass, bearA);
+                     P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)), bearA);
         }
         engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
         if (LAYF) engCowl.push([NL, NL], [NR, NR]);
@@ -54500,6 +54563,9 @@ function genParams(S, fr, strips) {
     // G2080: + I, the disc's polar moment (the gyroscopic couple), from the blades' own mass
     prop: { D: S.prop.D, Tstatic: S.prop.Tstatic, kV2: S.prop.kV2,
             I: S.prop.mass > 0 ? GEN_PROP_IK * S.prop.mass * (S.prop.D / 2) * (S.prop.D / 2) : 0 },
+    // PROPELLER n: an engine's own propeller (60_gen_spec S.engProps), per engine, null where it shares; absent otherwise
+    ...(S.engProps ? { props: S.engProps.map(q => q ? { D: q.D, Tstatic: q.Tstatic, kV2: q.kV2,
+                                                          I: q.mass > 0 ? GEN_PROP_IK * q.mass * (q.D / 2) * (q.D / 2) : 0 } : null) } : {}),
     // THE PANEL ARC (session 1): what the burn drains and the fuel gauge
     // reads in. A liquid aeroplane's litres come out of the drained `mFuel`
     // through its fuel's density; a pack has a capacity and a state of
@@ -57800,6 +57866,13 @@ function buildGen(specIn) {
     S._auto['prop.pitch'] = true;
     params.prop = { D: S.prop.D, Tstatic: S.prop.Tstatic, kV2: S.prop.kV2 };
   }
+  // PROPELLER n: an engine's own propeller on 'auto' picks its class for the same wing (its own pitch, whatever
+  // Propeller 1's is)
+  if (S.engProps && params.props) {
+    const VsE = Math.sqrt(2 * gClean.W / (RHO * gClean.Sw * Math.max(1e-6, gClean.CLmax)));
+    S.engProps.forEach((q, k) => { if (!q || !q.autoPitch || !params.props[k]) return;
+      genPropAuto(q, VsE); q.pitch = q.pitchAuto; Object.assign(params.props[k], { D: q.D, Tstatic: q.Tstatic, kV2: q.kV2 }); });
+  }
   // THE PROPELLER IS CUT FOR THE AEROPLANE (PHYSICS-AUDIT step 3, 2026-11-21; 60_gen_spec genPropFit): here for the
   // same reason the class is chosen here - the drag is known now (genParams' body row, the surfaces' polars, the
   // struts' blobs) and the design weight is `gClean`'s. Wheels up on a retractable (the top speed is flown clean). A
@@ -57822,6 +57895,13 @@ function buildGen(specIn) {
     } else if (genPropFit(S.prop, AP)) {
       params.prop.Tstatic = S.prop.Tstatic; params.prop.kV2 = S.prop.kV2; params.prop.V1 = S.prop.V1;
     }
+    // PROPELLER n: each own propeller cut for the same aeroplane (the fit's drag and weight are the aeroplane's; the
+    // governed or the fixed law as the engine says)
+    if (S.engProps && params.props) S.engProps.forEach((q, k) => {
+      const o = params.props[k]; if (!q || !o) return;
+      if (params.engine && params.engine.cs) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
+      else if (genPropFit(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.V1 = q.V1; }
+    });
   }
   if (params.flaps) {
     const g = genClMax(def, params.flaps.ldg ?? 1);
