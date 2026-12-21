@@ -7323,7 +7323,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const GF = (typeof GROUND_FIELDS !== 'undefined') ? GROUND_FIELDS : null; if (!GF || !GF.poolAt) return 0;
             const sp = groundApi.splat ? groundApi.splat() : null; const K = (sp && sp.knobsLive) ? sp.knobsLive() : (sp && sp.knobs) ? sp.knobs() : GF.RECIPE.knobs;   // the splat's live knobs (the terrain block's), else the recipe's (REVEAL-HITCH: read, never copied - a call a sample)
             if (!(K.pudCover > 0)) return 0;
-            if (sp && sp.pools && !sp.pools()) return 0;   // a ground that paints no pool (plain, quick, quick+; textured draws them since WS-364): no log floats there, and the grass covers the place
+            if (sp && sp.pools && !sp.pools()) return 0;   // a ground that paints no pool (plain, quick; textured draws them since WS-364, quick+ since 21 Dec): no log floats there, and the grass covers the place
             let m = GF.poolAt((x + K.pudCell) * K.pudSlope, (z + K.pudCell) * K.pudSlope, K.pudCover, K.pudEdge);
             // A PUDDLE NEEDS A LEVEL PLACE (2026-09-23): the same ramp the shader runs (splat_ground sMat,
             // uSPud2.w), so a tuft is refused and a log floats exactly where water is DRAWN - 42 % of the

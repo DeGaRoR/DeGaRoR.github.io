@@ -50,8 +50,9 @@ const GROUND_V2 = (() => {
   // texture's own colours (the moss in the gravel, the needles on the floor) show near
   // THE BOG'S PONDS (WS-364, the user's pictures of 16 Dec: whole ponds beside HOME were dry meadow on 'textured'): stage 2 draws them as the splat
   // does - the same mask (gfPoolAt, its edge and margin with the distance, the level-place ramp), the same still water, the same 0.03 gloss - on the
-  // pixel's share of muskeg (3) and scrub (7; not its dense part, 14, nor the bank). Registers only, no fetch. Stages 0 and 1 have none yet
-  const POOLS = [2];
+  // pixel's share of muskeg (3) and scrub (7; not its dense part, 14, nor the bank). Registers only, no fetch. Stage 1 ('low', quick+, Retro's ground)
+  // draws them too since 21 Dec (the user: WS-364 finished in Archibald, ponds on Retro): the same block, its inputs are stage 1's own. Stage 0 has none
+  const POOLS = [1, 2];
   const STAGES = [0, 1, 2];
   // the set mean's chroma (rgb over its luminance; g follows from the luminance) packed in one float: r8 x 256 + b8, 4 / 255 a step
   const chromaPack = c => { const l = Math.max(1e-4, lumOf(c)), q = v => Math.max(0, Math.min(255, Math.round(v / l * 63.75))); return q(c[0]) * 256 + q(c[2]); };
