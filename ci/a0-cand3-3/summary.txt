@@ -26,6 +26,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
 ##### L12 exit 0 (03:56:34)
 ##### L13 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (03:56:38)
 ##### L13 exit 1 (04:12:42)
+##### L14 (fcc24a5eb): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES (04:12:45)
+##### L14 exit 1 (04:36:45)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -67,7 +69,7 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
   GEN              | PASS (4 shards)
   FLOATSCLASSIC-WATER | PASS
   ROUNDTRIP        | FAIL (5)
-  SIMWORKER-EDGES  | -
+  SIMWORKER-EDGES  | FAIL (2)
   DMGDETERMINISM   | -
 
 == every FAIL row, word for word:
@@ -81,5 +83,8 @@ a0-cand3-3 (* A0 Assist): release candidate a0-cand3 (the first cut with PLANT-C
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- SIMWORKER-EDGES: FAIL (2)
+    FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+    FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
 
 OOM kills since the container restart: 0
