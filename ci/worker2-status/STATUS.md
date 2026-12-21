@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 16:28Z
+# WORKER-2 status, 2026-12-21 17:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -557,6 +557,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-geom-4 DONE (both runs exit 0, both geom_stand.json made)
 - nc3-derived-base (Livery) started on fcc24a5eb: build.js in the tree, then DERIVED --jobs=3
 - nc3-derived-base: jobs=3 run cut by 5 OOM kills (16:26); rerun with --jobs=2, partials pushed
+- reds-beta-1 (A0 Assist) queued after nc3-derived-base; its ref e1b5c2a5b is not on origin yet (no branch claude/reds-beta-bake), the waiter starts it once it is
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
