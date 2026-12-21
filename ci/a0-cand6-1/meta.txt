@@ -7,3 +7,4 @@ start: 2026-12-21T11:51:37Z
 light lane closed for the whole job; nothing beside it
 base for red rows: cand3 fcc24a5eb; its logs copied to base/ from claude/ci-results-a0-cand4-1 (ci/a0-cand4-1/base/) and claude/ci-results-a0-cand3-1..5 (their own-ref logs only: no B*/base* logs, which ran on 9e1e85e75); a red gate with no base log runs once on fcc24a5eb (base_run.log). cand4-1_run.log: a0-cand4-1 run.log on a12b14851, for the two onBeforeRender rows
 git rev-parse HEAD = 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (equals the ref, 2026-12-21T11:51:37Z)
+end: 2026-12-21T12:15:07Z

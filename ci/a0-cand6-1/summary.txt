@@ -1,4 +1,4 @@
-a0-cand6-1 on 61b171d2d: PASS 5 / FAIL 2 / NO VERDICT 0 of 7; red: FRAMECOST,ROUNDTRIP  (job still running)
+a0-cand6-1 on 61b171d2d: PASS 5 / FAIL 2 / NO VERDICT 0 of 7; red: FRAMECOST,ROUNDTRIP
 verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT
 
 FRAMECOST: FAIL  [GATE FRAMECOST: FAIL (15)]
