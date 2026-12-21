@@ -1,0 +1,34 @@
+=== SPAWNSEAT ===
+ok   1 the page: applyRoute found
+  ok   1 the page: the stand start is seated before the route
+  ok   1 the page: the spawn-identity start (no stand) is seated before the route
+  ok   2 cub at w6a the wheels on the ground (0-2 cm) - wheels 1.0 / 1.0 / 1.0 cm, lowest node 1.0 cm
+  FAIL 2 cub at w6b on the strip's heading - off by -180.00 deg
+  ok   2 cub at w6c nothing falls in the first second - CG moved 8.0 cm, its own sag on flat HOME 8.1 cm
+  ok   2 cub at w3a the wheels on the ground (0-2 cm) - wheels 1.0 / 1.0 / 1.0 cm, lowest node 1.0 cm
+  ok   2 cub at w3b on the strip's heading - off by 0.00 deg
+  ok   2 cub at w3c nothing falls in the first second - CG moved 7.7 cm, its own sag on flat HOME 8.1 cm
+  ok   2 cub at w15a the wheels on the ground (0-2 cm) - wheels 1.0 / 1.0 / 1.0 cm, lowest node 1.0 cm
+  FAIL 2 cub at w15b on the strip's heading - off by -180.00 deg
+  ok   2 cub at w15c nothing falls in the first second - CG moved 7.8 cm, its own sag on flat HOME 8.1 cm
+  ok   2 c172 at w6a the wheels on the ground (0-2 cm) - wheels 1.0 / 1.0 / 1.0 cm, lowest node 1.0 cm
+  FAIL 2 c172 at w6b on the strip's heading - off by -180.00 deg
+  ok   2 c172 at w6c nothing falls in the first second - CG moved 3.2 cm, its own sag on flat HOME 3.5 cm
+  ok   2 c172 at w3a the wheels on the ground (0-2 cm) - wheels 1.0 / 1.0 / 1.0 cm, lowest node 1.0 cm
+  ok   2 c172 at w3b on the strip's heading - off by 0.00 deg
+  ok   2 c172 at w3c nothing falls in the first second - CG moved 3.4 cm, its own sag on flat HOME 3.5 cm
+  ok   2 c172 at w15a the wheels on the ground (0-2 cm) - wheels 1.0 / 1.0 / 1.0 cm, lowest node 1.0 cm
+  FAIL 2 c172 at w15b on the strip's heading - off by -180.00 deg
+  ok   2 c172 at w15c nothing falls in the first second - CG moved 3.4 cm, its own sag on flat HOME 3.5 cm
+  FAIL 3 calibration: unseated, the cub at w6 stands off its ground by more than 0.3 m - nearest wheel 4 cm
+22 checks, 5 failed
+GATE SPAWNSEAT: FAIL (5: 2 cub at w6b on the strip's heading; 2 cub at w15b on the strip's heading; 2 c172 at w6b on the strip's heading; 2 c172 at w15b on the strip's heading)
+(exit code 1)
+
+──────── summary ────────
+SPAWNSEAT FAIL    14.2 s
+total             14.2 s
+wall              14.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
