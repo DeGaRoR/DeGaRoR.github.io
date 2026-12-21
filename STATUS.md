@@ -1,6 +1,6 @@
-2026-12-20T23:36:44Z
-RUNNING: cut2-r43-1 since 21:44Z
-QUEUE PLACES: 1 cut2-r43-1 (running) / 2 pilot-nine-gates / 3 pilot-nine-master / 4 ws365-4 / 5 points36-2 / 6 rg-grasslog-1 / 7 rg-grass130-1 / 8 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 9 rg-treerows-1 (ea1845e3d, base b280efcf1)
+2026-12-21T01:05:53Z
+RUNNING: pilot-nine-gates since 01:1xZ (resumed; FINALCLEAR and SPAWNSEAT done)
+QUEUE PLACES: 1 pilot-nine-gates (running) / 2 pilot-nine-master / 3 ws365-4 / 4 points36-2 / 5 rg-grasslog-1 / 6 rg-grass130-1 / 7 rg-treewalk-2 (b280efcf1, base fcc24a5eb) / 8 rg-treerows-1 (ea1845e3d, base b280efcf1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,8 +16,7 @@ Finished jobs:
 - draw-out-1 (piers ~15:35Z, not urgent): last, after pilot-tips-b; 6144 as draw-who-1.
 - run_gates' TREESHEETS row has no timeout -> cut at 1800 s on this box (the check takes ~38 min here). A direct run (--cap 3600) gives its verdict.
 
-(last 36 of 66; every result is on its claude/ci-results-<id> branch)
-a0-warm-1 DONE 23:34Z: C 4 FRAMECOST rollout rows not on M; L none not on M (10 FRAMECOST rows higher on L); LINKFRAME on L 5 parts 0 failed; CABINFAR PASS on C
+(last 36 of 67; every result is on its claude/ci-results-<id> branch)
 pilot-ow2-gates, pilot-ow2-master REPLACED ~23:4xZ by * Pilot (neither had started) with pilot-nine-gates, pilot-nine-master
 engunits-e2-1 DROPPED ~23:5xZ by its owner before it started (replaced by engunits-e2-2)
 reds-40-1 DONE 00:49Z (1bb4c5303): GARAGETAPS, ARCHETYPES (2/4 shards), ENGCONFIG, WORLDRENDER (threw) FAIL; 21 PASS; RWYTREES 5/5 shards PASS
@@ -53,3 +52,4 @@ rg-grassask-1 DONE 17:42Z (2b87d470a vs 125ed0c0c): 11 PASS/4 FAIL, reds same on
 a0-late-2 STOPPED 18:03Z by its owner (6f2ea7d22): L1 killed, no GATE line, L2-L4 dropped; covered by a0-cand2-5
 a0-cand2-5 DONE 21:41Z (9e1e85e75): 7 PASS/1 FAIL (DERIVED list:106 Spitfire WIP, red on base 6167a7873 too)/3 NO VERDICT (mist, LINKFRAME x2 module missing)
 a0-cand3-5 DONE 21:44Z (fcc24a5eb): 3 PASS/0 FAIL/0 NO VERDICT (ROCKDARK, COMMITHYGIENE, BUILT)
+cut2-r43-1 DONE 01:1xZ: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) / 0 NV; mist exit 0 -> claude/ci-results-cut2-r43-1 5e9871cf4
