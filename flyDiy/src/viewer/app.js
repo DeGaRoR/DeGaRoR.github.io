@@ -9442,11 +9442,18 @@
       wind: () => LKW(),
       cls(x, z) {
         // (SNOW-MUD LADDER: a weather dirt strip on a mud rung throws MUD - its pavement says 'dirt', its ground says 11 / 12)
-        if (world && world.surface) { const sc = world.surface(x, z); if (sc === 11 || sc === 12) return DUST_CLS.mud; }
+        const s = world && world.surface ? world.surface(x, z) : 0;
+        if (s === 11 || s === 12) return DUST_CLS.mud;
+        // (PAVED-DUST, the user 21 Dec: "pacific is tarmac, but it emits dust like gravel"): WHAT THE WHEELS FEEL PAVED RAISES PAVED
+        // DUST. pavedAt answers the pavement the point lies DEEPEST in, and the user's sand area round Pacific Airfield (a54) holds
+        // the whole runway and taxiway deeper than the 30 m runway does: the wheels, the touch-down and the prop's wash read SAND
+        // (grit, fines 0.45) on the asphalt the wheels feel PAVED (AFB39: a paved strip or road is felt over an area of priority 0
+        // or less). The surface's PAVED (5) answers first; GATE DUST 3c holds it on every paved strip, road and apron of Jolene
+        if (s === 5) return DUST_CLS.paved;
         const O = world && world.premises && world.premises.overlay;
         const q = O && O.pavedAt ? O.pavedAt(x, z, 0) : null;
         if (q && q.cls != null && DUST_CLS[q.cls] != null && !DUST_BY_CODE[q.cls]) return DUST_CLS[q.cls];
-        const s = world && world.surface ? world.surface(x, z) : 0, c = DUST_SURF[s];
+        const c = DUST_SURF[s];
         return c === -1 || c == null ? -1 : DUST_CLS[c];
       },
       wet: ci => { const R = wetR.R; if (!R) return 0; const k = DUST.CLASSES[ci]; return R.cls[k] != null ? R.cls[k] : R.cls.dirt; },
