@@ -26,6 +26,8 @@ LINE 12/15 start 03:54:37, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 12 exit 0, 577 s | 1 GATE lines
 LINE 13/15 start 04:04:18, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 LINE 13 exit 0, 1225 s | 1 GATE lines
+LINE 14/15 start 04:24:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+LINE 14 exit 1, 993 s | 3 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -90,7 +92,9 @@ LINE 13 exit 0, 1225 s | 1 GATE lines
         FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
   NOCONES          PASS       line 12: GATE NOCONES: PASS
   CLOUD            PASS       line 13: GATE CLOUD: PASS
-  TOW              NOT RUN YET (line 14)
+  TOW              FAIL       line 14: GATE TOW: FAIL (3 GATE lines, one per shard)
+        FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+        FAIL PERF     the glider's frame 3.478 ms without the line, 7.262 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
 # every red gate (FAIL or NO VERDICT on a0-cand3): our rows | the base 9e1e85e75 (built as it is, HEAD checked) | the rows NOT word for word on the base
   DESIGNCHECK      ours FAIL       | base not run yet
@@ -114,8 +118,11 @@ LINE 13 exit 0, 1225 s | 1 GATE lines
         ours FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
         ours FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
         ours FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  TOW              ours FAIL       | base not run yet
+        ours FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+        ours FAIL PERF     the glider's frame 3.478 ms without the line, 7.262 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 41 / FAIL 4 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0 (the base not run yet)
+SO FAR: PASS 41 / FAIL 5 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0 (the base not run yet)
