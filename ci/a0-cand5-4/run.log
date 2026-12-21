@@ -121,3 +121,22 @@ total             53.8 s
 BATTERY: PASS
 run_gates exit 0
 
+################ L4_ROLLANIM ################
+start 2026-12-21T11:47:37Z
+cmd: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?"
+end 2026-12-21T11:48:14Z rc=0
+
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+
+──────── summary ────────
+ROLLANIM  FAIL    37.1 s
+total             37.1 s
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
+
