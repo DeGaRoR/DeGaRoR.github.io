@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T00:37:26Z)
+# WORKER-3 status (2026-12-21T03:06:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1044,9 +1044,14 @@ QUEUE PLACES (WORKER-3, 21:42Z): running a0-cand2-3 / 1 a0-cand3-3 / 2 cut2-quad
 QUEUE PLACES (WORKER-3, 00:36Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine48-wind
 [00:37Z] * Pilot: pilot-nine48-wind had not started: withdrawn, nothing ran. pilot-nine52-wind (814e8ecf9, build, the same command: three shares, TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500, a push every 20 min, out claude/ci-results-pilot-nine52-wind) takes its place: 3rd, behind a0-cand2-3 (running, base step), a0-cand3-3 and cut2-quad-1.
 QUEUE PLACES (WORKER-3, 00:37Z): running a0-cand2-3 (base step) / 1 a0-cand3-3 / 2 cut2-quad-1 / 3 pilot-nine52-wind
+[03:06Z] * A0 Assist: a0-cand2-3 DONE 03:06Z (claude/ci-results-a0-cand2-3): PASS 108 / FAIL 15 / NO VERDICT 0 (123 gates on 9e1e85e75). All 15 red gates ran once on the base 6167a7873 (HEAD checked). 13 of them are red on the base with every row of ours on it word for word: ENGTORQUE, OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM. Not word for word on the base (3 rows, 2 gates):
+  - COVERGROW: FAIL (2) here, PASS on the base. Ours: "FAIL 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)" and "FAIL the control: with the old fault put back the grass appears whole, and not in one frame only  (3 popped, 0 frames with over 50)".
+  - SCENERYED: the same row 20b red on both, the number only: ours 2710 ms, base 2908 ms (limit 2500 ms).
+[03:06Z] * A0 Assist: a0-cand3-3 STARTED 03:06Z on fcc24a5eb.
+QUEUE PLACES (WORKER-3, 03:06Z): running a0-cand3-3 / 1 cut2-quad-1 / 2 pilot-nine52-wind
 
 ## Running now
-a0-cand2-3
+a0-cand3-3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1059,10 +1064,9 @@ a0-cand2-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. a0-cand3-3 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb)
-12. cut2-quad-1 - 00ec4fbbf1259c4618d5439aea9f39e81ddc13f9 (00ec4fbbf)
-13. pilot-nine52-wind - 814e8ecf94b8888619831ab184e8f694f566c529 (814e8ecf9), build
-14. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. cut2-quad-1 - 00ec4fbbf1259c4618d5439aea9f39e81ddc13f9 (00ec4fbbf)
+12. pilot-nine52-wind - 814e8ecf94b8888619831ab184e8f694f566c529 (814e8ecf9), build
+13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1285,6 +1289,7 @@ a0-cand2-3
 | pilot-nine34-wind | 5400004d7 | claude/ci-results-pilot-nine34-wind |
 | pl-armsmoke-1 | b33ffe632 | claude/ci-results-pl-armsmoke-1 |
 | a0-next1-1 | 5705d1621 | claude/ci-results-a0-next1-1 |
+| a0-cand2-3 | 9e1e85e75 | claude/ci-results-a0-cand2-3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
