@@ -15,6 +15,7 @@ LINE 06 exit 0, 169 s | 6 GATE lines
 LINE 07/15 start 03:24:29, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,MUDLADDER,IMPHOLD,WEARPRICE
 LINE 07 exit 0, 112 s | 4 GATE lines
 LINE 08/15 start 03:26:23, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PETRELTRIM,INPUT,SEAPLANE,NEWPLANE-BUILDS,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
+LINE 08 exit 0, 503 s | 8 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -44,14 +45,14 @@ LINE 08/15 start 03:26:23, from flyDiy/: node tools/run_gates_long.js --no-build
   MUDLADDER        PASS       line 07: GATE MUDLADDER: PASS
   IMPHOLD          PASS       line 07: GATE IMPHOLD: PASS
   WEARPRICE        PASS       line 07: GATE WEARPRICE: PASS
-  PETRELTRIM       RUNNING    (line 08)
-  INPUT            RUNNING    (line 08)
-  SEAPLANE         RUNNING    (line 08)
-  NEWPLANE-BUILDS  RUNNING    (line 08)
-  DRIVE-TRIP       RUNNING    (line 08)
-  GE               RUNNING    (line 08)
-  UISMOKE-PHONEFLY RUNNING    (line 08)
-  UISMOKE          RUNNING    (line 08)
+  PETRELTRIM       PASS       line 08: GATE PETRELTRIM: PASS
+  INPUT            PASS       line 08: GATE INPUT: PASS
+  SEAPLANE         PASS       line 08: GATE SEAPLANE: PASS
+  NEWPLANE-BUILDS  PASS       line 08: GATE NEWPLANE-BUILDS: PASS
+  DRIVE-TRIP       PASS       line 08: GATE DRIVE-TRIP: PASS
+  GE               PASS       line 08: GATE GE: PASS
+  UISMOKE-PHONEFLY PASS       line 08: GATE UISMOKE-PHONEFLY: PASS
+  UISMOKE          PASS       line 08: GATE UISMOKE: PASS
   DESIGNCHECK      NOT RUN YET (line 09)
   PILOT            NOT RUN YET (line 09)
   ENGCONFIG        NOT RUN YET (line 09)
@@ -69,4 +70,4 @@ LINE 08/15 start 03:26:23, from flyDiy/: node tools/run_gates_long.js --no-build
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 27 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
+SO FAR: PASS 35 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
