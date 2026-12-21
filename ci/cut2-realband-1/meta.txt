@@ -4,3 +4,4 @@ built: no build (--no-build)
 node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader); REALBAND's _realband_check.js names no page_rig/playwright/puppeteer/chromium (no browser)
 start: 2026-12-21T05:50:53Z; alone, light lane closed
 tools/run_gates_long.js made in the checkout (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
+cmd (from flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND > line01.log 2>&1 (exit 0)

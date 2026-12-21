@@ -1,7 +1,9 @@
-RUNNING cut2-realband-1: lines done 0 of 1; PASS 0 / FAIL 0 / NO VERDICT 0 so far
+RUNNING cut2-realband-1: lines done 1 of 1; PASS 1 / FAIL 0 / NO VERDICT 0 so far
 
 cut2-realband-1 — WORKER-4, for * A0 Assist. Ref 9c8faf5536b8e378a7e39e033fa1c8e8d966a2b6 (claude/cut2-realband), built, no build. From flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND (the uncommitted copy with the 3 h timeout). Whole log: line01.log; times: meta.txt.
 One row per gate: its own GATE line(s) (one per shard); for a FAIL every FAIL row word for word; no GATE line = NO VERDICT with the reason. A NO VERDICT gate is run once more alone (--jobs=1) at the end; both are reported.
 
-line 1: not run yet: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND
-lines done: 0 of 1; gates so far: PASS 0 / FAIL 0 / NO VERDICT 0
+line 1 (exit 0): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND
+  REALBAND             GATE REALBAND: PASS
+
+lines done: 1 of 1; gates so far: PASS 1 / FAIL 0 / NO VERDICT 0
