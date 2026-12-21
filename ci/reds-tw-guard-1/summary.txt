@@ -1,0 +1,17 @@
+reds-tw-guard-1: line 1/2 in 12:44:45
+reds-tw-guard-1 (* A0 Assist): ref fba5405af4bd27474602296aefc7bb6ac97fe8af (claude/reds-tw-guard); line 1 from flyDiy/ below; line 2 (the mutant) at the end
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 SPECFIX        PASS
+L01 JOINPARITY     3 FAIL
+L01 CREWSEATS      PASS
+L01 COMMITHYGIENE  FAIL
+L01 BUILT          PASS
+
+== L01.log: ===== LINE 1/2 2026-12-21T12:41:17Z: node tools/run_gates_long.js --jobs=2 --verbose --only=SPECFIX,JOINPARITY,CREWSEATS,COMMITHYGIENE,BUILT -> ===== EXIT 1 2026-12-21T12:44:45Z
+  JOINPARITY FAIL rows, word for word:
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  COMMITHYGIENE FAIL rows, word for word:
+        FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit

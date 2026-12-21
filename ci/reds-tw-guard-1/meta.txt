@@ -1,0 +1,6 @@
+job: reds-tw-guard-1 (* A0 Assist): REDS TAIL-GUARD, SPECFIX rows on the Chinook STOL's tail wheel
+ref: fba5405af4bd27474602296aefc7bb6ac97fe8af (claude/reds-tw-guard) in /workspace/wt; run_gates may build in the tree (no --no-build in line 1); no build committed or pushed
+lines (lines_all.txt), each from flyDiy/, capped at 4 h; logs L01.log, L02.log; tools/run_gates_long.js made in the tree (timeout 1800_000 -> 10800_000), never committed
+line 2 is a planted fault: 'mutant caught' if it ends GATE SPECFIX: FAIL, 'mutant NOT caught' if PASS
+start: 2026-12-21T12:41:17Z
+HEAD fba5405af4bd27474602296aefc7bb6ac97fe8af, checked (/workspace/wt)

@@ -1,0 +1,2 @@
+node tools/run_gates_long.js --jobs=2 --verbose --only=SPECFIX,JOINPARITY,CREWSEATS,COMMITHYGIENE,BUILT
+node tools/_specfix_check.js --tail-mutant

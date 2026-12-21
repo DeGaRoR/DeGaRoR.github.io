@@ -1,0 +1,1 @@
+node tools/run_gates_long.js --jobs=2 --verbose --only=SPECFIX,JOINPARITY,CREWSEATS,COMMITHYGIENE,BUILT
