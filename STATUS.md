@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 11:48Z
+# WORKER-2 status, 2026-12-21 12:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **pl-mem2-g2**, started 11:36Z: pl-mem2-g2: line 1/3 in 11:39:12; pl-mem2-g2 (* Perf Lead): ref c38372741a2d886a6698344e43d6e1adae8d18a6 (claude/perf-mem-2, built, no build); three lines from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with t
+- **pl-crew2-g1**, started 12:28Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -546,6 +546,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:19 a0-cand5-2 RUNNING (A0 Assist; 1f6d12a7f claude/a0-cand5, 18 gates; red rows against fcc24a5eb from pilot-snap-1 base.log and a0-cand3-* logs on it, else run once there). Queued after it: pl-mem2-g2 (* Perf Lead; c38372741, three gate lines; DONE/FAIL at the end of the last commit's subject).
 - 11:36 a0-cand5-2 DONE (d3468a3b3): PASS 16 / FAIL 2 / NO VERDICT 0 on 1f6d12a7f. JOINPARITY 3 FAIL on both (one row differs from the base only by the base's trailing '[chain computed]'); COMMITHYGIENE FAIL (94d5db388's built files) where a0-cand3-5's log on fcc24a5eb has PASS. 11:36 pl-mem2-g2 RUNNING.
 - pl-crew2-g1 (* Perf Lead; 09e8c0fbf claude/ready/crew-log-2, built; two gate lines; are a0-cand4-1's two FRAMECOST cb.onBeforeRender rows gone?) queued after pl-mem2-g2.
+- pl-mem2-g2 (FAIL, PASS 9 / FAIL 2 / NV 0): commit 5d3c56470's subject counts read 0 by a counting bug in my push script; fixed, corrected subject at ca6cb1eed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -554,6 +555,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-mem2-g2 | 12:28 | end | FAIL  PASS 9 / FAIL 2 / NO VERDICT 0; pl-mem2-g2 (* Perf Lead): ref c38372741a2d886a6698344e43d6e1adae8d18a6 (claude/perf-mem-2, built, no build); three lines from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 PATCHFAR       PASS; L01 PREMISES       PASS; L01 PATCHBOUNDS    PASS; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 UISMOKE        PASS; L01 KTX2           PASS; L01 GFX            PASS; L02 PATCHWORKER    PASS; L02 FRAMECOST      FAIL (15); L03 TREESHEETS     PASS |
 | a0-cand5-2 | 11:36 | end | DONE a0-cand5-2  PASS 16 / FAIL 2 / NO VERDICT 0; a0-cand5-2 (A0 Assist, the first-update candidate): ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (claude/a0-cand5, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=18 gates, from flyDiy/; verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; CREWSEATS          PASS; CREWLOAD           PASS; CREWSYM            PASS; PILOTS             PASS; NODUMMY            PASS; SEATS              PAS |
 | pl-fly-smoke2 | 06:41 | end | DONE pl-fly-smoke2; fly_b.json: /tmp/claude-0/s/227682572163/scratchpad/out-pl-fly-smoke2/out/fly_b.json; every file the run wrote in ../ci/pl-fly-smoke2 is under out/: 1 entries |
 | pl-fly-smoke1 | 06:00 | end | ENV (no verdict): fly_pair.js stopped at once - page_rig.js refuses a software GPU unless told soft: 'page_rig: not on a real GPU: ANGLE (... SwiftShader ...)'. The command was run exactly as given (no --soft), and fly_pair.js passes no soft or needGpu option to page_rig.start at all (the word 'soft' is not in the file), so no flag can make it run on this box's software browser; it needs that option in fly_pair.js (as mem_pair.js has) or a real GPU. fly_b.json not made. HEAD fac2e48987728be907470210d6ba3b4e4bb40864 checked.; DONE pl-fly-smoke1 (the run did not end cleanly: ===== EXIT 1 2026-12 |
