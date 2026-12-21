@@ -1,8 +1,138 @@
-job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job nc3-node-base @ fcc24a5eba02551db751006e5fe9c8779f066276 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-nc3-node-base PARTIAL (from * Livery, NEW-CARDS-3 roster gates, base side; pushed after every batch). ref fcc24a5eba02551db751006e5fe9c8779f066276, built here first in its own checkout (node flyDiy/tools/build.js, not committed). The 109 gates asked, all run, in 5 batches of 22/22/22/22/21 in the order given: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<batch> (4 CPUs, so nproc-1 = 3). A gate killed for memory or with no GATE line runs once more alone (--jobs=1). No other side run here (the cards side is WORKER-3's).
+nc3-node-base DONE 2026-12-21T20:57:09Z: 109 node gates on fcc24a5eb (built here, build 797ba936f5ae, not committed): 94 PASS / 15 FAIL / 0 NO VERDICT, each from the gate's own GATE line. HEAD MATCH.
+ref fcc24a5eba02551db751006e5fe9c8779f066276, built in its own checkout (node flyDiy/tools/build.js, build exit 0, not committed). 5 batches of 22/22/22/22/21 gates, each: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<batch>. One side only (the cards side runs on WORKER-3), so no comparison here.
+Times: b1 15:50:09Z-16:59:35Z, b2 16:59:38Z-18:44:12Z, b3 18:44:14Z-18:56:06Z, b4 18:56:47Z-19:33:56Z, b5 20:29:20Z-20:56:06Z (b5 held from 19:34Z to 20:29Z for the A0 jobs reds-jp-1 and a0-lights-2, which ran alone in that gap; nothing else ran beside any batch).
+JOINPARITY: its GATE line is 'GATE JOINPARITY: 3 FAIL' (a count before FAIL), which this runner's first check did not read, so it was run once more alone (b3_JOINPARITY_alone, 35.5 s); both runs say 'GATE JOINPARITY: 3 FAIL'. Its verdict is FAIL, from its own line.
+The 15 FAIL gates, their GATE lines word for word:
+   b1   GATE ALTIPORT: FAIL (2)
+   b1   GATE APSMOOTH: FAIL
+   b1   GATE DESIGNCHECK: FAIL
+   b1   GATE DESIGNSIM: FAIL
+   b2   GATE DMGGEAR: FAIL
+   b2   GATE DMGSCAR: FAIL (2 of 111)
+   b2   GATE ENGCONFIG: FAIL
+   b3   GATE JOINPARITY: 3 FAIL
+   b3   GATE LINEUP: FAIL (6)
+   b3   GATE MICRO: FAIL
+   b3   GATE MISSIONFEAS: FAIL (2)
+   b4   GATE OPENORDER: FAIL (1)
+   b5   GATE TAXICLEAR: FAIL (9)
+   b5   GATE UNIFY: FAIL
+   b5   GATE WINGFLEX: FAIL (1)
+Every gate's verdict (batch | gate | its GATE line):
+   b1   ACCEPT         GATE ACCEPT: PASS
+   b1   AIDS           GATE AIDS: PASS
+   b1   ALTIPORT       GATE ALTIPORT: FAIL (2)
+   b1   APSMOOTH       GATE APSMOOTH: FAIL
+   b1   AUDIOENG       GATE AUDIOENG: PASS
+   b1   BENCH          GATE BENCH: PASS
+   b1   BENCHREPORT    GATE BENCHREPORT: PASS
+   b1   BOATLAB        GATE BOATLAB: PASS
+   b1   BRAKEDRAW      GATE BRAKEDRAW: PASS
+   b1   BUILT          GATE BUILT: PASS
+   b1   CANDIDATES     GATE CANDIDATES: PASS
+   b1   CESSNAVREF     GATE CESSNAVREF: PASS
+   b1   CLIP           GATE CLIP: PASS
+   b1   COMMITHYGIENE  GATE COMMITHYGIENE: PASS
+   b1   CONTRACTS      GATE CONTRACTS: PASS
+   b1   COOL           GATE COOL: PASS
+   b1   CREWSEATS      GATE CREWSEATS: PASS
+   b1   CTXRESTORE     GATE CTXRESTORE: PASS
+   b1   DASH           GATE DASH: PASS
+   b1   DESIGNCHECK    GATE DESIGNCHECK: FAIL
+   b1   DESIGNSIM      GATE DESIGNSIM: FAIL
+   b1   DMGCERT        GATE DMGCERT: PASS
+   b2   DMGFPS         GATE DMGFPS: PASS
+   b2   DMGGEAR        GATE DMGGEAR: FAIL
+   b2   DMGHEAL        GATE DMGHEAL: PASS
+   b2   DMGINST        GATE DMGINST: PASS
+   b2   DMGINTEGRITY   GATE DMGINTEGRITY: PASS
+   b2   DMGMEMBERS     GATE DMGMEMBERS: PASS
+   b2   DMGOCCUPANT    GATE DMGOCCUPANT: PASS
+   b2   DMGPAGEW       GATE DMGPAGEW: PASS
+   b2   DMGPOD         GATE DMGPOD: PASS
+   b2   DMGSCAR        GATE DMGSCAR: FAIL (2 of 111)
+   b2   DMGSCUFF       GATE DMGSCUFF: PASS
+   b2   DMGSKIN        GATE DMGSKIN: PASS
+   b2   DMGUPLOAD      GATE DMGUPLOAD: PASS
+   b2   DMGWRECK       GATE DMGWRECK: PASS
+   b2   ECON           GATE ECON: PASS
+   b2   ENGCONFIG      GATE ENGCONFIG: FAIL
+   b2   ENGINEDIALS    GATE ENGINEDIALS: PASS
+   b2   ENGUNITS       GATE ENGUNITS: PASS
+   b2   FIN            GATE FIN: PASS
+   b2   FLEET          GATE FLEET: PASS
+   b2   FLEX           GATE FLEX: PASS
+   b2   FREIGHT        GATE FREIGHT: PASS
+   b3   GEOPARITY      GATE GEOPARITY: PASS
+   b3   GPSFACE        GATE GPSFACE: PASS
+   b3   HANDLE         GATE HANDLE: PASS
+   b3   HULL           GATE HULL: PASS
+   b3   INTERIORCUT    GATE INTERIORCUT: PASS
+   b3   JOIN           GATE JOIN: PASS
+   b3   JOINPARITY     GATE JOINPARITY: 3 FAIL
+   b3   KNIFE          GATE KNIFE: PASS
+   b3   LAWN           GATE LAWN: PASS
+   b3   LEAVES         GATE LEAVES: PASS
+   b3   LINEUP         GATE LINEUP: FAIL (6)
+   b3   LIVERY         GATE LIVERY: PASS
+   b3   LIVERYSET      GATE LIVERYSET: PASS
+   b3   LIVERYSTICKERS GATE LIVERYSTICKERS: PASS
+   b3   LIVERYTEXT     GATE LIVERYTEXT: PASS
+   b3   LOAD           GATE LOAD: PASS
+   b3   MEDIA          GATE MEDIA: PASS
+   b3   MICRO          GATE MICRO: FAIL
+   b3   MISSIONFEAS    GATE MISSIONFEAS: FAIL (2)
+   b3   MISSIONS       GATE MISSIONS: PASS
+   b3   MUDCOAT        GATE MUDCOAT: PASS
+   b3   MUDDEPOSIT     GATE MUDDEPOSIT: PASS
+   b4   MUDFLY         GATE MUDFLY: PASS
+   b4   NACLAG         GATE NACLAG: PASS
+   b4   NAMES          GATE NAMES: PASS
+   b4   NEWPLANE       GATE NEWPLANE: PASS
+   b4   OPENORDER      GATE OPENORDER: FAIL (1)
+   b4   PERFBENCH      GATE PERFBENCH: PASS
+   b4   PETRELTRIM     GATE PETRELTRIM: PASS
+   b4   PHONEFX        GATE PHONEFX: PASS
+   b4   PHONETRIP      GATE PHONETRIP: PASS
+   b4   PHYSPAGES      GATE PHYSPAGES: PASS
+   b4   PILLAR         GATE PILLAR: PASS
+   b4   PILOT          GATE PILOT: PASS
+   b4   PILOTCANFLY    GATE PILOTCANFLY: PASS
+   b4   PILOTS         GATE PILOTS: PASS
+   b4   PLAN           GATE PLAN: PASS
+   b4   PLANEFICHE     GATE PLANEFICHE: PASS
+   b4   PLANELISTS     GATE PLANELISTS: PASS
+   b4   POD            GATE POD: PASS
+   b4   PRICE          GATE PRICE: PASS
+   b4   PROCURE        GATE PROCURE: PASS
+   b4   PROFILE        GATE PROFILE: PASS
+   b4   PROPCLEAR      GATE PROPCLEAR: PASS
+   b5   QSCUT          GATE QSCUT: PASS
+   b5   ROLLSND        GATE ROLLSND: PASS
+   b5   ROUGHWHEEL     GATE ROUGHWHEEL: PASS
+   b5   ROUTES         GATE ROUTES: PASS
+   b5   SIMWORKER      GATE SIMWORKER: PASS
+   b5   SNAPSHOTS      GATE SNAPSHOTS: PASS
+   b5   SNOWFLY        GATE SNOWFLY: PASS
+   b5   STICKERFIT     GATE STICKERFIT: PASS
+   b5   STOL           GATE STOL: PASS
+   b5   STORY          GATE STORY: PASS
+   b5   STRUTOPT       GATE STRUTOPT: PASS
+   b5   TAILSKIN       GATE TAILSKIN: PASS
+   b5   TAXICLEAR      GATE TAXICLEAR: FAIL (9)
+   b5   TECH           GATE TECH: PASS
+   b5   TIPROW         GATE TIPROW: PASS
+   b5   UNIFY          GATE UNIFY: FAIL
+   b5   WEARPRICE      GATE WEARPRICE: PASS
+   b5   WEARTAB        GATE WEARTAB: PASS
+   b5   WHEELSIZE      GATE WHEELSIZE: PASS
+   b5   WINGFLEX       GATE WINGFLEX: FAIL (1)
+   b5   WINGSTRUCT     GATE WINGSTRUCT: PASS
+Every FAIL (and '! ') row of every batch follows below, word for word, batch by batch (b1 199 rows, b2 16, b3 12, b4 10, b5 17).
 build: build 797ba936f5ae, build exit 0; HEAD fcc24a5eba02551db751006e5fe9c8779f066276; not committed.
 
 == s0_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T15:50:02Z | end 2026-12-21T15:50:06Z rc=0
