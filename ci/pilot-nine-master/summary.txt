@@ -1,3 +1,4 @@
+pilot-nine-master DONE: 9 PASS / 9 FAIL / 0 NO VERDICT on 87f68efbb (FAIL: TAKEOFF, LINEUP, TAXICLEAR, DESTTO, PREMCOOK, STORYPACK, ALTIPORT, SLOPE, FLIGHTQ). Against pilot-nine-gates 036d044e4 (4 PASS / 14 FAIL): no gate is red only on master. Rows: 23 on both, 121 only on the branch, 10 only on master.
 job pilot-nine-master @ 87f68efbb54adaedd3d813ac33e9a415eb08c020 — PARTIAL: 20 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
