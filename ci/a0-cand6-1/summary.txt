@@ -1,0 +1,67 @@
+a0-cand6-1 on 61b171d2d: PASS 5 / FAIL 2 / NO VERDICT 0 of 7; red: FRAMECOST,ROUNDTRIP  (job still running)
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT
+
+FRAMECOST: FAIL  [GATE FRAMECOST: FAIL (15)]
+   cand3 fcc24a5eb: GATE FRAMECOST: FAIL in base/a0-cand3-2__L10.log
+   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      word for word on cand3: YES
+   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      word for word on cand3: YES
+   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      word for word on cand3: YES
+   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      word for word on cand3: YES
+   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      word for word on cand3: YES
+   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      word for word on cand3: YES
+   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      word for word on cand3: YES
+   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      word for word on cand3: YES
+   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      word for word on cand3: YES
+   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      word for word on cand3: YES
+   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      word for word on cand3: YES
+   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      word for word on cand3: YES
+   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      word for word on cand3: YES
+   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      word for word on cand3: YES
+   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+      word for word on cand3: YES
+FLIGHTREC: PASS
+PROGRAMS: PASS
+UISMOKE: PASS
+ROUNDTRIP: FAIL  [GATE ROUNDTRIP: FAIL (5)]
+   cand3 fcc24a5eb: GATE ROUNDTRIP: FAIL in base/a0-cand3-3__L13.log
+   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      word for word on cand3: YES
+   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      word for word on cand3: YES
+   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      word for word on cand3: YES
+   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      word for word on cand3: YES
+   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+      word for word on cand3: YES
+BUILT: PASS
+COMMITHYGIENE: PASS
+
+== ABOVE ALL: are the two rows of a0-cand4-1 (a12b14851, claude/ci-results-a0-cand4-1 run.log) gone from FRAMECOST here?
+   FAIL cessna stand/cb.onBeforeRender rose 4 -> 11 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      in a0-cand4-1 run.log: yes; here (FRAMECOST FAIL): NOT in the FRAMECOST section: GONE
+      lines here naming "cessna stand" and onBeforeRender: none
+   FAIL cessna taxi/cb.onBeforeRender rose 4 -> 11 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      in a0-cand4-1 run.log: yes; here (FRAMECOST FAIL): NOT in the FRAMECOST section: GONE
+      lines here naming "cessna taxi" and onBeforeRender: none
+   every FRAMECOST line here naming onBeforeRender: 5
+      ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (14 counters: cb.onBeforeRender 4 -> 104)
+      stand/cb.onBeforeRender                               4          4
+      taxi/cb.onBeforeRender                                4          4
+      stand/cb.onBeforeRender                               4          4
+      taxi/cb.onBeforeRender                                4          4
+
