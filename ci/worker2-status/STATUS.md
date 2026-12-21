@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 13:28Z
+# WORKER-2 status, 2026-12-21 13:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -551,6 +551,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-tw-guard-1 (A0 Assist) started 12:41:16 on fba5405af, HEAD checked; line 2 = planted TAIL-GUARD mutant
 - reds-tw-guard-1 done: line 1 PASS 3 / FAIL 2 (JOINPARITY 3 rows, COMMITHYGIENE 94d5db388); line 2 mutant caught
 - pl-geom-2 (Perf Lead) started on f01e1be92, HEAD checked; soft browser, geom_list.js
+- pl-geom-3 (Perf Lead) queued after pl-geom-2 (which had already started 13:28:07, so both run) on 3d77ade31
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
