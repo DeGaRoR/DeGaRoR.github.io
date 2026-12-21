@@ -1,7 +1,7 @@
 job: a0-rollanim-1
 sha: 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [r0_base_prep]
 start 2026-12-21T14:38:41Z
@@ -37,6 +37,11 @@ end 2026-12-21T14:41:47Z rc=0
 start 2026-12-21T14:41:49Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?"
 end 2026-12-21T14:42:34Z rc=0
+
+[r6_base]
+start 2026-12-21T14:42:36Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?"
+end 2026-12-21T14:43:20Z rc=0
 
 [build]
 prep: ours 61b171d2da6fe6300c601ea231a2d03b5003f9b1 run_gates_long exit 0; base 6167a787396a760ac732577eb109f9374f5ebe45 run_gates_long exit 0; no build (built refs).

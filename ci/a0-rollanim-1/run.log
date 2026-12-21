@@ -113,3 +113,22 @@ total             44.1 s
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ r6_base ################
+start 2026-12-21T14:42:36Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?"
+end 2026-12-21T14:43:20Z rc=0
+
+6167a787396a760ac732577eb109f9374f5ebe45
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    43.9 s
+total             43.9 s
+
+BATTERY: PASS
+run_gates exit 0
+
