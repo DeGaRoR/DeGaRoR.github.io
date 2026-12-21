@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T08:12:44Z
+# WORKER-1 status, 2026-12-21T09:49:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -546,6 +546,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:44Z A0 REDS (and A0 Assist): reds-47-1 on 5ffe2149a, HEADCHECK OK: step 1 done (line 02, jobs 1, 1391 s): all 7 PASS: PREMCOOK, PREMRASTER, STORYPACK, HITBOX, DMGLOOK, COMMITHYGIENE, BUILT. Step 2 (node ../ci/reds-47/mut.js) running since 06:44Z.
 - 07:12Z A0 REDS (and A0 Assist): reds-47-1 DONE (claude/ci-results-reds-47-1 2696f7404, summary.txt, L02.log, L03.log) on 5ffe2149a, HEADCHECK OK. Step 1: all 7 PASS. Step 2 mut.js (1612 s, exit 0): 7 MUT, 7 AS WANTED / 0 NOT AS WANTED / 0 ANCHOR. premraster_nan red (FAIL a number at every one of 178341 points); premraster_index red (FAIL indexes as the scans, 851 surface differ); premcook_off7cm red (FAIL within PREMRASTER tolerances, worst 70.0 mm); premcook_bumpy30cm green (PARKED inside a bumpy strip worst 300.1 mm); story_places red (FAIL 13 aerodromes and places both read, 33 aerodromes, 0 places); look_slot red (3 FAIL rows, jodel trunk-0 bad 4, trunk-2.5 bad 2, noseover bad 1); look_slow green (worst plan about 50 ms printed only, 3 PASS). Each red mutant names its own gate FAIL; each parked row stays PARKED. Also printed in premcook mutants: err premises dress site:s36/i1 Cannot read properties of null (reading 0), in both premcook mutants only (not in the unmutated PREMCOOK of step 1, L02.log). reds-46-1 started 07:11Z on e8d5b80ea, HEADCHECK OK.
 - 08:13Z A0 REDS: reds-46-1 on e8d5b80ea (HEADCHECK OK), line 02 (33 gates, jobs 2) running since 07:11Z: 4 of 33 done so far (DMGDETERMINISM and DMGNOSE among the long ones); line 03 (TREECRASH DMGWALL DMGCERTCOST DMGPOD, jobs 1) after it. Partial pushes as gates land. Nothing else on my queue.
+- 09:50Z A0 REDS: reds-46-1 on e8d5b80ea, line 02 (33 gates, jobs 2) done in 9466 s, all 33 with a GATE line, no page killed, no memory kill: 22 PASS, 11 FAIL: SLOPE (3), DMGGEAR, DMGCLUSTERS, DMGSETTLE, DMGLOOK, DMGDAMP (4), DMGTYRE (5), DMGFABRIC, DMGSCAR (2 of 111), DMGDETERMINISM, OBSTACLE. Rows word for word in the summary (claude/ci-results-reds-46-1, partial pushed). Line 03 (TREECRASH DMGWALL DMGCERTCOST DMGPOD, jobs 1) running since 09:49Z; no base run, as you asked.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
