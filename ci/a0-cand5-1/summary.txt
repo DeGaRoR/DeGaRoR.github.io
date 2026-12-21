@@ -1,0 +1,19 @@
+a0-cand5-1 (A0 Assist, the first update candidate): on 1f6d12a7f (claude/a0-cand5, built as committed, no build), the 11 gates of your cmd, --jobs=2; in progress. L02.log the run; B03.log the red gates with no log on cand4 or cand3, once on a12b14851.
+
+LINE 01/3 start 11:20:45, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 01 exit 0, 0 s | 0 GATE lines
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  FRAMECOST        NOT RUN YET (line 02)
+  ROUNDTRIP        NOT RUN YET (line 02)
+  PROGRAMS         NOT RUN YET (line 02)
+  GFX              NOT RUN YET (line 02)
+  GFXLOOK          NOT RUN YET (line 02)
+  ATMO             NOT RUN YET (line 02)
+  FMIST            NOT RUN YET (line 02)
+  SHADOWSKY        NOT RUN YET (line 02)
+  CLOUD            NOT RUN YET (line 02)
+  CLOUDGHOST       NOT RUN YET (line 02)
+  ASSETS           NOT RUN YET (line 02)
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
