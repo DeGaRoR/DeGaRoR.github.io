@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T06:33:51Z
-RUNNING: reds-tyre-hunt-1 since 06:33Z (the hunt since 06:33Z)
+2026-12-21T06:40:05Z
+RUNNING: reds-tyre-hunt-1 since 06:33Z (the hunt; tries #0 PASS on 30b4ec8ea, #1 FAIL (4) on 2c2a74459: the first two PASS then FAIL, as the hunt needs; bisecting)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
