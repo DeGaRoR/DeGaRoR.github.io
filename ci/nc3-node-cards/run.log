@@ -5384,3 +5384,310 @@ total            656.2 s
 wall             464.9 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=MUDFLY,NACLAG,NAMES,NEWPLANE,OPENORDER,PERFBENCH
+[run_gates] 0/9 jobs done · running MUDFLY 30 s, OPENORDER/0 30 s, OPENORDER/1 30 s
+[run_gates] 0/9 jobs done · running MUDFLY 60 s, OPENORDER/0 60 s, OPENORDER/1 60 s
+[run_gates] 0/9 jobs done · running MUDFLY 90 s, OPENORDER/0 90 s, OPENORDER/1 90 s
+[run_gates] 0/9 jobs done · running MUDFLY 120 s, OPENORDER/0 120 s, OPENORDER/1 120 s
+[run_gates] 0/9 jobs done · running MUDFLY 150 s, OPENORDER/0 150 s, OPENORDER/1 150 s
+[run_gates] 0/9 jobs done · running MUDFLY 180 s, OPENORDER/0 180 s, OPENORDER/1 180 s
+[run_gates] 0/9 jobs done · running MUDFLY 210 s, OPENORDER/0 210 s, OPENORDER/1 210 s
+[run_gates] 0/9 jobs done · running MUDFLY 240 s, OPENORDER/0 240 s, OPENORDER/1 240 s
+[run_gates] 0/9 jobs done · running MUDFLY 270 s, OPENORDER/0 270 s, OPENORDER/1 270 s
+[run_gates] 0/9 jobs done · running MUDFLY 300 s, OPENORDER/0 300 s, OPENORDER/1 300 s
+[run_gates] 0/9 jobs done · running MUDFLY 330 s, OPENORDER/0 330 s, OPENORDER/1 330 s
+[run_gates] 0/9 jobs done · running MUDFLY 360 s, OPENORDER/0 360 s, OPENORDER/1 360 s
+[run_gates] 0/9 jobs done · running MUDFLY 390 s, OPENORDER/0 390 s, OPENORDER/1 390 s
+[run_gates] 0/9 jobs done · running MUDFLY 420 s, OPENORDER/0 420 s, OPENORDER/1 420 s
+[run_gates] 1/9 jobs done · running OPENORDER/0 450 s, OPENORDER/1 450 s, OPENORDER/2 10 s
+[run_gates] 1/9 jobs done · running OPENORDER/0 480 s, OPENORDER/1 480 s, OPENORDER/2 40 s
+[run_gates] 2/9 jobs done · running OPENORDER/0 510 s, OPENORDER/2 70 s, OPENORDER/3 11 s
+[run_gates] 2/9 jobs done · running OPENORDER/0 540 s, OPENORDER/2 100 s, OPENORDER/3 41 s
+[run_gates] 2/9 jobs done · running OPENORDER/0 571 s, OPENORDER/2 130 s, OPENORDER/3 71 s
+[run_gates] 2/9 jobs done · running OPENORDER/0 601 s, OPENORDER/2 160 s, OPENORDER/3 101 s
+[run_gates] 2/9 jobs done · running OPENORDER/0 631 s, OPENORDER/2 191 s, OPENORDER/3 131 s
+[run_gates] 3/9 jobs done · running OPENORDER/2 221 s, OPENORDER/3 161 s, NAMES 1 s
+[run_gates] 3/9 jobs done · running OPENORDER/2 251 s, OPENORDER/3 191 s, NAMES 31 s
+[run_gates] 4/9 jobs done · running OPENORDER/2 281 s, OPENORDER/3 221 s, NEWPLANE 3 s
+[run_gates] 4/9 jobs done · running OPENORDER/2 311 s, OPENORDER/3 251 s, NEWPLANE 34 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 341 s, OPENORDER/3 281 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 371 s, OPENORDER/3 311 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 401 s, OPENORDER/3 341 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 431 s, OPENORDER/3 371 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 461 s, OPENORDER/3 401 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 491 s, OPENORDER/3 431 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 521 s, OPENORDER/3 461 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 551 s, OPENORDER/3 491 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 581 s, OPENORDER/3 521 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 611 s, OPENORDER/3 551 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 641 s, OPENORDER/3 581 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 671 s, OPENORDER/3 611 s
+[run_gates] 6/9 jobs done · running OPENORDER/2 701 s, OPENORDER/3 641 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 731 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 761 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 791 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 821 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 851 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 881 s
+[run_gates] 7/9 jobs done · running OPENORDER/2 911 s
+[run_gates] 8/9 jobs done · running NACLAG 26 s
+[run_gates] 8/9 jobs done · running NACLAG 56 s
+=== NACLAG ===
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+1. LINT - the early readers of CAGE_WING (MANIFEST.editor, ahead of _cage_wing.js)
+  ok     every layer ahead of the wing that reads window.CAGE_WING places through CAGE_WING_EARLY - readers: _cage_cowl.js, _cage_eng.js
+2. PAIRS - card A then card B == card B fresh (its own process); B rebuilt == B
+  savannah -> da62: wing x2  hubs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]  CG 53.50 %  SM 1.10 %  placed again ["cowl","eng"]  (fresh: CG 53.50 %, SM 1.10 %)
+  ok     savannah -> da62: the fresh da62 stands its engines on the wing - wing x2
+  ok     savannah -> da62: da62's fresh build (the first in its process) is its steady state
+  ok     savannah -> da62: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of da62
+  ok     savannah -> da62: da62 rebuilt is the same aeroplane
+  ok     savannah -> da62: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     savannah -> da62: a rebuild on the same wing places nothing twice - []
+  jodel -> twinBush: wing x2  hubs [[2.8,0.738,3.014],[-2.8,0.738,3.014]]  CG 51.66 %  SM -11.02 %  placed again ["cowl","eng"]  (fresh: CG 51.66 %, SM -11.02 %)
+  ok     jodel -> twinBush: the fresh twinBush stands its engines on the wing - wing x2
+  ok     jodel -> twinBush: twinBush's fresh build (the first in its process) is its steady state
+  ok     jodel -> twinBush: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of twinBush
+  ok     jodel -> twinBush: twinBush rebuilt is the same aeroplane
+  ok     jodel -> twinBush: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     jodel -> twinBush: a rebuild on the same wing places nothing twice - []
+  da62 -> p38: wing x2  hubs [[1.347,0.076,2.574],[-1.347,0.076,2.574]]  CG 35.26 %  SM 6.42 %  placed again ["cowl","eng"]  (fresh: CG 35.26 %, SM 6.42 %)
+  ok     da62 -> p38: the fresh p38 stands its engines on the wing - wing x2
+  ok     da62 -> p38: p38's fresh build (the first in its process) is its steady state
+  ok     da62 -> p38: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of p38
+  ok     da62 -> p38: p38 rebuilt is the same aeroplane
+  ok     da62 -> p38: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     da62 -> p38: a rebuild on the same wing places nothing twice - []
+3. VALIDATED - no wing engine, no early reader, nothing placed twice
+  ok     cub: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.37 %, SM 17.69 %, spec fbe6d23a74394b74
+  ok     jodel: nose mount, no early reader, nothing placed again - readers [], again []; CG 26.32 %, SM 4.48 %, spec c2394af77529029c
+  ok     cessna: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.94 %, SM 30.24 %, spec 0afcd6e139ff07fb
+  ok     floats: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.92 %, SM 27.22 %, spec 940deda7061aef7d
+4. SELFTEST - the doctored tree must go red
+  doctored savannah -> da62: hubs [[1.61,0.676,2.869],[-1.61,0.676,2.869]]  CG 56.06 %  SM -3.00 %; rebuilt: hubs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]  CG 53.50 %
+  ok     CAUGHT: CAGE_WING_EARLY.publish stood down, the DA62-alike after the Savannah-alike stands on the old wing (the lag reproduced) - engine hubs [[1.61,0.676,2.869],[-1.61,0.676,2.869]] vs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]; cowls [[1.61,0.676,2.214],[-1.61,0.676,2.214]] vs [[2.45,-0.315,2.327],[-2.45,-0.315,2.327]]; flown spec: 6 values (spec.engines.0.x -0.234985028351145 vs -0.3478111186571886; spec.engines.0.y 1.380615813863657 vs 0.3892489454175817; spec.engines.0.z 1.6099999999999999 vs 2.4499999999999997); CG 56.06 % vs 53.50 %; SM -3.00 % vs 1.10 %; status line
+  ok     the doctored tree's rebuild cures it (the bug's own signature: one build late)
+  ok     CAUGHT: the LINT over a cowl layer that reads the wing without registering goes red - bad: _cage_cowl.js
+
+all checks pass (71 s)
+GATE NACLAG: PASS
+=== OPENORDER ===
+--- shard 0/4 (659.8 s) ---
+GATE OPENORDER [shard 0/4]: 39 rows
+  the page up, 359 s
+      1 Piper Cub after the page's own: 35 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 37 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 34 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 38 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 45 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 64 s, 0 errors, 12 layers drawn
+(exit code null)
+--- shard 1/4 (499.5 s) ---
+GATE OPENORDER [shard 1/4]: 39 rows
+  the page up, 359 s
+     50 Cessna 172 after the page's own: 47 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 31 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 29 s, 0 errors, 11 layers drawn
+(exit code null)
+--- shard 2/4 (914.8 s) ---
+GATE OPENORDER [shard 2/4]: 39 rows
+  the page up, 307 s
+     21 pusherLight after the page's own: 26 s, 0 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 24 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 29 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 33 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 26 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 32 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 71 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 28 s, 0 errors, 11 layers drawn
+    103 Christen Eagle after Beaver: 28 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 31 s, 0 errors, 9 layers drawn
+  PASS 104 Lazair: the same after Christen Eagle and after Lazair
+  PASS 103 Christen Eagle: the same after Beaver and after Lazair
+  FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -1.0477 | -0.9837
+         drawn.eng.hi.1: 0.8623 | 0.9263
+         spec.engines.0.y: 0.5915327247447825 | 0.6555327247447824
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after pusherLight and after B-ITES
+  FAIL 21 pusherLight: the same after the page's own and after twinBoomFail - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.3808 | -0.3888
+         drawn.eng.hi.1: 1.2092 | 1.2012
+         spec.engines.0.y: 1.0523572155608698 | 1.0443572155608698
+  914 s
+GATE OPENORDER: FAIL (2)
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 3/4 (645.0 s) ---
+GATE OPENORDER [shard 3/4]: 39 rows
+  the page up, 293 s
+    105 Mini-Max after the page's own: 24 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 36 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 31 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 26 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 31 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 22 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 25 s, 0 errors, 11 layers drawn
+    123 Blue Plane after Risen: 35 s, 0 errors, 13 layers drawn
+    124 DC3 v3 after Blue Plane: 56 s, 0 errors, 12 layers drawn
+    125 The Bee after DC3 v3: 27 s, 0 errors, 12 layers drawn
+  PASS 125 The Bee: the same after DC3 v3 and after The Bee
+(exit code null)
+(shard partition disagrees: none none 1/4 none — a heavy job was dropped or flown twice)
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     a candidate tile wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser: the official group first, then the candidates, each its word
+  ok     an official card opens through the candidate door, once
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)
+  ok     the chooser: a shape whose plane is not on the lists stays a shape
+  ok     the chooser: the Cub-alike opens the real Cub through the list door, nothing built (Q5)
+  ok     the shape query: the reason or null, nothing built (the FLEET greys with it)
+  ok     the shape door: a blocked shape answers its reason, nothing built
+  ok     the shape door: the Skymaster built once with the panel closed (the FLEET screen's door)
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.74,"s1Drop":0.457,"passes":3,"s2Drop":0.517},"engines":1,"empty":261.18,"gross":402.98,"Vs":71.03,"TORun":136,"climb":5.28,"sm":0.3,"deck":1.18,"propClear":0.37,"n (16.5 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20808 (NEWPLANE_SEED=20808 replays it)
+  ok     random 20808#0: composed and built (eab nose radial low tail, empty 403 kg)
+  ok     random 20808#1: composed and built (sail pusher inline mid trike, empty 204 kg)
+  ok     random 20808#2: composed and built (ul1 nose flat parasol tail, empty 413 kg)
+  ok     random 20808#3: composed and built (lsa twin flat mid floats, empty 562 kg)
+  ok     random 20808#4: composed and built (eab nose flat biplane floats, empty 374 kg)
+  67 ok, 0 failed, 38.6 s
+GATE NEWPLANE: PASS
+=== MUDFLY ===
+THE CIRCUITS (the pilot, HOME 1100 m): take-off roll / landing roll (m), x grass, outcome
+  aeroplane               grass                 firm mud (11)                     soft mud (12)
+  Piper Cub (list:1)       105 /  93 ok          106 x1.01 / 101 x1.09 ok          120 x1.14 /  77 x0.83 ok         
+  Cessna 172 (list:50)     296 / 215 ok          307 x1.04 / 239 x1.11 ok            -      /   -      rejected-takeoff
+  PC-6 (drafting, wheels)   96 / 304 ok           96 x1.00 / 317 x1.04 ok          100 x1.04 / 182 x0.60 ok         
+  THE LIMITS (no pilot, full power from rest, stick neutral; soft mud's k x f): the run to 0.9 Vs (m), STUCK = not within 60 s / 1100 m
+  aeroplane                    f 1   f 0.7   f 0.5  f 0.35  f 0.25  f 0.15   stuck limit f*   at rest on soft mud (main, main, third)
+  Piper Cub (list:1)            80      94  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 0.50 (stuck at 0.5)        3.3 cm, 3.3 cm, 5.6 cm
+  Cessna 172 (list:50)      NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 1.00 (stuck at 1)          7.7 cm, 7.8 cm, 4.9 cm
+  PC-6 (drafting, wheels)       54      57      60      68      84      95   gets off at every f          4.6 cm, 4.8 cm, 9.9 cm
+  (440 s)
+GATE MUDFLY: PASS
+=== PERFBENCH ===
+FAIL 1 the game menu's row "Benchmark"
+  selftest wire: red (ok)
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  selftest disarm: red (ok)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  selftest even: red (ok)
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  selftest stopped: red (ok)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  selftest seg: red (ok)
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== NAMES ===
+GATE NAMES - 19 real names held out of 304 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:582: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 2:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  caught 6 a new strip of the editor, not named yet (6 the runway w99 ("strip 33" in the record) has no name in the table (01_names.js fields))
+  caught 6 a runway named by its id (6 the runway w11 is named by an id: "w11")
+  caught 6 a runway carrying the editor's number (6 the runway w11 carries the editor's number, not a name: "strip 20")
+  caught 6 two runways with one name (6 the contract fields name w11 "Cabin Lake Meadow", the table "The Ridge")
+  caught 6 the map a name behind the table (6 the map names w12 "Ridge Strip", the table "The Ridge")
+  caught 7 the autopilot prints the field id (7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3"))
+  caught 7 the autopilot prints the plot id (7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)"))
+  caught 7 the loading screen prints the strip id (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the loading screen adds the builder's word ("Cove Land (coarse)") (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the empty stand prints the hangar id (7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2"))
+  caught 7 a fallback to the raw id (7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id))
+  caught 7 a job lands at the hill (7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate waits at Ridgeback.")
+  caught 8 the old radio line back on the air (8 the station plays the held line wx.softStrip.1)
+  caught 8 another line of the radio names the old town (8 the radio speaks an old name (wx.softStrip.2: Metlakatla): "The Metlakatla strips will be mushy after the rain, so mind your wheels.")
+  caught 8 the line recorded again, its hold left (8 the held line wx.softStrip.1 names nothing old any more: take it off radio_talk.js HELD)
+  caught 7 a line of the story says HOME (7 src/core/79_story.js:473 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the s)
+  caught 7 the hangar refusal prints its id (7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet")
+  green  a real name in a COMMENT (never shown)
+  selftest: 28 of 28 as they must be
+(57.2 s)
+GATE NAMES: PASS
+
+──────── summary ────────
+NACLAG    PASS    71.5 s
+OPENORDER FAIL   914.8 s  [4 shards]
+NEWPLANE  PASS    38.7 s
+MUDFLY    PASS   440.1 s
+PERFBENCH PASS     1.0 s
+NAMES     PASS    57.3 s
+total           1523.4 s
+wall            1426.5 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

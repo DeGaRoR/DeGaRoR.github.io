@@ -112,12 +112,14 @@ MISSIONFEAS FAIL (GATE MISSIONFEAS: FAIL (2))
 MISSIONS PASS
 MUDCOAT PASS
 MUDDEPOSIT PASS
-MUDFLY PENDING (not run yet)
-NACLAG PENDING (not run yet)
-NAMES PENDING (not run yet)
-NEWPLANE PENDING (not run yet)
-OPENORDER PENDING (not run yet)
-PERFBENCH PENDING (not run yet)
+MUDFLY PASS
+NACLAG PASS
+NAMES PASS
+NEWPLANE PASS
+OPENORDER NO VERDICT (ETIMEDOUT/killed: (exit code null)); 1 GATE line(s): GATE OPENORDER: FAIL (2)
+    FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 21 pusherLight: the same after the page's own and after twinBoomFail - spec 1, errors 0, notes 0, drawn 2 differ
+PERFBENCH PASS
 PETRELTRIM PENDING (not run yet)
 PHONEFX PENDING (not run yet)
 PHONETRIP PENDING (not run yet)
