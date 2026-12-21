@@ -1,6 +1,6 @@
-2026-12-21T22:29:23Z
+2026-12-21T23:03:49Z
 RUNNING: engrows-2-ab since 22:08:06Z (batch 1 of 7, line A; held after it for width-c7-2)
-QUEUE PLACES: 1 width-c7-2 FAST TRACK (A f621667b1 committed build vs B master 28eb53644, 15 gates; starts when engrows-2-ab's running batch ends) / 2 engrows-2-ab (A 1fbaa44f4 vs B master 28eb53644: 107 card gates; resumes after width-c7-2)
+QUEUE PLACES: 1 width-c7-2 FAST TRACK (A f621667b1 committed build vs B master 28eb53644, 15 gates; starts when engrows-2-ab's running batch ends) / 2 engrows-2-ab (A 1fbaa44f4 vs B master 28eb53644: 107 card gates; resumes after width-c7-2) / 3 garageids-2 (line A 401d879c4 9 gates, mutants B d1ba82f55 and C 9d7a409f0 GARAGEIDS; each built)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
