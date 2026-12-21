@@ -1,7 +1,7 @@
 job: width-1-ab
 sha: 4ecdcd9a175eafe5677e700c36f79008d2cac132 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 
 [A_build]
 start 2026-12-21T20:56:36Z
@@ -16,6 +16,7 @@ end 2026-12-21T21:23:00Z rc=0
 [A_h2]
 start 2026-12-21T21:50:07Z
 cmd: git rev-parse HEAD; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=TECH,STARTER,SPITFIX,GPSFACE,ROLLANIM,SUBSTEP,SIMWORKER,WEATHER,PROPCLEAR,PROPFIT,CARDDRAG,REALBAND,REALREFS,JOIN,JOINPARITY; echo "run_gates exit $?"
+end 2026-12-21T21:58:34Z rc=0
 
 [B_h1]
 start 2026-12-21T21:23:03Z

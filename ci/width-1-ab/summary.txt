@@ -1,4 +1,4 @@
-job width-1-ab @ 4ecdcd9a175eafe5677e700c36f79008d2cac132 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job width-1-ab @ 4ecdcd9a175eafe5677e700c36f79008d2cac132 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -89,6 +89,32 @@ the gates' own lines:
      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
    FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
+== A_h2: git rev-parse HEAD; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=TECH,STARTER,SPITFIX,GPSFACE,ROLLANIM,SUBSTEP,SIMWORKER,WEATHER,PROPCLEAR,PROPFIT,CARDDRAG,REALBAND,REALREFS,JOIN,JOINPARITY; echo "run_gates exit $?" | start 2026-12-21T21:50:07Z | end 2026-12-21T21:58:34Z rc=0
+the gates' own lines:
+   GATE SUBSTEP: PASS
+   GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+   GATE ROLLANIM: PASS
+   GATE REALREFS: PASS
+   GATE REALBAND: FAIL
+   GATE CARDDRAG: PASS
+   GATE WEATHER: PASS
+   GATE JOIN: PASS
+   GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+   GATE PROPCLEAR: PASS
+   GATE JOINPARITY: 3 FAIL
+   GATE STARTER: PASS
+   GATE SIMWORKER: PASS
+   GATE SPITFIX: PASS
+   GATE PROPFIT: PASS
+   GATE TECH: PASS
+   GATE GPSFACE: PASS
+     FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+     FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+     FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
 == the table, A (branch 4ecdcd9a1, built here) | B (base master 6167a7873, as built): each gate's own GATE line (an alone rerun's line where the batch gave none)
    GATE          half  | A                        | B
    ENGMESH       h1    | PASS                     | PASS
@@ -106,21 +132,21 @@ the gates' own lines:
    SAVE          h1    | PASS                     | PASS
    DESIGNCHECK   h1    | FAIL                     | FAIL
    PROCURE       h1    | FAIL (7 of 3170)         | PASS
-   TECH          h2    | (not run yet)            | (not run yet)
-   STARTER       h2    | (not run yet)            | (not run yet)
-   SPITFIX       h2    | (not run yet)            | (not run yet)
-   GPSFACE       h2    | (not run yet)            | (not run yet)
-   ROLLANIM      h2    | (not run yet)            | (not run yet)
-   SUBSTEP       h2    | (not run yet)            | (not run yet)
-   SIMWORKER     h2    | (not run yet)            | (not run yet)
-   WEATHER       h2    | (not run yet)            | (not run yet)
-   PROPCLEAR     h2    | (not run yet)            | (not run yet)
-   PROPFIT       h2    | (not run yet)            | (not run yet)
-   CARDDRAG      h2    | (not run yet)            | (not run yet)
-   REALBAND      h2    | (not run yet)            | (not run yet)
-   REALREFS      h2    | (not run yet)            | (not run yet)
-   JOIN          h2    | (not run yet)            | (not run yet)
-   JOINPARITY    h2    | (not run yet)            | (not run yet)
+   TECH          h2    | PASS                     | (not run yet)
+   STARTER       h2    | PASS                     | (not run yet)
+   SPITFIX       h2    | PASS                     | (not run yet)
+   GPSFACE       h2    | PASS                     | (not run yet)
+   ROLLANIM      h2    | PASS                     | (not run yet)
+   SUBSTEP       h2    | PASS                     | (not run yet)
+   SIMWORKER     h2    | PASS                     | (not run yet)
+   WEATHER       h2    | PASS                     | (not run yet)
+   PROPCLEAR     h2    | PASS                     | (not run yet)
+   PROPFIT       h2    | PASS                     | (not run yet)
+   CARDDRAG      h2    | PASS                     | (not run yet)
+   REALBAND      h2    | FAIL                     | (not run yet)
+   REALREFS      h2    | PASS                     | (not run yet)
+   JOIN          h2    | PASS                     | (not run yet)
+   JOINPARITY    h2    | 3 FAIL                   | (not run yet)
    ENGN          -     | not a gate on this ref   | not a gate on this ref
    second half: 2026-12-21T21:50:06Z second half check, corrected by hand: NOT_STARTED. The first, automatic check (21:49:19Z, kept below) said STARTED by mistake: it matched a line in WORKER-1's log section ('20:45Z Livery: JOB width-1-ab2 (FAST TRACK) received and queued to run NEXT, right after cars-w2-1 ends'), not its Running section. WORKER-1's STATUS.md (21:48:10Z) shows '## Running - cars-w2-1 since 20:30:11Z' with width-1-ab2 under '## Queue, in order', and no claude/ci-results-width-1-ab2 branch exists. So the second 15 run here, as the owner asked. First check: 2026-12-21T21:49:19Z second half check: STARTED: WORKER-1's STATUS.md (# WORKER-1 status, 2026-12-21T21:48:10Z) names it outside its queue: ## Queue, in order :: - width-1-ab2  ref=4ecdcd9a175eafe5677e700c36f79008d2cac132 build ## Credits until Sat 18:00Z (A0 Integration, 10 Dec, replaces the order of 14:45) :: - 20:45Z Livery: JOB width-1-ab2 (FAST TRACK) received and queued to run NEXT, right after cars-w2-1 ends (cars-w2-1 started 20
 
@@ -209,7 +235,36 @@ FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-l
 GATE ENGCONFIG: FAIL
 
 ==== A_h2 ====
-(still running)
+SUBSTEP        PASS
+ROLLANIM       PASS
+REALREFS       PASS
+REALBAND       FAIL   ((exit code 1))
+CARDDRAG       PASS
+WEATHER        PASS
+JOIN           PASS
+PROPCLEAR      PASS
+JOINPARITY     NO VERDICT   ((exit code 1))
+STARTER        PASS
+SIMWORKER      PASS
+SPITFIX        PASS
+PROPFIT        PASS
+TECH           PASS
+GPSFACE        PASS
+
+counts: PASS 13, FAIL 1, NO VERDICT 1, SKIP 0, total 15
+
+---- REALBAND (FAIL): every line with FAIL, word for word ----
+  FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+GATE REALBAND: FAIL
+
+---- JOINPARITY (NO VERDICT): every line with FAIL, word for word ----
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
 
 ==== B_h1 ====
 FRAMES         PASS
