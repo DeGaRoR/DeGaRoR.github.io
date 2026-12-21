@@ -344,7 +344,8 @@ Promise.resolve().then(() => Promise.resolve()).then(() => {
     if (!(Math.abs(B.weights - sum) <= 1) || !(share('compile') + share('firstFrame') > 0.6)) fail('WS-452: the cold compile and the first light are not most of a weak machine\'s first boot: ' + (share('compile') + share('firstFrame')).toFixed(2));
     if (!(B._landW > 5000)) fail('WS-452: the landing of a weak machine\'s first boot weighs ' + B._landW + ' ms, not its measured ~5.5 s');
     B.frame(); B.frame(); B.frame();
-    ok('a first visit on a weak machine weighs every step by the measured table (the cold compile + first light ' + Math.round(100 * (share('compile') + share('firstFrame'))) + ' % of the bar; the w gave them 11 %)');
+    const wOld = ids.map(id => id === 'compile' ? 20000 : W[id] * 150), wSum = wOld.reduce((x, y) => x + y, 0);   // (before: a cold compile 20 s, the rest w x 150 ms)
+    ok('a first visit on a weak machine weighs every step by the measured table (first light ' + Math.round(100 * share('firstFrame')) + ' % of the bar, the w gave it ' + Math.round(100 * wOld[ids.indexOf('firstFrame')] / wSum) + ' %; the cold compile + first light ' + Math.round(100 * (share('compile') + share('firstFrame'))) + ' %, the w ' + Math.round(100 * (wOld[ids.indexOf('compile')] + wOld[ids.indexOf('firstFrame')]) / wSum) + ' %)');
   }
   { // 13b: a step this browser timed in ANOTHER list of the same set weighs that, not the table nor its w (the roll-out's list is what Go left)
     sandbox.GFX = { get: () => ({ preset: 'gamer' }) };
