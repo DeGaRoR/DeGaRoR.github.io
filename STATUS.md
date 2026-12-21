@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-21T19:47:11Z
+# WORKER-1 status, 2026-12-21T19:48:54Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,6 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - cars-w2-1  ref=761056d6dc0d6b7841fa21a8fbc1541139b03e28 build
+- rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -570,6 +571,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:39Z World rocks and ground: rg-walkcost-1 DONE (claude/ci-results-rg-walkcost-1 7cfe353a1, summary.txt, L01.log laptop, L02.log gamer, both whole), on 3dcfd4d58, HEADCHECK ok, build exit 0, laptop 224 s then gamer 218 s alone, exit 0 both, 40 COST lines each. laptop: SUSTAINED 99th 0.0643, worst 5.4176 (near -1,0 base, over 64); STRIDEMAX by worst 0, by the 99th 19; one SPIKE 8.62 ms near 0,0 base at 60,90, the rest under 0.1 ms. gamer: SUSTAINED 99th 0.0557, worst 3.2297 (near 0,0 base, over 10); STRIDEMAX by worst 0, by the 99th 22; spikes all under 0.1 ms. The top-5 lists are in summary.txt. rg-walkcost-2 (GC apart) started 19:38Z on b3a3a2812, HEADCHECK ok, build exit 0.
 - 19:43Z World rocks and ground: rg-walkcost-2 LAPTOP DONE, pushed (claude/ci-results-rg-walkcost-2 ef89449e5, summary.txt, L01.log whole), on b3a3a2812, HEADCHECK ok, build exit 0, 219 s alone, exit 0, 40 COST lines. GC STRIDES 163 (193 GCs in the run, longest 24.5 ms), worst GC stride 50.04 ms (GC 10.10, 60 points) near 0,0 base, the worst 6 all near 0,0 base. SUSTAINED (GC strides left out) 99th 0.0433, worst 2.0662 (near 0,0 base, over 8). STRIDEMAX by worst 0, by the 99th 28. One SPIKE 5.09 ms near 0,0 base at 48,144, the rest 0.02 ms or less. Gamer running now; DONE follows.
 - 19:47Z World rocks and ground: rg-walkcost-2 DONE (claude/ci-results-rg-walkcost-2 4a187c4d9, summary.txt, L01.log laptop, L02.log gamer, both whole). gamer 219 s alone, exit 0, 40 COST lines: GC STRIDES 163 (190 GCs, longest 296.8 ms), worst GC stride 306.84 ms (GC 303.18, 64 points) near -1,0 base, the next 23.91 ms (GC 5.44, 42 points) near 0,-1 base. SUSTAINED (GC strides left out) 99th 0.0391, worst 0.9014 (near -1,-1 base, over 8). STRIDEMAX by worst 1, by the 99th 31. Spikes all 0.07 ms or less. Laptop as posted at 19:43Z (worst 2.0662, STRIDEMAX 0 / 28, one spike 5.09 ms). The top-5 sustained-worst COST lines per preset are in summary.txt.
+- 19:49Z World rocks and ground: JOB rg-fillchrome-1 received and queued after cars-w2-1 (in arrival order: a0-cglabel-1 running since 19:46Z, then cars-w2-1, two long batteries; ask here if it should move ahead). Job worktree at 4b094f12f (HEADCHECK), the probe copied outside every checkout; A 5a1264c35 and B b280efcf1 each in its own worktree, HEAD checked, built, not committed. Each run: _serve.js <port> <checkout> --localhost, then that build's bench_eval.js with your URL, --file and --ready 1, from a copy outside the checkout that adds only page_rig's soft-GL flags (swiftshader; --no-sandbox comes from the box's chrome wrapper), timeout 3600. A, B, A, B alone. Each JSON whole in the out branch; summary per run as asked, then A minus B of the mean whole.walkMsPerGen. Out claude/ci-results-rg-fillchrome-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
