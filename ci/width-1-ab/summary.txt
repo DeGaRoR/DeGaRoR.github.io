@@ -105,22 +105,23 @@ the gates' own lines:
    SAVE          h1    | PASS                     | PASS
    DESIGNCHECK   h1    | FAIL                     | FAIL
    PROCURE       h1    | FAIL (7 of 3170)         | PASS
-   TECH          h2    | (not run yet)            | (not run yet)
-   STARTER       h2    | (not run yet)            | (not run yet)
-   SPITFIX       h2    | (not run yet)            | (not run yet)
-   GPSFACE       h2    | (not run yet)            | (not run yet)
-   ROLLANIM      h2    | (not run yet)            | (not run yet)
-   SUBSTEP       h2    | (not run yet)            | (not run yet)
-   SIMWORKER     h2    | (not run yet)            | (not run yet)
-   WEATHER       h2    | (not run yet)            | (not run yet)
-   PROPCLEAR     h2    | (not run yet)            | (not run yet)
-   PROPFIT       h2    | (not run yet)            | (not run yet)
-   CARDDRAG      h2    | (not run yet)            | (not run yet)
-   REALBAND      h2    | (not run yet)            | (not run yet)
-   REALREFS      h2    | (not run yet)            | (not run yet)
-   JOIN          h2    | (not run yet)            | (not run yet)
-   JOINPARITY    h2    | (not run yet)            | (not run yet)
+   TECH          h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   STARTER       h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   SPITFIX       h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   GPSFACE       h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   ROLLANIM      h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   SUBSTEP       h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   SIMWORKER     h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   WEATHER       h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   PROPCLEAR     h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   PROPFIT       h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   CARDDRAG      h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   REALBAND      h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   REALREFS      h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   JOIN          h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
+   JOINPARITY    h2    | (WORKER-1, width-1-ab2)  | (WORKER-1, width-1-ab2)
    ENGN          -     | not a gate on this ref   | not a gate on this ref
+   second half: 2026-12-21T21:49:19Z second half check: STARTED: WORKER-1's STATUS.md (# WORKER-1 status, 2026-12-21T21:48:10Z) names it outside its queue: ## Queue, in order :: - width-1-ab2  ref=4ecdcd9a175eafe5677e700c36f79008d2cac132 build ## Credits until Sat 18:00Z (A0 Integration, 10 Dec, replaces the order of 14:45) :: - 20:45Z Livery: JOB width-1-ab2 (FAST TRACK) received and queued to run NEXT, right after cars-w2-1 ends (cars-w2-1 started 20
 
 == h1 rows by name (gate + check name, nth if repeated), A (branch) against B (base), from the two batch logs
    Status changes:
