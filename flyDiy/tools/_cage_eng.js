@@ -760,6 +760,8 @@ for (const g of EP.GROUPS) {
   // the `inherited` rules it captures before it moves the rows out. A group
   // rule would take the installation rows down with the geometry, which is
   // exactly the bug this widening exists to fix.
+  // (ENGINE ROWS, 21 Dec: the engine's governor row is off the page - the propeller's propCs; its saved key still flies)
+  if (name === 'architecture') { const q = items.findIndex(it => it[0] === 'eng_cs'); if (q >= 0) items.splice(q, 1); }
   for (const it of items) {
     const k = it[0].slice(4);                    // the 'eng_' prefix back off
     // ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"):
@@ -767,7 +769,6 @@ for (const g of EP.GROUPS) {
     // governor's row moved to the propeller (propCs) - its saved key still flies a custom engine's (engCsOf, the facts)
     if (k === 'gearRatio' && name === 'architecture') { it.push({ shown: (P, v) => { const c = catRowOf(P); return c && !(v != null && Math.abs(+v - 1) > 1e-9) ? (c.row.gear || 1) : null; } }); continue; }
     if (k === 'rpmMax' && name === 'architecture') { it.push({ shown: (P, v) => { const c = catRowOf(P); return c && !(+v > 0) ? ((c.drive && c.drive.rpmMax) || 0) : null; } }); continue; }
-    if (k === 'cs' && name === 'architecture') { it.push({ when: () => false }); continue; }
     const own = ROW_WHEN[k] || null;
     if (k in LATENT) { const o = { absent: LATENT[k] }; if (own) o.when = own; it.push(o); if (INSTALL_KEYS.has(k)) continue; }
     else if (INSTALL_KEYS.has(k)) { if (own) it.push({ when: own }); continue; }
