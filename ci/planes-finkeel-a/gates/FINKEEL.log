@@ -1,0 +1,31 @@
+=== FINKEEL ===
+ok   builds/cub_2026-09-20_corrected.json: K1 the join says the drawn keel tab (S 0.15174 m2, 0.1589 m under the post top, c 0.5043)
+  ok   builds/cub_2026-09-20_corrected.json: K1 flown where drawn
+  ok   builds/cub_2026-09-20_corrected.json: K3 no new node (97 / 97), one strip more (29 / 28)
+  ok   builds/cub_2026-09-20_corrected.json: K4 the mutant (the old rule) is caught: 0 keel strips; truss 0.9829 vs Sv - S 0.8311
+  ok   builds/candidates/jodel_geo.json: K1 the join says the drawn keel tab (S 0.12261 m2, 0.1623 m under the post top, c 0.4697)
+  ok   builds/candidates/jodel_geo.json: K1 flown where drawn
+  ok   builds/candidates/jodel_geo.json: K3 no new node (115 / 115), one strip more (29 / 28)
+  ok   builds/cessna172r_2026-11-08.json: K1 the join says the drawn keel tab (S 0.07669 m2, 0.1413 m under the post top, c 0.4009)
+  ok   builds/cessna172r_2026-11-08.json: K1 flown where drawn
+  ok   builds/cessna172r_2026-11-08.json: K3 no new node (117 / 117), one strip more (34 / 33)
+  ok   builds/jodel_2026-09-20_corrected.json: K1 the join says the drawn keel tab (S 0.12261 m2, 0.1622 m under the post top, c 0.4697)
+  ok   builds/jodel_2026-09-20_corrected.json: K1 flown where drawn
+  ok   builds/jodel_2026-09-20_corrected.json: K3 no new node (115 / 115), one strip more (29 / 28)
+  ok   builds/player/pa28_cherokee_2026-12-04.json: K2 no keel drawn, none flown
+GATE FINKEEL: PASS (14 ok, 0 failed)
+(exit code 0)
+[run_gates] 14/21 jobs done · running JOINPARITY 13 s, GEOPARITY 3 s
+[run_gates] 14/21 jobs done · running JOINPARITY 43 s, GEOPARITY 33 s
+[run_gates] 16/21 jobs done · running JOINPARITY 73 s, JOIN 16 s
+[run_gates] 16/21 jobs done · running JOINPARITY 103 s, JOIN 46 s
+[run_gates] 19/21 jobs done · running JOIN 76 s
+[run_gates] 19/21 jobs done · running JOIN 106 s
+[run_gates] 19/21 jobs done · running JOIN 136 s
+[run_gates] 19/21 jobs done · running JOIN 166 s
+[run_gates] 19/21 jobs done · running JOIN 196 s
+[run_gates] 19/21 jobs done · running JOIN 227 s
+[run_gates] 20/21 jobs done · running REALBAND 21 s
+[run_gates] 20/21 jobs done · running REALBAND 51 s
+[run_gates] 20/21 jobs done · running REALBAND 81 s
+[run_gates] 20/21 jobs done · running REALBAND 111 s

@@ -1,0 +1,11 @@
+job: planes-finkeel-a (* Planes)
+ref: 72da83afccf1dabe4218ed3d267834269d0becc6 (claude/planes-finkeel-1 tip); built as committed
+git rev-parse HEAD = 72da83afccf1dabe4218ed3d267834269d0becc6 (equals the ref)
+cmd (from flyDiy/, exactly as sent): node tools/run_gates.js --only=FINKEEL,FIN,REALBAND,TAKEOFF,STOL,DESIGNCHECK,GEOPARITY,JOINPARITY,SPECFIX,TAILWHEEL,ARCHETYPES,GEN,JOIN,BUILT,COMMITHYGIENE --jobs=2 --verbose
+NOTE: the command has no --no-build, so run_gates.js first rebuilds in the checkout (require('./build.js').build()); nothing is committed or pushed but ci/; 'git status --porcelain' after the run is below
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+NOTE: GEOPARITY may need a page; if it cannot run here it is NO VERDICT (no GATE line)
+start: 2026-12-21T21:30:58Z; alone, light lane closed
+git status --porcelain after the run (the rebuild's changes, never committed):
+  (end; 0 lines)
+end: 2026-12-21T22:23:53Z

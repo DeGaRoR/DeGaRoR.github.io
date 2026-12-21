@@ -1,0 +1,43 @@
+planes-finkeel-a on 72da83afc (claude/planes-finkeel-1): PASS 8 / FAIL 7 / NO VERDICT 0 of 15; red: REALBAND,TAKEOFF,STOL,DESIGNCHECK,JOINPARITY,TAILWHEEL,ARCHETYPES
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's full section is in gates/<GATE>.log (run.log holds all)
+
+FINKEEL: PASS
+FIN: PASS
+REALBAND: FAIL  (GATE REALBAND: FAIL)
+    FAIL dc3r moved, the core changed (3fce445188586285 -> 193129693b98cc5a): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61442; min LD 16.8372 -> 17.2826; min cgMAC 65.1824 -> 50.1004; min sm 6.97288 -> 20.0661; typ LD 16.8372 -> 17.2826; typ cgMAC 63.7711 -> 48.5188; typ sm 8.5762 -> 21.8386; mtow LD 16.8372 -> 17.2826; mtow cgMAC 65.5202 -> 49.6903; mtow sm 7.50564 -> 21.3431
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+TAKEOFF: FAIL  (GATE TAKEOFF: FAIL)
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+STOL: FAIL  (GATE STOL: FAIL)
+    FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+    FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+    FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+    FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+    FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+    FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+DESIGNCHECK: FAIL  (GATE DESIGNCHECK: FAIL)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GEOPARITY: PASS
+JOINPARITY: FAIL  (GATE JOINPARITY: 6 FAIL)
+    FAIL Cub              node = page: n 97/97 nb 404/404 mass 476.959/477.299 kg, worst 6.73e-2 - FIRST: node 0 (S0BL).m 22.120236461270682 vs 22.12102814145292
+    FAIL Jodel            node = page: n 115/115 nb 502/502 mass 469.468/469.732 kg, worst 7.37e-2 - FIRST: node 0 (S0BL).m 29.435747405253053 vs 29.43654713777305
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.360/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484599186081297 vs 8.477218907026227
+    FAIL Cessna floats    node = page: n 134/134 nb 543/543 mass 951.043/951.334 kg, worst 2.44e-1 - FIRST: node 0 (S0BL).m 47.72633965167926 vs 47.72666713169788
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+SPECFIX: PASS
+TAILWHEEL: FAIL  (GATE TAILWHEEL: FAIL (1))
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+ARCHETYPES: FAIL  ([0/4] GATE ARCHETYPES: PASS | [1/4] GATE ARCHETYPES: PASS | [2/4] GATE ARCHETYPES: FAIL (3) | [3/4] GATE ARCHETYPES: FAIL (1))
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
+GEN: PASS
+JOIN: PASS
+BUILT: PASS
+COMMITHYGIENE: PASS
+
+THE RED GATES HERE AGAINST MASTER 28eb53644 (planes-finkeel-m), BY NAME (numbers as #): rows on both / only on the branch / only on master
+  master side not run yet (planes-finkeel-m runs after ws364-q-1)
