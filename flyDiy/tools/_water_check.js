@@ -179,7 +179,7 @@ console.log('\n3. THE LAWS');
         K.drawFn = () => { draws++; }; M.rt = { scissor: { set() {} }, scissorTest: false }; M.mode = 'auto'; K.on = true;
         K.seenId = 0; K.at = -1e12; const a = run(12); if (a !== 1 || K.seenId !== 2 || K.warmed < 2) { ok = false; why.push('births ' + a + ' seen ' + K.seenId); }
         K.at = -1e12; const b = run(12); if (b !== 0) { ok = false; why.push('no births ' + b); }
-        P.push({ id: 3 }); const c = run(12); if (c !== 0) { ok = false; why.push('inside the spacing ' + c); }
+        P.push({ id: 3 }); K.at = performance.now(); const c = run(12); if (c !== 0) { ok = false; why.push('inside the spacing ' + c); }
         K.at = -1e12; const d = run(9, true); if (d !== 0) { ok = false; why.push('in a busy run ' + d); }
         K.at = -1e12; M.mode = 'off'; const e = run(12); if (e !== 0) { ok = false; why.push("on 'off' " + e); }
         M.mode = 'auto'; M.rt = null; const g = run(12); if (g !== 0) { ok = false; why.push('without a target ' + g); }
