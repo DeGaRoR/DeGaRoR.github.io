@@ -1,55 +1,44 @@
-DONE nc3-derived-cards: DERIVED: FAIL | GATE lines 18 (PASS 6, FAIL 12) of 18 shards
+nc3-derived-cards (Livery, NEW-CARDS-3 cards side): on d88e8851c (claude/newcards3-wip), built here (uncommitted, not pushed); your cmd from the worktree root; in progress. L01.log the run.
 
-nc3-derived-cards (Livery, NEW-CARDS-3 roster gates, cards side): on d88e8851c (claude/newcards3-wip, HEADCHECK in meta.txt), built here (node flyDiy/tools/build.js, uncommitted, never pushed). Your cmd as sent, from the worktree root, jobs = nproc-1 = 3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DERIVED. The verdict only from GATE DERIVED lines (18 shards); a missing GATE line is NO VERDICT. L01.log the whole run.
 HEADCHECK git rev-parse HEAD = d88e8851c5efdc65ac021d52bde740fc7db582f3 = the job's ref d88e8851c5efdc65ac021d52bde740fc7db582f3
 === build exit=0
 LINE 01/1 start 15:45:43, from the worktree root (jobs = nproc-1 = 3): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DERIVED
 LINE 01 exit 1, 4336 s | 18 GATE DERIVED lines
+HEADCHECK after the restart: HEAD 1fc18f290263336d732fa239b426d0621c75a49c is this job's own result commits on top of the ref d88e8851c5efdc65ac021d52bde740fc7db582f3 (only ci/ differs; the code is exactly the ref)
+LINE 02 shard 0 start 16:58:47: node _derived_check.js --shard=0/18 (alone)
+LINE 02 shard 0 alone exit 0, 684 s | GATE DERIVED: PASS | memory kills during it: 0
 
-DERIVED: FAIL | GATE lines 18 (PASS 6, FAIL 12) of 18 shards
+DERIVED: FAIL | shards PASS 7 / FAIL 11 / NO VERDICT 0 of 18
 
-# every GATE DERIVED line, in order
-  GATE DERIVED: FAIL
-  GATE DERIVED: PASS
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: PASS
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: PASS
-  GATE DERIVED: PASS
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: FAIL
-  GATE DERIVED: PASS
-  GATE DERIVED: PASS
-  GATE DERIVED: FAIL
-
-# every FAIL row, word for word
-  FAIL list:1 Piper Cub: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:13 STOL Cub: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:107 Chinook STOL: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:8 Chinook: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:9 Stearman-alike: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:111 Risen: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:12 DC-3-alike: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:123 Blue Plane: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:124 DC3 v3: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:41 Super Petrel LS: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:58 PC-6 on Wiplines: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:97 LS4-alike: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:102 Beaver: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:4 Cessna 172 floats (career): NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:103 Christen Eagle: NO VERDICT, its process ended first (signal SIGKILL)
-  FAIL list:106 Spitfire (WIP)
-
-# run_gates table
-──────── summary ────────
-DERIVED   FAIL   966.6 s  [18 shards]
-total            966.6 s
-wall            4336.2 s  (jobs 3)
-
-BATTERY: FAIL — never deliver red.
+# one row per shard: its verdict from its own GATE DERIVED line (the alone run where there is one), every FAIL row word for word
+  shard  0/18  PASS       line 01: GATE DERIVED: FAIL | ALONE again (an aeroplane killed in line 01): GATE DERIVED: PASS
+  shard  1/18  PASS       line 01: GATE DERIVED: PASS
+  shard  2/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:8 Chinook: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  3/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:9 Stearman-alike: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  4/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:111 Risen: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  5/18  PASS       line 01: GATE DERIVED: PASS
+  shard  6/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:12 DC-3-alike: NO VERDICT, its process ended first (signal SIGKILL)
+        FAIL list:123 Blue Plane: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  7/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:124 DC3 v3: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  8/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:41 Super Petrel LS: NO VERDICT, its process ended first (signal SIGKILL)
+  shard  9/18  PASS       line 01: GATE DERIVED: PASS
+  shard 10/18  PASS       line 01: GATE DERIVED: PASS
+  shard 11/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:58 PC-6 on Wiplines: NO VERDICT, its process ended first (signal SIGKILL)
+  shard 12/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:97 LS4-alike: NO VERDICT, its process ended first (signal SIGKILL)
+  shard 13/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:102 Beaver: NO VERDICT, its process ended first (signal SIGKILL)
+  shard 14/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:4 Cessna 172 floats (career): NO VERDICT, its process ended first (signal SIGKILL)
+        FAIL list:103 Christen Eagle: NO VERDICT, its process ended first (signal SIGKILL)
+  shard 15/18  PASS       line 01: GATE DERIVED: PASS
+  shard 16/18  PASS       line 01: GATE DERIVED: PASS
+  shard 17/18  FAIL       line 01: GATE DERIVED: FAIL
+        FAIL list:106 Spitfire (WIP)
