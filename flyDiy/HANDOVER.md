@@ -322906,3 +322906,29 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - THE RULE for a new flat preset (caseK 1, inches): cylK = ((W - 0.137 b)/2 - 1.55 s - 0.51 b) / b, W the maker's width, b the bore, s the stroke (matches the measured values to 0.002).
 - WHAT CHANGES ON SCREEN: the engine, not the cowl. A card's cowl keeps its fitted size, so the noses do not narrow; where the old engine poked out (PA-18 floats: the heads through the cowl sides; Cessna STOL: in the inlets) it now sits inside. Before/after pictures of 7 cards (card turn 21 Dec 21:30).
 - LEFT FOR LATER: the cowl refit per card (narrower noses) after the release (USER via A0); lengths are short (O-320 26.4 against 29.05 in); the IO-550 draws taller than its 20.41 in.
+
+## WS-455 EXPERIENCE - THE LIGHT EXPERIENCE AND THE FULL GAME ARE A CHOICE, NOT A GRAPHICS RUNG (22 Dec 2026, Perf Lead)
+
+- **The user, 22 Dec** (via A0): "offer the phone version on weak PCs, I agree" - "the phone experience is not a graphic
+  setting, but the whole experience. It needs update of the welcome screen, and an option in the menu for now, so it can be
+  switched back (or changed to other settings). Maybe we need to rename that?" (after flying ?profile=phone on the EliteBook:
+  "much more adapted").
+- **The names**: profile.js `PROFILE.EXP` = { phone: 'Workshop', desktop: 'Full game' } (A0's proposal, waiting for the
+  user) and `EXP_WHY`; nothing else spells them (GATE EXPERIENCE 2c), so a rename is one word.
+- **Remembered**: `flydiy.experience` = 'phone' | 'desktop'. profile.js makes a page with a stored 'phone' the phone profile
+  before anything boots (?profile= still wins for the page).
+- **The welcome** (welcome.js decide -> out.offer): a machine BELOW THE FULL GAME'S MINIMUM (`belowMin`: the GPU table's
+  'laptop' class - integrated and phone parts - or 2 threads or fewer) with no choice yet is offered the light experience
+  first, once, even on a card already seen (the EliteBook's own case). "Start the Workshop" is the phone profile at once (its
+  own preset, no welcome, no menu); "Play the full game anyway" goes on to the welcome and the menu as before. Never on a rig,
+  localhost, ?gfx= or ?profile=. A phone stays the phone profile unless its player chose the full game. A player who took
+  the light one and then switched to the full game is asked the full game's graphics once.
+- **GRAPHICS**: a head button "Switch to the Workshop" / "Switch to the Full game" (profile.js expSwitch: remembered, the page
+  loaded again, ?profile= dropped), kept on the sideways phone's head.
+- **The full game's lists**: the phone rung (laptop, "0 phone") leaves the welcome's pills and the graphics rungs, shown only
+  while it is the current choice (a player already on it sees where they are); the welcome lifts a 'laptop' suggestion to
+  1 Laptop; the runtime step-down stops at 1 Laptop (HW decide's `floor`). GATE GFX's class table and GATE HWCOV's rows are
+  unchanged (the class suggestion stays 'laptop'; the floor only when given).
+- **Gate**: GATE EXPERIENCE (tools/_experience_check.js; run_gates core, wall 20).
+- **Not done**: the light experience on a PC keeps the phone's touch layout as the user flew it; the "below minimum = only the
+  free online version" product line (the user's (1)) is the Steam split, later.
