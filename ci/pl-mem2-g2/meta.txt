@@ -5,3 +5,4 @@ line 3's tools/run_gates_long.js made first with: node -e "const f=require('fs')
 the last commit's subject ends DONE when every gate is PASS, else FAIL
 start: 2026-12-21T11:36:33Z
 HEAD c38372741a2d886a6698344e43d6e1adae8d18a6, checked (/workspace/wt)
+end: 2026-12-21T12:28:36Z

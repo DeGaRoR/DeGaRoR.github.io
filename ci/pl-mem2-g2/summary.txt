@@ -1,4 +1,4 @@
-pl-mem2-g2: line 3/3 in 12:28:34
+FAIL  PASS 9 / FAIL 2 / NO VERDICT 0
 pl-mem2-g2 (* Perf Lead): ref c38372741a2d886a6698344e43d6e1adae8d18a6 (claude/perf-mem-2, built, no build); three lines from flyDiy/ (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
