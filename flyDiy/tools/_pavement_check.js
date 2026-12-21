@@ -912,9 +912,14 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
   const FX = path.join(__dirname, 'fixtures'), carry = [];
   for (const fn of fs.readdirSync(FX)) if (/\.json$/.test(fn)) { const t = fs.readFileSync(path.join(FX, fn), 'utf8'); if (/"(rutBand|bareSide)"/.test(t)) carry.push(fn); }
   const J = PG.unwrap(require('./fixtures/island_jolene.json')).rec, RW = (J.layers && J.layers.runways) || [];
-  const libs = {}; let moved = [], nSoft = 0;
+  // (AFB41, map rev 40, 14 Dec: the user's AFB (41) save is the first to SET the two rows - Cabin Lake Meadow w11, rutBand 2, bareSide 0.5,
+  //  in the editor. That strip by name, at exactly those values, in the record and the save beside it; every other strip as it was)
+  const USER_ROWS = { w11: { rutBand: 2, bareSide: 0.5 } }, USER_FILES = ['island_jolene.json', 'scenery_user_jolene_afb41.json'];
+  const libs = {}; let moved = [], nSoft = 0, userOk = 0;
   for (const rw of RW) {
     const L = PG.RUNWAY_LOOKS[rw.look], RS = P.resolve(rw, J, L), cls = RS.cls;
+    const U0 = USER_ROWS[rw.id];
+    if (U0) { if (RS.recipe.rutBand === U0.rutBand && RS.recipe.bareSide === U0.bareSide) userOk++; else moved.push(rw.id + ' (not the user\'s rows)'); continue; }
     if (RS.recipe.rutBand !== 0 || RS.recipe.bareSide !== -1) { moved.push(rw.id + ' (recipe)'); continue; }
     const lib = libs[cls] || (libs[cls] = P.library(THREE, P.keysFor([cls])));
     const m = P.make(THREE, { lib, cls, recipe: RS.recipe, band: 2 }), U = m.uniforms;
@@ -922,15 +927,18 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
     if (cls !== 'concrete' && cls !== 'asphalt') nSoft++;
     P.dispose(m);
   }
-  verdict(carry.length === 0 && moved.length === 0 && RW.length > 20 && nSoft > 5,
-    `no shipped strip moves: no fixture carries rutBand / bareSide${carry.length ? ' (CARRIED: ' + carry.join(', ') + ')' : ''}; all ${RW.length} Jolene runways (${nSoft} soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0${moved.length ? ' - MOVED: ' + moved.join(', ') : ''}`);
+  const carryX = carry.filter(fn => !USER_FILES.includes(fn));
+  verdict(carryX.length === 0 && moved.length === 0 && userOk === Object.keys(USER_ROWS).length && RW.length > 20 && nSoft > 5,
+    `no shipped strip moves but the user's: no fixture but the record and the AFB (41) save carries rutBand / bareSide${carryX.length ? ' (CARRIED: ' + carryX.join(', ') + ')' : ''}; w11 at the user's 2 / 0.5 (${userOk} of 1); the other Jolene runways of ${RW.length} (${nSoft} soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0${moved.length ? ' - MOVED: ' + moved.join(', ') : ''}`);
   // (b) THE LAW: today's at 0; the viewer's rutLaw = the felt laneLaw (26b) = the shader's pvRutLaw (read in GLSL); the twins'
   // branches and the shader's present
   const SM = CORE.STRIP_MICRO, cases = [[7.5, 0], [7.5, 2], [7.5, 6], [10, 12], [15, 30], [4, 40]];
   const agree = cases.every(([h, b]) => { const A = P.rutLaw(h, b), B = SM.laneLaw(h, b); return Math.abs(A.k - B.k) < 1e-12 && Math.abs(A.a - B.a) < 1e-12 && Math.abs(A.half - B.half) < 1e-12; });
   const z = P.rutLaw(10, 0), zs = SM.laneLaw(10, undefined);
   const glsl = ['vec3 pvRutLaw(float halfW) {', 'return vec3(hb < base ? base / max(hb, 0.05) : 1.0, max(hb - base, 0.0), hb);',
-    'if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));', 'float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)',
+    'if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));', 'float cb = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y), turn = 0.0;',
+    // (RE-PINNED 16 Dec, PAVE-EXIT: the same line under the name cb - the early skip reads it before the wander - and the sum the old c was)
+    'float c = cb\n                  + 0.9 * (pvNoise(', 'c = clamp(c, -lim, lim);', 'c += turn;',
     'if (uTile2.w > 0.0) { float vk = vv * RL.x; l1 = max(abs(vk - mh) - RL.y, 0.0) / sig; l2 = max(abs(v) * RL.x - RL.y, 0.0) / (sig * 0.8); }',
     'if (uLayer2.w > 0.0 && !road && !paved) dEb = min(dE, pvRutLaw(halfW).z + uLayer2.w - 1.0 - abs(v));'];
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'pavement.js'), 'utf8');

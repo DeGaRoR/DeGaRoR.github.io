@@ -203,6 +203,9 @@ const DOORS = {
     '_posehidden_check',
     // WS-124: GATE LINKFLEX boots the page under node (_page_node.js) with the T-RUEX as its autosave (flydiy.wip)
     '_linkflex_check',
+    // (MWFIX, REDS 16 Dec: GATE WALKSKIP boots the page under node (_page_node.js) with the Cub's file as its autosave
+    // (flydiy.wip) and judges the scenery's matrices - the page's own load chain; node only hands the bytes over)
+    '_walkskip_check',
     // (G2799, the census of 20 Oct: the tour flown in the real page from the WIP slot, the storage screen's shelf, the
     // garage's clock bake under _page_node with the file as its autosave - the page's own chain each time)
     'tour_real', 'storage_shot', '_clockbake_check',
@@ -244,6 +247,9 @@ const DOORS = {
     // Cub's PATH; plane_shot boots the real garage and brings the file in through the fleet's Import button (#gFile ->
     // garage.js readFile -> loadSpec), the player's own door - no GARAGE_SPEC.set, no storage seeding, nothing built in node)
     '_garagetaps_check', '_precise_check',
+    // (CABIN-FAR, WS-299: GATE CABINFAR and its counter boot the page under node (_page_node.js) with the file as its autosave
+    // (flydiy.wip) - the page's own load chain)
+    '_cabinfar_check', 'cabin_draws',
     // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain)
     '_gaugecull_check'],
