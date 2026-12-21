@@ -6,6 +6,8 @@ LINE 02/15 start 03:20:25, from flyDiy/: node -e "const f=require('fs');const a=
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/15 start 03:20:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HANGARVIEW,ENGINEDIALS,ROUTES,PILOTS,ROADLOD
 LINE 03 exit 0, 2 s | 5 GATE lines
+LINE 04/15 start 03:20:31, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UILAYER,OBSTFRAME,ATMOS,MEDIA,MIRROWN,TREE
+LINE 04 exit 0, 12 s | 6 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   HANGARVIEW       PASS       line 03: GATE HANGARVIEW: PASS
@@ -13,12 +15,12 @@ LINE 03 exit 0, 2 s | 5 GATE lines
   ROUTES           PASS       line 03: GATE ROUTES: PASS
   PILOTS           PASS       line 03: GATE PILOTS: PASS
   ROADLOD          PASS       line 03: GATE ROADLOD: PASS
-  UILAYER          NOT RUN YET (line 04)
-  OBSTFRAME        NOT RUN YET (line 04)
-  ATMOS            NOT RUN YET (line 04)
-  MEDIA            NOT RUN YET (line 04)
-  MIRROWN          NOT RUN YET (line 04)
-  TREE             NOT RUN YET (line 04)
+  UILAYER          PASS       line 04: GATE UILAYER: PASS
+  OBSTFRAME        PASS       line 04: GATE OBSTFRAME: PASS
+  ATMOS            PASS       line 04: GATE ATMOS: PASS
+  MEDIA            PASS       line 04: GATE MEDIA: PASS
+  MIRROWN          PASS       line 04: GATE MIRROWN: PASS
+  TREE             PASS       line 04: GATE TREE: PASS
   LOOKS            NOT RUN YET (line 05)
   LAKEBED          NOT RUN YET (line 05)
   RWYKIT           NOT RUN YET (line 05)
@@ -60,4 +62,4 @@ LINE 03 exit 0, 2 s | 5 GATE lines
 # all red rows not word for word on the base
   none
 
-SO FAR: PASS 5 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
+SO FAR: PASS 11 / FAIL 0 / NO VERDICT 0 (of 46 gates) | red rows NOT word for word on the base 9e1e85e75: 0
