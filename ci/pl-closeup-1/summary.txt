@@ -1,2 +1,4 @@
+NO VERDICT (killed for memory): at about 05:56 the box killed the browser's page twice for memory (OOM count 0 -> 2) while side a was still laying out the world after Go (1 of 8; the cover's last state 'laying out the world: materials: the map'); the GPU process restarted and the page never answered again. Nothing logged after 05:55:53; I stopped mem_pair.js at 05:59:22 and pushed what there is. No close-ups were taken.
+
 DONE pl-closeup-1 (the run did not end cleanly: ===== EXIT 137 2026-12-21T05:59:22Z; the error is in console.log)
 files: 1 json (0 close.json), 1 shots (copied from ../ci/pl-closeup-1/pair)
