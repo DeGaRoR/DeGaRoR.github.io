@@ -1,4 +1,4 @@
-rg-rockhit-4: round 3 of 3 in 22:19:33
+DONE rg-rockhit-4: six runs
 rg-rockhit-4 (* World - rocks & ground, WS-279): HITBOX alone (--jobs=1), A a49928e2d (claude/rock-hitbox-2) and B 28eb53644 (cand7) alternating; verdicts from the GATE lines only; the e lines word for word
 
 == A1 (A1 2026-12-21T21:48: .. EXIT 0 2026-12-21T21:53:28Z)
