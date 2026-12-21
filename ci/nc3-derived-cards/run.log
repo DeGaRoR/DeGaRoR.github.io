@@ -12,3 +12,4 @@ HEADCHECK after the restart: HEAD 1fc18f290263336d732fa239b426d0621c75a49c is th
 === RESUMED in the same worktree and build (not a container restart): line 01 ran 3 shards side by side (jobs 3) and the kernel killed aeroplane processes for memory (out-of-memory kills in its log); each shard with a killed aeroplane (signal SIGKILL: 0 2 3 4 6 7 8 11 12 13 14) runs once more ALONE, nothing beside it, as run_gates runs a shard: from flyDiy/tools, node _derived_check.js --shard=<i>/18, cut at 1800 s (run_gates' default for DERIVED)
 LINE 02 shard 0 start 16:58:47: node _derived_check.js --shard=0/18 (alone)
 LINE 02 shard 0 alone exit 0, 684 s | GATE DERIVED: PASS | memory kills during it: 0
+LINE 02 shard 2 start 17:10:14: node _derived_check.js --shard=2/18 (alone)
