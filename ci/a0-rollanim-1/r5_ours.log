@@ -1,0 +1,14 @@
+61b171d2da6fe6300c601ea231a2d03b5003f9b1
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+
+──────── summary ────────
+ROLLANIM  FAIL    44.1 s
+total             44.1 s
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
