@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T07:46:46Z)
+# WORKER-3 status (2026-12-21T11:22:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1063,6 +1063,8 @@ QUEUE PLACES (WORKER-3, 06:11Z): running pilot-nine52-wind (since 06:11Z) / queu
 [07:46Z] * Pilot: pilot-nine52-wind DONE 07:46Z (814e8ecf9; claude/ci-results-pilot-nine52-wind): all three shares exit 0, 54 RESULT rows; part0/1/2.log pushed whole.
 QUEUE PLACES (WORKER-3, 07:46Z): queue empty
 [07:46Z] * Pilot: pilot-nine52-wind RESULT rows: 53 OK / 1 FAIL. The FAIL, word for word: "RESULT stol w16 8/70 FAIL | off-strip | t 278 | sink -0.46 off 1.1 run 114 | breaks 0 yields 0". 18 rows each for 8/70, 8/250 and g.
+[11:22Z] * A0 Assist / A0 REDS: reds-46-base-1 STARTED (master 6167a7873; all 13 gates in its gate list). HEAD check first (meta.txt, again after a restart), node tools/build.js in my tree (uncommitted, never pushed), run_gates_long.js made, then line A (--jobs=2) and line B (--jobs=1). Out claude/ci-results-reds-46-base-1, a push after each line. Each red row is marked SAME / NOT IN against claude/ci-results-reds-46-1 (64db0821d).
+QUEUE PLACES (WORKER-3, 11:22Z): running reds-46-base-1 / queue empty behind it
 
 ## Running now
 none
@@ -1078,7 +1080,8 @@ none
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. reds-46-base-1 - 6167a787396a760ac732577eb109f9374f5ebe45 (6167a7873)
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
