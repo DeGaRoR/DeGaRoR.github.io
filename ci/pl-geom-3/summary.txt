@@ -1,0 +1,64 @@
+DONE  pl-geom-3: ===== EXIT 0 2026-12-21T13:49:47Z
+geom_stand.json: /tmp/claude-0/s/227682572163/scratchpad/out-pl-geom-3/geom/geom_stand.json (81253 bytes)
+DONE = exit 0, geom_stand.json made and no FAILED line; the whole console log is console.log
+
+GL says {"texture":890916620,"target":300024936,"buffer":644606002} | walked 30689 buffers 1111.5 MB, of geometries drawn just now 442.0 MB, on the card 644.5 MB; 7694 meshes, 2894 geometries on the card
+  263.2 MB, drawn  245.9 card  261.2 x270 pavement / runways and aprons / surface | aPav:Float324 62.4, normal:Float323 46.8, position:Float323 46.8, aPavT:Float323 42.7, index:Uint321 41.7, aPavId:Float321 14.3, aPavT:Float323 ONE VALUE 4.1, index:Uint161 3.1
+  179.3 MB, drawn   98.7 card  179.3 x64 terrain / island ground / outer ring | index:gone1 147.3, position:gone3 12.0, normal:gone3 12.0, uv:gone2 8.0
+  123.6 MB, drawn    0.0 card    0.0 x429 town / guard rails / rail | position:Float323 41.2, normal:Float323 41.2, color:Float323 41.2
+  100.6 MB, drawn    0.4 card    5.7 x7735 town / houses / finish slots | position:Float323 21.5, normal:Float323 21.4, aHouseWin:Float323 ONE VALUE 21.4, uv:Float322 14.3, aHouseLit:Float321 ONE VALUE 7.1, aHouseAO:Float321 6.8, index:Uint161 4.6, index:Uint321 3.0
+   49.1 MB, drawn    2.0 card    3.4 x973 terrain / strip stones / stones | position:Float323 11.4, normal:Float323 11.4, uv:Float322 7.6, index:Uint161 7.4, aoV:Float321 3.8, aRockH:Float321 3.8, aRockM:Float321 3.7, aRockM:Float321 ONE VALUE 0.1
+   48.5 MB, drawn    0.0 card    0.0 x435 town / houses / texture-array walls | position:Float323 11.5, normal:Float323 11.5, uv:Float322 7.7, index:Uint321 4.3, aSlot:Float321 3.8, aHouseAO:Float321 3.8, aHR:Float321 3.5, aHC:Float324 1.2
+   42.4 MB, drawn    1.6 card   29.8 x1763 props / prop library / texture array | position:Float323 12.6, normal:Float323 12.6, uv:Float322 7.6, index:Uint161 6.7, mlRow:Uint161 ONE VALUE 1.3, uv:Float322 ONE VALUE 0.8, mlRow:Uint161 0.8, instanceMatrix:Float3216 0.1
+   38.1 MB, drawn    0.0 card    3.8 x273 town / lots / ground patch | aSplat:Float324 7.9, position:Float323 5.9, normal:Float323 5.9, index:Uint321 5.6, uv:Float322 3.9, aTone:Float322 3.9, index:Uint161 2.9, aAlpha:Float321 2.0
+   33.9 MB, drawn    1.2 card    3.4 x4100 terrain / island ground / ring (coarse) | position:Float323 8.5, normal:Float323 7.9, index:Uint321 6.3, uv:Float322 5.7, index:Uint161 4.9, normal:Float323 ONE VALUE 0.6
+   19.7 MB, drawn    0.0 card    1.6 x36 fleet / parked aircraft / baked model | position:Float323 6.7, index:Uint321 6.4, uv:Float322 4.5, normal:Int83 1.7, index:Uint161 0.5
+   18.8 MB, drawn    1.7 card    1.9 x792 town / power lines / cable | position:Float323 6.3, normal:Float323 6.3, index:Uint161 5.3, index:Uint321 0.9
+   17.5 MB, drawn   17.5 card   17.5 x274 aircraft / skin / surface (bareAlu) + scuff | aRest:Float324 4.2, position:Float323 3.2, normal:Float323 3.2, uv:Float322 ONE VALUE 2.1, aCav:Float321 1.1, aDmg:Uint84 ONE VALUE 1.1, aDmgD:Int84 ONE VALUE 1.1, index:Uint321 1.1
+   16.6 MB, drawn   15.9 card   16.4 x58 pavement / runways and aprons / depth under them | index:Uint321 9.1, position:Float323 6.4, index:Uint161 1.1
+   13.2 MB, drawn    0.0 card   13.2 x8 aircraft / shadow fold / depth | position:Float323 6.7, skinIndex:Uint84 2.2, skinWeight:Uint84 ONE VALUE 2.2, index:Uint321 2.0, index:Uint161 0.1
+   13.0 MB, drawn    0.3 card    0.6 x312 terrain / strip stones / shade ring | color:Float324 5.0, position:Float323 3.8, uv:Float322 2.5, index:Uint161 1.7, color:Float324 ONE VALUE 0.0
+   11.4 MB, drawn    5.6 card   10.4 x169 forest / impostors / cards | instanceMatrix:Float3216 9.1, instanceColor:Float323 1.7, aLayer:Float321 0.6, position:Float323 0.0, normal:Float323 ONE VALUE 0.0, uv:Float322 0.0, index:Uint161 0.0
+   11.1 MB, drawn   11.1 card   11.1 x232 aircraft / skin / surface (steelTube) + scuff | aRest:Float324 2.8, position:Float323 2.1, normal:Float323 2.1, uv:Float322 ONE VALUE 1.4, aCav:Float321 0.7, aDmg:Uint84 ONE VALUE 0.7, aDmgD:Int84 ONE VALUE 0.7, index:Uint321 0.7
+    9.5 MB, drawn    0.0 card    9.5 x91 town / derelict hangar / finish slots | aHouseWin:Float323 ONE VALUE 2.0, position:Float323 2.0, normal:Float323 2.0, uv:Float322 1.3, aHouseLit:Float321 ONE VALUE 0.7, index:Uint321 0.6, aHouseAO:Float321 0.6, index:Uint161 0.3
+    8.9 MB, drawn    4.3 card    8.9 x130 aircraft / skin / cabin liner (steelTube) | position:Float323 1.7, aRest:Float324 1.7, normal:Float323 1.3, uv:Float322 ONE VALUE 1.1, aStruct:Float324 ONE VALUE 1.0, index:Uint321 0.8, aCav:Float321 0.4, normal:Float323 ONE VALUE 0.3
+    7.4 MB, drawn    7.4 card    7.4 x180 aircraft / skin / structure (fabric) + scuff | aStruct:Float324 1.5, aRest:Float324 1.5, position:Float323 1.1, normal:Float323 1.1, uv:Float322 ONE VALUE 0.7, aCav:Float321 0.4, aDmg:Uint84 ONE VALUE 0.4, aDmgD:Int84 ONE VALUE 0.4
+    5.4 MB, drawn    1.6 card    5.2 x498 terrain / island ground / fine ring | position:Float323 1.1, normal:Float323 1.1, aCoarseN:Float323 1.1, index:Uint161 1.0, uv:Float322 0.7, aCoarse:Float321 0.4
+    5.1 MB, drawn    0.0 card    0.0 x134 props / marine kit / piers floats and pens | position:Float323 1.1, aHouseWin:Float323 ONE VALUE 1.1, normal:Float323 1.1, uv:Float322 0.7, aHouseLit:Float321 ONE VALUE 0.4, index:Uint161 0.3, aHouseAO:Float321 ONE VALUE 0.3, aHouseAO:Float321 0.1
+    4.8 MB, drawn    0.2 card    0.2 x5604 terrain / premises patch / ground | position:Float323 1.2, normal:Float323 1.2, index:Uint161 1.2, uv:Float322 0.8, aPav:Float321 0.4, normal:Float323 ONE VALUE 0.1, aPav:Float321 ONE VALUE 0.0
+    4.4 MB, drawn    0.0 card    0.0 x80 town / tram cabin / dressed steel and deck | index:Uint321 1.2, position:Float323 1.2, normal:Float323 1.2, uv:Float322 0.8
+    4.1 MB, drawn    4.1 card    4.1 x7 aircraft / skin / cabin liner (fabric) | aStruct:Float324 ONE VALUE 0.9, aRest:Float324 0.9, position:Float323 0.7, normal:Float323 0.7, uv:Float322 ONE VALUE 0.5, aCav:Float321 0.2, index:Uint321 0.2
+    4.0 MB, drawn    4.0 card    4.0 x120 aircraft / skin / surface (rubber) + scuff | aRest:Float324 1.0, position:Float323 0.7, normal:Float323 0.7, uv:Float322 ONE VALUE 0.5, aCav:Float321 0.2, aDmg:Uint84 ONE VALUE 0.2, aDmgD:Int84 ONE VALUE 0.2, index:Uint321 0.2
+    3.8 MB, drawn    3.1 card    3.2 x238 forest / tree library / leaves and bark | position:Float323 1.0, normal:Float323 1.0, uv:Float322 0.7, index:Uint161 0.5, aoV:Float321 0.3, instanceMatrix:Float3216 0.3, instanceColor:Float323 0.1
+    3.8 MB, drawn    0.0 card    3.8 x486 aircraft / skin / cabin liner (plastic) | aRest:Float324 1.0, position:Float323 0.8, normal:Float323 0.8, uv:Float322 ONE VALUE 0.5, aCav:Float321 0.3, index:Uint321 0.2, index:Uint161 0.1, uv:Float322 0.0
+    3.5 MB, drawn    1.6 card    3.5 x72 water / buoys / body | position:Float323 1.0, normal:Float323 1.0, index:Uint161 0.8, uv:Float322 0.7
+    3.4 MB, drawn    0.1 card    3.4 x309 aircraft / skin / cabin liner (bareAlu) | aRest:Float324 0.9, position:Float323 0.8, normal:Float323 0.8, uv:Float322 ONE VALUE 0.4, aCav:Float321 0.3, index:Uint321 0.2, index:Uint161 0.1, aStruct:Float324 ONE VALUE 0.0
+    2.8 MB, drawn    0.0 card    2.8 x99 aircraft / skin / surface (bareAlu) | position:Float323 0.9, normal:Float323 0.9, index:Uint161 0.8, aCav:Float321 0.2
+    2.2 MB, drawn    0.0 card    2.2 x10 fx / ground scars / decal | color:Float324 ONE VALUE 0.6, position:Float323 ONE VALUE 0.4, normal:Float323 ONE VALUE 0.4, index:Uint321 0.4, uv:Float322 ONE VALUE 0.3, position:Float323 0.0, normal:Float323 0.0, uv:Float322 0.0
+    2.0 MB, drawn    0.0 card    0.6 x261 props / prop library / baked record | position:Float323 0.5, normal:Float323 0.5, uv:Float322 0.3, index:Uint161 0.3, skinWeight:Float324 0.2, skinIndex:Uint164 0.1, instanceMatrix:Float3216 0.0
+    2.0 MB, drawn    0.0 card    2.0 x200 aircraft / skin / cabin liner (trim) | aRest:Float324 0.5, position:Float323 0.5, normal:Float323 0.5, uv:Float322 ONE VALUE 0.3, aCav:Float321 0.1, index:Uint321 0.1, index:Uint161 0.1, aCav:Float321 ONE VALUE 0.0
+    1.8 MB, drawn    1.8 card    1.8 x6 aircraft / characters / body and clothes | skinWeight:Float324 0.4, position:Float323 0.3, normal:Float323 0.3, index:Uint161 0.3, uv:Float322 0.2, skinIndex:Uint164 0.2
+    1.8 MB, drawn    0.0 card    1.8 x124 aircraft / skin / structure (fabric) | aStruct:Float324 0.6, position:Float323 0.4, normal:Float323 0.4, index:Uint161 0.2, aCav:Float321 0.1
+    1.6 MB, drawn    0.0 card    0.0 x5 props / winch / rim | aBox:Float324 0.4, position:Float323 0.3, normal:Float323 0.3, aLoc:Float323 0.3, index:Uint161 0.2
+    1.4 MB, drawn    1.4 card    1.4 x6 town / life / procedural kit | position:Float323 0.5, normal:Float323 0.5, color:Float323 0.5
+    1.3 MB, drawn    0.5 card    1.3 x35 aircraft / skin / cabin liner (leatherDark) | aRest:Float324 0.3, position:Float323 0.3, normal:Float323 0.3, uv:Float322 ONE VALUE 0.2, aStruct:Float324 ONE VALUE 0.1, aCav:Float321 0.1, index:Uint321 0.1, index:Uint161 0.0
+    1.3 MB, drawn    0.0 card    0.0 x5 water / wakes / ribbons | color:Float324 ONE VALUE 0.4, position:Float323 ONE VALUE 0.3, normal:Float323 ONE VALUE 0.3, uv:Float322 ONE VALUE 0.2, index:Uint321 ONE VALUE 0.1
+    1.2 MB, drawn    1.2 card    1.2 x56 pavement / runway lights / fixtures | position:Float323 0.3, normal:Float323 0.3, color:Float323 0.3, uv:Float322 0.2, index:Uint161 0.1, instanceMatrix:Float3216 0.0, instanceColor:Float323 0.0
+    1.1 MB, drawn    0.0 card    1.1 x128 aircraft / skin / surface (steelTube) | position:Float323 0.4, normal:Float323 0.4, index:Uint161 0.3, aCav:Float321 0.1
+    1.1 MB, drawn    1.1 card    1.1 x8 aircraft / skin / surface (alclad) + scuff | aRest:Float324 0.3, position:Float323 0.2, normal:Float323 0.2, uv:Float322 ONE VALUE 0.1, aCav:Float321 0.1, aDmg:Uint84 ONE VALUE 0.1, aDmgD:Int84 ONE VALUE 0.1, index:Uint321 0.1
+    1.1 MB, drawn    1.1 card    1.1 x40 aircraft / skin / surface (trim) + scuff | aRest:Float324 0.3, position:Float323 0.2, normal:Float323 0.2, uv:Float322 ONE VALUE 0.1, aCav:Float321 0.1, aDmg:Uint84 ONE VALUE 0.1, aDmgD:Int84 ONE VALUE 0.1, index:Uint321 0.1
+    1.0 MB, drawn    0.5 card    0.5 x8 world / runway kit / windsock fabric | position:Float323 0.3, normal:Float323 0.3, index:Uint161 0.2, uv:Float322 0.2
+ONE VALUE - owner | attribute: MB, distinct constants (the commonest: count), materials, materials seeing more than one
+    21.4 MB town / houses / finish slots | aHouseWin | 1 values ([0,0,0] x1064), 448 materials, 0 mixed
+     7.1 MB town / houses / finish slots | aHouseLit | 2 values ([0] x822 [1] x271), 477 materials, 0 mixed
+     4.1 MB pavement / runways and aprons / surface | aPavT | 28 values ([1,1,0] x5 [0.7547,1,0.6561] x2 [-0.4078,1,0.9131] x2 [-0.1045,1,0.9945] x1), 1 materials, 1 mixed
+     2.2 MB aircraft / shadow fold / depth | skinWeight | 1 values ([255,0,0,0] x2), 2 materials, 0 mixed
+     2.1 MB aircraft / skin / surface (bareAlu) + scuff | uv | 1 values ([0,0] x34), 22 materials, 0 mixed
+     2.0 MB town / derelict hangar / finish slots | aHouseWin | 1 values ([0,0,0] x13), 13 materials, 0 mixed
+     1.4 MB aircraft / skin / surface (steelTube) + scuff | uv | 1 values ([0,0] x29), 7 materials, 0 mixed
+     1.3 MB props / prop library / texture array | mlRow | 86 values ([76] x9 [179] x8 [146] x6 [178] x6), 39 materials, 9 mixed
+     1.3 MB pavement / runways and aprons / surface | aPavId | 31 values ([80] x1 [250] x1 [253] x1 [258] x1), 1 materials, 1 mixed
+     1.1 MB props / marine kit / piers floats and pens | aHouseWin | 1 values ([0,0,0] x19), 19 materials, 0 mixed
+     1.1 MB aircraft / skin / surface (bareAlu) + scuff | aDmg | 1 values ([0,0,0,0] x34), 22 materials, 0 mixed
+     1.1 MB aircraft / skin / surface (bareAlu) + scuff | aDmgD | 1 values ([0,0,0,0] x34), 22 materials, 0 mixed
+     1.1 MB aircraft / skin / cabin liner (steelTube) | uv | 1 values ([0,0] x9), 4 materials, 0 mixed
