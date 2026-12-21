@@ -1,7 +1,7 @@
 job: a0-rollanim-1
 sha: 61b171d2da6fe6300c601ea231a2d03b5003f9b1 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [r0_base_prep]
 start 2026-12-21T14:38:41Z
@@ -12,6 +12,11 @@ end 2026-12-21T14:38:42Z rc=0
 start 2026-12-21T14:38:41Z
 cmd: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; git status --short | head
 end 2026-12-21T14:38:41Z rc=0
+
+[r1_ours]
+start 2026-12-21T14:38:45Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?"
+end 2026-12-21T14:39:27Z rc=0
 
 [build]
 prep: ours 61b171d2da6fe6300c601ea231a2d03b5003f9b1 run_gates_long exit 0; base 6167a787396a760ac732577eb109f9374f5ebe45 run_gates_long exit 0; no build (built refs).

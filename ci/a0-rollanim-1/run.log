@@ -16,3 +16,22 @@ end 2026-12-21T14:38:41Z rc=0
 run_gates_long exit 0
 ?? tools/run_gates_long.js
 
+################ r1_ours ################
+start 2026-12-21T14:38:45Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?"
+end 2026-12-21T14:39:27Z rc=0
+
+61b171d2da6fe6300c601ea231a2d03b5003f9b1
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    42.6 s
+total             42.6 s
+
+BATTERY: PASS
+run_gates exit 0
+
