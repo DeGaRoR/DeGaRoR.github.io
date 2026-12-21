@@ -1,0 +1,21 @@
+rg-walkrows-1 (World rocks and ground, TREE-ROWS probe, no gates): on db57c520e (claude/tree-rows-probe2), built here (uncommitted, not pushed); in progress.
+
+HEADCHECK git rev-parse HEAD = db57c520ecfd32c2d421bf3c66370bef3c41df31 = the job's ref db57c520ecfd32c2d421bf3c66370bef3c41df31
+=== build exit=0
+LINE 01/2 start 19:23:20, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkrows.js laptop
+LINE 01 exit 0, 230 s | 40 WALK lines, 1 WORST
+
+CPU (lscpu Model name): Intel(R) Xeon(R) Processor @ 2.30GHz; nproc 4
+
+## laptop (L01.log, stdout and stderr whole)
+WORST line: WORST (laptop, real clock, this CPU): 32-point stretch 23.50 ms (near 0,0 base), ~row 27.08 ms, a whole chunk part 392.3 ms
+the 5 WALK lines with the biggest worst 32-point stretch (of 40 WALK lines):
+  WALK near 0,0 base: reads 2247, total 337.3 ms, worst 32-point stretch 23.50 ms, worst 5 in a row (~a row) 27.08 ms, maxPts 32
+  WALK near 0,-1 base: reads 1607, total 385.6 ms, worst 32-point stretch 20.70 ms, worst 5 in a row (~a row) 24.45 ms, maxPts 32
+  WALK near -1,0 fill: reads 993, total 215.7 ms, worst 32-point stretch 10.18 ms, worst 5 in a row (~a row) 13.20 ms, maxPts 32
+  WALK near 0,-1 fill: reads 851, total 392.3 ms, worst 32-point stretch 7.97 ms, worst 5 in a row (~a row) 14.74 ms, maxPts 32
+  WALK near -3,-1 base: reads 799, total 121.9 ms, worst 32-point stretch 7.14 ms, worst 5 in a row (~a row) 11.75 ms, maxPts 32
+reads per WALK line (min 799, max 2719, mean 1014): near -3,-1 base 799, near -3,-1 fill 799, near -2,-1 base 2411, near -2,-1 fill 801, near -1,-1 base 2719, near -1,-1 fill 1085, near 0,-1 base 1607, near 0,-1 fill 851, near -3,0 base 799, near -3,0 fill 799, near -2,0 base 799, near -2,0 fill 799, near -1,0 base 2199, near -1,0 fill 993, near 0,0 base 2247, near 0,0 fill 839, near -3,1 base 799, near -3,1 fill 799, near -2,1 base 799, near -2,1 fill 799, near -1,1 base 799, near -1,1 fill 799, near 0,1 base 801, near 0,1 fill 801, far 5,0 base 799, far 5,0 fill 799, far -7,0 base 799, far -7,0 fill 799, far -1,6 base 799, far -1,6 fill 799, far -1,-6 base 1639, far -1,-6 fill 811, far 8,9 base 799, far 8,9 fill 799, far -10,9 base 799, far -10,9 fill 799, far 8,-9 base 799, far 8,-9 fill 799, far -10,-9 base 799, far -10,-9 fill 799
+
+## gamer (L02.log, stdout and stderr whole)
+  not run yet

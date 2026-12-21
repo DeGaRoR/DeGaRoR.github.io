@@ -1,0 +1,10 @@
+job rg-walkrows-1
+ref db57c520ecfd32c2d421bf3c66370bef3c41df31 -> db57c520ecfd32c2d421bf3c66370bef3c41df31
+start 2026-12-21T19:23:18Z
+nproc 4
+build 1
+cwd /workspace/wt-job-rg-walkrows-1
+cmd:
+W=$PWD; O=$W/ci/rg-walkrows-1; mkdir -p $O; C='node --max-old-space-size=6144 tools/_probe_walkrows.js laptop'; echo "LINE 01/2 start $(date -u +%T), from flyDiy/, nothing else running on the box: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(grep -c '^WALK ' $O/L01.log) WALK lines, $(grep -c '^WORST' $O/L01.log) WORST"; bash /tmp/claude-0/s/347597138356/scratchpad/q/rg_push.sh >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/rg-walkrows-1; mkdir -p $O; C='node --max-old-space-size=6144 tools/_probe_walkrows.js gamer'; echo "LINE 02/2 start $(date -u +%T), from flyDiy/, nothing else running on the box: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L02.log 2>&1; e=$?; echo "LINE 02 exit $e, $(( $(date +%s) - st )) s | $(grep -c '^WALK ' $O/L02.log) WALK lines, $(grep -c '^WORST' $O/L02.log) WORST"; bash /tmp/claude-0/s/347597138356/scratchpad/q/rg_push.sh >/dev/null 2>&1; exit $e
+HEADCHECK git rev-parse HEAD = db57c520ecfd32c2d421bf3c66370bef3c41df31 = the job's ref db57c520ecfd32c2d421bf3c66370bef3c41df31

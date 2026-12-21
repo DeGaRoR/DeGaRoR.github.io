@@ -1,0 +1,7 @@
+HEADCHECK git rev-parse HEAD = db57c520ecfd32c2d421bf3c66370bef3c41df31 = the job's ref db57c520ecfd32c2d421bf3c66370bef3c41df31
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5227.1 KB), index.html (21206.6 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build bcb46c4da8a9 (495 named inputs), 1741 ms
+=== build exit=0
+=== CMD 2026-12-21T19:23:20Z: W=$PWD; O=$W/ci/rg-walkrows-1; mkdir -p $O; C='node --max-old-space-size=6144 tools/_probe_walkrows.js laptop'; echo "LINE 01/2 start $(date -u +%T), from flyDiy/, nothing else running on the box: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(grep -c '^WALK ' $O/L01.log) WALK lines, $(grep -c '^WORST' $O/L01.log) WORST"; bash /tmp/claude-0/s/347597138356/scratchpad/q/rg_push.sh >/dev/null 2>&1; exit $e
+LINE 01/2 start 19:23:20, from flyDiy/, nothing else running on the box: node --max-old-space-size=6144 tools/_probe_walkrows.js laptop
+LINE 01 exit 0, 230 s | 40 WALK lines, 1 WORST
