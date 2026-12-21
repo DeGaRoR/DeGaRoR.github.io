@@ -1,6 +1,6 @@
-2026-12-21T11:19:56Z
-RUNNING: rg-treerows-probe since 08:33Z
-QUEUE PLACES: 1 rg-treerows-probe (A ea1845e3d / B b280efcf1 census probe; running) / 2 a0-cand5-4 (1f6d12a7f, 6 browser gates; ready to start next)
+2026-12-21T11:20:08Z
+RUNNING: rg-treerows-probe since 11:19Z
+QUEUE PLACES: 1 rg-treerows-probe (A ea1845e3d / B b280efcf1 census probe; running) / 2 a0-cand5-4 (1f6d12a7f, 6 browser gates; starts next)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
