@@ -1,8 +1,27 @@
-job a0-cand5-4 @ 1f6d12a7f64c52723fcdd42c423eaddfe0884775 — PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+job a0-cand5-4 @ 1f6d12a7f64c52723fcdd42c423eaddfe0884775 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-cand5-4 PARTIAL (from A0 Assist; pushed after every gate; DONE goes on this line when all is in). ref claude/a0-cand5 = 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (built; no build run here). From flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<gate>, one gate a batch, in the order asked (CLOUDSOFT, FLOWNBAKE, GARAGEBUGS, ROLLANIM, INSTANT, SAILPLANE). tools/run_gates_long.js = run_gates.js with the 1800 s cut raised to 10800 s, made in the checkout and never committed. Each gate is marked RAN its page or SKIPPED (a skip is NO VERDICT). The pages run on this runner's headless Chromium (software GL, no GPU).
+a0-cand5-4 DONE 2026-12-21T12:04Z. HEAD 1f6d12a7f64c52723fcdd42c423eaddfe0884775 = the job's ref (claude/a0-cand5, built; no build here, none committed). From flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<gate>, one gate a batch, in the order asked.
+4 PASS (CLOUDSOFT, FLOWNBAKE, GARAGEBUGS, SAILPLANE) / 2 FAIL (ROLLANIM 1, INSTANT 4) / 0 NO VERDICT. Every gate printed its own GATE line; none was killed or rerun.
+RAN or SKIPPED, per gate (nothing SKIPPED):
+- CLOUDSOFT  PASS 1098 s: RAN its pages in headless Chrome (gpu "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"); both cases, potato and aaoff, loaded index.html and printed "PAGE_RIG ok". No SKIP line.
+- FLOWNBAKE  PASS 0.2 s: "FLOWNBAKE: 84 checks". Its file (_flown_bake_check.js) opens no browser page; it ran its node checks. No skip.
+- GARAGEBUGS PASS: run_gates runs it as argv --only=node (its registry row), so no page by design; its node rows ran. No skip.
+- ROLLANIM   FAIL (1): its file opens no browser page; its node rows ran (941 checks). No skip.
+- INSTANT    FAIL (4): runs "the page in node" (tools/_page_node.js, per its own header), not Chrome; both builds booted (cub: wall 372 s, boot 202 s; metal: wall 552 s, boot 279 s). No skip.
+- SAILPLANE  PASS: its file opens no browser page; its node rows ran. No skip.
+So only CLOUDSOFT has a Chrome page among these six, and it ran it.
+FAIL rows word for word:
+ROLLANIM:
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+  GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+INSTANT ("4 row(s) differ"; the four DIFFER rows, all on the cub; the metal's 13 rows are all "same"):
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (8.9 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.4 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.1 s)
+  Each DIFFER row's detail lines (the @0/@3/@4 short/long objects, footwell and writes) are in the INSTANT batch section below and in run.log.
 HEAD: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (job ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775); run_gates_long exit 0; no build (built ref).
 
 == L0_head: git rev-parse HEAD; cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "run_gates_long exit $?"; ls -l tools/run_gates_long.js; git status --short | head -30 | start 2026-12-21T11:28:13Z | end 2026-12-21T11:28:14Z rc=0

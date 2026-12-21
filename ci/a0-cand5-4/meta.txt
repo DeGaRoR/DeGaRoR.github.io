@@ -1,7 +1,7 @@
 job: a0-cand5-4
 sha: 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [L0_head]
 start 2026-12-21T11:28:13Z
