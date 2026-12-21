@@ -1,3 +1,4 @@
+ws405-3 DONE 2026-12-21T14:18Z: 93f6b3262 4 PASS (CLOUD, CLOUDSOFT, CLOUDGHOST, ASSETS) / 0 FAIL / 0 NO VERDICT; CLOUDSOFT ran its page (not skipped)
 job ws405-3 @ 93f6b3262a20c79dfddaeeafc2a6fc5534236473 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
