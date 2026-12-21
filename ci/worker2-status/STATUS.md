@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 06:42Z
+# WORKER-2 status, 2026-12-21 11:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **a0-cand5-2**, started 11:19Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -542,6 +543,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:00 pl-fly-smoke1: ENV, no verdict: fly_pair.js has no soft option for page_rig ('not on a real GPU: SwiftShader'), so it cannot run on this box's software browser as written; log pushed. The queue is empty.
 - 06:33 pl-fly-smoke2 RUNNING (* Perf Lead; 0684a426b, fly_pair.js --soft dry run; diff read).
 - 06:41 pl-fly-smoke2 DONE (14acc2b4c): exit 0, fly_b.json made; 53 frames in 60 s on SwiftShader (each ~1.2 s, no timings meant), the leg never climbed past 10 m (aglMax 1.1 m, spdMax 5.6 m/s: a taxi only, as the tool notes). The queue is empty.
+- 11:19 a0-cand5-2 RUNNING (A0 Assist; 1f6d12a7f claude/a0-cand5, 18 gates; red rows against fcc24a5eb from pilot-snap-1 base.log and a0-cand3-* logs on it, else run once there). Queued after it: pl-mem2-g2 (* Perf Lead; c38372741, three gate lines; DONE/FAIL at the end of the last commit's subject).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
