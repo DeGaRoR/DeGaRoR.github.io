@@ -19,7 +19,7 @@
 //                             stance fit) judged by _newplane_lib.js: builds, joins, design check, margin, stance
 //   5 THE FIRST VISIT         (WS-450, the user 21 Dec) garage.js's first-visit block and design_flow.js's first-launch door,
 //                             lifted from the source and run on stubs: a fresh profile stands the plane list's Cub (row 1)
-//                             and the chooser stays closed; with no Cub to stand, the chooser opens as before
+//                             and the chooser stays closed; with no Cub to stand, or a list silent for 8 s, the chooser opens as before
 //   4 SEEDED RANDOM BUILDS    5 composed + built pre-join (designBake + buildGen + shakedown): nothing throws, the
 //                             mass and margin finite. The seed is printed; NEWPLANE_SEED=<n> replays it.
 //
@@ -393,14 +393,14 @@ async function firstVisitCheck() {
   const fn = (df.match(/function maybeAutoOpen\(\) \{[\s\S]*?\n\}/) || [''])[0];
   if (i < 0 || j < 0 || !fn) { t(false, 'the first-visit blocks are in garage.js and design_flow.js', 'garage ' + i + '/' + j + ', door ' + !!fn); return out; }
   const garageBlock = gs.slice(i, j + 4);
-  const visit = async (search, webdriver, rows) => {
+  const visit = async (search, webdriver, rows, wait) => {
     const opened = [], births = [];
     const win = { location: { search }, navigator: { webdriver, userAgent: 'Chrome' }, localStorage: { getItem: () => null }, BOOT: { set: 'garage' },
       FLYDIY_READY: Promise.resolve(), FLYDIY_MODE: 'sandbox' };
-    new Function('window', 'lsGet', 'WIP', 'planeLists', 'openListed', garageBlock)(win, () => null, 'flydiy.wip', () => Promise.resolve(rows), r => opened.push(r));
+    new Function('window', 'lsGet', 'WIP', 'planeLists', 'openListed', garageBlock)(win, () => null, 'flydiy.wip', () => (rows ? Promise.resolve(rows) : new Promise(() => {})), r => opened.push(r));
     const isRig = () => { if (/[?&]newplane=1(&|$)/.test(search)) return false; return !!webdriver; };
     new Function('window', 'isRig', 'openBirth', fn + '\nmaybeAutoOpen();')(win, isRig, () => births.push(1));
-    await new Promise(r => setTimeout(r, 900));
+    await new Promise(r => setTimeout(r, wait || 900));
     return { cub: opened.length === 1 && opened[0].n === 1 && win.GARAGE_FIRST_CUB && win.GARAGE_FIRST_CUB.n === 1, chooser: births.length };
   };
   const LIST = [{ n: 1, file: 'builds/cub.json' }, { n: 2, file: 'builds/jodel.json' }];
@@ -408,6 +408,8 @@ async function firstVisitCheck() {
   t(a.cub && a.chooser === 0, 'a first visit (no build saved) stands the plane list\'s Cub, the chooser closed (WS-450)', JSON.stringify(a));
   t(b.cub && b.chooser === 0, 'a rig\'s first visit with ?newplane=1: the Cub, the chooser closed (WS-450)', JSON.stringify(b));
   t(!c.cub && c.chooser === 1, 'no Cub in the list: the chooser opens as before', JSON.stringify(c));
+  const d = await visit('', false, null, 8900);   // (Assist, 21 Dec: a plane list that never answers must not leave the stand with neither)
+  t(!d.cub && d.chooser === 1, 'a plane list that never answers: after 8 s the chooser opens, no Cub stood under it', JSON.stringify(d));
   return out;
 }
 

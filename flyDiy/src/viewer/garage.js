@@ -898,14 +898,17 @@ function garageInit(api) {
   // plane menu"): THE CUB IS THE FIRST VISIT'S DOOR, the chooser no longer opens over it. window.GARAGE_FIRST_CUB_P, set here at
   // once, says whether the Cub is coming (true) or not (false: no list, no row 1, a build saved meanwhile); design_flow.js's
   // first-launch chooser waits for it and opens only on false. ?newplane=1 (a rig that looks at the first-launch door) asks for
-  // the Cub as ?firstcub=1 does, since the Cub is that door now
+  // the Cub as ?firstcub=1 does, since the Cub is that door now. A list that has not answered in 8 s (a stalled fetch) is false:
+  // the chooser then opens as before, and the Cub is not stood under it when the list comes late
   if (typeof window !== 'undefined' && !lsGet(WIP)) {
     const q = (window.location && window.location.search) || '';
     const nav = window.navigator || {};
     const rig = !!(nav.webdriver || /HeadlessChrome/.test(nav.userAgent || '')) || /[?&]intro=0(&|$)/.test(q);
     if (!rig || /[?&](firstcub|newplane)=1(&|$)/.test(q))
-      window.GARAGE_FIRST_CUB_P = new Promise(res => setTimeout(() => { try { planeLists().then(l => { const cub = (l || []).find(p => p && p.n === 1);
-        if (cub && !lsGet(WIP)) { window.GARAGE_FIRST_CUB = { n: cub.n, file: cub.file || null }; openListed(cub); res(true); } else res(false); }, () => res(false)); } catch (e) { res(false); } }, 0));
+      window.GARAGE_FIRST_CUB_P = new Promise(res => { let done = false; const end = v => { if (!done) { done = true; res(v); } };
+        setTimeout(() => end(false), 8000);
+        setTimeout(() => { try { planeLists().then(l => { if (done) return; const cub = (l || []).find(p => p && p.n === 1);
+          if (cub && !lsGet(WIP)) { window.GARAGE_FIRST_CUB = { n: cub.n, file: cub.file || null }; openListed(cub); end(true); } else end(false); }, () => end(false)); } catch (e) { end(false); } }, 0); });
   }
 
   // REBUILD, post-panel: the bridge apply plus the WIP autosave the old
