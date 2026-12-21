@@ -2209,17 +2209,18 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
   // ---- POINTS36 (World, 16 Dec 2026; the plan: flydiy-notes PAVEMENT-MEMORY-RETRO.md, step 1) -----------------------
-  // OFF BY DEFAULT until it is measured (A0, 19 Dec): ?pav36=1 turns it on.
+  // ON BY DEFAULT since 21 Dec (A0, on Perf Lead's w3 probe: no GPU cost at 'low' or 'final', no picture moved, -102 MB of GL buffers);
+  // ?pav36=0 turns it off (the 56-byte points as they were: the way back if a card misbehaves). It was off by default from 16 to 21 Dec.
   // A table pavement's point is 56 bytes: position 12, aPav 16 (u, v, dEdge, the shoulder's width), aPavT 12 (the tangent and the
-  // shoulder's keep), normal 12, aPavId 4. With ?pav36=1 it is 36, and the shader reads the same values:
+  // shoulder's keep), normal 12, aPavId 4. By default it is 36, and the shader reads the same values:
   //   position  3 x float     as it was: the drawn surface is the wheels', to the bit
   //   aPav      2 x float     u, v as they were
   //   aPavT     4 x int16     [the tangent's angle / PI, the shoulder's keep, dEdge / P36.D, the row's number / 32767]
   //   normal    4 x int16     x, y, z, 0 (four: a 3 x int16 attribute has no native form on D3D11, ANGLE would widen it)
   // dEdge steps by 2 mm and stops at +-65.5 m (the shader's widest look inside an edge is 10 m, the shoulder's reach 20); the
-  // shoulder's width is one number a part: the row's (PV.E). Without the flag: the 56-byte points, as they were.
+  // shoulder's width is one number a part: the row's (PV.E). With ?pav36=0: the 56-byte points, as they were.
   // point36() makes them where a part takes its row (make, and the far form of a strip); point() reads either kind.
-  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767,
+  const P36 = { on: !(typeof location !== 'undefined' && /[?&]pav36=0(?:&|$)/.test(location.search || '')), D: 65.534, N: 32767,
     // the shoulder's width out of the row's table ONCE A POINT, in the vertex shader (the table's own value, the same on every point of a
     // part): fetched a pixel it cost 0.9 ms of the GPU at Perf Lead's 'low' view (Gamer 5K, 3080, 21 Dec: near pavement filling the frame).
     // ?pav36vs=0 = the fetch a pixel, the A/B

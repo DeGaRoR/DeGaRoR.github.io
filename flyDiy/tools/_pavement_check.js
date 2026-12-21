@@ -30,8 +30,9 @@
 const fs = require('fs');
 const path = require('path');
 const VERB = process.argv.includes('--verbose');
-// POINTS36 is off by default (?pav36=1): the whole gate runs on the default points, then once more in a child with the flag on (--p36)
-const P36RUN = process.argv.includes('--p36'); if (P36RUN) global.location = { search: '?pav36=1' };
+// POINTS36 is ON by default since 21 Dec (A0; it was ?pav36=1 from 16 to 21 Dec): the whole gate runs on the default (36-byte) points,
+// then once more in a child with ?pav36=0 (--p56), the 56-byte points, the way back a card that misbehaves takes - both must hold every row
+const P56RUN = process.argv.includes('--p56'); if (P56RUN) global.location = { search: '?pav36=0' };
 let fails = 0;
 const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); };
 // a NOTE is a true finding in data this gate does not own - named on every run, loudly, but it does
@@ -651,8 +652,8 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
       for (let i = 0; i < nP; i++) { if (q.u(i) !== w.u(i) || q.v(i) !== w.v(i)) uv++; dw = Math.max(dw, Math.abs(q.d(i) - D(w.d(i)))); kw = Math.max(kw, Math.abs(q.keep(i) - w.keep(i))); tw = Math.max(tw, Math.hypot(q.tx(i) - w.tx(i), q.tz(i) - w.tz(i)));
         const a = q.n(i), b = w.n(i); nw = Math.max(nw, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); if (old[i * 4 + 3] !== old[3]) sw++; }
       let bytes = 0; for (const k in gNew.attributes) { const T = gNew.attributes[k]; bytes += T.itemSize * T.array.BYTES_PER_ELEMENT; }
-      if (!P.P36.on) verdict(!P36RUN && bytes === 56 && q.wide && place === 0 && uv === 0 && !!gNew.attributes.aPavId && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point by default, place and u, v to the bit`);
-      else verdict(bytes === 36 && !q.wide && A.length === B.length && place === 0 && uv === 0 && sw === 0 && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point; place and u, v to the bit; the shoulder's width one number, in the row (${tex(P.PV.E, 0)} m)`);
+      if (!P.P36.on) verdict(P56RUN && bytes === 56 && q.wide && place === 0 && uv === 0 && !!gNew.attributes.aPavId && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point with ?pav36=0, place and u, v to the bit`);
+      else verdict(!P56RUN && bytes === 36 && !q.wide && A.length === B.length && place === 0 && uv === 0 && sw === 0 && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point by default; place and u, v to the bit; the shoulder's width one number, in the row (${tex(P.PV.E, 0)} m)`);
       verdict(dw <= 0.00101 && kw <= 1.6e-5 && tw <= 1e-4 && nw <= 5e-5, `${what}: the depth within ${(dw * 1000).toFixed(2)} mm, the keep ${kw.toExponential(1)}, the tangent ${tw.toExponential(1)}, the normal ${nw.toExponential(1)}`); }
     made.push({ mNew, gNew, mOld, gOld });
   }
@@ -991,12 +992,12 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
   for (let t = 0; t < I.length; t += 3) { const q = [d(I[t]), d(I[t + 1]), d(I[t + 2])], hi = Math.max(...q), lo = Math.min(...q); span = Math.max(span, hi - lo); deep = Math.max(deep, hi); if (hi >= 65.5) { past++; if (lo < 20) bad++; } }
   verdict(deep > 90 && past > 0 && bad === 0 && span < 5, `an apron ${f(deep)} m deep: ${past} triangles past the 65.5 m stop, ${bad} of them with a point under 20 m; no triangle spans more than ${f(span)} m of depth`);
 }
-if (!P36RUN) {
-  console.log('12b. POINTS36 - the same gate with ?pav36=1');
-  const r = require('child_process').spawnSync(process.execPath, [__filename, '--p36'], { encoding: 'utf8', maxBuffer: 1 << 26 }), L = String(r.stdout || '').split(/\r?\n/);
-  for (const l of L) if (/^FAIL /.test(l)) console.log('  ?pav36=1: ' + l);
-  const n36 = L.filter(l => /^PASS .*: 36 bytes a point/.test(l)).length;
-  verdict(r.status === 0 && n36 === 3, `?pav36=1: every row of this gate holds (${L.filter(l => /^PASS /.test(l)).length} pass, ${n36} of 3 parts carry 36-byte points)`);
+if (!P56RUN) {
+  console.log('12b. POINTS36 off - the same gate with ?pav36=0 (the 56-byte points)');
+  const r = require('child_process').spawnSync(process.execPath, [__filename, '--p56'], { encoding: 'utf8', maxBuffer: 1 << 26 }), L = String(r.stdout || '').split(/\r?\n/);
+  for (const l of L) if (/^FAIL /.test(l)) console.log('  ?pav36=0: ' + l);
+  const n56 = L.filter(l => /^PASS .*: 56 bytes a point/.test(l)).length;
+  verdict(r.status === 0 && n56 === 3, `?pav36=0: every row of this gate holds (${L.filter(l => /^PASS /.test(l)).length} pass, ${n56} of 3 parts carry 56-byte points)`);
 }
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

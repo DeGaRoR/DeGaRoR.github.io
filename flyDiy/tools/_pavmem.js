@@ -3,7 +3,7 @@
 // The page in node (tools/_page_node.js) booted to the end of its loading, the world ticked, then every mesh drawn with a pavement
 // material: its kind, distance from the stand, vertices, triangles, bytes by attribute and of the index, which form stands (a strip
 // refined or coarse), what waits in the page's memory, and what is constant over the part (a constant needs no attribute).
-//   PAVMEM_Q='pav36=1' (the 36-byte points)   PAVMEM_GFX='{"pavlod":"full"}' node tools/_pavmem.js [preset]     JSON on the last line, the table above it
+//   PAVMEM_Q='pav36=0' (the 56-byte points; 36-byte by default since 21 Dec)   PAVMEM_GFX='{"pavlod":"full"}' node tools/_pavmem.js [preset]     JSON on the last line, the table above it
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const { openPage } = require('./_page_node.js');
@@ -47,7 +47,7 @@ const PRESET = process.argv[2] || 'retro', MB = b => (b / 1e6).toFixed(2);
   for (const [a, b] of [[0, 500], [500, 1500], [1500, 5000], [5000, 1e9]]) { const p = r => r.d >= a && r.d < b; console.log('FROM THE STAND ' + a + '..' + b + ' m: meshes ' + rows.filter(p).length + ' tris ' + sum(r => r.tris, p) + ' MB ' + MB(sum(r => r.bytes, p))); }
   if (W.FLYDIY_STRIPLOD) { const S = W.FLYDIY_STRIPLOD; console.log('STRIPLOD ' + JSON.stringify({ mode: S.mode, coarse: S.coarse, built: S.built, refused: S.refused, far: S.far, meshes: S.meshes.size })); }
   if (PAV.ROADLOD) { const R = PAV.ROADLOD; console.log('ROADLOD ' + JSON.stringify({ set: R.set.size, tris: R.tris, full: R.full, built: R.built, dist: R.dist, auto: R.auto })); }
-  console.log('EDGE ' + JSON.stringify(EDGE) + ' (read on the 56-byte points: with pav36=1 the depth is already cut)');
+  console.log('EDGE ' + JSON.stringify(EDGE) + ' (read on the 56-byte points, PAVMEM_Q=pav36=0: on the default 36-byte points the depth is already cut)');
   console.log('PAVMEM DONE meshes ' + rows.length + ' errors ' + P.errors.length);
   process.exit(0);
 })().catch(e => { console.log('PAVMEM THREW ' + (e && e.stack || e)); process.exit(2); });
