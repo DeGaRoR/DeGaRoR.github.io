@@ -1,0 +1,94 @@
+115870502b95124574995e8e60f797fb2ef64eb9
+=== LINKFRAME ===
+--- shard 0/6 (541.3 s) ---
+GATE LINKFRAME
+   {"extra":"(fixed)","second":{"ok":true,"plane":"cessna172","own1":"2,1","own2":"1,0","world1":"2,1","world2":"2,1","mats1":541,"mats2":523,"links1":18,"links2":2,"inF1":0,"inF2":0,"newDrawn":0,"again":0,"other":0,"pav1":4,"pav2":0,"who":[],"whoOther":[]},"plane":"Piper Cub","rendersA":38640,"rendersB":10145,"A":0,"B":0,"outA":2,"outB":0,"lights":"3,6 -> 3,6","lightsB":"3,6","views":["cockpit 3,6","exterior 3,6"],"night":{"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"},"share":"2,1 / 2,1 | 2,1 / 2,1 | 2,1 / 2,1","interior":true,"st":{"on":true,"compiles":7,"roots":51,"last":{"roots":1,"ms":0},"share":"2,1","over":0,"drawnShed":"0,0","drawnWorld":"0,0","held":2959,"ready":27},"whoA":{},"whoB":{},"keys":[]}
+  ok   the Cub was opened from the garage list  (Piper Cub)
+  ok   1 A: no program linked inside a frame while the Cub is built and shown  (0 in frames, 2 between)
+  ok   2 B: none while the interior view comes on  (0 in frames, 0 between, view true)
+  ok   3 the Cub's layers were compiled as they landed on the editor's mount (between frames)  ({"on":true,"compiles":7,"roots":51,"last":{"roots":1,"ms":0},"share":"2,1","over":0,"drawnShed":"0,0","drawnWorld":"0,0","held":2959,"ready":27})
+  ok   4 the shed's light counts are the same before and after the plane change  (3,6 -> 3,6)
+  ok   5 the craft's share is 2 point + 1 spot in the shed AND the world, before the Cub, after it, in the interior view  (2,1 / 2,1 | 2,1 / 2,1 | 2,1 / 2,1)
+  ok   6 the shed's counts do not move with the interior, cockpit or outside view  (3,6 / interior 3,6 / cockpit 3,6 / exterior 3,6)
+  ok   7a no aeroplane light over the share was ever drawn (the Cessna, the Cub: LSI.over)  (over 0)
+  ok   7b no card can make more than 2 point + 1 spot: the aeroplane's lights are cockpit.js setupLights' and the cage's (2,1 each), no other aeroplane builder makes one (a new light = a new share: plans/LIGHT-SLOTS-STUDY.md)  (cockpit.js 2,1, _cage_light.js 2,1)
+  ok   10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)  (541 and 523 materials, pavement 4, point,spot 2,1 then 1,0)
+  ok   10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had  (again 0, pavement 0 new (4 drawn in the first), other variants 0; links 18 then 2 (0 in frames); the aeroplane has 2,1 then 1,0; world lights 2,1 then 2,1)
+PART main DONE 11 rows, 0 failed
+GATE LINKFRAME: PASS
+[stderr]
+SHARD 0/6: 1 of 6 heavy jobs
+--- shard 1/6 (234.5 s) ---
+GATE LINKFRAME
+   night {"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"}
+  ok   8 the world at night: the lamp pool armed or not, the craft's share stays 2,1 and the counts are two-valued (day / day + the pool)  ({"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"})
+PART night DONE 1 rows, 0 failed
+GATE LINKFRAME: PASS
+[stderr]
+SHARD 1/6: 1 of 6 heavy jobs
+--- shard 2/6 (592.3 s) ---
+GATE LINKFRAME
+   {"name":"the boot","screenMs":55561,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":8500,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed"}
+   links so far 450, the lift's wait null
+   {"name":"another aeroplane opened","screenMs":null,"last3":[],"first30":[0,0,4,2,2,2,2,4,2,2,4,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":16,"wholeAfterMs":764,"maxHeld":4,"frozenMs":0,"frozenAfterMs":0,"frames":3565,"where":"shed"}
+   {"name":"the roll-out","screenMs":18962,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":400,"frozenAfterMs":400,"frames":1175,"where":"world"}
+   the film: played, frames 660, most draws left out of one 0, the first ten 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+   {"name":"the way back","screenMs":895,"last3":[4,2,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":0,"wholeAfterMs":0,"maxHeld":0,"frozenMs":400,"frozenAfterMs":0,"frames":1186,"where":"shed"}
+   the film: null, frames 0, most draws left out of one 0, the first ten 
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 8088 to 8483 ms after the boot's lift
+   left out: open shed | editor / design aids / indicator lines / craft / LineBasicMaterial | 3 frames, 20097 to 20497 ms after the boot's lift
+   left out: open shed | ui / garage labels / sprite / craft / SpriteMaterial | 32 frames, 20097 to 20724 ms after the boot's lift
+  ok   11 nothing is missing when the garage's screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met  ({"name":"the boot","screenMs":55561,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":8500,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed","ok":true}, the wait null)
+  ok   12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late  (boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial x25; open shed | editor / design aids / indicator lines / craft / LineBasicMaterial x3; open shed | ui / garage labels / sprite / craft / SpriteMaterial x32)
+  ok   13 the roll-out's film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)  (played, frames 660, left out 0)
+  ok   15 no draw is left out of a picture taken between two frames (the reflection cube, the floor's print)  (none)
+PART lift DONE 4 rows, 0 failed
+GATE LINKFRAME: PASS
+[stderr]
+SHARD 2/6: 1 of 6 heavy jobs
+--- shard 3/6 (572.0 s) ---
+GATE LINKFRAME
+   {"name":"the boot","screenMs":56629,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10948,"maxHeld":2,"frozenMs":18618,"frozenAfterMs":0,"frames":1196,"where":"shed"}
+   links so far 451, the lift's wait {"ms":564,"links":40,"held":0,"over":0}
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 10537 to 10931 ms after the boot's lift
+  ok   15b CONTROL, the guard on between the frames too: the same count sees the draws left out  (MeshDepthMaterial bake 1024x1024 x8: 1568; MeshDepthMaterial bake 256x256 x1: 1; hangar env cube x7: 6321; MeshBasicMaterial bake 300x150 x6: 1314)
+   {"name":"the boot","screenMs":55561,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":8500,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed"}
+   links so far 450, the lift's wait null
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 8088 to 8483 ms after the boot's lift
+  FAIL 11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)  ({"name":"the boot","screenMs":55561,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":8500,"maxHeld":2,"frozenMs":15523,"frozenAfterMs":0,"frames":1198,"where":"shed","ok":true})
+PART liftctl DONE 2 rows, 1 failed
+  FAIL part liftctl ran to its end without a failed row  (exit 1, 1 failed)
+GATE LINKFRAME: FAIL
+[stderr]
+SHARD 3/6: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 4/6 (440.9 s) ---
+GATE LINKFRAME
+   {"name":"the boot","screenMs":64060,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":24,"wholeAfterMs":13700,"maxHeld":2,"frozenMs":15576,"frozenAfterMs":3000,"frames":1016,"where":"shed"}
+   links so far 405, the lift's wait {"ms":15440,"links":2,"held":1,"over":1}
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 24 frames, 13288 to 13683 ms after the boot's lift
+   {"name":"the boot","screenMs":71660,"last3":[0,0,0],"first30":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"heldFrames":25,"wholeAfterMs":10600,"maxHeld":2,"frozenMs":15576,"frozenAfterMs":0,"frames":1197,"where":"shed"}
+   links so far 405, the lift's wait {"ms":20016,"links":2,"held":0,"over":0}
+   left out: boot shed | garage / door view / shadow / gview:shadow / MeshBasicMaterial | 25 frames, 10188 to 10583 ms after the boot's lift
+  ok   14 a shadow program that never finishes: the garage's screen lifts all the same, by its own limit  ({"lift":{"ms":15440,"links":2,"held":1,"over":1},"stuck":{"planted":true,"usedAfterLiftMs":4546},"up":{"ok":true,"screenMs":64060}})
+  ok   14b CONTROL, that limit taken away: no limit is reported and the wait is longer  ({"lift":{"ms":20016,"links":2,"held":0,"over":0},"stuck":{"planted":true,"usedAfterLiftMs":-3054},"up":{"ok":true,"screenMs":71660}})
+PART stuck DONE 2 rows, 0 failed
+GATE LINKFRAME: PASS
+[stderr]
+SHARD 4/6: 1 of 6 heavy jobs
+--- shard 5/6 (523.3 s) ---
+GATE LINKFRAME
+   {"extra":"linkguard=0&lightslots=0","second":{"ok":true,"plane":"cessna172","own1":"2,1","own2":"1,0","world1":"2,1","world2":"1,0","mats1":541,"mats2":523,"links1":19,"links2":148,"inF1":0,"inF2":69,"newDrawn":488,"again":237,"other":0,"pav1":4,"pav2":2,"who":["aircraft / characters / body and clothes 2.2.1 > 2.1.0","aircraft / characters / body and clothes 2.2.1 > 2.1.0","aircraft / glass / pane (shader) + cutaway 2.2.1 > 2.1.0","aircraft / skin / cabin liner (steelTube) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (bareAlu) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (bareAlu) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (panelMetal) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plastic) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plastic) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (trim) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plastic) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (steelTube) 2.2.1 > 2.1.0","aircraft / instrument panel / gauge faces 2.2.1 > 2.1.0","aircraft / skin / cabin liner (trim) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (bareAlu) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (trim) 2.2.1 > 2.1.0","aircraft / instrument panel / label tapes 2.2.1 > 2.1.0","aircraft / instrument panel / word tapes 2.2.1 > 2.1.0","aircraft / instrument panel / contact shadow overlay 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plasticWorn) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (ply) 2.2.1 > 2.1.0","aircraft / instrument panel / registration tape 2.2.1 > 2.1.0","aircraft / instrument panel / breaker tape 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plasticWorn) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (rubber) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (bareAlu) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plastic) 2.2.1 > 2.1.0","aircraft / skin / cabin liner (plastic) 2.2.1 > 2.1.0","aircraft / characters / body and clothes 2.2.1 > 2.1.0","aircraft / skin / surface (bareAlu) 2.2.1 > 2.1.0","aircraft / skin / surface (bareAlu) 2.2.1 > 2.1.0","fx / ground scars / decal 2.2.1 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0","MeshDepthMaterial 1.3.6 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0","MeshDepthMaterial 2.2.1 > 2.1.0"],"whoOther":[]},"plane":"Piper Cub","rendersA":38771,"rendersB":10145,"A":6,"B":0,"outA":0,"outB":0,"lights":"4,6 -> 3,6","lightsB":"3,6","views":["cockpit 3,6","exterior 3,6"],"night":{"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"},"share":"3,1 / 2,1 | 2,1 / 2,1 | 2,1 / 2,1","interior":true,"st":{"on":false,"compiles":0,"roots":0,"last":null,"share":null,"over":0,"drawnShed":"0,0","drawnWorld":"0,0","held":0,"ready":0},"whoA":{"shed [shadow] rt 1024x1024 | char:ch20:Ch20/MeshDepthMaterial":1,"shed [shadow] rt 1024x1024 | Mesh/MeshDepthMaterial":1,"shed rt 300x150 | gview:shadow/MeshBasicMaterial":2,"shed rt 300x150 | Sprite/SpriteMaterial":2},"whoB":{},"keys":[{"mat":"MeshDepthMaterial","obj":"char:ch20:Ch20","olds":20,"diff":["34:1>0","35:4>0","36:6>0","41:1>0","43:5>0"],"len":55},{"mat":"MeshDepthMaterial","obj":"Mesh","olds":21,"diff":["5:uv>false","52:8530992>8530960"],"len":55},{"mat":"MeshBasicMaterial","obj":"gview:shadow","olds":2,"diff":["35:4>3"],"len":55},{"mat":"MeshBasicMaterial","obj":"gview:shadow","olds":3,"diff":["35:4>3"],"len":55},{"mat":"SpriteMaterial","obj":"Sprite","olds":0,"diff":"no old key","len":55},{"mat":"SpriteMaterial","obj":"Sprite","olds":0,"diff":"no old key","len":55}]}
+  ok   9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)  (6 in frames; lights 4,6 -> 3,6)
+  ok   9b CONTROL, the same switches: the second roll-out links the world again, the pavement with it (row 10 sees the fault)  (again 237, pavement 2 new (4 drawn in the first), other variants 0; links 19 then 148 (69 in frames); the aeroplane has 2,1 then 1,0; world lights 2,1 then 1,0)
+PART oldctl DONE 2 rows, 0 failed
+GATE LINKFRAME: PASS
+[stderr]
+SHARD 5/6: 1 of 6 heavy jobs
+
+──────── summary ────────
+LINKFRAME FAIL   592.3 s  [6 shards]
+total            592.3 s
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
