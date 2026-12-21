@@ -6,3 +6,4 @@ LINE 01: PATCHWORKER has no GATE line or a page killed: run once more ALONE, --j
 LINE 01 PATCHWORKER alone exit 0 | GATE PATCHWORKER: PASS | PATCHWORKER PASS   453.0 s
 LINE 01: FRAMECOST has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 01 FRAMECOST alone exit 1 | GATE FRAMECOST: FAIL (15) | FRAMECOST FAIL   328.4 s
+=== CMD exit=1 2026-12-21T05:35:54Z
