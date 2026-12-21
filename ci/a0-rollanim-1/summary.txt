@@ -1,4 +1,4 @@
-job a0-rollanim-1 @ 61b171d2da6fe6300c601ea231a2d03b5003f9b1 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-rollanim-1 @ 61b171d2da6fe6300c601ea231a2d03b5003f9b1 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -18,6 +18,12 @@ the gates' own lines:
    GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
    GATE ROLLANIM: PASS
 
+== r2_base: git rev-parse HEAD; cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM; echo "run_gates exit $?" | start 2026-12-21T14:39:30Z | end 2026-12-21T14:40:14Z rc=0
+the gates' own lines:
+   GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+   GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+     FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+
 ==== r0_base_prep ====
 (no gate sections: probe output, see the log)
 
@@ -28,4 +34,13 @@ the gates' own lines:
 ROLLANIM       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== r2_base ====
+ROLLANIM       FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- ROLLANIM (FAIL): every line with FAIL, word for word ----
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
 
