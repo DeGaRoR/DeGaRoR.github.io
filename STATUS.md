@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T15:28:28Z
-RUNNING: a0-cand7-3 since 15:28Z (setup; light lane closed)
+2026-12-21T15:30:12Z
+RUNNING: a0-cand7-3 since 15:30Z (the 6 gates on 28eb53644, --jobs=2; light lane closed)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
