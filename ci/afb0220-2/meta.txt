@@ -9,3 +9,4 @@ start: 2026-12-21T02:20:42Z; alone, light lane closed
 run_gates_long.js written in /workspace/wt-afb0220-2/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
 run_gates_long.js written in /workspace/wt-afb0220-2-B/flyDiy/tools (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; uncommitted)
 cmd framecost_A (A, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_A.log 2>&1 (exit 1)
+cmd framecost_B (B, flyDiy/): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST > framecost_B.log 2>&1 (exit 1)

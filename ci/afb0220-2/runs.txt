@@ -1,1 +1,2 @@
 framecost_A|A|exit 1|2026-12-21T02:26:35Z
+framecost_B|B|exit 1|2026-12-21T02:32:27Z

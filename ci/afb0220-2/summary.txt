@@ -19,7 +19,23 @@ Lines from flyDiy/ with tools/run_gates_long.js (run_gates.js with the 1800 s cu
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  B: not run yet
+  B: FAIL  (GATE FRAMECOST: FAIL (15))
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FRAMECOST FAIL rows by name (numbers as #): on both 15 / only A 0 / only B 0
 
 2a. A, --jobs=2 (step2a_A.log):
   PAVEMENT: not run yet
