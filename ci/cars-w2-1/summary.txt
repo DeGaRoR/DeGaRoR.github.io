@@ -7,6 +7,8 @@ LINE 02 exit 1, 3185 s | 10 GATE lines
 LINE 03/3 start 21:23:37: the same 10 gates on master 6167a7873, built the same way, in its own detached worktree
 LINE 03 base build exit 0
 LINE 03 base: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OBSTACLE,HITBOX,PREMISES,PREMRASTER,PREMCOOK,CITYHOST,WORLDRENDER,FRAMECOST,PROGRAMS,SIMWORKER-EDGES
+LINE 03 base exit 1 | 10 GATE lines
+LINE 03 exit 0, 2906 s | master done
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   OBSTACLE         FAIL       line 02: GATE OBSTACLE: FAIL
