@@ -944,7 +944,7 @@ const CAGE_PARTS = [
     // are painted, and the user asked for the block and the covers by name.
     // Without this claim the three sections land in the root's 'unclaimed'
     // bucket, which is a home but not an ANSWER.
-    sections: ['engBlock', 'engJug', 'engCover', 'engMount', 'pylon'],   // (PETREL-LS: the faired pylons' own livery section)
+    sections: ['engBlock', 'engJug', 'engHead', 'engCover', 'engMount', 'pylon'],   // (PETREL-LS: the faired pylons' own livery section)
     groups: [
       // (G2760: what the trunk leaves here is the thrust line and the mount's
       // own dials — no second 'fitted' heading under the trunk's)

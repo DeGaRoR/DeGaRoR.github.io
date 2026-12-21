@@ -928,6 +928,7 @@ const GATES = [
   // (8 headless processes, its own pool of 4: weight 4)
   { id: 'NACLAG', file: '_naclag_check.js', tier: 'core', weight: 4, wall: 120 },
   { id: 'ENGMESH', file: '_eng_mesh_check.js', tier: 'core' },// the engine's own health + ledger
+  { id: 'ENGHEADS', file: '_engheads_check.js', argv: ['--selftest'], tier: 'full', timeout: 900_000, wall: 120 },   // the user 21 Dec: the flat engines' cylinder plates, sourced, on their axes, editor rows; the heads' finish row
   { id: 'JOIN', file: '_join_check.js', tier: 'core' },       // editor -> spec -> a buildable aeroplane
   // G2640 DESIGN-TRUST: WHAT FLIES IS WHAT IS DRAWN - every flown aero strip (wing, stab, fin) against the drawn sheet
   // cut at its station, through the page's own join headless: the validated five, the user's mosquito repros (a
