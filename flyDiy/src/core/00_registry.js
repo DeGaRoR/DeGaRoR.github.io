@@ -680,7 +680,9 @@ const POWERPLANTS = {
     prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2369, kV2: 0.1941 },
   },
   // the CubCrafters CC363i (the Carbon Cub EX-3 / FX-3's): 186 hp (138.7 kW), fuel injected, experimental; 272.1 lb =
-  // 123.4 kg, fixed-pitch build, no contents line (v, cubcrafters.com and its service instruction CK-SI003). Its rpm is
+  // 123.4 kg, fixed-pitch build, no contents line (v, cubcrafters.com and its service instruction CK-SI003), taken as
+  // WITH starter and alternator (d: CubCrafters calls its CC340, 268.9 lb on the same sheet, 45 lb lighter than an O-320,
+  // which only fits the O-320's figure with starter and alternator). Its rpm is
   // not published: 2 700 (k, the O-360 family's rating), FLAGGED
   cc363i_catto: {
     price: 49800,
@@ -753,24 +755,29 @@ const POWERPLANTS = {
   },
   // the PZL ASz-62IR-16 (the Dromader's): 721 kW at 2 200 take-off, 605 kW at 2 100 continuous at 1 500 m, single-speed
   // supercharger; 155.5 x 174.5 mm x 9, 29.87 L; reduction 0.687; 1 302 lb = 590.6 kg max dry; 1 328 mm long, 1 380 mm
-  // across (v, EASA TCDS E.140 and FAA TCDS E10NE). The cap: below the R-1830 (DC-3 class)
+  // across (v, EASA TCDS E.140 and FAA TCDS E10NE). BASIS FLAGGED: E10NE says 'Starter, aircraft accessories, propeller,
+  // and engine oil not included', and prints no starter or generator weight (its accessory table gives torques only), so
+  // this row is LIGHT by its starter and GSN-3000M generator until a weight is read. The cap: below the R-1830 (DC-3 class)
   asz62ir_aw4: {
     price: 88700,
     engine: { name: 'PZL ASz-62IR-16', mass: 590.6, powerW: 721000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2200, gear: 1.4556 },
     prop:   { name: '4-blade alloy 3.30 m', D: 3.30, Tstatic: 11737, kV2: 0.818 },
   },
   // the Warner radials (the Gee Bee Sportsters', the Fairchild 24's), seven cylinders, direct drive, dry WITHOUT starter
-  // and generator (the TCDS lists them as additions, weights not read: FLAGGED as light by those): Scarab (FAA TCDS E-2,
-  // a copy): 125 hp (93.2 kW) at 2 050, 292 lb = 132.4 kg with magnetos; Super Scarab 165 (FAA TCDS E-214, a copy): 175 hp
-  // (130.5 kW) at 2 250 take-off, 165 hp at 2 100 continuous, 4.625 x 4.25 in, 500 cu in, 341 lb = 154.7 kg
+  // and generator, so on the one basis they are ADDED: the Eclipse 396 electric starter 18 lb and the generator 22 lb
+  // (vc, the NOTE 5 accessory lists of FAA TCDS E-104 and E-214, read on OCR copies whose weight column is offset),
+  // +40 lb (d). Scarab (FAA TCDS E-2, a copy, which lists no accessories: the Super Scarab's +40 lb, d): 125 hp (93.2 kW)
+  // at 2 050, 4.25 x 4.25 in, 292 lb dry with magnetos + 40 = 332 lb = 150.6 kg; Super Scarab 165 (FAA TCDS E-214, a
+  // copy): 175 hp (130.5 kW) at 2 250 take-off, 165 hp at 2 100 continuous, 4.625 x 4.25 in, 500 cu in, 341 lb dry + 40
+  // = 381 lb = 172.8 kg
   scarab_wood: {
     price: 31600,
-    engine: { name: 'Warner Scarab', mass: 132.4, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
+    engine: { name: 'Warner Scarab', mass: 150.6, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
     prop:   { name: '2-blade wood 2.13 m', D: 2.13, Tstatic: 2019, kV2: 0.2492 },
   },
   superscarab165_wood: {
     price: 48800,
-    engine: { name: 'Warner Super Scarab 165', mass: 154.7, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
+    engine: { name: 'Warner Super Scarab 165', mass: 172.8, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
     prop:   { name: '2-blade wood 2.29 m', D: 2.29, Tstatic: 2652, kV2: 0.288 },
   },
   // THE AMATEUR IN-LINES (G165, the other half of the user's "more radial
@@ -1068,6 +1075,7 @@ const POWERPLANTS = {
   // the ENGINE's certified take-off rating; `flatK` (d) from the TCDS's flat-rating corner, the inlet temperature the
   // rating holds to at sea level: 05_atmos flies min(1, flatK x sigma), so flatK = (273.15 + T) / 288.15 (no TCDS states a
   // thermodynamic shp). Dry weights as the TCDS defines them (basic engine with fuel and ignition systems).
+  // (The turbines' basis is the TCDS dry weight, as the PT6A-27/-34/-114A rows': the starter-generator is the airframe's.)
   //   -20 (Twin Otter 100/200, Turbo Beaver): 550 shp (410.1 kW) / 579 eshp at 2 200 prop rpm, flat to 21.1 C; 286 lb =
   //       129.7 kg without the governor; 1 572 mm long (vc, FAA TCDS E4EA rev 26, a copy). Price on request: the law
   //   -135A (Dornier Seastar / ORCA, which derate it to 650 shp): 750 shp (559 kW) at 1 900, flat to 33.9 C; 157 kg;
