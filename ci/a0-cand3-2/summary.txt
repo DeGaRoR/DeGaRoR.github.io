@@ -1,4 +1,4 @@
-a0-cand3-2: line 6/15 in 00:23:25
+a0-cand3-2: line 7/15 in 00:27:09
 a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is not in the list nor committed: made before line 2 (and on the base) with a0-cand2's line 2, exactly; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -28,10 +28,10 @@ L06 CONTRACTS        PASS
 L06 TOWNKIT          PASS
 L06 COVER            PASS
 L06 GREENGRASS       PASS
-L07 DESIGNSIM        not run yet
-L07 MICRO            not run yet
-L07 COOL             not run yet
-L07 STABILATOR       not run yet
+L07 DESIGNSIM        FAIL
+L07 MICRO            FAIL
+L07 COOL             PASS
+L07 STABILATOR       PASS
 L08 PROCURE          not run yet
 L09 GFX              not run yet
 L09 ATMO             not run yet
@@ -51,5 +51,11 @@ L15 TREESHEETS       not run yet
 == L04.log: ===== LINE 4/15 2026-12-21T00:20:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,DRYHULL,TREES,SITE,HONEST -> ===== EXIT 0 2026-12-21T00:21:07Z
 == L05.log: ===== LINE 5/15 2026-12-21T00:21:09Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,PATCHFAR,ASSETS,WINGROWS -> ===== EXIT 0 2026-12-21T00:22:22Z
 == L06.log: ===== LINE 6/15 2026-12-21T00:22:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTRACTS,TOWNKIT,COVER,GREENGRASS -> ===== EXIT 0 2026-12-21T00:23:25Z
+== L07.log: ===== LINE 7/15 2026-12-21T00:23:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,MICRO,COOL,STABILATOR -> ===== EXIT 1 2026-12-21T00:27:09Z
+  DESIGNSIM FAIL rows, word for word:
+        FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+        FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+  MICRO FAIL rows, word for word:
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 
-counts so far: PASS 24 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 26 / FAIL 2 / NO VERDICT 0
