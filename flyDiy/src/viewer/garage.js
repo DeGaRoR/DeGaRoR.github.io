@@ -894,13 +894,18 @@ function garageInit(api) {
   // (and the core's GEN_DEFAULT the rigs' and gates'), shown until the file lands. A saved working build always wins. Not on
   // a rig (webdriver / headless, or an ?intro=0 rig address): their own build is imported over a fresh profile - unless the
   // address asks for it (?firstcub=1, GATE BETA's). window.GARAGE_FIRST_CUB: the row and file it opened
+  // WS-450 (the user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new
+  // plane menu"): THE CUB IS THE FIRST VISIT'S DOOR, the chooser no longer opens over it. window.GARAGE_FIRST_CUB_P, set here at
+  // once, says whether the Cub is coming (true) or not (false: no list, no row 1, a build saved meanwhile); design_flow.js's
+  // first-launch chooser waits for it and opens only on false. ?newplane=1 (a rig that looks at the first-launch door) asks for
+  // the Cub as ?firstcub=1 does, since the Cub is that door now
   if (typeof window !== 'undefined' && !lsGet(WIP)) {
     const q = (window.location && window.location.search) || '';
     const nav = window.navigator || {};
     const rig = !!(nav.webdriver || /HeadlessChrome/.test(nav.userAgent || '')) || /[?&]intro=0(&|$)/.test(q);
-    if (!rig || /[?&]firstcub=1(&|$)/.test(q))
-      setTimeout(() => { try { planeLists().then(l => { const cub = (l || []).find(p => p && p.n === 1);
-        if (cub && !lsGet(WIP)) { window.GARAGE_FIRST_CUB = { n: cub.n, file: cub.file || null }; openListed(cub); } }); } catch (e) {} }, 0);
+    if (!rig || /[?&](firstcub|newplane)=1(&|$)/.test(q))
+      window.GARAGE_FIRST_CUB_P = new Promise(res => setTimeout(() => { try { planeLists().then(l => { const cub = (l || []).find(p => p && p.n === 1);
+        if (cub && !lsGet(WIP)) { window.GARAGE_FIRST_CUB = { n: cub.n, file: cub.file || null }; openListed(cub); res(true); } else res(false); }, () => res(false)); } catch (e) { res(false); } }, 0));
   }
 
   // REBUILD, post-panel: the bridge apply plus the WIP autosave the old
