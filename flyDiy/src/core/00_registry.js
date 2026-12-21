@@ -585,10 +585,15 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-985 Wasp Junior', mass: 290, powerW: 336000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
     prop:   { name: 'Hamilton Standard 2B20', D: 2.59, Tstatic: 5408, kV2: 0.368 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026, re-read on the maker's page): the Scarlett 7U makes 124 bhp (91 kW) at 2 300 rpm,
+  // 103 bhp (75 kW) continuous at 2 000, direct drive, 92 x 102 mm, 4 740 cc, "complete dry weight 88 kg" (v,
+  // vernermotor.com/page1.html; the home page says 83 kg: 88 taken as the complete engine, the registry's dry-with-starter
+  // convention, as the Rotec's 125 below). Was 78 kW / 78 kg / 2 400 rpm. The prop keeps the G157 rule (~18 N per kW:
+  // Tstatic and kV2 x 91/78, V0 unchanged).
   verner7u_wood: {
     price: 31900,   // PRICE-CAL: 22000 -> 31900 (the four-stroke median x1.45)
-    engine: { name: 'Verner Scarlett 7U', mass: 78, powerW: 78000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2400 },
-    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1400, kV2: 0.250 },
+    engine: { name: 'Verner Scarlett 7U', mass: 88, powerW: 91000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
+    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1633, kV2: 0.292 },
   },
   // NEW-SHAPES-1 (the user, 27 Oct: "you may build a new engine ... DO a new model yourself"): THE CLERGET 9B, the
   // Sopwith Camel's rotary - 130 hp (97 kW) at 1 250 rpm, direct drive, 173 kg, nine cylinders of 120 x 160 mm
@@ -610,9 +615,12 @@ const POWERPLANTS = {
     engine: { name: 'Rolls-Royce Merlin 66', mass: 744, powerW: 1283000, aspiration: 'super', critAlt: 1765, family: 'four', cooling: 'liquid', rpm: 3000, gear: 2.096 },
     prop:   { name: 'Rotol 4-blade 3.27 m', D: 3.27, Tstatic: 17131, kV2: 0.8032 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): 150 hp (112 kW) at 3 600 rpm through a 3:2 planetary PSRU, prop 2 300-2 400
+  // take-off; "125 kg (275 lbs) includes bolt-on acc's" (v, store.rotecaerosport.com/R3600info; 120 kg dry bare on
+  // rotecaerosport.com/r3600). Was 102 kg and gear 2 (the prop turned 1 800).
   rotec3600_std: {
     price: 43500,   // PRICE-CAL: 30000 -> 43500 (the four-stroke median x1.45)
-    engine: { name: 'Rotec R3600', mass: 102, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 2 },
+    engine: { name: 'Rotec R3600', mass: 125, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 1.5 },
     prop:   { name: '2-pale 1.95 m', D: 1.95, Tstatic: 1950, kV2: 0.240 },
   },
   // THE AMATEUR IN-LINES (G165, the other half of the user's "more radial
@@ -752,10 +760,16 @@ const POWERPLANTS = {
   },
   // the electric ladder's missing rung: the 268 was one of the five motors
   // the electric mass law was fitted on and had no row of its own
+  // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7 C, emrax.com): continuous S1 by cooling AC 64 / LC 91 / CC 101 kW
+  // (medium voltage; HV 58 / 82 / 90), 210 kW peak, 21.4 kg air-cooled (21.9 CC, 22.3 LC) (v). The row and its preset
+  // are AIR-cooled (no coolant loop in the mass, the preset draws no liquid), so AC: 64 kW. Mass = motor 21.4 + an
+  // Emsiso W90 controller 5.0 kg (LC/AC, 470 V class: EMRAX's recommended-controller list v1.4, 10 Apr 2026) = 26.4 kg,
+  // the electric convention below (motor + controller). Was 107 kW / 20.3 kg (an old datasheet, the motor alone).
+  // The prop stays on its curve (Tstatic x (64/107)^(2/3); kV2 unchanged through propV0K).
   emrax268_carbon: {
     price: 32000,
-    engine: { name: 'EMRAX 268 / 107 kW', mass: 20.3, powerW: 107000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 2164, kV2: 0.2328 },
+    engine: { name: 'EMRAX 268 / 64 kW', mass: 26.4, powerW: 64000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 1536, kV2: 0.2328 },
   },
   outrunner2212_9x47: {
     price: 25,
@@ -817,10 +831,14 @@ const POWERPLANTS = {
     engine: { name: 'FES sustainer 22 kW', mass: 9.0, powerW: 22000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 4500 },
     prop:   { name: 'lames repliables 1.00 m', D: 1.00, Tstatic: 466, kV2: 0.0549 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7, emrax.com): continuous S1 AC 48 / LC 68 / CC 75 kW, 124 kW peak at
+  // 5 500 rpm, 12.9 kg air-cooled (13.2 CC, 13.5 LC) (v). Air-cooled as the row and its preset are: 48 kW; mass = motor
+  // 12.9 + the Emsiso W90 controller 5.0 kg (EMRAX's list v1.4) = 17.9 kg. Was 55 kW / 19.5 kg (the 2015 figures).
+  // The prop stays on its curve (Tstatic x (48/55)^(2/3); kV2 unchanged).
   emrax228_3blade: {
     price: 11000,
-    engine: { name: 'EMRAX 228 / 55 kW', mass: 19.5, powerW: 55000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1264, kV2: 0.1756 },
+    engine: { name: 'EMRAX 228 / 48 kW', mass: 17.9, powerW: 48000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1154, kV2: 0.1756 },
   },
   // ELECTRIC-TRAINER (18 Nov; the user: "the radiators, the pumps, the coolant, everything, the cabling ... should just be
   // part of the engine"; "we have to modify the existing E811"): the E-811 AS INSTALLED - motor 23 kg + H300C controller
@@ -832,6 +850,11 @@ const POWERPLANTS = {
     engine: { name: 'Pipistrel E-811 (certified)', mass: 53.0, powerW: 57600, aspiration: 'electric', family: 'electric', cooling: 'liquid', rpm: 2500 },
     prop:   { name: 'composite fixe 1.64 m', D: 1.64, Tstatic: 1231, kV2: 0.1477 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): CHECKED, UNCHANGED. Siemens: "a weight of just 50 kilograms, delivers a continuous
+  // output of about 260 kilowatts" at 2 500 rpm, direct drive (v, Siemens press releases 24 Mar 2015 and 4 Jul 2016) - the
+  // MOTOR. The row is motor + controller (the convention below); Siemens never published its inverter, so the 18 kg is
+  // (d): the 500 A / 540-580 V controller class (Cascadia CM350DZ, 17.4 kg, EMRAX's list v1.4). No maker today: Rolls-
+  // Royce closed the ex-Siemens eAircraft unit in 2024.
   sp260d_class: {
     price: 90000,
     engine: { name: 'SP260D-class 260 kW', mass: 68.0, powerW: 260000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2500 },
