@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 19:34Z
+# WORKER-2 status, 2026-12-21 19:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **rg-rockhit-3**, started 18:48Z
+- **rg-rockhit-3**, started 18:48Z: rg-rockhit-3: batch 1 (A) in 19:34:40; B next; rg-rockhit-3 (World - rocks & ground, WS-279 rock hitbox, second cut): A a49928e2d6d6c86805ce68780d3c9a0407886b1e (claude/rock-hitbox-2), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (claude/a0-cand7, the base); each built with build.js in its own checkou
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -563,6 +563,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-transfree-g1 (Perf Lead) queued after rg-rockhit-3, on ad0737b2b
 - a0-planeload-1 (A0 Assist) queued after rg-rockhit-3 (before pl-transfree-g1; after reds-beta-1 if its ref reaches origin first), on 6651f9bc0
 - pl-wslice-g1 (Perf Lead) queued after pl-transfree-g1, on f8faa018d
+- pl-wslice-g1 skipped (not started; replaced by pl-wguard-g1, Perf Lead); pl-wguard-g1 queued after pl-transfree-g1, on e3782e87b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
