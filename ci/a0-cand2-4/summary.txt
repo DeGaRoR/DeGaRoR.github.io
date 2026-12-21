@@ -1,4 +1,4 @@
-RUNNING a0-cand2-4: lines done 24 of 24; PASS 110 / FAIL 13 / NO VERDICT 0 so far
+DONE a0-cand2-4: PASS 110 / FAIL 13 / NO VERDICT 0; red gates 13, their rows NOT word for word on the base 6167a7873: 4 (listed at the end)
 
 a0-cand2-4 — WORKER-4, release candidate a0-cand2 (first cut of hotfix 209), ordered by A0 Integration and A0 Assist. Ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1), BUILT: no build. Job list: a0-cand2-4.txt on claude/a0-cand2-jobs (dd32318f6), each line run with bash from flyDiy/, in order; rules: README.txt there. The red gates once more on the base 6167a7873 (the live release, built as it is) at the end.
 HEAD 9e1e85e75e8f72c11dd86366d66e185f70fd410f, checked (2026-12-20T18:03:38Z)
