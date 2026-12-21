@@ -1,0 +1,17 @@
+job: engrows-2-ab
+sha: 1fbaa44f45544b5b4e036f9e0649469a5c90652a (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+
+[A_build]
+start 2026-12-21T22:08:06Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T22:08:09Z rc=0
+
+[B_build]
+start 2026-12-21T22:08:09Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T22:08:12Z rc=0
+
+[build]
+build A: build c6b764292a6f, build exit 0; build B: build 4d970a251712, build exit 0; not committed.

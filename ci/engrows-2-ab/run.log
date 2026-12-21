@@ -1,0 +1,25 @@
+################ A_build ################
+start 2026-12-21T22:08:06Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T22:08:09Z rc=0
+
+1fbaa44f45544b5b4e036f9e0649469a5c90652a
+tools/flight_core.js (5248.4 KB), index.html (21249.0 KB), dev.html (153.2 KB), career_core.2bb3583c.js (687.0 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c6b764292a6f (496 named inputs), 2874 ms
+build exit 0
+ D flyDiy/career_core.965f04ea.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.2bb3583c.js
+
+################ B_build ################
+start 2026-12-21T22:08:09Z
+cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
+end 2026-12-21T22:08:12Z rc=0
+
+28eb53644d1633992c9a4fd50a2f758dd4221a6e
+tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4d970a251712 (496 named inputs), 2538 ms
+build exit 0
+
