@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 22:19Z
+# WORKER-2 status, 2026-12-21 22:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
+- **pl-bootbar-g1**, started 22:19Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -583,12 +584,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws395-keep-2 and ws395-keep-3 CANCELLED by World water before they ran (GATE WATER green on the box); pl-bootbar-g1 now right after rg-rockhit-4
 - pl-lite-g1 (Perf Lead, WS-451) queued after pl-bootbar-g1, on 6bef97137
 - rg-rockhit-4 DONE: HITBOX alone 6x, all PASS (A x3, B x3); jodel e spec/raster A 30/92, 28/98, 31/103; B 27/102, 30/105, 91/108 (B3 spec 91 ms: noise on the base side too)
+- reds-beta-1: its ref reached origin 22:23; runs after pl-bootbar-g1 (lane), before pl-lite-g1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-bootbar-g1 |  |
-| 2 | q_248b_reds-beta-1.sh |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
