@@ -1,4 +1,4 @@
-pl-crew2-g1: line 1/2 in 12:30:36
+pl-crew2-g1: line 2/2 in 12:35:34
 pl-crew2-g1 (* Perf Lead): ref 09e8c0fbf7d22cad39f2570d3c141a482e8aea6f (claude/ready/crew-log-2, built, no build); two lines from flyDiy/ (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -7,8 +7,25 @@ L01 COMMITHYGIENE  FAIL
 L01 FLIGHTREC      PASS
 L01 UISMOKE        PASS
 L01 PROGRAMS       PASS
-L02 FRAMECOST      not run yet
+L02 FRAMECOST      FAIL (15)
 
 == L01.log: ===== LINE 1/2 2026-12-21T12:28:47Z: node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,FLIGHTREC,UISMOKE,PROGRAMS -> ===== EXIT 1 2026-12-21T12:30:36Z
   COMMITHYGIENE FAIL rows, word for word:
         FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+== L02.log: ===== LINE 2/2 2026-12-21T12:30:39Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST -> ===== EXIT 1 2026-12-21T12:35:34Z
+  FRAMECOST FAIL rows, word for word:
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
