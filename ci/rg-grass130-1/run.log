@@ -428,6 +428,98 @@ wall             956.4 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 run_gates exit 1
 
+################ b4_coverblocks ################
+start 2026-12-21T05:23:52Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=COVERBLOCKS --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T05:42:16Z rc=0
+
+7c115e1e2d166d229a1c031fcbe1b1de477c6e1b
+[run_gates] 0/1 jobs done · running COVERBLOCKS 30 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 60 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 90 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 120 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 150 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 180 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 210 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 240 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 270 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 300 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 330 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 360 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 390 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 420 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 450 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 480 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 510 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 541 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 571 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 601 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 631 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 661 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 691 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 721 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 751 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 781 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 811 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 841 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 871 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 901 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 931 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 961 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 991 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 1021 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 1051 s
+[run_gates] 0/1 jobs done · running COVERBLOCKS 1081 s
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 9023182, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 8967238, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 8984367, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (281.0..302.8 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 4462932, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 330410, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows  (shown 21563, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows  (shown 58695, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows  (shown 906038, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (271 MB at first, at most 231)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/4 0/0/2)
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1052 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (6 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (2 shrank)
+  FAIL 7 25 m/s, a simulated slow machine: the field's planting does run late here  (29 plants)
+  ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole  (6 popped, the most in a frame 1)
+  ok   7 ...and there too a rebuilt block starts no grow again (grass)  (2 shrank)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (157213 drawn, 0 without, 129 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (76 of 157213)
+GATE COVERBLOCKS: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+COVERBLOCKS FAIL  1103.8 s
+total           1103.8 s
+wall            1103.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+run_gates exit 1
+
 ################ s0_build ################
 start 2026-12-21T05:06:44Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
