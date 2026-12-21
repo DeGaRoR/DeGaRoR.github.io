@@ -1,0 +1,6 @@
+job: pl-geom-4 (* Perf Lead): does the outer ring's shared index (mem) show on the card? geom_list.js twice, mem=0 then mem=1; software browser, counts only
+ref: 3d77ade31 = 3d77ade31f5d28ee10944c9d837b38c305cb8fce (geom_list.js + gpu_names.js: whether each walked array is ON THE CARD (the hook keeps the arrays a bufferData sent until); as committed, no build; geom_list.js/gpu_names.js read before pl-geom-3 (same ref)
+runs from flyDiy, one after the other, each capped at 6000 s outside; logs console_mem0.log, console_mem1.log; outputs under mem0/, mem1/
+start: 2026-12-21T13:51:00Z
+HEAD 3d77ade31f5d28ee10944c9d837b38c305cb8fce, checked (/workspace/wt)
+cmd 0: node tools/perf/geom_list.js --soft --q 'gfx=retro&vram=3&mem=0' --size 640x360 --cap 7200 --boot 2400 --out ../ci/pl-geom-4/mem0
