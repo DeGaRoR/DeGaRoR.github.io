@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T17:41:36Z
-RUNNING: points36-on-1 since 17:39Z (branch since 17:41Z)
+2026-12-21T18:01:35Z
+RUNNING: points36-on-1 since 17:39Z (parent since 18:01Z)
 QUEUE PLACES: 
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
