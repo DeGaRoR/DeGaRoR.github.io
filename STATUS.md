@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-21T05:11:22Z
-RUNNING: pilot-snap-1 since 05:11Z (line 2 of 2 since 05:11Z; light lane closed)
+2026-12-21T05:44:40Z
+RUNNING: pilot-snap-1 (the red gates on the base fcc24a5eb since 05:44Z)
 QUEUE PLACES: 1 cut2-realband-1 (* A0 Assist: REALBAND alone on 9c8faf553, built; asked "after a0-cand3-4": placed by the order a0- / pl- / arrival, after the pl- jobs and afb0220-2, which came earlier; A0 Integration can reorder; after pilot-snap-1) / 2 points36-3 (* World, "after your current places, no hurry": branch 242bf105d [build] 10 gates --jobs=1, master 6167a7873 [build] 5 gates, then FRAMECOST with PAVMEM_Q=pav36=1; ahead of the hunt only because the hunt asked to be lowest) / 3 reds-tyre-hunt-1 (A0 REDS via A0 · Assist, LOWEST priority: DMGTYRE bisect on b0a7d1e44, ~10-20 tries of ~6 min; alone; a later candidate job goes ahead between two tries)
 LIGHT: CLOSED for band25-1 (alone); nothing queued
 
