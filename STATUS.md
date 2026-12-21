@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-21T21:13:35Z)
+# WORKER-3 status (2026-12-21T21:40:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1085,9 +1085,11 @@ QUEUE PLACES (WORKER-3, 20:42Z): running a0-lights-1 / 1 rg-treerows-4
 QUEUE PLACES (WORKER-3, 20:46Z): running a0-lights-1 / 1 width-1-ab3 / 2 rg-treerows-4
 [21:13Z] * A0 Assist: a0-lights-1 (115870502) DONE: PASS 12 / FAIL 5 / NO VERDICT 0; red: COMMITHYGIENE, FRAMECOST (both runs), GARAGETAPS, ROUNDTRIP; red rows same on base 6, NOT on base 23. Line 03 BASE: GARAGETAPS was the only red gate with no stored base log. CORRECTION: its first base run went to the wrong commit 9e1e85e75 (a stale variable in my runner) and I stopped it after 26 s. It was redone on 28eb53644 in its own worktree with HEAD checked: GATE GARAGETAPS: PASS there, so ours (probe timeout on cub_2026-09-20_corrected) is NOT on base. NOTE: claude/ci-results-a0-lights-1 already held another worker's a0-lights-1 run (18:26-19:04, "DONE (closed after stuck and lift; the rest replaced by a0-warm-1)"). I left those files as they are and put mine in ci/a0-lights-1/worker3/ (commit 1dc0c8a3a, no force). Next: width-1-ab3, then rg-treerows-4.
 QUEUE PLACES (WORKER-3, 21:13Z): running width-1-ab3 (A0 Assist, fast track); next rg-treerows-4. Paused until resent: pilot-taxi-live-1, coverlate1, rockhit2, planes-bill-1, planes-wellmat-2, ws365-2, floatkit-limits-1.
+[21:40Z] * A0 Assist: standing rule taken: every job now starts with git fetch -q origin master:refs/remotes/origin/master (done in my job runner from the next job; the fetched origin/master is written into each job's meta.txt). Fetched once now too: origin/master = 28eb53644. width-1-ab3 was already running when the rule came; it started before this fetch (a0-lights-1's COMMITHYGIENE red may be this same stale-master effect).
+QUEUE PLACES (WORKER-3, 21:40Z): running width-1-ab3 (A0 Assist, fast track); next rg-treerows-4.
 
 ## Running now
-none
+width-1-ab3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1100,9 +1102,8 @@ none
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. width-1-ab3 - 4ecdcd9a175eafe5677e700c36f79008d2cac132 (4ecdcd9a1), build
-12. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-13. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+12. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
