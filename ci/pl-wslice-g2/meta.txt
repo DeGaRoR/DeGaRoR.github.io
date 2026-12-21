@@ -1,0 +1,8 @@
+job: pl-wslice-g2 (* Perf Lead): WSLICE+WGUARD (WS-380) on cand7 28eb53644
+ref: f52fb49dd78b983f5301c31a26546e2a27abb2b9 (claude/perf-wslice-2, built as committed, no build; on cand7 28eb53644) in /workspace/wt
+cmd (from flyDiy, capped at 4 h outside): node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,FLIGHTREC,GARAGEFIRST,PHONETRIP,BOOT,UISMOKE,FRAMECOST
+FRAMECOST compared with a0-cand7-3's table: claude/ci-results-a0-cand7-3 0570d905f ci/a0-cand7-3/run.log (on 28eb53644), copied as cand7-3_run.log
+the last commit's subject ends DONE when every gate is PASS, else FAIL
+start: 2026-12-21T21:28:32Z
+HEAD f52fb49dd78b983f5301c31a26546e2a27abb2b9, checked (/workspace/wt)
+end: 2026-12-21T21:34:28Z
