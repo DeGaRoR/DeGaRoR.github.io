@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-21 12:41Z
+# WORKER-2 status, 2026-12-21 12:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **reds-tw-guard-1**, started 12:41Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -549,6 +548,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-mem2-g2 (FAIL, PASS 9 / FAIL 2 / NV 0): commit 5d3c56470's subject counts read 0 by a counting bug in my push script; fixed, corrected subject at ca6cb1eed
 - pl-crew2-g1 (FAIL, PASS 4 / FAIL 2 / NV 0 on 09e8c0fbf): COMMITHYGIENE (94d5db388 built files); FRAMECOST 15 rows (cub/cessna boot/garage firstFrame+landing, cessna restore updateMatrixWorld); both cessna stand/taxi cb.onBeforeRender rows GONE
 - reds-tw-guard-1 (A0 Assist) started 12:41:16 on fba5405af, HEAD checked; line 2 = planted TAIL-GUARD mutant
+- reds-tw-guard-1 done: line 1 PASS 3 / FAIL 2 (JOINPARITY 3 rows, COMMITHYGIENE 94d5db388); line 2 mutant caught
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -557,6 +557,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-tw-guard-1 | 12:45 | end | FAIL  PASS 3 / FAIL 2 / NO VERDICT 0; reds-tw-guard-1 (* A0 Assist): ref fba5405af4bd27474602296aefc7bb6ac97fe8af (claude/reds-tw-guard); line 1 from flyDiy/ below; line 2 (the mutant) at the end; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 SPECFIX        PASS; L01 JOINPARITY     3 FAIL; L01 CREWSEATS      PASS; L01 COMMITHYGIENE  FAIL; L01 BUILT          PASS |
 | pl-crew2-g1 | 12:35 | end | FAIL  PASS 4 / FAIL 2 / NO VERDICT 0; pl-crew2-g1 (* Perf Lead): ref 09e8c0fbf7d22cad39f2570d3c141a482e8aea6f (claude/ready/crew-log-2, built, no build); two lines from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 FLIGHTREC      PASS; L01 UISMOKE        PASS; L01 PROGRAMS       PASS; L02 FRAMECOST      FAIL (15); the two FRAMECOST rows of a0-cand4-1 (a12b14851, claude/ci-results-a0-cand4-1 run.log), here: |
 | pl-mem2-g2 | 12:28 | end | FAIL  PASS 9 / FAIL 2 / NO VERDICT 0; pl-mem2-g2 (* Perf Lead): ref c38372741a2d886a6698344e43d6e1adae8d18a6 (claude/perf-mem-2, built, no build); three lines from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 PATCHFAR       PASS; L01 PREMISES       PASS; L01 PATCHBOUNDS    PASS; L01 BUILD          PASS; L01 COMMITHYGIENE  FAIL; L01 UISMOKE        PASS; L01 KTX2           PASS; L01 GFX            PASS; L02 PATCHWORKER    PASS; L02 FRAMECOST      FAIL (15); L03 TREESHEETS     PASS |
 | a0-cand5-2 | 11:36 | end | DONE a0-cand5-2  PASS 16 / FAIL 2 / NO VERDICT 0; a0-cand5-2 (A0 Assist, the first-update candidate): ref 1f6d12a7f64c52723fcdd42c423eaddfe0884775 (claude/a0-cand5, built, --no-build); one command with run_gates_long.js --jobs=2 --verbose --only=18 gates, from flyDiy/; verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1; CREWSEATS          PASS; CREWLOAD           PASS; CREWSYM            PASS; PILOTS             PASS; NODUMMY            PASS; SEATS              PAS |
