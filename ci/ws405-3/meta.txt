@@ -1,7 +1,7 @@
 job: ws405-3
 sha: 93f6b3262a20c79dfddaeeafc2a6fc5534236473 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [b1_gates]
 start 2026-12-21T13:35:51Z
