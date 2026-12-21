@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-20 21:30Z
+# WORKER-2 status, 2026-12-21 00:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-cand2-2**, started 18:03Z: a0-cand2-2: line 20/25 in 21:12:04; a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alo
+- **a0-cand3-2**, started 00:19Z: a0-cand3-2: line 2/15 in 00:20:13; a0-cand3-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand3 (the first cut with PLANT-CALM off by default), ref fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3, BUILT: no build); list a0-cand3-2.txt from claude/a0-cand3-jobs 084225b01, e
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -528,6 +528,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pole-far-2: branch side now 01a88abc8 (its sender; master side 9e1e85e75 unchanged); it had not begun, so no census on 8879e005c exists: both census runs will run. afb-stones-1: queued, not started, nothing done; a QUEUED note pushed on claude/ci-results-afb-stones-1 (8fb007104).
 - pl-closeup-1 (* Perf Lead, d09c5ae7e, mem_pair.js --close, software browser) queued after pole-far-2.
 - a0-cand3-2 (A0 Assist; ref fcc24a5eb claude/a0-cand3, built; base 9e1e85e75) queued NEXT after a0-cand2-2, ahead of reds-*, the poles and the rest. Its list has no run_gates_long.js line and the file is not committed: made before line 2 with a0-cand2's line 2, exactly (noted in meta and summary).
+- 00:19 a0-cand2-2 DONE (9aed1ef05): PASS 106 / FAIL 17 / NO VERDICT 0 on 9e1e85e75; every red gate also red on base 6167a7873. Rows not word for word on the base: DMGLOOK 1 (metal trunk-2.5), FRAMECOST 4 (cub/cessna boot/garage:landing bytes.uniforms and gl.calls rose), PILOTPAGE 4 (browser "no page target" / "no report read" at ~24 s, base FAIL (4) on other rows). The other 14 red gates: all rows on the base.
+- 00:19 a0-cand3-2 RUNNING (fcc24a5eb, HEAD checked, run_gates_long.js made as noted); then reds-47-2, reds-ws189-2, afb-stones-1, pole-far-2, pl-closeup-1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -536,6 +538,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-cand2-2 | 00:19 | end | DONE a0-cand2-2  PASS 106 / FAIL 17 / NO VERDICT 0; a0-cand2-2 (A0 Assist, ordered by A0 Integration): release candidate a0-cand2 (first cut of hotfix 209), ref 9e1e85e75e8f72c11dd86366d66e185f70fd410f (claude/a0-prep-next1, BUILT: no build); list a0-cand2-2.txt from dd32318f6, every line from flyDiy/ in order, alone on the box; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown); line 01 (test "$(git rev-parse HEAD)" = "9e1e85e75e8f72c11dd86366d66e185f70fd41): HEAD checked  |
 | reds-47-2 | 18:03 | end |  |
 | pl-once-p1 | 18:03 | end |  |
 | a0-next1-3 | 18:02 | end | DROPPED a0-next1-3: A0 Assist's order (a0-cand2-2, the full set of tonight's release, covers it); stopped during line 1, nothing counted; partial: l1.log (line 1 cut at 18:02:30), build.log |
