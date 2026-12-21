@@ -405,6 +405,12 @@ function hyp2(x, y) {
 // reference. But the resolved spec carries the row (spec.pplant), and genCertKey, the bench's and the parked fleet's
 // fingerprints hash it: deleting them moved every certificate key (measured: the STOL Cub f801025a -> 217bc677). They
 // are dropped at the next GEN_CERT_V bump (a board item of its own), when every key moves anyway.
+// THE MASS CONVENTION (ENGINE ROWS, 22 Dec 2026, the user's ruling): a piston row's `mass` is the DRY ENGINE WITHOUT
+// its starter and WITHOUT its alternator / generator - those are the electrical ledger's own rows (60_gen_spec.js:
+// starter 3.5 / 4 / 15 kg, alternator or generator 0.9-15 kg, and their cables), so a row that carried them would weigh
+// them twice. Where a source weighs the engine WITH them (Lycoming's operator manuals: 'includes ... starter and
+// generator or alternator with mounting bracket'), the row takes them off and says how. Electric rows are MOTOR +
+// CONTROLLER (the ledger has no controller row); turbines the TCDS dry weight (the starter-generator is the airframe's).
 const POWERPLANTS = {
   a65_sensenich74: {
     price: 11000,   // PRICE-CAL: 9000 -> 11000 (shop overhaul $9.5-13k)
@@ -428,12 +434,13 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-1830 Twin Wasp', mass: 750, powerW: 895000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2700, gear: 1.78, cs: true },
     prop:   { name: 'Hamilton Standard 23E50', D: 3.4, Tstatic: 11000, kV2: 0.543 },
   },
-  // ENGINE ROWS (WS-425, 22 Dec 2026): CHECKED, UNCHANGED. EASA TCDS IM.E.032 gives the IO-360-L2A 268 lb = 122 kg
-  // with no contents line (v); the same TCDS prints the AEIO-360 30 lb under Lycoming's own manual, i.e. without starter
-  // and alternator, so with them ~298 lb = 135 kg (d) - the row's 138 kg within that reading.
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb = 121.6 kg, EASA TCDS IM.E.032 (v), read as WITHOUT
+  // starter and alternator (d: Lycoming's sister sheets IM.E.097 / IM.E.027 say so in words, and this one prints the
+  // AEIO-360-A1E and IO-360-C1A 30-31 lb under Lycoming's manual 60297-12, whose weights include them; the L2A sits
+  // 10 lb under the manual's 278 lb). Was 138 kg.
   io360_mccauley: {
     price: 52000,   // PRICE-CAL: 38000 -> 52000 (overhaul / rebuilt exchange $48-56k)
-    engine: { name: 'Lycoming IO-360-L2A', mass: 138, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming IO-360-L2A', mass: 121.6, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: 'McCauley 1C235 fixed-pitch', D: 1.93, Tstatic: 2290, kV2: 0.136 },
   },
   rotax277_pusher: {
@@ -561,12 +568,12 @@ const POWERPLANTS = {
     engine: { name: 'Rotax 912 iS', mass: 63.6, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
   },
-  // ENGINE ROWS (WS-425, 22 Dec 2026; the one-basis ruling): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
   // IM.E.101), the C90's basis on the same sheets - without starter and generator (the C90-8F, built with neither, is
-  // only 4 lb lighter) - + E-233's starter 16 lb and generator 10 lb (d) = 216 lb = 98.0 kg. Was 85 kg.
+  // only 4 lb lighter). Was 85 kg.
   o200_eprops: {
     price: 43000,   // PRICE-CAL: 24000 -> 43000 (rebuilt / new $40-47.5k)
-    engine: { name: 'Continental O-200-A', mass: 98.0, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
+    engine: { name: 'Continental O-200-A', mass: 86.2, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
     prop:   { name: 'E-Props Durandal carbone', D: 1.73, Tstatic: 1700, kV2: 0.177 },
   },
   // THE AMATEUR RADIALS (G157, the user: "More radial engines and inline for
@@ -593,12 +600,13 @@ const POWERPLANTS = {
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026, re-read on the maker's page): the Scarlett 7U makes 124 bhp (91 kW) at 2 300 rpm,
   // 103 bhp (75 kW) continuous at 2 000, direct drive, 92 x 102 mm, 4 740 cc, "complete dry weight 88 kg" (v,
-  // vernermotor.com/page1.html; the home page says 83 kg: 88 taken as the complete engine, the registry's dry-with-starter
-  // convention, as the Rotec's 125 below). Was 78 kW / 78 kg / 2 400 rpm. The prop keeps the G157 rule (~18 N per kW:
+  // vernermotor.com/page1.html); the home page's 83 kg is taken as the dry engine without its starter and alternator (d:
+  // the 5 kg between them is the ledger's 4 kg starter and a small alternator; the dry convention). Was 78 kW / 78 kg /
+  // 2 400 rpm. The prop keeps the G157 rule (~18 N per kW:
   // Tstatic and kV2 x 91/78, V0 unchanged).
   verner7u_wood: {
     price: 31900,   // PRICE-CAL: 22000 -> 31900 (the four-stroke median x1.45)
-    engine: { name: 'Verner Scarlett 7U', mass: 88, powerW: 91000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
+    engine: { name: 'Verner Scarlett 7U', mass: 83, powerW: 91000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
     prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1633, kV2: 0.292 },
   },
   // NEW-SHAPES-1 (the user, 27 Oct: "you may build a new engine ... DO a new model yourself"): THE CLERGET 9B, the
@@ -622,11 +630,12 @@ const POWERPLANTS = {
     prop:   { name: 'Rotol 4-blade 3.27 m', D: 3.27, Tstatic: 17131, kV2: 0.8032 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026): 150 hp (112 kW) at 3 600 rpm through a 3:2 planetary PSRU, prop 2 300-2 400
-  // take-off; "125 kg (275 lbs) includes bolt-on acc's" (v, store.rotecaerosport.com/R3600info; 120 kg dry bare on
-  // rotecaerosport.com/r3600). Was 102 kg and gear 2 (the prop turned 1 800).
+  // take-off; 120 kg dry bare (v, rotecaerosport.com/r3600), the dry convention (the store page's "125 kg (275 lbs)
+  // includes bolt-on acc's" carries the starter and alternator the ledger weighs). Was 102 kg and gear 2 (the prop turned
+  // 1 800).
   rotec3600_std: {
     price: 43500,   // PRICE-CAL: 30000 -> 43500 (the four-stroke median x1.45)
-    engine: { name: 'Rotec R3600', mass: 125, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 1.5 },
+    engine: { name: 'Rotec R3600', mass: 120, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 1.5 },
     prop:   { name: '2-pale 1.95 m', D: 1.95, Tstatic: 1950, kV2: 0.240 },
   },
   // THE ENGINE ROWS (WS-426, 22 Dec 2026; the user's top-10 of the target study, "1 yes", 21 Dec): the engines the target
@@ -838,35 +847,35 @@ const POWERPLANTS = {
   // The blown ones say so and carry their critical altitude.
   //
   // THE FLATS: 100 -> 150 -> 180 -> 235 -> 310 -> 400 hp
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb with starter and alternator (v, Lycoming O-320
+  // operator manual 'Detail weights', which says it includes them) - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual
+  // gap) = 238 lb = 108.0 kg. Was 122 kg (the manual's figure).
   o320_mccauley: {
     price: 52000,   // PRICE-CAL: 28000 -> 52000 (overhaul exchange $48-56k)
-    engine: { name: 'Lycoming O-320-E2D', mass: 122, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming O-320-E2D', mass: 108.0, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2137, kV2: 0.2046 },
   },
-  // ENGINE ROWS (WS-425, 22 Dec 2026): 402 lb = 182.3 kg for the O-540-B2C5 / -E4A5, Lycoming's operator manual 60297-10
-  // weight table (read on a ManualsLib copy of the maker's manual, p.22). The manual's figures are WITH starter and
-  // alternator, the registry's convention (d: the AEIO-360 and IO-540-K1A5 sit ~30 lb above their TCDS figures in the
-  // same manuals). Was 176 kg.
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 402 lb for the O-540-B2C5 / -E4A5, Lycoming's operator manual
+  // 60297-10 weight table (vc, a ManualsLib copy, p.22), WITH starter and alternator (Lycoming's manuals say so: 60297-12
+  // p.2-7), - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual gap) = 372 lb = 168.7 kg. Was 176 kg.
   o540_hartzell: {
     price: 64000,   // PRICE-CAL: 38000 -> 64000 (overhaul exchange $61-67k)
-    engine: { name: 'Lycoming O-540-B2C5', mass: 182, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    engine: { name: 'Lycoming O-540-B2C5', mass: 168.7, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
     prop:   { name: '2-blade alloy 2.13 m', D: 2.13, Tstatic: 3073, kV2: 0.2492 },
   },
-  // ENGINE ROWS (WS-425, 22 Dec 2026; A0's ruling: every row on ONE basis, with starter and alternator): 428.97 lb =
-  // 194.6 kg 'weight without starter and alternator' (v, EASA TCDS IM.E.100) + 30 lb (d: Lycoming's manuals print the
-  // AEIO-360 and IO-540-K1A5 30-31 lb above their TCDS; Continental's E-233 lists a starter 16 lb + generator 10-16 lb)
-  // = 459 lb = 208.2 kg. Was 195 kg.
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 428.97 lb = 194.6 kg, 'weight without starter and alternator'
+  // (v, EASA TCDS IM.E.100). Was 195 kg.
   io550_hartzell3: {
     price: 60900,   // PRICE-CAL: 42000 -> 60900 (the four-stroke median x1.45)
-    engine: { name: 'Continental IO-550-N', mass: 208.2, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Continental IO-550-N', mass: 194.6, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 1.98 m', D: 1.98, Tstatic: 3716, kV2: 0.2528 },
   },
-  // ENGINE ROWS (WS-425, 22 Dec 2026): 601 lb = 272.6 kg dry, A1A / A1B, including the starter, the alternator, the
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 601 lb, A1A / A1B, including the starter, the alternator, the
   // injection, magnetos, harness, plugs and baffles (v, Lycoming IO-720 operator manual 60297-19, 'Detail weights',
-  // lycoming.com). Was 257 kg.
+  // lycoming.com), - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual gap) = 571 lb = 259.0 kg. Was 257 kg.
   io720_hartzell3: {
     price: 65300,   // PRICE-CAL: 45000 -> 65300 (the four-stroke median x1.45)
-    engine: { name: 'Lycoming IO-720-A1A', mass: 273, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
+    engine: { name: 'Lycoming IO-720-A1A', mass: 259.0, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 4477, kV2: 0.2658 },
   },
   // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m
