@@ -1,0 +1,487 @@
+===== 2026-12-21T11:22:06Z START (flyDiy/ of 1f6d12a7f): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVER,COVERGROW,COVERBLOCKS,GREENGRASS,LAWN,FLIGHTREC,MUDLADDER,DUST
+=== FLIGHTREC ===
+PASS gpu memory: texture upload allocates
+PASS gpu memory: re-upload replaces a level
+PASS gpu memory: mipmaps count each level once
+PASS gpu memory: framebuffer texture moves to the target column
+PASS gpu memory: texture deletion frees target storage
+PASS gpu memory: compressed upload uses its specified byte count
+PASS gpu memory: buffer upload counts the element range
+PASS gpu memory: buffer deletion frees storage
+PASS gpu memory: MSAA allocates per sample and updates the peak and unowned bytes
+PASS gpu memory: renderbuffer deletion preserves the peak
+PASS the module publishes window.FLIGHT_REC
+PASS 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+PASS   the split sums to the work (10.150 = 10.150 ms)
+PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+PASS   draws 9 and triangles 2500 (renderer.info after each render, summed)
+PASS   the probe: agl 100, speed 41, phase CLIMB, camera chase, flags 66
+PASS   G3322 the flight's columns: hdg 271.5, pitch 11.25, bank -3.5, beta 1.5, ias 22.5, ail 0.25 elev -0.125 rud -0.375 thr 1 brake 0 brd 0.5 flap 0.25, pilot club, wind 4.5 m/s from 250; 52 columns
+PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+PASS 3 the GL wrappers return what the GL returns (link-ret, log-of-7, true, other-35), the link made once
+PASS   render() and the shadow map's render() pass their arguments and return their values (5 renders, 5 shadow passes)
+PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+PASS   another module's timer mid-frame, unasked: theirs ok, ours yielded (frame flagged, no GPU time, rogue 1) and stays off (0 of ours in the next 30 frames)
+PASS   a timer that asks: it timed 8 of 32 frames (refused 24), the recorder 30 of 30 it asked for, nested 0, rogue still 1
+PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+PASS   a 3 s gap with the page hidden: flagged away (80), not a freeze (still 1)
+PASS   ...and the meter leaves it out (max 16.7 ms)
+PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+PASS   a held frame (the loading screen's) is a row flagged noRender
+PASS 4 3000 frames through a 1024 ring: chunks 0,1,2,3,4,5,6,7,8,9,10 handed on as they fill, chunk 5 holds frames 1280-1535 (x 1280..1535)
+PASS   the log's JSON parses: the ring's last 1024 frames (x 1976..2999), the header's 52 columns
+PASS   G3322 the header: format v2, the flight's 15 columns with their units, the pilot's codes, 0 flights
+PASS 5 a clean session: the phases boot 60, stand 60, taxi 56, take-off 60, climb 40, cruise 33 fps; the reveal found
+PASS   every ROLLOUT target PASS on it: frame100 PASS, slow3s PASS, stand50 PASS, taxi50 PASS, task1s PASS
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+PASS   the longest stretch below 30 fps: 4.00 s in the climb
+PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+PASS   under the hand (the autopilot's phase ignored): boot 239, stand 120, taxi 120, take-off 120, climb 120, cruise 120, descent 120
+PASS   two reveals (a screen lifted by its timeout, then for good): scored from the first (2 reveals, 299 frames scored)
+PASS   the report prints (96 lines)
+PASS 5b G3322 one 'flight' event at the flight's start (asked 1x): HOME > w3, club, damage true; the header's flight is it
+PASS   the take-off: from HOLD, the reference heading 90.24 (the nose), the roll's rudder -0.30..0.30 with 2 reversals, its heading most off 5.7 deg
+PASS   the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg, then CLIMB
+PASS   the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
+PASS   the report prints the flight and the take-off (132 lines)
+PASS   the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
+PASS 6 the recorder's own time: 2.38 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.69 us
+PASS   its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+PASS 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
+PASS   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+PASS   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+PASS   flight_recorder: header() makes no GL call (the GPU named once in wrapGL, rec.gpuInfo) - GARAGE-LINK
+PASS   the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+PASS   rollout_perf: BOOT.state from the first frame; a frame overlapping a screen leaves over100, a task the worst task (the 1 s count keeps every task), for gates.screen; the JSON carries the spans (GATE-SCREEN)
+PASS   app.js: a world setting changed in the shed starts the world's link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out's worldCompile finds it linked (REVEAL)
+PASS   app.js: in the shed the settings screen waits for the shed's own programs (programsReadyIn over the shed scene's materials, every key) - not the world's links REVEAL started behind it (the 24 s screen, 14 Dec)
+PASS   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+PASS   app.js: the six laps in the loop
+PASS   render_world.js: the premises step, the cover ring and the fill pushed; a build is an event
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+PASS CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+PASS CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+PASS CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+PASS CREW-LOG: a clean flight reads the pilot and the baked passenger drawn 100 %, the events at the start, every 10 s, the camera change and the end (pilot drawn 100 % of flight frames, passengers 100 % (1 bodies) / start,every 10 s,camera,end)
+PASS CREW-LOG (the planted fault): the pilot's seat hidden reads 0 % and says it is hidden by flCrew1 (pilot drawn 0 % of flight frames, passengers 100 % (1 bodies) | flight at 0 s - 13 s (page time): 399 frames (0 in the cockpit view), camera chase; expected 1 pilot(s), 1 passenger(s), card pilOn 1, seats 11 |   pilot seat 1 (live ch01): drawn 0 % of its 399 frames, 0 % of the 399 with its seat on screen - NOW hidden (flCrew1), 12 m from the camera |   passenger (baked ch20): drawn 100 % of its 399 frames, 100 % of the 399 with its seat on screen, 13.2 m from the camera)
+PASS CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (pilot drawn 0 % of flight frames, passengers 0 % (1 bodies))
+PASS CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder's frame hook, its events as 'crew', both log readers print the crew
+GATE FLIGHTREC: PASS
+[run_gates] 1/8 jobs done · running MUDLADDER 30 s, COVER 29 s
+[run_gates] 2/8 jobs done · running COVER 59 s, COVERGROW 18 s
+=== COVER ===
+GATE COVER
+  ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+  ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+  ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+  ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+  ok   3 the tufts draw as before  (cover 9)
+  ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+  ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+  ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+  ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+  ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+  ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+  ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+  ok   6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched  (instanced {"still":114,"sway":95,"badRigid":0,"badPlant":0,"none":0}, batched {"still":5,"sway":20,"badRigid":0,"badPlant":0,"none":0})
+  ok   6s' (the detector: a ring that does not say its rocks are rigid is caught)  (5 swaying rock / debris draws)
+  ok   7 the truncated blocks hold the same tufts as the untruncated (a permutation)  (7872 tufts)
+  ok   7 every tuft left out of a draw is one the fade collapses from this eye (the picture to the pixel)  (3468 left out of 16 meshes, 0 that would draw)
+  ok   8m MOWN-K: with no lawn, the default (0) plants no tuft on the mown ground, 0.1 keeps ~a tenth of mownK 1's, the wild ground the same; back to 0 the same planting  (default 0; mown 0 (default) -> 9935 (x1) -> 964 (0.1, x0.097) -> 0; wild 77617 -> 77617 -> 77617 -> 77617)
+  ok   8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched  (menu default 0.35; reach full 100 lean 50; rungs changed otherwise: none)
+  ok   8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader's own fade line, shares 0.35 / 0.2 / 0.1)  (mean height against today 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; kept against the share 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)
+  ok   8n FIELD-WIDE: the ring alone plants today's; at 0.35 the near ring is today's exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly  (default 1 (uniform [20,45,1] -> [20,45,0.35]); near 5229 same true; beyond 45 m shown 9774 -> 3547 (x0.363), ground covered x1.037; planted beyond 45 m 104786 -> 68995 (the tier law 69654); back at 1 same true)
+  ok   8o GRASS-TRIO: a tenth of the tufts, each a wide one, as tall and not stretched, the same share from the eye to the far ground (no step)  (wild 163703 -> 16309, width x1.000, height x1.000; the share shown at 0-20 / 20-35 / 35-50 / 50-65 m 0.101 of 1405, 0.098 of 1335, 0.103 of 1039, 0.104 of 555)
+  ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  ok   8o GRASS-TRIO: back at 1, today's planting to the tuft  (168793 / 168793)
+  ok   8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today's cards (0.17 .. 0.22 a pixel), in at most their 44 triangles  (across against up off by 0.0 %, 0.205 .. 0.205 a pixel, 36 triangles, 144 of 144 facing their normals)
+  ok   8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip  (fine 0/0, three 0/0, off 1/0, on 1/0, seven 2/0, fine 3/1 (let go: three / seven); made 3,7)
+  ok   GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump  (44/0/0 at null, 44/8/0 at 49, 44/0/8 at 49, 44/0/0 at null, 44/44/0 at 8)
+  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in 2.3 s, {"c":44,"m":44,"l":0,"d":8,"v":16.3,"h":2,"k":1,"w":1,"r":60})
+  ok   8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: none)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+  ok   8c each tuft wears the ground's drawn colour (x match over the tinted texel)  (81599 tufts)
+  ok   8h the darkest tuft: a tuft coloured by dark ground is lifted toward the floor and never past it  (ground at most 0.0577 -> 0.0705..0.0720 (floor 0.1), 81599 tufts)
+  ok   8d tiered planting: the far eye holds a prefix of the stream, the near eye only adds to it  (4873 at 60 m -> 66884 at 2 m (planted fresh from 2 m: 81599))
+  ok   8d ...and what DRAWS is the same picture as a ring planted fresh from there  (19929 drawn both ways)
+  ok   8e the field's truncation leaves out only tufts its own fade (and size fade) collapses  (12136 left out, 0 that would draw)
+  ok   8f the root gradient: the reed reads the field's uRoot (1 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID and 0.41 of the way to 1), the vertex law in the program with the field keyed by colour  (x 1 -> 0.5 -> 0.6, 9 of 9 others right, key weight 1.000)
+  ok   8g a lake-coded bank grows grass (the nearest land code), a sea-coded band none  (1167 tufts on the lake band, 0 on the sea band)
+  ok   9 FOREST-EDGE: past the outward trees (R 10 m) the bushes stand from 5 to 13 m out, the weeds from 13 to 16 m out, nothing with the band off, the cell's other species untouched  (805 bushes in x 47.0..55.0, 197 weeds in x 44.0..47.0; tufts 120344 / 120344 off)
+  ok   10a the biomes' knobs: the editor's over the shipped, back by null, the dials apart  (subH0 420 -> 300 -> 420, edgeMin 0.72)
+  ok   10b the split: the ground's live knobs reach the planters, the editor's own over them  (shipped 6, live split 12, editor 6)
+  ok   10c the edge field re-lays on a cell / tile / margin move, and only then  (cell 6: 2304 reads, d 10.00; another knob 0 reads; cell 2: 20736 reads, d 10.00)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   11 THE ALPINE GROUND: a rock row's exposed keeps its rocks on the ridge and drops most on the flat; exposed 0 keeps both alike  (exposed 0: ridge 1827, flat 1845 | exposed 0.85: ridge 1113, flat 380)
+  ok   12 THE WATER PLANTS: the lily pads stand on the lake, 1-14 m out from the drawn line within their depth, at the water's level - none on the land  (3996 pads, x 61.0..74.0, y 0.000..0.000)
+  ok   12b THE WATER PLANTS ARE DRAWN: the pad's float quad is two triangles facing the sky, with its picture's uv  (tris 2, uv 4, up true, area 1.00 m2)
+  ok   13 THE ROCKS’ OWN RING: it plants the rocks at least rockSplit m tall (no debris), the cover ring the smaller ones - together exactly the cover ring’s rocks alone  (alone 2737 | small 1411 + big 1326, twice 0, lost 0, extra 0, debris 351 / 0)
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+  ok   14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither  (rocks low 169 / high 2016 / high off 169; hit sets 76 (5134 cylinders), after replant 0, off 0)
+  ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  ok   15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 6513 plants over the box, the worst root 0.000 m off)
+  ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts  (4 species)
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1194 updates)
+  ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  ok   18b sliders: KINDS at x1 is the rung's own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off
+  ok   18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes  (rocks 7872 -> 3840, plan 1025 -> 500, sticks 4224 -> 4224, bushes 3840 -> 3840)
+  ok   18b sliders: bushes x0 plants no shrub, the same rocks and sticks  (bushes 3840 -> 0, rocks 7872 -> 7872)
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+  ok   20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it  (19776 / 7828 instances, 12 / 12 batches; moved: castMinH, castMinShrub)
+  ok   20a cover lean -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> off -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
+  ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
+  ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.8764550000050804})
+  ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
+  ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
+  ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+  ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+  ok   21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own  (fade-leaf-gh)
+  ok   21c ...its law: the tuft's lightness kept, brown ground all the way to the green-yellow, a green tuft 0.35 of it, 0 = the ground's colour  (brown 0.0672 0.0817 0.0210, green 0.0592 0.0975 0.0279)
+  ok   21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (80569 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.950..1.050)
+  ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+  ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+  ok   21g the big bushes' colour x0.90  ({"round":0.76,"flat":2.21,"light":1.32,"sat":0.9})
+  ok   21l the trees' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs  (trees 0.3449 0.3449 0.3449 0.3449, the others 0.4927 0.4927 0.4927 0.4927)
+  ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+  ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
+  ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+  ok   21j under the moon every plant's smoothness rises with the trees'; by day each keeps its own whatever the trees' is (the lawn 0.5); the flowers' dials still move the lilies  (moon 0.9 0.9 0.9, day 0.8 0.76 0.5)
+  ok   22a the full rung: grass to 100 m unthinned, half the tufts far off, the bigger rocks to 800 m  (100 0 0.5 27 100 160; 800 200 64 3000 536 1064 1144)
+  ok   22b the lean rung as it was, and a change of rung puts it back  (50 1 1 15 50 110; 300 100 32 1000 200 450 520)
+  ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+  ok   23 the rings stand still: none of their objects is walked, and each is where the walk would put it  (the instanced ring 192 objects, 0 walked, 0 off; the batched ring 41 objects, 0 walked, 0 off; the field 56 objects, 0 walked, 0 off)
+GATE COVER: PASS
+[stderr]
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+[run_gates] 3/8 jobs done · running COVERGROW 48 s, COVERBLOCKS 30 s
+[run_gates] 3/8 jobs done · running COVERGROW 78 s, COVERBLOCKS 60 s
+[run_gates] 3/8 jobs done · running COVERGROW 108 s, COVERBLOCKS 90 s
+[run_gates] 3/8 jobs done · running COVERGROW 138 s, COVERBLOCKS 120 s
+[run_gates] 3/8 jobs done · running COVERGROW 168 s, COVERBLOCKS 150 s
+[run_gates] 3/8 jobs done · running COVERGROW 198 s, COVERBLOCKS 180 s
+[run_gates] 3/8 jobs done · running COVERGROW 228 s, COVERBLOCKS 210 s
+[run_gates] 3/8 jobs done · running COVERGROW 258 s, COVERBLOCKS 240 s
+[run_gates] 3/8 jobs done · running COVERGROW 288 s, COVERBLOCKS 270 s
+[run_gates] 3/8 jobs done · running COVERGROW 318 s, COVERBLOCKS 300 s
+[run_gates] 3/8 jobs done · running COVERGROW 348 s, COVERBLOCKS 330 s
+[run_gates] 3/8 jobs done · running COVERGROW 378 s, COVERBLOCKS 360 s
+[run_gates] 3/8 jobs done · running COVERGROW 409 s, COVERBLOCKS 390 s
+[run_gates] 3/8 jobs done · running COVERGROW 439 s, COVERBLOCKS 420 s
+[run_gates] 3/8 jobs done · running COVERGROW 469 s, COVERBLOCKS 450 s
+=== COVERGROW ===
+GATE COVERGROW
+  ok   PLANT-CALM off: the cover's rings with no URL flag have CALM.on false  (false)
+  ok   PLANT-CALM off: the far trees' FILL.calm and the rings are false with no flag, true only on ?plantcalm=1  (fill false,true, ring false,true)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+  ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (58901 popped, 14 frames with over 50)
+GATE COVERGROW: PASS
+[run_gates] 4/8 jobs done · running COVERBLOCKS 480 s, GREENGRASS 13 s
+[run_gates] 5/8 jobs done · running COVERBLOCKS 510 s, LAWN 7 s
+[run_gates] 5/8 jobs done · running COVERBLOCKS 540 s, LAWN 37 s
+[run_gates] 7/8 jobs done · running COVERBLOCKS 570 s
+[run_gates] 7/8 jobs done · running COVERBLOCKS 600 s
+[run_gates] 7/8 jobs done · running COVERBLOCKS 630 s
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 4019507, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 3974616, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 3980539, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (173.9..192.6 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 1773273, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 330410, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows  (shown 21563, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows  (shown 58695, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows  (shown 906038, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (166 MB at first, at most 148)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/3 0/0/2)
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1020 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+  ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (88983 drawn, 0 without, 120 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (249 of 88983)
+GATE COVERBLOCKS: PASS
+=== GREENGRASS ===
+GATE GREENGRASS
+  ok   1a greenOf exported, the dial on by default (green 1, greenDens 0.8)
+  ok   1b lush and grass read green  (lush 1, grass 0.876)
+  ok   1c dry, dirt, mud, grass-rock, forest floor, rocks, leaves, beach, snow: not green  (beach 0, rocksA 0, rocksB 0, mud 0, leaves 0, cliff 0, rocksG 0, rockyA 0, rockyB 0, grassRock 0, forestAir 0, snowAir 0, pebble 0, dry 0, dirt 0)
+  ok   2a a bare type on green ground grows tufts  (186501)
+  ok   2b ...and none with green 0 (today's field)  (0)
+  ok   3 a bare type on brown (dry) ground: none  (0)
+  ok   4 a sparse row on green ground: more tufts with the dial  (81596 -> 186501)
+  ok   5a a runway (kill 1): bare, green round it  (179591 tufts, 0 on the runway)
+  ok   5b mud (SURFACE 12): bare whatever the colour  (182650 tufts)
+  ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
+  ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
+  ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
+  ok   7a feather 0 (today): the grass stops at the class edge  (past the edge 0)
+  ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+  ok   7c ...never onto a runway (kill 1) on the edge
+  ok   8 fieldAt: meadow wild, bare brown nothing, runway killed  ([["wild",12],["no row, not green",0],["kill",0]])
+  ok   9a texGrass 0 (today): a bare type on brown ground grows none, whatever is drawn  (0)
+  ok   9b texGrass 1: grass on rocks+grass, none on dirt, a half blend about half  (8844 / 0 / 4433)
+  ok   10a the weeds band: denser and taller (x weedsD 1.3, weedsH 1.8)  (515 -> 616 tufts (x1.20), mean scale x1.66)
+  ok   10b away from the edge nothing moves  (18767 / 18767)
+  ok   10c no edgeD, or ?forestedge=0: today's field exactly  (76078 / 76078 / 76078)
+  ok   10d fieldAt reports the band (weed 1 at 4.5 m out, 0 at 20 m)  ([[1,15.6,0.54],[0,12,0.3]])
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+  ok   12a groundMeanAt is found in render_world.js  (493 characters)
+  ok   12b the two colours tell apart on the tufts  (76078 tufts, green / red 1.82 / 76078 tufts, green / red 0.83)
+  ok   12c on the plain ground the tufts wear the island's imagery  (76078 tufts, green / red 1.85)
+  ok   12d on a textured step, the sets' mean as before  (76078 tufts, green / red 0.83)
+  ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+  ok   12f cover full on plain: the sets' number of tufts, in the imagery's colour  (15220 tufts, green / red 1.85; by the sets 15220 tufts, green / red 0.83)
+  ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
+GATE GREENGRASS: PASS
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 2.0 ms, the slowest 9.6 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 6.23 ms (the near grass 1.85, the lawn 4.37))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+=== DUST ===
+1. the wiring
+  ok   dust.js is in the viewer's scripts, before app.js
+  ok   synced in the frame beside the spray, on the frame's own time (paused: drawn, not stepped)
+  ok   the batch is made with the world and parked (worldSettle): linked by the roll-out's compile, never in flight
+  ok   ?dust=0 makes none (the A/B's lever)
+  ok   the soil reaches the pavement and the puddles by typeof (a top-level const is never on window: window.PAVEMENT would read nothing)
+  ok   the shader carries the log depth chunks (the renderer's logarithmic depth buffer)
+2. the weather
+  ok   a dry take-off raises a cloud that outlives 30 s (460 puffs emitted, 49 alive at 40 s)
+  ok   it HANGS: visible 25 s after the lift-off, optical depth 0.35 at 40 s > 0.05 (a low layer thins as 1/r)
+  ok   then it GOES: thinning (0.18 at 60 s), nothing left 2.5 x linger (30 s) after the roll
+  ok   never stretched: the widest puff 2.00x its height (aspect 2)
+  ok   a low layer: the tallest puff 5.5 m half-height
+  ok   damp ground (S 0.3) raises under a third of the dry cloud (37.7 vs 1081.6 optical m^2 at 20 s)
+  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11659 mud particle-frames)
+3. the sources
+  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (92 puffs)
+  ok   a landing raises less than a take-off (110.5 vs 1075.9)
+  ok   paved: next to none (0.00)
+  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (46934 mud particle-frames)
+  ok   per surface: dirt the dustiest, sand less dust and more grit, dry grass little
+  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 66 vs the 20 m/s roll: 766 over 10 s
+3c. paved under the wheels (Pacific, every paved strip, road and apron of Jolene)
+  ok   the page's own class lookup (app.js dustMake env.cls) and its tables found
+  ok   Pacific Airfield (w20, asphalt): all 201 of its points the wheels feel paved raise the paved class
+  ok   the row bites: without the PAVED line the same lookup read 201 of them as 201 sand (the user's report)
+  ok   every paved strip, road and apron of Jolene: 6081 points the wheels feel paved, 0 raise another class
+       (the fix changes 1561 of them, on 111 pavements: w14 243, w2 228, w20 201, r50 71, r59 62, xw_a_core15~d 14, xw_a_core16~d 14, xw_a_core17~d 14, xw_a_core18~d 14, xw_a_core22~d 14)
+  ok   Pacific's centre line (paved): no grit thrown by a take-off, a touch-down or a run-up's prop wash (0, 0, 0 grit)
+  ok   and next to no dust (under 5 % of a dirt strip's): take-off 0.26 vs 1082.6, touch-down 0.00 vs 110.6, prop wash 0.00 vs 916.1 optical m^2
+4. the pools
+  ok   phone: never past the pools (64/64 puffs, 54/160 grit)
+  ok   potato: never past the pools (80/80 puffs, 51/240 grit)
+  ok   retro: never past the pools (160/160 puffs, 56/400 grit)
+  ok   gamer: never past the pools (191/256 puffs, 53/700 grit)
+  ok   old puffs merge: a 60 s take-off peaks at 188 live puffs (275 merges)
+  ok   a trail stays a trail: the widest puff at 60 s is 11 m (no merge past 20 m)
+  ok   a full pool tops up the nearest puff, never deletes one (phone: 625 absorbed, the cloud alive at 40 s)
+  ok   the gfx presets map to the tiers (laptop = the phone's)
+4b. the splash
+  ok   4b no flying grit or clod overwritten by a splash: two mains through 2 cm, every tier, dirt and mud, 6 / 9 / 15 m/s
+  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 63/64, potato 92/96, retro 154/160, gamer 274/280)
+  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 52 % of the drops)
+  ok   4b every class's puddle sprays by splashRun (the dirt's, and in projWheel the mud's and the slush's)
+5. the draw
+  ok   one batch: every live particle drawn (52)
+  ok   far to near
+  ok   inside the cloud the cover (3.2 screens, budget 6) moves the near fade out (0.0 m)
+  ok   nothing alive: nothing drawn (the mesh hidden)
+  ok   the billow texture is made in code (no file)
+  ok   the batch takes its ground colour (setGround; no colour: the row kept)
+5b. the look (the user, 10 Nov: "the color of the dirt cloud is not well matched to the ground at all ... and maybe a lower cloud density")
+  ok   the dust is its ground hue (0.213, 0.139, 0.092 off the strip 0.17, 0.111, 0.074)
+  ok   a shade lighter than its ground, never a pale tan (luminance 0.151 vs the ground 0.121)
+  ok   on the dark strip it is darker than the 9 Nov fixed tan (0.151 vs 0.343)
+  ok   held to a soil range (0.05 .. 0.32)
+  ok   backlit at a low sun it glows, never blows out: the peak 20 % of the 9 Nov puff (forward cap 1.8, was 4)
+  ok   a lower drawn density (0.45 of the 9 Nov optical depth)
+  ok   the shader draws them (uDens on the optical depth, uFwdMax on the lobe)
+  ok   the page hands the drawn surface colour (PAVEMENT.surfaceColor -> the batch setGround)
+5c. V2 (the user, 10 Nov: "vortices ... zones where they are more and less dense ... the sprites ... really old school")
+  ok   the eddies fold the cloud: divergence 3.2e-16 /s, speed up to 0.88 x the set (curl noise)
+  ok   the puff thins over its life (coverage 0.26 -> 0.18, centre depth 12.3 -> 3.6)
+  ok   the lobes shade themselves: a pixel lit from one side vs the other differs by 0.42 (x), 0.47 (y)
+  ok   backlit, the edges glow and the core is dark (rim 0.82 vs core 0.03)
+       the bake: 256x256 x2 atlases, 16 frames, 1721 ms in node - the page never pays it: shipped
+  ok   the page loads the atlas baked, never bakes it (dust_atlas.js sig 80d143dda1e10bf8 = this bake 80d143dda1e10bf8; re-run tools/dust_atlas_bake.js after a sixWay change)
+  ok   no hard circle: the baked body still covers 0.90 at the quad edge, so the shader soft-caps the puff depth (1.6) and fades depth and alpha from 0.45 r
+  ok   a crash-dense puff (centre depth 6) is never a flat disc: alpha 0.81 at the centre, 0.03 at 0.8 r
+  ok   the build loads the atlas table before dust.js
+  ok   the cloud shades itself: the puff behind another from the sun gets 69 % of the sun, the front one 100 %
+  ok   the draw's sync with the shadow, a full gamer pool (256 puffs): median 1.01 ms (node)
+6. the cost
+       the simulation a frame over a 60 s take-off: median 26 us, p99 282 us
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 5.4 s
+GATE DUST: PASS
+=== MUDLADDER ===
+A. the rungs
+  ok   dirt (weather): dry dirt / firm mud / soft mud, the ruts x 0.85 / 1 / 1.3 (6 0 0.85 | 11 1 1 | 12 2 1.3)
+  ok   grass (weather): dry / wet (0 / 13)
+  ok   sand (weather): dry / wet (firmer: its ruts x 0.9) (7 0 1 | 14 1 0.9)
+  ok   the dirt climbs the ladder as the soil wets, never back
+  ok   the darkening at saturation: sand <= 10 %, grass <= 12 %, dirt <= 30 %
+  ok   a fixed code is itself, whatever the soil
+  ok   the rows: wet grass and wet sand; a weather code unresolved reads its dry rung
+  ok   wet grass brakes worse than dry, wet sand rolls easier than dry
+B. the island
+  ok   the New Community Runway and the Hiking Strip (the showcase) are dirt (weather) (dirtwx, dirtwx)
+  ok   the Old Community Runway is gravel (the user's AFB (30)) (gravel)
+  ok   world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was (dry 6/6, firm 11/11, soft 12/12)
+  ok   the grass and sand (weather) strips stay on their rungs: nv_strip grasswx 0/13/13, w11 grasswx 0/13/13, w13 grasswx 0/13/13, w17 grasswx 0/0/0, w18 sandwx 7/14/14, w21 sandwx 7/14/14
+  ok   let go: the weather's (the sandbox day: dry)
+  ok   the plan has a storm day (2026-05-27)
+  ok   the storm day (2026-05-27) at 17:00: the New Community Runway is soft mud (surface 12, the dirt's water 0.90)
+  ok   the days after walk it back to dirt (within five) (+1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00))
+       the walk: storm 17:00 12 (0.90), +1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00)
+  ok   the pilot plans on the rung (world.surfaceNow: the weather code now, a fixed code itself)
+  ok   the pilot's three strip rows read the rung
+C. the wheels
+  ok   dirt (weather) on each rung rolls bit for bit as dirt / firm mud / soft mud
+       the Cub to 0.9 Vs: dirt 63 m, firm mud 65 m, soft mud 80 m
+  ok   dirt < firm mud < soft mud (soft at least 1.2 x dirt: soft ground costs 20-50 %) (63 m / 65 m / 80 m, x1.27)
+  ok   sand (weather) wet rolls as wet sand, shorter than dry sand (74 m dry / 64 m wet)
+  ok   grass (weather) wet brakes as wet grass, longer than dry (from 0.6 Vs to a stop) (10 m dry / 20 m wet)
+D. the bumps
+  ok   the ground on its box is the record's + (wear - 1) x the worn relief, exactly (soft 1.4e-14, dry 1.4e-14 m over 20370 points)
+  ok   the deepest trough: soft mud cuts it deeper, dry dirt firms it (worn 10.9 / 12.8 / 16.6 cm (dry / firm / soft))
+  ok   the ceiling holds the ground on every rung (300 rectangles a rung)
+  ok   off the box nothing moves
+  ok   sand (weather) on the same strip: wet, its worn relief x 0.9 (the trough fills a little) (1.32 mm where the relief is -1.3 cm)
+  ok   the field names its worn relief and the shader rows scale by it
+E. the colour
+  ok   the pavement names the rung's colour (groundWxMult, groundWxColor, setGroundWx)
+  ok   a soaked dirt strip is drawn - and throws - the mud's own colour (0.070 0.061 0.053 = mud 0.070 0.061 0.053)
+  ok   wet sand a shade darker, no more (<= 10 %) (10.0 %)
+  ok   firm mud drawn between the dirt and the mud (0.580 > 0.302 > 0.063)
+  ok   the projections take the strip's rung colour (app.js: world.wxAt -> PAVEMENT.groundWxColor -> the dust's setGround)
+  ok   a weather dirt strip on a mud rung throws mud
+  ok   the dust and the puddles read the world's soil (the override included)
+  ok   the drawn strip follows its rung (render_world: the row re-applied, a bumpy one re-draped)
+  ok   a weather look's pavement carries its code (PAVEMENT.resolve -> make's wx), a fixed one none (22 / 0)
+  ok   every pavement of a weather look is re-tinted on its rung - the strips by their owner (re-draped), the aprons, pads and roads by the tick
+F. the override reaches the worker
+  ok   setGround is replayed on the physics worker's world (as setDay)
+  ok   and handed at a flight's start
+  ok   a bad level lets go (the weather's)
+G. the world editor (A0 for the user, 16 Nov: every new world setting editable in the world rail)
+  ok   the ladder's 17 numbers, each with its range, the shipped ones inside it
+  ok   shipped: S 0.7 is firm mud
+  ok   world.setGroundLadder moves the rung (firm mud from 0.9: S 0.7 is dirt) and counts a version
+  ok   clamped: soft mud never under firm, an unknown key ignored, a value held to its range ({"mudFirm":0.9,"mudSoft":0.9,"darkSand":0.4})
+  ok   null: back to the shipped ladder
+  ok   the soft-mud ruts knob (1.3 -> 1.6) deepens the showcase's trough by 0.3 x its worn relief, at once (4.0 mm)
+  ok   the override's water is a knob ('soft' held at 0.7 instead: the strip is firm mud)
+  ok   the ladder reaches the physics worker: replayed, and handed at a flight's start
+  ok   the world rail's RUNWAYS carries a 'weather ladder' block, set through the world
+  ok   kept in THE LOOK (the delta against the shipped) and put back at boot / import
+  ok   exported (its changes and where they go) and reset
+  ok   the drawn strips and aprons re-apply when the numbers move (the version in their keys)
+  ok   the editor names a weather code (a wheels property on one no longer reads '?') and offers it
+  ok   a wet grass strip keeps its tufts (the cover's landBy takes GRASS_WET)
+  ok   the editor's save keeps the ladder on w7 and w8 (saved, composed, saved again) (dirtwx/20/0.4 dirtwx/20/0.6 | dirtwx/20/0.4 dirtwx/20/0.6)
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (42 s, 57 checks)
+GATE MUDLADDER: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.4 s
+COVER     PASS    58.9 s
+COVERGROW PASS   485.4 s
+COVERBLOCKS PASS   649.7 s
+GREENGRASS PASS    36.6 s
+LAWN      PASS    39.5 s
+DUST      PASS     5.5 s
+MUDLADDER PASS    41.9 s
+total           1318.9 s
+wall             710.0 s  (jobs 2)
+
+BATTERY: PASS
+===== 2026-12-21T11:33:56Z EXIT 0

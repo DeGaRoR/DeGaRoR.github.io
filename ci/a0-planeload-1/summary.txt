@@ -1,0 +1,72 @@
+a0-planeload-1: the run in (20:31:43); base rows next
+a0-planeload-1 (A0 Assist; planeload for the second cut): ref 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1, built, --no-build); line 01: run_gates_long.js --no-build --jobs=2 --verbose --only=13 gates, from flyDiy/
+verdicts from each gate's own GATE lines only; a gate with only an information GATE line beside "PASS" counts PASS; no GATE line = NO VERDICT (reason), then once more alone --jobs=1
+
+PLANELOAD          PASS
+PLANELISTS         PASS
+GARAGEBUGS         PASS
+GARAGEFIRST        PASS
+UISMOKE            PASS
+ROUNDTRIP          FAIL (2)
+FRAMECOST          FAIL (15)
+SAVE               PASS
+FLEET              PASS
+JOINPARITY         4 FAIL
+PROGRAMS           PASS
+BUILT              PASS
+COMMITHYGIENE      FAIL
+
+red rows against the base: each FAIL row marked "same on base" (word for word in that gate's log on the base) or "NOT on base":
+-- ROUNDTRIP: ours FAIL (2); base FAIL (5) (base/b2_a0-cand6-1__run.log)
+   NOT on base  | FAIL cub: the page booted and made its five trips  (exit null: )
+   NOT on base  | FAIL cessna: the page booted and made its five trips  (exit null: )
+   base rows not in ours (5):
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+-- FRAMECOST: ours FAIL (15); base FAIL (15) (base/b1_a0-cand7-3__run.log)
+   same on base | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+   same on base | FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   same on base | FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   same on base | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+   same on base | FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+   same on base | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+   same on base | FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+   same on base | FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+   same on base | FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   same on base | FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   same on base | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+   same on base | FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+   same on base | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+   same on base | FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+   same on base | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+-- JOINPARITY: ours 4 FAIL; base 3 FAIL (base/b3_a0-cand5-2__run.log)
+   NOT on base  | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+   same on base | FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+   same on base | FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+   NOT on base  | FAIL no tool flies a validated build raw: _planeload_check.js
+   base rows not in ours (1):
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+-- COMMITHYGIENE: ours FAIL; base PASS (base/b1_a0-cand7-1__L02.log)
+   NOT on base  | FAIL built file(s) in source commit 94d5db388 "PHONE-LIGHT 2 (the user, 19 Dec), with its build: the test flight keep": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+
+base logs (base/): b1_* claude/ci-results-a0-cand7-1/-2/-3 (28eb53644), b2_* a0-cand6-1 (61b171d2d), b3_* a0-cand5-1..4 (1f6d12a7f), each its job ref's own logs only; b0_run_base.log = line 02, run here once on 28eb53644 (reds with no log on those); the first base log holding the gate's GATE line is the one compared
+
+FRAMECOST: every counter that moved (each line of its section with "a -> b", the self-tests left out), by name with both figures:
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962

@@ -1,0 +1,10 @@
+job: a0-planeload-1 (A0 Assist; planeload for the second cut, after reds-beta-1)
+ref: 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6 (claude/a0-planeload-c7 = cand7 28eb53644 + planeload-1 dea879bab + e9bb2f6ef, built as committed, no build, nothing committed) in /workspace/wt
+cmd (from flyDiy, capped at 4 h): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLANELOAD,PLANELISTS,GARAGEBUGS,GARAGEFIRST,UISMOKE,ROUNDTRIP,FRAMECOST,SAVE,FLEET,JOINPARITY,PROGRAMS,BUILT,COMMITHYGIENE
+tools/run_gates_long.js: made in the worktree as for a0-cand2/3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (never committed)
+base for the red rows: logs of cand7 28eb53644 / cand6 61b171d2d / cand5 1f6d12a7f from their result branches (each job ref's own top-level logs only), in base/ as b1_/b2_/b3_<branch>__<file>: a0-cand7-1@ef8b4ca51 a0-cand7-2@0095abc00 a0-cand7-3@0570d905f a0-cand6-1@b06e7ff2d a0-cand5-1@5c7928de3 a0-cand5-2@d3468a3b3 a0-cand5-3@e7724794b a0-cand5-4@6a4ad4518; a red gate with no log there runs once on 28eb53644d1633992c9a4fd50a2f758dd4221a6e in /workspace/wtfix (base/b0_run_base.log, same flags as line 01)
+start: 2026-12-21T20:10:50Z
+HEAD 6651f9bc05357ecb7ce386eaaa74ed4a2bf4d1c6, checked (/workspace/wt)
+note: the box's OOM killer fired at about 20:16 UTC (pid 16379, node, 7.9 GB resident) while PLANELOAD and ROUNDTRIP ran side by side (--jobs=2); a gate whose section shows the kill, or that has no GATE line, is run once more alone with --jobs=1 (rerun_<gate>.log)
+note: a second kill at about 20:21 UTC (pid 16786, node, 8.0 GB resident): PLANELOAD's children run with --max-old-space-size=8192 and ROUNDTRIP's with 6144, side by side on a 16 GB box; PLANELOAD and ROUNDTRIP get one run alone with --jobs=1 after line 01 whatever their GATE lines say (rerun_<gate>.log), and the summary shows both
+memory kills during the run: 2
