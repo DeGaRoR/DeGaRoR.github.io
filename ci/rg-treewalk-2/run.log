@@ -1,3 +1,34 @@
+################ b01_treewalk ################
+start 2026-12-21T06:18:55Z
+cmd: git rev-parse HEAD; node flyDiy/tools/run_gates.js --no-build --only=TREEWALK --jobs=2 --verbose; echo "run_gates exit $?"
+end 2026-12-21T06:24:14Z rc=0
+
+b280efcf1eb879d69a120e79fcc52135c5207592
+[run_gates] 0/1 jobs done · running TREEWALK 30 s
+[run_gates] 0/1 jobs done · running TREEWALK 60 s
+[run_gates] 0/1 jobs done · running TREEWALK 90 s
+[run_gates] 0/1 jobs done · running TREEWALK 120 s
+[run_gates] 0/1 jobs done · running TREEWALK 150 s
+[run_gates] 0/1 jobs done · running TREEWALK 180 s
+[run_gates] 0/1 jobs done · running TREEWALK 210 s
+[run_gates] 0/1 jobs done · running TREEWALK 240 s
+[run_gates] 0/1 jobs done · running TREEWALK 270 s
+[run_gates] 0/1 jobs done · running TREEWALK 300 s
+=== TREEWALK ===
+ok   1 the same trees round HOME, as shipped and the old way  [24 parts, 184868 trees, 0 differ ]
+ok   2 the same trees after edits (code 6 conifer_steep -> conifer_scrub, a no-trees square, a polygon of conifer_scrub)  [18 parts, 135396 trees, 0 differ ]
+ok   3a a stale point answer (planted) changes the trees  [18 of 18 parts differ]
+ok   3b the edge field reading the wrong tile (planted) changes the trees  [18 of 18 parts differ]
+GATE TREEWALK: PASS
+
+──────── summary ────────
+TREEWALK  PASS   319.3 s
+total            319.3 s
+wall             319.3 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
+
 ################ s0_build ################
 start 2026-12-21T06:18:49Z
 cmd: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30
