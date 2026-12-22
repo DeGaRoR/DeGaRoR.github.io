@@ -1,4 +1,4 @@
-reds-full8d-2: line 4/16 in 12:32:10
+reds-full8d-2: line 5/16 in 12:42:14
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -46,20 +46,20 @@ L04 STRIPSURF        PASS
 L04 DESIGN           PASS
 L04 PODEDITOR        PASS
 L04 HEADING          PASS
-L05 MUDLADDER        not run yet
-L05 CONTRACTS        not run yet
-L05 PHONEBENCH       not run yet
-L05 BUGBATCH         not run yet
-L05 MUDDEPOSIT       not run yet
-L05 POSEBACK         not run yet
-L05 CABINLAMP        not run yet
-L05 SPECFIX          not run yet
-L05 SLOPE            not run yet
-L05 DMGSKIN          not run yet
-L05 INPUT            not run yet
-L05 SKIS             not run yet
-L05 ENGTORQUE        not run yet
-L05 HANDLE           not run yet
+L05 MUDLADDER        PASS
+L05 CONTRACTS        PASS
+L05 PHONEBENCH       PASS
+L05 BUGBATCH         PASS
+L05 MUDDEPOSIT       PASS
+L05 POSEBACK         2x the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline / PASS
+L05 CABINLAMP        PASS
+L05 SPECFIX          PASS
+L05 SLOPE            FAIL (3)
+L05 DMGSKIN          PASS
+L05 INPUT            PASS
+L05 SKIS             PASS
+L05 ENGTORQUE        PASS
+L05 HANDLE           PASS
 L06 UISMOKE-PHONEFLY not run yet
 L06 UISMOKE          not run yet
 L06 WATERTANK        not run yet
@@ -88,9 +88,15 @@ L13 PHONETRIP        not run yet
 L14 INSTANT          not run yet
 L15 DMGUPLOAD        not run yet
 line 16 (for n in 12 2 11 22 53 23 108 54; do echo "): not run yet
+note: POSEBACK print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L02.log: ===== LINE 2/16 2026-12-22T12:28:04Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,L -> ===== EXIT 0 2026-12-22T12:28:09Z
 == L03.log: ===== LINE 3/16 2026-12-22T12:28:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION -> ===== EXIT 0 2026-12-22T12:29:03Z
 == L04.log: ===== LINE 4/16 2026-12-22T12:29:50Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEA -> ===== EXIT 0 2026-12-22T12:32:10Z
+== L05.log: ===== LINE 5/16 2026-12-22T12:32:13Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,INPUT,SKIS,ENGTORQUE,HAN -> ===== EXIT 1 2026-12-22T12:42:14Z
+  SLOPE FAIL rows, word for word:
+        FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+        FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+        FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
 
-counts so far: PASS 42 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 55 / FAIL 1 / NO VERDICT 0
