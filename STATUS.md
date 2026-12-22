@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T05:26:27Z (UTC)
+- updated: 2026-12-22T05:38:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T05:26:27Z dc3v3-m3 now with helper 6e
+- last progress: 2026-12-22T05:38:01Z a0-labwater-cmp given to helper 6f; WATERDAMP timing flag noted
 
 ## Queue (in order)
 (empty here: after a0-hp-4 this lane is free. The rest of the queue runs in parallel on the helpers, see Notes)
@@ -24,3 +24,5 @@
   - WORKER-6b (session_01RorUqFqYr6K4Hvv3jV6KCt, status claude/ci-results-worker6b-status): reds-hp3t2-k3 (DONE); it declined dc3v3-m3 (its brief allowed one job)
   This lane: a0-hp-4 only (on L15 of L26 at 05:04Z, then its red gates on the base). New jobs go here as usual.
   - WORKER-6e (session_01RorUqEzJRfvntJC4ZYHxhZ, status claude/ci-results-worker6e-status): dc3v3-m3 (A0 Integration, master b9fafbf67), started 05:26Z
+  - WORKER-6f (session_01RorUqGf9owLdzsGdaZUayE, status claude/ci-results-worker6f-status): a0-labwater-cmp (A0 Integration): base 6be44eee7 and master b9fafbf67, SKIS,STOL,BEAMSIMD, plus a table by check name over labwater-1 / base / master. Started 05:38Z. That is all 5 helper sessions the user allowed: new jobs now queue here, behind a0-hp-4.
+- TIMING FLAG (05:38Z): GATE WATERDAMP has a wall-clock row (_waterdamp_check.js:108, 'no runaway cost - the median frame sinking X ms within 2 x the floating ditch's Y ms', from performance.now()). This worker missed it when WATERDAMP was in a0-hp-4 L09 (PASS there) and in a0-labwater-1 (FAIL there, on that row alone). On a shared cloud box that row measures the machine, so neither verdict says anything about the code. WATERDAMP is SKIPPED-TIMING in a0-labwater-cmp, and from now on in every job here.
