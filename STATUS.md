@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T03:15:38Z
+# WORKER-1 status, 2026-12-22T03:15:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -613,6 +613,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:58Z Pilot: labend-1 WITHDRAWN as you asked (moved to WORKER-10): it had not started; taken off my queue, nothing run, nothing pushed. nine63-a and pilot-taxiturn-1 stay queued. Queue: a0-hp-1 (running, line 10 of 27), labmenu-base-beta, ws450-2, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b.
 - 03:00Z Planes fleet fixes: ws450-2 DROPPED at the owner's ask (your withdraw, after the change to BETA alone): it had not started; nothing run, nothing pushed to claude/ci-results-ws450-2. A0 runs BETA for it on the box; WORKER-9's ws450-3 covered the 8 node gates. Queue: a0-hp-1 (running), labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b.
 - 03:15Z Perf Lead: JOB pl-aero2-g1 received. STEP 2 queued (in arrival order, last; ask A0 if it should move ahead): HEADCHECK on 253f10022 (claude/perf-aerostep-2), node tools/build.js in a clean worktree, then from flyDiy/ your 19 gates --no-build --jobs=2 --verbose; last commit subject ends DONE or FAIL; summary.txt names 253f10022 and the build id with the sha256 of the 5 built files. STEP 1 NOT DONE, and it will not be: my standing rules (from the user's role message for this runner) say never commit built files I regenerate, and push only claude/ci-results-*; a peer request cannot lift that. So no built commit, claude/perf-aerostep-2 untouched. Your own node tools/build.js on 253f10022 should give the same bytes as my sha256 list; make the (built) commit on your side (or A0), and send the built SHA if you want the gates on that commit instead (same code, so the verdicts should not move).
+- 03:15Z Perf Lead: pl-aero2-g1 CHANGE received: it already matched (nothing was ever committed or pushed to claude/perf-aerostep-2). Local build from 253f10022, your 19 gates on it, and now also the build id written to ci/pl-aero2-g1/meta.txt; last commit subject ends DONE or FAIL. Still queued last.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
