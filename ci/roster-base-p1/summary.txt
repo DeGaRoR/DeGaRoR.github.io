@@ -2,7 +2,15 @@ STATUS: RUNNING
 
 ACCEPT | PENDING
 AIDS | PENDING
-ALTIPORT | PENDING
+ALTIPORT | FAIL  [4 shards: FAIL FAIL FAIL PASS]   <GATE ALTIPORT: FAIL (2) / GATE ALTIPORT: FAIL (2) / GATE ALTIPORT: FAIL (4) / GATE ALTIPORT: PASS>
+      FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+      FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+      FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+      FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+      FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
 APSMOOTH | PENDING
 AUDIOENG | PENDING
 BENCH | PENDING
@@ -11,13 +19,13 @@ BOATLAB | PENDING
 BRAKEDRAW | PENDING
 BUILT | PENDING
 CANDIDATES | PENDING
-CESSNAVREF | PENDING
+CESSNAVREF | PASS  [2 shards: PASS PASS]   <GATE CESSNAVREF: PASS / GATE CESSNAVREF: PASS>
 CLIP | PENDING
 COMMITHYGIENE | PENDING
 CONTRACTS | PENDING
 COOL | PENDING
 CREWSEATS | PENDING
-CTXRESTORE | PENDING
+CTXRESTORE | PASS   <GATE CTXRESTORE: PASS>
 DASH | PENDING
 DESIGNCHECK | PENDING
 DESIGNSIM | PENDING
@@ -39,4 +47,4 @@ DMGWRECK | PENDING
 ECON | PENDING
 ENGCONFIG | PENDING
 
-totals: PENDING 38
+totals: PENDING 35, FAIL 1, PASS 2
