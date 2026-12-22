@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T20:24:26Z
+2026-12-22T20:25:58Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 20:13Z: 
@@ -125,3 +125,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-noseland (* Deform ~20:05Z: claude/deform-noseleg-wip 3d8aa5d11 = 38fdd3d5a + the 4L rule with line 167 fixed; 15 landing gates card vs master + the scar selftest) -> helper 9 as its job 6
 - pilotreds-6-all-3 DONE (helper 5, a31137fd6, part 3 of 3, 166 gates): PASS 141 / FAIL 18 / NO VERDICT 7; the 18 FAIL gates checked in run.log (SLOPE TREECRASH DMGSETTLE DMGDAMP PATCHWORKER TERRAINMATCH GARAGETAPS DERIVED DESIGNCHECK PILOTMATRIX SCENERYED PREMRASTER PREMCOOK SNOWMUDFX MICRO SETTLE ENGCONFIG LAZY); DERIVED's FAIL shards are its own 'its process ended first (signal SIGKILL)' rows. All 3 parts of pilotreds-6-all done (1: 146/18/3, 2: 139/27/1, 3: 141/18/7). Helper 5 archived
 - r60-cook (* World ~20:17Z: the island's cooks on 46c224888, a commit of what they changed, then 9 gates on it) -> WORKER-4 itself from 20:22Z. parked_cook.js is a GPU tool and refuses a software renderer: only its --check runs here. The commit goes out as a git bundle + patch inside ci/r60-cook/ (WORKER-4's rules allow pushes only under ci/<id>/), not as a branch commit
+- settle3 card_A DONE (helper 11, 7c2b86a4d, its detached rerun): PASS 12 / FAIL 8 / NO VERDICT 0 of 20 (FAIL: SLOPE, TREECRASH, DMGGEAR, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, OBSTACLE); checked in run.log (the cut first run kept as run_cut1.log). Helper 11 archived. settle3 now waits only for master_A (helper 20, running since ~19:55Z, slow on DMGGEAR). fincut's 7c2b side is now complete (card_A + card_B)
