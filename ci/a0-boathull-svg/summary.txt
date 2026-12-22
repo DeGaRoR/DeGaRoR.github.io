@@ -22,6 +22,7 @@ G2 exit 0: cd flyDiy && mkdir -p /tmp/bk/after /tmp/bk/before && for c in aftBla
    BOAT_KEEL_SIDE builds/boatlab/fourBare.json gap 59.2 cm -> /tmp/bk/before/fourBare.svg
    BOAT_KEEL_SIDE builds/boatlab/pushAft.json gap 59.2 cm -> /tmp/bk/before/pushAft.svg
    BOAT_KEEL_SIDE builds/candidates/superpetrel_V4_2.json gap 0.1 cm -> /tmp/bk/before/superpetrel.svg
-G3 (not run yet)
+G3 exit 0: cd flyDiy && git status --short tools/_cage_join.js && echo '_cage_join.js restored (empty status above = clean)'
+   _cage_join.js restored (empty status above = clean)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^BOAT_KEEL_SIDE |restored|cleared)
 files: after/ (10 files, from /tmp/bk/after), before/ (10 files, from /tmp/bk/before)

@@ -38,3 +38,8 @@ BOAT_KEEL_SIDE builds/candidates/superpetrel_V4_2.json gap 0.1 cm -> /tmp/bk/bef
 Updated 1 path from the index
 
 ##### G2 exit 0 (2026-12-22T05:37:17Z)
+
+##### G3 (2026-12-22T05:37:25Z): cd /workspace/wt-a0-boathull-svg && cd flyDiy && git status --short tools/_cage_join.js && echo '_cage_join.js restored (empty status above = clean)'
+_cage_join.js restored (empty status above = clean)
+
+##### G3 exit 0 (2026-12-22T05:37:25Z)
