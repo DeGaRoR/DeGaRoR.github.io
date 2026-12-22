@@ -263,3 +263,8 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 51 (Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)): unsolved 0, held 0, over 1e6 N 0/558, largest 90 kN, 41.4 s
 42 (Test copy: Super Petrel V0): unsolved 0, held 0, over 1e6 N 116/821, largest 15333 kN, 97.4 s
 31 (Test copy: flydiy-build 3): unsolved 0, held 0, over 1e6 N 0/614, largest 32 kN, 39.6 s
+57 (PC-6 Turbo Porter): unsolved 0, held 0, over 1e6 N 516/517, largest 9040905 kN, 40.1 s
+58 (PC-6 on Wiplines): unsolved 0, held 0, over 1e6 N 0/617, largest 118 kN, 55.3 s
+91 (Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)): unsolved 0, held 0, over 1e6 N 0/558, largest 91 kN, 45.3 s
+62 (Test copy: bench fixture): unsolved 0, held 0, over 1e6 N 0/404, largest 18 kN, 17.7 s
+64 (Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/543, largest 57 kN, 41.5 s
