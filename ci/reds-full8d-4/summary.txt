@@ -53,7 +53,22 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
    NEWPLANE           PASS   [GATE NEWPLANE: PASS]
 
 == L5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,HONESTY,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEAPLANE,TESTFIELD,SOFTGROUND,MICRO,COOL,FENCES
-   (not run yet)
+   PHONELAND          PASS   [GATE PHONELAND: PASS]
+   BRAKEDRAW          PASS   [GATE BRAKEDRAW: PASS]
+   DMGMEMBERS         PASS   [GATE DMGMEMBERS: PASS]
+   HONESTY            PASS   [GATE HONESTY: PASS]
+   DMGSCUFF           PASS   [GATE DMGSCUFF: PASS]
+   LIVERYSET          PASS   [GATE LIVERYSET: PASS]
+   PETRELTRIM         PASS   [GATE PETRELTRIM: PASS]
+   PILOTCANFLY        PASS   [GATE PILOTCANFLY: PASS]
+   SEAPLANE           PASS   [GATE SEAPLANE: PASS]
+   TESTFIELD          PASS   [GATE TESTFIELD: PASS]
+   SOFTGROUND         PASS   [GATE SOFTGROUND: PASS]
+   MICRO              FAIL   [GATE MICRO: FAIL]
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+      GATE MICRO: FAIL
+   COOL               PASS   [GATE COOL: PASS]
+   FENCES             PASS   [GATE FENCES: PASS]
 
 == L6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,BEAMSIMD,TRAILER,LIGHTWING
    (not run yet)
@@ -97,6 +112,6 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
 == L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
    (not run yet)
 
-COUNTS (83 gates run whole, per job.txt): PASS 42 / FAIL 0 / NO VERDICT 0
+COUNTS (83 gates run whole, per job.txt): PASS 55 / FAIL 1 / NO VERDICT 0
 DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
 (in progress)
