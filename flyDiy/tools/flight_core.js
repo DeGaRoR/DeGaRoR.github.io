@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 26c09cee7ac857a3
+// body-sha256: 18630d45413accb6
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -4790,9 +4790,11 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // sea lane (the analytic coordinates mean nothing on it)
   if (ISL) { aerodromes.splice(1); aerodromes[0].elev = PADH; }
   if (FLAT) { aerodromes.splice(1); aerodromes[0].surface = SURFACE.PAVED; }   // (the test field: HOME alone, at 0 - paved, WS-391: the user, 19 Dec)
-  // (the user 22 Dec: "give the test runway the same length as 13/31"): Jolene's 13/31 is 2325 m; the test strip keeps its centre and heading, and its
+  // (the user 22 Dec: "give the test runway the same length as 13/31"): Jolene's 13/31 is 2325 m; the test strip keeps its heading, and its
   // touchdown target stays 20 % in from the threshold it is landed over (G381), the same rule as before
-  if (FLAT) { const h = aerodromes[0]; h.len = 2325; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
+  // (then: "the apron is not at the start of the runway anymore... Should be at the start"): the end beside the apron and the hangar (x = x + len/2)
+  // stays where it was, the strip grows the other way
+  if (FLAT) { const h = aerodromes[0], e = h.x + h.len / 2; h.len = 2325; h.x = e - h.len / 2; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
   // an island with premises: the analytic HOME record goes the moment the
   // premises declare one (setPremises below); the shim record stays until then
   // landing meadows: blend terrain toward the height at each meadow centre.
@@ -18000,6 +18002,11 @@ function makeSim(def, world) {
                   : typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT)) === true && typeof GEN_CRASH !== 'undefined';
   // G1883 (DMG-WINDBREAK): the instruments' hooks (sim.onSubstep, sim.damagePush) - null unless a reader asks
   let subHook = null, tkPush = null;
+  // AEROSTEP (the user 22 Dec, to reach real time on weak laptops: "sounds tempting... if differences are minor over the small circuit, then OK";
+  // one model for the Lab and the full game): the air's forces computed on every AEROSTEP-th substep of a frame and held between (the air moves
+  // slowly next to the structure; the beams stay at full rate). 1 = master's own loop, bit for bit. params.aerostep, else the page's ?aerostep
+  const AEROSTEP = Math.max(1, Math.min(8, ((P_.aerostep ?? P_.aeroStep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : 3)) | 0) || 1));   // TEST BRANCH DEFAULT 3 (a0-hp-test, for the user's laptop test tonight); master's default stays 1 until the flight gates pass
+  let aeroK = 0, aeroHeld = false, fA = null;
   // (and the trunk contact's crush state, G1883 below: each member's deepest intrusion and the substep it was last in contact)
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
@@ -22270,7 +22277,14 @@ function makeSim(def, world) {
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
-    aeroPass(false);
+    if (AEROSTEP === 1) aeroPass(false);
+    else if (aeroHeld && aeroK % AEROSTEP !== 0 && fA.length === n * 3) { for (let i = 0, N3 = n * 3; i < N3; i++) f[i] += fA[i]; aeroK++; }
+    else {
+      aeroPass(false);
+      if (!fA || fA.length !== n * 3) fA = new Float64Array(n * 3);
+      for (let i = 0; i < n; i++) { const i3 = i * 3; fA[i3] = f[i3]; fA[i3+1] = f[i3+1] - G*m[i]; fA[i3+2] = f[i3+2]; }
+      aeroHeld = true; aeroK++;
+    }
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
@@ -22668,6 +22682,7 @@ function makeSim(def, world) {
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
     if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    aeroK = 0;   // AEROSTEP: every frame's first substep computes the air (its geometry is rebuilt there)
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);

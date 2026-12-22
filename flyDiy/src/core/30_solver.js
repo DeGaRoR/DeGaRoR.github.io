@@ -587,7 +587,7 @@ function makeSim(def, world) {
   // AEROSTEP (the user 22 Dec, to reach real time on weak laptops: "sounds tempting... if differences are minor over the small circuit, then OK";
   // one model for the Lab and the full game): the air's forces computed on every AEROSTEP-th substep of a frame and held between (the air moves
   // slowly next to the structure; the beams stay at full rate). 1 = master's own loop, bit for bit. params.aerostep, else the page's ?aerostep
-  const AEROSTEP = Math.max(1, Math.min(8, ((P_.aerostep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : 1)) | 0) || 1));
+  const AEROSTEP = Math.max(1, Math.min(8, ((P_.aerostep ?? P_.aeroStep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : 3)) | 0) || 1));   // TEST BRANCH DEFAULT 3 (a0-hp-test, for the user's laptop test tonight); master's default stays 1 until the flight gates pass
   let aeroK = 0, aeroHeld = false, fA = null;
   // (and the trunk contact's crush state, G1883 below: each member's deepest intrusion and the substep it was last in contact)
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
