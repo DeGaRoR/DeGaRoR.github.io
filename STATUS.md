@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T23:42:43Z (UTC)
+- updated: 2026-12-22T23:52:47Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
-- last progress: 2026-12-22T23:42:43Z L22 exit 0
+- running: a0-cut3-2 (* A0 Assist, cut 3; ref 1bcac9b09; ALONE, one lane) - last gate (L22), then its base run
+- last progress: 2026-12-22T23:52:47Z a0-3b-flips (PRIORITY) queued FIRST after cut3-2; no fresh helper possible
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
-NEXT (one lane each, here, in this order): 1. a0-rt-fix-4 (A0 Integration; 6cf0a0fea; 7 gates UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,GARAGEFIRST,FRAMECOST,LIGHT,COMMITHYGIENE; one side), right after a0-cut3-2; 1b. a0-hp3b-bw1 (* A0 Assist; 0ba475b0d unbuilt, a local build by the list; BOOTLIFT alone, then HWCOV,BOOT,COVERBOOT,GARAGEFIRST, then the _hwcov_check.js selftest; all node; by-row comparison with claude/ci-results-pl-bootwd-g1); 1c. a0-hp3b-bw2 (* A0 Assist; fc45f5987, built; BUILT,COMMITHYGIENE); (a0-cut3-3 RUNS ON 6e since ~20:25Z); 3. a0-cut4-2; 4. a0-cut4-3; 5. a0-cut4-1 (6c asked, not woken). Each cut list is skipped here if a helper started it first. a0-cut3-1 DONE on 6e (20:22Z). WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+NEXT (one lane each, here, in this order): 0. a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3; GARAGETAPS browser, BENCHTIME and ACCEPT timing: skipped); 1. a0-rt-fix-4 (A0 Integration; 6cf0a0fea; 7 gates UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,GARAGEFIRST,FRAMECOST,LIGHT,COMMITHYGIENE; one side), right after a0-cut3-2; 1b. a0-hp3b-bw1 (* A0 Assist; 0ba475b0d unbuilt, a local build by the list; BOOTLIFT alone, then HWCOV,BOOT,COVERBOOT,GARAGEFIRST, then the _hwcov_check.js selftest; all node; by-row comparison with claude/ci-results-pl-bootwd-g1); 1c. a0-hp3b-bw2 (* A0 Assist; fc45f5987, built; BUILT,COMMITHYGIENE); (a0-cut3-3 RUNS ON 6e since ~20:25Z); 3. a0-cut4-2; 4. a0-cut4-3; 5. a0-cut4-1 (6c asked, not woken). Each cut list is skipped here if a helper started it first. a0-cut3-1 DONE on 6e (20:22Z). WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -78,3 +78,8 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 19:57Z ws522-b: CANCELLED at * Garage's word (moved to WORKER-4 as ws522-ab). It had not started here.
 - 19:57Z a0-rt-fix-4: RE-QUEUED at A0 Integration's word (6c never woke; 6c told to drop its copy). Same command and ref 6cf0a0fea, one side only, out claude/ci-results-a0-rt-fix-4. It runs ALONE right after a0-cut3-2 (running now, one lane), before the remaining cut lists: that is as close to "behind a0-hp3b-2" as the one-lane release lists allow.
 - 22:24Z a0-hp3b-bw1 (* A0 Assist): queued right after a0-rt-fix-4, both short and run alone, before the cut4 lists. All 5 gates node (BOOTLIFT prints wall seconds only; HWCOV runs on a virtual clock).
+- 23:52Z a0-3b-flips (* A0 Assist, PRIORITY, the release depends on it; 5a71de4a3, built; list a0-3b-flips.txt on claude/a0-hp3-jobs 13088c2ed): "a fresh helper" is NOT possible. All 5 helper sessions the user allowed are spawned; 6e runs a0-cut3-3, 6d is busy with jobs other sessions sent it, and 6b/6c/6f are blocked by the container limit. So it runs HERE, FIRST, as soon as a0-cut3-2 ends (its last gate is running now), ahead of a0-rt-fix-4 and a0-hp3b-bw1/bw2. NOT RUN (node-only):
+  - GARAGETAPS: SKIPPED-BROWSER (_garagetaps_check.js:28, the real garage in Chrome via plane_shot.js);
+  - BENCHTIME: SKIPPED-TIMING (_benchtime_check.js:75/76, ms ceilings);
+  - ACCEPT: SKIPPED-TIMING (_accept_check.js:216, ok(ms < 50) on an hrtime measurement).
+  Runs: POD, SKIS, BENCH, FREIGHT, REALBAND, WINGFLEX at --jobs=2; TREECRASH alone; _mist_default_check.js on ours and on the base. Then the red gates on the base 8dec759d6, with the by-row comparison (rows not word for word on the base listed) -> claude/ci-results-a0-3b-flips.
