@@ -93,8 +93,14 @@ async function main() {
   check(pts.every(([x, z]) => F.waterH(x, z) === -Infinity), 'no water anywhere (waterH -Infinity)');
   check(F.aerodromes.length === 1 && F.aerodromes[0].id === 'HOME', 'HOME alone in the registry (' + F.aerodromes.map(a => a.id).join(', ') + ')');
   const hA = A.aerodromes.find(a => a.id === 'HOME'), hF = F.aerodromes[0];
-  check(['x', 'z', 'hdg', 'len', 'wid', 'elev'].every(k => hF[k] === hA[k]) && JSON.stringify(hF.tdz) === JSON.stringify(hA.tdz),
-        'HOME is the analytic record: place, heading, length, width, elevation, touchdown zone');
+  // (re-pinned 22 Dec 2026, A0: the user asked "give the test runway the same length as 13/31" - Jolene's 13/31, 2325 m - then "the apron
+  //  is not at the start of the runway anymore... Should be at the start", validated live "looks good. all agreed" (7affbc945, 3d278f7d6):
+  //  the strip keeps the analytic record's apron end (x + len/2), its line (z), heading, width and elevation, is 2325 m long, grows away from
+  //  the apron, and its touchdown target stays 20 % in (G381). Every field is still checked exactly.)
+  const endA = hA.x + hA.len / 2, endF = hF.x + hF.len / 2, tdzF = [hF.x - hF.len / 2 + 0.2 * hF.len, hF.z];
+  check(Math.abs(endF - endA) < 1e-9 && ['z', 'hdg', 'wid', 'elev'].every(k => hF[k] === hA[k]) && hF.len === 2325 && hF.len > hA.len
+        && JSON.stringify(hF.tdz) === JSON.stringify(tdzF),
+        'HOME is the analytic record at its apron end (place, line, heading, width, elevation), 2325 m long (13/31), touchdown 20 % in (' + hA.len + ' -> ' + hF.len + ' m)');
   // (re-pinned 19 Dec 2026, WS-391: the user asked for a paved strip on the test field - "one runway as simple as possible ... preferably paved")
   check(hF.surface === F.SURFACE.PAVED, 'HOME is paved on the test field (surface ' + hF.surface + ')');
   const site = typeof C.siteOf === 'function' ? C.siteOf('HOME') : (typeof C.AIRFIELD_SITE !== 'undefined' ? C.AIRFIELD_SITE : null);
@@ -134,8 +140,11 @@ async function main() {
   const a = R.cubA, f = R.cub;
   if (a && !a.error && f && !f.error) {
     console.log('  cub on the analytic world: ' + a.phase + ' ' + a.outcome + ' at ' + a.at + ', ' + a.t + ' s');
-    check(Math.abs(a.t - f.t) <= 3 && a.phases.map(p => p[1]).join() === f.phases.map(p => p[1]).join(),
-          'the Cub flies the same circuit on the analytic world (' + a.t + ' s vs ' + f.t + ' s, the same phases)');
+    // (re-pinned 22 Dec 2026, A0: since the test strip is 2325 m (13/31, the user 22 Dec) and HOME on the analytic world keeps its own length,
+    //  the two circuits no longer fly the same strip: the phases must still match one for one, in order; the time may differ by what the
+    //  strip explains, bounded at 3 % of the analytic circuit (was 3 s on the identical strip; first reading 363 vs 356 s, 1.9 %).)
+    check(Math.abs(a.t - f.t) <= 0.03 * a.t && a.phases.map(p => p[1]).join() === f.phases.map(p => p[1]).join(),
+          'the Cub flies the same circuit on the analytic world (' + a.t + ' s vs ' + f.t + ' s, the same phases, within 3 %)');
   } else check(false, 'the Cub A/B: ' + ((a && a.error) || (f && f.error) || 'no flight'));
   try { fs.mkdirSync(path.join(ROOT, 'reports', 'evidence', 'TESTFIELD'), { recursive: true });
         fs.writeFileSync(path.join(ROOT, 'reports', 'evidence', 'TESTFIELD', 'flights.json'), JSON.stringify(R, null, 1)); } catch (e) {}
