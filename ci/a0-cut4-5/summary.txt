@@ -54,5 +54,6 @@ L09 DERIVED list:23 PASS (exit 0)
 L09 DERIVED list:6 PASS (exit 0)
 L09 DERIVED list:13 PASS (exit 0)
 L09 DERIVED list:26 PASS (exit 0)
+L10 DERIVED list:12 running
 
 TOTALS so far: 12 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED
