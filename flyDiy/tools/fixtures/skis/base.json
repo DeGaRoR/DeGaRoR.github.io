@@ -18,16 +18,16 @@
    "ski": false
   },
   "tools/fixtures/test_copies/cessnaMetal (1).json": {
-   "def": "7d6cae2bf46c",
-   "sh": "fba08e64edf5",
-   "sim": "f3042235f18a",
+   "def": "1b8b082ca142",
+   "sh": "bfa893daf0b2",
+   "sim": "c1aa54fbe235",
    "nodes": 107,
    "ski": false
   },
   "bugReports/cessnaFloatsWOrks.json": {
-   "def": "6a39238b168c",
-   "sh": "a023941c176e",
-   "sim": "3aba2179f974",
+   "def": "004b4254bf71",
+   "sh": "fd0001818b08",
+   "sim": "07309e738d67",
    "nodes": 134,
    "ski": false
   },
@@ -39,9 +39,9 @@
    "ski": false
   },
   "tools/fixtures/test_copies/superpetrel_V4_1.json": {
-   "def": "0d6b6bcd054c",
-   "sh": "6682c697af89",
-   "sim": "513022955c4e",
+   "def": "ca02248bb6d2",
+   "sh": "92c375c98868",
+   "sim": "c23f52c66f3b",
    "nodes": 184,
    "ski": false
   },

@@ -26,6 +26,11 @@
 //     (metal and cub SAME). Re-taken whole on master 99a97bb1b, its lap included; every other record untouched
 //     (the record says what master does, not that the fin is right: the fin flown where it is drawn, * Planes' step 1,
 //     asks/FIN-height-and-jet.md, will move it again)
+// RE-TAKEN 22 Dec (ENGINE ROWS, the user's ENGINE MASS = DRY ruling, 21 Dec: an engine row is the dry engine without its
+//   starter and alternator, those are the electrical ledger's): the 14 cards that fly a changed row (pittsAlike sesqui rv
+//   savannah radial ttail vtail da62 twinBush skymaster p38 pushPull trimotor fourEngine: IO-360-L2A, O-200-A, Rotax 912 UL,
+//   Rotec R3600) and the builds floats (O-540-B2C5) and rufus (912 UL), re-taken whole from a capture on engrows-2 0a27304f3
+//   (/_tmp/engrows/scripts/stol_merge.js: every other record kept as it was). Master 28eb53644 was green here in the same run.
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //

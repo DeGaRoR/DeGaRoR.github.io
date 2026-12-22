@@ -15,6 +15,10 @@
 //   PAGE's figure (GATE JOINPARITY's capture), where it built 470.666 since REAL-CANON - its tank 50 L, its masses
 //   ~0.1 % lighter, Vs 18.97 -> 18.95 m/s. A correction, blessed as it stands. Every other sheet and every other flown
 //   step is L40K's base to the bit.
+//   RE-BLESSED 22 Dec (ENGINE ROWS, the user's ENGINE MASS = DRY ruling, 21 Dec: an engine row is the dry engine without its
+//   starter and alternator, those are the electrical ledger's): THREE BUILDS, ONE CAUSE - cessnaMetal (1) and cessnaFloatsWOrks
+//   fly the O-540-B2C5 (now 402 - 30 lb = 168.7 kg), superpetrel_V4_1 the Rotax 912 iS (63.6 - 4.4 = 59.2 kg). Master 28eb53644
+//   was green on this gate in the same box run; the three records re-taken from engrows-2 0a27304f3, every other record kept.
 //
 //  1 ABSENT IS AS TODAY: seven builds without skis (the validated six and the Carbon Cub) build the def, the shakedown
 //    sheet and 300 flown steps of the core before the skis, to the bit (tools/_skis_bytes.js, a process a build;
