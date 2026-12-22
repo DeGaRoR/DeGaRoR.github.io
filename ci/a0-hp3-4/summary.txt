@@ -1,4 +1,4 @@
-a0-hp3-4: line 11/26 in 11:20:50
+a0-hp3-4: line 12/26 in 11:28:02
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -106,7 +106,7 @@ L11 DMGGLASS         PASS
 L11 LINKFLEX         PASS
 L11 JOINPARITY       3 FAIL
 L11 COVERBOOT        PASS
-L12 ROCKMAP          not run yet
+L12 ROCKMAP          PASS
 L13 COVERBLOCKS      not run yet
 L13 ACCEPT           not run yet
 L13 DMGCERT          not run yet
@@ -165,5 +165,6 @@ note: LODS, POSEBACK, FLEX print two GATE lines, one of information and one "PAS
       FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
       FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
       FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+== L12.log: ===== LINE 12/26 2026-12-22T11:20:54Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP -> ===== EXIT 0 2026-12-22T11:28:02Z
 
-counts so far: PASS 92 / FAIL 8 / NO VERDICT 0
+counts so far: PASS 93 / FAIL 8 / NO VERDICT 0
