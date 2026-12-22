@@ -9,3 +9,5 @@ V1 D1.0 exit 1 |  ok bow footprint -0.10 m about its top  ok beam footprint neve
 V1 D1.25 exit 0 |  ok bow footprint -0.09 m about its top  ok beam footprint never over it 
 V1 D1.5 exit 0 |  ok bow footprint -0.08 m about its top  ok beam footprint never over it 
 V1 D1.75 exit 0 |  ok bow footprint -0.07 m about its top  ok beam footprint -0.10 m about its top 
+V1 D2.0 exit 1 |  ok bow footprint -0.07 m about its top  FAIL beam footprint 0.01 m about its top 
+V5 D1.0 exit 1 |  ok bow footprint -0.10 m about its top  ok beam footprint never over it 
