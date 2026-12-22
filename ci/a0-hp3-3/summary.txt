@@ -14,6 +14,7 @@ LINE 05/26 start 10:23:37, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
 LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER
 LINE 06 exit 0, 104 s | 14 GATE lines, 0 FAIL
+LINE 07/26 start 10:25:43, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -65,20 +66,20 @@ LINE 06 exit 0, 104 s | 14 GATE lines, 0 FAIL
   PLANEFICHE       PASS       line 06: GATE PLANEFICHE: PASS
   SPAWNSEAT        PASS       line 06: GATE SPAWNSEAT: PASS
   WINDRASTER       PASS       line 06: GATE WINDRASTER: PASS
-  AA               NOT RUN YET (line 07)
-  CLOUDGHOST       NOT RUN YET (line 07)
-  CABIN            NOT RUN YET (line 07)
-  QUADWIN          NOT RUN YET (line 07)
-  STRUTOPT         NOT RUN YET (line 07)
-  BC7              NOT RUN YET (line 07)
-  MISSIONPROPS     NOT RUN YET (line 07)
-  RPM              NOT RUN YET (line 07)
-  LAWN             NOT RUN YET (line 07)
-  INTERIORCUT      NOT RUN YET (line 07)
-  FLOATS           NOT RUN YET (line 07)
-  SIMWORKER-START  NOT RUN YET (line 07)
-  STRIPSURF        NOT RUN YET (line 07)
-  HOUSE            NOT RUN YET (line 07)
+  AA               RUNNING    (line 07)
+  CLOUDGHOST       RUNNING    (line 07)
+  CABIN            RUNNING    (line 07)
+  QUADWIN          RUNNING    (line 07)
+  STRUTOPT         RUNNING    (line 07)
+  BC7              RUNNING    (line 07)
+  MISSIONPROPS     RUNNING    (line 07)
+  RPM              RUNNING    (line 07)
+  LAWN             RUNNING    (line 07)
+  INTERIORCUT      RUNNING    (line 07)
+  FLOATS           RUNNING    (line 07)
+  SIMWORKER-START  RUNNING    (line 07)
+  STRIPSURF        RUNNING    (line 07)
+  HOUSE            RUNNING    (line 07)
   HULLOVER         NOT RUN YET (line 08)
   WEIGHT           NOT RUN YET (line 08)
   CITYHOST         NOT RUN YET (line 08)
