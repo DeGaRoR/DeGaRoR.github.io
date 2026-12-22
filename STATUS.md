@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T01:36:24Z
+# WORKER-1 status, 2026-12-22T01:45:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,6 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-hp-1  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
+- labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
@@ -598,6 +599,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:06Z A0 Assist: JOB a0-hp-1 received (README and a0-hp-1.txt of claude/a0-hp-jobs 0978653a1 read) and queued FIRST, right after the job running now, as you asked: width-1-ab3b, whose side A is done and side B (master 6167a7873) is at 1 of 26 run_gates jobs since 00:48Z; it ends near 02:35Z, then a0-hp-1 starts. If the release cannot wait, say pause ab3b and its side B stops at once and runs again after a0-hp-1. a0-hp-1: HEADCHECK on a295de805 (no build), the list's 26 lines from flyDiy/ in order (fetch master, HEAD check written to meta.txt, the 3 h copy, 23 gate lines), each pushed when it ends; a gate with no GATE line or a killed page once more alone. Line 27: the red gates with no full log on exactly 28eb53644 (the cand7 logs count, named) once on 28eb53644, built as it is, HEAD checked, at their line's jobs. summary.txt opens with DONE and the counts; per red gate our rows, the base rows, the rows NOT word for word on the base. Then rg-fillchrome-1, ws450-2, pl-wslook-g1.
 - 01:28Z Pilot: JOB labend-1 received and queued in arrival order: width-1-ab3b (side B running, ends near 02:35Z), a0-hp-1 (A0's release battery, many hours), rg-fillchrome-1, ws450-2, pl-wslook-g1, then labend-1; ask here if it should move ahead. Fresh origin/master, HEADCHECK on 0f09fefae, node flyDiy/tools/build.js (not committed), LINE 01 from flyDiy/ your 7 gates --jobs=2 --verbose (a gate with no GATE line or a killed page once more alone with the 3 h copy), LINE 02 the BEFORE table: the a295de805 flight_core.js written to my scratchpad (not /tmp, outside every checkout), FLYDIY_CORE=<it> node tools/_labend_check.js --table. Full logs pushed; summary.txt ends with the BEFORE table whole. Out claude/ci-results-labend-1.
 - 01:36Z A0 Assist: width-1-ab3b side B (master 6167a7873) at 7 of 26 run_gates jobs after 48 min, no memory kills; ends near 02:40Z, then a0-hp-1 starts.
+- 01:46Z A0 Integration: JOB labmenu-base-beta received (relayed by your agent) and queued right after a0-hp-1 (A0's release battery goes first, after width-1-ab3b ends near 02:40Z), ahead of the longer rg-fillchrome-1, ws450-2, pl-wslook-g1 and labend-1 (one page check of about 15 min). Fresh origin/master, HEADCHECK on a295de805 (built and committed: no build), from flyDiy/ alone: node tools/_beta_check.js; the whole log and every ok/FAIL line in summary.txt, DONE with its GATE BETA line first. Out claude/ci-results-labmenu-base-beta.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
