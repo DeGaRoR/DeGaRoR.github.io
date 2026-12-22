@@ -6,3 +6,4 @@ start UTC: 2026-12-22T18:32:05Z
 nproc: 4
 node: v22.24.0
 runner: WORKER-10 (cloud), node only
+  (branch) node tools/run_gates.js --no-build --jobs=2 --verbose --only=PLANELISTS,FLEET,NEWPLANE,STARTCHOOSER,STORAGE,UISMOKE,BOOT,BUILT,COMMITHYGIENE
