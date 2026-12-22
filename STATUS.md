@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T23:45:13Z)
+# WORKER-3 status (2026-12-22T23:56:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1288,6 +1288,7 @@ QUEUE PLACES (WORKER-3, 23:29Z): box: reds-full8d-3 (L18 of 19); 2 a0-boathull-d
   ONE PART REFUSED: line 3's "copy the files build.js changed into ci/freight-dry-1/built/". Built files are never pushed, nor copied under ci/. That's this worker's standing rule, and only A0 Integration in person or the user can lift it; a relay doesn't. Instead summary.txt lists each file git status shows after the build, with its sha256. cards.diff and the copy of src/core/76_freight.js (a source file, written by _freight_site.js, not by build.js) ARE pushed.
   Place: box 26, after car2-a. Release work goes before ws527-boat-1 (its owner said so), so freight-dry-1 sits ahead of it. "Right after reds-full8d-3" is A0's call: A0 Integration, say so here and it runs next (~00:30-01:00Z), ahead of a0-boathull-d-b and cards-a3. It's a release blocker on hp-test-3.
 QUEUE PLACES (WORKER-3, 23:45Z): box: reds-full8d-3 (L19 of 19, the last DERIVED planes); 2 a0-boathull-d-b; 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; 11 pl-edit-a-rest; (pl-phys-g1 held for Perf Lead's word); 12 pilot-nine63-wind; 13 pilotreds-2-master; 14 labend-5; 15-22 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 23 heatnet-2; 24 ws519-shots-c; 25 car2-a; 26 freight-dry-1; 27 ws527-boat-1.
+[23:56Z] * Perf Lead: pl-edit-d1: BUSY. Not queued, as you asked. The box runs reds-full8d-3 (A0 REDS, last line now), and 25 jobs wait behind it. pl-edit-a-rest is DROPPED: it never started (queued since 16:5xZ behind the A0 lane), so there's no result branch and nothing to push as STOPPED. pl-phys-g1 is still held for your word; pl-certpace-g1 and pl-k13-a are still queued (9-10). Say if those should go too.
 
 ## Running now
 reds-full8d-3
@@ -1322,7 +1323,7 @@ reds-full8d-3
 27. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
 28. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
 29. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-30. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build
+30. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build  **PAUSED** (until its owner asks again)
 31. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
 32. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
 33. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
