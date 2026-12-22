@@ -1,0 +1,24 @@
+DONE car3-a on 920aec2aa: GATE DRIVETRAFFIC: FAIL, GATE DRIVE-TRIP: FAIL, GATE VEHICLE: PASS (exits 1 1 0)
+
+GATE lines (run.log): GATE DRIVETRAFFIC: FAIL / GATE DRIVE-TRIP: FAIL / GATE VEHICLE: PASS
+
+DRIVETRAFFIC, every row in full:
+ok   ABSENT    no traffic read vs an empty road: the same drive to the bit (2715 steps, ARRIVED)
+ok   FOLLOW    a car at 8 m/s 120 m ahead in the lane: the van behind it at 8.0 m/s, 23.1 m bumper to bumper (2 s + 6 m = 22 m) from 45 to 60 s; the nearest 23.1 m (> 1)
+ok   STOP      a car standing in the lane at x 300: the van stopped 7.7 m short of it (1.5 - 9), waited 39 s (not STUCK), the car gone at 60 s: ARRIVED at 95 s
+FAIL ONCOMING  a car at 15 m/s in the other lane coming at the van: no slowing, the trip 0.52 s longer than alone
+FAIL YIELD     a car on the crossing road reaching the junction at 19.5 s, as the van would: the van did NOT wait, the nearest the two came 2.8 m (> 4); ARRIVED
+FAIL MEET      a single-track road (3.6 m), a car coming at 6 m/s: the van passed it at -0.1 m/s (<= 4), 0.74 m right of the middle (> 0.5), the bodies -0.16 m apart at the nearest (> 0); ARRIVED
+FAIL GUEST     the van stopped in its lane: a car behind it at 14 m/s stops 10.5 m short (0.5 - 6); the van in the other lane's line: its car coming at it stops 10.5 m short; the van in its own lane holds no car of the other: yes; the drive mode hands the van to the traffic and takes it back, reads trafficNear: yes
+
+DRIVE-TRIP's TRIP / LANE / PLAIN rows in full:
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 16.3 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.70 m from the stop
+FAIL TRIP    HOME -> Cedar Harbour: ARRIVED in 17.0 min, 12.08 km, 69 km/h at most, 0.70 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 2.03 m max on the streets (the town's 90 deg corners; < 2.5), 1.64 m on the airfield's taxiways (the body on the pavement rules there), 0.230 m rms; the body's corners off the road 1.52 m at most (29 corner-samples past 0.3 m, the worst at -3275, -8902 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   LANE    on the two-way roads (3178 samples) the body 0.00 m off its lane (the traffic's quarter-width, 0.9-1.6 m right of the centreline) at the median, 91 % within 0.3 m (>= 90 %); on the single-track roads (0) NaN m off the middle at the median, 0 % within 0.3 m; the stop in the lane 1.60 m right of Cedar Harbour's place (its road 7.4 m: 1.60); one rule: the drive mode passes it, the AI traffic reads it: yes
+
+Every FAIL row, word for word:
+FAIL ONCOMING  a car at 15 m/s in the other lane coming at the van: no slowing, the trip 0.52 s longer than alone
+FAIL YIELD     a car on the crossing road reaching the junction at 19.5 s, as the van would: the van did NOT wait, the nearest the two came 2.8 m (> 4); ARRIVED
+FAIL MEET      a single-track road (3.6 m), a car coming at 6 m/s: the van passed it at -0.1 m/s (<= 4), 0.74 m right of the middle (> 0.5), the bodies -0.16 m apart at the nearest (> 0); ARRIVED
+FAIL GUEST     the van stopped in its lane: a car behind it at 14 m/s stops 10.5 m short (0.5 - 6); the van in the other lane's line: its car coming at it stops 10.5 m short; the van in its own lane holds no car of the other: yes; the drive mode hands the van to the traffic and takes it back, reads trafficNear: yes
+FAIL TRIP    HOME -> Cedar Harbour: ARRIVED in 17.0 min, 12.08 km, 69 km/h at most, 0.70 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 2.03 m max on the streets (the town's 90 deg corners; < 2.5), 1.64 m on the airfield's taxiways (the body on the pavement rules there), 0.230 m rms; the body's corners off the road 1.52 m at most (29 corner-samples past 0.3 m, the worst at -3275, -8902 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)

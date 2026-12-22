@@ -1,0 +1,17 @@
+job: car3-a (for * Garage, WS-533 "the van sees the traffic")
+ref: claude/garage-car-3, SHA asked 920aec2aac8cbc45d62c298ced1c0341b8d7fe7f
+worktree: git worktree add --detach /workspace/wcar 920aec2aac8cbc45d62c298ced1c0341b8d7fe7f; git rev-parse HEAD: 920aec2aac8cbc45d62c298ced1c0341b8d7fe7f
+build (from flyDiy/): node tools/build.js   exit 0   UTC 2026-12-22T23:39:07Z -> 2026-12-22T23:39:10Z   (not committed)
+  last line: tools/flight_core.js (5229.0 KB), index.html (21225.1 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 9e2c7d45d959 (496 named inputs), 2263 ms
+command, from the worktree root, as sent:
+  mkdir -p ci/car3-a && cd flyDiy && for g in _drive_traffic_check _drive_trip_check _vehicle_check; do echo "== $g" >> ../ci/car3-a/run.log; node tools/$g.js >> ../ci/car3-a/run.log 2>&1; echo "exit $?" >> ../ci/car3-a/run.log; done
+UTC 2026-12-22T23:39:10Z -> 2026-12-22T23:41:02Z
+git status --porcelain after (the checkout; nothing committed there; the build rewrote the built files, tools/flight_core.js among them):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  ?? ci/
+Ran in parallel with ws522-cowl2 (both started together). WORKER-4 asked for it to run beside deform-w4-ppread's gates, but its message reached this session only after ppread had finished and been pushed, so nothing of ppread was running.
+nproc: 4   node -v: v22.24.0
