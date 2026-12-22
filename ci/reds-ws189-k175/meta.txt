@@ -4,3 +4,4 @@ start 2026-12-22T18:21:36Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (no helper can start: session limit), beside reds-h-pre-1 (landing); a watcher kills this job if MemAvailable < 1.2 GB
 worktree /workspace/wt-reds-k175; built there only, never committed
 cmd (repo root): OUT=ci/reds-ws189-k175 KS="1.75" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh
+end 2026-12-22T18:34:52Z; sweep exit 0; guard never fired
