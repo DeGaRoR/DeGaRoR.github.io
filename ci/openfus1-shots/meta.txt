@@ -1,0 +1,13 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus1-shots
+ref: 41bf0b32d1ba0524b16e1d79309c90d5dbf39636
+sha: 41bf0b32d1ba0524b16e1d79309c90d5dbf39636
+start: 2026-12-22T05:23:40Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: mkdir -p ci/openfus1-shots; cd flyDiy && nice -n 19 node tools/_openfus_cards.js && nice -n 19 node tools/plane_shot.js --build _openfus_cards/moth_keel8_master.json,_openfus_cards/moth_keel8_fix.json,_openfus_cards/minimax_keel8_master.json,_openfus_cards/minimax_keel8_fix.json --views s,q --out ../ci/openfus1-shots; rc=$?; cd ..; (cd ci/openfus1-shots && ls -A | grep -vxE "run.log|build.log|summary.txt|meta.txt|ids.txt|extrafiles" > extrafiles); printf "%s\n\n%s\n%s\n" "DONE openfus1-shots: exit $rc; $(grep -c "\.png$" ci/openfus1-shots/extrafiles) PNGs committed under ci/openfus1-shots/" "ref 41bf0b32d1ba0524b16e1d79309c90d5dbf39636 (claude/garage-openfus-wip), built here (uncommitted, never pushed). Your command as sent (under nice -n 19), side-run beside the box queue: plane_shot in the cloud Chromium (SwiftShader). The node output is run.log; _openfus_cards/ stays in the worktree, not committed." "Files: $(paste -sd" " ci/openfus1-shots/extrafiles)" > ci/openfus1-shots/summary.txt
+exit: 0
+end: 2026-12-22T05:27:58Z
+out: claude/ci-results-openfus1-shots (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
