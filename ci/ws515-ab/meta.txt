@@ -1,0 +1,8 @@
+job: ws515-ab (* Pilot)
+start UTC: 2026-12-22T23:31:25Z
+nproc: 4
+node: v22.24.0
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+side M: HEAD c87407f6ff1969eb37557cca899e7f322028c9f9
+  cmd: cd flyDiy && node tools/build.js ; mkdir -p ci/ws515-ab ; node tools/_p_ws515.js --csv ci/ws515-ab/m.csv > ci/ws515-ab/m.txt 2>&1  (start 23:31:43)
+probe exit 0 23:39:04
