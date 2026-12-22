@@ -115,32 +115,36 @@ verdict(R.near === 450 && R.auto === 450 && /\{ v: 'full',\s+label: 'full'/.test
 // the chunk's angular radius, the wider of the two fields) or inside the nadir disc (keepR + depth below the eye x tan(pitch down + half the
 // vertical field + margin)); the near chunks always, whole; a pitch down only keeps more; a turn or a pitch past cull.turn composes at once,
 // whatever the throttle; cull.on = false gives the old layout back
-{ const C = R.cull, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000), at = (x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); cam.updateMatrixWorld(); };
+const MODE0 = R.cull && R.cull.mode;
+for (const MODE of ['compact', 'zero']) { R.cull.mode = MODE; const C = R.cull, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000), at = (x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); cam.updateMatrixWorld(); };
   const wedge = (eyeP, yaw, pitchDown) => { const tv = Math.tan(cam.fov * Math.PI / 360), half = Math.atan(tv * Math.max(1, cam.aspect)) + C.margin, t = Math.tan(Math.max(0, Math.min(89 * Math.PI / 180, (pitchDown || 0) + Math.atan(tv) + C.margin)));
     return L.ch.filter(c => { const dx = c.x - eyeP.x, dz = c.z - eyeP.z, h = Math.hypot(dx, dz);
     if (Math.hypot(dx, c.y - eyeP.y, dz) - c.r < R.near) return false; if (h <= c.r + C.keepR + Math.max(0, eyeP.y - c.y + c.r) * t) return true; let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; return a <= half + Math.asin(Math.min(1, c.r / h)); }); };
   const farSet = cs => { const s = new Set(); for (const c of cs) for (let k = c.f0; k < c.f1; k += 3) s.add(tri(L.far, k)); return s; };
-  verdict(!!C && C.on === true && C.margin > 0 && C.turn > 0 && C.turn < C.margin, '7. ROADLOD.cull on by default (margin ' + (C ? Math.round(C.margin * 180 / Math.PI) : '?') + ' deg, a turn past ' + (C ? Math.round(C.turn * 180 / Math.PI) : '?') + ' deg composes at once: inside the margin)');
+  if (MODE === 'compact') verdict(!!C && C.on === true && MODE0 === 'compact' && C.margin > 0 && C.turn > 0 && C.turn < C.margin, '7. ROADLOD.cull on by default, compact (margin ' + (C ? Math.round(C.margin * 180 / Math.PI) : '?') + ' deg, a turn past ' + (C ? Math.round(C.turn * 180 / Math.PI) : '?') + ' deg composes at once: inside the margin)');
   R.every = 0; at(0, 30, 0, 1000, 30, 0);   // looking east (+x): the heading atan2(x, z) = +90 deg
   P.roadLodTick(eye, true, R.near, cam);
   const nearC = nearOf(eye, R.near), east = wedge(eye, Math.PI / 2), dE = drawn(), wantE = new Set([...triOf(nearC), ...farSet(east)]);
   verdict(nearC.length > 0 && east.length > 0 && east.length < L.ch.length - nearC.length && same(dE, wantE) && dE.size < at450.size && C.cut > 0,
-    '7a. on the crossing looking east: the near chunks whole (' + nearC.length + ') + the far chunks in the wedge (' + east.length + ' of ' + (L.ch.length - nearC.length) + ') - ' + dE.size + ' triangles, exactly those (450 m layout: ' + at450.size + '), ' + Math.round(C.cut) + ' far triangles cut');
+    '7a [' + MODE + ']. on the crossing looking east: the near chunks whole (' + nearC.length + ') + the far chunks in the wedge (' + east.length + ' of ' + (L.ch.length - nearC.length) + ') - ' + dE.size + ' triangles, exactly those (450 m layout: ' + at450.size + '), ' + Math.round(C.cut) + ' far triangles cut');
   const ev = R.every; R.every = 1e9; const c3 = R.composed; at(0, 30, 0, -1000, 30, 0);   // a snap to the view behind, the throttle shut
   P.roadLodTick(eye, true, R.near, cam);
   const west = wedge(eye, -Math.PI / 2), dW = drawn();
-  verdict(R.composed > c3 && same(dW, new Set([...triOf(nearC), ...farSet(west)])) && !same(dW, dE), '7b. a snap to the view behind composes AT ONCE with the throttle shut (' + (R.composed - c3) + ' compose): the west wedge (' + west.length + ' far chunks), the near ones whole');
+  verdict(R.composed > c3 && same(dW, new Set([...triOf(nearC), ...farSet(west)])) && !same(dW, dE), '7b [' + MODE + ']. a snap to the view behind composes AT ONCE with the throttle shut (' + (R.composed - c3) + ' compose): the west wedge (' + west.length + ' far chunks), the near ones whole');
   const c4 = R.composed; at(0, 30, 0, -1000, -1700, 0);   // the same heading, 60 deg down (the throttle still shut)
   P.roadLodTick(eye, true, R.near, cam);
   { const dP = drawn(), wantP = new Set([...triOf(nearC), ...farSet(wedge(eye, -Math.PI / 2, Math.PI / 3))]);
-    verdict(R.composed > c4 && same(dP, wantP) && [...dW].every(t => dP.has(t)), '7c. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: ' + dP.size + ' triangles, every one of the level view\'s ' + dW.size + ' among them'); }
+    verdict(R.composed > c4 && same(dP, wantP) && [...dW].every(t => dP.has(t)), '7c [' + MODE + ']. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: ' + dP.size + ' triangles, every one of the level view\'s ' + dW.size + ' among them'); }
   { const top = { x: 0, y: 3000, z: 0 }; at(0, 3000, 0, 0.01, 0, 0); P.roadLodTick(top, true, R.near, cam);
-    verdict(C.cut === 0 && drawn().size === L.far.length / 3 - nearOf(top, R.near).reduce((a, c) => a + (c.f1 - c.f0) / 3, 0) + triOf(nearOf(top, R.near)).size, '7f. 3 km up looking straight down: nothing cut (' + C.cut + ' far triangles cut, ' + drawn().size + ' drawn)'); }
+    verdict(C.cut === 0 && drawn().size === L.far.length / 3 - nearOf(top, R.near).reduce((a, c) => a + (c.f1 - c.f0) / 3, 0) + triOf(nearOf(top, R.near)).size, '7f [' + MODE + ']. 3 km up looking straight down: nothing cut (' + C.cut + ' far triangles cut, ' + drawn().size + ' drawn)'); }
   R.every = 0; C.on = false; P.roadLodTick(eye, true, R.near, cam);
-  verdict(same(drawn(), at450), '7d. cull.on = false: the 450 m layout again, every far chunk (' + drawn().size + ' triangles)');
+  verdict(same(drawn(), at450), '7d [' + MODE + ']. cull.on = false: the 450 m layout again, every far chunk (' + drawn().size + ' triangles)');
   C.on = true; P.roadLodTick(eye, true, R.near, null);
-  verdict(same(drawn(), at450), '7e. no camera (a node rig, the old callers): the layout as before');
+  verdict(same(drawn(), at450), '7e [' + MODE + ']. no camera (a node rig, the old callers): the layout as before');
+  if (MODE === 'zero') { at(0, 30, 0, 1000, 30, 0); R.every = 0; P.roadLodTick(eye, true, R.near, cam); const s0 = R.sent; at(0, 30, 0, 1000, 30, Math.tan(12 * Math.PI / 180) * 1000); P.roadLodTick(eye, true, R.near, cam); const dz = R.sent - s0;
+    verdict(dz > 0 && dz < L.far.length / 4, '7g [zero]. a 12 deg turn sends only the chunks that changed state: ' + dz + ' indices (the far index ' + L.far.length + ')'); }
   R.every = ev; }
+R.cull.mode = MODE0;
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
