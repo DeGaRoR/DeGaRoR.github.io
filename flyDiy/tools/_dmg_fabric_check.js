@@ -130,6 +130,8 @@ if (argv[0] === '--child') {
       o[k + '-' + nm + '-off'] = L.atTrunk(k, Object.assign({ elastic: true }, oo)).hash;
       o[k + '-' + nm + '-offTies'] = L.lastRun.sim.coverTies() ? -1 : 0;   // (damage off: no tie store at all)
       { const C = L.core(), was = C.GEN_COVER.on; C.GEN_COVER.on = false; o[k + '-' + nm + '-noTies'] = L.atTrunk(k, Object.assign({}, oo)).hash; C.GEN_COVER.on = was; }
+      // (hp-test-2, REDS 22 Dec: the same run with damage OFF and the ties disabled - section 5 on ONE core, beside the frozen table)
+      { const C = L.core(), was = C.GEN_COVER.on; C.GEN_COVER.on = false; o[k + '-' + nm + '-offNoTies'] = L.atTrunk(k, Object.assign({ elastic: true }, oo)).hash; C.GEN_COVER.on = was; }
     }
     out.h = o;
   } else if (what === 'hop') {
@@ -209,6 +211,11 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
       // with damage ON: the base's bits where no covered panel parts (no tie made); else the ties changed the run - say so
       const on = h[k + '-' + nm + '-on'], tied = h[k + '-' + nm + '-onTies'];
       yes(h[k + '-' + nm + '-noTies'] === BASE[k + '-' + nm + '-on'], k + ' ' + nm + ': damage ON with the ties disabled (GEN_COVER.on = false) - the base\'s physics, its bits (' + h[k + '-' + nm + '-noTies'] + ')');
+      // SECTION 5 ON THE SAME CORE (hp-test-2, REDS 22 Dec; A0: "make the gate compare on the same core"): FABRIC's absence
+      // is the ties disabled on THIS tree (the base's own definition, above), so the two rows below hold the section's intent
+      // whatever the flown physics is - the frozen table beside them still says nothing else moved since its pin
+      yes(h[k + '-' + nm + '-off'] === h[k + '-' + nm + '-offNoTies'], k + ' ' + nm + ': damage OFF - the ties on or disabled fly the same bits on this core (' + h[k + '-' + nm + '-off'] + ' / ' + h[k + '-' + nm + '-offNoTies'] + ')');
+      if (!tied) yes(on === h[k + '-' + nm + '-noTies'], k + ' ' + nm + ': damage ON, no covered panel parted - the ties on or disabled fly the same bits on this core (' + on + ' / ' + h[k + '-' + nm + '-noTies'] + ')');
       if (tied) console.log('    ' + k + ' ' + nm + ', damage ON: ' + tied + ' ties made - the run is its own (' + on + ', the base ' + BASE[k + '-' + nm + '-on'] + ')');
       else yes(on === BASE[k + '-' + nm + '-on'], k + ' ' + nm + ': damage ON, no covered panel parted - the base\'s bits (' + on + ')');
     } }
