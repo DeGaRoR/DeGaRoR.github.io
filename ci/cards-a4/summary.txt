@@ -1,0 +1,157 @@
+IN PROGRESS (not DONE) - partial, 6/84 jobs done
+
+PLANELISTS      NO VERDICT  (no section in the log (not run / cut))
+NEWPLANE        NO VERDICT  (no section in the log (not run / cut))
+ALTIPORT        NO VERDICT  (no section in the log (not run / cut))
+BOATLAB         NO VERDICT  (no section in the log (not run / cut))
+CANDIDATES      NO VERDICT  (no section in the log (not run / cut))
+CONTRACTS       NO VERDICT  (no section in the log (not run / cut))
+CREWSEATS       NO VERDICT  (no section in the log (not run / cut))
+DERELICT        NO VERDICT  (no section in the log (not run / cut))
+DERIVED         NO VERDICT  (no section in the log (not run / cut))
+DMGPOD          NO VERDICT  (no section in the log (not run / cut))
+ECON            NO VERDICT  (no section in the log (not run / cut))
+ENGINEDIALS     NO VERDICT  (no section in the log (not run / cut))
+ENGUNITS        NO VERDICT  (no section in the log (not run / cut))
+ENGCONFIG       NO VERDICT  (no section in the log (not run / cut))
+FINALCLEAR      NO VERDICT  (no section in the log (not run / cut))
+FLOATSCLASSIC   NO VERDICT  (no section in the log (not run / cut))
+FREIGHT         NO VERDICT  (no section in the log (not run / cut))
+INSTANT         NO VERDICT  (no section in the log (not run / cut))
+INSTANTREL      NO VERDICT  (no section in the log (not run / cut))
+JOIN            NO VERDICT  (no section in the log (not run / cut))
+LEAVES          NO VERDICT  (no section in the log (not run / cut))
+LIVERYFRAME     NO VERDICT  (no section in the log (not run / cut))
+MISSIONFEAS     NO VERDICT  (no section in the log (not run / cut))
+OPENORDER       NO VERDICT  (no section in the log (not run / cut))
+PRICE           NO VERDICT  (no section in the log (not run / cut))
+PROCURE         NO VERDICT  (no section in the log (not run / cut))
+STICKERFIT      NO VERDICT  (no section in the log (not run / cut))
+STORY           NO VERDICT  (no section in the log (not run / cut))
+TAILSKIN        NO VERDICT  (no section in the log (not run / cut))
+TECH            NO VERDICT  (no section in the log (not run / cut))
+TIPROW          NO VERDICT  (no section in the log (not run / cut))
+LIVERYSTICKERS  NO VERDICT  (no section in the log (not run / cut))
+LIVERYSET       NO VERDICT  (no section in the log (not run / cut))
+CLIP            NO VERDICT  (no section in the log (not run / cut))
+FIN             NO VERDICT  (no section in the log (not run / cut))
+GEOPARITY       NO VERDICT  (no section in the log (not run / cut))
+STOL            PASS
+DESIGNCHECK     NO VERDICT  (no section in the log (not run / cut))
+LOAD            NO VERDICT  (no section in the log (not run / cut))
+FLEX            NO VERDICT  (no section in the log (not run / cut))
+BENCH           NO VERDICT  (no section in the log (not run / cut))
+CARDS           NO VERDICT  (no section in the log (not run / cut))
+NAMES           NO VERDICT  (no section in the log (not run / cut))
+MUDCOAT         NO VERDICT  (no section in the log (not run / cut))
+MISSIONS        NO VERDICT  (no section in the log (not run / cut))
+PILOTCANFLY     NO VERDICT  (no section in the log (not run / cut))
+TAXICLEAR       NO VERDICT  (no section in the log (not run / cut))
+ARCHETYPES      NO VERDICT  (no section in the log (not run / cut))
+TAILWHEEL       NO VERDICT  (no section in the log (not run / cut))
+WS156           NO VERDICT  (no section in the log (not run / cut))
+COOL            NO VERDICT  (no section in the log (not run / cut))
+
+=== PLANELISTS: NO VERDICT
+
+=== NEWPLANE: NO VERDICT
+
+=== ALTIPORT: NO VERDICT
+
+=== BOATLAB: NO VERDICT
+
+=== CANDIDATES: NO VERDICT
+
+=== CONTRACTS: NO VERDICT
+
+=== CREWSEATS: NO VERDICT
+
+=== DERELICT: NO VERDICT
+
+=== DERIVED: NO VERDICT
+
+=== DMGPOD: NO VERDICT
+
+=== ECON: NO VERDICT
+
+=== ENGINEDIALS: NO VERDICT
+
+=== ENGUNITS: NO VERDICT
+
+=== ENGCONFIG: NO VERDICT
+
+=== FINALCLEAR: NO VERDICT
+
+=== FLOATSCLASSIC: NO VERDICT
+
+=== FREIGHT: NO VERDICT
+
+=== INSTANT: NO VERDICT
+
+=== INSTANTREL: NO VERDICT
+
+=== JOIN: NO VERDICT
+
+=== LEAVES: NO VERDICT
+
+=== LIVERYFRAME: NO VERDICT
+
+=== MISSIONFEAS: NO VERDICT
+
+=== OPENORDER: NO VERDICT
+
+=== PRICE: NO VERDICT
+
+=== PROCURE: NO VERDICT
+
+=== STICKERFIT: NO VERDICT
+
+=== STORY: NO VERDICT
+
+=== TAILSKIN: NO VERDICT
+
+=== TECH: NO VERDICT
+
+=== TIPROW: NO VERDICT
+
+=== LIVERYSTICKERS: NO VERDICT
+
+=== LIVERYSET: NO VERDICT
+
+=== CLIP: NO VERDICT
+
+=== FIN: NO VERDICT
+
+=== GEOPARITY: NO VERDICT
+
+=== STOL: PASS
+GATE STOL: PASS
+
+=== DESIGNCHECK: NO VERDICT
+
+=== LOAD: NO VERDICT
+
+=== FLEX: NO VERDICT
+
+=== BENCH: NO VERDICT
+
+=== CARDS: NO VERDICT
+
+=== NAMES: NO VERDICT
+
+=== MUDCOAT: NO VERDICT
+
+=== MISSIONS: NO VERDICT
+
+=== PILOTCANFLY: NO VERDICT
+
+=== TAXICLEAR: NO VERDICT
+
+=== ARCHETYPES: NO VERDICT
+
+=== TAILWHEEL: NO VERDICT
+
+=== WS156: NO VERDICT
+
+=== COOL: NO VERDICT
+
