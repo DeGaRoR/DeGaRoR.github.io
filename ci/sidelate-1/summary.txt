@@ -1,19 +1,22 @@
 sidelate-1 (WORKER-8): branch world/road-side ac0ea8277 vs master 8dec759d6, both built, --jobs=2. Verdicts from each gate's own GATE line; red rows (lines with FAIL) compared word for word.
 
-PAVEMENT         branch PASS | master PENDING
+PAVEMENT         branch PASS | master PASS
 PATCHWORKER      branch RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt) | master RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt)
 PATCHBOUNDS      branch PASS | master PASS
-CONTACT          branch FAIL | master PENDING
-   red ONLY ON THE BRANCH:
+CONTACT          branch FAIL | master FAIL
+   red on BOTH:
       FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
       FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
       FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
       FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+   red ONLY ON MASTER:
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
    branch: GATE CONTACT: FAIL
-TERRAINMATCH     branch FAIL | master PENDING
-   red ONLY ON THE BRANCH:
+   master: GATE CONTACT: FAIL
+TERRAINMATCH     branch FAIL | master FAIL
+   red on BOTH:
       FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
       FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
       FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
@@ -30,19 +33,22 @@ TERRAINMATCH     branch FAIL | master PENDING
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
    branch: GATE TERRAINMATCH: FAIL
-PREMRASTER       branch FAIL | master PENDING
-   red ONLY ON THE BRANCH:
+   master: GATE TERRAINMATCH: FAIL
+PREMRASTER       branch FAIL | master FAIL
+   red on BOTH:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
    branch: GATE PREMRASTER: FAIL
-PREMCOOK         branch FAIL | master PENDING
-   red ONLY ON THE BRANCH:
+   master: GATE PREMRASTER: FAIL
+PREMCOOK         branch FAIL | master FAIL
+   red on BOTH:
       FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
    branch: GATE PREMCOOK: FAIL
-STRIPINC         branch PASS | master PENDING
+   master: GATE PREMCOOK: FAIL
+STRIPINC         branch PASS | master PASS
 WORLDRENDER      branch PASS | master PASS
 PROGRAMS         branch PASS | master PASS
-FRAMECOST        branch FAIL | master PENDING
-   red ONLY ON THE BRANCH:
+FRAMECOST        branch FAIL | master FAIL
+   red on BOTH:
       FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
       FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
       FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
@@ -59,8 +65,9 @@ FRAMECOST        branch FAIL | master PENDING
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
    branch: GATE FRAMECOST: FAIL (15)
-COMMITHYGIENE    branch PASS | master PENDING
-BUILT            branch PASS | master PENDING
+   master: GATE FRAMECOST: FAIL (15)
+COMMITHYGIENE    branch PASS | master PASS
+BUILT            branch PASS | master PASS
 
 SKIPPED-BROWSER: none   SKIPPED-TIMING: none (FRAMECOST counts work on a virtual clock - not a timing gate). A gate's own SKIP shows as SKIP.
-totals: branch 7 PASS, 1 RE-RUN, 5 FAIL | master 9 PENDING, 1 RE-RUN, 3 PASS; RUNNING
+totals: branch 7 PASS, 1 RE-RUN, 5 FAIL | master 7 PASS, 1 RE-RUN, 5 FAIL; RUNNING
