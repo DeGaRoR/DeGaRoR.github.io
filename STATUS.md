@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T12:01:59Z (UTC)
+- updated: 2026-12-22T12:34:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-hp3t2-tc3 (from * A0 REDS; TREECRASH default + K=1) AND sidecap-1 (from * World; world/road-side f8e7df6dc)
-- last progress: 2026-12-22T12:01:59Z sidelate-1 DONE; sidecap-1 started
-- queue: empty
+- running job: reds-hp3t2-tc3 (from * A0 REDS; TREECRASH K=1 running)
+- last progress: 2026-12-22T12:34:26Z sidecap-1 DONE
+- queue: 1. reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03 = master 8dec759d6 + reds-43, build + 8 gates --jobs=2; after reds-hp3t2-tc3)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -17,6 +17,7 @@
 - reds-eng-bake-5 (from * A0 REDS, ref 8e54dd7bab7e, HEAD==ref YES): no gates (bake job); 111/111 SHAs: 111 OK, 68 built, 43 asis, 0 worktree failures; DONE. out: claude/ci-results-reds-eng-bake-5 @ 67c47adb3ee2
 - deform-cert-a (from * Deform; c5fa383ed built, run_gates_long 10800 s): 41 PASS, 15 FAIL, 0 NO VERDICT (rows; GLIDE 4 shards, DMGUPLOAD 3 shards), SKIPPED-TIMING BENCHTIME, SKIPPED-BROWSER DMGGLASS. FAIL: ARCHETYPES DMGCLUSTERS DMGGEAR DMGSCAR ENGTORQUE HITBOX JOINPARITY LINEUP MISSIONFEAS OBSTACLE POD RADIALDIV SKIS STOL (HITBOX's red row is a wall-clock comparison, run beside a bake - see summary NOTE). Line g2 cut once by a worker restart and re-run whole. out: claude/ci-results-deform-cert-a @ be8b2f6cbc12
 - sidelate-1 (from * World, WS-369; world/road-side ac0ea8277 vs master 8dec759d6, built, --jobs=2, sides in turn): branch 8 PASS 5 FAIL | master 8 PASS 5 FAIL; NO row red on the branch only; CONTACT 'Jolene road side' red on master only (cured); CONTACT (6 rows), TERRAINMATCH, PREMRASTER, PREMCOOK, FRAMECOST red on both; PATCHWORKER from solo re-runs (OOM at --jobs=2), PASS both. out: claude/ci-results-sidelate-1 @ 9f5713e844e3
+- sidecap-1 (from * World, WS-369; world/road-side f8e7df6dc, built; vs sidelate-1): 3 FAIL, 5 PASS. CONTACT 'Jolene road side' stays CURED. NEW red only here: PAVEMENT 'beside an 8 m drop no vertex climbs more than SIDE.cap 0.5 m (584 raised, the most 1000 mm)'; lift.js log max lift 1.000 m (many roads). CONTACT (6 rows), TERRAINMATCH unchanged (red on master too); PATCHWORKER alone PASS. out: claude/ci-results-sidecap-1 @ 619cba79e333
 
 ## Declined
 (none)
