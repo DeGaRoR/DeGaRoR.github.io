@@ -20,3 +20,4 @@ B2_END exit=1 2026-12-22T06:45:41Z
 B3_START 2026-12-22T06:45:41Z
 B3_END exit=0 2026-12-22T06:50:19Z
 push note: the repo's git hook blocks an orphan branch (no merge-base with master); pushed with its '# hygiene-override' comment since the job requires an orphan results branch.
+B4 cancel: WORKER-9 cancelled B4 (queued 06:24Z, delivered 06:56Z after B4 ran 06:50-06:52Z and was pushed at a2c25e87f); B4 files removed at the tip.

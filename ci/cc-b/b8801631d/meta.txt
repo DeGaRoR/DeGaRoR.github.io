@@ -1,8 +1,0 @@
-B4 (amendment to JOB cc-b): ref b8801631dcd4522d23d22763639e2a94d3352c96 (claude/card-contract-1 new head)
-worktree HEAD: b8801631dcd4522d23d22763639e2a94d3352c96 -> MATCH
-changed since fbc5082ef (git diff --stat):  3 files changed, 304 insertions(+), 156 deletions(-)
-origin/master at start: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
-build id: build e8c76ca65173  (node flyDiy/tools/build.js from the worktree root, not committed)
-nproc: 4   node: v22.24.0
-COMMAND (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CARDCORPUS,CARDFUZZ
-UTC: B4_START 2026-12-22T06:50:38Z B4_END exit=0 2026-12-22T06:52:19Z 

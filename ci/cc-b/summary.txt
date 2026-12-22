@@ -72,5 +72,4 @@ FAIL no tool flies a validated build raw: _cardfuture_check.js, _cardfuzz_check.
 ==== totals ====
 FAIL: 6, PASS: 28, SKIPPED-BROWSER: 2  (of 36 rows)
 
-RE-RUN on b8801631d: CARDCORPUS PASS, CARDFUZZ PASS
-FAIL rows: (none)
+B4 (re-run on b8801631d) was CANCELLED by WORKER-9 (message queued 06:24Z, delivered here 06:56Z, after B4 had run and been pushed at a2c25e87f); its files and summary section are removed from this branch tip.
