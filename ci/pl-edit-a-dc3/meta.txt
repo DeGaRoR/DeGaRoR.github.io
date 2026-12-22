@@ -1,0 +1,7 @@
+job: pl-edit-a-dc3 (* Perf Lead, FORK-EDIT)
+ref: 8ae2cdc9c6fda4e2a5ea5aea0144ceee7e824697 (claude/perf-editlocal-1 tip)
+HEAD: 8ae2cdc9c6fda4e2a5ea5aea0144ceee7e824697 (checked)
+commands: cd flyDiy && node tools/build.js (not committed) && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --all
+run alone on WORKER-4 (heavy lock, light lane closed): nproc 4, 15 GiB, no swap; node v22.23.5
+start: 2026-12-22T17:17:36Z
+build exit 0 (2026-12-22T17:17:39Z)
