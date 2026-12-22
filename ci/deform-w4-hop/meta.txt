@@ -1,0 +1,16 @@
+job: deform-w4-hop   out branch: claude/ci-results-deform-w4-hop   (a follow-up WORKER-4 relayed from * Deform, run after deform-w4-clusters was pushed)
+card: claude/deform-noseleg-wip 38fdd3d5a2420378c5a493cf9ae62097f8c94dbd  git rev-parse HEAD (worktree): 38fdd3d5a2420378c5a493cf9ae62097f8c94dbd
+master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302  git rev-parse HEAD (worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+worktrees: the deform-w4-nose ones (git worktree add --detach), already built with node tools/build.js (exit 0 on both, see deform-w4-nose's
+  meta); nothing committed in them. Both hold an uncommitted flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json written by job 1's scar check.
+command (from each worktree's flyDiy/, the two side by side): node probe/hop_probe.js metal > hop_<side>.full.log 2>&1   -> exit 0 on both
+UTC: start 2026-12-22T17:38:12Z, end 2026-12-22T17:38:51Z
+how the probe works: it calls DMGSCAR's own lib (tools/_dmg_scar_lib.js runCase, CASES[3]) and the page's own hop and view code
+  (src/viewer/sim_host.js simDmgHop / simDmgHop0, src/viewer/sim_view.js simViewDmgState / simViewDmgApply) exactly as
+  _dmg_scar_check.js section "4 + 5" does (the gate script itself is not required); the LV fields and the 4L line are computed by
+  the check's own expressions. Everything else is read from the solver after each frame: sim.damageScar() (R.ev, R.segs, R.strikes,
+  R.live, R.seals, R.out.v, R.overSealed, R.hits) and sim.damage() (crashed, at, over, reason, brokeUp, broken). The seal's reason is
+  read as 34_scar.js decides it: R.overSealed turning true on the seal frame = the D.over seal; else t - E.tLast > SCAR.quiet.
+  The pitch = atan2(mean y of refs.noseFrame - mean y of refs.tailMid, their horizontal distance), nose up +; the nose wheel = refs.tw
+  (node 116 TW), h = y - 300 (the case's ground) - its radius.
+nproc: 4   node -v: v22.24.0

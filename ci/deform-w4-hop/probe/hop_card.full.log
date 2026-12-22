@@ -1,0 +1,223 @@
+build metal, case "30 m/s into a trunk, 2.5 m out" (S.CASES[3], elev 300); nose wheel refs.tw = 116 TW; SCAR.quiet 1 s, eQuiet 2, eArm 250
+t 0.083 [f5] STATE nose wheel TW h 3.997 m, vy -0.65 m/s; pitch -4.07 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.167 [f10] STATE nose wheel TW h 3.916 m, vy -1.27 m/s; pitch -3.98 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.250 [f15] STATE nose wheel TW h 3.786 m, vy -1.83 m/s; pitch -3.90 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.333 [f20] STATE nose wheel TW h 3.613 m, vy -2.34 m/s; pitch -3.91 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.417 [f25] STATE nose wheel TW h 3.399 m, vy -2.80 m/s; pitch -4.03 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.500 [f30] STATE nose wheel TW h 3.146 m, vy -3.24 m/s; pitch -4.28 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.583 [f35] STATE nose wheel TW h 2.859 m, vy -3.66 m/s; pitch -4.70 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.667 [f40] STATE nose wheel TW h 2.537 m, vy -4.06 m/s; pitch -5.26 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.750 [f45] STATE nose wheel TW h 2.182 m, vy -4.46 m/s; pitch -5.98 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.833 [f50] STATE nose wheel TW h 1.795 m, vy -4.85 m/s; pitch -6.81 deg; crashed false; breaks 0; event closed; R.hits 0
+t 0.917 [f55] STATE nose wheel TW h 1.374 m, vy -5.24 m/s; pitch -7.75 deg; crashed false; breaks 0; event closed; R.hits 0
+t 1.000 [f60] STATE nose wheel TW h 0.921 m, vy -5.64 m/s; pitch -8.77 deg; crashed false; breaks 0; event closed; R.hits 0
+t 1.083 [f65] STATE nose wheel TW h 0.434 m, vy -6.06 m/s; pitch -9.85 deg; crashed false; breaks 0; event closed; R.hits 0
+t 1.167 [f70] STATE nose wheel TW h -0.043 m, vy -4.00 m/s; pitch -10.79 deg; crashed false; breaks 0; event closed; R.hits 0
+t 1.200 [f72] DMG.crashed (DMG.at 1.200): a gear member broke
+t 1.200 [f72] breaks 0 -> 6: 491 gear TW-MNTBL; 489 gear TW-S0BL; 490 gear TW-S0BR; 492 gear TW-MNTBR; 493 gear TW-S1BL; 494 gear TW-S1BR
+t 1.250 [f75] STATE nose wheel TW h 0.005 m, vy 2.67 m/s; pitch -8.05 deg; crashed true; breaks 6; event closed; R.hits 0
+t 1.267 [f76] FIRST LIVE STROKE on the page (hop ls): kind 2 (prop slot), (-38.41, 0.66) -> (-38.41, -0.65), w 0.24, ground class 0; 1 stroke(s) this frame
+t 1.267 [f76] SCAR EVENT OPENS (E.t0 1.267, E.tLast 1.267, E.E 0.0 J, armed true)
+t 1.267 [f76] event ARMED (breaks 6, crashed true, E.E 0.0 J)
+t 1.267 [f76]   PROP STRIKE slot: engine 0 at (-38.41, 0.00), bite 0.264 m, chord 1.32 m (scarStrike: opens / arms the event, publishes its stroke at once)
+t 1.283 [f77] breaks 6 -> 15: 486 gear AXLER-S1BL; 483 gear AXLEL-S1BR; 484 gear AXLER-S1BR; 485 gear AXLER-S2BR; 488 gear AXLER-S1TR; 480 gear AXLEL-AXLER; 481 gear AXLEL-S1BL; 482 gear AXLEL-S2BL; 487 gear AXLEL-S1TL
+t 1.333 [f80] FIRST CONTACT recorded (R.hits 0 -> 101)
+t 1.333 [f80] breaks 15 -> 21: 222 wing WR-WR; 224 wing WF-WR; 225 wing WR-WF; 239 wing SFTL-WR; 238 wing SFTL-WF; 211 wing WF-S1TR
+t 1.333 [f80]   contact opens: S0BR (slot 1) track t0 1.333, Wf 857.0 J, imp 88.5 J, v 12.42 m/s, at (-39.68, 0.50)
+t 1.333 [f80]   contact opens: S0BL (slot 0) track t0 1.333, Wf 516.1 J, imp 49.0 J, v 8.68 m/s, at (-39.73, -0.50)
+t 1.333 [f80] STATE nose wheel TW h 0.184 m, vy 1.66 m/s; pitch -9.14 deg; crashed true; breaks 21; event open; R.hits 101
+t 1.350 [f81] breaks 21 -> 28: 271 wing SFTL-WB; 236 wing SFTL-WF; 237 wing SFTL-WR; 272 wing SFTL-WB; 244 wing WR-WB; 223 wing WF-WR; 219 wing WF-WR
+t 1.350 [f81]   contact feeds: S0BR +Wf 3334.6 J, +imp 348.4 J (totals 4191.6 / 436.9)
+t 1.350 [f81]   contact feeds: S0BL +Wf 3121.4 J, +imp 345.2 J (totals 3637.5 / 394.3)
+t 1.350 [f81]   contact opens: SFTR (slot 39) track t0 1.350, Wf 1019.0 J, imp 114.8 J, v 19.42 m/s, at (-39.35, 0.52)
+t 1.350 [f81]   contact opens: SFTL (slot 56) track t0 1.350, Wf 560.9 J, imp 44.6 J, v 16.86 m/s, at (-39.39, -0.54)
+t 1.367 [f82] breaks 28 -> 32: 150 wing WR-WR; 220 wing WR-WF; 230 wing WR-WF; 229 wing WF-WR
+t 1.367 [f82]   contact feeds: S0BR +Wf 4285.7 J, +imp 308.7 J (totals 8477.4 / 745.6)
+t 1.367 [f82]   contact feeds: S0BL +Wf 4388.5 J, +imp 398.1 J (totals 8026.0 / 792.3)
+t 1.367 [f82]   contact feeds: SFTR +Wf 1679.6 J, +imp 86.3 J (totals 2698.6 / 201.2)
+t 1.367 [f82]   contact feeds: SFTL +Wf 1712.1 J, +imp 152.9 J (totals 2273.0 / 197.5)
+t 1.367 [f82]   contact opens: S1BR (slot 5) track t0 1.367, Wf 9867.5 J, imp 410.3 J, v 23.79 m/s, at (-39.33, 0.55)
+t 1.367 [f82]   contact opens: S1BL (slot 4) track t0 1.367, Wf 10392.0 J, imp 489.8 J, v 22.73 m/s, at (-39.32, -0.55)
+t 1.383 [f83] FIRST SEAL on the page (hop sc: 10 prims)
+t 1.383 [f83] DMG.over set (DMG.at 1.200, t - DMG.at 0.183); brokeUp {"t":1.374320987654165,"node":28,"tag":"TPB"}; reason: broke up: the fuselage parted (TPB off the core)
+t 1.383 [f83] breaks 32 -> 44: 62 fus S2BL-S3BL; 63 fus S2BR-S3BR; 64 fus S2TL-S3TL; 65 fus S2TR-S3TR; 66 fus S2TL-S3BL; 67 fus S2TR-S3BR; 68 fus S2TL-S3TR; 69 fus S2TR-S3TL; 70 fus S2BL-S3BR; 71 fus S2BR-S3BL; 241 wing WR-WB; 256 wing WB-WB
+t 1.383 [f83] SEAL: R.seals 0 -> 1, R.out.v 0 -> 1, event open since 1.267 (last work 1.367, E 44571.2 J, armed true) -> closed; reason: DMG.over (the wreck: D.over && !R.overSealed); DMG.over true (since 1.383); live n 13 cut 13
+t 1.383 [f83]   contact feeds: S0BL +Wf 4480.5 J, +imp 148.0 J (totals 12506.4 / 940.3)
+t 1.383 [f83]   contact feeds: S0BR +Wf 4849.5 J, +imp 215.2 J (totals 13326.9 / 960.7)
+t 1.383 [f83]   contact feeds: SFTR +Wf 1819.6 J, +imp 32.8 J (totals 4518.1 / 234.0)
+t 1.383 [f83]   contact feeds: SFTL +Wf 1503.9 J, +imp 18.6 J (totals 3776.9 / 216.1)
+t 1.383 [f83]   contact feeds: S1BL +Wf 6754.3 J, +imp 17.6 J (totals 17146.3 / 507.5)
+t 1.383 [f83]   contact feeds: S1BR +Wf 7044.8 J, +imp 32.5 J (totals 16912.3 / 442.8)
+t 1.400 [f84] breaks 44 -> 45: 258 wing WB-WB
+t 1.400 [f84] SCAR EVENT OPENS (E.t0 1.400, E.tLast 1.400, E.E 12534.2 J, armed true)
+t 1.400 [f84] event ARMED (breaks 45, crashed true, E.E 12534.2 J)
+t 1.400 [f84]   contact feeds: S0BL +Wf 3863.4 J, +imp 3.9 J (totals 16369.8 / 944.1)
+t 1.400 [f84]   contact feeds: S0BR +Wf 4338.0 J, +imp 19.3 J (totals 17664.9 / 980.0)
+t 1.400 [f84]   contact feeds: SFTR +Wf 1641.6 J, +imp 10.3 J (totals 6159.7 / 244.3)
+t 1.400 [f84]   contact feeds: SFTL +Wf 1131.2 J, +imp 0.0 J (totals 4908.1 / 216.1)
+t 1.400 [f84]   contact feeds: S1BL +Wf 224.5 J, +imp 0.0 J (totals 17370.8 / 507.5)
+t 1.400 [f84]   contact feeds: S1BR +Wf 1302.2 J, +imp 0.0 J (totals 18214.5 / 442.8)
+t 1.417 [f85]   contact feeds: S0BL +Wf 3334.1 J, +imp 0.0 J (totals 19703.9 / 944.1)
+t 1.417 [f85]   contact feeds: S0BR +Wf 4290.8 J, +imp 18.7 J (totals 21955.6 / 998.7)
+t 1.417 [f85]   contact feeds: SFTR +Wf 1294.3 J, +imp 0.0 J (totals 7454.0 / 244.3)
+t 1.417 [f85]   contact feeds: SFTL +Wf 597.9 J, +imp 0.0 J (totals 5506.0 / 216.1)
+t 1.417 [f85]   contact feeds: S1BR +Wf 47.3 J, +imp 0.0 J (totals 18261.8 / 442.8)
+t 1.417 [f85] STATE nose wheel TW h 0.284 m, vy 0.76 m/s; pitch -7.22 deg; crashed true; breaks 45; event open; R.hits 3397
+t 1.433 [f86]   contact feeds: S0BL +Wf 2684.3 J, +imp 0.0 J (totals 22388.2 / 944.1)
+t 1.433 [f86]   contact feeds: S0BR +Wf 4175.4 J, +imp 7.2 J (totals 26131.0 / 1005.9)
+t 1.433 [f86]   contact feeds: SFTR +Wf 750.0 J, +imp 0.0 J (totals 8204.0 / 244.3)
+t 1.450 [f87]   contact feeds: S0BL +Wf 1575.4 J, +imp 0.0 J (totals 23963.5 / 944.1)
+t 1.450 [f87]   contact feeds: S0BR +Wf 3371.2 J, +imp 0.0 J (totals 29502.2 / 1005.9)
+t 1.450 [f87]   contact feeds: SFTR +Wf 157.2 J, +imp 0.0 J (totals 8361.1 / 244.3)
+t 1.467 [f88]   contact feeds: S0BL +Wf 651.1 J, +imp 0.0 J (totals 24614.6 / 944.1)
+t 1.467 [f88]   contact feeds: S0BR +Wf 2763.7 J, +imp 0.0 J (totals 32265.9 / 1005.9)
+t 1.483 [f89]   contact feeds: S0BL +Wf 46.0 J, +imp 0.0 J (totals 24660.6 / 944.1)
+t 1.483 [f89]   contact feeds: S0BR +Wf 2266.4 J, +imp 0.0 J (totals 34532.3 / 1005.9)
+t 1.500 [f90]   contact feeds: S0BR +Wf 1835.4 J, +imp 0.0 J (totals 36367.7 / 1005.9)
+t 1.500 [f90] STATE nose wheel TW h 0.314 m, vy -0.03 m/s; pitch -4.76 deg; crashed true; breaks 45; event open; R.hits 4785
+t 1.517 [f91]   contact feeds: S0BR +Wf 1359.2 J, +imp 0.0 J (totals 37726.9 / 1005.9)
+t 1.533 [f92]   contact feeds: S0BR +Wf 1126.8 J, +imp 0.0 J (totals 38853.7 / 1005.9)
+t 1.550 [f93]   contact feeds: S0BR +Wf 1127.4 J, +imp 0.0 J (totals 39981.1 / 1005.9)
+t 1.567 [f94]   contact feeds: S0BR +Wf 966.0 J, +imp 0.0 J (totals 40947.1 / 1005.9)
+t 1.583 [f95]   contact feeds: S0BR +Wf 899.0 J, +imp 0.0 J (totals 41846.1 / 1005.9)
+t 1.583 [f95] STATE nose wheel TW h 0.280 m, vy -0.81 m/s; pitch -3.00 deg; crashed true; breaks 45; event open; R.hits 5460
+t 1.600 [f96]   contact feeds: S0BR +Wf 857.9 J, +imp 0.0 J (totals 42704.1 / 1005.9)
+t 1.600 [f96]   contact opens: WB (slot 66) track t0 1.600, Wf 534.0 J, imp 121.7 J, v 12.94 m/s, at (-43.50, -1.70)
+t 1.617 [f97]   contact feeds: S0BR +Wf 936.2 J, +imp 0.0 J (totals 43640.3 / 1005.9)
+t 1.617 [f97]   contact feeds: WB +Wf 18.9 J, +imp 0.0 J (totals 552.9 / 121.7)
+t 1.633 [f98]   contact feeds: S0BR +Wf 1097.4 J, +imp 0.0 J (totals 44737.6 / 1005.9)
+t 1.633 [f98]   contact feeds: WB +Wf 102.4 J, +imp 1.0 J (totals 655.2 / 122.7)
+t 1.650 [f99] breaks 45 -> 46: 261 wing WR-WB
+t 1.650 [f99]   contact feeds: S0BR +Wf 1380.7 J, +imp 0.0 J (totals 46118.3 / 1005.9)
+t 1.650 [f99]   contact feeds: WB +Wf 117.4 J, +imp 0.3 J (totals 772.7 / 123.0)
+t 1.667 [f100]   contact feeds: S0BR +Wf 1694.8 J, +imp 0.0 J (totals 47813.1 / 1005.9)
+t 1.667 [f100]   contact feeds: WB +Wf 49.8 J, +imp 0.0 J (totals 822.5 / 123.1)
+t 1.667 [f100]   contact opens: WR (slot 62) track t0 1.667, Wf 621.6 J, imp 1533.6 J, v 2.04 m/s, at (-45.26, -1.31)
+t 1.667 [f100]   contact opens: S3BL (slot 12) track t0 1.667, Wf 26.6 J, imp 2.9 J, v 0.41 m/s, at (-46.44, -0.13)
+t 1.667 [f100] STATE nose wheel TW h 0.179 m, vy -1.61 m/s; pitch -2.00 deg; crashed true; breaks 46; event open; R.hits 6723
+t 1.683 [f101]   contact feeds: S0BR +Wf 1976.1 J, +imp 0.0 J (totals 49789.2 / 1005.9)
+t 1.683 [f101]   contact feeds: WB +Wf 113.4 J, +imp 0.9 J (totals 935.8 / 123.9)
+t 1.683 [f101]   contact feeds: WR +Wf 1.3 J, +imp 0.0 J (totals 622.9 / 1533.6)
+t 1.683 [f101]   contact feeds: S3BL +Wf 145.0 J, +imp 8.8 J (totals 171.6 / 11.7)
+t 1.700 [f102]   contact feeds: S0BR +Wf 2311.2 J, +imp 0.0 J (totals 52100.5 / 1005.9)
+t 1.700 [f102]   contact feeds: WB +Wf 101.8 J, +imp 0.1 J (totals 1037.6 / 124.0)
+t 1.717 [f103]   contact feeds: S0BR +Wf 2753.6 J, +imp 0.0 J (totals 54854.1 / 1005.9)
+t 1.717 [f103]   contact feeds: WB +Wf 142.8 J, +imp 0.8 J (totals 1180.4 / 124.8)
+t 1.717 [f103]   contact opens: WB (slot 52) track t0 1.717, Wf 667.3 J, imp 184.3 J, v 9.86 m/s, at (-51.33, 4.14)
+t 1.717 [f103]   contact opens: WF (slot 43) track t0 1.717, Wf 137.6 J, imp 32.9 J, v 1.35 m/s, at (-51.52, 4.12)
+t 1.733 [f104]   contact feeds: S0BR +Wf 3157.7 J, +imp 0.0 J (totals 58011.8 / 1005.9)
+t 1.733 [f104]   contact feeds: WB +Wf 47.9 J, +imp 0.1 J (totals 1228.3 / 124.9)
+t 1.733 [f104]   contact feeds: WB +Wf 2135.9 J, +imp 129.5 J (totals 2803.1 / 313.8)
+t 1.733 [f104]   contact feeds: WF +Wf 1247.6 J, +imp 101.2 J (totals 1385.2 / 134.1)
+t 1.750 [f105]   contact feeds: S0BR +Wf 3356.1 J, +imp 0.0 J (totals 61367.9 / 1005.9)
+t 1.750 [f105]   contact feeds: WB +Wf 119.5 J, +imp 0.9 J (totals 1347.8 / 125.8)
+t 1.750 [f105]   contact feeds: WB +Wf 1645.0 J, +imp 0.0 J (totals 4448.1 / 313.8)
+t 1.750 [f105]   contact feeds: WF +Wf 538.4 J, +imp 0.0 J (totals 1923.6 / 134.1)
+t 1.750 [f105] STATE nose wheel TW h 0.013 m, vy -0.45 m/s; pitch -0.91 deg; crashed true; breaks 46; event open; R.hits 8717
+t 1.767 [f106] breaks 46 -> 47: 153 wing WR-WF
+t 1.767 [f106]   contact feeds: S0BR +Wf 3545.6 J, +imp 0.0 J (totals 64913.5 / 1005.9)
+t 1.767 [f106]   contact feeds: WB +Wf 2.4 J, +imp 0.0 J (totals 1350.2 / 125.8)
+t 1.767 [f106]   contact feeds: WB +Wf 1482.8 J, +imp 8.8 J (totals 5930.9 / 322.6)
+t 1.767 [f106]   contact feeds: WF +Wf 601.1 J, +imp 4.1 J (totals 2524.7 / 138.2)
+t 1.783 [f107]   contact feeds: S0BR +Wf 3598.8 J, +imp 0.0 J (totals 68512.3 / 1005.9)
+t 1.783 [f107]   contact feeds: WB +Wf 1245.0 J, +imp 0.8 J (totals 7175.8 / 323.4)
+t 1.783 [f107]   contact feeds: WF +Wf 553.1 J, +imp 2.7 J (totals 3077.8 / 141.0)
+t 1.800 [f108]   contact feeds: S0BR +Wf 3621.3 J, +imp 0.0 J (totals 72133.6 / 1005.9)
+t 1.800 [f108]   contact feeds: WB +Wf 749.8 J, +imp 0.0 J (totals 7925.7 / 323.4)
+t 1.800 [f108]   contact feeds: WF +Wf 193.8 J, +imp 0.0 J (totals 3271.6 / 141.0)
+t 1.817 [f109]   contact feeds: S0BR +Wf 3519.3 J, +imp 0.0 J (totals 75652.9 / 1005.9)
+t 1.817 [f109]   contact feeds: WB +Wf 117.7 J, +imp 0.0 J (totals 8043.4 / 323.4)
+t 1.833 [f110]   contact feeds: S0BR +Wf 3512.1 J, +imp 0.0 J (totals 79164.9 / 1005.9)
+t 1.833 [f110]   contact opens: SFTR (slot 39) track t0 1.833, Wf 6.5 J, imp 0.1 J, v 2.81 m/s, at (-50.93, -0.23)
+t 1.833 [f110] STATE nose wheel TW h 0.015 m, vy 0.01 m/s; pitch -0.32 deg; crashed true; breaks 47; event open; R.hits 10294
+t 1.850 [f111]   contact feeds: S0BR +Wf 3341.3 J, +imp 0.0 J (totals 82506.2 / 1005.9)
+t 1.850 [f111]   contact feeds: SFTR +Wf 108.6 J, +imp 1.7 J (totals 115.1 / 1.7)
+t 1.867 [f112]   contact feeds: S0BR +Wf 3170.9 J, +imp 0.0 J (totals 85677.1 / 1005.9)
+t 1.867 [f112]   contact feeds: SFTR +Wf 273.5 J, +imp 6.0 J (totals 388.6 / 7.7)
+t 1.883 [f113]   contact feeds: S0BR +Wf 2956.4 J, +imp 0.0 J (totals 88633.5 / 1005.9)
+t 1.883 [f113]   contact feeds: SFTR +Wf 332.8 J, +imp 4.0 J (totals 721.4 / 11.8)
+t 1.900 [f114]   contact feeds: S0BR +Wf 2663.0 J, +imp 0.0 J (totals 91296.5 / 1005.9)
+t 1.900 [f114]   contact feeds: SFTR +Wf 411.3 J, +imp 5.9 J (totals 1132.8 / 17.7)
+t 1.917 [f115]   contact feeds: S0BR +Wf 2334.9 J, +imp 0.0 J (totals 93631.4 / 1005.9)
+t 1.917 [f115]   contact feeds: SFTR +Wf 426.4 J, +imp 1.9 J (totals 1559.2 / 19.6)
+t 1.917 [f115] STATE nose wheel TW h 0.015 m, vy 0.00 m/s; pitch -0.35 deg; crashed true; breaks 47; event open; R.hits 11644
+t 1.933 [f116]   contact feeds: S0BR +Wf 1944.2 J, +imp 0.0 J (totals 95575.6 / 1005.9)
+t 1.933 [f116]   contact feeds: SFTR +Wf 359.6 J, +imp 0.0 J (totals 1918.8 / 19.6)
+t 1.950 [f117]   contact feeds: S0BR +Wf 1549.2 J, +imp 0.0 J (totals 97124.8 / 1005.9)
+t 1.950 [f117]   contact feeds: WB +Wf 52.4 J, +imp 0.0 J (totals 1402.6 / 125.8)
+t 1.950 [f117]   contact feeds: SFTR +Wf 268.9 J, +imp 0.0 J (totals 2187.6 / 19.6)
+t 1.967 [f118]   contact feeds: S0BR +Wf 1166.7 J, +imp 0.0 J (totals 98291.5 / 1005.9)
+t 1.967 [f118]   contact feeds: WB +Wf 46.1 J, +imp 0.0 J (totals 1448.7 / 125.8)
+t 1.967 [f118]   contact feeds: SFTR +Wf 111.3 J, +imp 0.0 J (totals 2299.0 / 19.6)
+t 1.983 [f119] breaks 47 -> 48: 166 wing SFTR-WF
+t 1.983 [f119]   contact feeds: S0BR +Wf 776.1 J, +imp 0.0 J (totals 99067.6 / 1005.9)
+t 1.983 [f119]   contact feeds: SFTR +Wf 108.3 J, +imp 0.4 J (totals 2407.2 / 20.0)
+t 2.000 [f120]   contact feeds: S0BR +Wf 414.0 J, +imp 0.0 J (totals 99481.6 / 1005.9)
+t 2.000 [f120]   contact feeds: WB +Wf 9.2 J, +imp 0.0 J (totals 1457.9 / 125.8)
+t 2.000 [f120]   contact feeds: SFTR +Wf 71.6 J, +imp 0.0 J (totals 2478.9 / 20.0)
+t 2.000 [f120]   contact opens: WF (slot 40) track t0 2.000, Wf 1037.5 J, imp 210.6 J, v 11.94 m/s, at (-55.76, 0.64)
+t 2.000 [f120] STATE nose wheel TW h 0.015 m, vy -0.00 m/s; pitch -1.59 deg; crashed true; breaks 48; event open; R.hits 13194
+t 2.017 [f121]   contact feeds: S0BR +Wf 87.8 J, +imp 0.0 J (totals 99569.4 / 1005.9)
+t 2.017 [f121]   contact feeds: WB +Wf 268.9 J, +imp 0.0 J (totals 1726.8 / 125.8)
+t 2.017 [f121]   contact feeds: SFTR +Wf 1.9 J, +imp 0.0 J (totals 2480.7 / 20.0)
+t 2.017 [f121]   contact feeds: WF +Wf 2322.0 J, +imp 365.7 J (totals 3359.5 / 576.3)
+t 2.017 [f121]   contact opens: WR (slot 44) track t0 2.017, Wf 1156.7 J, imp 189.7 J, v 15.02 m/s, at (-55.62, 1.34)
+t 2.017 [f121]   contact opens: WF (slot 41) track t0 2.017, Wf 219.1 J, imp 21.1 J, v 7.44 m/s, at (-56.27, 0.91)
+t 2.033 [f122]   contact feeds: WB +Wf 111.1 J, +imp 0.0 J (totals 1837.9 / 125.8)
+t 2.033 [f122]   contact feeds: WF +Wf 2698.9 J, +imp 272.0 J (totals 6058.4 / 848.3)
+t 2.033 [f122]   contact feeds: WR +Wf 1539.7 J, +imp 118.8 J (totals 2696.4 / 308.5)
+t 2.033 [f122]   contact feeds: WF +Wf 732.7 J, +imp 52.4 J (totals 951.7 / 73.5)
+t 2.050 [f123]   contact feeds: WB +Wf 225.3 J, +imp 0.0 J (totals 2063.3 / 125.8)
+t 2.050 [f123]   contact feeds: WF +Wf 2653.2 J, +imp 89.9 J (totals 8711.6 / 938.2)
+t 2.050 [f123]   contact feeds: WR +Wf 1108.5 J, +imp 5.7 J (totals 3804.9 / 314.2)
+t 2.050 [f123]   contact feeds: WF +Wf 923.1 J, +imp 42.6 J (totals 1874.9 / 116.1)
+t 2.067 [f124]   contact feeds: WB +Wf 147.9 J, +imp 0.0 J (totals 2211.1 / 125.8)
+t 2.067 [f124]   contact feeds: WF +Wf 2136.7 J, +imp 0.0 J (totals 10848.3 / 938.2)
+t 2.067 [f124]   contact feeds: WR +Wf 262.4 J, +imp 0.0 J (totals 4067.4 / 314.2)
+t 2.067 [f124]   contact feeds: WF +Wf 827.9 J, +imp 6.3 J (totals 2702.7 / 122.3)
+t 2.083 [f125]   contact feeds: WB +Wf 76.5 J, +imp 0.0 J (totals 2287.6 / 125.8)
+t 2.083 [f125]   contact feeds: WF +Wf 1168.5 J, +imp 0.0 J (totals 12016.8 / 938.2)
+t 2.083 [f125]   contact feeds: WF +Wf 243.6 J, +imp 0.0 J (totals 2946.3 / 122.3)
+t 2.083 [f125]   contact opens: WR (slot 62) track t0 2.083, Wf 228.8 J, imp 54.3 J, v 6.71 m/s, at (-52.70, 1.35)
+t 2.100 [f126]   contact feeds: WB +Wf 9.8 J, +imp 0.0 J (totals 2297.4 / 125.8)
+t 2.100 [f126]   contact feeds: WF +Wf 119.7 J, +imp 0.0 J (totals 12136.5 / 938.2)
+t 2.100 [f126]   contact feeds: WR +Wf 8.1 J, +imp 0.0 J (totals 236.9 / 54.3)
+t 2.250 [f135]   contact feeds: S0BR +Wf 329.3 J, +imp 0.0 J (totals 99898.7 / 1005.9)
+t 2.250 [f135]   contact feeds: SFTR +Wf 206.2 J, +imp 0.0 J (totals 2687.0 / 20.0)
+t 2.250 [f135]   contact opens: S1BR (slot 5) track t0 2.250, Wf 1273.8 J, imp 49.1 J, v 6.52 m/s, at (-58.38, -0.21)
+t 2.267 [f136]   contact feeds: S0BR +Wf 907.3 J, +imp 0.0 J (totals 100806.0 / 1005.9)
+t 2.267 [f136]   contact feeds: SFTR +Wf 429.1 J, +imp 0.0 J (totals 3116.0 / 20.0)
+t 2.267 [f136]   contact feeds: S1BR +Wf 3547.6 J, +imp 78.1 J (totals 4821.4 / 127.2)
+t 2.283 [f137]   contact feeds: S0BR +Wf 1314.8 J, +imp 0.0 J (totals 102120.9 / 1005.9)
+t 2.283 [f137]   contact feeds: SFTR +Wf 484.8 J, +imp 0.0 J (totals 3600.8 / 20.0)
+t 2.283 [f137]   contact feeds: S1BR +Wf 5147.0 J, +imp 98.6 J (totals 9968.4 / 225.8)
+t 2.300 [f138]   contact feeds: S0BR +Wf 1594.0 J, +imp 0.0 J (totals 103714.9 / 1005.9)
+t 2.300 [f138]   contact feeds: SFTR +Wf 527.0 J, +imp 0.0 J (totals 4127.8 / 20.0)
+t 2.300 [f138]   contact feeds: S1BR +Wf 4174.8 J, +imp 6.1 J (totals 14143.2 / 231.9)
+t 2.300 [f138]   contact opens: S3BR (slot 13) track t0 2.300, Wf 910.0 J, imp 209.7 J, v 11.04 m/s, at (-58.97, 0.55)
+t 2.317 [f139]   contact feeds: S0BR +Wf 1762.1 J, +imp 0.0 J (totals 105477.0 / 1005.9)
+t 2.317 [f139]   contact feeds: SFTR +Wf 547.1 J, +imp 0.0 J (totals 4674.9 / 20.0)
+t 2.317 [f139]   contact feeds: S1BR +Wf 1862.1 J, +imp 0.0 J (totals 16005.2 / 231.9)
+t 2.317 [f139]   contact feeds: S3BR +Wf 1394.0 J, +imp 131.6 J (totals 2304.0 / 341.3)
+t 2.333 [f140]   contact feeds: S0BR +Wf 1919.6 J, +imp 0.0 J (totals 107396.6 / 1005.9)
+t 2.333 [f140]   contact feeds: SFTR +Wf 499.7 J, +imp 0.0 J (totals 5174.6 / 20.0)
+t 2.333 [f140]   contact feeds: S1BR +Wf 50.6 J, +imp 0.0 J (totals 16055.9 / 231.9)
+t 2.333 [f140]   contact feeds: S3BR +Wf 1055.2 J, +imp 8.2 J (totals 3359.2 / 349.5)
+t 2.333 [f140]   contact opens: WB (slot 69) track t0 2.333, Wf 243.5 J, imp 107.1 J, v 3.62 m/s, at (-56.46, 1.20)
+t 2.350 [f141]   contact feeds: S0BR +Wf 2022.6 J, +imp 0.0 J (totals 109419.2 / 1005.9)
+t 2.350 [f141]   contact feeds: SFTR +Wf 326.6 J, +imp 0.0 J (totals 5501.2 / 20.0)
+t 2.350 [f141]   contact feeds: S3BR +Wf 393.4 J, +imp 0.0 J (totals 3752.6 / 349.5)
+t 2.350 [f141]   contact feeds: WB +Wf 1149.3 J, +imp 140.6 J (totals 1392.9 / 247.7)
+t 2.350 [f141]   contact opens: WF (slot 60) track t0 2.350, Wf 313.2 J, imp 47.6 J, v 11.03 m/s, at (-56.54, 1.22)
+t 2.367 [f142]   contact feeds: S0BR +Wf 2084.4 J, +imp 0.0 J (totals 111503.6 / 1005.9)
+t 2.367 [f142]   contact feeds: SFTR +Wf 223.0 J, +imp 0.0 J (totals 5724.2 / 20.0)
+t 2.367 [f142]   contact feeds: S3BR +Wf 12.7 J, +imp 0.0 J (totals 3765.3 / 349.5)
+t 2.367 [f142]   contact feeds: WB +Wf 106.3 J, +imp 0.0 J (totals 1499.1 / 247.7)
+t 2.383 [f143]   contact feeds: S0BR +Wf 2129.8 J, +imp 0.0 J (totals 113633.4 / 1005.9)
+t 2.383 [f143]   contact feeds: SFTR +Wf 166.5 J, +imp 0.0 J (totals 5890.7 / 20.0)
+t 2.667 [f160] breaks 48 -> 49: 210 wing WF-S1BL
+t 2.833 [f170] breaks 49 -> 50: 148 wing WR-WF
+t 9.483 [f569] SEAL: R.seals 1 -> 2, R.out.v 1 -> 2, event open since 1.400 (last work 8.483, E 308577.3 J, armed true) -> closed; reason: quiet (t - E.tLast 1.000 > SCAR.quiet); DMG.over true (since 1.383); live n 246 cut 246
+LV (the check's own fields): first 1.26666666666658, seal 1.3833333333331717, firstHit 1.3333333333332038, strokes 240, maxFrame 6, pageQ 1920 (= strokes*8: true)
+4L as the check prints it: '4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page'
+4L verdict by the check's own test (strokes > 0, first < seal - 0.5, maxFrame <= 64, pageQ = strokes*8): FAIL
