@@ -6,7 +6,7 @@
  const n=512,span=Math.min(16,part.pk[2]*1.6),u=part.pk[3],g=new T.PlaneGeometry(span,span,32,32);g.rotateX(-Math.PI/2);
  const count=g.attributes.position.count,pav=new Float32Array(count*4),id=new Float32Array(count),tan=new Float32Array(count*3);
  for(let i=0;i<count;i++){const x=g.attributes.position.getX(i),z=g.attributes.position.getZ(i);pav.set([u+x,z,Math.min(u+x,2*u-u-x,part.pk[2]-Math.abs(z)),1],i*4);id[i]=part.row;tan.set([1,1,0],i*3);}
- g.setAttribute('aPav',new T.BufferAttribute(pav,4));g.setAttribute('aPavId',new T.BufferAttribute(id,1));g.setAttribute('aPavT',new T.BufferAttribute(tan,3));
+ g.setAttribute('aPav',new T.BufferAttribute(pav,4));g.setAttribute('aPavT',new T.BufferAttribute(tan,3));P.tagRow(T,g,part.row);
  const scene=new T.Scene(),mesh=new T.Mesh(g,P.TAB.mat);scene.add(mesh);scene.add(new T.AmbientLight(0xffffff,1.3));const sun=new T.DirectionalLight(0xffeddb,3);sun.position.set(-10,8,4);scene.add(sun);
  const cam=new T.PerspectiveCamera(40,1,.1,200);cam.position.set(0,span*.8,span*.65);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);
  const target=new T.WebGLRenderTarget(n,n),prev=R.getRenderTarget(),auto=R.autoClear,wet=P.WET.value,exposure=R.toneMappingExposure;
