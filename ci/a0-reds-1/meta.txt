@@ -6,3 +6,4 @@ Withheld: none (ENGCONFIG and INSTANT run the page in node; no browser, no wall-
 Exact commands: first line of each lineN.log; the list copied in list.txt.
 2026-12-22T23:09:22Z line4 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,ENGCONFIG,INSTANT -> line4.log
 2026-12-22T23:29:50Z line4 end rc=0
+2026-12-22T23:29:52Z ALL LINES DONE
