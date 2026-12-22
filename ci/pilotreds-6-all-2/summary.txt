@@ -1,10 +1,355 @@
-RUNNING pilotreds-6-all-2 (part 2 of 3, 167 gates) on a31137fd6: so far PASS 20 / FAIL 0 / not yet 147
+DONE pilotreds-6-all-2 (part 2 of 3, 167 gates) on a31137fd6: PASS 139 / FAIL 27 / NO VERDICT 1
 
 Verdicts are from each gate's own 'GATE <ID>: PASS/FAIL' line(s) in run.log; a gate with several shard lines is FAIL if any shard line is FAIL.
 
-FAIL gates: none
-PASS gates: NIGHTEXPOSURE, PACKINPUTS, FLIGHTEVIDENCE, GROUNDQUERY, PACECADENCE, SCENERYLIGHTS, INPUT, ATMOS, PACE, DAY, CLOCK, FOG, CLOUD, RAIN, FLAPS, FLIGHTSCRIPT, NAV, STRIPSURF, SOFTGROUND, TAKEOFF
-No GATE line yet: PILOTACT, TOUR, ALTIPORT, UNIFY, CESSNAVREF, PLAN, LINEUP, SIMWORKER-START, ENGINELESS, WATERTANK, ROUTE, DRIVE-TRIP, TOW, DEFAULT, TREE, UISMOKE-PHONEFLY, PHONEFX, PHONETRIP, PHONETAP, TESTFIELD, BOOT, MAPBAKE, HWCOV, LOADS, CARS, ANIMALS, SEATS, DMGMEMBERS, DMGCLUSTERS, DMGINST, DMGCRASHUI, DMGDRIVE, DMGSKINGPU, DMGWALL, DMGTYRE, DMGFLOATTO, DMGFABRIC, GFX, CUTFOLD, COVERBLOCKS, GRASSSIDES, GAUGECULL, HOUSEWORKER, PAVEXACT, ROADLOD, COMPSTEPS, STAND, UPDATE, CARDS, PLANELISTS, REALBAND, CONTACT, RWYKIT, MEDIA, MATLIB, GROUNDLIB, LIVERYREACH, STICKERFIT, LIVERYSET, LIVERYTEXT, SURF, EDBUGS, BETA, HISTORY, PRECISE, REFLOCK, PILLAR, FITMANUAL, ROOMMERGE, CLIP, FRAMES, INTERIORCUT, DRAFTING, QSCUT, WORKBENCH, QUADWIN, ENGMESH, WINGROWS, DESIGNSIM, PROPCLEAR, JOINPARITY, OPENORDER, CREWSYM, STARTER, BENCHTIME, AIDS, SIMDIVERGE, SIMWORKER-EDGES, SKIP-AMPHIB, GEAR, BRAKEDRAW, VILLAGE, BAY, SHOULDER, NEWPLANE, ARCHETYPES, APSMOOTH, STRUT, WIRES, IDLEPROP, REF, REFBLOCK, PREMISES, WATERRAMP, PIERS, GROUNDBOX, BC7, CITYHOST, OBSTACLE, DUST, MUDCOAT, DEPOSITCOST, MUDFLY, ROUGHWHEEL, WATERDAMP, PAVEMENT, AFB0220, ROCKMAP, TREESHEETS, LIFE, FLOATS, WIPLINE, FLOATSCLASSIC-WATER, PLAYER, STORAGE, STORESPOT, PODEDITOR, PERFBENCH, MISSIONFEAS, MISSIONPROPS, TUTORLOCK, CANDIDATES, CERTGATES, PRICE, WEARTAB, HANGAR, ENERGY, TANKBAYS, ENGTORQUE, HEADING, ELEC, GPSFACE, BIOME, SOFTGPU, FLEX, MOUNT, GENPAIRS
+FAIL gates: TOUR, ALTIPORT, UNIFY, PLAN, LINEUP, ROUTE, TOW, PHONETAP, DMGCLUSTERS, DMGWALL, DMGTYRE, HOUSEWORKER, PAVEXACT, REALBAND, CONTACT, DESIGNSIM, JOINPARITY, OPENORDER, BENCHTIME, SIMDIVERGE, SIMWORKER-EDGES, ARCHETYPES, OBSTACLE, DUST, TREESHEETS, MISSIONFEAS, ENGTORQUE
+PASS gates: NIGHTEXPOSURE, PACKINPUTS, FLIGHTEVIDENCE, GROUNDQUERY, PACECADENCE, SCENERYLIGHTS, INPUT, ATMOS, PACE, DAY, CLOCK, FOG, CLOUD, RAIN, FLAPS, FLIGHTSCRIPT, NAV, STRIPSURF, SOFTGROUND, TAKEOFF, PILOTACT, CESSNAVREF, SIMWORKER-START, ENGINELESS, WATERTANK, DRIVE-TRIP, DEFAULT, TREE, UISMOKE-PHONEFLY, PHONEFX, PHONETRIP, TESTFIELD, BOOT, MAPBAKE, HWCOV, LOADS, CARS, ANIMALS, SEATS, DMGMEMBERS, DMGINST, DMGCRASHUI, DMGDRIVE, DMGSKINGPU, DMGFLOATTO, DMGFABRIC, GFX, CUTFOLD, COVERBLOCKS, GRASSSIDES, GAUGECULL, ROADLOD, COMPSTEPS, STAND, UPDATE, CARDS, PLANELISTS, RWYKIT, MEDIA, MATLIB, GROUNDLIB, LIVERYREACH, STICKERFIT, LIVERYSET, LIVERYTEXT, SURF, EDBUGS, BETA, HISTORY, PRECISE, REFLOCK, PILLAR, FITMANUAL, ROOMMERGE, CLIP, FRAMES, INTERIORCUT, DRAFTING, QSCUT, WORKBENCH, QUADWIN, ENGMESH, WINGROWS, PROPCLEAR, CREWSYM, STARTER, AIDS, SKIP-AMPHIB, GEAR, BRAKEDRAW, VILLAGE, BAY, SHOULDER, NEWPLANE, STRUT, WIRES, IDLEPROP, REF, REFBLOCK, PREMISES, WATERRAMP, PIERS, GROUNDBOX, BC7, CITYHOST, MUDCOAT, DEPOSITCOST, MUDFLY, ROUGHWHEEL, WATERDAMP, PAVEMENT, AFB0220, ROCKMAP, LIFE, FLOATS, WIPLINE, FLOATSCLASSIC-WATER, PLAYER, STORAGE, STORESPOT, PODEDITOR, PERFBENCH, MISSIONPROPS, TUTORLOCK, CANDIDATES, CERTGATES, PRICE, WEARTAB, HANGAR, ENERGY, TANKBAYS, HEADING, ELEC, GPSFACE, BIOME, SOFTGPU, FLEX, MOUNT, GENPAIRS
+NO VERDICT gates: APSMOOTH
 
 == FAIL rows (word for word from run.log) ==
+  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 121 member(s) yielded (first: {"beam":128,"cls":"fus","t":880.1550616525856}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 880.1); dent: the airframe dented)
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+GATE TOUR: FAIL (4)
+  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+GATE TOUR: FAIL (1)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 828.2 m MSL, 1537.7 m out (119.3 m over the strip's highest ground; the circuit 305 m))
+  FAIL 6 the user's Cub HOME > w17b: the sink across the slope at the touch at most 2.5 m/s  (4.05 m/s on 36.2 %)
+GATE ALTIPORT: FAIL (3)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 192 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.854729714049}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+GATE ALTIPORT: FAIL (2)
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1127,"breaks":26,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1678 m out)
+GATE ALTIPORT: FAIL (4)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] FAULTS ground-loop,yield,prop-strike,dent ground-loop | judged NO
+GATE UNIFY: FAIL
+  FAIL 4 Cessna 172 (F-HCSN), Jolene HOME flies the settled downwind at its planned height  (no settled downwind)
+GATE PLAN: FAIL (1)
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: the gear at rest height (the CG over the ground as on its stand) - +12.0 cm
+GATE LINEUP: FAIL (2)
+  FAIL fly:cub: WP1 at 175 m +-15 - +18.3 m
+  FAIL fly:cub: the pilot's own captures agree with the trace - 228 114 25 17 0
+GATE ROUTE: FAIL
+  FAIL fly:cub: WP1 at 175 m +-15 - +18.3 m
+  FAIL fly:cub: the pilot's own captures agree with the trace - 228 114 25 17 0
+GATE ROUTE: FAIL
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: WP1 at 175 m +-15 - +33.4 m
+  FAIL fly:metal: the vertical speed flown stays inside them (1 s mean, +-0.5 m/s) - 0.7 s outside (40 steps), worst 0.61 m/s past
+GATE ROUTE: FAIL
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 6.523 ms without the line, 11.323 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+GATE PHONETAP: FAIL (2)
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+GATE DMGCLUSTERS: FAIL
+  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+GATE DMGWALL: FAIL
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.7 deg (<= 15), 0 reversals (<= 3), touchdown 0.4 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+  FAIL partial: the child failed (null)
+GATE HOUSEWORKER: FAIL (1)
+FAIL the old child: exit null 
+GATE PAVEXACT: FAIL
+  FAIL dc3r moved, the core changed (3fce445188586285 -> bfdf7f38cce02c94): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+GATE REALBAND: FAIL
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+GATE CONTACT: FAIL
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0174 /s (bank doubling stable vs 39.9 s)
+GATE DESIGNSIM: FAIL
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+GATE OPENORDER: FAIL (2)
+  FAIL   jodel_2026-09-20_corrected: the bench check in 6380 ms (<= 6000)
+  FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 10264 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  FAIL   cessna172r_2026-11-08: the bench check in 9327 ms (<= 6000)
+  FAIL   cessna172r_2026-11-08: the wing loading, computed, in 12265 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  FAIL   pa18_floats_2026-10-23: the bench check in 7565 ms (<= 6000)
+GATE BENCHTIME: FAIL
+FAIL A: the page ran - child A exit null
+GATE SIMDIVERGE: FAIL (1)
+  FAIL child simw cessna exit null SIGKILL
+GATE SIMWORKER-EDGES: FAIL (1)
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+GATE OBSTACLE: FAIL
+  FAIL p99 under 1 ms a frame (node, this machine)
+GATE DUST: FAIL (1 of 62)
+  FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+GATE TREESHEETS: FAIL
+  FAIL 6 cold AND warm: a second launch with the cache kept
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (914 m)
+GATE MISSIONFEAS: FAIL (2)
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+GATE ENGTORQUE: FAIL (2)
 
+== run_gates own summary block ==
+──────── summary ────────
+NIGHTEXPOSURE PASS     0.1 s
+PACKINPUTS PASS     0.1 s
+FLIGHTEVIDENCE PASS     0.2 s
+GROUNDQUERY PASS     4.1 s
+PACECADENCE PASS     0.7 s
+SCENERYLIGHTS PASS     0.1 s
+INPUT     PASS   115.8 s
+ATMOS     PASS     2.9 s
+PACE      PASS     0.5 s
+DAY       PASS     3.0 s
+CLOCK     PASS    18.7 s
+FOG       PASS     0.1 s
+CLOUD     PASS  1670.1 s
+RAIN      PASS     0.4 s
+FLAPS     PASS     4.5 s
+FLIGHTSCRIPT PASS   920.3 s
+NAV       PASS     0.3 s
+STRIPSURF PASS    25.6 s
+SOFTGROUND PASS   144.6 s
+TAKEOFF   PASS   505.6 s
+PILOTACT  PASS   157.1 s
+TOUR      FAIL  3600.2 s  [4 shards]
+ALTIPORT  FAIL  1437.9 s  [4 shards]
+UNIFY     FAIL  1251.0 s  [4 shards]
+CESSNAVREF PASS   948.9 s  [2 shards]
+PLAN      FAIL   379.4 s
+LINEUP    FAIL   526.0 s
+SIMWORKER-START PASS    24.2 s
+ENGINELESS PASS    36.0 s
+WATERTANK PASS   645.5 s
+ROUTE     FAIL   793.4 s  [3 shards]
+DRIVE-TRIP PASS   175.8 s
+TOW       FAIL   730.8 s  [3 shards]
+DEFAULT   PASS     8.6 s
+TREE      PASS     7.6 s
+UISMOKE-PHONEFLY PASS    91.5 s
+PHONEFX   PASS   180.2 s
+PHONETRIP PASS   169.8 s
+PHONETAP  FAIL     1.7 s
+TESTFIELD PASS   271.5 s
+BOOT      PASS     0.1 s
+MAPBAKE   PASS    62.2 s
+HWCOV     PASS     0.2 s
+LOADS     PASS     0.4 s
+CARS      PASS     0.4 s
+ANIMALS   PASS     3.3 s
+SEATS     PASS     1.9 s
+DMGMEMBERS PASS    47.2 s
+DMGCLUSTERS FAIL   768.4 s
+DMGINST   PASS   243.1 s
+DMGCRASHUI PASS  1621.3 s
+DMGDRIVE  PASS   928.9 s
+DMGSKINGPU PASS   105.2 s
+DMGWALL   FAIL   572.1 s
+DMGTYRE   FAIL   214.4 s
+DMGFLOATTO PASS   122.8 s
+DMGFABRIC PASS    98.5 s
+GFX       PASS     1.1 s
+CUTFOLD   PASS     0.2 s
+COVERBLOCKS PASS   980.4 s
+GRASSSIDES PASS    21.0 s
+GAUGECULL PASS   870.7 s
+HOUSEWORKER FAIL  1251.8 s
+PAVEXACT  FAIL   358.3 s
+ROADLOD   PASS     0.9 s
+COMPSTEPS PASS   788.7 s
+STAND     PASS     0.2 s
+UPDATE    PASS     0.2 s
+CARDS     PASS     3.1 s
+PLANELISTS PASS     8.1 s
+REALBAND  FAIL   252.7 s
+CONTACT   FAIL   533.7 s
+RWYKIT    PASS    24.9 s
+MEDIA     PASS     2.4 s
+MATLIB    PASS    67.7 s
+GROUNDLIB PASS     3.9 s
+LIVERYREACH PASS     0.2 s
+STICKERFIT PASS   285.1 s
+LIVERYSET PASS    79.4 s
+LIVERYTEXT PASS     0.4 s
+SURF      PASS     1.5 s
+EDBUGS    PASS     4.7 s
+BETA      PASS   478.6 s
+HISTORY   PASS     0.2 s
+PRECISE   PASS   168.3 s
+REFLOCK   PASS     0.1 s
+PILLAR    PASS   292.4 s
+FITMANUAL PASS    38.7 s
+ROOMMERGE PASS   271.3 s
+CLIP      PASS    43.8 s
+FRAMES    PASS    17.3 s
+INTERIORCUT PASS    45.4 s
+DRAFTING  PASS    23.2 s
+QSCUT     PASS    20.6 s
+WORKBENCH PASS     0.0 s
+QUADWIN   PASS     2.4 s
+ENGMESH   PASS    54.6 s
+WINGROWS  PASS    44.4 s
+DESIGNSIM FAIL   198.8 s
+PROPCLEAR PASS   639.4 s
+JOINPARITY FAIL   208.6 s
+OPENORDER FAIL  1033.0 s  [4 shards]
+CREWSYM   PASS    51.7 s
+STARTER   PASS     1.4 s
+BENCHTIME FAIL    87.3 s
+AIDS      PASS    92.9 s
+SIMDIVERGE FAIL   438.2 s
+SIMWORKER-EDGES FAIL  2833.2 s
+SKIP-AMPHIB PASS   906.6 s
+GEAR      PASS     1.2 s
+BRAKEDRAW PASS   121.2 s
+VILLAGE   PASS   129.5 s
+BAY       PASS     0.1 s
+SHOULDER  PASS    12.7 s
+NEWPLANE  PASS    55.7 s
+ARCHETYPES FAIL  1192.0 s  [4 shards]
+APSMOOTH  FAIL  1800.0 s
+STRUT     PASS     4.3 s
+WIRES     PASS     1.4 s
+IDLEPROP  PASS     8.0 s
+REF       PASS     1.0 s
+REFBLOCK  PASS     0.2 s
+PREMISES  PASS   125.9 s
+WATERRAMP PASS    83.9 s
+PIERS     PASS     9.4 s
+GROUNDBOX PASS     0.4 s
+BC7       PASS     0.3 s
+CITYHOST  PASS    33.5 s
+OBSTACLE  FAIL   131.5 s
+DUST      FAIL     9.8 s
+MUDCOAT   PASS     8.7 s
+DEPOSITCOST PASS     7.8 s
+MUDFLY    PASS   642.7 s
+ROUGHWHEEL PASS   100.5 s
+WATERDAMP PASS   167.8 s
+PAVEMENT  PASS    37.0 s
+AFB0220   PASS   575.3 s
+ROCKMAP   PASS   391.1 s
+TREESHEETS FAIL   415.0 s
+LIFE      PASS     0.3 s
+FLOATS    PASS    40.7 s
+WIPLINE   PASS    13.2 s
+FLOATSCLASSIC-WATER PASS   200.5 s
+PLAYER    PASS     0.7 s
+STORAGE   PASS     2.9 s
+STORESPOT PASS   704.7 s
+PODEDITOR PASS    31.2 s
+PERFBENCH PASS     0.7 s
+MISSIONFEAS FAIL   709.8 s
+MISSIONPROPS PASS     1.0 s
+TUTORLOCK PASS     1.5 s
+CANDIDATES PASS   360.8 s
+CERTGATES PASS    35.9 s
+PRICE     PASS    27.3 s
+WEARTAB   PASS     7.1 s
+HANGAR    PASS     2.5 s
+ENERGY    PASS    42.6 s
+TANKBAYS  PASS    72.6 s
+ENGTORQUE FAIL    78.3 s
+HEADING   PASS    40.8 s
+ELEC      PASS     2.7 s
+GPSFACE   PASS   498.2 s
+BIOME     PASS     8.3 s
+SOFTGPU   PASS   400.8 s
+FLEX      PASS   311.0 s  [3 shards]
+MOUNT     PASS    62.9 s
+GENPAIRS  PASS     2.7 s
+total           42908.5 s
+wall            21409.3 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+
+== NO VERDICT (a timeout, crash, kill or missing GATE line is NO VERDICT, in those words) ==
+APSMOOTH: NO VERDICT - cut: timeout (run_gates killed it at 1800 s; no GATE line). run_gates' own summary block lists it as FAIL; that is not a gate verdict. Its last 20 lines (the whole section):
+=== APSMOOTH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+== shards with no verdict inside gates that do have a verdict ==
+TOUR shard 0/4: NO VERDICT - cut: timeout (ETIMEDOUT after 3600000 ms, exit code null, no GATE line). TOUR's FAIL comes from shards 1/4 and 2/4's own GATE lines. run_gates also printed: (shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice). Shard 0's last 20 lines:
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.6 m, forest 150 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 175 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+140 m, forest 700 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: the 5.7 % final clears everything by 10 m  (-127.7 m (forest 700 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 2 calibration: Jumbo Mine left south has the ridge through its climb-out  (+8.5 m 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3a no water on a land strip, a turn pad or the mine's apron  (718 wet samples, first w2 (335.7, 440.7))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the turn pads exist on this tree (25_airfield turnPadNodes, ISLAND-TOUR G1965)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the pads: Tamgas Hill, the altiport and East Point, both ends  (0 pads)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 4 the mine's apron: a gravel apron surface with the gravel look  (missing)
+  INFO the strips' block: 169 lines computed, 116 would fail - ISLAND-TOUR's to hold once it lands
+[spawn error] ETIMEDOUT after 3600000 ms
+(exit code null)
+
+OPENORDER shards 0/4, 1/4, 2/4: NO VERDICT - no GATE verdict line (each printed only its 'GATE OPENORDER [shard i/4]: 36 rows' header and a few rows, then exit code null after 465 / 660 / 656 s; cause not stated in the log). OPENORDER's FAIL comes from shard 3/4's 'GATE OPENORDER: FAIL (2)'. run_gates also printed: (shard partition disagrees: none none none 1/4 — a heavy job was dropped or flown twice). Their lines, whole:
+--- shard 0/4 (465.2 s) ---
+GATE OPENORDER [shard 0/4]: 36 rows
+  the page up, 311 s
+      1 Piper Cub after the page's own: 32 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 45 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 34 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 34 s, 0 errors, 13 layers drawn
+(exit code null)
+--- shard 1/4 (660.5 s) ---
+GATE OPENORDER [shard 1/4]: 36 rows
+  the page up, 329 s
+     50 Cessna 172 after the page's own: 46 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 35 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 27 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 46 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 49 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 40 s, 0 errors, 10 layers drawn
+(exit code null)
+--- shard 2/4 (656.4 s) ---
+GATE OPENORDER [shard 2/4]: 36 rows
+  the page up, 335 s
+     18 mosquito after the page's own: 41 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 34 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 32 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 35 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 67 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 33 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 48 s, 0 errors, 12 layers drawn
+(exit code null)
+--- shard 3/4 (1033.0 s) ---
+
+Note: JOINPARITY's own line reads 'GATE JOINPARITY: 3 FAIL' (counted as FAIL). Gates whose GATE line is a header only (HOUSEWORKER, RWYKIT, TREESHEETS) were judged from their PASS/FAIL GATE line elsewhere in the log.
