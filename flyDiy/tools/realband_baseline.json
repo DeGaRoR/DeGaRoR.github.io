@@ -226,6 +226,41 @@
     "dc3r Sv 9.11519 -> 9.00269",
     "dc3r height 5.47601 -> 5.63658"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "reason": "WS-425 (engrows-1, the user's dry-mass rule of 21 Dec): engine mass = DRY, the starter and alternator are the electrical ledger's, so the engine rows no longer bill them twice. pa18f: Lycoming O-320-E2D 122 -> 108.0 kg (812b478ad), empty 565.4 -> 547.0 kg with its mount; the lighter nose puts the CG aft (min sm 21.3 -> 19.5, TOgrass 112 -> 105). petrel42: Rotax 912 UL 58 -> 52.7 kg (23774e356), empty 377.0 -> 371.0 kg; a pusher, so the CG comes forward (min sm 0.20 -> 0.96). No other plane moved (reds-rb3b-1).",
+   "core": "0db1318ab11277d6",
+   "moved": [
+    "pa18f",
+    "petrel42"
+   ],
+   "figures": [
+    "pa18f empty 565.363 -> 546.971",
+    "pa18f min.mass 659.843 -> 641.451",
+    "pa18f typ.mass 694.323 -> 675.931",
+    "pa18f min.Vs 67.3861 -> 66.3736",
+    "pa18f typ.Vs 69.1243 -> 68.1341",
+    "pa18f min.roc 5.14074 -> 5.37563",
+    "pa18f typ.roc 4.7652 -> 4.981",
+    "pa18f min.TOgrass 112 -> 105",
+    "pa18f typ.TOgrass 119 -> 112",
+    "pa18f min.cgMAC 19.3171 -> 21.112",
+    "pa18f typ.cgMAC 19.8761 -> 21.5947",
+    "pa18f mtow.cgMAC 29.6426 -> 31.4289",
+    "pa18f min.sm 21.2849 -> 19.5149",
+    "pa18f typ.sm 20.6448 -> 18.9481",
+    "pa18f mtow.sm 10.9249 -> 9.0928",
+    "petrel42 empty 376.956 -> 370.998",
+    "petrel42 min.mass 464.056 -> 458.098",
+    "petrel42 typ.mass 491.156 -> 485.198",
+    "petrel42 min.cgMAC 38.1533 -> 37.4586",
+    "petrel42 typ.cgMAC 37.2604 -> 36.5935",
+    "petrel42 mtow.cgMAC 27.8023 -> 27.0884",
+    "petrel42 min.sm 0.204252 -> 0.955932",
+    "petrel42 typ.sm 1.3106 -> 2.03316",
+    "petrel42 mtow.sm 12.2234 -> 13.0578"
+   ]
   }
  ],
  "planes": {
@@ -581,10 +616,10 @@
    "stamp": {
     "file": "builds/pa18_floats_2026-10-23.json",
     "blob": "c11111188845b3d5c418b39a2a531229ec4fd182",
-    "core": "3fce445188586285"
+    "core": "0db1318ab11277d6"
    },
    "facts": {
-    "empty": 565.363,
+    "empty": 546.971,
     "fuelKg": 97.92
    },
    "dims": {
@@ -601,26 +636,26 @@
    },
    "cases": {
     "min": {
-     "mass": 659.843,
-     "Vs": 67.3861,
+     "mass": 641.451,
+     "Vs": 66.3736,
      "V75": 154.932,
      "Vmax": 176.551,
-     "roc": 5.14074,
+     "roc": 5.37563,
      "LD": 8.31301,
-     "TOgrass": 112,
-     "cgMAC": 19.3171,
-     "sm": 21.2849
+     "TOgrass": 105,
+     "cgMAC": 21.112,
+     "sm": 19.5149
     },
     "typ": {
-     "mass": 694.323,
-     "Vs": 69.1243,
+     "mass": 675.931,
+     "Vs": 68.1341,
      "V75": 154.163,
      "Vmax": 176.116,
-     "roc": 4.7652,
+     "roc": 4.981,
      "LD": 8.31301,
-     "TOgrass": 119,
-     "cgMAC": 19.8761,
-     "sm": 20.6448
+     "TOgrass": 112,
+     "cgMAC": 21.5947,
+     "sm": 18.9481
     },
     "mtow": {
      "mass": 806,
@@ -630,8 +665,8 @@
      "roc": 3.73486,
      "LD": 8.31301,
      "TOgrass": 143,
-     "cgMAC": 29.6426,
-     "sm": 10.9249
+     "cgMAC": 31.4289,
+     "sm": 9.0928
     }
    }
   },
@@ -1103,10 +1138,10 @@
    "stamp": {
     "file": "builds/candidates/superpetrel_V4_2.json",
     "blob": "44d942492998eb12d9dd515aa260f3523fcb1c23",
-    "core": "3fce445188586285"
+    "core": "0db1318ab11277d6"
    },
    "facts": {
-    "empty": 376.956,
+    "empty": 370.998,
     "fuelKg": 68.4
    },
    "dims": {
@@ -1123,26 +1158,26 @@
    },
    "cases": {
     "min": {
-     "mass": 464.056,
+     "mass": 458.098,
      "Vs": 66.0504,
      "V75": 185.838,
      "Vmax": 207.048,
      "roc": 6.43665,
      "LD": 10.7056,
      "TOgrass": 97,
-     "cgMAC": 38.1533,
-     "sm": 0.204252
+     "cgMAC": 37.4586,
+     "sm": 0.955932
     },
     "typ": {
-     "mass": 491.156,
+     "mass": 485.198,
      "Vs": 67.9516,
      "V75": 185.158,
      "Vmax": 206.666,
      "roc": 5.97025,
      "LD": 10.7056,
      "TOgrass": 104,
-     "cgMAC": 37.2604,
-     "sm": 1.3106
+     "cgMAC": 36.5935,
+     "sm": 2.03316
     },
     "mtow": {
      "mass": 649,
@@ -1152,8 +1187,8 @@
      "roc": 3.94716,
      "LD": 10.7056,
      "TOgrass": 147,
-     "cgMAC": 27.8023,
-     "sm": 12.2234
+     "cgMAC": 27.0884,
+     "sm": 13.0578
     }
    }
   },
