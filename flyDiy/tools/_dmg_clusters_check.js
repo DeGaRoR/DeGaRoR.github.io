@@ -25,7 +25,8 @@
 //      node tools/_dmg_clusters_check.js --build <key> [--trace <file>]   (one build's numbers as JSON on its last line)
 //      node tools/_dmg_clusters_check.js --selftest   (the fin row's mutants: a fin's predicted mode flipped (--mode-flip, on
 //                                                      the floats, predicted twist) and a stray break added (--stray-add, on
-//                                                      the Cub): each must go red on its fin row; --only k1,k2 runs those builds)
+//                                                      the Cub) and the Cub's fin parted by 'member' (--member-flip, inside
+//                                                      the band): each must go red on its fin row; --only k1,k2 runs those builds)
 'use strict';
 const path = require('path'), fs = require('fs');
 const argv = process.argv.slice(2);
@@ -208,7 +209,12 @@ if (MAIN && argv[0] === '--build') {
   // Cessna on floats' fin sits 0.782 m aft of its cut's centre and 0.143 m above it (the land metal Cessna 0.474 / 0.646,
   // the Cub 0.591 / 0.382, the Jodel 0.556 / 0.396): predicted twist/bend 2.57, flown 2.55 (W4 deform-w4-clusters2) - it
   // parts by twist, as its drawing says. Any other mode, or a member broken outside its own group, stays red (the selftest's
-  // mutants: --mode-flip, --stray-add)
+  // mutants: --mode-flip, --stray-add, --member-flip).
+  // THE BAND (A0's yes, 22 Dec): within twist/bend 0.8-1.25 either bend or twist passes. A static share from the mass
+  // centroid cannot split a ratio near 1 under a ramped load spread over the fin: the twin floatplane's fin reads 1.098
+  // (twist 4.14e-5 against bend 3.77e-5 per newton) and parts by bend at 9.93 s, as it always did (W4 deform-w4-cl3). The
+  // five ratios: the metal Cessna 0.256, the Jodel 0.614, the Cub 0.884, the twin floatplane 1.098, the Cessna on floats
+  // 2.567. Outside the band the larger share is the mode. 'member' (or anything else) never passes
   const finPred = ct => {
     const cd = def.clusters.find(q => q.tag === ct.tag), S = cd && cd.dmg; if (!S || !S.ax || !S.lat) return { mode: 'bend', b: null, t: null };
     const P = i => def.nodes[i].p, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -217,12 +223,15 @@ if (MAIN && argv[0] === '--build') {
     const refN = S.ref || S.root, rc = [0, 1, 2].map(j => refN.reduce((q, i) => q + P(i)[j], 0) / refN.length);
     let M = 0; const cg = [0, 0, 0]; for (const i of ct.P) { M += sim.m[i]; for (let j = 0; j < 3; j++) cg[j] += sim.m[i] * P(i)[j]; } for (let j = 0; j < 3; j++) cg[j] /= M;
     const Mo = cross(sub(cg, rc), [0, 0, 1]), b = Math.hypot(dot(Mo, u) / ct.Mu, dot(Mo, v) / ct.Mv), t = Math.abs(dot(Mo, a)) / ct.T;
-    let mode = t > b ? 'twist' : 'bend'; if (argv.includes('--mode-flip')) mode = mode === 'twist' ? 'bend' : 'twist';   // (the mutant)
+    const q = b > 0 ? t / b : Infinity;
+    let mode = q >= 0.8 && q <= 1.25 ? 'bend|twist' : t > b ? 'twist' : 'bend';
+    if (argv.includes('--mode-flip')) mode = mode === 'twist' ? 'bend' : mode === 'bend' ? 'twist' : mode;   // (the mutant, outside the band)
     return { mode, b, t };
   };
   for (const c of X.cuts.filter(c => c.cls === 'fin' && c.kind === 'root')) { const pr = finPred(c);
     pull('the ' + c.tag + ' pulled sideways (n g on the fin, ramped)', c.tag, 'root', ct => ({ free: new Set(ct.P), body: [0, 0, 1], lim: ct.Mu, secs: 12 }), { cut: 'root', why: pr.mode, pred: pr });
-    if (argv.includes('--stray-add') && pulls.length) pulls[pulls.length - 1].stray += 1; }   // (the mutant: one break outside its group)
+    if (argv.includes('--stray-add') && pulls.length) pulls[pulls.length - 1].stray += 1;   // (the mutant: one break outside its group)
+    if (argv.includes('--member-flip') && pulls.length && pulls[pulls.length - 1].ev) pulls[pulls.length - 1].ev.why = 'member'; }   // (the mutant: parted by 'member')
   // a tube's root: a vertical load on what hangs on it (n g on the tail, ramped)
   // (the flood stops at every root cut of the same kind: a twin boom's tail joins both booms, which stay on their wing)
   const sameCls = ct => X.cuts.filter(q => q.kind === 'root' && q.cls === ct.cls).flatMap(q => q.X);
@@ -285,16 +294,17 @@ if (MAIN) (async () => {
   if (argv.includes('--selftest')) {
     // the fin row's two mutants, side by side: each must go red on its fin row (and the children must run)
     const go = args => new Promise(res => { const c = spawn(process.execPath, [__filename].concat(args), { stdio: ['ignore', 'pipe', 'pipe'] }); let so = ''; c.stdout.on('data', d => { so += d; }); c.on('close', st => res({ st, so })); });
-    const [mf, sa] = await Promise.all([go(['--only', 'floats', '--mode-flip']), go(['--only', 'cub', '--stray-add'])]);
+    const [mf, sa, mm] = await Promise.all([go(['--only', 'floats', '--mode-flip']), go(['--only', 'cub', '--stray-add']), go(['--only', 'cub', '--member-flip'])]);
     const red = (x, re) => x.st !== 0 && /GATE DMGCLUSTERS: FAIL/.test(x.so) && !/the child ran/.test(x.so) && re.test(x.so);
-    const a = red(mf, /FAIL +the FIN pulled sideways/), b = red(sa, /FAIL +the FIN pulled sideways/);
+    const a = red(mf, /FAIL +the FIN pulled sideways/), b = red(sa, /FAIL +the FIN pulled sideways/), c = red(mm, /FAIL +the FIN pulled sideways/);
     console.log('-- the floats\' fin, its predicted mode flipped (twist -> bend): ' + (a ? 'red on its fin row' : 'NOT red on its fin row'));
     console.log('-- the Cub\'s fin, one stray break added: ' + (b ? 'red on its fin row' : 'NOT red on its fin row'));
-    console.log('SELFTEST DMGCLUSTERS: ' + (a && b ? 'PASS' : 'FAIL'));
-    process.exit(a && b ? 0 : 1);
+    console.log('-- the Cub\'s fin (0.884, inside the band) parted by \'member\': ' + (c ? 'red on its fin row' : 'NOT red on its fin row'));
+    console.log('SELFTEST DMGCLUSTERS: ' + (a && b && c ? 'PASS' : 'FAIL'));
+    process.exit(a && b && c ? 0 : 1);
   }
   const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1].split(',') : null;
-  const keys = only || VALID.concat(['twinBoom']), t0 = Date.now(), extra = argv.filter(a => a === '--quick' || a === '--mode-flip' || a === '--stray-add');
+  const keys = only || VALID.concat(['twinBoom']), t0 = Date.now(), extra = argv.filter(a => a === '--quick' || a === '--mode-flip' || a === '--stray-add' || a === '--member-flip');
   const run = k => new Promise(res => {
     const c = spawn(process.execPath, [__filename, '--build', k, ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = ''; c.stdout.on('data', d => { so += d; }); c.stderr.on('data', d => { se += d; });
@@ -329,7 +339,7 @@ if (MAIN) (async () => {
     }
     console.log('4. the parts come off cleanly' + (valid ? '' : ' (the FIXTURE: reported)'));
     for (const p of r.pulls) {
-      const ok = p.ev && p.ev.tag === p.tag && (!p.expect.cut || p.ev.cut === p.expect.cut) && (!p.expect.why || p.ev.why === p.expect.why) && p.partedOk !== false && p.stray === 0 && p.finite &&
+      const ok = p.ev && p.ev.tag === p.tag && (!p.expect.cut || p.ev.cut === p.expect.cut) && (!p.expect.why || p.expect.why.split('|').includes(p.ev.why)) && p.partedOk !== false && p.stray === 0 && p.finite &&
         p.rigid && p.rigid.dmax < 0.01 && p.rigid.moved > 0.05;
       const msg = p.lab + ': ' + (p.ev ? p.ev.tag + ' ' + p.ev.cut + ' by ' + p.ev.why + ' at ' + f2(p.ev.t) + ' s (' + kNm(p.ev.M) + ' kN.m bending, ' + kNm(p.ev.T) + ' torque; limits ' + kNm(p.lim.Mu) + ' / ' + kNm(p.lim.Mv) + ' / ' + kNm(p.lim.T) + ')'
         + ', ' + p.broken + ' members broken (' + (p.ev.grp || 'its bay') + ', ' + p.stray + ' others), the part rigid to ' + (p.rigid ? (1000 * p.rigid.dmax).toFixed(1) + ' mm and ' + f2(p.rigid.moved) + ' m off' : '-') + '; clusters now ' + p.clusters.join(', ') : 'NOTHING PARTED');
