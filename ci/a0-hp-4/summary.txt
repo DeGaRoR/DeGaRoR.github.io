@@ -1,5 +1,5 @@
-RUNNING a0-hp-4: L05 of L26 started 2026-12-22T02:54:51Z
-counts: PASS 28 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 92 of 126
+RUNNING a0-hp-4: L06 of L26 started 2026-12-22T02:55:11Z
+counts: PASS 42 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 78 of 126
 
 == one row per gate (verdict from its own GATE line):
   SCENERYLIGHTS    | PASS   [L04.log]
@@ -30,20 +30,20 @@ counts: PASS 28 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   TIPROW           | PASS   [L05.log]
   PIERS            | PASS   [L05.log]
   STRIPGROUND      | PASS   [L05.log]
-  RWYLIGHTS        | (not run yet, line 6)
-  FIT              | (not run yet, line 6)
-  WATER            | (not run yet, line 6)
-  MASS             | (not run yet, line 6)
-  DRAFTING         | (not run yet, line 6)
-  CLOCK            | (not run yet, line 6)
-  QSCUT            | (not run yet, line 6)
-  LEAVES           | (not run yet, line 6)
-  DRAG             | (not run yet, line 6)
-  SNOWMUDFX        | (not run yet, line 6)
-  ANIMOTION        | (not run yet, line 6)
-  PLANELISTS       | (not run yet, line 6)
-  WORLD            | (not run yet, line 6)
-  FLOATSCLASSIC    | (not run yet, line 6)
+  RWYLIGHTS        | PASS   [L06.log]
+  FIT              | PASS   [L06.log]
+  WATER            | PASS   [L06.log]
+  MASS             | PASS   [L06.log]
+  DRAFTING         | PASS   [L06.log]
+  CLOCK            | PASS   [L06.log]
+  QSCUT            | PASS   [L06.log]
+  LEAVES           | PASS   [L06.log]
+  DRAG             | PASS   [L06.log]
+  SNOWMUDFX        | PASS   [L06.log]
+  ANIMOTION        | PASS   [L06.log]
+  PLANELISTS       | PASS   [L06.log]
+  WORLD            | PASS   [L06.log]
+  FLOATSCLASSIC    | PASS   [L06.log]
   INTROSTATE       | (not run yet, line 7)
   GROUNDQUERY      | (not run yet, line 7)
   SOILWET          | (not run yet, line 7)
