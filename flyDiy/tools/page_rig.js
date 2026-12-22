@@ -185,6 +185,7 @@ async function start(o) {
   const RC = require('./remote_chrome.js'), REM = RC.enabled();
   const chrome = REM ? null : findChrome(); if (!REM && !chrome) throw new Error('page_rig: no Chrome found (set CHROME=<path>)');
   if (REM) await RC.lock(name, s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] ' + name + ': ' + s));
+  if (REM) { try { await RC.sweepOwn(s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] ' + name + ': ' + s)); } catch (e) {} }   // WS-523
   const sport = REM ? RC.PORT : +(o.port || await freePort());
   const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'page_rig_'));
   const rig = { log, errors: [], size, gpu: null, plane: null, flying: false, closed: false, misses: 0, maxMiss: o.maxMiss || 2, lastNear: false };
@@ -196,8 +197,9 @@ async function start(o) {
     if (srv && !srv.__dead) { srv.__dead = true; try { srv.kill(); } catch (e) {} }
     if (REM) RC.unlock();
   };
-  const onExit = () => kill(), onInt = () => process.exit(130);
-  process.on('exit', onExit); process.on('SIGINT', onInt); process.on('SIGTERM', onInt);
+  // (WS-523: a stop signal closes the REMOTE tab, by id, before the exit; a taskkill /F runs nothing - the tab record covers it)
+  const onExit = () => kill(), onInt = async () => { if (REM && remTgt && cmd) { try { await Promise.race([RC.closeTarget(remTgt.id, cmd), sleep(5000)]); } catch (e) {} } process.exit(130); };
+  process.on('exit', onExit); process.on('SIGINT', onInt); process.on('SIGTERM', onInt); try { process.on('SIGBREAK', onInt); } catch (e) {}
   capT = setTimeout(async () => { log('HARD CAP ' + cap + ' s reached: closing Chrome and the server, exit 3'); if (REM && remTgt) { try { await Promise.race([RC.closeTarget(remTgt.id, cmd), sleep(5000)]); } catch (e) {} } kill(); process.exit(3); }, cap * 1000);
 
   try {

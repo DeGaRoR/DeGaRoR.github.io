@@ -73,6 +73,7 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
   - The page is served from this box with `_serve.js` on the machine's port (every interface), at `http://<box>:<port>`.
   - The run opens its OWN tab (`/json/new`), brings it to the front, and accepts any "Leave site?" dialog on it.
   - At the end it closes ONLY that tab, and never the remote's last one: a Chrome whose last tab closes quits, and the user must relaunch it. It never sends `Browser.close` and never kills anything there.
+  - Every exit closes it (WS-523): the normal end, a failed build, a stop signal, and `plane_shot`'s own budget (`--secs`: at that time the run closes its tab and exits). A caller that kills the run first (a `spawnSync` timeout is `TerminateProcess` on Windows, so no handler runs) leaves a tab behind. For that case each tab the rig opens is written by id to `<lockdir>/remote_gpu_<name>.tabs`. The next remote run on that machine closes those recorded ids once it holds the lock. It never closes an unrecorded tab (the user's, another session's). A caller's timeout must stay above the run's `--secs` (BETA passes `--secs 1140` under its 1200 s kill).
 - The 1060 desktop: name `1060` in the hosts file. Its Chrome is started by the user with its own profile.
 - Run a gate on it under a plain weight-1 CPU token, never a box `--gpu` token. No browser runs on the box, so `CPU_WEIGHT=1` is true here; without it cpu_token refuses a browser gate as a software browser:
   `CPU_WEIGHT=1 bash D:/Dev/flydiy-notes/cpu_token.sh run <NAME> -- env FLYDIY_REMOTE_CHROME=1060 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
@@ -87,7 +88,7 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
 - The remote tab is a rig to the game (`Emulation.setAutomationOverride`, so `navigator.webdriver` is true on that tab only). `welcome.js` skips the Welcome card and the mode menu only for a rig or localhost. Without it PAGERIG waited 420 s on the Welcome card.
 - FILES: Chrome there cannot read a box path. `DOM.setFileInputFiles` with `D:/...` reads nothing on the 1060, and the page keeps its Cub (22 Dec, the angled-leg fork).
   - The one rig path that feeds a file is `plane_shot.js --build` (the fleet's Import, `#gFile`). In remote mode it builds the File in the page from the file's text (DataTransfer + a change event, the same user door).
-  - It then FAILS the run if the rows that differ from the page's previous card did not move.
+  - It then FAILS the run if the load never ran (WS-523). Before the import it puts a non-enumerable mark on the page's build log (`GARAGE_SPEC.log()`). `loadSpec` replaces that object on every load, so a mark still there means no load. Without that door it falls back to the rows that differ from the page's previous card, allowing the game's rewritten rows. The old row test failed real imports on the 1060 ("0 of the 1", "17 of the 19"): the rows left "differing" were the 2 of 892 that `clampSpec` rewrites on every load. Offline checks: `node flyDiy/tools/remote_chrome_unit.js`.
   - `page_rig.js` feeds no file: seeds, init scripts and probes travel as text, and the media come over HTTP.
   - A new rig that feeds a file must do the same.
 - RECIPE: run a gate of YOUR branch on the 1060.
