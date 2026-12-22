@@ -1,0 +1,12 @@
+# bad: [a89495fec17981a1275ececaf99f5abcba9de7a9] train L31c: merge origin/claude/ready/pilot1-circuit
+# good: [2c16444142d718b9a40c0616b8c6adc78eecc46c] train L31c: merge origin/claude/ready/atmo-wrap
+git bisect start 'a89495fec17981a1275ececaf99f5abcba9de7a9' '2c16444142d718b9a40c0616b8c6adc78eecc46c'
+# bad: [fd22388ca484d6bccd3b2bb0493808977e52dd1e] Merge branch 'claude/pilot-yawrate' into claude/pilot1-p2p4
+git bisect bad fd22388ca484d6bccd3b2bb0493808977e52dd1e
+# bad: [192baadafbedc49a62a2573d22efaa15a6475916] G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3)
+git bisect bad 192baadafbedc49a62a2573d22efaa15a6475916
+# good: [e654fa186d8cca76d06d8bdbab7c758f26e65e8a] G3911 P0 fix: the phase list kept (phases.push was dropped by the arrivals patch - every trace threw "reading t" at the summary, 3 Nov P1 slot 11:41-11:52)
+git bisect good e654fa186d8cca76d06d8bdbab7c758f26e65e8a
+# good: [fcb917531e9444ebe8bfcd1a627e3a44f813dd59] merge PILOT-1 P1 (bc280a3c9) + P0's trace (e654fa186) as the base of P2-P4
+git bisect good fcb917531e9444ebe8bfcd1a627e3a44f813dd59
+# first bad commit: [192baadafbedc49a62a2573d22efaa15a6475916] G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3)

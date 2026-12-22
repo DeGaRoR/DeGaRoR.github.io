@@ -11,3 +11,6 @@ stage 1 first bad: a89495fec17981a1275ececaf99f5abcba9de7a9 2026-11-04 train L31
 == stage 2: inside the merge, 2c16444142d718b9a40c0616b8c6adc78eecc46c..a89495fec17981a1275ececaf99f5abcba9de7a9
 Bisecting: 9 revisions left to test after this (roughly 3 steps)
 [fd22388ca484d6bccd3b2bb0493808977e52dd1e] Merge branch 'claude/pilot-yawrate' into claude/pilot1-p2p4
+stage 2 first bad: 192baadafbedc49a62a2573d22efaa15a6475916 2026-11-04 G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3)
+done 2026-12-22T20:00:18Z
+END 0

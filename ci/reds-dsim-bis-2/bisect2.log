@@ -8,3 +8,21 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [fcb917531e9444ebe8bfcd1a627e3a44f813dd59] merge PILOT-1 P1 (bc280a3c9) + P0's trace (e654fa186) as the base of P2-P4
 running 'bash' '/tmp/reds-bis/step.sh'
+192baadafbedc49a62a2573d22efaa15a6475916 is the first bad commit
+commit 192baadafbedc49a62a2573d22efaa15a6475916
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Nov 4 05:05:43 2026 +0100
+
+    G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3)
+    
+    The slope reads only the ground under the final flown; the circuit at 1,000 ft, level
+    to abeam the aim, the height off over the rest of the downwind and a descending base,
+    rolled out on the slope; the final's length in time for the type; the pattern speed; the
+    flaps in stages; the planned height and the flown height one rule. Not yet flown.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/src/core/25_airfield.js |  19 ++++++--
+ flyDiy/src/core/43_pilot.js    | 101 +++++++++++++++++++++++++++++++++--------
+ 2 files changed, 98 insertions(+), 22 deletions(-)
+bisect found first bad commit
