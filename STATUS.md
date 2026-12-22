@@ -1,13 +1,20 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T06:35:50Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.79 2.83 4.52
+- State: ALIVE. Updated: 2026-12-22T06:48:18Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.62 4.55 4.65
 
 ## Running now (here)
-- a0-boathull-keel (A0-BOAT, first in line) ref=febc821d4, no build: the FIX / MASTER keel lines + BOATLAB, started 06:34Z -> claude/ci-results-a0-boathull-keel
-- cc-m RE-RUNS ALONE: INSTANT (OOM-killed in the main run), then ROUNDTRIP (cut at 1800 s), one run_gates each, started 06:35Z -> claude/ci-results-cc-m, ci/cc-m/rerun/
+- cc-m RE-RUNS ALONE: INSTANT (OOM-killed in the main run), then ROUNDTRIP (cut at 1800 s), started 06:35Z -> claude/ci-results-cc-m, ci/cc-m/rerun/
 - skis-tr1 (A0-SKIS) ref=1f60f66dd [build] _skis_ardent.js packed+powder x land+to --trace, started 06:07Z (long landing flights) -> claude/ci-results-skis-tr1
-- NEXT here: roster-base P2, then P3 (unless a helper frees first).
+- deform-tailcap-c (cert ready) ref=b5f499ef8: TAILCAP on 1e8fe97cc b4a37fa35 055c11621 6f02cc384 b5f499ef8 -> claude/ci-results-deform-tailcap-c
+  then deform-buildtime-a ref=c5fa383ed (a probe, no limit: two cores interleaved on this machine, medians of 15; the load is printed beside it) -> claude/ci-results-deform-buildtime-a
+
+## Local queue (runs one item at a time once the cc-m re-runs end)
+1. roster-base P2 ref=801e13aac [build] -> claude/ci-results-roster-base-p2
+2. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3
+3. thrplate-1 (* Planes) ref=f789f2718 [build] + its master 8dec759d6 checks + CREWSKIN overlay -> claude/ci-results-thrplate-1
+   with ws498-1 (* Planes) ref=34c7780b5 [build] + master checks + PLANELISTS both sides, side by side as asked -> claude/ci-results-ws498-1
+   (vetted: all node)
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; they will be reused for later jobs)
 - deform-ws189-2 CARD   -> claude/ci-results-deform-ws189-2-card   (then WORKER-10 writes the table on claude/ci-results-deform-ws189-2)
@@ -17,15 +24,11 @@
 - deform-cert-c ref=c5fa383ed [build, uncommitted], 7 long-runner lists -> claude/ci-results-deform-cert-c
   (DMGDETERMINISM run with CHROMIUM=/nonexistent: its node parts only, part 4 the page not run - browser refused)
 
-## Queue here (in order)
-0. roster-base (* Livery, A0's order) ref=801e13aac [build, uncommitted]: P2, P3 still to place (P1 and P4 on helpers) -> claude/ci-results-roster-base
-   to helpers/slots as they free; vetted: all node (QSCUT's quickshot is node; PERFBENCH is a selftest, no timing limit)
-1. labend-2 (see above)
-2. labmenu2-tip   (text from jobs-moved-to-w10.md on worker5-status: NOT YET WRITTEN there at 03:23Z)
-3. dragsame-a/b, cc2-m/cc3-b, engrows-2-ab (texts on worker4/5-status: NOT YET WRITTEN)
-- DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
+## Still waiting for their text
+- labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- a0-boathull-keel (A0-BOAT) febc821d4: BOATLAB FAIL (1 row: seawind B4 keel +6.0 cm, within 3 cm); all 40 FIX/MASTER keel lines in its summary -> claude/ci-results-a0-boathull-keel
 - cc-m (A0, master side of card-contract) 28eb53644 + build 4d970a251712: 27 PASS, 2 FAIL (DESIGNCHECK, JOINPARITY), 2 NO VERDICT (INSTANT killed by the 05:19Z OOM; ROUNDTRIP cut at 1800 s), BETA SKIPPED-BROWSER -> claude/ci-results-cc-m (re-runs of the two NO VERDICTs running, see above)
 - labend-2  0f09fefae [build]: 5 PASS, 7 FAIL (TAKEOFF, SLOPE, TAILWHEEL, FLIGHTQ, ROUTE [2/3 shards], STOL, PILOTMATRIX), 1 NO VERDICT (DESTTO shard 1/3 cut at 1800 s) -> claude/ci-results-labend-2
 - deform-tailcap-b  TAILCAP: b5f499ef8 FAIL (petrel row), c5fa383ed FAIL (same petrel row), a295de805 NO VERDICT (THROW: _tailcap_check.js not in that tree); BIPLANE SKIPPED-TIMING on all three -> claude/ci-results-deform-tailcap-b
