@@ -1,0 +1,29 @@
+{
+ "order": [
+  "BC7",
+  "TARR",
+  "PACKINPUTS",
+  "ASSETS",
+  "BLDLIGHT",
+  "CITYHOST",
+  "GLLOSS",
+  "KITHOST",
+  "METKIT",
+  "BUILT",
+  "COMMITHYGIENE"
+ ],
+ "lineOf": {
+  "BC7": 4,
+  "TARR": 4,
+  "PACKINPUTS": 4,
+  "ASSETS": 4,
+  "BLDLIGHT": 4,
+  "CITYHOST": 4,
+  "GLLOSS": 4,
+  "KITHOST": 4,
+  "METKIT": 4,
+  "BUILT": 4,
+  "COMMITHYGIENE": 4
+ },
+ "skipped": {}
+}
