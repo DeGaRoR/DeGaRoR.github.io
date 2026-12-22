@@ -1,0 +1,11 @@
+job: deform-sheetworker-pair
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD (checked out, detached): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T10:19:31Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  R=$(pwd); C=/workspace/wt/deform-sheetworker-pair-card; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $C 6c3f08a63e18c3278cb6902664a846ccd1218674 2>&1; for side in master card; do W=$R; [ $side = card ] && W=$C; echo "##### SECTION $side: $(git -C $W rev-parse HEAD)"; ( cd $W/flyDiy && node tools/build.js && node tools/_sheetworker_check.js && node tools/_sheetworker_check.js --selftest; echo "### $side exit $?" ); done; git -C /workspace/DeGaRoR.github.io worktree remove --force $C
+runner: WORKER-10 (cloud), node only
