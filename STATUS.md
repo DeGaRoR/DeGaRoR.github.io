@@ -1,19 +1,19 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T06:48:18Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.62 4.55 4.65
+- State: ALIVE. Updated: 2026-12-22T07:07:13Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.39 5.63 4.80
 
 ## Running now (here)
-- cc-m RE-RUNS ALONE: INSTANT (OOM-killed in the main run), then ROUNDTRIP (cut at 1800 s), started 06:35Z -> claude/ci-results-cc-m, ci/cc-m/rerun/
-- skis-tr1 (A0-SKIS) ref=1f60f66dd [build] _skis_ardent.js packed+powder x land+to --trace, started 06:07Z (long landing flights) -> claude/ci-results-skis-tr1
-- deform-tailcap-c (cert ready) ref=b5f499ef8: TAILCAP on 1e8fe97cc b4a37fa35 055c11621 6f02cc384 b5f499ef8 -> claude/ci-results-deform-tailcap-c
-  then deform-buildtime-a ref=c5fa383ed (a probe, no limit: two cores interleaved on this machine, medians of 15; the load is printed beside it) -> claude/ci-results-deform-buildtime-a
+- cockpitfix-c1 (A0, landing; no helper free, all 5 busy) ref=32b72611f, no build, 22 gates --jobs=2, started 06:59Z -> claude/ci-results-cockpitfix-c1
+- skis-tr1 (A0-SKIS) ref=1f60f66dd [build] _skis_ardent.js --trace, started 06:07Z (long landing flights) -> claude/ci-results-skis-tr1
+- deform-tailcap-c (cert ready): 1e8fe97cc PASS, b4a37fa35 PASS, 055c11621 FAIL, then 6f02cc384, b5f499ef8 -> claude/ci-results-deform-tailcap-c
+  then deform-buildtime-a ref=c5fa383ed (a probe, no limit; load printed beside it) -> claude/ci-results-deform-buildtime-a
 
-## Local queue (runs one item at a time once the cc-m re-runs end)
-1. roster-base P2 ref=801e13aac [build] -> claude/ci-results-roster-base-p2
-2. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3
-3. thrplate-1 (* Planes) ref=f789f2718 [build] + its master 8dec759d6 checks + CREWSKIN overlay -> claude/ci-results-thrplate-1
-   with ws498-1 (* Planes) ref=34c7780b5 [build] + master checks + PLANELISTS both sides, side by side as asked -> claude/ci-results-ws498-1
+## Local queue (one item at a time)
+1. cc-m ROUNDTRIP re-run alone (the first try never ran: a WORKER-10 runner bug - it ran from the wrong folder). INSTANT re-run alone is done: GATE INSTANT: FAIL (4 row(s) differ: halfW, roofY, noseDroop, dashBack DIFFER 311)
+2. roster-base P2 ref=801e13aac [build] -> claude/ci-results-roster-base-p2
+3. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3
+4. thrplate-1 (* Planes) ref=f789f2718 [build] + master 8dec759d6 checks + CREWSKIN overlay, side by side with ws498-1 (* Planes) ref=34c7780b5 [build] + master checks + PLANELISTS both sides
    (vetted: all node)
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; they will be reused for later jobs)
