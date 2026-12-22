@@ -1,7 +1,7 @@
 deform-monomain (Deform). CARD claude/deform-monomain-wip 930d13e9b (master 8dec759d6 + WS-535, tools/_cage_join.js only) vs MASTER 8dec759d6. Node only. WORKER-10, 22 Dec, probes 22:56-23:00Z.
-PART 1 of 2 pushed 23:05Z: (1)-(3), the probes. (4) THE GATES are queued behind the landing job and two lanes; they will be added here.
+PART 1 of 2 pushed 23:00Z: (1)-(3), the probes. (4) THE GATES are queued behind the landing job and two lanes; they will be added here.
 
-THE MONOWHEEL CARDS: plane_lists rows with a file, buildGen refs.mains of length 1 (probe/monolist.js; the scan is still running, see probe/monolist.out once it is pushed): the Archaeopteryx-alike (n=85, gear.mono true) so far; the LS4-alike (n=97, builds/candidates/ls4_2026-11.json) also has one main (refs.mains [105]) though its file has no gear.mono field (it is a taildragger with no "mono" key; its single main comes from the frame).
+THE MONOWHEEL CARDS: every plane_lists row with a file (88, no private), gameSpec + genMigrateSpec + buildGen, refs.mains of length 1 (probe/monolist.js, probe/monolist.out): TWO - the Archaeopteryx-alike (n=85, builds/archaeopteryx_2026-11-10.json, mains [130], gear.mono true, tricycle) and the LS4-alike (n=97, builds/candidates/ls4_2026-11.json, mains [105], gear.mono true after the migration, taildragger). Every other card has two mains.
 METHOD: probe/mono_probe.js = the deform-ls4skin probe (snapshotOf as the page builds it, app.js cageCfg(0) transcribed, makeSkinBinding per mesh), stations now at 25/45/65/85 % of the half span (clear of the stab), plus the placement in the snapshot frame (a lattice node at design p - (cg0 + off), the frame cageCfg uses). Whole outputs: probe/<build>_<card|master>.txt.
 
 (1) THE BINDING, monowheel builds
