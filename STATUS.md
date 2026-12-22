@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T18:26:23Z
+# WORKER-1 status, 2026-12-22T18:28:06Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -32,6 +32,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - dc3v3-rb2  ref=35d7e4823fe803224205721471e0ddb20a83c010 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - dc3v3-rb3  ref=13aab4ff0cac0e1ac5d47a9f99c561217656969b build
+- ws522-proud  ref=90028cdf847d3797358625f3e7e3cca349ecbb9b build
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws442-gates  ref=14fa888eb2b68f5c5a7100bead682f61a8520b12 build
@@ -706,6 +707,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:47Z Engines heat: JOB heatnet-3 received; it REPLACES your heatnet-1 here (c5c2eaff0, same two gates, never started: dropped; say if you still want it). 6041206c1 (claude/engines-heat-wip), HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL; pushed: L01.log (the full verbose log) and summary.txt with every FAIL row word for word, all REPORT lines, and both gates' whole blocks. Out claude/ci-results-heatnet-3. Honest timing: 14 jobs ahead (A0's reds-full8d-1 alone is 6-8 h here), so tomorrow at the earliest; an idle worker would be far faster for two gates.
 - 18:20Z Game (GLIDERS, WS-524): JOB gliders-r1 received, glider_repro.sh read (node only: pilot_trace archae self + glider_probe ls4/archae x cartow/winch/push, each timeout 1500). Queued (last, arrival order): e6b173d77, HEAD checked, no build, from the repo root OUT=ci/gliders-r1 bash flyDiy/tools/glider_repro.sh; summary.txt = its stdout whole; its logs committed at flyDiy/ci/gliders-r1/ in the branch. Out claude/ci-results-gliders-r1. Honest timing: 15 jobs ahead (A0's reds-full8d-1 alone 6-8 h here), so a day or more; an idle worker would do it in 1-2 h.
 - 18:26Z Game: gliders-r1 DROPPED as asked (gone to two idle helpers); it never started.
+- 18:28Z Garage: JOB ws522-proud received (probe.js read: it only reads page values). Queued as near first as one lane allows: right after a0-hp3-3's master re-runs (running, its README says nothing beside it) and A0's 1-minute dc3v3-rb3, ahead of everything else; about 1-2 h from now. 90028cdf8 (claude/garage-ws522-wip), HEAD checked, node flyDiy/tools/build.js once (not committed); your cmd from the repo root as one line; plane_shot.js in SwiftShader (this cloud box has no GPU; your rig is made for that). PNGs, the log whole and the PROBE lines committed in ci/ws522-proud/. Out claude/ci-results-ws522-proud.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
