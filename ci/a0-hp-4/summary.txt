@@ -1,5 +1,5 @@
-RUNNING a0-hp-4: L04 of L26 started 2026-12-22T02:54:39Z
-counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 106 of 126
+RUNNING a0-hp-4: L05 of L26 started 2026-12-22T02:54:51Z
+counts: PASS 28 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 92 of 126
 
 == one row per gate (verdict from its own GATE line):
   SCENERYLIGHTS    | PASS   [L04.log]
@@ -16,20 +16,20 @@ counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   PATCHBOUNDS      | PASS   [L04.log]
   PROPS            | PASS   [L04.log]
   SURF             | PASS   [L04.log]
-  SEATS            | (not run yet, line 5)
-  FADES            | (not run yet, line 5)
-  ASSETBUDGET      | (not run yet, line 5)
-  DAY              | (not run yet, line 5)
-  REALREFS         | (not run yet, line 5)
-  STORAGE          | (not run yet, line 5)
-  ELEC             | (not run yet, line 5)
-  STORY            | (not run yet, line 5)
-  PLANETHUMB       | (not run yet, line 5)
-  WEARTAB          | (not run yet, line 5)
-  SKINMAT          | (not run yet, line 5)
-  TIPROW           | (not run yet, line 5)
-  PIERS            | (not run yet, line 5)
-  STRIPGROUND      | (not run yet, line 5)
+  SEATS            | PASS   [L05.log]
+  FADES            | PASS   [L05.log]
+  ASSETBUDGET      | PASS   [L05.log]
+  DAY              | PASS   [L05.log]
+  REALREFS         | PASS   [L05.log]
+  STORAGE          | PASS   [L05.log]
+  ELEC             | PASS   [L05.log]
+  STORY            | PASS   [L05.log]
+  PLANETHUMB       | PASS   [L05.log]
+  WEARTAB          | PASS   [L05.log]
+  SKINMAT          | PASS   [L05.log]
+  TIPROW           | PASS   [L05.log]
+  PIERS            | PASS   [L05.log]
+  STRIPGROUND      | PASS   [L05.log]
   RWYLIGHTS        | (not run yet, line 6)
   FIT              | (not run yet, line 6)
   WATER            | (not run yet, line 6)
