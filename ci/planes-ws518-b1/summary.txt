@@ -1,7 +1,7 @@
-IN PROGRESS - JOB planes-ws518-b1. CARDS: SKIPPED-BROWSER (its page part launches Chromium; this runner is node only). The other 13 gates run; verdicts only from each gate's own GATE line (every shard).
-Compared side by side with planes-ws518-a1 (run at the same time on the same 4-core box); 'by name' = the row's text with every number stripped.
+IN PROGRESS - JOB planes-ws518-b1 (212015fd8, the base). CARDS: SKIPPED-BROWSER (its page part launches Chromium; node only here). Verdicts only from each gate's own GATE line (every shard).
+Run in two batches: batch 1 (all 13) ran beside planes-ws518-a1 and was stopped at 17:33Z after an out-of-memory kill (4 DERIVED shards at once); its finished gates STOL, GEN, UISMOKE stand. Batch 2 ran the other 10 (run_batch2.log), beside the reds-dsim-bis-2 bisect.
 
-gate verdicts b1 (each gate's own GATE line, every shard):
+gate verdicts  (each gate's own GATE line, every shard):
 COWL           pending
 COOL           pending
 CARDS          SKIPPED-BROWSER
@@ -18,32 +18,4 @@ GEN            PASS  [PASS / PASS / PASS / PASS]
 SPECFIX        pending
 counts: pending 11, PASS 3
 
-gate verdicts a1 (each gate's own GATE line, every shard):
-COWL           pending
-COOL           pending
-CARDS          SKIPPED-BROWSER
-JOIN           pending
-JOINPARITY     pending
-STOL           PASS  [PASS]
-GEOPARITY      pending
-BENCH          pending
-DERIVED        pending
-UISMOKE        PASS  [PASS]
-ARCHETYPES     pending
-PARTS          pending
-GEN            PASS  [PASS / PASS / PASS / PASS]
-SPECFIX        pending
-counts: pending 11, PASS 3
-
-==== FAIL rows word for word (b1) ====
-
-==== FAIL rows word for word (a1) ====
-
-==== red rows only on b1 (by name, numbers stripped) ====
-(none)
-
-==== red rows only on a1 (by name) ====
-(none)
-
-==== same row on both, numbers differ (b1 then a1) ====
-(none)
+==== FAIL rows word for word (A) ====
