@@ -1,4 +1,4 @@
-STATE: RUNNING (list 1 done, list 2 starting)
+STATE: RUNNING (list 2 running)
 SHA: b77161fadd4c5f8da8386d26c17b89b8f05dc605 (= origin/claude/ws189-wall-2)
 BUILD: tools/flight_core.js (5230.5 KB), index.html (21224.2 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0561bb5081c5 (496 named inputs), 2838 ms
 WS-189 count (grep -c 'WS-189' tools/flight_core.js): 7
@@ -62,9 +62,12 @@ TREECRASH FAIL  (gate lines: PASS,FAIL,FAIL)
 list1 totals: PASS 11, FAIL 8, NO VERDICT 0
 
 == list2 ==
-DMGSETTLE PENDING
+DMGSETTLE FAIL
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
 DMGWALL PENDING
 HITBOX PENDING
 PARKED PENDING
-list2 totals: PASS 0, FAIL 0, NO VERDICT 0 (not started)
+list2 totals: PASS 0, FAIL 1, NO VERDICT 0
 
