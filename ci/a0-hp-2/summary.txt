@@ -1,4 +1,4 @@
-a0-hp-2: line 11/26 in 02:10:17
+a0-hp-2: line 12/26 in 02:29:33
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -103,9 +103,9 @@ L11 ROLLANIM         2x 32 archetypes, the club shed; the eye planned in the wor
 L11 NACLAG           PASS
 L11 CLOCKBAKE        PASS
 L11 DMGHEAL          PASS
-L12 SIMDIVERGE       not run yet
-L12 PATCHWORKER      not run yet
-L12 FRAMECOST        not run yet
+L12 SIMDIVERGE       PASS
+L12 PATCHWORKER      PASS
+L12 FRAMECOST        FAIL (15)
 L13 SKISFLY          not run yet
 L13 GLIDE            not run yet
 L13 TERRAINMATCH     not run yet
@@ -172,5 +172,22 @@ note: EDBUGS, ROLLANIM print two GATE lines, one of information and one "PASS", 
 == L11.log: ===== LINE 11/26 2026-12-22T02:01:10Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,ROLLANIM,NACLAG,CLOCKBAKE,DMGHEAL -> ===== EXIT 1 2026-12-22T02:10:17Z
   LIGHT FAIL rows, word for word:
         FAIL the studio is back — a second light rig with no switches, entered by accident when the hangar fails to build (its switch is no longer the phone profile or the MENU option alone: 2 writes)
+== L12.log: ===== LINE 12/26 2026-12-22T02:10:20Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE,PATCHWORKER,FRAMECOST -> ===== EXIT 1 2026-12-22T02:29:33Z
+  FRAMECOST FAIL rows, word for word:
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-counts so far: PASS 88 / FAIL 9 / NO VERDICT 0
+counts so far: PASS 90 / FAIL 10 / NO VERDICT 0
