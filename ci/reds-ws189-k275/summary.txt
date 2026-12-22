@@ -1,0 +1,45 @@
+DONE reds-ws189-k275: END 0 is done.txt's last line. V7, K 2.75, WS189P=3. Probe results from the probe copy _obst_probe.js (d: drift speed DRIFT variable; w: the wall row's hold throttle WALLTHR variable, the gate holds 0.35), not GATE OBSTACLE's own verdict on the tree.
+
+== d (sweep.txt last line: END 0)
+V7_K2.75_C1_P3_D1.0: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_K2.75_C1_P3_D1.25: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_K2.75_C1_P3_D1.5: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_K2.75_C1_P3_D1.75: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_K2.75_C1_P3_D2.0: GATE OBSTACLE: PASS - 0 FAIL rows
+
+== w (sweep.txt last line: END 0)
+V7_T0.3: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_T0.35: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_T0.4: GATE OBSTACLE: PASS - 0 FAIL rows
+V7_T0.45: GATE OBSTACLE: PASS - 0 FAIL rows
+
+d/sweep.txt:
+build exit 0
+1
+V7 K2.75 C1 P3 D1.0 exit 0 |  wall: 1.47 m/s into / off
+V7 K2.75 C1 P3 D1.25 exit 0 |  wall: 1.47 m/s into / off
+V7 K2.75 C1 P3 D1.5 exit 0 |  wall: 1.47 m/s into / off
+V7 K2.75 C1 P3 D1.75 exit 0 |  wall: 1.47 m/s into / off
+V7 K2.75 C1 P3 D2.0 exit 0 |  wall: 1.47 m/s into / off
+END 0
+d/trace.txt:
+V7 K2.75 C- P3 D1.0 pid 24378 {"n":0,"fyMax":0,"at":null}
+V7 K2.75 C- P3 D1.0 pid 24351 {"n":460,"fyMax":81.43122951507574,"at":[106,"WB",0.5,0.0018,-0.798],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0662,"node":[49,"WF"],"n":370},"float":{"max":0.0774,"node":[151,"HLK"],"n":19515}}}
+V7 K2.75 C- P3 D1.25 pid 24429 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0662,"node":[49,"WF"],"n":370},"float":{"max":0.0898,"node":[151,"HLK"],"n":17964}}}
+V7 K2.75 C- P3 D1.5 pid 24596 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0662,"node":[49,"WF"],"n":370},"float":{"max":0.1024,"node":[151,"HLK"],"n":17038}}}
+V7 K2.75 C- P3 D1.75 pid 24699 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0662,"node":[49,"WF"],"n":370},"float":{"max":0.1156,"node":[151,"HLK"],"n":21329}}}
+V7 K2.75 C- P3 D2.0 pid 25017 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0662,"node":[49,"WF"],"n":370},"float":{"max":0.1322,"node":[151,"HLK"],"n":20221}}}
+
+w/sweep.txt:
+build exit 0
+1
+V7 T0.3 exit 0 |  ok 1.27 m/s into / off worst speed back 2.22 
+V7 T0.35 exit 0 |  ok 1.47 m/s into / off worst speed back 2.91 
+V7 T0.4 exit 0 |  ok 1.26 m/s into / off worst speed back 3.19 
+V7 T0.45 exit 0 |  ok 1.03 m/s into / off worst speed back 3.53 
+END 0
+w/trace.txt:
+V7 K2.75 C- P3 D- pid 25249 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0254,"node":[49,"WF"],"n":177},"float":{"max":0.1024,"node":[151,"HLK"],"n":17038}}}
+V7 K2.75 C- P3 D- pid 25375 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0662,"node":[49,"WF"],"n":370},"float":{"max":0.1024,"node":[151,"HLK"],"n":17038}}}
+V7 K2.75 C- P3 D- pid 25840 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0907,"node":[49,"WF"],"n":407},"float":{"max":0.1024,"node":[151,"HLK"],"n":17038}}}
+V7 K2.75 C- P3 D- pid 26150 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.1152,"node":[49,"WF"],"n":449},"float":{"max":0.1024,"node":[151,"HLK"],"n":17038}}}
