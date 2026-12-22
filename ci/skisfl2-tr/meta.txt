@@ -1,0 +1,8 @@
+SHA: 8e260804926c4c4820e294c0b073cd85cba38204
+HEAD check: 8e260804926c4c4820e294c0b073cd85cba38204 (matches)
+UTC start: 2026-12-22T10:10:20Z
+UTC end: 2026-12-22T10:36:38Z
+CPUs: 4
+Worktree: git worktree add --detach <dir> 8e260804926c4c4820e294c0b073cd85cba38204
+Command (run from worktree top, ( cmd ) > run.log 2>&1):
+echo "### node flyDiy/tools/build.js (uncommitted)"; node flyDiy/tools/build.js; echo "### build exit $?"; cd "$(git rev-parse --show-toplevel)/flyDiy" && mkdir -p ci/skisfl2-tr && node tools/_skis_ardent.js --case skis_packed,skis_powder --legs land --trace ci/skisfl2-tr/ard > ci/skisfl2-tr/stdout.txt 2>&1; echo "exit $?" >> ci/skisfl2-tr/stdout.txt
