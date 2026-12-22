@@ -1,0 +1,48 @@
+### LS4-alike (n=97) PROBE single-main patch  (builds/candidates/ls4_2026-11.json)
+  cageCfg(0): off [0.492,0.012,0.000], zRoot 0.376, xMin -0.825, xMax 0.565, yMin -0.272   (design: {"dx0":2.145,"dy0":0.455,"xLE":1.47025,"chord":0.9,"sw":0.09,"tipX":0.09,"span":15,"cg0":[1.652,0.443,0]}; snap.off [0.4924262919010078,0.012035056363918162])
+  the spar nodes (WF, WR; plane 0) by |z| station, design x - dx0 and y - dy0 (the snapshot-local frame cageCfg uses): 0.32 [WF x -0.54 y 0.03, WR x -0.09 y 0.02, WF x -0.54 y 0.03, WR x -0.09 y 0.02]; 2.71 [WF x -0.51 y 0.15, WR x -0.06 y 0.15, WF x -0.51 y 0.15, WR x -0.06 y 0.15]; 4.63 [WF x -0.49 y 0.25, WR x -0.04 y 0.25, WF x -0.49 y 0.25, WR x -0.04 y 0.25]; 5.11 [WF x -0.48 y 0.30, WR x -0.03 y 0.30, WF x -0.48 y 0.30, WR x -0.03 y 0.30]; 7.50 [WF x -0.45 y 0.56, WR x 0.00 y 0.56, WF x -0.45 y 0.56, WR x 0.00 y 0.56]
+  the wing at |z| = 1, 3, 5, 7 m: the widest-chord vertex ring within 0.6 m (+-0.03 m) of the static merge and the wing control surfaces (parts surf_ail/flap/brk at their pivots; legs, struts and links left out of the LE/TE):
+    |z| 1 (ring at 1.51): x -0.613 .. 0.226, y 0.048 .. 0.179  (636 vertices)
+    |z| 3 (ring at 2.7): x -0.591 .. 0.197, y -0.002 .. 0.238  (828 vertices)
+    |z| 5 (ring at 4.6): x -0.557 .. 0.150, y 0.210 .. 0.331  (1584 vertices)
+    |z| 7 (ring at 7.31): x -0.469 .. -0.102, y 0.525 .. 0.583  (2808 vertices)
+  per mesh: vertices, bound by makeSkinBinding(cageCfg(0)); then at each station bound/total by chord fraction 0-.25 .25-.5 .5-.75 .75-1 (from the station LE/TE above)
+    c8b95a2 [static merge (data.groups)]: 10572 vertices, 7950 bound | |z|1: 192/192 84/84 84/84 276/276 | |z|3: 192/192 84/84 84/84 276/276 | |z|5: 216/216 120/120 144/144 156/156 | |z|7: 108/108 48/48 72/72 90/90
+    ca85fb0 [static merge (data.groups)]: 6666 vertices, 6666 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: 708/708 336/336 360/360 822/822
+    c7d8792 [static merge (data.groups)]: 3648 vertices, 3648 bound | |z|1: - | |z|3: 48/48 144/144 0/0 0/0 | |z|5: - | |z|7: -
+    c9aa1a9LcnavLk0.33 [static merge (data.groups)]: 2604 vertices, 2604 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    c99150dLpnav [static merge (data.groups)]: 1404 vertices, 1404 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    c0a8629Lpnav [static merge (data.groups)]: 1404 vertices, 1404 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    c9aa2ab [static merge (data.groups)]: 34320 vertices, 19920 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 24/24 312/312 | |z|7: -
+    surf_ailR/ccc7a1f [part surf_ailR surf=ailR]: 954 vertices, 954 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 0/0 138/138 | |z|7: 0/0 0/0 0/0 132/132
+    surf_ailR/c9aa2ab [part surf_ailR surf=ailR]: 9360 vertices, 9360 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 0/0 168/168 | |z|7: -
+    surf_ailL/ccc7a1f [part surf_ailL surf=ailL]: 954 vertices, 954 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 0/0 138/138 | |z|7: 0/0 0/0 0/0 132/132
+    surf_ailL/c9aa2ab [part surf_ailL surf=ailL]: 9360 vertices, 9360 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 0/0 168/168 | |z|7: -
+    surf_brkR/c8b95a2 [part surf_brkR surf=brkR]: 72 vertices, 72 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    surf_brkL/c8b95a2 [part surf_brkL surf=brkL]: 72 vertices, 72 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+  (the control surfaces, parts surf_*, take their own binding in app.js (~4885) with this same cfg - shown as the part rows above)
+### Archaeopteryx-alike (n=85) PROBE single-main patch  (builds/archaeopteryx_2026-11-10.json)
+  cageCfg(0): off [2.039,-0.127,0.000], zRoot 0.349, xMin -2.681, xMax -0.571, yMin 0.574   (design: {"dx0":3.357,"dy0":0.174,"xLE":0.8252500000000002,"chord":1.19,"sw":0.52,"tipX":0.52,"span":13,"cg0":[1.318,0.301,0]}; snap.off [2.0385638578746272,-0.12719234889603276])
+  the spar nodes (WF, WR; plane 0) by |z| station, design x - dx0 and y - dy0 (the snapshot-local frame cageCfg uses): 0.29 [WF x -2.35 y 0.87, WR x -1.76 y 0.86, WF x -2.35 y 0.87, WR x -1.76 y 0.86]; 2.36 [WF x -2.30 y 0.91, WR x -1.70 y 0.90, WF x -2.30 y 0.91, WR x -1.70 y 0.90]; 3.27 [WF x -2.27 y 0.93, WR x -1.68 y 0.92, WF x -2.27 y 0.93, WR x -1.68 y 0.92]; 4.43 [WF x -2.12 y 0.95, WR x -1.52 y 0.94, WF x -2.12 y 0.95, WR x -1.52 y 0.94]; 6.50 [WF x -1.83 y 0.98, WR x -1.24 y 0.98, WF x -1.83 y 0.98, WR x -1.24 y 0.98]
+  the wing at |z| = 1, 3, 5, 7 m: the widest-chord vertex ring within 0.6 m (+-0.03 m) of the static merge and the wing control surfaces (parts surf_ail/flap/brk at their pivots; legs, struts and links left out of the LE/TE):
+    |z| 1 (ring at 1.31): x -2.394 .. 1.735, y 0.555 .. 1.012  (1200 vertices)
+    |z| 3 (ring at 2.49): x -2.356 .. -1.245, y 0.807 .. 1.026  (4704 vertices)
+    |z| 5 (ring at 4.43): x -2.143 .. -1.252, y 0.851 .. 1.021  (912 vertices)
+    |z| 7 (ring at 6.49): x -1.807 .. -1.262, y 0.812 .. 0.996  (5628 vertices)
+  per mesh: vertices, bound by makeSkinBinding(cageCfg(0)); then at each station bound/total by chord fraction 0-.25 .25-.5 .5-.75 .75-1 (from the station LE/TE above)
+    c8b95a2 [static merge (data.groups)]: 21690 vertices, 17796 bound | |z|1: 636/636 0/0 0/0 0/0 | |z|3: 216/216 96/96 144/144 180/180 | |z|5: 216/216 108/108 156/156 156/156 | |z|7: 600/600 264/264 312/312 732/732
+    c7d8792 [static merge (data.groups)]: 3648 vertices, 3648 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: 420/420 1500/1500 1440/1440 96/96
+    cffc95a [static merge (data.groups)]: 1440 vertices, 0 bound | |z|1: 0/0 0/0 0/0 0/288 | |z|3: - | |z|5: - | |z|7: -
+    cb9c2cc [static merge (data.groups)]: 5880 vertices, 1872 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    c9aa2ab [static merge (data.groups)]: 62028 vertices, 38856 bound | |z|1: - | |z|3: 0/0 0/0 768/768 1044/1044 | |z|5: - | |z|7: -
+    surf_ailR/ccc7a1f [part surf_ailR surf=ailR]: 954 vertices, 954 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 0/0 138/138 | |z|7: 0/0 0/0 0/0 132/132
+    surf_ailR/c9aa2ab [part surf_ailR surf=ailR]: 10548 vertices, 10548 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    surf_ailL/ccc7a1f [part surf_ailL surf=ailL]: 954 vertices, 954 bound | |z|1: - | |z|3: - | |z|5: 0/0 0/0 0/0 138/138 | |z|7: 0/0 0/0 0/0 132/132
+    surf_ailL/c9aa2ab [part surf_ailL surf=ailL]: 10548 vertices, 10548 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    surf_flapR/c4f9e4f [part surf_flapR surf=flapR]: 954 vertices, 546 bound | |z|1: 78/78 60/60 0/0 0/0 | |z|3: 0/0 0/0 0/0 138/138 | |z|5: - | |z|7: -
+    surf_flapR/c9aa2ab [part surf_flapR surf=flapR]: 8184 vertices, 8184 bound | |z|1: - | |z|3: 0/0 0/0 0/0 1980/1980 | |z|5: - | |z|7: -
+    surf_flapL/c4f9e4f [part surf_flapL surf=flapL]: 954 vertices, 546 bound | |z|1: 78/78 60/60 0/0 0/0 | |z|3: 0/0 0/0 0/0 138/138 | |z|5: - | |z|7: -
+    surf_flapL/c9aa2ab [part surf_flapL surf=flapL]: 8184 vertices, 8184 bound | |z|1: - | |z|3: - | |z|5: - | |z|7: -
+    surf_elevR/cff8a5a [part surf_elevR surf=elevR]: 480 vertices, 0 bound | |z|1: 0/0 0/0 0/0 0/144 | |z|3: - | |z|5: - | |z|7: -
+    surf_elevL/cff8a5a [part surf_elevL surf=elevL]: 480 vertices, 0 bound | |z|1: 0/0 0/0 0/0 0/144 | |z|3: - | |z|5: - | |z|7: -
+  (the control surfaces, parts surf_*, take their own binding in app.js (~4885) with this same cfg - shown as the part rows above)

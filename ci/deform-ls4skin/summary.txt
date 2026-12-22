@@ -1,0 +1,32 @@
+DONE. deform-ls4skin (Deform), master 8dec759d6, node only (no browser). Made 22 Dec ~22:40-23:10Z by WORKER-10.
+
+METHOD: the flown cage visual built in node as the page builds it - tools/_dmg_wall_lib.js snapshotOf (sceneBuild + the join's export + CAGE_JOIN.snapshot, the def through _load_build.js gameSpec) - then app.js's cageCfg(0) transcribed line for line (ls4b.js) and the core's own makeSkinBinding run on every data.groups mesh (the static merge, as app.js rigs) and every part mesh at design positions (group + pt.pivot, as app.js surfParts). Stations: the widest-chord vertex ring within 0.6 m of |z| = 1, 3, 5, 7 (the skin has rings only at its sections: the LS4's are at 1.51, 2.7, 4.6, 7.31). Chord fraction from that ring's LE/TE (the static merge + the wing's control surfaces). Whole outputs: probe_master.txt (the three planes on master), probe_singlemain_patch.txt (the check in (4)); the scripts ls4b.js, rings.js.
+
+(1) LS4 (n=97, builds/candidates/ls4_2026-11.json), cageCfg(0) in snapshot-local coords:
+    off [0, 0, 0]   zRoot 0.376   xMin -0.332   xMax 1.058   yMin -0.260
+    (design: xLE 1.470, chord 0.90, tipX 0.09, span 15; cg0 [1.652, 0.443]; so dx0 = 1.652, dy0 = 0.443; snap.off [0, 0])
+    The snapshot logs on the way: "cage visual calibration: TypeError: Cannot read properties of undefined (reading '0') at snapshotAt (_cage_join.js:2541:42)".
+    The drawn wing (static merge + its control surfaces) at the stations, x and y in the same frame:
+      |z| 1 (ring 1.51): x -0.612 .. 0.226, y 0.035 .. 0.162
+      |z| 3 (ring 2.70): x -0.591 .. 0.197, y -0.018 .. 0.221
+      |z| 5 (ring 4.60): x -0.557 .. 0.150, y 0.207 .. 0.315
+      |z| 7 (ring 7.31): x -0.469 .. -0.102, y 0.508 .. 0.567
+    The physics' spar nodes in that frame: WF x -0.05 .. 0.04, WR x 0.40 .. 0.49 (stations 0.32, 2.71, 4.63, 5.11, 7.50): the physics' wing sits ~0.45 m AFT of the drawn one (WR is aft of the drawn trailing edge).
+
+(2) LS4, per wing mesh (bound / vertices at each station, chord fraction 0-.25 | .25-.5 | .5-.75 | .75-1):
+    c8b95a2 [static merge, the wing skin]: 10572 vertices, 5034 bound
+        |z|1: 0/192 60/84 84/84 276/276   |z|3: 0/192 60/84 84/84 276/276   |z|5: 0/216 96/120 144/144 156/156   |z|7: 0/108 24/48 72/72 90/90
+    ca85fb0 [static merge, the tip]: 6666 vertices, 3378 bound   |z|7: 0/708 168/336 360/360 822/822
+    c7d8792 [static merge]: 3648 vertices, 2352 bound   |z|3: 0/48 48/144 0/0 0/0
+    c9aa2ab [static merge]: 34320 vertices, 19920 bound   |z|5: 0/0 0/0 24/24 312/312
+    surf_ailR/c9aa2ab, surf_ailL/c9aa2ab [parts, own binding ~4885]: 9360 vertices each, all bound   |z|5: 0/0 0/0 0/0 168/168
+    surf_ailR/ccc7a1f, surf_ailL/ccc7a1f: 954 each, all bound; surf_brkR/L: 72 each, all bound
+    => on every station the front quarter of the skin is 0% bound, the second quarter 50-71%, the aft half 100%.
+
+(3) The references, the same probe:
+    Archaeopteryx-alike (n=85): the calibration throws the same way (off [0, 0]); cageCfg(0): zRoot 0.349, xMin -0.643, xMax 1.467, yMin 0.447. The drawn wing sits at x -2.33 .. -1.23 (|z| 2.5), -2.12 .. -1.24 (4.4), -1.79 .. -1.25 (6.5) - wholly forward of xMin. Wing skin c8b95a2: 21690 vertices, 294 bound, 0 bound at every station and every chord fraction; c9aa2ab 62028 vertices, 0 bound; the ailerons and flaps 0 bound. Nothing of its wing flexes.
+    sailPlane (n=38): the calibration works, off [1.764, 0.042]; cageCfg(0): zRoot 0.427, xMin -1.875, xMax 0.125, yMin 0.214. Drawn wing x -1.782 .. -0.189 (|z| 3.4), -1.760 .. -0.317 (4.5); spar WF -1.48, WR -0.68, inside the drawn chord. Wing skin c8b95a2 9204 vertices, 6678 bound, 100% at every chord fraction at |z| 3.4 (216/216 120/120 144/144 156/156); ca85fb0 100% at 4.5; the ailerons all bound.
+
+(4) READING: it is xMin that leaves the front half rigid, but because the snapshot's frame is off, not because the box is mis-drawn: _cage_join.js snapshotAt's calibration reads two mains (mains[1][0], line 2541) and the LS4 has ONE (genFrame refs.mains = [105]; the Archaeopteryx [130]; the sailPlane [86, 87]). It throws, off stays [0, 0], and the snapshot's wing then sits ~0.49 m forward of the box cageCfg builds from design - (cg0 + off): xMin (-0.332) cuts through the drawn chord at ~40% (on the Archaeopteryx the whole wing is outside the box).
+    CHECK (probe only, in WORKER-10's own throwaway worktree, never committed, restored after): with a single main counted as both (mains.push(mains[0]) on that line) the LS4's snapshot gets off [0.492, 0.012], cageCfg(0) xMin -0.825 / xMax 0.565, and the wing skin c8b95a2 binds 7950 of 10572 with EVERY station 100% at every chord fraction (192/192 84/84 84/84 276/276 at |z| 1 and 3; 216/216 120/120 144/144 156/156 at 5; 108/108 48/48 72/72 90/90 at 7). The Archaeopteryx's off becomes [2.039, -0.127] and its skin binds 17796 of 21690, 100% at every station. -> probe_singlemain_patch.txt
+    (That this is what the page does assumes the page runs the same _cage_join.js snapshotAt on these builds; the node chain is the page's code, but no browser was used.)

@@ -1,0 +1,65 @@
+// node ls4b.js <build file> [label]  (from a master worktree's flyDiy/): cageCfg(0), the wing's vertex ranges at |z| 1,3,5,7, and
+// per group / part: vertices, how many makeSkinBinding binds, bound vs unbound by chord fraction at those stations
+const path = require('path'), T = path.join(process.cwd(), 'tools');
+const WL = require(path.join(T, '_dmg_wall_lib.js')), C = require(path.join(T, 'flight_core.js'));
+const file = process.argv[2], label = process.argv[3] || file;
+const errs = []; const ce = console.error; console.error = (...a) => errs.push(a.map(String).join(' ').split('\n')[0]);
+const r = WL.snapshotOf(file); console.error = ce;
+const snap = r.snap, def = r.def, curDef = def, data = snap;
+const cageCfg = (kPl) => { const k = kPl | 0;
+  const PLk = k && curDef.parts && curDef.parts.planes ? curDef.parts.planes[k] : null;
+  const W2 = k ? (curDef.spec && curDef.spec.wings && curDef.spec.wings[k]) : (curDef.spec && curDef.spec.wing);
+  const zR = ((PLk ? PLk.zRoot : (curDef.parts && curDef.parts.zRoot)) || 0.5) + 0.06;
+  const offC = [(data.off && data.off[0]) || 0, (data.off && data.off[1]) || 0, 0];
+  if (!W2 || W2.xLE == null) return { off: offC, tags: ['WF', 'WR'], zRoot: zR, xMax: 1.5, plane: k };
+  const cg0b = C.defCG(curDef); const dx0 = cg0b[0] + offC[0], dy0 = cg0b[1] + offC[1];
+  const sw = Math.max(Math.abs(+W2.tipX || 0), Math.abs(+W2.crankX || 0), Math.abs(Math.tan((W2.sweep || 0) * Math.PI / 180) * W2.span * 0.5)) * ((+W2.tipX || 0) < 0 || (W2.sweep || 0) < 0 ? -1 : 1);
+  let yMin; try { const F = (PLk ? PLk.wf : curDef.parts.wf).R.F; yMin = Math.min(curDef.nodes[F[0]].p[1], def.nodes[F[F.length - 1]].p[1]) - 0.30 - dy0; } catch (e) { yMin = undefined; }
+  return { off: offC, tags: ['WF', 'WR'], zRoot: zR, plane: k, xMin: W2.xLE - 0.15 + Math.min(0, sw) - dx0, xMax: W2.xLE + W2.chord + 0.25 + Math.max(0, sw) - dx0, yMin,
+    _: { dx0: +dx0.toFixed(3), dy0: +dy0.toFixed(3), xLE: W2.xLE, chord: W2.chord, sw, tipX: W2.tipX, span: W2.span, cg0: C.defCG(curDef).map(v => +v.toFixed(3)) } };
+};
+const cfg = cageCfg(0), f3 = v => v == null ? 'undef' : (+v).toFixed(3);
+console.log('### ' + label + '  (' + file + ')');
+if (errs.length) console.log('  (the snapshot logged: ' + errs[0] + ')');
+console.log('  cageCfg(0): off [' + cfg.off.map(f3) + '], zRoot ' + f3(cfg.zRoot) + ', xMin ' + f3(cfg.xMin) + ', xMax ' + f3(cfg.xMax) + ', yMin ' + f3(cfg.yMin) + '   (design: ' + JSON.stringify(cfg._) + '; snap.off ' + JSON.stringify(snap.off) + ')');
+// the meshes: groups (the static merge) + parts' groups
+const meshes = [];
+for (const k of Object.keys(snap.groups)) meshes.push({ name: k, kind: 'static merge (data.groups)', pos: snap.groups[k].pos, mat: snap.mats[k] || {} });
+for (const p of snap.parts || []) for (const k of Object.keys(p.groups || {})) { const g = p.groups[k].pos; if (!g) continue; const pv = p.pivot || [0, 0, 0], d = new Float32Array(g.length);
+  for (let i = 0; i < g.length; i += 3) { d[i] = g[i] + pv[0]; d[i+1] = g[i+1] + pv[1]; d[i+2] = g[i+2] + pv[2]; }
+  meshes.push({ name: (p.name || p.kind || '?') + '/' + k, kind: 'part ' + (p.kind || '?') + (p.surf ? ' surf=' + p.surf : ''), pos: d, mat: {}, part: p }); }
+const ST = [1, 3, 5, 7], BAND = 0.1;
+{ const W = def.nodes.map((n, i) => [n, i]).filter(([n]) => (n.tag === 'WF' || n.tag === 'WR') && (n.plane || 0) === 0);
+  const dx0 = cfg._ ? cfg._.dx0 : 0, dy0 = cfg._ ? cfg._.dy0 : 0, byz = {};
+  for (const [n] of W) { const k = Math.abs(n.p[2]).toFixed(2); (byz[k] = byz[k] || []).push(n); }
+  console.log('  the spar nodes (WF, WR; plane 0) by |z| station, design x - dx0 and y - dy0 (the snapshot-local frame cageCfg uses): ' + Object.keys(byz).map(Number).sort((a, b) => a - b).map(z => z.toFixed(2) + ' [' + byz[z.toFixed(2)].map(n => n.tag + ' x ' + (n.p[0] - dx0).toFixed(2) + ' y ' + (n.p[1] - dy0).toFixed(2)).join(', ') + ']').join('; ')); }
+// the wing at each station: LE / TE from every vertex of the static merge and the wing parts in the band that lies in the wing's x and y reach
+const inWingXY = (x, y) => true;
+const WM = () => meshes.filter(m => m.kind.startsWith('static') || /surf=(ail|flap|brk)/.test(m.kind));
+const ringsZ = new Set(); for (const m of WM()) { const p = m.pos; for (let i = 0; i < p.length / 3; i++) if (Math.abs(p[i*3+2]) > cfg.zRoot + 0.3) ringsZ.add(+Math.abs(p[i*3+2]).toFixed(2)); }
+const RZ = [...ringsZ].sort((a, b) => a - b);
+const spanAt = z => { let a = 1e9, b = -1e9; for (const m of WM()) { const p = m.pos; for (let i = 0; i < p.length / 3; i++) { if (Math.abs(Math.abs(p[i*3+2]) - z) > 0.03) continue; a = Math.min(a, p[i*3]); b = Math.max(b, p[i*3]); } } return b - a; };
+// the station: of the vertex rings within 0.6 m, the one with the widest chord (the skin's own ring, not a fitting's)
+const pick = want => { const near = RZ.filter(z => Math.abs(z - want) <= 0.6); if (!near.length) return null; let best = null, bs = -1; for (const z of near) { const sp = spanAt(z); if (sp > bs + 1e-6) { bs = sp; best = z; } } return best; };
+const sta0 = ST.map(want => { const z = pick(want); return { want, z }; });
+const sta = sta0.map(({ want, z: z0 }) => { const z = z0 == null ? want : z0; let xa = 1e9, xb = -1e9, ya = 1e9, yb = -1e9, n = 0;
+  for (const m of WM()) { const p = m.pos; if (!p) continue; for (let i = 0; i < p.length / 3; i++) { const az = Math.abs(p[i*3+2]); if (Math.abs(az - z) > 0.03) continue; const x = p[i*3], y = p[i*3+1]; if (!inWingXY(x, y)) continue; n++; if (x < xa) xa = x; if (x > xb) xb = x; if (y < ya) ya = y; if (y > yb) yb = y; } }
+  return { want, z, xa, xb, ya, yb, n: z0 == null ? 0 : n }; });
+console.log('  the wing at |z| = 1, 3, 5, 7 m: the widest-chord vertex ring within 0.6 m (+-0.03 m) of the static merge and the wing control surfaces (parts surf_ail/flap/brk at their pivots; legs, struts and links left out of the LE/TE):');
+for (const s of sta) console.log('    |z| ' + s.want + (s.n ? ' (ring at ' + s.z + ')' : '') + ': ' + (s.n ? 'x ' + f3(s.xa) + ' .. ' + f3(s.xb) + ', y ' + f3(s.ya) + ' .. ' + f3(s.yb) + '  (' + s.n + ' vertices)' : 'no vertex (no ring within 0.6 m)'));
+console.log('  per mesh: vertices, bound by makeSkinBinding(cageCfg(0)); then at each station bound/total by chord fraction 0-.25 .25-.5 .5-.75 .75-1 (from the station LE/TE above)');
+let tb = 0, tn = 0;
+for (const m of meshes) { const p = m.pos; if (!p) continue; const nv = p.length / 3;
+  let b; try { b = C.makeSkinBinding(p, nv, def, cfg); } catch (e) { console.log('    ' + m.name + ': binding threw ' + e.message); continue; }
+  const isB = new Uint8Array(nv); for (const i of b.bound) isB[i] = 1;
+  // only meshes with vertices at the stations or any bound vertex are listed
+  const rows = []; let any = false;
+  for (const s of sta) { if (!s.n) { rows.push('-'); continue; } const h = [[0,0],[0,0],[0,0],[0,0]]; let has = 0;
+    for (let i = 0; i < nv; i++) { const az = Math.abs(p[i*3+2]); if (Math.abs(az - s.z) > 0.03) continue; const x = p[i*3], y = p[i*3+1]; if (!inWingXY(x, y)) continue; has++;
+      const fr = Math.min(0.9999, Math.max(0, (x - s.xa) / Math.max(1e-6, s.xb - s.xa))); const q = Math.floor(fr * 4); h[q][1]++; if (isB[i]) h[q][0]++; }
+    if (has) any = true; rows.push(has ? h.map(([a, c]) => a + '/' + c).join(' ') : '-'); }
+  if (!any && !b.bound.length) continue;
+  tb += b.bound.length; tn += nv;
+  console.log('    ' + m.name + ' [' + m.kind + (m.mat.sec ? ', sec ' + m.mat.sec : '') + ']: ' + nv + ' vertices, ' + b.bound.length + ' bound | ' + ST.map((z, k) => '|z|' + z + ': ' + rows[k]).join(' | '));
+}
+console.log('  (the control surfaces, parts surf_*, take their own binding in app.js (~4885) with this same cfg - shown as the part rows above)');
