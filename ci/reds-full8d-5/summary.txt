@@ -30,7 +30,35 @@ STORAGE          PASS       line 2
     GATE STORAGE: PASS
 FLAPS            PASS       line 2
     GATE FLAPS: PASS
-line 3: running (not counted yet)
+FLOATLETTERS     PASS       line 3
+    GATE FLOATLETTERS: PASS
+HYDRO            PASS       line 3
+    GATE HYDRO: PASS
+PIERS            PASS       line 3
+    GATE PIERS: PASS
+LOOKS            PASS       line 3
+    GATE LOOKS: PASS
+PWA              PASS       line 3
+    GATE PWA: PASS
+LAKEBED          PASS       line 3
+    GATE LAKEBED: PASS
+FRAMES           PASS       line 3
+    GATE FRAMES: PASS
+DRAG             PASS       line 3
+    GATE DRAG: PASS
+STARTCHOOSER     PASS       line 3
+    GATE STARTCHOOSER: PASS
+PLANELISTS       PASS       line 3
+    GATE PLANELISTS: PASS
+GAMEPREM         PASS       line 3
+    GATE GAMEPREM: PASS
+HULLWARM         PASS       line 3
+    GATE HULLWARM: PASS
+POSTFX           PASS       line 3
+    GATE POSTFX: PASS
+CHARS            PASS       line 3
+    GATE CHARS: PASS
+line 4: running (not counted yet)
 
-gate rows so far: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 28 / FAIL 0 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
