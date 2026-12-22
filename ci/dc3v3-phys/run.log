@@ -18,3 +18,16 @@ selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: m
   18 planes in 728 s
 GATE REALBAND: FAIL
 (exit code 1)
+=== MEDIA ===
+  4881 references from 112 manifests, 4881 files in media/ · index.html 20.74 MiB, 6.99 MiB gzipped (budget 7), +0.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21747248 B (21237.5 KB, 7158.7 KB gzipped) · the career core career_core.965f04ea.js 686.5 KB (218.0 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+
+──────── summary ────────
+REALBAND  FAIL   728.1 s
+MEDIA     PASS     3.3 s
+total            731.4 s
+
+BATTERY: FAIL — never deliver red.
+### run_gates exit 1
+### command exit 0
