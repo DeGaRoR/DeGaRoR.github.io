@@ -1,0 +1,6 @@
+V8 K1.25 C1.5 D1.0 pid 11455 {"n":0,"fyMax":0,"at":null}
+V8 K1.25 C1.5 D1.0 pid 11431 {"n":272,"fyMax":125.90453009414396,"at":[106,"WB",0.5,0.0001,-1.399],"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.0983,"node":[151,"HLK"],"n":27640}}}
+V8 K1.25 C1.5 D1.25 pid 11552 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1145,"node":[151,"HLK"],"n":28202}}}
+V8 K1.25 C1.5 D1.5 pid 11614 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1308,"node":[151,"HLK"],"n":23342}}}
+V8 K1.25 C1.5 D1.75 pid 11798 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1471,"node":[151,"HLK"],"n":29744}}}
+V8 K1.25 C1.5 D2.0 pid 11923 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1637,"node":[151,"HLK"],"n":29317}}}

@@ -1,0 +1,25 @@
+DONE reds-ws189-k125c15: END 0 is sweep.txt's last line. V8 (spring K x KTn, damper C x CGn), K 1.25, C 1.5, the whole OBSTACLE check run from the probe copy _obst_probe.js (DRIFT variable); probe results, not GATE OBSTACLE's own verdict on the tree.
+D1.0: GATE OBSTACLE: PASS
+D1.25: GATE OBSTACLE: PASS
+D1.5: GATE OBSTACLE: FAIL
+D1.75: GATE OBSTACLE: PASS
+D2.0: GATE OBSTACLE: PASS
+The one FAIL row (D1.5): FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.04 m about its top, < 0)
+
+sweep.txt:
+build exit 0
+1
+V8 K1.25 C1.5 D1.0 exit 0 |  wall: 1.45 m/s into / off
+V8 K1.25 C1.5 D1.25 exit 0 |  wall: 1.45 m/s into / off
+V8 K1.25 C1.5 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.45 m/s into / off
+V8 K1.25 C1.5 D1.75 exit 0 |  wall: 1.45 m/s into / off
+V8 K1.25 C1.5 D2.0 exit 0 |  wall: 1.45 m/s into / off
+END 0
+
+trace.txt:
+V8 K1.25 C1.5 D1.0 pid 11455 {"n":0,"fyMax":0,"at":null}
+V8 K1.25 C1.5 D1.0 pid 11431 {"n":272,"fyMax":125.90453009414396,"at":[106,"WB",0.5,0.0001,-1.399],"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.0983,"node":[151,"HLK"],"n":27640}}}
+V8 K1.25 C1.5 D1.25 pid 11552 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1145,"node":[151,"HLK"],"n":28202}}}
+V8 K1.25 C1.5 D1.5 pid 11614 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1308,"node":[151,"HLK"],"n":23342}}}
+V8 K1.25 C1.5 D1.75 pid 11798 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1471,"node":[151,"HLK"],"n":29744}}}
+V8 K1.25 C1.5 D2.0 pid 11923 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0729,"node":[49,"WF"],"n":457},"float":{"max":0.1637,"node":[151,"HLK"],"n":29317}}}
