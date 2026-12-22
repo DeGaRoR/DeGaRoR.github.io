@@ -218,7 +218,7 @@ function makeTowHands(sim, o) {
   // with it to WING_RUN.V (a sprint), then lets go; the ailerons have the air by then. Its tip: the node farthest to the
   // right at the start
   // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
-  let bank0 = null, pitch0 = null, head0 = null, pull = 0; const rel = {};   // (rel: the release eased, TOW_REL)
+  let bank0 = null, pitch0 = null, head0 = null, pull = 0, gI = 0; const rel = {};   // (rel: the release eased, TOW_REL)
   const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
@@ -234,7 +234,7 @@ function makeTowHands(sim, o) {
     const onG = sim.wheelsOnGround() > 0;
     // the pitch: on the ground the elevator neutral to 15 m/s (the tail lifts with the speed), then the flying attitude;
     // in the air up by the height made - the auto-tow's steep climb under the line's pull
-    if (onG && V < 15) sim.ctl.de = 0;
+    if (onG && V < 15) { sim.ctl.de = 0; gI = 0; }
     else {
       const off = !tow || !tow.on;
       let want = onG ? 6 : off ? (tow ? relWant(rel, pitch, o.glidePitch ?? 0, dt) : (o.glidePitch ?? 0)) : Math.min(maxP, 6 + Math.max(0, agl) * 0.45);   // (released - or no line at all, a push start down a slope: the glide's attitude)
@@ -248,7 +248,12 @@ function makeTowHands(sim, o) {
         pull += (Math.hypot(tow.Fcar[0], tow.Fcar[1], tow.Fcar[2]) / (sim.totalM * 9.81) - pull) * Math.min(1, (dt || 0) / 0.2);
         if (pull > maxPull) want -= Math.min(TOW_DRV.noseMax, TOW_DRV.nose * (pull - maxPull));
       }
-      sim.ctl.de = cl(0.06 * (want - pitch) - 0.015 * pRate, 0.7);
+      // (GLIDERS WS-524: ON THE GROUND the attitude is REACHED - the P alone left the LS4 2 deg short of its 6 (the weight on
+      //  the wheel holds the nose), the wing at 59 % of its stall AoA at 1.24 Vs, and it rolled at 28 m/s to the car's stop;
+      //  the pilot's gentle back-pressure is this integral, no wind-up at the stop, let go in the air)
+      if (onG) { const u0 = 0.06 * (want - pitch) + gI; if (Math.abs(u0) < 0.7 || (u0 > 0) !== (want > pitch)) gI = cl(gI + 0.03 * (want - pitch) * (dt || 0), 0.5); }
+      else gI *= Math.exp(-(dt || 0) / 1.5);
+      sim.ctl.de = cl(0.06 * (want - pitch) - 0.015 * pRate + gI, 0.7);
     }
     // (the wings on the ROLL: firmer, damped by the bank's rate and with no heading in them - on one wheel a drift of 8 deg
     //  puts a 15 m wing's tip on the grass, and its drag then rolls the glider over; in the air as before)

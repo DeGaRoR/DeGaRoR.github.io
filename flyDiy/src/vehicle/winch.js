@@ -69,7 +69,7 @@ function winchLimits(def) {
 // the winch: o = { anchor: [x, y, z] the fairlead (world), power (W), Fmax (N), mEq (kg), vMax (m/s), drag (N per m/s) }
 function makeWinch(o) {
   o = o || {};
-  return { anchor: o.anchor.slice(), power: o.power || 150e3, Fmax: o.Fmax || 9000, mEq: o.mEq || 350, vMax: o.vMax || 32,
+  return { anchor: o.anchor.slice(), power: o.power || 150e3, Fmax: o.Fmax || 9000, Fdrum: o.Fdrum || 9000, mEq: o.mEq || 350, vMax: o.vMax || 32,
            drag: o.drag ?? 40, vd: 0, thr: 0, I: 0, phase: 'idle', brake: 0, wound: 0, hold: !!o.hold };
 }
 
@@ -131,7 +131,9 @@ function makeWinchLine(sim, W, o) {
       if (T.angle > T.cutDeg || Tm > T.cutT) { T.cut = true; T.release('the winch driver cut the cable (the guillotine: ' + (T.angle > T.cutDeg ? 'the line ' + T.angle.toFixed(0) + '° up and still on' : (Tm / 1000).toFixed(1) + ' kN') + ')'); }
     } else { W.thr = 0; W.brake = 1; W.phase = 'stopped'; }
     // THE ENGINE AND THE DRUM
-    const Feng = W.thr * Math.min(W.Fmax, W.power / Math.max(W.vd, 2));
+    // (GLIDERS WS-524: the throttle is a share of the DRUM's own pull, Fdrum; the glider's line force Fmax only caps the
+    //  cable - as a share of an 800 N cap the take-up's 8 % was 64 N, under the skid's friction: the Archaeopteryx never moved)
+    const Feng = Math.min(W.Fmax, W.thr * Math.min(W.Fdrum || W.Fmax, W.power / Math.max(W.vd, 2)));
     const Fbrake = W.brake ? Math.min(6000, W.mEq * W.vd / dt) : 0;
     W.vd = Math.max(0, Math.min(W.vMax, W.vd + (Feng - Tm - W.drag * W.vd - Fbrake) / W.mEq * dt));
     W.wound += W.vd * dt;
@@ -162,7 +164,7 @@ function makeWinchHands(sim, o) {
   const g0 = o.ground || 0, maxP = o.maxPitch ?? 42, vMin = o.vMin || 20;
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
   let pitch0 = null; const rel = {};   // (GLIDERS WS-524: the release eased - tow.js TOW_REL / relWant)
-  const RW = typeof relWant === 'function' ? { relWant, TOW_REL } : require('./tow.js');
+  const RW = typeof relWant === 'function' ? { relWant, TOW_REL, TOW_AOA: typeof TOW_AOA !== 'undefined' ? TOW_AOA : null } : require('./tow.js');
   let trim = 0;   // (the pitch hold's integral: the elevator held, per deg x s of error; zeroed on the ground run)
   // THE WING RUNNER (WS-090, 28 Nov): tow.js's - a person at the tip holding the wings level to 6 m/s, as on the car tow
   const runner = o.wingRunner === false ? null : typeof makeWingRunner === 'function' ? makeWingRunner(sim)
@@ -188,6 +190,11 @@ function makeWinchHands(sim, o) {
         if (V < 1.1 * vMin) want -= 4 * (1.1 * vMin - V);                   // slow: lower the nose
         if (line.angle > 45) want = Math.min(want, maxP - (line.angle - 45) * 0.9);   // the top: flatten as the line steepens
         want = Math.max(2, want);
+        // GLIDERS (WS-524, the user: the LS4's AoA far too high on the launch): the attitude never leads the flight path by more
+        // than the car tow's TOW_AOA - the line's pull adds to the wing's load, and the pitch alone took the LS4 to 89 % of its
+        // stall AoA at 39 m (1.54 Vs, 41 deg); a pilot keeps the margin, the climb is the line's
+        const gam = Math.atan2(v[1], Math.hypot(v[0], v[2])) * 57.3, AOA = RW.TOW_AOA || (typeof TOW_AOA !== 'undefined' ? TOW_AOA : { low: 6, high: 9 });
+        want = Math.min(want, gam + (agl < 15 ? AOA.low : AOA.high));
       }
       const pRate = pitch0 == null || !(dt > 0) ? 0 : (pitch - pitch0) / dt;
       const pe = 0.06 * (want - pitch) - (off ? RW.TOW_REL.damp * pRate : 0), u = pe + trim;
