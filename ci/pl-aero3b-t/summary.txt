@@ -1,0 +1,25 @@
+exit code: 0
+ref sha: 2e118528dedc18cd56abfdf6c5c9ac6593a8a081
+aerostep-2 core: built from 253f10022993d76c203d576a1d2ebfb386d61624 (build.js --out, out of tree)
+
+nproc: 4
+node: v22.24.0
+rows unparsed (crash/err): 0
+
+variants: A = aerostep-3 core K=3, B = aerostep-2 core K=3, C = aerostep-3 core K=1 (every substep)
+median over 5 rounds of the per-run median ms per 1/60 s step
+
+== DC-3 ==
+A: ground 4.535 ms/step  air 2.9 ms/step  (runs 5; ng 17/17/17/17/17 na 33/33/33/33/33)
+B: ground 3.037 ms/step  air 2.889 ms/step  (runs 5; ng 17/17/17/17/17 na 33/33/33/33/33)
+C: ground 4.607 ms/step  air 4.366 ms/step  (runs 5; ng 17/17/17/17/17 na 33/33/33/33/33)
+A vs B: ground 49.3%  air 0.4%
+A vs C: ground -1.6%  air -33.6%
+
+== Cub ==
+A: ground 2.002 ms/step  air 1.176 ms/step  (runs 5; ng 14/14/14/14/14 na 16/16/16/16/16)
+B: ground 1.262 ms/step  air 1.172 ms/step  (runs 5; ng 14/14/14/14/14 na 16/16/16/16/16)
+C: ground 1.979 ms/step  air 1.916 ms/step  (runs 5; ng 14/14/14/14/14 na 16/16/16/16/16)
+A vs B: ground 58.6%  air 0.3%
+A vs C: ground 1.2%  air -38.6%
+

@@ -1,0 +1,8 @@
+ref: 2e118528d
+sha: 2e118528dedc18cd56abfdf6c5c9ac6593a8a081
+cmd: 5 rounds x {DC-3 3000 frames, Cub 1800 frames} x {A,B,C} rotating, node ab_time.js (as given by Perf Lead; /tmp/pl paths placed under the worker scratchpad)
+start: 2026-12-22T04:53:31Z
+end: 2026-12-22T04:58:06Z
+node: v22.24.0
+nproc: 4
+exit: 0
