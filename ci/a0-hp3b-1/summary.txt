@@ -1,3 +1,15 @@
+DONE 10 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+JOB a0-hp3b-1 on 983b725faaef0f35d65b0e34f606bcf24248b146 (claude/a0-hp-test-3b, BUILT, no build run; a worktree), HEAD checked; [CLOUD] WORKER-7f, 4 cores, node v22.24.0, 2026-12-22 15:54Z-16:15Z UTC; origin/master fresh = 8dec759d6.
+Withheld: none (no gate of the 12 drives a browser or has a wall-clock verdict); watchdog never fired; no NO VERDICT, so no alone-reruns.
+RED 1 - BUILT: ours FAIL, base 8dec759d6 PASS (base.log, run here). NEW against the base. Its section (the gate prints no "FAIL" row; its lines, word for word):
+  fresh build d690b93685dc (496 named inputs) in /tmp/flydiy-built-OhMvWp
+    the working tree's outputs are NOT this source's build: index.html, dev.html, sw.js, version.json (run node tools/build.js)
+    HEAD 983b725faa's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+    the outputs were last committed in 338ab9309 "hp-test-3 (built): index.html, dev.html, sw.js, version.json, flight_core.js, career_core - build ff"
+    no build input changed since 338ab9309: that commit's outputs are stale against its own sources (a stale "(built)" commit)
+  GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json; stale (built) commit 338ab9309: index.html, dev.html, sw.js, version.json)
+RED 2 - REALBAND: ours FAIL, base FAIL. Base log: the full REALBAND run on exactly 8dec759d6 from job a0-hp3-2 (ci/a0-hp3-2/base.log on claude/ci-results-a0-hp3-2, copied here as base-a0-hp3-2.log). Our 2 rows (pa18f, petrel42 "moved, the core changed") are BOTH NOT on the base; the base's 3 rows (dc3r, archaeo, c172v2) are gone here. Same as a0-hp3-2's two new REALBAND rows on 579fb232.
+
 COUNTS 10 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 0 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 COMMITHYGIENE    line4  PASS

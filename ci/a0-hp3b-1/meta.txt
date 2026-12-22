@@ -14,3 +14,4 @@ Exact commands: first line of each lineN.log; the job's list copied in list.txt.
 2026-12-22T16:14:59Z base worktree HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (want 8dec759d69ab53a0ca2d5745bd10ef3e4429c302)
 2026-12-22T16:14:59Z base start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT
 2026-12-22T16:15:19Z base end rc=0
+2026-12-22T16:15:55Z DONE; summary written
