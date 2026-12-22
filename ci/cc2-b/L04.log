@@ -1,0 +1,29 @@
+===== LINE 4/5 2026-12-22T13:14:52Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DRAFTING,LIVERYFRAME,LIVERYSET,ENERGYBASE
+[run_gates] 1/4 jobs done · running LIVERYSET 30 s, LIVERYFRAME 14 s
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 72 ok, 0 failed
+GATE LIVERYFRAME: PASS
+[run_gates] 3/4 jobs done · running LIVERYSET 60 s
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+
+──────── summary ────────
+LIVERYFRAME PASS    28.4 s
+LIVERYSET PASS    65.7 s
+DRAFTING  PASS    15.5 s
+ENERGYBASE PASS     0.4 s
+total            110.0 s
+wall              65.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T13:15:58Z

@@ -9,3 +9,4 @@ build: ===== EXIT 0 2026-12-22T12:37:39Z
 line 1: memory kills 0
 line 2: memory kills 0
 line 3: memory kills 0
+line 4: memory kills 0

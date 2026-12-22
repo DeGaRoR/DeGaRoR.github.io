@@ -1,4 +1,4 @@
-cc2-b: batch 3/5 in 13:14:49
+cc2-b: batch 4/5 in 13:15:58
 cc2-b (A0 Integration): ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1), built here first (not committed); 5 batches from the repo root (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -8,10 +8,10 @@ L03 SAILPLANE      PASS
 L03 SKIS           PASS
 L03 SKISFLY        PASS
 L03 STOL           PASS
-L04 DRAFTING       not run yet
-L04 LIVERYFRAME    not run yet
-L04 LIVERYSET      not run yet
-L04 ENERGYBASE     not run yet
+L04 DRAFTING       PASS
+L04 LIVERYFRAME    PASS
+L04 LIVERYSET      PASS
+L04 ENERGYBASE     PASS
 L05 PARTS          not run yet
 L05 REFBLOCK       not run yet
 
@@ -24,3 +24,4 @@ L05 REFBLOCK       not run yet
         FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 == L02.log: ===== LINE 2/5 2026-12-22T13:00:26Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=CANDIDATES -> ===== EXIT 0 2026-12-22T13:04:39Z
 == L03.log: ===== LINE 3/5 2026-12-22T13:04:43Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=SAILPLANE,SKIS,SKISFLY,STOL -> ===== EXIT 0 2026-12-22T13:14:49Z
+== L04.log: ===== LINE 4/5 2026-12-22T13:14:52Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DRAFTING,LIVERYFRAME,LIVERYSET,ENERGYBASE -> ===== EXIT 0 2026-12-22T13:15:58Z
