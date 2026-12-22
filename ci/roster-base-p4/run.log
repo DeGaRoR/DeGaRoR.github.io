@@ -1,0 +1,16 @@
+### test "$(git rev-parse HEAD)" = "801e13aac50d2f5ffbc1ef6612dfd476d49aaa29" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+# (dir: /workspace/wt/roster, start 2026-12-22T04:45:45Z)
+HEAD checked
+# exit 0 (end 2026-12-22T04:45:45Z)
+### node flyDiy/tools/build.js
+# (dir: /workspace/wt/roster, start 2026-12-22T04:45:45Z)
+tools/flight_core.js (5234.4 KB), index.html (21230.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cf7cf60ce047 (496 named inputs), 3616 ms
+# exit 0 (end 2026-12-22T04:45:48Z)
+### git status --short; node -e "process.stdout.write(require(\"./flyDiy/version.json\").build||\"\")"; echo
+# (dir: /workspace/wt/roster, start 2026-12-22T04:45:48Z)
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+cf7cf60ce047
+# exit 0 (end 2026-12-22T04:45:49Z)
