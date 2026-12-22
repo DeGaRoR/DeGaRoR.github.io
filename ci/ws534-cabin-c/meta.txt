@@ -1,0 +1,13 @@
+JOB ws534-cabin-c (WORKER-10 helper)
+ref SHA: c5892079d46a2c5cc603864ba69b4ea5a5db9f1f (worktree /workspace/wt/cabin, full history, HEAD checked)
+origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (not used: the job stopped)
+UTC start: 2026-12-22T23:42:48Z
+UTC end: 2026-12-22T23:43:54Z
+nproc: 4
+node: v22.24.0
+commands (from the worktree root):
+  git fetch -q origin master:refs/remotes/origin/master +refs/heads/claude/garage-car-5:refs/remotes/origin/claude/garage-car-5
+  git worktree add --detach /workspace/wt/cabin c5892079d46a2c5cc603864ba69b4ea5a5db9f1f
+  test "$(git rev-parse HEAD)" = "c5892079d46a2c5cc603864ba69b4ea5a5db9f1f" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+  bash flyDiy/_ws534/job.sh ws534-cabin-c
+  (read-only: a node one-liner printing a34, s43 and s42 from tools/fixtures/island_jolene.json)

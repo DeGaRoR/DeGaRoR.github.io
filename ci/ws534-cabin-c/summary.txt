@@ -1,0 +1,18 @@
+STOPPED: the draft ABORTED (job.sh step 1, node _ws534/cabin_lot.js; its own clearance check, no throw):
+  r47 (w 3) passes 20.9 m from s42; the lot a79 at 2190.39, -16691.21, yaw 2.9089, 18 x 12 m, its near side 0.3 m off the road edge
+  cabin inside the lot (+2 m): false; other roads through it: none; areas overlapping: a34; sites within 4 m: s43
+  ABORT: the lot is not clear
+The CORE_MATH fix worked (rectPoly ran). The planned lot is not clear: it overlaps area a34 and has site s43 within 4 m.
+
+Read-only look at the record at c5892079d (nothing changed):
+  lot a79 (planned): centre 2190.39, -16691.21, 18 x 12 m, yaw 2.9089, on the cabin's side of r47 (r47 passes 20.9 m from s42)
+  a34: a gravel flatten area (terraform flatten level 262.27, falloff 10; draw gravel; wheels surface 6), no name; poly bbox x 2182.5..2223.0, z -16717.1..-16681.4 (25 pts): the lot lies inside it
+  s43: 'pilot hut' (house/pilot hut) at 2185.69, -16694.79, 5.9 m from the lot's centre
+  s42: 'trapper cabin' (shed/trapper cabin) at 2187.37, -16703.95
+  So the cabin, the pilot hut and the lot's place all sit on the existing gravel pad a34. Placing the lot needs a decision on the garage side: move it, or use or extend a34.
+
+Nothing else ran: no drive, no data or (baked) commit, no cook, no push of claude/garage-car-5-cooked, no build, no gates. drive.txt, cook.txt and commits.txt do not exist.
+cooked tip SHA: none (HEAD still c5892079d46a2c5cc603864ba69b4ea5a5db9f1f; tree unchanged, only the untracked ci/ dir)
+ref: claude/garage-car-5 = c5892079d46a2c5cc603864ba69b4ea5a5db9f1f (had not moved); origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+
+Gates: none run. Verdict counts: 0 PASS, 0 FAIL, 0 NO VERDICT. (The browser and timing pre-check from ws534-cabin-b still holds: no gate launches a browser.)
