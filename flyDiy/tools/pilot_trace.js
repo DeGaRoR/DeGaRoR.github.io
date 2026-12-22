@@ -163,6 +163,18 @@ function runTrace(o) {
   if (o.surface != null) to.surface = o.surface;         // P1.B: the fixture's surface
   if (o.circuit) to.circuit = o.circuit;                 // P1.E: the fixture's protocol
   const def = C.buildGen(S.spec);
+  // GLIDERS (WS-524, A0 22 Dec: "a glider must make pilot_trace refuse or pick a glider launch, never hang"): A SAILPLANE
+  // (no powerplant - the cage's engine off, engOn 0: def.spec.prop.none, the solver's NO_PROP) cannot take off on its own.
+  // Asked for one it was set rolling anyway: off the island the take-off was rejected at 8 s, on --world jolene the LS4
+  // (list card 97) stepped on for the whole run with no word (Planes·fleet: 30+ min, no output). Refused at once, as a
+  // rejected take-off (the outcome callers already read); its launches are tools/glider_probe.js's
+  if ((def.spec && def.spec.prop && def.spec.prop.none === true) || (typeof C.genUnpowered === 'function' && C.genUnpowered(def.spec))) {
+    const why = 'no powerplant (a sailplane: its engine is off) - it cannot take off on its own; fly its launches (car tow, winch, push) with tools/glider_probe.js';
+    return { key: o.key, name: S.name, from: from.id, to: to.id, style: o.style || 'normal', profile: o.profile ? (typeof o.profile === 'string' ? o.profile : 'custom') : 'expert',
+             seed: o.seed ?? null, floats: !!o.floats, tail: S.tail, weather: null, day: null, outcome: 'rejected-takeoff', phase: 'REFUSED', t: 0,
+             phases: [], goArounds: 0, verdicts: ['0s no-powerplant: ' + why], legs: [], arrivals: [], activity: {}, takeoff: null,
+             Vs: def.params.gen && def.params.gen.Vs != null ? r1(def.params.gen.Vs) : null, wall: Math.round((Date.now() - t0) / 1000) };
+  }
   const sim = C.makeSim(def, world);
   sim.reset(0);
   // an island's HOME is not the spawn identity (G434): placed like any other strip; --stand starts on
