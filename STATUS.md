@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 08:56Z
+# WORKER-2 status, 2026-12-22 09:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -631,21 +631,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - labend-4 and nine63-b DROPPED unrun (Pilot: replaced by nine64-b); nine64-b in labend-4's slot after skis-b1: 19 gates on d39611a20, built as committed
 - reds-hp3t2-tc2 (A0 REDS, hp-test-3) queued after nine64-b, ahead of the superseded reds-hp3t-k3: build + TREECRASH at K=default and K=1 on 100397105
 - pilotreds-4-pilot DROPPED before it ran (Pilot - reds: superseded by pilotreds-5-pilot on WORKER-1); baron-3 now after rg-treerows-5
+- a0-hp3-4 (A0 Assist, the hp3 release battery: 26 lines on 579fb232f, red gates then on master 8dec759d6) AHEAD of the queue: starts the moment agleg-2 ends (agleg-2 on its last master gate, INSTANT). Page gates run on Playwright's Chromium with software rendering (no GPU): no SKIPPED-BROWSER, but a page gate may hit its own time cap -> NO VERDICT (CUT)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-labwater-m1 |  |
-| 2 | a0-rt-fix-1 |  |
-| 3 | baron-2 |  |
-| 4 | cc2-b |  |
-| 5 | dc3v3-n |  |
-| 6 | nine64-b |  |
-| 7 | pl-lite-g1 |  |
-| 8 | pl-ws458-g1 |  |
-| 9 | reds-hp3t2-tc2 |  |
-| 10 | rg-treerows-5 |  |
-| 11 | skis-b1 |  |
+| 1 | a0-hp3-4 |  |
+| 2 | a0-labwater-m1 |  |
+| 3 | a0-rt-fix-1 |  |
+| 4 | baron-2 |  |
+| 5 | cc2-b |  |
+| 6 | dc3v3-n |  |
+| 7 | nine64-b |  |
+| 8 | pl-lite-g1 |  |
+| 9 | pl-ws458-g1 |  |
+| 10 | reds-hp3t2-tc2 |  |
+| 11 | rg-treerows-5 |  |
+| 12 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
