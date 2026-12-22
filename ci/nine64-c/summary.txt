@@ -3,13 +3,13 @@ ALTIPORT PENDING (not printed yet)
 UNIFY PENDING (not printed yet)
 RADIALDIV NO VERDICT  (no GATE line, (exit code null))
     -- last lines:
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 708 s, TOUR/0 110 s
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 738 s, TOUR/0 140 s
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 768 s, TOUR/0 170 s
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 798 s, TOUR/0 200 s
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 828 s, TOUR/0 230 s
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 858 s, TOUR/0 260 s
-    [run_gates] 5/36 jobs done · running ARCHETYPES/3 888 s, TOUR/0 290 s
+    [run_gates] 5/36 jobs done · running ARCHETYPES/3 1189 s, TOUR/0 590 s
+    [run_gates] 5/36 jobs done · running ARCHETYPES/3 1219 s, TOUR/0 620 s
+    [run_gates] 5/36 jobs done · running ARCHETYPES/3 1249 s, TOUR/0 650 s
+    [run_gates] 5/36 jobs done · running ARCHETYPES/3 1279 s, TOUR/0 680 s
+    [run_gates] 6/36 jobs done · running TOUR/0 710 s, TOUR/1 10 s
+    [run_gates] 6/36 jobs done · running TOUR/0 740 s, TOUR/1 40 s
+    [run_gates] 6/36 jobs done · running TOUR/0 770 s, TOUR/1 70 s
     
 GLIDE PENDING (not printed yet)
 PILOTMATRIX PENDING (not printed yet)
