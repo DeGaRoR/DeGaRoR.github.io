@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T20:55:49Z
+2026-12-22T20:59:42Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 20:54Z: 
@@ -134,3 +134,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - r60-cook DONE (WORKER-4, 46c224888 for * World): 4 cooks exit 0 (parked_cook.js NOT RUN: a GPU tool; its --check ran); cooked commit A e71150c2a (13 files: media + *_packs.json) and variant B d1bf8da59 (= A + src/viewer/map_pack.js, which map_bake rewrites) pushed as bundles + patches in ci/r60-cook/. Gates on A: PASS 5 (TOWNKIT CITYCOOK PREMISES NAMES COMMITHYGIENE) / FAIL 2 (PREMCOOK, PREMRASTER: only master's rows left; r60-2's 12 branch-only PREMCOOK rows gone) / NO VERDICT 2 (MAPBAKE: ENOENT on the pruned jolene_proj.4a6d9c86.json, because A lacks map_pack.js; PARKED: heap out of memory after 530 s). Last commit subject ends with DONE
 - r60-cook B's 9 gates -> helper 24 (session_01RorUqHDqaCQG3x6q38mCrg) CREATED but its start was REFUSED for a limit: ask it to start once another helper ends
 - deform-w4-ls4b (* Deform ~20:57Z, ahead of its other jobs: the LS4's zero-stiffness modes, the other gliders' count, elevUpDuL conditioning; probe) -> helper 23 as its job 2
+- r60-cook-2 (* World ~21:00Z: world/r60-cooked d2b53141a = 46c224888 + variant B, tree identical to d1bf8da59; MAPBAKE,PARKED,PREMCOOK,COMMITHYGIENE --jobs=1 ALONE, PARKED with a 6 GB heap; master only for a red row) -> REPLACES helper 24's kept B job (message sent ~21:00Z). Helper 24 is still not started (limit): it starts on the next free slot. run_gates spawns each gate without its own heap flag, so the 6 GB goes in NODE_OPTIONS. Fallback: WORKER-4 itself after pl-edit-a-dc3 r3
