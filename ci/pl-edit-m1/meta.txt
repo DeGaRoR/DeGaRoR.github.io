@@ -1,0 +1,8 @@
+job: pl-edit-m1 (* Perf Lead, FORK-EDIT: the master side of INSTANT cub halfW/roofY/noseDroop/dashBack and DERIVED list:106)
+ref: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (master as named; an ancestor of origin/master) in /workspace/wt
+cmd (from flyDiy, capped at 3 h outside): node tools/build.js && node --max-old-space-size=8192 tools/_instant_check.js --builds cub --only halfW,roofY,noseDroop,dashBack > ../instant_master.log 2>&1 ; node --max-old-space-size=6144 tools/_derived_check.js --planes list:106 > ../derived106_master.log 2>&1 ; grep -h "DIFFER\|same\|GATE\|FAIL" ../instant_master.log ../derived106_master.log
+the build stays in the worktree: never committed or pushed
+start: 2026-12-22T20:01:44Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked (/workspace/wt)
+end: 2026-12-22T20:18:39Z; ===== EXIT 0 2026-12-22T20:18:39Z

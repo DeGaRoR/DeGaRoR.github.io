@@ -1,0 +1,12 @@
+DONE pl-edit-m1  INSTANT FAIL / DERIVED FAIL
+pl-edit-m1 (* Perf Lead, FORK-EDIT) on b9fafbf677f9fcfe2038fc0f3a1dc6038607798a; verdicts from each check's own GATE line only; both logs whole: instant_master.log, derived106_master.log; the command's output: log.txt
+INSTANT (cub; halfW,roofY,noseDroop,dashBack): FAIL: GATE INSTANT: FAIL (4 row(s) differ)
+DERIVED (list:106): FAIL: GATE DERIVED: FAIL
+
+FAIL / DIFFER rows, word for word:
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (13.6 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.3 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.4 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.3 s)
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:106 Spitfire (WIP)
