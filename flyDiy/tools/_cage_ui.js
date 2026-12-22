@@ -2700,7 +2700,11 @@ function* buildSteps() {
     const rotOf = k => { const e = String(k).split(','); return e.length === 16 ? [0, 1, 2, 4, 5, 6, 8, 9, 10].map(i => (+e[i]).toFixed(6)).join(',') : String(k); };
     const sitTurned = !!(rplan && CRAFT_KEY != null && rotOf(craftKey()) !== rotOf(CRAFT_KEY) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     const pickGear = !!(rplan && PICK && CH.layers.some((l, i) => rplan.run[i] && PICK_WHOLE.has(l.name)));
-    if (rplan && !crewMoved && !wingMoved && !sitTurned && !pickGear) {
+    // ...AND A PICK ON AN AEROPLANE WHOSE STRUTS STAND ON THE AXLES (the PC-6): its whole build stands the gear first and
+    // draws (AXLE_PRE, below) - the sit a mass moved by the pick (a dial) is met before the frame is measured, which a plan
+    // that keeps the gear never does (GATE INSTANTPICK: the PC-6's dial 405 objects off, uCraftInv 0.5 mm)
+    const pickAxle = !!(rplan && PICK && window.CAGE_STRUT_AXLE_OF && window.CAGE_STRUT_AXLE_OF(P));
+    if (rplan && !crewMoved && !wingMoved && !sitTurned && !pickGear && !pickAxle) {
       // PHONE-EDIT-PERF: THE CRAFT FRAME FROM WHERE THE LAST DRAW PUT THE MOUNT - what a whole build measures before its layers
       // (G1301; G1443's deformed drag measures it the same way after its draw). The layers that publish in it (the
       // weathering's sources: applyWeather, every release) then publish in this one
@@ -2733,7 +2737,7 @@ function* buildSteps() {
       }
       return;
     }
-    RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : pickGear ? 'a pick that reaches the gear' : (why || 'no plan') };
+    RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : pickGear ? 'a pick that reaches the gear' : pickAxle ? 'a pick on struts standing on the axles' : (why || 'no plan') };
     GE.why = RELEASE_INFO.last.whole;
   }
   LAST_SHEET = built;
