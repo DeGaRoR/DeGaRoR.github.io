@@ -24,6 +24,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L11 exit 1 (02:07:48)
 ##### L12 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL (02:07:53)
 ##### L12 exit 1 (02:34:10)
+##### L13 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK (02:34:14)
+##### L13 exit 1 (02:44:23)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -128,10 +130,10 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   CTXRESTORE       | PASS
   COMPSTEPS        | PASS
   DMGWALL          | FAIL
-  FREIGHT          | -
-  SOAR             | -
-  SNOWFLY          | -
-  PREMCOOK         | -
+  FREIGHT          | PASS
+  SOAR             | PASS
+  SNOWFLY          | PASS
+  PREMCOOK         | FAIL
   INSTANTREL       | -
   GEN              | -
   FLOATSCLASSIC-WATER | -
@@ -195,6 +197,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 --- DMGWALL: FAIL
     FAIL  metal nosein: the wall out past 1 mm 14.304 % <= 2 % (the base 0.55 %)
     FAIL  metal nosein: past 1 cm 5366 of 871282 (<= 0.1 %)
+--- PREMCOOK: FAIL
+    FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
 
 OOM kills since the container restart: 4
   [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
