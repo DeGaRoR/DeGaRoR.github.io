@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:56:42Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.34 3.45 4.89
+- State: ALIVE. Updated: 2026-12-22T19:06:47Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.76 4.71 4.88
 
 ## Running now (here)
-- reds-ws189-base (WV=0, K1) then reds-ws189-k175c15 (WV=8, C1.5, K1.75) (* A0 REDS) ref=090c14161: ksweep.sh x drift 1.0..2.0, one after the other -> claude/ci-results-reds-ws189-base, -k175c15
+- reds-ws189-k175c15 (* A0 REDS) ref=090c14161: ksweep.sh WV=8 C1.5 K1.75 x drift 1.0..2.0 -> claude/ci-results-reds-ws189-k175c15
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
@@ -51,6 +51,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-base (* A0 REDS) 090c14161: V0 K1: PASS at D1.0/1.25/1.75/2.0, FAIL at D1.5 (beam climb 0.06 m); wall 1.49 m/s -> claude/ci-results-reds-ws189-base
 - reds-ws189-k125 (* A0 REDS) e766b0703: K1.25 under V7: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; the wall row 1.46 m/s on all; trace.txt pushed -> claude/ci-results-reds-ws189-k125
 - ws498-1 (* Planes) 34c7780b5 [build]: 9 PASS, 0 FAIL -> claude/ci-results-ws498-1
 - thrplate-1 (* Planes) f789f2718 [build]: 22 PASS, 2 FAIL (CREWSKIN, CREWLOAD), table vs master 8dec759d6 in its summary -> claude/ci-results-thrplate-1
