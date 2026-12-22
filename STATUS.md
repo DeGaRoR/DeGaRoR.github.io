@@ -1,10 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T22:10:06Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.26 6.38 6.61
+- State: ALIVE. Updated: 2026-12-22T22:36:24Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.96 8.66 7.74
 
 ## Running now (here)
-- lane PD (* A0 REDS) ref=2c5f3a96a, one after the other: reds-ws189-pd3 (WS189D=0.03) then reds-ws189-pd8 (0.08), each a V9 P3 drift sweep + a V9 wall-throttle sweep -> claude/ci-results-reds-ws189-pd3, -pd8; started 22:12Z. Asked for 'on a helper': all 5 helpers are used, so WORKER-10 runs them itself, beside 4m-1.
+- deform-petrel (Deform) probe, master 8dec759d6: modes, the floats/tanks binding, the gear retraction -> claude/ci-results-deform-petrel (WORKER-10 writing it)
+- lane PD (* A0 REDS) ref=2c5f3a96a, one after the other: reds-ws189-pd8 (0.08), each a V9 P3 drift sweep + a V9 wall-throttle sweep -> claude/ci-results-reds-ws189-pd3, -pd8; started 22:12Z. Asked for 'on a helper': all 5 helpers are used, so WORKER-10 runs them itself, beside 4m-1.
 - reds-ws189-4m-1 RUNNING since 21:27Z: (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
@@ -58,6 +59,8 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-pd3 (* A0 REDS) 2c5f3a96a: d/ V9 D0.03 P3: FAIL at D1.0 (beam lower wing 0.28 m) and D1.5 (beam climb 0.06 m), PASS at 1.25/1.75/2.0; w/ the wall row passes at every throttle, each run FAILs the beam climb row (stock drift 1.5) -> claude/ci-results-reds-ws189-pd3
+- deform-ls4skin (Deform) master: xMin leaves the LS4's front half rigid BECAUSE the snapshot calibration throws on a single main (_cage_join.js:2541 reads mains[1]; LS4 refs.mains=[105]) so off stays [0,0] and the drawn wing sits ~0.49 m forward of the box; probe-only check: with one main counted twice, off [0.492,0.012] and the skin binds 100% at every station. The Archaeopteryx (same throw) binds nothing of its wing; the sailPlane (two mains) binds fully -> claude/ci-results-deform-ls4skin
 - reds-ws189-k25p3 (* A0 REDS) 0ee10e915: V7 P3 K2.5: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; wall 1.47 m/s -> claude/ci-results-reds-ws189-k25p3
 - cards-br (claude/a0-dc3-v3 123b8cd79) and cards-brm (master 8dec759d6) (A0 Integration): CARDS PASS on both (56 ok); its node-only part (--no-browser) PASS on both (10 ok). DMGDETERMINISM, DMGGLASS SKIPPED-BROWSER; DMGCERTCOST SKIPPED-TIMING: NOT RUN, they need a Playwright-Chromium runner -> claude/ci-results-cards-br, -brm
 - reds-ws189-k225p (* A0 REDS) 41edf5728: V7 P1 K2.25: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; wall 1.46 m/s -> claude/ci-results-reds-ws189-k225p
