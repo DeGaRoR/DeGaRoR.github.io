@@ -230,3 +230,9 @@ FAILED CHECKS: a shorter lift-off run (126.6 vs 105.5 m)
 GATE STOL: FAIL
 (exit code 1)
 [run_gates] 2/23 jobs done · running SKISARDENT 1261 s, UNIFY/0 28 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1291 s, UNIFY/0 58 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1321 s, UNIFY/0 88 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1351 s, UNIFY/0 118 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1381 s, UNIFY/0 148 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1411 s, UNIFY/0 178 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1441 s, UNIFY/0 208 s
