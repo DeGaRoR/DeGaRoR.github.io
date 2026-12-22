@@ -115,9 +115,22 @@ SKIS FAIL
       FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def b0fc23c9aabd, sheet 41951d17d77d, 300 steps e38665648355 (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
       FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet ff264874bece, 300 steps 454adf12212b (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
     GATE SKIS: FAIL (7)
-[line g6] not started
-DMGGEAR PENDING
-ARCHETYPES PENDING
+[line g6] ended 2026-12-22T07:41:04Z exit 1
+DMGGEAR FAIL
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.70 (fus S1BR-S2TR, compression)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, tension); then wing0L:root, wing1R:root, wing1L:root, gearR:gear, gearL:gear, wing0R:root, wing1R:strut, wing1L:interplane, wing1L:strut, eng:mount; a wing member broke
+    GATE DMGGEAR: FAIL
+ARCHETYPES [shard 0/4] PASS 923.1 s
+ARCHETYPES [shard 1/4] PASS 759.8 s
+ARCHETYPES [shard 2/4] FAIL 1033.6 s
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    GATE ARCHETYPES: FAIL (3)
+ARCHETYPES [shard 3/4] FAIL 758.9 s
+      FAIL   LS4-alike: the circuit completes — capsized
+    GATE ARCHETYPES: FAIL (1)
 [line g7] not started
 HITBOX PENDING
 RECDIVERGE PENDING
@@ -128,4 +141,4 @@ JOINPARITY PENDING
 DMGCRASHUI PENDING
 DMGUPLOAD PENDING
 
-totals: 32 PASS, 10 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 9 pending (rows; a sharded gate counts each shard)
+totals: 34 PASS, 13 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 7 pending (rows; a sharded gate counts each shard)
