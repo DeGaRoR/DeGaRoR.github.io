@@ -8,3 +8,5 @@ Exact commands: first line of each lineN.log; the job's list copied in list.txt.
 2026-12-22T15:58:38Z line4 end rc=1
 2026-12-22T15:58:41Z line5 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGLOOK,HITBOX,PREMCOOK,PREMRASTER -> line5.log
 2026-12-22T16:09:47Z line5 end rc=0
+2026-12-22T16:09:49Z line6 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND -> line6.log
+2026-12-22T16:13:32Z line6 end rc=1
