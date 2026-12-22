@@ -1,8 +1,9 @@
 cars-shape-1g (WORKER-8): branch claude/ready/cars-shape-1 1f3d34627 vs master 28eb53644, both built, --jobs=1. Verdicts from each gate's own GATE line; red rows (lines with FAIL) compared word for word.
 
-OBSTACLE         branch PENDING | master FAIL
-   red ONLY ON MASTER:
+OBSTACLE         branch FAIL | master FAIL
+   red on BOTH:
       FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+   branch: GATE OBSTACLE: FAIL
    master: GATE OBSTACLE: FAIL
 HITBOX           branch PENDING | master PASS
 PREMISES         branch PASS | master PASS
@@ -28,4 +29,4 @@ COMMITHYGIENE    branch PASS | master PASS
 BUILT            branch PENDING | master PASS
 
 SKIPPED-BROWSER: none (no gate in the list drives a browser)   SKIPPED-TIMING: none (none in the list, as the job says)
-totals: branch 3 PENDING, 5 PASS, 2 FAIL, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING
+totals: branch 3 FAIL, 2 PENDING, 5 PASS, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING
