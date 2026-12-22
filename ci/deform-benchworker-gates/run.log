@@ -59,3 +59,9 @@ F. THE EXPLOIT (negative control)
   ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
 GATE LIGHTWING: PASS
 [run_gates] 3/16 jobs done · running ULTRALIGHT 417 s, RODROW 20 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 447 s, RODROW 50 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 477 s, RODROW 80 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 507 s, RODROW 110 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 537 s, RODROW 140 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 567 s, RODROW 171 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 597 s, RODROW 201 s
