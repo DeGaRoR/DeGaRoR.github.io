@@ -359,6 +359,14 @@ SHORES-2 G1955). The 1k diff / nor_gl / rough / disp fetched straight off Poly H
 file list, resized to 512 (the displacement is the height), baked by
 `tools/ground_tex_prep.js` into `media/tex/ground/` with its KTX2 planes.
 
+## The snow (`assets/splat/snowNear/`, `assets/splat/snowAir/`, baked and served from media/)
+
+**Poly Haven, CC0**, both by Rob Tuytel: `snow_01` (https://polyhaven.com/a/snow_01, 2 m), the snow near the eye
+(`snowNear`, the splat's snow type at 2.5 m a repeat, WS-488), its 1k diff / nor_gl / rough / disp fetched off Poly
+Haven's file list and resized to 512 (the displacement is the height); and `snow_field_aerial`
+(https://polyhaven.com/a/snow_field_aerial, 80 x 80 m), the snow from the air (`snowAir`, the far tier at 81 m),
+traced 22 Dec 2026 from the API's record. Baked by `tools/ground_tex_prep.js` into `media/tex/ground/` with their KTX2 planes.
+
 ## Skin sheets (`assets/skin/`, baked and served from media/)
 
 The CC0 PBR sets the AEROSKIN material library wears that are not wood: the
