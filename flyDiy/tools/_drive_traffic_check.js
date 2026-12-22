@@ -17,6 +17,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
+require('./_core_math_global.js');   // (T41b: CORE_MATH before a core file required alone - 27_premises' polyRoad)
 const V = require(path.join(ROOT, 'src/vehicle/vehicle.js'));
 const Dr = require(path.join(ROOT, 'src/vehicle/vehicle_drive.js'));
 const LANE = require(path.join(ROOT, 'src/core/27_premises.js'));
