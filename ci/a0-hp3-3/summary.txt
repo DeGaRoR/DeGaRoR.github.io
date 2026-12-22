@@ -50,6 +50,8 @@ LINE 23/26 start 15:25:16, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 23 exit 1, 1031 s | 1 GATE lines, 1 FAIL
 LINE 24/26 start 15:42:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 LINE 24 exit 1, 2665 s | 1 GATE lines, 1 FAIL
+LINE 25/26 start 16:26:58, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+LINE 25 exit 1, 1162 s | 1 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -444,6 +446,26 @@ LINE 24 exit 1, 2665 s | 1 GATE lines, 1 FAIL
         FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
         FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
         FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
-  DMGDETERMINISM   NOT RUN YET (line 25)
+  DMGDETERMINISM   FAIL       line 25: GATE DMGDETERMINISM: FAIL
+        FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+        FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+        FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+        FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+        FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+        FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+        FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+        FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+        FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+        FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+        FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+        FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+        FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+        FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+        FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+        FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+        FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+        FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+        FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+        FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
 
-SO FAR: PASS 108 / FAIL 14 / NO VERDICT 0
+SO FAR: PASS 108 / FAIL 15 / NO VERDICT 0

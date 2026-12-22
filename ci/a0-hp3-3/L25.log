@@ -1,0 +1,61 @@
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 0db1318ab11277d6)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan 5817fc31e472844ad25f1d5f, ignition 5817fc31e472844ad25f1d5f
+  ok    jodel: the certificate under turbofan 57a2a8c73d22422016ed1e44, ignition 57a2a8c73d22422016ed1e44
+  ok    metal: the certificate under turbofan 3e04840d08c2e22d3c0aec9e, ignition 3e04840d08c2e22d3c0aec9e
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.5 J, one hash bcea26cb3899473d under 3 tier sets
+  ok    cub/trunk0/on: 103 broken, 26349.5 J, one hash e98a055d9b5078ac under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13700.3 J, one hash d465c0968e95d505 under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash ab0a43ffebdf2175 under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash 5f553beb754fecab under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 131 broken, 12262.3 J, one hash 698de62e2f5cdd9f under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4533.2 J, one hash 1b4accb78be3acdf under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 8886fabe0c7c5d04 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash b159f7f3474e6ea2 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 36b21a93bd707873 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3559.9 J, one hash d8b91eaa9ab25f6d under 3 tier sets
+  ok    metal/trunk0/on: 116 broken, 39210.2 J, one hash 2789b85a9583bb38 under 6 tier sets
+  ok    metal/trunk25/on: 36 broken, 19037.2 J, one hash 8d43ef740da205ed under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 6f0af92a5db5ebd1 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash 5ea0bd04ebaa0bbc under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+  ok    the parity script in node: the Jodel's centreline 698de62e2f5cdd9f = the library's 698de62e2f5cdd9f
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  27/47 checks, 1162 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGDETERMINISM FAIL  1161.9 s
+total           1161.9 s
+
+BATTERY: FAIL — never deliver red.
