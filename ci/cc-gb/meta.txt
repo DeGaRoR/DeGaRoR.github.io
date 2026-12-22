@@ -1,0 +1,11 @@
+job: cc-gb
+ref: e91248dec8f198e2ee5e9de1d706843f8c45dcf0
+HEAD (checked out, detached): e91248dec8f198e2ee5e9de1d706843f8c45dcf0
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T09:44:50Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
+runner: WORKER-10 (cloud), node only
