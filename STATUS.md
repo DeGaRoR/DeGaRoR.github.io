@@ -1,14 +1,13 @@
-2026-12-22T19:58:47Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 286/507 at 19:58Z) | gliders-ls4, gliders-archae, gliders-fix1 since 19:58Z HERE (USER-ASKED; nice 5) | heat-impact-2 since 19:52Z HERE | ws526-to-1 reruns of 97 and 61 (1800 s cap) since 19:55Z HERE | ON HELPERS: derived106-1 ; pilotreds-7-b ; cards-a4 | WAITING FOR A HELPER SLOT (session limit): cards-b4, cards-ma4, cards-mb4
-QUEUE PLACES: 1 gliders-ls4 / 2 gliders-archae / 3 gliders-fix1 / 4 heat-impact-2 / 5 ws526-to-1 reruns (here) / 6 ws526-sea-2 (here next, starts by itself) / 7 derived106-1 / 8 pilotreds-7-b / 9 cards-a4 (helpers) / 10 cards-b4 / 11 cards-ma4 / 12 cards-mb4 (waiting for a slot)
+2026-12-22T20:00:40Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 296/507 at 20:00Z) | gliders-ls4, gliders-archae, gliders-fix1 since 19:58Z HERE (USER-ASKED; nice 5) | heat-impact-2 since 19:52Z HERE | ws526-to-1 reruns of 97 and 61 (1800 s cap) since 19:55Z HERE | ON HELPERS: derived106-1 ; cards-a4 since 17:40Z ; cards-b4 since 20:00Z | WAITING FOR A HELPER SLOT (session limit): cards-ma4, cards-mb4
+QUEUE PLACES: 1 gliders-ls4 / 2 gliders-archae / 3 gliders-fix1 / 4 heat-impact-2 / 5 ws526-to-1 reruns (here) / 6 ws526-sea-2 (here next, starts by itself) / 7 derived106-1 / 8 cards-a4 / 9 cards-b4 (helpers) / 10 cards-ma4 / 11 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 120; every result is on its claude/ci-results-<id> branch)
-a0-lights-2 DONE 2026-12-21T20:30Z (115870502 LINKFRAME FAIL: 5 shards PASS, shard 3/6 liftctl row 11b ?liftwait=0 CONTROL FAIL)
+(last 36 of 121; every result is on its claude/ci-results-<id> branch)
 ws395-1 CANCELLED by owner before start, 20:31Z (nothing ran, nothing pushed)
 nc3-node-base DONE 2026-12-21T20:58Z (fcc24a5eb 109 node gates: 94 PASS / 15 FAIL; CORRECTION 00:10Z: OPENORDER shards 0-1 NO VERDICT (exit code null), 2-3 FAIL)
 engrows-1-ab CANCELLED by owner before start, 21:05Z (superseded by engrows-2-ab on WORKER-4; nothing ran, nothing pushed)
@@ -44,3 +43,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - thrplate-3 DONE (here; bd1b477c2 built 0757f4c44ae9): COMMITHYGIENE PASS, CREWSKIN FAIL (selftest on edFloor 0.3 mm: moved 8 mm -> 3.6 mm out, row FAIL), BUILT PASS; master+files: row 1 FAIL (10 out), selftest ok - branch NOT as expected
 - thrplate-4 DONE (here; 0685954b4 built 0757f4c44ae9): COMMITHYGIENE/CREWSKIN/BUILT PASS (selftest edFloor 8.3 mm found); master+files row 1 FAIL (10 out), selftest ok - as expected
 - ws526-sea-1: replaced by ws526-sea-2 before start; nothing run
+- pilotreds-7-b DONE (helper 2110474ac + my compare commit): e6c51762e 4 PASS (TAKEOFF, ONEWAYLAND, DESTTO, APSMOOTH) / 13 FAIL / 0 NV; vs 2m-b: TAKEOFF, DESTTO, APSMOOTH turned green; fail rows both 31, only 7-b 7, only 2m-b 30
