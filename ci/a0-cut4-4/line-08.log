@@ -1,0 +1,5 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,MUDDEPOSIT,HULL,POSEBACK,DASH
+# UTC start 2026-12-22T20:27:44Z
+[run_gates] 0/13 jobs done · running HULL 30 s, MOUNT 30 s
+[run_gates] 0/13 jobs done · running HULL 60 s, MOUNT 60 s
+[run_gates] 3/13 jobs done · running GEARFALL 28 s, DRAGROWS 4 s
