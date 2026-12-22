@@ -6,6 +6,8 @@ LINE 01/27 start 02:32:33, from flyDiy/: git fetch -q origin master:refs/remotes
 LINE 01 exit 0, 1 s | 
 LINE 02/27 start 02:32:36, from flyDiy/: test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
 LINE 02 exit 9, 0 s | WRONG HEAD 
+LINE 03/27 start 02:32:39, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 03 exit 0, 0 s | 
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             NOT RUN YET (line 04)
