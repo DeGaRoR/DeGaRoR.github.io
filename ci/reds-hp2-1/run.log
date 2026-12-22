@@ -1,4 +1,4 @@
-##### outer (stdout/stderr of the command line)
+##### outer
 remote: This clone has only recent commits, so GitHub is still preparing the older history that this fetch needs. That can take many minutes, and another try starts over.        
 remote: Don't fetch with --depth in this clone: a later merge or rebase could silently bring back removed code.        
 remote: A new clone in another folder is usually much faster, and you can also merge and rebase there:        
@@ -7,7 +7,7 @@ remote: git clone --filter=blob:none --single-branch --branch BRANCH "$(git remo
 ##### heads.txt
 28eb53644d1633992c9a4fd50a2f758dd4221a6e HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 
-##### 28eb53644d1633992c9a4fd50a2f758dd4221a6e.log
+##### 28eb53644d1633992c9a4fd50a2f758dd4221a6e.log (side B, cut at the stop)
 build exit 1
 [run_gates] 0/27 jobs done · running DMGTYRE 30 s
 [run_gates] 0/27 jobs done · running DMGTYRE 60 s
@@ -246,3 +246,20 @@ GATE SOFTGROUND: PASS
 [run_gates] 7/27 jobs done · running DERIVED/2 643 s, DERIVED/3 458 s
 [run_gates] 7/27 jobs done · running DERIVED/2 673 s, DERIVED/3 488 s
 [run_gates] 7/27 jobs done · running DERIVED/2 703 s, DERIVED/3 518 s
+
+##### DERIVED shard files left in /tmp at the stop (raw, partial)
+--- /tmp/gate_DERIVED_3_4652_1797913354461.out
+  GATE DERIVED [shard 3/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:9 Stearman-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (365 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:9 Stearman-alike: ok
+--- /tmp/gate_DERIVED_4_4652_1797913887552.out
+  GATE DERIVED [shard 4/18]: 42 aeroplanes, a process each
+--- /tmp/derived_6482_18.out
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+--- /tmp/derived_6573_21.out
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+--- /tmp/derived_7128_10.out
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows

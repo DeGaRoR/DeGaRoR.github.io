@@ -2,7 +2,7 @@ job: reds-hp2-1 (from A0 REDS)
 runner: WORKER-7 (cloud)
 ref: B = master 28eb53644d1633992c9a4fd50a2f758dd4221a6e (built, as committed); C = 253f10022993d76c203d576a1d2ebfb386d61624 (claude/perf-aerostep-2, built in its own worktree, build never committed)
 utc start: 2026-12-22T03:33:38Z
-utc end: (running)
+utc end: 2026-12-22T04:31:32Z (STOPPED on the requester's word; superseded)
 nproc: 4
 node: v22.24.0
 command (from the repo root, verbatim as sent):

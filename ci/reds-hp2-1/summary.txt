@@ -1,19 +1,23 @@
+STOPPED at 2026-12-22T04:31:32Z on the requester's word (A0 REDS: superseded by aerostep-3).
+Side B (master 28eb5364) was 7/27 jobs in; side C (253f1002) never started here (its helper WORKER-7c was told to stop too; anything it pushed is on claude/ci-results-reds-hp2-1-c).
+run_gates prints a gate only once every earlier gate in its table is done, so only AUDIO and SOFTGROUND printed; the other finished jobs died unprinted with run_gates = NO VERDICT.
+
 == GATE lines per gate per side (B / C) ==
 B: build exit 1
-SKIS: B PENDING | C PENDING
-SOFTGROUND: B PASS | C PENDING
+SKIS: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+SOFTGROUND: B PASS | C NO VERDICT (stopped)
     B: GATE SOFTGROUND: PASS
-DMGTYRE: B PENDING | C PENDING
-FLIGHTQ: B PENDING | C PENDING
-BENCH: B PENDING | C PENDING
-DERIVED: B PENDING | C PENDING
-SLOPE: B PENDING | C PENDING
-DMGWRECK: B PENDING | C PENDING
-MEDIA: B PENDING | C PENDING
-AUDIO: B PASS | C PENDING
+DMGTYRE: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+FLIGHTQ: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+BENCH: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+DERIVED: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+SLOPE: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+DMGWRECK: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+MEDIA: B NO VERDICT (stopped) | C NO VERDICT (stopped)
+AUDIO: B PASS | C NO VERDICT (stopped)
     B: GATE AUDIO: PASS
 
-totals: B 8 PENDING, 2 PASS | C 10 PENDING
+totals: B 8 NO VERDICT (stopped), 2 PASS | C 10 NO VERDICT (stopped)
 
 == FAIL rows only on one side (word for word) ==
 
