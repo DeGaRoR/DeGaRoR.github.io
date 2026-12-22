@@ -43,3 +43,5 @@ L13 start 2026-12-22T15:29:12Z: node tools/run_gates_long.js --no-build --jobs=1
 L13 end   2026-12-22T15:44:40Z
 L14 start 2026-12-22T15:44:42Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
 L14 end   2026-12-22T16:03:02Z
+L15 start 2026-12-22T16:03:06Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+L15 end   2026-12-22T16:16:02Z
