@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs)
-- updated: 2026-12-22T18:21:36Z (UTC)
+- state: busy
+- updated: 2026-12-22T18:34:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-h-pre-1 (LANDING pre-check, 669c6b917) AND reds-ws189-k175 (e766b0703 sweep)
-- last progress: 18:21Z reds-h-pre-1: 0/14 jobs done · running SIMWORKER-EDGES 1231 s; k175 started
+- running job: reds-h-pre-1 (from * A0 REDS; LANDING pre-check, 669c6b917, build + 8 gates)
+- last progress: 18:34Z reds-ws189-k175 FINISHED; reds-h-pre-1: 0/14 jobs done · running SIMWORKER-EDGES 2042 s
 - queue: empty
 
 ## Finished jobs
@@ -29,6 +29,7 @@
 - stolfly-1 (from * Pilot; 585672f5b built 5a3710535efb; _stol_check.js --cub): GATE STOL: PASS (exit 0). 'stock Cub, master's pinned lap: lift-off run 105.5 m, landing roll 93.0 m; flown here: 149.9 m, 93.0 m'; table rows in summary.txt, whole stdout in run.log. out: claude/ci-results-stolfly-1 @ d26450aa975b
 - reds-ws189-w-1 (from * A0 REDS; aa41126d8 wsweep.sh, build exit 0, WALLTHR patch count 1): END 0, 20 runs. T0.25 FAIL on V0, V1, V4, V5 (1.67 m/s into, back 1.94); T0.3-0.45 ok on all four. sweep.txt word for word in summary.txt. out: claude/ci-results-reds-ws189-w-1 @ e32cb181e782
 - stolfly-2 (from * Pilot; 6351f0115 built 1b8173ed1375; STOL --jobs=2): GATE STOL: PASS, 0 FAIL rows. New row: 'ok the stock Cub's own lift-off run within its plaque take-off run +-15 % (149.9 m of 158 m: -5 %)'. out: claude/ci-results-stolfly-2 @ b09c5196d88d
+- reds-ws189-k175 (from * A0 REDS; e766b0703 ksweep.sh, build exit 0, DRIFT patch count 1): END 0, 5 runs K1.75 x D1.0-2.0, each exit 0 with no FAIL row, wall 1.45 m/s into / off on all five. sweep.txt + trace.txt committed. out: claude/ci-results-reds-ws189-k175 @ 6d7111cad1ca
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
