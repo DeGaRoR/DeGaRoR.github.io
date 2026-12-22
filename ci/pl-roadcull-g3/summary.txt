@@ -11,7 +11,7 @@ PREMISES      | PASS                               | PASS                       
 FRAMECOST     | FAIL (15)                          | FAIL (15)                          | red on both
 INSTANT       | FAIL (4 row(s) differ)             | FAIL (4 row(s) differ)             | red on both
 BOOT          | PASS                               | PASS                               | 
-ROUNDTRIP     | -                                  | -                                  | 
+ROUNDTRIP     | FAIL (5)                           | FAIL (5)                           | red on both
 MIRROWN       | -                                  | -                                  | 
 GFX           | -                                  | -                                  | 
 LOOKS         | -                                  | -                                  | 
@@ -53,3 +53,13 @@ FRAMECOST B|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
 FRAMECOST B|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
 FRAMECOST B|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
 FRAMECOST B|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+ROUNDTRIP A|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP A|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP A|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP A|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP A|   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+ROUNDTRIP B|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP B|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP B|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP B|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP B|   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
