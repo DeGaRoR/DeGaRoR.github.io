@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-22T03:51:36Z
-RUNNING: pl-exp-g4 since 03:50Z (build, then 8 gates, --jobs=2; then planes-cabin-1-m)
-QUEUE PLACES: 1 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 4 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 5 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 6 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 7 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 8 labback-1 (* Pilot; 9f3008bad, build + 7 gates) / 9 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-1)
+2026-12-22T03:57:12Z
+RUNNING: planes-cabin-1-m since 03:57Z (19 gates, --jobs=2; then the comparisons for -a and -a2)
+QUEUE PLACES: 1 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 2 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 3 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 7 labback-1 (* Pilot; 9f3008bad, build + 7 gates) / 8 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-1)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
@@ -34,3 +34,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - heads-1 DROPPED at * Livery's ask (moved to WORKER-9 at A0 Integration's word); never started here
 - planes-cabin-1-a2 planes-cabin-1-a2 on 0c01992e5 (claude/planes-cabin-1, the newer tip): PASS 12 / FAIL 9 / NO VERDICT 0 of 21; red: JOINPARITY,DESIGNCHECK,RE -> claude/ci-results-planes-cabin-1-a2
 - NOTE ~03:50Z: the container restarted ~03:49Z and stopped every driver. pl-exp-g4 was cut at 0/8 (no verdict) and runs again whole; the rest of the queue keeps its order (seq3). dragsame-a: A0 Integration's CANCEL arrived; it was already withdrawn here at 03:10Z (moved to WORKER-10) and never ran here
+- pl-exp-g4 pl-exp-g4 on 2aabdcd61 (built here, not committed) (claude/perf-experience-1): PASS 8 / FAIL 0 / NO VERDICT 0 of 8 -> claude/ci-results-pl-exp-g4
