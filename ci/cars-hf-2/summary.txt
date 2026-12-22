@@ -1,4 +1,4 @@
-PARTIAL cars-hf-2: PASS 5 / FAIL 0 / NO VERDICT 0 (5 gates); rows only on the ref: 0
+DONE cars-hf-2: PASS 5 / FAIL 0 / NO VERDICT 0 (5 gates); rows only on the ref: 0
 
 cars-hf-2 (A0 Assist, LANDING; the hotfix's final built tree, its browser gates). ref = 0c65aac2401c493af7dae53a68e8917458daf94b (claude/a0-cars-hf), BUILT AS COMMITTED (no build; build id from its committed flyDiy/version.json in meta.txt); HEAD checked; origin/master fetched first.
 From the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<5>, in one batch (b1.log). Each gate red on the ref then ran once on master b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (built as committed, no build): base.log. Verdicts only from each gate's own GATE line.
