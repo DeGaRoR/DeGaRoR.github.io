@@ -15,5 +15,5 @@ for g in $(echo $GL | tr , ' '); do s=$(awk -v h="=== $g ===" '$0==h{f=1;next} /
   if ! grep -qE "^GATE $g: " $F || echo "$s" | grep -qiE 'exit null|SIGKILL|signal|out of memory|heap limit'; then
   ( cd $W/flyDiy && echo "===== ALONE AGAIN $(date -u +%FT%TZ): node --max-old-space-size=3500 tools/run_gates.js --no-build --jobs=1 --verbose --only=$g" && $S/cap.sh 14400 "node --max-old-space-size=3500 tools/run_gates.js --no-build --jobs=1 --verbose --only=$g"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $O/L01_rerun_$g.log 2>&1; fi; done
 echo "end: $(date -u +%FT%TZ)" >> $O/meta.txt; V=$(python3 $S/gsum.py $O $O/lines.txt "$TT" final)
-python3 $S/frows_all.py $F >> $O/summary.txt; for r in $O/L01_rerun_*.log; do [ -f $r ] && python3 $S/frows_all.py $r | sed "1s/.*/\nFAIL rows of the run alone ($(basename $r .log | sed 's\/L01_rerun_\/\/')):/" >> $O/summary.txt; done
+python3 $S/frows_all.py $F >> $O/summary.txt; for r in $O/L01_rerun_*.log; do [ -f $r ] && { g=${r##*_rerun_}; g=${g%.log}; python3 $S/frows_all.py $r | sed "1s/.*/\nFAIL rows of the run alone ($g):/"; } >> $O/summary.txt; done
 $S/push3.sh $ID $OUT $REF $O " $V" >/dev/null 2>&1; echo "$ID pushed ($V) $(date -u +%T)"; echo "DONE $ID"; echo "END $ID $(date -u +%T)"
