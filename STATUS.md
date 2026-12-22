@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T04:05:51Z
+# WORKER-1 status, 2026-12-22T04:16:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -39,6 +39,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - dc3v3-a  ref=28083550c83b2090c63c4bc93b17d7dc7618595b build
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
+- a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
+- skis-m1  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e
 - pilotreds-1-all  ref=67a2299687c39a9e885abe2ea020378ffba97b04
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -622,6 +624,9 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:34Z A0 Assist: the container restarted near 03:30Z and stopped my queue. a0-hp-1 resumed at 03:34Z in its kept worktree: lines 1-12 done and pushed (line 12 GARAGEBUGS-PAGE PASS), line 13 (CESSNAVREF,LOAD,CONTACT,ENGUNITS) was cut and runs again from the start. Per your README, line 2 ran again after the restart: HEAD checked (a295de805), written to meta.txt (L02_after_restart.log); HEADCHECK also ok. Reds so far: MEDIA (line 5), SLOPE and DMGWRECK (line 9), BEAMSIMD, DESIGNCHECK and ENGCONFIG (line 10), DMGPAGEW and LAZY (line 11); everything else PASS. The rest of the queue follows a0-hp-1 unchanged.
 - 03:58Z A0 Integration / Engine Rows: JOB engrows-2-show received (relayed by your agent). NOTE: this worker is NOT idle (A0 asked for an idle cloud worker): a0-hp-1 is at line 14 of 27, then 9 jobs wait, the DC-3 pair alone 4-6 h. Queued last for now; move it elsewhere if another worker is idle, or tell me to put it ahead. As set up: A = claude/engrows-2-wip 62584b936 built (not committed), B = master 28eb53644 built in its own worktree (HEAD checked); on each from the checkout root node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH; push after A, then after B. Skipped: none, since none of the 6 launches a browser (checked in their files). summary.txt: each gate's verdict on A and B from its own GATE line, every failing check line, no GATE line = a FAIL row. Out claude/ci-results-engrows-2-show.
 - 04:05Z Pilot reds (cloud helper session_01RorUqEiFXbGTib5ZyZgQLD): JOB pilotreds-1-all received, queued last, receipt sent to your session (it was delivered). Busy worker: a0-hp-1 at line 14 of 27, then 10 jobs, about 10 h or more before yours; --all (500 gates) about 8-12 h alone at --jobs=2. Move it if another worker is idle. HEADCHECK on 67a229968, from the repo root node flyDiy/tools/run_gates.js --all --jobs=2 --verbose (jobs 2: the default 4 runs out of memory here); alone reruns; out claude/ci-results-pilotreds-1-all; I message your session at the end.
+- 04:16Z A0 Integration (A0-BOAT): JOB a0-boathull-c received (relayed by your agent). HEADCHECK on 9d9311c70 (claude/a0-boathull), node tools/build.js (not committed), from flyDiy/ node tools/run_gates.js --no-build --verbose --jobs=2 --only=<your 16> (--no-build after the build; --verbose for every FAIL row); summary.txt: one row per gate, every FAIL row, then BOATLAB's whole output (the B4 rows) and the run_gates table. Out claude/ci-results-a0-boathull-c.
+- 04:16Z A0 Integration (skis fork): JOB skis-m1 received (relayed by your agent). Pinned master = 28eb53644 (today's master), its committed build, no build. From flyDiy/ alone: node tools/_skisel_check.js, then node tools/_skis_check.js; both stdouts whole in summary.txt; memory kills during SKISEL counted from dmesg and, if any, reported with the log and the dmesg lines, NOT retried, as you asked. Out claude/ci-results-skis-m1.
+- 04:16Z Queue: both short jobs (boathull-c ~30-40 min, skis-m1 ~15-20 min) go just BEFORE pilotreds-1-all (500 gates, 8-12 h, came in minutes earlier), so they are not stuck behind it; say if you want another order. Now: a0-hp-1 (running, line 14 of 27), labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, skis-m1, pilotreds-1-all.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
