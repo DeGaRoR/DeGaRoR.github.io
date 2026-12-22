@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T09:44:49Z (UTC)
+- updated: 2026-12-22T09:48:36Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist, hotfix candidate; ref 579fb232f, 26 lines, one lane)
-- last progress: 2026-12-22T09:44:49Z L07 exit 0
+- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - L08 of 26
+- last progress: 2026-12-22T09:48:36Z reds-hp3r-1 DROPPED at A0 REDS' word, partial pushed
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
@@ -11,11 +11,10 @@ WHY NOW: a container restart at ~09:35Z killed openfus1-gates-b (in its batch 2)
 THEN (automatic, when a0-hp3-1 ends):
  main lane: openfus1-gates-b RESUMES from batch 2 (batch 1 kept: 49 PASS; worktree and its build kept, HEAD re-checked), timing gates taken out of batches 2-18.
  side lane, beside it, in order:
- 1. reds-hp3r-1 (* A0 REDS ready) RERUN whole (the 08:25Z run was cut by the restart).
- 2. a0-rt-fix-4 (A0 fork): 287199189, 7 gates, all node.
- 3. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
- 4. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
- 5. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
+ 1. a0-rt-fix-4 (A0 fork): 287199189, 7 gates, all node.
+ 2. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
+ 3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
+ 4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -30,6 +29,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-rt-fix-3 (A0, run by the helper WORKER-6c, checked here): DONE on c4c17a7b0, side B origin/master 8dec759d6 (HEAD checked). A: PHONETRIP PASS / BOOTLIFT FAIL ("hard = 1 ms from the world on - never lifted while steps land", hard timeout, 2 virtual s) / INSTANT FAIL (4 row(s) differ: paxLen, halfW, roofY, noseDroop deformed 4/4). B (master): the same 3 verdicts, the same BOOTLIFT row -> claude/ci-results-a0-rt-fix-3
 - a0-boathull-diag2: DONE a0-boathull-diag2 on 7454666e2: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag2
 - a0-boathull-c3b (A0-BOAT, the boat-hull ready; ran beside openfus): DONE on fe23faa27 (HEAD checked, no build; worktree clean after, _cage_join.js restored). CARDS SKIPPED-BROWSER, WATERDAMP SKIPPED-TIMING. CARD side: PASS 14 / FAIL 0. MASTER-JOIN side (28eb53644's _cage_join.js laid over): PASS 13 / FAIL 1: BOATLAB, 9 B4 rows (the drawn keel +58.9..+64.6 cm from the floated keel, aftBlade, seawind, pylonTractor, be103, tandem, rodBoat, twoStep, fourBare, pushAft). By check name all 9 rows are red on master-join only. -> claude/ci-results-a0-boathull-c3b (f5cc02e)
+- reds-hp3r-1 DROPPED ~09:50Z at * A0 REDS' word (a0-hp3-1 covers it). PARTIAL: DMGDRIVE PASS; DMGFABRIC, DMGSKINGPU, DMGWRECK, DMGPAGEW, COMMITHYGIENE, BUILT NO VERDICT (CUT: the container was reclaimed at 08:48:23Z) -> claude/ci-results-reds-hp3r-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -52,3 +52,4 @@ NOTE 07:32Z: dc3v3-pics + skis2-g1 offered to the idle helper 6c (kit jobs-g, f5
 DECLINED a0-boathull-c5 (A0, 08:3xZ: CARDS,WATERDAMP on fe23faa27, card side + master's join): both gates are outside this worker's NODE ONLY rule, the same reasons they were skipped in c3b (written in c3b's meta.txt, and now in its summary.txt too). CARDS = BROWSER: _cards_check.js:20/267 lays its boxes out in headless Chrome, and this container has Chromium, so it would launch. WATERDAMP = TIMING: _waterdamp_check.js:108 verdict(W.msSink <= 2 * fl.msFloat, '... the median frame sinking N ms within 2 x the floating ditch's N ms'), a measured wall-clock comparison. They need a worker allowed browser / timing gates (the box).
 CORRECTION 09:5xZ (timing scan widened while classifying a0-hp3-1): CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL and HYDRODYN also decide a verdict on measured time (file:line in a0-hp3-1's meta). Runs here that included them gave verdicts that hinge on the clock: openfus batch 1 (CLIMATE, SCENEDETAIL: now reported SKIPPED-TIMING), a0-boathull-c3b (HYDRODYN PASS on both sides), a0-hp-4 partial, a0-labwater-1/-cmp (any of them in their lists). From now on they are SKIPPED-TIMING here.
 RESTART ~09:35Z: the container restarted; openfus1-gates-b (batch 2) and reds-hp3r-1 were cut. No verdict is taken from cut runs.
+NOTE 09:5xZ: the 08:48Z stop: every run here stopped writing at 08:48:23Z (openfus batch 2 in TAXICLEAR, reds-hp3r-1 in DMGSKINGPU), so the container was reclaimed while this session sat idle, not at 09:35Z; a new one came up when the next message arrived. From now on WORKER-6 keeps a turn active while jobs run.
