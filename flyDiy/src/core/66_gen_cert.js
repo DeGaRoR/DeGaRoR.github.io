@@ -629,13 +629,15 @@ function genLoadStatic(def, cfg) {
         let st = null;
         for (const q of path) if (q.g <= nz + 1e-9 && (!st || q.g > st.g)) st = q;
         if (st && Math.abs(st.g - nz) < 1e-9) return { out: st.out };
-        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = 0.5;
+        const nCap = o => { let c = 0; for (let bi = 0; bi < nb; bi++) if (o[bi] >= cap[bi * 2] || -o[bi] >= cap[bi * 2 + 1]) c++; return c; };
+        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = 0.5, c0 = out ? nCap(out) : 0;
         while (g < nz - 1e-9) {
           const gn = Math.min(nz, g + h), o = genCertForces(sys, genCertBench(def, gn).F, cap, u);
           if (o && o.conv < 1e-3) {
             g = gn; out = o; u = o.u.slice(); path.push({ g, out: Object.assign(o, { u }) });
-            const capped = def.beams.some((bm, bi) => o[bi] >= cap[bi * 2] || -o[bi] >= cap[bi * 2 + 1]);
-            h = Math.min(capped ? 0.1 : 0.5, h * 2);
+            const c1 = nCap(o);
+            if (c1 <= c0) h = Math.min(1, h * 2);
+            c0 = c1;
           } else { h *= 0.5; if (h < 0.02) return { collapse: true, at: gn }; }
         }
         return out ? { out } : { collapse: true, at: nz };
