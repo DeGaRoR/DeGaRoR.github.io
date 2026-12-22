@@ -23,6 +23,7 @@ LINE 09 exit 1, 1912 s | 14 GATE lines, 2 FAIL
 LINE 10/26 start 11:12:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY
 LINE 10 exit 0, 435 s | 4 GATE lines, 0 FAIL
 LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE
+LINE 11 exit 1, 795 s | 8 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -307,14 +308,16 @@ LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build
   WIPLINE          PASS       line 10: GATE WIPLINE: PASS
   DMGCOMPOSITE     PASS       line 10: GATE DMGCOMPOSITE: PASS
   MUDFLY           PASS       line 10: GATE MUDFLY: PASS
-  SPLAT            RUNNING    (line 11)
-  GARAGEVIEW       RUNNING    (line 11)
-  CARDS            RUNNING    (line 11)
-  SHEETWORKER      RUNNING    (line 11)
-  GARAGEBUGS       RUNNING    (line 11)
-  DMGSETTLE        RUNNING    (line 11)
-  APHONEST         RUNNING    (line 11)
-  ROOMMERGE        RUNNING    (line 11)
+  SPLAT            PASS       line 11: GATE SPLAT: PASS
+  GARAGEVIEW       PASS       line 11: GATE GARAGEVIEW: PASS
+  CARDS            PASS       line 11: GATE CARDS: PASS
+  SHEETWORKER      PASS       line 11: GATE SHEETWORKER: PASS
+  GARAGEBUGS       PASS       line 11: GATE GARAGEBUGS: PASS
+  DMGSETTLE        FAIL       line 11: GATE DMGSETTLE: FAIL
+        FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+        FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  APHONEST         PASS       line 11: GATE APHONEST: PASS
+  ROOMMERGE        PASS       line 11: GATE ROOMMERGE: PASS
   WETFX-PAGE       NOT RUN YET (line 12)
   TREEHIT          NOT RUN YET (line 12)
   GARAGETAPS       NOT RUN YET (line 12)
@@ -343,4 +346,4 @@ LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 85 / FAIL 3 / NO VERDICT 0
+SO FAR: PASS 92 / FAIL 4 / NO VERDICT 0
