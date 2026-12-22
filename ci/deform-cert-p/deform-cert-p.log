@@ -255,3 +255,7 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 19 (Test copy: Birdman (the Chinook as first saved)): unsolved 0, held 0, over 1e6 N 8/391, largest 4062 kN, 19.2 s
 20 (Test copy: twin ultralight (the red twin)): unsolved 0, held 0, over 1e6 N 0/409, largest 784 kN, 19.6 s
 28 (Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)): unsolved 0, held 0, over 1e6 N 0/409, largest 18 kN, 17.5 s
+29 (Test copy: twin boom): unsolved 0, held 0, over 1e6 N 0/619, largest 34 kN, 36.1 s
+30 (Test copy: composite Jodel): unsolved 0, held 0, over 1e6 N 0/502, largest 23 kN, 26.0 s
+33 (Test copy: Twin busher 2): unsolved 0, held 0, over 1e6 N 0/731, largest 89 kN, 66.8 s
+34 (Test copy: Twin busher 3): unsolved 0, held 0, over 1e6 N 0/747, largest 77 kN, 63.7 s
