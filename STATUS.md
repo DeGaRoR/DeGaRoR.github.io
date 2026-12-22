@@ -1,12 +1,14 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T05:57:14Z (UTC)
+- updated: 2026-12-22T06:10:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T05:57:14Z a0-labwater-cmp DONE (helper 6f), checked
+- last progress: 2026-12-22T06:10:03Z openfus1-gates-b queued first (429 core gates, ~10-15 h)
 
 ## Queue (in order)
-1. cockpitfix-c1 (A0 Integration, cockpit fork): d8a73d5d7 (claude/a0-cockpit-fix), its own build then 22 gates --jobs=2 (all node); out claude/ci-results-cockpitfix-c1. Starts here when a0-hp-4 ends: all 5 helper sessions the user allowed are used (6b and 6e had one-job briefs), so no new helper can be started.
+1. openfus1-gates-b (* Garage, from A0, "first in line"; a ready for WS-009/489/006/035): 392d1499e (claude/garage-openfus-4) [build once]; the core battery minus 16 browser + 11 timing gates = 429 gates in 18 batches, --jobs=2, GATES_CORE=1; out claude/ci-results-openfus1-gates-b. ESTIMATE ~10-15 h on this box (70 800 s of recorded gate wall at --jobs=2).
+2. cockpitfix-c1 (A0 Integration, cockpit fork): d8a73d5d7, 22 gates (~1 h). NOTE for A0: it arrived first and is short. If it should go before openfus1-gates-b (which delays openfus by ~1 h instead of delaying cockpitfix by ~12 h), say so and I swap them.
+Both start when a0-hp-4 ends (L15 of L26 now). All 5 helper sessions are used.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -28,3 +30,5 @@
   - WORKER-6e (session_01RorUqEzJRfvntJC4ZYHxhZ, status claude/ci-results-worker6e-status): dc3v3-m3 (A0 Integration, master b9fafbf67), started 05:26Z
   - WORKER-6f (session_01RorUqGf9owLdzsGdaZUayE, status claude/ci-results-worker6f-status): a0-labwater-cmp (A0 Integration): base 6be44eee7 and master b9fafbf67, SKIS,STOL,BEAMSIMD, plus a table by check name over labwater-1 / base / master. Started 05:38Z. That is all 5 helper sessions the user allowed: new jobs now queue here, behind a0-hp-4.
 - TIMING FLAG (05:38Z): GATE WATERDAMP has a wall-clock row (_waterdamp_check.js:108, 'no runaway cost - the median frame sinking X ms within 2 x the floating ditch's Y ms', from performance.now()). This worker missed it when WATERDAMP was in a0-hp-4 L09 (PASS there) and in a0-labwater-1 (FAIL there, on that row alone). On a shared cloud box that row measures the machine, so neither verdict says anything about the code. WATERDAMP is SKIPPED-TIMING in a0-labwater-cmp, and from now on in every job here.
+- openfus1-gates-b (* Garage): the sent cmd was the whole core battery (no --only). Skipped here, node-only rule: SKIPPED-BROWSER CLOUDSOFT, PHONETAP, DMGCERTCOST, DMGGLASS, DMGDETERMINISM, CARDS, GARAGEBUGS-PAGE, BETA, PRECISE, GARAGETAPS, SHEETWORKER, NOCONES, TREESHEETS, IMPSHARE, PAGERIG, LAZY. SKIPPED-TIMING BENCHTIME, WATERDAMP, SOILWET, TESTFIELD, PREMISES, BIPLANE, TAKEOFF, DMGSCUFF, ROCKMAP, DUST, SNOWMUDFX (each has a verdict row on a measured time). They need the box. The timing list comes from a code scan for clock-measured verdicts; a timing row that is phrased differently could have been missed.
+- TIMING FLAG on a0-hp-4: its list held SOILWET (L7), PREMISES (L9), WATERDAMP (L9), SNOWMUDFX (L6), ROCKMAP (L12) and TAKEOFF (L13), which have verdict rows on measured time. They ran there before this was seen. Their verdicts on this cloud box partly measure the machine. a0-hp-4's summary will say so at the end.
