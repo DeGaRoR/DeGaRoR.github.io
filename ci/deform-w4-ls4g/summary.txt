@@ -1,0 +1,22 @@
+DONE deform-w4-ls4g (probe only) on 071bcf8a1: cert breaks at 4.54 g (first beam 125 33(WR)-10(S2TL) wing fitting / kink at 2.75 g), static not solved (NOT SOLVED, holds no g), cert.unconv 3 (pullAq, pullDq, bench), cert 45885 ms, max rounds 175
+
+The LS4 (card 97, builds/candidates/ls4_2026-11.json; wgSparCap 2.65, tail.drawn 1, 110 nodes, 500 beams). ref claude/deform-ls4cert-pair2 071bcf8a1cc302a0d4103a6b1c461882947e0c4a; 47471222e and 81be9df97 are both its ancestors (checked with merge-base). The probe is ls4f's own, unchanged, run in its mode "B" (part (2)). Numbers from run.log.
+
+                         071bcf8a1 (round 2, this job)                       42a5e688b (round 1, ls4f run 2)
+genCertify               45885 ms, v 8, limit 5.3 / ult 7.95                 58379 ms, v 8, limit 5.3 / ult 7.95
+static solves >= 1e-3    3 of 31                                             5 of 31
+cert.unconv              3: pullAq conv 0.0031 res 1.644 it 66;              5: pullAq conv 0.0013 res 0.388 it 72;
+                            pullDq conv 0.0188 res 3.019 it 66;                 flapF conv 0.0014 res 0.028 it 60;
+                            bench  conv 0.0472 res 3.362 it 60                  elevDownDuL conv 0.0097 res 0.663 it 60;
+                                                                                elevDownDuR conv 0.0097 res 0.663 it 60;
+                                                                                bench conv 0.0200 res 4.485 it 60
+max solve rounds         175 (13 solves past 60)                             180 (13 solves past 60)
+genFicheDestroy          BROKE AT 4.54 g (yieldAt 2.755, breakAt 2.755,      BROKE AT 4.54 g (yieldAt 2.755, breakAt 2.755,
+                         brokeAt 4.536), wing0R:root fitting, 63 broken       brokeAt 4.536), wing0R:root fitting, 63 broken
+first member             beam 125 33(WR)-10(S2TL) wing fitting kink,          the same: beam 125 33(WR)-10(S2TL) wing fitting kink,
+                         A 327.8 mm2, cert caps fu 9.873 / fc0 9.835 kN       A 327.8 mm2, cert caps fu 9.873 / fc0 9.835 kN
+genLoadStatic            NOT SOLVED ("the static equilibrium did not          NOT SOLVED (the same words)
+                         converge (a mechanism in the wing: a slack or
+                         missing member)"), holds no g
+
+The certificate's own "bench" case is still in cert.unconv on round 2 (conv 0.0472 m, res 3.362, 60 rounds). The bench to destruction gives the same numbers on both refs, to the digits printed: verdict, the three g values, the first member and its cert caps.

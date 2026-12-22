@@ -1,0 +1,9 @@
+job: deform-w4-ls4g (node probe, no gates; probe only)
+SHA asked: claude/deform-ls4cert-pair2 071bcf8a1cc302a0d4103a6b1c461882947e0c4a (origin tip at fetch: the same); worktree (git worktree add --detach) git rev-parse HEAD = 071bcf8a1cc302a0d4103a6b1c461882947e0c4a; ancestors checked: git merge-base --is-ancestor 47471222e / 81be9df97 -> both yes
+build: cd flyDiy && node tools/build.js   exit code 0   UTC 2026-12-22T23:39:59Z -> 2026-12-22T23:40:02Z   (not committed)
+run: cd <wt>/flyDiy && node <scratch>/ls4f_probe.js B   UTC 2026-12-22T23:40:02Z -> 2026-12-22T23:41:10Z   EXIT=0 (detached, setsid nohup)
+the probe: ci/deform-w4-ls4f/ls4f_probe.js, unchanged (copied here); in-memory core edit: put() reports each case to globalThis.__PUT; files on disk untouched
+fleetroot: it had finished and been pushed (23:39 UTC) before this job's message was read (the message was queued at 23:22 UTC), so nothing was paused and nothing ran beside this job
+git status --porcelain after:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;  (the build's own outputs, never committed)
+nproc: 4
+node -v: v22.24.0

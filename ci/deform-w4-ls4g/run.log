@@ -1,0 +1,23 @@
+===== run: node ls4f_probe.js B on 071bcf8a1 (UTC 2026-12-22T23:40:02Z -> 2026-12-22T23:41:10Z); the probe's mode is named B (ls4f's part (2)), the ref is 071bcf8a1 =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on B: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (2) B: THE CERTIFICATE, THE BENCH TO DESTRUCTION, genLoadStatic
+B: genCertify 45885 ms, v 8, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 3 [pullAq conv 0.0031 res 1.644 it 66; pullDq conv 0.0188 res 3.019 it 66; bench conv 0.0472 res 3.362 it 60]
+B: cert.unconv 3 [pullAq conv 0.0031 res 1.644 it 66; pullDq conv 0.0188 res 3.019 it 66; bench conv 0.0472 res 3.362 it 60]
+B: solve rounds max 175, past 60: 13
+B: genFicheDestroy 8459 ms {"verdict":"BROKE AT 4.54 g","yieldAt":2.7549999999999977,"breakAt":2.7549999999999977,"brokeAt":4.536249999999991,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":63} first {"i":125,"tags":"33(WR)-10(S2TL)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":9.87268791719039,"fc0_kN":9.834955824300767,"how":"kink"}
+genLoadStatic (damage forced on, 71 ms): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+PROBE-END
+EXIT=0
+
+===== for comparison: ls4f's run 2 on 42a5e688b, copied from ci/deform-w4-ls4f/run.log =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on B: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (2) B: THE CERTIFICATE, THE BENCH TO DESTRUCTION, genLoadStatic
+B: genCertify 58379 ms, v 8, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 5 [pullAq conv 0.0013 res 0.388 it 72; flapF conv 0.0014 res 0.028 it 60; elevDownDuL conv 0.0097 res 0.663 it 60; elevDownDuR conv 0.0097 res 0.663 it 60; bench conv 0.0200 res 4.485 it 60]
+B: cert.unconv 5 [pullAq conv 0.0013 res 0.388 it 72; flapF conv 0.0014 res 0.028 it 60; elevDownDuL conv 0.0097 res 0.663 it 60; elevDownDuR conv 0.0097 res 0.663 it 60; bench conv 0.0200 res 4.485 it 60]
+B: solve rounds max 180, past 60: 13
+B: genFicheDestroy 10575 ms {"verdict":"BROKE AT 4.54 g","yieldAt":2.7549999999999977,"breakAt":2.7549999999999977,"brokeAt":4.536249999999991,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":63} first {"i":125,"tags":"33(WR)-10(S2TL)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":9.87268791719039,"fc0_kN":9.834955824300767,"how":"kink"}
+genLoadStatic (damage forced on, 97 ms): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+PROBE-END
+EXIT=0
