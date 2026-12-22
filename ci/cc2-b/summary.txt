@@ -1,0 +1,24 @@
+cc2-b: batch 1/5 in 13:00:24
+cc2-b (A0 Integration): ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1), built here first (not committed); 5 batches from the repo root (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 ROUNDTRIP      FAIL (5)
+L02 CANDIDATES     not run yet
+L03 SAILPLANE      not run yet
+L03 SKIS           not run yet
+L03 SKISFLY        not run yet
+L03 STOL           not run yet
+L04 DRAFTING       not run yet
+L04 LIVERYFRAME    not run yet
+L04 LIVERYSET      not run yet
+L04 ENERGYBASE     not run yet
+L05 PARTS          not run yet
+L05 REFBLOCK       not run yet
+
+== L01.log: ===== LINE 1/5 2026-12-22T12:37:39Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=ROUNDTRIP -> ===== EXIT 1 2026-12-22T13:00:24Z
+  ROUNDTRIP FAIL rows, word for word:
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
