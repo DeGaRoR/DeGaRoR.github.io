@@ -1,0 +1,1 @@
+===== line g1 START 2026-12-22T03:36:22Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=CGBAND,STRESS,HYDRODYN,IMPHOLD,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES
