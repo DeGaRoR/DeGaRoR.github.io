@@ -1,0 +1,14 @@
+roster-base: the whole roster's gates on master 801e13aac (the base side), run in 4 parts on WORKER-10 and its helpers. Every part ran on 801e13aac (each meta.txt says so). This branch merges the four parts' branches as they stood (p1 @30cdda8e8, p2 @79fdbedc5, p3 @f062f131a, p4 @eec83b827); each part's own run.log, summary.txt and meta.txt sit in ci/roster-base/<part>/ unchanged. Verdicts only from each gate's own GATE lines, as each part's summary reads them.
+
+p1 (helper session ...JJabyvFBURAMmjCsd): totals: PASS 30, FAIL 6, NO VERDICT 2
+   FAIL: ALTIPORT BUILT DESIGNCHECK DESIGNSIM DMGSCAR ENGCONFIG 
+   NO VERDICT: APSMOOTH DMGGEAR (ETIMEDOUT at 1800 s)
+p2 (helper session ...J2pa4ZE6sZbqs1P7u): TOTALS: 38 gates (OPENORDER 4 shards, FLEX 3 shards): 31 PASS, 7 FAIL (LINEUP, JOINPARITY, OPENORDER (all 4 shards), MICRO, MISSIONFEAS, FREIGHT); 0 NO VERDICT; 0 SKIPPED-BROWSER
+p3 (WORKER-10, 15:45-17:38Z): TOTALS: 27 PASS, 9 FAIL, 0 NO VERDICT, 0 SKIPPED (of 36)
+   FAIL: POD PROCURE PROPCLEAR STOL TAXICLEAR UNIFY WINGFLEX REALBAND TAKEOFF 
+p4 (WORKER-10): TOTALS: 18 shards: 16 PASS, 1 FAIL (17/18: list:106 Spitfire (WIP)), 1 NO VERDICT (6/18: ETIMEDOUT at 1800 s); 0 SKIPPED-BROWSER
+
+Notes:
+- The parts ran at different times on a shared, often busy 4-core box; a cut (NO VERDICT) is a timeout, not a verdict.
+- p3's worktree_dirty.txt: the uncommitted build's own outputs (dev.html, index.html, sw.js, version.json), as expected from [build]; nothing committed.
+- Browser/timing: none of these parts ran a gate that launches Chromium; see each part's summary for its own SKIPPED lines, if any.

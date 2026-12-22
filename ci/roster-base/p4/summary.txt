@@ -1,0 +1,32 @@
+JOB roster-base-p4 - ref 801e13aac50d2f5ffbc1ef6612dfd476d49aaa29 (claude/ci/roster-base), HEAD checked; uncommitted build cf7cf60ce047 (git status: M flyDiy/dev.html, index.html, sw.js, version.json only)
+command: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED  (exit 1; wall 9435 s)
+Browser: no Chrome/Chromium launched (watcher killed nothing).
+
+DERIVED | verdict (each shard's own GATE DERIVED line)
+DERIVED shard 0/18 | PASS
+DERIVED shard 1/18 | PASS
+DERIVED shard 2/18 | PASS
+DERIVED shard 3/18 | PASS
+DERIVED shard 4/18 | PASS
+DERIVED shard 5/18 | PASS
+DERIVED shard 6/18 | NO VERDICT (shard process killed by the runner: [spawn error] ETIMEDOUT after 1800000 ms; its first plane list:12 DC-3-alike: ok after 1488 s, the rest of the shard never ran)
+DERIVED shard 7/18 | PASS
+DERIVED shard 8/18 | PASS
+DERIVED shard 9/18 | PASS
+DERIVED shard 10/18 | PASS
+DERIVED shard 11/18 | PASS
+DERIVED shard 12/18 | PASS
+DERIVED shard 13/18 | PASS
+DERIVED shard 14/18 | PASS
+DERIVED shard 15/18 | PASS
+DERIVED shard 16/18 | PASS
+DERIVED shard 17/18 | FAIL
+
+FAIL rows (word for word):
+  FAIL list:106 Spitfire (WIP)
+  (shard 17/18: list:106 Spitfire (WIP), derived reads on s1X: 's1X -> 0  objects 750/750  DIFFER 3  (noise 4)' - AEROSKIN_SURF 0 (on) vs 1 (off) on 3 meshes; 'settled: NOT the same after 6 builds'; details in run.log)
+
+Runner notes: '(shard partition disagrees: 3/42 3/42 3/42 3/42 3/42 3/42 none 2/42 ... - a heavy job was dropped or flown twice)' - the 'none' is shard 6, which timed out before reporting its partition.
+Summary line: 'DERIVED   FAIL  1800.0 s  [18 shards]'; 'BATTERY: FAIL — never deliver red.'
+
+TOTALS: 18 shards: 16 PASS, 1 FAIL (17/18: list:106 Spitfire (WIP)), 1 NO VERDICT (6/18: ETIMEDOUT at 1800 s); 0 SKIPPED-BROWSER
