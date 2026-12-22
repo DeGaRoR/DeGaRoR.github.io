@@ -70,4 +70,4 @@ COMMITHYGIENE    branch PASS | master PASS
 BUILT            branch PASS | master PASS
 
 SKIPPED-BROWSER: none   SKIPPED-TIMING: none (FRAMECOST counts work on a virtual clock - not a timing gate). A gate's own SKIP shows as SKIP.
-totals: branch 8 PASS, 5 FAIL | master 8 PASS, 5 FAIL; RUNNING
+totals: branch 8 PASS, 5 FAIL | master 8 PASS, 5 FAIL; DONE

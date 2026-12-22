@@ -10,3 +10,5 @@ browser: no gate file names a browser; a watcher logs any chrome/chromium proces
 end UTC: 2026-12-22T11:40:20Z
 - 2026-12-22T11:40:23Z branch PATCHWORKER: no GATE line in the --jobs=2 run ((exit code 1)) -> re-run alone
 - 2026-12-22T11:50:27Z master PATCHWORKER: no GATE line in the --jobs=2 run ((exit code null)) -> re-run alone
+chrome watch: no chrome/chromium process seen (the watcher's self-matches filtered out)
+re-runs end UTC: 2026-12-22T12:00:38Z
