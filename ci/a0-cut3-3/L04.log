@@ -1,0 +1,535 @@
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SWAY ===
+ok    1a the one law (trees.js SWAY_DECL) is the text this gate transcribes: the phase a hash of the foot's 0.25 m cell, the lean 0.012 x gain x metres above the foot x (0.6 + 0.4 sin)
+  ok    1b the mesh asks the law in the WORLD (its foot = the model x instance (or batch) origin, its height the metres above it) and takes the lean back through the placement's columns
+  ok    1c and bends the POSITION only (G484: a cover tuft shades with the ground's normal)
+  ok    1d both mesh hooks (the leaf / bark and the fade) splice the ONE swayVS once and declare the ONE law once (G508)  (2 splices, 2 declarations)
+  ok    1e no sway reads a DRAW'S order (gl_InstanceID, the batch's indirect index, aRand): the cover ring re-sorts a rebuilt block (G2561)
+  ok    1f the impostor card calls the same law with the same foot (the instance's, in the world) and height (metres above it), times its fade; the stand card alone divides by its size
+  ok    1g and no law of the card's own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)
+  ok    1h trees.js hands the law to the card (TREE_LEAF.swayGlsl)
+  ok    2a0 the phase (climate_link.js) is integrated and wrapped at ONE period, 2 pi (it wrapped at 1e6, not a multiple)
+  ok    2a across the wrap (and 10 minutes of it) the phase steps exactly its integral, and the canopy at 20 m in a 25 m/s wind never moves more in a frame than the law's own rate  (phase residual 2.4e-7 rad, worst move 59.84 cm a frame, bound 63.00 cm)
+  ok    2a' (the detector: at the old 1e6 wrap the phase jumps - a wrap that is not a multiple of 2 pi, on a float32 phase)  (old residual 0.37 rad in one frame)
+  ok    2b a rebuilt block (its 400 instances re-sorted by aRand, as the ring does) leaves every tree where it was  (worst 0 m)
+  ok    2b' (the detector: the old instance-id phase jumps the re-sorted trees)  (old worst 1.41 m)
+  ok    3 at the LOD edge the mesh and its card move together: canopy 12-18 m, winds to 35 m/s, random yaw / scale / chunk origins, float32 sums  (300 trees, worst 0.000 mm)
+  ok    3' (the detector: the old mesh law (its own frame) against the old card law)  (old worst 8.56 m)
+  ok    4a the tail flaps where it can be read: across the wind, peak to peak over 3 s in a steady wind  (10 kt 50 cm, 25 kt 79 cm (the old law: ~5 cm))
+  ok    4b continuous: no 60 Hz step of the tail past the law's own rate  (worst 10.0 cm a frame, bound 22.1)
+  ok    4c the flap's phase is the mast's place in the world (the same mast at another heading: the same phase; another mast: its own)
+  ok    4d a sock within 400 m of the eye is written every frame (the flap runs at 1-3 Hz; every third frame stuttered it)
+  ok    4e the garage's sock flaps too (written each drawn frame at the wall clock; it was written once at t 0)
+  ok    5a every rock, debris and cliff collection stands still and every plant sways, at the loader's hook (a placed piece) and under the fade  (16 rigid, 32 plants)
+  ok    5b nothing named a rock, stick, log, branch heap, trunk, stump or cliff is filed under a kind that sways
+  ok    5c the cover ring's plain copy of a rock (userData.still) stands still, a flower's card sways
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== TOTEM ===
+GATE TOTEM: PASS
+=== SCENERY ===
+17 rows, 21 levels, 227967 L0 tris
+GATE SCENERY: PASS
+=== SHADOWSKY ===
+GATE SHADOWSKY
+  ok   1 install() patches the PCF lookup  ({"bias":true,"grid":true})
+  ok   1 PCF: the bias is subtracted under the reversed buffer, added otherwise
+  ok   1 PCF: four fixed bilinear-compare taps (a 3x3 tent), no per-pixel noise disc - fewer than the five of three: no heavier to compile
+  ok   1 PCF: the taps are written out (no loop of fetches for fxc to inline)
+  ok   1 the VSM and BASIC lookups are untouched
+  ok   2 the stand (5 m AGL): the near depth reaches the ground shadow  (far 310 m >= 68)
+  ok   2 the stand: the bias is 0.05 m of depth
+  ok   2 the stand: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the stand: the craft's cascade half 2.75 m (<= 30), its depth 90 m reaches the ground shadow
+  ok   2 the stand: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (13.96 texels; the kernel crisper, capped at 2.5)
+  ok   2 the stand: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 2.75 m, 0.54 cm a texel)
+  ok   2 the stand: the kernel radius 1.00 in [1, 2.5]
+  ok   2 the circuit (60 m AGL): the near depth reaches the ground shadow  (far 399 m >= 157)
+  ok   2 the circuit: the bias is 0.05 m of depth
+  ok   2 the circuit: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the circuit: the craft's cascade half 21.11 m (<= 30), its depth 223 m reaches the ground shadow
+  ok   2 the circuit: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (21.82 texels; the kernel crisper, capped at 2.5)
+  ok   2 the circuit: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 21.11 m, 4.12 cm a texel)
+  ok   2 the circuit: the kernel radius 2.50 in [1, 2.5]
+  ok   2 the cruise (400 m AGL): the near depth reaches the ground shadow  (far 947 m >= 705)
+  ok   2 the cruise: the bias is 0.05 m of depth
+  ok   2 the cruise: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the cruise: the craft's cascade half 30.00 m (<= 30), its depth 1045 m reaches the ground shadow
+  ok   2 the cruise: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (102.37 texels; the kernel crisper, capped at 2.5)
+  ok   2 the cruise: the kernel radius 2.50 in [1, 2.5]
+  ok   2 high (1500 m AGL): the near depth reaches the ground shadow  (far 2721 m >= 2479)
+  ok   2 high: the bias is 0.05 m of depth
+  ok   2 high: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 high: the craft's cascade half 30.00 m (<= 30), its depth 3706 m reaches the ground shadow
+  ok   2 high: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (383.89 texels; the kernel crisper, capped at 2.5)
+  ok   2 high: the cascade is the 60 m box again
+  ok   2 high: the kernel radius 2.50 in [1, 2.5]
+  ok   2 G1005/G1410: the near map is a 2 x 1 atlas of two viewports - the craft's 1 x 1 (1024 texels), the box's 1 x 1
+  ok   2 G1005: viewport 0 draws the craft (and the near casters in its box), viewport 1 the near casters
+  ok   2 G1005: the craft cascade walks the craft alone - the rest of the scene hidden for viewport 0, back for viewport 1  (hidden true restored true)
+  ok   2 G1005: a near caster in the craft box given without its object - the cascade walks everything
+  ok   2 G1005: a caster in the window keeps its chain alone - its siblings and the rest of the scene hidden for the cascade, all back after  (path true)
+  ok   2 G1005: a near caster past the craft ground shadow (150 m down-sun) does not stop the pruning - the window, not the frustum
+  ok   2 G1005: the window holds the craft and stops past its ground shadow  (window -0.000..1.000, CG 0.666, 200 m down-sun 2.923)
+  ok   2 G1005: follow() restores a walk that never reached viewport 1
+  ok   2 G1005: the CG maps into the box's viewport through the 60 m matrix and into the craft's (left) through uNearM1  (0.750 / 0.250)
+  ok   2 G1005: one near lookup - the craft cascade inside its box, the 60 m viewport elsewhere
+  ok   2 G1005: the PCF taps are square in texels on the 2 x 1 atlas
+  ok   2 near map off: the craft casts into the far map
+  ok   2 near map on again: the craft leaves the far map
+  ok   2 G874: apply() - the near light hidden and not casting, the craft on the far map, before any follow()
+  ok   2 G874: ...and back on at once
+  ok   2 G874: gfx_settings applies the near light where the shadows row sets its dial
+  ok   2 G1080 (as it was): aimed at the eye 90 m off, the cascade grew to its 30 m cap and still missed the aeroplane  (half 30.0 m, the craft 45.0 m across the light)
+  ok   2 G1080: aimed at the drawn aeroplane whatever the eye - the cascade fitted to the craft  (half 2.75 m)
+  ok   2 G1080: the 60 m box round the aeroplane too
+  ok   2 G1080: aim() after the pose - the cascade on this frame's aeroplane at once, not grown by the jump  (half 2.75 m)
+  ok   2 G1080: the near casters are tagged round the drawn aeroplane (aimPoint)
+  ok   2 G1080: an aeroplane off the stage (the scenery mode) leaves the aim with the given point
+  ok   2 G1410: the near map's sun held under 0.01 deg (render_world re-reads it as the clouds' light moves), taken past it  (0.024 deg)
+  ok   2 G1410: a 0.03 deg turn of the sun - the craft's cascade counted from the aeroplane stays on its texel (render_world's grid, from the origin 1.5 km away, re-rolls the staircase)  (anchored 0.00 texel, world grid 0.06)
+  ok   2 G1410: the near map drawn when it must - a new sun (0.3 deg), the aeroplane moved 5 mm, a part shown / hidden - and held when nothing moved (or 0.1 mm)  ([true,false,false,true,false,true,true] craft)
+  ok   2 G1410: S.cache off, or the pass not hooked - drawn every frame as before
+  ok   2 G1080: three r186 - the shadow walk tests the MAIN camera's layers (the far map's camera layers filter nothing): the reason for farLight
+  ok   2 G1080: the aeroplane hidden while the far map draws, shown again for the near map  (far pass hidden true, near pass visible true)
+  ok   2 G1080: follow() shows it again (a far pass the near one never followed)
+  ok   2 G1080: with the near map off the aeroplane stays in the far map (its only shadow)
+  ok   2 G1080: farHide off (the A/B) - the aeroplane in the far map, as before
+  ok   2 G1080: render_world hands the far light to farLight
+  ok   2 G1080: app.js re-aims right after poseModel; render_world hands follow() the ground under the aeroplane
+  ok   3 water.js exports obliqueClip
+  ok   3 reversed: a point on the water is at the near plane (1)  (1.00000, 1.00000)
+  ok   3 reversed: a point above the water is inside the depth range  (0.9338, 0.9196)
+  ok   3 reversed: a point under the water is clipped  (1.1277)
+  ok   3 reversed: the inverse projection follows the bent matrix
+  ok   3 OpenGL: a point on the water is at the near plane (-1)  (-1.00000, -1.00000)
+  ok   3 OpenGL: a point above the water is inside the depth range  (-0.8675, -0.8392)
+  ok   3 OpenGL: a point under the water is clipped  (-1.2555)
+  ok   3 OpenGL: the inverse projection follows the bent matrix
+  ok   4 aa_resolve: the camera's world matrix is made current before the clouds' pre hook
+  ok   4 clouds: a stale depth nearer than the first deck is sky - marched through, its key the far plane (the composite hides behind this frame's scene)
+  ok   4 render_world: the canopy cover pass is off on an island by default
+  ok   4 app: FLYDIY_HELD is the Pause button's
+  ok   4 render_world: the sea, the sway and the premises' wall clock hold while paused
+  ok   4 water: the capture has a guard band; a turn re-captures only near its edge
+  ok   4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone
+  ok   4 water: the mirror camera is reversed before its first draw (three would recompute its projection and wipe the clip)
+  ok   5 G1125: hook(renderer) wraps three's shadow pass once
+  ok   5 G1125 (as it was): the 60 m box drew the craft, a crumb and the instanced trees - a NEAR_LAYER camera filters nothing in three r186  (v1 craft,crate,hangar,trees)
+  ok   5 G1125: the 60 m box draws nearTag's casters and the craft alone - exactly what it drew before that stands on NEAR_LAYER or CRAFT_LAYER  (v1 craft,hangar (want craft,hangar))
+  ok   5 G1125: boxCraft off - the box its near casters alone (G1005's letter: a receiver deeper than the cascade's window then loses the craft's shadow)  (v1 hangar)
+  ok   5 G1125: the craft's cascade draws what it drew (the craft and the near caster in its window)  (v0 craft,hangar)
+  ok   5 G1125: the far map draws what it drew - everything but the craft (FAR_LAYER's scheme)  (far crate,hangar,shed,trees)
+  ok   5 G1125: the main pass drew the same, and nothing is left hidden after the pass  (main craft,crate,ground,hangar,trees; hidden none)
+  ok   5 G1125: before nearTag has spoken (no list) the box walks whole, as before
+  ok   5 G1125: a pass that throws inside the box's walk leaves nothing hidden (the hook)  (none)
+  ok   5 G1126: a far camera on an empty layer draws nothing (the 'near' tier); the near map as before; all shown again  (far nothing, v1 craft,hangar, hidden none)
+  ok   5 G1126 (as it was, farEmpty off): the empty layer filtered nothing - the whole world into the far map  (far crate,hangar,shed,trees)
+  ok   5 G1125: app.js hooks the renderer's shadow pass (every page but the phone's bare field)
+  ok   5 WS-391: the page that skips the hook is the phone's flight page alone, and its field casts no shadow
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 59 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 59 sections: every section right
+cessna: base #d2d6da -> #2255cc over 58 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== CAGEFIT ===
+=== STEP 0 vs templatePlaneProcedural_0 ===
+  verts: gen 56 / ref 56  unmatched gen 0, unhit ref 0  maxDev 0.000001 at (0.053,0.091,-4.162)
+  faces: gen 54 / ref 54  matched 54, geomBad 0, matDiff 0  refLeftover 0
+
+=== STEP 1 vs templatePlaneProcedural_1 ===
+  verts: gen 164 / ref 164  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 162 / ref 162  matched 159, geomBad 0, matDiff 3  refLeftover 0
+  mat: 2 x body -> pasengerWindow
+  mat: 1 x body -> ceilingLoop
+
+=== STEP 2 vs templatePlaneProcedural_2 ===
+  verts: gen 320 / ref 320  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 318 / ref 318  matched 318, geomBad 0, matDiff 0  refLeftover 0
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== ENGINE ===
+THERMO + PRICE over every registry row
+  ok     a65_sensenich74: family 'four' declared
+  ok     a65_sensenich74: cooling 'air' declared
+  ok     a65_sensenich74: coolKW finite (21.8)
+  ok     a65_sensenich74: piston burns (14.5 kg/h), draws nothing
+  ok     a65_sensenich74: price law 13520 inside the band of 11000 (x1.23)
+  ok     r1830_hs23e50: family 'four' declared
+  ok     r1830_hs23e50: cooling 'air' declared
+  ok     r1830_hs23e50: coolKW finite (402.8)
+  ok     r1830_hs23e50: piston burns (268.5 kg/h), draws nothing
+  ok     r1830_hs23e50: price law 95698 inside the band of 78000 (x1.23)
+  ok     io360_mccauley: family 'four' declared
+  ok     io360_mccauley: cooling 'air' declared
+  ok     io360_mccauley: coolKW finite (60.3)
+  ok     io360_mccauley: piston burns (40.2 kg/h), draws nothing
+  ok     io360_mccauley: price law 49233 inside the band of 52000 (x0.95)
+  ok     rotax277_pusher: family 'two' declared
+  ok     rotax277_pusher: cooling 'air' declared
+  ok     rotax277_pusher: coolKW finite (11.6)
+  ok     rotax277_pusher: piston burns (10.5 kg/h), draws nothing
+  ok     rotax277_pusher: price law 4476 inside the band of 5300 (x0.84)
+  ok     rotax185_direct: family 'two' declared
+  ok     rotax185_direct: cooling 'air' declared
+  ok     rotax185_direct: coolKW finite (3.9)
+  ok     rotax185_direct: piston burns (3.5 kg/h), draws nothing
+  ok     rotax185_direct: price law 1265 inside the band of 1200 (x1.05)
+  ok     pioneer55_chainsaw: family 'two' declared
+  ok     pioneer55_chainsaw: cooling 'air' declared
+  ok     pioneer55_chainsaw: coolKW finite (2.3)
+  ok     pioneer55_chainsaw: piston burns (2.0 kg/h), draws nothing
+  ok     pioneer55_chainsaw: price law 684 inside the band of 450 (x1.52)
+  ok     hirthf33_belt: family 'two' declared
+  ok     hirthf33_belt: cooling 'air' declared
+  ok     hirthf33_belt: coolKW finite (11.5)
+  ok     hirthf33_belt: piston burns (10.4 kg/h), draws nothing
+  ok     hirthf33_belt: price law 4451 inside the band of 5900 (x0.75)
+  ok     thor202_belt: family 'two' declared
+  ok     thor202_belt: cooling 'air' declared
+  ok     thor202_belt: coolKW finite (13.5)
+  ok     thor202_belt: piston burns (12.3 kg/h), draws nothing
+  ok     thor202_belt: price law 5369 inside the band of 5700 (x0.94)
+  ok     thor250_belt: family 'two' declared
+  ok     thor250_belt: cooling 'liquid' declared
+  ok     thor250_belt: coolKW finite (13.4)
+  ok     thor250_belt: piston burns (13.4 kg/h), draws nothing
+  ok     thor250_belt: price law 5925 inside the band of 6750 (x0.88)
+  ok     thor303_belt: family 'two' declared
+  ok     thor303_belt: cooling 'liquid' declared
+  ok     thor303_belt: coolKW finite (14.2)
+  ok     thor303_belt: piston burns (14.2 kg/h), draws nothing
+  ok     thor303_belt: price law 6308 inside the band of 7800 (x0.81)
+  ok     simonini_mini3: family 'two' declared
+  ok     simonini_mini3: cooling 'air' declared
+  ok     simonini_mini3: coolKW finite (13.5)
+  ok     simonini_mini3: piston burns (12.3 kg/h), draws nothing
+  ok     simonini_mini3: price law 5369 inside the band of 6750 (x0.80)
+  ok     vw2180_wood: family 'four' declared
+  ok     vw2180_wood: cooling 'air' declared
+  ok     vw2180_wood: coolKW finite (19.8)
+  ok     vw2180_wood: piston burns (13.2 kg/h), draws nothing
+  ok     vw2180_wood: price law 11913 inside the band of 8700 (x1.37)
+  ok     rotax582_ivo: family 'two' declared
+  ok     rotax582_ivo: cooling 'liquid' declared
+  ok     rotax582_ivo: coolKW finite (24.0)
+  ok     rotax582_ivo: piston burns (24.0 kg/h), draws nothing
+  ok     rotax582_ivo: price law 11581 inside the band of 8800 (x1.32)
+  ok     jabiru2200_std: family 'four' declared
+  ok     jabiru2200_std: cooling 'air' declared
+  ok     jabiru2200_std: coolKW finite (28.4)
+  ok     jabiru2200_std: piston burns (18.9 kg/h), draws nothing
+  ok     jabiru2200_std: price law 18996 inside the band of 21800 (x0.87)
+  ok     rotax912_warp: family 'four' declared
+  ok     rotax912_warp: cooling 'liquid' declared
+  ok     rotax912_warp: coolKW finite (25.0)
+  ok     rotax912_warp: piston burns (17.9 kg/h), draws nothing
+  ok     rotax912_warp: price law 17674 inside the band of 22000 (x0.80)
+  ok     rotax912is_warp: family 'four' declared
+  ok     rotax912is_warp: cooling 'liquid' declared
+  ok     rotax912is_warp: coolKW finite (30.9)
+  ok     rotax912is_warp: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912is_warp: price law 23211 inside the band of 22000 (x1.06)
+  ok     o200_eprops: family 'four' declared
+  ok     o200_eprops: cooling 'air' declared
+  ok     o200_eprops: coolKW finite (33.6)
+  ok     o200_eprops: piston burns (22.4 kg/h), draws nothing
+  ok     o200_eprops: price law 23664 inside the band of 43000 (x0.55)
+  ok     r985_hs2b20: family 'four' declared
+  ok     r985_hs2b20: cooling 'air' declared
+  ok     r985_hs2b20: coolKW finite (151.2)
+  ok     r985_hs2b20: piston burns (100.8 kg/h), draws nothing
+  ok     r985_hs2b20: price law 67918 inside the band of 52000 (x1.31)
+  ok     verner7u_wood: family 'four' declared
+  ok     verner7u_wood: cooling 'air' declared
+  ok     verner7u_wood: coolKW finite (35.1)
+  ok     verner7u_wood: piston burns (23.4 kg/h), draws nothing
+  ok     verner7u_wood: price law 25075 inside the band of 31900 (x0.79)
+  ok     clerget9b_wood: family 'four' declared
+  ok     clerget9b_wood: cooling 'air' declared
+  ok     clerget9b_wood: coolKW finite (43.6)
+  ok     clerget9b_wood: piston burns (29.1 kg/h), draws nothing
+  ok     clerget9b_wood: price law 33291 inside the band of 37700 (x0.88)
+  ok     merlin66_rotol4: family 'four' declared
+  ok     merlin66_rotol4: cooling 'liquid' declared
+  ok     merlin66_rotol4: coolKW finite (538.9)
+  ok     merlin66_rotol4: piston burns (384.9 kg/h), draws nothing
+  ok     merlin66_rotol4: price law 108554 inside the band of 261000 (x0.42)
+  ok     rotec3600_std: family 'four' declared
+  ok     rotec3600_std: cooling 'air' declared
+  ok     rotec3600_std: coolKW finite (50.4)
+  ok     rotec3600_std: piston burns (33.6 kg/h), draws nothing
+  ok     rotec3600_std: price law 40133 inside the band of 43500 (x0.92)
+  ok     mikron3_wood: family 'four' declared
+  ok     mikron3_wood: cooling 'air' declared
+  ok     mikron3_wood: coolKW finite (21.6)
+  ok     mikron3_wood: piston burns (14.4 kg/h), draws nothing
+  ok     mikron3_wood: price law 13339 inside the band of 23200 (x0.57)
+  ok     gipsymajor1_wood: family 'four' declared
+  ok     gipsymajor1_wood: cooling 'air' declared
+  ok     gipsymajor1_wood: coolKW finite (43.6)
+  ok     gipsymajor1_wood: piston burns (29.1 kg/h), draws nothing
+  ok     gipsymajor1_wood: price law 33291 inside the band of 55000 (x0.61)
+  ok     hirth508_wood: family 'four' declared
+  ok     hirth508_wood: cooling 'air' declared
+  ok     hirth508_wood: coolKW finite (94.0)
+  ok     hirth508_wood: piston burns (62.7 kg/h), draws nothing
+  ok     hirth508_wood: price law 57520 inside the band of 58000 (x0.99)
+  ok     argus10c_wood: family 'four' declared
+  ok     argus10c_wood: cooling 'air' declared
+  ok     argus10c_wood: coolKW finite (79.2)
+  ok     argus10c_wood: piston burns (52.8 kg/h), draws nothing
+  ok     argus10c_wood: price law 54162 inside the band of 55100 (x0.98)
+  ok     o320_mccauley: family 'four' declared
+  ok     o320_mccauley: cooling 'air' declared
+  ok     o320_mccauley: coolKW finite (50.4)
+  ok     o320_mccauley: piston burns (33.6 kg/h), draws nothing
+  ok     o320_mccauley: price law 40133 inside the band of 52000 (x0.77)
+  ok     o540_hartzell: family 'four' declared
+  ok     o540_hartzell: cooling 'air' declared
+  ok     o540_hartzell: coolKW finite (78.8)
+  ok     o540_hartzell: piston burns (52.5 kg/h), draws nothing
+  ok     o540_hartzell: price law 54054 inside the band of 64000 (x0.84)
+  ok     io550_hartzell3: family 'four' declared
+  ok     io550_hartzell3: cooling 'air' declared
+  ok     io550_hartzell3: coolKW finite (104.0)
+  ok     io550_hartzell3: piston burns (69.3 kg/h), draws nothing
+  ok     io550_hartzell3: price law 59570 inside the band of 60900 (x0.98)
+  ok     io720_hartzell3: family 'four' declared
+  ok     io720_hartzell3: cooling 'air' declared
+  ok     io720_hartzell3: coolKW finite (134.1)
+  ok     io720_hartzell3: piston burns (89.4 kg/h), draws nothing
+  ok     io720_hartzell3: price law 65124 inside the band of 65300 (x1.00)
+  ok     rotax915_carbon: family 'four' declared
+  ok     rotax915_carbon: cooling 'liquid' declared
+  ok     rotax915_carbon: coolKW finite (44.1)
+  ok     rotax915_carbon: piston burns (31.5 kg/h), draws nothing
+  ok     rotax915_carbon: price law 36903 inside the band of 51600 (x0.72)
+  ok     rotax916_carbon: family 'four' declared
+  ok     rotax916_carbon: cooling 'liquid' declared
+  ok     rotax916_carbon: coolKW finite (49.1)
+  ok     rotax916_carbon: piston burns (35.1 kg/h), draws nothing
+  ok     rotax916_carbon: price law 42478 inside the band of 55300 (x0.77)
+  ok     ranger440_wood: family 'four' declared
+  ok     ranger440_wood: cooling 'air' declared
+  ok     ranger440_wood: coolKW finite (67.0)
+  ok     ranger440_wood: piston burns (44.7 kg/h), draws nothing
+  ok     ranger440_wood: price law 51095 inside the band of 50800 (x1.01)
+  ok     w670_hs2b: family 'four' declared
+  ok     w670_hs2b: cooling 'air' declared
+  ok     w670_hs2b: coolKW finite (73.8)
+  ok     w670_hs2b: piston burns (49.2 kg/h), draws nothing
+  ok     w670_hs2b: price law 52840 inside the band of 52200 (x1.01)
+  ok     r755_hs2b: family 'four' declared
+  ok     r755_hs2b: cooling 'air' declared
+  ok     r755_hs2b: coolKW finite (100.8)
+  ok     r755_hs2b: piston burns (67.2 kg/h), draws nothing
+  ok     r755_hs2b: price law 58932 inside the band of 59500 (x0.99)
+  ok     m14p_v530: family 'four' declared
+  ok     m14p_v530: cooling 'air' declared
+  ok     m14p_v530: coolKW finite (120.6)
+  ok     m14p_v530: piston burns (80.4 kg/h), draws nothing
+  ok     m14p_v530: price law 62750 inside the band of 62400 (x1.01)
+  ok     r1340_hs12d40: family 'four' declared
+  ok     r1340_hs12d40: cooling 'air' declared
+  ok     r1340_hs12d40: coolKW finite (201.2)
+  ok     r1340_hs12d40: piston burns (134.1 kg/h), draws nothing
+  ok     r1340_hs12d40: price law 75054 inside the band of 75400 (x1.00)
+  ok     rotax503_wood: family 'two' declared
+  ok     rotax503_wood: cooling 'air' declared
+  ok     rotax503_wood: coolKW finite (20.4)
+  ok     rotax503_wood: piston burns (18.5 kg/h), draws nothing
+  ok     rotax503_wood: price law 8586 inside the band of 4700 (x1.83)
+  ok     emrax268_carbon: family 'electric' declared
+  ok     emrax268_carbon: cooling 'air' declared
+  ok     emrax268_carbon: coolKW finite (11.8)
+  ok     emrax268_carbon: electric draws > shaft, burns nothing
+  ok     emrax268_carbon: price law 32100 inside the band of 32000 (x1.00)
+  ok     outrunner2212_9x47: family 'electric' declared
+  ok     outrunner2212_9x47: cooling 'air' declared
+  ok     outrunner2212_9x47: coolKW finite (0.0)
+  ok     outrunner2212_9x47: electric draws > shaft, burns nothing
+  ok     outrunner2212_9x47: price law 13 inside the band of 25 (x0.52)
+  ok     outrunner3548_12x6: family 'electric' declared
+  ok     outrunner3548_12x6: cooling 'air' declared
+  ok     outrunner3548_12x6: coolKW finite (0.1)
+  ok     outrunner3548_12x6: electric draws > shaft, burns nothing
+  ok     outrunner3548_12x6: price law 49 inside the band of 55 (x0.89)
+  ok     outrunner6374_18x10: family 'electric' declared
+  ok     outrunner6374_18x10: cooling 'air' declared
+  ok     outrunner6374_18x10: coolKW finite (0.2)
+  ok     outrunner6374_18x10: electric draws > shaft, burns nothing
+  ok     outrunner6374_18x10: price law 122 inside the band of 130 (x0.94)
+  ok     eppg_direct_130: family 'electric' declared
+  ok     eppg_direct_130: cooling 'air' declared
+  ok     eppg_direct_130: coolKW finite (1.3)
+  ok     eppg_direct_130: electric draws > shaft, burns nothing
+  ok     eppg_direct_130: price law 3600 inside the band of 3800 (x0.95)
+  ok     jobyjm1_direct: family 'electric' declared
+  ok     jobyjm1_direct: cooling 'air' declared
+  ok     jobyjm1_direct: coolKW finite (1.1)
+  ok     jobyjm1_direct: electric draws > shaft, burns nothing
+  ok     jobyjm1_direct: price law 3000 inside the band of 3000 (x1.00)
+  ok     fes_folding_100: family 'electric' declared
+  ok     fes_folding_100: cooling 'air' declared
+  ok     fes_folding_100: coolKW finite (2.4)
+  ok     fes_folding_100: electric draws > shaft, burns nothing
+  ok     fes_folding_100: price law 6600 inside the band of 9500 (x0.69)
+  ok     emrax228_3blade: family 'electric' declared
+  ok     emrax228_3blade: cooling 'air' declared
+  ok     emrax228_3blade: coolKW finite (6.0)
+  ok     emrax228_3blade: electric draws > shaft, burns nothing
+  ok     emrax228_3blade: price law 16500 inside the band of 11000 (x1.50)
+  ok     e811_velis: family 'electric' declared
+  ok     e811_velis: cooling 'liquid' declared
+  ok     e811_velis: coolKW finite (8.6)
+  ok     e811_velis: electric draws > shaft, burns nothing
+  ok     sp260d_class: family 'electric' declared
+  ok     sp260d_class: cooling 'air' declared
+  ok     sp260d_class: coolKW finite (28.6)
+  ok     sp260d_class: electric draws > shaft, burns nothing
+  ok     sp260d_class: price law 78000 inside the band of 90000 (x0.87)
+  ok     pt6a114a_hartzell3: family 'turbine' declared
+  ok     pt6a114a_hartzell3: cooling 'air' declared
+  ok     pt6a114a_hartzell3: coolKW finite (25.2)
+  ok     pt6a114a_hartzell3: piston burns (176.0 kg/h), draws nothing
+  ok     pt6a114a_hartzell3: price law 365418 inside the band of 390000 (x0.94)
+  ok     pt6a34_hartzell4: family 'turbine' declared
+  ok     pt6a34_hartzell4: cooling 'air' declared
+  ok     pt6a34_hartzell4: coolKW finite (28.0)
+  ok     pt6a34_hartzell4: piston burns (196.0 kg/h), draws nothing
+  ok     pt6a34_hartzell4: price law 411217 inside the band of 420000 (x0.98)
+  ok     pt6a42_hartzell4: family 'turbine' declared
+  ok     pt6a42_hartzell4: cooling 'air' declared
+  ok     pt6a42_hartzell4: coolKW finite (31.7)
+  ok     pt6a42_hartzell4: piston burns (221.9 kg/h), draws nothing
+  ok     pt6a42_hartzell4: price law 471371 inside the band of 455000 (x1.04)
+  ok     pt6a60a_hartzell4: family 'turbine' declared
+  ok     pt6a60a_hartzell4: cooling 'air' declared
+  ok     pt6a60a_hartzell4: coolKW finite (39.2)
+  ok     pt6a60a_hartzell4: piston burns (274.0 kg/h), draws nothing
+  ok     pt6a60a_hartzell4: price law 594569 inside the band of 590000 (x1.01)
+  ok     pt6a27_hartzell3: family 'turbine' declared
+  ok     pt6a27_hartzell3: cooling 'air' declared
+  ok     pt6a27_hartzell3: coolKW finite (20.5)
+  ok     pt6a27_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a27_hartzell3: price law 291934 inside the band of 410000 (x0.71)
+  ok     legacy piston dict infers four/air
+  ok     legacy electric dict infers electric
+clampSpec: the custom row is bounded or dead
+  ok     garbage custom row dies at the door
+  ok     a smuggled giant is clamped to the envelope
+  ok     unknown enums fall back the legacy way
+  ok     an unpriced row takes the market curve
+  ok     the default spec carries no custom row
+  ok     no-custom resolve is deterministic
+  ok     engBox still sizes off the engine mass
+resolveSpec + genFrame: the custom engine flies
+  ok     resolveSpec flies the custom mass (S.pplant)
+  ok     Tstatic follows the custom watts on the P^(2/3) curve
+  ok     the engine's node moves by the installed delta (-20.34 kg = -20.34: dry -18 + install -2.34)
+  ok     frame mass moves by the installed delta and the gauge's follow (-23.8 kg in [-25.4, -20.3])
+  ok     a lighter nose moves the CG aft, never forward
+  ok     the def carries params.engine (solver + plaque read it)
+  ok     and it is the named custom engine
+  ok     an electric custom row keeps its aspiration into the def
+  ok     a turbocharged custom row keeps aspiration + critAlt into the def
+  ok     an NA row cannot smuggle a critAlt
+  ok     at 3 000 m the turbo still makes rated power (1), the NA one 71 %
+  ok     a turbine custom row keeps both keys through the clamp
+  ok     and its flat-rating margin and length ride with it
+  ok     the clamp put Jet-A in a turbine that asked for avgas
+  ok     the engine box has no cylinders and runs the declared length
+  ok     the def carries the turbine aspiration and its margin to the solver
+  ok     a piston cannot smuggle a flat-rating margin
+  ok     and the clamp took the kerosene out of it
+  ok     a registry PT6 flies as a turbine and burns Jet-A
+  ok     the turbine price curve sits on its own rows
+  ok     a custom cgAft survives the clamp and is the spec's reading
+  ok     a custom row without one reads the registry table's (912: 0.23)
+  ok     0.5 m more engine arm moves the CG aft by 7.8 cm (m_inst·0.5/M = 7.8, m_inst 67.8)
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== PERFBENCH ===
+FAIL 1 the game menu's row "Benchmark"
+  selftest wire: red (ok)
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  selftest disarm: red (ok)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  selftest even: red (ok)
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  selftest stopped: red (ok)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  selftest seg: red (ok)
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+
+──────── summary ────────
+NIGHTVISIBILITY PASS     0.1 s
+PACECADENCE PASS     0.4 s
+STEADY20  PASS     0.1 s
+SWAY      PASS     0.1 s
+TOTEM     PASS     0.1 s
+SCENERY   PASS     0.3 s
+SHADOWSKY PASS     0.1 s
+LIVERYREACH PASS     0.0 s
+CAGEFIT   PASS     0.1 s
+ENGINE    PASS     0.5 s
+FLEET     PASS     0.3 s
+GROUNDBOX PASS     0.3 s
+WS156     PASS     0.2 s
+PERFBENCH PASS     0.7 s
+total              3.3 s
+wall               1.9 s  (jobs 2)
+
+BATTERY: PASS

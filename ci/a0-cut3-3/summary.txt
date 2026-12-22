@@ -1,21 +1,21 @@
-RUNNING a0-cut3-3: L03 of L25 started 2026-12-22T20:30:13Z
-counts: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 112 of 123
+RUNNING a0-cut3-3: L04 of L25 started 2026-12-22T20:30:16Z
+counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 98 of 123
 
 == one row per gate (verdict from its own GATE line):
-  NIGHTVISIBILITY  | (not run yet, line 4)
-  STEADY20         | (not run yet, line 4)
-  TOTEM            | (not run yet, line 4)
-  LIVERYREACH      | (not run yet, line 4)
-  CAGEFIT          | (not run yet, line 4)
-  SWAY             | (not run yet, line 4)
-  SHADOWSKY        | (not run yet, line 4)
-  WS156            | (not run yet, line 4)
-  GROUNDBOX        | (not run yet, line 4)
-  FLEET            | (not run yet, line 4)
-  PACECADENCE      | (not run yet, line 4)
-  SCENERY          | (not run yet, line 4)
-  ENGINE           | (not run yet, line 4)
-  PERFBENCH        | (not run yet, line 4)
+  NIGHTVISIBILITY  | PASS   [L04.log]
+  STEADY20         | PASS   [L04.log]
+  TOTEM            | PASS   [L04.log]
+  LIVERYREACH      | PASS   [L04.log]
+  CAGEFIT          | PASS   [L04.log]
+  SWAY             | PASS   [L04.log]
+  SHADOWSKY        | PASS   [L04.log]
+  WS156            | PASS   [L04.log]
+  GROUNDBOX        | PASS   [L04.log]
+  FLEET            | PASS   [L04.log]
+  PACECADENCE      | PASS   [L04.log]
+  SCENERY          | PASS   [L04.log]
+  ENGINE           | PASS   [L04.log]
+  PERFBENCH        | PASS   [L04.log]
   MISSIONLIVE      | (not run yet, line 5)
   PANEL            | (not run yet, line 5)
   GENPAIRS         | (not run yet, line 5)
