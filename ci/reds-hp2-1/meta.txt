@@ -1,0 +1,9 @@
+job: reds-hp2-1 (from A0 REDS)
+runner: WORKER-7 (cloud)
+ref: B = master 28eb53644d1633992c9a4fd50a2f758dd4221a6e (built, as committed); C = 253f10022993d76c203d576a1d2ebfb386d61624 (claude/perf-aerostep-2, built in its own worktree, build never committed)
+utc start: 2026-12-22T03:33:38Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+command (from the repo root, verbatim as sent):
+git fetch -q origin && mkdir -p ci/reds-hp2-1 && C=$(git rev-parse 253f10022) && for S in 28eb53644d1633992c9a4fd50a2f758dd4221a6e $C; do git worktree add -q --detach /tmp/w_$S $S && echo "$S HEAD $(git -C /tmp/w_$S rev-parse HEAD)" >> ci/reds-hp2-1/heads.txt && (cd /tmp/w_$S/flyDiy && { [ $S = $C ] && node tools/build.js > /dev/null 2>&1; echo "build exit $?"; node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,SOFTGROUND,DMGTYRE,FLIGHTQ,BENCH,DERIVED,SLOPE,DMGWRECK,MEDIA,AUDIO; }) > ci/reds-hp2-1/$S.log 2>&1; echo "$S exit $?" >> ci/reds-hp2-1/heads.txt; done
