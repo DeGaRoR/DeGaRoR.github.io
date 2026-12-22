@@ -1,0 +1,11 @@
+job: reds-cap-1 (from * A0 REDS)
+ref: 3d16f61f9d89eb0bee806c7ed24a950bcb790dc9 (claude/reds-hp3)
+HEAD: 3d16f61f9d89eb0bee806c7ed24a950bcb790dc9
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+no build (built as committed)
+nproc: 4, node v22.24.0
+cmd (repo root): OUT=ci/reds-cap-1 bash ci/reds-hp3/capture.sh
+worktree: a throwaway checkout of its own, deleted after the copy (only ci/reds-cap-1/ is pushed)
+note: ran alongside deform-cert-b (--jobs=2) and reds-wdr-1 (--jobs=1) on this 4-core box
+UTC start: 2026-12-22T04:15:21Z
+UTC end: 2026-12-22T04:39:24Z

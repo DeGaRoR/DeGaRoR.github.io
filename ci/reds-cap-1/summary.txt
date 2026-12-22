@@ -1,0 +1,5 @@
+DONE reds-cap-1: pod --bless exit 0, pod --bless-bytes exit 0, stol --capture exit 0 (no gate verdicts: a capture job)
+ref 3d16f61f9d89eb0bee806c7ed24a950bcb790dc9 (HEAD checked, see meta.txt), no build
+Files: _pod_base.json and stol_baseline.json.gz (the re-made references, copies), pod_bless.log, stol_capture.log, cap.log (with git status: only the two reference files modified), meta.txt.
+The checkout that was changed was a throwaway worktree, deleted after the copy; nothing was committed to any other branch.
+Note: REDS sent 'drop reds-cap-1 if it has not started'. It had started (04:15Z), so per that message it was finished and pushed.

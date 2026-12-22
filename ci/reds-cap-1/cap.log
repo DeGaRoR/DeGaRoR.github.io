@@ -1,0 +1,7 @@
+pod --bless exit 0
+pod --bless-bytes exit 0
+stol --capture exit 0
+ M flyDiy/tools/_pod_base.json
+ M flyDiy/tools/fixtures/stol_baseline.json.gz
+?? ci/reds-cap-1/
+END 04:39:24
