@@ -2,3 +2,7 @@ job a0-labwater-cmp-master from A0 Integration (A0's fork): compare for a0-labwa
 ref b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master (built locally, never committed)) [build]
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-22T05:51:07Z
+S1-fetch: 2026-12-22T05:51:11Z -> 2026-12-22T05:51:23Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && (git worktree remove --force /workspace/wt-a0-labwater-cmp-master 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-labwater-cmp-master b9fafbf677f9fcfe2038fc0f3a1dc6038607798a)
+S2-head: 2026-12-22T05:51:23Z -> 2026-12-22T05:51:23Z exit 0: test "$(git rev-parse HEAD)" = "b9fafbf677f9fcfe2038fc0f3a1dc6038607798a" && echo "HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked" || { echo WRONG HEAD; exit 9; }
+HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
+S3-build: 2026-12-22T05:51:23Z -> 2026-12-22T05:51:25Z exit 0: node flyDiy/tools/build.js
