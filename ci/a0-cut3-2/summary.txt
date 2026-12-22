@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L12 of L26 started 2026-12-22T19:46:14Z
-counts: PASS 88 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 18 of 123
+RUNNING a0-cut3-2: L13 of L26 started 2026-12-22T20:14:23Z
+counts: PASS 91 / FAIL 8 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 14 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -102,10 +102,10 @@ counts: PASS 88 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   SIMDIVERGE       | PASS   [L12.log]
   PATCHWORKER      | PASS   [L12.log]
   FRAMECOST        | FAIL (15 FAIL rows)   [L12.log]
-  SKISFLY          | (not run yet, line 13)
-  GLIDE            | (not run yet, line 13)
-  TERRAINMATCH     | (not run yet, line 13)
-  DMGNOSE          | (not run yet, line 13)
+  SKISFLY          | PASS   [L13.log]
+  GLIDE            | PASS [4 shards]   [L13.log]
+  TERRAINMATCH     | FAIL (15 FAIL rows)   [L13.log]
+  DMGNOSE          | PASS   [L13.log]
   DMGCLUSTERS      | (not run yet, line 14)
   PLAN             | (not run yet, line 14)
   LINEUP           | (not run yet, line 14)
@@ -168,3 +168,20 @@ counts: PASS 88 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- TERRAINMATCH: FAIL
+   GATE TERRAINMATCH: FAIL
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
