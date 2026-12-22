@@ -1,0 +1,124 @@
+DONE  PASS 4 / FAIL 13 / NO VERDICT 0  (17 gates; job pilotreds-7-b; ref e6c51762ebf5427af5b4023b5effea3ce009a9dd)
+
+TAKEOFF      PASS
+RADIALDIV    FAIL
+TAXICLEAR    FAIL [4 shards: 2 PASS, 2 FAIL]
+TOUR         FAIL [4 shards: 2 PASS, 2 FAIL]
+ALTIPORT     FAIL [4 shards: 1 PASS, 3 FAIL]
+UNIFY        FAIL [4 shards: 3 PASS, 1 FAIL]
+LINEUP       FAIL
+ONEWAYLAND   PASS
+TAILWHEEL    FAIL
+FLIGHTQ      FAIL
+DESTTO       PASS [3 shards: 3 PASS, 0 FAIL]
+ROUTE        FAIL [3 shards: 0 PASS, 3 FAIL]
+TOW          FAIL [3 shards: 2 PASS, 1 FAIL]
+DMGTYRE      FAIL
+PILOTMATRIX  FAIL
+APSMOOTH     PASS
+MISSIONFEAS  FAIL
+
+=== FAIL rows, word for word (each check row of a failing gate, then its GATE line(s)) ===
+
+RADIALDIV:
+    FAIL mosquito: HANDS OFF 20 s, the heading moved under 15 deg - -107.6
+      FAIL mosquito_1: HANDS OFF 20 s, the heading moved under 15 deg - -106.8
+      FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.8
+  GATE RADIALDIV: FAIL (3)
+
+TAXICLEAR:
+  GATE TAXICLEAR: PASS
+      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  GATE TAXICLEAR: FAIL (1)
+      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  GATE TAXICLEAR: FAIL (1)
+  GATE TAXICLEAR: PASS
+
+TOUR:
+      FAIL 5 the user's Cub tw_ski > mn_strip: landed on its To (the landing judged on null)
+      FAIL 5 the user's Cub tw_ski > mn_strip: turned round on the ground before the roll (a one-way strip)  (117.5 deg)
+      FAIL 5 the user's Cub tw_ski > mn_strip: the roll began at the strip's hold or nearer the end  (null m (the hold 96 m in))
+      FAIL 5 the user's Cub mn_strip > nv_strip: stopped at its To with no fault  (where: flightLeg put the From at tw_ski (runway), not mn_strip)
+      FAIL 5 the user's Cub mn_strip > nv_strip: landed on its To (the landing judged on null)
+      FAIL 5 the user's Cub: the tour is complete, back at HOME  (4 of 6 legs)
+  GATE TOUR: FAIL (6)
+      FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 121 member(s) yielded (first: {"beam":128,"cls":"fus","t":880.1550616525856}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 880.1); dent: the airframe dented)
+      FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+      FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  GATE TOUR: FAIL (3)
+  GATE TOUR: PASS
+  GATE TOUR: PASS
+
+ALTIPORT:
+      FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 828.2 m MSL, 1537.7 m out (119.3 m over the strip's highest ground; the circuit 305 m))
+  GATE ALTIPORT: FAIL (1)
+      FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+      FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 192 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.854729714049}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  GATE ALTIPORT: FAIL (2)
+      FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1127,"breaks":26,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+      FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1678 m out)
+  GATE ALTIPORT: FAIL (3)
+  GATE ALTIPORT: PASS
+
+UNIFY:
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  GATE UNIFY: FAIL
+  GATE UNIFY: PASS
+  GATE UNIFY: PASS
+  GATE UNIFY: PASS
+
+LINEUP:
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  GATE LINEUP: FAIL (1)
+
+TAILWHEEL:
+      FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+  GATE TAILWHEEL: FAIL (1)
+
+FLIGHTQ:
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  GATE FLIGHTQ: FAIL (1)
+
+ROUTE:
+      FAIL fly:cub: WP1 at 175 m +-15 - +18.3 m
+      FAIL fly:cub: the pilot's own captures agree with the trace - 228 114 25 17 0
+  GATE ROUTE: FAIL
+      FAIL fly:cub: WP1 at 175 m +-15 - +18.3 m
+      FAIL fly:cub: the pilot's own captures agree with the trace - 228 114 25 17 0
+  GATE ROUTE: FAIL
+      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+      FAIL fly:metal: WP1 at 175 m +-15 - +33.4 m
+      FAIL fly:metal: the vertical speed flown stays inside them (1 s mean, +-0.5 m/s) - 0.7 s outside (40 steps), worst 0.61 m/s past
+  GATE ROUTE: FAIL
+
+TOW:
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+    FAIL PERF     the glider's frame 4.072 ms without the line, 9.096 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+
+DMGTYRE:
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+  GATE DMGTYRE: FAIL (3)
+
+PILOTMATRIX:
+      REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+      REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 1.97
+      REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.1
+  GATE PILOTMATRIX: FAIL (3 regressed)
+
+MISSIONFEAS:
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+      FAIL 3d ...and stops on the stand  (914 m)
+  GATE MISSIONFEAS: FAIL (2)
+
+=== notes ===
+ALTIPORT also printed these flight-summary lines carrying FAIL (shards 1/4 and 2/4), word for word:
+      6 the user's Cub HOME > w11: FAIL HOME > w11            1112 s | dep: turned 146.3 deg, roll 108.9 m in, lift-off 94.6 m | final 335.6 m / 361.8 m, clear 10.4 m (ground) | td sink 0.76 m/s, 13.8 m/s, run 45 m, off -0.4 m | fuel 25.8 L | FAULTS yield (192 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.854729714049})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 2 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (508 s)
+    the metal Cessna: FAIL HOME > tw_ski          995 s | dep: turned 144.3 deg, roll 109.9 m in, lift-off 169.6 m | final 1678 m / 824.4 m, clear 18.1 m (ground) | td - | fuel 16.9 L | warnings go-around at 530.3 s; go-around at 746.1 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759})); break (26 member(s) broke); prop-strike (the propeller struck (ground, t 990.3)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (599 s)
+TOUR shard 0/4 printed 116 'INFO (not on this tree: ISLAND-TOUR) would FAIL ...' lines; INFO rows, not check rows, left out here (see run.log lines 457-572).
+Battery end line: BATTERY: FAIL — never deliver red.
