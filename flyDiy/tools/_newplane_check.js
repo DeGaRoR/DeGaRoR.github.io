@@ -17,6 +17,9 @@
 //   3 FIXED BUILDS (joined)   one per gear kind and the saved failure fixtures (tools/fixtures/newplane/*.json): the
 //                             chooser's own path (bake, the cowl's birth preset, the drawing layers + the join, the
 //                             stance fit) judged by _newplane_lib.js: builds, joins, design check, margin, stance
+//   5 THE FIRST VISIT         (WS-450, the user 21 Dec) garage.js's first-visit block and design_flow.js's first-launch door,
+//                             lifted from the source and run on stubs: a fresh profile stands the plane list's Cub (row 1)
+//                             and the chooser stays closed; with no Cub to stand, or a list silent for 8 s, the chooser opens as before
 //   4 SEEDED RANDOM BUILDS    5 composed + built pre-join (designBake + buildGen + shakedown): nothing throws, the
 //                             mass and margin finite. The seed is printed; NEWPLANE_SEED=<n> replays it.
 //
@@ -381,6 +384,35 @@ function preJoin(name, ch) {
   } catch (e) { ok(false, 'random ' + name + ': composed and built', String(e && e.message || e).slice(0, 200)); }
 }
 
+// ---- 5 THE FIRST VISIT (WS-450, the user 21 Dec: "In a first visit, I'd want the cub latest version to be loaded, not the new
+// plane menu"). The two blocks are lifted from the source and run together on stubs; the plane list is a stub too
+async function firstVisitCheck() {
+  const out = [], t = (c, m, x) => out.push([!!c, m, x]);
+  const gs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'garage.js'), 'utf8'), df = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'design_flow.js'), 'utf8');
+  const head = "if (typeof window !== 'undefined' && !lsGet(WIP)) {", i = gs.indexOf(head), j = i < 0 ? -1 : gs.indexOf('\n  }\n', i);
+  const fn = (df.match(/function maybeAutoOpen\(\) \{[\s\S]*?\n\}/) || [''])[0];
+  if (i < 0 || j < 0 || !fn) { t(false, 'the first-visit blocks are in garage.js and design_flow.js', 'garage ' + i + '/' + j + ', door ' + !!fn); return out; }
+  const garageBlock = gs.slice(i, j + 4);
+  const visit = async (search, webdriver, rows, wait) => {
+    const opened = [], births = [];
+    const win = { location: { search }, navigator: { webdriver, userAgent: 'Chrome' }, localStorage: { getItem: () => null }, BOOT: { set: 'garage' },
+      FLYDIY_READY: Promise.resolve(), FLYDIY_MODE: 'sandbox' };
+    new Function('window', 'lsGet', 'WIP', 'planeLists', 'openListed', garageBlock)(win, () => null, 'flydiy.wip', () => (rows ? Promise.resolve(rows) : new Promise(() => {})), r => opened.push(r));
+    const isRig = () => { if (/[?&]newplane=1(&|$)/.test(search)) return false; return !!webdriver; };
+    new Function('window', 'isRig', 'openBirth', fn + '\nmaybeAutoOpen();')(win, isRig, () => births.push(1));
+    await new Promise(r => setTimeout(r, wait || 900));
+    return { cub: opened.length === 1 && opened[0].n === 1 && win.GARAGE_FIRST_CUB && win.GARAGE_FIRST_CUB.n === 1, chooser: births.length };
+  };
+  const LIST = [{ n: 1, file: 'builds/cub.json' }, { n: 2, file: 'builds/jodel.json' }];
+  const a = await visit('', false, LIST), b = await visit('?newplane=1', true, LIST), c = await visit('?newplane=1', true, [{ n: 2, file: 'builds/jodel.json' }]);
+  t(a.cub && a.chooser === 0, 'a first visit (no build saved) stands the plane list\'s Cub, the chooser closed (WS-450)', JSON.stringify(a));
+  t(b.cub && b.chooser === 0, 'a rig\'s first visit with ?newplane=1: the Cub, the chooser closed (WS-450)', JSON.stringify(b));
+  t(!c.cub && c.chooser === 1, 'no Cub in the list: the chooser opens as before', JSON.stringify(c));
+  const d = await visit('', false, null, 8900);   // (Assist, 21 Dec: a plane list that never answers must not leave the stand with neither)
+  t(!d.cub && d.chooser === 1, 'a plane list that never answers: after 8 s the chooser opens, no Cub stood under it', JSON.stringify(d));
+  return out;
+}
+
 (async () => {
   if (SELFTEST) {
     // each doctored rule must go red, or its check is inert
@@ -402,6 +434,8 @@ function preJoin(name, ch) {
     for (const [c, m, x] of ruleUnits(NP)) ok(c, m, x);
     console.log('2 THE FLOW (src/viewer/new_plane.js over a DOM stub)');
     for (const [c, m, x] of await flowCheck(NP)) ok(c, m, x);
+    console.log('5 THE FIRST VISIT (WS-450: the Cub, not the chooser)');
+    for (const [c, m, x] of await firstVisitCheck()) ok(c, m, x);
   }
   if (BUILDS) {
     console.log('3 FIXED BUILDS (the chooser\'s path, joined) - one per gear kind + the saved failure fixtures');
