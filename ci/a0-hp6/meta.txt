@@ -1,0 +1,11 @@
+origin/master 28eb53644 (fetched at job start)
+job: a0-hp6
+ref: 73ecdd7c523036364788ebdd3ec5930a691c31e0
+sha: 73ecdd7c523036364788ebdd3ec5930a691c31e0
+start: 2026-12-22T03:59:00Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared bash -c 'cd /workspace/wt-a0-hp6/flyDiy && node --max-old-space-size=2048 tools/run_gates.js --no-build --jobs=2 --only=MEDIA,LIGHT,COMMITHYGIENE'
+exit: 0
+end: 2026-12-22T04:03:30Z
+out: claude/ci-results-a0-hp6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
