@@ -1,0 +1,11 @@
+job: rg-treerows-5 (* World - rocks & ground, TREE-ROWS final gates)
+A: 5a1264c357137af6466e1c492ca6ba86ff76a152 (claude/tree-rows-1) in /workspace/wt; B: b280efcf1eb879d69a120e79fcc52135c5207592 (claude/tree-walk-2) in /workspace/wtfix
+each built with node flyDiy/tools/build.js in its own checkout (never committed); gates from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list>; capped at 4 h outside
+1) A: TREEWALK,FRAMECOST,WORLDRENDER,TREES,TREE,BIOME,STAND,COVER,COVERGROW,GREENGRASS,COMMITHYGIENE,RWYTREES; 2) B: every gate red on A, FRAMECOST excepted (its B side is in rg-treewalk-2)
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): rerun_<side>_<gate>.log
+start: 2026-12-22T13:06:36Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 5a1264c357137af6466e1c492ca6ba86ff76a152, checked (/workspace/wt)
+build A: ===== EXIT 0 2026-12-22T13:06:39Z
+A cmd: node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREEWALK,FRAMECOST,WORLDRENDER,TREES,TREE,BIOME,STAND,COVER,COVERGROW,GREENGRASS,COMMITHYGIENE,RWYTREES
+memory kills during A: 0

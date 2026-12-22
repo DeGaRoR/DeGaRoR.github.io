@@ -1,0 +1,53 @@
+rg-treerows-5: batch 1 (A) in 14:00:31; B next
+rg-treerows-5 (World - rocks & ground, TREE-ROWS final gates): A 5a1264c357137af6466e1c492ca6ba86ff76a152 (claude/tree-rows-1), B b280efcf1eb879d69a120e79fcc52135c5207592 (claude/tree-walk-2) only for gates red on A, FRAMECOST excepted; each built with build.js in its own checkout (not committed)
+verdicts from each gate's own GATE lines only; a gate with a killed child or no GATE line runs once more alone (--jobs=1)
+
+GATE lines:
+  TREEWALK       A: PASS
+  FRAMECOST      A: FAIL (19)
+  WORLDRENDER    A: PASS
+  TREES          A: PASS
+  TREE           A: PASS
+  BIOME          A: PASS
+  STAND          A: PASS
+  COVER          A: PASS
+  COVERGROW      A: PASS
+  GREENGRASS     A: PASS
+  COMMITHYGIENE  A: PASS
+  RWYTREES       A: PASS / PASS / PASS / PASS / PASS
+
+TREEWALK on A, the 4 / 4b / 5 (both) / 5b lines, word for word:
+ok   4 the same trees walked in its smallest stops as walked whole (the page's clock; a dear clock, stops of 8 points at most)  [24 parts x 2, 180839 trees, 0 differ ]
+ok   4b a resumption that skips 8 points (planted) changes the trees  [18 of 18 parts differ]
+ok   5 a fill step overruns its 4 ms deadline by 1 ms at most (open ground, dear ground, a ramp)  [open 0.03 ms, dear 0.48 ms, ramp 0.50 ms over 18 parts]
+ok   5 ... and a jump within one stride (open ground, a band at 0.0433 ms a point): strideMs + strideMax x 0.0433 <= 2 ms, and the walk within it  [0.21 ms (bound 0.75 + 8 x 0.0433 = 1.10 ms; HOME's dear patches, not gated: 0.75 + 8 x 2.07 = 17.31 ms, every 8th point 16.56 ms)]
+ok   5b a step that ignores its deadline (planted) is seen  [overran by 200.80 ms]
+
+FRAMECOST on A, every RED row (19; "base -> now" as the gate prints it):
+  FAIL cub stand/world.grHeight rose 2 -> 1434.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna stand/world.grHeight rose 0 -> 1427 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+FRAMECOST on A, the fill after the stand opens, with its fill-period ok/FAIL lines (cub and cessna):
+  cub · fill after the stand opens: 541 busy frames, 17.74 s (page clock), fill ms a frame p50 8.05 / p95 8.08 / p99 8.3 / max 9.32, 1 frames over budget + 1 ms (budget 8.028800000006449 ms)
+  ok   cub fill-period frames: p95 fill ms 8.08 within the budget 8.028800000006449 + 1 ms
+  ok   cub the fill goes quiet within 3600 frames of the stand opening (541)
+  cessna · fill after the stand opens: 302 busy frames, ? s (page clock), fill ms a frame p50 8.05 / p95 8.08 / p99 8.27 / max 9.08, 2 frames over budget + 1 ms (budget 8.028800000004702 ms)
+  ok   cessna fill-period frames: p95 fill ms 8.08 within the budget 8.028800000004702 + 1 ms
+  ok   cessna the fill goes quiet within 3600 frames of the stand opening (302)
