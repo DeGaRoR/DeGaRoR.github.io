@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-22T23:03:08Z (UTC)
+- updated: 2026-12-22T23:03:12Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: pl-edit-pb3 (* Perf Lead (fork FORK-EDIT), harness proof B3, sent to WORKER-6d directly; ref 020e66c75)
-- last progress: 2026-12-22T23:03:08Z pl-edit-pb3: batch 1 done
+- last progress: 2026-12-22T23:03:12Z pl-edit-pb3: DONE
 
 ## Queue (in order)
 
