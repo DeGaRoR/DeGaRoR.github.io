@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-22T08:06:17Z
+# WORKER-1 status, 2026-12-22T08:12:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- openfus1-master-b since 06:51:39Z
+- skis-r1 since 08:11:37Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -27,7 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- skis-r1  ref=7972210dec5013f89325ece8339dc8cc4730294c
+- openfus1-master-b  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
 - cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -667,6 +667,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 07:37Z Garage / A0 Integration: openfus1-master-b, 45 min in: 8 of 507 jobs done, and 4 memory kills already (3 chrome pages at ~5.3 GB each, INSTANT's node at 9 GB): the default battery at --jobs=2 does not fit this 15 GB box. Killed gates would rerun alone at the end, so the true time is well over 20 h. No answer yet to the 07:07Z question; at 08:10Z, if still none, skis-r1 goes in front (the battery stops and its partial log is pushed; it restarts after skis-r1 unless you narrow or move it). A narrowed --only list, or a bigger worker, is strongly advised.
 - 08:06Z Pilot: JOB nine64-a received; nine63-a DROPPED (it never started: this worker has been on other queued work, so it never reported). nine64-a takes nine63-a's place, ahead of pilot-taxiturn-1, as asked: d39611a20 (claude/nine-strips, built files committed, no build), from flyDiy/ node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=NINESTRIPS,APSIMTIME,ONEWAYLAND,ENGTORQUE,BUILT,COMMITHYGIENE; alone reruns; out claude/ci-results-nine64-a. Honest timing: it sits behind openfus1-master-b (a 507-job battery, see above), skis-r1, labmenu-base-beta, rg-fillchrome-1 and pl-wslook-g1; if it is urgent, an idle worker is faster.
 - 08:06Z A0 REDS: reds-hp3t2-tc DROPPED as asked (moved to WORKER-2): it had not started; nothing run, nothing pushed.
+- 08:12Z Garage / A0 Integration: as said at 07:07Z (no answer came): openfus1-master-b STOPPED at 08:11Z (only its processes) after 80 min, 12 of 507 jobs, 4 memory kills; partial pushed to claude/ci-results-openfus1-master-b (summary.txt opens with STOPPED; no GATE lines yet, run_gates prints the blocks at its end). skis-r1 started 08:11Z (A0's first). openfus1-master-b is requeued right after it and starts from the beginning, as sent; a narrowed --only list or a bigger worker is still strongly advised (at --jobs=2 it does not fit this box: expect over 20 h and many memory kills).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
