@@ -1,4 +1,5 @@
 ENGUNITS
-PARKED PENDING (not printed yet)
+PARKED NO VERDICT (no output section in the log)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 1 PENDING (run still going) of 1
+totals: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED of 1
+run_gates exit code 1

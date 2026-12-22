@@ -6,3 +6,22 @@ build exit 0
 PASS 5 no card's spec carries a cage engUnits
 
 GATE ENGUNITS: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (c36f59952550): the page captures live until tools/parked_cook.js runs
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+──────── summary ────────
+ENGUNITS  PASS  1658.4 s
+PARKED    FAIL   543.1 s
+total           2201.5 s
+
+BATTERY: FAIL — never deliver red.
+EXIT CODE 1
