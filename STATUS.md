@@ -1,14 +1,17 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T22:36:24Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.96 8.66 7.74
+- State: ALIVE. Updated: 2026-12-22T22:52:03Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.94 8.40 8.30
 
 ## Running now (here)
-- deform-petrel (Deform) probe, master 8dec759d6: modes, the floats/tanks binding, the gear retraction -> claude/ci-results-deform-petrel (WORKER-10 writing it)
+- deform-monomain (Deform) card claude/deform-monomain-wip 930d13e9b vs master 8dec759d6: (1)-(3) probes (light, node) running now; (4) the node join gates CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS (none launches a browser) card vs master queued after lane PL -> claude/ci-results-deform-monomain
 - lane PD (* A0 REDS) ref=2c5f3a96a, one after the other: reds-ws189-pd8 (0.08), each a V9 P3 drift sweep + a V9 wall-throttle sweep -> claude/ci-results-reds-ws189-pd3, -pd8; started 22:12Z. Asked for 'on a helper': all 5 helpers are used, so WORKER-10 runs them itself, beside 4m-1.
 - reds-ws189-4m-1 RUNNING since 21:27Z: (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
+
+## OOM 22:44-22:46Z (likely MY MISTAKE)
+- The kernel killed 2 node processes (4.5 and 5.5 GB) at 22:44:48Z and 22:46:54Z while deform-bt1-five master side ran DERIVED and 4m-1 ran TAXICLEAR; my deform-monomain card scan (loadBuild on every card, stopped) ran at the same time. The victims were most likely DERIVED/12 children on the master side of deform-bt1-five: its DERIVED rows will be read with that in mind (a killed child = NO VERDICT, not FAIL). My probes now run with a 1.5 GB cap and no cage join.
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
 - A typo in a push command also pushed reds-ws189-d-a's result commit (d9ffe5292) to a NEW branch, claude/ci-results-deform-x. It is NOT a Deform job: it is the same commit as claude/ci-results-reds-ws189-d-a, nothing else. The git proxy refuses deletes here (HTTP 403), so it stays; anyone may ignore it or delete it.
@@ -43,6 +46,7 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
+- QUEUED after PL and T3, in order: deform-monomain (4) gates; deform-tipfloat (Deform, claude/deform-tipfloat-wip c6e91e1d6 vs master: petrel_bind2 + mats keys + node join gates); ws534-cabin (* Garage, claude/garage-car-5 512d688dd: job.sh, push claude/garage-car-5-cooked, then 10 gates vs master; job.sh read before it runs).
 - PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
     DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
 - T3 (after bt1-five): deform-settle-a, from scratch (run 1 STOPPED 18:45Z at 4/14 on its card side so the landing job gets the memory: CABINFAR children ~5.3 GB each): (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
@@ -59,6 +63,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-petrel (Deform) master 8dec759d6, probe: (1) lowest elastic mode 1.77 Hz = the empennage twisting on four tail fittings k 3.23e5, no wire (Cub 3.17 Hz: 4 fittings k 4.75e5 + 4 wires); (2) floats and tanks static merge, rigid in the body frame (the floats share the upper wing group -> cageCfg(0), 0 bound; 21240 would bind under cageCfg(1)); the lower wing skin (mats plane 2) flexes on cageCfg(1), 11844/14262 bound; (3) retraction: contact plane lifts and drag comes off, NO mass/CG move (option A by design) -> claude/ci-results-deform-petrel
 - reds-ws189-pd3 (* A0 REDS) 2c5f3a96a: d/ V9 D0.03 P3: FAIL at D1.0 (beam lower wing 0.28 m) and D1.5 (beam climb 0.06 m), PASS at 1.25/1.75/2.0; w/ the wall row passes at every throttle, each run FAILs the beam climb row (stock drift 1.5) -> claude/ci-results-reds-ws189-pd3
 - deform-ls4skin (Deform) master: xMin leaves the LS4's front half rigid BECAUSE the snapshot calibration throws on a single main (_cage_join.js:2541 reads mains[1]; LS4 refs.mains=[105]) so off stays [0,0] and the drawn wing sits ~0.49 m forward of the box; probe-only check: with one main counted twice, off [0.492,0.012] and the skin binds 100% at every station. The Archaeopteryx (same throw) binds nothing of its wing; the sailPlane (two mains) binds fully -> claude/ci-results-deform-ls4skin
 - reds-ws189-k25p3 (* A0 REDS) 0ee10e915: V7 P3 K2.5: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; wall 1.47 m/s -> claude/ci-results-reds-ws189-k25p3
