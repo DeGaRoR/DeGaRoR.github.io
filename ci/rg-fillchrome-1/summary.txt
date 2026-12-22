@@ -1,5 +1,6 @@
-rg-fillchrome-1 (World rocks and ground, TREE-ROWS Chrome proof for A0, no gates): A 5a1264c35 (claude/tree-rows-1) and B b280efcf1 (claude/tree-walk-2), each built in its own worktree (not committed); probe from 4b094f12f; runs A, B, A, B alone, software GL; in progress.
+DONE rg-fillchrome-1
 
+rg-fillchrome-1 (World rocks and ground, TREE-ROWS Chrome proof for A0, no gates): the job worktree at 4b094f12f (claude/tree-rows-probe3, HEADCHECK in meta.txt), the probe flyDiy/tools/_probe_fillchrome.js copied outside every checkout (its text as probe_fillchrome.copy.js.txt here). A = 5a1264c35 (claude/tree-rows-1), B = b280efcf1 (claude/tree-walk-2), each in its own detached worktree, HEAD checked, built with node flyDiy/tools/build.js (build_A.log, build_B.log; not committed). Each run: node flyDiy/tools/_serve.js <port> <checkout> --localhost, then that build's bench_eval.js --url http://localhost:<port>/flyDiy/index.html?welcome=0&gfx=gamer --file <probe copy> --ready 1, from a copy of it outside the checkout with the software-GL flags page_rig's soft mode uses (--use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader; --no-sandbox comes from the box's google-chrome wrapper; the bench_eval text otherwise as committed), timeout 3600. Order A, B, A, B, one at a time, nothing else running. Each JSON whole: run<k>_<A|B>.json (stderr .err, server .serve.log). CPU Intel Xeon @ 2.30GHz, 4 cores, no GPU.
 HEADCHECK git rev-parse HEAD = 4b094f12f9ef140389e39a4f61a9b885ce24f6b8 = the job's ref 4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 LINE 01/6 start 09:23:08: the probe copied outside the checkouts; builds A 5a1264c35 and B b280efcf1 each in its own detached worktree, HEAD checked, built (not committed); bench_eval copies with the soft-GL flags
 probe copy /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js, git blob 3178f3a2a5be318c001e8c679ba82a7e5dee7b77
@@ -19,6 +20,7 @@ LINE 04 exit 143, 277 s | 0 bytes of JSON |
 LINE 05/6 start 10:18:18: run 2 of build B, alone on the box
 LINE 05: from /workspace/wt-fc-B, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_B.js --url "http://localhost:8735/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
 LINE 05 exit 143, 256 s | 0 bytes of JSON | 
+LINE 06 exit 0, 0 s | the A and B worktrees removed
 
 # per run (the JSON whole in <run>.json; stderr in <run>.err)
   run1_A (build A): NO RESULT: empty output | stderr tail: 
