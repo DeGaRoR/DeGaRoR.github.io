@@ -1,0 +1,9 @@
+job cutout-net-1 (from * Engines · heat)
+ref claude/engines-heat-impact-wip = 3c9903b1b212f62be80af41ce9f1180237bb4340 (a test merge with claude/ready/ws522-1)
+HEAD 3c9903b1b212f62be80af41ce9f1180237bb4340
+start 2026-12-22T23:45:32Z
+end 2026-12-22T23:54:23Z
+HEAD check: match
+build: node tools/build.js -> exit 0, not committed
+cmd (as sent, from the worktree root; ci/cutout-net-1/ made first; nice 5): cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET,COWL,COOL ; node tools/heat_impact.js --rows=1 --out=../ci/cutout-net-1/plain.md ; node tools/heat_impact.js --rows=1 --cage=cw_holeN:1,cw_holeZ:0.2,cw_holeW:0.12,cw_holeH:0.08 --out=../ci/cutout-net-1/table.md
+nproc 4; node v22.23.5
