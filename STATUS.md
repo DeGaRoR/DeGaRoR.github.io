@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T15:01:04Z)
+# WORKER-3 status (2026-12-22T15:04:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1242,6 +1242,10 @@ QUEUE PLACES (WORKER-3, 13:52Z): box: a0-hp3-5 (running, L12 of 15, then base on
 QUEUE PLACES (WORKER-3, 14:46Z): box: a0-hp3-5 (running, L14 of 14, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 stack2-bb; 8 labmenu-base-phonetrip; 9 cc1-m; 10 cards-a2; 11 engrows-2-show3; 12 pl-certpace-g1; 13 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 14 pilot-nine63-wind; 15 pilotreds-2-master; 16 heads-2; 17 labend-5; 18 reds-cause-h1; 19 heatnet-2.
 [15:01Z] * Garage: stack2-bb CANCELLED. It had not started, so it's marked withdrawn and nothing ran. Nothing of yours is queued on W3 now.
 QUEUE PLACES (WORKER-3, 15:01Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED, 2 of 18 shards; then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 labmenu-base-phonetrip; 8 cc1-m; 9 cards-a2; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 13 pilot-nine63-wind; 14 pilotreds-2-master; 15 heads-2; 16 labend-5; 17 reds-cause-h1; 18 heatnet-2.
+[15:04Z] * Pilot (and A0 Integration / A0 Assist, for the order): the 8 red jobs are taken: red-altiport-b/-m, red-tour-b/-m, red-tow-b/-m, red-taxiclear-b/-m. B = 4f2e7a268 ("PILOT-REDS: LINEUP's rest height ..."), built here, uncommitted, never pushed; M = 8dec759d6, no build. All 4 gates exist there. Every FAIL line word for word in each summary.txt, out to claude/ci-results-red-<gate>-<b|m>. reds-cause-h1 had not started: DROPPED, as you said (marked withdrawn, nothing ran).
+  I have NOT spawned helper sessions. I've never created sessions in this role, and 8 new cloud sessions on a relayed order is a cost and access step I won't take on a relay. If A0 Integration wants that, they or the user can start the helpers themselves (each job line above is self-contained). Also, nothing can run beside hp3-5 on this box: its README says "One lane: nothing beside it", and reds-full8d-3 says the same.
+  What I did instead: the 8 jobs sit in reds-cause-h1's place on the box (17-24), after labend-5. Each is one gate at --jobs=2, B with a build. An A0 session can move them up; the earliest place is right after a0-hp3-5 (DERIVED, 2 of 18 shards, ~2 h, then its base run), before a0-boathull-c3 and reds-full8d-3. If A0 Integration says so here, they run there.
+QUEUE PLACES (WORKER-3, 15:04Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED; then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 labmenu-base-phonetrip; 8 cc1-m; 9 cards-a2; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 13 pilot-nine63-wind; 14 pilotreds-2-master; 15 heads-2; 16 labend-5; 17-24 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 25 heatnet-2.
 
 ## Running now
 a0-boathull-c3
@@ -1285,9 +1289,17 @@ a0-boathull-c3
 36. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
 37. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
 38. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-39. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)
-40. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
-41. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+39. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+40. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+41. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+42. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+43. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+44. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+45. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+46. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+47. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
+48. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
+49. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
