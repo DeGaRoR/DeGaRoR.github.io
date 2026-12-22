@@ -10,3 +10,19 @@ build exit 0
 [run_gates] 0/1 jobs done · running HITBOX 270 s
 [run_gates] 0/1 jobs done · running HITBOX 300 s
 [run_gates] 0/1 jobs done · running HITBOX 330 s
+[run_gates] 0/1 jobs done · running HITBOX 360 s
+[run_gates] 0/1 jobs done · running HITBOX 390 s
+[run_gates] 0/1 jobs done · running HITBOX 420 s
+[run_gates] 0/1 jobs done · running HITBOX 450 s
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+
+──────── summary ────────
+HITBOX    PASS   462.5 s
+total            462.5 s
+wall             462.5 s  (jobs 3)
+
+BATTERY: PASS
+### command exit 0
