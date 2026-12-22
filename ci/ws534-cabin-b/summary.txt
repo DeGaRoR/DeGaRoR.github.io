@@ -1,0 +1,14 @@
+STOPPED: the draft FAILED again (job.sh step 1, node _ws534/cabin_lot.js threw before writing anything):
+  ReferenceError: CORE_MATH is not defined
+    at Object.rectPoly (flyDiy/src/core/27_premises.js:2837:33)
+    at Object.<anonymous> (flyDiy/_ws534/cabin_lot.js:26:55)
+The round-trip fix is not what failed: the script now gets past that point and throws at line 26, PG.rectPoly(rect). 27_premises.js reads the global CORE_MATH, which plain node does not define.
+The repo's other tools load tools/_core_math_global.js first (e.g. _premises_check.js, _scenery_ed_check.js, _parked_check.js require it). cabin_lot.js does not, so a require of '../tools/_core_math_global.js' before 27_premises.js would probably fix it. Line 26 never ran in ws534-cabin because the old guard aborted first.
+
+Nothing else ran: no drive, no data or (baked) commit, no cook, no push of claude/garage-car-5-cooked, no build, no gates. drive.txt, cook.txt and commits.txt do not exist.
+cooked tip SHA: none (HEAD still 66cecc20660bc8ecff9ec163519f245550af6e63; tree unchanged, only the untracked ci/ dir)
+ref: claude/garage-car-5 = 66cecc20660bc8ecff9ec163519f245550af6e63 (had not moved); origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+
+Pre-check done before the stop (for the next run): none of the 10 gates (NAMES, PREMCOOK, PREMISES, SCENERYED, CONTACT, TERRAINMATCH, MAPBAKE, PARKED, DRIVE-TRIP, DRIVETRAFFIC) nor the tools they require/spawn match playwright|chromium|google-chrome|puppeteer|plane_shot|page_rig|--headless; PARKED uses the page-in-node (_page_node.js). No gate is a timing gate as such; PREMISES has one wall-clock row ('9c the built solve is under 8 s'), and SCENERYED and DRIVE-TRIP time some steps.
+
+Gates: none run. Verdict counts: 0 PASS, 0 FAIL, 0 NO VERDICT.

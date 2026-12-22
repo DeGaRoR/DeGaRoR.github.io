@@ -3,3 +3,23 @@
 # (dir: /workspace/wt/cabin, start 2026-12-22T23:38:03Z)
 HEAD checked
 # exit 0 (end 2026-12-22T23:38:03Z)
+### bash flyDiy/_ws534/job.sh ws534-cabin-b
+# (dir: /workspace/wt/cabin, start 2026-12-22T23:38:05Z)
+DRAFT FAILED
+/workspace/wt/cabin/flyDiy/src/core/27_premises.js:2837
+  const yaw = +Q.yaw || 0, cs = CORE_MATH.cos(yaw), sn = CORE_MATH.sin(yaw), c = Q.c, out = [];
+                                ^
+
+ReferenceError: CORE_MATH is not defined
+    at Object.rectPoly (/workspace/wt/cabin/flyDiy/src/core/27_premises.js:2837:33)
+    at Object.<anonymous> (/workspace/wt/cabin/flyDiy/_ws534/cabin_lot.js:26:55)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+# exit 1 (end 2026-12-22T23:38:06Z)
