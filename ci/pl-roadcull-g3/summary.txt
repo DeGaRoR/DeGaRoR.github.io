@@ -6,7 +6,7 @@ GATE          | A card                             | B master                   
 --------------------------------------------------------------------------------------------------------------
 ROADLOD       | PASS                               | PASS                               | 
 PAVEMENT      | PASS                               | PASS                               | 
-PAVEXACT      | -                                  | -                                  | 
+PAVEXACT      | PASS                               | PASS                               | 
 PREMISES      | -                                  | -                                  | 
 FRAMECOST     | -                                  | -                                  | 
 INSTANT       | -                                  | -                                  | 
