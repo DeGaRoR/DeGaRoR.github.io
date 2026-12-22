@@ -1,0 +1,24 @@
+OVERRIDE towHook 1 (line force row cleared)
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 7
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+   0.0   h 0 V 0.0 vs 0.0 pitch -8 bank 1 line on 0.00 kN q 0.0 nz 0.99 de 0.00 thr 0.00 to 7516 m
+   0.3   h 0 V 0.1 vs 0.1 pitch -8 bank 1 line on 0.00 kN q -3.9 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   0.5   h 0 V 0.0 vs 0.0 pitch -8 bank 1 line on 0.00 kN q 3.1 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   0.8   h 0 V 0.1 vs -0.1 pitch -8 bank 1 line on 0.00 kN q -1.9 nz 0.95 de 0.00 thr 0.00 to 7516 m
+   1.0   h 0 V 0.0 vs 0.0 pitch -8 bank 0 line on 0.00 kN q 2.6 nz 0.99 de 0.00 thr 0.00 to 7516 m
+   1.3   h 0 V 0.0 vs 0.0 pitch -8 bank -0 line on 0.00 kN q -2.3 nz 1.03 de 0.00 thr 0.00 to 7516 m
+   1.5   h 0 V 0.1 vs 0.1 pitch -8 bank 1 line on 0.00 kN q 0.2 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   1.8   h 0 V 0.1 vs 0.0 pitch -8 bank 4 line on 0.00 kN q -3.1 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   2.0   h 0 V 0.1 vs 0.0 pitch -8 bank 1 line on 0.00 kN q -1.2 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   2.3   h 0 V 0.0 vs 0.0 pitch -8 bank -3 line on 0.00 kN q 0.5 nz 1.02 de 0.00 thr 0.00 to 7516 m
+   2.5   h 0 V 0.1 vs 0.0 pitch -8 bank 3 line on 0.00 kN q -0.6 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   2.8   h 0 V 0.0 vs 0.0 pitch -8 bank 8 line on 0.00 kN q -2.8 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   3.0   h 0 V 0.0 vs -0.0 pitch -8 bank -2 line on 0.00 kN q 4.0 nz 0.98 de 0.00 thr 0.00 to 7516 m
+   3.3   h 0 V 0.0 vs 0.0 pitch -8 bank -2 line on 0.00 kN q -3.1 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   3.5   h 0 V 0.1 vs -0.1 pitch -8 bank 11 line on 0.00 kN q 9.1 nz 0.95 de 0.00 thr 0.00 to 7516 m
+   3.5 BREAK x1 (total 1) agl 0.5 V 0.1 gPeak 1.5 first {"beam":535,"cls":"tail","t":5.529666666672108,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 535 cap tension 1.26 kN, compression 1.32 kN
+       its ends [93,"HTL",[4.79,1.24,-1.33],26,"S6TL",[5.11,1.14,-0.1]] cls tail L 1.273
+   3.5 CRASHED: a tail member broke at 5.5333333333387795
+END archae cartow: phase ROLL, outcome null; at HOME (1124 m from its centre), surface 5, wet ?; breaks 1, yields 1612, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases 

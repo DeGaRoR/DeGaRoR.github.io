@@ -1,0 +1,12 @@
+DONE  gliders-a4 (ec83a93c5d6164f2fe953ba3c920af913d1e41c4, built 9923c3eef9e2 in the worktree)
+xnoline rc=0
+xhook2 rc=0
+xhook1 rc=0
+x rc=0
+
+Read from the logs (WORKER-5): in ALL FOUR runs the Archaeopteryx never moves (V 0.0-0.1, line 0.00 kN where there is a line) and a tail member breaks:
+  xnoline: TOW (no line) | 3.5 CRASHED: a tail member broke at 5.5333333333387795
+  xhook2: TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3 | 3.3 CRASHED: a tail member broke at 5.333333333338535
+  xhook1: TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 7 | 3.5 CRASHED: a tail member broke at 5.5333333333387795
+  x: TOW plan v 18.4 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7 | 3.5 CRASHED: a tail member broke at 5.5333333333387795
+  first break each time: beam 535, cls tail, seam fitting, grp 5, how kink (--noline included: no line at all)

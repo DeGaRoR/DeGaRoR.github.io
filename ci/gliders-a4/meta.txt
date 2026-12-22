@@ -1,0 +1,8 @@
+HEAD ec83a93c5d6164f2fe953ba3c920af913d1e41c4
+start 2026-12-22T22:25:25Z
+build: build exit 0, never committed; build 9923c3eef9e2
+end 2026-12-22T22:28:49Z
+HEAD check: match
+ref ec83a93c5 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-a4 && for v in "--noline" "--hook=2" "--hook=1" ""; do n=$(echo "x$v" | tr -cd "a-z0-9"); timeout 300 node tools/glider_probe.js archae cartow w23 --T=20 --trace --dt=0.25 $v > ci/gliders-a4/cartow_$n.log 2>&1; echo "$n rc=$?"; done  (rc lines: rc.txt)
+nproc 4; node v22.23.5
