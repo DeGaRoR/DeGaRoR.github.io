@@ -1,0 +1,11 @@
+job: reds-ws189-w-2
+ref: aa41126d8ec3829b0e8cc2e3d4e18c4c5a5afae3
+HEAD (checked out, detached): aa41126d8ec3829b0e8cc2e3d4e18c4c5a5afae3
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T18:00:10Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  OUT=ci/reds-ws189-w-2 VS="2" TS="0.25 0.3 0.35 0.4 0.45" bash ci/reds-ws189/wsweep.sh; cat ci/reds-ws189-w-2/sweep.txt
+runner: WORKER-10 (cloud), node only
