@@ -30,6 +30,7 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L14 exit 1 (03:08:29)
 ##### L15 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH (03:08:34)
 ##### L15 exit 1 (03:41:46)
+##### L16 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL (03:41:51)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -145,7 +146,7 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   SKISARDENT       | FAIL (2)
   WS109            | PASS (4 shards)
   TREECRASH        | FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
-  GAUGECULL        | -
+  GAUGECULL        | (running)
   PROFILE          | -
   SKIP-AMPHIB      | -
   SKISEL           | -
@@ -213,7 +214,4 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
     FAIL  metal/trunk0 against the reference: broken p 0.018, pieces p 0.015, work MOVED p 0.000, mountOff p 0.653, cowlOff p 1.000 - work median 36580.55 -> 71940.75 (pooled p10-p90 spread 51157.2)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 
-OOM kills since the container restart: 4
-  [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
-  [12373.641612] Memory cgroup out of memory: Killed process 7298 (node) total-vm:60643092kB, anon-rss:7439708kB, file-rss:33300kB, shmem-rss:0kB, UID:0 pgtables:79456kB oom_score_adj:0
-  [16604.967903] Memory cgroup out of memory: Killed process 13041 (chrome) total-vm:1539091852kB, anon-rss:4853580kB, file-rss:2244kB, shmem-rss:73048kB, UID:0 pgtables:26892kB oom_score_adj:300
+OOM kills since the container restart: 0
