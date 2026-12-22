@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T14:26:29Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.03 3.22 3.09
+- State: ALIVE. Updated: 2026-12-22T15:15:25Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.17 5.10 4.97
 
 ## Running now (here)
+- reds-rb3b-1 (* A0 REDS) ref=86206e6c4 [build] REALBAND --jobs=2: NO HELPER TOOK IT - all 5 helper spawns the user allowed are used, so WORKER-10 runs it ITSELF, beside reds-ws189-3ab (started 15:16Z, ~5 min) -> claude/ci-results-reds-rb3b-1
 - reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B DONE 14:03Z (B.log pushed; all 10 gates FAIL except 1 of 4 TAXICLEAR shards), A (579fb232f as committed) running since 14:04Z -> claude/ci-results-reds-ws189-3ab
 
 ## Dropped (as the requesters asked)
