@@ -2,6 +2,6 @@ stolfly-2 (WORKER-8): 6351f0115 built; verdicts from each gate's own GATE line (
 
 build: 1b8173ed1375 build exit 0
 
-STOL PENDING
+STOL PASS   [GATE STOL: PASS]
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP, 1 pending (rows; a sharded gate one per shard); RUNNING
+totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP, 0 pending (rows; a sharded gate one per shard); DONE
