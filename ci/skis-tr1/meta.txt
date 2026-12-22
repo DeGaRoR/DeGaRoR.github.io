@@ -1,0 +1,11 @@
+job: skis-tr1
+ref: 1f60f66dde42ec5d977647465cd39a3f2d26e782
+HEAD (checked out, detached): 1f60f66dde42ec5d977647465cd39a3f2d26e782
+origin/master at start: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+start UTC: 2026-12-22T06:06:12Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### node flyDiy/tools/build.js"; node flyDiy/tools/build.js; echo "### build exit $?"; echo "### cd flyDiy && mkdir -p ../trace && node tools/_skis_ardent.js --case skis_packed,skis_powder --legs land,to --trace ../trace/ard"; cd flyDiy && mkdir -p ../trace && node tools/_skis_ardent.js --case skis_packed,skis_powder --legs land,to --trace ../trace/ard; echo "### _skis_ardent exit $?"
+runner: WORKER-10 (cloud), node only
