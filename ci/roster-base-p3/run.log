@@ -536,3 +536,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 14/44 jobs done · running UNIFY/3 330 s, NACELLE 16 s
 [run_gates] 15/44 jobs done · running NACELLE 46 s, ROLLSND 11 s
 [run_gates] 15/44 jobs done · running NACELLE 76 s, ROLLSND 41 s
+[run_gates] 16/44 jobs done · running ROLLSND 71 s, PROPCLEAR 15 s
+[run_gates] 16/44 jobs done · running ROLLSND 101 s, PROPCLEAR 45 s
+[run_gates] 17/44 jobs done · running PROPCLEAR 75 s, ROUGHWHEEL 19 s
+[run_gates] 17/44 jobs done · running PROPCLEAR 105 s, ROUGHWHEEL 49 s
+[run_gates] 17/44 jobs done · running PROPCLEAR 135 s, ROUGHWHEEL 79 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 165 s, POD 22 s
