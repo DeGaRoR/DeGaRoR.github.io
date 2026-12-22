@@ -268,3 +268,9 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 91 (Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)): unsolved 0, held 0, over 1e6 N 0/558, largest 91 kN, 45.3 s
 62 (Test copy: bench fixture): unsolved 0, held 0, over 1e6 N 0/404, largest 18 kN, 17.7 s
 64 (Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/543, largest 57 kN, 41.5 s
+65 (Test copy: four-engine starter): unsolved 0, held 0, over 1e6 N 0/413, largest 56 kN, 22.2 s
+66 (Test copy: push-pull starter): unsolved 0, held 0, over 1e6 N 0/552, largest 35 kN, 39.8 s
+67 (Test copy: trimotor starter): unsolved 0, held 0, over 1e6 N 0/408, largest 43 kN, 25.2 s
+69 (Test copy: stock, v9 (Sep)): unsolved 0, held 0, over 1e6 N 0/404, largest 18 kN, 18.5 s
+70 (Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/474, largest 31 kN, 26.7 s
+72 (Test copy: DC-3, Oct study): unsolved 0, held 0, over 1e6 N 0/627, largest 711 kN, 37.8 s
