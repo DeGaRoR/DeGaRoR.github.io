@@ -28,3 +28,14 @@ MASTER builds/boatlab/be103.json joined KEEL {"mode":"joined","n":53,"med":0.592
 MASTER builds/boatlab/be103.json raw KEEL {"mode":"raw","n":53,"med":0.5927464137370673,"p10":0.5824812760947562,"p90":1.0508124512739898,"hullY":-0.010641927680905994}
 MASTER builds/boatlab/tandem.json joined KEEL {"mode":"joined","n":53,"med":0.5925190147105133,"p10":0.5856268401116447,"p90":1.0563218753513406,"hullY":-0.010641725263340618}
 MASTER builds/boatlab/tandem.json raw KEEL {"mode":"raw","n":53,"med":0.5925190147105133,"p10":0.5856268401116447,"p90":1.0563218753513406,"hullY":-0.010641725263340618}
+MASTER builds/boatlab/rodBoat.json joined KEEL {"mode":"joined","n":38,"med":0.5893409843578525,"p10":0.5797324246908935,"p90":0.6575753536799418,"hullY":-0.007637835568078621}
+MASTER builds/boatlab/rodBoat.json raw KEEL {"mode":"raw","n":38,"med":0.5893409843578525,"p10":0.5797324246908935,"p90":0.6575753536799418,"hullY":-0.007637835568078621}
+MASTER builds/boatlab/twoStep.json joined KEEL {"mode":"joined","n":55,"med":0.5925214936857468,"p10":0.5641458274420897,"p90":1.4034778140013613,"hullY":-0.010641927680905994}
+MASTER builds/boatlab/twoStep.json raw KEEL {"mode":"raw","n":55,"med":0.5925214936857468,"p10":0.5641458274420897,"p90":1.4034778140013613,"hullY":-0.010641927680905994}
+MASTER builds/boatlab/fourBare.json joined KEEL {"mode":"joined","n":56,"med":0.5944592695514239,"p10":0.5868510092329692,"p90":1.241706813399822,"hullY":-0.010674543233255784}
+MASTER builds/boatlab/fourBare.json raw KEEL {"mode":"raw","n":56,"med":0.5944592695514239,"p10":0.5868510092329692,"p90":1.241706813399822,"hullY":-0.010674543233255784}
+MASTER builds/boatlab/pushAft.json joined KEEL {"mode":"joined","n":22,"med":0.59177456179851,"p10":0.5754568013930097,"p90":0.5946811727708396,"hullY":-0.010614735658438512}
+MASTER builds/boatlab/pushAft.json raw KEEL {"mode":"raw","n":22,"med":0.59177456179851,"p10":0.5754568013930097,"p90":0.5946811727708396,"hullY":-0.010614735658438512}
+MASTER builds/candidates/superpetrel_V4_2.json joined KEEL {"mode":"joined","n":36,"med":-0.00018046615606359673,"p10":-0.009929181273497845,"p90":1.0119935487507619,"hullY":0.0028094238024874985}
+MASTER builds/candidates/superpetrel_V4_2.json raw KEEL {"mode":"raw","n":36,"med":0.011239495530239285,"p10":0.003054383728384069,"p90":0.04593353834440306,"hullY":0.0028094238024874985}
+Updated 1 path from the index
