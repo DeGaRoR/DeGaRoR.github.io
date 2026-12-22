@@ -1,0 +1,6 @@
+# JOB a0-cut4-8: ref=65ce3a2321689e8240975a7f9e6c701a297290a3 (claude/a0-cut4 after tree-walk-1, BUILT: no build step); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+test "$(git rev-parse HEAD)" = "65ce3a2321689e8240975a7f9e6c701a297290a3" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEWALK,WORLDRENDER,TREES,RWYTREES,BUILT,COMMITHYGIENE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST

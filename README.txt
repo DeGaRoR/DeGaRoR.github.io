@@ -12,3 +12,6 @@ The list below is yours (a0-cut4-N, N as named in its JOB line). Every line that
 - Lists 6 and 7 are timing gates: one gate at a time per machine, nothing beside them.
 
 - HITBOX: also run it ALONE once more, --jobs=1 (rocks & ground: twice if it goes red once).
+
+- List 8 (added 21:40): tree-walk-1 merged on top of 4320f7a86 = 65ce3a2321689e8240975a7f9e6c701a297290a3; the tree/world gates (FRAMECOST by row vs master) plus BUILT and COMMITHYGIENE on the new tip. Lists 1-7 stay on 4320f7a86.
+- a0-reds-1: the reds hotfix 7dae9881ebd10abf1110b6dc0237e037324fde8e (claude/a0-reds-h): BUILT, COMMITHYGIENE + ENGCONFIG and INSTANT on the committed build (REDS ran the rest on the worker build).
