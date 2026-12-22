@@ -991,8 +991,12 @@
  {
   "id": "SIMDIVERGE",
   "line": 12,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SIMDIVERGE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PATCHWORKER",

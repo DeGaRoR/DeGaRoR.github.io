@@ -470,3 +470,21 @@ GATE PATCHWORKER - build ff02daf9c9f2; the worker child: {"on":true,"seq":2,"ask
   road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
   the world step by family, the page's thread, node ms (inline -> worker): patch 30475 -> 9714, strips 46354 -> 46980, roads 27704 -> 7960, paved 7606 -> 45, other 23353 -> 23557
 GATE PATCHWORKER: PASS
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+
+──────── summary ────────
+FRAMECOST FAIL   396.2 s
+PATCHWORKER PASS   538.3 s
+SIMDIVERGE PASS   632.0 s
+total           1566.5 s
+
+BATTERY: FAIL — never deliver red.
+rc=1 end 2026-12-22T11:18:33Z
