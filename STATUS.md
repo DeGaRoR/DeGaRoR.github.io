@@ -1,11 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T05:02:17Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.70 4.96 4.12
+- State: ALIVE. Updated: 2026-12-22T05:29:57Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.99 7.36 6.80
 
 ## Running now (here)
 - cc-m (A0 card-contract, master side) ref=28eb53644 [build = master's own 4d970a251712], 31 gates, started 05:03Z -> claude/ci-results-cc-m
     BETA taken out of the list: SKIPPED-BROWSER (plane_shot.js -> headless Chromium). Everything else word for word.
+    05:19Z an OOM kill (7 GB node) hit one of its first two gates (INSTANT or SKISFLY): that row will be NO VERDICT (killed); it is re-run ALONE after the list, both reported.
 - labend-2 ref=0f09fefae [build] PILOT..SKISFLY, started 04:57Z -> claude/ci-results-labend-2
 - deform-cert-p ref=c5fa383ed [build, uncommitted] probes, at FLEET base (last part), restarted 03:36Z -> claude/ci-results-deform-cert-p
 
