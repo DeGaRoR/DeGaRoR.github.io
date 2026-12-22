@@ -1,4 +1,4 @@
-DONE pl-aero3-g1: SKISARDENT (running); TREECRASH (running); PILOT (running); 
+WITHDRAWN pl-aero3-g1: stopped at 04:32Z on * Perf Lead's word (ref 50391a233 superseded, runs elsewhere). NO VERDICT for SKISARDENT, TREECRASH, PILOT: all three were still running when stopped (about 6 min in; no GATE line). The partial output is log.txt.
 
 pl-aero3-g1 (* Perf Lead; the hp-test release blocker). ref = 50391a233e010674eca5d9031218c1e591edfd92 (claude/perf-aerostep-3, source only; built by the command itself, uncommitted, never pushed; HEAD checked, meta.txt). The sent command verbatim from the worktree root; its whole output: log.txt (exit 143). Verdicts only from each gate's own GATE line.
 
