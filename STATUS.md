@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle (waiting for job messages)
-- updated: 2026-12-22T03:28:27Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-22T03:33:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 03:28Z hp-base-1 finished and pushed
+- running job: reds-hp2-1 (A0 REDS) - 10 gates on B master 28eb5364 then C 253f1002 (built); started 2026-12-22T03:33:38Z; out claude/ci-results-reds-hp2-1
+- last progress: 03:33Z launched (detached)
 - queue: empty
 
 ## Finished jobs
