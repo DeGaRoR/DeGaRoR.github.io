@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T18:38:11Z (UTC)
+- updated: 2026-12-22T18:39:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
-- last progress: 2026-12-22T18:38:11Z L05 exit 0
+- running: a0-cut3-2 (* A0 Assist, cut 3; ref 1bcac9b09; ALONE, one lane) - L05 of 26
+- last progress: 2026-12-22T18:39:14Z a0-hp3-1 DONE (8 red, all red on the base too); a0-hp3b-2 DONE 6/6 PASS; a0-cut3-2 started here
 
 ## Queue (in order)
-RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
-NEXT AFTER a0-hp3b-2 (landing, one lane each, here, in this order; each skipped if its helper started it first): a0-cut3-2 (6d asked after cut3-8, but 6d took another job, pl-edit-pa, from elsewhere; 6f blocked), a0-cut3-3 (6b asked), a0-cut4-2, a0-cut4-3, a0-cut4-1 (6c asked). RUNNING ON HELPERS: a0-cut3-1 on 6e since ~15:50Z. Helpers 6b/6c/6d/6f wait for the org container limit. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
+NEXT AFTER a0-hp3b-2 (landing, one lane each, here, in this order; each skipped if its helper started it first): a0-cut3-3 (6b asked), a0-cut4-2, a0-cut4-3, a0-cut4-1 (6c asked). RUNNING ON HELPERS: a0-cut3-1 on 6e since ~15:50Z. Helpers 6b/6c/6d/6f wait for the org container limit. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -38,6 +38,8 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut3-8 (* A0 Assist, cut 3 list 8; helper 6d; bc6551fe3, HEAD checked): DONE 17:07Z. PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (BC7, TARR, PACKINPUTS, ASSETS, BLDLIGHT, CITYHOST, GLLOSS, KITHOST, METKIT, BUILT, COMMITHYGIENE: each its own GATE line PASS, checked by WORKER-6) -> claude/ci-results-a0-cut3-8
 - a0-hp3-1: DONE a0-hp3-1 on 579fb232f: PASS 97 / FAIL 8 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123; red: DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE,BOOTLIFT; rows NOT word for word on the base 8dec759d6: DESIGNCHECK (1), ENGCONFIG (3), MISSIONFEAS (1), TOUR (1), ROUTE (1) -> claude/ci-results-a0-hp3-1
 - a0-hp3b-2: DONE a0-hp3b-2 on 983b725fa: PASS 6 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (browser 0, timing 0) of 6; red: none; rows NOT word for word on the base 8dec759d6: none -> claude/ci-results-a0-hp3b-2
+- a0-hp3-1 (* A0 Assist, hotfix candidate; 579fb232f; ALONE): DONE 18:3xZ. PASS 97 / FAIL 8 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123. Red: DESIGNCHECK, ENGCONFIG, CONTACT, MISSIONFEAS, UNIFY, TOUR, ROUTE, BOOTLIFT. ALL 8 ALSO FAIL on the base 8dec759d6 (HEAD checked), with the same number of rows each. Rows not word for word on the base: DESIGNCHECK 1, ENGCONFIG 3, MISSIONFEAS 1, TOUR 1, ROUTE 1 (each paired with one base-only row: the same check with other numbers or planes). CONTACT, UNIFY and BOOTLIFT are identical to the base -> claude/ci-results-a0-hp3-1
+- a0-hp3b-2 (* A0 Assist; 983b725fa, HEAD checked; ALONE): DONE 18:37Z. PASS 6 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (BUGBATCH, CABINLAMP, CREWSYM, GARAGEBUGS, HULL, TANKBAYS: each its own GATE line PASS) -> claude/ci-results-a0-hp3b-2
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
