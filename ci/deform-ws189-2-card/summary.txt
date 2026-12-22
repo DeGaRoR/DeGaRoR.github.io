@@ -1,4 +1,4 @@
-STATE: RUNNING (build done, list 1 running)
+STATE: RUNNING (list 1 running)
 SHA: b77161fadd4c5f8da8386d26c17b89b8f05dc605 (= origin/claude/ws189-wall-2)
 BUILD: tools/flight_core.js (5230.5 KB), index.html (21224.2 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0561bb5081c5 (496 named inputs), 2838 ms
 WS-189 count (grep -c 'WS-189' tools/flight_core.js): 7
@@ -23,7 +23,7 @@ TAXICLEAR NO VERDICT
 AFB0220 NO VERDICT
 SIMWORKER NO VERDICT
 TREECRASH NO VERDICT
-list1 totals: PASS 0, FAIL 0, NO VERDICT 19 (not started)
+list1 totals: PASS 0, FAIL 0, NO VERDICT 19
 
 == list2 ==
 DMGSETTLE NO VERDICT
