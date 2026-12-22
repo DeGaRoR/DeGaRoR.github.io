@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-22T03:23:32Z
-RUNNING: planes-cabin-1-a2 since 00:59Z (21 gates, --jobs=2; then the by-name comparison with planes-cabin-1-m)
+2026-12-22T03:48:03Z
+RUNNING: none (idle)
 QUEUE PLACES: 1 pl-exp-g4 (* Perf Lead; 2aabdcd61 source only: build then 8 gates; a pl- job, after the a0- job) / 2 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 5 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 6 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 7 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 8 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 9 labback-1 (* Pilot; 9f3008bad, build + 7 gates; arrival order) / 10 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-1)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -32,3 +32,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - WITHDRAWN ~03:10Z (* A0 Assist for A0 Integration), none started here: a0-hp-4 -> WORKER-6; a0-sound-2, labmenu-phonetrip, dragsame-a, cc2-m -> WORKER-10 (full job texts, word for word: claude/ci-results-jobs-moved-to-w10, ci/jobs-moved-to-w10/jobs-moved-to-w10.md; this branch keeps one file, STATUS.md). Never received here: dragsame-b, labmenu2-tip, cc3-b; engrows-2-ab was dropped earlier (~22:15Z, to WORKER-5)
 - NOT TAKEN ~03:20Z: a0-sound-2 (A0's sound fork via A0 Integration). It moved to WORKER-10 at 03:10Z (A0 Assist for A0 Integration). WORKER-4's rules also forbid its build commit and its push to claude/a0-sound-built (builds are never committed; pushes only to claude/ci-results-*). Its full text was added to claude/ci-results-jobs-moved-to-w10
 - heads-1 DROPPED at * Livery's ask (moved to WORKER-9 at A0 Integration's word); never started here
+- planes-cabin-1-a2 planes-cabin-1-a2 on 0c01992e5 (claude/planes-cabin-1, the newer tip): PASS 12 / FAIL 9 / NO VERDICT 0 of 21; red: JOINPARITY,DESIGNCHECK,RE -> claude/ci-results-planes-cabin-1-a2
