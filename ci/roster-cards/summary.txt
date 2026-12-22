@@ -1,7 +1,11 @@
-IN PROGRESS roster-cards (from * Livery). ref c2fcd20742ca18be496735bf44a4b111f350b0b6, built here with node flyDiy/tools/build.js (uncommitted).
-Parts, each in ci/roster-cards/P<n>/ (run.log, summary.txt, meta.txt):
-  P1 - helper session "[CLOUD] WORKER-9 helper: nine63-d + master-pilotreds" (reused)
-  P2 - queued (next free Livery helper, or WORKER-9 itself)
-  P3 - queued (next free Livery helper, or WORKER-9 itself)
-  P4 DERIVED (18 shards) - helper session "[CLOUD] WORKER-9 helper: roster-cards P4"
-All 113 named gates + DERIVED checked node-only on this ref (no browser, no wall-clock verdict).
+DONE roster-cards (from * Livery). ref c2fcd20742ca18be496735bf44a4b111f350b0b6 (claude/baron-roster-wip), built with node flyDiy/tools/build.js on every box (build 1fc2ae74cc57, uncommitted).
+All four parts ran on WORKER-9 helper sessions (4 cores each). Verdicts come from each gate's own GATE line (every shard's); each part's full table and every FAIL row, word for word, are in ci/roster-cards/P<n>/summary.txt, with the full logs in P<n>/run.log.
+
+Counts by gate:
+  P1 (38 gates): 31 PASS, 5 FAIL, 2 NO VERDICT.  FAIL: ALTIPORT (3 of 4 shards), DMGSCAR, DESIGNCHECK, DESIGNSIM, ENGCONFIG.  NO VERDICT (CUT at run_gates' 1800 s): DMGGEAR, APSMOOTH.
+  P2 (38 gates): 30 PASS, 8 FAIL, 0 NO VERDICT.  FAIL: LINEUP, MEDIA, LIVERYSTICKERS, JOINPARITY, OPENORDER, MICRO, MISSIONFEAS, FREIGHT.
+      (P2 note from its helper: ENGUNITS was FAIL in the battery because that helper's clone was shallow; rerun on a full clone it PASSes, and the PASS is counted. Both logs are in P2/run.log.)
+  P3 (36 gates): 27 PASS, 9 FAIL, 0 NO VERDICT.  FAIL: POD, PROCURE (2 of 3170), STOL, TAXICLEAR (3 of 4 shards), UNIFY (4 of 4 shards), WINGFLEX (1), REALBAND, TAKEOFF, PROPCLEAR (1 of 2 shards).
+  P4 DERIVED (18 shards): 15 PASS, 1 FAIL (shard 17/18: list:106 Spitfire (WIP)), 2 NO VERDICT (shards 6/18 and 8/18 CUT at 1800 s).
+  Total: 112 gates + DERIVED. By gate: 88 PASS, 22 FAIL, 2 NO VERDICT, plus DERIVED FAIL (1 shard) with 2 shards CUT. 0 SKIPPED-BROWSER (every gate checked node-only).
+Expected on this side (as the sender said): MEDIA names row 126's pictures as missing (P2), since they are baked later on a GPU.
