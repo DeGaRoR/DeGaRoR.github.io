@@ -4202,3 +4202,158 @@ total           1439.5 s
 BATTERY: FAIL — never deliver red.
 
 ##### L12 exit 1 (2026-12-22T21:36:42Z)
+
+##### L13 (2026-12-22T21:36:45Z): cd /workspace/wt-a0-cut3-3/flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
+[run_gates] 0/4 jobs done · running SNOWFLY 30 s, FREIGHT 30 s
+[run_gates] 0/4 jobs done · running SNOWFLY 60 s, FREIGHT 60 s
+[run_gates] 1/4 jobs done · running SNOWFLY 90 s, SOAR 7 s
+[run_gates] 1/4 jobs done · running SNOWFLY 120 s, SOAR 37 s
+[run_gates] 1/4 jobs done · running SNOWFLY 150 s, SOAR 67 s
+[run_gates] 1/4 jobs done · running SNOWFLY 180 s, SOAR 97 s
+[run_gates] 1/4 jobs done · running SNOWFLY 210 s, SOAR 127 s
+[run_gates] 1/4 jobs done · running SNOWFLY 240 s, SOAR 157 s
+[run_gates] 2/4 jobs done · running SOAR 187 s, PREMCOOK 29 s
+[run_gates] 2/4 jobs done · running SOAR 217 s, PREMCOOK 59 s
+[run_gates] 2/4 jobs done · running SOAR 247 s, PREMCOOK 89 s
+[run_gates] 2/4 jobs done · running SOAR 277 s, PREMCOOK 119 s
+[run_gates] 2/4 jobs done · running SOAR 307 s, PREMCOOK 149 s
+[run_gates] 2/4 jobs done · running SOAR 337 s, PREMCOOK 179 s
+[run_gates] 2/4 jobs done · running SOAR 367 s, PREMCOOK 209 s
+[run_gates] 2/4 jobs done · running SOAR 397 s, PREMCOOK 239 s
+[run_gates] 2/4 jobs done · running SOAR 427 s, PREMCOOK 269 s
+[run_gates] 3/4 jobs done · running PREMCOOK 299 s
+[run_gates] 3/4 jobs done · running PREMCOOK 329 s
+[run_gates] 3/4 jobs done · running PREMCOOK 359 s
+[run_gates] 3/4 jobs done · running PREMCOOK 389 s
+[run_gates] 3/4 jobs done · running PREMCOOK 419 s
+[run_gates] 3/4 jobs done · running PREMCOOK 449 s
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.31 MB; places default 78 cells 299.3 KB, town 107 cells 1068.0 KB (total 135825 KB)
+2. the cook is fresh
+     re-cooked in memory in 288.8 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (f76d6c91f19f5f77 / f76d6c91f19f5f77)
+  ok   default: the placements hash as cooked - 568 things, 0c758236f5f9b028 / 0c758236f5f9b028
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, e52df381892e8e1c)
+  ok   town: the record is the one cooked (53a4dad4762c267e / 53a4dad4762c267e)
+  ok   town: the placements hash as cooked - 1052 things, 2cbbf5fe89cbd716 / 2cbbf5fe89cbd716
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, e2e1f7a43790739d)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3186 ms with the cook, 3125 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 115 refused; 776 cooked, 115 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+     inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 1714 ms, 0.035 ms a tile; 0 baked)
+     the lazy raster on the same points: 49561 tiles baked in 64708 ms (1.306 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 122 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 0c758236f5f9b028 / 0c758236f5f9b028, 0 cells differ; 19.0 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== SNOWFLY ===
+ON WHEELS. The pilot's circuit from HOME (take-off roll, outcome) | the no-pilot full-power run (to 0.9 Vs, or the speed it is held at)
+  aeroplane               grass               packed snow (8)         powder (9)                  wet snow (10)
+  Piper Cub (list:1)       105 m flies         102 m flies            REJECTED                    REJECTED
+                          64 m                61 m                    STUCK 0.2/14.7 m/s          STUCK 0.3/14.7 m/s
+  Cessna 172 (list:50)     296 m flies         282 m flies            REJECTED                    REJECTED
+                          188 m               177 m                   STUCK 0.3/23.8 m/s          STUCK 3.1/23.8 m/s
+  PC-6 (drafting, wheels)   96 m flies          95 m flies            REJECTED                    REJECTED
+                          50 m                49 m                    STUCK 17.3/21.4 m/s         STUCK 15.4/21.4 m/s
+  THE LAW at a main's load, 15 m/s: the tyre (compaction + bulldozing) against a ski of its class (sliding + plough), N; the static thrust's share a main
+  Piper Cub (list:1)      powder tyre 2110 (30 cm) / ski 303 (9 cm)   wet tyre 2464 (15 cm) / ski 226 (2 cm)   thrust 607
+  Cessna 172 (list:50)    powder tyre 2129 (30 cm) / ski 657 (10 cm)   wet tyre 2486 (15 cm) / ski 500 (3 cm)   thrust 1099
+  PC-6 (drafting, wheels) powder tyre 3309 (30 cm) / ski 1087 (14 cm)   wet tyre 3864 (15 cm) / ski 812 (4 cm)   thrust 4382
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (242 s)
+GATE SNOWFLY: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== SOAR ===
+the motorglider: mass 273 kg, Vs 15.1, Vbg 20.2 m/s, L/D 17.2, sinkBg 1.18 m/s, sinkMin 1.03
+S1. still air
+  ok   the sim stays finite
+  ok   flown sink 1.36 m/s at 20.6 m/s vs the sheet's 1.18 (within 25 %)
+S2. the ridge
+  the face at (8700, -5900) slope 0.247, ground 91 m, the crest 400 m east at 290 m
+  the band at 80 m over the face: (8700, -6050) ground 86 m, 3.98 m/s in the 8 m/s ridge day; the beat flies it at 206 m (2.93 m/s there against 1.18 of sink)
+  ok   both runs stay finite
+  ok   on the ridge the energy height goes 233 -> 259 m over 230 s (26 m, mean vs 0.06, mean updraft 1.51)
+  ok   with the terrain term off it goes 188 -> 67 m (-121 m, mean vs -0.47) and is down at 65 m, the surface under it 119 m (water), on the face's own 86
+  ok   and it is still flying the face (231 m, the ground under it 86)
+S3. the thermal
+  the column at (-5868, -5942) tops at 2071 m, peaks 4.75 m/s; 5.72 m/s where the glider is put in, against 1.03 of sink at Vms
+  circling at 41° and 15.4 m/s: a 27 m radius inside a 128 m core
+  ok   both runs stay finite
+  ok   it stays on the column: never more than 150 m off its axis (the core is 128)
+  ok   in the thermal it climbs 0.53 m/s (the air under it averaging 2.81)
+  ok   with the thermals off the same circle sinks -2.36 m/s - a banked turn's own polar
+  ok   the column is worth 2.89 m/s of climb
+  ok   and it GAINS 66 m in 200 s (899 -> 965) where the same circle without the columns loses 477
+  ok   the netto vario reads the AIR to -0.58 m/s of the field itself on the mean of 169 samples (the instantaneous spread 2.03: a turn's load factor is not on a wings-level polar)
+GATE SOAR: PASS
+
+──────── summary ────────
+PREMCOOK  FAIL   449.9 s
+SNOWFLY   PASS   241.7 s
+FREIGHT   PASS    83.3 s
+SOAR      PASS   456.7 s
+total           1231.6 s
+wall             691.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+##### L13 exit 1 (2026-12-22T21:48:16Z)

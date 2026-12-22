@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L12 of L25 started 2026-12-22T21:12:43Z
-counts: PASS 89 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 20 of 123
+RUNNING a0-cut3-3: L13 of L25 started 2026-12-22T21:36:45Z
+counts: PASS 92 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 16 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -104,10 +104,10 @@ counts: PASS 89 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   CTXRESTORE       | PASS   [L12.log]
   COMPSTEPS        | PASS   [L12.log]
   DMGWALL          | FAIL (2 FAIL rows)   [L12.log]
-  FREIGHT          | (not run yet, line 13)
-  SOAR             | (not run yet, line 13)
-  SNOWFLY          | (not run yet, line 13)
-  PREMCOOK         | (not run yet, line 13)
+  FREIGHT          | PASS   [L13.log]
+  SOAR             | PASS   [L13.log]
+  SNOWFLY          | PASS   [L13.log]
+  PREMCOOK         | FAIL (1 FAIL rows)   [L13.log]
   INSTANTREL       | (not run yet, line 14)
   GEN              | (not run yet, line 14)
   FLOATSCLASSIC-WATER | (not run yet, line 14)
@@ -139,3 +139,6 @@ counts: PASS 89 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
    GATE DMGWALL: FAIL
       FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+--- PREMCOOK: FAIL
+   GATE PREMCOOK: FAIL
+      FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
