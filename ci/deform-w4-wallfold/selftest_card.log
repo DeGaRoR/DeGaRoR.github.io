@@ -1,0 +1,43 @@
+fatal: invalid object name 'c7f5dea1'.
+node:child_process:991
+    throw err;
+    ^
+
+Error: Command failed: git show c7f5dea1:flyDiy/src/viewer/skin_break.js
+fatal: invalid object name 'c7f5dea1'.
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execSync (node:child_process:988:15)
+    at Object.<anonymous> (/tmp/claude-0/s/234689479037/scratchpad/j6/flyDiy/tools/_dmg_wall_check.js:47:53)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(39) [Uint8Array] [
+      102, 97, 116,  97, 108,  58,  32, 105, 110,
+      118, 97, 108, 105, 100,  32, 111,  98, 106,
+      101, 99, 116,  32, 110,  97, 109, 101,  32,
+       39, 99,  55, 102,  53, 100, 101,  97,  49,
+       39, 46,  10
+    ]
+  ],
+  pid: 4001,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(39) [Uint8Array] [
+    102, 97, 116,  97, 108,  58,  32, 105, 110,
+    118, 97, 108, 105, 100,  32, 111,  98, 106,
+    101, 99, 116,  32, 110,  97, 109, 101,  32,
+     39, 99,  55, 102,  53, 100, 101,  97,  49,
+     39, 46,  10
+  ]
+}
+
+Node.js v22.24.0
