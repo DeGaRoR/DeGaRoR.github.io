@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T21:47:57Z
+2026-12-22T21:49:13Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 21:34Z: 
@@ -149,3 +149,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - settle3 master_A DONE (helper 20, 8dec759d6): PASS 11 / FAIL 9 (incl. TREECRASH 2 shards) of 20; helper 20 now on master_STOL. deform-w4-settle3 DONE (WORKER-4's combined summary): card 7c2b vs master 29 PASS / 11 FAIL each of 40, the same verdict on all 40, red on the card only: none; rows differ in DMGSETTLE (master's 2 extra covering rows gone on the card), DMGWALL metal nosein numbers, DMGLOOK timing
 - r60-cook-3 (* World ~21:50Z: re-cook r60 on cut 4, world/r60-cut4 8c8c722d7 = a0-cut4 65ce3a232 + smooth 9; commit media + *_packs.json + map_pack.js as a bundle + patch; 8 gates --jobs=1 alone; cut 4 for any red) -> helper 25 unarchived, job 2
 - stick card_A DONE (helper 4, 3275ea774): PASS 10 / FAIL 9 (STOL SLOPE TREECRASH DMGWALL DMGDAMP DMGTYRE DMGFABRIC DMGSCAR OBSTACLE) / NO VERDICT 1 (DMGGEAR: cut at 1800 s in the run AND in its rerun alone, again_DMGGEAR.log 'DMGGEAR FAIL 1800.0 s' with no GATE line; on master and 7c2b it finished in 1149-1397 s). Helper 4 archived. The stick table waits only for master_STOL (helper 20)
+- master_STOL DONE (helper 20): STOL PASS on master. deform-w4-stick step 2 DONE (WORKER-4's table): card 3275ea774 PASS 24 / FAIL 14 / NV 1 vs master PASS 27 / FAIL 12 (of 39); red on the card only: STOL (5 cards fly differently from master 1a223f427's bits, floats/twinFloats 4 s DIFFERS), DMGFABRIC (9 'the base's bits' rows), DMGPAGEW (the open tear sample); DMGGEAR NV on the card (cut at 1800 s twice). Helper 20 idle
