@@ -4,7 +4,7 @@ ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 build: node flyDiy/tools/build.js (built files not committed)
 utc start: 2026-12-22T09:49:05Z (attempt 2; attempt 1 (08:49Z) was killed ~09:33Z when the idle cloud container was reclaimed, 1/54 jobs in (DMGGEAR done): attempt1-cut.log)
-utc end: main run 2026-12-22T12:44:01Z (EXIT CODE 1); reruns from 12:44:44Z, see rerun.log
+utc end: 2026-12-22T15:56:23Z (main run ended 12:44:01Z, EXIT CODE 1; reruns alone 12:44:41Z-15:56:23Z, see rerun.log)
 nproc: 4
 node: v22.24.0
 command (repo root of a worktree at HEAD): node flyDiy/tools/build.js, then
@@ -13,3 +13,4 @@ withheld before the run: PRECISE - SKIPPED-BROWSER (it boots the real garage thr
 browser watchdog: any gate process under this run that starts Chrome is stopped and marked SKIPPED-BROWSER (log: watchdog lines in summary)
 timing: no gate in the list is a timing gate; a FAIL row that is only a wall-clock limit is noted in summary.txt (verdict kept)
 note: runs alongside nine64-c (2 jobs) on the same 4-CPU container
+reruns: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --jobs=1 --no-build --only=<ID>  for INSTANT, INSTANTREL (twice: the first stopped), DMGGEAR, CLOUD; run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000 (uncommitted, removed after)

@@ -107,6 +107,8 @@ the browser watchdog stopped nothing in this run.
 FAILs are the gates' own: ARCHETYPES (shards 2/4 and 3/4: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits), ENGCONFIG (quad never wings-level; the three cards DIFFER from the saved files), JOINPARITY (metal Cessna and twin floatplane node mass vs the page capture of 2026-12-08).
 reruns: INSTANT, INSTANTREL, DMGGEAR and CLOUD go again ALONE (--jobs=1, with a 10800 s timeout), in that order, after the main run; their log is ci/openfus-touch-m/rerun.log and their verdicts are appended below as each ends.
 rerun notes: INSTANT's rerun took 2162 s (over the 1800 s default; its 4 DIFFER rows are on the cub: halfW, roofY, noseDroop, dashBack). INSTANTREL's first rerun was stopped at 13:31Z for the landing card openfus-touch-c2 (no verdict from it); its second rerun ran with --jobs=1, so run_gates ran it unsharded as one process (2425 s), and that process printed GATE INSTANTREL: PASS.
+DMGGEAR's rerun took 3595 s (twice its row's 1800 s wall) and printed GATE DMGGEAR: FAIL; CLOUD's rerun took 1817 s (just over the 1800 s default that cut it in the main run) and printed GATE CLOUD: PASS.
+FINAL (master 8dec759d6, the gates' own verdicts after the reruns): 44 PASS, 5 FAIL (ARCHETYPES, ENGCONFIG, JOINPARITY, INSTANT, DMGGEAR), 0 NO VERDICT, 1 SKIPPED-BROWSER (PRECISE) of 50.
 
 rerun verdicts (alone, --jobs=1, 10800 s timeout), from each gate's own GATE line:
 INSTANT  FAIL  [GATE INSTANT: FAIL (4 row(s) differ) ]  END INSTANT exit 1 2026-12-22T13:20:43Z
@@ -126,4 +128,4 @@ DMGGEAR  FAIL  [GATE DMGGEAR: FAIL ]  END DMGGEAR exit 1 2026-12-22T15:26:06Z
         FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
         FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
         FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:inte
-CLOUD  RUNNING
+CLOUD  PASS  [GATE CLOUD: PASS ]  END CLOUD exit 0 2026-12-22T15:56:23Z

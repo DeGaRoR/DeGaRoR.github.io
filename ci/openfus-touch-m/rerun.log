@@ -251,3 +251,15 @@ BATTERY: FAIL — never deliver red.
 ##### END DMGGEAR exit 1 2026-12-22T15:26:06Z
 ##### RERUN CLOUD alone, --jobs=1, timeout 10800 s (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000), start 2026-12-22T15:26:06Z
 ##### cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --jobs=1 --no-build --only=CLOUD
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+
+──────── summary ────────
+CLOUD     PASS  1816.8 s
+total           1816.8 s
+
+BATTERY: PASS
+##### END CLOUD exit 0 2026-12-22T15:56:23Z
+RERUN ALL DONE 2026-12-22T15:56:23Z
