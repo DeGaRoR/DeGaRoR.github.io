@@ -1,4 +1,4 @@
-a0-hp3-4: line 4/26 in 10:03:35
+a0-hp3-4: line 5/26 in 10:04:08
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -20,20 +20,20 @@ L04 STOREDRAW        PASS
 L04 PATCHBOUNDS      PASS
 L04 PROPS            PASS
 L04 SURF             PASS
-L05 SEATS            not run yet
-L05 FADES            not run yet
-L05 ASSETBUDGET      not run yet
-L05 DAY              not run yet
-L05 REALREFS         not run yet
-L05 STORAGE          not run yet
-L05 ELEC             not run yet
-L05 STORY            not run yet
-L05 PLANETHUMB       not run yet
-L05 WEARTAB          not run yet
-L05 SKINMAT          not run yet
-L05 TIPROW           not run yet
-L05 PIERS            not run yet
-L05 STRIPGROUND      not run yet
+L05 SEATS            PASS
+L05 FADES            PASS
+L05 ASSETBUDGET      PASS
+L05 DAY              PASS
+L05 REALREFS         PASS
+L05 STORAGE          PASS
+L05 ELEC             PASS
+L05 STORY            PASS
+L05 PLANETHUMB       PASS
+L05 WEARTAB          PASS
+L05 SKINMAT          PASS
+L05 TIPROW           PASS
+L05 PIERS            PASS
+L05 STRIPGROUND      PASS
 L06 RWYLIGHTS        not run yet
 L06 FIT              not run yet
 L06 WATER            not run yet
@@ -134,5 +134,6 @@ L26 EXPERIENCE       not run yet
 L26 CERTPACE         not run yet
 
 == L04.log: ===== LINE 4/26 2026-12-22T10:03:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHB -> ===== EXIT 0 2026-12-22T10:03:35Z
+== L05.log: ===== LINE 5/26 2026-12-22T10:03:38Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND -> ===== EXIT 0 2026-12-22T10:04:08Z
 
-counts so far: PASS 14 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 28 / FAIL 0 / NO VERDICT 0
