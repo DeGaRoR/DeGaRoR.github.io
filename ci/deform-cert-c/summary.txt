@@ -93,10 +93,15 @@ DMGHEAL: PASS   [GATE DMGHEAL: PASS]
 SIMDIVERGE: PASS   [GATE SIMDIVERGE: PASS]
 SIMWORKER-FLOAT: PASS   [GATE SIMWORKER-FLOAT: PASS]
 
-# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL,SIMWORKER-EDGES,PILOTMATRIX,DMGDETERMINISM   (exit=running)
-DMGWALL: RUNNING
-SIMWORKER-EDGES: RUNNING
-PILOTMATRIX: RUNNING
-DMGDETERMINISM: RUNNING
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL,SIMWORKER-EDGES,PILOTMATRIX,DMGDETERMINISM   (exit=1)
+DMGWALL: FAIL   [GATE DMGWALL: FAIL]
+      FAIL  metal nosein: the wall out past 1 mm 12.338 % <= 2 % (the base 0.43 %)
+      FAIL  metal nosein: past 1 cm 2681 of 850731 (<= 0.1 %)
+SIMWORKER-EDGES: FAIL   [GATE SIMWORKER-EDGES: FAIL (2)]
+      FAIL inline errors: event restart: the flight ended before it (capsized) at step 3628, phase STOPPED, CG 205.0,29.1,758.5, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":148,"nzPeak":6.543335559933703}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":7.479048996058696}
+      FAIL simw errors: event restart: the flight ended before it (capsized) at step 3629, phase STOPPED, CG 205.0,29.1,758.5, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":148}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":7.479048996058696}
+PILOTMATRIX: FAIL   [GATE PILOTMATRIX: FAIL (6 regressed)]
+DMGDETERMINISM: FAIL   [GATE DMGDETERMINISM: FAIL]
+      FAIL  the census: 622 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)  (node parts only; part 4, the page, not run: browser refused on this worker)
 
-TOTALS (rows): PASS 39  FAIL 11  NO VERDICT 0  RUNNING/NOT YET 4
+TOTALS (rows): PASS 39  FAIL 15  NO VERDICT 0

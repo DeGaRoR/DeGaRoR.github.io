@@ -2,7 +2,7 @@ job: deform-cert-c (WORKER-10 helper, node only)
 SHA: c5fa383edab815a5281e52799a6761ff5f0c74e8
 build id (version.json): {"build":"8dcbb773b5de","date":"2026-12-22T03:31:24.959Z"}
 UTC start: 2026-12-22T03:22:59Z
-UTC end: (running)
+UTC end: 2026-12-22T07:31:05Z
 nproc: 4
 node: v22.24.0
 cwd for commands: <worktree>/flyDiy (worktree detached at the SHA)
@@ -37,3 +37,5 @@ progress:
   9 START 2026-12-22T05:15:34Z
   9 END rc=1 2026-12-22T06:06:19Z
   10 START 2026-12-22T06:06:19Z
+  10 END rc=1 2026-12-22T07:30:57Z
+  DONE

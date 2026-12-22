@@ -2870,3 +2870,285 @@ total           2328.2 s
 BATTERY: FAIL — never deliver red.
 ### exit=1
 ### CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL,SIMWORKER-EDGES,PILOTMATRIX,DMGDETERMINISM
+=== DMGWALL ===
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 101.5 [82.4-112.6], pieces 5.5 [5-6]; past 1 mm median 0.000 %, p90 3.326 %, worst 3.956 %; member 0: base 40.72 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 3.326 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 41 [40.4-44], pieces 3 [3-4]; past 1 mm median 0.052 %, p90 0.054 %, worst 0.055 %; member 0: base 18.31 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.052 % <= 2 % (p90 0.054 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 24 broken, 4 pieces; leak base 0.01 % (worst 0.0029 m) -> 0.001 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 409291 -> 0; torn w/o damage base 49 -> 27, w/o strain 365 -> 297; bind 372 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.001 % <= 2 % (the base 0.01 %)
+  ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674998
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  NOTE  cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: fabric (worst per class {"rigid":"1.375 (0.099 m / 0.072 m, group c9aa2ab, never torn)","fabric":"1.603 (0.025 m / 0.016 m, group c39c46a)","wall":"1.024 (0.014 m / 0.014 m, group scloth liner)","tube":"1.149 (0.749 m / 0.652 m, group stube struct, never torn)","keep":"1.059 (0.013 m / 0.012 m, group sdashFace panel)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2963889 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 50 broken, 6 pieces; leak base 20.38 % (worst 16.2753 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1479856 -> 0; torn w/o damage base 12 -> 20, w/o strain 4369 -> 1930; bind 319 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 20.38 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"7.002 (0.104 m / 0.015 m, group c9aa2ab, never torn)","held":"1.583 (0.043 m / 0.027 m, group sbody skin)","fabric":"1.888 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.157 (0.074 m / 0.064 m, group stube struct, never torn)","wall":"1.012 (0.011 m / 0.011 m, group scloth liner)","keep":"1.55 (0.019 m / 0.012 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2252756 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 140.5 [133.1-150.2], pieces 8 [7-9.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 9.65 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 81.5 [66.8-97.69999999999999], pieces 4.5 [4-6.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 0.10 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 39892 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 366 ms, over 8 0/47017
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.042 (0.017 m / 0.016 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.013 (0.085 m / 0.084 m, group sfireSeal bead)","tube":"1.073 (0.04 m / 0.037 m, group swoodFrame struct, never torn)","keep":"1.006 (0.02 m / 0.02 m, group sdashFace panel)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.195, 1878580 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 147 broken, 9 pieces; leak base 0.65 % (worst 27.5904 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 722204 -> 0; torn w/o damage base 15 -> 2, w/o strain 2535 -> 576; bind 487 ms, over 8 0/47017
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.65 %)
+  ok    jodel nosein: past 1 cm 0 of 6413 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 6413
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"2.909 (0.033 m / 0.011 m, group c3b3d3eY, never torn)","held":"1.587 (0.034 m / 0.022 m, group c8b95a2, never torn)","sheet":"1.699 (0.035 m / 0.021 m, group c8b95a2, never torn)","wall":"1.044 (0.018 m / 0.017 m, group splywood liner)","tube":"1.347 (0.016 m / 0.012 m, group swoodFrame struct, never torn)","keep":"1.205 (0.084 m / 0.07 m, group sdash pad)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 1324480 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 98.5 [83.7-114], pieces 8 [6.4-9.6]; past 1 mm median 0.000 %, p90 0.479 %, worst 0.487 %; member 0: base 12.68 %, worst leak 0 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.479 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.294 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 57 [35.4-77.39999999999999], pieces 6 [4.7-7.3]; past 1 mm median 0.652 %, p90 5.487 %, worst 6.193 %; member 0: base 0.33 %, worst leak 0 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.652 % <= 2 % (p90 5.487 %)
+  ok    metal trunk-2.5: past 1 cm, the median 0.034 % <= 0.1 % (p90 0.135 %)
+  ok    metal trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.294 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0028 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 116925 -> 0; torn w/o damage base 2 -> 0, w/o strain 10 -> 0; bind 837 ms, over 8 853/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2009502 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2009502
+  ok    metal noseover: no compact part triangle past 1 % (5278500 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.024 (0.01 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.016 (0.014 m / 0.014 m, group c39c46a, never torn)","wall":"1.005 (0.017 m / 0.017 m, group stoele liner)","keep":"1.013 (0.014 m / 0.014 m, group sdash pad)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 853 <= 2 %
+  nosein: 73 broken, 5 pieces; leak base 0.43 % (worst 0.0841 m) -> 12.338 % (worst 0.0453 m, past 5 cm 0); rigid past 1 % base 1225644 -> 0; torn w/o damage base 0 -> 0, w/o strain 4749 -> 1507; bind 695 ms, over 8 853/65902
+  FAIL  metal nosein: the wall out past 1 mm 12.338 % <= 2 % (the base 0.43 %)
+  FAIL  metal nosein: past 1 cm 2681 of 850731 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 850731
+  ok    metal nosein: no compact part triangle past 1 % (4088250 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"27.008 (0.277 m / 0.01 m, group c9aa2ab, never torn)","sheet":"2.52 (0.026 m / 0.01 m, group saluminium struct, never torn)","held":"1.933 (0.024 m / 0.012 m, group sceilingLoop rail, never torn)","wall":"1.793 (0.023 m / 0.013 m, group sjoint bead)","keep":"1.571 (0.017 m / 0.011 m, group scabWall wall)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 853 <= 2 %
+
+floats
+  nosein-water: 52 broken, 4 pieces; leak base 3.74 % (worst 0.2119 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 623733 -> 0; torn w/o damage base 0 -> 0, w/o strain 3179 -> 1232; bind 947 ms, over 8 952/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 3.74 %)
+  ok    floats nosein-water: past 1 cm 0 of 945796 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 945796
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"7.133 (0.074 m / 0.01 m, group cb9c2cc, never torn)","sheet":"2.972 (0.031 m / 0.01 m, group saluminium struct, never torn)","held":"1.683 (0.038 m / 0.022 m, group saluminium struct, never torn)","wall":"1.023 (0.026 m / 0.026 m, group stoele liner)","keep":"1.449 (0.017 m / 0.012 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 952 <= 2 %
+
+twinFloats
+  nosein-water: 55 broken, 4 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 6514660 -> 0; torn w/o damage base 0 -> 0, w/o strain 1072 -> 676; bind 193 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7731360 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"4.186 (0.05 m / 0.012 m, group c9aa2ab, never torn)","fabric":"1.498 (0.035 m / 0.023 m, group c3f8fc0)","tube":"1.203 (0.013 m / 0.011 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 609118 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 2 failed, 654 s
+GATE DMGWALL: FAIL
+(exit code 1)
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 5b5f32792332d113)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan 137ad85506710348fad924b8, ignition 137ad85506710348fad924b8
+  ok    jodel: the certificate under turbofan ae6e63eecdee06c5fbe98479, ignition ae6e63eecdee06c5fbe98479
+  ok    metal: the certificate under turbofan a4caab5f238608c9dc411553, ignition a4caab5f238608c9dc411553
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 1c8e1d76062898fd under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6221.4 J, one hash 01d33e7590232b59 under 3 tier sets
+  ok    cub/trunk0/on: 101 broken, 21568.8 J, one hash a090704e8f095994 under 6 tier sets
+  ok    cub/trunk25/on: 55 broken, 13886.2 J, one hash 19808c51e9198150 under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash 554e121f290d475f under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash d4717d9c2c61304c under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 4670e4e99b6ff0d0 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 722.1 J, one hash 5125ac05c2cfdff8 under 3 tier sets
+  ok    jodel/trunk0/on: 144 broken, 17217.1 J, one hash fa4989042ed5e577 under 6 tier sets
+  ok    jodel/trunk25/on: 64 broken, 3788.5 J, one hash 3d7351f7b58b9e09 under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 149605e527f9cb9e under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash 56071fb0a0b343c3 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 37b99bfb998a61a4 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3506.1 J, one hash d5bfd1bd22b3b855 under 3 tier sets
+  ok    metal/trunk0/on: 112 broken, 43727 J, one hash f581f88bd4d72094 under 6 tier sets
+  ok    metal/trunk25/on: 40 broken, 20185.7 J, one hash 6847af4628e5f1bb under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 0939448325a43292 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash 5d465b2bc77bc15f under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  FAIL  the census: 622 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+  ok    the parity script in node: the Jodel's centreline fa4989042ed5e577 = the library's fa4989042ed5e577
+  REPORT  no Chromium here (playwright or its browser missing): the page was NOT compared
+  25/26 checks, 1260 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 11227 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  wall: inline 558 s, simw 551 s; rss 6103 / 8288 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1828 steps; simw 1800 / 1829
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 1078 steps, 1078 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->ROLL scenery@3400 sceneryLeft@3400
+  main-thread solver steps in the flights: inline 3628, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 2 flights asked (0 inline), legs 1, premises edits 1, world version sent 2049 seen 2049, wvBad 0, strays 0, the world made in the shed in 11352 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-78.57,601.11],"v":0.14,"axis":[-0.98,-0.14,0.13],"hit":[],"near":[[0.85,"prop -87.55,602.92","VR","cell 0.5 top 1.65"],[1.66,"prop -82.22,607.64","WR","cell 0.5 top 1.49"],[1.75,"prop -78.94,609.69","WB","cell 0.5 top 1.27"]]}
+  inline at the edit, after:  {"step":1500,"cg":[-78.57,601.11],"v":0.14,"axis":[-0.98,-0.14,0.13],"hit":[],"near":[[0,"prop -78.22,607.64","WF","cell 0.5 top 1.49"],[0.85,"prop -87.55,602.92","VR","cell 0.5 top 1.65"],[1.75,"prop -78.94,609.69","WB","cell 0.5 top 1.27"]]}
+  simw at the edit, before: {"step":1500,"cg":[-78.57,601.11],"v":0.14,"axis":[-0.98,-0.14,0.13],"hit":[],"near":[[0.85,"prop -87.55,602.92","VR","cell 0.5 top 1.65"],[1.66,"prop -82.22,607.64","WR","cell 0.5 top 1.49"],[1.75,"prop -78.94,609.69","WB","cell 0.5 top 1.27"]]}
+  simw at the edit, after:  {"step":1500,"cg":[-78.57,601.11],"v":0.14,"axis":[-0.98,-0.14,0.13],"hit":[],"near":[[0,"prop -78.22,607.64","WF","cell 0.5 top 1.49"],[0.85,"prop -87.55,602.92","VR","cell 0.5 top 1.65"],[1.75,"prop -78.94,609.69","WB","cell 0.5 top 1.27"]]}
+  wall: inline 743 s, simw 648 s; rss 6262 / 8310 MB
+  FAIL inline errors: event restart: the flight ended before it (capsized) at step 3628, phase STOPPED, CG 205.0,29.1,758.5, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":148,"nzPeak":6.543335559933703}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":7.479048996058696}
+  FAIL simw errors: event restart: the flight ended before it (capsized) at step 3629, phase STOPPED, CG 205.0,29.1,758.5, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":148}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":7.479048996058696}
+GATE SIMWORKER-EDGES: FAIL (2)
+(exit code 1)
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1797923994270.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.89 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 26.4
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s   0.89 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *26.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->26.4
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+
+18 cells: 10 good, 4 warn, 4 bad
+wall 663 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 26.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+
+──────── summary ────────
+DMGWALL   FAIL   654.2 s
+DMGDETERMINISM FAIL  1260.3 s
+SIMWORKER-EDGES FAIL  2500.4 s
+PILOTMATRIX FAIL   663.3 s
+total           5078.2 s
+
+BATTERY: FAIL — never deliver red.
+### exit=1
