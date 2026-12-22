@@ -1,0 +1,55 @@
+WORKER-5 verification (2026-12-22T23:17:22Z), read from run.log with gatever.js (every shard) and a FAIL-row comparison:
+- the gate verdicts match summary.txt for 49 of 51 gates; all 44 distinct FAIL rows in run.log are in summary.txt (none missing).
+- DERIVED and OPENORDER: each has a FAIL in at least one shard (so the gate is red), AND shards with no GATE line - DERIVED 6/18 and 8/18 ('[spawn error] ETIMEDOUT after 1800000 ms'), OPENORDER 0/4 ('(exit code null)', 905.8 s). WORKER-5's reading: FAIL, INCOMPLETE - the FAIL rows of those three shards are unknown. Rerun of DERIVED and OPENORDER alone on 123b8cd79 queued at WORKER-5 (after its running battery); it will land on top of this branch.
+Verdicts by WORKER-5's reader:
+PLANELISTS	PASS
+NEWPLANE	PASS
+ALTIPORT	FAIL (2) (shard 0/4); FAIL (2) (shard 1/4); FAIL (4) (shard 2/4)
+BOATLAB	PASS
+CANDIDATES	PASS
+CONTRACTS	PASS
+CREWSEATS	PASS
+DERELICT	PASS
+DERIVED	NO VERDICT (shard 6/18: no GATE line, 1800.0 s; shard 8/18: no GATE line, 1800.0 s; and FAIL in shard 0/18)
+DMGPOD	PASS
+ECON	PASS
+ENGINEDIALS	PASS
+ENGUNITS	PASS
+ENGCONFIG	FAIL
+FINALCLEAR	PASS
+FLOATSCLASSIC	PASS
+FREIGHT	FAIL (2 of 2570)
+INSTANT	FAIL (4 row(s) differ)
+INSTANTREL	PASS (3 shards)
+JOIN	PASS
+LEAVES	PASS
+LIVERYFRAME	PASS
+MISSIONFEAS	FAIL (2)
+OPENORDER	NO VERDICT (shard 0/4: no GATE line, 905.8 s; and FAIL in shard 1/4,2/4,3/4)
+PRICE	PASS
+PROCURE	PASS
+STICKERFIT	PASS
+STORY	PASS
+TAILSKIN	PASS
+TECH	PASS
+TIPROW	PASS
+LIVERYSTICKERS	PASS
+LIVERYSET	PASS
+CLIP	PASS
+FIN	PASS
+GEOPARITY	PASS
+STOL	PASS
+DESIGNCHECK	FAIL
+LOAD	PASS
+FLEX	PASS (3 shards)
+BENCH	FAIL
+CARDS	PASS
+NAMES	PASS
+MUDCOAT	PASS
+MISSIONS	PASS
+PILOTCANFLY	PASS
+TAXICLEAR	FAIL (9) (shard 0/4); FAIL (1) (shard 1/4); FAIL (1) (shard 2/4)
+ARCHETYPES	FAIL (2) (shard 1/4); FAIL (3) (shard 2/4); FAIL (1) (shard 3/4)
+TAILWHEEL	FAIL (1)
+WS156	PASS
+COOL	PASS
