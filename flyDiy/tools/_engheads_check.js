@@ -29,11 +29,16 @@
 //     fail), the parallel-valve plate hung at the drawing's +0.185 bore above the axis (A must fail).
 //
 //   node tools/_engheads_check.js [--selftest] [--no-page]   -> "GATE ENGHEADS: PASS|FAIL"
+//   node tools/_engheads_check.js --page-only                -> "GATE ENGHEADS-PAGE: PASS|FAIL" (8 alone)
+// heads-3 (A0, 23 Dec): the two page boots of 8 took the gate past 900 s on a 4-core cloud box, so run_gates runs it as
+// two gates: ENGHEADS = 1-7, A and the selftest (--selftest --no-page, quick), ENGHEADS-PAGE = 8 alone (--page-only,
+// both boots, its own time limit). Every check is kept; each half has its own GATE line.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = __dirname, ROOT = path.join(T, '..');
 const SELF = process.argv.includes('--selftest');
 const NOPAGE = process.argv.includes('--no-page');
+const PAGEONLY = process.argv.includes('--page-only');   // heads-3: 8 alone (GATE ENGHEADS-PAGE)
 let bad = 0;
 const check = (ok, label, why) => { console.log((ok ? '  PASS ' : '  FAIL ') + label + (ok || !why ? '' : '  (' + why + ')')); if (!ok) bad++; return ok; };
 const IN = 0.0254, mm = v => (v * 1000).toFixed(1);
@@ -111,7 +116,7 @@ function meshChecks(tag, over) {
       (hd ? hd.tr : 0) + ' tris for ' + cyl + ' cylinders');
   }
 }
-meshChecks('');
+if (!PAGEONLY) meshChecks('');
 
 // ---- FINISH ----------------------------------------------------------------------------------------------------------
 const SH = require('./_scene_headless.js');
@@ -154,10 +159,10 @@ function finishChecks(tag) {
     tag + '7 the heads set: the barrels and the covers keep the cylinders\'',
     'engJug ' + (c.engJug ? [...c.engJug].join(',') : 'none') + ', engCover ' + (c.engCover ? [...c.engCover].join(',') : 'none'));
 }
-finishChecks('');
+if (!PAGEONLY) finishChecks('');
 
 // ---- SELFTEST --------------------------------------------------------------------------------------------------------
-if (SELF) {
+if (SELF && !PAGEONLY) {
   const n0 = bad;
   // the heads' row under the crankcase: with the cylinders set and the heads absent, the heads no longer follow them
   const A = C.ctx.AEROSKIN, keep = A.AERO_SEC.engHead.parent;
@@ -215,6 +220,6 @@ if (SELF) {
       if (!wip) break;
     }
   }
-  console.log('GATE ENGHEADS: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
+  console.log('GATE ' + (PAGEONLY ? 'ENGHEADS-PAGE' : 'ENGHEADS') + ': ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
 })();
