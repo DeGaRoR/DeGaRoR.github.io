@@ -11,10 +11,12 @@ LINE 01 exit 0, 36 s | 2 builds, 2 bench_eval copies (flags added: --use-angle=s
 LINE 02/6 start 09:23:48: run 1 of build A, alone on the box
 LINE 02: from /workspace/wt-fc-A, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_A.js --url "http://localhost:8732/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
 LINE 02 exit 143, 2720 s | 0 bytes of JSON | 
+LINE 03/6 start 10:09:12: run 1 of build B, alone on the box
+LINE 03: from /workspace/wt-fc-B, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_B.js --url "http://localhost:8733/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
 
 # per run (the JSON whole in <run>.json; stderr in <run>.err)
   run1_A (build A): NO RESULT: empty output | stderr tail: 
-  run1_B (build B): NOT RUN YET
+  run1_B (build B): NO RESULT: empty output | stderr tail: 
   run2_A (build A): NOT RUN YET
   run2_B (build B): NOT RUN YET
 
