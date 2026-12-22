@@ -1,0 +1,575 @@
+[run_gates] 1/13 jobs done · running HULL 30 s, GEARFALL 3 s
+[run_gates] 3/13 jobs done · running GEARFALL 33 s, DRAGROWS 12 s
+=== PHONELAND ===
+PASS the installed app asks for landscape (manifest orientation "landscape")
+PASS the phone held in portrait: the hint is on screen ("↻ Turn your phone sideways: Wingsmith is made for landscape")
+PASS the hint lets every tap through (pointer-events none) but its own x (auto, 32 px)
+PASS the phone turned to landscape: the hint goes
+PASS turned back to portrait: the hint comes back
+PASS its x hides it and keeps it away for the session
+PASS after the x, a turn back to portrait does not bring it back
+PASS a later page of the same session keeps it away
+PASS the phone already in landscape: no hint
+PASS the desktop profile: no hint, no lock, no listener
+PASS ?phland=0: none of it (the old phone page)
+PASS a tap in a plain browser tab never locks (no fullscreen asked for)
+PASS installed (standalone): the first tap locks landscape (ok)
+PASS once locked, later taps do not lock again
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+=== GEARFALL ===
+1. the flight's case: the brace kinks on a tail-high, sliding touch, the leg goes
+  ok    the brace kinks and its leg lets go: lean 0.1 deg, CG down 0.51 m, low tip -0.02 m, 0.1 m/s left, 10 broken, first AXLER-S1BR kink, groups [gearR:gear, gearL:gear], "the landing gear broke"
+  ok    it comes down: the wing tip on the ground (19.8 deg at most, tip under 15 cm), the CG over 30 cm lower, the aeroplane stopped (under 3 m/s)
+  ok    the crash says what happened: a gear member broke / the landing gear broke
+2. a firm touch at the same speed and attitude
+  ok    nothing breaks: lean 0.9 deg, CG down -0.02 m, low tip 1.48 m, 7.5 m/s left, 0 broken, first null, groups [], "null"
+3. each member alone, rolling at 15 m/s
+  ok    AXLEL-S0BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S1BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S1BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0TL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0TL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0BR (a wire): it snaps, the leg stands, no crash: lean 0.1 deg, CG down -0.03 m, low tip 1.68 m, 10.6 m/s left, 1 broken, first AXLEL-S0BR tension, groups [], "a bracing wire snapped"
+  ok    AXLER-S0BL (a wire): it snaps, the leg stands, no crash: lean 0.0 deg, CG down -0.03 m, low tip 1.69 m, 10.6 m/s left, 1 broken, first AXLER-S0BL tension, groups [], "a bracing wire snapped"
+  ok    AXLEL-AXLER (the axle bar): a leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-AXLER tension, groups [gearR:gear], "the landing gear broke"
+  ok    TW-TPB (the tailwheel): it goes: lean 0.0 deg, CG down -0.01 m, low tip 1.61 m, 10.6 m/s left, 6 broken, first TW-TPB tension, groups [tw:gear], "the landing gear broke"
+  ok    the Cub's gear joints: gearL:gear, gearR:gear, tw:gear
+4. the metal Cessna's nose leg
+  ok    tw:gear, one load member: it goes, the nose comes down: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-S0BL tension, groups [tw:gear], "the landing gear broke"
+  ok    a nose strut drawn as a wire, kinked: the leg goes, the crash says the gear: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-MNTBL kink, groups [tw:gear], "the landing gear broke"
+5. a snapped wire's ends drawn
+  ok    a wire alone: two ends, the belly's the longer: 0.12, 0.35
+  ok    its leg gone: the belly's end alone
+  ok    a load member draws no wire
+  17/17 checks
+GATE GEARFALL: PASS
+[run_gates] 6/13 jobs done · running MUDDEPOSIT 15 s, PODEDITOR 10 s
+[run_gates] 8/13 jobs done · running LODS 20 s, DESIGN 1 s
+[run_gates] 10/13 jobs done · running PAVEMENT 19 s, DASH 7 s
+[run_gates] 11/13 jobs done · running DASH 37 s
+[run_gates] 12/13 jobs done · running POSEBACK 18 s
+=== POSEBACK ===
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+  worker 2 fps steady: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 30, clock held 0
+  ok   worker 2 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps steady: never more than one step ahead of the newest state
+  ok   worker 2 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps steady: the run flies through the take-off
+  worker 2 fps late: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 28, clock held 0
+  ok   worker 2 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps late: never more than one step ahead of the newest state
+  ok   worker 2 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps late: the run flies through the take-off
+  worker 2 fps ragged: 33 frames, take-off at 15.23 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 29, clock held 6
+  ok   worker 2 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps ragged: never more than one step ahead of the newest state
+  ok   worker 2 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps ragged: the run flies through the take-off
+  worker 2 fps slowworker: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 30, clock held 0
+  ok   worker 2 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 2 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps slowworker: the run flies through the take-off
+  worker 5 fps steady: 31 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps steady: never more than one step ahead of the newest state
+  ok   worker 5 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps steady: the run flies through the take-off
+  worker 5 fps late: 32 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps late: never more than one step ahead of the newest state
+  ok   worker 5 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps late: the run flies through the take-off
+  worker 5 fps ragged: 41 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps ragged: never more than one step ahead of the newest state
+  ok   worker 5 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps ragged: the run flies through the take-off
+  worker 5 fps slowworker: 50 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 1, clock held 0
+  ok   worker 5 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 5 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps slowworker: the run flies through the take-off
+  worker 10 fps steady: 59 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps steady: never more than one step ahead of the newest state
+  ok   worker 10 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps steady: the run flies through the take-off
+  worker 10 fps late: 59 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps late: never more than one step ahead of the newest state
+  ok   worker 10 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps late: the run flies through the take-off
+  worker 10 fps ragged: 69 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps ragged: never more than one step ahead of the newest state
+  ok   worker 10 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps ragged: the run flies through the take-off
+  worker 10 fps slowworker: 96 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 2, clock held 0
+  ok   worker 10 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 10 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps slowworker: the run flies through the take-off
+  worker 30 fps steady: 155 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps steady: never more than one step ahead of the newest state
+  ok   worker 30 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps steady: the run flies through the take-off
+  worker 30 fps late: 160 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps late: never more than one step ahead of the newest state
+  ok   worker 30 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps late: the run flies through the take-off
+  worker 30 fps ragged: 155 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps ragged: never more than one step ahead of the newest state
+  ok   worker 30 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps ragged: the run flies through the take-off
+  worker 30 fps slowworker: 249 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 2, clock held 2
+  ok   worker 30 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 30 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps slowworker: the run flies through the take-off
+  inline 2 fps steady: 447 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps steady: never more than one step ahead of the newest state
+  ok   inline 2 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps steady: the run flies through the take-off
+  inline 2 fps late: 447 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps late: never more than one step ahead of the newest state
+  ok   inline 2 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps late: the run flies through the take-off
+  inline 2 fps ragged: 355 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps ragged: never more than one step ahead of the newest state
+  ok   inline 2 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps ragged: the run flies through the take-off
+  inline 5 fps steady: 109 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps steady: never more than one step ahead of the newest state
+  ok   inline 5 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps steady: the run flies through the take-off
+  inline 5 fps late: 109 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps late: never more than one step ahead of the newest state
+  ok   inline 5 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps late: the run flies through the take-off
+  inline 5 fps ragged: 117 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps ragged: never more than one step ahead of the newest state
+  ok   inline 5 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps ragged: the run flies through the take-off
+  inline 10 fps steady: 104 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps steady: never more than one step ahead of the newest state
+  ok   inline 10 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps steady: the run flies through the take-off
+  inline 10 fps late: 105 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps late: never more than one step ahead of the newest state
+  ok   inline 10 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps late: the run flies through the take-off
+  inline 10 fps ragged: 107 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps ragged: never more than one step ahead of the newest state
+  ok   inline 10 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps ragged: the run flies through the take-off
+  inline 30 fps steady: 161 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps steady: never more than one step ahead of the newest state
+  ok   inline 30 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps steady: the run flies through the take-off
+  inline 30 fps late: 157 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps late: never more than one step ahead of the newest state
+  ok   inline 30 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps late: the run flies through the take-off
+  inline 30 fps ragged: 161 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps ragged: never more than one step ahead of the newest state
+  ok   inline 30 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps ragged: the run flies through the take-off
+  THE OLD CLOCK (?poseback=0), worker 2 fps ragged: backward frames 5, worst 1303.00 mm (at 13.03 s 592.34 mm, 14.35 s 422.33 mm, 14.95 s 815.20 mm, 16.77 s 868.92 mm, 17.53 s 1303.00 mm)
+  ok   the instrument sees the bug: the old clock draws the aeroplane backward at 2 fps (worst 1303.00 mm)
+  ok   even 60 fps, worker: the drawn pose the SAME BITS with the G1530 clock and without (34049274:450 / 34049274:450), clock held 0 frames, none backward
+  ok   even 60 fps, inline: the pair never held an alpha (0), none backward - POSE-SMOOTH's draws as they were
+  ok   even 30 fps, worker: the drawn pose the SAME BITS with the G1530 clock and without (6954ff69:225 / 6954ff69:225), clock held 0 frames, none backward
+  ok   even 30 fps, inline: the pair never held an alpha (0), none backward - POSE-SMOOTH's draws as they were
+  ok   the view on hand-made snapshots (drawn x mm: in the ring, starved, two frames after the host re-anchored): G1530 517 833 833 950 - never back; the old clock 517 833 780 950 - back
+  ok   the view on hand-made snapshots (drawn x mm: in the ring, starved, a PAUSE, two frames after the host re-anchored): G1530 517 833 833 833 950 - never back; the old clock 517 833 667 780 950 - back
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (46.6 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+=== LODS ===
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+  open structures, no closure rows: 19 (marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/landing float, marine/net pens, marine/net pens, large, marine/seaplane float, marine/seaplane ramp, marine/trestle pier, marine/trestle pier, long, marine/wharf deck, marine/wharf deck, small, sport/ball park, lit, sport/baseball diamond, sport/gravel pitch, sport/hard court, sport/running track, sport/soccer field, sport/soccer, turf, lit)
+  ledger (shipped today, held at its number): 2
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== DRAGROWS ===
+the float Super Cub: floats 0.195 m2 (2 x 0.25 x 0.74 x 0.53), struts 0.115 (19.2 m), lift struts 0.040; gear row 0.350
+  ok     1. the floats and their struts are billed as stated
+  ok     1. the gear row is the floats, their struts and the lift struts - no wheel, no leg
+  ok     1. ...where it was a phantom wheeled gear (0.202 m2)
+  ok     2. the stock landplane: its gear row is genGearCdA's own, and it carries none of the three keys
+  ok     3. the Super Petrel is a hull (gear.hull) and says so (hullK 1.5)
+  ok     3. its body row is hullK x the wetted build-up (0.164 = 1.5 x 0.109 m2)
+the Stearman-alike: a bare radial, its disc over 51 % of the body's frontal; body 0.361 -> 0.315 m2
+  ok     4. a bare radial on the nose: the body row less the form share its disc covers (0.047 m2)
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== ROCKS ===
+ok   the tree pack has its rocks (rocks, coast_land_rocks_02, coast_land_rocks_03, coast_land_rocks_04, coast_rocks_05, sand_rocks_small_01, coast_rocks_03)  (19 subjects)
+1 THE RECORD
+  ok   a record of placed rocks has no issue  ()
+  ok   a rock without sink or lean composes as before (sink 0, no tilt key)  ({"x":10,"z":5,"key":"coast_rocks_05|coast_rocks_05","size":1.2,"yaw":0.5,"sink":0,"h":12,"id":"o1","placed":true,"y":2.1})
+  ok   its sink reaches the composed record  (0.25)
+  ok   its lean reaches the composed record  ([0.2,-0.1])
+  ok   a tree record is untouched
+  ok   issues() refuses a wild lean and a negative sink  (tree o2: sink is 0 to 3 (x its size) / tree o3: tilt is [rx, rz] in radians, each within 0.6)
+  ok   the save round-trips every rock byte for byte (envelope -> unwrap)
+2 THE SCATTER
+  ok   PG.rockScatter exists
+  ok   twelve records, the same twice (seeded by the rock's id)
+  ok   every one within 10 m, the base's rock, 0.6-1.3 x its size  (farthest 9.61 m)
+  ok   a mixed scatter draws its pool's rocks  (7 kinds)
+  ok   the scattered record has no issue  ()
+3 THE DRAW
+  ok   PG.treeCellsOf exists (render_premises treeCells' grouping)
+  ok   25 boulders + a slab in one 64 m cell: ONE list a kind (one InstancedMesh a rung part each)  (1 cell(s), 2 kind(s))
+  ok   the leaning ones carry their lean into the instance list
+  ok   the page's cells ARE that grouping, the lean turned after the yaw
+4 THE HIT
+  ok   TREE_HITS.lyingTilt exists
+  ok   unleant: lying's chain to the bit
+  ok   leaning 0.3 rad: the same chain, its top lifted 0.89 m
+  ok   the chain holds the rock's middle, not the air over it nor the ground beside it  (footprint 6.01 m, top 1.78 m)
+  ok   without the rock the aeroplane taxies past its spot  (CG reaches x -60.0)
+  ok   with the rock it is stopped by it (or breaks on it): the solver meets a placed rock  (CG reaches x -43.0, 5 members broken, 25574 yielded)
+5 THE EDITOR
+  ok   the OBJECTS section has a rock tool, its keys (treeList('rock')) and its palette select
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 216 ms, 20 s run 346 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 181 ms, 20 s run 230 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== PAVEMENT ===
+1. THE BUILDERS - a strip and a road, draped
+PASS strip: 3950 vertices, 0 with a NaN
+PASS strip: every vertex inside the box + shoulder (0 out)
+PASS strip: dEdge = the box SDF at every vertex (0 off by > 1e-4)
+PASS strip: the pavement's edge is a vertex row (304 vertices at |v| = wid/2, 0 with dEdge != 0)
+PASS strip: y = heightAt + lift at every vertex (0 off)
+PASS strip: field.at agrees with the attributes at every vertex (0 off)
+PASS strip: the tangent is the heading, the shoulder keep 1, the class row right (0 off)
+PASS strip: u monotone along (158 columns x 25 rows, 0 steps back)
+PASS strip: 22608 indices, all in range
+PASS strip: every triangle faces up (0 wound down)
+PASS road: 3190 vertices (290 x 11), 0 with a NaN
+PASS road: dEdge = w/2 - |v| at every vertex (0 off)
+PASS road: u = the polyRoad's arclength, 0..837.5, monotone (0 out, 0 back)
+PASS road: field.at on the centre row returns the row's own (u, 0) (0 off)
+PASS road: the tangent never folds (0 turns of more than 90 deg)
+PASS road: the shoulder keep rides in aPavT.y (0 off)
+PASS road: the two outer rows differ in length on the curve (836.0 vs 839.0 m)
+PASS road: 17340 indices, all in range
+PASS polygon: every triangle faces up (0 wound down)
+PASS polygon: dEdge's sign is inPoly's at every vertex (0 off)
+PASS polygon: a ray down onto the L's inner corner hits it
+PASS a long polygon across the axes: no hole within its shoulder (0 of 2662 points)
+PASS ...and nothing built past it: 0 triangles out of reach, 35735 m2 drawn (its reach 39184; its box 219000), no vertex unused
+PASS a far strip: its coarse form out of the refined one (350776 -> 2664 triangles) is the builder's, byte for byte (every attribute), 0 ground reads
+PASS ...and a strip that does not hold its stations gives null (the caller builds it)
+3. THE RECORDER - sitePaintStrip on the analytic HOME
+PASS every opaque fill recorded: 73 of 73 (7 translucent mowing stripes skipped)
+PASS the chevrons: 4 segments from 2 strokes
+PASS every rect inside the strip's box (13 rects/rules from 73 fills)
+PASS the centre dashes are ONE rule: period 29 m, 11 m dashes, 0.6 m wide
+PASS the threshold bars: a v-rule of period 4 m at each end (2)
+PASS the hold-short lines are yellow (kind 1): 4 rects/rules
+PASS every kind is 0 (white), 1 (yellow) or 2 (mown)
+PASS road marks: asphalt 6 m = 2 edge lines + a centre rule (3), 4 m = edge lines only (2), gravel none (0)
+4. THE HOOK RULES - one program for every pavement
+PASS ATMO.inject is the hook's first statement
+PASS no textureGrad / textureLod on the arrays (fxc)
+PASS the hex fetches keep their corner across an edge: 0 of 167 straddling pairs change a weighted corner (master's order: 167 of 167)
+PASS every loop's bound is a uniform or a small constant without a texture read (19 loops)
+PASS 2 samplers declared (the budget is 8 beside three's own)
+PASS every anchor the hook replaces is in r186's standard shaders
+PASS every GLSL uniform is in the material's table (54)
+PASS the program key is the hook's, the same for a concrete strip and a gravel road
+PASS the per-material rows: the marks, the lanes (concrete), the ruts (gravel)
+PASS the material is transparent (the fade) and does not write depth
+5. THE RECIPE - the classes name baked sets
+PASS every class slot names a set the prep baked (8 classes x 7 slots)
+PASS every set has a size in metres and is CC0 (35 sets)
+PASS the library's 167 files for the pavement's 35 sets (4 maps + the cooked layers each; 8 flat maps are constants) are on disk
+PASS a paved class turns its hex tiles by 10 deg at most, a loose one freely
+PASS export -> set -> export is bit-identical
+PASS every knob's default is a finite number (141 knobs)
+6. COVERAT - what the cover ring may plant
+PASS PAVE_BAND (the core) equals CLASS_DEF.band (the viewer) for every class
+PASS PAVE_FADE 6 = the recipe's fadeW 6
+PASS PAVE_SIDE 1.8 = the recipe's drawn side: sideW 1.2 + edgeChip 0.6 (sideFade 1)
+PASS PAV_KEYS (the core's validator) = ENTRY_KNOBS + marks (the viewer's): bareSide crackK laneW marks mossK paintAge patchK rubberK rutBand wet
+PASS pav.marks may say auto | none | edges | centre
+PASS four stands paint eight rects (a lead-in line and a nose stop each): 8
+PASS every mark sits at a POSITIVE u about the polygon's centre (min 46.000) - polyGeometry writes aPav.x = u + halfW, so a mark written about zero lands off the mesh
+PASS the row is pitched 10 m and centred on the polygon: v -15 -5.0 5.00 15.000
+PASS a stand is painted YELLOW (kind 1)
+PASS STAND_KEYS (the core's validator) = the knobs standMarks reads (the viewer's): bar lead n pitch u0 vOff
+PASS 13/31's centre: kill 1 on concrete
+PASS the band (1 m inside its edge): kill 1
+PASS the fade (3 m past the band): kill 0.500, boost 0.247
+PASS 20 m past the band: nothing (null)
+PASS the far field answers null
+PASS a residential plot's middle (townLawn 1, the default): {"kill":0,"boost":0,"kind":"lawn","cls":null,"grass":{"kind":"lawn","h":0.12,"density":1}}
+PASS townLawn 0 (the cost measure): no lawn: {"kill":0,"boost":0,"kind":"none","cls":null,"grass":{"kind":"none","town":true}}
+PASS the zone rule: industrial none, an override wins
+PASS the analytic road: {"kill":1,"boost":0,"kind":null,"cls":"gravel","grass":null}
+PASS the analytic HOME (a grass strip thins, never bare): {"kill":0.6,"boost":0,"kind":null,"cls":"grass","grass":null}
+PASS 100 000 coverAt calls in 53 ms
+PASS coverAt(x, z, `pave`) gives the same kill and never a plot
+PASS and is no dearer a call (best of 5 interleaved: 31 ms against 35, within 10 %) - the tree fill runs it on every lattice point
+PASS the 'sides' law: 13/31's centre kill 1, the band (1 m inside its edge) kill 0 cut 1, its pave half kill 1
+PASS the forest fill / stand cards / colour bake keeps the pavement law (src/viewer/render_world.js)
+PASS the open-ground fill keeps the pavement law (src/viewer/render_world.js)
+PASS `paved` itself keeps the pavement law (src/viewer/render_world.js)
+PASS the rocks and the debris (and the far rock map through it) keeps the pavement law (src/viewer/cover_ring.js)
+PASS r_taxi_ne refuses a tree out to 20.0 m from its centreline (its edge is at 12.0)
+7. THE GUARDRAIL - the rule, the runs, the beam
+PASS a flat straight road rails nothing
+PASS the shelf bend: 1 run, side 1 (the outside)
+PASS a 6.3 m fall takes one beam (the second wants 8 m)
+PASS a 18.5 m cliff gets the picture's second beam
+PASS no NaN in the beam
+PASS every vertex outside the pavement (r 123.39..123.99; the road's edge is 123.0, the post line 123.55)
+PASS the beam between -0.25 and 0.76 m over the ground
+PASS 28.5 triangles a metre (the beam and a post every 4 m)
+PASS an 18 m rule drops a single 8 m dip
+PASS keep() false forbids every run (a plot, a junction)
+PASS a road under 3.2 m wide carries no rail (a track)
+PASS the bare bed reads a 40 m fall and takes two beams
+PASS filled, the same bank falls 6.00 m to the WATER and takes one
+PASS and on the same side either way
+PASS GRAPHICS > guardrails off hides every rail, and one built while off
+PASS and on shows them again
+PASS a road's `rail: 'off'` builds nothing
+PASS `rail: 'on'` rails both sides whole
+8. THE POWER LINE - the poles, the side, the cable
+PASS a road under 70 m carries no line
+PASS nor one under 3.2 m wide (a track)
+PASS 18 poles, every 30.1-37.4 m (34 +- 4)
+PASS all on ONE side, 3.05 m off the centreline (the edge plus 0.55)
+PASS a street lamp on every 2 (9 of 18)
+PASS a keep that refuses the inland verge moves the line to the other (side -1 -> 1, 18 poles)
+PASS keep() false leaves the road bare
+PASS 4 wires a pole (3 conductors and the service cable)
+PASS every hook over 6 m and under the pole's top (8.28 m)
+PASS the conductors spread 0.84 m across the crossarm
+PASS 18 poles, 17 spans
+PASS the cable in 2 meshes (a chunk every 10 spans, so the frustum can drop one)
+PASS no NaN in the cable
+PASS the cable between 15.36 and 17.76 m (the pole's top is 18.28)
+PASS a chunk's bounding sphere is 164 m (the road is 600)
+PASS a 34 m span is drawn to hang 0.62 m
+PASS a road's `poles: 'off'` builds nothing
+PASS GRAPHICS > power lines hides every line, and shows them again
+PASS a 25 km road: 737 poles, the last 18 m from its end (the budget 40 a km, no total)
+PASS its 369 lamps come in the cable's 74 chunks (at most 6 a chunk)
+PASS its cable: 736 spans in 74 chunks, 279 k triangles in all
+PASS the eye at its middle draws 8 of 74 chunks (those within 1200 m)
+PASS ...and of its lamps 40 in 8 meshes (the rest culled with their chunks; one merged mesh drew all 369)
+PASS the eye at its start: the first chunk drawn (cable and lamps), the last not
+PASS the game bags a line's lamps by its chunks, marks them for the cull, and a culled chunk's lamps lend no light
+PASS a reach past the road draws it all
+9. THE LANES - how many by width, and what is painted between them
+PASS under 5.2 m a road is ONE lane (a single shared track)
+PASS a 6-7.5 m road is two lanes
+PASS 11 m -> 3, 14 m -> 4, 30 m -> 6 (the cap)
+PASS a soft road has lanes but no paint
+PASS two solid white edge lines, 35 cm in from the pavement edge
+PASS a single-lane road carries its edges and no centre line
+PASS two lanes: one DASHED YELLOW down the middle, 3 m on and 9 m off
+PASS four lanes: a DOUBLE SOLID yellow between the directions
+PASS and a white dashed divider between the lanes going the same way
+PASS lanesOf is the one lane rule (roadMarks and the uniform both call it)
+PASS the paint wears where the traffic runs (the marks' keep takes the polish)
+PASS a 2.2 m track's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 0.77 m <= 0.77
+PASS a 6 m road's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 2.10 m <= 2.10
+PASS a 24 m taxiway's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 8.40 m <= 8.40
+PASS a straight road is left alone: 3 points, 100.0 m
+PASS the two ends are never moved
+PASS a corner between SHORT legs is still rounded and stays between them: 7.5 deg
+PASS a repeated point does not produce NaN
+PASS no road on the island doubles back on itself (138 roads, and every corner of them rounded)
+12. THE TABLE - one material, a row a part; THE MERGE - per cell, in draw order
+PASS the table shader is the shipped text with every replacement anchored (none lost)
+PASS no per-mesh uniform array and no aPavK / vPavK left in the table text
+PASS the row id is a FLAT varying on both sides, rounded (never an interpolated input, G1046)
+PASS the row is loaded at the top of the chain; cls/seed/halfW/halfL from it, the seed still snapped
+PASS the table text: no textureGrad / textureLod (fxc)
+PASS every table loop bounded by a row count or a small constant (19 loops)
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 7 the markings")
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 8 the rubber")
+PASS PAVTEST t2's anchor is in the table text too ("diffuseColor.rgb = col; diffuseColor.a =")
+PASS PAVTEST t5's anchor is in the table text too ("gPavN = normalize(T * nTn.x + Bv * nTn.y")
+PASS PAVTEST t8's anchor is in the table text too ("float u = vPav.x, v = vPav.y, dE = vPav.")
+PASS a concrete strip, marks + segs + two keep boxes: the row is the old material's uniforms, texel for texel (159 texels)
+PASS a concrete strip, marks + segs + two keep boxes: aPavId = row 0 on all 3950 vertices; aPavK and uv dropped (the old path keeps them)
+PASS a gravel road, faded ends: the row is the old material's uniforms, texel for texel (159 texels)
+PASS a gravel road, faded ends: aPavId = row 1 on all 2665 vertices; aPavK and uv dropped (the old path keeps them)
+PASS an apron with stands, its own recipe: the row is the old material's uniforms, texel for texel (159 texels)
+PASS an apron with stands, its own recipe: aPavId = row 2 on all 1504 vertices; aPavK and uv dropped (the old path keeps them)
+PASS ONE material for all three (transparent, no depth write), its program key the table hook's
+PASS the table text declares 7 uniforms, all on the one material (uPavA uPavN uPavOn uPavDbg uPavWet uPavHexC uPavT)
+PASS setKeep re-packs the row (1 keep box)
+PASS whole parts, grouped by reach: the merge keeps every triangle once, with its row: 15408 of 15408 in 2 meshes (0 twice, 0 strange)
+PASS whole parts, grouped by reach: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS whole parts, grouped by reach: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS whole parts, grouped by reach: culled on their own - 2 meshes, the far strip in none of the others', the largest sphere 465 m
+PASS whole parts, grouped by reach: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS whole parts, grouped by reach: disposing the merged geometries gives the three rows back
+PASS split per 256 m cell: the merge keeps every triangle once, with its row: 15408 of 15408 in 8 meshes (0 twice, 0 strange)
+PASS split per 256 m cell: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS split per 256 m cell: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS split per 256 m cell: culled on their own - 8 meshes, the far strip in none of the others', the largest sphere 315 m
+PASS split per 256 m cell: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS split per 256 m cell: disposing the merged geometries gives the three rows back
+PASS every row and every own material given back (0 rows, 0 materials left)
+13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatever the surface; the look per surface type
+PASS every strip kind and road class draws its declared width: drawn - declared 0.02 .. 1.91 m over 16 kinds, the opaque core >= declared - 2 x opaqueDepth, the side within its reach (paved 1.8 m, soft / grass the old torn edge's 3.05 x its spread)
+PASS the grass strip draws what the dirt strip draws (19.91 vs 19.91 m of 18; its opaque core 17.00 m - it was 45 % over its whole width)
+PASS the CPU twin's laws are the shader's (5 of 5 lines found in GLSL.map)
+PASS the runway look: 59 knobs (pv, sf, gr, sn x 10), each a KNOBS row, its default in range
+PASS mud: a dirt strip's marks / relief / passes dry [12,3,0,0], a rung at mud 0 the same, at mud 1 [16,7,1,1], the rung off [12,3,0,0]; a fixed mud class's marks 1
+PASS the surface saturation: 1 by default for every type (1), 0 read (0)
+PASS the graded mean: x1 the same bits, x0 grey (0.3323 0.3323 0.3323)
+PASS the defaults: the multipliers 1, the paved side the edge zone's (1.2 m from 0.35), the soft and grass sides the old torn edge over edgeSoft 2.6 m (PAVE_SIDE_SOFT 7.9 = its reach, 3.05 x)
+PASS a tint keeps its mean (hue .33 x .5 -> 0.76, 1.50, 0.74, mean 1.000): brightness alone moves the light
+PASS a grass strip's part carries its look: surface x 1.461/1.648/0.791, side 3 m from 0.2, wear 0.5 on the wheel band and the ruts
+PASS the live overlay reaches a made part (surface r 1.461 -> 0.674), takes only look keys, and clearing it gives the premises' back
+PASS opaqueDepth: a soft edge and a grass strip's own lawn as deep as a paved chip (0.8 m), a grass road still never sunk
+PASS a grass strip is a trail through its own drawn tundra (grMatch 1): not sunk, its tufts the ground's colour, the tundra drawn round the worn lanes and faded into the ground over a ragged ~2 m, the tracks in it - two look keys, the law in GLSL.map
+PASS snow is its own surface type (sn): under the island's runway look (sfBright 0.76, sfTint 0.2) a snow strip's surface is snow's - linear 0.718 0.719 0.721 (luma 0.719 > 0.55, saturation 0.005 < 0.12), not the dirt look's olive
+PASS a snow strip reads the ground's snow: matched (snMatch 1), the ground under it not sunk (a strip, a platform), its row the wash 0.45 / edge 3.0 m / drifts 1.00 over 2.5 m, the cover off the world's snowline (in its row, re-applied when it moves); the law in GLSL.map
+PASS its edge blends: the wash at most 0.45 (<= snPackA 0.45 <= 0.6: the ground's snow shows through), at the declared edge 0.17 of it (no step), 10-90 % over 2.32 m (>= 1.5), its half line wandering 0.72 m along the strip (>= 0.4: no straight edge)
+PASS the soft classes' own lift: under the island's record (sfBright 0.76, sfGravelK 0.4474) gravel draws its old 0.34 look (0.349 0.394 0.277), dirt / sand / mud the 0.76 lift (dirt 0.779 0.881 0.620), grass its own (unmoved); without the factors (each 1) the soft type's brightness alone
+PASS no other surface changed: 21 class x kind rows equal to master's
+PASS the twin is the shader's: pvTile's lattice, weights, hash, turn and offset are in the GLSL as the twin reads them
+PASS the concrete's base is hex-tiled (hexOn 1, 2.0 cells a 2.00 m tile, turned up to 8.0 deg a cell)
+PASS the negative control: a plain tiling repeats at its tile (100.0 % of the samples the same 2.00 m on, 100.0 % at 6.00 m)
+PASS no repeat under 300 m: over 1200 lattice shifts (u, v, diagonal, every 1.00 m) at most 0.00 % of 600 samples land on the same fetches
+14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip's two rows; absent, every strip as it was
+PASS no shipped strip moves but the user's: no fixture but the record and the AFB (41) save carries rutBand / bareSide; w11 at the user's 2 / 0.5 (1 of 1); the other Jolene runways of 33 (28 soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0
+PASS the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (9 of 9 lines); both keys a strip's pav
+PASS the rows: a gravel strip with rutBand 8, bareSide 1.5 carries 8 / 2.5 (uTile2.w / uLayer2.w, the bare side + 1); the same pav on concrete and on a gravel road: 0 / 0, 0 / 0
+PASS the bare sides draw: a 20 m gravel strip 21.83 m drawn as today (a rut band alone moves no edge: 21.83); band 8 + bare 1.5 each side: 12.91 m (11 + today's tear 1.83); bare 0 over today's band: 5.85 m
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+GATE PAVEMENT: PASS
+=== HULL ===
+CAGE
+PASS hull off: 195 cage meshes (65 hull-off builds x 3 steps) identical to the rows' absence (0 differ)
+PASS hull off: no hull row reaches spec.cage (0 builds leak one)
+PASS hull on: every hull-on build (10) keeps hullOn and its rows in spec.cage (0 lose them)
+   default + hull: 14 stations, step at cage z 1.523 (fore keel -0.876, aft -0.800); mesh 164 -> 192 vertices
+PASS the step is a ring pair 0.0420 apart (0.6 x its depth, HULL-B6: room for its loops)
+PASS the afterbody keel is the step depth higher (0.0763 vs 0.0700)
+PASS the chine at the step stands on the deadrise: 22.00 deg (row 22.00)
+PASS every ring: keel <= chine <= gunwale
+PASS the cabin frame's lowest point is the same in both modes (-0.9213 / -0.9213)
+
+BUILD (the Cessna-on-floats build made a boat in the editor - the engine "Over the wing", the nose a bow - and the Hull tile picked, through the game's load chain)
+   the tile's fit: {"hullStepZ":0.741,"aftKeelY":-0.908,"hullTipKg":83.5,"hullTipY":0.542}; the table's rest {"trim":-0.85,"draft":0.422,"bowDeck":0.321}
+   133 nodes, gross 908.0 kg; the hull: 20 measured stations, L 6.84 m, beam 1.20 m, deadrise 22.0 / 18.0 deg, step 0.052 m at x 1.58 aft of the firewall; displaces 3056 kg to the gunwale (3.37 x gross)
+PASS the join measured the hull (gear.type hull, 20 stations)
+PASS the join files no error (none)
+PASS one centreline hull record and two strut tip floats (3 water records, 3 rigid clusters)
+PASS the water flies the measured rows (worst section difference 0.000000000000 m)
+PASS the hull is closed (|sum n A| 0.000000000)
+PASS the hull displaces 3.37 x the gross to the gunwale (bound 1.5)
+PASS no wheels: no tailwheel, no wheel node
+PASS the tip floats are drawn where they fly: worst station 0.0000 m, length 0.000000 m apart (2 drawn)
+PASS the step stands 12.0 deg aft of the CG (the seaplane's 10-15)
+
+SETTLE (dropped from 0.2 m, throttle 0)
+   at rest: L/W 1.004, draft at the step 0.421 m, trim -2.45 deg, roll 2.39 deg (max 3.18), max beam strain 0.0017
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.004 (bound +-3 %)
+PASS the step keel under the water: draft 0.421 m (bound 0.05-0.60)
+PASS trim -2.45 deg at rest on the fuselage datum (bound -6..8)
+PASS the bow's deck 0.330 m over the water at rest (bound 0.15: the bow is not awash)
+PASS upright: 2.39 deg at rest (a boat rests on one tip float), 3.18 max
+PASS the frame's max strain 0.0017 (bound 0.06)
+
+TAKEOFF (the pilot, the SEA lane, calm air)
+   hump R/W 0.262 at 8.4 m/s; the step ventilated to 1.00; airborne at 26.6 s, 27.9 m/s; on the run: heading swing 0.8 deg, roll 11.0 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.262 at 8.4 m/s (bound 0.05-0.45)
+PASS the step ventilates before lift-off (1.00)
+PASS airborne for real inside 60 s (26.6 s)
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (20 s)
+GATE PODEDITOR: PASS
+=== DASH ===
+cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== MOUNT ===
+MOUNT — the engine stays on its bearer. Parked 10 s; sag = engine node vs
+the centroid of its anchors, live minus rest; root = the wing root station
+against the firewall ring (the G179 origin). Bounds: sag < 15 mm, quiet by 3 s, root < 15 mm, substeps <= 80.
+
+  stock nose             2 eng  sag    1.1 mm  ring peak    0.9 mm, quiet after 0.00 s  root   0.0 mm  substeps 76
+  stock pusher           2 eng  sag    0.2 mm  ring peak    0.6 mm, quiet after 0.00 s  root   0.0 mm  substeps 73
+  stock over the wing    2 eng  sag    0.9 mm  ring peak    0.3 mm, quiet after 0.00 s  root   0.1 mm  substeps 73
+  stock wing pair        2 eng  sag    1.3 mm  ring peak    1.5 mm, quiet after 0.00 s  root   0.1 mm  substeps 79
+  twin fixture (join)    2 eng  sag    6.4 mm  ring peak   20.2 mm, quiet after 1.50 s  root   0.1 mm  substeps 79
+  twin fixture (join)    power nose-over 1.45 x, cap 0.52  roll: tail agl max 0.24 m, throttle max 0.59, airborne (DOWNWIND at 90 s)
+  stock nose             power nose-over 0.00 x, cap 1.00  roll: tail agl max 0.23 m, throttle max 1.00, airborne (CLIMB at 60 s)
+
+GATE MOUNT: PASS
+
+──────── summary ────────
+PHONELAND PASS     0.0 s
+GEARFALL  PASS    47.7 s
+POSEBACK  PASS    46.9 s
+LODS      PASS    42.8 s
+DESIGN    PASS    12.3 s
+DRAGROWS  PASS    31.6 s
+ROCKS     PASS    11.5 s
+MUDDEPOSIT PASS    43.9 s
+PAVEMENT  PASS    38.4 s
+HULL      PASS    37.0 s
+PODEDITOR PASS    20.1 s
+DASH      PASS    49.4 s
+MOUNT     PASS    27.2 s
+total            408.8 s
+wall             239.3 s  (jobs 2)
+
+BATTERY: PASS
