@@ -1,4 +1,4 @@
-RUNNING labend-3
+RUNNING labend-3: batch 1 of 1 since 2026-12-22T05:17:12Z
 RADIALDIV (not run yet)
 APSMOOTH (not run yet)
 TOW (not run yet)
