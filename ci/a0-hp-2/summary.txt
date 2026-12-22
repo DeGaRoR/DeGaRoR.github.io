@@ -1,4 +1,4 @@
-a0-hp-2: line 13/26 in 02:44:58
+a0-hp-2: line 14/26 in 02:59:26
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -110,10 +110,10 @@ L13 SKISFLY          PASS
 L13 GLIDE            4x PASS / PASS / PASS / PASS
 L13 TERRAINMATCH     FAIL
 L13 DMGNOSE          PASS
-L14 DMGCLUSTERS      not run yet
-L14 PLAN             not run yet
-L14 LINEUP           not run yet
-L14 STOL             not run yet
+L14 DMGCLUSTERS      FAIL
+L14 PLAN             PASS
+L14 LINEUP           FAIL (6)
+L14 STOL             FAIL
 L15 DMGSCAR          not run yet
 L15 RADIALDIV        not run yet
 L15 ALTIPORT         not run yet
@@ -206,5 +206,24 @@ note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "
         FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
         FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
         FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+== L14.log: ===== LINE 14/26 2026-12-22T02:45:01Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PLAN,LINEUP,STOL -> ===== EXIT 1 2026-12-22T02:59:26Z
+  DMGCLUSTERS FAIL rows, word for word:
+        FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+        FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  LINEUP FAIL rows, word for word:
+      FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+        FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+        FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+        FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+        FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+        FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+  STOL FAIL rows, word for word:
+        FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+        FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+        FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+        FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+        FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+        FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+        FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
 
-counts so far: PASS 93 / FAIL 11 / NO VERDICT 0
+counts so far: PASS 94 / FAIL 14 / NO VERDICT 0
