@@ -4,3 +4,4 @@ origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 nproc 4; node v22.23.5; ALONE: nothing else runs on WORKER-4 beside it
 build: cd flyDiy && node tools/build.js exit 0, 2026-12-22T20:54:09Z - 2026-12-22T20:54:12Z (not committed)
 check: cd flyDiy && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --all  start 2026-12-22T20:54:12Z
+r3 STOPPED by WORKER-4 at 2026-12-22T22:54:32Z on * Perf Lead's request (FORK-EDIT update 2: 'the beacon mirror's clock angle is frozen before each fingerprint; otherwise it reds rows at random'); its check was killed after 15 rows. NO VERDICT. Replaced by r4 at 1a3b839cb.

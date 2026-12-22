@@ -1,0 +1,6 @@
+job pl-edit-a-dc3 r4 (* Perf Lead, FORK-EDIT update 2: the beacon mirrors frozen before each fingerprint; r3 on 46dae0de7 was stopped mid-run, NO VERDICT; run 2 never started)
+ref 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (claude/perf-editlocal-1 tip); worktree rev-parse 1a3b839cba7b0783c33f4956556fa58c3b5e4a68
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc 4; node v22.23.5; ALONE: nothing else runs on WORKER-4 beside it
+build: cd flyDiy && node tools/build.js exit 0, 2026-12-22T22:55:41Z - 2026-12-22T22:55:44Z (not committed)
+check: cd flyDiy && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --all  start 2026-12-22T22:55:44Z

@@ -1,1 +1,2 @@
 DONE
+r3 stopped 2026-12-22T22:54:32Z (NO VERDICT); r4 at 1a3b839cb follows
