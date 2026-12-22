@@ -1,0 +1,50 @@
+pl-bootwd-g1 (WS-525): side A = card fb1463d5a (claude/perf-bootwd-1, source; built locally: build 0901cf938da3, not committed); side B = master 8dec759d6 (built f78a66a730ee)
+each item run alone on the box, gates as: node tools/run_gates.js --no-build --jobs=1 --verbose --only=<GATE> (jobs=1 for all: this 15 GB box runs out of memory with two heavy gates/pages at once); plus node tools/_hwcov_check.js --selftest and node tools/_boot_landing_watch_check.js run directly
+
+ITEM                | A card                                   | B master                                 | card-only red?
+------------------------------------------------------------------------------------------------------------------------
+HWCOV               | PASS                                     | PASS                                     | 
+hwcov_selftest      | no GATE line [exit 0]                    | no GATE line [exit 0]                    | red on both
+BOOT                | PASS                                     | PASS                                     | 
+BOOTLIFT            | FAIL (1)                                 | FAIL (1)                                 | red on both
+COVERBOOT           | PASS                                     | PASS                                     | 
+FRAMECOST           | FAIL (15)                                | FAIL (15)                                | red on both
+HOUSEWORKER         | PASS                                     | PASS                                     | 
+UISMOKE             | PASS                                     | PASS                                     | 
+GARAGEFIRST         | PASS                                     | PASS                                     | 
+BUILD               | PASS                                     | PASS                                     | 
+COMMITHYGIENE       | PASS                                     | PASS                                     | 
+boot_landing_watch  | no GATE line [exit 0]                    | no GATE line [exit 0]                    | red on both
+
+BOOTLIFT A|   FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+BOOTLIFT B|   FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+FRAMECOST A|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FRAMECOST A|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FRAMECOST A|   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FRAMECOST A|   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+FRAMECOST A|   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FRAMECOST A|   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+FRAMECOST A|   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+FRAMECOST A|   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FRAMECOST A|   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FRAMECOST A|   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FRAMECOST A|   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+FRAMECOST A|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FRAMECOST A|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+FRAMECOST A|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FRAMECOST A|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FRAMECOST B|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FRAMECOST B|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FRAMECOST B|   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FRAMECOST B|   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+FRAMECOST B|   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FRAMECOST B|   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+FRAMECOST B|   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+FRAMECOST B|   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FRAMECOST B|   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FRAMECOST B|   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FRAMECOST B|   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+FRAMECOST B|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FRAMECOST B|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+FRAMECOST B|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FRAMECOST B|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962

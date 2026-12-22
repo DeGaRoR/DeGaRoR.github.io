@@ -1,0 +1,2 @@
+BOOT landing watchdog: healthy quiet-frame handoff passes; idle/absolute failures retained; old behavior reproduced.
+(exit 0, 20:37:40)

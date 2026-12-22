@@ -1,0 +1,9 @@
+caught the train-36 watchdog (no progress test) (3 checks failed)
+caught a watchdog that reads a held page as silence (WS-525) (1 checks failed)
+caught a watchdog whose pending programs hold it for ever (no 5x cap) (2 checks failed)
+caught a step-down that ignores S.own (1 checks failed)
+caught a step-down floor at 3 fps (7 checks failed)
+caught a step-down on localhost (2 checks failed)
+caught a recorder without reveal() (2 checks failed)
+GATE HWCOV SELFTEST: PASS
+(exit 0, 18:29:13)
