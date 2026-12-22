@@ -1,0 +1,9 @@
+HEAD f2c1109c102f5e24c701584b6356f5126bd15b5b
+start 2026-12-22T21:56:39Z
+committed core: STALE
+build: node tools/build.js exit 0 (build a0daa5065748), never committed; core now fresh
+end 2026-12-22T22:02:49Z
+HEAD check: match
+ref f2c1109c1 (origin/claude/gliders-wip); committed core STALE -> node tools/build.js in the throwaway worktree, as the job asks (never committed)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-rest-wip && for p in archae ls4; do timeout 600 node tools/glider_rest.js $p w23 > ci/gliders-rest-wip/$p.log 2>&1; echo "$p rc=$?"; done  (rc lines: rc.txt)
+nproc 4; node v22.23.5

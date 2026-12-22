@@ -1,0 +1,4 @@
+DONE  gliders-rest-wip (f2c1109c102f5e24c701584b6356f5126bd15b5b, built a0daa5065748 in the worktree)
+archae rc=0
+ls4 rc=0
+(archae.log and ls4.log are the whole outputs)
