@@ -1,4 +1,4 @@
-a0-hp3-4: line 13/26 in 12:00:10
+a0-hp3-4: line 14/26 in 12:17:10
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -111,10 +111,10 @@ L13 COVERBLOCKS      PASS
 L13 ACCEPT           FAIL
 L13 DMGCERT          PASS
 L13 TAKEOFF          FAIL
-L14 FLIGHTSCRIPT     not run yet
-L14 PROPCLEAR        not run yet
-L14 ULTRALIGHT       not run yet
-L14 WINGFLEX         not run yet
+L14 FLIGHTSCRIPT     PASS
+L14 PROPCLEAR        2x 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS
+L14 ULTRALIGHT       PASS
+L14 WINGFLEX         FAIL (3)
 L15 TAILWHEEL        not run yet
 L15 DMGGEAR          not run yet
 L15 DESTTO           not run yet
@@ -132,7 +132,7 @@ L25 IMPSHARE         not run yet
 L26 WORKSHOP         not run yet
 L26 EXPERIENCE       not run yet
 L26 CERTPACE         not run yet
-note: LODS, POSEBACK, FLEX print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
+note: LODS, POSEBACK, FLEX, PROPCLEAR print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L04.log: ===== LINE 4/26 2026-12-22T10:03:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHB -> ===== EXIT 0 2026-12-22T10:03:35Z
 == L05.log: ===== LINE 5/26 2026-12-22T10:03:38Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND -> ===== EXIT 0 2026-12-22T10:04:08Z
@@ -171,5 +171,10 @@ note: LODS, POSEBACK, FLEX print two GATE lines, one of information and one "PAS
         FAIL app.js: the leg ticked and signed beside the HUD (ACCEPT_REC.frame; GAME-MENUS' hudWind, RETRACT's hudGear and CONTROLS-STRIP's ctlStrip may sit between)
   TAKEOFF FAIL rows, word for word:
         FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+== L14.log: ===== LINE 14/26 2026-12-22T12:00:14Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX -> ===== EXIT 1 2026-12-22T12:17:10Z
+  WINGFLEX FAIL rows, word for word:
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+        FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+        FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
 
-counts so far: PASS 95 / FAIL 10 / NO VERDICT 0
+counts so far: PASS 98 / FAIL 11 / NO VERDICT 0
