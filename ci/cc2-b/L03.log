@@ -1,0 +1,49 @@
+===== LINE 3/5 2026-12-22T13:04:43Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=SAILPLANE,SKIS,SKISFLY,STOL
+[run_gates] 0/4 jobs done · running SKISFLY 30 s, STOL 30 s
+[run_gates] 0/4 jobs done · running SKISFLY 60 s, STOL 60 s
+[run_gates] 0/4 jobs done · running SKISFLY 90 s, STOL 90 s
+[run_gates] 0/4 jobs done · running SKISFLY 120 s, STOL 120 s
+[run_gates] 0/4 jobs done · running SKISFLY 150 s, STOL 150 s
+[run_gates] 0/4 jobs done · running SKISFLY 180 s, STOL 180 s
+[run_gates] 0/4 jobs done · running SKISFLY 210 s, STOL 210 s
+[run_gates] 0/4 jobs done · running SKISFLY 240 s, STOL 240 s
+[run_gates] 0/4 jobs done · running SKISFLY 270 s, STOL 270 s
+[run_gates] 0/4 jobs done · running SKISFLY 300 s, STOL 300 s
+[run_gates] 0/4 jobs done · running SKISFLY 330 s, STOL 330 s
+[run_gates] 0/4 jobs done · running SKISFLY 360 s, STOL 360 s
+[run_gates] 0/4 jobs done · running SKISFLY 390 s, STOL 390 s
+[run_gates] 1/4 jobs done · running STOL 420 s, SAILPLANE 14 s
+[run_gates] 1/4 jobs done · running STOL 450 s, SAILPLANE 44 s
+[run_gates] 2/4 jobs done · running STOL 480 s, SKIS 19 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[run_gates] 3/4 jobs done · running SKIS 49 s
+[run_gates] 3/4 jobs done · running SKIS 79 s
+[run_gates] 3/4 jobs done · running SKIS 110 s
+[run_gates] 3/4 jobs done · running SKIS 140 s
+=== SKIS ===
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+GATE SKIS: PASS
+=== SKISFLY ===
+  touchdown 1.28 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+
+──────── summary ────────
+STOL      PASS   487.6 s
+SAILPLANE PASS    54.4 s
+SKIS      PASS   145.0 s
+SKISFLY   PASS   406.6 s
+total           1093.6 s
+wall             606.0 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T13:14:49Z
