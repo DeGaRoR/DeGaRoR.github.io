@@ -1,6 +1,6 @@
-2026-12-22T02:39:45Z
+2026-12-22T02:49:50Z
 RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 9 of 13: DERIVED, ~6 min a plane)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 engrows-2-ab (REORDERED) / 5 dragsame-b / 6 labmenu2-tip / 7 cc3-b / 8 garageids-2 / 9 labback-2 / 10 nine63-master (master 28eb53644, 39 gates). A0 can move any of 4-10 ahead with a word.
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 garageids-2 / 5 labback-2 / 6 nine63-master. MOVED TO WORKER-10 (A0 Assist, 02:43Z): engrows-2-ab, dragsame-b, labmenu2-tip, cc3-b; their full job texts as received are on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md (this status branch keeps its one file; claude/ci-results-jobs-moved-to-w10 holds WORKER-4's). labmenu-phonetrip, cc2-m, dragsame-a were never here.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 90; every result is on its claude/ci-results-<id> branch)
-livery-10-ten-2 (c8bc155f9): CANCELLED by its owner before it started; nothing run or pushed.
+(last 36 of 91; every result is on its claude/ci-results-<id> branch)
 a0-c8-4 (42a820d79): DONE 12:5xZ, CABINFAR x3 PASS; 960 FAIL(1) cessna; counter-test bites
 rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
 a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
@@ -45,3 +44,4 @@ nc3-node-base DONE 2026-12-21T20:58Z (fcc24a5eb 109 node gates: 94 PASS / 15 FAI
 engrows-1-ab CANCELLED by owner before start, 21:05Z (superseded by engrows-2-ab on WORKER-4; nothing ran, nothing pushed)
 width-1-ab DONE 2026-12-21T22:08Z (4ecdcd9a1 vs master 6167a7873, 30 gates both halves: A 23P/7F, B 24P/6F after the 00:10Z CORRECTION (ARCHETYPES FAIL in shards 2-3 on both); only PROCURE differs)
 width-c7-2 DONE 2026-12-22T01:09Z (A f621667b1 vs master 28eb53644, 15 gates: both 11P/4F, same 14 FAIL rows; push 2daca8a15)
+engrows-2-ab WITHDRAWN 2026-12-22T02:5xZ -> WORKER-10 (A_b1 done here; partial on its branch)
