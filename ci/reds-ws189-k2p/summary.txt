@@ -1,0 +1,75 @@
+DONE reds-ws189-k2p: END 0 is sweep.txt's last line. V7, K 2.0, WS189P=1 (Deform's side-depth rule), the whole OBSTACLE check run from the probe copy _obst_probe.js (DRIFT variable); probe results, not GATE OBSTACLE's own verdict on the tree.
+D1.0: GATE OBSTACLE: FAIL - 7 FAIL rows
+D1.25: GATE OBSTACLE: FAIL - 9 FAIL rows
+D1.5: GATE OBSTACLE: FAIL - 8 FAIL rows
+D1.75: GATE OBSTACLE: FAIL - 8 FAIL rows
+D2.0: GATE OBSTACLE: FAIL - 9 FAIL rows
+
+-- FAIL rows D1.0:
+FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 0.00)
+FAIL bow: it stays upright (the worst roll 32.6 deg, < 20)
+FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.92 m about its top, < 0)
+FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 1.01 m, < 0.25; master 0.79 beam on)
+FAIL bow: it bumps, it does not ride up (the CG rises 0.26 m at the most, < 0.15; back off the float 4.05 m/s, reported)
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.16 m about its top, < 0)
+FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.32 m, < 0.25; master 0.79 beam on)
+
+-- FAIL rows D1.25:
+FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 0.00)
+FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)
+FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.06 m about its top, < 0)
+FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.94 m, < 0.25; master 0.79 beam on)
+FAIL bow: it bumps, it does not ride up (the CG rises 0.33 m at the most, < 0.15; back off the float 4.13 m/s, reported)
+FAIL beam: it stays upright (the worst roll 44.5 deg, < 20)
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.05 m about its top, < 0)
+FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.58 m, < 0.25; master 0.79 beam on)
+FAIL beam: it bumps, it does not ride up (the CG rises 0.26 m at the most, < 0.15; back off the float 3.23 m/s, reported)
+
+-- FAIL rows D1.5:
+FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 0.00)
+FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)
+FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.08 m about its top, < 0)
+FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 1.03 m, < 0.25; master 0.79 beam on)
+FAIL bow: it bumps, it does not ride up (the CG rises 0.36 m at the most, < 0.15; back off the float 3.77 m/s, reported)
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.84 m about its top, < 0)
+FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 1.18 m, < 0.25; master 0.79 beam on)
+FAIL beam: it bumps, it does not ride up (the CG rises 0.15 m at the most, < 0.15; back off the float 2.97 m/s, reported)
+
+-- FAIL rows D1.75:
+FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 0.00)
+FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)
+FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.06 m about its top, < 0)
+FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 1.17 m, < 0.25; master 0.79 beam on)
+FAIL bow: it bumps, it does not ride up (the CG rises 0.43 m at the most, < 0.15; back off the float 3.24 m/s, reported)
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.04 m about its top, < 0)
+FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 1.53 m, < 0.25; master 0.79 beam on)
+FAIL beam: it bumps, it does not ride up (the CG rises 0.18 m at the most, < 0.15; back off the float 2.98 m/s, reported)
+
+-- FAIL rows D2.0:
+FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 0.00)
+FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)
+FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.09 m about its top, < 0)
+FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 1.89 m, < 0.25; master 0.79 beam on)
+FAIL bow: it bumps, it does not ride up (the CG rises 0.47 m at the most, < 0.15; back off the float 3.07 m/s, reported)
+FAIL beam: it stays upright (the worst roll 24.4 deg, < 20)
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 1.00 m about its top, < 0)
+FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.81 m, < 0.25; master 0.79 beam on)
+FAIL beam: it bumps, it does not ride up (the CG rises 0.21 m at the most, < 0.15; back off the float 3.42 m/s, reported)
+
+sweep.txt:
+build exit 0
+1
+V7 K2.0 C1 P1 D1.0 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out|  FAIL bow: it stays upright (the worst roll 32.6 deg, < 20)|  FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float'|  FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto i|  FAIL bow: it bumps, it does not ride up (the CG rises 0.26 m at the most, < 0.15; back o|  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float|  FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto | wall: 1.46 m/s into / off
+V7 K2.0 C1 P1 D1.25 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out|  FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)|  FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float'|  FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto i|  FAIL bow: it bumps, it does not ride up (the CG rises 0.33 m at the most, < 0.15; back o|  FAIL beam: it stays upright (the worst roll 44.5 deg, < 20)|  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float|  FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto |  FAIL beam: it bumps, it does not ride up (the CG rises 0.26 m at the most, < 0.15; back | wall: 1.46 m/s into / off
+V7 K2.0 C1 P1 D1.5 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out|  FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)|  FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float'|  FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto i|  FAIL bow: it bumps, it does not ride up (the CG rises 0.36 m at the most, < 0.15; back o|  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float|  FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto |  FAIL beam: it bumps, it does not ride up (the CG rises 0.15 m at the most, < 0.15; back | wall: 1.46 m/s into / off
+V7 K2.0 C1 P1 D1.75 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out|  FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)|  FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float'|  FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto i|  FAIL bow: it bumps, it does not ride up (the CG rises 0.43 m at the most, < 0.15; back o|  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float|  FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto |  FAIL beam: it bumps, it does not ride up (the CG rises 0.18 m at the most, < 0.15; back | wall: 1.46 m/s into / off
+V7 K2.0 C1 P1 D2.0 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out|  FAIL bow: it stays upright (the worst roll 90.0 deg, < 20)|  FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float'|  FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto i|  FAIL bow: it bumps, it does not ride up (the CG rises 0.47 m at the most, < 0.15; back o|  FAIL beam: it stays upright (the worst roll 24.4 deg, < 20)|  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float|  FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto |  FAIL beam: it bumps, it does not ride up (the CG rises 0.21 m at the most, < 0.15; back | wall: 1.46 m/s into / off
+END 0
+
+trace.txt:
+V7 K2.0 C- P1 D1.0 pid 18478 {"n":0,"fyMax":0,"at":null}
+V7 K2.0 C- P1 D1.0 pid 18439 {"n":3739,"fyMax":14621.930058566923,"at":[1,"S0BR",0.5,0.0002,-5.429],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.435,"node":[133,"VR"],"n":80975}}}
+V7 K2.0 C- P1 D1.25 pid 18520 {"n":426,"fyMax":16408.414002164296,"at":[1,"S0BR",0.5,0.0002,-6.093],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.435,"node":[128,"HB"],"n":112852}}}
+V7 K2.0 C- P1 D1.5 pid 18633 {"n":2661,"fyMax":4888.814838231508,"at":[15,"S3TR",0.5,0.0161,-12.717],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.435,"node":[133,"VR"],"n":120497}}}
+V7 K2.0 C- P1 D1.75 pid 18827 {"n":1089,"fyMax":6498.665955945962,"at":[15,"S3TR",0.5,0.1119,-11.32],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.4349,"node":[120,"HB"],"n":136233}}}
+V7 K2.0 C- P1 D2.0 pid 18930 {"n":3450,"fyMax":7324.762764756702,"at":[15,"S3TR",0.5,0.1602,-10.657],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.435,"node":[136,"VF"],"n":214598}}}
