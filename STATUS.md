@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T13:27:34Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.66 3.18 3.88
+- State: ALIVE. Updated: 2026-12-22T13:37:37Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.28 4.03 4.01
 
 ## Running now (here)
 - reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B (WS-189 on the cut, built 687f0ffc51e7) running since 12:44Z, then A (579fb232f) -> claude/ci-results-reds-ws189-3ab
@@ -27,6 +27,8 @@
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
+
+- deform-noseleg-p2 (Deform): WAITING for 38fdd3d5a to reach origin (claude/deform-noseleg-wip is still 3519924c4 at 13:40Z); checks every minute for 2 h, then runs at once. The scar check's whole output goes up as scar_full.log -> claude/ci-results-deform-noseleg-p2
 
 ## Lane S (serial; each job holds while an INSTANT runs)
 1. reds-ws189-3ab - RUNNING (above)
