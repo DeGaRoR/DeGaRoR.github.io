@@ -1,5 +1,5 @@
-RUNNING a0-hp3-1: L13 of L26 started 2026-12-22T10:47:20Z
-counts: PASS 87 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 15 of 123
+RUNNING a0-hp3-1: L14 of L26 started 2026-12-22T11:17:43Z
+counts: PASS 90 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 11 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -106,10 +106,10 @@ counts: PASS 87 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   LOAD             | PASS   [L13.log]
   CONTACT          | FAIL (7 FAIL rows)   [L13.log]
   ENGUNITS         | PASS   [L13.log]
-  MONOWHEEL        | (not run yet, line 14)
-  MISSIONFEAS      | (not run yet, line 14)
-  DMGWIND          | (not run yet, line 14)
-  STORESPOT        | (not run yet, line 14)
+  MONOWHEEL        | PASS   [L14.log]
+  MISSIONFEAS      | FAIL (2 FAIL rows)   [L14.log]
+  DMGWIND          | PASS   [L14.log]
+  STORESPOT        | PASS   [L14.log]
   FINALCLEAR       | (not run yet, line 15)
   UNIFY            | (not run yet, line 15)
   TOUR             | (not run yet, line 15)
@@ -148,3 +148,7 @@ counts: PASS 87 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
       FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- MISSIONFEAS: FAIL
+   GATE MISSIONFEAS: FAIL (2)
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+      FAIL 3d ...and stops on the stand  (913.4 m)
