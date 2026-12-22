@@ -16,6 +16,7 @@ LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 06 exit 1, 746 s | 14 GATE lines
 LINE 07/19 start 20:12:15, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
 LINE 07 exit 0, 829 s | 9 GATE lines
+LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -84,10 +85,10 @@ LINE 07 exit 0, 829 s | 9 GATE lines
   WIPLINE          PASS       line 07: GATE WIPLINE: PASS
   FLEX             PASS       line 07: GATE FLEX: PASS (3 GATE lines, one per shard)
   DMGINST          PASS       line 07: GATE DMGINST: PASS
-  SPLAT            NOT RUN YET (line 08)
-  DMGGLASS         NOT RUN YET (line 08)
-  WETFX-PAGE       NOT RUN YET (line 08)
-  FRAMECOST        NOT RUN YET (line 08)
+  SPLAT            RUNNING    (line 08)
+  DMGGLASS         RUNNING    (line 08)
+  WETFX-PAGE       RUNNING    (line 08)
+  FRAMECOST        RUNNING    (line 08)
   FREIGHT          NOT RUN YET (line 09)
   CESSNAVREF       NOT RUN YET (line 09)
   INSTANTREL       NOT RUN YET (line 09)
