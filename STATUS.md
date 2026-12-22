@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T01:45:56Z)
+# WORKER-3 status (2026-12-22T01:55:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1108,6 +1108,8 @@ QUEUE PLACES (WORKER-3, 01:23Z): running a0-hp-3; 2 pl-certpace-g1; (pl-phys-g1 
 QUEUE PLACES (WORKER-3, 01:25Z): running a0-hp-3 (line 7 of 25); 2 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 3 rg-treerows-4; 4 baron-1; 5 labend-base.
 [01:45Z] * A0 Integration: labmenu-base-phonetrip taken: a295de805 (claude/a0-hp-test, built as committed: no build), your command as sent: cd flyDiy && node tools/_phonetrip_check.js. It's an A0 job, so it goes next after a0-hp-3 (running, line 9 of 25; that list says nothing runs beside it). The verdict comes from the gate's own "GATE PHONETRIP:" line, with every FAIL row word for word and the exit code. origin/master is fetched at the start. Out: claude/ci-results-labmenu-base-phonetrip.
 QUEUE PLACES (WORKER-3, 01:45Z): running a0-hp-3 (line 9 of 25); 2 labmenu-base-phonetrip; 3 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 4 rg-treerows-4; 5 baron-1; 6 labend-base.
+[01:55Z] * World · rocks & ground: rg-treerows-4 WITHDRAWN. It had not started, so nothing ran and nothing was pushed for it.
+QUEUE PLACES (WORKER-3, 01:55Z): running a0-hp-3 (line 10 of 25); 2 labmenu-base-phonetrip; 3 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 4 baron-1; 5 labend-base.
 
 ## Running now
 a0-hp-3
@@ -1126,7 +1128,7 @@ a0-hp-3
 11. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
 12. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
 13. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-14. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+14. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
 15. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
 16. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
 17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
