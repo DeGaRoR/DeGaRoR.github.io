@@ -1,0 +1,6 @@
+# helper E: pl-lite-g1, pl-ws458-g1 (+ its extras), baron-2, rg-treerows-5
+bash $W2S/pl2.sh pl-lite-g1 6bef971379af782310231c00ef7c6e899dc01d7a claude/perf-litegarage-1 BUILD,COMMITHYGIENE,GARAGEFIRST,PHONETRIP,ROUNDTRIP,UISMOKE,INSTANT,BOOT,GFX,FRAMECOST "WS-451, the Phone preset's garage on a PC is the studio, the world held until Go (PHONETRIP's new section 3 loads two more desktop pages)" >> $W2S/driver.out 2>&1
+bash $W2S/pl2.sh pl-ws458-g1 d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f claude/perf-workshop-1 WORKSHOP,GFX,HWCOV,UISMOKE,BOOT,PHONETRIP,GARAGEFIRST,COMMITHYGIENE "WS-458 WORKSHOP_HIDE (the ref is not a (built) commit: the built files are cand7's, --no-build as asked); after the battery _workshop_check.js and its ground mutant" >> $W2S/driver.out 2>&1
+bash $W2S/ws458x.sh >> $W2S/driver.out 2>&1
+bash $W2S/baron2.sh >> $W2S/driver.out 2>&1
+bash $W2S/tr5.sh >> $W2S/driver.out 2>&1

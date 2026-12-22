@@ -1,0 +1,3 @@
+# helper A (A0 asked these first): skis-b1, then nine64-b
+bash $W2S/skisb1.sh >> $W2S/driver.out 2>&1
+bash $W2S/n64b.sh >> $W2S/driver.out 2>&1

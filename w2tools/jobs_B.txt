@@ -1,0 +1,3 @@
+# helper B: reds-hp3t-k3, then cc2-b
+bash $W2S/hp3k3.sh >> $W2S/driver.out 2>&1
+bash $W2S/cc2b.sh >> $W2S/driver.out 2>&1

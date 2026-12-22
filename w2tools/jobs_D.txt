@@ -1,0 +1,5 @@
+# helper D: a0-labwater-m1, a0-boathull-m, a0-rt-fix-1, cockpitfix-stills2
+bash $W2S/lw1.sh >> $W2S/driver.out 2>&1
+bash $W2S/boatm.sh >> $W2S/driver.out 2>&1
+bash $W2S/rtfix1.sh >> $W2S/driver.out 2>&1
+bash $W2S/cfs2.sh >> $W2S/driver.out 2>&1

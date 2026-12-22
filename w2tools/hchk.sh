@@ -1,0 +1,4 @@
+# hchk.sh (sourced by the runners): hc <worktree> <full sha>: HEAD must be exactly the ref before line 1 (A0 Assist's rule, 20 Dec), else stop, say so and push
+# and (A0 Assist's standing rule, 21 Dec): origin/master is fetched fresh first, so COMMITHYGIENE does not read old commits; its SHA goes into meta.txt
+hc() { local h m; git -C /workspace/DeGaRoR.github.io fetch -q origin master:refs/remotes/origin/master 2>/dev/null; m=$(git -C $1 rev-parse origin/master 2>/dev/null); echo "origin/master fetched fresh: $m" >> $O/meta.txt
+  h=$(git -C $1 rev-parse HEAD); if [ "$h" = "$2" ]; then echo "HEAD $h, checked ($1)" >> $O/meta.txt; else echo "STOPPED $ID: $1 HEAD is $h, not the ref $2 - nothing run" | tee $O/summary.txt >> $O/meta.txt; $S/push3.sh $ID $OUT $2 $O " (stopped: HEAD not the ref)" >/dev/null 2>&1; echo "STOPPED $ID: HEAD not the ref"; echo "END $ID $(date -u +%T)"; exit 6; fi; }
