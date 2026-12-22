@@ -1236,7 +1236,12 @@
  {
   "id": "SIMWORKER-FLOAT",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SIMWORKER-FLOAT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HITBOX",

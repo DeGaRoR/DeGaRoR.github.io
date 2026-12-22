@@ -1,4 +1,4 @@
-COUNTS 98 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 6 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 99 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 5 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -314,7 +314,8 @@ TAXICLEAR        line15  FAIL
     row:   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 RETRACT          line16  PASS
     GATE RETRACT: PASS
-SIMWORKER-FLOAT  line17  PENDING
+SIMWORKER-FLOAT  line17  PASS
+    GATE SIMWORKER-FLOAT: PASS
 HITBOX           line18  PENDING
 RECDIVERGE       line19  PENDING
 BETA             line20  SKIPPED-BROWSER (withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list))
