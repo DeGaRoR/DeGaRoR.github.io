@@ -5,3 +5,4 @@ start 2026-12-22T06:01:36Z
 S1-fetch: 2026-12-22T06:01:40Z -> 2026-12-22T06:01:55Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 28eb53644d1633992c9a4fd50a2f758dd4221a6e && (git worktree remove --force /workspace/wt-pilot-turnaround-1 2>/dev/null; git worktree add -q --detach /workspace/wt-pilot-turnaround-1 28eb53644d1633992c9a4fd50a2f758dd4221a6e)
 S2-head: 2026-12-22T06:01:55Z -> 2026-12-22T06:01:55Z exit 0: test "$(git rev-parse HEAD)" = "28eb53644d1633992c9a4fd50a2f758dd4221a6e" && echo "HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked
+G1: 2026-12-22T06:02:03Z -> 2026-12-22T06:03:48Z exit 0: cd flyDiy && DBG=1 node tools/pilot_one_turnaround.js cub nv_strip
