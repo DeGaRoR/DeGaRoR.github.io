@@ -1,3 +1,8 @@
+SCAR FULL RUN (scar_full.log): GATE DMGSCAR (475 s, 3 builds, the certificate stamped)
+GATE DMGSCAR: FAIL (2 of 111)
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 231 strokes, at most 6 a frame (cap 64), every one queued for the page
+
 DONE 2026-12-22T13:26:55Z: ### command exit 0.
 deform-noseleg-p 3519924c4 (claude/deform-noseleg-wip) [build uncommitted]: scardrop metal, scardrop2 metal 3.048, scardrop2 metal 6 (all exit 0), then _dmg_scar_check.js | tail -40 as asked.
 GATE DMGSCAR: FAIL (2 of 111). The 2 FAIL rows fall OUTSIDE the last 40 lines asked for. WORKER-10 is re-running _dmg_scar_check.js whole on the same SHA; it lands here as scar_full.log.
