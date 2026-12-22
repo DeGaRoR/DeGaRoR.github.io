@@ -144,3 +144,9 @@ GATE SAILPLANE: PASS
 [run_gates] 11/16 jobs done · running POD 144 s, PHYSPAGES 124 s
 [run_gates] 11/16 jobs done · running POD 174 s, PHYSPAGES 154 s
 [run_gates] 11/16 jobs done · running POD 204 s, PHYSPAGES 184 s
+[run_gates] 14/16 jobs done · running BENCH 7 s
+[run_gates] 14/16 jobs done · running BENCH 37 s
+[run_gates] 15/16 jobs done · running DMGCERT 8 s
+[run_gates] 15/16 jobs done · running DMGCERT 38 s
+[run_gates] 15/16 jobs done · running DMGCERT 68 s
+[run_gates] 15/16 jobs done · running DMGCERT 98 s
