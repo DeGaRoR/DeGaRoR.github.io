@@ -1,0 +1,66 @@
+redsmap-1: branch 14fa888eb 4 PASS / 4 FAIL (CONTACT, TERRAINMATCH, PREMRASTER, PREMCOOK); base 9e1e85e75 4 PASS / 4 FAIL (same four gates); red rows: 18 on both, 0 only branch, 6 only base
+
+Both builds succeeded (build exit 0). No gate was cut at 1800 s on either side, so no 3-hour rerun was needed.
+Verdicts below are copied from each gate's own 'GATE <ID>: PASS|FAIL' line.
+
+== BRANCH side 14fa888eb2b68f5c5a7100bead682f61a8520b12 (br.gates.log) ==
+GATE PATCHBOUNDS: PASS
+GATE STRIPINC: PASS
+GATE PATCHWORKER: PASS
+GATE CONTACT: FAIL
+GATE TERRAINMATCH: FAIL
+GATE PREMRASTER: FAIL
+GATE PREMCOOK: FAIL
+GATE PAVEMENT: PASS
+
+== BASE side 9e1e85e75e8f72c11dd86366d66e185f70fd410f (base.gates.log) ==
+GATE PATCHBOUNDS: PASS
+GATE STRIPINC: PASS
+GATE PATCHWORKER: PASS
+GATE CONTACT: FAIL
+GATE TERRAINMATCH: FAIL
+GATE PREMRASTER: FAIL
+GATE PREMCOOK: FAIL
+GATE PAVEMENT: PASS
+
+== FAIL rows compared by check name ==
+(rows are matched by gate + check text; where the trailing measured numbers differ, both lines are given word for word.
+ 'same text both sides' = the row is word-for-word identical on both sides)
+
+--- ON BOTH (18) ---
+  [CONTACT] (same text both sides) FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  [CONTACT] (same text both sides) FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  [TERRAINMATCH] (same text both sides) FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  [TERRAINMATCH] (same text both sides) FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  [TERRAINMATCH] (same text both sides) FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  [TERRAINMATCH] (same text both sides) FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  [TERRAINMATCH] (same text both sides) FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  [TERRAINMATCH] (same text both sides) FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  [CONTACT] branch: FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  [CONTACT] base:   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  [CONTACT] branch: FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+  [CONTACT] base:   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  [CONTACT] branch: FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+  [CONTACT] base:   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  [CONTACT] branch: FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  [CONTACT] base:   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  [TERRAINMATCH] branch: FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+  [TERRAINMATCH] base:   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  [TERRAINMATCH] branch: FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+  [TERRAINMATCH] base:   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  [TERRAINMATCH] branch: FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+  [TERRAINMATCH] base:   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  [TERRAINMATCH] branch: FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+  [TERRAINMATCH] base:   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+  [PREMRASTER] branch: FAIL the raster against the analytic ground, 175941 points: p50 0.000 mm, p99 2.35 mm, p99.9 9.4 mm, worst 134.7 mm (micro w6:micro)
+  [PREMRASTER] base:   FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+  [PREMCOOK] branch: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.5 mm, worst 47.0 mm at (49.3, -10603.4))
+  [PREMCOOK] base:   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+--- ONLY BRANCH (0) ---
+--- ONLY BASE (6) ---
+  [CONTACT] FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  [TERRAINMATCH] FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  [TERRAINMATCH] FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  [TERRAINMATCH] FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  [TERRAINMATCH] FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  [TERRAINMATCH] FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
