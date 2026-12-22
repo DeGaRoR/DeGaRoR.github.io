@@ -1,6 +1,6 @@
-2026-12-22T04:16:47Z
+2026-12-22T04:20:33Z
 RUNNING: a0-hp-5 since 01:09Z (line 12 of 13 again since 04:06Z after a 2nd container restart; lines 1-11 stand; DERIVED 31 of 32 PASS before it, list:106 Spitfire (WIP) FAIL)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 a0-sound-3 (b9c44f56b, 7 gates, reds then on a295de805 and master) / 3 a0-boathull-d (DERIVED on 9d9311c70 and on master 28eb53644, both built, by check name; DERIVED is ~2 h a side here) / 4 pl-master-tf / 5 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 6 labback-2 / 7 nine63-master. a0- jobs wait for a0-hp-5 (the release list, kept whole in one lane). MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10). dragsame-b CANCELLED.
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and on master 28eb53644, both built, by check name; ~2 h a side) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 labback-2 / 6 nine63-master. DROPPED: a0-sound-3 (A0 Assist 04:2xZ: its check moves to the merged cut on the box; never started here). MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10). dragsame-b CANCELLED.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 92; every result is on its claude/ci-results-<id> branch)
-rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
+(last 36 of 93; every result is on its claude/ci-results-<id> branch)
 a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
 reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
 a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
@@ -45,3 +44,4 @@ width-1-ab DONE 2026-12-21T22:08Z (4ecdcd9a1 vs master 6167a7873, 30 gates both 
 width-c7-2 DONE 2026-12-22T01:09Z (A f621667b1 vs master 28eb53644, 15 gates: both 11P/4F, same 14 FAIL rows; push 2daca8a15)
 engrows-2-ab WITHDRAWN 2026-12-22T02:5xZ -> WORKER-10 (A_b1 done here; partial on its branch)
 garageids-2 DROPPED 2026-12-22T03:2xZ -> WORKER-9 (never started here)
+a0-sound-3 DROPPED 2026-12-22T04:2xZ (never started; its check moved to the merged cut on the box)
