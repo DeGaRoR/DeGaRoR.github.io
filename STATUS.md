@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 07:10Z
+# WORKER-2 status, 2026-12-22 07:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -627,6 +627,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp-2 STOPPED 06:47Z (obsolete at A0 Integration's word): lines 1-24 pushed, L25 NO VERDICT (TREESHEETS cut by its own 3500 s cap on software GPU), L26 + base dropped. agleg-2 running since 06:48Z; then skis-b1, labend-4, a0-slope-2, reds-hp3t-k3, cc2-b ... Helpers: A0 Integration says the user allowed extra cloud sessions - a relayed claim, not the user's own word here; asked the user
 - a0-slope-2 DROPPED before it ran (A0 Integration: a0-slope-2b ran green on WORKER-1); reds-hp3t-k3 now after labend-4
 - pilotreds-3-pilot DROPPED before it ran; pilotreds-4-pilot (RADIALDIV fix) on 14a735fb3 in its place
+- baron-3 updated before it ran: LINE A now ad364268e (Livery); B unchanged
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
