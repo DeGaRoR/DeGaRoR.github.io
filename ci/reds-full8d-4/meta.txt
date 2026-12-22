@@ -17,3 +17,5 @@ L1 end   2026-12-22T12:27:46Z
 (first launch 12:27:48-12:28:44Z: a bug in this runner script (not the game) re-ran line 2 eight times, ~5 s each, all identical; runner fixed; line 2 run again below as the counted run)
 L2 start 2026-12-22T12:29:09Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,FLIGHTREC,ANIMALS
 L2 end   2026-12-22T12:29:14Z
+L3 start 2026-12-22T12:29:17Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRICE,CITYCOOK,FLOATSCLASSIC
+L3 end   2026-12-22T12:30:58Z

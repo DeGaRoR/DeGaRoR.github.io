@@ -284,3 +284,537 @@ wall               5.3 s  (jobs 2)
 
 BATTERY: PASS
 ### L2 exit 0
+### L3: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRICE,CITYCOOK,FLOATSCLASSIC
+[run_gates] 3/14 jobs done · running FLOATSCLASSIC 30 s, MASS 3 s
+=== MASS ===
+-- the door (B1/B3) --
+  ok     door: totalM follows the drain, live (-20.0 kg for -20)
+  ok     door: cgPos stays exact through a drain (err 0.0e+0)
+  ok     door: reset() restores the design mass (err 0.0e+0)
+-- the fuel record --
+  ok     fuel: the recorded kilos ARE the billed kilos (86.4 of 86.4)
+  ok     fuel: on exactly the four tank nodes, a pair at each spar (4)
+-- the integrator at dry mass (B2) --
+  ok     substeps: sized so the DRY airframe stays under the stability bound (0.449)
+  ok     substeps: a fuel beam stiffens as it drains (x1.16) — the mechanism is real
+  ok     substeps: dry sizing never asks for less than full (78.8 vs 78.8)
+-- the taxi feedforward (B4) --
+  ok     taxi: the feedforward follows the live mass (0.215 -> 0.179)
+-- the sheet at reserves (B5) --
+  ok     reserve: the sheet at reserves exists when there is fuel
+  ok     reserve: it is lighter (452 vs 526 kg)
+  ok     reserve: the CG MOVES with the fuel (0.833 vs 0.848 m) — the single-number plaque was the lie
+  ok     reserve: ...and so does the static margin (0.1906 vs 0.1911)
+  ok     reserve: no sheet when there is no fuel to burn
+-- the CG envelope (2026-09-03) --
+  ok     envelope: the four loading corners exist
+  ok     envelope: the aft corner IS the aft-most (full cabin · full fuel)
+  ok     envelope: the reported margin is the WORST corner's (0.159)
+  ok     envelope: filling the cabin moves the CG aft (73 mm)
+  ok     envelope: the as-drawn loading is never worse than the worst corner
+   solo · full fuel           cg  29% MAC  margin 0.191
+   solo · reserves            cg  28% MAC  margin 0.191
+   full cabin · full fuel     cg  34% MAC  margin 0.175
+   full cabin · reserves      cg  34% MAC  margin 0.159
+-- the twin guard (B8) --
+  ok     twin: a second engine is clamped out until the mounts are real (1)
+GATE MASS: PASS
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== PROGRAMS ===
+GATE PROGRAMS
+  ok   1 the first frame links nothing the compile step did not (22 programs warmed)
+  ok   1 CONTROL: the old warm-up (RGBA packing, per side, no lights) leaves the shadow pass its own programs to link  (8 depth programs on the first frame)
+  ok   1 a point light's shadow (distance programs) is warmed too
+  ok   1 a caster switched off by distance (userData.mayCast) has its depth program warmed: its shadow coming on links nothing (0; CONTROL without the flag: 1)
+  ok   1 the warm-up's stand-ins leave the casters where they are (11 stand-ins; none of the casters' listeners fired)
+  ok   2 two boots key the same programs  (22 programs)
+  ok   2 two boots link the same sources  (22 links)
+  ok   2 no program key or source carries a uuid
+  ok   2 no customProgramCacheKey in src/viewer reads a uuid, an id, a clock or a counter
+  ok   3 the rock map's sprite bake and map link each program once  (3 links, 3 distinct)
+  ok   3 a recentre of the rock map re-links nothing  (0 links)
+  ok   3 a kept PMREMGenerator bakes again on no link; a new one after a dispose links again (three's rule the kept one avoids)  (2 / 0 / 2 links)
+  ok   3 bakeHangarEnv keeps its generators (envGen), none made or disposed per bake
+  ok   4 aa_resolve, post_fx and clouds publish warmList()
+  ok   4 the roll-out's compile step warms the depth variants in the lit scene and every listed pass
+  ok   4 the shed's boot compile warms its depth variants and the passes (compileDepthVariants(hangarScene))
+  ok   4 PMREM warms before the placeholder draw; room and shadow programs warm before the cube bake
+  ok   4 probeLightPadding is found beside probeCompileDress (the dress calls it)
+  ok   4 probe compile uses cube visibility/layers and restores every field even on failure
+  ok   4 nothing else in src/viewer declares PROG_WARM
+  ok   4 shader_warm.js ships before app.js
+  ok   5 pattern overlay rebuilds retain their warmed programs  (3 / 3 / 3 / 3)
+  ok   5 the phone's bare field (WS-391) asks for no ribbon and links nothing  (0 links)
+  ok   5 control: releasing every pattern holder makes the same programs link again  (3)
+  ok   6a every gl.linkProgram has a row, numbered as the recorder numbers its link events  (11 rows, 11 links)
+  ok   6a every row is a three.js program (type, name, key) and every live three.js program has its row  (11 live programs)
+  ok   6a a row's fingerprint and sizes are those of the very source its link compiled
+  ok   6b the inline form (userData.progOwner in the constructor) and PROGRAMS.own() both name the material's programs
+  ok   6b a clone is its source's (Material.copy carries userData)
+  ok   6b a material with two owners gives its program both
+  ok   6b two materials on ONE program: both owners, and the census counts 2 holders under 2 names (three writes the first one's name into the source)  (crate / barrel)
+  ok   6b an undeclared material's programs are UNOWNED, and counted  (1 unowned: MeshPhongMaterial)
+  ok   6b the shadow pass's depth programs are owned by the casters they are warmed for  (4 depth programs: shadow pass / depth <- town / houses / walls)
+  ok   6a each row says how it was made (compile) and into which target
+  ok   6a the variant is readable: the #defines of three's prefix  (HAS_NORMAL SHADOWMAP_TYPE_PCF STANDARD USE_FOG USE_REVERSED_DEPTH_BUFFER USE_SHADOWMAP ... (11))
+  ok   6a the variant carries the body's axes too: light and shadow counts, tone mapping, output transfer, OPAQUE  (LIGHTS=1.0.0.1 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6a every lit program has its light counts; a depth program (drawn into a shadow map) has no tone mapping; every text was read when the table was asked  (11 texts read)
+  ok   6a the log has one prog event a program (owner, fingerprint, step) joined to its link event by number
+  ok   6f the first frame links nothing more; each program it draws with has its first draw logged, none before it was ready  (9 drawn of 11)
+  ok   6c declared or not: the same program keys and the same sources (the owner is in neither)  (11 programs)
+  ok   6c no owner string in any key or source
+  ok   6d a program first made by a frame is LATE: made in a render, owned, with the object that drew it  (render world/pier/lamp)
+  ok   6d a late program nobody declared is unowned, and the row still says which object drew it  (world/pier/stray)
+  ok   6d a depth program the warm-up missed is named as the shadow pass's (made in the shadow pass)  (0 late depth)
+  ok   6e a link the driver finishes after 3 polls: last seen pending and first seen ready are the times three asked  (1030 / 1040)
+  ok   6e with the registry the context is asked exactly what it is asked without it (no status poll, no getError added)  ({"linkProgram":7,"getProgramParameter":28,"poll":28})
+  ok   6e a progready event a program: ms since its link, the last pending time, how it was seen
+  ok   6e awaiting(t): the programs submitted and not yet seen ready at t
+  ok   6f a program a draw WAITED on is flagged with the ms, its readiness ended by that status query, and the recorder's linkwait event names it  (9 held draws, 40 ms each)
+  ok   6h a program's FIRST USE has its cost: from three's first status query of it to the switch (here the 40 ms its link held the draw)  (9 first uses, 40 ms)
+  ok   6h the frame's new GPU data is an event: the buffers created, their ms and KB (the calls themselves unchanged)  ({"at":"loop","tex":[2,0,0.5,0],"buf":[4,8,1],"sub":[0,0],"mip":[0,0],"geo":0,"texNew":0})
+  ok   6h the next frame, which makes nothing new, logs no program and no GPU-data event
+  ok   6i ?recup=1 wraps the three needsUpdate setters (BufferAttribute, InterleavedBuffer, Texture)  ([true,true,true])
+  ok   6i the scenes kept for the naming are the 64 drawn most RECENTLY (70 bakes kept alive, then two more: the last drawn first, the oldest bake dropped)  (64 kept)
+  ok   6i the wrapped setters still do three's own work (the versions move as before)  (96 / 96)
+  ok   6i an attribute rewritten every frame: its mesh, its material's owner, every frame, its bytes, its content CHANGED  ({"kind":"attr","what":"position","owner":"terrain / island ground / splat","at":"world/wing","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"24 x 3 Float32","marks":96,"frames":96,"per100":100,"KB":0,"MB":0,"sampled":2,"unchanged":0})
+  ok   6i a table texture marked every frame with the same bytes: named by the material that holds it, and flagged UNCHANGED  ({"kind":"tex","what":"userData table","owner":"town / houses / roofs","at":"world/town/roof","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"64x64 data","marks":96,"frames":96,"per100":100,"KB":16,"MB":1.5,"sampled":2,"unchanged":2})
+  ok   6i an attribute marked once is counted once  (1)
+  ok   6i an object marked three times a frame is three marks and ONE upload a frame (its bytes once)  (288 marks, 96 frames, 1.5 MB)
+  ok   6i an object no scene holds still says who marked it (the caller of the setter, at its first mark) and what it is  (Object.run@_progid_check.js:235 < Object.<anonymous>@_program_check.js:279 | 64x64 data | 24 x 3 Float32)
+  ok   6i the GL's own count: the attribute three re-uploads every frame has its row by its ARRAY - made once then updated in place, every frame, its owner, and the game's function that asked for the render  ({"kind":"buf","call":"bufferData+bufferSubData","what":"position","owner":"terrain / island ground / splat","at":"world/wing","site":"Object.run@_progid_check.js:228 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 72","calls":97,"frames":96,"per100":100,"KB":0,"MB":0})
+  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
+  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
+  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
+  ok   6i ?recup=1 never walks a scene during the frames
+  ok   6i ?recup=2: an object gone from the scene before the table is asked keeps the owner a walk gave it, in both tables  (terrain / island ground / splat @world/shortlived)
+  ok   6i ... and each walk is an event with its ms (the diagnostic's own spike, named as such by the ledger)  (2 walks)
+  ok   6i without the switch the setters are three's own and no table exists
+  ok   6i the saved log carries the table (null without the switch)
+  ok   6a three point lights that cast nothing read LIGHTS=1.3.0.0 / SHADOWS=1.0.0 (the text indexes pointLightShadows[ 2 ] in its unrolled loop: that is not a count)  (LIGHTS=1.3.0.0 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6j a frame whose work reached 50 ms logs its laps once (the frame's start, then each lap's slot in order); the shorter frames log none  (1 events, 4 laps)
+  ok   6j each lap carries the time it ended: the mirror's window is [start, +30], the render's the 31 ms after it  (30 / 31)
+  ok   6j ?reclaps=4: one short frame in four is kept for the steady census - the log's `laps` table, [work, then the laps] a row; no event, nothing allocated in the frame  (3 of 12 frames)
+  ok   6j by default the census keeps one frame in 256 (none of three)
+  ok   6g ?progid=0 leaves the page unhooked: the same links, keys and program switches on, off and lite  (11 links, 2000 switches)
+  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.125 ms a program (62 KB of GLSL, 2.0 ns a char); 2 owner look-ups; warm + 200 frames: on 91 ms, off 70 ms, lite 78 ms)
+  ok   6g ?progid=lite: no source hash, no defines; the sizes and the owners stay
+  ok   7 the scan finds the game's material sites (src/ and the shipped generators)  (388 sites in 92 files)
+  ok   7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (379 declared, 9 tagged)
+  ok   7 every owner reads feature / system / variant, its feature one of the table's (24)
+  ok   7 the sites declared by a tag (a comment: the owner is set where the scanner cannot follow) stay few, and are listed  (viewer/flown_bake.js:851, viewer/flown_bake.js:852, viewer/hangar.js:1786, viewer/parked.js:1423, viewer/parked.js:1424, viewer/shader_warm.js:94, viewer/shader_warm.js:94, viewer/workshop.js:131, tools/_hangar_gen.js:305)
+  ok   7 no file puts progOwner into a cache key, a material name or a shader
+  ok   9a the scan finds the game's Worker sites (src/ and the shipped tools)  (11 sites in 10 files)
+  ok   9a every Worker is made with a name (new Worker(url, { name: 'feature / system / what' }))  (garage / bench / checks and the performance sheet | terrain / flown ground / bake | town / houses / texture array pack | town / houses / builder | ui / map / paper edge | fleet / parked aircraft / decimate | terrain / rock bias / island bake | terrain / rock ring / chunks | terrain / rock ring / map tiles  | aircraft / flight physics / sim host | garage / readouts / energy and balance)
+  ok   9a every worker's name begins with one of the table's features
+  ok   9b the page's Worker is wrapped, on the same prototype
+  ok   9b new Worker() gives the page's own worker object, made with the very arguments of the site (one argument stays one)
+  ok   9b a message is passed on untouched: the same object, the same transfer list, the same return
+  ok   9b the site's handler is still its own: read back as set, called once a reply with the worker as this, its return kept
+  ok   9b terminate() reaches the worker each time it is called
+  ok   9b the header lists the workers by name (a site without a name reads UNNAMED), without the buckets  (town / houses / builder | UNNAMED)
+  ok   9b a worker's row: made, first sent, last reply, ended; sent, received, the most requests out, the main thread's ms in its handler  ({"n":1,"name":"town / houses / builder","t":1000,"end":5100,"sent":2,"received":2,"handlerMs":20,"handlerMaxMs":20,"open":0,"maxOpen":2,"firstSent":1000,"lastReply":5000,"cut":false,"bucketMs":250})
+  ok   9b its traffic in 250 ms buckets: [bucket, sent, received, handler ms, still out]  ([4,2,0,0,2,6,0,1,20,1,20,0,1,0,0])
+  ok   9b a worker that never spoke has an empty row
+  ok   9b made and ended are events (ended once, however often terminate is called)
+  ok   9b a reply whose handler held the main thread 16 ms or more is an event, by the worker's name (the quick one is not)  ([[1600,"wkmsg",20,"town / houses / builder"]])
+  ok   9b a handler set to null is null on the worker
+  ok   9b ?recwk=0 leaves the page's Worker untouched, and the log says null
+  ok   9b ?rec=0 leaves the page's Worker untouched, and the log says null
+  ok   9c a step that ends with the reply of a worker it had a request out to: bound by that worker, by name  (it ended with a reply of town / houses / builder (a request out for 8 of its 8 s; replies are timed to 250 ms))
+  ok   9c a worker in constant traffic is at every step's end: it is listed, never named as the bound  (main thread busy 0 s of 4; no program awaited; network not recorded; workers: aircraft / flight physics / sim host (a request out 4 s, 16 replies, constant traffic))
+  ok   9c a step no worker was out for says so  (main thread busy 0 s of 3; no program awaited; network not recorded; no worker had a request out)
+  ok   9c the timeline has a lane a worker and the slow reply handler among the named tasks  (worker 01: town / houses / builder | worker 02: aircraft / flight physics / sim host)
+  ok   9c a log without the table still says "workers not recorded", and proves nothing
+  ok   10a without the switch: no table, no chain  (30 queries for 40 frames (the whole frame's, 3 frames in 4))
+  ok   10a without the switch a frame opens at most one query  (30)
+  ok   10b the chain never nests a query (each ends before the next begins)  (268 queries begun)
+  ok   10b one frame in 4 is timed pass by pass and its row is kept  (16 frames, labels: world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each pass gets the GPU time spent between its boundaries (the mirror 6, the clouds' march 2, the scene pass 14 with the shadow maps' 3 apart, overlay 1.5, resolve 4, post 0.5)  (world 0.4, scene 0, hud 0, mirror 6, render 0, shadow 3, other 0.35, clouds march 2, scene pass 14, clouds overlay 1.5, aa resolve 4, post 0.5)
+  ok   10b the laps without a mark are their slot's (world 0.4, other 0.1 + 0.25, scene and hud 0); a slot that never had a segment is not a column  (world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each segment keeps the draw calls of the render that returned in it
+  ok   10b the passes sum to the frame (31.75)  (31.75)
+  ok   10b the header counts them, and the whole-frame coverage does not drop (a pass frame's gpu is its sum)  ({"every":4,"frames":16,"lost":0,"disjoint":0,"segMax":14,"lostBy":[0,0,0,0,0,0,0]} coverage 0.95)
+  ok   10d tools/gpu_passes.js: the passes by median, the largest first, their sum beside the whole frame's  (scene pass 14, mirror 6, aa resolve 4, shadow 3, clouds march 2, clouds overlay 1.5, post 0.5, world 0.4, other 0.35, scene 0, hud 0, render 0)
+  ok   10d its text names the passes
+  ok   10c another module's timer on a pass frame spoils that frame (counted: lost, rogue), the chain is closed first  (lost 1, rogue 1, nested 0)
+  ok   10c no row of a spoiled frame is kept
+  ok   10c the lost frame says why (lostBy.foreign)  ({"segments":0,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":1})
+  ok   10e seventy renders under the post mark lose no frame (the shadow map's wrapper splits a segment only inside the scene pass and the unmarked laps)  (lost 0, kept 9, the most segments in a frame 14 of 128)
+  ok   10e those renders add no segment, and the cap is far above a frame's count  (14 of 128)
+  ok   10e the shadow maps of the scene pass keep their own segment (3), the mirror its 6, the post mark its seventy draws  (shadow 3, scene pass 14, post draws 70)
+  ok   10e a frame over the cap is dropped whole and counted under lostBy.segments  ({"segments":3,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":0})
+  ok   10 the switch is ?recgpu=pass[:N] and the chain's state exists only under it
+  ok   10 aa_resolve.js marks its six passes
+  ok   8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time  ({"b1":{"n":1,"who":"test / blind / never polled","submit":1,"pendingUntil":null,"ready":101,"via":"poll","pendingS":100,"bound":true,"surePendingS":0,"blindS":100,"shareS":0,"crowd":null,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null},"b2":{"n":2,"who":"test / seen / polled","submit":1,"pendingUntil":5.7,"ready":5.8,"via":"poll","pendingS":4.8,"bound":false,"surePendingS":4.8,"blindS":0.1,"shareS":4.8,"crowd":0,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null}})
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== UPDATE ===
+67 checks ok
+GATE UPDATE: PASS
+=== PLANETHUMB ===
+36 checks
+GATE PLANETHUMB: PASS
+=== GROUNDLIB ===
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+PASS 1 every file the table names is on disk (66 sets)
+PASS 1 every cooked file (57) is one gzip stream of two 512^2 RGBA planes, named by the raw bytes' hash
+PASS 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (22 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 pavement: every key's two cooked planes are the texels the old code packed in Chrome (35 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 lot: every map file is byte for byte the old manifest's (15 maps; bound as plain textures)
+PASS 2 site: every map file is byte for byte the old manifest's (30 maps; bound as plain textures)
+PASS 2 splat: every map file is byte for byte the old manifest's (88 maps; the previews)
+PASS 2 pavement: every map file is byte for byte the old manifest's (140 maps; the bench)
+PASS 3 splat: the same 22 keys, in the same order
+PASS 3 pavement: the same 35 keys, in the same order
+PASS 3 lot: the same 5 keys, in the same order
+PASS 3 site: the same 10 keys, in the same order
+PASS 3 the splat's rows are RECIPE.library's order (a row's index is its layer)
+PASS 3 every set the splat's codes name has a cooked layer (14)
+PASS 3 every set the pavement's classes name has a cooked layer (24)
+PASS 4 every cooked file is what the cook makes from the table's maps now (57 re-cooked in memory)
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 2.2 s
+GATE GROUNDLIB: PASS
+=== BUILD ===
+ok     the shelf published window.GARAGE_SPEC
+  ok     the shelf has an update door
+  ok     the stock spec carries derived nulls (78)
+  ok     the envelope is tagged flydiy-build
+  ok     the envelope stamps the spec version
+  ok     the envelope carries the plaque and the logbook beside the spec
+  ok     ...and NOT inside it — a result is not a design decision
+  ok     every derived null comes back a null, same paths
+  ok     P -> cageToSpec -> cageFromSpec is identity
+  ok     ...and the layer keys ride through, not just the cage ones
+  ok     there are stock designs to check (6)
+  ok     every stock design loads exactly as its preset applied
+  ok     negative: the un-baked preset keys alone do NOT reproduce it
+  ok     the shelf lists all 6 of them
+  ok     the page declares at least one full build
+  ok     cessna 172: the build declares sections, never a cage
+  ok     piper cub: the build declares sections, never a cage
+  ok     jodel D112: the build declares sections, never a cage
+  ok     chinook: the build declares sections, never a cage
+  ok     every declared build is a listed stock design
+  ok     cessna 172: its engine rides through (a65_sensenich74)
+  ok     cessna 172: its wing rides through
+  ok     cessna 172: its paint and registration ride through
+  ok     cessna 172: its finish rides through
+  ok     piper cub: its engine rides through (a65_sensenich74)
+  ok     piper cub: its wing rides through
+  ok     piper cub: its paint and registration ride through
+  ok     piper cub: its finish rides through
+  ok     jodel D112: its engine rides through (a65_sensenich74)
+  ok     jodel D112: its wing rides through
+  ok     jodel D112: its paint and registration ride through
+  ok     jodel D112: its finish rides through
+  ok     chinook: its engine rides through (rotax582_ivo)
+  ok     chinook: its wing rides through
+  ok     chinook: its paint and registration ride through
+  ok     chinook: its finish rides through
+  ok     a partial sectioned file keeps the controls IT carried
+  ok     ...and its propeller
+  ok     ...and its systems
+  ok     ...and its bracing
+  ok     ...and its sectioned name and registration
+  ok     ...and the cage it actually carried
+  ok     a pre-G3 flat spec still lifts into sections
+  ok     ...carrying its name
+  ok     a cage-only file loads as a whole spec, not a fragment
+  ok     ...still carrying its cage
+  ok     ...with the derived fields still null, not frozen
+  ok     the name and registration survive a build
+  ok     ...and the paint you chose
+  ok     ...and the prop, the cowl and the fuel
+  ok     ...and the wing placement, which merges INSIDE the wing the join rewrote
+  ok     while the joined rows land: span is the editor's
+  ok     ...and the measured gear
+  ok     ...and the shape rides along
+  ok     explodeD never reaches the spec
+  ok     ...while a real deviation still does
+  ok     ...and an older file carrying one cannot set it either
+  ok     the unnamed working build saves with no slot name
+  ok     ...and takes the name once you give it one
+  ok     the named slot is written
+  ok     and the shelf lists it
+  ok     saving stamps the logbook stub with a build date
+  ok     the factory finish is null — a spec that says nothing gets the aeroplane its construction implies
+  ok     a spec from before the field normalises to the factory finish
+  ok     a finish rides through normalise verbatim — aeroskin.js owns which names and ranges are real, not this level
+  ok     clampSpec nulls a truthy non-object finish, the way it does the cage
+  ok     ...and leaves a real one alone
+  ok     the join writes the finish onto the build
+  ok     ...and writes the NULL, so paint can be stripped off again
+  ok     ...and says nothing at all when nothing measured it
+  ok     a changed tint is the new one
+  ok     ...and a section whose override was cleared is GONE
+  ok     ...and so is a wear that went back to zero
+  ok     and stripping the aeroplane back to the factory finish sticks
+  ok     applySpec applies the finish on every load, guarded only against a null spec
+  ok     ...and NOT only when the file happens to carry one
+  ok     both halves are published on window.CAGE_UI
+  ok     there are vintage fixtures to load (2)
+  ok     vintage build_flat_pre-v3.json loads and lands on v10
+  ok     vintage build_v7_ultralight_2026-09-05.json loads and lands on v10
+  ok     the fat build_v7_ultralight_2026-09-05.json re-saves without the aeroplane changing
+  ok     and the re-save of build_v7_ultralight_2026-09-05.json carries every row (725 of 725)
+  ok     the default aeroplane bakes to EVERY row it knows (689 keys) — a default that moves cannot move a saved design
+  ok     G3511: the opening rows are absent from a closed build (0 present) and ALL written once one section opens (12 of 12)
+  ok     G3515: the rear-pilot row is absent at 0 and written at 1
+  ok     ...cage rows and layer rows at their values, the view keys out
+  ok     deviating one layer key changes that value and adds no key
+  ok     a slim (older) file still loads: what it names it fixes, what it predates takes the default
+  ok     the migrator table carries exactly v5->v6 (the wing stations), v6->v7 (the energy vessels), v7->v8 (the rod taper), v8->v9 (the boom loft) and v9->v10 (the construction tile)
+  ok     v9->v10: an absent tile on an alloy spec becomes the alloy tile
+  ok     v9->v10: a chosen tile is kept over the spec's material
+  ok     v9->v10: no material at all -> the steel tube tile (the default aeroplane)
+  ok     v9->v10: a save with no cage is left alone
+  ok     v7->v8: a rod save carries its taper into boomLen (2.99 -> 4.45)
+  ok     v7->v8: a lofted taper is left alone
+  ok     v7->v8: twin booms are left alone
+  ok     v7->v8: absent keys read as the cage defaults (4.584)
+  ok     v8->v9: a lofted twin boom's diameter and taper become its four sizes (0.2/0.3 -> 0.1/0.15)
+  ok     v8->v9: a rod twin boom stays round
+  ok     v8->v9: a save without the pair is left alone
+  ok     sense: a counter-rotating pair keeps both hands through resolveSpec
+  ok     sense: absent reads as +1
+  ok     sense: anything but -1 is +1
+  ok     a v3 spec walks 3 then 4, in order
+  ok     ...and lands stamped v10
+  ok     ...and a migrator saw the RAW old shape (its rename took)
+  ok     a current spec walks nothing
+  ok     an old vintage is stamped current even with an empty table
+  ok     a FUTURE spec keeps its claim — this build does not lie about understanding it
+  ok     the plaque setter stores the certificate
+  ok     the certificate rides in the envelope, beside the spec, sheets and all
+  ok     loading hands the certificate to the bench, exactly once
+  ok     ...and only AFTER the loaded spec was applied — the storm is over
+  ok     a build saved without a certificate loads with none
+  ok     G116/G213: naming the surface default out loud changes nothing
+  ok     G213: a saved "wood" wing reads as fabric over wood
+  ok     G116: a carbon wing moves the wing ledger
+  ok     G116: the fuselage and the tail (its own construction named) moved by an order less than the wing (the gauge follows the gross)
+  ok     L2a: a silent tail follows the chosen carbon wing; a named one keeps its own
+  ok     G116: a stiffer (carbon) wing relieves the bracing - it does not grow and falls by at most 10 % of its mass (25.341 -> 23.999 kg)
+  ok     G116: the engines did not move
+  ok     G116: the gear re-rig is an order smaller than the wing change
+  ok     G116: a carbon fin moves the tail ledger
+  ok     G116: ...and the wing's and the fuselage's by an order less (the gauge)
+  ok     G116: an unknown material falls back to the aeroplane's own
+  ok     G116: the price moves the way the material table says
+  ok     G117: the same members exist either way
+  ok     G117: fuselage members move only by the aeroplane-level rescale
+  ok     G117: the wing members split into structure (material) and bracing (aeroplane) and nothing else — 56/8/0
+  ok     G117: the wing k moves by exactly the material table's own ratio
+  ok     G117: the damping follows the same material
+  ok     G117: naming the global changes no member at all
+  ok     writing pax:0 explicitly is the same aeroplane as not writing it
+  ok     pax 9 in a two-seater loads exactly one passenger, not nine (80.8 kg)
+  ok     a passenger weighs 80 kg (80.8)
+  ok     a passenger does not move the CG — the seat rows are collapsing onto one frame again, which is what made a full cabin load like a solo one (moved 102 mm)
+  ok     side4: three passengers weigh 240 kg (242.1)
+  ok     side4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     tandem4: three passengers weigh 240 kg (238.5)
+  ok     tandem4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     measured seat stations change where people sit, not how much they weigh (-0.9 kg)
+  ok     billing the people at their seats instead of the cabin pillars moves the CG FORWARD by their lever: expected 74 mm, got 78 mm — a pillar is not a chair
+  ok     the seat lever is arithmetic the builder can check: expected +92 mm, got +98 mm
+  ok     a malformed seatsX is ignored — the pillar rule stands
+  ok     single still builds with 1 aboard (437.2 kg, cg 0.7124)
+  ok     tandem2 still builds with 2 aboard (540.7 kg, cg 0.8438)
+  ok     side2 still builds with 2 aboard (549.5 kg, cg 0.7331)
+  ok     cabin.seats 6 on a side2 resolves to six seats (6)
+  ok     two filled seats weigh 160 kg wherever they are (161.2 / 161.4)
+  ok     the same two passengers in different seats are a different balance: expected +95 mm, got +97 mm
+  ok     the loading numbers are read off the occupancy list (occupants 3, crew 1, pax 2)
+  ok     the pilot is aboard whatever the list says — a seat 0 in the first place is ignored
+  ok     a list longer than the seats is cut to the seats (6)
+  ok     a malformed occupancy list reads as "the first N seats", never as a jump
+  ok     pilots + pax without a list is the first N seats, exactly as before
+  ok     the logbook counts its flights (built 2026-12-22 · 2 flights · 0.25 h)
+  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-22 · 2 flights · 0.25 h)
+  ok     the arrival's own clock is on its row
+  ok     the landing run rides the row
+  ok     a refused flight is still a row
+  ok     a row from before the clock is still a flight (built 2026-12-22 · 3 flights · 0.25 h)
+  ok     ...and does not poison the total to NaN (built 2026-12-22 · 3 flights · 0.25 h)
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+[run_gates] 12/14 jobs done · running PRICE 12 s
+[run_gates] 13/14 jobs done · running QSPARITY 14 s
+=== QSPARITY ===
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+  ok   quickshot measured the PC-6 at the table's level (133 / 175)
+  ok   the same frame: spinner tip z 5.7837 / 5.7837, thrust line y -0.3735 / -0.3735
+  ok   175 key measurements read by both agree to half their tolerance (largest: strut.at 0.0120, line.side.top.nose.cowl fore.offset 0.0000, line.side.top.nose.cowl fore.worst 0.0000)
+  ok   the same score: quickshot 133 / 175, the table 133 / 175
+  ok   quickshot --sheet wrote the stacked projection (307 KB)
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 19.9 s (with the compose) + 0.3 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 0278f1d3, record 53a4dad4, places 2cbbf5fe, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (0c758236f5f9b028)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== GFXLOOK ===
+(15 ms)
+GATE GFXLOOK: PASS
+=== FLOATSCLASSIC ===
+ABSENT - the Wipline line is what it was
+  ok    every Wipline hull (15 rows + DEF) hashes to the pin taken off master
+  ok    a Wipline preset carries no EDO key (the join writes none)
+  ok    a Wipline section has no dome (yt === yd everywhere)
+CATALOG - the EDO rows
+  ok    EDO 1320: the measured hull, its height solved for 599 kg: H 0.495 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 1650: the measured hull, its height solved for 748 kg: H 0.533 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2000: the measured hull, its height solved for 907 kg: H 0.568 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2440: the measured hull, its height solved for 1107 kg: H 0.607 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2870: the measured hull, its height solved for 1302 kg: H 0.641 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 4580: the measured hull, its height solved for 2077 kg: H 0.749 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 7170: the measured hull, its height solved for 3252 kg: H 0.869 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 78-28000: the measured hull, its height solved for 13154 kg: H 1.259 m = 0.73 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.08 %, bare deck
+DOME - the section and the reserve
+  ok    the measured section a third up the forebody: the side leans in 20.4 deg (formers 19-30) to a shoulder 0.69 of the half-beam out (0.63-0.74), 0.71 up the topside (0.53-0.77), the arc leaving it at 36.3 deg (tangent-ish: no knuckle)
+  ok    the measured profile: the keel within 0.011 of the depth of the plan's eight points, the step 0.12 of the depth deep at 0.573 L, the stern 0.39 of the depth deep (plan 0.39), a level deck
+  ok    the fluted bottom: the ridge 8.0 % of the half-beam under the V ahead of the step (formers A, B, D: 7.4-9), the flutes concave, a straight V at the bow (0.0 %) and aft of the step (0.0 %); the physics' ridge holds the flutes' area
+  ok    the EDO 2000 at the plan's proportions holds 907 kg at 4.72 m (15.5 ft hull; the owners' 16 ft is bumper to transom)
+  ok    levelVolume to the deck = volDeck (the section family and the panels agree)
+  ok    the dome is honest: the same rows flat-decked hold 1140 kg, domed 907 kg, and the advisor's reserve reads the dome
+WEIGHT AND PRICE - every model carries both, the ledger bills the pair in place of the wheels
+  ok    every catalogue row has a price and a hull mass (23 rows)
+  ok    the sourced figures: an EDO 2000 pair 263 lb installed (119 kg), a Model 78 float 2,284 lb (1036 kg), an EDO 2000 pair 15,000 credits rigged
+  ok    a catalogue price is its own family's: a Wipline row's name kept on a hull turned EDO is priced as an EDO
+JOIN - the style rides the game's own load path
+  ok    as saved: the PA-18's float record names no style
+  ok    style row 1: the record carries the EDO deck over the same rows (same length and beam)
+  ok    the vintage ventral flies its own area: the tail's Sv 1.058 -> 1.076 m2 (+0.0184, the lobe's 0.841 c h against the plate's)
+  ok    the frame flies the dome (911 kg to the deck against the flat deck's 1171)
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PRICE ===
+Continental A-65                         11000  real 9500-13000     x1.01  shop overhaul (Aviation Consumer)
+  Rotax 503                                 4700  real 4500-5000      x1.01  zero-time rebuild
+  Rotax 582 + gearbox                       8800  real 8200-9500      x1.00  new (afors.uk, Controller)
+  Rotax 912 UL/ULS                         22000  real 20600-23700    x1.00  new (Motive, Six Chuter)
+  Rotax 915 iS                             51600  real 48500-55000    x1.00  new (Motive)
+  Rotax 916 iS                             55300  real 51000-60000    x1.00  new (flying411)
+  Continental O-200                        43000  real 40000-47500    x1.01  rebuilt / new (Air Power)
+  Lycoming O-320                           52000  real 48000-56000    x1.00  overhaul exchange 2024
+  Lycoming IO-360                          52000  real 48000-56000    x1.00  overhaul / rebuilt exchange
+  Lycoming O-540                           64000  real 61000-67000    x1.00  overhaul exchange 2024
+  DH Gipsy Major                           55000  real 43000-70000    x1.00  GBP 34-55k asking (afors.uk)
+  P&W R-985                                52000  real 45000-60000    x1.00  ESTIMATE
+  P&W R-1830                               78000  real 60000-100000   x0.99  ESTIMATE
+  P&W PT6A-114A                           390000  real 350000-433000  x1.00  P&WC flat-rate overhaul 2025
+  P&W PT6A-34                             420000  real 387000-455000  x1.00  P&WC flat rate 2026
+  P&W PT6A-27                             410000  real 372000-450000  x1.00  P&WC flat rate 2026 (PT6A-27)
+  P&W PT6A-42                             455000  real 420000-489000  x1.00  P&WC flat rate 2026
+  prop: fixed wood, Cub 1.88 m              3900  real 3500-4400      x1.01  Sensenich W72 (Univair)
+  prop: fixed metal, C172 1.91 m            9290  real 8200-10800     x1.01  Sensenich 74DM6 / McCauley 1C160
+  prop: composite 3-blade 1.73 m            3302  real 1300-4400      x0.72  Warp Drive / E-Props / IVO
+  prop: constant speed 2-blade 1.93 m      11085  real 10500-11800    x1.00  Hartzell via Van's + governor
+  prop: PT6A 3-blade 2.69 m (CS)           29239  real 18500-45000    x0.99  Hartzell (ESTIMATE today)
+  airspeed                                   350  real 254-374        x0.88  Swift (experimental)
+  altimeter                                  600  real 429-1200       x1.20  Winter
+  attitude, vacuum                          1900  real 1487-2495      x1.01  Falcon / Sigma-Tek
+  attitude, electric                        2800  real 893-4195       x0.69  non-TSO / TSO
+  turn coordinator                          1260  real 1195-1325      x1.00  RC Allen 82A
+  compass                                    630  real 455-883        x1.01  Airpath C2400
+  vacuum pump                                600  real 553-809        x1.11  Rapco
+  battery, lead                              180  real 183-281        x1.26  Odyssey PC680
+  battery, lithium                           520  real 379-450        x0.79  EarthX
+  alternator 60 A                           1150  real 1057-1287      x1.01  Plane-Power
+  starter                                   1100  real 1086-1120      x1.00  Sky-Tec
+  harness                                   1200  real 500-3000       x1.02  ESTIMATE
+  VHF COM                                   1600  real 1364-2110      x1.06  GTR 200 / Trig TY91
+  Mode-S transponder                        3400  real 3053-3893      x1.01  TT21 / GTX 335
+  VOR nav (used)                            2200  real 1995-3000      x1.11  KX 155 listings
+  portable GPS                               900  real 849-1549       x1.27  aera 660 / 760
+  panel GPS                                 6300  real 4995-7995      x1.00  GPS 175 / GNX 375
+  glass EFIS 7 in                           6500  real 3360-6500      x0.72  G3X Touch / SkyView HDX
+  main wheel + tyre + brake                  790  real 680-900        x0.99  Matco + a tyre
+  tailwheel assembly                        1200  real 1000-1410      x0.99  ABI / Scott 3200
+  bungee set                                 250  real 200-260        x0.91  Univair (ESTIMATE for the set)
+  spring-steel legs                         2200  real 2000-2500      x1.02  Grove class
+  lights (nav/strobe + landing)             1500  real 1190-1900      x1.00  AeroLEDs
+  fuel tank, Cub 44 L (alu)                  806  real 400-2274       x1.18  used J-3 tank / new PA-18 wing tank
+  plans: cub                               35517  real 35000-60000    x1.29  materials + engine + panel (ESTIMATE)
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+
+──────── summary ────────
+MASS      PASS     6.6 s
+TREE      PASS     5.8 s
+TREES     PASS    11.8 s
+PROGRAMS  PASS     5.1 s
+UPDATE    PASS     0.1 s
+PLANETHUMB PASS     0.0 s
+GROUNDLIB PASS     2.2 s
+BUILD     PASS     1.7 s
+LIVERYSTICKERS PASS     5.3 s
+QSPARITY  PASS    25.2 s
+CITYCOOK  PASS    21.2 s
+GFXLOOK   PASS     0.0 s
+FLOATSCLASSIC PASS    37.6 s
+PRICE     PASS    28.4 s
+total            151.0 s
+wall             101.7 s  (jobs 2)
+
+BATTERY: PASS
+### L3 exit 0

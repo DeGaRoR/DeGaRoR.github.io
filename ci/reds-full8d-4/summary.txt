@@ -21,7 +21,20 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
    ANIMALS            PASS   [GATE ANIMALS: PASS]
 
 == L3: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRICE,CITYCOOK,FLOATSCLASSIC
-   (not run yet)
+   GROUNDLIB          PASS   [GATE GROUNDLIB: PASS]
+   PLANETHUMB         PASS   [GATE PLANETHUMB: PASS]
+   BUILD              PASS   [GATE BUILD: PASS]
+   TREE               PASS   [GATE TREE: PASS]
+   LIVERYSTICKERS     PASS   [GATE LIVERYSTICKERS: PASS]
+   PROGRAMS           PASS   [GATE PROGRAMS: PASS]
+   UPDATE             PASS   [GATE UPDATE: PASS]
+   MASS               PASS   [GATE MASS: PASS]
+   TREES              PASS   [GATE TREES: PASS]
+   QSPARITY           PASS   [GATE QSPARITY: PASS]
+   GFXLOOK            PASS   [GATE GFXLOOK: PASS]
+   PRICE              PASS   [GATE PRICE: PASS]
+   CITYCOOK           PASS   [GATE CITYCOOK: PASS]
+   FLOATSCLASSIC      PASS   [GATE FLOATSCLASSIC: PASS]
 
 == L4: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,CERTGATES,MIXLEAD,CREWSYM,HOUSE,PAVEMENT,TUTORWALK,MOUNT,NEWPLANE
    (not run yet)
@@ -71,6 +84,6 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
 == L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
    (not run yet)
 
-COUNTS (83 gates run whole, per job.txt): PASS 14 / FAIL 0 / NO VERDICT 0
+COUNTS (83 gates run whole, per job.txt): PASS 28 / FAIL 0 / NO VERDICT 0
 DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
 (in progress)
