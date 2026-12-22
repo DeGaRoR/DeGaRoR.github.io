@@ -4306,6 +4306,9 @@ function renderPanel() {
       // sensible size for the new kind rather than carrying a number across
       for (const vs of EN.vessels) if (!isWater(vs)) vs.capacity = EN.kind === 'battery' ? 8 : 45;
       renderPanel(); relayout(); commit();
+      // WS-494: the cockpit follows the kind - the crew draws a fuel selector only on a fuel build (it reads the spec the
+      // commit just wrote), so the cage builds once more: a pack's cockpit loses the valve, a tank's gets it back
+      try { if (window.CAGE_UI && window.CAGE_UI.build) window.CAGE_UI.build(); } catch (e) {}
     });
   const meds = EN.kind === 'battery'
     ? Object.keys(C.CELLS || {}).map(k => [k, (C.CELLS[k].name || k)])
