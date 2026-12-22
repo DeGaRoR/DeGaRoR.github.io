@@ -1,0 +1,11 @@
+def keys/strings naming hinge|elev|joint: elevTau = 0.5355694080214091; noseJointOn = 1; stHinge = 0.4; finHinge = 0.45; elevator = {"chord":0.4734952845330208; joint = "square"; jointRun = 3; joint = "mount"; joint = "root"; joint = "strut"; joint = "attach"; joint = "gear"
+def top-level keys: nodes beams strips refs params spec parts clusters cert
+HF#88: 6 members: HR#92 (sec tail, cls tail), HB#96 (sec tail, cls tail), HF#87 (sec tail, cls tail), HR#91 (sec tail, cls tail), HB#95 (sec tail, cls tail), HTR#72 (sec tail, cls tail)
+HR#92: 6 members: HF#88 (sec tail, cls tail), HB#96 (sec tail, cls tail), HR#91 (sec tail, cls tail), HF#87 (sec tail, cls tail), HB#95 (sec tail, cls tail), HTR#72 (sec tail, cls tail)
+HB#96: 6 members: HF#88 (sec tail, cls tail), HR#92 (sec tail, cls tail), HB#95 (sec tail, cls tail), HF#87 (sec tail, cls tail), HR#91 (sec tail, cls tail), HTR#72 (sec tail, cls tail)
+HTR#72: 7 members: HF#88 (sec tail, cls tail), HR#92 (sec tail, cls tail), HB#96 (sec tail, cls tail), TPT#29 (sec tail, cls wire), TPB#28 (sec tail, cls wire), S6TR#27 (sec tail, cls tail), S6BR#25 (sec tail, cls tail)
+HR#80: 6 members: HF#76 (sec tail, cls tail), HB#84 (sec tail, cls tail), HR#79 (sec tail, cls tail), HF#75 (sec tail, cls tail), HB#83 (sec tail, cls tail), HTL#71 (sec tail, cls tail)
+HF#76: 6 members: HR#80 (sec tail, cls tail), HB#84 (sec tail, cls tail), HF#75 (sec tail, cls tail), HR#79 (sec tail, cls tail), HB#83 (sec tail, cls tail), HTL#71 (sec tail, cls tail)
+HB#84: 6 members: HF#76 (sec tail, cls tail), HR#80 (sec tail, cls tail), HB#83 (sec tail, cls tail), HF#75 (sec tail, cls tail), HR#79 (sec tail, cls tail), HTL#71 (sec tail, cls tail)
+HTL#71: 7 members: HF#76 (sec tail, cls tail), HR#80 (sec tail, cls tail), HB#84 (sec tail, cls tail), TPT#29 (sec tail, cls wire), TPB#28 (sec tail, cls wire), S6TL#26 (sec tail, cls tail), S6BL#24 (sec tail, cls tail)
+substep() lines naming 'hinge': 0

@@ -1,0 +1,11 @@
+job: deform-w4-power (WORKER-4 HELPER 8). Probe only, no gate run, no GATE verdict claimed.
+stick: 3275ea774e9fbcdb5f9d47bb4c76144e594202a2, worktree S/j11a (git worktree add --detach), git rev-parse HEAD = 3275ea774e9fbcdb5f9d47bb4c76144e594202a2; j11a build exit 0
+no-hold: 7c2b86a4d3f932389b0f149d9f54dd1378c17116, worktree S/j11b, git rev-parse HEAD = 7c2b86a4d3f932389b0f149d9f54dd1378c17116; j11b build exit 0
+(build: cd flyDiy && node tools/build.js, at about 18:07-18:09Z; nothing committed in either checkout; the probe copies deleted after the runs)
+commands, in each worktree's flyDiy/:
+  node mkpw.js tools/flight_core.js tools/_probe_core.js; node mkpw8.js tools/_dmg_settle_check.js tools/_probe_power.js
+  FLYDIY_CORE=tools/_probe_core.js node --max-old-space-size=6144 tools/_probe_power.js --build metal > pw_<ref>.log 2>&1   (j11a exit 0; j11b exit 0; the two ran side by side)
+  node pwan.js stick=pw_stick.log no-hold=pw_nohold.log; node hinge.js <flyDiy/tools> <flyDiy/tools/flight_core.js>
+UTC: probe runs 2026-12-22T19:09:46Z - 2026-12-22T19:11:05Z
+the copies probe/_probe_core.j11a.js (stick) / .j11b.js (no-hold) and probe/_probe_power.*.js are the exact files flown
+nproc 4; node v22.24.0

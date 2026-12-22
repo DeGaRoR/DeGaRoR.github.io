@@ -1,0 +1,85 @@
+deform-w4-power, metal trunk-2.5, piece #12 (61 nodes, the same set throughout), mean W over the frames ending in (12, 15] s, stick 3275ea77 / no-hold 7c2b86a4 (probe only, no GATE verdict):
+  sources: gravity -1.810 / 0.127; aero -0.012 / -0.000; members -2.367 / -0.024 (k -0.564 / -0.018, c -1.803 / -0.006); TIE PASS +3.541 / +1.380; floor 0.013 / 0.004; ground -3.176 / -1.469 (friction -3.090 / -1.416, normal and the rest -0.086 / -0.053); oleo, tele, support, nose, lump, trunk, obstacles 0.000 on both
+  sum of the forces -3.812 / +0.018 W; KE of #12 at 12/13/14/15 s 0.571/0.803/0.594/0.632 J (stick), 0.157/0.195/0.033/0.045 J (no-hold); dKE/dt +0.020 / -0.037 W
+  gap dKE/dt - sum = +3.832 / -0.056 W: all of it in integrate + the clusters' shapeMatch/twistHold (integrate's KE change beyond the forces' F.v0 dt +214.259 / +245.572 W, the clusters -210.427 / -245.628 W, which almost cancel; no pass writes v directly, 0; nothing between substeps, 0)
+  so two feeds on the stick ref: the tie pass (+3.54 W) and the integrate+clusters residue (+3.83 W) against the dissipation (friction -3.09, member dampers -1.80, gravity -1.81 W)
+  the swing: all 8 tail nodes (HF#88 HR#92 HB#96 HTR#72 HR#80 HF#76 HB#84 HTL#71) v_y DFT peak 3.20-3.25 Hz, amplitude 0.14-0.17 m/s, zero crossings 2.83-3.17 Hz (no-hold: 1.50 Hz peak, amplitude 0.03-0.06 m/s)
+  hinge: no. The tail nodes sit on members only (sec tail; HTR#72 / HTL#71 also on 2 wires each to TPT#29 / TPB#28). The card has no hinge joint: stHinge 0.4 / finHinge 0.45 / elevator chord 0.473 are aero numbers. substep() has no line naming a hinge (probe/hinge_*.txt)
+  friction (3): TPB#28 stick: stuck -0.030 W over 18113 substeps (-0.04 W while stuck), sliding -3.023 W over 6187 substeps (-11.87 W while sliding); no-hold kinetic -1.353 W (24300 substeps). HR#80 stick: sliding -0.028 W (700), kinetic -0.009 W (151); no-hold kinetic -0.063 W (8457)
+
+How each number was obtained: probe/mkpw.js writes a probe copy of each ref's built tools/flight_core.js. Per substep, over #12's nodes, it takes v0 = v at the substep's start and adds up, for each pass, (f after the pass - f before it) . v0 x dt (in J); the members' k and c parts inside the beam loop; the friction at its two branches; and #12's KE at four points of the substep. probe/mkpw8.js writes the harness (the settle check's child, metal trunk-2.5 only), which prints one PW line per frame from t = 10 s. probe/pwan.js prints the table below from the PW lines. Mean W = (sum of the J over the 180 frames ending in (12, 15] s) / 3 s. KE at t = the PW line of that frame. The swing: DFT of v_y minus its mean over those 180 frame samples (60 Hz), 0.2-30 Hz in 0.05 Hz steps, and zero crossings / 2 / 3 s. The hooks only read p, v, f and m. All 24300 substeps ran the inline beam loop (none on the flat beam pass), so the k/c split covers every one.
+Caveat (mine): the integrate and cluster KE changes are 50-60 times larger than the net and of opposite sign, so the +3.83 W residue is a small difference of two large numbers. Over 12-15 s their four-part sum matches dKE/dt (0.020 / -0.037 W), so the bookkeeping closes, but only their net is a measured feed; the split between them depends on where the probe reads KE.
+
+deform-w4-power: piece #12 (the nodes of D.pc === D.pc[12]), metal trunk-2.5, frames ending in (12, 15] s; v = the node's velocity at the substep's start
+source (mean W over 12-15 s)                                                   stick       no-hold
+gravity                                                                       -1.810         0.127
+aero (aeroPass)                                                               -0.012        -0.000
+members total (the beam pass, snapshot)                                       -2.367        -0.024
+  members k part                                                              -0.564        -0.018
+  members c part                                                              -1.803        -0.006
+oleo + tele passes                                                             0.000         0.000
+floor pass                                                                     0.013         0.004
+tie pass                                                                       3.541         1.380
+support pass                                                                   0.000         0.000
+ground loop total (snapshot)                                                  -3.176        -1.469
+  of it friction (stick/slide/kinetic)                                        -3.090        -1.416
+  of it the rest (the normal spring + damper, other ground terms)             -0.086        -0.053
+nose + lump passes                                                             0.000         0.000
+trunk pass (+ debris vs trunks)                                                0.000         0.000
+obstacles                                                                      0.000         0.000
+sum of the sources (the forces' work, F . v0 summed)                          -3.812         0.018
+  (check: the snapshots' sum, same thing)                                     -3.812         0.018
+KE of #12 at 12 / 13 / 14 / 15 s (J)                                         0.571 / 0.803 / 0.594 / 0.632         0.157 / 0.195 / 0.033 / 0.045
+dKE/dt = (KE15 - KE12) / 3 s (W)                                               0.020        -0.037
+gap = dKE/dt - the sum (W)                                                     3.832        -0.056
+  KE change in integrate and its stops (W)                                   210.447       245.591
+    of it beyond the forces' F . v0 dt (integrate's own: damping of deformation, step order) (W)       214.259       245.572
+  KE change in the clusters' shapeMatch / twistHold (W)                     -210.427      -245.628
+  KE change by a pass writing v directly, before integrate (W)                 0.000         0.000
+  KE change between substeps (outside substep(): step()'s own work) (W)         0.000         0.000
+  (check: the four parts' sum vs dKE/dt)                                       0.020        -0.037
+frames / substeps / substeps on the flat beam pass (no k/c split there)   180/24300/0   180/24300/0
+piece id(s) / its node count(s) over the window                                 1/61          1/61
+
+friction by branch over #12 (mean W; substeps): stuck (stick law, Fm <= 0.8 Fn) / sliding (stick law, Fm > 0.8 Fn) / kinetic (master's law)
+  stick: -0.030 W (18113) / -3.051 W (6887) / -0.009 W (151)
+  no-hold: 0.000 W (0) / 0.000 W (0) / -1.416 W (32757)
+friction at TPB#28: mean W over 3 s [substeps]; W per substep in that state
+  stick: stuck -0.030 W [18113] (-0.0405 W while stuck) / sliding -3.023 W [6187] (-11.8730 W while sliding) / kinetic 0.000 W [0] (- W while kinetic)
+  no-hold: stuck 0.000 W [0] (- W while stuck) / sliding 0.000 W [0] (- W while sliding) / kinetic -1.353 W [24300] (-1.3533 W while kinetic)
+friction at HR#80: mean W over 3 s [substeps]; W per substep in that state
+  stick: stuck 0.000 W [0] (- W while stuck) / sliding -0.028 W [700] (-0.9832 W while sliding) / kinetic -0.009 W [151] (-1.4077 W while kinetic)
+  no-hold: stuck 0.000 W [0] (- W while stuck) / sliding 0.000 W [0] (- W while sliding) / kinetic -0.063 W [8457] (-0.1808 W while kinetic)
+
+the tail swing: v_y over the window, DFT peak (0.2-30 Hz, 0.05 Hz steps) / zero crossings of v_y - mean / speed mean / in #12 throughout
+  stick HF#88    peak 3.20 Hz (amp 0.1680 m/s), crossings 2.83 Hz, speed mean 0.2225 m/s, in #12 true
+  stick HR#92    peak 3.20 Hz (amp 0.1696 m/s), crossings 3.17 Hz, speed mean 0.2184 m/s, in #12 true
+  stick HB#96    peak 3.20 Hz (amp 0.1681 m/s), crossings 2.83 Hz, speed mean 0.2185 m/s, in #12 true
+  stick HTR#72   peak 3.20 Hz (amp 0.1637 m/s), crossings 3.17 Hz, speed mean 0.2166 m/s, in #12 true
+  stick HR#80    peak 3.20 Hz (amp 0.1459 m/s), crossings 2.83 Hz, speed mean 0.1881 m/s, in #12 true
+  stick HF#76    peak 3.25 Hz (amp 0.1456 m/s), crossings 3.17 Hz, speed mean 0.1878 m/s, in #12 true
+  stick HB#84    peak 3.25 Hz (amp 0.1444 m/s), crossings 3.17 Hz, speed mean 0.1864 m/s, in #12 true
+  stick HTL#71   peak 3.20 Hz (amp 0.1417 m/s), crossings 2.83 Hz, speed mean 0.1850 m/s, in #12 true
+  stick TPB#28   peak 6.25 Hz (amp 0.0075 m/s), crossings 11.00 Hz, speed mean 0.0620 m/s, in #12 true
+  no-hold HF#88    peak 1.50 Hz (amp 0.0617 m/s), crossings 2.50 Hz, speed mean 0.0728 m/s, in #12 true
+  no-hold HR#92    peak 1.50 Hz (amp 0.0537 m/s), crossings 2.17 Hz, speed mean 0.0681 m/s, in #12 true
+  no-hold HB#96    peak 1.50 Hz (amp 0.0590 m/s), crossings 2.17 Hz, speed mean 0.0702 m/s, in #12 true
+  no-hold HTR#72   peak 1.50 Hz (amp 0.0537 m/s), crossings 2.17 Hz, speed mean 0.0676 m/s, in #12 true
+  no-hold HR#80    peak 1.50 Hz (amp 0.0327 m/s), crossings 4.17 Hz, speed mean 0.0506 m/s, in #12 true
+  no-hold HF#76    peak 1.50 Hz (amp 0.0280 m/s), crossings 4.83 Hz, speed mean 0.0513 m/s, in #12 true
+  no-hold HB#84    peak 1.50 Hz (amp 0.0287 m/s), crossings 4.17 Hz, speed mean 0.0506 m/s, in #12 true
+  no-hold HTL#71   peak 1.50 Hz (amp 0.0323 m/s), crossings 4.17 Hz, speed mean 0.0501 m/s, in #12 true
+  no-hold TPB#28   peak 7.75 Hz (amp 0.0042 m/s), crossings 7.17 Hz, speed mean 0.0169 m/s, in #12 true
+
+--- probe/hinge_stick.txt (identical on no-hold) ---
+def keys/strings naming hinge|elev|joint: elevTau = 0.5355694080214091; noseJointOn = 1; stHinge = 0.4; finHinge = 0.45; elevator = {"chord":0.4734952845330208; joint = "square"; jointRun = 3; joint = "mount"; joint = "root"; joint = "strut"; joint = "attach"; joint = "gear"
+def top-level keys: nodes beams strips refs params spec parts clusters cert
+HF#88: 6 members: HR#92 (sec tail, cls tail), HB#96 (sec tail, cls tail), HF#87 (sec tail, cls tail), HR#91 (sec tail, cls tail), HB#95 (sec tail, cls tail), HTR#72 (sec tail, cls tail)
+HR#92: 6 members: HF#88 (sec tail, cls tail), HB#96 (sec tail, cls tail), HR#91 (sec tail, cls tail), HF#87 (sec tail, cls tail), HB#95 (sec tail, cls tail), HTR#72 (sec tail, cls tail)
+HB#96: 6 members: HF#88 (sec tail, cls tail), HR#92 (sec tail, cls tail), HB#95 (sec tail, cls tail), HF#87 (sec tail, cls tail), HR#91 (sec tail, cls tail), HTR#72 (sec tail, cls tail)
+HTR#72: 7 members: HF#88 (sec tail, cls tail), HR#92 (sec tail, cls tail), HB#96 (sec tail, cls tail), TPT#29 (sec tail, cls wire), TPB#28 (sec tail, cls wire), S6TR#27 (sec tail, cls tail), S6BR#25 (sec tail, cls tail)
+HR#80: 6 members: HF#76 (sec tail, cls tail), HB#84 (sec tail, cls tail), HR#79 (sec tail, cls tail), HF#75 (sec tail, cls tail), HB#83 (sec tail, cls tail), HTL#71 (sec tail, cls tail)
+HF#76: 6 members: HR#80 (sec tail, cls tail), HB#84 (sec tail, cls tail), HF#75 (sec tail, cls tail), HR#79 (sec tail, cls tail), HB#83 (sec tail, cls tail), HTL#71 (sec tail, cls tail)
+HB#84: 6 members: HF#76 (sec tail, cls tail), HR#80 (sec tail, cls tail), HB#83 (sec tail, cls tail), HF#75 (sec tail, cls tail), HR#79 (sec tail, cls tail), HTL#71 (sec tail, cls tail)
+HTL#71: 7 members: HF#76 (sec tail, cls tail), HR#80 (sec tail, cls tail), HB#84 (sec tail, cls tail), TPT#29 (sec tail, cls wire), TPB#28 (sec tail, cls wire), S6TL#26 (sec tail, cls tail), S6BL#24 (sec tail, cls tail)
+substep() lines naming 'hinge': 0
