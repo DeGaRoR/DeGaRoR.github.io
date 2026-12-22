@@ -180,3 +180,197 @@
 [run_gates] 51/178 jobs done · running POD 99 s, KTX2 36 s, TAXICLEAR/0 9 s, TAXICLEAR/1 4 s
 [run_gates] 51/178 jobs done · running POD 129 s, KTX2 66 s, TAXICLEAR/0 39 s, TAXICLEAR/1 34 s
 [run_gates] 53/178 jobs done · running TAXICLEAR/0 69 s, TAXICLEAR/1 64 s, TAXICLEAR/2 25 s, TAXICLEAR/3 9 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 99 s, TAXICLEAR/1 94 s, TAXICLEAR/2 55 s, TAXICLEAR/3 39 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 129 s, TAXICLEAR/1 124 s, TAXICLEAR/2 85 s, TAXICLEAR/3 69 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 159 s, TAXICLEAR/1 154 s, TAXICLEAR/2 115 s, TAXICLEAR/3 99 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 189 s, TAXICLEAR/1 184 s, TAXICLEAR/2 145 s, TAXICLEAR/3 129 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 219 s, TAXICLEAR/1 214 s, TAXICLEAR/2 175 s, TAXICLEAR/3 159 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 249 s, TAXICLEAR/1 244 s, TAXICLEAR/2 205 s, TAXICLEAR/3 189 s
+[run_gates] 53/178 jobs done · running TAXICLEAR/0 279 s, TAXICLEAR/1 274 s, TAXICLEAR/2 235 s, TAXICLEAR/3 219 s
+[run_gates] 56/178 jobs done · running TAXICLEAR/2 265 s, TAXICLEAR/3 249 s, TAILSKIN 8 s, PETRELTRIM 6 s
+[run_gates] 57/178 jobs done · running TAXICLEAR/3 279 s, TAILSKIN 38 s, PETRELTRIM 36 s, SPECFIX 5 s
+[run_gates] 57/178 jobs done · running TAXICLEAR/3 309 s, TAILSKIN 68 s, PETRELTRIM 66 s, SPECFIX 35 s
+[run_gates] 58/178 jobs done · running TAXICLEAR/3 339 s, TAILSKIN 98 s, SPECFIX 65 s, ONEWAYLAND 22 s
+[run_gates] 58/178 jobs done · running TAXICLEAR/3 369 s, TAILSKIN 128 s, SPECFIX 95 s, ONEWAYLAND 52 s
+[run_gates] 59/178 jobs done · running TAXICLEAR/3 399 s, TAILSKIN 158 s, ONEWAYLAND 83 s, UISMOKE-PHONE 11 s
+[run_gates] 63/178 jobs done · running TAXICLEAR/3 429 s, TAILSKIN 188 s, BUGBATCH 23 s, DRAGROWS 6 s
+[run_gates] 70/178 jobs done · running TAXICLEAR/3 459 s, BUGBATCH 53 s, HONESTY 15 s, CITYCOOK 12 s
+[run_gates] 78/178 jobs done · running TAXICLEAR/3 489 s, HONESTY 45 s, STORYPACK 7 s, STARTCHOOSER 0 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== COOKWAIT ===
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.7971891,"onUs":0.7921851333333336,"deltaUs":-0.00500396666666636,"off":[0.6543551666666682,0.6907873333333336,0.7971891,0.8461369333333324,0.9206374],"on":[0.713323166666667,0.781709699999999,0.7921851333333336,0.8111639333333319,1.2965616666666657]}
+GATE SCENEDETAIL: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":45}
+[run_gates] 95/178 jobs done · running TAXICLEAR/3 519 s, SUBSTEP 19 s, FARSLOTS 8 s, GE 7 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (1c546573968f)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== WEATHERPLAN ===
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 8.0 s
+GATE WEATHERPLAN: PASS
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.0 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.6 s
+GATE SOILWET: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+[run_gates] 100/178 jobs done · running GE 37 s, PILOTCANFLY 27 s, SCENERY 0 s, ASSETBUDGET 0 s
+[run_gates] 106/178 jobs done · running GE 67 s, TREEHIT 29 s, COVERGROW 24 s, LAWN 22 s
+[run_gates] 111/178 jobs done · running GE 97 s, TREEHIT 59 s, COVERGROW 54 s, LOOKS 0 s
+[run_gates] 114/178 jobs done · running GE 127 s, TREEHIT 89 s, COVERGROW 84 s, SKINMAT 5 s
+[run_gates] 116/178 jobs done · running GE 157 s, TREEHIT 119 s, COVERGROW 114 s, WEATHER 10 s
+[run_gates] 117/178 jobs done · running GE 187 s, TREEHIT 149 s, COVERGROW 144 s, CABINLAMP 29 s
+[run_gates] 117/178 jobs done · running GE 217 s, TREEHIT 179 s, COVERGROW 174 s, CABINLAMP 59 s
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 96.9 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== GEN ===
+--- shard 0/4 (340.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (382.3 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (327.2 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (373.4 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== PILOT ===
+--- shard 0/3 (245.6 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 1 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 35 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (198.7 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (253.4 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (24.6 s)
+GATE PILOTCANFLY: PASS
+=== RADIALDIV ===
+FAIL mosquito: HANDS OFF 20 s, the heading moved under 15 deg - -107.6
+  FAIL mosquito_1: HANDS OFF 20 s, the heading moved under 15 deg - -106.8
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.8
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+=== TAXICLEAR ===
+--- shard 0/4 (301.3 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.24 m off (item mn_s_mine/clinic at (7255.1, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 50 s
+GATE TAXICLEAR: PASS
+--- shard 1/4 (281.5 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 5.2 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 255 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (290.5 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 87 s, the wing 5.15 m off (prop ob:tw_o19 at (313.9, -7808.6) in TAXI, t 58 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 110 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (548.7 s) ---
+  11 the turn-around [shard 3/4] in 490 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+=== ONEWAYLAND ===
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 6 back the way it came, 4 on ahead; w12 8 back the way it came, 2 on ahead; w13 0 back the way it came, 10 on ahead; w14 0 back the way it came, 10 on ahead; w15 6 back the way it came, 4 on ahead; w23 4 back the way it came, 6 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+[run_gates] 118/178 jobs done · running TREEHIT 209 s, COVERGROW 204 s, CABINLAMP 89 s, FIT 6 s
+[run_gates] 124/178 jobs done · running TREEHIT 239 s, COVERGROW 234 s, HINGE 24 s, LODS 6 s
+[run_gates] 124/178 jobs done · running TREEHIT 269 s, COVERGROW 264 s, HINGE 54 s, LODS 36 s
+[run_gates] 133/178 jobs done · running TREEHIT 299 s, COVERGROW 294 s, KITHOST 3 s, WATER 3 s
+[run_gates] 134/178 jobs done · running TREEHIT 329 s, COVERGROW 324 s, KITHOST 33 s, WETFX 22 s
+[run_gates] 139/178 jobs done · running TREEHIT 359 s, COVERGROW 354 s, CONTRACTS 21 s, ECON 19 s
+[run_gates] 143/178 jobs done · running TREEHIT 389 s, COVERGROW 384 s, RPM 16 s, DASH 12 s
+[run_gates] 153/178 jobs done · running TREEHIT 419 s, COVERGROW 414 s, DASH 42 s
+[run_gates] 155/178 jobs done · running COVERGROW 444 s, MONOWHEEL 20 s
+[run_gates] 155/178 jobs done · running COVERGROW 474 s, MONOWHEEL 50 s
+[run_gates] 155/178 jobs done · running COVERGROW 504 s, MONOWHEEL 80 s
+[run_gates] 155/178 jobs done · running COVERGROW 534 s, MONOWHEEL 110 s
+[run_gates] 155/178 jobs done · running COVERGROW 564 s, MONOWHEEL 140 s
+[run_gates] 155/178 jobs done · running COVERGROW 594 s, MONOWHEEL 170 s
+[run_gates] 155/178 jobs done · running COVERGROW 624 s, MONOWHEEL 200 s
+[run_gates] 155/178 jobs done · running COVERGROW 654 s, MONOWHEEL 230 s
+[run_gates] 156/178 jobs done · running MONOWHEEL 260 s, SKISEL 8 s
+[run_gates] 156/178 jobs done · running MONOWHEEL 290 s, SKISEL 38 s
+[run_gates] 156/178 jobs done · running MONOWHEEL 320 s, SKISEL 68 s
+[run_gates] 156/178 jobs done · running MONOWHEEL 350 s, SKISEL 98 s
+[run_gates] 157/178 jobs done · running SKISEL 128 s, SIMWORKER-PLACE 3 s
+[run_gates] 157/178 jobs done · running SKISEL 158 s, SIMWORKER-PLACE 33 s
+[run_gates] 157/178 jobs done · running SKISEL 188 s, SIMWORKER-PLACE 63 s
+[run_gates] 157/178 jobs done · running SKISEL 218 s, SIMWORKER-PLACE 93 s
+[run_gates] 157/178 jobs done · running SKISEL 248 s, SIMWORKER-PLACE 123 s
+[run_gates] 157/178 jobs done · running SKISEL 278 s, SIMWORKER-PLACE 153 s
+[run_gates] 157/178 jobs done · running SKISEL 308 s, SIMWORKER-PLACE 183 s
+[run_gates] 157/178 jobs done · running SKISEL 339 s, SIMWORKER-PLACE 213 s
+[run_gates] 157/178 jobs done · running SKISEL 369 s, SIMWORKER-PLACE 243 s
+[run_gates] 157/178 jobs done · running SKISEL 399 s, SIMWORKER-PLACE 273 s
+[run_gates] 157/178 jobs done · running SKISEL 429 s, SIMWORKER-PLACE 303 s
+[run_gates] 157/178 jobs done · running SKISEL 459 s, SIMWORKER-PLACE 333 s
+[run_gates] 157/178 jobs done · running SKISEL 489 s, SIMWORKER-PLACE 363 s
+[run_gates] 157/178 jobs done · running SKISEL 519 s, SIMWORKER-PLACE 393 s
+[run_gates] 157/178 jobs done · running SKISEL 549 s, SIMWORKER-PLACE 423 s
+[run_gates] 157/178 jobs done · running SKISEL 579 s, SIMWORKER-PLACE 453 s

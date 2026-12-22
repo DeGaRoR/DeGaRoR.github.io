@@ -1,4 +1,39 @@
-RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 53/178 jobs done; gates printed so far 0: PASS 0 / FAIL 0 / NO VERDICT(so far) 0
-now running: TAXICLEAR/0 69 s, TAXICLEAR/1 64 s, TAXICLEAR/2 25 s, TAXICLEAR/3 9 s
+RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 157/178 jobs done; gates printed so far 23: PASS 21 / FAIL 2 / NO VERDICT(so far) 0
+now running: SKISEL 579 s, SIMWORKER-PLACE 453 s
 
 verdicts (from each gate's own GATE line; list of gates from run_gates' summary block — not yet printed, so from the === sections so far):
+  COVERIDLE      PASS
+  NIGHTVISIBILITY PASS
+  INTROSTATE     PASS
+  COOKWAIT       PASS
+  SCENEDETAIL    PASS
+  PATCHBOUNDS    PASS
+  STEADY20       PASS
+  POSTFX         PASS
+  SUBSTEP        PASS
+  BOOMBOX        PASS
+  MIXLEAD        PASS
+  WEATHERPLAN    PASS
+  SOILWET        PASS
+  FMIST          PASS
+  FARSLOTS       PASS
+  GE             PASS
+  GEN            PASS
+  PILOT          PASS
+  PILOTCANFLY    PASS
+  RADIALDIV      FAIL
+  TAXICLEAR      FAIL
+  SPAWNSEAT      PASS
+  ONEWAYLAND     PASS
+
+FAIL rows, word for word:
+--- RADIALDIV
+FAIL mosquito: HANDS OFF 20 s, the heading moved under 15 deg - -107.6
+  FAIL mosquito_1: HANDS OFF 20 s, the heading moved under 15 deg - -106.8
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.8
+GATE RADIALDIV: FAIL (3)
+--- TAXICLEAR
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+GATE TAXICLEAR: FAIL (1)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (1)

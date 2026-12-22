@@ -13,7 +13,7 @@ run_gates exit: still running
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
-Mem:              15           3          10           0           1          11
+Mem:              15           9           4           0           1           6
 Swap:              0           0           0
 node -v: v22.24.0
 OOM check (dmesg): [ 5220.556024] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
