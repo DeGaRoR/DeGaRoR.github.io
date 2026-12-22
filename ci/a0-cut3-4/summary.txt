@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 13 of 25 lines done; now: ##### LINE 14/25 2026-12-22T18:29:36Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,W
+RUNNING a0-cut3-4: 14 of 25 lines done; now: ##### LINE 15/25 2026-12-22T19:00:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -115,9 +115,10 @@ DMGCERT PASS
 TAKEOFF FAIL  ((exit code 1))
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 FLIGHTSCRIPT PASS
-PROPCLEAR PENDING (not printed yet)
+PROPCLEAR PASS
 ULTRALIGHT PASS
-WINGFLEX PENDING (not printed yet)
+WINGFLEX FAIL  ((exit code 1))
+      FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 TAILWHEEL PENDING (not printed yet)
 DMGGEAR PENDING (not printed yet)
 DESTTO PENDING (not printed yet)
@@ -131,7 +132,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 98 PASS, 5 FAIL, 0 NO VERDICT, 0 SKIPPED, 14 PENDING (run still going) of 117
+totals: 99 PASS, 6 FAIL, 0 NO VERDICT, 0 SKIPPED, 12 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
