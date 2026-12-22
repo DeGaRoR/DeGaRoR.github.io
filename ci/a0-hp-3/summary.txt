@@ -26,6 +26,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L12 exit 1 (02:34:10)
 ##### L13 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK (02:34:14)
 ##### L13 exit 1 (02:44:23)
+##### L14 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE (02:44:28)
+##### L14 exit 1 (03:08:29)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -134,10 +136,10 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   SOAR             | PASS
   SNOWFLY          | PASS
   PREMCOOK         | FAIL
-  INSTANTREL       | -
-  GEN              | -
-  FLOATSCLASSIC-WATER | -
-  DMGDRIVE         | -
+  INSTANTREL       | PASS (3 shards)
+  GEN              | PASS (4 shards)
+  FLOATSCLASSIC-WATER | PASS
+  DMGDRIVE         | FAIL
   SKISARDENT       | -
   WS109            | -
   TREECRASH        | -
@@ -199,6 +201,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
     FAIL  metal nosein: past 1 cm 5366 of 871282 (<= 0.1 %)
 --- PREMCOOK: FAIL
     FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+--- DMGDRIVE: FAIL
+    FAIL    ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 15.87 cm, one frame of the shaking hub) stops it 4 frame(s) later (the next frame at the latest)
 
 OOM kills since the container restart: 4
   [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
