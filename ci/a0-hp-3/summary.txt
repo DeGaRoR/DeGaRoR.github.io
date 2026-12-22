@@ -8,6 +8,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L3 (make run_gates_long.js) exit 0 (01:23:19)
 ##### L4 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH (01:23:19)
 ##### L4 exit 0 (01:23:20)
+##### L5 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST (01:23:23)
+##### L5 exit 0 (01:23:33)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -24,20 +26,20 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   SCENERY          | PASS
   ENGINE           | PASS
   PERFBENCH        | PASS
-  MISSIONLIVE      | -
-  PANEL            | -
-  GENPAIRS         | -
-  WIRES            | -
-  PROPFIT          | -
-  WORKBENCH        | -
-  TECH             | -
-  ANIMALS          | -
-  FLAPS            | -
-  PLOTQUERY        | -
-  FLOATLETTERS     | -
-  GEO              | -
-  BUILD            | -
-  DEPOSITCOST      | -
+  MISSIONLIVE      | PASS
+  PANEL            | PASS
+  GENPAIRS         | PASS
+  WIRES            | PASS
+  PROPFIT          | PASS
+  WORKBENCH        | PASS
+  TECH             | PASS
+  ANIMALS          | PASS
+  FLAPS            | PASS
+  PLOTQUERY        | PASS
+  FLOATLETTERS     | PASS
+  GEO              | PASS
+  BUILD            | PASS
+  DEPOSITCOST      | PASS
   FARSLOTS         | -
   LIVERYSTICKERS   | -
   DEFAULT          | -
