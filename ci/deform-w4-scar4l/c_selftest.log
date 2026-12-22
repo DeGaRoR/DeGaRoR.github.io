@@ -1,0 +1,36 @@
+-- the record disabled:
+GATE DMGSCAR (1285 s, 3 builds, the certificate stamped; THE RECORD DISABLED (selftest))
+  FAIL  1 a circuit (null): not one ground contact recorded, no scar
+  FAIL  1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 0 gouges)
+  FAIL  2 a nose-over at 4 m/s: the propeller's slot (0 primitives)
+  FAIL  2 30 m/s into a trunk, the centreline: a scar (0 craters, 0 gouges, 0 sweep; 0.0 m2 torn, 0.0 m2 with the sweep)
+  FAIL  2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 0 gouges, 0 sweep; 0.0 m2 torn, 0.0 m2 with the sweep)
+  FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 35 damage payloads (0 B in all)
+  FAIL  4L the live trail: strokes on the page from null s to null s, the first seal at null s of 0 (the first contact null s); 0 strokes, at most 0 a frame (cap 64), every one queued for the page
+  FAIL  5 reset: the scar empty under a new version (v0), sent once, the page's scar empty
+  FAIL  1 a circuit (null): not one ground contact recorded, no scar
+-- the join disabled:
+GATE DMGSCAR (1287 s, 3 builds, the certificate stamped; THE JOIN DISABLED (selftest))
+  FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 92 damage payloads (0 B in all)
+  FAIL  4L the live trail: strokes on the page from 2.4333333333331795 s to 4.516666666666638 s, the first seal at 4.483333333333353 s of 3 (the first contact 2.4166666666665035 s); 116 strokes, at most 6 a frame (cap 64), every one queued for the page
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 8 skipping run(s) the reader saw (3, 4, 4, 5, 6, 3, 5, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 49 (5 touchdowns): 71 % in one gouge, 0 craters on it
+  FAIL  2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 41 (7 touchdowns): 73 % in one gouge, 0 craters on it
+  FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 181 damage payloads (0 B in all)
+  FAIL  4L the live trail: strokes on the page from 1.716666666666888 s to 4.799999999998145 s, the first seal at 4.766666666664913 s of 3 (the first contact 1.5166666666668567 s); 609 strokes, at most 9 a frame (cap 64), every one queued for the page
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (4, 3, 3, 6, 4, 6, 9, 4, 3, 3, 7, 10, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 74 (5 touchdowns): 76 % in one gouge, 0 craters on it
+  FAIL  2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 5, 7, 7, 5, 5, 7, 5, 5, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 4 (5 touchdowns): 77 % in one gouge, 0 craters on it; node 5 (5 touchdowns): 79 % in one gouge, 0 craters on it; node 49 (5 touchdowns): 64 % in one gouge, 0 craters on it
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 147 damage payloads (0 B in all)
+  FAIL  4L the live trail: strokes on the page from 1.26666666666658 s to 6.049999999996838 s, the first seal at 1.3833333333331717 s of 2 (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page
+  FAIL  2J 30 m/s into a trunk, the centreline: 5 skipping run(s) the reader saw (4, 5, 3, 4, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 38 (4 touchdowns): 67 % in one gouge, 0 craters on it; node 55 (5 touchdowns): 68 % in one gouge, 0 craters on it; node 44 (3 touchdowns): 60 % in one gouge, 0 craters on it
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 10 skipping run(s) the reader saw (3, 3, 3, 8, 15, 3, 7, 4, 8, 15 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 70 (15 touchdowns): 69 % in one gouge, 0 craters on it
+  FAIL  2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (8 gouge(s) of 1, 0.69 m wide, 0.272 m deep), no crater (0)
+  FAIL  2J the join: skipping with blows of 1.5 kJ on the way and a 3 kJ one that stops: one gouge (7) and ONE crater where it stopped (8, r 0.56 m at x 36.75)
+-- the live trail cut at the first seal: red on 4L; a stroke not queued: red on 4L
+SELFTEST DMGSCAR: PASS (the gate goes red with the scar disabled, and red on the join's checks with the join disabled, and red on 4L with each live-trail mutant)
+
+real	30m47.989s
+user	112m54.915s
+sys	0m19.350s

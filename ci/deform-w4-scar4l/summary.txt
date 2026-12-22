@@ -1,0 +1,47 @@
+DONE deform-w4-scar4l - card GATE DMGSCAR: FAIL (7 of 111), master+new gate: GATE DMGSCAR: FAIL (8 of 111), SELFTEST: SELFTEST DMGSCAR: PASS - but e57a20a2b's own _dmg_scar_check.js:167 puts the hop's bookkeeping inside a // comment (allBytes, scarSends, bytes and SV.simViewDmgApply(stW, P) never run), so rows 4 and 4L FAIL on every build in every run and the selftest's 'red on 4L' is vacuous. With only that line split (a diagnostic copy, diagnostic/): card FAIL (1 of 111), master FAIL (2 of 111), 4L ok on all 3 builds on both - master's 4L PASSES under the new rule - and the selftest PASSES with 4L green when unmutated, so both live mutants are red on 4L for real.
+
+THE RUNS ASKED FOR (e57a20a2b's gate file as committed; verdicts from their own GATE / SELFTEST lines):
+(a) card e57a20a2b: GATE DMGSCAR (549 s, 3 builds, the certificate stamped) / GATE DMGSCAR: FAIL (7 of 111)   [exit 1]
+(b) master 8dec759d6 + e57a20a2b's flyDiy/tools/_dmg_scar_check.js: GATE DMGSCAR (543 s, 3 builds, the certificate stamped) / GATE DMGSCAR: FAIL (8 of 111)   [exit 1]
+(c) card --selftest: GATE DMGSCAR (1285 s, 3 builds, the certificate stamped; THE RECORD DISABLED (selftest)); GATE DMGSCAR (1287 s, 3 builds, the certificate stamped; THE JOIN DISABLED (selftest));
+    "-- the live trail cut at the first seal: red on 4L; a stroke not queued: red on 4L"
+    SELFTEST DMGSCAR: PASS (the gate goes red with the scar disabled, and red on the join's checks with the join disabled, and red on 4L with each live-trail mutant)   [exit 0]
+
+The metal Cessna's 4L row, word for word:
+ (a) card:   FAIL  4L the live trail: strokes on the page from 1.26666666666658 s to 6.049999999996838 s, the first seal at 1.3833333333331717 s of 2 (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page
+ (b) master: FAIL  4L the live trail: strokes on the page from 1.26666666666658 s to 4.449999999997867 s, the first seal at 4.383333333331243 s of 3 (the first contact 1.3666666666665157 s); 298 strokes, at most 6 a frame (cap 64), every one queued for the page
+ (c) selftest, the join-off child: FAIL  4L the live trail: strokes on the page from 1.26666666666658 s to 6.049999999996838 s, the first seal at 1.3833333333331717 s of 2 (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page
+     (record-off child: FAIL  4L the live trail: strokes on the page from null s to null s, the first seal at null s of 0 (the first contact null s); 0 strokes, at most 0 a frame (cap 64), every one queued for the page)
+
+Every FAIL row, (a) card:
+  [Cub]   FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 92 damage payloads (0 B in all)
+  [Cub]   FAIL  4L the live trail: strokes on the page from 2.4333333333331795 s to 4.516666666666638 s, the first seal at 4.483333333333353 s of 3 (the first contact 2.4166666666665035 s); 116 strokes, at most 6 a frame (cap 64), every one queued for the page
+  [Jodel] FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 181 damage payloads (0 B in all)
+  [Jodel] FAIL  4L the live trail: strokes on the page from 1.716666666666888 s to 4.799999999998145 s, the first seal at 4.766666666664913 s of 3 (the first contact 1.5166666666668567 s); 609 strokes, at most 9 a frame (cap 64), every one queued for the page
+  [metal] FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  [metal] FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 147 damage payloads (0 B in all)
+  [metal] FAIL  4L (above)
+Every FAIL row, (b) master + new gate: the Cub's and the Jodel's 4 and 4L rows identical to (a), word for word; and
+  [metal] FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  [metal] FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  [metal] FAIL  4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 0 scar payload(s) (one a sealed event), 0 B of scar in 157 damage payloads (0 B in all)
+  [metal] FAIL  4L (above)
+(c) selftest: its FAIL rows as printed are in c_selftest.log (the record-off child's first 12 FAIL/GATE lines and the join-off child's first 16, as the selftest filters them).
+
+WHY 4 AND 4L FAIL EVERYWHERE (read from the source, then measured):
+- e57a20a2b flyDiy/tools/_dmg_scar_check.js:167 reads, as one line:
+    if (LIVE_CUT && LV.seal !== null && P.ls) delete P.ls;   // (the mutant: no stroke after the first seal) allBytes += JSON.stringify(PW).length; if (P.sc) { scarSends++; bytes += JSON.stringify(P.sc).length; } SV.simViewDmgApply(stW, P);
+  everything after "//" is a comment: the worker-page state stW is never applied, so stW.liveQ stays empty (pageQ 0 != strokes x 8 -> 4L red)
+  and scarSends / bytes / allBytes stay 0 (row 4 prints "0 scar payload(s) ... 0 B in all" -> red). At 38fdd3d5a those statements were live code.
+- Measured: diagnostic/_dmg_scar_check_fix167.js = e57a20a2b's file with ONLY that line split in two (diff: the 3 statements moved to their own line),
+  run from the same two worktrees (copied into flyDiy/tools/ of each, never committed):
+    card:   GATE DMGSCAR: FAIL (1 of 111) - the only FAIL: "FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar"; 4 and 4L ok on all 3 builds
+            ok    4L the live trail: strokes on the page from 1.26666666666658 s to 6.049999999996838 s, the first seal at 1.3833333333331717 s of 2 (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page
+    master: GATE DMGSCAR: FAIL (2 of 111) - FAILs: the 10 ft/s and the 6 m/s drop rows (as above); 4 and 4L ok on all 3 builds
+            ok    4L the live trail: strokes on the page from 1.26666666666658 s to 4.449999999997867 s, the first seal at 4.383333333331243 s of 3 (the first contact 1.3666666666665157 s); 298 strokes, at most 6 a frame (cap 64), every one queued for the page
+    card --selftest on that copy: "-- the live trail cut at the first seal: red on 4L; a stroke not queued: red on 4L" / SELFTEST DMGSCAR: PASS (...)   [exit 0]
+PLAINLY:
+- Does master's 4L pass under the new rule? With e57a20a2b's file as committed: NO - it FAILs, as it does on every build, because of line 167.
+  With line 167 split (the rule itself unchanged): YES - ok on master (and on the card, and on the Cub and the Jodel).
+- Are both live mutants red on 4L? The selftest says yes on both files; on the committed file that proves nothing (4L is red unmutated);
+  on the split copy 4L is green unmutated and both mutants are red: yes, for real.

@@ -1,0 +1,13 @@
+job: deform-w4-scar4l   out branch: claude/ci-results-deform-w4-scar4l
+card: claude/deform-noseleg-wip e57a20a2bb1bd41e947b19db25f760a0554050ad (origin tip at fetch; diff vs 38fdd3d5a: flyDiy/tools/_dmg_scar_check.js only, 30+ / 12-)
+  worktree git rev-parse HEAD: e57a20a2bb1bd41e947b19db25f760a0554050ad; build node tools/build.js exit 0 (a_card_build.log)
+master+new gate: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, fresh worktree, git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302;
+  then from its root: git checkout e57a20a2bb1bd41e947b19db25f760a0554050ad -- flyDiy/tools/_dmg_scar_check.js (never committed; checked identical to e57a20a2b's);
+  build exit 0 (b_master_build.log)
+commands (from flyDiy/, each wrapped in bash time): (a) node tools/_dmg_scar_check.js -> a_card.log, exit 1; (b) the same -> b_master_newgate.log, exit 1
+  ((a) and (b) side by side); then (c) node tools/_dmg_scar_check.js --selftest -> c_selftest.log, exit 0
+UTC: (a)+(b) 2026-12-22T18:30:53Z - 2026-12-22T18:47:51Z; (c) to 2026-12-22T19:18:39Z
+diagnostic (not a verdict on e57a20a2b's file): diagnostic/_dmg_scar_check_fix167.js copied into flyDiy/tools/ of both worktrees (uncommitted);
+  node tools/_dmg_scar_check_fix167.js on card and on master side by side -> diagnostic/d_card_fix167.log (exit 1), e_master_fix167.log (exit 1);
+  then node tools/_dmg_scar_check_fix167.js --selftest on the card -> diagnostic/f_selftest_fix167.log (exit 0)
+nproc: 4   node -v: v22.24.0
