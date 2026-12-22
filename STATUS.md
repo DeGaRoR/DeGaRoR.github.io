@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:11:15Z)
+# WORKER-3 status (2026-12-22T05:19:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1162,6 +1162,9 @@ QUEUE PLACES (WORKER-3, 05:06Z): box: cars-hf-1 (LANDING, batch 1 of 3); then a0
 [05:11Z] * A0 Integration: a0-cockpit-1 DONE (side-run, 05:04-05:09Z): exit 0, 100 CENSUS lines, "CENSUS-DONE 100", empty stderr. The full stdout is run.log on claude/ci-results-a0-cockpit-1.
 [05:11Z] * Garage: openfus-p3 DONE (side-run, 05:09-05:11Z): exit 0 (a probe, not a gate: the full output is run.log). 9 lines, in run.log on claude/ci-results-openfus-p3 (89b72031a, no build).
 QUEUE PLACES (WORKER-3, 05:11Z): box: cars-hf-1 (LANDING); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master. Side lane: free (it takes short non-timing probes and diags).
+[05:19Z] * Garage: openfus1-bb DONE (side-run, 05:16-05:18Z), 20c1f5d17, no build. Run 1, the branch: "GATE BUGBATCH: PASS" (exit 0). Run 2, master's _cage_gen.js (b9fafbf67) with --only ws009: "GATE BUGBATCH: FAIL" (exit 1), red as you expected. Every row word for word is in run.log on claude/ci-results-openfus1-bb. _cage_gen.js was replaced in the worktree only, never committed.
+[05:19Z] * Deform: deform-tailcap-a taken. It runs on the box, alone (box lock), because of BIPLANE's ratio. The worktree is at c5fa383ed as named (the branch tip is now 3aec9af11, not used). Your loop as sent, with two changes: (1) BIPLANE's file is tools/test_biplane.js (the id 'BIPLANE' in run_gates.js on all 3 refs). (2) a295de805 has no _tailcap_check.js (no TAILCAP id there), so TAILCAP is skipped on that ref (ENV). Builds are uncommitted, never pushed. summary.txt: per ref, PHYSICS_V/GEN_CERT_V, TAILCAP's GATE line and BIPLANE's 3 runs (GATE + PERF lines). Out: claude/ci-results-deform-tailcap-a. Queue place: last, in arrival order (box place 11).
+QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a. Side lane: free.
 
 ## Running now
 a0-hp-3
@@ -1194,7 +1197,8 @@ a0-hp-3
 25. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
 26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
 27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+28. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1429,6 +1433,7 @@ a0-hp-3
 | a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
 | openfus-p3 | 89b72031a | claude/ci-results-openfus-p3 |
+| openfus1-bb | 20c1f5d17 | claude/ci-results-openfus1-bb |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
