@@ -1,0 +1,40 @@
+##### L17 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS (22:07:13)
+=== TREESHEETS ===
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+  ok   T1  1380690 trees dealt over 27 mixes and plantings (115 species in them): every one has its sheet
+  ok   T2  made (full, stand, dead) at furnished 1: 101, 0.95: 111, 0: 111; at 0.5 1902 of 4002 trees are stand trees
+  ok   T3  the slider moved without its replant: 0 trees asking for a stand sheet never made
+  ok   T4  15 living models and 4 dead ones: 34 sheets at the most, every mix reached (363 MB at 1024, the pair)
+  ok   T6  maple - this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts
+  ok   T5  render_world.js: made, dealt, reserved and counted by these rules (3 deals)
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:35699/flyDiy/index.html?gfx=potato
+  .    boot gone after 90 s
+  .    PAGE_RIG ok
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: rig"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"first light 153 / 289"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 124 s so far
+  .    fly check after press 2: sim t 0.16666666666666838 -> 0.2166666666666712, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.14]; in the chase frame true {"x":0,"y":0,"z":0.0266,"front":true,"dist":18.79}
+  ok   P1  flying: 32 sheets made of 32 held at 512 px, 32 wanted; planted trees without one: [] [1011 s]
+  ok   P1b  without sheets: maple - this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts
+  ok   P2  227821 far cards in 114 meshes: full 219936, stand 0, dead 7885; on a layer never made: none
+  ok   P3  the slider at 0.5: 46 sheets made of 46 held at 512 px, 46 wanted; full 109838, stand 110098, dead 7885; without a sheet: []  [2001 s]
+  ok   P3b  and back at 1: full 219936, stand 0, dead 7885, without a sheet 0 [2987 s]
+  ok   P4  page exceptions: none
+GATE TREESHEETS: PASS
+
+──────── summary ────────
+TREESHEETS PASS  2988.6 s
+total           2988.6 s
+
+BATTERY: PASS
+##### L17 exit 0 (22:57:01)
