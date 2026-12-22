@@ -1,0 +1,3 @@
+DONE ws522-cowl2 on 5f24a16ef: GATE COWL: PASS (exit 0)
+
+FAIL rows: none (cowl.txt has no FAIL line; its last lines are "GATE COWL: PASS" and "exit 0").

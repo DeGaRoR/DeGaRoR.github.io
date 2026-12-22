@@ -1,0 +1,11 @@
+job: ws522-cowl2 (for * Garage)
+ref: claude/garage-ws522, SHA asked 5f24a16efabafea82287b2410be26fd13bf1eef1
+worktree: git worktree add --detach /workspace/wcowl 5f24a16efabafea82287b2410be26fd13bf1eef1; git rev-parse HEAD: 5f24a16efabafea82287b2410be26fd13bf1eef1
+no build (Garage: "COWL is node only")
+command, from the worktree root, as sent:
+  mkdir -p ci/ws522-cowl2 && cd flyDiy && node tools/_cowl_check.js > ../ci/ws522-cowl2/cowl.txt 2>&1; echo "exit $?" >> ../ci/ws522-cowl2/cowl.txt
+UTC 2026-12-22T23:39:07Z -> 2026-12-22T23:39:08Z
+git status --porcelain after (the checkout; nothing committed there):
+  ?? ci/
+Ran in parallel with car3-a (both started together). WORKER-4 asked for it to run beside deform-w4-ppread's gates, but its message reached this session only after ppread had finished and been pushed (claude/ci-results-deform-w4-ppread), so nothing of ppread was running.
+nproc: 4   node -v: v22.24.0
