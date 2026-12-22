@@ -1,0 +1,1 @@
+NOT RUN - ref 38fdd3d5a never reached origin. WORKER-10 polled claude/deform-noseleg-wip every minute from ~13:40Z to ~15:40Z: the branch stayed at 3519924c4 (already probed as deform-noseleg-p). Push the commit and send the job again (it runs the same probe; the scar check's whole output goes up as scar_full.log).
