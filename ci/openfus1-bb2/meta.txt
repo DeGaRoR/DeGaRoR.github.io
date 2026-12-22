@@ -1,0 +1,11 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus1-bb2
+ref: 90f41812b656f92fb8f22859691ad56846ad0ebc
+sha: 90f41812b656f92fb8f22859691ad56846ad0ebc
+start: 2026-12-22T05:20:18Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/openfus1-bb2; cd flyDiy && node --max-old-space-size=4096 tools/_bugbatch_check.js ; r1=$?; echo "=== MASTER GENERATOR (the rows must be red here) ===" ; git show b9fafbf67:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && node --max-old-space-size=4096 tools/_bugbatch_check.js --only ws009; r2=$?; cd ..; L1=$(grep -m1 "^GATE " $OUTRUN 2>/dev/null); printf "%s\n" "DONE openfus1-bb2: run 1 (the branch) exit $r1; run 2 (the master generator, --only ws009) exit $r2 - both GATE lines and every row word for word are in run.log" "" "ref 90f41812b656f92fb8f22859691ad56846ad0ebc (claude/garage-openfus-1), no build. Your command as sent, side-run beside the box queue (BUGBATCH is a core gate, wall 60 s; not timing-sensitive). tools/_cage_gen.js was replaced in the worktree only (from b9fafbf67), never committed; the worktree is removed after." > ci/openfus1-bb2/summary.txt
+exit: 0
+end: 2026-12-22T05:22:18Z
+out: claude/ci-results-openfus1-bb2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
