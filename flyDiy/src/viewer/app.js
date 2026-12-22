@@ -459,7 +459,10 @@
   // steps - and the hand's write before EVERY step put its own brake back, so a parked aeroplane flown by hand rolled
   // (inline and in the worker alike). The hand's write reads the knob now, as a floor on both mains
   if (INP && INP.parkFrom) INP.parkFrom(() => !!(CK && CK.park));
-  if (INP && INP.skiFrom) INP.skiFrom(() => (sim && sim.out && typeof sim.out.ski === 'number') ? sim.out.ski : null);   // SKIS
+  // SKIS: where the skis are ASKED to be - the selector on the aeroplane (ctl.ski: the hand's, or the autopilot's own choice) -
+  // else where they are (A0-SKIS 22 Dec: a press flips from this, input.js; the place alone flipped a stale hand under the AP)
+  if (INP && INP.skiFrom) INP.skiFrom(() => { const c = sim && sim.ctl, o = sim && sim.out;
+    return c && (c.ski === 0 || c.ski === 1) ? c.ski : (o && typeof o.ski === 'number') ? o.ski : null; });
   const scene = new THREE.Scene();
 
   // THE FAR PLANE (G401, the user: "it is unacceptable that a mountain disappears
@@ -19667,7 +19670,7 @@
   // exactly what you are asking, so the three cells are back — as
   // `instruments` toggles, off by default, signed as a pilot reads them
   // (+ is nose up, roll right, RIGHT pedal).
-  const R = ['ias','alt','vs','nrg','nrgU','wind','windU','windA','gear','gearU','abrk','abrkU','wtr','wtrU','aoa','bank','agl','thr','tas','pwr','de','da','dr']
+  const R = ['ias','alt','vs','nrg','nrgU','wind','windU','windA','gear','gearU','abrk','abrkU','wtr','wtrU','ski','skiU','aoa','bank','agl','thr','tas','pwr','de','da','dr']
     .reduce((o, k) => (o[k] = $('r-' + k), o), {});
   // A3: THE ENERGY CELL - the fourth number that is always there. Litres of a
   // tank or kWh of a pack (the build's kind, from sim.fuel), one decimal;
@@ -19759,6 +19762,26 @@
         if (RD.abrk) RD.abrk.classList.toggle('warn', e > 0); } }
     if (wtOn && R.wtr) { const kg = Math.round(o.waterKg || 0), run = (o.waterFlow || 0) > 0, k = kg + '|' + run;
       if (k !== hudWtK) { hudWtK = k; R.wtr.textContent = kg + ' kg'; if (R.wtrU) R.wtrU.textContent = run ? 'water DUMPING' : 'water'; } }
+  }
+  // A0-SKIS (22 Dec, WS-247's third report, the user: 'not seeing skis move'): THE WHEEL-SKIS' CELL beside the gear's, on a
+  // hydraulic wheel-ski only (def.parts.ski kind 'retract'): two lamps - dark UP, amber while the pump runs (the cockpit
+  // box's PUMP lamp), green DOWN - and the line says which way they are going and how far ('skis coming down 40 %'), so
+  // a press is answered where the player looks, not only on the ski 3 m away or the box under the panel
+  let hudSkiOn = false, hudSkiK = '';
+  function hudSki() {
+    const pk = def && def.parts && def.parts.ski, c = sim && sim.ctl, o = sim && sim.out;
+    const on = !!(pk && pk.kind === 'retract' && c && 'ski' in c && o && typeof o.ski === 'number');
+    if (on !== hudSkiOn) { hudSkiOn = on; hudSkiK = ''; flInstApply(); }
+    if (!on || !R.ski) return;
+    const pos = o.ski, dn = pos > 0.98, up = pos < 0.02, want = c.ski === 0 || c.ski === 1 ? c.ski : (pos > 0.5 ? 1 : 0);
+    const lamp = dn ? 'g' : up ? '' : 'a';
+    const lab = dn && want === 1 ? 'skis down' : up && want === 0 ? 'skis up' : (want ? 'skis coming down ' : 'skis going up ') + Math.round(100 * pos) + ' %';
+    const k = lamp + '|' + lab;
+    if (k === hudSkiK) return;
+    hudSkiK = k;
+    for (const s of R.ski.children || []) s.className = 'gl' + (lamp ? ' ' + lamp : '');
+    if (R.skiU) R.skiU.textContent = lab;
+    if (RD.ski) RD.ski.classList.toggle('warn', lamp === 'a');
   }
   // THE CONTROLS STRIP (CONTROLS-STRIP, the user 16 Nov: variant A of flydiy design 4AziskHN - "it is instructive to watch
   // what the autopilot does with the stick"). What the hands are doing, from sim.ctl as the solver takes it: the stick
@@ -19882,6 +19905,7 @@
     hudWind();
     hudGear();
     hudBrakeWater();                       // AIRBRAKES / WATER TANKS: their cells
+    hudSki();                              // A0-SKIS: the wheel-skis' cell
     ctlStrip();                 // CONTROLS-STRIP: the hands, bottom centre (10 Hz, transforms only)
     if (window.ACCEPT_REC) window.ACCEPT_REC.frame();   // G2273 (ACCEPT): the acceptance leg's tick (page) and its signature into the logbook
     if (CAREER_DEV) careerFrame(cg);                     // G2320 (CAREER-WIRE): the aerodromes passed (a survey's evidence)
@@ -21560,7 +21584,7 @@
     if (p) p.classList.toggle('small', small);
     for (const d0 in RD) {
       if (!RD[d0]) continue;
-      RD[d0].hidden = d0 === 'gear' ? !hudGearOn : d0 === 'abrk' ? !hudAbOn : d0 === 'wtr' ? !hudWtOn : small ? PFD_SMALL.indexOf(d0) < 0
+      RD[d0].hidden = d0 === 'gear' ? !hudGearOn : d0 === 'abrk' ? !hudAbOn : d0 === 'wtr' ? !hudWtOn : d0 === 'ski' ? !hudSkiOn : small ? PFD_SMALL.indexOf(d0) < 0
                             : !(d0 === 'ias' || d0 === 'alt' || d0 === 'vs' || d0 === 'nrg' || d0 === 'wind' ||
                                 instOn[d0]);
     }

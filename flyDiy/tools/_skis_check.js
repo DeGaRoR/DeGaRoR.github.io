@@ -317,6 +317,31 @@ async function main() {
     ok(mu[8] === C.GROUND_SOFT[8].ski && mu[9] === C.GROUND_SOFT[9].ski && !C.GROUND_SOFT[11].skis && !C.GROUND_SOFT[12].skis && C.GROUND_SOFT[9].skis === 1,
        'the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT\'s own); no ski row on the mud (no ski belongs there: its selector stays up)');
   }
+  // 10 (A0-SKIS, 22 Dec - WS-247's third report, the user: "not seeing skis move on the wheel/ski combo"): the selector
+  // worked in the page (the key, the cockpit's box, a HOTAS button: flown on the 1060), but a Cub's skis took the PC-6's
+  // 15 s for 9 cm, nothing said they were moving, and the readouts kept the ground's load in the air
+  console.log('10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit\'s size, the cell that says it, the air clean)');
+  {
+    const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const dCC = defOf(ccSpec), dPC = defOf(pcSpec), tC = dCC.parts.ski.time, tP = dPC.parts.ski.time;
+    ok(dCC.parts.ski.kind === 'retract' && tC >= 3.5 && tC <= 6 && tP === 15,
+       `the cycle by the kit's size: the Carbon Cub's wheel-skis in ${tC && tC.toFixed(2)} s (3.5-6), the PC-6's ${tP} s (unchanged)`);
+    ok(!/o\.time = 15/.test(read('tools/_cage_join.js')), 'the join writes no fixed 15 s cycle into gear.ski (the kit\'s own, 29c_ski cycle)');
+    // the air: a settled Cub lifted clear of the ground - nothing touches, the ski hangs on its check cable
+    const s = settle(dCC, softWorld(null)), n = s.p.length / 3;
+    for (let i = 0; i < n; i++) s.p[i * 3 + 1] += 3000;
+    for (let k = 0; k < 120; k++) s.step(1 / 60);
+    const inc = dCC.parts.ski.inc * Math.PI / 180, pM = s.out.skiPitch.slice(0, 2);
+    ok(s.out.skiLoad.every(v => v === 0) && s.out.skiSink.every(v => v === 0),
+       `in the air the skis carry nothing: skiLoad ${JSON.stringify(s.out.skiLoad.map(v => +v.toFixed(1)))}, skiSink ${JSON.stringify(s.out.skiSink.map(v => +v.toFixed(3)))}`);
+    ok(pM.every(v => Math.abs(v - inc) < 0.01), `...and the main skis hang at the rigged incidence (${(inc * 180 / Math.PI).toFixed(1)} deg): ${pM.map(v => (v * 180 / Math.PI).toFixed(1)).join(', ')} deg`);
+    const app = read('src/viewer/app.js'), body = read('src/viewer/body.html');
+    ok(/function hudSki\(\)/.test(app) && /'skis coming down '/.test(app) && /'skis going up '/.test(app) && /hudSki\(\);/.test(app) &&
+       /d0 === 'ski' \? !hudSkiOn/.test(app) && /data-i="ski" hidden><b id="r-ski">/.test(body) && /id="r-skiU"/.test(body),
+       'the PFD\'s wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)');
+    ok(/INP\.skiFrom\(\(\) => \{ const c = sim && sim\.ctl, o = sim && sim\.out;\s*return c && \(c\.ski === 0 \|\| c\.ski === 1\) \? c\.ski/.test(app),
+       'a press flips from the aeroplane\'s selector (ctl.ski: the hand\'s or the autopilot\'s), not the hand\'s stale last value');
+  }
   console.log(fails ? `GATE ${ID}: FAIL (${fails})` : `GATE ${ID}: PASS`);
   process.exitCode = fails ? 1 : 0;
 }

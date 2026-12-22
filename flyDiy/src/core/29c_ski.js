@@ -86,7 +86,14 @@ const SKI_RULES = {
                        //    references' "the protruding tyre ploughs, so it is worse in deep snow")
   drop: 0.06,          // m: a wheel-ski's bottom below the tyre, skis down
   protThird: 0.06,     // m: the tailwheel / nose wheel below its ski ("a few inches": past its tyre's deflection under the tail's load)
-  time: 15,            // s: a hydraulic wheel-ski's cycle ([EST] 10-20, no source)
+  time: 15,            // s: a hydraulic wheel-ski's cycle, the PC-6-class kit's ([EST] 10-20, no source)
+  // THE CYCLE BY THE KIT'S SIZE (A0-SKIS, 22 Dec; WS-247's third report, the user: "not seeing skis move"): one 15 s cycle
+  // for every wheel-ski moved a Cub's 9 cm at 6 mm/s - nothing to see unless you stare for 15 s. The cylinders and the
+  // pump grow with the load they lift: a Cub-class kit (600 kg design gross) cycles in `timeLight`, the PC-6-class (1450
+  // kg and over) in `time`, linear between ([EST], no source - the same standing as the 15 s; a spec's own gear.ski.time
+  // still prevails)
+  timeLight: 4, timeG: [600, 1450],
+  cycle(g) { const [a, b] = this.timeG; return g >= b ? this.time : g <= a ? this.timeLight : this.timeLight + (this.time - this.timeLight) * (g - a) / (b - a); },
   // MASS per ski, kg = rig + mounting x (k0 + kA x A), A the bottom skins' outline (m2), by the shell's material:
   // aluminium through the Aero M1500 / M2000 / M3000H (7.3 / 9.1 / 13.2 kg at 0.34 / 0.52 / 0.74 m2), glassfibre through
   // the Airglas LW3600 (28.6 kg with rigging at 1.16 m2, a penetration ski), carbon through the Summit SS2300 (27 lb =
@@ -243,7 +250,7 @@ function skiResolve(S, gross) {
   M.kg = kg(M, kind); M.usd = usd(M, kind); M.cdA = cda(M, kind, M.ped);
   if (T) { T.kg = kg(T, T.kind); T.usd = usd(T, T.kind); T.cdA = cda(T, T.kind, S.gear.twR || 0.1); }
   const packKg = kind === 'retract' ? R.packKg(gross > 0 ? gross : 700) : 0;
-  return { kind, mat, mains: M, third: T, time: kind === 'retract' ? (K.time > 0 ? K.time : R.time) : 0,
+  return { kind, mat, mains: M, third: T, time: kind === 'retract' ? (K.time > 0 ? K.time : R.cycle(gross > 0 ? gross : 700)) : 0,
            inc: K.inc != null ? K.inc : R.inc, droop: R.droop, bottom: K.bottom === 'alu' ? 'alu' : 'uhmw',
            packKg, packUsd: kind === 'retract' ? R.packUsd : 0,
            kg: 2 * M.kg + (T ? T.kg : 0) + packKg, usd: 2 * M.usd + (T ? T.usd : 0) + (kind === 'retract' ? R.packUsd : 0),
