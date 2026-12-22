@@ -1,0 +1,6 @@
+job a0-cut3-8 (from * A0 Assist, HOTFIX CANDIDATE a0-cut3 list 8 run by a helper of WORKER-6); list: a0-cut3-8.txt of claude/a0-cut3-jobs 6f239cdf0 (README.txt = the rules)
+ref bc6551fe3b279e6913bb71b89ae44e8d2b154b93 (claude/a0-cut3 after house-bc7-race-1, build committed, BUILT: no build step); base for the red gates 8dec759d6 (built as committed, HEAD checked)
+worker WORKER-6d (helper of WORKER-6), nproc 4, node v22.24.0; one lane: nothing ran beside it
+SKIPPED (node-only worker; taken out of their lines, nothing else in the commands changed): 
+start 2026-12-22T17:05:14Z
+L01: 2026-12-22T17:05:14Z -> 2026-12-22T17:05:15Z exit 0: git fetch -q origin master:refs/remotes/origin/master
