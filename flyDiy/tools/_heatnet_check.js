@@ -2,10 +2,14 @@
 // _heatnet_check.js - GATE HEATNET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md section
 // 5.2): THE ENGINE BAY'S AIR NETWORK (62_gen_aero genHeatSolve / genHeatField / genHeatOpenings, GEN_RULES.heatNet).
 //
-//   SERIES       (5.2-1) one inlet, the fins and one outlet in series: the solver's flow is the closed-form orifice
-//                answer, m = sqrt(2 rho dp / (1/(Cd A1)^2 + k + 1/(Cd A2)^2)), to 1e-9
-//   MASS         (5.2-2) every solution conserves mass at both bay nodes to 1e-6 kg/s: forty seeded networks of 1 to 7
-//                openings, and every case of the cards below
+//   THE SEQUENCE the user's ruling (22 Dec ~14:40: "Sequential approach please, fast, reliable"; the plan's 3.5b): no
+//                iteration, no coupled pressures - each opening's pressure, the weighted reference, inlets and outlets in
+//                parallel, one series flow
+//   SERIES       (5.2-1) one inlet, the fins and one outlet: the flow is the closed-form orifice answer,
+//                m = sqrt(2 rho dp / (1/(Cd A1)^2 + k + 1/(Cd A2)^2)), to 1e-12; two inlets in parallel equal one of their
+//                summed area at their weighted pressure
+//   OPS          the work of one evaluation: exactly 3 n + 1 passes over n openings, whatever the pressures (forty seeded
+//                networks of 1 to 7 openings), and the same count twice
 //   MIRROR       (5.2-3) the same cowl met by the flight from its propeller's end (a tractor) and from its firewall's
 //                end (a pusher's turned cowl), the same disc, nothing else changed: the face and the firewall-end openings
 //                swap between inlet and outlet; the pusher's face is an outlet by the disc's SUCTION (its outside
@@ -31,23 +35,26 @@ const was = R.heatNet;
 console.log('SERIES (5.2-1: the closed-form orifice answer)');
 {
   const rho = 1.13, A1 = 0.04, A2 = 0.03, Cd = K.Cd, k = 2 * rho * 1250 / (0.5 * 0.5), p1 = 600, p2 = -150;
-  const S = C.genHeatSolve({ open: [{ A: A1, n: 1, Cd, node: 'U', p: p1, rho }, { A: A2, n: 1, Cd, node: 'L', p: p2, rho }], kCore: k, rhoCore: rho, iter: K.iter });
+  const S = C.genHeatSolve({ open: [{ A: A1, n: 1, Cd, p: p1, rho }, { A: A2, n: 1, Cd, p: p2, rho }], kCore: k, rhoCore: rho });
   const m = Math.sqrt(2 * rho * (p1 - p2) / (1 / ((Cd * A1) ** 2) + k + 1 / ((Cd * A2) ** 2)));
-  ok(Math.abs(S.mCore - m) / m < 1e-9 && Math.abs(S.m[0] - m) / m < 1e-9 && Math.abs(S.m[1] + m) / m < 1e-9,
-     'inlet, fins, outlet: ' + S.mCore.toFixed(6) + ' kg/s against the closed form ' + m.toFixed(6) + ' (in ' + S.m[0].toFixed(6) + ', out ' + S.m[1].toFixed(6) + ')');
+  ok(Math.abs(S.m - m) / m < 1e-12 && Math.abs(S.m_i[0] - m) / m < 1e-12 && Math.abs(S.m_i[1] + m) / m < 1e-12,
+     'inlet, fins, outlet: ' + S.m.toFixed(6) + ' kg/s against the closed form ' + m.toFixed(6) + ' (in ' + S.m_i[0].toFixed(6) + ', out ' + S.m_i[1].toFixed(6) + ')');
+  const P = C.genHeatSolve({ open: [{ A: 0.01, n: 1, Cd, p: 700, rho }, { A: 0.01, n: 2, Cd, p: 500, rho }, { A: A2, n: 1, Cd, p: p2, rho }], kCore: k, rhoCore: rho });
+  const pw = (0.01 * 700 + 0.02 * 500) / 0.03, m2 = Math.sqrt(2 * rho * (pw - p2) / (1 / ((Cd * 0.03) ** 2) + k + 1 / ((Cd * A2) ** 2)));
+  ok(Math.abs(P.m - m2) / m2 < 1e-12 && Math.abs(P.m_i[0] + P.m_i[1] + P.m_i[2]) < 1e-12, 'two inlets in parallel (one a mirrored pair) = one of 0.03 m2 at ' + pw.toFixed(1) + ' Pa: ' + P.m.toFixed(6) + ' against ' + m2.toFixed(6) + ' kg/s, nothing lost');
 }
 
-console.log('MASS (5.2-2: the residual at both nodes)');
+console.log('OPS (the work of one evaluation)');
 {
-  let seed = 7, worst = 0;
+  let seed = 7, bad = 0;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   for (let t = 0; t < 40; t++) {
     const n = 1 + Math.floor(rnd() * 7), open = [];
-    for (let i = 0; i < n; i++) open.push({ A: 0.002 + 0.06 * rnd(), n: rnd() < 0.3 ? 2 : 1, Cd: K.Cd, node: rnd() < 0.5 ? 'U' : 'L', p: -800 + 2000 * rnd(), rho: 1.0 + 0.2 * rnd() });
-    const S = C.genHeatSolve({ open, kCore: 5 + 5000 * rnd(), rhoCore: 1.1, iter: K.iter });
-    worst = Math.max(worst, S.resid);
+    for (let i = 0; i < n; i++) open.push({ A: 0.002 + 0.06 * rnd(), n: rnd() < 0.3 ? 2 : 1, Cd: K.Cd, p: -800 + 2000 * rnd(), rho: 1.1 });
+    const a = C.genHeatSolve({ open, kCore: 5 + 5000 * rnd(), rhoCore: 1.1 }), b = C.genHeatSolve({ open, kCore: 9, rhoCore: 1.1 });
+    if (a.ops !== 3 * n + 1 || b.ops !== a.ops) bad++;
   }
-  ok(worst < 1e-6, 'forty seeded networks of 1 to 7 openings: the worst residual ' + worst.toExponential(2) + ' kg/s');
+  ok(bad === 0, 'forty seeded networks of 1 to 7 openings: 3 n + 1 passes each, whatever the pressures and the fins (' + bad + ' otherwise)');
 }
 
 console.log('MIRROR (5.2-3: the flight from the other end, nothing else changed)');
@@ -57,13 +64,13 @@ console.log('MIRROR (5.2-3: the flight from the other end, nothing else changed)
   const rho = 1.13, kCore = 2 * rho * K.dpNeed / (0.6 * 0.6);
   const run = uz => {
     const F = C.genHeatField({ V: 30, rho, T: 900, R: 0.9, zd: N.L + K.gap, uz });
-    const open = N.list.map(B => ({ A: B.A, n: B.n, Cd: K.Cd, node: B.node, rho, p: C.genHeatOpenP(B, F(B.pos[2], B.r), uz, K, N.L) }));
-    return { S: C.genHeatSolve({ open, kCore, rhoCore: rho, iter: K.iter }), open };
+    const open = N.list.map(B => ({ A: B.A, n: B.n, Cd: K.Cd, rho, p: C.genHeatOpenP(B, F(B.pos[2], B.r), uz, K, N.L) }));
+    return { S: C.genHeatSolve({ open, kCore, rhoCore: rho }), open };
   };
   const t = run(-1), p = run(1), i = w => N.list.findIndex(B => B.what === w);
-  const sg = (X, w) => Math.sign(X.S.m[i(w)]);
-  ok(sg(t, 'face') > 0 && sg(t, 'exit') < 0 && sg(t, 'gills') < 0, 'the flight from the propeller\'s end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (' + ['face', 'exit', 'gills'].map(w => w + ' ' + t.S.m[i(w)].toFixed(3)).join(', ') + ' kg/s)');
-  ok(sg(p, 'face') < 0 && sg(p, 'exit') > 0, 'the flight from the firewall\'s end (a pusher\'s turned cowl): the lowered bottom takes the air in, the face lets it out (' + ['face', 'exit', 'gills'].map(w => w + ' ' + p.S.m[i(w)].toFixed(3)).join(', ') + ' kg/s)');
+  const sg = (X, w) => Math.sign(X.S.m_i[i(w)]);
+  ok(sg(t, 'face') > 0 && sg(t, 'exit') < 0 && sg(t, 'gills') < 0, 'the flight from the propeller\'s end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (' + ['face', 'exit', 'gills'].map(w => w + ' ' + t.S.m_i[i(w)].toFixed(3)).join(', ') + ' kg/s)');
+  ok(sg(p, 'face') < 0 && sg(p, 'exit') > 0, 'the flight from the firewall\'s end (a pusher\'s turned cowl): the lowered bottom takes the air in, the face lets it out (' + ['face', 'exit', 'gills'].map(w => w + ' ' + p.S.m_i[i(w)].toFixed(3)).join(', ') + ' kg/s)');
   ok(p.open[i('face')].p < 0, 'the pusher\'s face sits in the disc\'s suction: ' + p.open[i('face')].p.toFixed(0) + ' Pa under the free stream\'s static');
 }
 
@@ -82,11 +89,11 @@ console.log('OFF (GEN_RULES.heatNet false)');
 }
 
 R.heatNet = true;
-console.log('MASS on the cards, DETERMINISM (5.2-9)');
+console.log('DETERMINISM (5.2-9), the cards\' work');
 {
-  let worst = 0, cases = 0;
-  for (const [, d] of defs) { const c = coolOf(d); for (const k of ['hot', 'taxi', 'cruise']) if (c[k] && c[k].net) { worst = Math.max(worst, c[k].net.resid); cases++; } }
-  ok(cases >= 12 && worst < 1e-6, cases + ' cases of ' + defs.length + ' cards: the worst residual ' + worst.toExponential(2) + ' kg/s');
+  let cases = 0, worst = 0;
+  for (const [, d] of defs) { const c = coolOf(d); for (const k of ['hot', 'taxi', 'cruise']) if (c[k] && c[k].net) { cases++; worst = Math.max(worst, c[k].net.ops); } }
+  ok(cases === 3 * defs.length && worst <= 3 * 8 + 1, cases + ' cases of ' + defs.length + ' cards on the network, at most ' + worst + ' passes over the openings each');
   const a = JSON.stringify(coolOf(defs[1][1])), b = JSON.stringify(coolOf(defs[1][1]));
   ok(a === b, 'the C172 twice: the same answer, bit for bit (' + a.length + ' characters)');
 }

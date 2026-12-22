@@ -775,55 +775,40 @@ function genCoolOpen(S, k) {
 }
 // ---- HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md, GEN_RULES.heatNet) ----
 // THE ENGINE BAY AS A SMALL AIR NETWORK. Every opening is an orifice between the bay and the outside air at ITS OWN local
-// pressure, read from where it sits and which way it faces; the cylinders' fins are a resistance inside the bay, between
-// the bay on the propeller's side (U) and the bay on the firewall's side (L). The network is solved for the two bay
-// pressures, and each opening comes out an inlet or an outlet by the sign of its own pressure difference. No 'puller' or
+// pressure, read from where it sits and which way it faces; the cylinders' fins a resistance in series between the inlets
+// and the outlets. Each opening comes out an inlet or an outlet from its own pressure against the others'. No 'puller' or
 // 'pusher' law: the propeller enters as a pressure field (an actuator disc), and what a tractor and a pusher do follows
 // from where the openings sit against it. The cowl's own frame (the WS-520 openings, agreed with * Planes 22 Dec): x
 // starboard, y up, z = 0 at the firewall end and +z towards the propeller, metres; the disc stands GEN_COOL.net.gap ahead
 // of the propeller end. What the engine's mounting says is only which way the flight comes along that frame (u, the
 // downstream direction): from +z on a tractor, from -z on a pusher whose cowl is turned round - geometry, not a preset.
 
-// THE SOLVER (pure, for the gate): o = { open: [{ A, n, Cd, node: 'U'|'L', p, rho }], kCore, rhoCore, iter }
-// - an opening passes m = Cd A n sqrt(2 rho |p - p_node|), into the bay when its outside pressure is the higher;
-// - the fins pass m = sqrt(2 rho |pU - pL| / kCore) from U to L (dp = kCore m^2 / (2 rho)).
-// Every branch is monotone in its pressure difference, so a nested bisection brackets the answer: pU for a given pL (the
-// net inflow at U falls as pU rises), then pL (the net inflow at L, U answering, falls as pL rises). A fixed count of
-// steps: bit for bit. Returns the bay pressures, each opening's flow (+ in), the fins' flow and the mass residual, kg/s.
+// THE SOLVER (pure, for the gate), A FIXED SEQUENCE IN CLOSED FORM (the user, 22 Dec ~14:40: "Ok for a very simple
+// network, but warning to performance, and non PQ linking and complex solving. Sequential approach please, fast,
+// reliable."; the plan's 3.5b). o = { open: [{ A, n, Cd, p, rho }], kCore, rhoCore }:
+//   1. each opening's outside pressure p_i (the caller: genHeatOpenP on the propeller's field);
+//   2. the reference p_ref = the Cd A n-weighted mean of the p_i: above it an INLET, below it an OUTLET - the physics
+//      still decides which is which on a tractor and on a pusher, no flag;
+//   3. the inlets in parallel: their Cd A summed and their pressure the Cd A-weighted mean; the outlets the same;
+//   4. ONE series flow through inlet, fins and outlet: m = sqrt(2 rho (p_in - p_out) / (1/(CdA_in)^2 + k + 1/(CdA_out)^2)),
+//      0 when p_in <= p_out or a side is missing (no free way out); each opening carries its Cd A share of it.
+// Three passes over the openings and nothing else: no loop that waits on a value, the same numbers bit for bit, `ops` the
+// count of passes (3 n + 1). Returns m (+ into the bay), the drops across the inlets, the fins and the outlets, Pa.
 function genHeatSolve(o) {
-  const open = o.open || [], N = o.iter > 0 ? o.iter : 64, k = o.kCore, rc = o.rhoCore;
-  const orif = (B, dp) => { const m = B.Cd * B.A * (B.n || 1) * Math.sqrt(2 * B.rho * Math.abs(dp)); return dp >= 0 ? m : -m; };
-  const core = dp => { if (!(k > 0)) return 0; const m = Math.sqrt(2 * rc * Math.abs(dp) / k); return dp >= 0 ? m : -m; };
-  let lo = Infinity, hi = -Infinity;
-  for (const B of open) { if (B.p < lo) lo = B.p; if (B.p > hi) hi = B.p; }
-  if (!open.length) return { pU: 0, pL: 0, m: [], mCore: 0, resid: 0 };
-  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
-  const netAt = (node, p) => { let s = 0; for (const B of open) if (B.node === node) s += orif(B, B.p - p); return s; };
-  const hasU = open.some(B => B.node === 'U'), hasL = open.some(B => B.node === 'L');
-  const pUof = pL => {
-    if (!hasU) return pL;
-    let a = lo, b = hi;
-    for (let i = 0; i < N; i++) { const c = 0.5 * (a + b); if (netAt('U', c) - core(c - pL) > 0) a = c; else b = c; }
-    return 0.5 * (a + b);
-  };
-  let pL;
-  if (!hasL) pL = null;
-  else {
-    let a = lo, b = hi;
-    for (let i = 0; i < N; i++) { const c = 0.5 * (a + b), pU = pUof(c); if (netAt('L', c) + core(pU - c) > 0) a = c; else b = c; }
-    pL = 0.5 * (a + b);
-  }
-  let pU;
-  if (pL === null) {                                              // every opening on the propeller's side: one bay
-    let a = lo, b = hi;
-    for (let i = 0; i < N; i++) { const c = 0.5 * (a + b); if (netAt('U', c) > 0) a = c; else b = c; }
-    pU = pL = 0.5 * (a + b);
-  } else pU = pUof(pL);
-  const m = open.map(B => orif(B, B.p - (B.node === 'U' ? pU : pL)));
-  const mCore = hasU && hasL ? core(pU - pL) : 0;
-  let rU = -mCore, rL = mCore;
-  open.forEach((B, i) => { if (B.node === 'U') rU += m[i]; else rL += m[i]; });
-  return { pU, pL, m, mCore, resid: Math.max(Math.abs(rU), Math.abs(rL)) };
+  const open = o.open || [], k = o.kCore > 0 ? o.kCore : 0, rho = o.rhoCore;
+  let ops = 1, W = 0, Wp = 0;
+  for (const B of open) { const w = B.Cd * B.A * (B.n || 1); W += w; Wp += w * B.p; ops++; }
+  const pRef = W > 0 ? Wp / W : 0;
+  let Wi = 0, Wip = 0, Wo = 0, Wop = 0;
+  for (const B of open) { const w = B.Cd * B.A * (B.n || 1); if (B.p > pRef) { Wi += w; Wip += w * B.p; } else if (B.p < pRef) { Wo += w; Wop += w * B.p; } ops++; }
+  const pIn = Wi > 0 ? Wip / Wi : pRef, pOut = Wo > 0 ? Wop / Wo : pRef;
+  const R = Wi > 0 && Wo > 0 ? 1 / (Wi * Wi) + k + 1 / (Wo * Wo) : Infinity;
+  const m = pIn > pOut && isFinite(R) ? Math.sqrt(2 * rho * (pIn - pOut) / R) : 0;
+  const mm = [];
+  for (const B of open) { const w = B.Cd * B.A * (B.n || 1); mm.push(B.p > pRef ? m * w / Wi : B.p < pRef ? -m * w / Wo : 0); ops++; }
+  const q = x => x * x / (2 * rho);
+  return { m, mCore: m, pRef, pIn, pOut, CdAin: Wi, CdAout: Wo, m_i: mm,
+           dIn: Wi > 0 ? q(m / Wi) : 0, dEng: k * q(m), dOut: Wo > 0 ? q(m / Wo) : 0, ops };
 }
 
 // THE PROPELLER'S PRESSURE FIELD (an actuator disc; pressures over the free stream's static, Pa): e = { V, rho, T, R, zd, uz }
@@ -858,7 +843,6 @@ function genHeatField(e) {
 // n, item, dir, pos, normal }; one item = the starboard mouth, mirrored to -x when n is 2), else today's fixed keys read
 // as openings (face, scoop, the nacelle's inlet, the lowered bottom, the gills), each at its usual place and facing on
 // the cowl. `cutout` (WS-522, the cowl's cut-outs, H4) and `ring` / `band` (WS-520, H1b) are openings like any other.
-// Each comes out with its node: the propeller's half of the cowl is U, the firewall's half L.
 function genHeatOpenings(S, op) {
   const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : {}, cw = S.cowl || {};
   const L = cw.len > 0 ? cw.len : 0.6, hw = cw.halfW > 0 ? cw.halfW : 0.3, hh = (cw.top > 0 ? cw.top : 0.3) + (cw.bot > 0 ? cw.bot : 0.3);
@@ -884,7 +868,7 @@ function genHeatOpenings(S, op) {
     if (!(A > 0)) return;
     const pos = o && Array.isArray(o.pos) ? o.pos.map(Number) : base.pos, normal = nrm(o && Array.isArray(o.normal) ? o.normal.map(Number) : base.normal);
     const r = o && Array.isArray(o.pos) ? Math.hypot(pos[0], pos[1]) : (base.r != null ? base.r : Math.hypot(pos[0], pos[1]));
-    list.push({ what, A, n: n > 0 ? n : 1, pos, normal, r, node: pos[2] >= 0.5 * L ? 'U' : 'L', gill: what === 'gills',
+    list.push({ what, A, n: n > 0 ? n : 1, pos, normal, r, gill: what === 'gills',
                 dir: (o && o.dir) || base.dir || null, item: o && o.item != null ? o.item : null });
   };
   const OP = Array.isArray(U.openings) ? U.openings : Array.isArray(C.openings) ? C.openings : null;
@@ -994,30 +978,29 @@ function genCoolingOne(S, o, k) {
     const V = ground ? K.taxi.V : Veas / Math.sqrt(sig);
     const T = ground ? CORE_MATH.pow(K.FM * P, 2 / 3) * CORE_MATH.pow(2 * rho * Adisc, 1 / 3) : K.etaClimb * P / Math.max(1, V);
     const F = genHeatField({ V, rho, T, R: D / 2, zd: NET.L + KN.gap, uz });
-    const base = NET.list.map(B => ({ A: B.A, n: B.n, Cd: KN.Cd, node: B.node, rho, p: genHeatOpenP(B, F(B.pos[2], B.r), uz, KN, NET.L) }));
+    const base = NET.list.map(B => ({ A: B.A, n: B.n, Cd: KN.Cd, rho, p: genHeatOpenP(B, F(B.pos[2], B.r), uz, KN, NET.L) }));
     const Vin = F(NET.L, 0.5 * NET.Rc).v, Vh = F(0.5 * NET.L, NET.Rc).v;
     const bare = K.kappaBare * rho * Vh * bareA;
-    const solve = (sIn, sOut, dir) => genHeatSolve({ open: base.map((B, i) => Object.assign({}, B, { A: B.A * (dir && dir[i] > 0 ? sIn : dir && dir[i] < 0 ? sOut : 1) })), kCore, rhoCore: rho, iter: KN.iter });
-    const sol = solve(1, 1, null), flow = Math.abs(sol.mCore), pass = flow + bare;
-    // what binds: the largest pressure drop - across an inlet, the fins or an outlet (no way out at all: the outlet)
-    let dIn = 0, dOut = 0, anyOut = false;
-    base.forEach((B, i) => { const dp = B.p - (B.node === 'U' ? sol.pU : sol.pL); if (sol.m[i] > 0) dIn = Math.max(dIn, dp); else if (sol.m[i] < 0) { anyOut = true; dOut = Math.max(dOut, -dp); } });
-    const dEng = Math.abs(sol.pU - sol.pL);
-    const limit = !anyOut || (dOut >= dIn && dOut >= dEng) ? 'outlet' : dEng > dIn ? 'engine' : 'inlet';
+    const sol = genHeatSolve({ open: base, kCore, rhoCore: rho }), flow = sol.m, pass = flow + bare;
+    // what binds: the largest drop - across the inlets, the fins or the outlets (none drawn: that side)
+    const limit = !(sol.CdAout > 0) ? 'outlet' : !(sol.CdAin > 0) ? 'inlet'
+      : sol.dOut >= sol.dIn && sol.dOut >= sol.dEng ? 'outlet' : sol.dEng > sol.dIn ? 'engine' : 'inlet';
     const r = { rho, oatC: Tc, Q: Q / 1000, dT: dT(Tc), need, pass, flow, bare, margin: need > 0 ? pass / need : Infinity, Vin, limit,
                 inNeed: null, inPass: null, outNeed: null, outPass: null,
-                net: { pU: sol.pU, pL: sol.pL, mCore: sol.mCore, resid: sol.resid, V, rho, open: base.map((B, i) => ({ what: NET.list[i].what, node: B.node, A: B.A, n: B.n, p: B.p, m: sol.m[i], nz: NET.list[i].normal[2] })) } };
+                net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho,
+                       open: base.map((B, i) => ({ what: NET.list[i].what, A: B.A, n: B.n, p: B.p, m: sol.m_i[i], nz: NET.list[i].normal[2] })) } };
     if (size) {
-      // the inlets (or the outlets) as drawn x s that pass m x the need: their area then (Infinity: never, the rest binds)
-      const dir = sol.m.map(v => v > 0 ? 1 : v < 0 ? -1 : 0);
-      const sumA = sgn => base.reduce((a, B, i) => a + (dir[i] === sgn ? B.A * B.n : 0), 0);
-      const sizeAt = (m, sgn) => {
-        const t = m * need - bare; if (!(t > 0)) return 0;
-        const A0 = sumA(sgn); if (!(A0 > 0)) return Infinity;
-        const passAt = s => Math.abs(solve(sgn > 0 ? s : 1, sgn < 0 ? s : 1, dir).mCore);
-        if (passAt(64) < t) return Infinity;
-        let a = 0, b = 64; for (let i = 0; i < 40; i++) { const c = 0.5 * (a + b); if (passAt(c) < t) a = c; else b = c; }
-        return b * A0;
+      // the inlets (or the outlets) as drawn x s that pass m x the need, in closed form: scaling one side keeps its mean
+      // pressure (a weighted mean) and which openings are on it; its area then (Infinity: never, the rest binds)
+      const sizeAt = (mul, side) => {
+        const t = mul * need - bare; if (!(t > 0)) return 0;
+        if (!(sol.pIn > sol.pOut) || !(sol.CdAin > 0) || !(sol.CdAout > 0)) return Infinity;
+        const other = side > 0 ? 1 / (sol.CdAout * sol.CdAout) : 1 / (sol.CdAin * sol.CdAin);
+        const rhs = 2 * rho * (sol.pIn - sol.pOut) / (t * t) - kCore - other;
+        if (!(rhs > 0)) return Infinity;
+        const cda = 1 / Math.sqrt(rhs), now = side > 0 ? sol.CdAin : sol.CdAout;
+        const A0 = base.reduce((a, B) => a + ((side > 0 ? B.p > sol.pRef : B.p < sol.pRef) ? B.A * B.n : 0), 0);
+        return A0 * cda / now;
       };
       r.inNeed = sizeAt(1, 1); r.inPass = sizeAt(K.warn, 1); r.outNeed = sizeAt(1, -1); r.outPass = sizeAt(K.warn, -1);
     }

@@ -2260,7 +2260,7 @@ const GEN_COOL = {
   engines: { merlin66_rotol4: { Tlim: 125, climbK: 0.8 } },
   // the oil's red line, C (a light aero engine's 118 C / 245 F): the cockpit's needle reaches it at exactly enough air
   oilRed: 118,
-  // HEAT-NET (H1, GEN_RULES.heatNet; the plan's 3.3): every opening an orifice between the bay and the air AT ITS OWN
+  // HEAT-NET (H1, GEN_RULES.heatNet; the plan's 3.3 and 3.5b, solved as one fixed sequence): every opening an orifice between the bay and the air AT ITS OWN
   // local pressure, p = p_local + q_local x Cp(facing); starting values from the NACA cowling reports and Hoerner, to be
   // replaced per engine by the makers' cooling data (H1c):
   //   Cd        an opening's discharge coefficient (sharp to rounded edges 0.6-0.8)
@@ -2272,8 +2272,7 @@ const GEN_COOL = {
   //   dpNeed    the pressure drop across the fins, Pa, at the air the hot climb needs (the makers' installation figure:
   //             a light flat engine 3-6 in H2O; ~5 in = 1250 Pa until H1c gives each engine its own)
   //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
-  //   iter      the solver's bisection steps (fixed: the same flight gives the same numbers, bit for bit)
-  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10, iter: 64 },
+  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10 },
 };
 
 const GEN_GAUGE = {
