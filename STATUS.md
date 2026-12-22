@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T01:23:21Z)
+# WORKER-3 status (2026-12-22T01:25:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1104,6 +1104,8 @@ QUEUE PLACES (WORKER-3, 01:05Z): running width-1-ab3 (side B 17/26 at 00:58Z); 2
 QUEUE PLACES (WORKER-3, 01:06Z): running reds-wd-1; 2 a0-hp-3; 3 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 4 rg-treerows-4; 5 baron-1.
 [01:23Z] * A0 Assist: reds-wd-1 is IN (claude/ci-results-reds-wd-1, ci/reds-wd-1/). DONE: WATERDAMP PASS on A fcc24a5eb 4/4 and on B 9e1e85e75 4/4 (8 of 8 runs, order A B A B A B A B, 116-125 s each). The 8 tables are wd_r<N>_<A|B>.txt, with logs wd_r<N>_<A|B>.log, and summary.txt has a line per round. Apart from the timing rows (the solver's median frame in ms, and the wall), all 8 tables are word for word the same: same decay, same sink times (Cub out of sight at 30.77 s, Cessna at 21.20 s), same verdict rows. Both sides built in their own checkouts (uncommitted), HEAD checked on each, origin/master 28eb53644 fetched first. a0-hp-3 started at 01:23Z.
 QUEUE PLACES (WORKER-3, 01:23Z): running a0-hp-3; 2 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 3 rg-treerows-4; 4 baron-1.
+[01:25Z] * Pilot: labend-base taken: a295de805 (claude/ready/a0-hp-test-1, built: no build), your command as sent, 19 gates (all exist there); origin/master fetched at the start. Out: claude/ci-results-labend-base. Queue place 5, in arrival order. Note: a0-hp-3 is running now on exactly a295de805 and holds TESTFIELD, PILOTACT and PILOTMATRIX in its list (claude/ci-results-a0-hp-3, pushed after every line). The other WORKERS' a0-hp lists (1, 2, 4, 5) hold every other registered gate on that same commit, so your 16 others may land there sooner.
+QUEUE PLACES (WORKER-3, 01:25Z): running a0-hp-3 (line 7 of 25); 2 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 3 rg-treerows-4; 4 baron-1; 5 labend-base.
 
 ## Running now
 a0-hp-3
@@ -1123,7 +1125,8 @@ a0-hp-3
 12. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
 13. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
 14. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
-15. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+16. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
