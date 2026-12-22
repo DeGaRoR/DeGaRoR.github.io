@@ -1,12 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T03:36:01Z (UTC)
+- updated: 2026-12-22T03:45:25Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (4 of 5 allowed helper sessions running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
+- engtorque-1 (from * Pilot, 0b183eefd, no build): ENGTORQUE,PILOTACT,TAKEOFF,COMMITHYGIENE, here, slotted first (short), alongside deform-cert-b. Started 03:54Z. out: claude/ci-results-engtorque-1
+- deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 - heads-1 (from * Livery): handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
 - garageids-2 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
 - baron-1 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: baron-1" (03:26Z). out: claude/ci-results-baron-1
