@@ -523,3 +523,373 @@ BATTERY: FAIL — never deliver red.
 # (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:35:37Z)
 run_gates: unknown gate id(s) in --only: PROGID
 # exit 2 (end 2026-12-22T03:35:37Z)
+### EXTRA (WORKER-10): the same line without PROGID
+### node tools/run_gates.js --no-build --jobs=2 --verbose --only=GLLOSS,HWCOV,SCENEDETAIL,CITYHOST,GFX,COOKRETRY
+# (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:35:39Z)
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.7949304000000003,"onUs":0.7972299000000002,"deltaUs":0.002299499999999899,"off":[0.6413286666666674,0.6719641333333338,0.7949304000000003,0.8045565333333333,0.8305542333333334],"on":[0.7591517333333343,0.7652910999999999,0.7972299000000002,0.8537395999999996,0.8566817333333338]}
+GATE SCENEDETAIL: PASS
+=== GLLOSS ===
+GATE GLLOSS
+  ok   1a no loss: the header says nothing of one
+  ok   1b the loss is an event with its time, the canvas, where, the preset and the browser's reason ([61234,"contextlost",null,"c, flight, retro, GPU reset"])
+  ok   1c the event and the header are in the store at once, not at its next 5 s
+  ok   1d the restore too; the header holds both, with the clock time
+  ok   1e after the reload the new session's header names the loss of the session before
+  ok   1f and the session after that one no longer does
+  ok   1g a loss in the garage says so; no reason given: none written
+  ok   1h the recorder off (?rec=0): no listener
+  ok   1i analyze_log.js on the saved log: the loss and the restore with their times, the session before, and 0 on a clean log
+  ok   2a no loss: no message
+  ok   2b a loss in flight: the message, the flight paused, the draw held (pause, draw held, focus Reload the game)
+  ok   2c the context given back: the message STAYS, still paused, still not drawn
+  ok   2d one button, "Reload the game": the work saved, then the reload (saved, reload)
+  ok   2e the lighter preset is one step down (retro -> 1 laptop), the address kept (saved, to http://localhost/flyDiy/index.html?world=jolene&gfx=potato)
+  ok   2f the player had paused: the pause is not pressed off
+  ok   2g a custom mix steps down from the preset it was built on
+  ok   2h the lightest preset: the one button alone
+  ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+  ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+  ok   2k the phone with a world built: it stays
+  ok   2l a rig: no message, nothing held (page_rig.js fails the run itself)
+  ok   2m the negative control: with the old restore line the message goes away over the broken world
+  ok   2n never given back: the button works from the loss alone
+  ok   2s the message stands over every layer of the game (Tim's band is 2147482500)
+  ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+  ok   2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+  ok   2q again on the lightest: no lighter one promised
+  ok   2r a loss 16 minutes ago is not "again"
+  ok   2t "save the log" saves this session's log and reloads nothing; a refused save is said
+  ok   3a the tutorial's guard lets a click on the message through
+  ok   3b it still holds a click outside the step, and lets the step's own through
+  ok   3c the negative control: without the line the click is held
+GATE GLLOSS: PASS
+=== HWCOV ===
+1 THE WATCHDOG: A {"liftAt":null,"atEnd":"landing","state":"gone","steps":30,"ready":true,"fail":null} | B {"liftAt":120000,"fail":"hard timeout"} | C {"liftAt":30000,"fail":"nothing landed for 30 s"} | D {"liftAt":600000,"fail":"hard timeout"}
+  ok   1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  ok   1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  ok   1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  ok   1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+2 THE STEP-DOWN: {"table":{"retro4":"potato","potato6":"laptop","laptop3":null,"gamer14":"current","retro16":null,"fewFrames":null,"twice":null,"otherState":"laptop","explicit":null,"custom":null},"off":{"pages":"","localhost":"localhost (a rig or a dev server)","rig":"a rig (a driven or headless browser)","gfxq":"?gfx= chose the preset","off0":"?hwstep=0","forced":""},"explicit":{"welcomeSuggested":"","welcomePicked":"your pick on the welcome screen","own":"your pick in the menu"}}
+  ok   2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  ok   2b never over 15 fps, never on too few frames
+  ok   2c once per state (the ground again: no; the shed after the ground: yes)
+  ok   2d never an explicit choice, never a custom mix
+  ok   2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  ok   2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-22T03:35:40.079Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"hwclass":"{\"from\":\"retro\",\"to\":\"potato\",\"kind\":\"ground\",\"fps\":4,\"medMs\":250,\"gpuMs\":237.5,\"workMs\":30,\"gpu\":\"\",\"at\":\"2026-12-22T03:35:40.079Z\",\"t\":31000,\"reload\":[\"mipSkip\",\"townBoot\",\"parked\",\"forestK\",\"impTile\",\"aeroAtlas\",\"islandHalf\",\"islandColour\",\"patchTolPx\",\"cabinFar\",\"shedLamps\"],\"applied\":\"garage\"}","saved":"potato","events":1,"settles":["preset"],"state":{"on":true,"why":"","kind":"shed","stepped":["ground"],"last":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-22T03:35:40.079Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"reading":{"verdict":"already stepped down once in the ground","frames":32,"fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"kind":"ground"},"ticks":33,"explicit":""},"after":"potato","pendingAfter":null}
+   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-22T03:35:40.078Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-22T03:35:40.078Z"}}
+  ok   2g0 HW-FLIGHT (A0 14 Dec, the user's 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)
+  ok   2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player's pick, nothing left pending
+  ok   2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  ok   2i ...and not again in the same state (still potato a minute on)
+  ok   2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  ok   2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  ok   2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  ok   2k localhost: no timer at all ({"preset":"retro","ticks":0})
+3 THE REVEAL: {"api":true,"events":1,"revealAt":1000,"second":2}
+  ok   3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  ok   3b a later roll-out is its own reveal
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 28 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: dense forest; AA-AUTO, the user 15 Dec: gamer auto AA)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade and world shadows on, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5 + 19 Dec (retro without shadows): retro uses soft AA (4x), 100 fill, near trees, no shadows, no cascade and floor off; the sun casts none
+  ok   TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (2000000/3000000/2000000)
+  ok   one option changed under a preset makes it custom (near shadows on retro: the sun casts again)
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   TREE-CAP (A0 15 Dec, the user's 5K log): the far row keeps its edges 60/270/270 and caps its rungs at 1 / 3 / 2 M triangles (1000000/3000000/2000000)
+  ok   TREE-CAP (A0 15 Dec): the tree budget row off draws the bands row as set (no budget), a free row: the preset stays ultra
+  ok   TREE-CAP: the tree budget row back on auto gives the far row its budget again
+  ok   a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands
+  ok   the saved choice is the choice at the next boot ({"preset":"ultra","build":"ultra","pv":20,"fps":"auto","fpsOwn":false,"steady":"on","ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"hwPending":null,"evenwait":"off","fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","pavdetail":"auto","bumps":"auto","treecap":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"fieldSparse":0.1,"fieldClumps":3,"fieldWide":0.35,"rockLook":"new","rockTex":"cliff","planeMat":"auto","cabinOut":"simple","farTrees":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on","lakeReach":"near"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (30 of 56)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: no page over nine rows (Display 8, Ground & runways 5, Trees 6, Grass 5, Plants & rocks 9, Sky & light 6, Water 4, Effects 5, Towns 4, Colour 4, Interface 1)
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   the strip bump detail: a free reload row, auto by default, fine / medium / light all selectable, set by no preset, in the terrain fold (WS-298)
+  ok   auto picks the rung by the preset (gamer x1, ultra x1, current x2, retro x4, laptop x4, potato x4); a player's pick stays (gamer + light: x4); ?bumps= rigs over the row (x2)
+  ok   the road and runway detail: a free reload row, auto by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)
+  ok   the road and runway detail by preset: min on every preset but ultra, full on ultra (the user, 16 Dec): {"laptop":"min","potato":"min","retro":"min","current":"min","gamer":"min","ultra":"full"}
+  ok   ...a custom mix takes its build preset's (full from ultra, min from gamer)
+  ok   ...a pick stays (full); ?pavdetail= rigs over it (low); a new rung reloads once (1), the same one never (0)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   the editor and flight rails launch the full-size graphics panel without duplicating its settings
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 41 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   FIREFOX-NAME: a card hidden behind 'or similar' is the middle and says so; who was given the old answer is asked once more, then never; a real GTX 980 is read as before
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   GRASS-TRIO: a tenth of the tufts, three clumps a card for a new player and an old save (its other rows kept); a player's own full carpet or seven clumps stays
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   hardware detection and the full graphics panel share the welcome settings path
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:489, render_world.js:1541, hangar.js:866, app.js:321, aa_resolve.js:419)
+  ok   DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 20 rows of the player’s own)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)
+  ok   DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   USER 14 Dec ("new hangar windows look ok"): retro and current build the plain shed glass (no transmission); gamer and ultra keep it
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa auto); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   PLAIN-TUFTS: the grass and the lawn are planted again as the plain ground comes or goes, on no other ground step (plain, plain, lean, quick, full, plain: 1/1 1/1 2/2 2/2 2/2 3/3)
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (1,1), not under ?planemat= / ?rockcliff= (0), not for another row (0)
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: 1, 1024: 1), not the same (auto: 0)
+  ok   VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)
+  ok   VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (retro 64/2048, current 64/2048, gamer 64/2048, ultra 64/2048)
+  ok   VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset's levers; ?vram=3 forces the small card (a test)
+  ok   VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)
+  ok   VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (128), 512 picked on a 3080 the 512 (64), 1024 on potato the 1024
+  ok   FAR-TREES-2K: 1024 / 1536 / 2048 picked build their own sheet on gamer and on retro ([[128,128],[192,192],[256,256]]); auto is 2048 from current up, 1024 on retro
+  ok   VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB
+  ok   VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold 197 MB (<= 200; were 1301 MB at 122 layers of a 1024 sheet)
+  ok   VRAM-3: the count's own controls - each wrong count is seen (14 is right): nothing counted 10, one a series 17, a baked one again 15
+  ok   VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer): 10 held, 8 series of 4 lists, 14 wanted, 13 with the sheets shared ([[[14,true]],[[13,true]]])
+  ok   VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken
+  ok   AA-AUTO: gamer at 5120 x 1440 (and 4K) draws 4x (msaa4, msaa4)
+  ok   AA-AUTO: gamer at 2560 x 1440 and 1920 x 1080 keeps 8x (msaa, msaa)
+  ok   AA-AUTO: 'smooth' picked at 5K is 8x, a custom mix, and kept at the next load (msaa, custom, reload msaa)
+  ok   AA-AUTO (pv 15): a gamer saved with gamer's old smooth takes auto (auto, 4x at 5K: msaa4); a custom mix's smooth stays 8x (msaa, msaa)
+  ok   AA-AUTO: the line is 2560 x 1440 drawing-buffer pixels (aa_resolve's canvasPx), the menu's help says it, and only gamer is auto
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxy5ijpn named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxy5ijpq), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 5/6 jobs done · running COOKRETRY 30 s
+[run_gates] 5/6 jobs done · running COOKRETRY 60 s
+[run_gates] 5/6 jobs done · running COOKRETRY 90 s
+[run_gates] 5/6 jobs done · running COOKRETRY 120 s
+[run_gates] 5/6 jobs done · running COOKRETRY 150 s
+=== COOKRETRY ===
+GATE COOKRETRY
+1. the readers, 800 cells of the variant town
+  ok   the island loader is in index.html
+  ok   the page, nothing refused: every cell, no file asked again (asked 820, refused 0, again 0, never came 0, cells left out 0)
+  ok   the page, one cell refused once (503): every cell there (asked 820, refused 1, again 1, never came 0, cells left out 0)
+  ok   the page, one cell cut half way, then no answer: there on the third ask (asked 820, refused 1, again 2, never came 0, cells left out 0)
+  ok   the page, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 820, refused 1, again 2, never came 1, cells left out 1)
+  ok   the page, one cell not there (404): asked once, left out (asked 820, refused 0, again 0, never came 0, cells left out 1)
+  ok   the page, an island file and both manifests refused once: the island and every cell there (asked 820, refused 3, again 3, never came 0, cells left out 0)
+  ok   the page, every cell refused: no cook, the island and the houses' tallies still there (asked 820, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the flight worker, nothing refused: every cell, no file asked again (asked 811, refused 0, again 0, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused once (503): every cell there (asked 811, refused 1, again 1, never came 0, cells left out 0)
+  ok   the flight worker, one cell cut half way, then no answer: there on the third ask (asked 811, refused 1, again 2, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 811, refused 1, again 2, never came 1, cells left out 1)
+  ok   the flight worker, one cell not there (404): asked once, left out (asked 811, refused 0, again 0, never came 0, cells left out 1)
+  ok   the flight worker, an island file and both manifests refused once: the island and every cell there (asked 811, refused 3, again 3, never came 0, cells left out 0)
+  ok   the flight worker, every cell refused: no cook, the island still there (asked 811, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the house worker, nothing refused: every cell
+  ok   the house worker, one cell refused: the other 799 there
+  ok   the house worker, every cell refused: no cook
+  ok   a refused file waits before it is asked again (1418 ms on average, 3216 waits)
+  ok   the flight log's header carries the counts (worldFetch)
+2. the ground
+  ok   the full cook: 800 cells taken of 800
+  ok   a cell under the middle of a strip (w2 at 2,-1) and one at the patch's edge (-16,-93, 215 tiles, two sides open)
+  ok   the middle of the strip w2 missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0152 mm, step at the border 0.0150 mm, 0 surfaces, 0 holes
+  ok   the patch's edge missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0147 mm, step at the border 0.0156 mm, 0 surfaces, 0 holes
+  ok   every cell missing: the ground without a cook, bit for bit (24000 points, 0 differ)
+3. the controls
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (0.9 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 514 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 762 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (15.9 s)
+GATE CITYHOST: PASS
+
+──────── summary ────────
+SCENEDETAIL PASS     0.4 s
+GLLOSS    PASS     0.1 s
+HWCOV     PASS     0.1 s
+GFX       PASS     0.7 s
+COOKRETRY PASS   160.2 s
+CITYHOST  PASS    26.0 s
+total            187.5 s
+wall             160.2 s  (jobs 2)
+
+BATTERY: PASS
+# exit 0 (end 2026-12-22T03:38:19Z)
