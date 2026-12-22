@@ -1,0 +1,2 @@
+RUN 1 STOPPED by WORKER-10 at 23:35Z (VOID, nothing in it counts). Started 23:15Z; the kernel's OOM killer took two OPENORDER shards (23:32:12Z and 23:33:59Z, ~5 GB each) because I had a HITBOX re-run (5.5 GB) on the box at the same time: MY SCHEDULING MISTAKE. I stopped the rest of the run so the next two ~5 GB shards would not take the HITBOX re-run down too.
+openorder-2 and then genfuel-4 are re-queued to run from scratch, ALONE on the box (one heavy lane at a time from now on). The results will land in ci/openorder-2/ on this same branch.
