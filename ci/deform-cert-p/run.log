@@ -208,3 +208,13 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 84 (Test copy: Cub, garage-lag save): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 12.5 s
 97 (LS4-alike): unsolved 9 (rollR,rollL,elevUpD,elevUpDuL,elevUpDuR,elevDownDuL,elevDownDuR,rudRA,rudLA), held 352, over 1e6 N 0/492, largest 108 kN, 42.4 s
 98 (Test copy: light metal Cessna with the STOL kit): unsolved 0, held 0, over 1e6 N 0/452, largest 46 kN, 21.9 s
+99 (Test copy: Cessna 172 with the STOL kit): unsolved 0, held 0, over 1e6 N 0/495, largest 48 kN, 27.2 s
+100 (Test copy: the user's Lazair (Nov 24)): unsolved 0, held 0, over 1e6 N 0/384, largest 24 kN, 24.6 s
+### FLEET base
+core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
+1 (Piper Cub): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 10.3 s
+2 (Jodel D112): unsolved 0, held 0, over 1e6 N 0/502, largest 20 kN, 14.2 s
+8 (Chinook): unsolved 0, held 0, over 1e6 N 9/422, largest 12018 kN, 16.3 s
+9 (Stearman-alike): unsolved 0, held 0, over 1e6 N 0/711, largest 39 kN, 29.1 s
+10 (Tiger Moth-alike): unsolved 0, held 0, over 1e6 N 0/685, largest 22 kN, 30.2 s
+11 (Camel-alike): unsolved 0, held 0, over 1e6 N 0/659, largest 55 kN, 30.8 s
