@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T08:29:20Z (UTC)
+- updated: 2026-12-22T08:48:08Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
@@ -11,9 +11,9 @@
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
-- roster-cards (from * Livery, c2fcd2074): P1 on the reused Pilot helper (running, partials pushed); P4 DERIVED DONE (helper); P3 DONE 27 PASS / 9 FAIL (helper); P2 DONE (helper);  out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
 
 ## Finished
+- roster-cards (from * Livery, c2fcd2074, 4 parts on helpers): by gate 88 PASS / 22 FAIL / 2 NO VERDICT (DMGGEAR, APSMOOTH CUT at 1800 s) + DERIVED 15 PASS / 1 FAIL (Spitfire WIP) / 2 CUT shards. out: claude/ci-results-roster-cards (top summary + P1-P4)
 - deform-cert-b (from * Deform, c5fa383ed, 8 lines; 1-4 and 8 here, 5-7 on helpers): 30 PASS / 16 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER (DMGCERTCOST, PILOTPAGE, CARDS). FAIL: SLOPE, DMGWRECK, BEAMSIMD, DMGLOOK, DMGFABRIC, ALTIPORT, TAXICLEAR, SKISARDENT, WS109, TREECRASH, BENCH, SOFTGROUND, WATERDAMP, DMGTYRE, DMGPAGEW, DMGSETTLE. out: claude/ci-results-deform-cert-b
 - cc-b (from A0 Integration, fbc5082ef, helper): 28 PASS / 6 FAIL / 2 SKIPPED-BROWSER (BETA, GARAGEBUGS). out: claude/ci-results-cc-b
 - cc-b2 (from A0 Integration, e91248dec, built): CARDCORPUS PASS, CARDFUZZ PASS, JOINPARITY FAIL (3: metal Cessna, twin floatplane mass rows, metal Cessna engine x). out: claude/ci-results-cc-b2
