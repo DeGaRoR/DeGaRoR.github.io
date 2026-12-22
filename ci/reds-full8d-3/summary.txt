@@ -4,6 +4,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L1 (make run_gates_long.js) exit 0 (19:08:13)
 ##### L2 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,REALREFS,ELEC (19:08:13)
 ##### L2 exit 0 (19:08:22)
+##### L3 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT (19:08:25)
+##### L3 exit 0 (19:09:30)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -20,20 +22,20 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   PROPFIT          | PASS
   REALREFS         | PASS
   ELEC             | PASS
-  EDBUGS           | -
-  BUGPILL          | -
-  SKINMAT          | -
-  TIPROW           | -
-  FARSLOTS         | -
-  FIT              | -
-  DRYHULL          | -
-  DRAFTING         | -
-  SPITFIX          | -
-  IDLEPROP         | -
-  NAMES            | -
-  WORLD            | -
-  INTROSTATE       | -
-  EVENWAIT         | -
+  EDBUGS           | PASS
+  BUGPILL          | PASS
+  SKINMAT          | PASS
+  TIPROW           | PASS
+  FARSLOTS         | PASS
+  FIT              | PASS
+  DRYHULL          | PASS
+  DRAFTING         | PASS
+  SPITFIX          | PASS
+  IDLEPROP         | PASS
+  NAMES            | PASS
+  WORLD            | PASS
+  INTROSTATE       | PASS
+  EVENWAIT         | PASS
   NAV              | -
   FITMANUAL        | -
   BLUEPRINT        | -
