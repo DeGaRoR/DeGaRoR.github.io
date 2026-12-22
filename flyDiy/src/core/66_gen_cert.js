@@ -417,7 +417,10 @@ function genCertForces(sysOf, F, cap) {
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
     // linear guess, never the answer) - round 0 at GEN_CERT_STEP0
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
-    const cS = it > 0 ? 0.02 : GEN_CERT_STEP0;
+    // (WS-524 round 2: the 2 cm cap after round 0 is lifted to GEN_CERT_STEP0 too - the line search now refuses the
+    // soft mode's runaway, and a 15 m glass wing's tip moves more than 60 x 2 cm at its limit: the LS4's bench case
+    // stopped at round 60 still walking, conv 0.020 m, its envelope not stamped, its root fittings then sized to 9.9 kN)
+    const cS = GEN_CERT_STEP0;
     if (ym > cS) { const q = cS / ym; for (let i = 0; i < N; i++) y[i] *= q; }
     u1.set(u);
     let a = 1, rn1;
