@@ -10,3 +10,9 @@ gates: cd flyDiy && node --max-old-space-size=6144 tools/run_gates.js --no-build
   start Tue Dec 22 15:08:01 UTC 2026
   end   Tue Dec 22 17:35:52 UTC 2026
   (PAINT dropped: no such gate id in run_gates.js - WORKER-5's decision)
+
+MASTER SIDE
+worktree detached at 8dec759d6; git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -> OK; working tree clean (committed build, no build run)
+gates: cd flyDiy && node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED
+  start Tue Dec 22 17:36:39 UTC 2026
+  end   Tue Dec 22 19:32:11 UTC 2026
