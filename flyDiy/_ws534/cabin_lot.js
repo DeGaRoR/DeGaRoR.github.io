@@ -24,8 +24,8 @@ const hw = 9, hd = 6, w = r47.w || 3, off = w / 2 + 0.3 + hd;
 const c = [+(best.px + nx * off).toFixed(2), +(best.pz + nz * off).toFixed(2)];
 const yaw = +Math.atan2(best.tz, best.tx).toFixed(4);
 const rect = { c, hw, hd, yaw, radius: 0 }, poly = PG.rectPoly(rect);
-const area = { id: 'a79', name: 'the trapper cabin', rect, poly,
-  props: { wheels: { surface: 6 }, draw: { look: 'worn', z: 0, yaw: +(yaw + Math.PI / 2).toFixed(4) }, marks: { kind: 'parking', rows: 0, aisle: 4 } } };
+const area = { id: 'a79', name: 'trapper cabin', rect, poly,
+  props: { wheels: { surface: 6 }, draw: { look: 'worn', z: 0, yaw: +(yaw + Math.PI / 2).toFixed(4) }, marks: { kind: 'parking', rows: 0, aisle: 4 }, zone: { type: 'car_park' } } };   // (WS-541: * World's zone)
 // the checks: the cabin clear of the lot, no other road through it, no other area overlapping it
 const inRect = (x, z, m) => { const dx = x - c[0], dz = z - c[1], u = dx * Math.cos(yaw) + dz * Math.sin(yaw), v = -dx * Math.sin(yaw) + dz * Math.cos(yaw); return Math.abs(u) < hw + m && Math.abs(v) < hd + m; };
 const cabinIn = inRect(S[0], S[1], 2);
