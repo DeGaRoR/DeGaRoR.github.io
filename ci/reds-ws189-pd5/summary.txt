@@ -1,0 +1,55 @@
+DONE reds-ws189-pd5: END 0 is done.txt's last line. V9 (the progressive cap), d0 0.05, K 1, WS189P=3. Probe results from the probe copy _obst_probe.js (d: drift speed DRIFT variable; w: the wall row's hold throttle WALLTHR variable, the gate holds 0.35), not GATE OBSTACLE's own verdict on the tree.
+
+== d (sweep.txt last line: END 0)
+V9_K1_C1_P3_D1.0: GATE OBSTACLE: PASS - 0 FAIL rows
+V9_K1_C1_P3_D1.25: GATE OBSTACLE: PASS - 0 FAIL rows
+V9_K1_C1_P3_D1.5: GATE OBSTACLE: FAIL - 1 FAIL rows
+V9_K1_C1_P3_D1.75: GATE OBSTACLE: PASS - 0 FAIL rows
+V9_K1_C1_P3_D2.0: GATE OBSTACLE: PASS - 0 FAIL rows
+-- FAIL rows V9_K1_C1_P3_D1.5:
+   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.05 m about its top, < 0)
+
+== w (sweep.txt last line: END 0)
+V9_T0.3: GATE OBSTACLE: FAIL - 1 FAIL rows
+V9_T0.35: GATE OBSTACLE: FAIL - 1 FAIL rows
+V9_T0.4: GATE OBSTACLE: FAIL - 1 FAIL rows
+V9_T0.45: GATE OBSTACLE: FAIL - 1 FAIL rows
+-- FAIL rows V9_T0.3:
+   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.05 m about its top, < 0)
+-- FAIL rows V9_T0.35:
+   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.05 m about its top, < 0)
+-- FAIL rows V9_T0.4:
+   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.05 m about its top, < 0)
+-- FAIL rows V9_T0.45:
+   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.05 m about its top, < 0)
+
+d/sweep.txt:
+build exit 0
+1
+V9 K1 C1 P3 D1.0 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D1.25 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.48 m/s into / off
+V9 K1 C1 P3 D1.75 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D2.0 exit 0 |  wall: 1.48 m/s into / off
+END 0
+d/trace.txt:
+V9 K1 C- P3 d00.05 D1.0 pid 24371 {"n":0,"fyMax":0,"at":null}
+V9 K1 C- P3 d00.05 D1.0 pid 24362 {"n":1099,"fyMax":179.98469310556735,"at":[106,"WB",0.5,0.0079,-0.565],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0564,"node":[49,"WF"],"n":349},"float":{"max":0.067,"node":[151,"HLK"],"n":19843}}}
+V9 K1 C- P3 d00.05 D1.25 pid 24445 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0564,"node":[49,"WF"],"n":349},"float":{"max":0.0774,"node":[151,"HLK"],"n":15093}}}
+V9 K1 C- P3 d00.05 D1.5 pid 24613 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0564,"node":[49,"WF"],"n":349},"float":{"max":0.0878,"node":[151,"HLK"],"n":16149}}}
+V9 K1 C- P3 d00.05 D1.75 pid 24715 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0564,"node":[49,"WF"],"n":349},"float":{"max":0.0984,"node":[151,"HLK"],"n":16937}}}
+V9 K1 C- P3 d00.05 D2.0 pid 25034 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0564,"node":[49,"WF"],"n":349},"float":{"max":0.1104,"node":[151,"HLK"],"n":17441}}}
+
+w/sweep.txt:
+build exit 0
+1
+V9 T0.3 exit 1 |  ok 1.27 m/s into / off worst speed back 2.22 
+V9 T0.35 exit 1 |  ok 1.48 m/s into / off worst speed back 2.91 
+V9 T0.4 exit 1 |  ok 1.30 m/s into / off worst speed back 3.19 
+V9 T0.45 exit 1 |  ok 1.10 m/s into / off worst speed back 3.54 
+END 0
+w/trace.txt:
+V9 K- C- P3 d00.05 D- pid 25237 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0245,"node":[49,"WF"],"n":164},"float":{"max":0.0878,"node":[151,"HLK"],"n":16149}}}
+V9 K- C- P3 d00.05 D- pid 25359 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0564,"node":[49,"WF"],"n":349},"float":{"max":0.0878,"node":[151,"HLK"],"n":16149}}}
+V9 K- C- P3 d00.05 D- pid 25807 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0719,"node":[49,"WF"],"n":380},"float":{"max":0.0878,"node":[151,"HLK"],"n":16149}}}
+V9 K- C- P3 d00.05 D- pid 26106 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0841,"node":[49,"WF"],"n":414},"float":{"max":0.0878,"node":[151,"HLK"],"n":16149}}}
