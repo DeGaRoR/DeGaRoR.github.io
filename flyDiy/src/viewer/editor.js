@@ -1150,11 +1150,11 @@ function editorInit(api) {
         // QOL 2 / WS-050 (2 Dec): the registration's drop shadow, its own group (its rows tagged 'shd' by _cage_ui)
         if (by.shd.length) emitEls(p0, 'drop shadow', by.shd, 'a copy of the letters under them, set down and to the right');
         // LIVERY-TEXT (9 Nov): the six text pieces - a name, a slogan - under their own heading
-        if (by.txt.length) emitEls(p0, 'lettering', by.txt, 'up to six lines of text — a name, a slogan');
-        emitEls(p0, 'livery', by.kit, 'the marking kit — three layers');
+        if (by.txt.length) emitEls(p0, 'lettering', by.txt, 'up to four lines of text — a name, a slogan');
+        emitEls(p0, 'livery', by.kit, 'the marking kit — ten layers, the first painted first');
         // LIVERY-STICKERS: the twelve Alaska marks, four slots
         if (by.vny.length)
-          emitEls(p0, 'stickers', by.vny, 'vinyl marks — four slots, one colour each, placed like a livery layer');
+          emitEls(p0, 'stickers', by.vny, 'vinyl marks — two slots, one colour each, placed like a livery layer');
         emitEls(p0, 'body image', by.body, 'a picture on the fuselage');
         emitEls(p0, 'wing image', by.wing, 'a picture on the wing');
         // G208.2: the certification stickers' place and fine tuning
@@ -1676,11 +1676,17 @@ function editorInit(api) {
         const shut = underShut || secShutFinish(g.part.key, g.secG || g.group);
         const exOff = g.expert && !ex;            // WEAR-TAB: an expert block, the expert rows off
         const want = (partOk && !shut && !exOff && !guideOnly) ? '' : 'none';   // REF-WIZARD 4: none in the guide's subset
-        for (const el of g.els) if (el.style.display !== want) el.style.display = want;
+        // LIVERY-10: a row its own panel does not offer (data-off: text 5-6 and sticker 3-4 on a build that wears none)
+        // stays out - this pass has the last word on display and would show it again
+        let last = null, offered = 0;
+        for (const el of g.els) {
+          const off = !!(el.dataset && el.dataset.off), w = off ? 'none' : want;
+          if (!off) { last = el; offered++; }
+          if (el.style.display !== w) el.style.display = w;
+        }
         g.head.classList.toggle('hide', !partOk || underShut || exOff || !!guideOnly);
-        secPaint(g.head, shut, g.els.length);
-        endsWith(g, (partOk && !shut && g.els.length)
-          ? g.els[g.els.length - 1] : null);
+        secPaint(g.head, shut, offered);
+        endsWith(g, (partOk && !shut) ? last : null);
         continue;
       }
       // THE RULE GOES AT THE END OF THE SECTION, never after its head (the

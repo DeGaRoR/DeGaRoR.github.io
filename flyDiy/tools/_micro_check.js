@@ -402,6 +402,9 @@ const W8 = world(withMicro('w7', MICRO8));
       rest[nm].add(t.replace(/^#define PV_(EXIT_IN|EXIT|LEAN) .*$/gm, '').replace(/uniform vec2 uPavCut;\n/, ''));
       const a = t.indexOf('#if PV_EXIT_IN'), b = t.indexOf('#endif', a), blk = t.slice(a, b).replace(/\/\/.*$/gm, '');
       if (a < 0 || !/\n    out0 = most \+ 1\.5 \* fwidth\(most\) < 0\.299;/.test(blk) || /texture|pvSet\(/.test(blk)) bad.push(at + ' (' + nm + '): the early leave is not the quad law');
+      // (EDGE-EXIT, 20 Dec 2026: the second leave, past the edge - its change across the quad taken outside every branch as well, its distance the edge zone's, the snow wash left out)
+      if (!/\n    bool edge0 = past - 1\.5 \* fwidth\(past\) > 0\.0;\n    if \(PV_EXIT && uPavDbg < 0\.5 && sideFade && !\(cls > 5\.5 && cls < 6\.5 && uMacro\.w > 0\.0\)\) out0 = out0 \|\| edge0;/.test(blk)
+        || blk.indexOf('float past = -dEb - (paved ? uEdge.x + fwm + 0.05 : max(max(uEdge.x, 0.1), 3.05 * clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0)));') < 0 || blk.indexOf('if (uSide.z > 0.0) past = min(past, -dEb - uSide.y - uEdge.x);') < 0) bad.push(at + ' (' + nm + '): the leave past the edge is not the edge zone\'s law');
       if (t.indexOf('Smp base = pvSet(0, uvS);') < b) bad.push(at + ' (' + nm + '): a texture is read before the early leave');
     }
   }

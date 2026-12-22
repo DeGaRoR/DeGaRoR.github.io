@@ -93,6 +93,7 @@ const PAVEMENT = (() => {
   const CUT_LIVE = /[?&]pavcuts=live(?:&|$)/.test(CUTQ), CUT = { value: [cutOf('exit') ? 1 : 0, cutOf('lean') ? 1 : 0] };   // (the uniform's value; read by the program under ?pavcuts=live alone)
   const CUTS_GLSL = CUT_LIVE ? 'uniform vec2 uPavCut;\n#define PV_EXIT_IN 1\n#define PV_EXIT (uPavCut.x > 0.5)\n#define PV_LEAN (uPavCut.y > 0.5)'
     : '#define PV_EXIT_IN ' + CUT.value[0] + '\n#define PV_EXIT ' + !!CUT.value[0] + '\n#define PV_LEAN ' + !!CUT.value[1];
+  const HEXC = { value: /[?&]pavhexcut=0(?:&|$)/.test(CUTQ) ? 0 : 0.01 };   // HEX-CUT (pvTile): the share under which a tile corner is not read; live: PAVEMENT.hexCut(v)
   const cutsKey = () => CUT_LIVE ? ':cuts-live' : (CUT.value[0] ? ':exit' : '') + (CUT.value[1] ? ':lean' : '');
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
@@ -559,6 +560,90 @@ const PAVEMENT = (() => {
     return g;
   }
 
+  // ---- STRIP-NEAR-LOD (A0, the user 20 Dec 2026: "apply the same method to plateau strip"): A STRIP'S TRIANGLES WHERE THEY CAN BE SEEN -----
+  // A refined strip is a grid of stations (u) by rows (v), down to 5 cm across for its ruts and drawn whole at any distance under
+  // STRIPLOD.auto: Plateau's is 1.36 M triangles, most smaller than a pixel - 7 to 9 ms of a 41 ms frame at its take-off (3080,
+  // 5120x1440). The vertices stay; only the INDEX is composed. Pieces of CH stations, each on the coarsest of LV grids (every 2nd,
+  // 4th, 8th, 16th station and row, the unrefined form's own always kept) whose HEIGHT ERROR - measured off the vertices as the strip is
+  // stood - is under `px` pixels at the piece's distance from the eye. Two pieces on different grids share the finer one's
+  // vertices along their edge (a fan), so no seam opens. The wheels read terrainH, never a mesh. ?stripnear=0 = before.
+  const STRIPNEAR = { on: !(typeof location !== 'undefined' && /[?&]stripnear=0(?:&|$)/.test(location.search || '')), trim: !(typeof location !== 'undefined' && /[?&]stripreach=0(?:&|$)/.test(location.search || '')), px: 0.35, CH: 64, LV: 5, hyst: 0.2, room: 900000, min: 60000, tris: 0, composed: 0, ms: 0 };
+  if (typeof window !== 'undefined') window.FLYDIY_STRIPNEAR = STRIPNEAR;
+  // g: a refined strip (stripGeometry's grid, its arrays still here); o: its options. null when it is small or a station is not there
+  function stripNear(THREE, g, o) {
+    const P = g.userData.pav, nV = P.rows, nU = P.cols, p = g.attributes.position.array, pv = g.attributes.aPav.array;
+    if (!g.index || (nV - 1) * (nU - 1) * 2 < STRIPNEAR.min || p.length < nV * nU * 3) return null;
+    const S = stripStations(o), pick = (A, n, at) => { const r = []; let i = 0; for (const a of A) { const f = Math.fround(a); while (i < n && at(i) !== f) i++; if (i === n) return null; r.push(i++); } return r; };
+    const I = pick(S.U, nU, i => pv[i * nV * 4]), J = pick(S.V, nV, j => pv[j * 4 + 1]); if (!I || !J) return null;
+    const sets = (pin, n) => { const r = []; for (let l = 0; l < STRIPNEAR.LV; l++) { const k = new Uint8Array(n), s = 1 << l, a = []; for (const q of pin) k[q] = 1; for (let i = 0; i < n; i += s) k[i] = 1; k[n - 1] = 1; for (let i = 0; i < n; i++) if (k[i]) a.push(i); r.push(Uint32Array.from(a)); } return r; };
+    const R = sets(J, nV), C = sets(I, nU), ch = [];
+    for (let i0 = 0; i0 < nU - 1; i0 += STRIPNEAR.CH) { const i1 = Math.min(nU - 1, i0 + STRIPNEAR.CH), c = { i0, i1, u0: pv[i0 * nV * 4], u1: pv[i1 * nV * 4], y0: Infinity, y1: -Infinity, e: new Float32Array(STRIPNEAR.LV), a: [], l: 0 };
+      for (let l = 0; l < STRIPNEAR.LV; l++) { const L = C[l]; let a = 0; while (L[a] < i0) a++; let b = a; while (L[b] < i1) b++; c.a.push([a, b]); }
+      for (const j of J) for (const i of [i0, i1]) { const y = p[(i * nV + j) * 3 + 1]; c.y0 = Math.min(c.y0, y); c.y1 = Math.max(c.y1, y); }
+      // the height error of grid l: what grid l - 1's vertices stand off grid l's two triangles a cell, over what l - 1 already missed
+      for (let l = 1; l < STRIPNEAR.LV; l++) { const U = C[l], V = R[l], u = C[l - 1], v = R[l - 1]; let m = 0, s = c.a[l - 1][0];
+        for (let a = c.a[l][0]; a < c.a[l][1]; a++) { const i = U[a], e = U[a + 1]; while (u[s] < i) s++; let t = 0;
+          for (let b = 0; b < V.length - 1; b++) { const j = V[b], f = V[b + 1], A = p[(i * nV + j) * 3 + 1], B = p[(e * nV + j) * 3 + 1], A1 = p[(i * nV + f) * 3 + 1], B1 = p[(e * nV + f) * 3 + 1];
+            const v0 = pv[j * 4 + 1], dv = pv[f * 4 + 1] - v0, x0 = pv[i * nV * 4], dx = pv[e * nV * 4] - x0; while (v[t] < j) t++;
+            for (let q = s; u[q] <= e; q++) { const x = (pv[u[q] * nV * 4] - x0) / dx; for (let r = t; r < v.length && v[r] <= f; r++) { const z = (pv[v[r] * 4 + 1] - v0) / dv;
+              const h = x + z <= 1 ? A + (B - A) * x + (A1 - A) * z : B1 + (A1 - B1) * (1 - x) + (B - B1) * (1 - z), d = Math.abs(p[(u[q] * nV + v[r]) * 3 + 1] - h); if (d > m) m = d; } if (q + 1 >= u.length) break; } } }
+        c.e[l] = c.e[l - 1] + m; }
+      ch.push(c); }
+    const F = P.frame, full = (nV - 1) * (nU - 1) * 6, L = { THREE, g, R, C, ch, nV, F, full, reach: Infinity, cap: Math.min(full, STRIPNEAR.room), attr: null, key: '', count: full, was: g.index };
+    L.v = Float32Array.from({ length: nV }, (_, j) => pv[j * 4 + 1]); L.u = Float32Array.from({ length: nU }, (_, i) => pv[i * nV * 4]);   // (the rows and stations in metres: the attribute's own array is given back after its upload)
+    return L;
+  }
+  // the pieces' grids for an eye at (x, y, z), ppr pixels a radian; true when one changed
+  function stripNearPick(L, x, y, z, ppr, px) {
+    const F = L.F, dx = x - F.cx, dz = z - F.cz, u = dx * F.T[0] + dz * F.T[1] + F.halfL, w = Math.max(0, Math.abs(dx * F.N[0] + dz * F.N[1]) - F.halfW); let ch = false;
+    for (const c of L.ch) { const a = Math.max(c.u0 - u, u - c.u1, 0), h = Math.max(c.y0 - y, y - c.y1, 0), k = px * Math.sqrt(a * a + h * h + w * w) / ppr; let l = 0;
+      while (l < STRIPNEAR.LV - 1 && c.e[l + 1] < k * (l + 1 > c.l ? 1 - STRIPNEAR.hyst : 1)) l++;
+      if (l !== c.l) { c.l = l; ch = true; } }
+    return ch;
+  }
+  // STRIP-REACH (A0, 20 Dec 2026, Plateau again): A STRIP IS DRAWN NO FURTHER OUT THAN ITS SURFACE CAN SHOW. The grid runs to the end of the
+  // shoulder (Plateau's: 67 m each side of a 42 m strip), and past the torn side every pixel is see-through - but each one was shaded to find
+  // that out, half of a 5120 x 1440 screen at the take-off. How far out the surface can show, in metres past the box's edge, is the chain's
+  // own law at the end of its noises' ranges: wPav 0 where dEb <= -tc and dEb + 1.95 soft <= -1.1 soft (1.95 = 0.9 + 0.7 + 0.35, its three
+  // octaves), the side's colour 0 where it has none (uSide.z 0) or past uSide.y and the chips (uEdge.x). Every later step multiplies that
+  // alpha. Infinity (nothing left out): a paved strip (its edge is as wide as the pixel), a strip with its bands, a snow strip that draws its wash over the shoulder
+  function stripReach(u, cls, halfW) {
+    if (!u || !u.uSide || !u.uEdge || !u.uMacro || !(u.uSide.value.x > 0.5) || !(cls > 1.5) || (cls > 5.5 && cls < 6.5 && u.uMacro.value.w > 0)) return Infinity;
+    const S = u.uSide.value, e = u.uEdge.value.x, soft = Math.min(Math.max(Math.min(S.y, halfW * 0.6), 0.3), 6);
+    return Math.max(e, 0.1, 3.05 * soft, S.z > 0 ? S.y + e : 0) + 0.05;
+  }
+  // the cells of a level's rows (or stations) that reach into [lo, hi]: [first, past the last)
+  const cellsIn = (A, at, lo, hi) => { let a = 0, b = A.length - 1; while (a < b && !(at(A[a + 1]) > lo)) a++; while (b > a && !(at(A[b - 1]) < hi)) b--; return [a, b]; };
+  // the index of the pieces as they stand, into O (null: counted only); returns its length
+  function stripNearIndex(L, O) {
+    const nV = L.nV, R = L.reach, cut = R < Infinity, v = j => L.v[j], u = i => L.u[i]; let n = 0;
+    const row = L.R.map(V => cut ? cellsIn(V, v, -L.F.halfW - R, L.F.halfW + R) : [0, V.length - 1]), end = L.C.map(U => cut ? cellsIn(U, u, -R, 2 * L.F.halfL + R) : [0, U.length - 1]);
+    for (let k = 0; k < L.ch.length; k++) { const c = L.ch[k], l = c.l, U = L.C[l], V = L.R[l], lp = k ? L.ch[k - 1].l : l, ln = k + 1 < L.ch.length ? L.ch[k + 1].l : l, p0 = c.a[l][0], p1 = c.a[l][1], a0 = Math.max(p0, end[l][0]), a1 = Math.min(p1, end[l][1]), b0 = row[l][0], b1 = row[l][1];
+      const fp = lp < l ? L.R[lp] : null, fn = ln < l ? L.R[ln] : null; let s = 0, t = 0; if (a1 <= a0) continue;
+      if (!O) { const more = F => { let x = 0, y = 0; while (F[x] < V[b0]) x++; y = x; while (F[y] < V[b1]) y++; return (y - x - (b1 - b0)) * 3; }; n += (a1 - a0) * (b1 - b0) * 6 + (fp && a0 === p0 ? more(fp) : 0) + (fn && a1 === p1 ? more(fn) : 0); continue; }
+      for (let a = a0; a < a1; a++) { const i = U[a] * nV, e = U[a + 1] * nV, P = fp && a === p0 ? fp : null, N = fn && a === p1 - 1 ? fn : null;
+        for (let b = b0; b < b1; b++) { const j = V[b], f = V[b + 1];
+          // (i, j) (e, j) (i, f) then (i, f) (e, j) (e, f); an edge that meets a finer piece is a fan over its rows
+          if (N) { while (N[t] < j) t++; for (; N[t] < f; t++) { O[n++] = i + j; O[n++] = e + N[t]; O[n++] = e + N[t + 1]; } }
+          if (P) { while (P[s] < j) s++; const x = N ? e + f : e + j; for (; P[s] < f; s++) { O[n++] = x; O[n++] = i + P[s + 1]; O[n++] = i + P[s]; } if (!N) { O[n++] = e + j; O[n++] = e + f; O[n++] = i + f; } }
+          else if (N) { O[n++] = i + j; O[n++] = e + f; O[n++] = i + f; }
+          else { O[n++] = i + j; O[n++] = e + j; O[n++] = i + f; O[n++] = i + f; O[n++] = e + j; O[n++] = e + f; } } } }
+    return n;
+  }
+  // asked every few frames for the strip near the eye: the index composed again when a piece's grid changed (or `all`: the whole grid back)
+  // (reach: STRIP-REACH's metres past the box's edge, stripReach; none: the whole width)
+  function stripNearTick(L, x, y, z, ppr, whole, reach) {
+    const all = !STRIPNEAR.on || !!whole; let px = STRIPNEAR.px, ch = !L.attr && !all;
+    if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; L.reach = Infinity; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
+    const to = STRIPNEAR.trim && reach > 0 ? reach : Infinity; if (to !== L.reach) { L.reach = to; ch = true; }
+    ch = stripNearPick(L, x, y, z, ppr, px) || ch || L.whole; if (!ch) return false;
+    const t0 = performance.now(); let n = stripNearIndex(L, null);
+    while (n > L.cap) { px *= 1.5; stripNearPick(L, x, y, z, ppr, px); n = stripNearIndex(L, null); }
+    if (!L.attr) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(L.cap), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); }
+    else if (L.attr.addUpdateRange) L.attr.addUpdateRange(0, n);
+    stripNearIndex(L, L.attr.array); L.attr.needsUpdate = true; if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, n); L.whole = false; L.count = n; L.was = null;   // (the whole grid is made again when asked)
+    STRIPNEAR.tris = n / 3; STRIPNEAR.composed++; STRIPNEAR.ms = Math.max(STRIPNEAR.ms, performance.now() - t0); return true;
+  }
   // PERF-WORLDBUILD (22 Nov 2026): A STRIP'S GEOMETRY ACROSS A THREAD. The strips were 11.9 s of the world step on the main
   // thread (node), one task a strip, the dearest 4.7 s. stripGeometry is a pure function of its options and of the composed
   // ground (heightAt, liftAt), and the house worker holds that ground bit for bit (GATE HOUSEWORKER): it builds the strip
@@ -984,7 +1069,7 @@ varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; v
   GLSL.common = `
 precision highp sampler2DArray;
 uniform highp sampler2DArray uPavA, uPavN;
-uniform float uPavOn, uPavDbg, uPavWet;
+uniform float uPavOn, uPavDbg, uPavWet, uPavHexC;
 ${CUTS_GLSL}
 uniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG, uSnow;
 uniform vec4 uLayer, uLayer2, uTile, uTile2, uHex, uMacro, uLane, uLane2, uCrack, uPatch, uMoss, uStain, uWet, uMark, uPaint0, uPaint1, uRubber, uRubber2, uRut, uRut2, uRoad, uEdge, uEdge2, uDist, uSpec, uClass, uSoft, uSoft2;
@@ -1052,14 +1137,18 @@ Smp pvTile(float layer, vec2 st, int slot) {
   vec2 r1 = pvHash2(v1), r2 = pvHash2(v2), r3 = pvHash2(v3);
   float a1 = (r1.x - 0.5) * 2.0 * gRot, a2 = (r2.x - 0.5) * 2.0 * gRot, a3 = (r3.x - 0.5) * 2.0 * gRot;
   mat2 R1 = mat2(cos(a1), sin(a1), -sin(a1), cos(a1)), R2 = mat2(cos(a2), sin(a2), -sin(a2), cos(a2)), R3 = mat2(cos(a3), sin(a3), -sin(a3), cos(a3));
-  Smp s1 = pvFetch(layer, R1 * st + r1 * 7.3, vec2(cos(a1), sin(a1)), slot);
-  Smp s2v = pvFetch(layer, R2 * st + r2 * 7.3, vec2(cos(a2), sin(a2)), slot);
-  Smp s3 = pvFetch(layer, R3 * st + r3 * 7.3, vec2(cos(a3), sin(a3)), slot);
+  Smp s1, s2v, s3; s1.c = vec4(0.0); s1.n = vec4(0.0); s2v = s1; s3 = s1;
   // Mikkelsen's contrast ramp for every set - the weights sharpened and renormalised, no height
   // selection: a height blend picks the highest of the three samples and that favours the intact,
   // lighter aggregate over the pits, so the near composite ran 17-29 % brighter than the texture's
   // own mean (what the far tier is); the ramp has no such bias, and no cell border becomes a seam
   vec3 hw = pow(w, vec3(3.0)) / max(dot(pow(w, vec3(3.0)), vec3(1.0)), 1e-5);
+  // HEX-CUT (the user, 20 Dec: '30 FPS comfortable at home'): a corner worth under uPavHexC of the mix (1 %) is not read - half the surface has
+  // one. Taken off all three and the rest made whole again, so it leaves at 0 and no line is drawn where it does. 0 = the three, always
+  hw = max(hw - uPavHexC, vec3(0.0)); hw /= max(hw.x + hw.y + hw.z, 1e-5);
+  if (hw.x > 0.0) s1 = pvFetch(layer, R1 * st + r1 * 7.3, vec2(cos(a1), sin(a1)), slot);
+  if (hw.y > 0.0) s2v = pvFetch(layer, R2 * st + r2 * 7.3, vec2(cos(a2), sin(a2)), slot);
+  if (hw.z > 0.0) s3 = pvFetch(layer, R3 * st + r3 * 7.3, vec2(cos(a3), sin(a3)), slot);
   Smp o; o.c = s1.c * hw.x + s2v.c * hw.y + s3.c * hw.z; o.n = s1.n * hw.x + s2v.n * hw.y + s3.n * hw.z;
   // the far tier's plain fetch comes in over a band, not at one distance (G662: a hard step at 900 m swept
   // down the runway as the camera moved)
@@ -1404,6 +1493,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       }
     }
     out0 = most + 1.5 * fwidth(most) < 0.299;                                                         // (soil starts at 0.3)
+    // EDGE-EXIT (A0, 20 Dec 2026): PAST ITS EDGE A FADING SURFACE LEAVES TOO - every road, apron and strip, not the grass strip alone. Over
+    // half of an asphalt road's ribbon lies more than 2 m past its edge, where its colour is 0 by the edge zone's own two lines (wPav, sideA
+    // below): stripReach's distance, per pixel. Everything after them multiplies, but the snow strip's own wash, which is left out
+    float past = -dEb - (paved ? uEdge.x + fwm + 0.05 : max(max(uEdge.x, 0.1), 3.05 * clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0)));
+    if (uSide.z > 0.0) past = min(past, -dEb - uSide.y - uEdge.x);
+    bool edge0 = past - 1.5 * fwidth(past) > 0.0;
+    if (PV_EXIT && uPavDbg < 0.5 && sideFade && !(cls > 5.5 && cls < 6.5 && uMacro.w > 0.0)) out0 = out0 || edge0;
     if (out0) { diffuseColor = vec4(0.0); gPavR = 1.0; gPavN = vec3(0.0, 1.0, 0.0); gPavA = 0.0; gPavDbg = vec3(0.0); discard; }
 #endif
     if (!out0) {
@@ -2583,7 +2679,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const L = SHARED;
     const m = pavMat(THREE);
     m.name = 'pavement';
-    m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
+    m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
     m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
@@ -2816,7 +2912,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (let i = 0; i < NMARK; i++) { const r = marks.rects[i]; mR.push(new THREE.Vector4(r ? r[0] : 0, r ? r[1] : 0, r ? r[2] : 0, r ? r[3] : 0)); mK.push(new THREE.Vector4(r ? r[4] : 0, r ? r[5] : 0, r ? r[6] : 0, r ? r[7] : 0)); }
     const sg = [], sk = [];
     for (let i = 0; i < NSEG; i++) { const s = marks.segs[i]; sg.push(new THREE.Vector4(s ? s[0] : 0, s ? s[1] : 0, s ? s[2] : 0, s ? s[3] : 0)); sk.push(new THREE.Vector4(s ? s[4] : 0, s ? s[5] : 0, 0, 0)); }
-    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
+    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
       uLayer: v4(), uLayer2: v4(), uTile: v4(), uTile2: v4(), uClass: v4(), uHex: v4(), uMacro: v4(), uLane: v4(), uLane2: v4(), uCrack: v4(), uPatch: v4(),
       uMoss: v4(), uStain: v4(), uWet: v4(), uMark: v4(), uPaint0: { value: new THREE.Vector4(0.62, 0.60, 0.55, 1) }, uPaint1: { value: new THREE.Vector4(0.70, 0.54, 0.14, 1) },
       uRubber: v4(), uRubber2: v4(), uRut: v4(), uRut2: v4(), uRoad: v4(), uEdge: v4(), uEdge2: v4(), uDist: v4(), uSpec: v4(), uSoft: v4(), uSoft2: v4(),
@@ -2859,6 +2955,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(n).fill(m.row), 1));
       g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
       g.userData.pavRow = m;
+      if (o.under !== undefined && o.under !== null && isFinite(o.under)) m.under = { d0: o.under, from: Math.max(SINK.liftIn, o.under + 0.3), a: +o.fadeA > 0 ? +o.fadeA : -Infinity, b: +o.fadeB || 0, len: 2 * m.pk[3] };   // PAVE-UNDER
       if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
       MATS.push(m); TAB.parts.add(m);
       applyOne(THREE, m);
@@ -3095,6 +3192,57 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const p of list) delete p.g.userData.pavRow;   // the rows are the merged geometries' now
     return out;
   }
+  // ---- PAVE-UNDER (A0, the user 20 Dec 2026: "clear next priority, the 30 FPS comfortable at home"): THE GROUND UNDER A SOLID
+  // PAVEMENT IS NOT SHADED -----------------------------------------------------------------------------------------
+  // The pavement is transparent (its sides fade) and writes no depth, so the ground - the dearest pixels of the frame - was shaded
+  // whole under every runway and apron and then painted over. Where the pavement is solid for sure (opaqueDepth, the law the ground is
+  // SUNK by) a depth-only copy of its inside is drawn before the ground, half-way down between the two (sinkAt / 2): the ground there
+  // fails the depth test and the pavement passes it. Nothing is drawn that was not drawn; where the ground should stray over the copy
+  // it is shaded, as before. The 3080 at 5120x1440, HOME: along 02/20 37.3 -> 28.5 ms, the stand 31.8 -> 23.0 (the trial).
+  // A strip's copy comes off its COARSE form (02/20 refined is 1.5 M triangles), past the depth where the ground is ~60 cm down; an
+  // apron's or a taxiway's off its own vertices. A road far from any runway has none (o.under, the builders'). ?paveunder=0 = before.
+  const UNDER = { on: !(typeof location !== 'undefined' && /[?&]paveunder=0(?:&|$)/.test(location.search || '')), mat: null, meshes: new Set(), tris: 0, share: 0.5, stripIn: 2, slice: 200000 };
+  if (typeof window !== 'undefined') window.FLYDIY_PAVEUNDER = UNDER;
+  UNDER.set = b => { UNDER.on = !!b; for (const m of UNDER.meshes) { if (!m.parent) UNDER.meshes.delete(m); else m.visible = UNDER.on; } return UNDER.on; };
+  // the copy of g's solid inside: of(v) -> { d0, from, a, b } of a vertex's pavement (d0 the depth it is solid from, `from` the least
+  // depth copied, a / b the road's faded ends in metres, len its length) or null for none
+  function* underSteps(THREE, g, of) {
+    const A = g.attributes.aPav, P = g.attributes.position, I = g.index && g.index.array; if (!A || !P || !I || !P.array || !A.array) return null;
+    const pa = A.array, pp = P.array, map = new Int32Array(P.count).fill(-1), pos = [], idx = [];
+    const take = v => { if (map[v] !== -1) return map[v]; const Q = of(v), dE = pa[v * 4 + 2], u = pa[v * 4];
+      if (!Q || !(dE >= Q.from) || u < Q.a || (Q.b > 0 && u > Q.len - Q.b)) return (map[v] = -2);
+      map[v] = pos.length / 3; pos.push(pp[v * 3], pp[v * 3 + 1] - UNDER.share * sinkAt(dE, Q.d0), pp[v * 3 + 2]); return map[v]; };
+    for (let t = 0; t < I.length; t += 3) {
+      const a = take(I[t]), b = take(I[t + 1]), c = take(I[t + 2]); if (a >= 0 && b >= 0 && c >= 0) idx.push(a, b, c);
+      if (t && t % (UNDER.slice * 3) === 0) yield 'pavement:under';
+    }
+    if (!idx.length) return null;
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+    G.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1)); G.computeBoundingSphere();
+    return G;
+  }
+  // stood as the pavement mesh's own child: taken away with it, freed with its geometry. renderOrder -0.9: after what stands
+  // in front of the ground (-1), before the ground (-0.4 .. -0.1, render_world ORDER_NOTE)
+  function underStand(THREE, mesh, G) {
+    if (!G || typeof MATLIB === 'undefined') return null;   // (a bench without the material library: no depth copy, the picture is the same)
+    if (!UNDER.mat) UNDER.mat = MATLIB.make(THREE, 'basic', { colorWrite: false }, 'pavement / runways and aprons / depth under them');   // pre-ok: colorWrite false, depth only
+    const m = new THREE.Mesh(G, UNDER.mat); m.name = 'pavement:under'; m.renderOrder = -0.9; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; m.visible = UNDER.on; m.raycast = () => {};
+    m.userData.paveUnder = true; mesh.add(m); UNDER.meshes.add(m); UNDER.tris += G.index.count / 3;
+    mesh.geometry.addEventListener('dispose', () => { if (UNDER.meshes.delete(m)) { UNDER.tris -= G.index.count / 3; G.dispose(); } if (m.parent) m.parent.remove(m); });
+    return m;
+  }
+  // a strip: g its geometry with the coarse rows (stripCoarse, or the strip itself while it stands coarse), d0 its opaqueDepth
+  function underStrip(THREE, mesh, g, d0) {
+    if (!UNDER.on || !g || d0 === null || d0 === undefined || !isFinite(d0)) return null;
+    const Q = { d0, from: d0 + UNDER.stripIn, a: -Infinity, b: 0, len: 0 }, it = underSteps(THREE, g, () => Q); let r; do r = it.next(); while (!r.done);
+    return underStand(THREE, mesh, r.value);
+  }
+  // a merged mesh (mergeSteps): each vertex by its row - the part's own under depth (make's o.under)
+  function* underMerged(THREE, mesh) {
+    const g = mesh.geometry, rows = g.userData.pavRows, id = g.attributes.aPavId; if (!UNDER.on || !rows || !id) return null;
+    const by = new Map(); for (const R of rows) if (R.under) by.set(R.row, R.under); if (!by.size) return null;
+    const ia = id.array; return underStand(THREE, mesh, yield* underSteps(THREE, g, v => by.get(ia[v]) || null));
+  }
   // ---- ROAD-FAR-LOD (A0, the user 10 Dec: "our runways are super laggy"): THE FAR ROADS' COARSE ROWS -----------
   // Jolene's roads are ONE merged mesh (the 25 km island road's box meets every other's): 4.2 M triangles, ~40 rows across
   // every 3 m, never culled - 3.1 ms of a 23 ms frame at the home stand (3080, 2560x1440). The mesh, its vertices, its one draw
@@ -3174,8 +3322,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (on) ROADLOD.dist = D;
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
-  const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+  const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
+    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

@@ -113,6 +113,8 @@ const SPLAT_GROUND = (() => {
   uniform float uSRecolOn;   // 1 when any set is recoloured or a mask is shown: the recolour is one uniform branch per set otherwise
   float gSRel = 1.0;   // sMat's texel over its set's mean, read by sSplat per candidate
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSPud, uSPud2, uSVeg;
+  uniform float uSSkip;   // SET-SKIP: how far (of the mask, 0..1) a set may trail the leading one and still be read (sTriplet)
+  uniform float uSWin, uSOne;   // WINNER-ONLY (sTile): 1 = every hex corner's relief read, as before; ONE-CODE (sSplat): 0 = the 25-cell vote everywhere, as before
   uniform float uSFarN, uSNearN;   // PERF 2026-09-23: how many sets a terrain type blends, far (past the detail fade) and near: 3 = its recipe's, 1 = its first
   float gSPixM = 1.0;      // the fragment's footprint on the ground, metres a pixel (sSplat, in uniform flow)
   float gSSlope = 0.0;     // the ground's slope in degrees at this fragment (sSplat, before the candidates): a puddle needs a level place
@@ -157,9 +159,9 @@ const SPLAT_GROUND = (() => {
     }
     return c;
   }
-  Smp sFetch(float layer, vec2 uv, vec2 cs){
+  Smp sFetch(vec4 tx, float layer, vec2 uv, vec2 cs){   // tx: the colour texel, read (sTile): its decode, grade and the relief here - WINNER-ONLY
     Smp o;
-    o.c = texture(uSplat, vec3(uv, layer), uSFilt.x);
+    o.c = tx;
 #ifdef GS_NOSRGB
     o.c.rgb *= o.c.rgb;
 #else
@@ -256,18 +258,26 @@ const SPLAT_GROUND = (() => {
     float a1 = (r1.x - 0.5) * 2.0 * gSHexRot;
     mat2 R1 = mat2(cos(a1), sin(a1), -sin(a1), cos(a1));
     // the first vertex's fetch is the plain tile's too (one call site): no hex = the tile as it lies
-    Smp s1 = sFetch(layer, hex ? R1 * st + r1 * 7.3 : st, hex ? vec2(cos(a1), sin(a1)) : vec2(1.0, 0.0));
-    Smp o = s1;
+    vec2 u1 = hex ? R1 * st + r1 * 7.3 : st, u2 = u1, u3 = u1, k1 = hex ? vec2(cos(a1), sin(a1)) : vec2(1.0, 0.0), k2 = k1, k3 = k1;
+    vec4 c1 = texture(uSplat, vec3(u1, layer), uSFilt.x), c2t = c1, c3t = c1;
+    vec3 hw = vec3(1.0, 0.0, 0.0), hq = hw;
     if (hex) {
       vec2 r2 = sHash2(v2), r3 = sHash2(v3);
       float a2 = (r2.x - 0.5) * 2.0 * gSHexRot, a3 = (r3.x - 0.5) * 2.0 * gSHexRot;
       mat2 R2 = mat2(cos(a2), sin(a2), -sin(a2), cos(a2)), R3 = mat2(cos(a3), sin(a3), -sin(a3), cos(a3));
-      Smp s2v = sFetch(layer, R2 * st + r2 * 7.3, vec2(cos(a2), sin(a2)));
-      Smp s3 = sFetch(layer, R3 * st + r3 * 7.3, vec2(cos(a3), sin(a3)));
-      vec3 hw = sHweights3(s1.c.a, w.x, s2v.c.a, w.y, s3.c.a, w.z, uSHex.x);
-      o.c = s1.c * hw.x + s2v.c * hw.y + s3.c * hw.z;
-      o.n = s1.n * hw.x + s2v.n * hw.y + s3.n * hw.z;
+      u2 = R2 * st + r2 * 7.3; u3 = R3 * st + r3 * 7.3; k2 = vec2(cos(a2), sin(a2)); k3 = vec2(cos(a3), sin(a3));
+      c2t = texture(uSplat, vec3(u2, layer), uSFilt.x); c3t = texture(uSplat, vec3(u3, layer), uSFilt.x);
+      hw = sHweights3(c1.a, w.x, c2t.a, w.y, c3t.a, w.z, uSHex.x);
+      hq = hw + fwidth(hw) + uSWin;
     }
+    // WINNER-ONLY (the user, 20 Dec: '30 FPS comfortable at home'): the three corners' heights settle who shows BEFORE anything else is read of
+    // them - over nearly all the ground one corner has the whole weight (the blend's depth is 0.02) and the other two had their relief
+    // fetched, decoded and graded to be multiplied by 0. The same sum, its zero terms not computed. (fwidth: a 2 x 2 quad astride a seam
+    // reads the corner whole, so its mip is right. uSWin 1 = every corner, as before)
+    Smp o; o.c = vec4(0.0); o.n = vec4(0.0);
+    if (hq.x > 0.0) { Smp t1 = sFetch(c1, layer, u1, k1); o.c += t1.c * hw.x; o.n += t1.n * hw.x; }
+    if (hq.y > 0.0) { Smp t2 = sFetch(c2t, layer, u2, k2); o.c += t2.c * hw.y; o.n += t2.n * hw.y; }
+    if (hq.z > 0.0) { Smp t3 = sFetch(c3t, layer, u3, k3); o.c += t3.c * hw.z; o.n += t3.n * hw.z; }
     return o;
   }
   Smp sSet(float layer, float scale, vec3 P, vec3 tw, float ang){
@@ -303,14 +313,19 @@ const SPLAT_GROUND = (() => {
     return o;
   }
   Smp sTriplet(vec4 A, vec4 S, vec3 P, vec3 tw, float ang, float m1, float m2){
-    Smp a = sSet(A.x, S.x, P, tw, ang);
+    // SET-SKIP (the user, 20 Dec: '30 FPS comfortable at home'): A SET THAT CANNOT SHOW IS NOT READ. The mask is sharp: over most of the
+    // ground one set has all of it and the height blend (depth 0.02) gives the others nothing - a set shows only where its height stands over
+    // the winner's by the mask's lead. Past uSSkip of lead no two texels of the sets differ by that much: its fetches were read and multiplied
+    // by 0. (Its stand-in height is -9: the same blend, the same 0.) uSSkip 9 = every set read, as before
+    float q1 = A.y < 0.0 ? 0.0 : m1, q2 = A.z < 0.0 ? 0.0 : m2;
+    vec3 W = vec3((1.0 - q1) * (1.0 - q2), q1 * (1.0 - q2), q2); float top = max(W.x, max(W.y, W.z)) - uSSkip;
+    Smp a; a.c = vec4(0.0, 0.0, 0.0, -9.0); a.n = vec4(0.0); Smp b = a, c = a;
+    if (W.x > top) a = sSet(A.x, S.x, P, tw, ang);
 #ifdef SPLAT_ONE
     return a;   // (one set a type, near and far - 'lean': the second and third sets and their blend out of the program)
 #endif
-    if (A.y < 0.0) return a;
-    Smp b = sSet(A.y, S.y, P, tw, ang);
-    Smp c = b;
-    if (A.z >= 0.0) c = sSet(A.z, S.z, P, tw, ang);
+    if (A.y >= 0.0 && W.y > top) b = sSet(A.y, S.y, P, tw, ang);
+    if (A.z >= 0.0 && W.z > top) c = sSet(A.z, S.z, P, tw, ang);
     return sBlend(A, a, b, c, m1, m2);
   }
   // ONE TERRAIN TYPE IN ONE OR TWO PASSES (G568): pass 0 samples the near triplet, pass 1 the far one; a pixel
@@ -787,7 +802,10 @@ const SPLAT_GROUND = (() => {
     vec2 b = floor(g), f = g - b;
     float R = max(uSSplit2.w, 0.3), wsum = 0.0;
     ivec2 gmax = ivec2(uGGrid.zw / uGCell + 0.5) - 1;
-    for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+    // ONE-CODE (20 Dec; the lean program's since G2075): a cell flagged bit 7 (oneCode: all of its vote window is one code) is one tap, the same weights
+    int cc = int(texelFetch(uGPackB, clamp(ivec2(b), ivec2(0), gmax), 0).g * 255.0 + 0.5);
+    if (cc >= 128 && uSOne > 0.5) { w[min(cc - 128, 16)] = 1.0; wsum = 1.0; }
+    else for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
       vec2 o = vec2(float(i), float(j));
       float d = length(o - f) / R;
       if (d >= 1.0) continue;
@@ -1517,7 +1535,7 @@ const SPLAT_GROUND = (() => {
       // the screenshots at 30 / 100 / 300 m showed no difference from the recipe's 150-900 m, and 1-2 ms more came back
       blend: (near, far, from, to) => { U.uSNearN.value = near; U.uSFarN.value = far; BLEND.from = from || 0; BLEND.to = to || 0; if (v2Fill) v2Fill();   // (S0.1: v2's table follows the blend's depth)
         { const l = near < 1.5 && far < 1.5; if (l !== lean) { lean = l; if (api.onInspect) api.onInspect(); } }   // (G2075: the lean program re-keys)
-        const K = R.knobs; U.uSDist.value.x = BLEND.from || K.detailFrom; U.uSDist.value.y = BLEND.to || K.detailTo; return [near, far, U.uSDist.value.x, U.uSDist.value.y]; },
+        const K = R.knobs; U.uSDist.value.x = BLEND.from || K.detailFrom; U.uSDist.value.y = BLEND.to || K.detailTo; if (api.farRow) api.farRow(near > 1.5 && far < 1.5 && !!to); return [near, far, U.uSDist.value.x, U.uSDist.value.y]; },
       code: i => R.codes[i] ? JSON.parse(JSON.stringify(R.codes[i])) : null,
       trond: () => trondKeys(),
       rockBlend: () => [U.uTrS.value.w, U.uTrW.value.x, U.uTrW.value.y, U.uTrW.value.z, U.uTrW.value.w],   // the value match, the film's hue and amount (the rail's note, the ring's boulders)   // R1's four sets: slab, face, micro (+ the boulders), green
@@ -1534,7 +1552,7 @@ const SPLAT_GROUND = (() => {
       pools: () => v2Stage() < 0 ? !plain : !!(V2 && V2.POOLS && V2.POOLS.includes(v2Stage())),   // WS-364: does the ground drawn now paint the bog's ponds (render_world poolAt, gfx_settings)
       v2: () => v2Stage(),   // WS-216: the ground v2 stage drawn (-1: the splat) - the host splices v2Common / v2Map and keys ':v2s<N>'
       lean: () => lean,   // G2075: the lean program (one set a type compiled in) - the host keys ':lean' and defines SPLAT_ONE
-      stripKey: () => (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
+      stripKey: () => (api.farLight && api.farLight() ? ':farl' : '') + (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
       stripDefs: () => strips.map(x => '#define GS_' + x.toUpperCase() + ' 1\n').join('') + (R.knobs.rocks || strips.includes('notrond') ? '' : '#define GS_NOTROND 1\n'),
       plain: v => { if (v === undefined) return plain && v2Stage() < 0; v = !!v; if (v === plain) return plain; plain = v; if (!plain) ensure(); if (api.onInspect) api.onInspect(); return plain; },
       onInspect: null,                        // the host's re-key (render_world groundSync)
@@ -1550,7 +1568,29 @@ const SPLAT_GROUND = (() => {
       export: () => JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade }),
       state: () => JSON.parse(JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade, on: R.on })),
     };
-    return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
+    // FAR-LIGHT (the user, 20 Dec: '30 FPS comfortable at home'): THE FAR GROUND IN THE LIGHT TEXT. The pixel past U.uV2F metres is drawn
+    // by ground v2's stage 2 (ground_v2.js: the same colour tables, under this very blend) and the splat's text is not run for it; nearer,
+    // the splat as it was. Only where the row gives the far tier ONE set (the 'high' step: past its fade's end the two are the same sets) -
+    // 'highest' keeps its own far tier, the lower steps are not this text. uSDist.y (the fade's end) is the line. ?farlight=0 = before
+    // The stage's common is written to stand ALONE: here the names the splat already declares, and ground_fields' text, are left out of it
+    const FARL = { on: true, stage: 2, row: !!(opts && opts.farLight) };   // row: the GRAPHICS row asks one far set inside a fade of its own (known before the first link: opts)
+    try { FARL.on = !/[?&]farlight=0(&|$)/.test(location.search); } catch (e) {}
+    let farText = null;
+    const farCommon = () => { if (farText !== null) return farText; if (!V2) return (farText = '');
+      const have = new Set(), UNI = /^([ \t]*uniform\s+(?:highp\s+)?\w+\s+)([^;]+);/gm, nameOf = x => x.trim().replace(/\[.*$/, '');
+      glslCommon(false).replace(UNI, (m, t, l) => { for (const x of l.split(',')) have.add(nameOf(x)); return m; });
+      return (farText = V2.glslCommon(FARL.stage, G).split(G.glsl).join('').replace(UNI, (m, t, l) => { const k = l.split(',').filter(x => !have.has(nameOf(x))); return k.length ? t + k.map(x => x.trim()).join(', ') + ';' : ''; })
+        + '\n  uniform float uV2F;   // FAR-LIGHT: from how far (m) the light text draws\n'); };
+    const farMap = () => V2 ? '\n  if (distance(vWPi, cameraPosition) >= uV2F) {' + V2.glslMap(FARL.stage) + '    gSN = vec3(0.0); gSRough = mix(1.0, gV2poolR, gV2pool);\n  } else {' + glslMap() + '  }\n' : glslMap();
+    api.farLight = v => { if (v !== undefined) { FARL.on = !!v; if (api.onInspect) api.onInspect(); } return !!(V2 && FARL.on && !plain && !lean && v2Stage() < 0 && FARL.row); };
+    api.farRow = v => { FARL.row = v; U.uV2F.value = U.uV2F.pin || U.uSDist.value.y; if (api.onInspect) api.onInspect(); };
+    api.farLightAt = m => { if (m !== undefined) { U.uV2F.pin = m === null ? 0 : +m; U.uV2F.value = U.uV2F.pin || U.uSDist.value.y; } return U.uV2F.value; };
+    U.uSSkip = { value: 0.85 }; try { if (/[?&]setskip=0(&|$)/.test(location.search)) U.uSSkip.value = 9; } catch (e) {}
+    api.setSkip = v => { if (v !== undefined) U.uSSkip.value = +v; return U.uSSkip.value; };
+    U.uSWin = { value: 0 }; U.uSOne = { value: 1 }; try { if (/[?&]winonly=0(&|$)/.test(location.search)) U.uSWin.value = 1; if (/[?&]onecode=0(&|$)/.test(location.search)) U.uSOne.value = 0; } catch (e) {}
+    api.winOnly = v => { if (v !== undefined) U.uSWin.value = v ? 0 : 1; return !U.uSWin.value; }; api.oneCell = v => { if (v !== undefined) U.uSOne.value = v ? 1 : 0; return !!U.uSOne.value; };
+    U.uV2F = { value: U.uSDist.value.y };
+    return { uniforms: U, get farCommon() { return farCommon(); }, get farMap() { return farMap(); }, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
       get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
       get v2Rough() { return V2 && V2.glslRough ? V2.glslRough(Math.max(0, v2Stage())) : ''; },   // WS-364: the open water's gloss, '' for a stage that draws no ponds
       v2Map: V2 ? V2.glslMap(0) : '' };

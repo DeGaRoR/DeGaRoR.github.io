@@ -46,13 +46,13 @@ const tick = () => new Promise(r => setTimeout(r, 5));
 const lastFont = page => { for (let i = drawn.length - 1; i >= 0; i--) if (drawn[i].page === page) return drawn[i].font; return null; };
 
 (async () => {
-  // 1. THE SLOTS: fifteen, the shader's and the module's; six pages of their own
-  ok(A.AERO_MAXD === 15 && /#define AERO_MAXD 15\n/.test(SKIN), 'fifteen decal slots, the module and the shader agree', A.AERO_MAXD);
+  // 1. THE SLOTS: twenty-two (LIVERY-10), the shader's and the module's; six pages of their own
+  ok(A.AERO_MAXD === 22 && /#define AERO_MAXD 22\n/.test(SKIN), 'twenty-two decal slots, the module and the shader agree', A.AERO_MAXD);
   ok(A.AERO_TXT_N === 6 && A.AERO_TXT_MAX === 24, 'six pieces of one 24-character line');
   const taken = new Set([0, 6, 7].concat(A.AERO_KIT_PAGES));
   ok(A.AERO_TXT_PAGES.join(',') === '8,9,10,11,12,13' && A.AERO_TXT_PAGES.every(p => !taken.has(p) && p < A.AERO_ATLAS_N * A.AERO_ATLAS_N),
      'the pieces\' pages are the atlas\'s free ones (not the registration, the kit, the strip or the master)');
-  ok(A.AERO_KIT_LAYERS + 4 + A.AERO_TXT_N <= A.AERO_MAXD, 'every marking the panel offers has a slot (5 kit + 6 text + 2 registrations + 2 stickers)');
+  ok(A.AERO_KIT_LAYERS + A.AERO_TXT_OFFER + A.AERO_VINYL_OFFER + 4 + 2 <= A.AERO_MAXD, 'every marking the panel offers has a slot (10 kit + 4 text + 2 stickers + 2 registrations + strip + master + the shadow\'s 2)');
 
   // 2. OFF AND EMPTY BY DEFAULT, and the registration's new keys inert
   const D0 = A.aeroDecalMerge({});
@@ -146,10 +146,10 @@ const lastFont = page => { for (let i = drawn.length - 1; i >= 0; i--) if (drawn
   const rf = A.aeroDecalsFor(THREE, A.aeroDecalMerge({ finish: { decals: full } }), { reg: 'F-FULL', trim: 0 });
   const pages = rf.list.map(d => d.page);
   ok(rf.list.length <= A.AERO_MAXD && [8, 9, 10, 11, 12, 13, 0, 6, 7].every(p => pages.includes(p)) && pages.filter(p => p === 0).length === 2,
-     'a full livery fits fifteen: six lines, both registrations, the strip and the master', pages.join(','));
+     'a full livery fits: six lines, both registrations, the strip and the master', pages.join(','));
   delete window.AERO_EXTRA_DECALS;
 
-  // 8. THE SHADER'S ONE SIDE: 1 the +x side (the stickers'), 2 the other; uDecE.z carries it
+  // 8. THE SHADER'S ONE SIDE: 1 the +x side (the stickers'), 2 the other; uDecC.w carries it (aeroDecPack)
   ok(/float aSg = \(aOne > 1\.5\) \? -1\.0 : 1\.0;/.test(SKIN) && /step\(-0\.02, aeroA\.x \* aSg\) \* step\(0\.0, vCraftNrm\.x \* aSg\)/.test(SKIN)
      && /mix\(1\.0, aSide, step\(0\.5, aOne\)\)/.test(SKIN), 'the shader puts a one-side marking on either side');
   ok(/d\.one === true \? 1 : Math\.max\(0, Math\.min\(2, Math\.round\(\+d\.one \|\| 0\)\)\)/.test(SKIN), 'the stickers\' true stays side 1; a piece\'s 2 reaches the shader');

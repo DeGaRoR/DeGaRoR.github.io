@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 4169969a7a83806d
+// body-sha256: 95a7e78978130e6d
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -16442,6 +16442,15 @@ const OBSTACLES = (() => {
   // red). Every index is floor(x / cell) less the grid's integer origin, so a point's column is the same in any grid; SNAP
   // (a millionth of a cell) only absorbs the last bits of two matrices' products for a vertex lying exactly on a line.
   const SNAP = 1e-6;
+  // THE CELL OF A PLACED PROP (CAR-SHAPE, 16 Dec 2026): a VEHICLE is cut in 7 cm cells, everything else in 0.5 m as before.
+  // A 0.5 m cell stood up to half a metre past a car's bodywork: the user's car at HOME was 1.06 m wide to a side and its
+  // shape 1.50 m, a Cessna's tail broke on the 0.44 m between them. The overhang is a cell's diagonal at most: 0.099 m at
+  // 7 cm (A0: no contact further than 0.1 m from a car). Convex slices (the parked aeroplanes' way) were measured on the 59
+  // vehicle models too: 0.34 m off at the median (a car's flanks, arches and cab are not convex) and twice the query. A query
+  // reads one column whatever the cell, so the solver pays nothing; the cost is the raster's build and its bytes
+  // (3 ms, 27 KB a vehicle at the median). GATE OBSTACLE 3b.
+  const VEHICLE = /^(car|auto|truck|machine|tractor)_/, VEHICLE_CELL = 0.07;
+  const propCell = key => (VEHICLE.test(key || '') ? VEHICLE_CELL : 0.5);
   const lattice = (x, cell) => Math.floor(x / cell + SNAP);
   function rasterise(pos, idx, cell, opts) {
     const B = opts && opts.base && opts.base.cell === cell ? opts.base : null;
@@ -16475,14 +16484,14 @@ const OBSTACLES = (() => {
       if (y > hi[k]) hi[k] = y;
     };
     // every triangle sampled on a barycentric lattice at half a cell (its vertices always)
-    const step = cell * 0.5;
+    const step = cell * 0.5, cap = cell < 0.5 ? 512 : 64;   // (CAR-SHAPE: 64 samples left holes in a lorry's side at 7 cm; 64 stays for the 0.5 and 1 m shapes, to the bit)
     for (let t = 0; t < nTri; t++) {
       const a = idx ? idx[t * 3] : t * 3, b = idx ? idx[t * 3 + 1] : t * 3 + 1, c = idx ? idx[t * 3 + 2] : t * 3 + 2;
       const ax = pos[a * 3], ay = pos[a * 3 + 1], az = pos[a * 3 + 2];
       const bx = pos[b * 3], by = pos[b * 3 + 1], bz = pos[b * 3 + 2];
       const cx = pos[c * 3], cy = pos[c * 3 + 1], cz = pos[c * 3 + 2];
       const e1 = Math.hypot(bx - ax, bz - az), e2 = Math.hypot(cx - ax, cz - az), e3 = Math.hypot(cx - bx, cz - bz);
-      const n = Math.min(64, Math.max(1, Math.ceil(Math.max(e1, e2, e3) / step)));
+      const n = Math.min(cap, Math.max(1, Math.ceil(Math.max(e1, e2, e3) / step)));
       for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) {
         const fu = u / n, fv = v / n, fw = 1 - fu - fv;
         mark(ax * fw + bx * fu + cx * fv, ay * fw + by * fu + cy * fv, az * fw + bz * fu + cz * fv);
@@ -16921,6 +16930,13 @@ const OBSTACLES = (() => {
   // Far off (25 m), the grid's own distance field (the 3-4 chamfer, a cell or so out) + the gap to the grid; nearer, exact:
   // the occupied cells' squares within that estimate (the census's own measure, tools/_taxiclear_lib gridShape); a parked
   // aeroplane's pieces by their plan boxes. 0 on the footprint. The ground planner's question (43_pilot.js), never the solver's
+  // CAR-SHAPE: at 7 cm the window below is thousands of cells. The nearest cell to a point off the footprint is always one of
+  // its rim (an occupied cell with a free neighbour), so a fine shape keeps the list of its rim, made once: the same answer
+  function rimOf(S) {
+    const out = [], occ = (i, j) => i >= 0 && j >= 0 && i < S.nx && j < S.nz && S.hi[j * S.nx + i] >= S.lo[j * S.nx + i];
+    for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) if (occ(i, j) && !(occ(i - 1, j) && occ(i + 1, j) && occ(i, j - 1) && occ(i, j + 1))) out.push(i, j);
+    return Int32Array.from(out);
+  }
   function planDist(rec, px, pz) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
@@ -16936,6 +16952,16 @@ const OBSTACLES = (() => {
     const est = S.d[j * S.nx + i] + Math.hypot(lx - cx, lz - cz);
     if (est > 25) return est;
     // near a footprint, exact: the occupied cells (squares) within the field's estimate + 2 cells of the point
+    if (cs < 0.5) {
+      const ii = Math.floor((lx - S.ox) / cs), jj = Math.floor((lz - S.oz) / cs);
+      if (ii >= 0 && jj >= 0 && ii < S.nx && jj < S.nz && S.hi[jj * S.nx + ii] >= S.lo[jj * S.nx + ii]) return 0;
+      const E = S.rim || (S.rim = rimOf(S)); let m = Infinity;
+      for (let n = 0; n < E.length; n += 2) {
+        const ax = S.ox + E[n] * cs, az = S.oz + E[n + 1] * cs, ex = Math.max(ax - lx, lx - ax - cs, 0), ez = Math.max(az - lz, lz - az - cs, 0);
+        const d = ex * ex + ez * ez; if (d < m) m = d;
+      }
+      return Math.sqrt(m);
+    }
     const r = Math.max(0, est) + 2 * cs;
     const i0 = Math.max(0, Math.floor((lx - r - S.ox) / cs)), i1 = Math.min(S.nx - 1, Math.floor((lx + r - S.ox) / cs));
     const j0 = Math.max(0, Math.floor((lz - r - S.oz) / cs)), j1 = Math.min(S.nz - 1, Math.floor((lz + r - S.oz) / cs));
@@ -16999,7 +17025,7 @@ const OBSTACLES = (() => {
     };
     return api;
   }
-  return { rasterise, lattice, box, penetration, planDist, make, BIN, MARGIN, hull, pieces, sdist, aircraftPieces, aircraftShape, parkedDrawn };
+  return { propCell, VEHICLE_CELL, rasterise, lattice, box, penetration, planDist, make, BIN, MARGIN, hull, pieces, sdist, aircraftPieces, aircraftShape, parkedDrawn };
 })();
 
 // ---- TREE_HITS (G1330, TREE-HITBOX) - THE TREES YOU SEE ARE THE TREES YOU HIT ---------------------------------------
@@ -43595,16 +43621,9 @@ const GEN_FIELDS = {
   // 9.1 m long) with headroom; a cabin longer than 2.6 m gets frames along it
   // (61_gen_frame G3504), so the wing and the mains never sit inside one long bay
   // (DC3-EDITABLE: the ~40 m class's - 3.6 m wide, 3.6 m deep, 14 m long; the tail post to 26 m, the surfaces to 27 m)
-  // CABIN-1 (the user, 21 Dec, the cabin planes - Caravan, Otter, Bonanza, Baron, Seneca, Seastar: "physics follows the
-  // drawing"): LIMITS-UP's rule for the cabin's WIDTH and LENGTH too - a drawn cabin reaches the big aeroplane's bounds at
-  // any span (a Caravan's 1.6 m wide, ~4 m long box flew 1.50 x 2.60); a derived cabin keeps its old bounds (clampAuto)
-  'cabin.halfW':   { def: null, clamp: [0.28, 1.80], clampAuto: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
-  // LIMITS-UP (the user, 16 Dec: "The Beaver needed extension and the physics should follow. These are arbitrary limits."):
-  // a measure the drawing STATES reaches the big aeroplane's own upper bound at any span - the Beaver's 7.23 m tail arm and
-  // 1.64 m cabin flew 6.50 and 1.45. `clampAuto` is the DERIVED value's bound, as it was: a derived arm must not run away
-  // (B8's 8.99 m), and an aeroplane that states nothing flies the same numbers as before
-  'cabin.h':       { def: null, clamp: [0.75, 3.60], clampAuto: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
-  'cabin.len':     { def: null, clamp: [0.60, 14.0], clampAuto: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },   // (CABIN-1)
+  'cabin.halfW':   { def: null, clamp: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
+  'cabin.h':       { def: null, clamp: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
+  'cabin.len':     { def: null, clamp: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },
   'cabin.canopy.reach':   { def: null, clamp: [0, 1], rule: 'derive', auto: 'cabin.canopy.reach' },
   'cabin.canopy.x1':      { def: null, clamp: [0, 9], rule: 'derive', auto: 'cabin.canopy.x1' },
   'cabin.canopy.wsAngle': { def: null, clamp: [22, 80], rule: 'derive', auto: 'cabin.canopy.wsAngle' },
@@ -43612,9 +43631,9 @@ const GEN_FIELDS = {
   'wings[].xLE':          { def: null, clamp: GEN_WING_ENVELOPE.xLE, clampBig: GEN_WING_ENVELOPE.big.xLE, rule: 'derive', auto: 'wing.xLE' },
   'wings[].dihedralOut':  { def: null, clamp: [0, 20], rule: 'derive', auto: 'wing.dihedralOut' },
   // G3503 (DC3-BUILD): a big aeroplane's tail post to 20 m (the DC-3's ~17.8 m from the windscreen base)
-  'fuselage.tailArm':     { def: null, clamp: [2.00, 26.0], clampAuto: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
-  'tail.hX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
-  'tail.vX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
+  'fuselage.tailArm':     { def: null, clamp: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
+  'tail.hX':       { def: null, clamp: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
+  'tail.vX':       { def: null, clamp: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
   // B9: the AREAS had no clamp at all - a 0 or a negative from a hand spec
   // or the console reached the lattice as a NaN chord. The bounds are a
   // non-degenerate tail, not a taste: the envelope's own spans x chords
@@ -43676,18 +43695,17 @@ const GEN_FIELD_BY_AUTO = (() => {
 })();
 // a value cut to its registry clamp; null (= derive) and an unclamped field
 // pass through. `S` (the spec being clamped) is read for a seating floor.
-function genFieldClamp(path, v, S, derived) {
+function genFieldClamp(path, v, S) {
   const F = GEN_FIELDS[path];
   if (!F || !F.clamp || v == null) return v;
-  // G3503: a big aeroplane's bounds (genBig); LIMITS-UP: a derived value's own
-  const C = (F.clampBig && genBig(S)) ? F.clampBig : (derived && F.clampAuto) || F.clamp;
+  const C = (F.clampBig && genBig(S)) ? F.clampBig : F.clamp;    // G3503: a big aeroplane's bounds (genBig)
   let lo = C[0];
   if (F.seatFloor && S && S.cabin && GEN_SEATING[S.cabin.seating])
     lo = Math.min(lo, GEN_SEATING[S.cabin.seating][F.seatFloor]);
   return genClamp(v, lo, C[1]);
 }
 const genFieldClampAuto = (autoKey, v, S) =>
-  genFieldClamp(GEN_FIELD_BY_AUTO[String(autoKey).replace(/\d+$/, '')], v, S, true);
+  genFieldClamp(GEN_FIELD_BY_AUTO[String(autoKey).replace(/\d+$/, '')], v, S);
 
 // B13: AN EXPLICIT NULL ON A FIELD THAT IS NEVER DERIVED IS THE DEFAULT. The
 // header's rule is "null = derive it"; on a field with nothing to derive from
@@ -44756,7 +44774,7 @@ function clampSpec(spec) {
       if (t <= tPrev + 1e-6) continue;
       const yb = genClamp(r.yb, -0.40, 1.20);
       P2.push({ t, w: genClamp(r.w, 0.05, 0.90),
-                yb, yt: genClamp(r.yt, yb + 0.06, 3.60) });   // (LIMITS-UP: the cabin's height bound; 1.60 cut the DC-3's 2.26)
+                yb, yt: genClamp(r.yt, yb + 0.06, 1.60) });
       tPrev = t;
       if (P2.length >= 16) break;
     }

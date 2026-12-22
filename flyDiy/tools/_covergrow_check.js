@@ -150,6 +150,17 @@ if (argv.includes('--pops')) {   // --pops [<ring.js> ...]: the table, at the ga
 }
 console.log('GATE COVERGROW');
 {
+  // PLANT-CALM STAYS OFF (A0 20 Dec): it left the field's grass missing near the eye at speed (cover_ring.js CALM's note), so it is off unless the URL
+  // says ?plantcalm=1, in the cover's rings and in the far trees' fill (render_world.js FILL.calm). A fixed calm comes back with its own proof and these rows
+  const vm = require('vm'), K0 = stage().K, RW = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8'), CR = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8');
+  const fillM = /FILL\.calm = ([^;]+);/.exec(RW), ringM = /try \{ (if \(\/\[\?&\]plantcalm=1[^\n]*?CALM\.on = true;) \} catch/.exec(CR);
+  const fill = q => { try { return vm.runInNewContext(fillM[1], { location: { search: q } }); } catch (e) { return 'threw ' + e.message; } };
+  const ring = q => { try { const c = { location: { search: q }, CALM: { on: false } }; vm.runInNewContext(ringM[1], c); return c.CALM.on; } catch (e) { return 'threw ' + e.message; } };
+  ok(K0.CALM && K0.CALM.on === false, 'PLANT-CALM off: the cover\'s rings with no URL flag have CALM.on false', K0.CALM && K0.CALM.on);
+  ok(!!fillM && !!ringM && fill('') === false && ring('') === false && fill('?plantcalm=0') === false && fill('?plantcalm=1') === true && ring('?plantcalm=1') === true,
+     'PLANT-CALM off: the far trees\' FILL.calm and the rings are false with no flag, true only on ?plantcalm=1', 'fill ' + (fillM && [fill(''), fill('?plantcalm=1')]) + ', ring ' + (ringM && [ring(''), ring('?plantcalm=1')]));
+}
+{
   // late plants grow (the user at take-off speed, 10 Dec): 25 m/s at 18 frames a second on a machine half as fast, where the planting runs
   // late (late: the fade already showed the plant's place over POP when it came; a run with none proves nothing)
   const r = pops(stage(), { v: 25, dt: 55, slow: 2, secs: 8 });

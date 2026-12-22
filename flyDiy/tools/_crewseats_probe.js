@@ -41,4 +41,22 @@ try {
   for (const p of vis.parts || []) add(p.groups);
   snap = { nv, people: (vis.people || []).map(r => ({ idx: r.idx, role: r.role, key: r.key, job: !!r.job })), crewJob: vis.crewJob || null };
 } catch (e) { snap = { err: String(e && e.message || e).slice(0, 200) }; }
-return { job: CW.job || null, seatsAt: CW.seatsAt, names: names.sort(), ghost, seatVerts, live, jobMeshes, jobTagged, lp, snap };
+// PILOT-SNAP (21 Dec 2026, the user: "the pilot missing in most of my flights"), the sandbox only: the racer's body HELD ON THE WIRE
+// for one build (CAGE_CHAR.ready false, its load never answering - a cold page, the load's sync), then LANDED (the crew rebuilt as
+// charRebuild does), then the same build once more. What the crew stamps (CAGE_CREW.bodies, the roll-out snapshot's key) and what
+// the snapshot flies, at each
+let held = null;
+const rebuild = typeof window.__rebuild === 'function' ? window.__rebuild : null;   // (tools/_load_build.js: the build and its sync)
+if (!window.FLYDIY_CREW_JOB && window.CAGE_CHAR && rebuild) {
+  const C = window.CAGE_CHAR, ready0 = C.ready, load0 = C.load;
+  const look = () => { let sn = null; try { sn = (J.snapshot(window.GARAGE_SPEC.get()).people || []).map(r => r.role + ':' + r.key); } catch (e) { sn = 'ERR ' + String(e && e.message || e).slice(0, 120); }
+    return { bodies: window.CAGE_CREW ? window.CAGE_CREW.bodies : undefined, people: sn }; };
+  held = {};
+  try {
+    C.ready = k => (k === C.RACER ? false : ready0(k)); C.load = k => (k === C.RACER ? new Promise(() => {}) : load0(k));
+    rebuild(); held.wire = look();
+  } catch (e) { held.err = String(e && e.message || e).slice(0, 160); }
+  finally { C.ready = ready0; C.load = load0; }
+  try { rebuild(); held.landed = look(); rebuild(); held.again = look(); } catch (e) { held.err = String(e && e.message || e).slice(0, 160); }
+}
+return { job: CW.job || null, seatsAt: CW.seatsAt, names: names.sort(), ghost, seatVerts, live, jobMeshes, jobTagged, lp, snap, held };

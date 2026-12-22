@@ -593,7 +593,7 @@ const MANIFEST = {
     // card_drag.js (G3526, GAME-MENUS) right after it: EVERY CARD IS DRAGGABLE - window.FLYDIY_DRAG, before any card's
     // own code (bench.js, app.js, freight_load.js, boombox.js, input_panel.js, gfx_settings.js) makes one
     // program_id.js (PERF-TRACE, 22 Nov): PROGRAMS.own(material, owner) before any material is made; the recorder hooks its registry
-    scripts: ['storage.js', 'program_id.js', 'flight_recorder.js', 'back_guard.js', 'assets.js', 'matlib.js', 'ui_layer.js', 'card_drag.js', 'bug_pill.js', 'aa_resolve.js',
+    scripts: ['storage.js', 'program_id.js', 'flight_recorder.js', 'crew_log.js', 'back_guard.js', 'assets.js', 'matlib.js', 'ui_layer.js', 'card_drag.js', 'bug_pill.js', 'aa_resolve.js',
               'light_rig.js', 'day_clock.js', 'forest_mist.js', 'atmo.js', 'sky_light.js', 'sky_glare.js', 'clouds.js', 'clouds_ui.js', 'day_ui.js', 'moon_ui.js', 'aurora.js', 'weather_ui.js', 'climate_link.js',
               // post_fx.js (POST-FX study, 2026-09-21): the switchable post passes over the resolve
               // pass's hook; publishes window.POST_FX at eval, app.js inits it, gfx_settings.js sets its rows
@@ -1231,6 +1231,9 @@ function buildViewer(core) {
 </script>`;
   // THE ISLAND LOADER, shared by BOTH pages (G434.3): it lived in DEV_LOADER alone, so index.html -
   // the page that is played - never booted Jolene, whatever the pref said
+  // WS-402: the loader's fetch that asks again, lifted from sim_host.js (the workers' own): one text
+  const FETCH_AGAIN = (() => { const s = fs.readFileSync(path.join(VIEW_DIR, 'sim_host.js'), 'utf8'), a = '// FETCH-AGAIN >>>\n', i = s.indexOf(a), j = s.indexOf('// <<< FETCH-AGAIN');
+    if (i < 0 || j < i) throw new Error('build: sim_host.js has lost its FETCH-AGAIN markers'); return s.slice(i + a.length, j); })();
   const ISLAND_LOADER = `<script>
 (function () {
   // THE ISLAND (W2, 2026-09-14): ?world=jolene boots the data world. The asset
@@ -1281,6 +1284,9 @@ function buildViewer(core) {
   window.FLYDIY_RWYTREES = rt === 'today' || rt === 'map' ? rt : 'mapx';   // (G3023: 'mapx' the default)
   var u8 = function (b) { return new Uint8Array(b); };
   var gz = function (buf) { var ds = new DecompressionStream('gzip'); return new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer().then(u8); };
+  // WS-402: every fetch below asks again when the server refuses (sim_host.js has the why); the counts go to the flight log's header
+${FETCH_AGAIN}
+  var FS = window.FLYDIY_WORLD_FETCH = {}, fetch = simHostFetchAgain(function (u) { return window.fetch(u); }, FS);
   // the manifest key is a dotted path; this is the only assembly either
   // consumer needs (island_node.js carries the same line)
   var set = function (o, k, v) { var p = k.split('.'); for (var j = 0; j < p.length - 1; j++) o = (o[p[j]] = o[p[j]] || {}); o[p[p.length - 1]] = v; };
@@ -1363,7 +1369,8 @@ function buildViewer(core) {
         var vn = window.FLYDIY_TOWN_VARIANT;
         if (window.FLYDIY_GROUND_RASTER && pi.raster) jobs = jobs.concat(pi.raster.cells.filter(function (c) { return !c.in || c.in.indexOf(vn) >= 0; }).map(function (c) {
           return fetch(c.src).then(function (res) { if (!res.ok) throw new Error(c.src + ' ' + res.status); return res.arrayBuffer(); })
-            .then(gz).then(function (u) { got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u }); });
+            .then(gz).then(function (u) { got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u }); })
+            .catch(function (e) { if (!FS.left++) console.warn('flyDiy: a cell of the prepared ground did not load (' + (e && e.message) + '); that cell bakes lazily'); });   // WS-402: that cell alone
         }));
         return Promise.all(jobs).then(function () { boot.premCook = { raster: window.FLYDIY_GROUND_RASTER && got.length ? got : null, places: places }; });
       }).catch(function (e) { console.warn('flyDiy: the premises cook did not load (' + (e && e.message) + '); the ground raster bakes lazily'); });

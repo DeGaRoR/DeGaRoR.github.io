@@ -353,7 +353,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       const got = [at('fine', { sparse: 1 }), at('three', { sparse: 0.1 }), at('off', { off: true }), at('on', { off: false }), at('seven', { clumps: 7 }), at('fine', { sparse: 1 })];
       ok(got[0] === 0 && got[1] === 0 && got[2] === 10 && got[3] === 10 && got[4] === 20 && got[5] === 31 && asked.join() === '3,7', '8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip', log.join(', ') + ' (let go: three / seven); made ' + asked.join()); }
     { // GRASS-GAPS: the flight log's count of the grass that is not there yet
-      const F = fieldRing(), ev = [], W = F.ctx.window || F.ctx; W.FLIGHT_REC = { event: (k, t, ms, d) => { if (k === 'grass') ev.push(d); } };
+      const F = fieldRing(), ev = [], W = F.ctx.window || F.ctx; W.FLIGHT_REC = { event: (k, ms, d) => { if (k === 'grass') ev.push(d); } };   // (the recorder's own door, event(kind, ms, detail): until 20 Dec this stand-in had a fourth place, and the log's line went out empty)
       const run = () => { let k = 0; do { F.CR.update(); k++; } while ((F.CR.stat().pending || F.CR.stat().queued || F.CR.stat().tierUp || F.CR.stat().dirty) && k < 5000); F.CR.update(); }; run();
       const full = F.CR.gaps(); F.CR.set({ budgetMs: 0 }); F.camera.position.x += 40; F.CR.update(); const gone = F.CR.gaps();
       F.CR.set({ budgetMs: 1e9, blockBudget: 0 }); F.CR.update(); const wait = F.CR.gaps(); F.CR.set({ blockBudget: 1e9 }); run(); const back = F.CR.gaps();
@@ -362,7 +362,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       { const t1 = Date.now(), n0 = ev.length; while (Date.now() - t1 < 2300) F.CR.update(); ev.held = ev.length - n0; }
       ok(full.c > 20 && full.m === 0 && full.l === 0 && full.d === null && gone.m > 0 && gone.m < gone.c && gone.d > 10 && wait.m === 0 && wait.l > 0 && back.m === 0 && back.l === 0 && far.m === far.c && far.d < 20,
         'GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump', [full, gone, wait, back, far].map(g => g.c + '/' + g.m + '/' + g.l + ' at ' + g.d).join(', '));
-      ok(ev.held >= 1 && ev.held <= 3 && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.held + ' in 2.3 s, ' + JSON.stringify(ev[ev.length - 1])); }
+      ok(ev.held >= 1 && ev.held <= 3 && ev[0] && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.held + ' in 2.3 s, ' + JSON.stringify(ev[ev.length - 1])); }
     ok(md === 0.1 && mc === 3 && bad.length === 0 && /sparse: S\.fieldSparse, clumps: S\.fieldClumps/.test(gs), '8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; \'fine\' is the carpet as before', 'menu default ' + md + ', ' + mc + ' clumps; rungs wrong: ' + (bad.join(', ') || 'none'));
   } catch (e) { ok(false, '8o GRASS-TRIO runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
