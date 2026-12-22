@@ -1,0 +1,14 @@
+cockpitfix-pd (32b72611f, no build): patch exit 0 (wrote flyDiy/tools/_parts_dbg.js); node tools/_parts_dbg.js exit 1. _parts_dbg.js deleted afterwards, nothing committed in the worktree.
+
+---- grep DBG /tmp/pd.txt (whole) ----
+DBG brkCtl expert false inDISC brkHold true reach brkHold true rows 1 reach@brkHold1 false part wheels gate undefined partWhen@St true shown false whens w1 whenVals false/true GEN_BRAKES object crewOn 1 gearOn 1 gearFloats 0
+DBG brkLine expert false inDISC brkHold true reach brkHold true rows 1 reach@brkHold1 false part wheels gate undefined partWhen@St true shown false whens w1 whenVals false/true GEN_BRAKES object crewOn 1 gearOn 1 gearFloats 0
+DBG brkCtl expert true inDISC brkHold true reach brkHold true rows 1 reach@brkHold1 false part wheels gate undefined partWhen@St true shown false whens w1 whenVals false/true GEN_BRAKES object crewOn 1 gearOn 1 gearFloats 0
+DBG brkLine expert true inDISC brkHold true reach brkHold true rows 1 reach@brkHold1 false part wheels gate undefined partWhen@St true shown false whens w1 whenVals false/true GEN_BRAKES object crewOn 1 gearOn 1 gearFloats 0
+
+---- tail -5 /tmp/pd.txt (whole) ----
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+  FAIL a switch out of reach from the default aeroplane that nothing reachable brings back — the feature cannot be turned on at all — brkCtl brkLine
+GATE PARTS: FAIL

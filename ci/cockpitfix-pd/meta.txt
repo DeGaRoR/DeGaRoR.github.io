@@ -1,0 +1,9 @@
+job: cockpitfix-pd (from A0 Integration's cockpit fork; debug run)
+runner: WORKER-7 (cloud)
+ref: 32b72611f5a399978ceb061271ad400b359b3b23 (claude/a0-cockpit-fix); HEAD 32b72611f5a399978ceb061271ad400b359b3b23; no build
+utc start: 2026-12-22T09:15:43Z
+utc end: 2026-12-22T09:15:59Z
+nproc: 4
+node: v22.24.0
+commands (worktree root): write /tmp/parts_dbg_patch.js word for word (copy: parts_dbg_patch.js here); node /tmp/parts_dbg_patch.js flyDiy/tools; cd flyDiy && node tools/_parts_dbg.js > /tmp/pd.txt 2>&1; grep DBG /tmp/pd.txt; tail -5 /tmp/pd.txt; rm flyDiy/tools/_parts_dbg.js
+note: ran alongside openfus-touch-m's gates on the same 4-CPU container
