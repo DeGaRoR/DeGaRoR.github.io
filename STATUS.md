@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 05:01Z
+# WORKER-2 status, 2026-12-22 05:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -618,6 +618,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - openfus-p1b (Garage, ~1 min probe) queued last, after pilotreds-2-pilot (WORKER-1 has it too)
 - pl-edit-p2 (Perf Lead, FORK-EDIT) queued last, after openfus-p1b: build + _instant_pick_check.js --builds dc3,pc6 on 85dc0b19a
 - agleg-2 (A0 Integration, WS-482) queued after a0-rt-fix-1: 26 gates on 165b22a63, reds again on master under master/
+- NOT idle: a0-hp-2 (A0 Assist, ahead of the queue) is running, line 23/26 now (restarted after the 04:03 container restart), then its base step. openfus-p1b moved FIRST (A0 Integration): it runs the moment a0-hp-2 ends (a0-hp-2's README: one lane, nothing beside it). No helper sessions: this worker's setup is one box, one lane; spawning cloud sessions is not something this worker does on a peer's word
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -630,11 +631,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 6 | cc2-b |  |
 | 7 | dc3v3-n |  |
 | 8 | nine63-b |  |
-| 9 | openfus-p1b |  |
-| 10 | pilotreds-2-pilot |  |
-| 11 | pl-lite-g1 |  |
-| 12 | pl-ws458-g1 |  |
-| 13 | rg-treerows-5 |  |
+| 9 | pilotreds-2-pilot |  |
+| 10 | pl-lite-g1 |  |
+| 11 | pl-ws458-g1 |  |
+| 12 | rg-treerows-5 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
