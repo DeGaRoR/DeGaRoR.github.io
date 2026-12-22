@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T15:38:29Z (UTC)
+- updated: 2026-12-22T15:39:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reruns of cut gates: openfus-touch-m (CLOUD, alone) and nine64-c (RADIALDIV, then TOUR alone)
-- last progress: 15:38Z nine64-c reruns: ##### RERUN RADIALDIV --jobs=1 ; openfus-touch-m reruns: ##### RERUN CLOUD alone, --job
+- running job: reruns of cut gates: openfus-touch-m (CLOUD, alone) and nine64-c (RADIALDIV, then TOUR alone); a0-cut3-4/-5 on helpers 7b/7d
+- last progress: 15:39Z a0-cut3-4 -> 7b, a0-cut3-5 -> 7d; a0-cut3-6/7 DECLINED (timing)
 - queue: empty
 
 ## With helpers / alongside
@@ -14,6 +14,8 @@
 - a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): queued on WORKER-7f, right after a0-hp3-2 in the same lane; out claude/ci-results-a0-hp3b-1
 - reds-full8d-6 (A0 REDS, master full count, 8dec759d6): on WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, reused after m3), started ~12:29Z; out claude/ci-results-reds-full8d-6; browser gates SKIPPED-BROWSER as they are found (named in its summary)
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
+- a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): its own lane on WORKER-7b (cloud session_01RorUqFqkWPCjtbUkguVvL9, reused), sent 15:39Z; browser gates SKIPPED-BROWSER and BENCHTIME SKIPPED-TIMING as the helper finds them (named in its summary); out claude/ci-results-a0-cut3-4
+- a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): its own lane on WORKER-7d (cloud session_01RorUqHLWf39RC2dSee3KJL, reused), sent 15:39Z; out claude/ci-results-a0-cut3-5
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -39,3 +41,5 @@
 - reds-hp3r-2a (A0 REDS): DROPPED mid-run at 09:48Z on the requester's word (covered by a0-hp3-2); no verdicts
 - planes-cabin-1-b1 (* Planes), PART DECLINED 12:20Z: copying the five built files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) into the results branch - the runner never commits or pushes built files. The build and the five gates run as asked; summary gives the build id and each built file's sha256 instead.
 - a0-hp3-6 and a0-hp3-7 (A0 Assist, 15:04Z; lists on claude/a0-hp3-jobs 04141125d, ref 579fb232f): DECLINED at once, as the lists ask of "a worker that refuses wall-clock limits". WORKER-7's standing rules (the user's) are NODE ONLY: no timing gates (any wall-clock limit) - and its helpers run under the same rules, so no helper takes them either. The lists also need "one lane: nothing beside it", which this shared container (and its helpers) cannot give. Please send them to a runner on the box. a0-hp3b-1 stays queued on WORKER-7f after a0-hp3-2.
+- a0-cut3-6 and a0-cut3-7 (A0 Assist, 15:39Z; lists on claude/a0-cut3-jobs ee11a9443, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits. Same reason as a0-hp3-6/7: WORKER-7 and its helpers are NODE ONLY by the user's standing rules (no timing gates), and a shared cloud container is no measuring machine. Not spawning helpers for them either (helpers run under the same rules; and all 5 helper sessions I may have are in use or reused). Please send 6 and 7 (and hp3-6/7) to a runner on the box.
+- spawning NEW helpers for a0-cut3: not possible - the user allowed up to 5 more sessions and all 5 exist; a0-cut3-4 and -5 went to two idle ones (7b, 7d) instead.
