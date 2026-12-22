@@ -6,6 +6,7 @@ Module._load = function (req, parent, isMain) {
   const m = orig.apply(this, arguments);
   if (/wreck_debris(\.js)?$/.test(req) && m && m.release && !m.__probed) {
     m.__probed = true; const rel = m.release;
+    if (process.env.WDNOSOLID === "1") { const st = m.step; m.step = function (W, dt, env) { return st.call(this, W, dt, Object.assign({}, env, { solid: null })); }; }
     m.release = function (W, c, pose) {
       if (!seen.has(W)) seen.set(W, ++nW);
       if (LOG) fs.appendFileSync(LOG, JSON.stringify({ pid: process.pid, w: seen.get(W), t: W.t, tBits: Buffer.from(new Float64Array([W.t]).buffer).toString('hex'), acc: W.acc, ms: Math.round(W.t * 1000), id: c.id, kind: c.kind, x0: pose.x[0], x2: pose.x[2], seed: hash(c.id, W.t, pose.x[0], pose.x[2]) }) + '\n');
