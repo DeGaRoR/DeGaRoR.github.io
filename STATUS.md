@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T17:24:34Z
+2026-12-22T17:25:57Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 17:13Z: [run_gates] 22/23 jobs done · running DERIVED/17 893 s
@@ -87,3 +87,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - agleg-1 agleg-1 on 165b22a63 (claude/a0-angled-leg): PASS 2 / FAIL 3 / NO VERDICT 0 of 5; red: ARCHETYPES,DERIVED,JOINPARITY -> claude/ci-results-agleg-1
 - agleg-1 DONE (17:17Z, claude/ci-results-agleg-1): 165b22a63 PASS 2 (ANGLEDLEG, CARDS) / FAIL 3 (ARCHETYPES, DERIVED, JOINPARITY); master red on the same three; only on the branch: JOINPARITY 'no tool flies a validated build raw: _angledleg_check.js'. Master DERIVED shard 8/18 NO VERDICT (ETIMEDOUT 1800 s), noted in its summary
 - deform-w4-wallfold DONE on helper 8 (its step 2 ran to the end before the stop reached it; complete): DMGWALL full FAIL/FAIL (card 1 row: metal nosein 14.528 % past 1 mm; master 2 rows); selftest PASS/PASS (the card's first selftest crashed on a shallow clone, rerun after deepening); DMGSETTLE FAIL/FAIL (same 3 rows); DMGLOOK FAIL/FAIL (plan-time rows only); DMGSKIN, DMGFABRIC, DMGWRECK, DMGHEAL, DMGINTEGRITY, DMGSKINGPU PASS/PASS; R.folded 155 wall triangles on metal nosein, 0 elsewhere. wallfold2 next on helper 8 (reminded)
+- deform-w4-nose DONE on helper 9 (claude/ci-results-deform-w4-nose): card 38fdd3d5a DMGGEAR FAIL, DMGSCAR FAIL (2 of 111) | master DMGGEAR FAIL, DMGSCAR FAIL (2 of 111); table.txt has every row. deform-w4-hop (* Deform follow-up: DMGSCAR's metal Cessna hop timeline, card 38fdd3d5a vs master) -> helper 9 as its job 3, after clusters
