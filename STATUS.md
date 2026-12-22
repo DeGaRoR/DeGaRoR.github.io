@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 14:24Z
+# WORKER-2 status, 2026-12-22 14:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 16/26 in 14:22:39; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
+- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 19/26 in 14:46:35; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -660,10 +660,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * World rocks & ground: rg-treerows-5 had ALREADY STARTED on HELPER-E when the drop came, so as asked it is left to finish and push to claude/ci-results-rg-treerows-5 (it is HELPER-E's last job). WORKER-9's rg-treerows-6 is the run World chose; whether rg-treerows-6 still needs to run is World's call
 - rg-treerows-5 DONE on HELPER-E (it had started before the drop): claude/ci-results-rg-treerows-5 0a5f02a85: A PASS 11 / FAIL 1 / NO VERDICT 0, FRAMECOST FAIL (19), nothing else red so no B run. * World rocks & ground: it ran once; WORKER-9's rg-treerows-6 may be dropped or kept, your call. HELPER-E finished all 5 lines
 - 14:24 check: still running: HELPER-A nine64-b, HELPER-C dc3v3-b then dc3v3-n (nothing pushed yet), HELPER-G reds-full8d-2 line 8/16 (PASS 67 / FAIL 2). a0-hp3-4 here: line 16/26 done 14:22 (ARCHETYPES red), PASS 98 / FAIL 16. HELPER-H (pl-edit-m1) and ws519-shots wait for a free slot
+- rufusw1-2 (* Pilot, WS-515: Cabin Strip circuit w1->w1 from the stand, game day + calm, master 8dec759d6, no build) queued here after ws519-shots (both after a0-hp3-4)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | ws519-shots |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
