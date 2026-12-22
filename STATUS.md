@@ -1,20 +1,24 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T03:11:39Z (UTC)
+- updated: 2026-12-22T03:26:47Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, idle, waiting for job messages
+- state: ALIVE, BUSY (3 helper sessions running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-(none)
+- deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
+- heads-1 (from * Livery): handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
+- garageids-2 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
+- baron-1 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: baron-1" (03:26Z). out: claude/ci-results-baron-1
+(All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
 (empty)
 
 ## Finished
-- ws450-3 (from * Planes, ca9fd071e claude/planes-firstcub, built 3f56a5dd0f1f): 8 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (_beta_check.js). 02:52Z-02:59Z. out: claude/ci-results-ws450-3
-- reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master 28eb5364 = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER on both. Red only on A: AUDIO NUMBERS (speed of sound / tip Mach "want NaN"). 03:00Z-03:13Z. out: claude/ci-results-reds-hp4g-1
+- ws450-3 (from * Planes, ca9fd071e): 8 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (_beta_check.js). out: claude/ci-results-ws450-3
+- reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
 
 ## Declined / skipped by rule
-- ws450-3 step 4 `node tools/_beta_check.js`: SKIPPED-BROWSER (it boots Chromium through plane_shot.js; this worker is NODE ONLY).
-- reds-hp4g-1 GARAGETAPS: SKIPPED-BROWSER (Chromium garage boots through plane_shot.js).
+- ws450-3 step 4 `_beta_check.js`, reds-hp4g-1 GARAGETAPS: SKIPPED-BROWSER (Chromium through plane_shot.js; NODE ONLY).
+- deform-cert-b DMGCERTCOST (playwright Chromium), PILOTPAGE (headed Chrome on GPU via tour_real.js), CARDS (headless Chromium): SKIPPED-BROWSER, dropped from their --only lines. Asked "browser gates run": DECLINED, this worker is NODE ONLY.
