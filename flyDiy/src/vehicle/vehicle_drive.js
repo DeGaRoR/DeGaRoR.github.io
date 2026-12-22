@@ -388,7 +388,7 @@ function vehSiteToWorld(site, X, Z, h) {
 //  - THE JUNCTION AHEAD (within 40 m): a vehicle that will reach it within 3.5 s from another way (not one driving the van's
 //    way) - the van stops at its stop line (its nose 5 m short); past the stop line it is committed and goes on
 // returns { v, why: 'follow' | 'stop' | 'meet' | 'yield' | null, gap, bias }
-const VT_S0 = 6, VT_TH = 2, VT_STOP = 3, VT_LOOK = 40, VT_YIELD_T = 3.5, VT_STOPLINE = 5;
+const VT_S0 = 6, VT_TH = 2, VT_STOP = 3, VT_LOOK = 40, VT_YIELD_T = 3, VT_STOPLINE = 5, VT_AYIELD = 3;
 function vehTrafficCap(def, path, loc, uT, others, o) {
   o = o || {};
   const P = path.pts, aDec = o.aDec ?? 1.6, half = def.foot.half, front = def.foot.front;
@@ -397,7 +397,8 @@ function vehTrafficCap(def, path, loc, uT, others, o) {
   const look = Math.max(VT_LOOK, uT * uT / (2 * aDec) + 30), me = P[loc.i];
   // the samples ahead (every second one: the path is sampled at 1 m), the corridor's line
   const ahead = []; for (let j = loc.i; j < P.length && P[j].s - loc.s < look; j += 2) ahead.push(P[j]);
-  let lead = null, meet = false;
+  let lead = null, meet = false, meetLat = 0;
+  const bias = o.bias || 0;
   for (const O of others) {
     if (Math.abs(O.x - me.x) > look + 10 || Math.abs(O.z - me.z) > look + 10) continue;
     let bj = null, bd = Infinity;
@@ -408,9 +409,13 @@ function vehTrafficCap(def, path, loc, uT, others, o) {
     const along = (O.x - bj.x) * tx + (O.z - bj.z) * tz, sO = bj.s + along;
     const c = (O.hx || 0) * tx + (O.hz || 0) * tz, clear = half + (O.W || 1.8) / 2;
     if (sO - loc.s <= 0) continue;                                // beside or behind the van's reference point
-    if (c < -0.5 && sO - loc.s < 60) meet = true;
-    if (Math.abs(lat) > clear + 0.4) continue;
-    if (c < -0.5 && lat < -0.75 * clear) continue;                // coming the other way in its own lane
+    if (c < -0.5 && sO - loc.s < 60) { meet = true; meetLat = Math.min(meetLat, lat); }
+    // (single-track: the van squeezed right by `bias` - a car coming the other way is in the way only if the bodies still overlap)
+    if (o.single && c < -0.5) { if (Math.abs(lat - bias) > clear) continue; }
+    else {
+      if (Math.abs(lat) > clear + 0.4) continue;
+      if (c < -0.5 && lat < -0.75 * clear) continue;              // coming the other way in its own lane
+    }
     const gap = sO - loc.s - front - (O.L || 4.5) / 2;
     if (!lead || gap < lead.gap) lead = { gap, v: c > 0.5 ? Math.max(0, (O.v || 0) * c) : 0 };
   }
@@ -419,18 +424,22 @@ function vehTrafficCap(def, path, loc, uT, others, o) {
     out.gap = lead.gap;
     cap(Math.min(lead.v + (lead.gap - (VT_S0 + VT_TH * lead.v)) / VT_TH, Math.sqrt(lead.v * lead.v + 2 * aDec * Math.max(0, lead.gap - VT_STOP))), lead.v > 0.3 ? 'follow' : 'stop');
   }
-  if (o.single && meet) { cap(4, 'meet'); out.bias = 0.9; }
-  // the junction ahead
+  // the squeeze: far enough right that the two bodies clear by 0.25 m (onto the verge: a 3.6 m lane holds no two vehicles), 1.4 m at most
+  if (o.single && meet) { cap(4, 'meet'); out.bias = Math.max(0.5, Math.min(1.4, half + 0.9 + 0.25 + meetLat)); }
+  // the junction ahead: seen as far off as the van needs to stop for it (3 m/s/s); a vehicle from another way that reaches it
+  // before the van is through (its time there < the van's + 3 s) - the van stops at its line. Traffic along the van's own road
+  // (either way) is no conflict; a van that can no longer stop short of the line is committed and goes on
+  const lookJ = Math.max(VT_LOOK, uT * uT / (2 * VT_AYIELD) + 25);
   if (o.jn && !o.yieldOff) for (const J of o.jn) {
-    const dJ = J.s - loc.s; if (dJ < -2) continue; if (dJ > VT_LOOK) break;
-    const stopAt = dJ - front - VT_STOPLINE; if (stopAt < 0) break;   // committed: past the stop line
-    const tx = Math.cos(me.hdg), tz = Math.sin(me.hdg);
+    const dJ = J.s - loc.s; if (dJ < -2) continue; if (dJ > lookJ) break;
+    const stopAt = dJ - front - VT_STOPLINE; if (stopAt < 0 || uT * uT > 2 * VT_AYIELD * stopAt + 1) break;   // committed
+    const tV = dJ / Math.max(uT, 3), jh = P[Math.min(P.length - 1, loc.i + Math.max(0, Math.round(dJ - 8)))].hdg, tx = Math.cos(jh), tz = Math.sin(jh);
     for (const O of others) {
-      const dx = J.x - O.x, dz = J.z - O.z, dO = Math.hypot(dx, dz); if (dO > 45 || dO < 1) continue;
-      if ((O.hx || 0) * tx + (O.hz || 0) * tz > 0.7) continue;     // driving the van's way: no conflict
+      const dx = J.x - O.x, dz = J.z - O.z, dO = Math.hypot(dx, dz); if (dO > 200 || dO < 1) continue;
+      if (Math.abs((O.hx || 0) * tx + (O.hz || 0) * tz) > 0.7) continue;   // along the van's road, either way: no conflict
       const vc = (O.v || 0) * ((O.hx || 0) * dx + (O.hz || 0) * dz) / dO; if (vc < 1) continue;   // not coming to it
-      if ((dO - 4) / vc > VT_YIELD_T) continue;
-      cap(Math.sqrt(2 * aDec * Math.max(0, stopAt)), 'yield'); break;
+      if ((dO - 4) / vc > tV + VT_YIELD_T) continue;
+      cap(Math.sqrt(2 * VT_AYIELD * Math.max(0, stopAt)), 'yield'); break;
     }
     break;   // the nearest junction only
   }
@@ -941,7 +950,7 @@ function makeDriver(car, G, tune) {
       if (!path.jn) path.jn = pathJunctions(path);
       const wHere = laneOf ? roadWAt(p.x, p.z) : null, single = wHere != null && !(laneOf(wHere) > 0);
       if (D.yieldT > 10) { D.yieldOffT = car.st.t; D.yieldT = 0; }   // (a junction that never clears: go after 10 s, the way a driver does)
-      TC = vehTrafficCap(def, path, loc, Math.max(0, uT), trafficOf(p.x, p.z, 120), { aDec: T.aDec, single, jn: path.jn, yieldOff: car.st.t - (D.yieldOffT ?? -1e9) < 5 });
+      TC = vehTrafficCap(def, path, loc, Math.max(0, uT), trafficOf(p.x, p.z, 120), { aDec: T.aDec, single, bias: D.bias || 0, jn: path.jn, yieldOff: car.st.t - (D.yieldOffT ?? -1e9) < 5 });
       D.yieldT = TC.why === 'yield' && Math.abs(u) < 0.3 ? (D.yieldT || 0) + dt : 0;
       D.bias = (D.bias || 0) + ((TC.bias || 0) - (D.bias || 0)) * Math.min(1, dt * 0.8);
       D.traffic = TC.why; D.stats.gapMin = Math.min(D.stats.gapMin ?? Infinity, TC.gap);
