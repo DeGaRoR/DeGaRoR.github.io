@@ -11,3 +11,12 @@ note: a second memory kill at 00:04:28 UTC during side A's line
 memory kills during A: 2
 A INSTANT once more alone (a killed child or no GATE line): memory kills during it 0; GATE INSTANT: FAIL (4 row(s) differ)
 A ROUNDTRIP once more alone (a killed child or no GATE line): memory kills during it 0; GATE ROUNDTRIP: FAIL (5)
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (/workspace/wtfix)
+B version.json: "build":"4d970a251712"
+note: a memory kill at 00:42:43 UTC during side B's line
+note: a second memory kill at 00:46:03 UTC during side B's line
+memory kills during B: 2
+B INSTANT once more alone (a killed child or no GATE line): memory kills during it 0; GATE INSTANT: FAIL (4 row(s) differ)
+B ROUNDTRIP once more alone (a killed child or no GATE line): memory kills during it 0; GATE ROUNDTRIP: FAIL (5)
+end: 2026-12-22T01:25:39Z
