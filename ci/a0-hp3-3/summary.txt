@@ -10,6 +10,8 @@ LINE 03/26 start 10:23:29, from flyDiy/: node -e "const f=require('fs');const a=
 LINE 03 exit 0, 0 s | 
 LINE 04/26 start 10:23:32, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH
 LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
+LINE 05/26 start 10:23:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST
+LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -33,20 +35,20 @@ LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
         FAIL 2 until.s: the step's own seconds (a wait needs no sim)
         FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
         FAIL 6 cold AND warm: a second launch with the cache kept
-  MISSIONLIVE      NOT RUN YET (line 05)
-  PANEL            NOT RUN YET (line 05)
-  GENPAIRS         NOT RUN YET (line 05)
-  WIRES            NOT RUN YET (line 05)
-  PROPFIT          NOT RUN YET (line 05)
-  WORKBENCH        NOT RUN YET (line 05)
-  TECH             NOT RUN YET (line 05)
-  ANIMALS          NOT RUN YET (line 05)
-  FLAPS            NOT RUN YET (line 05)
-  PLOTQUERY        NOT RUN YET (line 05)
-  FLOATLETTERS     NOT RUN YET (line 05)
-  GEO              NOT RUN YET (line 05)
-  BUILD            NOT RUN YET (line 05)
-  DEPOSITCOST      NOT RUN YET (line 05)
+  MISSIONLIVE      PASS       line 05: GATE MISSIONLIVE: PASS
+  PANEL            PASS       line 05: GATE PANEL: PASS
+  GENPAIRS         PASS       line 05: GATE GENPAIRS: PASS
+  WIRES            PASS       line 05: GATE WIRES: PASS
+  PROPFIT          PASS       line 05: GATE PROPFIT: PASS
+  WORKBENCH        PASS       line 05: GATE WORKBENCH: PASS
+  TECH             PASS       line 05: GATE TECH: PASS
+  ANIMALS          PASS       line 05: GATE ANIMALS: PASS
+  FLAPS            PASS       line 05: GATE FLAPS: PASS
+  PLOTQUERY        PASS       line 05: GATE PLOTQUERY: PASS
+  FLOATLETTERS     PASS       line 05: GATE FLOATLETTERS: PASS
+  GEO              PASS       line 05: GATE GEO: PASS
+  BUILD            PASS       line 05: GATE BUILD: PASS
+  DEPOSITCOST      PASS       line 05: GATE DEPOSITCOST: PASS
   FARSLOTS         NOT RUN YET (line 06)
   LIVERYSTICKERS   NOT RUN YET (line 06)
   DEFAULT          NOT RUN YET (line 06)
@@ -143,4 +145,4 @@ LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 14 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 28 / FAIL 0 / NO VERDICT 0
