@@ -1,1 +1,28 @@
-DONE 2026-12-22T19:15:31Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE. reds-ws189-k175c15 (* A0 REDS) ref 090c14161: ci/reds-ws189/ksweep.sh as given, WV=8, WS189C=1.5, KS="1.75" x DS="1.0 1.25 1.5 1.75 2.0" (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-k175c15/{sweep.txt, V*_K*_C*_D*.log, trace.txt, build.log}.
+
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
+V8_K1.75_C1.5_D1.0 | FAIL | FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.28 m, < 0.25; master 0.79 beam on)  | 1.46 m/s into / off
+V8_K1.75_C1.5_D1.25 | PASS |  | 1.46 m/s into / off
+V8_K1.75_C1.5_D1.5 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.09 m about its top, < 0)  | 1.46 m/s into / off
+V8_K1.75_C1.5_D1.75 | PASS |  | 1.46 m/s into / off
+V8_K1.75_C1.5_D2.0 | PASS |  | 1.46 m/s into / off
+
+V8 K1.75 C1.5: PASS at D1.25, 1.75, 2.0; FAIL at D1.0 (the beam lower-wing row, 0.28 m, < 0.25) and at D1.5 (the beam climb row, 0.09 m). The wall row 1.46 m/s on all five.
+
+== sweep.txt, whole ==
+build exit 0
+1
+V8 K1.75 C1.5 D1.0 exit 1 |   FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto | wall: 1.46 m/s into / off
+V8 K1.75 C1.5 D1.25 exit 0 |  wall: 1.46 m/s into / off
+V8 K1.75 C1.5 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.46 m/s into / off
+V8 K1.75 C1.5 D1.75 exit 0 |  wall: 1.46 m/s into / off
+V8 K1.75 C1.5 D2.0 exit 0 |  wall: 1.46 m/s into / off
+END 0
+
+== trace.txt, whole ==
+V8 K1.75 C1.5 D1.0 pid 21614 {"n":0,"fyMax":0,"at":null}
+V8 K1.75 C1.5 D1.0 pid 21444 {"n":2425,"fyMax":345.64782009254174,"at":[107,"WB",0.5,0.0162,-0.503],"d":{"wall":{"max":0.0654,"node":[49,"WF"],"n":416},"float":{"max":0.0872,"node":[151,"HLK"],"n":27904}}}
+V8 K1.75 C1.5 D1.25 pid 21727 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0654,"node":[49,"WF"],"n":416},"float":{"max":0.1013,"node":[151,"HLK"],"n":20728}}}
+V8 K1.75 C1.5 D1.5 pid 21827 {"n":2270,"fyMax":126.20137464154139,"at":[166,"TFK",0.5,0.0052,-0.13],"d":{"wall":{"max":0.0654,"node":[49,"WF"],"n":416},"float":{"max":0.1157,"node":[151,"HLK"],"n":22287}}}
+V8 K1.75 C1.5 D1.75 pid 21938 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0654,"node":[49,"WF"],"n":416},"float":{"max":0.1301,"node":[151,"HLK"],"n":25385}}}
+V8 K1.75 C1.5 D2.0 pid 22089 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0654,"node":[49,"WF"],"n":416},"float":{"max":0.1447,"node":[151,"HLK"],"n":24996}}}
