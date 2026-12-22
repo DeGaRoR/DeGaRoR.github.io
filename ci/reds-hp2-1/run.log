@@ -17,3 +17,19 @@ build exit 1
 [run_gates] 0/27 jobs done · running DMGTYRE 180 s
 [run_gates] 0/27 jobs done · running DMGTYRE 210 s
 [run_gates] 0/27 jobs done · running DMGTYRE 240 s
+[run_gates] 0/27 jobs done · running DMGTYRE 270 s
+[run_gates] 1/27 jobs done · running FLIGHTQ 29 s, SKIS 29 s
+[run_gates] 1/27 jobs done · running FLIGHTQ 59 s, SKIS 59 s
+[run_gates] 1/27 jobs done · running FLIGHTQ 89 s, SKIS 89 s
+[run_gates] 1/27 jobs done · running FLIGHTQ 119 s, SKIS 119 s
+[run_gates] 2/27 jobs done · running SKIS 149 s, SOFTGROUND 21 s
+[run_gates] 2/27 jobs done · running SKIS 179 s, SOFTGROUND 51 s
+[run_gates] 2/27 jobs done · running SKIS 209 s, SOFTGROUND 81 s
+[run_gates] 2/27 jobs done · running SKIS 239 s, SOFTGROUND 111 s
+[run_gates] 2/27 jobs done · running SKIS 269 s, SOFTGROUND 141 s
+[run_gates] 4/27 jobs done · running AUDIO 27 s, DERIVED/0 6 s
+[run_gates] 4/27 jobs done · running AUDIO 58 s, DERIVED/0 36 s
+[run_gates] 4/27 jobs done · running AUDIO 88 s, DERIVED/0 66 s
+[run_gates] 4/27 jobs done · running AUDIO 118 s, DERIVED/0 96 s
+[run_gates] 4/27 jobs done · running AUDIO 148 s, DERIVED/0 127 s
+[run_gates] 4/27 jobs done · running AUDIO 178 s, DERIVED/0 157 s
