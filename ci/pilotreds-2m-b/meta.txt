@@ -1,0 +1,13 @@
+job: pilotreds-2m-b
+ref: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD check: git rev-parse HEAD = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (match)
+build: none (master as committed)
+nproc: 4
+start (UTC): Tue Dec 22 12:42:20 UTC 2026 (run_gates process start)
+end (UTC): Tue Dec 22 15:51:05 UTC 2026
+commands:
+  git fetch -q origin master:refs/remotes/origin/master
+  git fetch -q origin 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+  git worktree add --detach <wt> 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+  cd <wt>/flyDiy && nohup node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOW,TAXICLEAR,TAKEOFF,DESTTO,APSMOOTH,ROUTE,UNIFY,LINEUP,RADIALDIV,MISSIONFEAS,PILOTMATRIX,TAILWHEEL,FLIGHTQ,ALTIPORT,TOUR,ONEWAYLAND,DMGTYRE > run.log 2>&1 &
+run_gates wall: 11323.1 s (jobs 2); BATTERY: FAIL
