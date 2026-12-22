@@ -1,0 +1,130 @@
+  ok   the original tool is available to compare against  /tmp/claude-0/s/239768333745/scratchpad/wtg/flyDiy/tools/_cowl_orig.html
+  ok   no sample came back undefined on either side
+  ok   the ported surface is the original surface  504 points, max deviation 0.00e+0
+  ok   the preset table came across whole  11 presets
+  ok   every parameter of the original survived the port  104 original, 229 now
+  ok   the cowl has length  zEnd 0.490
+  ok   every sampled point is finite
+  ok   every section closes on itself  worst gap 2.88e-7
+  ok   the apertures resolve  3 apertures
+
+THE COWL, FITTED TO REAL ENGINES (metres)
+engine                 eng w   eng h  eng len   cowl w   cowl h  cowl len
+-------------------------------------------------------------------------
+Continental A-65       0.750   0.242    0.471    0.810    0.344     0.526
+  ok     Continental A-65: the engine fits INSIDE the drawn section  cowl 0.810 x 0.344 vs engine 0.750 x 0.242
+  ok     Continental A-65: and the cowl is not absurdly oversized  0.810 vs 0.750
+  ok     Continental A-65: the cowl clears the engine in length  0.526 >= 0.471
+  ok     Continental A-65: fitting twice changes nothing
+Lycoming IO-360        0.959   0.305    0.553    1.019    0.420     0.608
+  ok     Lycoming IO-360: the engine fits INSIDE the drawn section  cowl 1.019 x 0.420 vs engine 0.959 x 0.305
+  ok     Lycoming IO-360: and the cowl is not absurdly oversized  1.019 vs 0.959
+  ok     Lycoming IO-360: the cowl clears the engine in length  0.608 >= 0.553
+  ok     Lycoming IO-360: fitting twice changes nothing
+Inline six             0.195   0.534    0.995    0.255    0.880     1.050
+  ok     Inline six: the engine fits INSIDE the drawn section  cowl 0.255 x 0.880 vs engine 0.195 x 0.534
+  ok     Inline six: and the cowl is not absurdly oversized  0.255 vs 0.195
+  ok     Inline six: the cowl clears the engine in length  1.050 >= 0.995
+  ok     Inline six: fitting twice changes nothing
+Radial nine            1.111   1.094    0.397    1.171    1.201     0.452
+  ok     Radial nine: the engine fits INSIDE the drawn section  cowl 1.171 x 1.201 vs engine 1.111 x 1.094
+  ok     Radial nine: and the cowl is not absurdly oversized  1.171 vs 1.111
+  ok     Radial nine: the cowl clears the engine in length  0.452 >= 0.397
+  ok     Radial nine: fitting twice changes nothing
+V8 90 inverted         0.831   0.547    0.839    0.891    0.873     0.894
+  ok     V8 90 inverted: the engine fits INSIDE the drawn section  cowl 0.891 x 0.873 vs engine 0.831 x 0.547
+  ok     V8 90 inverted: and the cowl is not absurdly oversized  0.891 vs 0.831
+  ok     V8 90 inverted: the cowl clears the engine in length  0.894 >= 0.839
+  ok     V8 90 inverted: fitting twice changes nothing
+
+  ok   a flat four gives a WIDE shallow cowl  0.810 x 0.344
+  ok   an inline gives a NARROW deep cowl  0.255 x 0.880
+  ok   a radial gives a ROUND cowl  1.171 x 1.201
+  ok   a radial cowl is shorter than an inline six's  0.452 vs 1.050
+  ok   a loose cowl on a small engine is left alone
+  ok     ...and reports that it already fits
+  ok   the oil door is built at all  120 tris, 73 pts
+  ok   no zero-area face on the door  0 degenerate of 120
+  ok   the roundness row is not inert  box fill 0.944 > 0.868 > 0.656
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and none of them is degenerate
+  ok   outline at roundness 0 is a diamond  0.500 vs 0.500
+  ok   outline at roundness 0.5 is a true ellipse  0.785 vs 0.785
+  ok   outline at roundness 1 is a rectangle to within 2%  0.986 vs 1.000
+  ok   the firewall lip is built at all  1560 tris in 2 mesh(es)
+  ok   the band is painted skin and dark interior, not one material  skin + inner
+  ok   nothing is aft of the firewall plane  z min 0.00e+0
+  ok   ...and the fold reaches it exactly  z min 0.00e+0
+  ok   the lip spans the lap, the fold and the return  z max 0.0290 vs 0.0290
+  ok   ...and you can see a couple of centimetres in past the fold  29 mm
+  ok   the lip starts where the skin now stops  first ring at z 0.0130, offset 0.00000
+  ok   ...with no offset anywhere round it
+  ok   the return is a fold thickness inboard of the lap  0.0080 m of wall
+  ok   ...and it faces INBOARD (the DoubleSide trap)
+  ok   the lap faces OUTBOARD and forward
+  ok   every profile normal is a unit vector
+  ok   no triangle with area is wound against its own shading normals  0 of 1560
+  ok     ...and the slivers are a handful, not a pattern  0 of 1560
+  ok     ...fwLipR moves the lip
+  ok     ...fwLipRise moves the lip
+  ok     ...fwLipIn moves the lip
+  ok   with no lap nothing stands proud of the barrel  max offset 0.0e+0
+  ok   ...and the fold starts on the skin, one radius forward  4.0 mm of barrel given to the fold
+  ok   a lip too big for a short cowl is scaled, not clamped flat  fold 2.8 mm, lap 3.2 mm in 13 mm of barrel
+  ok     ...and it still reaches the firewall plane exactly
+  ok   off means no lip, and the skin starts at the firewall again
+  ok   every skin mesh of every preset is wound outward — the BackSide interior twin has no holes  57 skin meshes over 11 presets
+  ok   the cowl layer publishes its engine rule
+  ok   the cowl layer publishes the nose face
+  ok   a nose face is found on the fixture
+  ok     ...at the cap plane, not the dome  z 1.0000
+  ok     ...sized by the cap
+  ok   THE SEAT IS THE DOME, LESS THE TUCK  4.50 mm forward
+  ok     ...and it clears the fold it exists for  4.5 mm vs a 4.0 mm fold
+  ok   a flat nose gets no seat
+  ok   a boxer keeps the bench default (the user's own ruling, restated 2026-09-04)
+  ok   ...and so do inline and electric
+  ok   a radial gets a cowl
+  ok   it is SEALED, not fitted — a fitted cowl takes the fuselage section and would square the round cowl being asked for
+  ok   its section is round at both ends
+  ok   one annular inlet on the axis, not the boxer's pair
+  ok   a rolled lip, and no chin scoop
+  ok   it does not touch the firewall size — that is fitNose's
+  ok   it leaves the CUT-OUT alone: an engine implies a size, not a style
+  ok   THE BARREL CLEARS THE ENGINE  1.029 m across vs 1.017 needed
+  ok   ...with a real clearance over the heads, not a hug  0.509 vs 0.480
+  ok   no note when it fits
+  ok   a turboprop gets a cowl
+  ok   turboprop: sealed and round, like the radial
+  ok   turboprop: a CLOSED nose — one small annulus, well under a radial's ring  0.219 of the barrel vs the radial's 0.579
+  ok   turboprop: the chin scoop is ON and AT THE FIREWALL (a PT6 breathes at the back)
+  ok   turboprop: no lobes, and the cut-out left alone
+  ok   turboprop: THE BARREL CLEARS THE PLENUM AND THE GEARBOX  0.521 m across vs 0.509 needed
+  ok   turboprop: the nacelle runs the engine's own length  1.604 m for a 1.458 m engine
+  ok   turboprop: no note when it fits
+  ok   a bigger radial takes a wider barrel off the same firewall  taper 0.83 -> 1.15
+  ok   ...and a longer one  0.401 -> 0.522
+  ok   the approved radial preset is still in the table
+  ok   proportion holds: inlet / barrel  0.579 vs the preset's 0.577
+  ok   proportion holds: lid radius / barrel  0.229 vs the preset's 0.231
+  ok   proportion holds: lid length / cowl length  0.299 vs the preset's 0.306
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+  ok   cut-outs absent (holeN 0 or no hole keys at all): every cowl draws the same triangles, no cutouts key (18 cowls)
+  ok   a cut-out from the side (a mirrored pair): the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.01919 m2, A 0.00962 x 2, outline 0.00925
+  FAIL ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0.39857,0.03227,0.20102],"normal":[0.9669,-0.1107,0.23],"sectF":1.164}
+  ok   a cut-out from the top: the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.00930 m2, A 0.00931 x 1, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0,0.29192,0.19935],"normal":[0,0.9999,0.0146],"sectF":1.001}
+  ok   a cut-out from below: the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.00993 m2, A 0.01002 x 1, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0,-0.22316,0.19997],"normal":[0,-0.94,0.3412],"sectF":1}
+  ok   two cut-outs at a pitch: two entries, items 0 and 1, the second a pitch forward  [[0,0.00642,0.12011],[1,0.00714,0.27072]]
+  ok   a cut-out drawn off the cowl is no opening (no entry, no cutouts key)
+  ok   the split line and camlocs in a cut-out are dropped (none without one)  1172,1172 / 1172,1088
+  ok   heads: no cut-out = the object it always was ({ out, all } only)  {"out":0,"all":0.088}
+  ok   heads: the front pair in a cut-out is in the wind (headsCut > 0, out grows by no more than it, cylinders 0-1 name hole 0, 2-3 none)  {"out":0.044,"cut":0.044,"cyl":[[0.022,0],[0.022,0],[0,null],[0,null]]}
+  ok   the garage: the Cut-outs rows, every key ABSENT at the generator's default (old cards keep their bytes), listed in the cowl part  11 rows
+
+  1 check(s) failed
+GATE COWL: FAIL

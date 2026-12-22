@@ -1,0 +1,23 @@
+ws522-ab on f5f5f048b: PASS 9 / FAIL 1 / NO VERDICT 0 of 10 gates; _cowl_check.js exit 1 (its GATE line: GATE COWL: FAIL)
+
+Verdicts (each gate's own GATE line in run.log):
+GATE BUILD: PASS
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+GATE FIT: PASS
+GATE FRAMES: PASS
+GATE BUGBATCH: PASS
+GATE COWL: FAIL
+GATE SAVE: PASS
+GATE COOL: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+
+FAIL rows, word for word:
+COWL (run.log; the row follows "a cut-out from the side (a mirrored pair)", which is ok):
+  FAIL ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0.39857,0.03227,0.20102],"normal":[0.9669,-0.1107,0.23],"sectF":1.164}
+  1 check(s) failed
+
+cowl.txt (_cowl_check.js run alone):
+  FAIL ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0.39857,0.03227,0.20102],"normal":[0.9669,-0.1107,0.23],"sectF":1.164}
+  1 check(s) failed

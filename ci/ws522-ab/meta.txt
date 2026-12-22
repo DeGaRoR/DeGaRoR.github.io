@@ -1,0 +1,15 @@
+job: ws522-ab (* Garage, run by WORKER-4 helper 12)
+ref: claude/garage-ws522 f5f5f048b6e41c27aef2d2eca27ba6f75645e8ac
+git rev-parse HEAD (fresh detached worktree): f5f5f048b6e41c27aef2d2eca27ba6f75645e8ac
+build: cd flyDiy && node tools/build.js -> exit 0 (build 7af3f06e53cd); nothing committed in the checkout
+command (from the checkout root), run DETACHED via setsid nohup <script> < /dev/null:
+  mkdir -p ci/ws522-ab && cd flyDiy && node tools/_cowl_check.js > ../ci/ws522-ab/cowl.txt 2>&1; GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=COWL,COOL,PARTS,BUGBATCH,EDBUGS,DESIGN,BUILD,SAVE,FRAMES,FIT > run.log 2>&1
+  (cowl.txt was copied out of the checkout's scratch ci/ws522-ab/)
+_cowl_check.js exit code: 1
+run_gates exit code: 1 (last line: "BATTERY: FAIL — never deliver red.")
+UTC start (build): 2026-12-22T19:54:35Z
+UTC start (cowl check): 2026-12-22T19:54:42Z
+UTC start (gates): 2026-12-22T19:54:43Z
+UTC end: 2026-12-22T19:56:39Z
+nproc: 4
+node -v: v22.24.0
