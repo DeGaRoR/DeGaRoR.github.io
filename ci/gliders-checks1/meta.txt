@@ -1,0 +1,10 @@
+HEAD 77bb2ee55980375494a626abd359dcc6447eb88b
+start 2026-12-22T22:05:32Z
+committed core: {"ok":true,"judged":true,"header":"95a7e78978130e6d","now":"95a7e78978130e6d"}
+no build (as sent)
+end 2026-12-22T22:10:03Z
+HEAD check: match
+ref 77bb2ee55 (origin/claude/gliders-probe); no build; committed core fresh (header = sources 95a7e78978130e6d)
+cmd (from flyDiy/, nice 5), exactly as sent: mkdir -p ci/gliders-checks1 && for p in archae ls4; do timeout 600 node tools/glider_geardip.js $p > ci/gliders-checks1/geardip_$p.log 2>&1; echo "geardip $p rc=$?"; done; timeout 1500 node tools/pilot_trace.js builds/archaeopteryx_2026-11-10.json --world jolene --from HOME --to HOME > ci/gliders-checks1/archae_self_HOME.log 2>&1; echo "self HOME rc=$?"; tail -14 ci/gliders-checks1/archae_self_HOME.log | cut -c1-400
+summary.txt = that command's stdout, unedited
+nproc 4; node v22.23.5

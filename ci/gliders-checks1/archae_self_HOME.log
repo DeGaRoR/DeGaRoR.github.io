@@ -1,0 +1,7 @@
+Archaeopteryx (file tail) HOME calm · normal
+  ROLL@0 ABORT@14.7 STOPPED@17.1
+  departure: normal · Vx 13.9 m/s · run needed 99 m of 2325
+  control reversals /min (da dr de): takeoff 24 16 0 · landing 0 0 0
+  ! 14.7s rejected-takeoff: not accelerating (0.08 m/s^2 at V=8.3) — thrust is going nowhere
+  rejected-takeoff at 17.1 s (162 s wall)
+{"key":"builds/archaeopteryx_2026-11-10.json","name":"Archaeopteryx","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":17.1,"phases":["ROLL@0","ABORT@14.7","STOPPED@17.1"],"goArounds":0,"verdicts":["14.7s rejected-takeoff: not accelerating (0.08 m/s^2 at V=8.3) — thrust is going nowhere"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":17,"da":24,"dr":16,"de":0},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":11.6,"VsLanding":11.6,"VAppr":14.9,"appr":null,"dep":{"technique":"normal","Vx":13.9,"runNeed":99,"len":2325,"surface":5},"circuit":null,"mass":166,"sheet":{"Vs":11.45,"Vs0":11.45,"Vref":14.89,"Vrot":11.5,"Vx":13.92,"Vy":16,"Vbg":15.13,"Vms":11.5,"Vcruise":25,"climbMax":2.18,"sinkMin":0.77,"LDbest":17.28,"TORun":99,"LDGrun":72.9,"mass":166.14},"tecs":true,"path":true,"wall":162}
