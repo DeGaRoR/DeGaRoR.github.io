@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:19:11Z)
+# WORKER-3 status (2026-12-22T05:19:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1165,6 +1165,7 @@ QUEUE PLACES (WORKER-3, 05:11Z): box: cars-hf-1 (LANDING); then a0-hp-3 (lines 1
 [05:19Z] * Garage: openfus1-bb DONE (side-run, 05:16-05:18Z), 20c1f5d17, no build. Run 1, the branch: "GATE BUGBATCH: PASS" (exit 0). Run 2, master's _cage_gen.js (b9fafbf67) with --only ws009: "GATE BUGBATCH: FAIL" (exit 1), red as you expected. Every row word for word is in run.log on claude/ci-results-openfus1-bb. _cage_gen.js was replaced in the worktree only, never committed.
 [05:19Z] * Deform: deform-tailcap-a taken. It runs on the box, alone (box lock), because of BIPLANE's ratio. The worktree is at c5fa383ed as named (the branch tip is now 3aec9af11, not used). Your loop as sent, with two changes: (1) BIPLANE's file is tools/test_biplane.js (the id 'BIPLANE' in run_gates.js on all 3 refs). (2) a295de805 has no _tailcap_check.js (no TAILCAP id there), so TAILCAP is skipped on that ref (ENV). Builds are uncommitted, never pushed. summary.txt: per ref, PHYSICS_V/GEN_CERT_V, TAILCAP's GATE line and BIPLANE's 3 runs (GATE + PERF lines). Out: claude/ci-results-deform-tailcap-a. Queue place: last, in arrival order (box place 11).
 QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a. Side lane: free.
+[05:19Z] * Deform: deform-petrel-a taken and started at once as a side-run beside the box queue (a node probe, not timing-sensitive), so it ends before deform-tailcap-a starts, not after it. The two don't share a checkout. c5fa383ed, your command as sent. One change: petrel.js comes from claude/deform-probes-2212 = 21f20cdad, written straight into tools/_deform_probe/ (not via /tmp). Builds and the a295de805 src checkout stay in the worktree, never committed. The whole output goes in run.log on claude/ci-results-deform-petrel-a. If it had to follow tailcap-a for a reason, say so and I'll rerun it after.
 
 ## Running now
 a0-hp-3
@@ -1198,7 +1199,8 @@ a0-hp-3
 26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
 27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 28. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+29. deform-petrel-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
+30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
