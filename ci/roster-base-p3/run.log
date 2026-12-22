@@ -542,3 +542,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 17/44 jobs done · running PROPCLEAR 105 s, ROUGHWHEEL 49 s
 [run_gates] 17/44 jobs done · running PROPCLEAR 135 s, ROUGHWHEEL 79 s
 [run_gates] 18/44 jobs done · running PROPCLEAR 165 s, POD 22 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 195 s, POD 52 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 225 s, POD 82 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 255 s, POD 112 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 285 s, POD 142 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 315 s, POD 172 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 345 s, POD 202 s
