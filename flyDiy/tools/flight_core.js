@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: a0fb464863e73856
+// body-sha256: fa03250353842e67
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -4561,9 +4561,20 @@ function makeWorld(seed, opts) {
   const ISL = (opts && opts.island) || null;
   // THE TEST FIELD (G3790, PHONE-TESTFLIGHT; the user, 27 Oct: "1 building, 1 runway, and some infinite thing"):
   // opts.flat is the analytic world with every stage subtracted - the ground 0 everywhere, HOME alone (the same strip,
-  // heading and site: its hangar is the one building), no water, no towns or roads, no generated strips, no trees. The
+  // heading and site: its hangar is the one building), no water (but the Lab's water lane, WS-476 below), no towns or roads, no generated strips, no trees. The
   // stages below short-circuit on it; without it every line is the analytic world byte for byte (GATE WORLD's goldens)
   const FLAT = !ISL && !!(opts && opts.flat);
+  // WS-476 THE LAB'S WATER LANE (the user 22 Dec: "we also have a blind spot; what about floats? What does the lab do with that? I'd be OK
+  // with a simple blue surface and markers, and proper physics as always"): on the test field ONLY, one water body beside the strip, on the
+  // side away from the apron and beyond the painted name (the name stands 55-110 m off the centreline, -z; the water's near edge 214 m off),
+  // and a water aerodrome on it (SEA, below: the record the floats' roll-out, the pilot's water circuit and the certificate already read).
+  // The water is the analytic world's own kind of water: the ground dips under 0 inside the box (a 3 m bed, its bank 0.3 m a metre), and
+  // the bake's water() answers 0 over it - so waterAt / waterH, the floats and the drawn sheet read the one surface, no new physics path.
+  // The box is the lane's registry box (2000 x 200 m) with its 20 m ends and 6 m sides (regSurf's margin): its WATER surface is the water's.
+  // Axis-aligned (the strip's heading, PI), its near end 100 m short of the strip's apron end; nothing of it outside FLAT
+  const LABW = FLAT ? { x: -1100, z: -320, hdg: Math.PI, len: 2000, wid: 200, hl: 1020, hw: 106, depth: 3, bank: 0.3 } : null;
+  const labIn = (x, z) => Math.min(LABW.hl - Math.abs(x - LABW.x), LABW.hw - Math.abs(z - LABW.z));   // metres inside its edge (> 0 = in the water)
+  const labBed = (x, z) => { const d = labIn(x, z); return d > 0 ? -Math.min(LABW.depth, d * LABW.bank) : 0; };
   const BOUNDS = ISL ? { x0: ISL.bounds.x0, z0: ISL.bounds.z0, x1: ISL.bounds.x1, z1: ISL.bounds.z1 }
                      : { x0: -12000, z0: -12000, x1: 12000, z1: 12000 };
   // WHERE THE WORLD STANDS (SKY S1): the island declares its own geo (28_island.js:
@@ -4692,7 +4703,8 @@ function makeWorld(seed, opts) {
     // point of a 1 m grid over the box; GATE GE pins the identity. The island
     // never reaches here (h0 routes it to its raster) and the premises layer
     // composes on top. opts.exactGround keeps the long path for the proof.
-    if (FLAT || (!EXACT_GROUND && x >= -1180 && x <= 130 && z >= -90 && z <= 90)) return 0;
+    if (FLAT) return labBed(x, z);   // (the test field: 0 everywhere but the Lab's water lane's bed, WS-476)
+    if (!EXACT_GROUND && x >= -1180 && x <= 130 && z >= -90 && z <= 90) return 0;
     // IQ-style domain warp (W7): displace the sampling point by two noise
     // channels before the main field — ridges curve, valleys wind, the
     // value-noise blobbiness dies. ⚙ WARP 320 m; the continental masks
@@ -4795,6 +4807,12 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // (then: "the apron is not at the start of the runway anymore... Should be at the start"): the end beside the apron and the hangar (x = x + len/2)
   // stays where it was, the strip grows the other way
   if (FLAT) { const h = aerodromes[0], e = h.x + h.len / 2; h.len = 2325; h.x = e - h.len / 2; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
+  // WS-476: the Lab's water lane (LABW above) - the analytic SEA's shape (kind 'water', no site, no taxi graph: the pilot flies it as a
+  // meadow, on the water rudder), its touchdown target 20 % in from the end it is landed over (HOME's rule), its spawn 35 m inside the
+  // near end (S1's premises rule: not on the end line), where a float build's roll-out puts it
+  if (FLAT) aerodromes.push({ id: 'SEA', name: 'The Lab water lane', kind: 'water', x: LABW.x, z: LABW.z, hdg: LABW.hdg,
+    len: LABW.len, wid: LABW.wid, surface: SURFACE.WATER, elev: 0, tdz: [LABW.x - LABW.len / 2 + 0.2 * LABW.len, LABW.z],
+    spawn: [LABW.x + LABW.len / 2 - 35, LABW.z] });
   // an island with premises: the analytic HOME record goes the moment the
   // premises declare one (setPremises below); the shim record stays until then
   // landing meadows: blend terrain toward the height at each meadow centre.
@@ -4857,7 +4875,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   const HM = ISL ? ISL.hydro : 'proc';
   // (the test field bakes nothing: dry everywhere, no reach, no lake - the bake's own shape, empty)
   const HYD = FLAT ? { rivers: [], lakeCount: 0, lakeCells: 0, riverCells: 0, segCount: 0, lakeSurf: [],
-    carve: (x, z, h) => h, water: () => -Infinity, riverWater: () => -Infinity, seaAt: () => false, distW: () => 1e9,
+    carve: (x, z, h) => h, water: (x, z) => (labIn(x, z) > 0 ? 0 : -Infinity), riverWater: () => -Infinity, seaAt: () => false, distW: () => 1e9,
     grids: null, stats: { bakeMs: 0, N: 0, maxAcc: 0, cellW: (BOUNDS.x1 - BOUNDS.x0) / 512 } } : bakeHydrology(
     (x, z) => blendM(x, z, h0(x, z)) + domes(x, z),
     // 24 km domain at 46.9 m cells; A0m2 = physical drainage threshold
