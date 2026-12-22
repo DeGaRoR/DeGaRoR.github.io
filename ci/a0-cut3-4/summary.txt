@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 7 of 25 lines done; now: ##### LINE 8/25 2026-12-22T16:10:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUN
+RUNNING a0-cut3-4: 8 of 25 lines done; now: ##### LINE 9/25 2026-12-22T16:18:36Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,H
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -57,19 +57,19 @@ CERTGATES PASS
 MIXLEAD PASS
 FLOATKIT PASS
 KITHOST PASS
-DESIGN PENDING (not printed yet)
-PODEDITOR PENDING (not printed yet)
-PAVEMENT PENDING (not printed yet)
-ROCKS PENDING (not printed yet)
-MOUNT PENDING (not printed yet)
-DRAGROWS PENDING (not printed yet)
-LODS PENDING (not printed yet)
-PHONELAND PENDING (not printed yet)
-GEARFALL PENDING (not printed yet)
-MUDDEPOSIT PENDING (not printed yet)
-HULL PENDING (not printed yet)
-POSEBACK PENDING (not printed yet)
-DASH PENDING (not printed yet)
+DESIGN PASS
+PODEDITOR PASS
+PAVEMENT PASS
+ROCKS PASS
+MOUNT PASS
+DRAGROWS PASS
+LODS PASS
+PHONELAND PASS
+GEARFALL PASS
+MUDDEPOSIT PASS
+HULL PASS
+POSEBACK PASS
+DASH PASS
 AIDS PENDING (not printed yet)
 FLIGHTQ PENDING (not printed yet)
 WHEELSIZE PENDING (not printed yet)
@@ -119,7 +119,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 56 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 61 PENDING (run still going) of 117
+totals: 69 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 48 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
