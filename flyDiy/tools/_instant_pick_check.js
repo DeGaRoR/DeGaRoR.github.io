@@ -61,7 +61,9 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       Object.defineProperty(W, key, { configurable: true, set(x) { r.v = x; }, get() { const v = cgPin ? cgPin[key] : r.v; r.read = v; return v; } }); }
     { let fv = W.CAGE_FLOAT; Object.defineProperty(W, 'CAGE_FLOAT', { configurable: true, get() { return fv; },
       set(x) { fv = x; if (x) cgUsed = { CAGE_DATUM: CGT.CAGE_DATUM.read, FLYDIY_CG_MODEL: CGT.FLYDIY_CG_MODEL.read }; } }); }
-    const long = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; W.EDITLOCAL_OFF = true; cgPin = cgUsed;
+    // (pin: GATE INSTANT's own comparison reads the CG the short way's last float build read; the ways' common stand below
+    //  reads the CG as the page holds it - a pin there carried the previous way's CG into the next way's stand: the sit 0.6 mm off)
+    const long = (pin = true) => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; W.EDITLOCAL_OFF = true; cgPin = pin ? cgUsed : null;
       try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; W.EDITLOCAL_OFF = false; cgPin = null; } };
     // the pick rows the editor shows now: id p_<key>, a select, a checkbox, or a stepper's text field between its - and +
     // shown: enabled and no ancestor hidden by its style (a row its `when` hides, a group the expert switch hides); a row
@@ -118,7 +120,8 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // the edit lands on the aeroplane it landed on before.
     // (...and then built as the editor builds - its kept sheet on the stand: a pick after the long way's sheet would find
     //  'the sheet moved' and go whole)
-    const settle = async () => { long(); await noseSettled(); long(); await noseSettled(); U.build(); await P.until(() => false, SETTLE); await noseSettled(); };
+    const settle = async () => { long(false); await P.until(() => false, SETTLE); await noseSettled(); long(false); await P.until(() => false, SETTLE); await noseSettled();
+      U.build(); await P.until(() => false, SETTLE); await noseSettled(); };
     const way = async (r, old) => {
       await settle();
       U.pickFast = old && BVAR !== 'buckets' ? false : undefined; W.EDITLOCAL_OFF = !!old && BVAR !== 'pick';

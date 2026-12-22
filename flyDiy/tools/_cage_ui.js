@@ -2737,6 +2737,9 @@ function* buildSteps() {
       }
       return;
     }
+    // a pick that goes whole is the plain build it always was: the drag budget's timed previews forgotten as a plain build forgets
+    // them (build(): RELEASE skipped it) - nothing else in this file reads RELEASE past here
+    if (PICK) budgetForget();
     RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : pickGear ? 'a pick that reaches the gear' : pickAxle ? 'a pick on struts standing on the axles' : (why || 'no plan') };
     GE.why = RELEASE_INFO.last.whole;
   }
