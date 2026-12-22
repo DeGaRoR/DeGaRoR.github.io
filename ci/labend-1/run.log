@@ -136,3 +136,9 @@ tools/flight_core.js (5231.1 KB), index.html (21276.8 KB), dev.html (153.2 KB), 
 [run_gates] 13/16 jobs done · running TAXICLEAR/2 226 s, TAXICLEAR/3 195 s
 [run_gates] 13/16 jobs done · running TAXICLEAR/2 256 s, TAXICLEAR/3 225 s
 [run_gates] 13/16 jobs done · running TAXICLEAR/2 286 s, TAXICLEAR/3 255 s
+[run_gates] 13/16 jobs done · running TAXICLEAR/2 316 s, TAXICLEAR/3 285 s
+[run_gates] 13/16 jobs done · running TAXICLEAR/2 346 s, TAXICLEAR/3 315 s
+[run_gates] 14/16 jobs done · running TAXICLEAR/3 345 s, ONEWAYLAND 22 s
+[run_gates] 14/16 jobs done · running TAXICLEAR/3 375 s, ONEWAYLAND 52 s
+[run_gates] 14/16 jobs done · running TAXICLEAR/3 405 s, ONEWAYLAND 82 s
+[run_gates] 14/16 jobs done · running TAXICLEAR/3 435 s, ONEWAYLAND 112 s
