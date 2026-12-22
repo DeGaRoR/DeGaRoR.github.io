@@ -1,0 +1,48 @@
+ref claude/perf-editlocal-1 8ae2cdc9c6fda4e2a5ea5aea0144ceee7e824697; built locally, build a382ac762aea (not committed)
+run 1: node tools/build.js && node tools/run_gates.js --no-build --verbose --jobs=2 --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS,INSTANTPICK,INSTANTREL  (exit 1, log.txt)
+run 2: node tools/run_gates.js --no-build --verbose --jobs=1 --only=INSTANT  (exit 1, log_INSTANT.txt) - INSTANT alone at --jobs=1: beside another gate on this 15 GB box the kernel kills it for lack of memory (no GATE line, exit null; seen twice today)
+
+== GATE lines ==
+GATE UISMOKE: PASS
+GATE GARAGERES: PASS
+GATE BOOT: PASS
+GATE GARAGEFIRST: PASS
+GATE BUILD: PASS
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+GATE GARAGEBUGS: PASS
+GATE INSTANTREL: PASS
+GATE INSTANTREL: PASS
+GATE INSTANTREL: PASS
+GATE INSTANTPICK: FAIL (4 row(s) differ)
+GATE INSTANTPICK: FAIL (5 row(s) differ)
+GATE INSTANTPICK: FAIL (1 row(s) differ)
+GATE INSTANTPICK: FAIL (4 row(s) differ)
+GATE COMMITHYGIENE: FAIL
+GATE INSTANT: FAIL (4 row(s) differ)
+
+== FAIL rows ==
+
+== time tables ==
+──────── summary ────────
+UISMOKE   PASS   199.8 s
+GARAGERES PASS   211.5 s
+BOOT      PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+BUILD     PASS     1.8 s
+EDBUGS    PASS     3.6 s
+GARAGEBUGS PASS    86.2 s
+INSTANTREL PASS   694.8 s  [3 shards]
+INSTANTPICK FAIL  1426.4 s  [4 shards]
+COMMITHYGIENE FAIL     0.0 s
+total           2624.4 s
+wall            3080.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+(exit 1)
+──────── summary ────────
+INSTANT   FAIL  1235.2 s
+total           1235.2 s
+
+BATTERY: FAIL — never deliver red.
+(exit 1)

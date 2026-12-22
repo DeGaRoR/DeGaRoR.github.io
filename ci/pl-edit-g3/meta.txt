@@ -1,0 +1,6 @@
+ref: claude/perf-editlocal-1
+sha: 8ae2cdc9c6fda4e2a5ea5aea0144ceee7e824697
+build: a382ac762aea
+start: 2026-12-22T17:11:41Z
+end: 2026-12-22T18:29:09Z
+node: v22.24.0
