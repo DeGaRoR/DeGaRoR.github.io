@@ -1,9 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T15:58:41Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.54 6.46 5.53
+- State: ALIVE. Updated: 2026-12-22T16:08:42Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.17 7.72 6.66
 
 ## Running now (here)
+- reds-ws189-walk-a (* A0 REDS) ref=903e53373: walk189.sh over 8dec759d6 c3c35c5d2 d5989519e 653ea66fc 1fc21c4e9, own worktree -> claude/ci-results-reds-ws189-walk-a
+- reds-ws189-walk-b: NO HELPER (all 5 spawns used) - WORKER-10 runs it ITSELF, side by side, own worktree, walk189.sh over 13096de6a 612192425 7a4bed598 90a50484c 45573ee66 -> claude/ci-results-reds-ws189-walk-b
+    (walk-b starts once walk-a is inside its first obstacle check: the script writes a fixed /tmp/ws189.patch at its start, which the other run reads at every step.)
 - deform-noseleg-p2 (Deform) ref=38fdd3d5a (now pushed; the earlier NOT RUN note on its branch is superseded) [build]: scardrop/scardrop2 probes + the scar check whole (scar_full.log) -> claude/ci-results-deform-noseleg-p2
 
 ## Dropped (as the requesters asked)
