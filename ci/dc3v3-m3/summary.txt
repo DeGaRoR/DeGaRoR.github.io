@@ -1,0 +1,7 @@
+RUNNING dc3v3-m3
+PLANELISTS (not run yet)
+NEWPLANE (not run yet)
+ENGCONFIG (not run yet)
+COOL (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 4

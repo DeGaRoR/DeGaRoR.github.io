@@ -1,0 +1,4 @@
+job dc3v3-m3 from A0 Integration (master side, for the DC-3 v3 + Skymaster card table)
+ref b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master b9fafbf67 (built locally, never committed)) [build]
+worker WORKER-6e (via WORKER-6 kit), nproc 4, node v22.24.0
+start 2026-12-22T05:35:40Z
