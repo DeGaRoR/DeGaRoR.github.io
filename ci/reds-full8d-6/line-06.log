@@ -1,0 +1,15 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
+# UTC start 2026-12-22T12:47:18Z
+[run_gates] 0/5 jobs done · running DMGCOMPOSITE 30 s
+[run_gates] 0/5 jobs done · running DMGCOMPOSITE 60 s
+[run_gates] 0/5 jobs done · running DMGCOMPOSITE 90 s
+[run_gates] 0/5 jobs done · running DMGCOMPOSITE 120 s
+[run_gates] 1/5 jobs done · running PILOT/0 28 s, PILOT/1 28 s
+[run_gates] 1/5 jobs done · running PILOT/0 58 s, PILOT/1 58 s
+[run_gates] 1/5 jobs done · running PILOT/0 88 s, PILOT/1 88 s
+[run_gates] 1/5 jobs done · running PILOT/0 118 s, PILOT/1 118 s
+[run_gates] 1/5 jobs done · running PILOT/0 148 s, PILOT/1 148 s
+[run_gates] 2/5 jobs done · running PILOT/0 178 s, PILOT/2 4 s
+[run_gates] 3/5 jobs done · running PILOT/2 34 s, ENGCONFIG 8 s
+[run_gates] 3/5 jobs done · running PILOT/2 64 s, ENGCONFIG 38 s
+[run_gates] 3/5 jobs done · running PILOT/2 94 s, ENGCONFIG 68 s
