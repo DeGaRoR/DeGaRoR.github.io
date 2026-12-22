@@ -1,0 +1,25 @@
+RUNNING card_A on 3275ea774: so far PASS 0 / FAIL 0 / not yet 20 of 20 gates
+
+== verdict lines (each gate's own GATE line(s)) ==
+DMGMEMBERS: (no GATE line yet)
+DMGCERT: (no GATE line yet)
+DMGGEAR: (no GATE line yet)
+DMGNOSE: (no GATE line yet)
+DMGFALL: (no GATE line yet)
+DMGINST: (no GATE line yet)
+DMGINTEGRITY: (no GATE line yet)
+DMGCRASHUI: (no GATE line yet)
+DMGSKINGPU: (no GATE line yet)
+DMGWALL: (no GATE line yet)
+DMGHEAL: (no GATE line yet)
+DMGDAMP: (no GATE line yet)
+DMGTYRE: (no GATE line yet)
+DMGFABRIC: (no GATE line yet)
+DMGSCAR: (no GATE line yet)
+DMGOCCUPANT: (no GATE line yet)
+SLOPE: (no GATE line yet)
+TREECRASH: (no GATE line yet)
+OBSTACLE: (no GATE line yet)
+STOL: (no GATE line yet)
+
+== FAIL rows, word for word, under their gate ==
