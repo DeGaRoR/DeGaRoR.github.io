@@ -274,3 +274,9 @@ GATE SUBSTEP: PASS
 [run_gates] 24/52 jobs done · running CLOUD 20 s, MEDIA 2 s
 [run_gates] 28/52 jobs done · running CLOUD 50 s, LIVERY 20 s
 [run_gates] 30/52 jobs done · running CLOUD 80 s, WEATHER 8 s
+[run_gates] 33/52 jobs done · running CLOUD 110 s, FRAMES 3 s
+[run_gates] 34/52 jobs done · running CLOUD 140 s, KNIFE 13 s
+[run_gates] 37/52 jobs done · running CLOUD 170 s, FLOATKIT 8 s
+[run_gates] 37/52 jobs done · running CLOUD 200 s, FLOATKIT 38 s
+[run_gates] 41/52 jobs done · running CLOUD 230 s, DESIGN 0 s
+[run_gates] 43/52 jobs done · running CLOUD 260 s, WEARTAB 2 s
