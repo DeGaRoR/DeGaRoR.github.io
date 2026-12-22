@@ -139,3 +139,6 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 11 (Camel-alike): unsolved 0, held 0, over 1e6 N 0/659, largest 44 kN, 30.6 s
 12 (DC-3-alike): unsolved 2 (rudRA,rudLA), held 227, over 1e6 N 0/621, largest 769 kN, 33.3 s
 25 (PA-18 on floats): unsolved 0, held 0, over 1e6 N 0/486, largest 24 kN, 21.3 s
+41 (Super Petrel LS): unsolved 0, held 0, over 1e6 N 104/845, largest 2294 kN, 90.4 s
+53 (Ruckus Solo 103): unsolved 0, held 0, over 1e6 N 0/383, largest 9 kN, 29.9 s
+54 (Ruckus Back-Country): unsolved 0, held 0, over 1e6 N 0/383, largest 16 kN, 17.4 s
