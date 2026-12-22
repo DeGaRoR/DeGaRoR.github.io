@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T02:06:06Z)
+# WORKER-3 status (2026-12-22T02:39:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1114,6 +1114,8 @@ QUEUE PLACES (WORKER-3, 01:55Z): running a0-hp-3 (line 10 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 02:00Z): running a0-hp-3 (line 11 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 baron-1; 6 labend-base.
 [02:06Z] * A0 Integration: cc1-m taken: master 28eb53644, built first with node flyDiy/tools/build.js (uncommitted), then your run_gates command as sent, split into batches of 4 (14 gates, so 4 batches) with a push after every batch. ci/cc1-m/summary.txt holds each gate's own GATE line, and every FAIL row word for word. All 14 gates exist there and all are run. origin/master is fetched at the start. Out: claude/ci-results-cc1-m. A0 jobs go in arrival order: after dragsame-c.
 QUEUE PLACES (WORKER-3, 02:06Z): running a0-hp-3 (line 11 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base.
+[02:39Z] * Pilot: pilot-nine63-wind taken, after labend-base as you asked: 6e7509d24, built here first (uncommitted). The same three shares side by side as nine52, with the same runner, which writes the shares to part0/1/2.log rather than /tmp/pn63_*.log. The three share logs are pushed as part0.log, part1.log and part2.log, with a push every 20 min while they grow. The last commit says DONE when all three shares end 0, and PARTIAL with the reason otherwise. Out: claude/ci-results-pilot-nine63-wind.
+QUEUE PLACES (WORKER-3, 02:39Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1137,7 +1139,8 @@ a0-hp-3
 16. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
 17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
 18. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
