@@ -16,6 +16,8 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
 ##### L7 exit 0 (10:36:17)
 ##### L8 (579fb232f): cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "exit $?" (10:36:20)
 ##### L8 exit 0 (10:36:20)
+##### L9 (579fb232f): cd flyDiy && for n in 41 2 11 22 4 85 23 6 13 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt (10:36:23)
+##### L9 exit 0 (11:41:02)
 
 == one row per gate (own GATE line):
   ROCKDARK         | PASS
@@ -42,6 +44,16 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
       
       Node.js v22.23.5
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:41 Super Petrel LS: ok
+  list:2 Jodel D112: ok
+  list:11 Camel-alike: ok
+  list:22 twinBoomFail: ok
+  list:4 Cessna 172 floats (career): ok
+  list:85 Archaeopteryx-alike: ok
+  list:23 B-ITES: ok
+  list:6 Twin busher floats 4b: ok
+  list:13 STOL Cub: ok
+  list:26 Client Cub: ok
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
