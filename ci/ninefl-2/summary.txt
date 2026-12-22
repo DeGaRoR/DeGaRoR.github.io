@@ -5,12 +5,10 @@ ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
 SKISARDENT NO VERDICT (no section in the log: not run or cut)
 SLOPE NO VERDICT (no section in the log: not run or cut)
 APSIMTIME NO VERDICT (no section in the log: not run or cut)
-STOL FAIL | first failing line: FAIL a shorter lift-off run (126.6 vs 105.5 m)
-  FAIL rows (1), word for word:
-    FAIL a shorter lift-off run (126.6 vs 105.5 m)
+STOL NO VERDICT (no section in the log: not run or cut)
 UNIFY NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 1 FAIL, 7 NO VERDICT, 0 SKIPPED (of 8)
+TOTALS: 0 PASS, 0 FAIL, 8 NO VERDICT, 0 SKIPPED (of 8)
 
 Log section lines:
 ### node flyDiy/tools/build.js (uncommitted)
