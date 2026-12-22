@@ -6464,14 +6464,19 @@ function makePilot(sim, def, world, opts) {
             const thLo = (highThrust && !ap.stolFld && !ap.feelFld) ? (A.flareHiFloorK ?? 1) * flThr0 : 0;
             // NINE-STRIPS (20 Dec): onto a slope the trim winds off no more than 0.25. The STOL Cessna at Skyline floated up 2 m/s over the steepening ground,
             // the trim ran to the stop (0.65 -> 0.11 of power) and the sink it then had came back too late: 2.5 m/s onto the slope, its tail yielding
-            flWI = clamp(flWI + (A.flareStolI ?? 0.10) * eS * dt, slopeStol ? Math.max(thLo - flThr0, -0.25) : thLo - flThr0, 0.4);
+            // NINE-STRIPS-FLARE (22 Dec, A0-SKIS' trace skis-tr2b): THE SLOPE'S POWER IS THE SLOPE'S, NOT THE VALLEY'S. Keyed on slopeStol, the floor,
+            // the +0.6 cap and the sink's lead also held in a flare begun BEFORE the threshold: the PC-6 onto Ardent (210 m uphill) flared 41 m short,
+            // over a valley 18 m below the threshold, on 0.69-0.72 then the floor's 0.42 (its approach's 0.67 - 0.25), and crossed the threshold at
+            // 26.4 m/s - on skis (mu 0.04, no brakes) a touch the strip cannot stop (master there: 0.07-0.22, the touch at 23.4). They act over the
+            // strip only (onSlope: past the threshold); short of it the flat STOL law runs
+            flWI = clamp(flWI + (A.flareStolI ?? 0.10) * eS * dt, onSlope ? Math.max(thLo - flThr0, -0.25) : thLo - flThr0, 0.4);
             // THE FEEL ARRIVAL's power is capped at the approach's + feelThrUp (0.1): traced 9 Nov, the STOL flare's +0.4 brought
             // the Carbon Cub SS's throttle from 0 to 0.56 at 14.5 m/s and the torque rolled the slow wing 26 deg against the
             // ailerons' stop - the ground loop the old record read as a 20 m stop
             // (NINE-STRIPS, 21 Dec: ...and onto a slope 0.6 over it: at 0.4 over the STOL Cessna sat on that cap from 46 m to its touch 66 m up Top of the World's
             // 15 %, bled 18.5 -> 16.6 m/s and met the rising ground at 2.53 m/s)
-            const thrUp = slopeStol ? 0.6 : (ap.feelFld && !ap.stolFld) ? (A.feelThrUp ?? 0.1) : (!ap.stolFld && highThrust) ? (A.flareHiThrUp ?? 0.15) : 0.4;
-            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * (eS + (slopeStol ? clamp(-0.7 * flAF, 0, 1.5) : 0)) + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
+            const thrUp = onSlope ? 0.6 : (ap.feelFld && !ap.stolFld) ? (A.feelThrUp ?? 0.1) : (!ap.stolFld && highThrust) ? (A.flareHiThrUp ?? 0.15) : 0.4;
+            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * (eS + (onSlope ? clamp(-0.7 * flAF, 0, 1.5) : 0)) + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
           }
           else engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'IDLE', { pitch: thC, bank: 0.10, idle: A.flareThr ?? 0 });
         }
