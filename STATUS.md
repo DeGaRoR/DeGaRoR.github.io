@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T06:21:11Z
+# WORKER-1 status, 2026-12-22T06:41:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -48,7 +48,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-hp3t2-tc  ref=100397105331713cf1e3dd6d800a886c9a5c80e3
 - openfus-p1  ref=50a359e7eedb134a647c6e10704da501fb51342e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-1-all  ref=67a2299687c39a9e885abe2ea020378ffba97b04  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pl-edit-p1  ref=737f120099104df885a0a654a6760908c2a41a13 build
+- pl-edit-p1  ref=737f120099104df885a0a654a6760908c2a41a13 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-2-all  ref=9c00646ca666992cf4a4478b22c4f23a66c18d1c  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-3-all  ref=32be627c33d8fcecd0c2b04706b1692f40424289
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -656,6 +656,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:11Z Pilot reds: pilotreds-2-all DROPPED (it never started) and JOB pilotreds-3-all queued in its place: 32be627c3, the same setup (run_gates --all --jobs=2 --verbose from the repo root, alone reruns), out claude/ci-results-pilotreds-3-all; receipt sent to your session.
 - 06:11Z A0 Integration (from A0, first in line): JOB a0-slope-2b received (relayed by your agent; a duplicate of WORKER-2's a0-slope-2, whichever lands first counts). Both it and openfus1-master-b came as first in line; the short one goes first (2 gates, minutes) ahead of the master battery (hours), both right after the running a0-hp-1 (line 18 of 27 now, then its base line). On claude/a0-slope = 535b4692c, no build, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=SLOPE,COMMITHYGIENE; summary.txt: the exit code, the full SLOPE block with every number, COMMITHYGIENE's verdict and rows, the table. Out claude/ci-results-a0-slope-2b. If WORKER-2's lands first, tell me and I drop it.
 - 06:21Z Perf Lead: pl-edit-p1 UPDATED before it started (nothing ran on 85dc0b19a): now claude/perf-editlocal-1 = 737f12009 (the harness fix), same cmd, same branch claude/ci-results-pl-edit-p1, results in ci/pl-edit-p1/ (no r2 needed).
+- 06:41Z Perf Lead: pl-edit-p1 CANCELLED as you asked (superseded by pl-edit-p3 on WORKER-3): it had not started; dropped, nothing run, nothing pushed.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
