@@ -32,3 +32,5 @@ NOTE by WORKER-4 (20:42Z): the NO VERDICT above is WORKER-4's fault, not the ref
 out-of-memory killer at about 20:38Z, after 3 h 20 min and 25 printed rows: "Memory cgroup out of memory: Killed process 27665 (node) total-vm:59512568kB, anon-rss:6251048kB, file-rss:33796kB, shmem-rss:0kB, UID:0 pgtables:58664kB oom_score_adj:0" (that is the check: node with an 8 GB heap,
 exit 137). WORKER-4 had started World's r60 cooks on the same machine beside it, and the two together passed the
 container's memory limit. The check runs again ALONE (run2.log), before anything else in this queue; this branch gets its result.
+
+UPDATE (WORKER-4, 20:50Z): * Perf Lead changed the harness (FORK-EDIT). Run 2 on 8ae2cdc9c was stopped before it started (no verdict). The check now runs at claude/perf-editlocal-1 46dae0de7, ALONE, results under r3/.
