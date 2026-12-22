@@ -10,3 +10,6 @@ ALTIPORT NO VERDICT (no section in the log: not run or cut)
 TOTALS: 0 PASS, 0 FAIL, 7 NO VERDICT, 0 SKIPPED (of 7)
 
 Log section lines:
+### node flyDiy/tools/build.js
+### build exit 0
+### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT
