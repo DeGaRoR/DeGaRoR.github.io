@@ -1,0 +1,17 @@
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 18.4 m/s, weak 1.6 kN, hook nodes 7
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+   0.0   h 0 V 0.0 vs 0.0 pitch -8 bank 1 aoa -141.0 (-900% of stall) V/Vs 0.00 line on 0.00 kN q 0.0 nz 0.99 de 0.00 thr 0.00 to 7516 m
+   2.0   h 0 V 0.1 vs 0.0 pitch -8 bank 1 aoa -103.5 (-660% of stall) V/Vs 0.01 line on 0.00 kN q 1.2 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   4.0   h 0 V 0.3 vs 0.0 pitch -8 bank -2 aoa -1.6 (-10% of stall) V/Vs 0.03 line on 0.13 kN q 0.0 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   6.0   h 0 V 0.3 vs -0.0 pitch -8 bank 0 aoa 2.0 (13% of stall) V/Vs 0.02 line on 0.07 kN q 0.6 nz 1.00 de 0.00 thr 0.00 to 7517 m
+   8.0   h 0 V 0.2 vs 0.0 pitch -8 bank 4 aoa -0.9 (-5% of stall) V/Vs 0.02 line on 0.07 kN q 0.2 nz 1.00 de 0.00 thr 0.00 to 7517 m
+  10.0   h 0 V 0.1 vs 0.0 pitch -8 bank -2 aoa -1.7 (-11% of stall) V/Vs 0.01 line on 0.07 kN q 0.2 nz 1.00 de 0.00 thr 0.00 to 7517 m
+  12.0   h 0 V 0.1 vs -0.0 pitch -8 bank -5 aoa 6.6 (42% of stall) V/Vs 0.01 line on 0.07 kN q 0.2 nz 0.99 de 0.00 thr 0.00 to 7517 m
+  14.0   h 0 V 0.1 vs -0.0 pitch -8 bank 2 aoa 6.2 (40% of stall) V/Vs 0.01 line on 0.07 kN q -0.6 nz 1.00 de 0.00 thr 0.00 to 7517 m
+  16.0   h 0 V 0.0 vs 0.0 pitch -8 bank 5 aoa -104.7 (-668% of stall) V/Vs 0.00 line on 0.07 kN q 0.7 nz 1.00 de 0.00 thr 0.00 to 7517 m
+  18.0   h 0 V 0.1 vs 0.0 pitch -8 bank -5 aoa -61.0 (-389% of stall) V/Vs 0.01 line on 0.06 kN q -0.9 nz 0.99 de 0.00 thr 0.00 to 7517 m
+  20.0   h 0 V 0.1 vs -0.0 pitch -8 bank -2 aoa 80.2 (512% of stall) V/Vs 0.01 line on 0.06 kN q 0.8 nz 0.99 de 0.00 thr 0.00 to 7517 m
+  20.0 STOPPED STILL on its wheels, 0 m from the start
+END archae winch: phase ROLL, outcome null; at HOME (1122 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases 

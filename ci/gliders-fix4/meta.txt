@@ -1,0 +1,10 @@
+HEAD e65e6a2dca13ac5ecc1abd3cebee119fb699d03e
+start 2026-12-22T23:22:22Z
+build: build exit 0, never committed; build ee202ae21384
+end 2026-12-22T23:47:51Z
+HEAD check: match
+ref e65e6a2dc (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-fix4 && timeout 300 node tools/glider_still.js archae --hands > ci/gliders-fix4/still_hands.log 2>&1; echo "still rc=$?"; tail -4 ci/gliders-fix4/still_hands.log | cut -c1-300; for p in archae ls4; do for m in cartow winch; do timeout 900 node tools/glider_probe.js $p $m w23 --T=600 --trace --dt=2 > ci/gliders-fix4/${p}_$m.log 2>&1; echo "$p $m rc=$?"; grep -E "BREAK|RELEASED|LIFT|AOA PEAK|END|CRASH" ci/gliders-fix4/${p}_$m.log | head -6 | cut -c1-260; done; done
+summary.txt = that command's stdout, unedited
+WORKER-5's reading: still --hands runs its whole 8 s with yields 0 breaks 0 (the hand's force printed per row); archae cartow lifts off 11.6 s, fus beam 46 breaks at 51.7 s at agl 222 m (yields 42829); archae winch: the line stays ~0.06-0.13 kN, V <= 0.3 m/s, no lift-off and no break, the trace ends at 20 s in ROLL; ls4 cartow rejected-takeoff (car stopped, released 1 m); ls4 winch released 372 m, COMPLETED, landing OFF sink 0.36.
+nproc 4; node v22.23.5
