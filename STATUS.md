@@ -1,15 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T06:07:18Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.71 7.96 7.15
+- State: ALIVE. Updated: 2026-12-22T06:17:22Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.18 6.80 6.93
 
 ## Running now (here)
 - skis-tr1 (A0-SKIS, "at once") ref=1f60f66dd [build] _skis_ardent.js packed+powder x land+to with --trace, started 06:07Z -> claude/ci-results-skis-tr1 (stdout + trace/ard.*.tsv)
-- dmgpagew-hp3 (A0, URGENT: blocks hp-test-3) DMGPAGEW --jobs=1 -> claude/ci-results-dmgpagew-hp3
-    BASE  = 033cb4e55 [build] (tip of claude/reds-hp3-ready2; per * Deform the parent BEFORE the fix): GATE DMGPAGEW: PASS (05:46-06:0xZ), files in ci/dmgpagew-hp3/
-    CARD  = cb95d0f8af67 [build] (claude/deform-wreckfps-hp3 = 033cb4e55 + eb185d777) - running since ~06:00Z, files in ci/dmgpagew-hp3/card/
-    then, if the card is red, master b9fafbf67 (no build) in ci/dmgpagew-hp3/master/ (A0's ask)
-    DMGPAGEW here is node: it opens the page through tools/_page_node.js (no Chromium); its child takes ~7.6 GB, so the sides run one at a time.
+- deform-tailcap-b (* Deform: blocks the certificate ready) ref=c5fa383ed, TAILCAP on b5f499ef8/c5fa383ed/a295de805 (each built), started 06:19Z -> claude/ci-results-deform-tailcap-b
+    its BIPLANE runs: SKIPPED-TIMING (test_biplane.js PERF + "builds in under 3x the stock", a wall-clock check)
 - cc-m (A0 card-contract, master side) ref=28eb53644 [build = master's own 4d970a251712], 31 gates, started 05:03Z -> claude/ci-results-cc-m
     BETA taken out of the list: SKIPPED-BROWSER (plane_shot.js -> headless Chromium). Everything else word for word.
     05:19Z an OOM kill (7 GB node) hit one of its first two gates (INSTANT or SKISFLY): that row will be NO VERDICT (killed); it is re-run ALONE after the list, both reported.
@@ -32,6 +29,7 @@
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- dmgpagew-hp3 (A0 URGENT)  BASE 033cb4e55 [build]: GATE DMGPAGEW: PASS; CARD cb95d0f8af67 (claude/deform-wreckfps-hp3) [build]: GATE DMGPAGEW: PASS (card/); card green so no master run -> claude/ci-results-dmgpagew-hp3
 - deform-cert-p  c5fa383ed [build, uncommitted]: TAIL new + TAIL base whole; BOTH FLEET runs CUT by the job's own timeout 3600 before TOTAL, so NO fleet_new.json / fleet_base.json (written only at the end); 78 / 96 build lines printed before the cuts -> claude/ci-results-deform-cert-p
 - labend-1  0f09fefae [build]: 2 PASS, 5 FAIL, 0 NO VERDICT (LABEND PASS, ONEWAYLAND PASS; TESTFIELD, LINEUP, TAXICLEAR [3/4 shards], TOUR [3/4], ALTIPORT [3/4] FAIL) + the BEFORE table (exit 0) -> claude/ci-results-labend-1
 - a0-sound-2 (helper)  5eb726c69 + UNCOMMITTED build e28cbb998c3d: 16 PASS, 1 FAIL (AUDIO), 1 NO VERDICT (PROGID: not a gate id) -> claude/ci-results-a0-sound-2
