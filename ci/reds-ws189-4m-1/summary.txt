@@ -1,6 +1,6 @@
 DONE. reds-ws189-4m-1 (* A0 REDS) ref 24c3b4f7b [build], WORKER-10, run 21:27-23:14Z. 12 gates (run_gates --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGCLUSTERS,DMGDAMP,DMGSETTLE,DMGWALL,DMGLOOK,TAXICLEAR,HITBOX,COMMITHYGIENE), then the V0 drift sweep. Logs: reds-ws189-4m-1/gates.log, sweep/, done.txt.
 
-HITBOX: NO VERDICT. The kernel's OOM killer took it at 22:46:54Z (a 5.5 GB node process, no GATE line), while another job and my own deform-monomain card scan were using memory: MY FAULT. It is being RE-RUN alone on the same ref with the build -> claude/ci-results-reds-ws189-4m-1-hitbox (it starts when the landing job deform-bt1-five frees memory). This line will be updated.
+HITBOX: NO VERDICT in this run (the OOM killer took it at 22:46:54Z, 5.5 GB, no GATE line; MY FAULT). RE-RUN alone on the same ref with the build, 23:28-23:38Z: GATE HITBOX: PASS (462.5 s) -> claude/ci-results-reds-ws189-4m-1-hitbox. With it the 12 gates read 4 PASS (OBSTACLE, DMGLOOK, COMMITHYGIENE, HITBOX), 8 FAIL.
 DMGLOOK: PASS. Its wall-clock rows are FLAGGED, not judged: 'worst plan X ms [over 2 ms, printed only]' (8.28, 8.97, 4.16, 4.17, 4.67, 8.35 ms on several cases). The gate itself prints them only, and they count for nothing.
 
 == the gates, one line each (GATE line; every FAIL row word for word) ==
