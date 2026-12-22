@@ -26,3 +26,28 @@ REALBAND         line6  FAIL
     GATE REALBAND: FAIL
     row:   FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928
     row:   FAIL petrel42 moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 376.956 -> 370.998; min mass 464.056 -> 458.098; min cgMAC 38.1533 -> 37.4586; min sm 0.204252 -> 0.955932; typ mass 491.156 -> 485.198; typ cgMAC 37.2604 -> 36.5935; typ sm 1.3106 -> 2.03316; mtow cgMAC 27.8023 -> 27.0884; mtow sm 12.2234 -> 13.0578
+
+================ RED GATES AGAINST THE BASE 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master; base.log, run here on a worktree, --no-build --jobs=2) ================
+
+### BUILT: ours FAIL | base PASS [base log: base.log]
+  ours GATE: GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json; stale (built) commit 338ab9309: index.html, dev.html, sw.js, version.json)
+  base GATE: GATE BUILT: PASS
+  OUR ROWS (0):
+  BASE ROWS (0):
+  OUR ROWS NOT WORD FOR WORD ON THE BASE (0):
+  (base rows not in ours: 0)
+
+### REALBAND: ours FAIL | base FAIL [base log: base-a0-hp3-2.log = ci/a0-hp3-2/base.log on claude/ci-results-a0-hp3-2, run on 8dec759d6 today]
+  ours GATE: GATE REALBAND: FAIL
+  base GATE: GATE REALBAND: FAIL
+  OUR ROWS (2):
+      FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928
+      FAIL petrel42 moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 376.956 -> 370.998; min mass 464.056 -> 458.098; min cgMAC 38.1533 -> 37.4586; min sm 0.204252 -> 0.955932; typ mass 491.156 -> 485.198; typ cgMAC 37.2604 -> 36.5935; typ sm 1.3106 -> 2.03316; mtow cgMAC 27.8023 -> 27.0884; mtow sm 12.2234 -> 13.0578
+  BASE ROWS (3):
+      FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+      FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+      FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  OUR ROWS NOT WORD FOR WORD ON THE BASE (2):
+      FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928
+      FAIL petrel42 moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 376.956 -> 370.998; min mass 464.056 -> 458.098; min cgMAC 38.1533 -> 37.4586; min sm 0.204252 -> 0.955932; typ mass 491.156 -> 485.198; typ cgMAC 37.2604 -> 36.5935; typ sm 1.3106 -> 2.03316; mtow cgMAC 27.8023 -> 27.0884; mtow sm 12.2234 -> 13.0578
+  (base rows not in ours: 3)
