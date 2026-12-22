@@ -1,13 +1,15 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T03:22:45Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.19 7.78 6.71
+- State: ALIVE. Updated: 2026-12-22T03:36:38Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.77 0.50 0.17
 
 ## Running now (here)
-- labend-1   ref=0f09fefae [build]  LABEND..ALTIPORT + the BEFORE table (started 03:01Z) -> claude/ci-results-labend-1
-- labend-2   ref=0f09fefae [build]  PILOT..SKISFLY (started 03:04Z) -> claude/ci-results-labend-2
-- deform-pc6-a ref=f961363f9 probes, one process (started 02:56Z; in the TURN tree part) -> claude/ci-results-deform-pc6-a
-  NOTE: this box is loaded (~8 on 4 cores); TOUR and TAILWHEEL passed 1000 s. A gate the runner kills at 1800 s is reported CUT / NO VERDICT, never FAIL.
+- CONTAINER RESTART at 03:34Z killed labend-1, labend-2 and deform-cert-p mid-run (no verdicts lost: none had been taken). Restarted:
+- labend-1      ref=0f09fefae [build]  restarted 03:36Z -> claude/ci-results-labend-1 (the cut first run kept as run1-cut-by-container-restart.log)
+- deform-cert-p ref=c5fa383ed [build, uncommitted] probes, restarted 03:36Z -> claude/ci-results-deform-cert-p (+ fleet_new.json, fleet_base.json)
+- short Deform chain on the spare core, one after another: deform-turn-c (3aec9af11) -> deform-wall-p (2da3f6cfb) -> deform-broke-a (91f2da96b)
+  (deform-turn-c was asked "after deform-cert-p, before deform-cert-c": cert-c already runs on a helper, so it runs now on the free core)
+- NEXT here: labend-2 (ref=0f09fefae [build]) when labend-1 ends; run one at a time now to keep the load near 4 cores and away from the runner's 1800 s cut.
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; they will be reused for later jobs)
 - deform-ws189-2 CARD   -> claude/ci-results-deform-ws189-2-card   (then WORKER-10 writes the table on claude/ci-results-deform-ws189-2)
@@ -18,14 +20,13 @@
   (DMGDETERMINISM run with CHROMIUM=/nonexistent: its node parts only, part 4 the page not run - browser refused)
 
 ## Queue here (in order)
-1. deform-cert-p  ref=c5fa383ed [build, uncommitted] probes (after deform-pc6-a, as * Deform asked)
+1. labend-2 (see above)
 2. labmenu2-tip   (text from jobs-moved-to-w10.md on worker5-status: NOT YET WRITTEN there at 03:23Z)
 3. dragsame-a/b, cc2-m/cc3-b, engrows-2-ab (texts on worker4/5-status: NOT YET WRITTEN)
-4. deform-wall-p  ref=2da3f6cfb
-5. deform-broke-a ref=91f2da96b
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- deform-pc6-a  probes, exit 0, all six sections (CERT tree/aero/bundle/h177, TURN tree/aero) -> claude/ci-results-deform-pc6-a
 - reds-jp3-1   jp3.js exit 0 (no gates) -> claude/ci-results-reds-jp3-1
 - labmenu-phonetrip       PHONETRIP PASS (1 PASS 0 FAIL 0 NV)  -> claude/ci-results-labmenu-phonetrip
 - labmenu-base-phonetrip  PHONETRIP PASS (1 PASS 0 FAIL 0 NV)  -> claude/ci-results-labmenu-base-phonetrip
