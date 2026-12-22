@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T22:55:38Z
+2026-12-22T22:56:42Z
 RUNNING: pl-edit-a-dc3 r4 since 22:55Z (1a3b839cb, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 22:54Z: 
@@ -159,3 +159,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-ls4f (* Deform ~22:30Z, round 2, ahead of ppread: LS4 on A gliders-wip 47471222e (Game's reshaped row) own caps + its cert break, and B deform-ls4cert-pair 42a5e688b (A + certfix 575b38134) destroy/static/cert.unconv) -> helper 23, beside or after its certfix table
 - car3-a (* Garage ~22:33Z, after ws522-cowl2: claude/garage-car-3 920aec2aa, build + _drive_traffic_check, _drive_trip_check, _vehicle_check) -> helper 25, after cowl2 and before ppread
 - r60-cook-3 DONE (helper 25, 8c8c722d7 = cut 4 + smooth 9): 4 cooks exit 0 + parked --check 0; cooked commit 9b08e9095 (14 files, map_pack.js included) as bundle + patch; gates on it PASS 7 / FAIL 1 (PREMCOOK, its one row identical on cut 4 65ce3a232) / NV 0; red on the cooked commit only: none; last subject ends with DONE. Helper 25 told to run cowl2 + car3-a before ppread
+- pl-edit-a-dc3 r3 STOPPED 22:56Z at * Perf Lead's request (FORK-EDIT update 2: the beacon mirrors frozen before each fingerprint): NO VERDICT after 15 rows (7 same, 8 DIFFER); r4 on claude/perf-editlocal-1 1a3b839cb started ALONE 22:55Z, under ci/pl-edit-a-dc3/r4/, hourly partials; cards-b3 stays paused until r4 ends
