@@ -185,3 +185,64 @@ GATE LINEUP: FAIL (6)
 [run_gates] 15/43 jobs done · running LOAD 495 s, GPSFACE 218 s
 [run_gates] 15/43 jobs done · running LOAD 525 s, GPSFACE 248 s
 [run_gates] 15/43 jobs done · running LOAD 555 s, GPSFACE 278 s
+[run_gates] 15/43 jobs done · running LOAD 585 s, GPSFACE 308 s
+[run_gates] 15/43 jobs done · running LOAD 615 s, GPSFACE 338 s
+[run_gates] 15/43 jobs done · running LOAD 645 s, GPSFACE 368 s
+[run_gates] 15/43 jobs done · running LOAD 675 s, GPSFACE 398 s
+[run_gates] 15/43 jobs done · running LOAD 705 s, GPSFACE 428 s
+[run_gates] 17/43 jobs done · running HULL 18 s, LEAVES 9 s
+=== LEAVES ===
+GATE LEAVES: PASS
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (183 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+PASS the render scale is the laptop preset's (laptop 0.5; the user's 10 Dec) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+=== PHONETRIP ===
+PASS the phone profile, trip page (?phtrip=1)
+PASS the garage page boots on the test field (FLYDIY_WORLD testfield)
+PASS the garage is up first, in the studio
+PASS the world is HELD for the first Test, not built behind the garage (held for the first Test (no parallel shader compile))
+PASS the garage keeps its resolution at the first garage (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS Test 1 rolls out IN THE PAGE (trip 17 ms, wall 28371 ms; steps shedWarm)
+PASS after the first Test the world is built (garage first ran 410 ms, under the roll-out's screen)
+PASS the flight draws at the phone's render scale (0.5) on Test 1 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6000000000000261 -> 4.599999999999851)
+PASS the way back 1 rolls in to the garage (trip 51 ms, wall 155 ms)
+PASS the garage keeps its resolution after the way back 1 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS Test 2 rolls out IN THE PAGE (trip 0 ms, wall 177 ms; steps )
+PASS the flight draws at the phone's render scale (0.5) on Test 2 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6166666666666937 -> 4.616666666666494)
+PASS the way back 2 rolls in to the garage (trip 51 ms, wall 123 ms)
+PASS the garage keeps its resolution after the way back 2 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS the garage keeps its resolution after a graphics row changed in it (GFX.set scale 0.67) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS nothing reloaded the page (reload 0, replace 0, a stored intent false)
+PASS the default trip: the garage alone (FLYDIY_WORLD none)
+PASS the garage keeps its resolution on the reload trip's garage page (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+GATE PHONETRIP: PASS
+[run_gates] 18/43 jobs done · running HULL 48 s, PHYSPAGES 24 s
+[run_gates] 18/43 jobs done · running HULL 78 s, PHYSPAGES 54 s
+[run_gates] 19/43 jobs done · running PHYSPAGES 84 s, PETRELTRIM 28 s
+[run_gates] 19/43 jobs done · running PHYSPAGES 114 s, PETRELTRIM 58 s
+[run_gates] 19/43 jobs done · running PHYSPAGES 144 s, PETRELTRIM 88 s
+[run_gates] 22/43 jobs done · running JOINPARITY 12 s, MICRO 7 s
+[run_gates] 22/43 jobs done · running JOINPARITY 42 s, MICRO 37 s
+[run_gates] 22/43 jobs done · running JOINPARITY 72 s, MICRO 67 s
+[run_gates] 22/43 jobs done · running JOINPARITY 102 s, MICRO 97 s
+[run_gates] 22/43 jobs done · running JOINPARITY 132 s, MICRO 127 s
+[run_gates] 22/43 jobs done · running JOINPARITY 162 s, MICRO 157 s
+[run_gates] 23/43 jobs done · running MICRO 187 s, MUDDEPOSIT 1 s
+[run_gates] 25/43 jobs done · running MUDDEPOSIT 31 s, LIVERYSET 5 s
+[run_gates] 25/43 jobs done · running MUDDEPOSIT 61 s, LIVERYSET 35 s
