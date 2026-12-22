@@ -8,22 +8,31 @@ LINE 02/26 start 10:23:26, from flyDiy/: test "$(git rev-parse HEAD)" = "579fb23
 LINE 02 exit 0, 0 s | HEAD checked 
 LINE 03/26 start 10:23:29, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 LINE 03 exit 0, 0 s | 
+LINE 04/26 start 10:23:32, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH
+LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  NIGHTVISIBILITY  NOT RUN YET (line 04)
-  STEADY20         NOT RUN YET (line 04)
-  TOTEM            NOT RUN YET (line 04)
-  LIVERYREACH      NOT RUN YET (line 04)
-  CAGEFIT          NOT RUN YET (line 04)
-  SWAY             NOT RUN YET (line 04)
-  SHADOWSKY        NOT RUN YET (line 04)
-  WS156            NOT RUN YET (line 04)
-  GROUNDBOX        NOT RUN YET (line 04)
-  FLEET            NOT RUN YET (line 04)
-  PACECADENCE      NOT RUN YET (line 04)
-  SCENERY          NOT RUN YET (line 04)
-  ENGINE           NOT RUN YET (line 04)
-  PERFBENCH        NOT RUN YET (line 04)
+  NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
+  STEADY20         PASS       line 04: GATE STEADY20: PASS
+  TOTEM            PASS       line 04: GATE TOTEM: PASS
+  LIVERYREACH      PASS       line 04: GATE LIVERYREACH: PASS
+  CAGEFIT          PASS       line 04: GATE CAGEFIT: PASS
+  SWAY             PASS       line 04: GATE SWAY: PASS
+  SHADOWSKY        PASS       line 04: GATE SHADOWSKY: PASS
+  WS156            PASS       line 04: GATE WS156: PASS
+  GROUNDBOX        PASS       line 04: GATE GROUNDBOX: PASS
+  FLEET            PASS       line 04: GATE FLEET: PASS
+  PACECADENCE      PASS       line 04: GATE PACECADENCE: PASS
+  SCENERY          PASS       line 04: GATE SCENERY: PASS
+  ENGINE           PASS       line 04: GATE ENGINE: PASS
+  PERFBENCH        PASS       line 04: GATE PERFBENCH: PASS
+        FAIL 1 the game menu's row "Benchmark"
+        FAIL 1 the resume disarms first (a reload in the run starts nothing)
+        FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+        FAIL 2 until.stoppedAt: STOPPED on that strip
+        FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+        FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+        FAIL 6 cold AND warm: a second launch with the cache kept
   MISSIONLIVE      NOT RUN YET (line 05)
   PANEL            NOT RUN YET (line 05)
   GENPAIRS         NOT RUN YET (line 05)
@@ -134,4 +143,4 @@ LINE 03 exit 0, 0 s |
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 14 / FAIL 0 / NO VERDICT 0
