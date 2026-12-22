@@ -1,0 +1,11 @@
+job: deform-w4-stick, UNIFY on master (WORKER-4 helper 12, job 2b)
+master SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js -> exit 0 (build f78a66a730ee); the same checkout and build as settle3 master_B; nothing committed from it
+command (from flyDiy/), run DETACHED (setsid nohup script, < /dev/null), right after master_B ended:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=UNIFY > run.log 2>&1
+run_gates exit code: 1 (last line: "BATTERY: FAIL — never deliver red.")
+UTC start: 2026-12-22T19:40:22Z
+UTC end: 2026-12-22T19:53:06Z
+nproc: 4
+node -v: v22.24.0
