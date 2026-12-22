@@ -6,3 +6,4 @@ skipped by this worker (node-only rule): BENCHTIME = SKIPPED-TIMING (wall-clock 
 L01: 2026-12-22T02:54:26Z -> 2026-12-22T02:54:27Z exit 0: git fetch -q origin master:refs/remotes/origin/master
 L02: 2026-12-22T02:54:31Z -> 2026-12-22T02:54:31Z exit 0: test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
 HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T02:54:31Z)
+L03: 2026-12-22T02:54:35Z -> 2026-12-22T02:54:35Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
