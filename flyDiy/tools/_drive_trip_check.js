@@ -33,6 +33,12 @@ const V = require(path.join(ROOT, 'src/vehicle/vehicle.js'));
 const Dr = require(path.join(ROOT, 'src/vehicle/vehicle_drive.js'));
 const VI = require(path.join(ROOT, 'src/vehicle/vehicle_island.js'));
 const SHEET = require(path.join(ROOT, 'src/cars/car_conquer.json'));
+// (WS-531, the user 22 Dec: "the van drives in the middle of the road") the drive mode's lane: the premises' rule, the AI
+// traffic's own (27_premises laneOff / laneFits). Every trip below drives in it, as the page does; a stop is in the lane, so
+// "from the stop" is from D.stopAt (the place is on the road's middle) - the same 1 m, measured to the lane's end
+const LANE = require(path.join(ROOT, 'src/core/27_premises.js'));
+const DRV = { vCruise: 25, aLatWide: 3, lane: LANE };
+const stopOf = (D, P) => (D.stopAt ? { x: D.stopAt[0], z: D.stopAt[1] } : P);
 const TRACK = (i => (i > 0 ? process.argv[i + 1] : null))(process.argv.indexOf('--track'));
 let fails = 0;
 const row = (id, ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + id.padEnd(7) + ' ' + msg); if (!ok) fails++; };
@@ -117,9 +123,9 @@ const tGraph = Date.now() - t0;
   const car0 = V.makeVehicle(V.vehicleDef(SHEET), W), P = G.places.HOME;
   car0.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), 'mk_hall'));
   for (let i = 0; i < 30; i++) car0.step(1 / 60);
-  const D0 = Dr.makeDriver(car0, G, { vCruise: 25, aLatWide: 3 }), a0 = D0.setDest('mk_hall');
+  const D0 = Dr.makeDriver(car0, G, DRV), a0 = D0.setDest('mk_hall');
   let t = 0; while (t < 2400 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D0.phase)) { D0.step(1 / 60); car0.step(1 / 60); t += 1 / 60; }
-  const e = car0.refPoint(), dE = Math.hypot(e[0] - G.places.mk_hall.x, e[2] - G.places.mk_hall.z);
+  const e = car0.refPoint(), S0 = stopOf(D0, G.places.mk_hall), dE = Math.hypot(e[0] - S0.x, e[2] - S0.z);
   row('PLAIN', a0 === 'replan' && D0.phase === 'ARRIVED' && D0.stats.uturns === 0 && dE < 1, 'HOME -> ' + TOWN.name + ' set off facing the route: setDest ' + a0 + ', ' + D0.phase + ' in ' + f(t / 60, 1) + ' min, ' +
     D0.stats.uturns + ' U-turns (a U-turn is for a new To behind - the TRIP row), ' + f(dE, 2) + ' m from the stop');
 }
@@ -149,7 +155,7 @@ let hdg = Math.atan2(P0.dz, P0.dx);
 }
 car.place(P0.x, P0.z, hdg);
 for (let i = 0; i < 30; i++) car.step(1 / 60);
-const D = Dr.makeDriver(car, G, { vCruise: 25, aLatWide: 3 });
+const D = Dr.makeDriver(car, G, DRV);
 const DT = 1 / 60, perf = { car: 0, drv: 0, n: 0, dest: [] };
 const timed = fn => { const a = process.hrtime.bigint(); const r = fn(); perf.dest.push(Number(process.hrtime.bigint() - a) / 1e6); return r; };
 const answers = [timed(() => D.setDest('mk_hall'))];
@@ -162,6 +168,22 @@ const track = [];
 const FIELD = I.spec.roads.filter(r => r.cls === 'taxiway' || r.cls === 'runway' || r.cls === 'link');
 const onField = (x, z) => FIELD.some(r => { for (let k = 0; k + 1 < r.pts.length; k++) if (VI.viSegFoot([x, z], r.pts[k], r.pts[k + 1]).d < r.w / 2 + 1) return true; return false; });
 let xtStreet = 0, xtField = 0;
+// (WS-531) THE LANE, sampled every quarter second on the trip's drive (not a manoeuvre, above 3 m/s, 25 m clear of a junction
+// or a road's end): the body's signed offset off the nearest road's centreline, + to the right of the way it is driven
+const laneS = { two: [], one: [] };
+const nearJn = (x, z) => Object.values(G.turns).some(T => Math.abs(T.x - x) < 25 && Math.abs(T.z - z) < 25 && Math.hypot(T.x - x, T.z - z) < 25);
+function laneSample(q, hdg) {
+  let best = null;
+  for (const ei of (EG.get(ek(Math.floor(q[0] / CELL), Math.floor(q[2] / CELL))) || [])) {
+    const E = G.edges[ei], A = G.nodes[E.a], B = G.nodes[E.b], dx = B.x - A.x, dz = B.z - A.z, l2 = dx * dx + dz * dz || 1e-12;
+    const f = Math.max(0, Math.min(1, ((q[0] - A.x) * dx + (q[2] - A.z) * dz) / l2)), fx = A.x + dx * f, fz = A.z + dz * f, d = Math.hypot(q[0] - fx, q[2] - fz);
+    if (!best || d < best.d) best = { d, fx, fz, E };
+  }
+  if (!best || nearJn(q[0], q[2])) return;
+  const side = (q[0] - best.fx) * -Math.sin(hdg) + (q[2] - best.fz) * Math.cos(hdg);   // + right of the heading
+  const two = LANE.laneFits(best.E.w, def.foot.half);
+  (two ? laneS.two : laneS.one).push(two ? side - LANE.laneOff(best.E.w) : side);
+}
 while (t < 3600 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D.phase)) {
   // (the start's answer is the island's: facing away from the town at HOME's stand the car may U-turn, or go round by the
   //  taxi route and the runway - 'uturn' or 'replan'. Then the two re-routes BEHIND it, each a U-turn by construction)
@@ -178,10 +200,11 @@ while (t < 3600 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D.phase)) {
   if (t >= nextChk) {
     nextChk = t + 0.25;
     for (const c of car.footprint()) { const o = offRoad(c[0], c[1]); if (o > offMax) { offMax = o; offAt = [q[0], q[2], D.phase]; } if (o > 0.3) offN++; }
+    if (D.phase === 'DRIVE' && car.out.u > 3) laneSample(q, car.heading());
     if (TRACK && track.length < 1e5 && (track.length === 0 || t - track[track.length - 1][3] >= 2)) track.push([+q[0].toFixed(1), +q[2].toFixed(1), +car.out.u.toFixed(2), +t.toFixed(1), D.phase]);
   }
 }
-const end = car.refPoint(), Pm = G.places.mk_hall, dEnd = Math.hypot(end[0] - Pm.x, end[2] - Pm.z);
+const end = car.refPoint(), Pm = stopOf(D, G.places.mk_hall), dEnd = Math.hypot(end[0] - Pm.x, end[2] - Pm.z);
 const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*/, ''));
 {
   const rms = Math.sqrt(D.stats.xtSq / Math.max(1, D.stats.xtN));
@@ -191,6 +214,18 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     answers.join(' / ') + '; U-turns: ' + turns.join(', ') + ' (tracked within ' + f(D.stats.manXt * 100, 0) + ' cm); ' + D.stats.windows + ' windows; cross-track ' + f(xtStreet) + ' m max on the streets (the town\'s 90 deg corners; < 2.5), ' + f(xtField) + ' m on the airfield\'s taxiways (the body on the pavement rules there), ' +
     f(rms, 3) + ' m rms; the body\'s corners off the road ' + f(offMax) + ' m at most (' + offN + ' corner-samples past 0.3 m' + (offAt ? ', the worst at ' + f(offAt[0], 0) + ', ' + f(offAt[1], 0) + ' ' + offAt[2] : '') +
     '); the body into the ground ' + f(pen * 1000, 0) + ' mm at most (the sheet\'s box on a junction\'s crease)');
+}
+// ---- LANE (WS-531): the van keeps to the right, as the AI traffic does; the middle of a single-track road ----
+{
+  const med = a => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[b.length >> 1] : NaN; };
+  const share = (a, tol) => a.length ? a.filter(x => Math.abs(x) <= tol).length / a.length : 0;
+  const m2 = med(laneS.two), s2 = share(laneS.two, 0.3), m1 = med(laneS.one.map(Math.abs)), s1 = share(laneS.one, 0.3);
+  const DMs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), RPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'), 'utf8');
+  const shared = /makeDriver\(car, G, \{[^}]*lane: window\.PREMISES_GEN/.test(DMs) && /off = PG\.laneOff\(t\.w\)/.test(RPs);
+  const Pl = G.places.mk_hall, dLane = D.stopAt ? Math.hypot(D.stopAt[0] - Pl.x, D.stopAt[1] - Pl.z) : 0;
+  row('LANE', shared && laneS.two.length > 200 && Math.abs(m2) < 0.15 && s2 >= 0.9 && (laneS.one.length < 20 || (m1 < 0.15 && s1 >= 0.9)) && D.stopAt && Math.abs(dLane - (LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0)) < 0.3,
+    'on the two-way roads (' + laneS.two.length + ' samples) the body ' + f(m2, 2) + ' m off its lane (the traffic\'s quarter-width, 0.9-1.6 m right of the centreline) at the median, ' + f(s2 * 100, 0) + ' % within 0.3 m (>= 90 %); ' +
+    'on the single-track roads (' + laneS.one.length + ') ' + f(m1, 2) + ' m off the middle at the median, ' + f(s1 * 100, 0) + ' % within 0.3 m; the stop in the lane ' + f(dLane, 2) + ' m right of ' + TOWN.name + '\'s place (its road ' + Pl.w + ' m: ' + f(LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0, 2) + '); one rule: the drive mode passes it, the AI traffic reads it: ' + (shared ? 'yes' : 'NO'));
 }
 // ---- PERF ----
 {
@@ -210,11 +245,11 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     const P = G.places[from];
     if (!P || !G.places[to]) { legs.push(from + ' -> ' + to + ': no such place'); return false; }
     car1.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), to)); for (let i = 0; i < 30; i++) car1.step(1 / 60);
-    const D1 = Dr.makeDriver(car1, G, { vCruise: 25, aLatWide: 3 }), a1 = D1.setDest(to);
+    const D1 = Dr.makeDriver(car1, G, DRV), a1 = D1.setDest(to);
     let t = 0, nx = 0;
     while (t < 900 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D1.phase)) { D1.step(1 / 60); car1.step(1 / 60); t += 1 / 60; vmax = Math.max(vmax, car1.out.u);
       if (onHard !== false && t >= nx) { nx = t + 0.25; for (const c of car1.footprint()) { const sf = W.surface(c[0], c[1]); if (sf !== 5 && sf !== 6) soft++; } } }
-    const e = car1.refPoint(), Q = G.places[to], dE = Math.hypot(e[0] - Q.x, e[2] - Q.z);
+    const e = car1.refPoint(), Q = G.places[to], S1 = stopOf(D1, Q), dE = Math.hypot(e[0] - S1.x, e[2] - S1.z);
     legs.push(G.places[from].name + ' -> ' + Q.name + ': ' + a1 + ', ' + D1.phase + ' ' + f(t, 0) + ' s, ' + f(dE, 2) + ' m off, ' + D1.stats.uturns + ' U-turns, x-track ' + f(D1.stats.xtMax, 2) + ' m');
     return a1 === 'replan' && D1.phase === 'ARRIVED' && dE < 1 && D1.stats.uturns === 0;
   };
@@ -258,10 +293,10 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const car2 = V.makeVehicle(V.vehicleDef(RS), W), P = G.places.HOME;
   car2.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), 'car:village'));
   for (let i = 0; i < 30; i++) car2.step(1 / 60);
-  const D2 = Dr.makeDriver(car2, G, { vCruise: 25, aLatWide: 3 }); D2.setDest('car:village');
+  const D2 = Dr.makeDriver(car2, G, DRV); D2.setDest('car:village');
   let t = 0, off = 0, vmax = 0; while (t < 1800 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D2.phase)) { D2.step(1 / 60); car2.step(1 / 60); t += 1 / 60;
     vmax = Math.max(vmax, car2.speed ? Math.abs(car2.speed()) : 0); if (((t * 60) | 0) % 15 === 0) { const e = car2.refPoint(); off = Math.max(off, offRoad(e[0], e[2])); } }
-  const e = car2.refPoint(), dV = Math.hypot(e[0] - G.places['car:village'].x, e[2] - G.places['car:village'].z);
+  const e = car2.refPoint(), S2 = stopOf(D2, G.places['car:village']), dV = Math.hypot(e[0] - S2.x, e[2] - S2.z);
   row('CARPLACES', got.length === want.length && reach.length === want.length && noRwy && useCar && D2.phase === 'ARRIVED' && dV < 2 && off < 1,
     'the car\'s own places on HOME\'s network: ' + got.map(id => G.places[id].name + ' ' + f(km(id), 1) + ' km (' + f(G.places[id].off, 0) + ' m off a road)').join(', ') +
     ' (' + reach.length + ' of ' + want.length + ' reachable); the car\'s To list without the runway ends: ' + (noRwy ? 'yes' : 'NO') + '; drive mode takes a given car (useCar): ' + (useCar ? 'yes' : 'NO') +

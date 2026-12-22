@@ -39,6 +39,7 @@ const VD_JOIN = 25;           // a join from the vehicle goes to the first node 
 const VD_UTURN_COST = 80;     // a U-turn's cost in the router, metres of road
 const VD_JUNCTION_EXTRA = 40; // (TOW-LAUNCH) a U-turn in a side street costs this much more than at an apron
 const VD_TURN_CANDIDATES = 12; // the nearest turning places priced by route()
+const VD_LANE_RAMP = 15;      // (WS-531) the lane's offset changes 1 m in this many metres of road at most
 
 const vdWrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
 const vdClamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -551,6 +552,10 @@ function makeDriver(car, G, tune) {
   tune = Object.assign({ vCruise: 20, aLat: 2.2, aDec: 1.6, aStop: 1.4 }, tune || {});
   const manT = Object.assign({ vCruise: 1.5, aDec: 0.8, aStop: 0.6, L0: 2.0, Lt: 0.6, Lmin: 2.0, Lmax: 4, tff: 0.2, stopPad: 0.03, kp: 1.2 }, tune.man || {});
   const def = car.def;
+  // THE LANE (WS-531): tune.lane = the premises' lane rule (27_premises laneOff / laneFits, the AI traffic's own): the leg is
+  // drawn that far to the RIGHT of the road's centreline, 0 on a road too narrow for two (single-track: the middle). Absent
+  // (the tow, the trailer, the vehicle gate's test roads): the centreline, to the bit
+  const laneOf = tune.lane ? (w => (tune.lane.laneFits(w, def.foot.half) ? tune.lane.laneOff(w) : 0)) : null;
   const D = {
     phase: 'IDLE', to: null, plan: null, leg: null, path: null, i: 0, man: null, manI: 0, wait: 0, Sx: {},
     log: [], stats: { xtMax: 0, xtSq: 0, xtN: 0, manXt: 0, uturns: 0, windows: 0 }, queued: null,
@@ -661,14 +666,15 @@ function makeDriver(car, G, tune) {
     return plan ? { site, plan } : null;
   }
   // the road leg's node polyline from the vehicle, the first node a join's length ahead
-  function legPoly(nodes, endPt) {
-    const p = pose(), poly = [[p.x, p.z]];
+  function legPoly(nodes, endPt, wEnd) {
+    const p = pose(), poly = [[p.x, p.z]], wv = [null];   // (wv: each vertex's road width for the lane, null: on the centreline)
     let started = false;
     const fx = Math.cos(p.hdg), fz = Math.sin(p.hdg);
-    for (const n of nodes) {
-      const N = G.nodes[n], ahead = (N.x - p.x) * fx + (N.z - p.z) * fz;
+    for (let k = 0; k < nodes.length; k++) {
+      const n = nodes[k], N = G.nodes[n], ahead = (N.x - p.x) * fx + (N.z - p.z) * fz;
       if (!started && (ahead < VD_JOIN || Math.hypot(N.x - p.x, N.z - p.z) < VD_JOIN)) continue;
       started = true; poly.push([N.x, N.z]);
+      if (laneOf) wv.push(Math.min(edgeW(nodes[k - 1], n), k + 1 < nodes.length ? edgeW(n, nodes[k + 1]) : Infinity));
     }
     // THE LEAD-IN (CAR, 13 Nov: master's HOME-DERELICT moved HOME's stand onto a junction - the route leaves 67 deg off the
     // way the car stands, and from rest it swung 3.7 m wide joining it): when the leg's first run is well off the car's
@@ -680,7 +686,7 @@ function makeDriver(car, G, tune) {
       const th = L > 1e-6 ? Math.acos(vdClamp((dx * fx + dz * fz) / L, -1, 1)) : 0;
       if (th > 20 * Math.PI / 180 && th < 120 * Math.PI / 180) {
         const lin = Math.min(15, 1.15 * def.rMin * Math.tan(th / 2) + 2);
-        if (L > 2.5 * lin) poly.splice(1, 0, [p.x + fx * lin, p.z + fz * lin]);
+        if (L > 2.5 * lin) { poly.splice(1, 0, [p.x + fx * lin, p.z + fz * lin]); if (laneOf) wv.splice(1, 0, wv[1]); }
       }
     }
     if (endPt) {
@@ -689,12 +695,40 @@ function makeDriver(car, G, tune) {
         const a = poly[poly.length - 1], b = poly.length > 1 ? poly[poly.length - 2] : null;
         if (!b) break;
         const dx = a[0] - b[0], dz = a[1] - b[1], f = ((endPt[0] - b[0]) * dx + (endPt[1] - b[1]) * dz) / (dx * dx + dz * dz || 1);
-        if (f < 1 && poly.length > 2) { poly.pop(); continue; }
+        if (f < 1 && poly.length > 2) { poly.pop(); wv.pop(); continue; }
         break;
       }
-      poly.push(endPt);
+      poly.push(endPt); wv.push(wEnd != null ? wEnd : null);
     }
-    return poly;
+    return laneOf ? laneShift(poly, wv) : poly;
+  }
+  // the width of the road between two adjacent nodes (Infinity: none - the vertex takes the other side's)
+  function edgeW(a, b) {
+    if (a == null) { const p = pose(); return G.edges[vehGraphLocate(G, p.x, p.z, p.hdg).e].w; }
+    for (const e of G.nodes[b].adj) { const E = G.edges[e]; if (E.a === a || E.b === a) return E.w; }
+    return Infinity;
+  }
+  // (WS-531) THE LEG MOVED INTO THE LANE: each vertex but the first (where the vehicle stands) laneOf(its road) to the right of
+  // the way it is driven, on the corner's bisector (a mitre, capped; a hairpin takes the way out's side). The offset changes
+  // no faster than 1 m in VD_LANE_RAMP along the leg - onto the lane from where the vehicle stands, onto a single-track road,
+  // and back to the centreline where the leg ends on it (a U-turn's start: the manoeuvre is planned on the road's middle)
+  function laneShift(poly, wv) {
+    const n = poly.length, o = new Float64Array(n), s = new Float64Array(n);
+    for (let i = 1; i < n; i++) { s[i] = s[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]); o[i] = wv[i] == null || !isFinite(wv[i]) ? 0 : laneOf(wv[i]); }
+    o[0] = 0;
+    for (let i = 1; i < n; i++) o[i] = Math.min(o[i], o[i - 1] + (s[i] - s[i - 1]) / VD_LANE_RAMP);
+    for (let i = n - 2; i >= 1; i--) o[i] = Math.min(o[i], o[i + 1] + (s[i + 1] - s[i]) / VD_LANE_RAMP);
+    const nrm = i => { const a = poly[i], b = poly[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+    const out = [poly[0].slice()];
+    for (let i = 1; i < n; i++) {
+      if (!o[i]) { out.push(poly[i].slice()); continue; }
+      const na = nrm(i - 1), nb = i + 1 < n ? nrm(i) : na, c = 1 + na[0] * nb[0] + na[1] * nb[1];
+      let bx, bz;
+      if (c < 0.16) { bx = nb[0]; bz = nb[1]; }
+      else { bx = (na[0] + nb[0]) / c; bz = (na[1] + nb[1]) / c; const m = Math.hypot(bx, bz); if (m > 2.5) { bx *= 2.5 / m; bz *= 2.5 / m; } }
+      out.push([poly[i][0] + bx * o[i], poly[i][1] + bz * o[i]]);
+    }
+    return out;
   }
   // a road leg sampled in a WINDOW (VD_WIN ahead): the GP_MAXPTS fix. A re-plan starts the window at the vertex
   // BEFORE the segment the vehicle is on - the corners it shares with the window before are drawn the same, so the
@@ -720,7 +754,8 @@ function makeDriver(car, G, tune) {
     }
     const last = k >= leg.poly.length - 1;
     D.stats.windows++;
-    return vehPath(out, { stop: last && leg.stop, r: leg.r, w: leg.w, rFloor: 1.15 * def.rMin, dir: 1 });
+    return vehPath(out, Object.assign({ stop: last && leg.stop, r: leg.r, w: leg.w, rFloor: 1.15 * def.rMin, dir: 1 },
+      laneOf ? { dev: Math.max(0.5, leg.w / 2 - 1.3 - laneOf(leg.w)) } : {}));
   }
   // the narrowest road on a route (the corners' fillets are cut to it)
   function legW(nodes) {
@@ -730,6 +765,7 @@ function makeDriver(car, G, tune) {
     return w;
   }
   function startLeg(leg) {
+    if (leg.then === 'arrive') D.stopAt = leg.poly[leg.poly.length - 1].slice();   // (WS-531: the stop in the lane - the place is on the road's middle)
     D.leg = leg; D.path = windowPath(leg); D.i = 0; D.phase = 'DRIVE'; D.Sx = {};
   }
   function plan(to, why) {
@@ -737,7 +773,7 @@ function makeDriver(car, G, tune) {
     if (!R) { say('no-route', 'no road to ' + placeName(to)); D.phase = 'IDLE'; return 'none'; }
     if (R.kind === 'drive') {
       const P = G.places[to];
-      startLeg({ poly: legPoly(R.nodes.slice(0, -1), [P.x, P.z]), stop: true, then: 'arrive', w: legW(R.nodes) });
+      startLeg({ poly: legPoly(R.nodes.slice(0, -1), [P.x, P.z], P.w), stop: true, then: 'arrive', w: legW(R.nodes) });
       say('route', (why || 'route') + ': ' + Math.round(R.cost) + ' m to ' + placeName(to));
       return 'replan';
     }
@@ -749,7 +785,7 @@ function makeDriver(car, G, tune) {
     }
     if (!U && R.drive) {
       const P = G.places[to];
-      startLeg({ poly: legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z]), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
+      startLeg({ poly: legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z], P.w), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
       say('route', (why || 'route') + ': ' + Math.round(R.drive.cost) + ' m to ' + placeName(to) + ' (no U-turn fits: on the long way)');
       return 'replan';
     }
