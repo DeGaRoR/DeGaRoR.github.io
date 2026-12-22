@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 55 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 68 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -69,19 +69,19 @@ MIXLEAD PASS  [GATE MIXLEAD: PASS]
 FLOATKIT PASS  [GATE FLOATKIT: PASS]
 KITHOST PASS  [GATE KITHOST: PASS]
 ## line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,MUDDEPOSIT,HULL,POSEBACK,DASH
-DESIGN (running / not printed yet)
-PODEDITOR (running / not printed yet)
-PAVEMENT (running / not printed yet)
-ROCKS (running / not printed yet)
-MOUNT (running / not printed yet)
-DRAGROWS (running / not printed yet)
-LODS (running / not printed yet)
-PHONELAND (running / not printed yet)
-GEARFALL (running / not printed yet)
-MUDDEPOSIT (running / not printed yet)
-HULL (running / not printed yet)
-POSEBACK (running / not printed yet)
-DASH (running / not printed yet)
+DESIGN PASS  [GATE DESIGN: PASS]
+PODEDITOR PASS  [GATE PODEDITOR: PASS]
+PAVEMENT PASS  [GATE PAVEMENT: PASS]
+ROCKS PASS  [GATE ROCKS: PASS]
+MOUNT PASS  [GATE MOUNT: PASS]
+DRAGROWS PASS  [GATE DRAGROWS: PASS]
+LODS PASS  [GATE LODS: PASS]
+PHONELAND PASS  [GATE PHONELAND: PASS]
+GEARFALL PASS  [GATE GEARFALL: PASS]
+MUDDEPOSIT PASS  [GATE MUDDEPOSIT: PASS]
+HULL PASS  [GATE HULL: PASS]
+POSEBACK PASS  [GATE POSEBACK: PASS]
+DASH PASS  [GATE DASH: PASS]
 BENCHTIME SKIPPED-TIMING (withheld by the runner from this line: a timing gate)
 ## line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
    (not run yet)
@@ -119,4 +119,4 @@ BENCHTIME SKIPPED-TIMING (withheld by the runner from this line: a timing gate)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 55 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 68 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING

@@ -1,6 +1,7 @@
 runner: WORKER-7e (cloud, spawned by WORKER-7), its own lane (nothing beside it)
 job: a0-cut4-4 (A0 Assist landing; list a0-cut4-4.txt + README.txt on claude/a0-cut4-jobs @ fdbcb44fe8ec997dcc510e37aaeb75a510034305)
 ref: 4320f7a86ee187261baa56f78bc0d87eb6ba392f (claude/a0-cut4, built: no build)
+HEAD 4320f7a86ee187261baa56f78bc0d87eb6ba392f, checked (line 2, 2026-12-22T20:29:32Z)
 checkout: /workspace/cut4, a fresh repo with a depth-1 fetch of exactly that SHA, checked out detached (the old checkout's fetch by SHA needed GitHub to prepare older history)
 UTC start: 2026-12-22T20:21:16Z
 nproc: 4
