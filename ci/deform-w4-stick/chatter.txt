@@ -1,0 +1,74 @@
+deform-w4-stick chatter (ref 3275ea774e9fbcdb5f9d47bb4c76144e594202a2, the stick law), t = 12..15 s, every frame (181 frames).
+Same probe as deform-w4-chatter: probe/mkcore2.js (= that job's mkcore.js plus a branch for this ref's law: st = the node is under SCRAPE_HOLD and the stick law ran this substep; cl = 1 when Fm > 0.8 Fn, it SLIDES, 0 when it STICKS; flips = stick<->slide changes between consecutive such substeps of one node), probe/mk8.js unchanged, probe/chan2.js (= chan.js with the wording of the hold columns changed to stick/slide). Runs: FLYDIY_CORE=tools/_probe_core.js node --max-old-space-size=6144 tools/_probe_chatter.js --build jodel|metal (exit 0 0 ; UTC 2026-12-22T17:58:35Z - 2026-12-22T18:00:36Z, beside wallfold3 step 2). Logs ch_stick_jodel.log, ch_stick_metal.log; the table below is chan2.js's own output.
+
+At a glance (numbers from the table below; e633 / 7c2b from deform-w4-chatter's diag.txt, the same probe on those refs):
+  piece                the piece's fastest speed, mean / last 1 s mean (m/s)     e633 (first hold)     7c2b (no hold)
+  jodel fin #97        0.0289 / 0.0048                                           0.2430 / 0.2764       -
+  metal core           0.3461 / 0.1356                                           0.6700 / 0.4590       -
+  metal #12            0.2751 / 0.2846                                           0.2139 / 0.1501       0.0889 / 0.0644
+  - jodel fin: the contacts barely move (slide means 2-5 mm/s); 3 of 4 have Fm > 0.8 Fn on every substep (they slide, slowly), VX#108 sticks 3 % (14 flips).
+  - metal core: the fastest are TW#116, AXLER/AXLEL#114/115 (not contacts, no member to one) and WR#62/WB#66 (WB#66 0.69 m/s mean, 1.34 max). WF#40/WF#54 stick all the time; WB#67 / WB#68 / WB#69 / WF#41 flip stick<->slide 200 / 149 / 185 / 176 times per second of substeps (5.0 / 7.0 / 5.7 / 5.3 per s frame to frame), sliding 85 / 79 / 60 / 9 % of their substeps.
+  - metal #12: the fastest are the tail nodes HF#88, HR#92, HB#96, HTR#72, HR#80 (0.26-0.29 m/s mean), none a contact; TPB#28 sticks 74.7 % of substeps (slides 25.3 %, slide mean 0.059 m/s, 10 flips); HR#80 touches in 7 frames, sliding. #12 does not slow over the window (last 1 s 0.2846 vs window 0.2751), faster than on e633 and 7c2b. settle.txt: "metal trunk-2.5: every detached piece still at 15 s (fastest 0.344 m/s)".
+
+
+=== stick_jodel: jodel fin#97 (pc 1, 13 nodes at t=12; 181 frames, t 12..15 s) ===
+fastest nodes (frames in the top 5 / as the fastest; frames it was a ground contact; mean/max speed m/s; a member to a contact node?):
+  VF#102: top5 176, fastest 0; contact 0; speed mean 0.0211 max 0.2098; members to contacts: VX#104 VR#99 VX#100 VX#108
+  VR#99: top5 160, fastest 10; contact 100; speed mean 0.0237 max 0.2462; members to contacts: VX#100 VX#104
+  VX#104: top5 118, fastest 113; contact 118; speed mean 0.0050 max 0.0075; members to contacts: VX#100 VR#99 VX#108
+  VX#100: top5 106, fastest 0; contact 102; speed mean 0.0049 max 0.1227; members to contacts: VR#99 VX#104
+  VX#108: top5 104, fastest 0; contact 104; speed mean 0.0034 max 0.0037; members to contacts: VX#104
+  VF#98: top5 80, fastest 58; contact 0; speed mean 0.0563 max 0.2470; members to contacts: VX#100 VR#99 VX#104
+  FIN#97: top5 68, fastest 0; contact 0; speed mean 0.0491 max 0.2013; members to contacts: VX#108
+  VR#103: top5 56, fastest 0; contact 0; speed mean 0.0542 max 0.2078; members to contacts: VX#104 VR#99 VX#100 VX#108
+  VX#101: top5 21, fastest 0; contact 0; speed mean 0.0400 max 0.1293; members to contacts: VR#99
+  VR#107: top5 11, fastest 0; contact 0; speed mean 0.0170 max 0.0569; members to contacts: VX#108 VX#104
+  the piece's fastest speed: mean 0.0289, max 0.2470, last 1 s mean 0.0048 m/s
+contact nodes (in contact = the ground pass computed an Fn this frame):
+  VX#100: in contact 176/181 frames; Fn mean 8.2 N, sd 2.0 (25 %), min 0.0, max 20.9, crossings of its mean 4.0/s; v_y sign changes 12.7/s; slide speed mean 0.0022 max 0.0229 m/s; under 0.2 m/s (the stick law): in it 176 frames (20782 substeps), slid (Fm > 0.8 Fn) 20782 substeps, stuck 0 (slid share 100.0 %), sliding at the frame's last substep in 176 frames; stick<->slide flips 0 over 3.00 s = 0.0/s (substep), 0.0/s (frame to frame)
+  VX#104: in contact 179/181 frames; Fn mean 29.3 N, sd 4.7 (16 %), min 0.0, max 36.8, crossings of its mean 3.7/s; v_y sign changes 13.0/s; slide speed mean 0.0042 max 0.0151 m/s; under 0.2 m/s (the stick law): in it 179 frames (21366 substeps), slid (Fm > 0.8 Fn) 21366 substeps, stuck 0 (slid share 100.0 %), sliding at the frame's last substep in 179 frames; stick<->slide flips 0 over 3.00 s = 0.0/s (substep), 0.0/s (frame to frame)
+  VX#108: in contact 181/181 frames; Fn mean 14.1 N, sd 3.7 (26 %), min 6.0, max 44.4, crossings of its mean 3.7/s; v_y sign changes 13.7/s; slide speed mean 0.0045 max 0.0154 m/s; under 0.2 m/s (the stick law): in it 181 frames (21720 substeps), slid (Fm > 0.8 Fn) 21037 substeps, stuck 683 (slid share 96.9 %), sliding at the frame's last substep in 176 frames; stick<->slide flips 14 over 3.00 s = 4.7/s (substep), 2.0/s (frame to frame)
+  VR#99: in contact 118/181 frames; Fn mean 5.4 N, sd 2.5 (45 %), min 0.0, max 18.2, crossings of its mean 2.3/s; v_y sign changes 4.0/s; slide speed mean 0.0020 max 0.0348 m/s; under 0.2 m/s (the stick law): in it 118 frames (13921 substeps), slid (Fm > 0.8 Fn) 13921 substeps, stuck 0 (slid share 100.0 %), sliding at the frame's last substep in 118 frames; stick<->slide flips 0 over 3.00 s = 0.0/s (substep), 0.0/s (frame to frame)
+
+=== stick_metal: metal core (pc 0, 56 nodes at t=12; 181 frames, t 12..15 s) ===
+fastest nodes (frames in the top 5 / as the fastest; frames it was a ground contact; mean/max speed m/s; a member to a contact node?):
+  TW#116: top5 133, fastest 60; contact 0; speed mean 0.1990 max 0.4165; members to contacts: none
+  AXLER#115: top5 121, fastest 2; contact 0; speed mean 0.1825 max 0.3672; members to contacts: none
+  AXLEL#114: top5 116, fastest 5; contact 0; speed mean 0.1826 max 0.3819; members to contacts: none
+  WR#62: top5 60, fastest 38; contact 0; speed mean 0.4398 max 0.8178; members to contacts: WB#66 WB#65 WB#68
+  S2BL#8: top5 50, fastest 0; contact 0; speed mean 0.1470 max 0.3346; members to contacts: none
+  S2BR#9: top5 50, fastest 0; contact 0; speed mean 0.1465 max 0.2846; members to contacts: none
+  WB#66: top5 45, fastest 30; contact 3; speed mean 0.6910 max 1.3382; members to contacts: WR#62 WB#65 WB#68 WB#67
+  WR#64: top5 33, fastest 13; contact 0; speed mean 0.2357 max 0.5135; members to contacts: WB#69 WB#68
+  WB#65: top5 32, fastest 0; contact 0; speed mean 0.2075 max 0.4071; members to contacts: WB#66 WR#62 WB#67 WB#68
+  WB#70: top5 30, fastest 0; contact 0; speed mean 0.2432 max 0.5084; members to contacts: WB#69 WB#68 WB#67
+  the piece's fastest speed: mean 0.3461, max 1.3382, last 1 s mean 0.1356 m/s
+contact nodes (in contact = the ground pass computed an Fn this frame):
+  WF#40: in contact 181/181 frames; Fn mean 1671.1 N, sd 122.5 (7 %), min 1350.0, max 1893.7, crossings of its mean 4.3/s; v_y sign changes 6.0/s; slide speed mean 0.0000 max 0.0000 m/s; under 0.2 m/s (the stick law): in it 181 frames (24435 substeps), slid (Fm > 0.8 Fn) 2 substeps, stuck 24433 (slid share 0.0 %), sliding at the frame's last substep in 0 frames; stick<->slide flips 4 over 3.00 s = 1.3/s (substep), 0.0/s (frame to frame)
+  WF#41: in contact 181/181 frames; Fn mean 686.0 N, sd 101.3 (15 %), min 417.6, max 878.1, crossings of its mean 5.7/s; v_y sign changes 6.7/s; slide speed mean 0.0005 max 0.0179 m/s; under 0.2 m/s (the stick law): in it 181 frames (24435 substeps), slid (Fm > 0.8 Fn) 2258 substeps, stuck 22177 (slid share 9.2 %), sliding at the frame's last substep in 12 frames; stick<->slide flips 528 over 3.00 s = 176.0/s (substep), 5.3/s (frame to frame)
+  WF#54: in contact 181/181 frames; Fn mean 5715.0 N, sd 960.8 (17 %), min 3466.8, max 7121.8, crossings of its mean 3.0/s; v_y sign changes 6.7/s; slide speed mean 0.0000 max 0.0000 m/s; under 0.2 m/s (the stick law): in it 181 frames (24435 substeps), slid (Fm > 0.8 Fn) 0 substeps, stuck 24435 (slid share 0.0 %), sliding at the frame's last substep in 0 frames; stick<->slide flips 0 over 3.00 s = 0.0/s (substep), 0.0/s (frame to frame)
+  WB#65: in contact 85/181 frames; Fn mean 117.1 N, sd 47.9 (41 %), min 0.0, max 198.9, crossings of its mean 1.7/s; v_y sign changes 4.3/s; slide speed mean 0.0254 max 0.1073 m/s; under 0.2 m/s (the stick law): in it 85 frames (11352 substeps), slid (Fm > 0.8 Fn) 11352 substeps, stuck 0 (slid share 100.0 %), sliding at the frame's last substep in 85 frames; stick<->slide flips 0 over 3.00 s = 0.0/s (substep), 0.0/s (frame to frame)
+  WB#67: in contact 176/181 frames; Fn mean 239.9 N, sd 55.5 (23 %), min 0.0, max 376.0, crossings of its mean 3.7/s; v_y sign changes 10.7/s; slide speed mean 0.0198 max 0.0852 m/s; under 0.2 m/s (the stick law): in it 176 frames (23730 substeps), slid (Fm > 0.8 Fn) 20238 substeps, stuck 3492 (slid share 85.3 %), sliding at the frame's last substep in 150 frames; stick<->slide flips 601 over 3.00 s = 200.3/s (substep), 5.0/s (frame to frame)
+  WB#68: in contact 181/181 frames; Fn mean 148.2 N, sd 26.0 (18 %), min 93.1, max 280.2, crossings of its mean 4.3/s; v_y sign changes 16.7/s; slide speed mean 0.0162 max 0.1111 m/s; under 0.2 m/s (the stick law): in it 181 frames (24435 substeps), slid (Fm > 0.8 Fn) 19189 substeps, stuck 5246 (slid share 78.5 %), sliding at the frame's last substep in 144 frames; stick<->slide flips 447 over 3.00 s = 149.0/s (substep), 7.0/s (frame to frame)
+  WB#66: in contact 138/181 frames; Fn mean 63.6 N, sd 31.2 (49 %), min 0.0, max 222.4, crossings of its mean 3.7/s; v_y sign changes 13.0/s; slide speed mean 0.0069 max 0.4362 m/s; under 0.2 m/s (the stick law): in it 136 frames (18183 substeps), slid (Fm > 0.8 Fn) 697 substeps, stuck 17486 (slid share 3.8 %), sliding at the frame's last substep in 6 frames; stick<->slide flips 7 over 3.00 s = 2.3/s (substep), 1.3/s (frame to frame)
+  MNTTL#33: in contact 155/181 frames; Fn mean 1519.0 N, sd 809.4 (53 %), min 0.0, max 3008.9, crossings of its mean 3.0/s; v_y sign changes 2.7/s; slide speed mean 0.0005 max 0.0053 m/s; under 0.2 m/s (the stick law): in it 155 frames (20685 substeps), slid (Fm > 0.8 Fn) 406 substeps, stuck 20279 (slid share 2.0 %), sliding at the frame's last substep in 4 frames; stick<->slide flips 14 over 3.00 s = 4.7/s (substep), 1.3/s (frame to frame)
+  MNTTR#34: in contact 72/181 frames; Fn mean 499.2 N, sd 332.6 (67 %), min 0.0, max 1175.3, crossings of its mean 2.7/s; v_y sign changes 2.7/s; slide speed mean 0.0007 max 0.0071 m/s; under 0.2 m/s (the stick law): in it 72 frames (9021 substeps), slid (Fm > 0.8 Fn) 306 substeps, stuck 8715 (slid share 3.4 %), sliding at the frame's last substep in 7 frames; stick<->slide flips 20 over 3.00 s = 6.7/s (substep), 2.7/s (frame to frame)
+  WR#62: in contact 101/181 frames; Fn mean 134.3 N, sd 25.9 (19 %), min 53.0, max 258.4, crossings of its mean 5.0/s; v_y sign changes 9.3/s; slide speed mean 0.0009 max 0.0873 m/s; under 0.2 m/s (the stick law): in it 101 frames (13538 substeps), slid (Fm > 0.8 Fn) 75 substeps, stuck 13463 (slid share 0.6 %), sliding at the frame's last substep in 1 frames; stick<->slide flips 1 over 3.00 s = 0.3/s (substep), 0.3/s (frame to frame)
+  WB#69: in contact 56/181 frames; Fn mean 78.0 N, sd 51.3 (66 %), min 0.0, max 371.7, crossings of its mean 3.0/s; v_y sign changes 5.7/s; slide speed mean 0.0052 max 0.0300 m/s; under 0.2 m/s (the stick law): in it 56 frames (7343 substeps), slid (Fm > 0.8 Fn) 4397 substeps, stuck 2946 (slid share 59.9 %), sliding at the frame's last substep in 35 frames; stick<->slide flips 555 over 3.00 s = 185.0/s (substep), 5.7/s (frame to frame)
+
+=== stick_metal: metal #12 (pc 1, 61 nodes at t=12; 181 frames, t 12..15 s) ===
+fastest nodes (frames in the top 5 / as the fastest; frames it was a ground contact; mean/max speed m/s; a member to a contact node?):
+  HF#88: top5 94, fastest 48; contact 0; speed mean 0.2859 max 0.5137; members to contacts: none
+  HR#92: top5 88, fastest 20; contact 0; speed mean 0.2777 max 0.4878; members to contacts: none
+  HB#96: top5 80, fastest 7; contact 0; speed mean 0.2801 max 0.4905; members to contacts: none
+  HTR#72: top5 74, fastest 0; contact 0; speed mean 0.2807 max 0.4880; members to contacts: TPB#28
+  HR#80: top5 73, fastest 20; contact 2; speed mean 0.2608 max 0.5114; members to contacts: none
+  HF#76: top5 54, fastest 21; contact 0; speed mean 0.2639 max 0.5035; members to contacts: HR#80
+  HB#84: top5 51, fastest 1; contact 0; speed mean 0.2590 max 0.5090; members to contacts: HR#80
+  HTL#71: top5 48, fastest 1; contact 0; speed mean 0.2580 max 0.5049; members to contacts: HR#80 TPB#28
+  VR#111: top5 40, fastest 28; contact 0; speed mean 0.2777 max 0.5780; members to contacts: none
+  S3TR#15: top5 37, fastest 12; contact 0; speed mean 0.1955 max 0.2517; members to contacts: none
+  the piece's fastest speed: mean 0.2751, max 0.5780, last 1 s mean 0.2846 m/s
+contact nodes (in contact = the ground pass computed an Fn this frame):
+  TPB#28: in contact 181/181 frames; Fn mean 327.6 N, sd 28.6 (9 %), min 220.8, max 394.7, crossings of its mean 15.0/s; v_y sign changes 22.0/s; slide speed mean 0.0590 max 0.1201 m/s; under 0.2 m/s (the stick law): in it 181 frames (24435 substeps), slid (Fm > 0.8 Fn) 6187 substeps, stuck 18248 (slid share 25.3 %), sliding at the frame's last substep in 45 frames; stick<->slide flips 10 over 3.00 s = 3.3/s (substep), 1.3/s (frame to frame)
+  HR#80: in contact 7/181 frames; Fn mean 14.1 N, sd 9.3 (66 %), min 0.0, max 31.6, crossings of its mean 1.0/s; v_y sign changes 1.0/s; slide speed mean 0.1163 max 0.2094 m/s; under 0.2 m/s (the stick law): in it 6 frames (700 substeps), slid (Fm > 0.8 Fn) 700 substeps, stuck 0 (slid share 100.0 %), sliding at the frame's last substep in 6 frames; stick<->slide flips 0 over 3.00 s = 0.0/s (substep), 0.0/s (frame to frame)
