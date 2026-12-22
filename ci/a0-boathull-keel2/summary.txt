@@ -1,7 +1,11 @@
-RUNNING (partial log)
-BOATLAB NO VERDICT (no section in the log: not run or cut)
-HULL NO VERDICT (no section in the log: not run or cut)
+DONE 2026-12-22T07:35:44Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+BOATLAB FAIL | first failing line: FAIL seawind: B4 the drawn keel +6.0 cm from the keel the water floats (median of 54 stations, p10 +4.7, p90 +78.5; within 3 cm)
+  FAIL rows (1), word for word:
+    FAIL seawind: B4 the drawn keel +6.0 cm from the keel the water floats (median of 54 stations, p10 +4.7, p90 +78.5; within 3 cm)
+HULL PASS
 
-TOTALS: 0 PASS, 0 FAIL, 2 NO VERDICT, 0 SKIPPED (of 2)
+TOTALS: 1 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 2)
 
 Log section lines:
+### run_gates exit 1
+### command exit 0
