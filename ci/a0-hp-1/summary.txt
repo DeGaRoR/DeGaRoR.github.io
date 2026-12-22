@@ -1,5 +1,6 @@
-a0-hp-1 (A0 Integration + A0 Assist, HOTFIX CANDIDATE a0-hp, list a0-hp-1.txt of claude/a0-hp-jobs 0978653a1): on a295de805 (claude/ready/a0-hp-test-1, build 5e2c1bb13192, committed: no build), every line from flyDiy/ in order; in progress. L<nn>.log = list line nn (comment lines not counted); B27_*.log = the red gates once on the base 28eb53644.
+STOPPED a0-hp-1 (obsolete, at A0 Integration's word, 22 Dec ~06:47Z: hp-test-2 is published, hp-test-3 replaces it): lines 1-21 done; line 22 (CLOUD) killed mid-run; lines 23-26 and the base line 27 (red gates on 28eb53644) dropped. SO FAR: PASS 105 / FAIL 13 / NO VERDICT 0
 
+a0-hp-1 (A0 Assist, HOTFIX CANDIDATE a0-hp, list a0-hp-1.txt of claude/a0-hp-jobs 0978653a1): on a295de805 (claude/ready/a0-hp-test-1, build 5e2c1bb13192, committed, no build). L<nn>.log = list line nn. Line 2 (HEAD check) first failed by this runner's fault (its own result commits had moved HEAD; fixed, run again: HEAD checked) and ran again after the container restart (checked). No base comparison was made (stopped before line 27).
 HEADCHECK git rev-parse HEAD = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 = the job's ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 MASTERFETCH origin/master = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (2026-12-22T02:32:33Z)
 LINE 01/27 start 02:32:33, from flyDiy/: git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
@@ -49,6 +50,8 @@ LINE 20/27 start 06:25:46, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 20 exit 0, 785 s | 1 GATE lines, 0 FAIL
 LINE 21/27 start 06:38:54, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
 LINE 21 exit 0, 297 s | 1 GATE lines, 0 FAIL
+LINE 22/27 start 06:43:54, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+=== STOPPED 2026-12-22T06:47:23Z by request (A0 Integration: the a0-hp jobs are obsolete, hp-test-2 published, hp-test-3 replaces them): line 22 (CLOUD) killed mid-run, lines 23-26 and the base line 27 dropped; partial pushed
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -214,7 +217,7 @@ LINE 21 exit 0, 297 s | 1 GATE lines, 0 FAIL
   PARKED           PASS       line 19: GATE PARKED: PASS
   NOCONES          PASS       line 20: GATE NOCONES: PASS
   DMGCERTCOST      PASS       line 21: GATE DMGCERTCOST: PASS
-  CLOUD            NOT RUN YET (line 22)
+  CLOUD            RUNNING    (line 22)
   BOOTLIFT         NOT RUN YET (line 23)
   WALKSKIP         NOT RUN YET (line 24)
   TOW              NOT RUN YET (line 25)

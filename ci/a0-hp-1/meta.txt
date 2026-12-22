@@ -37,3 +37,4 @@ HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T02:34:13Z, li
 HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T03:34:18Z, after the container restart)
 resumed 2026-12-22T03:34:27Z (container restart)
 HEADCHECK after the restart: git rev-parse HEAD = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 = the job's ref
+stopped 2026-12-22T06:47:23Z by request (obsolete); lines 1-21 done, 22 cut, 23-27 dropped
