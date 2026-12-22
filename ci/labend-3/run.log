@@ -13,3 +13,204 @@ HEAD 0f09fefae09ff688a6a354d7c209c841f08538a6, checked
 tools/flight_core.js (5231.1 KB), index.html (21276.8 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0e25c284ea08 (496 named inputs), 2464 ms
 
 ##### S3-build exit 0 (2026-12-22T05:17:08Z)
+
+##### G1 (2026-12-22T05:17:16Z): cd /workspace/wt-labend-3 && cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=RADIALDIV,APSMOOTH,TOW,MISSIONFEAS,ENGTORQUE,DESIGNSIM
+[run_gates] 0/8 jobs done · running RADIALDIV 30 s, TOW/0 30 s
+[run_gates] 0/8 jobs done · running RADIALDIV 60 s, TOW/0 60 s
+[run_gates] 0/8 jobs done · running RADIALDIV 90 s, TOW/0 90 s
+[run_gates] 0/8 jobs done · running RADIALDIV 120 s, TOW/0 120 s
+[run_gates] 0/8 jobs done · running RADIALDIV 150 s, TOW/0 150 s
+[run_gates] 0/8 jobs done · running RADIALDIV 180 s, TOW/0 180 s
+[run_gates] 0/8 jobs done · running RADIALDIV 210 s, TOW/0 210 s
+[run_gates] 0/8 jobs done · running RADIALDIV 240 s, TOW/0 240 s
+[run_gates] 0/8 jobs done · running RADIALDIV 270 s, TOW/0 270 s
+[run_gates] 0/8 jobs done · running RADIALDIV 300 s, TOW/0 300 s
+[run_gates] 0/8 jobs done · running RADIALDIV 330 s, TOW/0 330 s
+[run_gates] 1/8 jobs done · running RADIALDIV 360 s, TOW/1 9 s
+[run_gates] 1/8 jobs done · running RADIALDIV 390 s, TOW/1 39 s
+[run_gates] 1/8 jobs done · running RADIALDIV 420 s, TOW/1 69 s
+[run_gates] 1/8 jobs done · running RADIALDIV 450 s, TOW/1 99 s
+[run_gates] 1/8 jobs done · running RADIALDIV 480 s, TOW/1 129 s
+[run_gates] 1/8 jobs done · running RADIALDIV 510 s, TOW/1 159 s
+[run_gates] 1/8 jobs done · running RADIALDIV 540 s, TOW/1 189 s
+[run_gates] 1/8 jobs done · running RADIALDIV 571 s, TOW/1 219 s
+[run_gates] 1/8 jobs done · running RADIALDIV 601 s, TOW/1 249 s
+[run_gates] 1/8 jobs done · running RADIALDIV 631 s, TOW/1 279 s
+[run_gates] 1/8 jobs done · running RADIALDIV 661 s, TOW/1 309 s
+[run_gates] 2/8 jobs done · running RADIALDIV 691 s, TOW/2 15 s
+[run_gates] 2/8 jobs done · running RADIALDIV 721 s, TOW/2 45 s
+[run_gates] 2/8 jobs done · running RADIALDIV 751 s, TOW/2 75 s
+[run_gates] 2/8 jobs done · running RADIALDIV 781 s, TOW/2 105 s
+[run_gates] 2/8 jobs done · running RADIALDIV 811 s, TOW/2 135 s
+[run_gates] 2/8 jobs done · running RADIALDIV 841 s, TOW/2 165 s
+[run_gates] 2/8 jobs done · running RADIALDIV 871 s, TOW/2 195 s
+[run_gates] 2/8 jobs done · running RADIALDIV 901 s, TOW/2 225 s
+[run_gates] 2/8 jobs done · running RADIALDIV 931 s, TOW/2 255 s
+[run_gates] 2/8 jobs done · running RADIALDIV 961 s, TOW/2 285 s
+[run_gates] 2/8 jobs done · running RADIALDIV 991 s, TOW/2 315 s
+[run_gates] 2/8 jobs done · running RADIALDIV 1021 s, TOW/2 345 s
+[run_gates] 2/8 jobs done · running RADIALDIV 1051 s, TOW/2 375 s
+[run_gates] 2/8 jobs done · running RADIALDIV 1081 s, TOW/2 405 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1111 s, MISSIONFEAS 27 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1141 s, MISSIONFEAS 57 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1171 s, MISSIONFEAS 87 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1201 s, MISSIONFEAS 117 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1231 s, MISSIONFEAS 147 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1261 s, MISSIONFEAS 177 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1291 s, MISSIONFEAS 207 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1321 s, MISSIONFEAS 237 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1351 s, MISSIONFEAS 267 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1381 s, MISSIONFEAS 297 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1411 s, MISSIONFEAS 327 s
+[run_gates] 3/8 jobs done · running RADIALDIV 1441 s, MISSIONFEAS 357 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+=== TOW ===
+--- shard 0/3 (351.3 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.2 m/s, bank 0.9 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.0 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 4.0 deg (15.1 s at 26.6 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 3.934 ms without the line, 6.279 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (324.8 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.26 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (408.4 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 910 m in (396 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1305 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+[run_gates] 4/8 jobs done · running MISSIONFEAS 387 s, DESIGNSIM 22 s
+[run_gates] 5/8 jobs done · running DESIGNSIM 52 s, ENGTORQUE 10 s
+[run_gates] 5/8 jobs done · running DESIGNSIM 82 s, ENGTORQUE 40 s
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+
+DESIGNCHECK: 0/2 ok, 2 FAIL
+GATE DESIGNSIM: FAIL
+(exit code 1)
+[run_gates] 7/8 jobs done · running APSMOOTH 7 s
+[run_gates] 7/8 jobs done · running APSMOOTH 37 s
+[run_gates] 7/8 jobs done · running APSMOOTH 67 s
+[run_gates] 7/8 jobs done · running APSMOOTH 97 s
+[run_gates] 7/8 jobs done · running APSMOOTH 127 s
+[run_gates] 7/8 jobs done · running APSMOOTH 157 s
+[run_gates] 7/8 jobs done · running APSMOOTH 187 s
+[run_gates] 7/8 jobs done · running APSMOOTH 218 s
+[run_gates] 7/8 jobs done · running APSMOOTH 248 s
+[run_gates] 7/8 jobs done · running APSMOOTH 278 s
+[run_gates] 7/8 jobs done · running APSMOOTH 308 s
+[run_gates] 7/8 jobs done · running APSMOOTH 338 s
+[run_gates] 7/8 jobs done · running APSMOOTH 368 s
+[run_gates] 7/8 jobs done · running APSMOOTH 398 s
+[run_gates] 7/8 jobs done · running APSMOOTH 428 s
+[run_gates] 7/8 jobs done · running APSMOOTH 458 s
+[run_gates] 7/8 jobs done · running APSMOOTH 488 s
+[run_gates] 7/8 jobs done · running APSMOOTH 518 s
+[run_gates] 7/8 jobs done · running APSMOOTH 548 s
+[run_gates] 7/8 jobs done · running APSMOOTH 578 s
+[run_gates] 7/8 jobs done · running APSMOOTH 608 s
+[run_gates] 7/8 jobs done · running APSMOOTH 638 s
+[run_gates] 7/8 jobs done · running APSMOOTH 668 s
+[run_gates] 7/8 jobs done · running APSMOOTH 698 s
+[run_gates] 7/8 jobs done · running APSMOOTH 728 s
+[run_gates] 7/8 jobs done · running APSMOOTH 758 s
+[run_gates] 7/8 jobs done · running APSMOOTH 788 s
+[run_gates] 7/8 jobs done · running APSMOOTH 818 s
+[run_gates] 7/8 jobs done · running APSMOOTH 848 s
+[run_gates] 7/8 jobs done · running APSMOOTH 878 s
+[run_gates] 7/8 jobs done · running APSMOOTH 908 s
+[run_gates] 7/8 jobs done · running APSMOOTH 938 s
+[run_gates] 7/8 jobs done · running APSMOOTH 968 s
+[run_gates] 7/8 jobs done · running APSMOOTH 998 s
+[run_gates] 7/8 jobs done · running APSMOOTH 1028 s
+[run_gates] 7/8 jobs done · running APSMOOTH 1058 s
+[run_gates] 7/8 jobs done · running APSMOOTH 1088 s
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.78 s (worst 7.98 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.36/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.4 deg (tail-up -> lift-off) | air 15 s   3.2 deg
+  ok   rufus club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   3.8 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   4.9 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: completed, h rms 0.63 m (peak 3.63), hands da/dr/de 19.1/3.18/1.59 /min, touch 1.11 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 3.63 m (<= 10)
+  ok   mosquito expert    roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.1 deg
+  ok   mosquito club      roll   0.9 deg (tail-up -> lift-off) | air 15 s   2.5 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.0 deg (tail-up -> lift-off) | air 15 s   2.6 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 0.88 m (peak 2.82), hands da/dr/de 45.89/3.3/2.57 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.82 m (<= 10)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.09 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.83/min
+    rufus level: hands 19.1/min
+    mosquito level: hands 45.89/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (912.9 m)
+  (407 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.8640
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.8640 vs 36.8640
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.12e-13 /m, miss 8.31e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.24 counter -0.00 deg
+15/17 checks
+GATE ENGTORQUE: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+RADIALDIV FAIL  1449.1 s
+TOW       FAIL   408.4 s  [3 shards]
+DESIGNSIM FAIL   100.7 s
+APSMOOTH  FAIL  1095.5 s
+MISSIONFEAS FAIL   406.9 s
+ENGTORQUE FAIL    62.8 s
+total           3523.4 s
+wall            2649.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+##### G1 exit 1 (2026-12-22T06:01:25Z)
