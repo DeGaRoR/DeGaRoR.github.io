@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 83 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 87 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -105,15 +105,15 @@ DMGTYRE FAIL  [GATE DMGTYRE: FAIL (5)]
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
-BOATLAB (running / not printed yet)
-GPSFACE (running / not printed yet)
+BOATLAB PASS  [GATE BOATLAB: PASS]
+GPSFACE PASS  [GATE GPSFACE: PASS]
 WATERTANK PASS  [GATE WATERTANK: PASS]
 WINCH FAIL  [GATE WINCH: FAIL]  NOTE: every FAIL row is a wall-clock (ms) limit - timing-sensitive on this runner; counted FAIL from its GATE line
     FAIL PERF      the glider's frame 5.433 ms without the line, 10.096 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
-FLEX (running / not printed yet)
+FLEX PASS  shards: 0/3 PASS, 1/3 PASS, 2/3 PASS
 DMGINST PASS  [GATE DMGINST: PASS]
 RODROW PASS  [GATE RODROW: PASS]
-JOIN (running / not printed yet)
+JOIN PASS  [GATE JOIN: PASS]
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
    (not run yet)
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
@@ -146,4 +146,4 @@ JOIN (running / not printed yet)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 83 PASS / 4 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 87 PASS / 4 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING

@@ -3304,3 +3304,609 @@ GATE DMGINST: PASS
 [run_gates] 7/10 jobs done · running GPSFACE 132 s, BOATLAB 93 s
 [run_gates] 7/10 jobs done · running GPSFACE 162 s, BOATLAB 123 s
 [run_gates] 7/10 jobs done · running GPSFACE 192 s, BOATLAB 153 s
+[run_gates] 7/10 jobs done · running GPSFACE 222 s, BOATLAB 183 s
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 783 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 849 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.50 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 913 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.30 m over the water, roll 2.4 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1024 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 856 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.7 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 754 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.40 m over the water, roll 0.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 912 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.998)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.3 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 773 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+[run_gates] 8/10 jobs done · running GPSFACE 252 s, JOIN 26 s
+[run_gates] 8/10 jobs done · running GPSFACE 282 s, JOIN 56 s
+[run_gates] 8/10 jobs done · running GPSFACE 312 s, JOIN 86 s
+[run_gates] 8/10 jobs done · running GPSFACE 342 s, JOIN 116 s
+[run_gates] 8/10 jobs done · running GPSFACE 372 s, JOIN 146 s
+[run_gates] 8/10 jobs done · running GPSFACE 402 s, JOIN 176 s
+[run_gates] 9/10 jobs done · running JOIN 206 s
+[run_gates] 9/10 jobs done · running JOIN 236 s
+[run_gates] 9/10 jobs done · running JOIN 266 s
+[run_gates] 9/10 jobs done · running JOIN 296 s
+=== JOIN ===
+ok     span passes verbatim
+  ok     chord tip -> taper
+  ok     camber 4 / thick 12 -> NACA 4412
+  ok     position + centre map by name
+  ok     tip maps by name
+  ok     tip seat passes; sweep never written (G140)
+  ok     crank fields null while the crank is off
+  ok     crank chord + seat pass when the crank is on
+  ok     bracing maps
+  ok     G185: the default cabane (N, stated) and a null cabane height off a high wing
+  ok     G185: parasol position + cabane height
+  ok     G185: cabane style rides with the parasol
+  ok     G185: ailerons off -> span 0
+  ok     G185: one plane and the truss rows at their defaults (stated) with w2On off
+  ok     G185: the second plane carries its own rows
+  ok     G185: the truss keys map (I strut at 0.55, flying wires only)
+  ok     fairing switch -> gear.fairing (G121.1)
+  ok     third-wheel switch -> gear.twFairing (G121.2)
+  ok     leg-fairing switches -> gear.legFair / twLegFair (G133)
+  ok     droplet sliders -> gear.fairTail / twFairTail (G133)
+  ok     fairing build row -> gear.fairMat (G133)
+  ok     drawn shock -> gear.suspension (G132)
+  ok     drawn blade -> prop D / blades / material (G132)
+  ok     pitch stays the design tile's alone — the join claims no twist
+  ok     prop material map total over the 8 finishes, every entry a real row
+  ok     every drawn shock kind is a real GEN_SUSPENSION row
+  ok     control surfaces pass
+  ok     preset -> registry key
+  ok     registry row exists
+  ok     registry row for "continental A-65"
+  ok     registry row for "continental O-200"
+  ok     registry row for "lycoming IO-360"
+  ok     registry row for "jabiru 2200"
+  ok     registry row for "VW 2180"
+  ok     registry row for "flat twin"
+  ok     registry row for "flat six"
+  ok     registry row for "rotax 912 (flat)"
+  ok     registry row for "rotax 277"
+  ok     registry row for "rotax 582"
+  ok     registry row for "rotax 185"
+  ok     registry row for "Pioneer chainsaw 5.5 hp"
+  ok     registry row for "Hirth F-33"
+  ok     registry row for "Polini Thor 202"
+  ok     registry row for "Polini Thor 250"
+  ok     registry row for "Polini Thor 303"
+  ok     registry row for "Simonini Mini 3"
+  ok     registry row for "Joby JM1"
+  ok     registry row for "Verner Scarlett 7U"
+  ok     registry row for "Rotec R3600"
+  ok     registry row for "Clerget 9B"
+  ok     registry row for "P&W R-985"
+  ok     registry row for "P&W R-1830"
+  ok     registry row for "Walter Mikron III"
+  ok     registry row for "DH Gipsy Major"
+  ok     registry row for "Hirth HM 508D"
+  ok     registry row for "Argus As 10C"
+  ok     registry row for "Rolls-Royce Merlin 66"
+  ok     registry row for "lycoming O-320"
+  ok     registry row for "lycoming O-540"
+  ok     registry row for "continental IO-550"
+  ok     registry row for "lycoming IO-720"
+  ok     registry row for "rotax 915 iS"
+  ok     registry row for "rotax 916 iS"
+  ok     registry row for "rotax 912 iS"
+  ok     registry row for "Ranger L-440"
+  ok     registry row for "Continental W-670"
+  ok     registry row for "Jacobs R-755"
+  ok     registry row for "Vedeneyev M-14P"
+  ok     registry row for "P&W R-1340"
+  ok     registry row for "rotax 503"
+  ok     registry row for "EMRAX 268"
+  ok     registry row for "P&W PT6A-42"
+  ok     registry row for "P&W PT6A-60A"
+  ok     registry row for "RC 2212 outrunner"
+  ok     registry row for "RC 6374 outrunner"
+  ok     registry row for "e-PPG 12 kW"
+  ok     registry row for "FES sustainer"
+  ok     registry row for "EMRAX 228"
+  ok     registry row for "pipistrel E-811"
+  ok     registry row for "SP260D-class"
+  ok     registry row for "P&W PT6A-114A"
+  ok     registry row for "P&W PT6A-34"
+  ok     registry row for "P&W PT6A-27"
+  ok     gear measurements pass (wheelR, not contactR)
+  ok     measured third wheel passes (G51)
+  ok     cabin envelope passes
+  ok     tail arm passes
+  ok     tail-end section passes (G49)
+  ok     cowl deck passes (G49)
+  ok     pillar proportions pass (G52)
+  ok     wing station passes (G52)
+  ok     mains station passes (G52)
+  ok     ride height passes (G53)
+  ok     shape family passes (G54)
+  ok     boom profile passes (G54.1)
+  ok     tail surfaces pass (G54.3)
+  ok     P1: the areas, the mean chords, the dorsal and the control chords pass
+  ok     P4: the measured tapers pass
+  ok     seating + pilots pass (sectioned)
+  ok     capacity + occupancy pass (G180: seats 4, occupied 1,1,0,0, pax 0)
+  ok     spec.cage rides along
+  ok     resolveSpec + genFrame -> finite CG, mass 564 kg
+  ok     engine survives normalisation
+  ok     RESOLVED cab halfW = measured 0.52, not auto
+  ok     RESOLVED cab h = measured 1.21, not auto
+  ok     RESOLVED tail arm = measured 5.1, not auto
+  ok     RESOLVED tail-end section = measured (tailY 0)
+  ok     RESOLVED cowl deck = measured 0.66, not auto
+  ok     RESOLVED pillar proportions = measured, len not auto
+  ok     RESOLVED fairing = spat, through the clamp
+  ok     RESOLVED third-wheel fairing = full, through the clamp
+  ok     RESOLVED fairing state 0 -> none
+  ok     RESOLVED fairing state 2 -> full
+  ok     RESOLVED fairing instruments = drawn, through the clamp
+  ok     RESOLVED out-of-range droplet clamps to 1.60, unknown layup -> glass
+  ok     RESOLVED suspension = drawn oleo, through the clamp
+  ok     RESOLVED suspension state 0 -> spring
+  ok     RESOLVED suspension state 1 -> bungee
+  ok     RESOLVED suspension from leg kind 0 -> spring
+  ok     RESOLVED suspension from leg kind 2 -> oleo
+  ok     RESOLVED prop = drawn 3-blade carbon 2.10 m
+  ok     RESOLVED prop name derived from the drawn blade: 3-blade carbon 2.10 m
+  ok     RESOLVED post gap = measured 0.42
+  ok     RESOLVED wing LE station = measured 0.55, not auto
+  ok     RESOLVED mains station = measured 0.82
+  ok     RESOLVED seating side2, crew 2
+  ok     RESOLVED capacity 4 off cabin.seats (not the table's 2), two aboard off the list (G180)
+  ok     RESOLVED gear track + wheelR = measured
+  ok     RESOLVED ride height = measured -0.31, not auto (G53)
+  ok     RESOLVED shape family = measured boom
+  ok     RESOLVED boom profile = measured rows, clamped envelope
+  ok     RESOLVED tail surfaces = measured, stations not auto
+  ok     P1 RESOLVED: Sh 2.1 / Sv 0.99 stand (not auto), mean chords, dorsal 0.12, control chords 0.38 / 0.31
+  ok     P1 FRAME: the stab strips sum to Sh 2.1 and the fin strip is Sv 0.99 (2.1000 / 0.9900)
+  ok     P1 FRAME: the measured (smaller) control chords reach the tau (0.489 < 0.500, 0.483 < 0.550)
+  ok     P4 FRAME: the tail has spar nodes (HF 6, HR 6, VF 3, VR 3) and one tip a side
+  ok     P4 FRAME: the tip nodes and the apex are made before their spars (the first-tagged rule)
+  ok     P4 FRAME: 156 tail-class members, none of the tail on the fuselage class
+  ok     P4 FRAME: every stab and fin strip names its four spar nodes
+  ok     P4 FRAME: the trusses stand on the measured tapers (0.6 / 0.7)
+  ok     P4 FRAME: the front spar carries through (HF0L–HF0R)
+  ok     P4: the strips keep their kind
+  ok     FRAME mid-boom floor follows the measured profile (0.280 vs 0.280)
+  ok     RESOLVED tailwheel station/height/radius = measured
+  ok     RESOLVED contactR derives from the measured wheelR
+  ok     measurement-less export still builds
+  ok     a P without skinOn writes no covering
+  ok     skinOn 1 -> fuselage.covering skin (stated)
+  ok     glazeOn 1 / 0 -> cabin.glazing glass / none (both stated)
+  ok     wgCons 0 / 1 -> wings[0].material null / carbon (both stated)
+  ok     finCons / stCons 0 -> the tail materials null (stated)
+  ok     skinOn 0 -> fuselage.covering open
+  ok     RESOLVED covering = open
+  ok     an open frame is lighter than the covered one (563.7 -> 550.8 kg)
+  ok     an open frame is draggier (fusCdA 0.510 -> 0.958 m2)
+  ok     a nonsense covering clamps to skin
+  ok     a P without the tile writes no material; with it, the tile's (undefined)
+  ok     intCons 0 -> fuselage.material carbon
+  ok     RESOLVED material = carbon
+  ok     intCons 1 -> fuselage.material tubeFabric
+  ok     RESOLVED material = tubeFabric
+  ok     intCons 2 -> fuselage.material wood
+  ok     RESOLVED material = wood
+  ok     intCons 3 -> fuselage.material alloy
+  ok     RESOLVED material = alloy
+  ok     intCons 4 -> fuselage.material aluTube
+  ok     RESOLVED material = aluTube
+  ok     intCons 5 -> fuselage.material glass
+  ok     RESOLVED material = glass
+  ok     intCons 6 -> fuselage.material softShell
+  ok     RESOLVED material = softShell
+  ok     an alloy fuselage is heavier than the tube one (45.7 -> 80.7 kg)
+  ok     an out-of-range tile clamps to the last row (aluTube since G466; glass since G2047; the soft shell since the weight study's L4)
+  ok     default mount: nose, no station written
+  ok     engMount 1 -> pusher at the drawn station
+  ok     RESOLVED engAt = the drawn pusher station
+  ok     pusher frame: two mount nodes at x 3.1 (13.0/13.0 kg of blades), the engine (65.5 kg) on its CG node 0.23 m ahead of the flange
+  ok     a pusher is one engine
+  ok     engMount 3 -> a wing pair, |z| 2.1
+  ok     wing pair: nEngines 2, mirrored nacelle nodes at |z| 2.1
+  ok     engRotate 1 -> port +1, starboard -1 (tops inward)
+  ok     RESOLVED: the pair keeps its hands and stays mirrored in everything else
+  ok     engAt carries side (-1 port, +1 starboard) and sense
+  ok     engRotate 2 -> tops outward
+  ok     refs.engineOf: node 0 (port, z < 0) is engine 0, node 1 is engine 1
+  ok     params.engines carries side and sense to the viewer
+  ok     levers null: two equal engines, thrust their sum (3132 N)
+  ok     starboard lever at 50 %: half the port thrust (1566 / 783 N)
+  ok     a cut engine makes no thrust (its idling propeller's drag, -3.1e-3 N), the other still does
+  ok     port thrust alone is a real yaw moment (3289 N m)
+  ok     the nose swings on one engine (51.3 deg in 3 s)
+  ok     levers null again: even again
+  ok     engMount 2 -> over the wing, pylon 0.4, station derived
+  ok     RESOLVED over-the-wing engine sits a pylon above the deck (1.71 m)
+  ok     over-the-wing frame: mount nodes above the cabin
+  ok     boomX -> tail.type twinBoom
+  ok     RESOLVED Sv = two measured fins (1.440)
+  ok     P1: a measured twin Sv (the join doubled the drawn fin) stands over the twin rule
+  ok     a twin-boom spec builds
+  ok     the frame has two booms: the stab nodes at ±boomX, a fin node a boom
+  ok     default glazing writes nothing
+  ok     glazeOn 0 -> cabin.glazing none
+  ok     an open cockpit is lighter (563.7 -> 557.1 kg)
+  ok     a nonsense glazing clamps to glass
+  ok     a flat stab writes no tail.type
+  ok     cant 35 -> tail.type v, vAngle 35
+  ok     RESOLVED type v, vG = 35 deg
+  ok     RESOLVED V-tail keeps the measured projection 2.4 (2.400)
+  ok     RESOLVED V panel area = (span / cos) x chord
+  ok     P1: a measured V Svt 2.2 stands and its mean chord is Svt over the uncanted span
+  ok     V-tail frame builds, and has no FIN node
+  ok     a 10 deg dihedral stab is not a V
+  ok     engineFacts land as engines[0].custom
+  ok     the preset key survives as the fallback row
+  ok     RESOLVED pplant flies the custom facts under the honest name
+  ok     an unpriced custom row takes the market curve
+  ok     a custom-engined spec builds to a finite CG
+  ok     no facts -> no custom row (the registry preset flies)
+  ok     G199.3: unmeasured post rows are not written (the save's own stand)
+  ok     G199.3: unmeasured tail surface rows are not written
+  ok     G199.5: the cage's boom construction reaches the spec (rod / loft / twin)
+  ok     G199.5: ...and survives resolveSpec
+  ok     G199.5: the rod boom builds the same lattice (nodes and members)
+  ok     G199.5: every boom member carries ONE rodBoomK (1.000, the rule says computed) on k and its root on c, nothing else moved (77 boom, 294 other)
+  ok     G199.5: the stiffening weighs nothing
+  ok     G199.5: a cage without a boomStyle row declares a loft
+  ok     G199.5: turned to 4, every boom member is 4x (the switch works)
+  ok     G209: the PORT aileron (the cage's "ailR", at +z) goes DOWN for da > 0 (roll right)
+  ok     G209: the starboard aileron goes UP for da > 0
+  ok     G209: both flaps go DOWN for flap > 0
+  ok     G209: the elevator goes UP for de > 0 (nose up), no second drive on a flat stab
+  ok     G209: the rudder swings to PORT (+z) for dr > 0 (nose left)
+  ok     G209: a raked post hinges along its rake; the twin-boom's second rudder reads as a rudder
+  ok     G209: a cranked panel's aileron hinges along its own root, within 1 deg, either side
+  ok     G209: ...and still antisymmetric: port down, starboard up for da > 0
+  ok     G209: past 20 deg of cant both panels answer the rudder too, hinged along the canted root
+  ok     G209: V-tail de > 0: both panels UP
+  ok     G209: V-tail dr > 0 (nose left): port panel DOWN, starboard UP, both trailing edges to port
+  ok     G209: 10 deg of stab dihedral is not a V-tail
+  ok     P1: the vertex heuristic puts a horn-balanced rudder's pivot in the HORN (x -0.125)
+  ok     P1: the declared plane puts it on the post (x 0.000), axis up the post, drive and sign unchanged
+  ok     P1: a declared plane that catches no vertex falls back to the heuristic, and says so
+  ok     P1: the real horn-cut rudder (448 verts) pivots ON the declared plane (0.0025 m off), axis along the pitched post
+  ok     P1: ...where the vertex heuristic had put it 0.321 m forward, in the horn
+  ok     G209: the measured cant makes the spec a V-tail
+  ok     G209: V-tail dr > 0 yaws nose LEFT (1483)
+  ok     G209: V-tail de > 0 pitches nose UP (2147)
+  ok     G300: a partOf tag names the part, whatever the mesh is called
+  ok     G300: ...and on a single boom it still names it (the join finds no such part and keeps it static)
+  ok     G300: a boom fitting names its boom
+  ok     G300: the tail light names the rudder
+  ok     G267.2: the fin skin is a part on twin booms only
+  ok     G300: the root fillet belongs to the fin on twin booms
+  ok     the surfaces, links and the castor match by name as before
+  ok     the wheels and the prop match by name as before
+  ok     the struts and the engine units carry their members
+  ok     an unknown name, an unnamed group and a stab skin on a single boom keep walking (static)
+  ok     G1283: the wing envelope has its one home (GEN_WING_ENVELOPE.xLE)
+  ok     G1283: the station-cut row speaks exactly where the resolver cuts xLE (15/15 probes)
+  ok     G1283: a wing drawn 2.65 m ahead of the firewall flies at the envelope's -2.5 m and says so
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+  ok     TAIL-ENV: the join says a tail value is cut exactly where the resolver cuts it AND the built aeroplane uses it (272/272 probes, 8 keys)
+  ok     TAIL-MSG: on a conventional tail the stab chord changes nothing built, its span does (the control: the proof can see a change)
+  ok     TAIL-MSG: a V without its panel area flies its stored chord, and a cut one is still said
+  ok     TAIL-MSG: a V with its panel area does not use the stored chord, and nothing is said
+  ok     TAIL-MSG: twin booms stand the fin by its stored chord, and a cut one is still said
+  ok     TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line
+  ok     TAIL-ENV: the same fin on a tail not stated as drawn is still refused
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.12, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at 0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== FLEX ===
+--- shard 0/3 (310.0 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 4130 tube + fabric semispan 5.00 m
+    tip deflection      0.28 % of semispan at 1 g      1.29 % at 3.8 g (EXTRAP)   slope   0.36 %/g   (n measured to 1.4)
+    cruise hold         0.28 % at n=0.98   peak-to-peak 0.02 %   twist 0.14 deg
+    torsion (static)    0.20 deg @200 N.m     0.40 @400   doubling 1.98x  linear
+    torsion (flight)    0.07 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.50 kN   peak strain   0.53 %   A 0.74 cm2   soft x  19 (x11..x149)   load/yield   10.3 %
+    gear     peak load     0.12 kN   peak strain   0.52 %   A 1.34 cm2   soft x 806 (x528..x3384)   load/yield    0.2 %
+    tail     peak load     0.72 kN   peak strain   0.51 %   A 0.16 cm2   soft x  16 (x5..x335)   load/yield    9.9 %
+    wing     peak load     4.12 kN   peak strain   0.16 %   A 0.79 cm2   soft x   3 (x1..x43)   load/yield   11.3 %
+    wire     peak load     2.92 kN   peak strain   0.17 %   A 0.20 cm2   soft x   2 (x2..x2)   load/yield   31.1 %
+  GEN carbon + epoxy     semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      0.97 % at 3.8 g (EXTRAP)   slope   0.25 %/g   (n measured to 1.3)
+    cruise hold         0.25 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -1.13 deg @200 N.m    -2.38 @400   doubling 2.11x  linear
+    torsion (flight)    0.06 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.29 kN   peak strain   0.70 %   A 1.10 cm2   soft x  25 (x12..x205)   load/yield    2.0 %
+    gear     peak load     0.19 kN   peak strain   0.21 %   A 2.45 cm2   soft x 377 (x245..x1571)   load/yield    0.1 %
+    tail     peak load     0.51 kN   peak strain   0.33 %   A 0.26 cm2   soft x  10 (x3..x213)   load/yield    1.3 %
+    wing     peak load     4.05 kN   peak strain   0.10 %   A 1.29 cm2   soft x   1 (x0..x27)   load/yield    2.1 %
+    wire     peak load     0.55 kN   peak strain   0.04 %   A 0.26 cm2   soft x   2 (x2..x2)   load/yield    1.4 %
+  GEN poles + ripstop: never reached cruise
+  softShell: does not reach cruise, as built: the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  stock                    semi  5.00 m  p3  tors   0.20 /   0.40  bend    0.1 %  doubling 1.98x
+  high cantilever          semi  5.00 m  p3  tors   0.40 /   0.82  bend    1.7 %  doubling 2.01x
+  low cantilever           semi  5.00 m  p3  tors   0.41 /   0.83  bend    1.7 %  doubling 1.99x
+  jodel crank              semi  5.00 m  p3  tors   0.23 /   0.47  bend    0.7 %  doubling 2.00x
+  c172ish hybrid           semi  5.00 m  p3  tors   0.36 /   0.72  bend    0.9 %  doubling 2.00x
+  strut panels 2           semi  6.50 m  p2  tors   0.30 /   0.60  bend    0.2 %  doubling 1.99x
+  cantilever span 14       semi  7.00 m  p3  tors   0.83 /   1.73  bend    2.0 %  doubling 2.08x
+  tubeFabric cantilever    semi  6.50 m  p3  tors   0.82 /   1.60  bend    1.9 %  doubling 1.95x
+  carbon cantilever        semi  6.50 m  p3  tors   0.72 /   1.42  bend    1.0 %  doubling 1.99x
+  softShell cantilever     semi  6.50 m  p3  tors  43.07 /  52.26  bend   39.4 %  doubling 1.21x
+  biplane I cantilever     semi  4.50 m  p3  tors   0.11 /   0.22  bend    0.8 %  doubling 2.01x
+  biplane flying wires only semi  4.50 m  p3  tors   0.10 /   0.20  bend    0.6 %  doubling 2.04x
+  12 of 12 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 0/3].
+  softShell cantilever: folds, as built (39.4 %): the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+  negative: 4 strut lower chords cut -> bend 90.6% (must exceed 8%)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the bending net can catch the hinge (strut chords cut -> fold)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (206.5 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN spruce + ply       semispan 5.00 m
+    tip deflection      0.60 % of semispan at 1 g      2.21 % at 3.8 g (EXTRAP)   slope   0.58 %/g   (n measured to 1.4)
+    cruise hold         0.57 % at n=0.98   peak-to-peak 0.00 %   twist 0.11 deg
+    torsion (static)    0.03 deg @200 N.m     0.05 @400   doubling 2.01x  linear
+    torsion (flight)    0.08 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.80 kN   peak strain   1.64 %   A 11.11 cm2   soft x  37 (x13..x343)   load/yield    8.8 %
+    gear     peak load     0.25 kN   peak strain   0.26 %   A 26.67 cm2   soft x 271 (x178..x1143)   load/yield    0.2 %
+    tail     peak load     0.44 kN   peak strain   0.58 %   A 2.58 cm2   soft x  10 (x3..x217)   load/yield    4.3 %
+    wing     peak load     4.59 kN   peak strain   0.28 %   A 12.89 cm2   soft x   2 (x0..x56)   load/yield    9.1 %
+    wire     peak load     0.53 kN   peak strain   0.05 %   A 2.58 cm2   soft x   2 (x2..x2)   load/yield    5.3 %
+  GEN 6061 tube + Dacron semispan 5.00 m
+    tip deflection      0.79 % of semispan at 1 g      2.97 % at 3.8 g (EXTRAP)   slope   0.78 %/g   (n measured to 1.3)
+    cruise hold         0.73 % at n=0.99   peak-to-peak 0.01 %   twist 0.38 deg
+    torsion (static)    0.42 deg @200 N.m     0.83 @400   doubling 1.96x  linear
+    torsion (flight)    0.36 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.45 kN   peak strain   1.03 %   A 1.56 cm2   soft x  23 (x9..x209)   load/yield    8.0 %
+    gear     peak load     0.13 kN   peak strain   0.92 %   A 2.78 cm2   soft x1130 (x761..x4621)   load/yield    0.2 %
+    tail     peak load     0.63 kN   peak strain   1.16 %   A 0.30 cm2   soft x  20 (x6..x418)   load/yield    7.8 %
+    wing     peak load     3.72 kN   peak strain   0.47 %   A 1.48 cm2   soft x   6 (x2..x107)   load/yield    9.1 %
+    wire     peak load     2.90 kN   peak strain   0.20 %   A 0.30 cm2   soft x   1 (x1..x1)   load/yield   35.5 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  cargo bay + 60 kg        semi  5.00 m  p3  tors   0.17 /   0.34  bend    0.1 %  doubling 1.98x
+  mid wing                 semi  5.00 m  p3  tors   0.41 /   0.82  bend    1.7 %  doubling 2.01x
+  parasol                  semi  5.00 m  p3  tors  -0.01 /  -0.03  bend    0.0 %  the root turns with the ring: the box, not the wing — not rated
+  crank + cantilever       semi  5.00 m  p3  tors   0.38 /   0.75  bend    1.7 %  doubling 1.99x
+  strut span 7             semi  3.50 m  p3  tors  -0.21 /  -0.43  bend    0.1 %  the root turns with the ring: the box, not the wing — not rated
+  strut panels 5           semi  6.50 m  p5  tors   0.59 /   1.18  bend    0.3 %  doubling 1.99x
+  cantilever panels 2      semi  6.50 m  p2  tors   1.22 /   2.45  bend    1.9 %  doubling 2.01x
+  wood cantilever          semi  6.50 m  p3  tors   0.17 /   0.34  bend    1.7 %  doubling 2.04x
+  aluTube cantilever       semi  6.50 m  p3  tors   1.87 /   3.76  bend    6.0 %  doubling 2.01x
+  biplane N + wires        semi  4.50 m  p3  tors   0.05 /   0.10  bend    0.2 %  doubling 2.00x
+  biplane panels 5         semi  4.50 m  p5  tors   0.03 /   0.06  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  8 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 1/3].
+  negative: 12 wires cut -> bend 0.81% (was 0.21%, must be 3x or more)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the wires carry the wing (wires cut -> bend x3 or more)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (283.4 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 2024 alloy sheet   semispan 5.00 m
+    tip deflection      0.33 % of semispan at 1 g      1.19 % at 3.8 g (EXTRAP)   slope   0.31 %/g   (n measured to 1.4)
+    cruise hold         0.32 % at n=0.99   peak-to-peak 0.00 %   twist 0.03 deg
+    torsion (static)   -0.37 deg @200 N.m    -0.74 @400   doubling 2.01x  linear
+    torsion (flight)    0.04 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.85 kN   peak strain   1.05 %   A 1.80 cm2   soft x  31 (x20..x235)   load/yield    6.2 %
+    gear     peak load     0.17 kN   peak strain   0.22 %   A 3.96 cm2   soft x 313 (x202..x1328)   load/yield    0.1 %
+    tail     peak load     0.50 kN   peak strain   0.27 %   A 0.40 cm2   soft x   7 (x2..x138)   load/yield    3.6 %
+    wing     peak load     4.93 kN   peak strain   0.10 %   A 1.98 cm2   soft x   1 (x0..x18)   load/yield    7.2 %
+    wire     peak load     0.20 kN   peak strain   0.03 %   A 0.40 cm2   soft x   4 (x4..x4)   load/yield    1.5 %
+  GEN glass + epoxy      semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      1.01 % at 3.8 g (EXTRAP)   slope   0.26 %/g   (n measured to 1.4)
+    cruise hold         0.26 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -0.16 deg @200 N.m    -0.31 @400   doubling 2.02x  linear
+    torsion (flight)    0.05 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.68 kN   peak strain   0.75 %   A 2.00 cm2   soft x   6 (x3..x53)   load/yield    6.1 %
+    gear     peak load     0.25 kN   peak strain   0.14 %   A 4.37 cm2   soft x  47 (x30..x200)   load/yield    0.2 %
+    tail     peak load     0.39 kN   peak strain   0.69 %   A 0.45 cm2   soft x   3 (x1..x53)   load/yield    2.9 %
+    wing     peak load     4.74 kN   peak strain   0.11 %   A 2.26 cm2   soft x   0 (x0..x7)   load/yield    7.0 %
+    wire     peak load     0.47 kN   peak strain   0.03 %   A 0.45 cm2   soft x   1 (x1..x1)   load/yield    3.5 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  tricycle                 semi  5.00 m  p3  tors   0.21 /   0.41  bend    0.2 %  doubling 1.98x
+  low wing                 semi  5.00 m  p3  tors   0.19 /   0.38  bend    0.1 %  doubling 2.02x
+  winglet                  semi  5.00 m  p3  tors   0.25 /   0.49  bend    0.1 %  doubling 1.99x
+  crank + strut stations   semi  5.00 m  p3  tors   0.34 /   0.69  bend    0.8 %  doubling 2.00x
+  strut span 14            semi  7.00 m  p3  tors   0.64 /   1.28  bend    0.3 %  doubling 1.99x
+  cantilever span 7        semi  3.50 m  p3  tors  -0.10 /  -0.20  bend    1.2 %  the root turns with the ring: the box, not the wing — not rated
+  cantilever panels 5      semi  6.50 m  p5  tors   0.34 /   0.66  bend    2.6 %  doubling 1.94x
+  alloy cantilever         semi  6.50 m  p3  tors  -0.15 /  -0.11  bend    0.8 %  the root turns with the ring: the box, not the wing — not rated
+  glass cantilever         semi  6.50 m  p3  tors  -0.01 /  -0.01  bend    0.9 %  the root turns with the ring: the box, not the wing — not rated
+  sesquiplane              semi  4.50 m  p3  tors   0.00 /   0.00  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  biplane 14 m             semi  7.00 m  p3  tors   0.31 /   0.63  bend    0.2 %  doubling 2.00x
+  7 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 2/3].
+
+TAIL ARM — the stab tips under the stab's 1 g share, the rest of the aeroplane on trestles
+  stock (conventional)               sag     4 mm   rise   1.55 % of 4.01 m   roll  2.88 deg   76 substeps
+  twin boom (matrix row)             sag     3 mm   rise   0.17 % of 3.58 m   roll  0.27 deg   103 substeps
+  twin boom (the user's fixture)     sag     4 mm   rise   0.26 % of 3.49 m   roll  0.43 deg   101 substeps
+  twin boom (the fixture, drawn root) sag     4 mm   rise   0.24 % of 4.04 m   roll  0.47 deg   100 substeps
+    negative: twin boom as a truss, twinBoomK 1, no tube sag   357 mm   rise  18.69 % of 3.58 m   roll 32.07 deg   103 substeps
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    tail arm: the stock tail is measured
+  ok    tail arm: the twin boom holds its tail (sag <= 40 mm, rise <= 2.5 %, roll <= 4 deg)
+  ok    tail arm: the twin boom does not buy its stiffness past 130 substeps
+  ok    tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+
+──────── summary ────────
+RODROW    PASS   565.5 s
+WATERTANK PASS   427.0 s
+WINCH     FAIL   354.5 s
+DMGINST   PASS   210.0 s
+BOATLAB   PASS   187.1 s
+JOIN      PASS   309.6 s
+GPSFACE   PASS   403.4 s
+FLEX      PASS   310.0 s  [3 shards]
+total           2767.1 s
+wall            1694.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## LINE EXIT CODE 1 at 2026-12-22T21:25:17Z
