@@ -2,6 +2,7 @@
 // rect (27_premises rectPoly), props.wheels/draw/marks, a top-level name. Off r47's edge, touching it, on the cabin's side.
 // node _ws534/cabin_lot.js [--dry]
 'use strict';
+require(require('path').join(__dirname, '..', 'tools', '_core_math_global.js'));   // (T41b: CORE_MATH before 27_premises alone)
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), FIX = path.join(ROOT, 'tools', 'fixtures', 'island_jolene.json');
 const PG = require(path.join(ROOT, 'src', 'core', '27_premises.js'));

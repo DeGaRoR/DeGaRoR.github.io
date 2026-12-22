@@ -1,5 +1,6 @@
 // WS-534 (WIP): the van (the drive mode's driver: the lane, no traffic) from HOME to 'P the trapper cabin' on the record as it is
 'use strict';
+require(require('path').join(__dirname, '..', 'tools', '_core_math_global.js'));   // (T41b: CORE_MATH before 27_premises alone)
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), T = path.join(ROOT, 'tools');
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js'));
