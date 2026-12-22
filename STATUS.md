@@ -1,10 +1,9 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T04:04:29Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.76 4.47 3.36
+- State: ALIVE. Updated: 2026-12-22T04:34:24Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.44 5.66 6.02
 
 ## Running now (here)
-- reds-hp3-1  URGENT (blocks A0 hp-test-2) ref=4564d6aed, no build, ci/reds-hp3/run.sh K=default,1,2 - started 04:03Z, put before all queued work -> claude/ci-results-reds-hp3-1 (pushed as each K ends)
 - CONTAINER RESTART at 03:34Z killed labend-1, labend-2 and deform-cert-p mid-run (no verdicts lost: none had been taken). Restarted:
 - labend-1      ref=0f09fefae [build]  restarted 03:36Z -> claude/ci-results-labend-1 (the cut first run kept as run1-cut-by-container-restart.log)
 - deform-cert-p ref=c5fa383ed [build, uncommitted] probes, restarted 03:36Z -> claude/ci-results-deform-cert-p (+ fleet_new.json, fleet_base.json)
@@ -19,12 +18,18 @@
   (DMGDETERMINISM run with CHROMIUM=/nonexistent: its node parts only, part 4 the page not run - browser refused)
 
 ## Queue here (in order)
+0. roster-base (* Livery, A0's order) ref=801e13aac [build, uncommitted]: P1, P2, P3, P4 (DERIVED, 18 shards) -> claude/ci-results-roster-base
+   to helpers as they free (after Deform's cert jobs, per A0), P4 first; vetted: all node (QSCUT's quickshot is node; PERFBENCH is a selftest, no timing limit)
 1. labend-2 (see above)
 2. labmenu2-tip   (text from jobs-moved-to-w10.md on worker5-status: NOT YET WRITTEN there at 03:23Z)
 3. dragsame-a/b, cc2-m/cc3-b, engrows-2-ab (texts on worker4/5-status: NOT YET WRITTEN)
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- reds-hp3-1 (URGENT, run first)  run.sh exit 0, 04:03-04:30Z -> claude/ci-results-reds-hp3-1
+    K=default: DMGFABRIC FAIL, POD FAIL, DMGSKINGPU FAIL (0 PASS 3 FAIL)
+    K=1:       DMGFABRIC PASS, POD FAIL, DMGSKINGPU PASS (2 PASS 1 FAIL)
+    K=2:       DMGSKINGPU FAIL
 - deform-turn-c   turn.js PC-6, exit 0 (HEAD 3aec9af11, no build) -> claude/ci-results-deform-turn-c  (ran on the spare core beside deform-cert-p: cert-c already on a helper)
 - deform-wall-p   wall.js MASTER core + WS189 core, exit 0 -> claude/ci-results-deform-wall-p
 - deform-broke-a  broke.js beaver + pc6, exit 0 -> claude/ci-results-deform-broke-a
