@@ -1,0 +1,11 @@
+runner: WORKER-7d (cloud, spawned by WORKER-7)
+job: planes-cabin-1-a3 (from the * Planes session)
+ref: 8ae3bf9a03b4aaccd4ef6af951faaa28c3668b8a (branch claude/planes-cabin-1)
+HEAD: 8ae3bf9a03b4aaccd4ef6af951faaa28c3668b8a
+UTC start: 2026-12-22T08:37:34Z
+UTC end: 2026-12-22T11:56:31Z
+nproc: 4
+node --version: v22.24.0
+command (from flyDiy/): node tools/run_gates.js --only=GEN,SPECFIX,JOIN,JOINPARITY,DESIGN,DESIGNCHECK,WEIGHT,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,PLANELISTS,DERIVED,WINGROWS,UISMOKE,BOATLAB --jobs=2 --verbose
+  (run_gates built first; built files left uncommitted in the checkout)
+CARDS: SKIPPED-BROWSER (withheld by the runner: part D starts headless Chrome)

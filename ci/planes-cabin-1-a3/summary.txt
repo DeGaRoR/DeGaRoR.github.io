@@ -1,0 +1,60 @@
+JOB planes-cabin-1-a3 - gate verdicts (each from the gate's own GATE line in its === ID === section)
+
+GEN PASS  [shards: 0:PASS, 1:PASS, 2:PASS, 3:PASS]
+SPECFIX PASS
+JOIN PASS
+JOINPARITY FAIL  (GATE JOINPARITY: 3 FAIL)
+         (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+DESIGN PASS
+DESIGNCHECK FAIL  (GATE DESIGNCHECK: FAIL)
+    VALIDATED - no FAIL row
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    DESIGNCHECK: 31/32 ok, 1 FAIL
+WEIGHT PASS
+REALBAND FAIL  (GATE REALBAND: FAIL)
+      FAIL dc3r moved, the core changed (0bca9472bddfc877 -> 97004876a47efd95): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676
+      FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+      FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+STOL FAIL  (GATE STOL: FAIL)
+      FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 def fly draw, caravan def fly draw, spitfire def fly draw, vtail def fly draw, da62 def fly draw, twinBush def fly draw, beaver def fly draw
+      FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (pass Vref 114.04 km/h, Vs0 87.72, TO 210 m)
+    FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 def fly draw, caravan def fly draw, spitfire def fly draw, vtail def fly draw, da62 def fly draw, twinBush def fly draw, beaver def fly draw | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (pass Vref 114.04 km/h, Vs0 87.72, TO 210 m)
+TAKEOFF FAIL  (GATE TAKEOFF: FAIL)
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+HITBOX PASS
+ARCHETYPES FAIL  [shards: 0:PASS, 1:PASS, 2:FAIL, 3:FAIL]
+  --- shard 2/4 (1062.0 s) ---  GATE line: GATE ARCHETYPES: FAIL (3)
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  --- shard 3/4 (788.7 s) ---  GATE line: GATE ARCHETYPES: FAIL (1)
+      FAIL   LS4-alike: the circuit completes — capsized
+UNIFY FAIL  [shards: 0:FAIL, 1:FAIL, 2:FAIL, 3:FAIL]
+  --- shard 0/4 (923.2 s) ---  GATE line: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  --- shard 1/4 (382.5 s) ---  GATE line: GATE UNIFY: FAIL
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  --- shard 2/4 (221.0 s) ---  GATE line: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  --- shard 3/4 (240.0 s) ---  GATE line: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  UNIFY --- shard 0/4 (923.2 s) ---: flight rows printed (STRIP,TAIL,EMERG)
+  UNIFY --- shard 1/4 (382.5 s) ---: flight rows printed (STRIP,GLIDE,ARCH)
+  UNIFY --- shard 2/4 (221.0 s) ---: flight rows printed (STRIP,GLIDE)
+  UNIFY --- shard 3/4 (240.0 s) ---: flight rows printed (STRIP,EMERG)
+PLANELISTS PASS
+DERIVED FAIL  [shards: 0:PASS, 1:PASS, 2:PASS, 3:PASS, 4:PASS, 5:PASS, 6:PASS, 7:PASS, 8:PASS, 9:PASS, 10:PASS, 11:PASS, 12:PASS, 13:PASS, 14:PASS, 15:PASS, 16:PASS, 17:FAIL]
+  --- shard 17/18 (881.1 s) ---  GATE line: GATE DERIVED: FAIL
+      FAIL list:106 Spitfire (WIP)
+WINGROWS PASS
+UISMOKE PASS
+BOATLAB PASS
+CARDS SKIPPED-BROWSER (withheld by the runner: part D starts headless Chrome)
+
+TOTALS: 10 PASS, 8 FAIL, 0 NO VERDICT, 1 SKIPPED-BROWSER (of 19 gates)
+
+run_gates exit code: EXIT CODE 1
