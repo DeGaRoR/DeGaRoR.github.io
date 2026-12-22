@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T17:40:18Z
+2026-12-22T17:42:09Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 17:33Z: 
@@ -93,3 +93,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-wallfold3 (* Deform ~17:45Z: claude/deform-wallfold-wip 89be6fd12: metal.txt first, then the gates or the leftover table) -> helper 8 as its job 9, ahead of the rest of chatter (low priority)
 - deform-w4-clusters DONE on helper 9 (claude/ci-results-deform-w4-clusters). deform-w4-clusters2 (* Deform, low priority: the fin root cut's Mu, the floats' twist lever, the twin ROD bend peak's history; master) -> helper 9 as its job 4, after hop
 - deform-w4-hop DONE on helper 9: the card seals 0.05 s after first contact because its fuselage breaks up in that frame (TPB parts from the core at t 1.3743 s, frame 83; DMG.brokeUp and DMG.over set at once; the seal at 1.383 s); on master the fuselage never parts and DMG.over comes at 4.383 s. clusters2 next on helper 9
+- deform-w4-chatter DONE on helper 8 (probe): no stick-slip flip and no Fn bounce; on e633fb277 the sliding contacts stay clamped (0 flips) and slide steadily just under SCRAPE_HOLD 0.2 m/s; the metal core's shake is a member ringing against pinned nodes (WB#66); on 7c2b86a4d piece #12 is 2.4x slower. wallfold3 next on helper 8
