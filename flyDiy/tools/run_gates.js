@@ -976,6 +976,7 @@ const GATES = [
   // stays the build's. The page's load chain on the metal Cessna, four jobs, a probe; ~1-2 min
   { id: 'CREWSEATS', file: '_crewseats_check.js', tier: 'core', wall: 300 },
   { id: 'CREWSYM', file: '_crewsym_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },   // KNEE-SYM (the user 23 Nov): the pilot's knees mirror, the aeroplane turned or not
+  { id: 'CREWSKIN', file: '_crewskin_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },   // THRPLATE (22 Dec, WS-299 follow-up): no crew part stands out through the Cub's outer skin (crew_cut/poke.py's rule; the throttle quadrant's stops stood 3-5 mm out)
   // G134: the custom engine — thermo laws over the registry, the clamp
   // door, and the row reaching the frame; ENGID is the identity ruling
   // (untouched preset = the certified row; deviated = modified/custom)

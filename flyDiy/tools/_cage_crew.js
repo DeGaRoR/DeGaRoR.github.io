@@ -867,8 +867,34 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // — or ON THE SHOULDER'S FACE (G344, ctlThr 4): the cage pass measured the
   // leg's inboard face at this station and handed it over; the quadrant
   // plate seats on it and the lever clears the top leg by construction
-  const wx = onFace != null ? onFace
+  const plated = onFace == null && !(at && at.noPlate);
+  // the quadrant's nine stops round the lever's arc: (dy, dz) from the pivot, 0.13 m out
+  const stops = [];
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 8) * THR_ARC * 1.15 - 0.05;
+    const d = _nrm3([0, Math.cos(a) * 0.11 - Math.sin(a) * 0.105, Math.sin(a) * 0.11 + Math.cos(a) * 0.105]);
+    stops.push([d[1] * 0.13, d[2] * 0.13]);
+  }
+  let wx = onFace != null ? onFace
     : A.wallAt ? A.wallAt(sx >= 0 ? 1 : -1, yT, zT) : (sx >= 0 ? 1 : -1) * Math.max(0.2, A.halfW * 0.90);
+  // THE QUADRANT SEATED UNDER ITS WHOLE FOOTPRINT (WS-299 follow-up, 22 Dec: the Cub's stops stood 3-5 mm out through
+  // the left door's skin, one plate corner 4 mm, crew_cut/poke.py on builds/cub_2026-09-20_corrected.json). The wall was
+  // read once, at the plate's centre; the door steps 4 mm in under the stops, which reach 2.4 cm above the plate's top
+  // edge and stand 1 mm proud of its face. Read the innermost wall (the exact A.wallIn, else wallAt) at the plate's
+  // corners and at every stop; where that is inboard of the centre's reading, seat the plate so the stops' faces sit
+  // 1 mm inside it. A quadrant that cleared its wall is not moved (bit-exact).
+  if (plated && (A.wallIn || A.wallAt)) {
+    const sd = wx > 0 ? 1 : -1;
+    const foot = [[0, 0], [-0.065, -0.10], [-0.065, 0.10], [0.045, -0.10], [0.045, 0.10], [0.065, -0.06], [0.065, 0.06]]
+      .concat(stops.map(([dy, dz]) => [dy - 0.01, dz - 0.04]));
+    let m = Infinity;
+    for (const [dy, dz] of foot) for (const f of [A.wallIn, A.wallAt]) {
+      if (!f) continue;
+      const w = f(sd, yT + dy, zT + dz);
+      if (w != null && Math.abs(w) > 0.02) m = Math.min(m, Math.abs(w));
+    }
+    if (isFinite(m) && m - 0.002 < Math.abs(wx)) wx = sd * (m - 0.002);
+  }
   const inb = wx > 0 ? -1 : 1;               // inboard direction
   const piv = [wx + inb * 0.03, yT - 0.01, zT - 0.04];
   // THE QUADRANT (session 4e): a cast plate on the wall with the lever's
@@ -876,14 +902,9 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   const KW = window.GEAR_KIT;
   if (KW) {
     const q = KW.Bag(), slot = KW.Bag(), fr = KW.Bag();
-    if (onFace == null && !(at && at.noPlate)) {
+    if (plated) {
       KW.sweep(q, [[wx, yT, zT], [wx + inb * 0.008, yT, zT]], () => [[-0.10, -0.065], [0.10, -0.065], [0.10, 0.045], [0.06, 0.065], [-0.06, 0.065], [-0.10, 0.045]], true, [0, 1, 0]);
-      for (let i = 0; i < 9; i++) {
-        const a = (i / 8) * THR_ARC * 1.15 - 0.05;
-        const d = [0, Math.cos(a) * 0.11 - Math.sin(a) * 0.105, Math.sin(a) * 0.11 + Math.cos(a) * 0.105];
-        const pp = _off3([wx + inb * 0.004, piv[1], piv[2]], _nrm3(d), 0.13);
-        boxAt(g, M.dark, pp, [0.010, 0.012, 0.012]);
-      }
+      for (const [dy, dz] of stops) boxAt(g, M.dark, [wx + inb * 0.004, piv[1] + dy, piv[2] + dz], [0.010, 0.012, 0.012]);
     } else {
       // G374: ON THE SHOULDER'S LEG there is no cast plate and no stops — a
       // plated flange 40 mm across, 4 mm proud, screwed to the leg at four
