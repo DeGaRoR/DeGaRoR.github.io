@@ -263,7 +263,7 @@ function makeTowHands(sim, o) {
   return hands;
 }
 // (the runner: a hand of at most 200 N on the tip, ~700 N a radian of bank and its rate damped, to 6 m/s - a sprint)
-const WING_RUN = { V: 6, F: 200, k: 700, c: 250 };
+const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6 };
 // THE WING RUNNER ON ITS OWN (WS-090, 28 Nov - the register: "for sailplanes with a single/central wheel, keep the wings
 // level during initial launch until sufficient lift is generated, analogous to a person running alongside and holding the
 // wingtip"): makeWingRunner(sim) -> run(dt), called once a 1/60 s step while the launch rolls; it returns the hand's force
@@ -274,13 +274,20 @@ function makeWingRunner(sim) {
   let tip = -1, bank0 = null, on = true;
   { const c0 = sim.cgPos(), z0 = sim.axes()[2]; let best = -1e9;
     for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - c0[0]) * z0[0] + (sim.p[i * 3 + 1] - c0[1]) * z0[1] + (sim.p[i * 3 + 2] - c0[2]) * z0[2]; if (s > best) { best = s; tip = i; } } }
+  // GLIDERS (WS-524): THE HAND ON THE TIP, NOT ON ONE NODE. It pushed its 200 N on the single outermost node - on the
+  // Archaeopteryx the tip skid's own node, grams: hammered to 35 m/s at rest once the glider had settled onto a tip (bank 11
+  // deg, the hand at its 200 N), the wing yielded and a tail brace broke (gliders-still-wip). A hand holds the tip's
+  // structure: the force goes on every node within WING_RUN.reach of the tip, shared by mass (the tow hook's own spread)
+  const grip = [], gripM = [];
+  if (tip >= 0) { let M = 0; for (let i = 0; i < sim.n; i++) { const d = Math.hypot(sim.p[i * 3] - sim.p[tip * 3], sim.p[i * 3 + 1] - sim.p[tip * 3 + 1], sim.p[i * 3 + 2] - sim.p[tip * 3 + 2]); if (d <= WING_RUN.reach && sim.m[i] > 0) { grip.push(i); M += sim.m[i]; } }
+    for (const i of grip) gripM.push(M > 0 ? sim.m[i] / M : 1 / grip.length); }
   return dt => {
     if (!on || tip < 0) return 0;
     const v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]), bankR = -Math.asin(cl(sim.axes()[2][1], 1)) * 57.3;
     const rate = bank0 == null || !(dt > 0) ? 0 : (bankR - bank0) / dt; bank0 = bankR;
     if (V >= WING_RUN.V || sim.wheelsOnGround() === 0) { if (V >= WING_RUN.V) on = false; return 0; }   // (let go - the run is over for good)
     const F = cl(WING_RUN.k * bankR / 57.3 + WING_RUN.c * rate / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
-    sim.impulse(tip, 0, F * dt, 0);
+    for (let k = 0; k < grip.length; k++) sim.impulse(grip[k], 0, F * dt * gripM[k], 0);
     return F;
   };
 }
