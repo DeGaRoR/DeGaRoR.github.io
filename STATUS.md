@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T19:46:12Z (UTC)
+- updated: 2026-12-22T19:57:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
-- last progress: 2026-12-22T19:46:12Z L11 exit 0
+- running: a0-cut3-2 (* A0 Assist, cut 3; ref 1bcac9b09; ALONE, one lane) - L11 of 26
+- last progress: 2026-12-22T19:57:48Z ws522-b cancelled (Garage); a0-rt-fix-4 re-queued next after cut3-2
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
-NEXT AFTER a0-hp3b-2 (landing, one lane each, here, in this order; each skipped if its helper started it first): a0-cut3-3 (6b asked), a0-cut4-2, a0-cut4-3, a0-cut4-1 (6c asked). RUNNING ON HELPERS: a0-cut3-1 on 6e since ~15:50Z. Helpers 6b/6c/6d/6f wait for the org container limit. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+NEXT (one lane each, here, in this order): 1. a0-rt-fix-4 (A0 Integration; 6cf0a0fea; 7 gates UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,GARAGEFIRST,FRAMECOST,LIGHT,COMMITHYGIENE; one side), right after a0-cut3-2; 2. a0-cut3-3 (6b asked, blocked); 3. a0-cut4-2; 4. a0-cut4-3; 5. a0-cut4-1 (6c asked, not woken). Each cut list is skipped here if a helper started it first. ON HELPERS: a0-cut3-1 on 6e (L25 of 26 at 19:46Z). WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -17,7 +17,6 @@ THEN (automatic, when a0-hp3-1 ends):
  2. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
  3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
  4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
- 5. ws522-b (* Garage): f5f5f048b, [build], 6 gates EDBUGS,DESIGN,BUILD,SAVE,FRAMES,FIT, all node. Not a landing job, so it waits behind the one-lane landing lists (a0-hp3-1 base run, a0-hp3b-2, a0-cut3/cut4 lists); first chance is the side lane, beside openfus.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -75,3 +74,5 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 17:03Z DECLINED: a0-cut4-2's lone HITBOX line, and the README's extra lone run of it. HITBOX is a TIMING gate: _hitbox_check.js:170 check(tMax < 400, 'each in a fraction of a second', ... ms), measured with the clock. Node-only workers refuse wall-clock limits, so it is SKIPPED-TIMING on cut4-2 (and on cut3-2). It belongs on a timing machine, like lists 6 and 7.
 - 18:37Z a0-cut3-8: its out branch already exists (a helper started it): not run here
 - 19:22Z a0-rt-fix-4: DROPPED from this queue at A0 Integration's word (it runs on helper 6c instead, same command, ref 6cf0a0fea, same out branch). It had NOT started here.
+- 19:57Z ws522-b: CANCELLED at * Garage's word (moved to WORKER-4 as ws522-ab). It had not started here.
+- 19:57Z a0-rt-fix-4: RE-QUEUED at A0 Integration's word (6c never woke; 6c told to drop its copy). Same command and ref 6cf0a0fea, one side only, out claude/ci-results-a0-rt-fix-4. It runs ALONE right after a0-cut3-2 (running now, one lane), before the remaining cut lists: that is as close to "behind a0-hp3b-2" as the one-lane release lists allow.
