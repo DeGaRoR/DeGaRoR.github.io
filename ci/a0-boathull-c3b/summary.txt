@@ -141,3 +141,8 @@ G3 exit 0: node /workspace/worker6/cmp.js /tmp/a0-boathull-c3b-cmp.txt BOATLAB,H
    CMP    (no FAIL row on any side)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(CARD|MASTER-JOIN|CMP)( |$)|^[A-Z0-9-]+ +(PASS|FAIL)|FAIL )
 files: logs/ (3 files, from /tmp)
+
+SKIPPED on both sides, taken out of $G before the run (node-only worker; also in meta.txt NOTE):
+CARDS SKIPPED-BROWSER (_cards_check.js:20/267: section D lays the cards out in headless Chrome)
+WATERDAMP SKIPPED-TIMING (_waterdamp_check.js:108: verdict on the median frame's measured ms, sinking within 2 x floating)
+totals: CARD PASS 14 / FAIL 0 / SKIPPED 2; MASTER-JOIN PASS 13 / FAIL 1 (BOATLAB, 9 B4 rows) / SKIPPED 2
