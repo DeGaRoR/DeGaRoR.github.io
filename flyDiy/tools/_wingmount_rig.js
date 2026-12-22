@@ -1,6 +1,6 @@
 // WING-MOUNT RIG (WS-404, * Livery 22 Dec): every card with a wing-mounted engine, built twice - the statically
 // determinate mount (GEN_RULES.mountDeterminate, today) and the old fans (false) - under the static load test
-// (genLoadStatic): its verdict, limit / ultimate use, the first member to let go (how, class, its two nodes' tags, at
+// (genLoadStatic) on the JOINED spec (the load door, as the game's bench): its verdict, limit / ultimate use, the first member to let go (how, class, its two nodes' tags, at
 // what g), and whether that member belongs to an engine mount (a node tagged ENG / MNT / CGE).
 //   node tools/_wingmount_rig.js [card.json ...]   (no argument: every builds/player card with a wing engine)
 //   FLYDIY_STALE_OK=1 for a tree whose flight_core.js was built from other sources.
@@ -8,6 +8,9 @@
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js'));
+// THE GAME'S SPEC (22 Dec, the correction): the load door's join (tools/_load_build.js gameSpec), as app.js api.loadStatic
+// reads genSpec - never the raw card file: the raw Baron 'broke at 2.2 g' where the game's certificate HELD (over yield)
+const LB = require(path.join(T, '_load_build.js'));
 const R = C.GEN_RULES || (C.GEN && C.GEN.RULES);
 const files = process.argv.slice(2).length ? process.argv.slice(2)
   : fs.readdirSync(path.join(ROOT, 'builds', 'player')).filter(f => f.endsWith('.json')).map(f => path.join(ROOT, 'builds', 'player', f));
@@ -35,8 +38,9 @@ if (!R || !('mountDeterminate' in R)) console.log('(this core has no GEN_RULES.m
 let n = 0, mountFirstNew = 0;
 for (const f of files) {
   let j; try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { continue; }
-  const s = j.spec || j;
-  if (!wingEng(s)) continue;
+  const raw = j.spec || j;
+  if (!wingEng(raw)) continue;
+  const s = LB.gameSpec(j);
   n++;
   const a = one(s, false), b = one(s, true);
   if (b.mount) mountFirstNew++;

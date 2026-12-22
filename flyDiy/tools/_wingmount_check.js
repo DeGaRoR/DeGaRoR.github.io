@@ -3,7 +3,7 @@
 // hangs a wing engine's block {nacelle node, foot, CG} on exactly six members to the spar box. On a strutted wing's
 // flat inner bay that left the bay a mechanism (the Lazair: HELD with the old fans, NOT SOLVED with the block), so the
 // block stands only on a boxed bay (GEN_RULES.mountNeedsBox). This gate builds every committed card with a wing engine,
-// as drawn and with its wing STRUT-BRACED (bracing.type 'strut'), twice: the determinate mount (today) and the old
+// JOINED as the game flies it (tools/_load_build.js gameSpec), as drawn and with its wing STRUT-BRACED (bracing.type 'strut'), twice: the determinate mount (today) and the old
 // fans (mountDeterminate false), under the static load test (genLoadStatic), and holds:
 //   1 wherever the old fans solve, the determinate mount solves too (no 'NOT SOLVED' it did not have)
 //   2 where the determinate block is built (its beam count differs from the fans'), no mount member (a node tagged
@@ -14,6 +14,7 @@
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js'));
+const LB = require(path.join(T, '_load_build.js'));   // the game's spec: the load door's join, never the raw file
 const R = C.GEN_RULES || (C.GEN && C.GEN.RULES);
 const SELF = process.argv.includes('--selftest');
 let bad = 0;
@@ -31,7 +32,9 @@ const cards = [];
 for (const f of walk(path.join(ROOT, 'builds'), []).concat(walk(path.join(T, 'fixtures'), []))) {
   let j; try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { continue; }
   const s = j && (j.spec || j);
-  if (wingEng(s)) cards.push({ f: path.relative(ROOT, f).replace(/\\/g, '/'), s });
+  if (!wingEng(s)) continue;
+  let g = null; try { g = LB.gameSpec(j); } catch (e) { console.log('   (the load door refused ' + f + ': ' + String(e && e.message || e).slice(0, 100) + ')'); continue; }
+  cards.push({ f: path.relative(ROOT, f).replace(/\\/g, '/'), j, raw: s, s: g });
 }
 const MOUNT = t => /^(ENG|MNT|CGE)/.test(String(t || ''));
 const run = (spec, det, needsBox) => {
@@ -54,8 +57,13 @@ const run = (spec, det, needsBox) => {
 };
 const variants = c => {
   const out = [['as drawn', c.s]];
-  const br = c.s.bracing || {};
-  if (br.type !== 'strut') out.push(['strutted', Object.assign({}, c.s, { bracing: Object.assign({}, br, { type: 'strut' }) })]);
+  // the strutted wing is drawn on the RAW card and joined like it (the join fills the strut's own rows)
+  const br = c.raw.bracing || {};
+  if (br.type !== 'strut') {
+    const rs = Object.assign({}, c.raw, { bracing: Object.assign({}, br, { type: 'strut' }) });
+    try { out.push(['strutted', LB.gameSpec(c.j.spec ? Object.assign({}, c.j, { spec: rs }) : rs)]); }
+    catch (e) { console.log('   (the load door refused ' + c.f + ' strutted: ' + String(e && e.message || e).slice(0, 100) + ')'); }
+  }
   return out;
 };
 const pass = (needsBox, tag) => {
