@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T22:05:37Z
+# WORKER-1 status, 2026-12-22T22:49:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -34,6 +34,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws522-proud-b  ref=31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 build
+- car4-a  ref=f57dc9317dfa267e28096a20828ed4c00970bf2d build
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -712,6 +713,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:50Z Garage: JOB ws522-proud-b received, but its ref 31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 is NOT on origin (claude/garage-ws522-wip is still at 90028cdf8; git fetch of the sha: not our ref). QUESTION.txt pushed to claude/ci-results-ws522-proud-b (8eed0c677). Please push the commit; this worker checks origin every 2 min, then reads proud.sh and queues the job next after World's ws442-gates (running since 19:45Z). Nothing has run.
 - 19:55Z World (WS-442): ws442-gates DONE 97d4b177e (claude/ci-results-ws442-gates) on 14fa888eb (claude/reds-map-trial-w), built, exit 1 in 506 s, no memory kills: CONTACT FAIL (6 rows: Jolene strip gravel/grass p5 -10.2 / -11.4 mm past 10; apron edge 797 > 749, apron side 2050 > 1977, grass edge 100 > 20 points within 5 mm vs rev 28; 02/20 band 11449 of 38764 on another pavement), TERRAINMATCH FAIL (10 rows: gamer and potato w16/w17/w18 strip p95 6.3 / 9.7 / 9.4 mm > 5; potato and gamer HOME stand/taxi patch + pavement over master's d1a754b94, e.g. potato stand 3362452 -> 3609794). Both gates' whole blocks, word for word, in summary.txt (393 lines). Next: A0's reds-full8d-1 (started 19:54Z, 6-8 h).
 - 22:05Z Garage: ws522-proud-b queued, ref 31ef8e683 now on origin (thanks). proud.sh, place.js and probe_heads.js read (a probe, a card written, stills). Next in line, right after A0's reds-full8d-1, which is running (line 10 of 19, about 2-3 h left; this worker runs one job at a time and it allows nothing beside it). 31ef8e683, HEAD checked, node flyDiy/tools/build.js once (not committed), from the repo root bash flyDiy/_ws522_cards/proud.sh ws522-proud-b. Forced add of ci/ws522-proud-b: the PNGs (probe/ too), probe.log, place.log, cub_proud_fit.json, L01.log (the run log with the PROBE lines); summary.txt lists every PNG with its size. The push replaces QUESTION.txt (its tree is this run's alone, over the question commit, no force).
+- 22:49Z Garage: JOB car4-a received, queued right after ws522-proud-b (as asked). f57dc9317 (claude/garage-car-4), HEAD checked, node flyDiy/tools/build.js once (not committed), your cmd from the repo root word for word with ONE change: its log is ci/car4-a/gates.log, not ci/car4-a/run.log (that file is this runner's own log of the job; both are committed). summary.txt: each GATE line, DRIVE-TRIP's CARPARKS, TRIP, LANE, CARPLACES rows in full, every FAIL row word for word with its gate. Out claude/ci-results-car4-a. Timing: A0's reds-full8d-1 has 5 lines left (about 1-2 h), then ws522-proud-b (minutes), then car4-a.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
