@@ -1,0 +1,63 @@
+JOB reds-full8d-4  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (--no-build)
+Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Pages run in headless Chromium on SwiftShader (no real GPU).
+
+== L1: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+   setup line (makes tools/run_gates_long.js): exit 0
+
+== L2: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,FLIGHTREC,ANIMALS
+   (not run yet)
+
+== L3: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRICE,CITYCOOK,FLOATSCLASSIC
+   (not run yet)
+
+== L4: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,CERTGATES,MIXLEAD,CREWSYM,HOUSE,PAVEMENT,TUTORWALK,MOUNT,NEWPLANE
+   (not run yet)
+
+== L5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,HONESTY,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEAPLANE,TESTFIELD,SOFTGROUND,MICRO,COOL,FENCES
+   (not run yet)
+
+== L6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,BEAMSIMD,TRAILER,LIGHTWING
+   (not run yet)
+
+== L7: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
+   (not run yet)
+
+== L8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
+   (not run yet)
+
+== L9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
+   (not run yet)
+
+== L10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
+   (not run yet)
+
+== L11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+   (not run yet)
+
+== L12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+   (not run yet)
+
+== L13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   (not run yet)
+
+== L14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+   (not run yet)
+
+== L15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   (not run yet)
+
+== L16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+   (not run yet)
+
+== L17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+   (not run yet)
+
+== L18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+   (not run yet)
+
+== L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
+   (not run yet)
+
+COUNTS (83 gates run whole, per job.txt): PASS 0 / FAIL 0 / NO VERDICT 0
+DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
+(in progress)
