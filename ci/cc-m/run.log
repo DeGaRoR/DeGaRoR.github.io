@@ -195,3 +195,13 @@ GATE ROUNDTRIP
 [run_gates] 17/34 jobs done · running JOINPARITY 141 s, HONESTY 4 s
 [run_gates] 17/34 jobs done · running JOINPARITY 171 s, HONESTY 34 s
 [run_gates] 17/34 jobs done · running JOINPARITY 201 s, HONESTY 64 s
+[run_gates] 17/34 jobs done · running JOINPARITY 231 s, HONESTY 94 s
+[run_gates] 17/34 jobs done · running JOINPARITY 261 s, HONESTY 124 s
+[run_gates] 20/34 jobs done · running LIVERYSET 22 s, DRAFTING 4 s
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+[run_gates] 22/34 jobs done · running LIVERYSET 52 s, BUILD 0 s
+[run_gates] 23/34 jobs done · running LIVERYSET 82 s, LIVERYFRAME 24 s
+[run_gates] 23/34 jobs done · running LIVERYSET 112 s, LIVERYFRAME 55 s

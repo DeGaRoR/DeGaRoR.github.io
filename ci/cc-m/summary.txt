@@ -5,7 +5,7 @@ COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
 PLANELISTS NO VERDICT (no section in the log: not run or cut)
 SPECFIX NO VERDICT (no section in the log: not run or cut)
 JOINPARITY NO VERDICT (no section in the log: not run or cut)
-GARAGEFIRST NO VERDICT (no section in the log: not run or cut)
+GARAGEFIRST PASS
 UISMOKE PASS
 PLAYER NO VERDICT (no section in the log: not run or cut)
 ROUNDTRIP NO VERDICT (ETIMEDOUT/kill (CUT))
@@ -31,7 +31,7 @@ HONESTY NO VERDICT (no section in the log: not run or cut)
 FLOATSCLASSIC NO VERDICT (no section in the log: not run or cut)
 GEN PASS [4 shards: PASS PASS PASS PASS]
 
-TOTALS: 6 PASS, 0 FAIL, 25 NO VERDICT, 0 SKIPPED (of 31)
+TOTALS: 7 PASS, 0 FAIL, 24 NO VERDICT, 0 SKIPPED (of 31)
 
 Log section lines:
 ### WORKER-10: BETA removed from the list: GATE BETA spawns tools/plane_shot.js (headless Chromium) - a browser gate, SKIPPED-BROWSER on this node-only worker. Everything else word for word.
