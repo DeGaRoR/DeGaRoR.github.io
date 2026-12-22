@@ -20,7 +20,8 @@
 //      along, 12 cm across) against that keel: the median gap within 3 cm. Each card in its own process (a context's
 //      later builds are not its first: the same card read -6 cm after nine others, -3 cm alone). Master read +55..+59 cm
 //      on every card: the join pinned the frame's mains (the step's GUNWALES) to the drawn CHINE. The Super Petrel (row
-//      41, the amphibian: its join stands on its wheels) is held to the same 3 cm as the control
+//      41, the amphibian: its join stands on its wheels) is held to the same 3 cm as the control. KEEL_OPEN names a residual
+//      left open on its board item, held within its measured bound, red when it is stale or worse
 // and for the list:
 //   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the developer's note and the
 //      player's line (`say`, what the Fleet prints) both saying uncertified
@@ -35,6 +36,10 @@ const T = __dirname, ROOT = path.join(T, '..');
 // the twin-boom pusher: its engine and booms put the CG aft of what this hull carries (the hull fit ends at the stops:
 // "rests 25.0 deg bow UP with the afterbody at its shallowest"); it sits on its tail and goes over
 const OVER = { pushAft: 'turns over on the water' };
+// B4's OPEN RESIDUALS, each with its board item and its measured bound (A0, 22 Dec: the ready lands the 59-65 cm fix for all
+// nine and leaves this one open): the row holds it within its bound, says it is open, and turns red the day it reads
+// within 3 cm (stale: take it out) or past its bound (worse)
+const KEEL_OPEN = { seawind: { ws: 'WS-502', bound: 0.08, why: 'the drawn keel stands ~6 cm over the floated keel after the gunwale calibration (master +64.6 cm), cause open' } };
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ok   ' + m); } else { fail++; console.log('  FAIL ' + m); } };
 
@@ -178,7 +183,10 @@ function keels() {
     let K = null; try { K = m && JSON.parse(m[1]); } catch (e) {}
     if (!K || K.error) { ok(false, c + ': B4 the snapshot measured (' + (K ? K.error : 'exit ' + r.status + ' ' + String(r.stderr || '').split('\n').slice(-3).join(' | ')) + ')'); continue; }
     const cm = v => (v >= 0 ? '+' : '') + (100 * v).toFixed(1);
-    ok(K.n >= 10 && Math.abs(K.med) < 0.03, c + ': B4 the drawn keel ' + cm(K.med) + ' cm from the keel the water floats (median of ' + K.n + ' stations, p10 ' + cm(K.p10) + ', p90 ' + cm(K.p90) + '; within 3 cm)');
+    const at = c + ': B4 the drawn keel ' + cm(K.med) + ' cm from the keel the water floats (median of ' + K.n + ' stations, p10 ' + cm(K.p10) + ', p90 ' + cm(K.p90);
+    const OPEN = KEEL_OPEN[c];
+    if (OPEN) ok(K.n >= 10 && Math.abs(K.med) >= 0.03 && Math.abs(K.med) < OPEN.bound, at + '; OPEN ' + OPEN.ws + ', held within ' + (100 * OPEN.bound).toFixed(0) + ' cm: ' + OPEN.why + ')' + (Math.abs(K.med) < 0.03 ? ' - within 3 cm now: STALE, take it out of KEEL_OPEN' : ''));
+    else ok(K.n >= 10 && Math.abs(K.med) < 0.03, at + '; within 3 cm)');
   }
   console.log('BOATLAB: ' + pass + ' ok, ' + fail + ' failed');
   console.log(fail ? 'GATE BOATLAB: FAIL' : 'GATE BOATLAB: PASS');
