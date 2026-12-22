@@ -46,6 +46,7 @@ LINE 21/26 start 14:45:40, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 21 exit 0, 1887 s | 1 GATE lines, 0 FAIL
 LINE 22/26 start 15:17:10, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
 LINE 22 exit 1, 482 s | 1 GATE lines, 1 FAIL
+LINE 23/26 start 15:25:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -350,6 +351,11 @@ LINE 22 exit 1, 482 s | 1 GATE lines, 1 FAIL
         FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
         FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
   FREIGHT          FAIL       line 13: GATE FREIGHT: FAIL (2 of 2570)
+        (its red rows are not in the FAIL form; the block, ok rows and GATE lines left out:)
+        - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+        - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+        2570 checks (cards measured)
+        (exit code 1)
   SOAR             PASS       line 13: GATE SOAR: PASS
   SNOWFLY          PASS       line 13: GATE SNOWFLY: PASS
   PREMCOOK         FAIL       line 13: GATE PREMCOOK: FAIL
@@ -377,7 +383,13 @@ LINE 22 exit 1, 482 s | 1 GATE lines, 1 FAIL
         FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
   SIMWORKER-EDGES  PASS       line 21: GATE SIMWORKER-EDGES: PASS
   PILOTMATRIX      FAIL       line 22: GATE PILOTMATRIX: FAIL (6 regressed)
-  INSTANT          NOT RUN YET (line 23)
+        REGRESSED cub:HOME:x2: verdict true -> warn
+        REGRESSED cub:HOME:x4: verdict warn -> false
+        REGRESSED cub:HOME:x4: swing 15 -> 27.4
+        REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+        REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+        REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  INSTANT          RUNNING    (line 23)
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
