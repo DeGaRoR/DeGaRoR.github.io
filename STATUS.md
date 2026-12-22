@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-22T16:44:20Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T17:05:06Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-tour-m-1 (from * A0 REDS; master 8dec759d6 as committed, TOUR --jobs=2; on WORKER-8 itself)
-- last progress: 16:44Z reds-tour-m-1: 0/4 jobs done · running TOUR/0 1622 s, TOUR/1 1622 s
-- queue: empty
+- running job: p36-2 (from * World; ready points36-2 c0d38c5b4, LANDING, build + 8 gates then PATCHWORKER alone) AND reds-tour-m-1 (from * A0 REDS; master 8dec759d6 TOUR, non-landing)
+- last progress: 17:05Z p36-2 build 0, gates started 17:03:30Z (STRIPINC, TERRAINMATCH running); reds-tour-m-1: 1/4 jobs done · running TOUR/0 2883 s, TOUR/2 552 s
+- queue: 1. reds-ws189-w-1 (from * A0 REDS; aa41126d8 wsweep.sh; build + 20 OBSTACLE runs) - starts when a slot frees. No helper: two helper sessions (session_01RorUqGi1CUpyb8p1jLohhx, session_01RorUqDtQSkbNXgc17Z4Ckh) were created but refused a start for a session limit, then archived; every job runs on WORKER-8 itself.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
