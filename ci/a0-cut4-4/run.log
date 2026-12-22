@@ -4008,3 +4008,28 @@ BATTERY: FAIL — never deliver red.
 =================== line-12.log
 $ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
 # UTC start 2026-12-22T21:42:39Z
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1314 live cells, 28438 map rocks of 56123 ring rocks, K seen 2/1 (subalpine 2, scree 1), stray 0, size off 0; thinned cells keep 28204 of 55889 (1.01 x 1/2)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.36 ms (max 10.9), total 2193 ms, instances 66428]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59848, renders 3, sprites 45, last plan 0.01 ms]
+ok   7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed  [{"asleep":true,"planned":0,"renders":0,"rect":0,"warm":null}]
+ok   7b ...the row back on (live, no reload): the map plans, renders and is read again  [{"asleep":false,"planned":4489,"renders":1,"rect":1,"warm":true}]
+ok   8a THE ROCKS' RING, ITS GROUND ASKED UNDER THE STONES ONLY: every rock the one planted with every node asked, value for value, round six airfields  [7744 rocks]
+ok   8b ...and at most 40 nodes a cell asked round each (all of them: 289)  [HOME 430 rocks, 8.4 nodes a cell; mt_strip 2540 rocks, 19.9 nodes a cell; nv_strip 965 rocks, 9.5 nodes a cell; w2 407 rocks, 7.6 nodes a cell; w11 1676 rocks, 12.6 nodes a cell; w14 1726 rocks, 14.4 nodes a cell]
+ok   9a THE ROCKS ARE NOT STARVED: 20 s at 55 m/s over HOME with the frame's ledger spent before their turn on every frame, no cell of theirs missing inside 300 m  [0 of 600 frames with a cell missing inside 300 m, at most 220 missing in all, 280 waiting at the end, 125 planted (at least 69), 400 frames on the share, 22 clock calls a cell]
+ok   9b ...and nothing planted on a frame that draws the sun map (one in three)  [0 of 200]
+ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.43, most 1.05 ms]
+ok   9d THE SAME FLIGHT SPOILED IS SEEN: without the share rocks are missing inside 300 m  [259 of 600 frames with a cell missing inside 300 m, at most 354 missing in all, 414 waiting at the end, 0 planted]
+ok   9e ...without the sun map's rule something is planted on its frames  [148 of 200]
+ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.47 ms]
+GATE ROCKMAP: PASS
+
+──────── summary ────────
+ROCKMAP   PASS   447.5 s
+total            447.5 s
+
+BATTERY: PASS
+## LINE EXIT CODE 0 at 2026-12-22T21:50:06Z

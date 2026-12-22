@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 91 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 92 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -128,7 +128,7 @@ PHONETAP SKIPPED-BROWSER (withheld by the runner from this line: page_rig.js)
 PRECISE SKIPPED-BROWSER (withheld by the runner from this line: plane_shot.js)
 DMGGLASS SKIPPED-BROWSER (withheld by the runner from this line: require('playwright'))
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
-ROCKMAP (running / not printed yet)
+ROCKMAP PASS  [GATE ROCKMAP: PASS]
 ## line 13: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
    (not run yet)
 ## line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
@@ -157,4 +157,4 @@ ROCKMAP (running / not printed yet)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 91 PASS / 5 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 92 PASS / 5 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
