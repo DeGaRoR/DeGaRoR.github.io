@@ -241,3 +241,13 @@ tools/flight_core.js (5231.6 KB), index.html (21231.7 KB), dev.html (153.2 KB), 
 [run_gates] 16/23 jobs done · running DERIVED/16 430 s, DERIVED/17 321 s
 [run_gates] 16/23 jobs done · running DERIVED/16 460 s, DERIVED/17 351 s
 [run_gates] 18/23 jobs done · running DERIVED/17 381 s, PHYSPAGES 3 s
+[run_gates] 18/23 jobs done · running DERIVED/17 411 s, PHYSPAGES 33 s
+[run_gates] 18/23 jobs done · running DERIVED/17 441 s, PHYSPAGES 63 s
+[run_gates] 18/23 jobs done · running DERIVED/17 471 s, PHYSPAGES 93 s
+[run_gates] 19/23 jobs done · running DERIVED/17 501 s, MEDIA 2 s
+=== MEDIA ===
+  4872 references from 112 manifests, 4872 files in media/ · index.html 20.75 MiB, 7.00 MiB gzipped (budget 7), +7.3 KB over 6c3f08a6 (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21759491 B (21249.5 KB, 7163.1 KB gzipped) · the career core career_core.965f04ea.js 686.5 KB (218.0 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+[run_gates] 22/23 jobs done · running DERIVED/17 531 s
+[run_gates] 22/23 jobs done · running DERIVED/17 561 s
