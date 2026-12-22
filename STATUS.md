@@ -2,8 +2,8 @@
 
 - updated: 2026-12-22T17:11:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: pl-edit-pb (* Perf Lead (fork FORK-EDIT), harness proof B, sent to WORKER-6d directly; ref dccb99fc2)
-- last progress: 2026-12-22T17:11:37Z pl-edit-pb: ready, gates next
+- running: pl-edit-pa (* Perf Lead (fork FORK-EDIT), harness proof A, sent to WORKER-6d directly; ref 78fd06e62)
+- last progress: 2026-12-22T17:11:37Z pl-edit-pa: ready, gates next
 
 ## Queue (in order)
 
