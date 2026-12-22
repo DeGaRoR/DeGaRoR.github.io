@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T16:44:24Z (UTC)
+- updated: 2026-12-22T16:52:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c (sent 16:28Z); paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 16:44Z a0-cut3-4: 9/25 lines; 13/14 jobs done · running WATERDAMP 238 s
+- last progress: 16:52Z a0-cut3-4: 9/25 lines; 1/10 jobs done · running RODROW 480 s, WATERTANK 42 s
 - queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4)
 
 ## With helpers / alongside
