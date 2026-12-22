@@ -1,0 +1,163 @@
+===== LINE 7/16 2026-12-22T12:59:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,PRECISE,DMGHEAL,SIMDIVERGE,JOINPARITY,GARAGEBUGS-PAGE
+=== DMGHEAL ===
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+  crash 1 (the wing strike): {"br":43,"recs":137,"deadRecs":70,"deadTris":14955,"cutIdx":17632,"held":137,"torn":12401,"healLetGo":0}
+  the skin off: {"recs":135,"deadRecs":68,"deadTris":11777,"cutIdx":0,"held":0,"torn":0,"healLetGo":0}
+  the fresh flight, the skin on: {"over":false,"live":true,"br":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== GARAGEBUGS-PAGE ===
+WS-147 a view changes only by its own control (the real garage, SwiftShader)
+  ok   WS-147: the garage booted and the probe ran  ()
+  ok   WS-147 (every view ON): the views are set by their own controls  ({"interior":true,"xray":1,"xrayBox":true,"cutaway":true,"ghostBox":true,"cowlA":0.15})
+  ok   WS-147 (every view ON): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view ON): the shape tab again - no view moved  ()
+  ok   WS-147 (every view ON): a rebuild - no view moved  ()
+  ok   WS-147 (every view OFF): the views are set by their own controls  ({"interior":false,"xray":0,"xrayBox":false,"cutaway":false,"ghostBox":false,"cowlA":1})
+  ok   WS-147 (every view OFF): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view OFF): the shape tab again - no view moved  ()
+  ok   WS-147 (every view OFF): a rebuild - no view moved  ()
+  ok   WS-253: no garage row's widget leaves its row (the shape tab, the finish tab with a sticker open)  ( (rows 48))
+  ok   WS-253b: the sticker's twelve mark buttons show their pictures, not numbers  (buttons 12, with a picture 12 (-27 on the desktop: numbers - the fill ran before the buttons were made))
+  ok   LOAD-WAIT: the wait card is up the moment a plane is picked (a file)  ()
+  ok   LOAD-WAIT: ...still up when the build starts, a frame painted before it  ({"shown":true,"frames":4,"look":{"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080}})
+  ok   LOAD-WAIT: ...and gone once the plane stands  (after: false)
+  ok   WS-248: the card is 17 px, amber-edged, with the plane’s name  ({"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080})
+  ok   WS-248: ...three dots, each pulsing on opacity alone (a compositor animation)  (["running:opacity","running:opacity","running:opacity"])
+  ok   WS-248: ...in the bottom-left corner, off the middle of the view (GATE CARDS)  ([22,977,308,1030])
+  ok   WS-248: ...and no dot animation left once the card is gone  (left 0)
+TANK-LOOP no rebuild without a hand, the skin as its box says (the real garage, SwiftShader, a water tank)
+  ok   TANK-LOOP: the garage booted with a water tank, the bench ran, the probe ran  (water tanks 1)
+  ok   TANK-LOOP: after one drag the build is synced once and saved once  (whole-spec updates 0, commits 1, bench passes 1, builds 1 (the master: 4, 5, 6, 8 on the user's DC-3))
+  ok   TANK-LOOP: then nothing rebuilds without a hand (20 s)  (builds 0, updates 0, commits 0)
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+=== PRECISE ===
+PRECISE the rows of the real garage
+  ok   PRECISE: the garage booted and the probe found a wide slider  ({"k":"paxSeatZ","label":"fore / aft in bay","lo":-1.5,"hi":1.5,"st":0.005})
+  ok   PRECISE: the canon Cub as loaded has no row outside its range (a linked sentinel, a window corner -1 is not a value)  ([])
+  ok   PRECISE: a mouse drag of 120 px moves the value  (moved 0.44)
+  ok   PRECISE: the same drag with Shift moves it a tenth as far (within a step)  (plain 0.44, shift 0.045, step 0.005)
+  ok   PRECISE: ArrowUp in the typed value = one step  (moved 0.005, step 0.005)
+  ok   PRECISE: a typed value half a range past the end is ACCEPTED (it stands in P)  (typed 3, P 3)
+  ok   PRECISE: ...the row turns amber, "outside the tested range"  (amber true, title "outside the tested range (-1.5 – 1.5)")
+  ok   PRECISE: ...and the bench check lists it (CAGE_UI.outOfRange, benchRangeHtml)  (["paxSeatZ"])
+  ok   PRECISE: typed back inside, the amber and the listing go
+  ok   PRECISE: HARD LIMIT - a row whose range starts at 0 never takes a negative value (typed -5)  ({"k":"wsTopOff","v":0})
+  ok   PRECISE: HARD LIMIT - a row whose range starts above 0 never takes 0 (a zero span)  ({"k":"roofY","lo":0.4,"v":0.005})
+GATE PRECISE: PASS
+=== NACLAG ===
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+1. LINT - the early readers of CAGE_WING (MANIFEST.editor, ahead of _cage_wing.js)
+  ok     every layer ahead of the wing that reads window.CAGE_WING places through CAGE_WING_EARLY - readers: _cage_cowl.js, _cage_eng.js
+2. PAIRS - card A then card B == card B fresh (its own process); B rebuilt == B
+  savannah -> da62: wing x2  hubs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]  CG 53.50 %  SM 1.10 %  placed again ["cowl","eng"]  (fresh: CG 53.50 %, SM 1.10 %)
+  ok     savannah -> da62: the fresh da62 stands its engines on the wing - wing x2
+  ok     savannah -> da62: da62's fresh build (the first in its process) is its steady state
+  ok     savannah -> da62: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of da62
+  ok     savannah -> da62: da62 rebuilt is the same aeroplane
+  ok     savannah -> da62: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     savannah -> da62: a rebuild on the same wing places nothing twice - []
+  jodel -> twinBush: wing x2  hubs [[2.8,0.738,3.014],[-2.8,0.738,3.014]]  CG 51.66 %  SM -11.02 %  placed again ["cowl","eng"]  (fresh: CG 51.66 %, SM -11.02 %)
+  ok     jodel -> twinBush: the fresh twinBush stands its engines on the wing - wing x2
+  ok     jodel -> twinBush: twinBush's fresh build (the first in its process) is its steady state
+  ok     jodel -> twinBush: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of twinBush
+  ok     jodel -> twinBush: twinBush rebuilt is the same aeroplane
+  ok     jodel -> twinBush: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     jodel -> twinBush: a rebuild on the same wing places nothing twice - []
+  da62 -> p38: wing x2  hubs [[1.347,0.076,2.574],[-1.347,0.076,2.574]]  CG 35.26 %  SM 6.42 %  placed again ["cowl","eng"]  (fresh: CG 35.26 %, SM 6.42 %)
+  ok     da62 -> p38: the fresh p38 stands its engines on the wing - wing x2
+  ok     da62 -> p38: p38's fresh build (the first in its process) is its steady state
+  ok     da62 -> p38: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of p38
+  ok     da62 -> p38: p38 rebuilt is the same aeroplane
+  ok     da62 -> p38: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     da62 -> p38: a rebuild on the same wing places nothing twice - []
+3. VALIDATED - no wing engine, no early reader, nothing placed twice
+  ok     cub: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.37 %, SM 17.69 %, spec fbe6d23a74394b74
+  ok     jodel: nose mount, no early reader, nothing placed again - readers [], again []; CG 26.32 %, SM 4.48 %, spec c2394af77529029c
+  ok     cessna: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.94 %, SM 30.24 %, spec 0afcd6e139ff07fb
+  ok     floats: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.92 %, SM 27.22 %, spec 940deda7061aef7d
+4. SELFTEST - the doctored tree must go red
+  doctored savannah -> da62: hubs [[1.61,0.676,2.869],[-1.61,0.676,2.869]]  CG 56.06 %  SM -3.00 %; rebuilt: hubs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]  CG 53.50 %
+  ok     CAUGHT: CAGE_WING_EARLY.publish stood down, the DA62-alike after the Savannah-alike stands on the old wing (the lag reproduced) - engine hubs [[1.61,0.676,2.869],[-1.61,0.676,2.869]] vs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]; cowls [[1.61,0.676,2.214],[-1.61,0.676,2.214]] vs [[2.45,-0.315,2.327],[-2.45,-0.315,2.327]]; flown spec: 6 values (spec.engines.0.x -0.234985028351145 vs -0.3478111186571886; spec.engines.0.y 1.380615813863657 vs 0.3892489454175817; spec.engines.0.z 1.6099999999999999 vs 2.4499999999999997); CG 56.06 % vs 53.50 %; SM -3.00 % vs 1.10 %; status line
+  ok     the doctored tree's rebuild cures it (the bug's own signature: one build late)
+  ok     CAUGHT: the LINT over a cowl layer that reads the wing without registering goes red - bad: _cage_cowl.js
+
+all checks pass (100 s)
+GATE NACLAG: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (111 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 581.573/581.573 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+GATE JOINPARITY: 3 FAIL
+(exit code 1)
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+
+──────── summary ────────
+DMGHEAL   PASS   352.1 s
+GARAGEBUGS-PAGE PASS   422.9 s
+PRECISE   PASS   138.8 s
+NACLAG    PASS    99.8 s
+JOINPARITY FAIL   155.9 s
+SIMDIVERGE PASS   631.3 s
+total           1800.8 s
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-22T13:29:10Z
