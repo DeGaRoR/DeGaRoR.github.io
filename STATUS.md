@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T18:13:19Z (UTC)
+- updated: 2026-12-22T18:21:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 18:13Z a0-cut3-4: 12/25 lines; 2/4 jobs done · running COVERBLOCKS 789 s
-- queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4)
+- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f, ws522-a sent to 7b; paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 18:21Z a0-cut3-4: 12/25 lines; 3/4 jobs done · running DMGCERT 343 s
+- queue: ws522-a HERE after a0-cut3-4 if 7b has not started it; nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
@@ -15,6 +15,7 @@
 - a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): moved 17:33Z to WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): on WORKER-7d (sent 17:08Z, started); out claude/ci-results-a0-cut4-5
 - ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
+- ws522-a (* Garage, f5f5f048b built: _cowl_check + COWL,COOL,PARTS,BUGBATCH): sent to WORKER-7b (cloud session_01RorUqFqkWPCjtbUkguVvL9) 18:13Z; HERE after a0-cut3-4 if 7b has not started it; out claude/ci-results-ws522-a
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
