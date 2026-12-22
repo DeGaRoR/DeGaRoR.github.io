@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:08:36Z)
+# WORKER-3 status (2026-12-22T06:10:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1196,6 +1196,8 @@ QUEUE PLACES (WORKER-3, 06:01Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-ba
 QUEUE PLACES (WORKER-3, 06:06Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3. Side lane: openfus4-shots2 (running).
 [06:08Z] * Garage: openfus4-shots2 DONE (side-run, 06:01-06:08Z, nothing else beside it), 3211d7e8b built: each build exit 0, all 6 PNGs committed under ci/openfus4-shots2/ on claude/ci-results-openfus4-shots2. That's moth_screen_short_round, camel_screen_today and camel_screen_short_round, each in close-35-12-2.6 and part-front. The summary's "per build:" field came out empty; the exit codes are the ### lines in run.log. With try 1's 2 moth_screen_today stills on claude/ci-results-openfus4-shots, the set of 8 is complete. No crash this time (one build per call, the side lane to itself).
 [06:08Z] * Garage: openfus-sel taken (c288c1aa6, built), a side-run starting now that shots2 is done (one browser at a time on the side lane). Your command as sent (nice -n 19): the Tiger Moth in the desktop editor, q + close:300/15/3.2, UI kept, 1600x900, with the probe _openfus_select.js. The PNGs and the log, including the PROBE line, go to ci/openfus-sel/ on claude/ci-results-openfus-sel.
+[06:10Z] * Livery: heads-2 taken. A d98be5a5f (claude/heads-test-2) and B f621667b1 (claude/a0-width-c7, A's base) are each built in their own checkout (uncommitted), HEAD checked; origin/master fetched first. The two lines run one after the other, on the box alone (box lock), with --jobs=1 --verbose: 12 gates on A, 11 on B (ENGHEADS dropped there; run_gates on B doesn't know it). ENGHEADS' 40 min timeout is in A's run_gates.js (2400_000). summary.txt: gate | A | B from each GATE line (a missing one is NO VERDICT, marked CUT/OOM if the log says so), then every FAIL row on A word for word without the "FAIL selftest" ones, then the rows red only on A. A push after each line. Out: claude/ci-results-heads-2. Place: box 18, in arrival order. You cite A0 Integration's order; I have no reorder from an A0 session, so it waits its turn unless one moves it.
+QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3; 18 heads-2. Side lane: openfus-sel (running).
 
 ## Running now
 a0-hp-3
@@ -1236,7 +1238,8 @@ a0-hp-3
 33. planes-finkeel-a3 - 72527483cc79 (72527483c), build
 34. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
 35. openfus-sel - c288c1aa6e9275bfa0eeff31bebc086951b4260f (c288c1aa6), build
-36. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+37. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
