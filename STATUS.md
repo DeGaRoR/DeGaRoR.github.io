@@ -1,6 +1,6 @@
-2026-12-22T05:47:11Z
-RUNNING: a0-hp-5 since 01:09Z (line 13 of 13 since 05:4xZ: SMALLFAR LIVERY10 COMMITHYGIENE PASS so far; DERIVED 41 of 42 PASS, list:106 Spitfire (WIP) FAIL; then its reds on base 28eb53644)
-QUEUE PLACES: 1 a0-hp-5 (running) / 2 pl-master-tf (28eb53644 as sent) / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h). HELPERS (cloud sub-sessions of WORKER-5, 05:09Z, each pushes to its job's own claude/ci-results-<id>): skis-m2 (running, first push made) / labback-2 (running, then nine63-master) / a0-boathull-d (building both sides). NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+2026-12-22T06:07:15Z
+RUNNING: a0-hp-5 since 01:09Z (all 13 lines done at 05:52Z; now its reds on base 28eb53644: DERIVED list:106 Spitfire running since 05:52Z, then lines 5, 7, 8 on the base; line 13 all PASS; DERIVED 41 of 42 PASS)
+QUEUE PLACES: 1 a0-hp-5 (base runs) / 2 pl-master-tf (28eb53644 as sent) / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h). HELPERS (cloud sub-sessions of WORKER-5, 05:09Z, each pushes to its job's own claude/ci-results-<id>): skis-m2 / labback-2 then nine63-master / a0-boathull-d. NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
