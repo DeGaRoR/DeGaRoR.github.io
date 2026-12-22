@@ -6,6 +6,8 @@ B1_END exit=1 2026-12-22T06:16:50Z
 B2_START 2026-12-22T06:16:50Z
 B2_END exit=1 2026-12-22T06:45:41Z
 B3_START 2026-12-22T06:45:41Z
+B3_END exit=0 2026-12-22T06:50:19Z
+ALLDONE
 
 ######## B1 ########
 [run_gates] 0/35 jobs done · running INSTANT 30 s, SKISFLY 30 s
@@ -802,3 +804,23 @@ wall            1730.4 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ######## B3 ########
+[run_gates] 0/1 jobs done · running CANDIDATES 30 s
+[run_gates] 0/1 jobs done · running CANDIDATES 60 s
+[run_gates] 0/1 jobs done · running CANDIDATES 90 s
+[run_gates] 0/1 jobs done · running CANDIDATES 120 s
+[run_gates] 0/1 jobs done · running CANDIDATES 150 s
+[run_gates] 0/1 jobs done · running CANDIDATES 180 s
+[run_gates] 0/1 jobs done · running CANDIDATES 210 s
+[run_gates] 0/1 jobs done · running CANDIDATES 240 s
+[run_gates] 0/1 jobs done · running CANDIDATES 270 s
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+
+──────── summary ────────
+CANDIDATES PASS   277.8 s
+total            277.8 s
+wall             277.8 s  (jobs 2)
+
+BATTERY: PASS

@@ -1,4 +1,4 @@
-IN PROGRESS — JOB cc-b, ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1). 6 FAIL, 27 PASS, 2 SKIPPED-BROWSER, 1 PENDING.
+DONE — JOB cc-b, ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1). 6 FAIL, 28 PASS, 2 SKIPPED-BROWSER.
 Verdict = the gate's own 'GATE <ID>:' line (every shard's). No GATE line = NO VERDICT.
 
 gate          | batch | verdict
@@ -36,7 +36,7 @@ HONESTY       | B1    | PASS
 FLOATSCLASSIC | B1    | PASS
 GEN           | B1    | PASS [shards: PASS; PASS; PASS; PASS]
 ROUNDTRIP     | B2    | FAIL (5)
-CANDIDATES    | B3    | PENDING (batch not finished)
+CANDIDATES    | B3    | PASS
 BETA          | -     | SKIPPED-BROWSER (boots Chromium through plane_shot.js; not run)
 GARAGEBUGS    | -     | SKIPPED-BROWSER (boots Chromium through plane_shot.js; not run)
 
@@ -70,4 +70,4 @@ FAIL no tool flies a validated build raw: _cardfuture_check.js, _cardfuzz_check.
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 ==== totals ====
-FAIL: 6, PASS: 27, SKIPPED-BROWSER: 2, PENDING: 1  (of 36 rows)
+FAIL: 6, PASS: 28, SKIPPED-BROWSER: 2  (of 36 rows)
