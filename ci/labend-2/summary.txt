@@ -16,6 +16,7 @@ SKISFLY NO VERDICT (no section in the log: not run or cut)
 TOTALS: 0 PASS, 0 FAIL, 13 NO VERDICT, 0 SKIPPED (of 13)
 
 Log section lines:
+### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)
 ### node flyDiy/tools/build.js
 ### build exit 0
 ### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY
