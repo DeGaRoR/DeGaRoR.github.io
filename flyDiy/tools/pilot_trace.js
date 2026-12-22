@@ -164,6 +164,7 @@ function runTrace(o) {
   if (o.surface != null) to.surface = o.surface;         // P1.B: the fixture's surface
   if (o.circuit) to.circuit = o.circuit;                 // P1.E: the fixture's protocol
   const def = C.buildGen(S.spec);
+  if (typeof o.defMod === 'function') o.defMod(def);   // a probe's change to the built aeroplane (WS-515: the page's flapless Rufus)
   const sim = C.makeSim(def, world);
   sim.reset(0);
   // an island's HOME is not the spawn identity (G434): placed like any other strip; --stand starts on

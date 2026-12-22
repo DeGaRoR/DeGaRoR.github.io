@@ -1774,24 +1774,20 @@ function makePilot(sim, def, world, opts) {
     if (D && D.obst && D.reqGs > 1.0001 * ap.gs && ap.appr) {
       const sThr0 = alongOf(F, [to.x, 0, to.z]) - to.len / 2;
       const runNeed = (sheetOf() && sheetOf().LDGrun) || 0;
-      // WS-515 (23 Dec, the user watching the Rufus at the Cabin Strip: "hard slipping rather than trying to properly line up, by accounting for
-      // a longer distance"): THE DISPLACED AIM IS FLOWN ON THE GENTLEST SLOPE THE STRIP LEAVES ROOM FOR, not on the steepest. Planned at gsMax
-      // (9.1 deg over a 9 m obstacle 25 m out, the aim 126 m in) the Rufus could not hold the nose on its slope, raised its Vref, came in high,
-      // slipped and went round 45 m off the centreline (GATE PILOTPAGE cabin_expert, the box, 22 Dec). The slope is now the least that clears
-      // the obstacle by 15 m with the aim as far down the strip as leaves 1.5 x the landing run (more than the 1.3 floor below), never under
-      // the type's own slope nor over the steepest: the longer, flatter final a pilot flies over a tree at the hedge
-      // (the gentler slope is taken only with the displaced aim it needs - never a path under the cone)
-      // (...and never over the slope this airframe flies as planned: a flapless plan's is G3490's gsFly, under the 1.4 / LDbest that
-      //  counts a landing flap. The page's Rufus planned flapless at 17.5 m/s and was displaced at gsMax, 9.1 deg - G3490 then never ran,
-      //  as the aim was already displaced, and the elevator could not hold the nose on that slope)
-      let gsD = Math.min(ap.gs, gsFly());
-      if (runNeed > 0 && to.len - 1.5 * runNeed > 0) {
-        const gG = (D.obst.h - D.thrH + 15) / (to.len - 1.5 * runNeed + D.obst.d);
-        if (gG < gsD) gsD = Math.max(A.gs, gG);
-      }
-      const aimNeed = (D.obst.h - D.thrH + 15) / gsD - D.obst.d;              // metres past the threshold
-      if (aimNeed > ap.xAim - sThr0 && to.len - aimNeed >= (RC_ ? 1.0 : 1.3) * runNeed) {   // (G3491: the sheet's run itself)
-        if (gsD < ap.gs - 1e-4) { ap.appr.gsSteep = Math.round(ap.gs * 1000) / 1000; ap.gs = gsD; }
+      // WS-515 (23 Dec, the user watching the Rufus at the Cabin Strip: "hard slipping rather than trying to properly line up"): THE DISPLACED
+      // AIM IS FLOWN ON THE SLOPE THIS AIRFRAME FLIES AS PLANNED - for a flapless plan G3490's gsFly, under the 1.4 / LDbest (gsMax) that counts
+      // a landing flap. The page's Rufus planned flapless (G2034: its full-flap trim past the elevator's budget at the game's load) at Vref
+      // 17.5 m/s and was displaced at gsMax, 9.1 deg over a 9 m obstacle 25 m out, the aim 126 m in; G3490 never ran (the aim was already
+      // displaced), the elevator could not hold the nose on the slope, it raised its Vref, came in high, slipped and went round 45 m off the
+      // centreline (GATE PILOTPAGE cabin_expert, the box, 22 Dec). The airframe's own slope is tried first; if the strip has no room for the aim
+      // it needs, as before. (A first try, the gentlest slope the strip leaves room for, put the flapped Rufus's aim 212 m in, on the strip's
+      // 9.8 % grade: it floated up the grade, went round and capsized - ws515-ab, node with the obstacle put back. Not that.)
+      const aimAt = g => (D.obst.h - D.thrH + 15) / g - D.obst.d;            // metres past the threshold
+      const roomFor = g => aimAt(g) > ap.xAim - sThr0 && to.len - aimAt(g) >= (RC_ ? 1.0 : 1.3) * runNeed;   // (G3491: the sheet's run itself)
+      const gF = gsFly(), gsD = gF < ap.gs - 1e-4 && roomFor(gF) ? gF : ap.gs;
+      const aimNeed = aimAt(gsD);
+      if (roomFor(gsD)) {
+        if (gsD < ap.gs - 1e-4) { ap.appr.gsSteep = Math.round(ap.gs * 1000) / 1000; ap.gs = gsD; gsWhy = 'airframe'; }
         ap.xAim = sThr0 + aimNeed; ap.appr.aimIn = Math.round(aimNeed); ap.appr.displaced = Math.round(aimNeed);
         say('aim-displaced', 'the approach to ' + (to.name || to.id) + ' needs ' + (Math.atan(D.reqGs) * 57.3).toFixed(1) + ' deg over the obstacle ' + D.obst.d + ' m out (' + Math.round(D.obst.h - D.thrH) + ' m); flying ' + (Math.atan(ap.gs) * 57.3).toFixed(1) + ' deg to an aim ' + Math.round(aimNeed) + ' m in');
       }
