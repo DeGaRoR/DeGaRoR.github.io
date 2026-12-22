@@ -1,18 +1,18 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T20:27:53Z (UTC)
+- updated: 2026-12-22T20:35:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 20:27Z a0-cut3-4: 14/25 lines; 2/6 jobs done · running APSMOOTH 2050 s
-- queue: a0-cut4-4 HERE after a0-cut3-4 if 7e still has no container; ninefl-5 HERE after it if 7f still has none; nine64-c reruns RADIALDIV + TOUR
+- last progress: 20:35Z a0-cut3-4: 14/25 lines; 3/6 jobs done · running DESTTO/0 10 s, DESTTO/1 10 s
+- queue: ninefl-5 HERE after a0-cut3-4 if 7f still has no container; nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): HERE, one lane, started 16:04Z (WORKER-7b did not wake for it in 25 min: dropped there). Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING); out claude/ci-results-a0-cut3-4
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): L1-L9 run by WORKER-7d 16:32Z-17:13Z (then stopped by my DROP, sent before I saw it awake: my mistake); WORKER-7c had stopped at 16:37Z on the missing _linkframe_check.js; RESUME (rest of L9, L10-L15, base, DONE) sent to WORKER-7c 17:49Z; out claude/ci-results-a0-cut3-5
-- a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): moved 17:33Z to WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
+- a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): STARTED ~20:28Z on WORKER-7e (moved there 17:33Z; container refused until then) (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): on WORKER-7d (sent 17:08Z, started); out claude/ci-results-a0-cut4-5
 - ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
