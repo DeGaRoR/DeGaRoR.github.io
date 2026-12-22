@@ -1,12 +1,12 @@
 p36-2 (WORKER-8): claude/ready/points36-2 c0d38c5b4 (points36-1 0214ef252 merged onto road-side-1 19b7a771e), built. Gates --jobs=2, then PATCHWORKER alone. Verdicts from each gate's own GATE line; red rows word for word.
 Compared with road-side's tips: road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8; and master 8dec759d6 (sidelate-1). A red row is NEW when no road-side tip printed the same row.
 
-PAVEMENT      p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 FAIL | sidecap-3 PASS | master(sidelate-1 br) PASS
+PAVEMENT      p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 FAIL | sidecap-3 PASS | master PASS
    PAVEMENT 12b / pav36 rows (p36-2, as printed):
       12b. POINTS36 - the same gate with ?pav36=1
       PASS ?pav36=1: every row of this gate holds (222 pass, 3 of 3 parts carry 36-byte points)
-STRIPINC      p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master(sidelate-1 br) PASS
-CONTACT       p36-2 FAIL | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | sidecap-3 FAIL | master(sidelate-1 br) FAIL
+STRIPINC      p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master PASS
+CONTACT       p36-2 FAIL | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | sidecap-3 FAIL | master FAIL
       FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
       FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
       FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
@@ -14,7 +14,7 @@ CONTACT       p36-2 FAIL | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | side
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
    p36-2: GATE CONTACT: FAIL
-TERRAINMATCH  p36-2 FAIL | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | sidecap-3 FAIL | master(sidelate-1 br) FAIL
+TERRAINMATCH  p36-2 FAIL | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | sidecap-3 FAIL | master FAIL
       FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
       FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
       FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
@@ -31,11 +31,11 @@ TERRAINMATCH  p36-2 FAIL | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | side
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))   [also red on road-side ac0ea8277 (sidelate-1 branch), sidecap-1 f8e7df6dc, sidecap-3 10914f8f8, master 8dec759d6 (sidelate-1)]
    p36-2: GATE TERRAINMATCH: FAIL
-PATCHBOUNDS   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
-WORLDRENDER   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
-COMMITHYGIENE p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
-BUILT         p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
-PATCHWORKER   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master(sidelate-1 br) PASS
+PATCHBOUNDS   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master PASS
+WORLDRENDER   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master PASS
+COMMITHYGIENE p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master PASS
+BUILT         p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master PASS
+PATCHWORKER   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master PASS
 
 rows red on p36-2 but on no road-side tip: NONE
 
