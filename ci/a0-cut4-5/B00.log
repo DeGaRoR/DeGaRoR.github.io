@@ -1,0 +1,3 @@
+### B00 2026-12-22T23:12:56Z START (in /tmp/claude-0/s/139492515331/scratchpad/wt-base/flyDiy): test "$(git rev-parse HEAD)" = "8dec759d69ab53a0ca2d5745bd10ef3e4429c302" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; git status --short | head -5
+HEAD checked
+### B00 2026-12-22T23:12:57Z END rc=0
