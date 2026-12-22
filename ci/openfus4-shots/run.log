@@ -1,0 +1,12 @@
+cards written
+[   0.3 s] plane_shot: 4 build(s) x close:35/12/2.6,part:front at 1920x1080 on SwiftShader with /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+[   1.5 s] browser Chrome/158.0.8127.88 (SwiftShader)
+[   1.8 s] page http://localhost:38741/flyDiy/index.html?profile=phone&gfx=laptop&intro=0&idle=0&phmat=full
+[ 110.4 s] garage up 109.3 s, 11 steps, on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) - profile phone room studio preset laptop
+[ 133.6 s] moth_screen_today 17 of the file's cage rows are retired by this game (left out of the share)
+[ 143.2 s] moth_screen_today loaded in 25.9 s, 1037/1038 cage rows equal, box [-6,-0.042,-6,6,2.718,6]
+[ 186.9 s] moth_screen_today close:35/12/2.6 ok 43.6 s, aeroplane 61.3 % of 960x1080 -> ../ci/openfus4-shots/moth_screen_today_close-35-12-2.6.png
+[ 221.2 s] moth_screen_today part:front ok 34.4 s, aeroplane 22.1 % of 960x1080 -> ../ci/openfus4-shots/moth_screen_today_part-front.png
+[ 225.3 s] moth_screen_short_round 19 of the file's cage rows are retired by this game (left out of the share)
+[ 287.6 s] FAIL the page crashed waiting for 3 frames
+PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"_openfus_cards/moth_screen_today.json","views":[{"view":"close:35/12/2.6","door":"close","close":true,"eye":{"az":0.6109,"el":0.2094,"dist":2.6,"target":[0,1.338,0]},"asked":[0.6109,0.2094,2.6],"picture":{"w":960,"h":1080,"topShare":0.2805,"colours":2577,"craftShare":0.6129,"craftBox":[0,63,959,1079],"cut":["bottom","left","right"]},"png":"/workspace/wt-openfus4-shots/ci/openfus4-shots/moth_screen_today_close-35-12-2.6.png","t":43.6},{"view":"part:front","part":"front","centre":[0.191,0.986,0],"radius":2.991,"door":"part","eye":{"az":-2.5,"el":0.3,"dist":8.807,"target":[0.191,0.986,0]},"asked":[-2.5,0.3,8.8067],"picture":{"w":960,"h":1080,"topShare":0.392,"colours":2205,"craftShare":0.2213,"craftBox":[0,308,959,836],"cut":["left","right"]},"png":"/workspace/wt-openfus4-shots/ci/openfus4-shots/moth_screen_today_part-front.png","t":34.4}],"cageRows":1038,"cageSame":1037,"box":[-6,-0.042,-6,6,2.718,6],"t":25.9},{"file":"_openfus_cards/moth_screen_short_round.json","views":[],"cageRows":1038,"cageSame":1037}],"errors":[],"fails":[{"code":1,"why":"the page crashed waiting for 3 frames"}],"t":{"boot":109.3,"all":289.3},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]}

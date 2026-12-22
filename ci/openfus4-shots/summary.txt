@@ -1,0 +1,4 @@
+DONE openfus4-shots: exit 1; 2 PNGs committed under ci/openfus4-shots/
+
+ref 3211d7e8b3656fddfbee3bb485652b3182f9c5b1 (claude/garage-openfus-wip), built here (uncommitted, never pushed). Your command as sent (under nice -n 19), side-run beside the box queue: plane_shot in the cloud Chromium (SwiftShader). The node output is run.log; _openfus_cards/ stays in the worktree, not committed.
+Files: moth_screen_today_close-35-12-2.6.png moth_screen_today_part-front.png
