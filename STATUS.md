@@ -1,14 +1,15 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T06:21:55Z (UTC)
+- updated: 2026-12-22T06:41:09Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L16
-- last progress: 2026-12-22T06:21:55Z pl-edit-g2 side A -> 737f12009 (passed to helper 6d)
+- last progress: 2026-12-22T06:41:09Z dc3v3-pics queued (3rd)
 
 ## Queue (in order)
 1. openfus1-gates-b (* Garage, from A0, "first in line"; a ready for WS-009/489/006/035): 392d1499e (claude/garage-openfus-4) [build once]; the core battery minus 16 browser + 11 timing gates = 429 gates in 18 batches, --jobs=2, GATES_CORE=1; out claude/ci-results-openfus1-gates-b. ESTIMATE ~10-15 h on this box (70 800 s of recorded gate wall at --jobs=2).
 2. cockpitfix-c1 (A0 Integration, cockpit fork): d8a73d5d7, 22 gates (~1 h). NOTE for A0: it arrived first and is short. If it should go before openfus1-gates-b (which delays openfus by ~1 h instead of delaying cockpitfix by ~12 h), say so and I swap them.
-Both start when a0-hp-4 ends (L15 of L26 now). All 5 helper sessions are used.
+3. dc3v3-pics (A0 Integration): a7ba2a271 (claude/a0-dc3-v3) [build]; PLANELISTS,MEDIA,PLANEFICHE --jobs=1 (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics (a few minutes)
+All three start when a0-hp-4 ends (L15 of L26 now). All 5 helper sessions are used.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
