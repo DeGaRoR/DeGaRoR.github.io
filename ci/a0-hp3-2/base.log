@@ -19,3 +19,24 @@ start 2026-12-22T14:30:20Z HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 [run_gates] 0/20 jobs done · running DMGSCAR 511 s
 [run_gates] 0/20 jobs done · running DMGSCAR 541 s
 [run_gates] 0/20 jobs done · running DMGSCAR 571 s
+[run_gates] 0/20 jobs done · running DMGSCAR 601 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 7 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 37 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 67 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 97 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 127 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 157 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 187 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 217 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 247 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 278 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 308 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 338 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 368 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 398 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 428 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 458 s
+[run_gates] 1/20 jobs done · running DMGCLUSTERS 488 s
+[run_gates] 2/20 jobs done · running RADIALDIV 29 s, LINEUP 29 s
+[run_gates] 2/20 jobs done · running RADIALDIV 59 s, LINEUP 59 s
+[run_gates] 2/20 jobs done · running RADIALDIV 89 s, LINEUP 89 s
