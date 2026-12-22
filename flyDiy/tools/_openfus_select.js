@@ -1,0 +1,1 @@
+(async () => { EDITOR_SELECT('front'); for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(r)); const t = document.querySelector('.sel, .selected'); return { selected: (window.EDITOR && EDITOR.selected && EDITOR.selected()) || null, heading: t ? t.textContent.slice(0, 60) : null }; })()
