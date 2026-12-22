@@ -21,6 +21,7 @@ LINE 08 exit 1, 616 s | 14 GATE lines, 1 FAIL
 LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT
 LINE 09 exit 1, 1912 s | 14 GATE lines, 2 FAIL
 LINE 10/26 start 11:12:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY
+LINE 10 exit 0, 435 s | 4 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -301,10 +302,10 @@ LINE 10/26 start 11:12:16, from flyDiy/: node tools/run_gates_long.js --no-build
   OBSTACLE         FAIL       line 09: GATE OBSTACLE: FAIL
         FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
   PILOTACT         PASS       line 09: GATE PILOTACT: PASS
-  TRAILER          RUNNING    (line 10)
-  WIPLINE          RUNNING    (line 10)
-  DMGCOMPOSITE     RUNNING    (line 10)
-  MUDFLY           RUNNING    (line 10)
+  TRAILER          PASS       line 10: GATE TRAILER: PASS
+  WIPLINE          PASS       line 10: GATE WIPLINE: PASS
+  DMGCOMPOSITE     PASS       line 10: GATE DMGCOMPOSITE: PASS
+  MUDFLY           PASS       line 10: GATE MUDFLY: PASS
   SPLAT            NOT RUN YET (line 11)
   GARAGEVIEW       NOT RUN YET (line 11)
   CARDS            NOT RUN YET (line 11)
@@ -341,4 +342,4 @@ LINE 10/26 start 11:12:16, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 81 / FAIL 3 / NO VERDICT 0
+SO FAR: PASS 85 / FAIL 3 / NO VERDICT 0

@@ -45,3 +45,52 @@ DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certi
 13/13 checks, 117 s
 GATE DMGCOMPOSITE: PASS
 [run_gates] 3/4 jobs done · running MUDFLY 303 s
+=== MUDFLY ===
+THE CIRCUITS (the pilot, HOME 1100 m): take-off roll / landing roll (m), x grass, outcome
+  aeroplane               grass                 firm mud (11)                     soft mud (12)
+  Piper Cub (list:1)       105 /  93 ok          106 x1.01 / 101 x1.09 ok          120 x1.14 /  77 x0.83 ok         
+  Cessna 172 (list:50)     296 / 215 ok          307 x1.04 / 239 x1.11 ok            -      /   -      rejected-takeoff
+  PC-6 (drafting, wheels)   96 / 304 ok           96 x1.00 / 317 x1.04 ok          100 x1.04 / 182 x0.60 ok         
+  THE LIMITS (no pilot, full power from rest, stick neutral; soft mud's k x f): the run to 0.9 Vs (m), STUCK = not within 60 s / 1100 m
+  aeroplane                    f 1   f 0.7   f 0.5  f 0.35  f 0.25  f 0.15   stuck limit f*   at rest on soft mud (main, main, third)
+  Piper Cub (list:1)            80      94  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 0.50 (stuck at 0.5)        3.3 cm, 3.3 cm, 5.6 cm
+  Cessna 172 (list:50)      NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 1.00 (stuck at 1)          7.7 cm, 7.8 cm, 4.9 cm
+  PC-6 (drafting, wheels)       54      57      60      68      84      95   gets off at every f          4.6 cm, 4.8 cm, 9.9 cm
+  (317 s)
+GATE MUDFLY: PASS
+=== WIPLINE ===
+CATALOGUE
+PASS 15 catalogue rows (bound 14: the Wipline line 1450 to 13000)
+PASS every row: the fineness fitted to its flotation inside [-0.7, 1], then scaled to its displacement (length x0.955-0.965, width x its square, the height the row's)
+
+DRAWN
+PASS the drawn hull is closed and wound outward on every preset
+PASS the drawn hull's volume matches the physics loft within 1 %
+PASS the keel bar, the sister keelsons and the chine straps are closed strips
+PASS the water rudder blade is the hull's own area, its foot wrDepth under the stern keel
+PASS the paddle lies along the inboard flank of the forebody
+
+REFERENCE (FLOAT_GEN.REF: RULE = design rule, INF = inferred; the catalogue rows above are CAT)
+   the 2350 afterbody, step -> stern (u = fraction of its length): u 0.0: 0.246 m2 (0.82), 0.43 m deep, 0.68 m wide; u 0.1: 0.228 m2 (0.76), 0.40 m deep, 0.68 m wide; u 0.2: 0.211 m2 (0.70), 0.38 m deep, 0.68 m wide; u 0.3: 0.193 m2 (0.64), 0.35 m deep, 0.68 m wide; u 0.4: 0.172 m2 (0.58), 0.32 m deep, 0.66 m wide; u 0.5: 0.151 m2 (0.50), 0.30 m deep, 0.64 m wide; u 0.6: 0.129 m2 (0.43), 0.27 m deep, 0.60 m wide; u 0.7: 0.107 m2 (0.36), 0.25 m deep, 0.56 m wide; u 0.8: 0.086 m2 (0.29), 0.22 m deep, 0.51 m wide; u 0.9: 0.066 m2 (0.22), 0.19 m deep, 0.44 m wide; u 1.0: 0.047 m2 (0.16), 0.17 m deep, 0.37 m wide
+PASS every row inside the reference: sternpost 7-9 deg on a straight keel, stern >= 0.25 of the step's depth and 0.45-0.65 of the width, the deck held to the aft bar, mid-afterbody >= 0.45 of the step section, afterbody 0.3-0.45 of the volume
+
+FIXTURE (the Cessna 172 on Wipline 2350s, joined)
+PASS the frame flies the spec's own Wipline record: Wipline 2350, L 5.97 m, 55.2 kg a hull (gross 956 kg)
+   at rest: L/W 1.000, draft at the step 0.317 m, trim -0.15 deg, roll 0.12 deg
+PASS the settle stays finite
+PASS the water carries the 172: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.317 m (bound 0.15-0.45)
+PASS trim -0.15 deg at rest, level or nose-up (bound -1..10)
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+
+──────── summary ────────
+TRAILER   PASS   262.2 s
+DMGCOMPOSITE PASS   117.3 s
+MUDFLY    PASS   316.9 s
+WIPLINE   PASS    10.9 s
+total            707.3 s
+wall             434.1 s  (jobs 2)
+
+BATTERY: PASS
