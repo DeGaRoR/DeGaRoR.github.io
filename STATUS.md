@@ -1,14 +1,17 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:25:50Z (UTC)
+- updated: 2026-12-22T08:26:30Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-hp3r-1 (* A0 REDS (hp-test-3's ready); ref f020d5a3b)
-- last progress: 2026-12-22T08:25:50Z reds-hp3r-1: batch 1 starts
+- running: openfus1-gates-b (* Garage; ref 392d1499e) + side lane: reds-hp3r-1 (* A0 REDS ready; f020d5a3b)
+- last progress: 2026-12-22T08:26:30Z labback-4 queued in the side lane after dc3v3-pics and skis2-g1 (TESTFIELD SKIPPED-TIMING)
 
 ## Queue (in order)
-0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT --jobs=2 --verbose, all node (nothing skipped); out claude/ci-results-reds-hp3r-1. Starts beside openfus as soon as a0-boathull-c3b ends (~08:40Z), ~30 min.
-1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
-2. skis2-g1 (A0-SKIS): ecd0b6e00 (built, no build); SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109,SKISFLY,SNOWFLY,SKISEL,SKIS,INPUT,COMMITHYGIENE,BUILT --jobs=2 (PILOT SKIPPED-TIMING: test_pilot.js:697 dtq < 40 ms wall-clock); pushes GATE table + each FAIL's last 40 lines + SKISARDENT full output; out claude/ci-results-skis2-g1. Starts after dc3v3-pics. No helper slot left (5/5 used); openfus (a landing job) holds the 4 CPUs ~10-15 h from 06:47Z. A0 can ask to move it ahead of openfus.
+0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT; all node, nothing skipped; out claude/ci-results-reds-hp3r-1. RUNNING in the side lane since 08:25Z, beside openfus (~30 min).
+Then the side lane (beside openfus, in this order):
+1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE --jobs=1 (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics.
+2. skis2-g1 (A0-SKIS): ecd0b6e00 (no build); 12 gates (PILOT SKIPPED-TIMING: test_pilot.js:697 dtq < 40 ms); + SKISARDENT whole output + each red gate's last 40 lines; out claude/ci-results-skis2-g1.
+3. labback-4 (* Pilot): 487066681 (no build); LABEND,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT,UNIFY,BUILT,COMMITHYGIENE --jobs=2 --verbose (TESTFIELD SKIPPED-TIMING: _testfield_check.js:93 msF < 100 ms); + UNIFY whole output (flight rows vs TABLE per shard); out claude/ci-results-labback-4. TOUR, ALTIPORT and UNIFY are sharded and long: expect a few hours.
+(The main lane runs openfus1-gates-b, ~10-15 h from 06:47Z. A landing job that arrives goes first in the side lane.)
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
