@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T12:06:38Z
+2026-12-22T12:07:48Z
 RUNNING: agleg-1 since 11:11Z (5 gates --jobs=2; reds again on master; then planes-genfuel-3)
 QUEUE PLACES: 1 a0-hp3-6 (* A0 Assist: A0's laptop-test release 579fb232f, built: 8 timing gates one at a time, --jobs=1, cut at 3 h each; reds once on master 8dec759d6; ahead of the queue) / 2 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 11:52Z: [run_gates] 5/25 jobs done · running DERIVED/0 253 s, DERIVED/1 89 s
@@ -51,3 +51,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-k13-b pl-k13-b on 0c5de9a36: K3 (default) PASS 1 / FAIL 4 / NO VERDICT 0; K1 (FLYDIY_AEROSTEP=1) PASS 3 / FAIL 2 / NO VERDICT 0 -> claude/ci-results-pl-k13-b
 - reds-eng-bake-6 DROPPED at * A0 REDS' ask (~10:50Z: it moved to WORKER-9 as reds-eng-bake-6b); never started here
 - skis-b2 skis-b2 on 9cf992c46 (claude/a0-skis): PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: SKISARDENT -> claude/ci-results-skis-b2
+- MOVED to WORKER-4 helper sessions (~12:07Z, the user approved helpers); results still on claude/ci-results-<id>: pilotreds-6-all -> helper 1 (session_01RorUqHBzSwnokkpkwBeoXG); redsmap-1 then ws395-smoke -> helper 2 (session_01RorUqGXMFLor4H2EwhQSRL); labback-3 then nine63-c -> helper 3 (session_01RorUqFkqLBRbh7Mw34FfgS)
