@@ -1,6 +1,6 @@
-2026-12-22T01:10:04Z
-RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 4 of 13: ROCKDARK; HEAD checked)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644; lines 7-8 call tools/_linkframe_check.js, which does not exist on a295de805: NO VERDICT, THROW (file missing)) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64) / 4 engrows-2-ab (batch 2 of 7 next) / 5 garageids-2
+2026-12-22T01:19:14Z
+RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 6 of 13: CABINFAR)
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644; lines 7-8: tools/_linkframe_check.js missing on a295de805) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 engrows-2-ab REORDERED at A0 Integration's word: B_b1, then the 10 mass gates (ADDED: none was in the list sent) on A and B, RWYTREES shard 1/5 and HITBOX alone on A, then the rest; batches with SHAs for a second worker in its out/batches.txt (a worker that takes one: tell me, I skip it). By the queue rule pl- jobs go before the coordinator's order: A0 can move engrows ahead of the pl- jobs with a word. / 5 garageids-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
