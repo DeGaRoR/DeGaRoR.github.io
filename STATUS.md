@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T10:05:04Z (UTC)
+- updated: 2026-12-22T10:12:56Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c attempt 4 (* Pilot) + openfus-touch-m attempt 2 (A0 via * Garage), both here, 2 jobs each
-- last progress: 10:05Z nine64-c: 1/36 jobs done · running RADIALDIV 931 s, ARCHETYPES/0 221 s;  openfus-touch-m: 0/54 jobs done · running DMGGEAR 931 s; 
+- last progress: 10:12Z nine64-c: 1/36 jobs done · running RADIALDIV 1411 s, ARCHETYPES/0 702 s;  openfus-touch-m: 0/54 jobs done · running DMGGEAR 1411 s; 
 - queue: empty
 
 ## With helpers / alongside
