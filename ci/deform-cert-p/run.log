@@ -203,3 +203,8 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 80 (Test copy: Rufus repro (before its certificate)): unsolved 4 (elevUpDuL,elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/395, largest 21 kN, 14.5 s
 81 (Test copy: Spitfire WIP card): unsolved 0, held 0, over 1e6 N 0/490, largest 474 kN, 37.5 s
 83 (Test copy: Tiger Moth, earlier card): unsolved 0, held 0, over 1e6 N 0/685, largest 23 kN, 38.1 s
+88 (Test copy: Super Petrel V4.1, the test set): unsolved 1 (rudRA), held 193, over 1e6 N 0/845, largest 280 kN, 80.8 s
+89 (Test copy: Ruckus, round struts and jury): unsolved 1 (elevDownDuR), held 184, over 1e6 N 0/407, largest 22 kN, 19.8 s
+84 (Test copy: Cub, garage-lag save): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 12.5 s
+97 (LS4-alike): unsolved 9 (rollR,rollL,elevUpD,elevUpDuL,elevUpDuR,elevDownDuL,elevDownDuR,rudRA,rudLA), held 352, over 1e6 N 0/492, largest 108 kN, 42.4 s
+98 (Test copy: light metal Cessna with the STOL kit): unsolved 0, held 0, over 1e6 N 0/452, largest 46 kN, 21.9 s
