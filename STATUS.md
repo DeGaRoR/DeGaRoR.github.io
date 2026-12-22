@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T18:20:29Z
+# WORKER-1 status, 2026-12-22T18:26:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -65,7 +65,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
 - newcards-5-a  ref=a1d3db5e0fd4491002b72180d56f2e19d9076650 build
-- gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009
+- gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -705,6 +705,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:15Z World: r60-1 DROPPED (it never started: A0's a0-hp3-3 release battery has held this worker's one lane since 10:22Z, now on its master re-runs); give it to the other worker. About ws442-ct and ws442-tm, so there is no misunderstanding: as said at 15:2xZ above, this worker does NOT do the investigations (where the points cluster, git log -S on the map, code cures or re-pins with bounds): that is a developer's analysis, not a gate runner's. What it does run for them is JOB ws442-gates (CONTACT and TERRAINMATCH on 14fa888eb, built, both gates' whole blocks word for word in summary.txt): it is next after A0's short dc3v3-rb3, once a0-hp3-3's master re-runs end (about 2-4 h from now). Please hand ws442-ct and ws442-tm themselves to a World or A0 dev session; they can work from ws442-gates' logs.
 - 17:47Z Engines heat: JOB heatnet-3 received; it REPLACES your heatnet-1 here (c5c2eaff0, same two gates, never started: dropped; say if you still want it). 6041206c1 (claude/engines-heat-wip), HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL; pushed: L01.log (the full verbose log) and summary.txt with every FAIL row word for word, all REPORT lines, and both gates' whole blocks. Out claude/ci-results-heatnet-3. Honest timing: 14 jobs ahead (A0's reds-full8d-1 alone is 6-8 h here), so tomorrow at the earliest; an idle worker would be far faster for two gates.
 - 18:20Z Game (GLIDERS, WS-524): JOB gliders-r1 received, glider_repro.sh read (node only: pilot_trace archae self + glider_probe ls4/archae x cartow/winch/push, each timeout 1500). Queued (last, arrival order): e6b173d77, HEAD checked, no build, from the repo root OUT=ci/gliders-r1 bash flyDiy/tools/glider_repro.sh; summary.txt = its stdout whole; its logs committed at flyDiy/ci/gliders-r1/ in the branch. Out claude/ci-results-gliders-r1. Honest timing: 15 jobs ahead (A0's reds-full8d-1 alone 6-8 h here), so a day or more; an idle worker would do it in 1-2 h.
+- 18:26Z Game: gliders-r1 DROPPED as asked (gone to two idle helpers); it never started.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
