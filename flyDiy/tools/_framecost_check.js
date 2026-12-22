@@ -777,6 +777,9 @@ async function census(build) {
     await P.frames(2); r.heldAfterReupload = held();
     return r;
   })();
+  // TRANS-FREE (PERF-LEAD 15 Dec): the shed glass's transmission target (three's, the drawing buffer's size, 4x, half float, mipmapped) holds
+  // no storage in flight - freed at the roll-out's reveal (app.js freeShedTransmission)
+  const transFree = (() => { const T = W.FLYDIY_TRANSFREE; if (!T) return null; return { seen: T.seen, freed: T.freed, px: T.px, err: T.err || null, liveInFlight: typeof T.live === 'function' ? T.live() : 'no live()' }; })();
   craft.taxi = await craftCensus(W, P, FP, C);
   rtraceWrite();
   // THE HYBRID'S CROSSING (flown_bake.js, 2026-09-30): at the taxi's frame the flown model forced near (the live meshes),
@@ -879,7 +882,7 @@ async function census(build) {
     return { on: !!(W.PARKED && W.PARKED.fleetOn()), stood: S ? S.holders.length : 0, filled: S ? S.holders.filter(h => h.children.length).length : 0, held: S && S.plan ? S.plan.held.length : null,
       miss: S && S.plan ? S.plan.miss.length : null, decodes: F ? F.stats.decodes : 0, captures: F ? F.stats.captures : 0, queued: F ? F.stats.queued : 0, store: W.__fcFleetStore ? { gets: W.__fcFleetStore.gets, made: W.__fcFleetStore.made } : null,
       levels: S ? S.holders.map(h => { const l = h.children[0]; return h.userData.fleetSlot + ':' + (l ? l.levels.findIndex(v => v.object.visible) : 'empty'); }) : [] }; })() : undefined;
-  return { build, health, release, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
+  return { build, health, release, transFree, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
     wall: { garage: tGarage, rollout: tRoll, total: Date.now() - t0 }, errors: P.errors.slice(0, 20), errorsN: P.errors.length };
 }
 // the page's hooks for a census (B9: shared with GATE ROUNDTRIP): the three counters, the boot's step marks, the
@@ -1456,6 +1459,9 @@ async function main() {
     const RL = r.release;
     ok(RL && RL.n >= 4 && RL.heldAfterRollout === 0 && RL.classWeights === false && RL.rederived === RL.n && RL.heldAfterRestore === RL.n && RL.heldAfterReupload === 0,
        r.build + ': the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)', JSON.stringify(RL));
+    { const TF = r.transFree;
+      ok(TF && TF.seen >= 1 && TF.freed >= 1 && TF.px > 1 && TF.liveInFlight === false && !TF.err,
+         r.build + ": the shed glass's transmission target (three's: drawing-buffer size, 4x, half float, mipmapped) is freed when the flight shows and holds no storage in flight (TRANS-FREE)", JSON.stringify(TF)); }
     ok(!(H.thrown || []).length, r.build + ': no script, timer or frame of the page threw', (H.thrown || []).join(' | ') || undefined);
     ok(H.feedbacks === 0, r.build + ': no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)',
        H.feedbacks === undefined ? 'no count' : H.feedbacks + ' feedback draws, first ' + JSON.stringify(H.feedback));
