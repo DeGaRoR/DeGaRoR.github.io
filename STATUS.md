@@ -1,6 +1,6 @@
-2026-12-22T00:12:41Z
-RUNNING: width-c7-2 since 23:57:45Z (FAST TRACK, in engrows-2-ab's gap after its batch 1 on A)
-QUEUE PLACES: 1 width-c7-2 (A f621667b1 committed build vs B master 28eb53644, 15 gates; running) / 2 pl-master-tf (master 28eb53644, TESTFIELD PHONETRIP BEAMSIMD COMPSTEPS GFX) / 3 engrows-2-ab (A 1fbaa44f4 vs B master: 107 card gates, batch 2 of 7 next; then a 3 h rerun of anything still NO VERDICT, e.g. RWYTREES shard 1/5 on A) / 4 garageids-2 (line A 401d879c4 9 gates, mutants B d1ba82f55 and C 9d7a409f0 GARAGEIDS)
+2026-12-22T00:29:54Z
+RUNNING: width-c7-2 since 23:57:45Z (FAST TRACK; line A at 5 of 18 runs, ARCHETYPES shards slow)
+QUEUE PLACES: 1 width-c7-2 (A f621667b1 vs B master 28eb53644, 15 gates; running) / 2 pl-master-tf (master 28eb53644, 5 gates) / 3 pl-aero-g1 (perf-aerostep-1 bb1d86b64: the whole battery as sent = core tier, 456 gates, ~12-18 h here; compare by check name with old/new values vs a0-cand7-3, which holds only 6 gates, plus the other 28eb53644 logs here; no full base run unless asked) / 4 engrows-2-ab (A 1fbaa44f4 vs B master, batch 2 of 7 next) / 5 garageids-2 (line A 401d879c4 9 gates, mutants B and C GARAGEIDS)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
