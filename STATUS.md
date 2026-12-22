@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle (waiting for job messages)
-- updated: 2026-12-22T06:38:27Z (UTC)
+- updated: 2026-12-22T06:57:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: none
-- last progress: 06:38Z hp-base-2 finished (helper WORKER-7b) and recorded
+- last progress: 06:57Z cockpitfix-c1 dropped before starting (sender moved it to WORKER-10)
 - queue: empty
 
 ## Finished jobs
@@ -15,4 +15,4 @@
 - hp-base-2 (A0 Assist, landing; master 28eb5364, no build; run by helper WORKER-7b): 5 PASS (BEAMSIMD, STOL, DMGDRIVE, DMGPAGEW, DMGWRECK), 15 FAIL (RADIALDIV, TAXICLEAR, LINEUP, SLOPE, TREECRASH, SKISARDENT, CONTACT, TERRAINMATCH, ALTIPORT, DMGCLUSTERS, DMGSCAR, DESIGNCHECK, PREMCOOK, ENGCONFIG, LAZY), 0 NO VERDICT; 04:08Z - 06:37Z; out claude/ci-results-hp-base-2
 
 ## Declined
-(none)
+- cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
