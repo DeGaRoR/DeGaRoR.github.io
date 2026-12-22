@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L13 of L26 started 2026-12-22T20:14:23Z
-counts: PASS 91 / FAIL 8 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 14 of 123
+RUNNING a0-cut3-2: L14 of L26 started 2026-12-22T20:46:58Z
+counts: PASS 93 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 10 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -106,10 +106,10 @@ counts: PASS 91 / FAIL 8 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   GLIDE            | PASS [4 shards]   [L13.log]
   TERRAINMATCH     | FAIL (15 FAIL rows)   [L13.log]
   DMGNOSE          | PASS   [L13.log]
-  DMGCLUSTERS      | (not run yet, line 14)
-  PLAN             | (not run yet, line 14)
-  LINEUP           | (not run yet, line 14)
-  STOL             | (not run yet, line 14)
+  DMGCLUSTERS      | FAIL (3 FAIL rows)   [L14.log]
+  PLAN             | PASS   [L14.log]
+  LINEUP           | FAIL (6 FAIL rows)   [L14.log]
+  STOL             | PASS   [L14.log]
   DMGSCAR          | (not run yet, line 15)
   RADIALDIV        | (not run yet, line 15)
   ALTIPORT         | (not run yet, line 15)
@@ -185,3 +185,16 @@ counts: PASS 91 / FAIL 8 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
       FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+--- DMGCLUSTERS: FAIL
+   GATE DMGCLUSTERS: FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+--- LINEUP: FAIL
+   GATE LINEUP: FAIL (6)
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+      FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+      FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+      FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+      FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+      FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
