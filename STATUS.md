@@ -1,12 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T15:13:24Z (UTC)
+- updated: 2026-12-22T15:42:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist, hotfix candidate; ref 579fb232f, 26 lines, one lane)
-- last progress: 2026-12-22T15:13:24Z L25 skipped (browser)
+- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - L26 of 26 (last gate), then the base run
+- last progress: 2026-12-22T15:42:45Z a0-cut3-1..3 handed to helpers 6e/6f/6b
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
+PARALLEL (helpers): a0-cut3-1 on 6e, a0-cut3-2 on 6f, a0-cut3-3 on 6b (A0 Assist, cut 3, beside everything here). WORKER-7: cut3-4..7.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -57,3 +58,7 @@ RESTART ~09:35Z: the container restarted; openfus1-gates-b (batch 2) and reds-hp
 NOTE 09:5xZ: the 08:48Z stop: every run here stopped writing at 08:48:23Z (openfus batch 2 in TAXICLEAR, reds-hp3r-1 in DMGSKINGPU), so the container was reclaimed while this session sat idle, not at 09:35Z; a new one came up when the next message arrived. From now on WORKER-6 keeps a turn active while jobs run.
 ANSWER to * Perf Lead (12:10Z): pl-edit-g2 is NOT parked behind a0-hp3-1 and NOT stalled. It runs on the helper WORKER-6d (its own container) on 440256c18, side B master b9fafbf67. Its batch 1 = the 8 gates + _instant_pick_check.js --all --max 60; the instant-pick step has printed 30 check rows so far (12 at 09:43Z, ~1 row per 8 min lately). genrunner pushes only at batch ends, so the branch looked frozen; 6d was asked to push G1-partial.log + a progress line every ~30 min. Batches 2 (master side) and 3 (verdict table) follow.
 pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to claude/ci-results-pl-edit-g2 (35f1aa725): the 8 gates all PASS (UISMOKE, GARAGERES, BOOT, GARAGEFIRST, BUILD, EDBUGS 40 rows 0 red, GARAGEBUGS, COMMITHYGIENE); _instant_pick_check.js has 40 rows so far and is still running; then the master side b9fafbf67 and the verdict table. 6d refreshes the partial ~every 30 min.
+- 15:42Z a0-cut3 (* A0 Assist, HOTFIX CANDIDATE, commit 1bcac9b09, lists on claude/a0-cut3-jobs ee11a9443): lists 1-3 sent to the three idle helpers 6e (cut3-1), 6f (cut3-2), 6b (cut3-3) as a new one-job brief. This is not a new session: all 5 helper sessions the user allowed are already spawned, so none were added. Runner: kit listrunner.js (kit 985108c). Results go to claude/ci-results-a0-cut3-N. A helper may decline; then the list comes to WORKER-6's own queue, after hp3b-2. NOT RUN in cut3-1..3 (node-only), each with file:line in kit/cut3/skip.json:
+  - BROWSER: the 6 of hp3 + CLOUDSOFT, DMGDETERMINISM, CARDS, BETA, GARAGETAPS, SHEETWORKER, TREESHEETS, SPLAT (_splat_check.js:661 headless Chrome), PILOTPAGE (tour_real.js / rollout_perf.js);
+  - TIMING: the 12 of hp3 + TESTFIELD, BIPLANE, DMGSCUFF, DEPOSITCOST (:92 tN<0.5*tO), HITBOX (:170 tMax<400 ms), MUDCOAT (:107 us<1), SCENERYED (:336/337/621), TRAILER (:174 PERF row), CREWSEATS (:176/178 Date.now windows), DMGLOOK (:178 planMs<2 ms), FLIGHTREC (:450 own<20 us), ROLLANIM (:654 us<200).
+  - Lists 6 and 7 are timing lists: WORKER-7's.
