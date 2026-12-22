@@ -1,16 +1,16 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T08:48:08Z (UTC)
+- updated: 2026-12-22T08:48:18Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
+- state: ALIVE, BUSY. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
 - nine64-a2 (from * Pilot, d39611a20, no build): NINESTRIPS,APSIMTIME,ONEWAYLAND,ENGTORQUE,BUILT,COMMITHYGIENE: handed to the reused garageids-2 helper (09:0xZ). out: claude/ci-results-nine64-a2
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20 = claude/nine-strips, no build): 9 gates, here, started 07:5xZ. out: claude/ci-results-skis2-base
-(All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
+(empty)
 
 ## Finished
 - roster-cards (from * Livery, c2fcd2074, 4 parts on helpers): by gate 88 PASS / 22 FAIL / 2 NO VERDICT (DMGGEAR, APSMOOTH CUT at 1800 s) + DERIVED 15 PASS / 1 FAIL (Spitfire WIP) / 2 CUT shards. out: claude/ci-results-roster-cards (top summary + P1-P4)
