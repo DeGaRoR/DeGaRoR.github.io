@@ -3932,19 +3932,28 @@ function makePilot(sim, def, world, opts) {
       // (a tricycle's at 0.6 at most: at 0.75 the C172 swung 5.4 m, at 0.6 4.3 m - scratch trk)
       // (G3480: an airframe whose wheels steer past 13 m - the 8.5 t DC-3 turned 36 deg in 30 s on 0.75 - to full power)
       if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) ? 1.0 : 0.75));
-      const noseDown = thRest != null && th < thRest - 0.10;      // the tail coming up: no power
+      // PILOT-REDS (22 Dec, GATE RADIALDIV "mosquito: FLIGHT airborne inside 300 s"): A TAILDRAGGER IS NOT PUT ON ITS NOSE BY ITS OWN PIVOT.
+      // The user's Mosquito (a nose-heavy radial taildragger) left HOME's stand at 4.1 m/s; the planned turn on the spot took it at that speed
+      // with the brakes at 0.6 to stop it and the stick let go to neutral - the tail rose 0.09 -> 4 m in 2 s, the propeller struck, the engine
+      // stopped and it sat on its nose to the 300 s (master the same). Two things a pilot does: the stick held back while the brakes stop a
+      // taildragger (the taxi's own taxiDe - the pivot proper, slow, keeps its neutral stick), and the brakes eased the moment the tail comes
+      // up. The tail's guard reads the attitude the pivot began from, on its wheels, until ROLL latches thRest (it was null before a first
+      // take-off, so it never acted on a turn off a stand)
+      if (piv.th0 == null) piv.th0 = th;
+      const noseDown = th < (thRest != null ? thRest : piv.th0) - 0.10;      // the tail coming up: no power, no brake
+      const deP = trike || !slow ? (A.taxiDe ?? 0.30) : 0;
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
-      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
+      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: deP, thr: 0 }); c.brakeD = 0; c.brake = noseDown ? 0 : 0.6; c.da = groundAil(0, 0.25); return false; }
       // near the heading the power comes off while the nose still swings, and back on (60 %) if it has stopped short
       const thr = (!slow || noseDown || (near && r > rT)) ? 0 : piv.thr;
       // the last 25 deg proportional (bang-bang there hunted +-4 deg about the heading for 60 s)
       const k = near ? clamp(Math.abs(err) / 0.45, 0.25, 1) : 1;
       // the SIGN: e > 0 (the target at a larger atan2(z, x) angle) is turned by NEGATIVE rudder - groundSteer's
       // own -kP x e - and the differential brake turns the aeroplane the way the rudder of its sign does (G1938)
-      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : 0, thr });
-      c.brakeD = slow ? -sg * k : 0;
-      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
+      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: deP, thr });
+      c.brakeD = slow && !noseDown ? -sg * k : 0;
+      c.brake = noseDown ? 0 : slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
     };
