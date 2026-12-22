@@ -1,4 +1,5 @@
 DONE deform-w4-wallfold - DMGWALL (full): card 49a57d1d FAIL (1 row: metal nosein past 1 mm 14.528 %), master 8dec759d FAIL (2 rows: metal nosein past 1 mm 15.257 %, past 1 cm 5662 of 839366)
+NOTE: WORKER-4's 'STOP step 2 (the trial moved to e5499d4ce)' (queued 16:16:19Z) reached this session at 17:24Z, after step 2 had already run to the end (the last step finished 17:18:50Z, the summary was pushed before the read). Nothing was stopped; every gate above has its own GATE line from a complete run.
 
 gate | card 49a57d1d | master 8dec759d
 DMGWALL (full) | FAIL | FAIL
