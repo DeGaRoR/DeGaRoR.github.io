@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 60953ae9ad6c0727
+// body-sha256: 7a959df95befc57a
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -28100,8 +28100,18 @@ function routePerf(sheet, A, bankLim) {
 }
 const routeSpeedOf = (pt, perf) => (pt && pt.V != null) ? Math.max(perf.Vmin, Math.min(perf.Vmax, pt.V)) : perf.V;
 // the capture radius of point i: the fly-by's own miss at that corner (R (1/cos(t/2) - 1), the turn of t rad at
-// the turn radius at the point's speed) plus 80 m, at least 150 m; the last point (no corner) 150 m. WP1's corner is
+// the turn radius at the point's speed) plus 80 m, at least 150 m; the last point (no corner) and a fly-over 150 m. WP1's corner is
 // the join's: `prev` ({ x, z }) is where its leg comes from (the field before the start, the join's start in flight)
+// PILOT-REDS (22 Dec, GATE ROUTE fly:metal, A0's (a')): A DRAWN CORNER SHARPER THAN 120 DEG IS A FLY-OVER. PANS-OPS (ICAO
+// Doc 8168) and the RNAV design rules allow a fly-by up to a 120 deg turn; past that the anticipation runs away (R tan(t/2),
+// 3.7 R at 150 deg) and the turn cuts so far inside that the point is never near: a fly-over is designed. From Jolene AFB's
+// near end (the LINEUP G772 departure, c0efb2e30) the gate route's WP1 asks the metal Cessna ~150 deg: it left the leg
+// 1.76 km short, still +18.6 m on the descent to the point, passed it 1 km off at +33 m, and the switch's climb to WP2 took the
+// vertical speed 0.61 m/s past its limit. The pilot now flies such a leg to the point (no anticipation, no fillet) at the
+// point's own height (the plan arrives there), then turns; its capture is the fly-over's, 150 m. 120 deg and under: as before
+const ROUTE_FLYOVER_T = 2 * Math.PI / 3;
+// the turn (rad, 0..pi) at p from the leg a->p onto p->b ([x, z] each)
+const routeTurnOf = (a, p, b) => { const u1 = Math.atan2(p[1] - a[1], p[0] - a[0]), u2 = Math.atan2(b[1] - p[1], b[0] - p[0]); return Math.abs(Math.atan2(CORE_MATH.sin(u2 - u1), CORE_MATH.cos(u2 - u1))); };
 function routeCaptureR(route, i, perf, prev) {
   const P = route.pts, p = P[i], a = P[i - 1] || (i === 0 ? prev : null), b = P[i + 1];
   if (!p || !a || !b) return 150;
@@ -28109,6 +28119,7 @@ function routeCaptureR(route, i, perf, prev) {
   const t = Math.abs(Math.atan2(CORE_MATH.sin(u2 - u1), CORE_MATH.cos(u2 - u1)));
   const V = Math.min(routeSpeedOf(p, perf), routeSpeedOf(b, perf));
   const R = V * V / (9.81 * Math.tan(perf.bank || 0.30)) * 1.15;
+  if (t > ROUTE_FLYOVER_T) return 150;   // a fly-over (ROUTE_FLYOVER_T): the point itself, 150 m like the last
   return Math.max(150, R * (1 / CORE_MATH.cos(Math.min(t, 2.6) / 2) - 1) + 80);
 }
 
@@ -31662,7 +31673,9 @@ function makePilot(sim, def, world, opts) {
       if (!nodes.length || Math.hypot(nodes[nodes.length - 1].x - L.A[0], nodes[nodes.length - 1].z - L.A[1]) > 1) add(L.A[0], L.A[1], nodes.length ? rOf(speedOf(L), k === 0 && climbMode) : 0);
       // the corner at B turns into N at the speed the SLOWER of the two legs asks
       const Vc = N ? Math.min(speedOf(L), speedOf(N)) : speedOf(L);
-      add(L.B[0], L.B[1], N ? rOf(Vc, k === 0 && climbMode) : 0);
+      // PILOT-REDS (A0's (a')): a drawn corner over 120 deg is flown over, not filleted (38c_route ROUTE_FLYOVER_T)
+      const flyOver = !!(N && L.drawn && N.drawn && N.A && N.B && routeTurnOf(L.A, L.B, N.B) > ROUTE_FLYOVER_T);
+      add(L.B[0], L.B[1], N && !flyOver ? rOf(Vc, k === 0 && climbMode) : 0);
       if (P3_) L.rB = N ? Math.round(rOf(Vc, k === 0 && climbMode)) : 0;   // G3914: the 3-D line's fillet, the path's own
       if (L.bowl) break;
     }
@@ -32706,6 +32719,9 @@ function makePilot(sim, def, world, opts) {
         const bA = climbMode ? Math.min(bankLim, A.bankClimb ?? 0.35) : bankLim;
         const Rg = Math.max(Vg, 8) ** 2 / (9.81 * Math.tan(bA));
         ant = Rg * Math.tan(Math.min(Math.acos(dot), 2.6) / 2) + 0.5 * Vg * bA / (A.bankSlew ?? 0.18);
+        // PILOT-REDS (22 Dec, A0's (a')): a drawn corner sharper than 120 deg is a FLY-OVER - the leg is flown to the point
+        // and the turn begins there (38c_route ROUTE_FLYOVER_T, PANS-OPS' fly-by limit)
+        if (L.drawn && nextL.drawn && Math.acos(dot) > ROUTE_FLYOVER_T) ant = 0;
       }
       return { done: rem <= ant, rem, xt: -rx * g.uz + rz * g.ux, s, len: g.len };
     };
