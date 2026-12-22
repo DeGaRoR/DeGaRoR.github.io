@@ -1,0 +1,54 @@
+RUNNING deform-w4-fincut - step 1 done (limits.txt); step 2 PART DONE: on 6b09a3e9b GATE DMGCLUSTERS: FAIL (2 fin rows red: the metal Cessna's, by member at 0.72 s, and the JODEL's, NEW, by member at 2.62 s - it parted by bend on 7c2b86a4d); the floats' fin now parts by BEND (as its new prediction says) and passes; SELFTEST DMGCLUSTERS: PASS (3 mutants red); the cert tables (_dmg_cert_check.js) the same on both sides but for timings (GATE DMGCERT: PASS / PASS, no FIN line in either). STILL TO COME: the 12-gate battery on the card (its helper has not started yet) against settle3's 7c2b86a4d halves.
+
+== what ran (meta.txt has the commands, times and exits) ==
+card claude/deform-fincut-wip 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b, built (exit 0); base 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (built). Run by WORKER-4 itself.
+- clusters.log: node tools/_dmg_clusters_check.js on the card (exit 1); clusters_selftest.log: --selftest on the card (exit 0)
+- cert_card.log / cert_7c2b.log: node tools/_dmg_cert_check.js on each (exit 0 / 0)
+
+== table by gate (so far) ==
+gate              | card 6b09a3e9b | 7c2b86a4d                                | source
+DMGCLUSTERS       | FAIL (2 rows)  | FAIL (3 rows, the 7c2b side as run by settle3 card_B; 767809814 = 7c2b + rows: FAIL, 2 rows) | clusters.log; settle3 card_B/run.log
+SELFTEST DMGCLUSTERS | PASS        | -                                        | clusters_selftest.log
+DMGCERT (direct)  | PASS           | PASS                                     | cert_card.log, cert_7c2b.log
+12-gate battery   | to come        | settle3 card_A (running) / card_B (done) |
+
+== GATE and SELFTEST lines, word for word ==
+GATE DMGCLUSTERS: FAIL
+-- the floats' fin, its predicted mode flipped (twist -> bend): red on its fin row
+-- the Cub's fin, one stray break added: red on its fin row
+-- the Cub's fin (0.884, inside the band) parted by 'member': red on its fin row
+SELFTEST DMGCLUSTERS: PASS
+card: GATE DMGCERT: PASS
+7c2b: GATE DMGCERT: PASS
+(note: the selftest's third mutant names the Cub's twist/bend as 0.884, its 7c2b value; on 6b09a3e9b the Cub's predicted ratio is 0.209 (limits.txt). The line is copied as printed.)
+
+== every FAIL row in clusters.log, word for word, with its build ==
+Jodel:
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 2.62 s (2.38 kN.m bending, -0.03 torque; limits 12.83 / 15.03 / 15.59), 16 members broken (fin:attach, 0 others), the part rigid to 1.7 mm and 2.19 m off; clusters now SHELL:22, FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 4.299e-5, twist 9.148e-6, twist/bend 0.213)
+metal Cessna:
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 0.72 s (0.71 kN.m bending, -0.34 torque; limits 10.16 / 12.98 / 12.08), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 2.45 m off; clusters now SHELL:22, FIN:17; the mode its geometry predicts bend (shares per unit side load: bend 8.159e-5, twist 1.209e-5, twist/bend 0.148)
+
+== the fin rows, card vs 7c2b86a4d (7c2b: deform-w4-cl3's a_check.log on 767809814, which is 7c2b86a4d + only the check's rows; the break is the solver's, the same as 7c2b's) ==
+card 6b09a3e9b:
+Cub:              ok   parted by bend   at 2.10 s  predicted bend (shares per unit side load: bend 6.207e-5, twist 1.300e-5, twist/bend 0.209
+Jodel:            FAIL parted by member at 2.62 s  predicted bend (shares per unit side load: bend 4.299e-5, twist 9.148e-6, twist/bend 0.213
+metal Cessna:     FAIL parted by member at 0.72 s  predicted bend (shares per unit side load: bend 8.159e-5, twist 1.209e-5, twist/bend 0.148
+Cessna floats:    ok   parted by bend   at 2.00 s  predicted bend (shares per unit side load: bend 5.984e-5, twist 1.143e-5, twist/bend 0.191
+twin floatplane:  ok   parted by bend   at 3.22 s  predicted bend (shares per unit side load: bend 6.019e-5, twist 1.206e-5, twist/bend 0.200
+767809814 (= 7c2b86a4d's solver):
+Cub:              ok   parted by bend   at 2.85 s
+Jodel:            ok   parted by bend   at 2.93 s
+metal Cessna:     FAIL parted by member at 1.45 s
+Cessna floats:    ok   parted by twist  at 4.27 s
+twin floatplane:  FAIL parted by bend   at 9.93 s
+
+== the fin rows in full, card (word for word) ==
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.10 s (8.34 kN.m bending, -2.24 torque; limits 8.34 / 8.85 / 10.69), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.20 m off; clusters now FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 6.207e-5, twist 1.300e-5, twist/bend 0.209)
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 2.62 s (2.38 kN.m bending, -0.03 torque; limits 12.83 / 15.03 / 15.59), 16 members broken (fin:attach, 0 others), the part rigid to 1.7 mm and 2.19 m off; clusters now SHELL:22, FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 4.299e-5, twist 9.148e-6, twist/bend 0.213)
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 0.72 s (0.71 kN.m bending, -0.34 torque; limits 10.16 / 12.98 / 12.08), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 2.45 m off; clusters now SHELL:22, FIN:17; the mode its geometry predicts bend (shares per unit side load: bend 8.159e-5, twist 1.209e-5, twist/bend 0.148)
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.00 s (13.18 kN.m bending, -2.27 torque; limits 13.18 / 12.77 / 11.91), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.18 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15; the mode its geometry predicts bend (shares per unit side load: bend 5.984e-5, twist 1.143e-5, twist/bend 0.191)
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 3.22 s (12.83 kN.m bending, -2.89 torque; limits 12.47 / 15.67 / 15.24), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.07 m off; clusters now ROD:22, FIN:13, FLTL:15, FLTR:15; the mode its geometry predicts bend (shares per unit side load: bend 6.019e-5, twist 1.206e-5, twist/bend 0.200)
+
+== FIN in flown cases (so far: the cert tables) ==
+cert_card.log: 0 lines name FIN; cert_7c2b.log: 0. The two tables are line for line the same except the 6 'computed once per build (... ms ...)' timing lines and the total time (diff in this folder's cert_diff.txt). So no fin parts in the cert's flown cases on either side.
+The DMGCERT, DMGCOMPOSITE and DMGWRECK sections of the card's 12-gate battery are still to come.

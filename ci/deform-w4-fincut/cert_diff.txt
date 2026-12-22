@@ -1,0 +1,28 @@
+1c1
+< (1077 s, 6 builds)
+---
+> (1073 s, 6 builds)
+8c8
+<   ok    computed once per build (26248 ms in node: flight cases 3095.29, bench 19.46, the dynamic ones 21852.54); a second build of the same spec takes it from the cache in 1 ms
+---
+>   ok    computed once per build (27614 ms in node: flight cases 3244.32, bench 31.78, the dynamic ones 22905.97); a second build of the same spec takes it from the cache in 1 ms
+32c32
+<   ok    computed once per build (46487 ms in node: flight cases 4528.86, bench 55.87, the dynamic ones 40422.40); a second build of the same spec takes it from the cache in 1 ms
+---
+>   ok    computed once per build (44718 ms in node: flight cases 4382.24, bench 50.04, the dynamic ones 38780.19); a second build of the same spec takes it from the cache in 5 ms
+56c56
+<   ok    computed once per build (49835 ms in node: flight cases 2986.85, bench 27.91, the dynamic ones 45497.40); a second build of the same spec takes it from the cache in 1 ms
+---
+>   ok    computed once per build (51799 ms in node: flight cases 3198.34, bench 50.92, the dynamic ones 47142.75); a second build of the same spec takes it from the cache in 2 ms
+79c79
+<   ok    computed once per build (87392 ms in node: flight cases 3085.12, bench 137.37, the dynamic ones 79250.10); a second build of the same spec takes it from the cache in 2 ms
+---
+>   ok    computed once per build (86872 ms in node: flight cases 3132.03, bench 51.52, the dynamic ones 78828.68); a second build of the same spec takes it from the cache in 2 ms
+102c102
+<   ok    computed once per build (62940 ms in node: flight cases 6711.72, bench 56.26, the dynamic ones 50605.96); a second build of the same spec takes it from the cache in 1 ms
+---
+>   ok    computed once per build (65401 ms in node: flight cases 5676.11, bench 130.92, the dynamic ones 53422.39); a second build of the same spec takes it from the cache in 6 ms
+126c126
+<   ok    computed once per build (213075 ms in node: flight cases 23889.77, bench 188.90, the dynamic ones 144719.47); a second build of the same spec takes it from the cache in 2 ms
+---
+>   ok    computed once per build (216512 ms in node: flight cases 25111.67, bench 126.64, the dynamic ones 146665.39); a second build of the same spec takes it from the cache in 2 ms

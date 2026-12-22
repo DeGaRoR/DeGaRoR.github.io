@@ -1,0 +1,6 @@
+== step 2, light part (run by WORKER-4 itself, beside pl-edit-a-dc3) ==
+card 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b worktree rev-parse 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b, build exit 0 (build_card.log); base 7c2b86a4d worktree rev-parse 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (built for deform-w4-settle3)
+NODE_OPTIONS=--max-old-space-size=2048 for all four
+2026-12-22T19:02:17Z - 2026-12-22T19:19:09Z, side by side: DMGCL_JOBS=2 node tools/_dmg_clusters_check.js (card) -> clusters.log exit 1; node tools/_dmg_clusters_check.js --selftest (card) -> clusters_selftest.log exit 0
+2026-12-22T19:19:09Z - 2026-12-22T19:37:07Z, side by side: node tools/_dmg_cert_check.js on the card -> cert_card.log exit 0; on 7c2b86a4d -> cert_7c2b.log exit 0
+nproc 4; node v22.23.5

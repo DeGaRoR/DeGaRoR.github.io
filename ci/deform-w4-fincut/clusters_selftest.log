@@ -1,0 +1,4 @@
+-- the floats' fin, its predicted mode flipped (twist -> bend): red on its fin row
+-- the Cub's fin, one stray break added: red on its fin row
+-- the Cub's fin (0.884, inside the band) parted by 'member': red on its fin row
+SELFTEST DMGCLUSTERS: PASS
