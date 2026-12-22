@@ -251,6 +251,9 @@ const SHAPES = [
   // T2.2: the drawn windows' panes exist only when a row draws (the knife
   // runs in cageSheet, so this shape goes through the sheet itself below)
   ['drawn windows', { paxWinN: 2, win2N: 1, win2Z: -0.9, win2Y: 0.3 }, 'sheet'],
+  // WS-006: the round body (G3510) with an open pilot pit (G3511) - its front section is a zone of its own ('front'),
+  // and the open pit's coaming / decking sections exist only here
+  ['round body, open pit', { aeroNose: 1, cpOpen: 1 }],
 ];
 // THE BUILD IS THE EDITOR'S BUILD, subdivision included. _cage_ui.js
 // SUBDIVIDES FIRST and runs the crease passes on the refined mesh, and that
