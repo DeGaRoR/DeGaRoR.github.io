@@ -5,7 +5,7 @@ pl-roadcull-g1 and -g2 were dropped (superseded; neither had started).
 GATE          | A card                             | B master                           | card-only red?
 --------------------------------------------------------------------------------------------------------------
 ROADLOD       | PASS                               | PASS                               | 
-PAVEMENT      | -                                  | -                                  | 
+PAVEMENT      | PASS                               | PASS                               | 
 PAVEXACT      | -                                  | -                                  | 
 PREMISES      | -                                  | -                                  | 
 FRAMECOST     | -                                  | -                                  | 
