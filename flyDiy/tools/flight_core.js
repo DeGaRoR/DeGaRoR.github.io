@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 1f4bde0127864686
+// body-sha256: 2ea929c3089632ad
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -41532,6 +41532,9 @@ const GEN_RULES = {
   // GATE MOUNT holds both, on every mount kind, with a negative control.
   mountK:      2.5,
   mountFoot:   true,
+  // WS-404 (20 Dec): a wing nacelle's engine block {nacelle node, foot, CG} fixed to the spar box by exactly as many
+  // members as it has freedoms (61_gen_frame.js) - the wing's bending no longer loads the mount; false = the old fans
+  mountDeterminate: true,
   // THE WING PAIR'S BEARER AT AN AIRLINER'S ENGINE (G3501, DC3-BUILD 2026-10-23).
   // The bearer's members are one steel-tube section (74 mm2) on every wing pair,
   // calibrated on the user's twin: two Rotax 582s, 59 kg a side with the prop
@@ -49330,6 +49333,77 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         // G3501: the bearer's section factor (1 = today's members)
         const mSide = engDryM + S.prop.mass;
         const bearA = (R.mountHeavyKg > 0 && mSide > R.mountHeavyKg) ? mSide / (R.mountRefKg || 59) : 1;
+        // WS-404 (the user's 'baron', 20 Dec): THE ENGINE ON A STATICALLY DETERMINATE MOUNT. The fans below tied the
+        // nacelle node, its foot and the engine's CG to the bay's spar nodes at TWO rib stations by some seventeen
+        // members - a redundant box, so when the wing bent the box was stretched and the mount carried the wing's own
+        // bending (the baron's left mount let go at 2.2 g, 39 % of 5.7, before its wing). Now the block {nacelle node,
+        // foot, CG} is one rigid body (its three internal members) fixed to the spar box by exactly as many members as
+        // it has freedoms (3 per block node, less the internal ones: 6 for the three), so the wing bends and the
+        // engine rides on it with no member loaded by the bending; only the engine's own weight and thrust load the
+        // mount. Which spar nodes: the set, two legs a block node, whose rigid-body stiffness (unit legs) has the
+        // largest SMALLEST eigenvalue - never a near-mechanism; mirror-symmetric (the same order on both sides).
+        // GEN_RULES.mountDeterminate false keeps the old fans, to the bit.
+        if (R.mountDeterminate) {
+          for (const [n, o, ft] of [[NL, 'L', feet && feet[0]], [NR, 'R', feet && feet[1]]]) {
+            const W = wf[o];
+            const LUMP = bearA > 1 ? { lump: true, aMul: bearA } : { lump: true };
+            const locOpt = bearA > 1 ? { noMass: true, aMul: bearA } : { noMass: true };
+            const BMb = bearA > 1 ? (a, b2, vis) => B(a, b2, 'fus', false, vis || null, true, { aMul: bearA }) : BM;
+            const CG = cgA == null ? null : N(e.x + (e.pushes ? -cgA : cgA), e.y, P[n][2], 'CGE');
+            const blk = [n].concat(ft != null ? [ft] : [], CG != null ? [CG] : []);
+            // the block's own members (a rod, or a triangle): the post a tube as before, the CG's ties weightless
+            const inner = [];
+            if (ft != null) { BMb(n, ft); inner.push([n, ft]); }
+            if (CG != null) for (const q of blk) if (q !== CG && farN(CG, q)) { B(CG, q, 'fus', false, 'inner', true, locOpt); inner.push([CG, q]); }
+            // the spar nodes a leg may reach: the bay's four, then its caps
+            const cand = [W.F[b], W.F[b + 1], W.R[b], W.R[b + 1]];
+            for (const caps of [W.FB, W.RB]) if (caps) for (const k of [b, b + 1]) if (caps[k] != null) cand.push(caps[k]);
+            const uniq = [...new Set(cand.filter(q => q != null))];
+            const need = 3 * blk.length - inner.length;
+            // legs per block node: an even share, the first nodes take the rest (1: 3; 2: 3 + 2; 3: 2 + 2 + 2)
+            const per = blk.map((_, j) => Math.floor(need / blk.length) + (j < need % blk.length ? 1 : 0));
+            const pairs = (L, k) => { const out = []; const go = (s, acc) => { if (acc.length === k) { out.push(acc.slice()); return; }
+              for (let t = s; t < L.length; t++) { acc.push(L[t]); go(t + 1, acc); acc.pop(); } }; go(0, []); return out; };
+            const opts = blk.map((q, j) => pairs(uniq.filter(w => farN(q, w)), per[j]));
+            const dim = 3 * blk.length, idx = new Map(blk.map((q, j) => [q, j]));
+            const addU = (K, a, bq) => {                   // a unit member a-bq into the block's stiffness (wing nodes fixed)
+              const d = [P[bq][0] - P[a][0], P[bq][1] - P[a][1], P[bq][2] - P[a][2]], L = Math.hypot(d[0], d[1], d[2]) || 1;
+              const u = d.map(x => x / L), ia = idx.get(a), ib = idx.get(bq);
+              for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+                const v = u[r] * u[c];
+                if (ia != null) K[3 * ia + r][3 * ia + c] += v;
+                if (ib != null) K[3 * ib + r][3 * ib + c] += v;
+                if (ia != null && ib != null) { K[3 * ia + r][3 * ib + c] -= v; K[3 * ib + r][3 * ia + c] -= v; }
+              } };
+            const minEig = K => {                          // Jacobi, small and symmetric
+              const A = K.map(r => r.slice()), m = A.length;
+              for (let sweep = 0; sweep < 40; sweep++) {
+                let off = 0; for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++) off += A[p][q] * A[p][q];
+                if (off < 1e-18) break;
+                for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++) {
+                  if (Math.abs(A[p][q]) < 1e-15) continue;
+                  const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+                  const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+                  for (let k = 0; k < m; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = c * akp - s * akq; A[k][q] = s * akp + c * akq; }
+                  for (let k = 0; k < m; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - s * aqk; A[q][k] = s * apk + c * aqk; }
+                } }
+              let mn = Infinity; for (let p = 0; p < m; p++) mn = Math.min(mn, A[p][p]); return mn; };
+            let best = null, bestE = -Infinity;
+            const walk = (j, legs) => {
+              if (j === blk.length) {
+                const K = Array.from({ length: dim }, () => new Array(dim).fill(0));
+                for (const [a, q] of inner) addU(K, a, q);
+                for (const [a, q] of legs) addU(K, a, q);
+                const ev = minEig(K); if (ev > bestE + 1e-9) { bestE = ev; best = legs.slice(); }
+                return; }
+              for (const ch of opts[j]) walk(j + 1, legs.concat(ch.map(w => [blk[j], w])));
+            };
+            walk(0, []);
+            for (const [a, q] of (best || [])) B(a, q, 'fus', false, a === n ? null : 'inner', true, LUMP);
+            // the masses as hangEngine hangs them: the engine at its CG, the propeller on the nacelle node
+            if (CG != null) { pt(CG, engDryM); pt(n, S.prop.mass); } else pt(n, engDryM + S.prop.mass);
+          }
+        } else
         for (const [n, o, ft] of [[NL, 'L', feet && feet[0]],
                                   [NR, 'R', feet && feet[1]]]) {
           const W = wf[o];
