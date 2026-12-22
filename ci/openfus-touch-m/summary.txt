@@ -119,5 +119,11 @@ INSTANT  FAIL  [GATE INSTANT: FAIL (4 row(s) differ) ]  END INSTANT exit 1 2026-
         4 row(s) differ
 INSTANTREL  PASS  [GATE INSTANTREL: PASS ]  END INSTANTREL exit 0 2026-12-22T14:26:11Z
         wall cub: 688 s (boot 526 s; slowest rows wgSpan 20 s, seatH 19 s, s1Z 19 s)
-DMGGEAR  RUNNING
-CLOUD  (not started)
+DMGGEAR  FAIL  [GATE DMGGEAR: FAIL ]  END DMGGEAR exit 1 2026-12-22T15:26:06Z
+        FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+        FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+        FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+        FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:inte
+CLOUD  RUNNING
