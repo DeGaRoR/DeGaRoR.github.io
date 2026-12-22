@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L15 of L26 started 2026-12-22T21:16:44Z
-counts: PASS 93 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 6 of 123
+RUNNING a0-cut3-2: L16 of L26 started 2026-12-22T22:31:34Z
+counts: PASS 94 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 5 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -114,7 +114,7 @@ counts: PASS 93 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   RADIALDIV        | FAIL (3 FAIL rows)   [L15.log]
   ALTIPORT         | FAIL [4 shards] (8 FAIL rows)   [L15.log]
   TAXICLEAR        | FAIL [4 shards] (11 FAIL rows)   [L15.log]
-  RETRACT          | (not run yet, line 16)
+  RETRACT          | PASS   [L16.log]
   SIMWORKER-FLOAT  | (not run yet, line 17)
   HITBOX           | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _hitbox_check.js:170 check(tMax < 400) ms
   RECDIVERGE       | (not run yet, line 19)
