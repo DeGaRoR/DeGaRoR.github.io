@@ -1,4 +1,5 @@
 DONE car3-a on 920aec2aa: GATE DRIVETRAFFIC: FAIL, GATE DRIVE-TRIP: FAIL, GATE VEHICLE: PASS (exits 1 1 0)
+(This run is on 920aec2aa, finished and pushed before Garage re-pointed car3-a to 8cee8495a. The re-run on 8cee8495a is in 8cee/: same verdicts, same FAIL rows.)
 
 GATE lines (run.log): GATE DRIVETRAFFIC: FAIL / GATE DRIVE-TRIP: FAIL / GATE VEHICLE: PASS
 

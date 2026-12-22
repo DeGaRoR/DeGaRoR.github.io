@@ -1,0 +1,15 @@
+job: car3-a re-run on the new tip (for * Garage, WS-533), Garage's re-point via WORKER-4
+ref: claude/garage-car-3, SHA asked 8cee8495adbd8ae49d879335039f49640ff22e22 (920aec2aa is its ancestor: git merge-base --is-ancestor checked)
+worktree: git worktree add --detach /workspace/wcar2 8cee8495adbd8ae49d879335039f49640ff22e22; git rev-parse HEAD: 8cee8495adbd8ae49d879335039f49640ff22e22
+build (from flyDiy/): node tools/build.js   exit 0   UTC 2026-12-22T23:42:57Z -> 2026-12-22T23:43:00Z   (not committed)
+command, from the worktree root, as sent:
+  mkdir -p ci/car3-a && cd flyDiy && for g in _drive_traffic_check _drive_trip_check _vehicle_check; do echo "== $g" >> ../ci/car3-a/run.log; node tools/$g.js >> ../ci/car3-a/run.log 2>&1; echo "exit $?" >> ../ci/car3-a/run.log; done
+UTC 2026-12-22T23:43:00Z -> 2026-12-22T23:44:55Z   (alone in the container)
+git status --porcelain after (the checkout; nothing committed there):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  ?? ci/
+nproc: 4   node -v: v22.24.0
