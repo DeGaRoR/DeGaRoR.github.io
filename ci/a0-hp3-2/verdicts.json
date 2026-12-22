@@ -712,26 +712,46 @@
  {
   "id": "DMGFABRIC",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGFABRIC: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SIMWORKER",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SIMWORKER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGINTEGRITY",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGINTEGRITY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DESIGNSIM",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE DESIGNSIM: FAIL"
+  ],
+  "rows": [
+   "  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)",
+   "  FAIL   mosquito_3: predicted spiral root -0.0475 /s, flown 0.0175 /s (bank doubling stable vs 39.6 s)",
+   "DESIGNCHECK: 0/2 ok, 2 FAIL"
+  ]
  },
  {
   "id": "WILGAGEAR",
@@ -756,26 +776,50 @@
  {
   "id": "MICRO",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE MICRO: FAIL"
+  ],
+  "rows": [
+   "FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat"
+  ]
  },
  {
   "id": "COOL",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COOL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "REALBAND",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE REALBAND: FAIL"
+  ],
+  "rows": [
+   "  FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928",
+   "  FAIL dc3r moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658",
+   "  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283",
+   "  FAIL petrel42 moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 376.956 -> 370.998; min mass 464.056 -> 458.098; min cgMAC 38.1533 -> 37.4586; min sm 0.204252 -> 0.955932; typ mass 491.156 -> 485.198; typ cgMAC 37.2604 -> 36.5935; typ sm 1.3106 -> 2.03316; mtow cgMAC 27.8023 -> 27.0884; mtow sm 12.2234 -> 13.0578",
+   "  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698"
+  ]
  },
  {
   "id": "STICKERFIT",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STICKERFIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STABILATOR",
@@ -790,14 +834,29 @@
  {
   "id": "DMGDAMP",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE DMGDAMP: FAIL (4)"
+  ],
+  "rows": [
+   "FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)",
+   "FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)",
+   "FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)",
+   "FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)"
+  ]
  },
  {
   "id": "PREMRASTER",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE PREMRASTER: FAIL"
+  ],
+  "rows": [
+   "FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)"
+  ]
  },
  {
   "id": "DMGFALL",
