@@ -103,3 +103,5 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
 
 ==== totals ====
 PASS: 22, FAIL: 6, CUT: 1, SKIPPED-BROWSER: 3  (32 rows)
+
+NOTES: DMGGEAR was cut by the runner's 1800 s default timeout ("[spawn error] ETIMEDOUT after 1800000 ms", "(exit code null)"): CUT, not an out-of-memory kill, so no re-run (the runner's table prints it as FAIL 1800.0 s). No OOM kill happened in this run. DMGOCCUPANT's rows with "restraint ... FAILED" are per-occupant readings inside a gate whose own GATE line is PASS; they are listed as printed.
