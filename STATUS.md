@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T05:25:52Z (UTC)
+- updated: 2026-12-22T05:26:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T05:25:51Z dc3v3-m3 (A0) given to helper 6b, which is free
+- last progress: 2026-12-22T05:26:27Z dc3v3-m3 now with helper 6e
 
 ## Queue (in order)
 (empty here: after a0-hp-4 this lane is free. The rest of the queue runs in parallel on the helpers, see Notes)
@@ -21,5 +21,6 @@
 - 05:06Z at A0 Integration's ask (run the queue in parallel with helpers): the queue was handed to two helper cloud sessions that use this worker's own runner (kit: branch claude/ci-results-worker6-kit). The commands and out branches are unchanged.
   - WORKER-6c (session_01RorUqEXnFEnvk1Ksgg2CwA, status claude/ci-results-worker6c-status): a0-labwater-1, a0-boathull-svg, a0-rt-fix-3
   - WORKER-6d (session_01RorUqH4BeKDHEhJGFUoyQG, status claude/ci-results-worker6d-status): labend-3, pilot-turnaround-1, pl-edit-g2
-  - WORKER-6b (session_01RorUqFqYr6K4Hvv3jV6KCt, status claude/ci-results-worker6b-status): reds-hp3t2-k3 (DONE), then dc3v3-m3 (given at 05:25Z)
+  - WORKER-6b (session_01RorUqFqYr6K4Hvv3jV6KCt, status claude/ci-results-worker6b-status): reds-hp3t2-k3 (DONE); it declined dc3v3-m3 (its brief allowed one job)
   This lane: a0-hp-4 only (on L15 of L26 at 05:04Z, then its red gates on the base). New jobs go here as usual.
+  - WORKER-6e (session_01RorUqEzJRfvntJC4ZYHxhZ, status claude/ci-results-worker6e-status): dc3v3-m3 (A0 Integration, master b9fafbf67), started 05:26Z
