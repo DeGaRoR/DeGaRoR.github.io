@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T21:16:42Z (UTC)
+- updated: 2026-12-22T22:24:56Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
-- last progress: 2026-12-22T21:16:42Z L14 exit 1
+- running: a0-cut3-2 (* A0 Assist, cut 3; ref 1bcac9b09; ALONE, one lane) - L14 of 26
+- last progress: 2026-12-22T22:24:56Z a0-hp3b-bw1 queued after a0-rt-fix-4
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
-NEXT (one lane each, here, in this order): 1. a0-rt-fix-4 (A0 Integration; 6cf0a0fea; 7 gates UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,GARAGEFIRST,FRAMECOST,LIGHT,COMMITHYGIENE; one side), right after a0-cut3-2; (a0-cut3-3 RUNS ON 6e since ~20:25Z); 3. a0-cut4-2; 4. a0-cut4-3; 5. a0-cut4-1 (6c asked, not woken). Each cut list is skipped here if a helper started it first. a0-cut3-1 DONE on 6e (20:22Z). WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+NEXT (one lane each, here, in this order): 1. a0-rt-fix-4 (A0 Integration; 6cf0a0fea; 7 gates UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,GARAGEFIRST,FRAMECOST,LIGHT,COMMITHYGIENE; one side), right after a0-cut3-2; 1b. a0-hp3b-bw1 (* A0 Assist; 0ba475b0d unbuilt, a local build by the list; BOOTLIFT alone, then HWCOV,BOOT,COVERBOOT,GARAGEFIRST, then the _hwcov_check.js selftest; all node; by-row comparison with claude/ci-results-pl-bootwd-g1); (a0-cut3-3 RUNS ON 6e since ~20:25Z); 3. a0-cut4-2; 4. a0-cut4-3; 5. a0-cut4-1 (6c asked, not woken). Each cut list is skipped here if a helper started it first. a0-cut3-1 DONE on 6e (20:22Z). WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -77,3 +77,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 19:22Z a0-rt-fix-4: DROPPED from this queue at A0 Integration's word (it runs on helper 6c instead, same command, ref 6cf0a0fea, same out branch). It had NOT started here.
 - 19:57Z ws522-b: CANCELLED at * Garage's word (moved to WORKER-4 as ws522-ab). It had not started here.
 - 19:57Z a0-rt-fix-4: RE-QUEUED at A0 Integration's word (6c never woke; 6c told to drop its copy). Same command and ref 6cf0a0fea, one side only, out claude/ci-results-a0-rt-fix-4. It runs ALONE right after a0-cut3-2 (running now, one lane), before the remaining cut lists: that is as close to "behind a0-hp3b-2" as the one-lane release lists allow.
+- 22:24Z a0-hp3b-bw1 (* A0 Assist): queued right after a0-rt-fix-4, both short and run alone, before the cut4 lists. All 5 gates node (BOOTLIFT prints wall seconds only; HWCOV runs on a virtual clock).
