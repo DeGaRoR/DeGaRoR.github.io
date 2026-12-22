@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b
+RUNNING openfus1-gates-b: batch 1 of 18 since 2026-12-22T06:48:33Z
 COVERIDLE (not run yet)
 NIGHTVISIBILITY (not run yet)
 NIGHTEXPOSURE (not run yet)
