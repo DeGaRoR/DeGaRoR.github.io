@@ -1,6 +1,6 @@
-2026-12-22T02:04:36Z
+2026-12-22T02:06:14Z
 RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 9 of 13: DERIVED)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 engrows-2-ab (REORDERED) / 5 dragsame-b (a295de805 [build], 18 gates) / 6 labmenu2-tip (6be44eee7, 11 checks run directly) / 7 garageids-2. A0 can move any of 4-7 ahead with a word.
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 engrows-2-ab (REORDERED) / 5 dragsame-b (a295de805 [build], 18 gates) / 6 labmenu2-tip (6be44eee7, 11 checks) / 7 cc3-b (fbc5082ef build, 10 gates in 3 batches) / 8 garageids-2. A0 can move any of 4-8 ahead with a word.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
