@@ -1,0 +1,6 @@
+job: deform-cert-b (from * Deform)
+ref: claude/deform-cert-wip c5fa383edab815a5281e52799a6761ff5f0c74e8
+origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+nproc: 4, node v22.24.0
+browser gates dropped from their --only lines (NODE ONLY worker): DMGCERTCOST (line 6), PILOTPAGE and CARDS (line 7)
+2026-12-22T03:24:58Z UTC start
