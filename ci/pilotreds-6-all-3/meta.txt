@@ -8,6 +8,6 @@ command: node flyDiy/tools/run_gates.js --no-build --only=INTROSCENE,HULLWARM,WI
 UTC start (build): 2026-12-22T12:32:15Z  run start: 2026-12-22T12:32:30Z  end: running  
 nproc: 4
                total        used        free      shared  buff/cache   available
-Mem:              15           4           9           0           2          11
+Mem:              15           6           7           0           2           9
 Swap:              0           0           0
 node: v22.24.0
