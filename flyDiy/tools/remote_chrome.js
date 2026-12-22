@@ -73,5 +73,9 @@ const pageBase = () => 'http://' + LAN_HOST + ':' + PORT;
 // caches and service worker on this origin would be read as the player's (BETA's "a fresh profile stands row 1" saw the
 // previous boot's plane, 22 Dec). Only this origin is touched, never the user's other sites or the game on 8125.
 async function freshOrigin(cmd) { const r = await cmd('Storage.clearDataForOrigin', { origin: pageBase(), storageTypes: 'all' }); return !(r && r.error); }
+// A RIG, as the game sees one: welcome.js skips the Welcome card and the mode menu for a rig (navigator.webdriver /
+// HeadlessChrome) or for localhost. The box's rigs are both. The remote page is neither (a LAN address, a headed Chrome,
+// webdriver off), so PAGERIG waited 420 s on the Welcome card at 22 % (22 Dec). navigator.webdriver = true on OUR tab only.
+async function asRig(cmd) { const r = await cmd('Emulation.setAutomationOverride', { enabled: true }); return !(r && r.error); }
 
-module.exports = { enabled, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin };
+module.exports = { enabled, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig };
