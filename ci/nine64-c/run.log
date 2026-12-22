@@ -45,3 +45,23 @@
 [run_gates] 1/36 jobs done · running RADIALDIV 1351 s, ARCHETYPES/0 642 s
 [run_gates] 1/36 jobs done · running RADIALDIV 1381 s, ARCHETYPES/0 672 s
 [run_gates] 1/36 jobs done · running RADIALDIV 1411 s, ARCHETYPES/0 702 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1441 s, ARCHETYPES/0 732 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1471 s, ARCHETYPES/0 762 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1501 s, ARCHETYPES/0 792 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1531 s, ARCHETYPES/0 822 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1561 s, ARCHETYPES/0 852 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1591 s, ARCHETYPES/0 882 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1622 s, ARCHETYPES/0 912 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1652 s, ARCHETYPES/0 942 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1682 s, ARCHETYPES/0 972 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1712 s, ARCHETYPES/0 1002 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1742 s, ARCHETYPES/0 1032 s
+[run_gates] 1/36 jobs done · running RADIALDIV 1772 s, ARCHETYPES/0 1062 s
+=== RADIALDIV ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+[run_gates] 2/36 jobs done · running ARCHETYPES/0 1092 s, ARCHETYPES/1 1 s
+[run_gates] 2/36 jobs done · running ARCHETYPES/0 1122 s, ARCHETYPES/1 31 s
+[run_gates] 2/36 jobs done · running ARCHETYPES/0 1152 s, ARCHETYPES/1 61 s
+[run_gates] 2/36 jobs done · running ARCHETYPES/0 1182 s, ARCHETYPES/1 91 s

@@ -1,7 +1,16 @@
 TOUR PENDING (not printed yet)
 ALTIPORT PENDING (not printed yet)
 UNIFY PENDING (not printed yet)
-RADIALDIV PENDING (not printed yet)
+RADIALDIV NO VERDICT  (no GATE line, (exit code null))
+    -- last lines:
+    
+    [spawn error] ETIMEDOUT after 1800000 ms
+    (exit code null)
+    [run_gates] 2/36 jobs done · running ARCHETYPES/0 1092 s, ARCHETYPES/1 1 s
+    [run_gates] 2/36 jobs done · running ARCHETYPES/0 1122 s, ARCHETYPES/1 31 s
+    [run_gates] 2/36 jobs done · running ARCHETYPES/0 1152 s, ARCHETYPES/1 61 s
+    [run_gates] 2/36 jobs done · running ARCHETYPES/0 1182 s, ARCHETYPES/1 91 s
+    
 GLIDE PENDING (not printed yet)
 PILOTMATRIX PENDING (not printed yet)
 WS087 PENDING (not printed yet)
@@ -17,4 +26,4 @@ MISSIONS PENDING (not printed yet)
 DMGTYRE PENDING (not printed yet)
 TESTFIELD PENDING (not printed yet)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
+totals: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED, 17 PENDING (run still going) of 18
