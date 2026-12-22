@@ -1,0 +1,12 @@
+  baron: not in this tree (builds/player/baron_2026-12-20.json), not checked
+  cub         HELD (the old rig: HELD; ultimate 25 % of yield)
+  jodel       HELD (the old rig: HELD; ultimate 58 % of yield)
+  metal       HELD — over yield (the old rig: HELD — over yield; ultimate 104 % of yield)
+  floats      HELD (the old rig: HELD; ultimate 79 % of yield)
+  twinFloats  HELD (the old rig: HELD; ultimate 26 % of yield)
+  petrel      BROKE UP at 5.70 g, first #280 wing compression (the old rig: BROKE UP; ultimate 29 % of yield)
+  SELFTEST-1 cub         BROKE UP at 1.00 g, first #0 wing tension (the old rig: HELD; ultimate 25 % of yield)
+  selftest: both planted faults caught
+  44 checks, 200 s
+GATE FICHEBENCH: PASS
+### command exit 0
