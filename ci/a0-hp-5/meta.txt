@@ -2,7 +2,8 @@ job: a0-hp-5
 sha: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (checked with git rev-parse: HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T01:09:17Z)
 HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T03:19:24Z, after the container restart)
 HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T03:19:48Z)
-HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T04:04:52Z, after the 2nd container restart))
+HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T04:04:52Z, after the 2nd container restart)
+HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T04:05:45Z))
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
 state: PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 
