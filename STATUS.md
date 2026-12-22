@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T20:33:32Z (UTC)
+- updated: 2026-12-22T20:48:58Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- reds-ws189-k2p2b (from * A0 REDS, 41edf5728, built): k2p2b DONE (see Finished); now reds-ws189-v0p1b (V0 K1 P1 x D 1.0..2.0), in the same worktree; started 20:18Z, then reds-ws189-v0p1b (V0 K1 P1) in the same worktree. out: claude/ci-results-reds-ws189-k2p2b, claude/ci-results-reds-ws189-v0p1b
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then batch 3 (the card round's 64 other gates) runs HERE after a3.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
@@ -18,6 +17,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- reds-ws189-v0p1b (from * A0 REDS, 41edf5728, built): END 0. V0 K1 P1 from the probe copy: D1.5 FAIL ("beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)"), D1.0 / 1.25 / 1.75 / 2.0 PASS; wall 1.49 m/s into / off. out: claude/ci-results-reds-ws189-v0p1b
 - reds-ws189-k2p2b (from * A0 REDS, 41edf5728, built): END 0. V7 K2.0 P2 from the probe copy: D1.0 FAIL ("beam: the lower wing passes over the deck at its own height, it is not lifted onto"), D1.25 / 1.5 / 1.75 / 2.0 PASS; wall 1.46 m/s into / off. out: claude/ci-results-reds-ws189-k2p2b
 - reds-dsim-bis-2 (from * A0 REDS, 903e53373): END 0. Good end d7e181f4e (c2d1b7081 and 46388ff18 probe red). Stage 1 first bad a89495fec (train L31c: merge pilot1-circuit). Stage 2 FIRST BAD 192baadaf (G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3); parent fcb917531 good). At 192baadaf only mosquito_3's spiral row is red; at BAD 37dd63efe cub's spiral row is red too (it came later). out: claude/ci-results-reds-dsim-bis-2
 - reds-ws189-k2p (from * A0 REDS, a8090904a, built): END 0. V7 K2.0 P1 from the probe copy: FAIL on all five drifts (7-9 FAIL rows each: a node through the float's flank goes out; bow / beam roll up to 90 deg, no hull node climbs onto the deck, the lower wing not lifted, it bumps); wall 1.46 m/s into / off. out: claude/ci-results-reds-ws189-k2p
