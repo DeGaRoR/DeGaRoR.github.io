@@ -1179,18 +1179,22 @@ function* genCertifySteps(def, opt) {
   // WS-524 (Deform 23 Dec, * Game + A0): THE LAUNCH HOOK (CS-22.581 aerotow, 22.585 winch - the factors and the
   // angles AS RECALLED, A0 to open them). No case pulled the tow hook, so nothing sized the truss behind it: the
   // Archaeopteryx's car tow broke a nose-pod diagonal (beam 46, a 0.35 kN compression cap) at 222 m. The line at the weak
-  // link (params.towLineN x GEN_RULES.towLine.weakK) x the factor (aerotow 1.3, winch 1.2), on the nodes the sim pulls
+  // link (params.towLineN x GEN_RULES.towLine.weakK; without a line the sim's fall-backs) x the factor (aerotow 1.3, winch 1.2), on the nodes the sim pulls
   // (src/vehicle/tow.js towHookNodes: refs.towHook[0] and every non-gear node within 0.3 m of it, equal shares), in the
   // aerotow's directions (ahead, 20 deg up, 40 deg down, 30 deg either side) and the winch's (30, 60 and 75 deg below the
   // horizon), on the aeroplane in level flight at V_A, the rest the rigid body's acceleration
   {
     const rf = def.refs || {}, h0 = Array.isArray(rf.towHook) ? rf.towHook[0] : rf.towHook, LN = def.params && +def.params.towLineN;
-    if (h0 != null && h0 >= 0 && LN > 0) {
+    if (h0 != null && h0 >= 0) {
       const gearN = new Set([].concat(rf.mains || [], rf.tw != null ? [rf.tw] : [], rf.tw2 != null ? [rf.tw2] : []));
       const P0 = def.nodes[h0].p, hk = [];
       def.nodes.forEach((nd, i) => { if (!gearN.has(i) && Math.hypot(nd.p[0] - P0[0], nd.p[1] - P0[1], nd.p[2] - P0[2]) <= GEN_CERT.hookSpread) hk.push(i); });
       if (!hk.includes(h0)) hk.push(h0);
-      const weak = LN * ((typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakK) || 2);
+      // the weak link the launch can pull: the card's line (towLineN x weakK) for both; without one the sim's own
+      // fall-backs (* Game: tow.js makeTowLine 6 kN, winch.js 1.6 x the weight), GEN_RULES.towLine.weakDefault when it exists
+      const TL = (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine) || {}, WD = TL.weakDefault || { tow: 6000, winchW: 1.6 };
+      const Wt = genCertMass(def).M * 9.81;
+      const weakT = LN > 0 ? LN * (TL.weakK || 2) : WD.tow, weakW = LN > 0 ? LN * (TL.weakK || 2) : WD.winchW * Wt;
       const tH = genCertAeroLoads(def, PS, { V: VS.VA, nz: 1, trim: true });
       const D2R = Math.PI / 180;
       for (const [nm, fac, up, side] of [['hookAhead', 1.3, 0, 0], ['hookUp', 1.3, 20, 0], ['hookDown', 1.3, -40, 0],
@@ -1198,7 +1202,7 @@ function* genCertifySteps(def, opt) {
                                           ['winch30', 1.2, -30, 0], ['winch60', 1.2, -60, 0], ['winch75', 1.2, -75, 0]]) {
         // the line's direction from the hook (x aft, y up, z left): ahead is -x
         const cu = Math.cos(up * D2R), u = [-cu * Math.cos(side * D2R), Math.sin(up * D2R), cu * Math.sin(side * D2R)];
-        const F = Float64Array.from(tH.raw), f = fac * weak / hk.length;
+        const F = Float64Array.from(tH.raw), f = fac * (nm.startsWith('winch') ? weakW : weakT) / hk.length;
         for (const i of hk) for (let j = 0; j < 3; j++) F[i * 3 + j] += f * u[j];
         put(nm, genCertForces(flight, genCertRelieve(def, F)));
       }
