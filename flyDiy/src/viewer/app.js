@@ -24113,7 +24113,6 @@
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
-  try { const m = /[?&]aerostep=([1-8])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}   // AEROSTEP (test switch)
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();
