@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T11:44:42Z (UTC)
+- updated: 2026-12-22T11:54:27Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -13,7 +13,9 @@
 (empty)
 
 ## Finished
-- reds-eng-bake-6b (from * A0 REDS, 1c81edf58): bake2.sh over 29 SHAs: 27 wrote fixtures (exit 0), 2 nonzero (448e0817a exit 1 at 10 s, 4a97cfe46 exit 1 at 3 s), 0 without a line. DONE (baron-1 helper). out: claude/ci-results-reds-eng-bake-6b
+- RELAY newcards-4 (from the livery session "Build livery stroke shapes + finish LIVERY-10", sent to my P4 helper, which could not reply): DONE. Line A 068dba94: 16 of 16 PASS; line B master 8dec759d: 16 of 16 PASS; red only on A: none. _derived_check --planes 123,126 on A: GATE DERIVED: PASS (Blue Plane and Baron, 17.5 min, not cut). out: claude/ci-results-newcards-4
+- RELAY openfus-touch-c (from * Garage, sent to my heads-1 helper): cancelled by * Garage (moved to WORKER-10); the helper stopped after 2 of 55 jobs, nothing pushed, no out branch.
+- reds-eng-bake-6b (from * A0 REDS, 1c81edf58): bake2.sh over 29 SHAs: 27 wrote fixtures (exit 0), 2 nonzero (448e0817a exit 1: "ReferenceError: genCatNz is not defined" in the page chain; 4a97cfe46 exit 1: "ReferenceError: GEN_WATER is not defined"), 0 without a line. DONE (baron-1 helper). out: claude/ci-results-reds-eng-bake-6b
 - roadlift-1 (from * World, 084130771, built): lift.js done: 138 roads, 205877 border vertices raised, max 8.854 m (mk_r_graveyard). The exact command failed (relative 'tools' path read as a package by require); re-run with an absolute tools path, script unchanged. out: claude/ci-results-roadlift-1
 - reds-hp3r-2b (URGENT, from * A0 REDS, f020d5a3b claude/ready/reds-hp3-1, helper): 5 PASS / 0 FAIL (DMGWRECK, DMGDRIVE, DMGPAGEW, COMMITHYGIENE, BUILT); BATTERY: PASS. out: claude/ci-results-reds-hp3r-2b
 - nine64-a2 (from * Pilot, d39611a20, helper): by GATE line 4 PASS / 2 FAIL (NINESTRIPS 1 shard of 10, ENGTORQUE). APSIMTIME prints "GATE APSIMTIME PASS:" (no colon after the id) and run_gates counts it FAIL: its line form needs fixing by its owner. out: claude/ci-results-nine64-a2
