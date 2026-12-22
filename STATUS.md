@@ -1,10 +1,9 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T15:15:25Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.17 5.10 4.97
+- State: ALIVE. Updated: 2026-12-22T15:28:12Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.56 6.70 6.31
 
 ## Running now (here)
-- reds-rb3b-1 (* A0 REDS) ref=86206e6c4 [build] REALBAND --jobs=2: NO HELPER TOOK IT - all 5 helper spawns the user allowed are used, so WORKER-10 runs it ITSELF, beside reds-ws189-3ab (started 15:16Z, ~5 min) -> claude/ci-results-reds-rb3b-1
 - reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B DONE 14:03Z (B.log pushed; all 10 gates FAIL except 1 of 4 TAXICLEAR shards), A (579fb232f as committed) running since 14:04Z -> claude/ci-results-reds-ws189-3ab
 
 ## Dropped (as the requesters asked)
@@ -58,6 +57,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-rb3b-1 (* A0 REDS) 86206e6c4 [build]: REALBAND FAIL, 2 rows (pa18f, petrel42 moved: the core changed 3fce4451 -> 0db1318a). NO HELPER: all 5 spawns used; WORKER-10 ran it itself -> claude/ci-results-reds-rb3b-1
 - deform-noseleg-p  3519924c4 [build]: scardrop/scardrop2 probes exit 0; GATE DMGSCAR: FAIL (2 of 111); the scar check re-run whole (scar_full.log): the 2 FAIL rows are '1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar' and '4L the live trail: strokes on the page from 1.267 s, the seal at 1.383 s ...' (word for word in the summary) -> claude/ci-results-deform-noseleg-p
 - deform-scardrop2  8dec759d6 [build]: scardrop2.js metal 3.048 + metal 6, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop2
 - openfus-touch-c (A0 via * Garage) 94675a5e9 [build] GATES_CORE=1: 42 PASS, 4 FAIL (ARCHETYPES 4 rows, ENGCONFIG 7, JOINPARITY 3, INSTANT 4 cub rows DIFFER), 3 NO VERDICT (ENGUNITS, DMGGEAR, PARKED cut at 1800 s), SKIPPED-BROWSER PRECISE; SHEETWORKER PASS (run after) -> claude/ci-results-openfus-touch-c
