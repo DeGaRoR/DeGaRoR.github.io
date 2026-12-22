@@ -2,3 +2,7 @@ job labend-3 from * Pilot (for A0's red map, lab-nearest-end-1)
 ref 0f09fefae09ff688a6a354d7c209c841f08538a6 (lab-nearest-end-1) [build]
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-22T05:16:07Z
+S1-fetch: 2026-12-22T05:16:12Z -> 2026-12-22T05:17:06Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 0f09fefae09ff688a6a354d7c209c841f08538a6 && (git worktree remove --force /workspace/wt-labend-3 2>/dev/null; git worktree add -q --detach /workspace/wt-labend-3 0f09fefae09ff688a6a354d7c209c841f08538a6)
+S2-head: 2026-12-22T05:17:06Z -> 2026-12-22T05:17:06Z exit 0: test "$(git rev-parse HEAD)" = "0f09fefae09ff688a6a354d7c209c841f08538a6" && echo "HEAD 0f09fefae09ff688a6a354d7c209c841f08538a6, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 0f09fefae09ff688a6a354d7c209c841f08538a6, checked
+S3-build: 2026-12-22T05:17:06Z -> 2026-12-22T05:17:08Z exit 0: node flyDiy/tools/build.js
