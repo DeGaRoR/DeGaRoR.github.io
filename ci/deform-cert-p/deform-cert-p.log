@@ -172,3 +172,7 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 14 (Test copy: Cub with the STOL kit): unsolved 0, held 0, over 1e6 N 0/404, largest 15 kN, 18.3 s
 16 (Test copy: Cub with the drawn rear window): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 17.0 s
 19 (Test copy: Birdman (the Chinook as first saved)): unsolved 3 (elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/391, largest 23 kN, 21.5 s
+20 (Test copy: twin ultralight (the red twin)): unsolved 6 (elevUpDuL,elevUpDuR,elevDownDuL,elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/409, largest 12 kN, 28.9 s
+28 (Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)): unsolved 0, held 0, over 1e6 N 0/409, largest 24 kN, 23.6 s
+29 (Test copy: twin boom): unsolved 0, held 0, over 1e6 N 0/619, largest 34 kN, 40.8 s
+30 (Test copy: composite Jodel): unsolved 0, held 0, over 1e6 N 0/502, largest 23 kN, 35.6 s
