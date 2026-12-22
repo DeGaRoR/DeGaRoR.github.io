@@ -2,6 +2,8 @@
 // GATE BUGBATCH - THE EDITOR'S BUG BATCH (EDITOR-WINS 9, the user's list okayed 30 Nov: "let's get going on these 15 ones
 // first"). One named row per WS number, each red on the master before its fix:
 //
+//   WS-006  the round body's front section (cockpit ring to the face) is its own body zone and part, Front section:
+//           a click on the Tiger Moth's forward decking selected the Cabin - five open-pit cards
 //   WS-008  every card that asks for a dash (intDash) draws one - the open-pit cards had none (the Tiger Moth, the
 //           Stearman, the Camel, the roadster: an open pilot pit has no windshield/waistband edge and no dashRim, and
 //           the panel was silently skipped); and the panel stands in the pit the PILOT sits in (a rear-seat pilot's
@@ -16,7 +18,7 @@
 //   WS-489  the opening rows every pit shares (cut, decking, coaming, screens) show for a 4th passenger bay opened
 //           alone - they read the cockpit and bays 1-3 only
 //
-//   node tools/_bugbatch_check.js [--only ws008,ws009,ws047,ws489] [--verbose]
+//   node tools/_bugbatch_check.js [--only ws006,ws008,ws009,ws047,ws489] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -227,6 +229,36 @@ if (want('ws489')) {
   verdict('WS-489: bay 4\'s switch without a 4th bay opens nothing: the rows stay hidden', b3.length === 0, b3.length + ' show');
   const cp = shows(Object.assign({}, base, { cpOpen: 1 }));
   verdict('WS-489: the cockpit alone open: every shared row shows, as before', cp.length === SHARED.length, cp.length + ' of ' + SHARED.length);
+}
+
+// ---- WS-006: the round body's front section is a part of its own -------------------------------------------------
+// the five open-pit cards: the body zones (the pick's and the highlight's station table) carry a 'front' zone from the
+// cockpit ring forward (master: none - the round body has no windscreen fold, so no nose zone, and a click on the
+// forward decking answered 'cabin'); a station on the decking, half-way from the cockpit ring to the windscreen pair,
+// resolves to it; the part that owns the zone is shown on the card and claims the round body's front rows, which the
+// Nose no longer carries
+if (want('ws006')) {
+  console.log('WS-006 the round body\'s front section is a part of its own');
+  const PT = require('./_cage_parts.js');
+  const CARDS = ['builds/candidates/tigermoth_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
+    'builds/candidates/roadster_2026-11.json', 'builds/player/minimax_2026-12-04.json'];
+  const ROWS = ['aeroWsLen', 'aeroLen', 'aeroTipW', 'aeroTipH', 'aeroDroop', 'aeroRound'];
+  const ownerKey = PT.zoneOwner && PT.zoneOwner.front, owner = ownerKey && PT.partByKey[ownerKey];
+  const claims = p => { const s = new Set(); for (const g of (p && p.groups) || []) for (const k of g[1]) s.add(k); return s; };
+  const own = claims(owner), nose = claims(PT.partByKey.nose);
+  verdict('WS-006: a part owns the \'front\' zone and claims the round body\'s front rows (the Nose does not)',
+    !!owner && ROWS.every(k => own.has(k)) && !ROWS.some(k => nose.has(k)),
+    owner ? owner.key + ' "' + owner.name + '": ' + ROWS.filter(k => own.has(k)).length + ' of ' + ROWS.length + ' rows; the Nose keeps ' + ROWS.filter(k => nose.has(k)).length
+          : 'no part claims a front zone (master: the Nose carries the rows under a sub-head)');
+  for (const rel of CARDS) {
+    const key = path.basename(rel, '.json'), cage = C2.cageFromSpec(specOfFile(rel)), S = C2.cageSpec(Object.assign({}, cage));
+    const Z = C2.cageBodyZones(S), R = C2.cageResolve(S);
+    const zOf = n => { const r = R.rings.find(x => x.name === n); return r && r.lv && r.lv.waist ? r.lv.waist.z : null; };
+    const zDeck = (zOf('ring') + zOf('aeroWsA')) / 2, hit = C2.cageZoneAt(Z, zDeck);
+    let shown = false; try { shown = !!owner && (!owner.when || !!owner.when(cage)); } catch (e) {}
+    verdict('WS-006: ' + key + ': a click on the forward decking selects the Front section', hit === 'front' && shown,
+      'the decking at z ' + zDeck.toFixed(2) + ' answers ' + hit + ' (zones ' + Z.map(q => q.key).join(' ') + ')' + (owner && !shown ? '; the part is hidden on this card' : ''));
+  }
 }
 
 console.log('GATE BUGBATCH: ' + (fail ? 'FAIL' : 'PASS'));

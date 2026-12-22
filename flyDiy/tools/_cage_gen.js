@@ -4511,6 +4511,12 @@ function cageBodyZones(S) {
   const MIR = !!(S.config && S.config.mirror);
   const zWs = zOf('wsFront');
   if (zWs != null) push('nose', zWs);
+  // WS-006 (the user's register: "on cut/open fuselages such as the Tiger Moth, the front section is distinct from the
+  // nose. Make it selectable like the nose"): THE ROUND BODY'S FRONT SECTION (G3510: no windscreen fold, so no wsFront
+  // and no nose zone) - the cockpit ring 'ring' forward to the face: the forward decking, the windscreen pair, the cone.
+  // It answered 'cabin', so a click on the Tiger Moth's decking selected the Cabin. Its own zone now, owned by the
+  // Front section part (_cage_parts.js). The mesh is untouched: zones are stations for the pick and the highlight
+  else if (R.aero && !MIR) { const zR = zOf('ring'); if (zR != null) push('front', zR); }
   if (MIR) {
     // THE MIRRORED POD (G18 S2). The ring table STOPS at the arceau: the aft
     // half is the front half reflected about it, so the aft zones are the
