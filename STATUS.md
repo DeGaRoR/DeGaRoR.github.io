@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T08:51:50Z (UTC)
+- updated: 2026-12-22T09:24:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: openfus-touch-m (A0 via * Garage) - master 8dec759d6 built, 49 gates, --jobs=2; out claude/ci-results-openfus-touch-m
-- last progress: 08:51Z running. The container restarted at 08:24Z and 08:45:35Z, each time ~2-3 min after ARCHETYPES shard 0 began in nine64-c (1/36 jobs in): suspected memory; watching ARCHETYPES in openfus with a memory log before nine64-c's attempt 3
-- queue: nine64-c (* Pilot; attempt 3 after the memory check)
+- running job: nine64-c (* Pilot) - d39611a2, no build, 18 gates (36 jobs), --jobs=2; attempt 3 started 2026-12-22T09:16:49Z (1 and 2 killed by container restarts); out claude/ci-results-nine64-c
+- last progress: 09:24Z [run_gates] 0/36 jobs done · running SKISFLY 450 s, RADIALDIV 450 s; totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
+- queue: empty
 
 ## With helpers / alongside
 - openfus-touch-m (A0 via * Garage, first in line): running HERE alongside nine64-c - master 8dec759d6 built, 49 gates (PRECISE SKIPPED-BROWSER), --jobs=2, started 08:49Z; out claude/ci-results-openfus-touch-m
@@ -21,6 +21,7 @@
 - cockpitfix-bd (A0 Integration cockpit fork, landing; card 32b72611f vs base b9fafbf67): BRAKEDRAW card FAIL (7 rows) / base PASS; PARTS card FAIL (1 row: brkCtl brkLine) / base PASS; 08:25Z-08:31Z; out claude/ci-results-cockpitfix-bd
 - planes-cabin1-retake (* Planes 1/3; 7fea8b8ab): exit 0, 8 rows re-taken (old core = recorded YES for all), stol_baseline.json.gz rewritten and copied; 2026-12-22T08:35:29Z - 2026-12-22T08:40:07Z; out claude/ci-results-planes-cabin1-retake
 - dc3v3-pics (A0, a7ba2a271, built): PLANELISTS PASS, MEDIA FAIL (fiche_physics.js references media/fiches/list_56/physics.json, not on disk), PLANEFICHE PASS, BETA SKIPPED-BROWSER (it launched Chromium via plane_shot.js; stopped by the runner); out claude/ci-results-dc3v3-pics
+- cockpitfix-pd (A0 cockpit fork, 32b72611f): debug copy of PARTS run; 4 DBG lines (brkCtl, brkLine x expert false/true: reach@brkHold1 false, shown false, whenVals false/true), PARTS FAIL as before; out claude/ci-results-cockpitfix-pd
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
