@@ -92,8 +92,9 @@ DMGTYRE FAIL  ((exit code 1))
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 BOATLAB PENDING (not printed yet)
 GPSFACE PENDING (not printed yet)
-WATERTANK PENDING (not printed yet)
-WINCH PENDING (not printed yet)
+WATERTANK PASS
+WINCH FAIL  ((exit code 1))
+    FAIL PERF      the glider's frame 5.820 ms without the line, 9.291 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
 FLEX PENDING (not printed yet)
 DMGINST PENDING (not printed yet)
 RODROW PASS
@@ -125,7 +126,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 82 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 33 PENDING (run still going) of 117
+totals: 83 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED, 31 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
