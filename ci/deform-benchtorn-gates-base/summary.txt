@@ -4,7 +4,7 @@ DMGCERT NO VERDICT (no section in the log: not run or cut)
 DMGCOMPOSITE NO VERDICT (no section in the log: not run or cut)
 DMGDRIVE NO VERDICT (no section in the log: not run or cut)
 ENGCONFIG NO VERDICT (no section in the log: not run or cut)
-LIGHTWING NO VERDICT (no section in the log: not run or cut)
+LIGHTWING PASS
 POD NO VERDICT (no section in the log: not run or cut)
 RODROW NO VERDICT (no section in the log: not run or cut)
 SAILPLANE NO VERDICT (no section in the log: not run or cut)
@@ -14,7 +14,7 @@ BENCH NO VERDICT (no section in the log: not run or cut)
 PHYSPAGES NO VERDICT (no section in the log: not run or cut)
 COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 0 FAIL, 14 NO VERDICT, 0 SKIPPED (of 14)
+TOTALS: 1 PASS, 0 FAIL, 13 NO VERDICT, 0 SKIPPED (of 14)
 
 Log section lines:
 ### SKIPPED-TIMING: DMGCERTCOST (as on the card side)
