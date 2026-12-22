@@ -18,6 +18,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L8 exit 1 (01:32:37)
 ##### L9 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT (01:32:42)
 ##### L9 exit 1 (01:53:35)
+##### L10 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY (01:53:40)
+##### L10 exit 0 (01:58:19)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -104,10 +106,10 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   AUDIO            | FAIL (11)
   OBSTACLE         | FAIL
   PILOTACT         | PASS
-  TRAILER          | -
-  WIPLINE          | -
-  DMGCOMPOSITE     | -
-  MUDFLY           | -
+  TRAILER          | PASS
+  WIPLINE          | PASS
+  DMGCOMPOSITE     | PASS
+  MUDFLY           | PASS
   SPLAT            | -
   GARAGEVIEW       | -
   CARDS            | -
