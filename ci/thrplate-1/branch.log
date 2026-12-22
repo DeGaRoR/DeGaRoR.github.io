@@ -854,3 +854,361 @@ GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and fi
   rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
   941 checks
 GATE ROLLANIM: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== FIT ===
+field index: 7080 samples, 38094 hits, walked both ways, 0 differ
+  332 fittings measured on 6 builds (fuselage against the mesh, cowl against its own surface), 50 on the wing checked as declarations and drawn in the page
+GATE FIT: PASS
+[run_gates] 13/27 jobs done · running CREWLOAD 51 s, FITMANUAL 11 s
+=== FITMANUAL ===
+ok   the Cub builds clean through the layers  [0 errors]
+  ok   the access layer publishes its auto sites (CAGE_ACCESS.auto)
+  ok   1 reset to auto (every hand row null) places every fitting exactly as no row does  [14 placed]
+  ok   1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)  []
+  ok   4 the Cub's step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it
+  ok   2 fuelCap is placed by hand  [1 sites]
+  ok   2 fuelCap (centre) stands on the skin  [0.00 mm]
+  ok   2 fuelCap (centre) stands at the asked fore/aft  [asked -0.450 m, got -0.4500]
+  ok   2 doorHandle is placed by hand  [2 sites]
+  ok   2 doorHandle (star) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (star) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (star) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 doorHandle (port) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (port) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (port) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 step is placed by hand  [2 sites]
+  ok   2 step (star) stands on the skin  [0.00 mm]
+  ok   2 step (star) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (star) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   2 step (port) stands on the skin  [0.00 mm]
+  ok   2 step (port) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (port) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   4 placed by hand, the Cub's step is fitted (drawn, and in the layer's rows)
+  ok   2 nothing unplaced with the hand rows set  []
+  ok   3 no snap: the step asked 10 mm further aft moves 10 mm  [10.09 mm]
+  ok   5 the placement group is in the normal panel (not expert)
+  ok   5 every fitting (but the cowl's oil door) has its fore/aft and height rows  []
+  ok   5 no placement row is expert-only
+  ok   5 a row follows its auto site (what unticking writes)  [follow 0.8989 auto 0.8989]
+  ok   6 every fitting (but the cowl's oil door) has its across row  []
+  ok   6 the C172's nav aerial is a centreline fitting, its auto across 0  [{"kind":"spine","z":2.209,"h":null,"x":0}]
+  ok   6 the C172 draws one nav aerial  [1 sites]
+  ok   6 across 0 places every fitting exactly as no row does
+  ok   6 asked 0.1 m across, the nav aerial is placed
+  ok   6 asked 0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked 0.1 m across, it stands there  [got 0.1000 m]
+  ok   6 asked 0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked -0.1 m across, the nav aerial is placed
+  ok   6 asked -0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked -0.1 m across, it stands there  [got -0.1000 m]
+  ok   6 asked -0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked 0.60 m across (past the section), it clamps on the skin within the half-width  [x 0.508 m, half-width 0.509, off skin 0.00 mm]
+  (36.3 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+[run_gates] 17/27 jobs done · running CLIP 28 s, PARTS 3 s
+[run_gates] 19/27 jobs done · running CLIP 58 s, DESIGN 7 s
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298047 queries — 8643 ms (build 5144, trees 162)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356530 queries — 6928 ms (build 4596, trees 86)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 9886 ms (build 4318, trees 228)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299285 queries — 7354 ms (build 3944, trees 116)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322911 queries — 5053 ms (build 3421, trees 127)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 8579 ms (build 5206, trees 108)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 46443 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== CAGEFIT ===
+=== STEP 0 vs templatePlaneProcedural_0 ===
+  verts: gen 56 / ref 56  unmatched gen 0, unhit ref 0  maxDev 0.000001 at (0.053,0.091,-4.162)
+  faces: gen 54 / ref 54  matched 54, geomBad 0, matDiff 0  refLeftover 0
+
+=== STEP 1 vs templatePlaneProcedural_1 ===
+  verts: gen 164 / ref 164  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 162 / ref 162  matched 159, geomBad 0, matDiff 3  refLeftover 0
+  mat: 2 x body -> pasengerWindow
+  mat: 1 x body -> ceilingLoop
+
+=== STEP 2 vs templatePlaneProcedural_2 ===
+  verts: gen 320 / ref 320  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 318 / ref 318  matched 318, geomBad 0, matDiff 0  refLeftover 0
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+[run_gates] 24/27 jobs done · running DASH 19 s, BUILT 11 s
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== CREWLOAD ===
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+  ok   charAt skips a failed key until its retry (the CHAR_FAIL guard, once)
+  ok   A: the pilot's character was asked for (the crew layer ran, the registry in scope)  (key ch20)
+  ok   A: a key that never comes rebuilds ONCE over 9 s (G1985's settle), not on every build  (builds at [18931] ms, fetches at [17935,20900,24908] ms)
+  ok   A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [18931] ms, fetches at [17935,20900,24908] ms)
+  ok   A: and it stays an undressed seat
+  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [2789,5061] ms, fetches at [1640,4993] ms)
+  ok   B: and the character is ready
+  FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 5 in 9 s)
+GATE CREWLOAD: FAIL (1)
+(exit code 1)
+=== CREWSEATS ===
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+  -- N (null): live ["1","2"], ghost [], flown 833517 vertices
+  -- P ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[3]}): live ["1","2j","3j"], ghost ["edSeat4","edCrew2"], flown 814077 vertices
+  -- Q ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[]}): live ["1","2j","3j"], ghost ["edCrew2"], flown 833517 vertices
+  -- E ({"pax":[],"empty":[1],"out":[]}): live ["1"], ghost ["edCrew2"], flown 833517 vertices
+  ok   1 the sandbox: no door, no ghost, no job's occupant, no crewJob row in the payload
+  ok   2a the spec is the build's: every job joins to the very bytes of the sandbox (cert key, masses, the tanks' fit)  (P, Q, E = N)
+  ok   2b the seats' list the join bills (seatsAt: filled, kg) is the build's under every job
+  ok   3a P: seats 1 and 2 hold the job's passengers (live, the passenger role, dressed, on the stand)  ([{"idx":1,"role":"pilot","key":"ch20","job":false,"dressed":true,"inScene":true},{"idx":2,"role":"pax","key":"ch02","job":true,"dressed":true,"inScene":true},{"idx":3,"role":"pax","key":"remy","job":true,"dressed":true,"inScene":true}])
+  ok   3b the build's co-pilot: on the layer in the sandbox; in the ghost (not drawn, not flown) when a job replaces or leaves it  (ghost P ["edSeat4","edCrew2"], E ["edCrew2"])
+  ok   3c the job's two figures are tagged for the tank fit (crewJob), the sandbox's none  (2 / 0 (26 meshes))
+  ok   4 P: seat 3's chair is off the layer and whole in the ghost (the sandbox's on the layer, the same vertices)  ({"P":{"onLayer":0,"inGhost":3375},"N":{"onLayer":3375,"inGhost":0}})
+  ok   5a the flown payload carries the job's passengers (people, job: true) and the door's job (crewJob)  ({"P":[2,3],"Q":[2,3]})
+  ok   5b passengers are never baked: the flown mesh of Q has the sandbox's vertex count exactly (and E, its co-pilot live)  ({"N":833517,"Q":833517,"E":833517})
+  ok   5c the chair taken out is out of the flown mesh (P's vertex count below the sandbox's)  ({"N":833517,"P":814077})
+  ok   6 the stop's door (CAGE_JOIN.livePeople, the job's alone) hands P's two passengers and nothing in the sandbox  ({"P":[{"idx":2,"job":true,"key":"ch02","figM":16},{"idx":3,"job":true,"key":"remy","figM":16}],"N":[]})
+  ok   8a the racer still on the wire: the crew stamps its pilot undressed (edCrew1:-) and a snapshot then flies no pilot (the fault's state)  ({"bodies":"edCrew1:-,edCrew2:ch22","people":["cop:ch22"]})
+  ok   8b the body landed: the stamp changes (so the roll-out's snapshot key changes and it snapshots again) and the snapshot flies the pilot  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   8c the same build again: the same stamp (TANK-LOOP's skip still holds for a crew that did not change)  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   7a the roll-out sets the door NOW, before its trip (the snapshot takes the job's crew)
+  ok   7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)
+  ok   7c fsPeople copies no pilot record (the crew layer's own, after a stop)
+  ok   7d the shed's tick sets the door; the chairs are no longer hidden after the fact
+  ok   7e parked.js: a held parked aeroplane is built with the crew doors down (the build as saved), the player's back after
+  ok   7f the tank fit walks the build's crew (the job's figures skipped, the ghost read) in its points and its key
+  ok   7g the crew layer: the door, the chair built off the layer, the job's passenger forced live
+  ok   7h PILOT-SNAP: the snapshot's key carries the crew's bodies (CAGE_CREW.bodies, each figure and the body it wears)
+  ok   7i PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING and an undressed seat (the stamp's ":-") first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots
+  ok   9a a body that lands in 0.4 s: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":410,"timedOut":false},"ph":8,"ms":410})
+  ok   9b a body that never lands: the copy goes at the 3 s cap, no hang  ({"r":{"waited":3015,"timedOut":true},"ph":60,"ms":3015})
+  ok   9c nothing pending: no wait, no line (the step runs as before, in the same task)  ({"r":null,"ph":0,"ms":0})
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (60 s)
+GATE CREWSEATS: PASS
+=== CREWSYM ===
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+  ok    metal Cessna as built: the knees mirror (within 1.6 cm) - knee 0.6 cm, feet 1.1 cm; L [0.1125,0.1476,0.3575] R [-0.1171,0.1481,0.3541]
+  ok    metal Cessna as built: the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1323,0.0582,0.3942] R [-0.1323,0.0575,0.3917]
+  ok    metal Cessna turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.3 mm
+  ok    Cub as built: the knees mirror (within 1.5 cm) - knee 0.5 cm, feet 1.0 cm; L [0.1137,0.1532,0.3677] R [-0.1183,0.1514,0.3653]
+  ok    Cub as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Cub turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1332,0.0759,0.4014] R [-0.1332,0.0759,0.3986]
+  ok    Cub turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Cub: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.2 mm
+  ok    Chinook as built: the knees mirror (within 1.5 cm) - knee 0.7 cm, feet 1.0 cm; L [0.2015,0.1145,0.3686] R [-0.2066,0.1133,0.3647]
+  ok    Chinook as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1818,0.0301,0.4028] R [-0.1814,0.0289,0.4005]
+  ok    Chinook turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.1 mm
+  ok    solveGripJob turns its pole offsets by the fig's own quaternion (no world-axis pole offsets)
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== CREWSKIN ===
+ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+GATE CREWSKIN: FAIL
+(exit code 1)
+=== SAVE ===
+ok     every edited row really differs from the default aeroplane
+  ok     every edited row is a real parameter
+  ok     enough rows to be a real integrity test (20)
+  ok     the whole panel is under test (1179 rows of 1675)
+  ok     the save wrote a slot
+  ok     the SAVED FILE carries every edited row
+  ok     the WIP AUTOSAVE carries every edited row
+  ok     the EXPORTED FILE carries every edited row
+  ok     edit -> save -> load returns every edited row to the editor
+  ok     GARAGE_SPEC.json() reports the aeroplane on the stand, not the last one
+  ok     the SAVED FILE describes all 1179 moved rows
+  ok     save -> load returns all 1179 rows to the editor
+  ok     a row put BACK to its default is back in the SAVED FILE too
+  ok     save -> load of the aeroplane put home returns the DEFAULT for every row
+  ok     the file of an aeroplane put home IS the default aeroplane
+  ok     a side-by-side aeroplane with a central cowl opening saves as one (file says seatLayout 1, cw_apMode 1)
+  ok     the file describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the file just saved describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the autosave describes ONE aeroplane — its derived half agrees with its own cage
+  ok     save -> load -> save is a FIXED POINT over the whole spec
+  ok     the PLAQUE survives the round trip
+  ok     the LOGBOOK survives the round trip
+  ok     the registration, role and class survive the round trip
+  ok     the PAINT survives the round trip
+  ok     the per-section FINISH survives the round trip
+  ok     the fuel, cargo and systems survive the round trip
+  ok     the VESSELS survive the round trip (bay, capacity, station)
+  ok     the vessel SHAPE and the tank’s finish, hue and tint survive it too
+  ok     it asks the editor before writing the build down: const saveAs = name =>
+  ok     it asks the editor before writing the build down: function exportFile()
+  ok     it asks the editor before writing the build down: json: ()
+  ok     PREM-S2: a save tells the fleet ledger the slots, the slot written, and no repaint (a new slot)
+  ok     PREM-S2: the build envelope carries nothing of the fleet ledger
+  ok     PREM-S2: saved again unchanged - no repaint
+  ok     PREM-S2: saved with a new finish - a repaint (the wear resets)
+  ok     PREM-S2: save as - both slots handed over
+  ok     REF: a build with no reference writes no `ref` key (today's bytes)
+  ok     REF: the shelf has a `ref` door
+  ok     REF: a reference written is in the working build at once
+  ok     REF: the saved slot carries the reference, value for value
+  ok     REF: the exported file carries it
+  ok     REF: loading a build without one clears it (never the previous plane's)
+  ok     REF: loading the build brings its reference back
+  ok     REF: a reload restores the working build's reference
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== SHOULDER ===
+PASS stock                    parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  40 ms
+PASS wide cabin               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  45 ms
+PASS narrow cabin             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  35 ms
+PASS no pax bay               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 400/400 cm3  36 ms
+PASS two pax bays             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  28 ms
+PASS two pax, cabin run       parts 6 (1/-1)  faces 1032  open 0 over 0  nan 0  vol 574/574/425/574/574/425 cm3  37 ms
+PASS bubble                   parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 431/431 cm3  53 ms
+PASS bubble + door            parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  21 ms
+PASS open canopy              parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 427/427 cm3  28 ms
+PASS mirrored pod             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 404/404 cm3  68 ms
+PASS pod + bubble             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 406/406 cm3  40 ms
+PASS pod, cabin run           parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 404/404/404/404 cm3  42 ms
+PASS pod + bubble, cabin run  parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 406/406/406/406 cm3  41 ms
+PASS no door                  parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  18 ms
+PASS sill down                parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  46 ms
+PASS exploded                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  45 ms
+PASS round + tube             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  41 ms
+PASS round bottom + wood      parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  31 ms
+PASS drawn pax, cabin run     parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  39 ms
+PASS no dash                  parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  47 ms
+PASS no interior              parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  39 ms
+PASS wide lip                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 1069/1069 cm3  28 ms
+PASS narrow lip               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 472/472 cm3  25 ms
+--- door panel
+PASS stock                    panels 2
+PASS no shoulder              panels 2
+PASS wide cabin               panels 2
+PASS narrow cabin             panels 2
+PASS pax door                 panels 4
+PASS exploded                 panels 2
+PASS sill down                panels 2
+PASS round + tube             panels 2
+PASS wood                     panels 2
+PASS aluminium                panels 2
+PASS no interior              panels 2
+PASS deep margin              panels 2
+PASS no pocket                panels 2
+  seat vs panel face (page scale): face 338 mm, side-by-side seat edge 353 mm, single 240 mm — the seat is already through the liner on this cabin
+--- throttle
+PASS stock station, W 0.07    closed true  slot none
+PASS up 0.40, W 0.05          closed true  slot face  z 2.417..2.499  clipped at the edge
+PASS up 0.40, W 0.07          closed true  slot none
+PASS up 0.55, W 0.07          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS up 0.55, W 0.10          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS stock station, W 0.07 (flat flank) closed true  slot none
+PASS up 0.40, W 0.05 (flat flank) closed true  slot face  z 2.417..2.483  clipped at the edge
+PASS up 0.40, W 0.07 (flat flank) closed true  slot none
+PASS up 0.55, W 0.07 (flat flank) closed true  slot top  z 2.367..2.506
+PASS up 0.55, W 0.10 (flat flank) closed true  slot top  z 2.367..2.506
+GATE SHOULDER: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (1997 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  ok   no reference to the retired figure outside the load migration
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== PANEL ===
+GATE PANEL: PASS
+[run_gates] 26/27 jobs done · running DASH 49 s
+[run_gates] 26/27 jobs done · running DASH 79 s
